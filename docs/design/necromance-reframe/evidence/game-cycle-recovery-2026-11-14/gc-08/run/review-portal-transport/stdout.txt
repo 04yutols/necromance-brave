@@ -1,0 +1,1 @@
+{"scope":"AUTOMATED_PORTAL_TRANSPORT_NOT_PHYSICAL_IPHONE_OR_HUMAN_REVIEW","passed":true,"tests":1,"inputDigest":"2ee7274037573562823d041352d91abbd1f71d2b05868ec30722d7270f275b6f","filesVerified":62,"submissions":2,"emptyDatabaseNotCreated":true,"normalGameStarted":true,"sameOriginRequired":true,"reportsOutsidePublicSite":true,"errors":[]}

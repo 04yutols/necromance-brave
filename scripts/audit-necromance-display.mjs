@@ -11,6 +11,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const ui = resolve(root, 'packages/ui-client');
 const playwright = createRequire(resolve(ui, 'package.json')).resolve('@playwright/test/cli');
 const suites = {
+  soak:{files:['necromance-soak.spec.ts'],tests:1,scope:'ACTUAL_ELAPSED_AUTOMATED_NORMAL_GAMEPLAY_NOT_PHYSICAL_ENDURANCE',timeout:2100000},
+  recovery:{files:['necromance-release-recovery.spec.ts'],tests:7,scope:'NORMAL_OFFLINE_FAILURE_CONFLICT_WITH_SEPARATE_CANONICAL_LARGE_OLD_AND_FORM_CASES',timeout:600000},
+  metrics:{files:['necromance-device-metrics.spec.ts'],tests:1,scope:'NORMAL_CHROME_MEASURED_LATENCY_AND_SIMULATED_INTERRUPTION_NOT_DEVICE_ENDURANCE',timeout:300000},
+  accessibility:{files:['necromance-device-accessibility.spec.ts'],tests:4,scope:'CHROME_SIMULATED_INSETS_LARGE_TEXT_KEYBOARD_AND_RESIZE_NOT_PHYSICAL_DEVICE',timeout:420000},
   'cycle-presentation': {files:['necromance-cycle-presentation.spec.ts'],tests:6,scope:'VISIBLE_CYCLE_SCENERY_EXISTING_CHARACTERS_AND_STATIC_FALLBACK_NOT_HUMAN_REVIEW',timeout:420000},
   preparation: { files: ['necromance-preparation.spec.ts'], tests: 4, scope: 'VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW', timeout: 420000 },
   results: { files: ['necromance-results.spec.ts'], tests: 6, scope: 'VISIBLE_COMMITTED_RESULTS_WITH_SEPARATE_EQUIPMENT_REPLAY_NOT_FULL_CYCLE', timeout: 420000 },
@@ -37,6 +41,7 @@ try {
     throw new Error('Use --suite ' + Object.keys(suites).join('|') + ' --output FRESH_DIRECTORY');
   }
   const settings = suites[suite];
+  if(suite==='soak'&&!process.env.NECROMANCE_TEST_BASE_URL)throw new Error('Soak requires an explicit frozen local/private preview origin');
   const directory = await claimOutput(root, step ? resolve(step, 'browser-artifacts') : output);
   const reportFile = resolve(directory, 'playwright.json');
   const log = await open(resolve(directory, 'console.txt'), 'wx');
@@ -61,7 +66,7 @@ try {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
   }
-  if (suite === 'cycle-presentation' || suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results' || suite === 'preparation') {
+  if (suite === 'soak' || suite === 'recovery' || suite === 'metrics' || suite === 'accessibility' || suite === 'cycle-presentation' || suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results' || suite === 'preparation') {
     const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
     const screens = artifacts.filter(a => suite === 'cycle-input' ? a.path.endsWith('/screen.png') : a.path.endsWith('.png'));
     const complete = passed && proofs.length === settings.tests &&
@@ -211,9 +216,13 @@ try {
         !inputLog.some(input => input.kind === 'click' && input.control === '次の行動へ') &&
         inputLog.every((input, i) => input.index === i + 1 && input.elapsedMs >= (inputLog[i - 1]?.elapsedMs ?? 0)) &&
         sections.includes('guardian') && sections.includes('redeploy') && video.length > 10000 && video.readUInt32BE() === 0x1a45dfa3;
-      const expectedBattles = summary.route === 'detour' ? 3 : 2;
-      if (!normal || summary.battles.length !== expectedBattles || !summary.battles.every(battle => battle.outcome === 'VICTORY') ||
-        save.ownership.ownedIds.length !== expectedBattles - 1 || save.ownership.deployedIds.length !== save.ownership.ownedIds.length ||
+      const expectedInitialBattles = summary.route === 'detour' ? 3 : 2;
+      const recoveries=summary.guardianRecoveries;
+      const expectedBattles=expectedInitialBattles+recoveries*3;
+      if (!normal || summary.battles.length !== expectedBattles || !Number.isInteger(recoveries)||recoveries<0||recoveries>2||summary.preparationRevisits!==recoveries*2||
+        summary.battles.filter(battle=>battle.outcome==='DEFEAT').length!==recoveries||summary.battles.at(-1)?.outcome!=='VICTORY'||
+        !summary.battles.every(battle => battle.outcome === 'VICTORY'||battle.id==='NBO_ENCOUNTER_GUARDIAN'&&battle.outcome==='DEFEAT') ||
+        save.ownership.ownedIds.length !== expectedInitialBattles - 1 || save.ownership.deployedIds.length !== save.ownership.ownedIds.length ||
         Object.keys(save.story.encounters).length !== expectedBattles) throw new Error('Incomplete natural browser evidence: ' + summary.route);
       summaries.push({ ...summary, artifactDirectory: from, independentlyReplayed: true });
     }

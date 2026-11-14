@@ -1,0 +1,5435 @@
+{
+  "scope": "ISOLATED_EXISTING_NORMAL_RUNTIME_REPLAY_NOT_VISIBLE_ROUTE_TO_EQUIPMENT",
+  "data": {
+    "fixturePath": "docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/equipment-loot-base.json",
+    "sha256": "2a18897d2e388486398c3713766da3842ff68f69e7a50636aecfeeccca6cf110",
+    "dropId": "N_equip_ae9360bb95706caa90d82163"
+  },
+  "save": {
+    "kind": "NECROMANCE",
+    "schemaVersion": "1.6.0",
+    "rules": {
+      "family": "NECROMANCE",
+      "rulesetVersion": "NB-EQUIPMENT-1.0.0",
+      "foundationVersion": "1.0.0",
+      "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "scalingVersion": "2.2.0",
+      "abilityVersion": "NRA-FOUNDATION-1.0.0",
+      "eventVersion": "NB-EQUIPMENT-EVENT-1.0.0",
+      "rulesDigest": "1dc4e7da2b0f5e66de2f48a934cd337ed087a5f4d4d5b828cd04137611603c82"
+    },
+    "worldId": "524c60e5-bd7c-489b-83cf-4c51ac2d6af0",
+    "revision": 91,
+    "identity": {
+      "protagonistId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+      "cohabitingSoulId": "N_soul_3732aed6cef0462f9250697f3b22d3d6",
+      "name": "レディイン",
+      "seed": 42,
+      "prngStates": {
+        "combat": 816083003
+      }
+    },
+    "actors": {
+      "undeadById": {
+        "N_individual_71028da16105c3959e84aa8cd498c84b": {
+          "individualId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+          "coreId": "N_core_71028da16105c3959e84aa8cd498c84b",
+          "name": "レギアン",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_WOLF",
+            "encounterId": "N_encounter_e456681453c8aeafe6f88f011c7f7d08",
+            "bodyId": "N_body_5cab3c09ff3807e2fe261d1add098af7",
+            "opportunityId": "N_opportunity_5cab3c09ff3807e2fe261d1add098af7",
+            "victoryResultId": "N_victory_5cab3c09ff3807e2fe261d1add098af7"
+          },
+          "growth": {
+            "level": 5,
+            "xp": 250
+          },
+          "policy": "GUARD",
+          "favorite": false,
+          "dispersedExpeditionId": null
+        },
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": {
+          "individualId": "N_individual_bba2824d841c4a57cacaa096d5a62b6b",
+          "coreId": "N_core_bba2824d841c4a57cacaa096d5a62b6b",
+          "name": "アギアス",
+          "origin": {
+            "kind": "ECOLOGICAL_MONSTER",
+            "speciesId": "NRS_SHELL",
+            "encounterId": "N_encounter_dc7a52019a881790c7ecfce9f38831a2",
+            "bodyId": "N_body_a3c8d97a4ee9c37260c2a9de46252261",
+            "opportunityId": "N_opportunity_a3c8d97a4ee9c37260c2a9de46252261",
+            "victoryResultId": "N_victory_a3c8d97a4ee9c37260c2a9de46252261"
+          },
+          "growth": {
+            "level": 5,
+            "xp": 0
+          },
+          "policy": "ASSAULT",
+          "favorite": false,
+          "dispersedExpeditionId": null
+        }
+      },
+      "releasedIds": []
+    },
+    "ownership": {
+      "ownedIds": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b",
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+      ],
+      "deployedIds": [
+        "N_individual_71028da16105c3959e84aa8cd498c84b"
+      ],
+      "opportunities": [
+        {
+          "opportunityId": "N_opportunity_5cab3c09ff3807e2fe261d1add098af7",
+          "bodyId": "N_body_5cab3c09ff3807e2fe261d1add098af7",
+          "encounterId": "N_encounter_e456681453c8aeafe6f88f011c7f7d08",
+          "victoryResultId": "N_victory_5cab3c09ff3807e2fe261d1add098af7",
+          "speciesId": "NRS_WOLF",
+          "choice": "ACQUIRE",
+          "individualId": "N_individual_71028da16105c3959e84aa8cd498c84b"
+        },
+        {
+          "opportunityId": "N_opportunity_a3c8d97a4ee9c37260c2a9de46252261",
+          "bodyId": "N_body_a3c8d97a4ee9c37260c2a9de46252261",
+          "encounterId": "N_encounter_dc7a52019a881790c7ecfce9f38831a2",
+          "victoryResultId": "N_victory_a3c8d97a4ee9c37260c2a9de46252261",
+          "speciesId": "NRS_SHELL",
+          "choice": "ACQUIRE",
+          "individualId": "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+        },
+        {
+          "opportunityId": "N_opportunity_de759edbc4bccfb5e822e761fed8feaa",
+          "bodyId": "N_body_de759edbc4bccfb5e822e761fed8feaa",
+          "encounterId": "N_encounter_14bfe9e679161e4351ae59acbb8b3e4e",
+          "victoryResultId": "N_victory_de759edbc4bccfb5e822e761fed8feaa",
+          "speciesId": "NRS_WOLF",
+          "choice": "MATERIAL",
+          "individualId": null
+        }
+      ]
+    },
+    "inventory": {
+      "resourcesByOwner": {
+        "N_hero_3732aed6cef0462f9250697f3b22d3d6": {
+          "hp": 1269,
+          "sp": 99
+        },
+        "N_enemy_5cab3c09ff3807e2fe261d1add098af7": {
+          "hp": 0,
+          "sp": 100
+        },
+        "N_individual_71028da16105c3959e84aa8cd498c84b": {
+          "hp": 346,
+          "sp": 100
+        },
+        "N_enemy_a3c8d97a4ee9c37260c2a9de46252261": {
+          "hp": 0,
+          "sp": 100
+        },
+        "N_individual_bba2824d841c4a57cacaa096d5a62b6b": {
+          "hp": 672,
+          "sp": 100
+        },
+        "N_enemy_8a02f62e4966397e2b9cd1fc7b058935": {
+          "hp": 0,
+          "sp": 100
+        },
+        "N_enemy_de759edbc4bccfb5e822e761fed8feaa": {
+          "hp": 0,
+          "sp": 100
+        }
+      },
+      "wallet": {
+        "col": 591,
+        "researchRemnants": 1
+      },
+      "weapon": {
+        "id": "N_equip_eadd73a83b1f2a20599d376f",
+        "depth": 1
+      },
+      "equipment": {
+        "items": [
+          {
+            "id": "N_equip_eadd73a83b1f2a20599d376f",
+            "slot": "WEAPON",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の剣",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "spRegen": 1,
+              "patk": 90,
+              "matk": 81,
+              "critRateBps": 380,
+              "critMultBps": 1450,
+              "pdef": 0,
+              "mdef": 0,
+              "guardBps": 0,
+              "agi": 1,
+              "dex": 2,
+              "poise": 0,
+              "ailmentResBps": 0,
+              "heavyResBps": 0,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            }
+          },
+          {
+            "id": "N_equip_34003d78c1cbea7f8209a7df",
+            "slot": "HEAD",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の兜",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 111,
+              "maxSp": 7,
+              "spRegen": 0,
+              "patk": 0,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 27,
+              "mdef": 26,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 3,
+              "poise": 0,
+              "ailmentResBps": 980,
+              "heavyResBps": 0,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            }
+          },
+          {
+            "id": "N_equip_7dcc2c845911d8abc193e7f8",
+            "slot": "BODY",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の鎧",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 306,
+              "maxSp": 0,
+              "spRegen": 0,
+              "patk": 0,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 43,
+              "mdef": 26,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 0,
+              "poise": 25,
+              "ailmentResBps": 0,
+              "heavyResBps": 780,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            }
+          },
+          {
+            "id": "N_equip_c1087478d14d1cdbd90f9352",
+            "slot": "ARM",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の籠手盾",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 139,
+              "maxSp": 0,
+              "spRegen": 0,
+              "patk": 10,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 37,
+              "mdef": 11,
+              "guardBps": 3135,
+              "agi": 0,
+              "dex": 0,
+              "poise": 34,
+              "ailmentResBps": 0,
+              "heavyResBps": 1066,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            }
+          },
+          {
+            "id": "N_equip_a286ede6e26263a2b21c9ee3",
+            "slot": "ACCESSORY",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の護符",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 14,
+              "spRegen": 2,
+              "patk": 0,
+              "matk": 16,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 0,
+              "mdef": 11,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 0,
+              "poise": 0,
+              "ailmentResBps": 740,
+              "heavyResBps": 0,
+              "linkHpBps": 270,
+              "linkAtkBps": 135,
+              "linkDefBps": 200
+            }
+          },
+          {
+            "id": "N_equip_ae9360bb95706caa90d82163",
+            "slot": "WEAPON",
+            "archetype": "HEXBINDER",
+            "rarity": "COMMON",
+            "depth": 2,
+            "plusLevel": 0,
+            "name": "冥術の剣",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "spRegen": 1,
+              "patk": 106,
+              "matk": 128,
+              "critRateBps": 380,
+              "critMultBps": 1450,
+              "pdef": 0,
+              "mdef": 0,
+              "guardBps": 0,
+              "agi": 2,
+              "dex": 4,
+              "poise": 0,
+              "ailmentResBps": 0,
+              "heavyResBps": 0,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            }
+          }
+        ],
+        "equipped": {
+          "WEAPON": "N_equip_eadd73a83b1f2a20599d376f",
+          "HEAD": "N_equip_34003d78c1cbea7f8209a7df",
+          "BODY": "N_equip_7dcc2c845911d8abc193e7f8",
+          "ARM": "N_equip_c1087478d14d1cdbd90f9352",
+          "ACCESSORY": "N_equip_a286ede6e26263a2b21c9ee3"
+        },
+        "lottery": {
+          "unlockedDepth": 2,
+          "cachedBaseUniqueRate": 1000,
+          "uniquePityPoints": 1
+        }
+      }
+    },
+    "progression": {
+      "formLearning": null,
+      "training": {
+        "learned": [
+          "NRA_HERO_ATTACK",
+          "NRA_HERO_DEFEND",
+          "NRA_BIND",
+          "NRA_HERO_BREAK",
+          "NRA_HERO_GUARD",
+          "NRA_WEAPON_APPLICATION"
+        ],
+        "lessonResults": [
+          "N_lesson_a10ab6afa98f7139b3b66af6f3ab2f8b",
+          "N_lesson_52f31378a44dff6eff5a801c5c3d27d8"
+        ],
+        "loadout": {
+          "free": "NRA_WEAPON_APPLICATION",
+          "hero": [
+            "NRA_HERO_BREAK",
+            "NRA_HERO_GUARD"
+          ],
+          "necromancy": "NRA_BIND"
+        }
+      },
+      "hero": {
+        "level": 6,
+        "xp": 0
+      },
+      "necromancy": {
+        "level": 6,
+        "xp": 0
+      },
+      "core": "WARD",
+      "highestSafeDepth": 1,
+      "rewards": {
+        "N_reward_5cab3c09ff3807e2fe261d1add098af7": {
+          "preAcquisitionOwnedIds": [],
+          "grants": [
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "HERO",
+              "before": {
+                "level": 1,
+                "xp": 0
+              },
+              "after": {
+                "level": 2,
+                "xp": 150
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "NECROMANCY",
+              "before": {
+                "level": 1,
+                "xp": 0
+              },
+              "after": {
+                "level": 2,
+                "xp": 150
+              },
+              "cap": 10,
+              "discardedXp": 0
+            }
+          ]
+        },
+        "N_reward_a3c8d97a4ee9c37260c2a9de46252261": {
+          "preAcquisitionOwnedIds": [
+            "N_individual_71028da16105c3959e84aa8cd498c84b"
+          ],
+          "grants": [
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "HERO",
+              "before": {
+                "level": 2,
+                "xp": 150
+              },
+              "after": {
+                "level": 3,
+                "xp": 200
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "NECROMANCY",
+              "before": {
+                "level": 2,
+                "xp": 150
+              },
+              "after": {
+                "level": 3,
+                "xp": 200
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "track": "INDIVIDUAL",
+              "before": {
+                "level": 1,
+                "xp": 0
+              },
+              "after": {
+                "level": 2,
+                "xp": 150
+              },
+              "cap": 10,
+              "discardedXp": 0
+            }
+          ]
+        },
+        "N_reward_8a02f62e4966397e2b9cd1fc7b058935": {
+          "preAcquisitionOwnedIds": [
+            "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+          ],
+          "grants": [
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "HERO",
+              "before": {
+                "level": 3,
+                "xp": 200
+              },
+              "after": {
+                "level": 5,
+                "xp": 0
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "NECROMANCY",
+              "before": {
+                "level": 3,
+                "xp": 200
+              },
+              "after": {
+                "level": 5,
+                "xp": 0
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "track": "INDIVIDUAL",
+              "before": {
+                "level": 2,
+                "xp": 150
+              },
+              "after": {
+                "level": 4,
+                "xp": 150
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_individual_bba2824d841c4a57cacaa096d5a62b6b",
+              "track": "INDIVIDUAL",
+              "before": {
+                "level": 1,
+                "xp": 0
+              },
+              "after": {
+                "level": 3,
+                "xp": 200
+              },
+              "cap": 10,
+              "discardedXp": 0
+            }
+          ]
+        },
+        "N_reward_de759edbc4bccfb5e822e761fed8feaa": {
+          "preAcquisitionOwnedIds": [
+            "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+          ],
+          "grants": [
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "HERO",
+              "before": {
+                "level": 5,
+                "xp": 0
+              },
+              "after": {
+                "level": 6,
+                "xp": 0
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "track": "NECROMANCY",
+              "before": {
+                "level": 5,
+                "xp": 0
+              },
+              "after": {
+                "level": 6,
+                "xp": 0
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "track": "INDIVIDUAL",
+              "before": {
+                "level": 4,
+                "xp": 150
+              },
+              "after": {
+                "level": 5,
+                "xp": 250
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_individual_bba2824d841c4a57cacaa096d5a62b6b",
+              "track": "INDIVIDUAL",
+              "before": {
+                "level": 3,
+                "xp": 200
+              },
+              "after": {
+                "level": 5,
+                "xp": 0
+              },
+              "cap": 10,
+              "discardedXp": 0
+            }
+          ]
+        }
+      },
+      "linkAllocation": {
+        "hpPoints": 5,
+        "atkPoints": 5,
+        "defPoints": 5
+      }
+    },
+    "expedition": {
+      "id": null,
+      "serial": 5,
+      "location": "SAFE",
+      "depth": 1,
+      "registeredSafeDepths": [
+        0,
+        1
+      ],
+      "encounterSerial": 4,
+      "siteId": "B0",
+      "visitedSiteIds": [
+        "B0",
+        "D1_ENTRY",
+        "D1_SAFE",
+        "D1_STREET",
+        "D1_SIDE_SHELL",
+        "D1_GATE"
+      ],
+      "registeredSafeSiteIds": [
+        "B0",
+        "D1_SAFE"
+      ]
+    },
+    "combat": {
+      "encounterId": "N_encounter_14bfe9e679161e4351ae59acbb8b3e4e",
+      "definition": {
+        "speciesId": "NRS_WOLF",
+        "rank": "NORMAL",
+        "maxHp": 438,
+        "maxSp": 100,
+        "atk": 181,
+        "def": 18,
+        "agi": 20,
+        "dex": 15,
+        "xp": 500,
+        "col": 171,
+        "weakPhysical": "SLASH",
+        "resistPhysical": "NONE"
+      },
+      "depth": 2,
+      "count": 22,
+      "participants": [
+        {
+          "id": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "role": "PROTAGONIST",
+          "tieKey": 0,
+          "nextAt": 44,
+          "opportunitySeq": 2,
+          "stats": {
+            "maxHp": 1269,
+            "maxSp": 129,
+            "atk": 157,
+            "def": 135,
+            "agi": 17,
+            "dex": 19
+          },
+          "stats18": {
+            "maxHp": 1269,
+            "maxSp": 129,
+            "spRegen": 9,
+            "patk": 140,
+            "matk": 157,
+            "critRateBps": 955,
+            "critMultBps": 16450,
+            "pdef": 135,
+            "mdef": 112,
+            "guardBps": 13135,
+            "agi": 17,
+            "dex": 19,
+            "poise": 79,
+            "ailmentResBps": 1720,
+            "heavyResBps": 1846,
+            "linkHpBps": 1670,
+            "linkAtkBps": 1135,
+            "linkDefBps": 1600
+          },
+          "guardUntilSeq": 0,
+          "guardPower": 0
+        },
+        {
+          "id": "N_individual_71028da16105c3959e84aa8cd498c84b",
+          "role": "UNDEAD",
+          "tieKey": 1,
+          "nextAt": 32,
+          "opportunitySeq": 2,
+          "stats": {
+            "maxHp": 514,
+            "maxSp": 100,
+            "atk": 53,
+            "def": 15,
+            "agi": 18,
+            "dex": 11
+          },
+          "stats18": {
+            "maxHp": 514,
+            "maxSp": 100,
+            "spRegen": 6,
+            "patk": 53,
+            "matk": 53,
+            "critRateBps": 500,
+            "critMultBps": 15000,
+            "pdef": 15,
+            "mdef": 15,
+            "guardBps": 10000,
+            "agi": 18,
+            "dex": 11,
+            "poise": 14,
+            "ailmentResBps": 860,
+            "heavyResBps": 1846,
+            "linkHpBps": 0,
+            "linkAtkBps": 0,
+            "linkDefBps": 0
+          },
+          "guardUntilSeq": 0,
+          "guardPower": 0
+        },
+        {
+          "id": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+          "role": "ENEMY",
+          "tieKey": 2,
+          "nextAt": 24,
+          "opportunitySeq": 1,
+          "stats": {
+            "maxHp": 438,
+            "maxSp": 100,
+            "atk": 181,
+            "def": 18,
+            "agi": 20,
+            "dex": 15
+          },
+          "stats18": {
+            "maxHp": 438,
+            "maxSp": 100,
+            "spRegen": 6,
+            "patk": 181,
+            "matk": 181,
+            "critRateBps": 0,
+            "critMultBps": 15000,
+            "pdef": 18,
+            "mdef": 18,
+            "guardBps": 10000,
+            "agi": 20,
+            "dex": 15,
+            "poise": 24,
+            "ailmentResBps": 0,
+            "heavyResBps": 0,
+            "linkHpBps": 0,
+            "linkAtkBps": 0,
+            "linkDefBps": 0
+          },
+          "guardUntilSeq": 0,
+          "guardPower": 0
+        }
+      ],
+      "phase": "SETTLED",
+      "activeId": null,
+      "outcome": "VICTORY",
+      "actionCount": 5,
+      "control": {
+        "objective": "DEFEAT",
+        "hazard": "NONE",
+        "pendingDirective": null,
+        "policies": {
+          "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD"
+        },
+        "enemyIntent": null,
+        "interruptImmuneUntil": 0,
+        "effects": [],
+        "statuses": [],
+        "skipActorId": null,
+        "metrics": {
+          "heroDamage": 354,
+          "undeadDamage": 84,
+          "enemyDamage": 168,
+          "prevented": 0,
+          "interrupts": 0,
+          "expiredDirectives": 0,
+          "heroOpportunities": 2,
+          "undeadOpportunities": 2,
+          "enemyOpportunities": 1,
+          "spSpent": 30,
+          "dispersed": 0
+        },
+        "binding": null,
+        "form": {
+          "state": {
+            "kind": "UNLEARNED"
+          },
+          "periodSerial": 0,
+          "lastDismissedCommandId": null,
+          "sources": {
+            "CYCLE_REVIEW_7": {
+              "source": "HERO",
+              "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "opportunitySeq": 1,
+              "periodId": null
+            },
+            "CYCLE_REVIEW_8": {
+              "source": "NECROMANCY",
+              "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "opportunitySeq": 1,
+              "periodId": null
+            },
+            "CYCLE_REVIEW_10": {
+              "source": "NECROMANCY",
+              "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "opportunitySeq": 2,
+              "periodId": null
+            },
+            "CYCLE_REVIEW_11": {
+              "source": "HERO",
+              "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+              "opportunitySeq": 2,
+              "periodId": null
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "nextSeq": 110,
+      "outbox": [
+        {
+          "eventId": "N_event_e456681453c8aeafe6f88f011c7f7d08",
+          "seq": 1,
+          "causeCommandId": "OPENING_UI_1",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645",
+            "definitionId": "NBO_BEGIN",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_initial_identity_3732aed6cef0462f9250697f3b22d3d6"
+            ]
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_dc7a52019a881790c7ecfce9f38831a2",
+          "seq": 2,
+          "causeCommandId": "OPENING_UI_1",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_PURPOSE",
+            "resultId": "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645",
+            "observationId": "N_observation_cde31f95a736813e009977909da96792"
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_d8fadbdbf33cd244965e602bf61f6737",
+          "seq": 3,
+          "causeCommandId": "OPENING_UI_2",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_1eef6a612f14dd72d3f7f07b0b3de6c5",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "B0",
+            "destinationId": "D1_ENTRY",
+            "depth": 1
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_14bfe9e679161e4351ae59acbb8b3e4e",
+          "seq": 4,
+          "causeCommandId": "OPENING_UI_2",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_1396b39b06bfc87e97c43980fc7401fc",
+            "definitionId": "NBO_EDGE",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645",
+              "N_route_result_1eef6a612f14dd72d3f7f07b0b3de6c5"
+            ]
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_90509c0e7668c439a93ded2040fb1c0c",
+          "seq": 5,
+          "causeCommandId": "OPENING_UI_2",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_EDGE_REACHED",
+            "resultId": "N_story_result_1396b39b06bfc87e97c43980fc7401fc",
+            "observationId": "N_observation_a5ba953ac28fc649e04c6254a1375656"
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_63730e64d93e7d1d86e6fbfae32bd99b",
+          "seq": 6,
+          "causeCommandId": "OPENING_UI_4",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 1,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 106,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_7e09ea8288b45cf61465038d2c0ab305",
+          "seq": 7,
+          "causeCommandId": "OPENING_UI_5",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "ENEMY_ATTACK",
+            "damage": 153,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_349cd2a6087a350a684b0607ea56aeeb",
+          "seq": 8,
+          "causeCommandId": "OPENING_UI_6",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 2,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 106,
+            "effective": true
+          },
+          "encounterCount": 30
+        },
+        {
+          "eventId": "N_event_03df47ea559eb0b9def72a08b2011f41",
+          "seq": 9,
+          "causeCommandId": "OPENING_UI_7",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 84
+          },
+          "encounterCount": 48
+        },
+        {
+          "eventId": "N_event_df8b99fc13eef972cca4f48151985844",
+          "seq": 10,
+          "causeCommandId": "OPENING_UI_8",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "abilityId": "NRA_BIND",
+            "opportunitySeq": 3,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 12,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 60
+        },
+        {
+          "eventId": "N_event_c1f794de20cde29f9df02a02f0b5b6b3",
+          "seq": 11,
+          "causeCommandId": "OPENING_UI_9",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "ENEMY_ATTACK",
+            "damage": 144,
+            "effective": true
+          },
+          "encounterCount": 84
+        },
+        {
+          "eventId": "N_event_647c9d9b0aa7fe4c46f98a5a69a854ab",
+          "seq": 12,
+          "causeCommandId": "OPENING_UI_10",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 4,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 106,
+            "effective": true
+          },
+          "encounterCount": 100
+        },
+        {
+          "eventId": "N_event_5a6791074ae58efbc4bf0daeb5aea272",
+          "seq": 13,
+          "causeCommandId": "OPENING_UI_11",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 5,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 45,
+            "effective": true
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_f0829c58f7f16517c86cb81f907f5647",
+          "seq": 14,
+          "causeCommandId": "OPENING_UI_11",
+          "kind": "GROWTH_GRANTED",
+          "payload": {
+            "rewardId": "N_reward_5cab3c09ff3807e2fe261d1add098af7",
+            "preAcquisitionOwnedIds": [],
+            "grants": [
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "HERO",
+                "before": {
+                  "level": 1,
+                  "xp": 0
+                },
+                "after": {
+                  "level": 2,
+                  "xp": 150
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "NECROMANCY",
+                "before": {
+                  "level": 1,
+                  "xp": 0
+                },
+                "after": {
+                  "level": 2,
+                  "xp": 150
+                },
+                "cap": 10,
+                "discardedXp": 0
+              }
+            ]
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_e8123d95c82c51abe225416e3251de7d",
+          "seq": 15,
+          "causeCommandId": "OPENING_UI_11",
+          "kind": "COMBAT_SETTLED",
+          "payload": {
+            "encounterId": "N_encounter_e456681453c8aeafe6f88f011c7f7d08",
+            "outcome": "VICTORY",
+            "objective": "DEFEAT"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_110844bd199af2549d8fb2f5951d7c44",
+          "seq": 16,
+          "causeCommandId": "OPENING_UI_11",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_5d783fec6a480e86c4d6aac396274641",
+            "definitionId": "NBO_FIRST",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_1396b39b06bfc87e97c43980fc7401fc",
+              "N_victory_5cab3c09ff3807e2fe261d1add098af7"
+            ]
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_6372832423d132fb3fab26dcac1b2995",
+          "seq": 17,
+          "causeCommandId": "OPENING_UI_11",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_FIRST_VICTORY",
+            "resultId": "N_story_result_5d783fec6a480e86c4d6aac396274641",
+            "observationId": "N_observation_ee4dbfe41a5a86df0f57beffa2c57200"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_6f9266d49f422ccbf6628bff7fcd51ff",
+          "seq": 18,
+          "causeCommandId": "OPENING_UI_12",
+          "kind": "ACQUISITION_RESOLVED",
+          "payload": {
+            "opportunityId": "N_opportunity_5cab3c09ff3807e2fe261d1add098af7",
+            "bodyId": "N_body_5cab3c09ff3807e2fe261d1add098af7",
+            "encounterId": "N_encounter_e456681453c8aeafe6f88f011c7f7d08",
+            "victoryResultId": "N_victory_5cab3c09ff3807e2fe261d1add098af7",
+            "speciesId": "NRS_WOLF",
+            "choice": "ACQUIRE",
+            "individualId": "N_individual_71028da16105c3959e84aa8cd498c84b"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_59bc768983254a1388144bef6b7baa64",
+          "seq": 19,
+          "causeCommandId": "OPENING_UI_12",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_aa465daf61eea2a36d88960b31937823",
+            "definitionId": "NBO_DECIDE",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_5d783fec6a480e86c4d6aac396274641",
+              "N_event_6f9266d49f422ccbf6628bff7fcd51ff"
+            ]
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_b3395c8b4093c0af15027705035017ef",
+          "seq": 20,
+          "causeCommandId": "OPENING_UI_12",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_BODY_DECIDED",
+            "resultId": "N_story_result_aa465daf61eea2a36d88960b31937823",
+            "observationId": "N_observation_0efbff1c5e427dc296fd3f3a39c121ca"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_6e47aef7051a1ab2ddc0441db7f679cd",
+          "seq": 21,
+          "causeCommandId": "OPENING_UI_13",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_72c6541317051df315eda8df9040b83e",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_ENTRY",
+            "destinationId": "D1_SAFE",
+            "depth": 1
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_ed272a04309016f621e91af84d70c835",
+          "seq": 22,
+          "causeCommandId": "OPENING_UI_13",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_b83cbe1410408c415c26e37a4fc30769",
+            "definitionId": "NBO_PREPARE",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_aa465daf61eea2a36d88960b31937823",
+              "N_route_result_72c6541317051df315eda8df9040b83e"
+            ]
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_6601d7569410823138994ba498af1fd6",
+          "seq": 23,
+          "causeCommandId": "OPENING_UI_13",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_SAFE_REGISTERED",
+            "resultId": "N_story_result_b83cbe1410408c415c26e37a4fc30769",
+            "observationId": "N_observation_37d0ad3225a927bd24c05c126988d83e"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_cfdbca9e3d998f212e0d3575289c306e",
+          "seq": 24,
+          "causeCommandId": "OPENING_UI_14",
+          "kind": "PARTY_PREPARED",
+          "payload": {
+            "deployedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b"
+            ],
+            "core": "DOMINION"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_705661fd783f624583bc38b02fd60be6",
+          "seq": 25,
+          "causeCommandId": "OPENING_UI_16",
+          "kind": "PARTY_PREPARED",
+          "payload": {
+            "deployedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b"
+            ],
+            "core": "WARD"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_95584618468ea2891195e8a1944bed09",
+          "seq": 26,
+          "causeCommandId": "OPENING_UI_17",
+          "kind": "ABILITY_LEARNED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "NRA_HERO_BREAK",
+            "sourceResultId": "N_lesson_a10ab6afa98f7139b3b66af6f3ab2f8b"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_7a7eecb0723775bbc8f5bc253afcb0af",
+          "seq": 27,
+          "causeCommandId": "OPENING_UI_17",
+          "kind": "ABILITY_LEARNED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "NRA_HERO_GUARD",
+            "sourceResultId": "N_lesson_a10ab6afa98f7139b3b66af6f3ab2f8b"
+          },
+          "encounterCount": 130
+        },
+        {
+          "eventId": "N_event_2387d3a62c811fa0d913f952342af4ac",
+          "seq": 28,
+          "causeCommandId": "OPENING_UI_20",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_b676eda263882ae3f6a786fc7814b540",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_SAFE",
+            "destinationId": "D1_STREET",
+            "depth": 1
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_bbd22d44a884d91b0fa560ae1beeec46",
+          "seq": 29,
+          "causeCommandId": "OPENING_UI_21",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+            "definitionId": "NBO_SURVEY",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_b83cbe1410408c415c26e37a4fc30769"
+            ]
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_b72014e43bf67ebc5f751b1823e35c3f",
+          "seq": 30,
+          "causeCommandId": "OPENING_UI_21",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_STREET_SURVEYED",
+            "resultId": "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+            "observationId": "N_observation_532088bb768aead6ab9b770bb72d36fa"
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_884fb4dedd877014ba1704a03b0d79c3",
+          "seq": 31,
+          "causeCommandId": "OPENING_UI_22",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_2000d44fbcb05aee224626d80585f936",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_STREET",
+            "destinationId": "D1_SIDE_SHELL",
+            "depth": 1
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_c55d7ad2e386dce562ce0160a12ffdf6",
+          "seq": 32,
+          "causeCommandId": "OPENING_UI_24",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "abilityId": "NRA_HERO_GUARD",
+            "opportunitySeq": 1,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 10,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_380a8e2726445bec44eee4a3995226c9",
+          "seq": 33,
+          "causeCommandId": "OPENING_UI_25",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "targetId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "abilityId": "NRA_UNDEAD_GUARD",
+            "opportunitySeq": 1,
+            "reason": "RESERVATION",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 0,
+            "effective": false
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_eec295c43cbf5c472848515be75dcc01",
+          "seq": 34,
+          "causeCommandId": "OPENING_UI_26",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "ENEMY_ATTACK",
+            "damage": 122,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_be4548ea73c0e88ffca7e7cae1a1a8de",
+          "seq": 35,
+          "causeCommandId": "OPENING_UI_27",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 2,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 169,
+            "effective": true
+          },
+          "encounterCount": 28
+        },
+        {
+          "eventId": "N_event_ab38c980a96a9b78e28fe5ef1fa55f75",
+          "seq": 36,
+          "causeCommandId": "OPENING_UI_28",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_UNDEAD_ATTACK",
+            "opportunitySeq": 2,
+            "reason": "LEGAL_BASIC_ATTACK",
+            "fallbackReason": "NO_EFFECTIVE_POLICY_ACTION",
+            "spCost": 0,
+            "damage": 14,
+            "effective": true
+          },
+          "encounterCount": 28
+        },
+        {
+          "eventId": "N_event_6832c82f0dd5a04548e25a659ae537c1",
+          "seq": 37,
+          "causeCommandId": "OPENING_UI_29",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_UNDEAD_ATTACK",
+            "opportunitySeq": 3,
+            "reason": "LEGAL_BASIC_ATTACK",
+            "fallbackReason": "NO_EFFECTIVE_POLICY_ACTION",
+            "spCost": 0,
+            "damage": 13,
+            "effective": true
+          },
+          "encounterCount": 56
+        },
+        {
+          "eventId": "N_event_9492424ed0ca04eb5d4f06afea103e17",
+          "seq": 38,
+          "causeCommandId": "OPENING_UI_30",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 96
+          },
+          "encounterCount": 60
+        },
+        {
+          "eventId": "N_event_11c1af8f92168057f9dbc217f576fa5c",
+          "seq": 39,
+          "causeCommandId": "OPENING_UI_31",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_BIND",
+            "opportunitySeq": 3,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 12,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 64
+        },
+        {
+          "eventId": "N_event_8f6e27779e2eaeb0ad9dd5a4dd414247",
+          "seq": 40,
+          "causeCommandId": "OPENING_UI_32",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_UNDEAD_ATTACK",
+            "opportunitySeq": 4,
+            "reason": "LEGAL_BASIC_ATTACK",
+            "fallbackReason": "NO_EFFECTIVE_POLICY_ACTION",
+            "spCost": 0,
+            "damage": 14,
+            "effective": true
+          },
+          "encounterCount": 84
+        },
+        {
+          "eventId": "N_event_06f6584e425fd124df8ab424fcfed257",
+          "seq": 41,
+          "causeCommandId": "OPENING_UI_33",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 4,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 166,
+            "effective": true
+          },
+          "encounterCount": 96
+        },
+        {
+          "eventId": "N_event_b55e22e17e49cd0901bbac0b0f31e47e",
+          "seq": 42,
+          "causeCommandId": "OPENING_UI_34",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "targetId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "abilityId": "ENEMY_ATTACK",
+            "damage": 124,
+            "effective": true
+          },
+          "encounterCount": 96
+        },
+        {
+          "eventId": "N_event_1593fc6e689c8a9b1431955891e0171f",
+          "seq": 43,
+          "causeCommandId": "OPENING_UI_35",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_UNDEAD_ATTACK",
+            "opportunitySeq": 5,
+            "reason": "LEGAL_BASIC_ATTACK",
+            "fallbackReason": "NO_EFFECTIVE_POLICY_ACTION",
+            "spCost": 0,
+            "damage": 13,
+            "effective": true
+          },
+          "encounterCount": 112
+        },
+        {
+          "eventId": "N_event_320dd949fbf0115c39ffe7ae315c36b8",
+          "seq": 44,
+          "causeCommandId": "OPENING_UI_36",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 5,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 71,
+            "effective": true
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_7a8aaab1e3e39aab45f7069e83689692",
+          "seq": 45,
+          "causeCommandId": "OPENING_UI_36",
+          "kind": "GROWTH_GRANTED",
+          "payload": {
+            "rewardId": "N_reward_a3c8d97a4ee9c37260c2a9de46252261",
+            "preAcquisitionOwnedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b"
+            ],
+            "grants": [
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "HERO",
+                "before": {
+                  "level": 2,
+                  "xp": 150
+                },
+                "after": {
+                  "level": 3,
+                  "xp": 200
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "NECROMANCY",
+                "before": {
+                  "level": 2,
+                  "xp": 150
+                },
+                "after": {
+                  "level": 3,
+                  "xp": 200
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+                "track": "INDIVIDUAL",
+                "before": {
+                  "level": 1,
+                  "xp": 0
+                },
+                "after": {
+                  "level": 2,
+                  "xp": 150
+                },
+                "cap": 10,
+                "discardedXp": 0
+              }
+            ]
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_c11727bd19a4a8e6b4c8984ab371ed72",
+          "seq": 46,
+          "causeCommandId": "OPENING_UI_36",
+          "kind": "COMBAT_SETTLED",
+          "payload": {
+            "encounterId": "N_encounter_dc7a52019a881790c7ecfce9f38831a2",
+            "outcome": "VICTORY",
+            "objective": "DEFEAT"
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_93a2c5e31b6379d0bfa934ce01b67feb",
+          "seq": 47,
+          "causeCommandId": "OPENING_UI_36",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_b8c79f5f6376bc428378eafd1a547590",
+            "definitionId": "NBO_SHELL",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+              "N_victory_a3c8d97a4ee9c37260c2a9de46252261"
+            ]
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_ef8bbc540b3d8a07529753b4ccb35a13",
+          "seq": 48,
+          "causeCommandId": "OPENING_UI_36",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_SHELL_VICTORY",
+            "resultId": "N_story_result_b8c79f5f6376bc428378eafd1a547590",
+            "observationId": "N_observation_0e2a2b3b254426ed6456dd99f7e08b0a"
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_b04845dd41d61ccf45589cc7ed0cb35d",
+          "seq": 49,
+          "causeCommandId": "OPENING_UI_37",
+          "kind": "ACQUISITION_RESOLVED",
+          "payload": {
+            "opportunityId": "N_opportunity_a3c8d97a4ee9c37260c2a9de46252261",
+            "bodyId": "N_body_a3c8d97a4ee9c37260c2a9de46252261",
+            "encounterId": "N_encounter_dc7a52019a881790c7ecfce9f38831a2",
+            "victoryResultId": "N_victory_a3c8d97a4ee9c37260c2a9de46252261",
+            "speciesId": "NRS_SHELL",
+            "choice": "ACQUIRE",
+            "individualId": "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_9f20676a8a75303e8d4f370ea7c49ecd",
+          "seq": 50,
+          "causeCommandId": "OPENING_UI_38",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_a5a76f4b0fb9a243cc8b6a2cd538b73b",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_SIDE_SHELL",
+            "destinationId": "D1_STREET",
+            "depth": 1
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_43de51c448a69a134ec0b9d7d76be248",
+          "seq": 51,
+          "causeCommandId": "OPENING_UI_39",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_36e991a3c1b4115100ae7c843058b481",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_STREET",
+            "destinationId": "D1_SAFE",
+            "depth": 1
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_99913229e9530f3f7a1bd1f7bfb1baae",
+          "seq": 52,
+          "causeCommandId": "OPENING_UI_40",
+          "kind": "PARTY_PREPARED",
+          "payload": {
+            "deployedIds": [],
+            "core": "WARD"
+          },
+          "encounterCount": 132
+        },
+        {
+          "eventId": "N_event_bf888e0fc104c90a1379bb4af5004c20",
+          "seq": 53,
+          "causeCommandId": "OPENING_UI_42",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_8ac3df6c0b5c7ce38c61aa62cd635a06",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_SAFE",
+            "destinationId": "D1_STREET",
+            "depth": 1
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_317652a532a11063a95ad966da341c9d",
+          "seq": 54,
+          "causeCommandId": "OPENING_UI_43",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_8bac861cc3d955362c014f4e6b4e15b6",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_STREET",
+            "destinationId": "D1_GATE",
+            "depth": 1
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_a347d4130a42339a8ddccc40ccc770fc",
+          "seq": 55,
+          "causeCommandId": "OPENING_UI_45",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 1,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 162,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_702263b8b080e598598c01721fca7226",
+          "seq": 56,
+          "causeCommandId": "OPENING_UI_46",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 36
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_c24f54541ebc2037a01687b218daca20",
+          "seq": 57,
+          "causeCommandId": "OPENING_UI_47",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_BIND",
+            "opportunitySeq": 2,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 12,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 30
+        },
+        {
+          "eventId": "N_event_00a76cf7b7430e917da1e90062ca66bb",
+          "seq": 58,
+          "causeCommandId": "OPENING_UI_48",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 78
+          },
+          "encounterCount": 42
+        },
+        {
+          "eventId": "N_event_086101f94a0e32066ffd7b5d969a117d",
+          "seq": 59,
+          "causeCommandId": "OPENING_UI_49",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "NRA_HERO_GUARD",
+            "opportunitySeq": 3,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 10,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 57
+        },
+        {
+          "eventId": "N_event_2811759764f42fa8a5b77e2c3006422f",
+          "seq": 60,
+          "causeCommandId": "OPENING_UI_50",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "HEAVY",
+            "damage": 45,
+            "effective": true
+          },
+          "encounterCount": 78
+        },
+        {
+          "eventId": "N_event_e38b35616b7bca6ead2716580c0cea78",
+          "seq": 61,
+          "causeCommandId": "OPENING_UI_51",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 4,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 163,
+            "effective": true
+          },
+          "encounterCount": 81
+        },
+        {
+          "eventId": "N_event_975fd2cdc843bc454c45a7d5c1f81843",
+          "seq": 62,
+          "causeCommandId": "OPENING_UI_52",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 5,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 165,
+            "effective": true
+          },
+          "encounterCount": 111
+        },
+        {
+          "eventId": "N_event_1ba27559a4135505f92eeafdfae370f1",
+          "seq": 63,
+          "causeCommandId": "OPENING_UI_53",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 174
+          },
+          "encounterCount": 138
+        },
+        {
+          "eventId": "N_event_b990d41a854df1005716d2b2b40b2894",
+          "seq": 64,
+          "causeCommandId": "OPENING_UI_54",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_BIND",
+            "opportunitySeq": 6,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 12,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 141
+        },
+        {
+          "eventId": "N_event_2f08804ba889d8f699ca21394c59f0d8",
+          "seq": 65,
+          "causeCommandId": "OPENING_UI_55",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 7,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 111,
+            "effective": true
+          },
+          "encounterCount": 168
+        },
+        {
+          "eventId": "N_event_0cbd3bb4343e89a2c4d27d22b70eef07",
+          "seq": 66,
+          "causeCommandId": "OPENING_UI_56",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 210
+          },
+          "encounterCount": 174
+        },
+        {
+          "eventId": "N_event_c33bde9d0ca70a9058cfe1cc2885628b",
+          "seq": 67,
+          "causeCommandId": "OPENING_UI_57",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "NRA_HERO_GUARD",
+            "opportunitySeq": 8,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 10,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 188
+        },
+        {
+          "eventId": "N_event_f2d75905a22284b7ad87333899c5d8e2",
+          "seq": 68,
+          "causeCommandId": "OPENING_UI_58",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "HEAVY",
+            "damage": 42,
+            "effective": true
+          },
+          "encounterCount": 210
+        },
+        {
+          "eventId": "N_event_5bfd8ef5fc8a753d5f5f8c37126c73da",
+          "seq": 69,
+          "causeCommandId": "OPENING_UI_59",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 9,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 115,
+            "effective": true
+          },
+          "encounterCount": 212
+        },
+        {
+          "eventId": "N_event_0e73408fe6f781c063b1025b4cf3771c",
+          "seq": 70,
+          "causeCommandId": "OPENING_UI_60",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 10,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 110,
+            "effective": true
+          },
+          "encounterCount": 232
+        },
+        {
+          "eventId": "N_event_52caf26a7d36ff2da4842de48cdb198b",
+          "seq": 71,
+          "causeCommandId": "OPENING_UI_61",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 11,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 114,
+            "effective": true
+          },
+          "encounterCount": 252
+        },
+        {
+          "eventId": "N_event_ccdb0f051fb05e6a5d37a73bcc7806bb",
+          "seq": 72,
+          "causeCommandId": "OPENING_UI_62",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 306
+          },
+          "encounterCount": 270
+        },
+        {
+          "eventId": "N_event_8045cd2b5db59ede70e27c81ddc39d68",
+          "seq": 73,
+          "causeCommandId": "OPENING_UI_63",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_BIND",
+            "opportunitySeq": 12,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 12,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 272
+        },
+        {
+          "eventId": "N_event_7ab4cb2d9ddec47ec3c98967ddfd0203",
+          "seq": 74,
+          "causeCommandId": "OPENING_UI_64",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 13,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 110,
+            "effective": true
+          },
+          "encounterCount": 299
+        },
+        {
+          "eventId": "N_event_5bf548bd56dc55aac865be802c992324",
+          "seq": 75,
+          "causeCommandId": "OPENING_UI_65",
+          "kind": "ENEMY_PREPARED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "kind": "HEAVY",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "resolveAt": 342
+          },
+          "encounterCount": 306
+        },
+        {
+          "eventId": "N_event_691214441cc6482045a2980d25113508",
+          "seq": 76,
+          "causeCommandId": "OPENING_UI_66",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "NRA_HERO_GUARD",
+            "opportunitySeq": 14,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 10,
+            "damage": 0,
+            "effective": true
+          },
+          "encounterCount": 319
+        },
+        {
+          "eventId": "N_event_034fd81b5bc3cdcbb797a7ee229ceee4",
+          "seq": 77,
+          "causeCommandId": "OPENING_UI_67",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "HEAVY",
+            "damage": 37,
+            "effective": true
+          },
+          "encounterCount": 342
+        },
+        {
+          "eventId": "N_event_2422ef0ab519c9896e235ce9d0f5e6db",
+          "seq": 78,
+          "causeCommandId": "OPENING_UI_68",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935",
+            "abilityId": "NRA_HERO_ATTACK",
+            "opportunitySeq": 15,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 0,
+            "damage": 55,
+            "effective": true
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_219b8059b4523f44c5ecf385e5e1b912",
+          "seq": 79,
+          "causeCommandId": "OPENING_UI_68",
+          "kind": "GROWTH_GRANTED",
+          "payload": {
+            "rewardId": "N_reward_8a02f62e4966397e2b9cd1fc7b058935",
+            "preAcquisitionOwnedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+            ],
+            "grants": [
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "HERO",
+                "before": {
+                  "level": 3,
+                  "xp": 200
+                },
+                "after": {
+                  "level": 5,
+                  "xp": 0
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "NECROMANCY",
+                "before": {
+                  "level": 3,
+                  "xp": 200
+                },
+                "after": {
+                  "level": 5,
+                  "xp": 0
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+                "track": "INDIVIDUAL",
+                "before": {
+                  "level": 2,
+                  "xp": 150
+                },
+                "after": {
+                  "level": 4,
+                  "xp": 150
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_individual_bba2824d841c4a57cacaa096d5a62b6b",
+                "track": "INDIVIDUAL",
+                "before": {
+                  "level": 1,
+                  "xp": 0
+                },
+                "after": {
+                  "level": 3,
+                  "xp": 200
+                },
+                "cap": 10,
+                "discardedXp": 0
+              }
+            ]
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_3db54e2631dfa4312e5544e63ccbe649",
+          "seq": 80,
+          "causeCommandId": "OPENING_UI_68",
+          "kind": "COMBAT_SETTLED",
+          "payload": {
+            "encounterId": "N_encounter_d8fadbdbf33cd244965e602bf61f6737",
+            "outcome": "VICTORY",
+            "objective": "DEFEAT"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_e476685d7b300bb224734380b53707cc",
+          "seq": 81,
+          "causeCommandId": "OPENING_UI_68",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b",
+            "definitionId": "NBO_GUARDIAN",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+              "N_victory_8a02f62e4966397e2b9cd1fc7b058935"
+            ]
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_4822943aa4e8d09286879f3d124feca4",
+          "seq": 82,
+          "causeCommandId": "OPENING_UI_68",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_GUARDIAN_DEFEATED",
+            "resultId": "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b",
+            "observationId": "N_observation_cdb423775c06aacedaa1986920562513"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_300917fa76b8cb67c46b83b1cf4f8845",
+          "seq": 83,
+          "causeCommandId": "OPENING_UI_69",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+            "definitionId": "NBO_REMNANT",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b"
+            ]
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_90259ff2bd89f4b13738544ec825c1f1",
+          "seq": 84,
+          "causeCommandId": "OPENING_UI_69",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NB_FACT_REMNANT",
+            "resultId": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+            "observationId": "N_observation_46c871ec89f90678677e7879d3d64818"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_540a5adb7124b3147cf9651fea39a035",
+          "seq": 85,
+          "causeCommandId": "OPENING_UI_70",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_181d76030b51c154f9a43a41c8a58480",
+            "definitionId": "NBO_BANDIT",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_7d37dfefc77d275172542e3dcf8a2e04"
+            ]
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_cb30521479ff5ac5c4c74e97e3618838",
+          "seq": 86,
+          "causeCommandId": "OPENING_UI_70",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NB_FACT_BANDIT_MET",
+            "resultId": "N_story_result_181d76030b51c154f9a43a41c8a58480",
+            "observationId": "N_observation_3c156a75e988910d9f5b451a8e787e61"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_69be1e9681b6c6a7c0df62e8799bd25e",
+          "seq": 87,
+          "causeCommandId": "OPENING_UI_71",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_5432dab150c11b377682ecaaf1dd4ca3",
+            "definitionId": "NBO_PASSAGE",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+              "N_story_result_181d76030b51c154f9a43a41c8a58480"
+            ]
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_009f6018cda066b729034335bba41617",
+          "seq": 88,
+          "causeCommandId": "OPENING_UI_71",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_PASSAGE_CONFIRMED",
+            "resultId": "N_story_result_5432dab150c11b377682ecaaf1dd4ca3",
+            "observationId": "N_observation_eb767a2d9c2511826becb4f520c7759b"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_7105059c7cc8bd0cd2951d975bf5384f",
+          "seq": 89,
+          "causeCommandId": "OPENING_UI_72",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_d9de0933b0641c70812faa7693be29ee",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_GATE",
+            "destinationId": "B0",
+            "depth": null
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_867171ee9043d334f37a25046fb9a5de",
+          "seq": 90,
+          "causeCommandId": "OPENING_UI_72",
+          "kind": "STORY_RESULT_COMMITTED",
+          "payload": {
+            "resultId": "N_story_result_d611a6d4f40744b04de7d697bae581e8",
+            "definitionId": "NBO_RETURN",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "causalResultIds": [
+              "N_story_result_5432dab150c11b377682ecaaf1dd4ca3",
+              "N_route_result_d9de0933b0641c70812faa7693be29ee"
+            ]
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_a0e345e1dc202aac067b330a5cafb598",
+          "seq": 91,
+          "causeCommandId": "OPENING_UI_72",
+          "kind": "KNOWLEDGE_RECORDED",
+          "payload": {
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "factId": "NBO_FIRST_LOOP_RETURNED",
+            "resultId": "N_story_result_d611a6d4f40744b04de7d697bae581e8",
+            "observationId": "N_observation_d7b6758bdf13e7f6fa8feae626cc1584"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_f53f902d6420acf777c20b4c4d2a7722",
+          "seq": 92,
+          "causeCommandId": "OPENING_UI_75",
+          "kind": "ABILITY_LEARNED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "abilityId": "NRA_WEAPON_APPLICATION",
+            "sourceResultId": "N_lesson_52f31378a44dff6eff5a801c5c3d27d8"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_a8c0c30153677b94e8d10559df6f2653",
+          "seq": 93,
+          "causeCommandId": "OPENING_UI_77",
+          "kind": "PARTY_PREPARED",
+          "payload": {
+            "deployedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b"
+            ],
+            "core": "WARD"
+          },
+          "encounterCount": 343
+        },
+        {
+          "eventId": "N_event_17db0d0cbb121b0aa683102561681966",
+          "seq": 94,
+          "causeCommandId": "OPENING_UI_78",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_60d6632f7a80d3f16d9b80a6bee55cfa",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "B0",
+            "destinationId": "D1_ENTRY",
+            "depth": 1
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_105bc1c269f3b8c4ea99c3da12044b93",
+          "seq": 95,
+          "causeCommandId": "CYCLE_REVIEW_1",
+          "kind": "ROUTE_REACHED",
+          "payload": {
+            "resultId": "N_route_result_95c6013923105d61e8cc645fbe260b9d",
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "from": "D1_ENTRY",
+            "destinationId": "B0",
+            "depth": null
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_2c4144cbadd47a57bc68fce1f1eafdbb",
+          "seq": 96,
+          "causeCommandId": "CYCLE_REVIEW_4",
+          "kind": "CAMPAIGN_ENTERED",
+          "payload": {
+            "depth": 1,
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_0984aac3279e8cba6411c64d70cfb344",
+          "seq": 97,
+          "causeCommandId": "CYCLE_REVIEW_5",
+          "kind": "CAMPAIGN_REACHED",
+          "payload": {
+            "depth": 2,
+            "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          },
+          "encounterCount": null
+        },
+        {
+          "eventId": "N_event_3b7b73723484187e9019b4081824f0b0",
+          "seq": 98,
+          "causeCommandId": "CYCLE_REVIEW_7",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 1,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 203,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_6b2c941deee70a775563e05e0aa49ede",
+          "seq": 99,
+          "causeCommandId": "CYCLE_REVIEW_8",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+            "abilityId": "NRA_UNDEAD_ATTACK",
+            "opportunitySeq": 1,
+            "reason": "LEGAL_BASIC_ATTACK",
+            "fallbackReason": "NO_EFFECTIVE_POLICY_ACTION",
+            "spCost": 0,
+            "damage": 42,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_3c56abeda56a88a7bde67a27ccdfaa1d",
+          "seq": 100,
+          "causeCommandId": "CYCLE_REVIEW_9",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+            "targetId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "abilityId": "ENEMY_ATTACK",
+            "damage": 168,
+            "effective": true
+          },
+          "encounterCount": 0
+        },
+        {
+          "eventId": "N_event_bad0c2e2ac6250ba874826a15ad0b5e0",
+          "seq": 101,
+          "causeCommandId": "CYCLE_REVIEW_10",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+            "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+            "abilityId": "NRA_UNDEAD_ATTACK",
+            "opportunitySeq": 2,
+            "reason": "LEGAL_BASIC_ATTACK",
+            "fallbackReason": "NO_EFFECTIVE_POLICY_ACTION",
+            "spCost": 0,
+            "damage": 42,
+            "effective": true
+          },
+          "encounterCount": 16
+        },
+        {
+          "eventId": "N_event_09bf24550cb6213b225ff31ea10ffe21",
+          "seq": 102,
+          "causeCommandId": "CYCLE_REVIEW_11",
+          "kind": "ACTION_RESOLVED",
+          "payload": {
+            "actorId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+            "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa",
+            "abilityId": "NRA_HERO_BREAK",
+            "opportunitySeq": 2,
+            "reason": "PLAYER",
+            "fallbackReason": null,
+            "spCost": 15,
+            "damage": 151,
+            "effective": true
+          },
+          "encounterCount": 22
+        },
+        {
+          "eventId": "N_event_6c485d2fb71d47f968fbf2e852c5c158",
+          "seq": 103,
+          "causeCommandId": "CYCLE_REVIEW_11",
+          "kind": "GROWTH_GRANTED",
+          "payload": {
+            "rewardId": "N_reward_de759edbc4bccfb5e822e761fed8feaa",
+            "preAcquisitionOwnedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "N_individual_bba2824d841c4a57cacaa096d5a62b6b"
+            ],
+            "grants": [
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "HERO",
+                "before": {
+                  "level": 5,
+                  "xp": 0
+                },
+                "after": {
+                  "level": 6,
+                  "xp": 0
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+                "track": "NECROMANCY",
+                "before": {
+                  "level": 5,
+                  "xp": 0
+                },
+                "after": {
+                  "level": 6,
+                  "xp": 0
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+                "track": "INDIVIDUAL",
+                "before": {
+                  "level": 4,
+                  "xp": 150
+                },
+                "after": {
+                  "level": 5,
+                  "xp": 250
+                },
+                "cap": 10,
+                "discardedXp": 0
+              },
+              {
+                "recipientId": "N_individual_bba2824d841c4a57cacaa096d5a62b6b",
+                "track": "INDIVIDUAL",
+                "before": {
+                  "level": 3,
+                  "xp": 200
+                },
+                "after": {
+                  "level": 5,
+                  "xp": 0
+                },
+                "cap": 10,
+                "discardedXp": 0
+              }
+            ]
+          },
+          "encounterCount": 22
+        },
+        {
+          "eventId": "N_event_59c636951c73dbe01ccfd81670934ba5",
+          "seq": 104,
+          "causeCommandId": "CYCLE_REVIEW_11",
+          "kind": "EQUIPMENT_DROPPED",
+          "payload": {
+            "encounterId": "N_encounter_14bfe9e679161e4351ae59acbb8b3e4e",
+            "item": {
+              "id": "N_equip_ae9360bb95706caa90d82163",
+              "slot": "WEAPON",
+              "archetype": "HEXBINDER",
+              "rarity": "COMMON",
+              "depth": 2,
+              "plusLevel": 0,
+              "name": "冥術の剣",
+              "signaturePassive": null,
+              "stats": {
+                "maxHp": 0,
+                "maxSp": 0,
+                "spRegen": 1,
+                "patk": 106,
+                "matk": 128,
+                "critRateBps": 380,
+                "critMultBps": 1450,
+                "pdef": 0,
+                "mdef": 0,
+                "guardBps": 0,
+                "agi": 2,
+                "dex": 4,
+                "poise": 0,
+                "ailmentResBps": 0,
+                "heavyResBps": 0,
+                "linkHpBps": 0,
+                "linkAtkBps": 0,
+                "linkDefBps": 0
+              }
+            },
+            "autoDismantled": false
+          },
+          "encounterCount": 22
+        },
+        {
+          "eventId": "N_event_7cd636b8365a7359d341a945fedaeeb5",
+          "seq": 105,
+          "causeCommandId": "CYCLE_REVIEW_11",
+          "kind": "COMBAT_SETTLED",
+          "payload": {
+            "encounterId": "N_encounter_14bfe9e679161e4351ae59acbb8b3e4e",
+            "outcome": "VICTORY",
+            "objective": "DEFEAT"
+          },
+          "encounterCount": 22
+        },
+        {
+          "eventId": "N_event_87a283460128bafe7516d46882800702",
+          "seq": 106,
+          "causeCommandId": "CYCLE_REVIEW_11",
+          "kind": "CAMPAIGN_PASSAGE_SECURED",
+          "payload": {
+            "depth": 2,
+            "encounterId": "N_encounter_14bfe9e679161e4351ae59acbb8b3e4e"
+          },
+          "encounterCount": 22
+        },
+        {
+          "eventId": "N_event_ebf0f721d036c7996c0998967b4cf6c9",
+          "seq": 107,
+          "causeCommandId": "CYCLE_REVIEW_11",
+          "kind": "CAMPAIGN_HUNT_SETTLED",
+          "payload": {
+            "encounterId": "N_encounter_14bfe9e679161e4351ae59acbb8b3e4e",
+            "outcome": "VICTORY"
+          },
+          "encounterCount": 22
+        },
+        {
+          "eventId": "N_event_df3c4ed7b5fbd9f3d642c4968538a693",
+          "seq": 108,
+          "causeCommandId": "CYCLE_REVIEW_12",
+          "kind": "ACQUISITION_RESOLVED",
+          "payload": {
+            "opportunityId": "N_opportunity_de759edbc4bccfb5e822e761fed8feaa",
+            "bodyId": "N_body_de759edbc4bccfb5e822e761fed8feaa",
+            "encounterId": "N_encounter_14bfe9e679161e4351ae59acbb8b3e4e",
+            "victoryResultId": "N_victory_de759edbc4bccfb5e822e761fed8feaa",
+            "speciesId": "NRS_WOLF",
+            "choice": "MATERIAL",
+            "individualId": null
+          },
+          "encounterCount": 22
+        },
+        {
+          "eventId": "N_event_51379046569b20e330d7e4b6adaae060",
+          "seq": 109,
+          "causeCommandId": "CYCLE_REVIEW_13",
+          "kind": "CAMPAIGN_RETURNED",
+          "payload": {
+            "depth": 2
+          },
+          "encounterCount": 22
+        }
+      ]
+    },
+    "receipts": {
+      "initial": {
+        "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+        "seed": 42,
+        "worldId": "524c60e5-bd7c-489b-83cf-4c51ac2d6af0"
+      },
+      "commands": [
+        {
+          "actionSeq": 1,
+          "commandId": "OPENING_UI_1",
+          "expectedRevision": 0,
+          "operation": {
+            "kind": "OPENING_BEGIN"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 2,
+          "commandId": "OPENING_UI_2",
+          "expectedRevision": 1,
+          "operation": {
+            "destinationId": "D1_ENTRY",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 3,
+          "commandId": "OPENING_UI_3",
+          "expectedRevision": 2,
+          "operation": {
+            "definitionId": "NBO_ENCOUNTER_FIRST",
+            "kind": "OPENING_ENCOUNTER"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 4,
+          "commandId": "OPENING_UI_4",
+          "expectedRevision": 3,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 5,
+          "commandId": "OPENING_UI_5",
+          "expectedRevision": 4,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 6,
+          "commandId": "OPENING_UI_6",
+          "expectedRevision": 5,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 7,
+          "commandId": "OPENING_UI_7",
+          "expectedRevision": 6,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 8,
+          "commandId": "OPENING_UI_8",
+          "expectedRevision": 7,
+          "operation": {
+            "abilityId": "NRA_BIND",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 9,
+          "commandId": "OPENING_UI_9",
+          "expectedRevision": 8,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 10,
+          "commandId": "OPENING_UI_10",
+          "expectedRevision": 9,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 11,
+          "commandId": "OPENING_UI_11",
+          "expectedRevision": 10,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_5cab3c09ff3807e2fe261d1add098af7"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 12,
+          "commandId": "OPENING_UI_12",
+          "expectedRevision": 11,
+          "operation": {
+            "choice": "ACQUIRE",
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_5cab3c09ff3807e2fe261d1add098af7"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 13,
+          "commandId": "OPENING_UI_13",
+          "expectedRevision": 12,
+          "operation": {
+            "destinationId": "D1_SAFE",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 14,
+          "commandId": "OPENING_UI_14",
+          "expectedRevision": 13,
+          "operation": {
+            "core": "DOMINION",
+            "deployedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b"
+            ],
+            "kind": "PREPARE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 15,
+          "commandId": "OPENING_UI_15",
+          "expectedRevision": 14,
+          "operation": {
+            "kind": "PREPARE_TACTICS",
+            "loadout": {
+              "free": null,
+              "hero": [],
+              "necromancy": "NRA_BIND"
+            },
+            "policies": {
+              "N_individual_71028da16105c3959e84aa8cd498c84b": "GUARD"
+            }
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 16,
+          "commandId": "OPENING_UI_16",
+          "expectedRevision": 15,
+          "operation": {
+            "core": "WARD",
+            "deployedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b"
+            ],
+            "kind": "PREPARE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 17,
+          "commandId": "OPENING_UI_17",
+          "expectedRevision": 16,
+          "operation": {
+            "kind": "TRAIN",
+            "lessonId": "HERO"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 18,
+          "commandId": "OPENING_UI_18",
+          "expectedRevision": 17,
+          "operation": {
+            "kind": "PREPARE_TACTICS",
+            "loadout": {
+              "free": null,
+              "hero": [
+                "NRA_HERO_BREAK",
+                "NRA_HERO_GUARD"
+              ],
+              "necromancy": "NRA_BIND"
+            },
+            "policies": {}
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 19,
+          "commandId": "OPENING_UI_19",
+          "expectedRevision": 18,
+          "operation": {
+            "kind": "RECOVER"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 20,
+          "commandId": "OPENING_UI_20",
+          "expectedRevision": 19,
+          "operation": {
+            "destinationId": "D1_STREET",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 21,
+          "commandId": "OPENING_UI_21",
+          "expectedRevision": 20,
+          "operation": {
+            "investigationId": "SURVEY_STREET",
+            "kind": "OPENING_INVESTIGATE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 22,
+          "commandId": "OPENING_UI_22",
+          "expectedRevision": 21,
+          "operation": {
+            "destinationId": "D1_SIDE_SHELL",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 23,
+          "commandId": "OPENING_UI_23",
+          "expectedRevision": 22,
+          "operation": {
+            "definitionId": "NBO_ENCOUNTER_SHELL",
+            "kind": "OPENING_ENCOUNTER"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 24,
+          "commandId": "OPENING_UI_24",
+          "expectedRevision": 23,
+          "operation": {
+            "abilityId": "NRA_HERO_GUARD",
+            "directive": {
+              "abilityId": "NRA_UNDEAD_GUARD",
+              "actorId": "N_individual_71028da16105c3959e84aa8cd498c84b",
+              "targetId": "N_individual_71028da16105c3959e84aa8cd498c84b"
+            },
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_individual_71028da16105c3959e84aa8cd498c84b"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 25,
+          "commandId": "OPENING_UI_25",
+          "expectedRevision": 24,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 26,
+          "commandId": "OPENING_UI_26",
+          "expectedRevision": 25,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 27,
+          "commandId": "OPENING_UI_27",
+          "expectedRevision": 26,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 28,
+          "commandId": "OPENING_UI_28",
+          "expectedRevision": 27,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 29,
+          "commandId": "OPENING_UI_29",
+          "expectedRevision": 28,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 30,
+          "commandId": "OPENING_UI_30",
+          "expectedRevision": 29,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 31,
+          "commandId": "OPENING_UI_31",
+          "expectedRevision": 30,
+          "operation": {
+            "abilityId": "NRA_BIND",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 32,
+          "commandId": "OPENING_UI_32",
+          "expectedRevision": 31,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 33,
+          "commandId": "OPENING_UI_33",
+          "expectedRevision": 32,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 34,
+          "commandId": "OPENING_UI_34",
+          "expectedRevision": 33,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 35,
+          "commandId": "OPENING_UI_35",
+          "expectedRevision": 34,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 36,
+          "commandId": "OPENING_UI_36",
+          "expectedRevision": 35,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_a3c8d97a4ee9c37260c2a9de46252261"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 37,
+          "commandId": "OPENING_UI_37",
+          "expectedRevision": 36,
+          "operation": {
+            "choice": "ACQUIRE",
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_a3c8d97a4ee9c37260c2a9de46252261"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 38,
+          "commandId": "OPENING_UI_38",
+          "expectedRevision": 37,
+          "operation": {
+            "destinationId": "D1_STREET",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 39,
+          "commandId": "OPENING_UI_39",
+          "expectedRevision": 38,
+          "operation": {
+            "destinationId": "D1_SAFE",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 40,
+          "commandId": "OPENING_UI_40",
+          "expectedRevision": 39,
+          "operation": {
+            "core": "WARD",
+            "deployedIds": [],
+            "kind": "PREPARE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 41,
+          "commandId": "OPENING_UI_41",
+          "expectedRevision": 40,
+          "operation": {
+            "kind": "RECOVER"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 42,
+          "commandId": "OPENING_UI_42",
+          "expectedRevision": 41,
+          "operation": {
+            "destinationId": "D1_STREET",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 43,
+          "commandId": "OPENING_UI_43",
+          "expectedRevision": 42,
+          "operation": {
+            "destinationId": "D1_GATE",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 44,
+          "commandId": "OPENING_UI_44",
+          "expectedRevision": 43,
+          "operation": {
+            "definitionId": "NBO_ENCOUNTER_GUARDIAN",
+            "kind": "OPENING_ENCOUNTER"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 45,
+          "commandId": "OPENING_UI_45",
+          "expectedRevision": 44,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 46,
+          "commandId": "OPENING_UI_46",
+          "expectedRevision": 45,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 47,
+          "commandId": "OPENING_UI_47",
+          "expectedRevision": 46,
+          "operation": {
+            "abilityId": "NRA_BIND",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 48,
+          "commandId": "OPENING_UI_48",
+          "expectedRevision": 47,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 49,
+          "commandId": "OPENING_UI_49",
+          "expectedRevision": 48,
+          "operation": {
+            "abilityId": "NRA_HERO_GUARD",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 50,
+          "commandId": "OPENING_UI_50",
+          "expectedRevision": 49,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 51,
+          "commandId": "OPENING_UI_51",
+          "expectedRevision": 50,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 52,
+          "commandId": "OPENING_UI_52",
+          "expectedRevision": 51,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 53,
+          "commandId": "OPENING_UI_53",
+          "expectedRevision": 52,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 54,
+          "commandId": "OPENING_UI_54",
+          "expectedRevision": 53,
+          "operation": {
+            "abilityId": "NRA_BIND",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 55,
+          "commandId": "OPENING_UI_55",
+          "expectedRevision": 54,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 56,
+          "commandId": "OPENING_UI_56",
+          "expectedRevision": 55,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 57,
+          "commandId": "OPENING_UI_57",
+          "expectedRevision": 56,
+          "operation": {
+            "abilityId": "NRA_HERO_GUARD",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 58,
+          "commandId": "OPENING_UI_58",
+          "expectedRevision": 57,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 59,
+          "commandId": "OPENING_UI_59",
+          "expectedRevision": 58,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 60,
+          "commandId": "OPENING_UI_60",
+          "expectedRevision": 59,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 61,
+          "commandId": "OPENING_UI_61",
+          "expectedRevision": 60,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 62,
+          "commandId": "OPENING_UI_62",
+          "expectedRevision": 61,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 63,
+          "commandId": "OPENING_UI_63",
+          "expectedRevision": 62,
+          "operation": {
+            "abilityId": "NRA_BIND",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 64,
+          "commandId": "OPENING_UI_64",
+          "expectedRevision": 63,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 65,
+          "commandId": "OPENING_UI_65",
+          "expectedRevision": 64,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 66,
+          "commandId": "OPENING_UI_66",
+          "expectedRevision": 65,
+          "operation": {
+            "abilityId": "NRA_HERO_GUARD",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 67,
+          "commandId": "OPENING_UI_67",
+          "expectedRevision": 66,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 68,
+          "commandId": "OPENING_UI_68",
+          "expectedRevision": 67,
+          "operation": {
+            "abilityId": "NRA_HERO_ATTACK",
+            "directive": null,
+            "kind": "ACT_FORM",
+            "mode": "NONE",
+            "policyChanges": {},
+            "strikeBinding": "KEEP",
+            "targetId": "N_enemy_8a02f62e4966397e2b9cd1fc7b058935"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 69,
+          "commandId": "OPENING_UI_69",
+          "expectedRevision": 68,
+          "operation": {
+            "investigationId": "OBSERVE_REMAINS",
+            "kind": "OPENING_INVESTIGATE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 70,
+          "commandId": "OPENING_UI_70",
+          "expectedRevision": 69,
+          "operation": {
+            "investigationId": "LOOK_AROUND",
+            "kind": "OPENING_INVESTIGATE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 71,
+          "commandId": "OPENING_UI_71",
+          "expectedRevision": 70,
+          "operation": {
+            "investigationId": "CONFIRM_PASSAGE",
+            "kind": "OPENING_INVESTIGATE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 72,
+          "commandId": "OPENING_UI_72",
+          "expectedRevision": 71,
+          "operation": {
+            "kind": "RETURN"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 73,
+          "commandId": "OPENING_UI_73",
+          "expectedRevision": 72,
+          "operation": {
+            "entryId": "N_story_entry_b65d6c5e5a3e72417bc80e8e39f83086",
+            "kind": "STORY_OPEN",
+            "pageIndex": null
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 74,
+          "commandId": "OPENING_UI_74",
+          "expectedRevision": 73,
+          "operation": {
+            "kind": "STORY_CLOSE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 75,
+          "commandId": "OPENING_UI_75",
+          "expectedRevision": 74,
+          "operation": {
+            "kind": "TRAIN",
+            "lessonId": "WEAPON"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 76,
+          "commandId": "OPENING_UI_76",
+          "expectedRevision": 75,
+          "operation": {
+            "kind": "PREPARE_TACTICS",
+            "loadout": {
+              "free": "NRA_WEAPON_APPLICATION",
+              "hero": [
+                "NRA_HERO_BREAK",
+                "NRA_HERO_GUARD"
+              ],
+              "necromancy": "NRA_BIND"
+            },
+            "policies": {}
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 77,
+          "commandId": "OPENING_UI_77",
+          "expectedRevision": 76,
+          "operation": {
+            "core": "WARD",
+            "deployedIds": [
+              "N_individual_71028da16105c3959e84aa8cd498c84b"
+            ],
+            "kind": "PREPARE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 78,
+          "commandId": "OPENING_UI_78",
+          "expectedRevision": 77,
+          "operation": {
+            "destinationId": "D1_ENTRY",
+            "kind": "OPENING_MOVE"
+          },
+          "producerId": "OPENING_UI"
+        },
+        {
+          "actionSeq": 1,
+          "commandId": "CYCLE_REVIEW_1",
+          "expectedRevision": 78,
+          "operation": {
+            "kind": "RETURN"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 2,
+          "commandId": "CYCLE_REVIEW_2",
+          "expectedRevision": 79,
+          "operation": {
+            "kind": "RECOVER"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 3,
+          "commandId": "CYCLE_REVIEW_3",
+          "expectedRevision": 80,
+          "operation": {
+            "kind": "UPGRADE_EXECUTION",
+            "rulesetVersion": "NB-EQUIPMENT-1.0.0"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 4,
+          "commandId": "CYCLE_REVIEW_4",
+          "expectedRevision": 81,
+          "operation": {
+            "kind": "CAMPAIGN_ENTER"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 5,
+          "commandId": "CYCLE_REVIEW_5",
+          "expectedRevision": 82,
+          "operation": {
+            "kind": "CAMPAIGN_DESCEND"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 6,
+          "commandId": "CYCLE_REVIEW_6",
+          "expectedRevision": 83,
+          "operation": {
+            "kind": "CAMPAIGN_HUNT"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 7,
+          "commandId": "CYCLE_REVIEW_7",
+          "expectedRevision": 84,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_TACTICAL",
+            "policyChanges": {},
+            "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 8,
+          "commandId": "CYCLE_REVIEW_8",
+          "expectedRevision": 85,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 9,
+          "commandId": "CYCLE_REVIEW_9",
+          "expectedRevision": 86,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 10,
+          "commandId": "CYCLE_REVIEW_10",
+          "expectedRevision": 87,
+          "operation": {
+            "kind": "ADVANCE"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 11,
+          "commandId": "CYCLE_REVIEW_11",
+          "expectedRevision": 88,
+          "operation": {
+            "abilityId": "NRA_HERO_BREAK",
+            "directive": null,
+            "kind": "ACT_TACTICAL",
+            "policyChanges": {},
+            "targetId": "N_enemy_de759edbc4bccfb5e822e761fed8feaa"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 12,
+          "commandId": "CYCLE_REVIEW_12",
+          "expectedRevision": 89,
+          "operation": {
+            "choice": "MATERIAL",
+            "kind": "ACQUIRE",
+            "opportunityId": "N_opportunity_de759edbc4bccfb5e822e761fed8feaa"
+          },
+          "producerId": "CYCLE_REVIEW"
+        },
+        {
+          "actionSeq": 13,
+          "commandId": "CYCLE_REVIEW_13",
+          "expectedRevision": 90,
+          "operation": {
+            "kind": "CAMPAIGN_RETURN"
+          },
+          "producerId": "CYCLE_REVIEW"
+        }
+      ],
+      "byProducer": {
+        "OPENING_UI": {
+          "highWater": 78,
+          "entries": {
+            "1": {
+              "digest": "b2b75c52a19029936c31ca9ad2efdeb86c08e6f2ab24d4c2383b90e649033f8d",
+              "commandId": "OPENING_UI_1",
+              "result": {
+                "commandId": "OPENING_UI_1",
+                "revision": 1,
+                "eventIds": [
+                  "N_event_e456681453c8aeafe6f88f011c7f7d08",
+                  "N_event_dc7a52019a881790c7ecfce9f38831a2"
+                ]
+              }
+            },
+            "2": {
+              "digest": "385cfaaf25b720a031b0a410d13c4c9a573b34ffff88435ed7f0638ae9d3d11f",
+              "commandId": "OPENING_UI_2",
+              "result": {
+                "commandId": "OPENING_UI_2",
+                "revision": 2,
+                "eventIds": [
+                  "N_event_d8fadbdbf33cd244965e602bf61f6737",
+                  "N_event_14bfe9e679161e4351ae59acbb8b3e4e",
+                  "N_event_90509c0e7668c439a93ded2040fb1c0c"
+                ]
+              }
+            },
+            "3": {
+              "digest": "5b3108047bb05d351207212a6da126d37bd28f36eb7919e28569982ea6b42431",
+              "commandId": "OPENING_UI_3",
+              "result": {
+                "commandId": "OPENING_UI_3",
+                "revision": 3,
+                "eventIds": []
+              }
+            },
+            "4": {
+              "digest": "5eeead6c0e8fc7bca836edbdf1fd1372d9cd0111a3b32cb63c8480731d6b05d1",
+              "commandId": "OPENING_UI_4",
+              "result": {
+                "commandId": "OPENING_UI_4",
+                "revision": 4,
+                "eventIds": [
+                  "N_event_63730e64d93e7d1d86e6fbfae32bd99b"
+                ]
+              }
+            },
+            "5": {
+              "digest": "edd0092069fd75ed4b61b19fe405fd55ca7c997c053c3c1ba1212a1d2e4cb2bf",
+              "commandId": "OPENING_UI_5",
+              "result": {
+                "commandId": "OPENING_UI_5",
+                "revision": 5,
+                "eventIds": [
+                  "N_event_7e09ea8288b45cf61465038d2c0ab305"
+                ]
+              }
+            },
+            "6": {
+              "digest": "a1324f659c5276f9dc133b4a012e642a1d0add4b21b8c0863623b0304c4eb074",
+              "commandId": "OPENING_UI_6",
+              "result": {
+                "commandId": "OPENING_UI_6",
+                "revision": 6,
+                "eventIds": [
+                  "N_event_349cd2a6087a350a684b0607ea56aeeb"
+                ]
+              }
+            },
+            "7": {
+              "digest": "032a9a43bf21bdf2e184ddc250ad571174d409540b4065c75b1870b232f083b2",
+              "commandId": "OPENING_UI_7",
+              "result": {
+                "commandId": "OPENING_UI_7",
+                "revision": 7,
+                "eventIds": [
+                  "N_event_03df47ea559eb0b9def72a08b2011f41"
+                ]
+              }
+            },
+            "8": {
+              "digest": "e51f87f3c27c519efcb93a949d8749b07cf0b4cb571499db61cdb254a4153028",
+              "commandId": "OPENING_UI_8",
+              "result": {
+                "commandId": "OPENING_UI_8",
+                "revision": 8,
+                "eventIds": [
+                  "N_event_df8b99fc13eef972cca4f48151985844"
+                ]
+              }
+            },
+            "9": {
+              "digest": "fc46e552f4188438f08c7b06f01a08c88e91d698499a36fa6e08e2ed4b6a60a6",
+              "commandId": "OPENING_UI_9",
+              "result": {
+                "commandId": "OPENING_UI_9",
+                "revision": 9,
+                "eventIds": [
+                  "N_event_c1f794de20cde29f9df02a02f0b5b6b3"
+                ]
+              }
+            },
+            "10": {
+              "digest": "74cd502c7122b59f371c17e4dd7a80af440a63123e7f3d6b6a31107a65f041f1",
+              "commandId": "OPENING_UI_10",
+              "result": {
+                "commandId": "OPENING_UI_10",
+                "revision": 10,
+                "eventIds": [
+                  "N_event_647c9d9b0aa7fe4c46f98a5a69a854ab"
+                ]
+              }
+            },
+            "11": {
+              "digest": "ace73c02d101e7c61932745d63f3e2a5a15eeef2d197892bad5026abeba378e5",
+              "commandId": "OPENING_UI_11",
+              "result": {
+                "commandId": "OPENING_UI_11",
+                "revision": 11,
+                "eventIds": [
+                  "N_event_5a6791074ae58efbc4bf0daeb5aea272",
+                  "N_event_f0829c58f7f16517c86cb81f907f5647",
+                  "N_event_e8123d95c82c51abe225416e3251de7d",
+                  "N_event_110844bd199af2549d8fb2f5951d7c44",
+                  "N_event_6372832423d132fb3fab26dcac1b2995"
+                ]
+              }
+            },
+            "12": {
+              "digest": "00f6a5c18c90be9447a654978418ac8cc9b7138b95db807b773bd5dee2470de3",
+              "commandId": "OPENING_UI_12",
+              "result": {
+                "commandId": "OPENING_UI_12",
+                "revision": 12,
+                "eventIds": [
+                  "N_event_6f9266d49f422ccbf6628bff7fcd51ff",
+                  "N_event_59bc768983254a1388144bef6b7baa64",
+                  "N_event_b3395c8b4093c0af15027705035017ef"
+                ]
+              }
+            },
+            "13": {
+              "digest": "c82dba4ffb79eefe8a8af65ea0ae49eb4337cd2a7d4821706a0d04101ba8ccee",
+              "commandId": "OPENING_UI_13",
+              "result": {
+                "commandId": "OPENING_UI_13",
+                "revision": 13,
+                "eventIds": [
+                  "N_event_6e47aef7051a1ab2ddc0441db7f679cd",
+                  "N_event_ed272a04309016f621e91af84d70c835",
+                  "N_event_6601d7569410823138994ba498af1fd6"
+                ]
+              }
+            },
+            "14": {
+              "digest": "cca7fc5ce6e3fbb6e8e9c4de414e37546a5fae7ad1bd8552bd0efd6833f75bcc",
+              "commandId": "OPENING_UI_14",
+              "result": {
+                "commandId": "OPENING_UI_14",
+                "revision": 14,
+                "eventIds": [
+                  "N_event_cfdbca9e3d998f212e0d3575289c306e"
+                ]
+              }
+            },
+            "15": {
+              "digest": "2027fcaa1b3c398cc6516c18b033b30f0b5c87929f589018af85579d7563edc7",
+              "commandId": "OPENING_UI_15",
+              "result": {
+                "commandId": "OPENING_UI_15",
+                "revision": 15,
+                "eventIds": []
+              }
+            },
+            "16": {
+              "digest": "31db72c92fd451d58b1ce0652f20da622676cd8950705a40762b0acf538d4f33",
+              "commandId": "OPENING_UI_16",
+              "result": {
+                "commandId": "OPENING_UI_16",
+                "revision": 16,
+                "eventIds": [
+                  "N_event_705661fd783f624583bc38b02fd60be6"
+                ]
+              }
+            },
+            "17": {
+              "digest": "efb4248e6ed4bc631d4eeb7d70b80da7663f5b7afcd710cca6da69ccd985f84d",
+              "commandId": "OPENING_UI_17",
+              "result": {
+                "commandId": "OPENING_UI_17",
+                "revision": 17,
+                "eventIds": [
+                  "N_event_95584618468ea2891195e8a1944bed09",
+                  "N_event_7a7eecb0723775bbc8f5bc253afcb0af"
+                ]
+              }
+            },
+            "18": {
+              "digest": "80d9fd0e069076787f6c21b04ef20c8cb7dd991057b54ebe371a79a73fb2a37a",
+              "commandId": "OPENING_UI_18",
+              "result": {
+                "commandId": "OPENING_UI_18",
+                "revision": 18,
+                "eventIds": []
+              }
+            },
+            "19": {
+              "digest": "35c8d2e04e05f0c05ec367442ae634fdfa19988942eb3829c656919e9b3e099e",
+              "commandId": "OPENING_UI_19",
+              "result": {
+                "commandId": "OPENING_UI_19",
+                "revision": 19,
+                "eventIds": []
+              }
+            },
+            "20": {
+              "digest": "b7af756b1943f0015ba1143f748d49b97bf2ea3b893f763ea8eb7e27f6cf862f",
+              "commandId": "OPENING_UI_20",
+              "result": {
+                "commandId": "OPENING_UI_20",
+                "revision": 20,
+                "eventIds": [
+                  "N_event_2387d3a62c811fa0d913f952342af4ac"
+                ]
+              }
+            },
+            "21": {
+              "digest": "dd610d6b53e6d2c578588877c4b1e1cc41190cd4baac2fb6df6a6c12610b21ec",
+              "commandId": "OPENING_UI_21",
+              "result": {
+                "commandId": "OPENING_UI_21",
+                "revision": 21,
+                "eventIds": [
+                  "N_event_bbd22d44a884d91b0fa560ae1beeec46",
+                  "N_event_b72014e43bf67ebc5f751b1823e35c3f"
+                ]
+              }
+            },
+            "22": {
+              "digest": "15c6593f71f423d3af5ef2277a4439ef91f7a817308211b48c6559b9a02ab3a2",
+              "commandId": "OPENING_UI_22",
+              "result": {
+                "commandId": "OPENING_UI_22",
+                "revision": 22,
+                "eventIds": [
+                  "N_event_884fb4dedd877014ba1704a03b0d79c3"
+                ]
+              }
+            },
+            "23": {
+              "digest": "7ae2deedc5aa3f40895442b830eca5bafe7fa594d3ebb5d6b15a4fb778615e97",
+              "commandId": "OPENING_UI_23",
+              "result": {
+                "commandId": "OPENING_UI_23",
+                "revision": 23,
+                "eventIds": []
+              }
+            },
+            "24": {
+              "digest": "e22a7a94740d7b99ce53aa3a51aa9999f2ec51f39a4118b9a6dc86e809bf5785",
+              "commandId": "OPENING_UI_24",
+              "result": {
+                "commandId": "OPENING_UI_24",
+                "revision": 24,
+                "eventIds": [
+                  "N_event_c55d7ad2e386dce562ce0160a12ffdf6"
+                ]
+              }
+            },
+            "25": {
+              "digest": "97ddd56d73557d06c22a4712efcfec21e7f325b89c8243ab17576056de4e4eb6",
+              "commandId": "OPENING_UI_25",
+              "result": {
+                "commandId": "OPENING_UI_25",
+                "revision": 25,
+                "eventIds": [
+                  "N_event_380a8e2726445bec44eee4a3995226c9"
+                ]
+              }
+            },
+            "26": {
+              "digest": "26d1c4a4c47f29b9896a5e75960a9ffea3dd67119e6d65b4634d59e9242b231c",
+              "commandId": "OPENING_UI_26",
+              "result": {
+                "commandId": "OPENING_UI_26",
+                "revision": 26,
+                "eventIds": [
+                  "N_event_eec295c43cbf5c472848515be75dcc01"
+                ]
+              }
+            },
+            "27": {
+              "digest": "713edf6af862441c20d6ac812ca26dd7b96f4119b98defc1224ce7403fdbaa89",
+              "commandId": "OPENING_UI_27",
+              "result": {
+                "commandId": "OPENING_UI_27",
+                "revision": 27,
+                "eventIds": [
+                  "N_event_be4548ea73c0e88ffca7e7cae1a1a8de"
+                ]
+              }
+            },
+            "28": {
+              "digest": "9156f138a26009fb849b7e85acc915e4aa3919a66b46d030bb844f78fe349dbc",
+              "commandId": "OPENING_UI_28",
+              "result": {
+                "commandId": "OPENING_UI_28",
+                "revision": 28,
+                "eventIds": [
+                  "N_event_ab38c980a96a9b78e28fe5ef1fa55f75"
+                ]
+              }
+            },
+            "29": {
+              "digest": "b91ca3586e6fa8540df55583088cf4490997475bc45ad9eda31f8628bbb43eaf",
+              "commandId": "OPENING_UI_29",
+              "result": {
+                "commandId": "OPENING_UI_29",
+                "revision": 29,
+                "eventIds": [
+                  "N_event_6832c82f0dd5a04548e25a659ae537c1"
+                ]
+              }
+            },
+            "30": {
+              "digest": "e91e6b23d78dcefc9bab0a141d0556ba924a3b04fa428a88531cf4037491d17a",
+              "commandId": "OPENING_UI_30",
+              "result": {
+                "commandId": "OPENING_UI_30",
+                "revision": 30,
+                "eventIds": [
+                  "N_event_9492424ed0ca04eb5d4f06afea103e17"
+                ]
+              }
+            },
+            "31": {
+              "digest": "a79976c53a2a28c1dfd7b22b91e50a46bfdc48a169a11af8d28f0af30866871f",
+              "commandId": "OPENING_UI_31",
+              "result": {
+                "commandId": "OPENING_UI_31",
+                "revision": 31,
+                "eventIds": [
+                  "N_event_11c1af8f92168057f9dbc217f576fa5c"
+                ]
+              }
+            },
+            "32": {
+              "digest": "e9922330f316e478ceb78c4b347c17611ac9ba394356efd119f441dc761b48ef",
+              "commandId": "OPENING_UI_32",
+              "result": {
+                "commandId": "OPENING_UI_32",
+                "revision": 32,
+                "eventIds": [
+                  "N_event_8f6e27779e2eaeb0ad9dd5a4dd414247"
+                ]
+              }
+            },
+            "33": {
+              "digest": "aab529da9ec6d6487eb1bd8a22ff0db4490de66cf801e7aad6c58fd8a9d5d9f2",
+              "commandId": "OPENING_UI_33",
+              "result": {
+                "commandId": "OPENING_UI_33",
+                "revision": 33,
+                "eventIds": [
+                  "N_event_06f6584e425fd124df8ab424fcfed257"
+                ]
+              }
+            },
+            "34": {
+              "digest": "2422fcec8749a83e801a63356191b0e7bb550c51f2806c2f0695d39b6587b83f",
+              "commandId": "OPENING_UI_34",
+              "result": {
+                "commandId": "OPENING_UI_34",
+                "revision": 34,
+                "eventIds": [
+                  "N_event_b55e22e17e49cd0901bbac0b0f31e47e"
+                ]
+              }
+            },
+            "35": {
+              "digest": "9794de1ddacf0f8051fbc44d1ae805070370eaa97378ca313a870e79485bb14a",
+              "commandId": "OPENING_UI_35",
+              "result": {
+                "commandId": "OPENING_UI_35",
+                "revision": 35,
+                "eventIds": [
+                  "N_event_1593fc6e689c8a9b1431955891e0171f"
+                ]
+              }
+            },
+            "36": {
+              "digest": "c3a19535d54f3f0cf149c5df1559ffa0dca1dafc6c0617b17f1c4d40972a46bd",
+              "commandId": "OPENING_UI_36",
+              "result": {
+                "commandId": "OPENING_UI_36",
+                "revision": 36,
+                "eventIds": [
+                  "N_event_320dd949fbf0115c39ffe7ae315c36b8",
+                  "N_event_7a8aaab1e3e39aab45f7069e83689692",
+                  "N_event_c11727bd19a4a8e6b4c8984ab371ed72",
+                  "N_event_93a2c5e31b6379d0bfa934ce01b67feb",
+                  "N_event_ef8bbc540b3d8a07529753b4ccb35a13"
+                ]
+              }
+            },
+            "37": {
+              "digest": "35962150b66a0c08c2f85a6b9f5f7cf528de3a5d50f1416e3b0e074945e9591c",
+              "commandId": "OPENING_UI_37",
+              "result": {
+                "commandId": "OPENING_UI_37",
+                "revision": 37,
+                "eventIds": [
+                  "N_event_b04845dd41d61ccf45589cc7ed0cb35d"
+                ]
+              }
+            },
+            "38": {
+              "digest": "51b2550524874d4d9a4fd2eddca52aa4ad472c09abc1ab8906ee2c90c5b5754d",
+              "commandId": "OPENING_UI_38",
+              "result": {
+                "commandId": "OPENING_UI_38",
+                "revision": 38,
+                "eventIds": [
+                  "N_event_9f20676a8a75303e8d4f370ea7c49ecd"
+                ]
+              }
+            },
+            "39": {
+              "digest": "b2018a94cc41ab8f5322b2b6685f3c18e4294633f0b919d24e8d4a04863d6aa9",
+              "commandId": "OPENING_UI_39",
+              "result": {
+                "commandId": "OPENING_UI_39",
+                "revision": 39,
+                "eventIds": [
+                  "N_event_43de51c448a69a134ec0b9d7d76be248"
+                ]
+              }
+            },
+            "40": {
+              "digest": "5f93e7a7cc4fb5a408358fe54d1efbcffecc5cad3eca69f19515719653b68ce7",
+              "commandId": "OPENING_UI_40",
+              "result": {
+                "commandId": "OPENING_UI_40",
+                "revision": 40,
+                "eventIds": [
+                  "N_event_99913229e9530f3f7a1bd1f7bfb1baae"
+                ]
+              }
+            },
+            "41": {
+              "digest": "71f2508c85dc9d532978067df6198817ed0190dd2c30b1f18da593adf327e844",
+              "commandId": "OPENING_UI_41",
+              "result": {
+                "commandId": "OPENING_UI_41",
+                "revision": 41,
+                "eventIds": []
+              }
+            },
+            "42": {
+              "digest": "3bdc5dafbf8bb6f2bff3dfa7fbb1d9c6a7c3c5b662a634025d6666159f4dc32a",
+              "commandId": "OPENING_UI_42",
+              "result": {
+                "commandId": "OPENING_UI_42",
+                "revision": 42,
+                "eventIds": [
+                  "N_event_bf888e0fc104c90a1379bb4af5004c20"
+                ]
+              }
+            },
+            "43": {
+              "digest": "96cbadf10db9849a67d15bf0fe63c82bd6c376194a71dfd955c70aa9b7ea8df0",
+              "commandId": "OPENING_UI_43",
+              "result": {
+                "commandId": "OPENING_UI_43",
+                "revision": 43,
+                "eventIds": [
+                  "N_event_317652a532a11063a95ad966da341c9d"
+                ]
+              }
+            },
+            "44": {
+              "digest": "a78f024f7c6a59c5cdb7528b84d1af6a5a570b8c5d820ec0bee8c1654d3e72d4",
+              "commandId": "OPENING_UI_44",
+              "result": {
+                "commandId": "OPENING_UI_44",
+                "revision": 44,
+                "eventIds": []
+              }
+            },
+            "45": {
+              "digest": "4f4026bb5b7257124afb20c3bc2b29462fa3c61f31f65a3cbaca8db8cf3636cd",
+              "commandId": "OPENING_UI_45",
+              "result": {
+                "commandId": "OPENING_UI_45",
+                "revision": 45,
+                "eventIds": [
+                  "N_event_a347d4130a42339a8ddccc40ccc770fc"
+                ]
+              }
+            },
+            "46": {
+              "digest": "a6061901b06607f1491b9369df91d5ee59e43770dde793ab8d4a3e9a7c65d585",
+              "commandId": "OPENING_UI_46",
+              "result": {
+                "commandId": "OPENING_UI_46",
+                "revision": 46,
+                "eventIds": [
+                  "N_event_702263b8b080e598598c01721fca7226"
+                ]
+              }
+            },
+            "47": {
+              "digest": "826b2f1db7e62f4e4a3083682564bac1a15bc17acdd2097919752417902f792c",
+              "commandId": "OPENING_UI_47",
+              "result": {
+                "commandId": "OPENING_UI_47",
+                "revision": 47,
+                "eventIds": [
+                  "N_event_c24f54541ebc2037a01687b218daca20"
+                ]
+              }
+            },
+            "48": {
+              "digest": "491b0be388fc11c72dc5c02bb6243900a8bccc2b097e0145e58101743fbbc7cf",
+              "commandId": "OPENING_UI_48",
+              "result": {
+                "commandId": "OPENING_UI_48",
+                "revision": 48,
+                "eventIds": [
+                  "N_event_00a76cf7b7430e917da1e90062ca66bb"
+                ]
+              }
+            },
+            "49": {
+              "digest": "304df730824e8f64b12b0058972ce7598e19beac982c2e36d976c67ee2245b9f",
+              "commandId": "OPENING_UI_49",
+              "result": {
+                "commandId": "OPENING_UI_49",
+                "revision": 49,
+                "eventIds": [
+                  "N_event_086101f94a0e32066ffd7b5d969a117d"
+                ]
+              }
+            },
+            "50": {
+              "digest": "7ffcd9d26937f8ee297224194fab68d17fa96e13f84062ce58e7e3d29c3952e7",
+              "commandId": "OPENING_UI_50",
+              "result": {
+                "commandId": "OPENING_UI_50",
+                "revision": 50,
+                "eventIds": [
+                  "N_event_2811759764f42fa8a5b77e2c3006422f"
+                ]
+              }
+            },
+            "51": {
+              "digest": "937d676c6aef7dc0f21057daea81b79aa3da434ee9b93713b73095ff9bda3b5c",
+              "commandId": "OPENING_UI_51",
+              "result": {
+                "commandId": "OPENING_UI_51",
+                "revision": 51,
+                "eventIds": [
+                  "N_event_e38b35616b7bca6ead2716580c0cea78"
+                ]
+              }
+            },
+            "52": {
+              "digest": "048238cc090d833ae630e83262f5151dc597c74631ad8263f01b0d7d39aa6e2b",
+              "commandId": "OPENING_UI_52",
+              "result": {
+                "commandId": "OPENING_UI_52",
+                "revision": 52,
+                "eventIds": [
+                  "N_event_975fd2cdc843bc454c45a7d5c1f81843"
+                ]
+              }
+            },
+            "53": {
+              "digest": "5b2bc38bddfb9e2c5934df091cbac089b0af7090d0a168d0723172fe6546c55b",
+              "commandId": "OPENING_UI_53",
+              "result": {
+                "commandId": "OPENING_UI_53",
+                "revision": 53,
+                "eventIds": [
+                  "N_event_1ba27559a4135505f92eeafdfae370f1"
+                ]
+              }
+            },
+            "54": {
+              "digest": "53e8beb8a8d55d43dcec2db556abf12a0871ce1781ad6e7271592ded2da80838",
+              "commandId": "OPENING_UI_54",
+              "result": {
+                "commandId": "OPENING_UI_54",
+                "revision": 54,
+                "eventIds": [
+                  "N_event_b990d41a854df1005716d2b2b40b2894"
+                ]
+              }
+            },
+            "55": {
+              "digest": "05ac41ec99a17926646f59337d570da7e164340c789a9fb0b527020b962e112a",
+              "commandId": "OPENING_UI_55",
+              "result": {
+                "commandId": "OPENING_UI_55",
+                "revision": 55,
+                "eventIds": [
+                  "N_event_2f08804ba889d8f699ca21394c59f0d8"
+                ]
+              }
+            },
+            "56": {
+              "digest": "5c4ec59281588f7a71349c1f55c2b1060941bfa22c30c9623a7c9462e4e88fe4",
+              "commandId": "OPENING_UI_56",
+              "result": {
+                "commandId": "OPENING_UI_56",
+                "revision": 56,
+                "eventIds": [
+                  "N_event_0cbd3bb4343e89a2c4d27d22b70eef07"
+                ]
+              }
+            },
+            "57": {
+              "digest": "dc9400bec1eb14c4ae5d04dba0f44ebf45f3f52f9e2a841d8af15366f1cfc496",
+              "commandId": "OPENING_UI_57",
+              "result": {
+                "commandId": "OPENING_UI_57",
+                "revision": 57,
+                "eventIds": [
+                  "N_event_c33bde9d0ca70a9058cfe1cc2885628b"
+                ]
+              }
+            },
+            "58": {
+              "digest": "3d16f0511cc8ad6b8c142c75d1189845ba6302cb4e64f25b1dfded3357bdeaa7",
+              "commandId": "OPENING_UI_58",
+              "result": {
+                "commandId": "OPENING_UI_58",
+                "revision": 58,
+                "eventIds": [
+                  "N_event_f2d75905a22284b7ad87333899c5d8e2"
+                ]
+              }
+            },
+            "59": {
+              "digest": "74bc5cc580acb7be010b7244f67d97497acb115cb2d64fc09ea452828ed8fb09",
+              "commandId": "OPENING_UI_59",
+              "result": {
+                "commandId": "OPENING_UI_59",
+                "revision": 59,
+                "eventIds": [
+                  "N_event_5bfd8ef5fc8a753d5f5f8c37126c73da"
+                ]
+              }
+            },
+            "60": {
+              "digest": "5e9231c856f418b92d2da2ddab1ba85448a3c408093f7cf9fcf1f7f8fe1684b2",
+              "commandId": "OPENING_UI_60",
+              "result": {
+                "commandId": "OPENING_UI_60",
+                "revision": 60,
+                "eventIds": [
+                  "N_event_0e73408fe6f781c063b1025b4cf3771c"
+                ]
+              }
+            },
+            "61": {
+              "digest": "5cb0c65c000bc49a560be2e8bd106b8904f7d88bc8bd3169024ed6344961c4c9",
+              "commandId": "OPENING_UI_61",
+              "result": {
+                "commandId": "OPENING_UI_61",
+                "revision": 61,
+                "eventIds": [
+                  "N_event_52caf26a7d36ff2da4842de48cdb198b"
+                ]
+              }
+            },
+            "62": {
+              "digest": "5ef7d08601f995579850fcb4775c13b8e4b3b1ffd18cb9a9bbd332f646e3b252",
+              "commandId": "OPENING_UI_62",
+              "result": {
+                "commandId": "OPENING_UI_62",
+                "revision": 62,
+                "eventIds": [
+                  "N_event_ccdb0f051fb05e6a5d37a73bcc7806bb"
+                ]
+              }
+            },
+            "63": {
+              "digest": "24c0a2cca1aac1ce321ccdac8327b8b599afa3a0aa44375cd664395d70049fa3",
+              "commandId": "OPENING_UI_63",
+              "result": {
+                "commandId": "OPENING_UI_63",
+                "revision": 63,
+                "eventIds": [
+                  "N_event_8045cd2b5db59ede70e27c81ddc39d68"
+                ]
+              }
+            },
+            "64": {
+              "digest": "1c59671858f159987203d27e632ad02aecef551ea4e0d72bb31c76c7663f75ad",
+              "commandId": "OPENING_UI_64",
+              "result": {
+                "commandId": "OPENING_UI_64",
+                "revision": 64,
+                "eventIds": [
+                  "N_event_7ab4cb2d9ddec47ec3c98967ddfd0203"
+                ]
+              }
+            },
+            "65": {
+              "digest": "a311e80cb68fe75bddaec3a45af50b74a569157b3b05cee616cee3f1f7b0f2d9",
+              "commandId": "OPENING_UI_65",
+              "result": {
+                "commandId": "OPENING_UI_65",
+                "revision": 65,
+                "eventIds": [
+                  "N_event_5bf548bd56dc55aac865be802c992324"
+                ]
+              }
+            },
+            "66": {
+              "digest": "54af8c4868b8d51cce837485f7d1670906e5f6884e02fb77bbd0b70673b0076f",
+              "commandId": "OPENING_UI_66",
+              "result": {
+                "commandId": "OPENING_UI_66",
+                "revision": 66,
+                "eventIds": [
+                  "N_event_691214441cc6482045a2980d25113508"
+                ]
+              }
+            },
+            "67": {
+              "digest": "8ff6da7e0ace50b332e22762398b59e99cd8744ebbc2e2c246fdd6c5794c13b6",
+              "commandId": "OPENING_UI_67",
+              "result": {
+                "commandId": "OPENING_UI_67",
+                "revision": 67,
+                "eventIds": [
+                  "N_event_034fd81b5bc3cdcbb797a7ee229ceee4"
+                ]
+              }
+            },
+            "68": {
+              "digest": "f1b5ed4347732d00388ca092a952201ab00fbad907938cea8ee81d21ff869dfa",
+              "commandId": "OPENING_UI_68",
+              "result": {
+                "commandId": "OPENING_UI_68",
+                "revision": 68,
+                "eventIds": [
+                  "N_event_2422ef0ab519c9896e235ce9d0f5e6db",
+                  "N_event_219b8059b4523f44c5ecf385e5e1b912",
+                  "N_event_3db54e2631dfa4312e5544e63ccbe649",
+                  "N_event_e476685d7b300bb224734380b53707cc",
+                  "N_event_4822943aa4e8d09286879f3d124feca4"
+                ]
+              }
+            },
+            "69": {
+              "digest": "7526b18c5af265f8d5306e287a0ec7aa1e748abdea5b34c01cbf20ea0d5416b2",
+              "commandId": "OPENING_UI_69",
+              "result": {
+                "commandId": "OPENING_UI_69",
+                "revision": 69,
+                "eventIds": [
+                  "N_event_300917fa76b8cb67c46b83b1cf4f8845",
+                  "N_event_90259ff2bd89f4b13738544ec825c1f1"
+                ]
+              }
+            },
+            "70": {
+              "digest": "c4fd0adc8a19425dd69e933625ec67390fb5e3d70c3e91b1e61d90b68039af43",
+              "commandId": "OPENING_UI_70",
+              "result": {
+                "commandId": "OPENING_UI_70",
+                "revision": 70,
+                "eventIds": [
+                  "N_event_540a5adb7124b3147cf9651fea39a035",
+                  "N_event_cb30521479ff5ac5c4c74e97e3618838"
+                ]
+              }
+            },
+            "71": {
+              "digest": "5b18867eca0ceab6587cf9591c217e5351c0de6b468b461a82fc34558438722f",
+              "commandId": "OPENING_UI_71",
+              "result": {
+                "commandId": "OPENING_UI_71",
+                "revision": 71,
+                "eventIds": [
+                  "N_event_69be1e9681b6c6a7c0df62e8799bd25e",
+                  "N_event_009f6018cda066b729034335bba41617"
+                ]
+              }
+            },
+            "72": {
+              "digest": "364477ae17f4a299adfeb068c83864b541a532868527c1ee586b226141eea52d",
+              "commandId": "OPENING_UI_72",
+              "result": {
+                "commandId": "OPENING_UI_72",
+                "revision": 72,
+                "eventIds": [
+                  "N_event_7105059c7cc8bd0cd2951d975bf5384f",
+                  "N_event_867171ee9043d334f37a25046fb9a5de",
+                  "N_event_a0e345e1dc202aac067b330a5cafb598"
+                ]
+              }
+            },
+            "73": {
+              "digest": "eadcacc6afd094e0175fdc915fb64d95cfdf9fca6825e88813443223708182ae",
+              "commandId": "OPENING_UI_73",
+              "result": {
+                "commandId": "OPENING_UI_73",
+                "revision": 73,
+                "eventIds": []
+              }
+            },
+            "74": {
+              "digest": "0117dc1e59de222bda008da1e29d77fa5fa38307126164c3e5a434f7ec460bf5",
+              "commandId": "OPENING_UI_74",
+              "result": {
+                "commandId": "OPENING_UI_74",
+                "revision": 74,
+                "eventIds": []
+              }
+            },
+            "75": {
+              "digest": "5f752e2377903ea70afe9a32ecd0e02a98cdb24b09963a6367a4d3ce5cde22af",
+              "commandId": "OPENING_UI_75",
+              "result": {
+                "commandId": "OPENING_UI_75",
+                "revision": 75,
+                "eventIds": [
+                  "N_event_f53f902d6420acf777c20b4c4d2a7722"
+                ]
+              }
+            },
+            "76": {
+              "digest": "613177a782a9bce90946f950f9c0bf926fc015389e53c840b34579e372654d78",
+              "commandId": "OPENING_UI_76",
+              "result": {
+                "commandId": "OPENING_UI_76",
+                "revision": 76,
+                "eventIds": []
+              }
+            },
+            "77": {
+              "digest": "2ee65e8b0875a53ce304bbf28062ac46f630411780e95ec9ba05115a8f820445",
+              "commandId": "OPENING_UI_77",
+              "result": {
+                "commandId": "OPENING_UI_77",
+                "revision": 77,
+                "eventIds": [
+                  "N_event_a8c0c30153677b94e8d10559df6f2653"
+                ]
+              }
+            },
+            "78": {
+              "digest": "5d7e4114e158c0783c8c668d77f7b868f714bb5d0f5b729f33b411c00d6e0f91",
+              "commandId": "OPENING_UI_78",
+              "result": {
+                "commandId": "OPENING_UI_78",
+                "revision": 78,
+                "eventIds": [
+                  "N_event_17db0d0cbb121b0aa683102561681966"
+                ]
+              }
+            }
+          }
+        },
+        "CYCLE_REVIEW": {
+          "highWater": 13,
+          "entries": {
+            "1": {
+              "digest": "7aa34047991f445e6578dbb91c273b63219c74a23100b0914a944a5016669a07",
+              "commandId": "CYCLE_REVIEW_1",
+              "result": {
+                "commandId": "CYCLE_REVIEW_1",
+                "revision": 79,
+                "eventIds": [
+                  "N_event_105bc1c269f3b8c4ea99c3da12044b93"
+                ]
+              }
+            },
+            "2": {
+              "digest": "d43cf55dc9d60dcf68b70984ca5771dcaf70257b00f555ddbe1272b250bd6366",
+              "commandId": "CYCLE_REVIEW_2",
+              "result": {
+                "commandId": "CYCLE_REVIEW_2",
+                "revision": 80,
+                "eventIds": []
+              }
+            },
+            "3": {
+              "digest": "57e9538fa9fcbcad943e4178cfd026a4e6cdb263a7d3ac5e0bffcc03f973e04f",
+              "commandId": "CYCLE_REVIEW_3",
+              "result": {
+                "commandId": "CYCLE_REVIEW_3",
+                "revision": 81,
+                "eventIds": []
+              }
+            },
+            "4": {
+              "digest": "561ca2b40cfaec0ff9b670fa9a5047c173a1cff00417f09429136b20fceaefba",
+              "commandId": "CYCLE_REVIEW_4",
+              "result": {
+                "commandId": "CYCLE_REVIEW_4",
+                "revision": 82,
+                "eventIds": [
+                  "N_event_2c4144cbadd47a57bc68fce1f1eafdbb"
+                ]
+              }
+            },
+            "5": {
+              "digest": "4d92ca2400f5da151e1bbfa90af38719289198dc0c6ed068cc8ae3b9c672008c",
+              "commandId": "CYCLE_REVIEW_5",
+              "result": {
+                "commandId": "CYCLE_REVIEW_5",
+                "revision": 83,
+                "eventIds": [
+                  "N_event_0984aac3279e8cba6411c64d70cfb344"
+                ]
+              }
+            },
+            "6": {
+              "digest": "fdd9776adb85de1d3f9d4675b92ba7acb8254b78e192d9d605e061e59196989f",
+              "commandId": "CYCLE_REVIEW_6",
+              "result": {
+                "commandId": "CYCLE_REVIEW_6",
+                "revision": 84,
+                "eventIds": []
+              }
+            },
+            "7": {
+              "digest": "44ee6af4fd00e7c211f58461b94226fbf2ad4d3cef4718eee8243d0f0131e5fa",
+              "commandId": "CYCLE_REVIEW_7",
+              "result": {
+                "commandId": "CYCLE_REVIEW_7",
+                "revision": 85,
+                "eventIds": [
+                  "N_event_3b7b73723484187e9019b4081824f0b0"
+                ]
+              }
+            },
+            "8": {
+              "digest": "16b595512e4b36aa25727455cedd629aacd9a6fe1235d5d98e69e94c6d081db4",
+              "commandId": "CYCLE_REVIEW_8",
+              "result": {
+                "commandId": "CYCLE_REVIEW_8",
+                "revision": 86,
+                "eventIds": [
+                  "N_event_6b2c941deee70a775563e05e0aa49ede"
+                ]
+              }
+            },
+            "9": {
+              "digest": "cf37cd20d5fdc05d8539575ebb33f6dcef012cd2a0dd349b3e5e83208a9453ba",
+              "commandId": "CYCLE_REVIEW_9",
+              "result": {
+                "commandId": "CYCLE_REVIEW_9",
+                "revision": 87,
+                "eventIds": [
+                  "N_event_3c56abeda56a88a7bde67a27ccdfaa1d"
+                ]
+              }
+            },
+            "10": {
+              "digest": "7639b4e62b691a6311c75e4a54d2d158e2abdc736070556706cfce6319d51456",
+              "commandId": "CYCLE_REVIEW_10",
+              "result": {
+                "commandId": "CYCLE_REVIEW_10",
+                "revision": 88,
+                "eventIds": [
+                  "N_event_bad0c2e2ac6250ba874826a15ad0b5e0"
+                ]
+              }
+            },
+            "11": {
+              "digest": "6a13b64d1721b8f885ff897f6d7284f9935362d10004d8271c033e8b0088485e",
+              "commandId": "CYCLE_REVIEW_11",
+              "result": {
+                "commandId": "CYCLE_REVIEW_11",
+                "revision": 89,
+                "eventIds": [
+                  "N_event_09bf24550cb6213b225ff31ea10ffe21",
+                  "N_event_6c485d2fb71d47f968fbf2e852c5c158",
+                  "N_event_59c636951c73dbe01ccfd81670934ba5",
+                  "N_event_7cd636b8365a7359d341a945fedaeeb5",
+                  "N_event_87a283460128bafe7516d46882800702",
+                  "N_event_ebf0f721d036c7996c0998967b4cf6c9"
+                ]
+              }
+            },
+            "12": {
+              "digest": "7d910d3e16b70d39f306266932678a6315eb24b3d6f3358417384658080d0a99",
+              "commandId": "CYCLE_REVIEW_12",
+              "result": {
+                "commandId": "CYCLE_REVIEW_12",
+                "revision": 90,
+                "eventIds": [
+                  "N_event_df3c4ed7b5fbd9f3d642c4968538a693"
+                ]
+              }
+            },
+            "13": {
+              "digest": "5bcca07218d67dca0f4b8c0b22b241537fbc38eae8347e4c57cb4b5844c30fd0",
+              "commandId": "CYCLE_REVIEW_13",
+              "result": {
+                "commandId": "CYCLE_REVIEW_13",
+                "revision": 91,
+                "eventIds": [
+                  "N_event_51379046569b20e330d7e4b6adaae060"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "story": {
+      "version": "NB-OPENING-1.0.0",
+      "results": {
+        "NBO_BEGIN": {
+          "resultId": "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645",
+          "definitionId": "NBO_BEGIN",
+          "instanceId": "N_story_instance_3d0996d2ea97efe3f26d5c3d8c6c7645",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_1",
+          "causalResultIds": [
+            "N_initial_identity_3732aed6cef0462f9250697f3b22d3d6"
+          ]
+        },
+        "NBO_EDGE": {
+          "resultId": "N_story_result_1396b39b06bfc87e97c43980fc7401fc",
+          "definitionId": "NBO_EDGE",
+          "instanceId": "N_story_instance_1396b39b06bfc87e97c43980fc7401fc",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_2",
+          "causalResultIds": [
+            "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645",
+            "N_route_result_1eef6a612f14dd72d3f7f07b0b3de6c5"
+          ]
+        },
+        "NBO_FIRST": {
+          "resultId": "N_story_result_5d783fec6a480e86c4d6aac396274641",
+          "definitionId": "NBO_FIRST",
+          "instanceId": "N_story_instance_5d783fec6a480e86c4d6aac396274641",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_11",
+          "causalResultIds": [
+            "N_story_result_1396b39b06bfc87e97c43980fc7401fc",
+            "N_victory_5cab3c09ff3807e2fe261d1add098af7"
+          ]
+        },
+        "NBO_DECIDE": {
+          "resultId": "N_story_result_aa465daf61eea2a36d88960b31937823",
+          "definitionId": "NBO_DECIDE",
+          "instanceId": "N_story_instance_aa465daf61eea2a36d88960b31937823",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_12",
+          "causalResultIds": [
+            "N_story_result_5d783fec6a480e86c4d6aac396274641",
+            "N_event_6f9266d49f422ccbf6628bff7fcd51ff"
+          ]
+        },
+        "NBO_PREPARE": {
+          "resultId": "N_story_result_b83cbe1410408c415c26e37a4fc30769",
+          "definitionId": "NBO_PREPARE",
+          "instanceId": "N_story_instance_b83cbe1410408c415c26e37a4fc30769",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_13",
+          "causalResultIds": [
+            "N_story_result_aa465daf61eea2a36d88960b31937823",
+            "N_route_result_72c6541317051df315eda8df9040b83e"
+          ]
+        },
+        "NBO_SURVEY": {
+          "resultId": "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+          "definitionId": "NBO_SURVEY",
+          "instanceId": "N_story_instance_93388acfbf65eeb71bd2d0ae0d52fb86",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_21",
+          "causalResultIds": [
+            "N_story_result_b83cbe1410408c415c26e37a4fc30769"
+          ]
+        },
+        "NBO_SHELL": {
+          "resultId": "N_story_result_b8c79f5f6376bc428378eafd1a547590",
+          "definitionId": "NBO_SHELL",
+          "instanceId": "N_story_instance_b8c79f5f6376bc428378eafd1a547590",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_36",
+          "causalResultIds": [
+            "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+            "N_victory_a3c8d97a4ee9c37260c2a9de46252261"
+          ]
+        },
+        "NBO_GUARDIAN": {
+          "resultId": "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b",
+          "definitionId": "NBO_GUARDIAN",
+          "instanceId": "N_story_instance_f796c1e2c7689df801a4b9b59fb1f78b",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_68",
+          "causalResultIds": [
+            "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+            "N_victory_8a02f62e4966397e2b9cd1fc7b058935"
+          ]
+        },
+        "NBO_REMNANT": {
+          "resultId": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+          "definitionId": "NBO_REMNANT",
+          "instanceId": "N_story_instance_7d37dfefc77d275172542e3dcf8a2e04",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_69",
+          "causalResultIds": [
+            "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b"
+          ]
+        },
+        "NBO_BANDIT": {
+          "resultId": "N_story_result_181d76030b51c154f9a43a41c8a58480",
+          "definitionId": "NBO_BANDIT",
+          "instanceId": "N_story_instance_181d76030b51c154f9a43a41c8a58480",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_70",
+          "causalResultIds": [
+            "N_story_result_7d37dfefc77d275172542e3dcf8a2e04"
+          ]
+        },
+        "NBO_PASSAGE": {
+          "resultId": "N_story_result_5432dab150c11b377682ecaaf1dd4ca3",
+          "definitionId": "NBO_PASSAGE",
+          "instanceId": "N_story_instance_5432dab150c11b377682ecaaf1dd4ca3",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_71",
+          "causalResultIds": [
+            "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+            "N_story_result_181d76030b51c154f9a43a41c8a58480"
+          ]
+        },
+        "NBO_RETURN": {
+          "resultId": "N_story_result_d611a6d4f40744b04de7d697bae581e8",
+          "definitionId": "NBO_RETURN",
+          "instanceId": "N_story_instance_d611a6d4f40744b04de7d697bae581e8",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "participants": [
+            "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+          ],
+          "causeCommandId": "OPENING_UI_72",
+          "causalResultIds": [
+            "N_story_result_5432dab150c11b377682ecaaf1dd4ca3",
+            "N_route_result_d9de0933b0641c70812faa7693be29ee"
+          ]
+        }
+      },
+      "facts": {
+        "NBO_PURPOSE": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645"
+        },
+        "NBO_EDGE_REACHED": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_1396b39b06bfc87e97c43980fc7401fc"
+        },
+        "NBO_FIRST_VICTORY": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_5d783fec6a480e86c4d6aac396274641"
+        },
+        "NBO_BODY_DECIDED": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_aa465daf61eea2a36d88960b31937823"
+        },
+        "NBO_SAFE_REGISTERED": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_b83cbe1410408c415c26e37a4fc30769"
+        },
+        "NBO_STREET_SURVEYED": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86"
+        },
+        "NBO_SHELL_VICTORY": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_b8c79f5f6376bc428378eafd1a547590"
+        },
+        "NBO_GUARDIAN_DEFEATED": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b"
+        },
+        "NB_FACT_REMNANT": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04"
+        },
+        "NB_FACT_BANDIT_MET": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_181d76030b51c154f9a43a41c8a58480"
+        },
+        "NBO_PASSAGE_CONFIRMED": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_5432dab150c11b377682ecaaf1dd4ca3"
+        },
+        "NBO_FIRST_LOOP_RETURNED": {
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "resultId": "N_story_result_d611a6d4f40744b04de7d697bae581e8"
+        }
+      },
+      "firstOpportunityId": "N_opportunity_5cab3c09ff3807e2fe261d1add098af7",
+      "activeEncounterId": null,
+      "encounters": {
+        "N_encounter_e456681453c8aeafe6f88f011c7f7d08": {
+          "definitionId": "NBO_ENCOUNTER_FIRST",
+          "instanceId": "N_encounter_e456681453c8aeafe6f88f011c7f7d08",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "siteId": "D1_ENTRY",
+          "outcome": "VICTORY",
+          "resultId": "N_victory_5cab3c09ff3807e2fe261d1add098af7",
+          "opportunityId": "N_opportunity_5cab3c09ff3807e2fe261d1add098af7"
+        },
+        "N_encounter_dc7a52019a881790c7ecfce9f38831a2": {
+          "definitionId": "NBO_ENCOUNTER_SHELL",
+          "instanceId": "N_encounter_dc7a52019a881790c7ecfce9f38831a2",
+          "scope": "REPEATABLE_EXPLORATION",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "siteId": "D1_SIDE_SHELL",
+          "outcome": "VICTORY",
+          "resultId": "N_victory_a3c8d97a4ee9c37260c2a9de46252261",
+          "opportunityId": "N_opportunity_a3c8d97a4ee9c37260c2a9de46252261"
+        },
+        "N_encounter_d8fadbdbf33cd244965e602bf61f6737": {
+          "definitionId": "NBO_ENCOUNTER_GUARDIAN",
+          "instanceId": "N_encounter_d8fadbdbf33cd244965e602bf61f6737",
+          "scope": "PERSONAL_STORY",
+          "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6",
+          "occurrence": 1,
+          "siteId": "D1_GATE",
+          "outcome": "VICTORY",
+          "resultId": "N_victory_8a02f62e4966397e2b9cd1fc7b058935",
+          "opportunityId": null
+        }
+      }
+    },
+    "knowledge": {
+      "factsByViewer": {
+        "N_hero_3732aed6cef0462f9250697f3b22d3d6": {
+          "NB_FACT_BOUND_FRIEND": {
+            "sourceResultId": "N_initial_identity_3732aed6cef0462f9250697f3b22d3d6",
+            "observationId": "N_initial_knowledge_3732aed6cef0462f9250697f3b22d3d6",
+            "observedByCommandId": null,
+            "observedAtRevision": 0
+          },
+          "NBO_PURPOSE": {
+            "sourceResultId": "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645",
+            "observationId": "N_observation_cde31f95a736813e009977909da96792",
+            "observedByCommandId": "OPENING_UI_1",
+            "observedAtRevision": 1
+          },
+          "NBO_EDGE_REACHED": {
+            "sourceResultId": "N_story_result_1396b39b06bfc87e97c43980fc7401fc",
+            "observationId": "N_observation_a5ba953ac28fc649e04c6254a1375656",
+            "observedByCommandId": "OPENING_UI_2",
+            "observedAtRevision": 2
+          },
+          "NBO_FIRST_VICTORY": {
+            "sourceResultId": "N_story_result_5d783fec6a480e86c4d6aac396274641",
+            "observationId": "N_observation_ee4dbfe41a5a86df0f57beffa2c57200",
+            "observedByCommandId": "OPENING_UI_11",
+            "observedAtRevision": 11
+          },
+          "NBO_BODY_DECIDED": {
+            "sourceResultId": "N_story_result_aa465daf61eea2a36d88960b31937823",
+            "observationId": "N_observation_0efbff1c5e427dc296fd3f3a39c121ca",
+            "observedByCommandId": "OPENING_UI_12",
+            "observedAtRevision": 12
+          },
+          "NBO_SAFE_REGISTERED": {
+            "sourceResultId": "N_story_result_b83cbe1410408c415c26e37a4fc30769",
+            "observationId": "N_observation_37d0ad3225a927bd24c05c126988d83e",
+            "observedByCommandId": "OPENING_UI_13",
+            "observedAtRevision": 13
+          },
+          "NBO_STREET_SURVEYED": {
+            "sourceResultId": "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+            "observationId": "N_observation_532088bb768aead6ab9b770bb72d36fa",
+            "observedByCommandId": "OPENING_UI_21",
+            "observedAtRevision": 21
+          },
+          "NBO_SHELL_VICTORY": {
+            "sourceResultId": "N_story_result_b8c79f5f6376bc428378eafd1a547590",
+            "observationId": "N_observation_0e2a2b3b254426ed6456dd99f7e08b0a",
+            "observedByCommandId": "OPENING_UI_36",
+            "observedAtRevision": 36
+          },
+          "NBO_GUARDIAN_DEFEATED": {
+            "sourceResultId": "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b",
+            "observationId": "N_observation_cdb423775c06aacedaa1986920562513",
+            "observedByCommandId": "OPENING_UI_68",
+            "observedAtRevision": 68
+          },
+          "NB_FACT_REMNANT": {
+            "sourceResultId": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+            "observationId": "N_observation_46c871ec89f90678677e7879d3d64818",
+            "observedByCommandId": "OPENING_UI_69",
+            "observedAtRevision": 69
+          },
+          "NB_FACT_BANDIT_MET": {
+            "sourceResultId": "N_story_result_181d76030b51c154f9a43a41c8a58480",
+            "observationId": "N_observation_3c156a75e988910d9f5b451a8e787e61",
+            "observedByCommandId": "OPENING_UI_70",
+            "observedAtRevision": 70
+          },
+          "NBO_PASSAGE_CONFIRMED": {
+            "sourceResultId": "N_story_result_5432dab150c11b377682ecaaf1dd4ca3",
+            "observationId": "N_observation_eb767a2d9c2511826becb4f520c7759b",
+            "observedByCommandId": "OPENING_UI_71",
+            "observedAtRevision": 71
+          },
+          "NBO_FIRST_LOOP_RETURNED": {
+            "sourceResultId": "N_story_result_d611a6d4f40744b04de7d697bae581e8",
+            "observationId": "N_observation_d7b6758bdf13e7f6fa8feae626cc1584",
+            "observedByCommandId": "OPENING_UI_72",
+            "observedAtRevision": 72
+          }
+        }
+      }
+    },
+    "presentation": {
+      "acknowledgedResultIds": [],
+      "narrative": {
+        "packageDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6",
+        "entries": [
+          {
+            "entryId": "N_story_entry_7eb37cd51a43efe9778e57140f407e68",
+            "sceneId": "NBO_TEXT_BEGIN",
+            "groupKey": "N_initial_identity_3732aed6cef0462f9250697f3b22d3d6:NBO_TEXT_BEGIN",
+            "sourceResultId": "N_initial_identity_3732aed6cef0462f9250697f3b22d3d6",
+            "observedAtRevision": 0,
+            "siteId": "B0",
+            "bindings": {
+              "player_name": "レディイン"
+            }
+          },
+          {
+            "entryId": "N_story_entry_b9fc4b4d13b9d398e59b336512189519",
+            "sceneId": "NBO_TEXT_BEGIN_AFTER",
+            "groupKey": "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645:NBO_TEXT_BEGIN_AFTER",
+            "sourceResultId": "N_story_result_3d0996d2ea97efe3f26d5c3d8c6c7645",
+            "observedAtRevision": 1,
+            "siteId": "B0",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_4719272592c40e60b19df8905087f963",
+            "sceneId": "NBO_TEXT_EDGE",
+            "groupKey": "N_story_result_1396b39b06bfc87e97c43980fc7401fc:NBO_TEXT_EDGE",
+            "sourceResultId": "N_story_result_1396b39b06bfc87e97c43980fc7401fc",
+            "observedAtRevision": 2,
+            "siteId": "D1_ENTRY",
+            "bindings": {
+              "player_name": "レディイン"
+            }
+          },
+          {
+            "entryId": "N_story_entry_813dc136a1825fd26e312a7fea1e47f6",
+            "sceneId": "NBO_TEXT_FIRST",
+            "groupKey": "N_story_result_5d783fec6a480e86c4d6aac396274641:NBO_TEXT_FIRST",
+            "sourceResultId": "N_story_result_5d783fec6a480e86c4d6aac396274641",
+            "observedAtRevision": 11,
+            "siteId": "D1_ENTRY",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_402bba0c7556125b6ac8f4ed3bc0a596",
+            "sceneId": "NBO_TEXT_ACQUIRED",
+            "groupKey": "N_story_result_aa465daf61eea2a36d88960b31937823:NBO_DECIDE:BODY_CHOICE",
+            "sourceResultId": "N_story_result_aa465daf61eea2a36d88960b31937823",
+            "observedAtRevision": 12,
+            "siteId": "D1_ENTRY",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_d54ec6ac39d407753d42a8ef001eabfc",
+            "sceneId": "NBO_TEXT_PREPARE",
+            "groupKey": "N_story_result_b83cbe1410408c415c26e37a4fc30769:NBO_TEXT_PREPARE",
+            "sourceResultId": "N_story_result_b83cbe1410408c415c26e37a4fc30769",
+            "observedAtRevision": 13,
+            "siteId": "D1_SAFE",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_c9b116489a7331b110875433fb2767a1",
+            "sceneId": "NBO_TEXT_PREPARE_OWNED",
+            "groupKey": "N_story_result_b83cbe1410408c415c26e37a4fc30769:NBO_PREPARE:OWNED",
+            "sourceResultId": "N_story_result_b83cbe1410408c415c26e37a4fc30769",
+            "observedAtRevision": 13,
+            "siteId": "D1_SAFE",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_53e6b71c218b6ecb79a054f7766dbaac",
+            "sceneId": "NBO_TEXT_SURVEY",
+            "groupKey": "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86:NBO_TEXT_SURVEY",
+            "sourceResultId": "N_story_result_93388acfbf65eeb71bd2d0ae0d52fb86",
+            "observedAtRevision": 21,
+            "siteId": "D1_STREET",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_a6dc5bf993316183e0828d61e727c6c5",
+            "sceneId": "NBO_TEXT_SHELL",
+            "groupKey": "N_story_result_b8c79f5f6376bc428378eafd1a547590:NBO_TEXT_SHELL",
+            "sourceResultId": "N_story_result_b8c79f5f6376bc428378eafd1a547590",
+            "observedAtRevision": 36,
+            "siteId": "D1_SIDE_SHELL",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_7284bd33f7d3c923d7997a1f3109ab29",
+            "sceneId": "NBO_TEXT_GUARDIAN_BEFORE",
+            "groupKey": "N_encounter_d8fadbdbf33cd244965e602bf61f6737:NBO_TEXT_GUARDIAN_BEFORE",
+            "sourceResultId": "N_encounter_d8fadbdbf33cd244965e602bf61f6737",
+            "observedAtRevision": 46,
+            "siteId": "D1_GATE",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_434ef621472f48da0d9e06a483e81c8b",
+            "sceneId": "NBO_TEXT_GUARDIAN_AFTER",
+            "groupKey": "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b:NBO_TEXT_GUARDIAN_AFTER",
+            "sourceResultId": "N_story_result_f796c1e2c7689df801a4b9b59fb1f78b",
+            "observedAtRevision": 68,
+            "siteId": "D1_GATE",
+            "bindings": {
+              "player_name": "レディイン"
+            }
+          },
+          {
+            "entryId": "N_story_entry_1da870862755429666413e0d8c52b866",
+            "sceneId": "NBO_TEXT_REMNANT",
+            "groupKey": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04:NBO_TEXT_REMNANT",
+            "sourceResultId": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+            "observedAtRevision": 69,
+            "siteId": "D1_GATE",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_ab41a4aff647cbbdeaa980042f7e724b",
+            "sceneId": "NBO_NOTICE_REMNANT",
+            "groupKey": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04:NBO_NOTICE_REMNANT",
+            "sourceResultId": "N_story_result_7d37dfefc77d275172542e3dcf8a2e04",
+            "observedAtRevision": 69,
+            "siteId": "D1_GATE",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_b50b0300fe22127934d28da06760ab08",
+            "sceneId": "NBO_TEXT_BANDIT",
+            "groupKey": "N_story_result_181d76030b51c154f9a43a41c8a58480:NBO_TEXT_BANDIT",
+            "sourceResultId": "N_story_result_181d76030b51c154f9a43a41c8a58480",
+            "observedAtRevision": 70,
+            "siteId": "D1_GATE",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_312aa4a156347c61997b807c0fd3018e",
+            "sceneId": "NBO_TEXT_PASSAGE",
+            "groupKey": "N_story_result_5432dab150c11b377682ecaaf1dd4ca3:NBO_TEXT_PASSAGE",
+            "sourceResultId": "N_story_result_5432dab150c11b377682ecaaf1dd4ca3",
+            "observedAtRevision": 71,
+            "siteId": "D1_GATE",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_2e00f0b6adf007056ce960ed0f55ea9b",
+            "sceneId": "NBO_TEXT_RETURN",
+            "groupKey": "N_story_result_d611a6d4f40744b04de7d697bae581e8:NBO_TEXT_RETURN",
+            "sourceResultId": "N_story_result_d611a6d4f40744b04de7d697bae581e8",
+            "observedAtRevision": 72,
+            "siteId": "B0",
+            "bindings": {}
+          },
+          {
+            "entryId": "N_story_entry_b65d6c5e5a3e72417bc80e8e39f83086",
+            "sceneId": "NBO_TEXT_RETURN_OWNED",
+            "groupKey": "N_story_result_d611a6d4f40744b04de7d697bae581e8:NBO_RETURN:OWNED",
+            "sourceResultId": "N_story_result_d611a6d4f40744b04de7d697bae581e8",
+            "observedAtRevision": 72,
+            "siteId": "B0",
+            "bindings": {}
+          }
+        ],
+        "seenPages": {
+          "N_story_entry_b65d6c5e5a3e72417bc80e8e39f83086": [
+            0
+          ]
+        },
+        "skippedEntryIds": [],
+        "resumePages": {
+          "N_story_entry_b65d6c5e5a3e72417bc80e8e39f83086": 0
+        },
+        "cursor": null,
+        "mode": "NORMAL"
+      }
+    },
+    "world": {
+      "tick": 145,
+      "ctbCarry": 3,
+      "manualPause": false,
+      "observation": null,
+      "optional": null,
+      "supply": {
+        "kind": "NECROMANCE_SUPPLY",
+        "schemaVersion": "1.0.0",
+        "rules": {
+          "version": "NB-SUPPLY-1.0.0",
+          "openingVersion": "NB-NARRATIVE-1.0.0",
+          "openingDigest": "d4871cb23ddcc2d17ae3f46ad809256babe7fed9ce00e3056aa18a657fc74e9b",
+          "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+          "scalingVersion": "2.2.0",
+          "digest": "3f7c027bf2bc73988d10f1a1433959380dfdbce23ce955d8f74e6373c2b8c807"
+        },
+        "initial": {
+          "worldId": "524c60e5-bd7c-489b-83cf-4c51ac2d6af0",
+          "seed": 42,
+          "rulesVersion": "NB-SUPPLY-1.0.0"
+        },
+        "revision": 1,
+        "acceptedThrough": 3,
+        "due": null,
+        "stage": "DONE",
+        "site": "B0",
+        "faction": {
+          "id": "N_supply_team_3732aed6cef0462f9250697f3b22d3d6",
+          "jobId": "N_supply_job_838c671208c5be35386f429245515a56",
+          "wallet": 14,
+          "rations": 0,
+          "medicines": 0,
+          "cargo": 0,
+          "crew": [
+            {
+              "role": "ESCORT",
+              "weaponDepth": 1,
+              "attackWait": 12,
+              "carrying": 2,
+              "level": 2,
+              "name": "Zero",
+              "stats": {
+                "maxHp": 500,
+                "maxSp": 100,
+                "atk": 115,
+                "def": 18,
+                "agi": 10,
+                "dex": 9
+              },
+              "id": "N_supply_member_15048544713321f14a45bec9e370bdf4",
+              "hp": 500
+            },
+            {
+              "role": "CARRIER",
+              "weaponDepth": null,
+              "attackWait": 16,
+              "carrying": 1,
+              "level": 2,
+              "name": "アギフィ",
+              "stats": {
+                "maxHp": 500,
+                "maxSp": 100,
+                "atk": 25,
+                "def": 18,
+                "agi": 10,
+                "dex": 9
+              },
+              "id": "N_supply_member_0e6e67f207480c9d021ecdc8271970fd",
+              "hp": 500
+            }
+          ]
+        },
+        "optional": {
+          "id": "N_supply_yard_a5a73dd76c5c561d520dae1b2f5c2b70",
+          "remaining": 2,
+          "route": "UNSURVEYED"
+        },
+        "market": {
+          "treasury": 224,
+          "rations": 9,
+          "medicines": 4,
+          "salvage": 0
+        },
+        "knownSites": [
+          "B0",
+          "D1_ENTRY"
+        ],
+        "fight": null,
+        "carry": 0,
+        "events": [
+          {
+            "resultId": "N_supply_result_06c20b0bde78f186ca898b963d546fe2",
+            "definitionId": "NBJ_B0_SALVAGE",
+            "instanceId": "N_supply_job_838c671208c5be35386f429245515a56",
+            "scope": "FACTION_JOB",
+            "ownerId": "N_supply_team_3732aed6cef0462f9250697f3b22d3d6",
+            "occurrence": 1,
+            "participants": [
+              "N_supply_member_15048544713321f14a45bec9e370bdf4",
+              "N_supply_member_0e6e67f207480c9d021ecdc8271970fd"
+            ],
+            "causalResultIds": [],
+            "tick": 1,
+            "kind": "JOB_ENDED",
+            "payload": {
+              "outcome": "PROVISIONS_UNAVAILABLE"
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "command": {
+              "commandId": "OPENING_UI_2",
+              "expectedRevision": 0,
+              "throughTick": 3
+            },
+            "digest": "f07361f146ff366dbb3423e7471ea85f61d4b253d99e1ba767777d988d707988",
+            "resultIds": [
+              "N_supply_result_06c20b0bde78f186ca898b963d546fe2"
+            ]
+          }
+        ]
+      },
+      "contact": {
+        "fieldReport": null,
+        "purchased": 0,
+        "used": 0
+      }
+    },
+    "campaign": {
+      "active": false,
+      "depth": 1,
+      "connectedThrough": 2,
+      "surveyed": [
+        1,
+        2
+      ],
+      "huntVictories": [
+        2
+      ],
+      "encounterId": null,
+      "contactResultId": null
+    }
+  }
+}

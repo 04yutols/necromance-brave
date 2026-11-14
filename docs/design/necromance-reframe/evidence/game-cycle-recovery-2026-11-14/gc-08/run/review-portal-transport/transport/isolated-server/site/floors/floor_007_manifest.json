@@ -1,0 +1,6190 @@
+{
+  "schemaVersion": "2.16.0",
+  "floorDefinition": {
+    "schemaVersion": "1.0.0",
+    "floor": 7,
+    "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+    "authoredSeed": 42,
+    "narrative": {
+      "floor": 7,
+      "anchors": {
+        "ANC_01_ARRIVAL": "港のない街へ、古い船の鐘が届く。塩を含んだ霧の中で、灯台だけが位置を変えない。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+        "ANC_02_OUTPOST_CRISIS": "鎮魂の鐘が途絶え、野営地では眠る者の名前を互いに呼び続けていた。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+        "ANC_03_GIMMICK_SEAL": "聖堂の鐘を鳴らすと、味方の声を真似ていた囁きが一斉に引いていく。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+        "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+        "ANC_05_AFTERMATH_LORE": "港へ戻った者たちは生存者名簿を読み上げた。一人ずつ返事があり、最後まで誰も席を立たなかった。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+      },
+      "bossEncounter": {
+        "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+        "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+        "phase2": "守護者は錆びた鎖を引きちぎり、亡霊の帆を背に広げた。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+      },
+      "rumors": [
+        "第{floor}層の街から届いた報告だ。鎮魂の鐘が途絶え、野営地では眠る者の名前を互いに呼び続けていた。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+        "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+        "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+      ],
+      "gazette": {
+        "headline": "黒鉄新聞 第7層攻略号外：熔鉄の巨神・ヴルカン・タイタン討伐",
+        "body": "港へ戻った者たちは生存者名簿を読み上げた。一人ずつ返事があり、最後まで誰も席を立たなかった。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+      },
+      "monoliths": [
+        "船底から見つかった銘板には、空を渡る船の設計番号が打たれていた。"
+      ],
+      "allyDialogue": {
+        "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+        "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+        "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+      }
+    },
+    "definitionId": "5120883a520cf9f6fd9f18a0c7237de00a912f3133095555ab7f3e495251d1d8"
+  },
+  "campaignBossRules": {
+    "version": "1.0.0",
+    "kind": "NORMAL",
+    "reductionBps": [
+      0,
+      0
+    ],
+    "standardUnsealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 8819,
+      "waitBps": 4472,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    },
+    "standardSealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 13138,
+      "waitBps": 10000,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    },
+    "milestoneUnsealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 8819,
+      "waitBps": 4472,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    },
+    "milestoneSealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 13138,
+      "waitBps": 10000,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    }
+  },
+  "campaignQuestRules": {
+    "version": "1.0.0",
+    "targetHours": [
+      300,
+      400
+    ],
+    "floorMinutes": {
+      "NORMAL": [
+        170,
+        200
+      ],
+      "BOUNDARY": [
+        270,
+        330
+      ],
+      "CHAPTER": [
+        420,
+        480
+      ]
+    },
+    "groups": {
+      "NORMAL": {
+        "patrol": 120,
+        "speciesKills": 12,
+        "eliteKills": 7,
+        "deliveryLowOre": 12,
+        "deliveryColMult": 2,
+        "weaponPlus": 5
+      },
+      "BOUNDARY": {
+        "patrol": 180,
+        "speciesKills": 20,
+        "eliteKills": 11,
+        "deliveryLowOre": 18,
+        "deliveryColMult": 3,
+        "weaponPlus": 6
+      },
+      "CHAPTER": {
+        "patrol": 280,
+        "speciesKills": 28,
+        "eliteKills": 16,
+        "deliveryLowOre": 24,
+        "deliveryColMult": 4,
+        "weaponPlus": 7
+      }
+    },
+    "rewardColMultipliers": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      5
+    ],
+    "bossReductionBps": {
+      "BOUNDARY": [
+        500,
+        1000
+      ],
+      "CHAPTER": [
+        1000,
+        1500
+      ]
+    },
+    "weaponLife": {
+      "normal": 3,
+      "unique": 5
+    },
+    "floorIncidents": [
+      {
+        "floor": 1,
+        "title": "毒霧の帰還標",
+        "incident": "毒霧で見失った帰還標を、前線の巡回記録からつなぎ直す。補給係は、地図のないまま出発する者をもう増やしたくないと言う。",
+        "resolution": "帰還路と危険地帯が同じ地図に記され、後続隊が準備を選べるようになった。"
+      },
+      {
+        "floor": 2,
+        "title": "火を失った工房",
+        "incident": "工房の炉へ鉱石が届かず、修理待ちの武器が積み重なっている。外縁の群れを調べ、運搬路を確保してほしい。",
+        "resolution": "運搬の手順と修復材が揃い、工房は次の巡回へ武器を送り出せる。"
+      },
+      {
+        "floor": 3,
+        "title": "見張り台の空白",
+        "incident": "見張り台から届く報告に同じ時間帯の空白がある。群れの移動と道の状態を比べ、見落とされた危険を探す。",
+        "resolution": "報告の空白に群れの通り道が重なり、交代する見張りが情報を引き継げるようになった。"
+      },
+      {
+        "floor": 4,
+        "title": "埋もれた荷車道",
+        "incident": "崩れた石壁の下に、古い荷車道の標石が見つかった。新しい地図と碑文を照合し、使える道だけを選び出す。",
+        "resolution": "古い道を丸ごと信じず、今の前線へつながる区間を確かめて地図へ戻した。"
+      },
+      {
+        "floor": 5,
+        "title": "境界の防毒幕",
+        "incident": "五層境界の前線で防毒幕が傷み、補給隊の出発が止まった。守護者への対抗策と、前線を支える修復を同時に進める。",
+        "resolution": "補給と実戦の記録が揃った。境界の主を倒すための出撃を、前線全体で支えられる。"
+      },
+      {
+        "floor": 6,
+        "title": "名のない埋葬地",
+        "incident": "道沿いの石標が埋葬地の境を示していた。掘り返す場所と残す場所を見極めながら、巡回路を通し直す。",
+        "resolution": "碑文の写しと迂回路を残し、記録のない場所を空白のまま踏み荒らすことは避けられた。"
+      },
+      {
+        "floor": 7,
+        "title": "切れた巻き上げ索",
+        "incident": "採掘用の索が切れ、前線に道具を届けられない。工房は修復材を求め、調査隊は周辺の危険種を追っている。",
+        "resolution": "修復に必要な材と移動記録を工房へ渡した。索を直す間にも使える迂回路が残った。"
+      },
+      {
+        "floor": 8,
+        "title": "旅人の余白",
+        "incident": "先行する旅人の地図に、わざと塗り残したような余白がある。危険の見落としか、通行を避けるための印かを調べる。",
+        "resolution": "余白の理由は一つではなかった。確かめた事実と推測を分けて、次の地図へ書き継いだ。"
+      },
+      {
+        "floor": 9,
+        "title": "鳴らない警鐘",
+        "incident": "前線の警鐘が鳴らず、群れの接近が伝わらなくなった。巡回報告と補給を集め、警報に頼り切らない守り方を整える。",
+        "resolution": "警鐘の修復とともに、見張り同士が直接報告を回す手順も残すことができた。"
+      },
+      {
+        "floor": 10,
+        "title": "黒鉄の総点検",
+        "incident": "境界の主への出撃前に、黒鉄の街道全体を点検する依頼が届いた。今までの地図と補給の記録を、一枚ずつ読み返す。",
+        "resolution": "ここまでに結んだ道が、決戦を支える攻略図になった。残る不確かな箇所も消さずに引き継ぐ。"
+      },
+      {
+        "floor": 11,
+        "title": "水門のずれ",
+        "incident": "水門の開閉記録と実際の水位が合わない。濡れた回廊を巡回し、調査員が同じ場所を測り直せる道を作る。",
+        "resolution": "比較できる観測点が地図に揃い、水位の変化を思い込みで処理せずに済むようになった。"
+      },
+      {
+        "floor": 12,
+        "title": "灯火の渡し場",
+        "incident": "渡し場の灯火が途切れ、どの桟橋へ物資を運べばよいか分からない。群れの活動と照明の空白を調べる。",
+        "resolution": "使える桟橋と危険な水路を分けて記録した。補給係は積み荷ごとに進路を選べる。"
+      },
+      {
+        "floor": 13,
+        "title": "沈んだ倉庫札",
+        "incident": "水没した倉庫の札だけが漂着した。中身を決めつけず、古い記録と今手に入る資源から補給計画を立て直す。",
+        "resolution": "失われた物資を当てにせず、今持ち帰れる資源で前線を支える計画へ更新した。"
+      },
+      {
+        "floor": 14,
+        "title": "湿原の測量杭",
+        "incident": "測量杭が動いたとの報告が続く。足場の変化なのか、別の危険が潜んでいるのかを、複数の道から確かめる。",
+        "resolution": "測量の基準と移動の危険を別々に記録し、一つの杭に頼らない調査へ切り替えた。"
+      },
+      {
+        "floor": 15,
+        "title": "深水圧の前線",
+        "incident": "五層境界の圧力変化で道具の故障が増えた。守護者への挑戦に備え、装備の点検と避難路の照合を進める。",
+        "resolution": "故障の報告と巡回記録がまとまり、四人で対処手順を確かめて出撃できる。"
+      },
+      {
+        "floor": 16,
+        "title": "錆びた伝声管",
+        "incident": "前線の伝声管が詰まり、連絡が届くまで時間がかかる。直接伝えに行ける道と、報告の写しを置く場所を探す。",
+        "resolution": "伝声管が使えなくても報告を引き継げるよう、経路と記録の置き方を揃えた。"
+      },
+      {
+        "floor": 17,
+        "title": "水際の避難標",
+        "incident": "かつて安全だった岸辺に水が迫っている。避難標をそのまま信じず、今の道と群れの動きに合わせて読み直す。",
+        "resolution": "安全の印にも確認日が必要だと分かった。地図には古い印と今回の調査を併記した。"
+      },
+      {
+        "floor": 18,
+        "title": "二重の航路図",
+        "incident": "同じ回廊を描いた航路図が食い違っている。正しい一枚を選ぶ前に、両方が何を基準にしたのかを調べる。",
+        "resolution": "互いの基準を照合できる写しが揃った。異なる水位の記録を混ぜずに進路を選べる。"
+      },
+      {
+        "floor": 19,
+        "title": "止まった揚水輪",
+        "incident": "揚水輪の停止で前線の床が沈み始めた。修復の準備と巡回を進め、物資を濡らさず運べる区間を確保する。",
+        "resolution": "修復を待つ間の運搬路も記録した。前線の備えを一つの装置だけに任せずに済む。"
+      },
+      {
+        "floor": 20,
+        "title": "水没街道の引継ぎ",
+        "incident": "次の境界へ向かう前に、水没街道の観測と補給を引き継いでほしいという依頼が来た。主への対抗準備も記録へ加える。",
+        "resolution": "今の水位と道の状態を揃えた攻略図ができた。境界の先へ行く者にも、戻る者にも役立てられる。"
+      },
+      {
+        "floor": 21,
+        "title": "根に消えた道標",
+        "incident": "道標が巨樹の根に覆われ、古い街道の位置が分からない。生態調査と碑文の写しから、今も通れる道を探す。",
+        "resolution": "根を傷めずに通れる区間を記録し、古い街道の名を新しい道へ無理に当てはめずに済んだ。"
+      },
+      {
+        "floor": 22,
+        "title": "胞子袋の破れ",
+        "incident": "防護用の袋が傷み、調査道具の手入れが追い付かない。修復材を届け、胞子の濃い区域を巡回記録から分ける。",
+        "resolution": "道具の修復だけでなく、補給のたびに状態を点検する手順が前線へ残った。"
+      },
+      {
+        "floor": 23,
+        "title": "森の音見図",
+        "incident": "姿が見えない群れの音を記した調査図が見つかった。音だけで敵を決めつけず、実際の活動域と照合する。",
+        "resolution": "聞こえた音と確認できた生態を別に書き残し、調査図の精度を少しずつ高められる。"
+      },
+      {
+        "floor": 24,
+        "title": "渡し場の根橋",
+        "incident": "渡し場へ続く根橋に傷みが見つかった。通行の集中を避けるため、迂回路と前線の補給を調べる。",
+        "resolution": "根橋に頼り切らない巡回路ができた。修復中も前線へ必要な物資を届けられる。"
+      },
+      {
+        "floor": 25,
+        "title": "苗床の大章",
+        "incident": "二十五層の境界で、複数の群れが同じ苗床へ向かっている。通常の巡回を超えた調査と、長い決戦の準備が必要だ。",
+        "resolution": "群れ、碑文、補給路を結んだ調査記録が揃った。分からない部分も残したまま、大章の主へ挑む。"
+      },
+      {
+        "floor": 26,
+        "title": "枯れ枝の観測所",
+        "incident": "観測所の屋根が枯れ枝に埋まり、集めた記録が散らばった。写しを照合しながら、新しい観測経路を作る。",
+        "resolution": "失われた記録を想像で埋めず、確かめ直せる地点を攻略図へ加えた。"
+      },
+      {
+        "floor": 27,
+        "title": "苦い薬草の道",
+        "incident": "薬草の育つ場所で危険種の目撃が増えた。採れる量を当てにする前に、安全に調べ続けられる道を確保する。",
+        "resolution": "薬草の情報と危険種の活動域が同じ図にまとまり、支援役も補給を計画しやすくなった。"
+      },
+      {
+        "floor": 28,
+        "title": "木肌の書き置き",
+        "incident": "木肌に残された書き置きが、碑文の一節と似ている。誰の言葉かを断定せず、場所と前後の記録を集める。",
+        "resolution": "写しと採取地点を揃えて記録係へ渡した。言葉だけが一人歩きしないよう、出典も残す。"
+      },
+      {
+        "floor": 29,
+        "title": "胞子風の境目",
+        "incident": "風向きが変わる境目で調査隊の報告が食い違う。前線の道と群れの活動を、同じ条件で調べ直す。",
+        "resolution": "調べた条件を揃えることで、危険の増減を比較できる報告になった。"
+      },
+      {
+        "floor": 30,
+        "title": "巨樹の巡回帳",
+        "incident": "境界の決戦に向け、巨樹林の巡回帳をまとめる依頼が来た。装備と補給の準備も、それぞれの記録と照らし合わせる。",
+        "resolution": "仲間の得意な役割と道の危険を一緒に確認できる攻略帳が完成した。"
+      },
+      {
+        "floor": 31,
+        "title": "冷却路の蒸気",
+        "incident": "冷却路から蒸気があふれ、標識が読めない。工房へ修復材を届ける間に、見通しの悪い道を調べ直す。",
+        "resolution": "修復と迂回の両方を記録し、装置が直るまで前線を孤立させずに済む。"
+      },
+      {
+        "floor": 32,
+        "title": "坑夫の交代表",
+        "incident": "坑夫の交代表と実際の作業路が合っていない。人の行き先を決めつけず、前線の記録と道の状態を確認する。",
+        "resolution": "作業路と報告先を照合できる表が揃い、引き継ぎの漏れを減らせるようになった。"
+      },
+      {
+        "floor": 33,
+        "title": "熔鉱炉の余熱",
+        "incident": "止まったはずの炉に余熱が残る。危険種の動きと工房の報告を比べ、近づける場所を慎重に選ぶ。",
+        "resolution": "熱の観測と移動経路を分けて残した。次の調査が同じ危険を繰り返さずに済む。"
+      },
+      {
+        "floor": 34,
+        "title": "運搬橋の黒い砂",
+        "incident": "運搬橋に見慣れない砂が積もり、積み荷の通りが悪くなった。由来を断定せず、周辺の生態と地層を調べる。",
+        "resolution": "砂の採取地点と危険種の目撃が記録に揃い、修復の判断材料が増えた。"
+      },
+      {
+        "floor": 35,
+        "title": "炉壁の境界線",
+        "incident": "五層境界の炉壁で亀裂が広がっている。主への挑戦を急ぐ前に、前線の補強と対抗装備の点検を進める。",
+        "resolution": "出撃路と退路、装備と補給の準備が揃った。境界の異変を記録に残して決戦へ向かう。"
+      },
+      {
+        "floor": 36,
+        "title": "灰に隠れた目印",
+        "incident": "灰で目印が見えず、巡回隊が同じ分岐を通り過ぎてしまう。地図だけでなく、確認しやすい手掛かりも集める。",
+        "resolution": "分岐ごとの特徴を添えた地図になり、視界が悪い日も道を確認しやすくなった。"
+      },
+      {
+        "floor": 37,
+        "title": "空になった工具箱",
+        "incident": "前線の工具が足りず、修理が後回しになっている。修復材と運搬費を届け、危険な道の点検も進める。",
+        "resolution": "補給の記録に工具の点検を加えた。故障を見つけた時に報告を戻す手順も決まった。"
+      },
+      {
+        "floor": 38,
+        "title": "廃坑の通気図",
+        "incident": "古い通気図に、今は塞がれた道が描かれている。碑文と現在の巡回を照合し、危険な近道を見分ける。",
+        "resolution": "古い図の価値を残しながら、現在は通れない区間をはっきり記した。"
+      },
+      {
+        "floor": 39,
+        "title": "炭火の連絡所",
+        "incident": "連絡所の火が途切れ、前線からの報告が遅れている。代わりに足を運べる経路と、報告の置き場所を確保する。",
+        "resolution": "連絡所が止まっても情報を残せるよう、複数の引き継ぎ方が攻略図に加わった。"
+      },
+      {
+        "floor": 40,
+        "title": "灼熱街道の決算",
+        "incident": "次の境界を越える前に、修復と生態調査の成果を照合する。主への出撃を支える物資と手順を整えたい。",
+        "resolution": "巡回を重ねた意味が一つの攻略帳にまとまり、四人で決戦への準備を確認できた。"
+      },
+      {
+        "floor": 41,
+        "title": "雪の下の足跡",
+        "incident": "雪で足跡が消え、どの道が使われていたか分からない。古い記録と今の群れの動きから、安全な進路を調べる。",
+        "resolution": "足跡だけに頼らず確認できる地図が残り、後続隊も自分で道を選べるようになった。"
+      },
+      {
+        "floor": 42,
+        "title": "凍った配給庫",
+        "incident": "配給庫の扉が凍り、前線の備えを取り出せない。工房へ修復材を届け、別の補給路も確保する。",
+        "resolution": "修復を待つ間にも物資を回せるよう、前線の補給計画を組み直した。"
+      },
+      {
+        "floor": 43,
+        "title": "風雪の観測杭",
+        "incident": "観測杭の数値が日ごとに大きく変わる。測る場所と条件を揃え、群れの活動も同じ記録へ加える。",
+        "resolution": "測定条件と巡回経路が揃い、数字だけが切り離されない観測記録になった。"
+      },
+      {
+        "floor": 44,
+        "title": "白い分岐標",
+        "incident": "雪の反射で分岐標が見分けにくい。碑文と地形の特徴を調べ、文字以外の手掛かりも記録する。",
+        "resolution": "色や明るさだけに頼らない手掛かりを地図へ書き足し、帰還路を確かめやすくした。"
+      },
+      {
+        "floor": 45,
+        "title": "吹雪の前哨戦",
+        "incident": "五層境界の吹雪で前線が分断されかけている。装備、補給、交代の手順を揃えてから守護者へ向かう。",
+        "resolution": "四人それぞれの備えと役割を照合した。境界を越える出撃を、前線の記録が支える。"
+      },
+      {
+        "floor": 46,
+        "title": "氷の渡り板",
+        "incident": "氷上の渡り板が傷み、物資の運搬に危険が増えた。修復と迂回の両方を調べ、使い分けられるようにする。",
+        "resolution": "板を直すだけでなく、通れない時に選べる道を残すことができた。"
+      },
+      {
+        "floor": 47,
+        "title": "消えかけた測量線",
+        "incident": "測量線が雪に埋まり、古い地図と現在地がずれ始めた。碑文の位置も使って調査の基準を作り直す。",
+        "resolution": "比較の基準が攻略図に戻り、次の巡回も同じ場所から確かめ直せる。"
+      },
+      {
+        "floor": 48,
+        "title": "救護幕の重み",
+        "incident": "雪の重みで救護幕が傷み、野営の準備が進まない。修復材を届け、周囲の危険種を調べてほしい。",
+        "resolution": "救護の準備と周囲の情報が揃い、休息と前進を相談できる拠点になった。"
+      },
+      {
+        "floor": 49,
+        "title": "凍湖の反響",
+        "incident": "凍湖で聞こえる反響が調査の合図を紛らわせる。音の記録と実際の群れを、別々に確かめながら進む。",
+        "resolution": "反響と目撃を混同しない記録ができた。伝え方も確かめ直して前線へ残す。"
+      },
+      {
+        "floor": 50,
+        "title": "氷雪の大観測",
+        "incident": "五十層の大きな境界へ向け、観測と補給の記録を総覧する。長い決戦に耐えるため、四人の備えも見直す。",
+        "resolution": "前線の記録と碑文の写しが一つに揃った。解けていない謎を抱えたまま、大章の門へ向かう。"
+      },
+      {
+        "floor": 51,
+        "title": "焼けた避雷柱",
+        "incident": "避雷柱が焼け、浮島の運搬路が使いづらくなった。修復材と観測記録を集め、雷の通り道を調べる。",
+        "resolution": "設備の修復と危険な区間の記録が揃い、同じ道を無条件に安全だと扱わずに済む。"
+      },
+      {
+        "floor": 52,
+        "title": "浮島の索渡し",
+        "incident": "島同士を結ぶ索が傷み、前線の荷が滞っている。索の修復を支えつつ、代わりに使える進路も探す。",
+        "resolution": "一つの索に頼らない補給図ができた。島ごとの報告も引き継げるようになった。"
+      },
+      {
+        "floor": 53,
+        "title": "雷鳴の時刻表",
+        "incident": "雷鳴を頼りにした連絡の時刻表が合わなくなった。記録と巡回を照らし合わせ、合図のずれを調べる。",
+        "resolution": "合図を受けた時の条件を添えるようにし、前線で報告を比較できるようになった。"
+      },
+      {
+        "floor": 54,
+        "title": "石像の見張り番",
+        "incident": "見張り台の石像が別の道を指しているように見える。推測で進路を変えず、碑文と今の地形を調べる。",
+        "resolution": "石像が示すものと現在の道を分けて記録し、調査を続ける手掛かりとして残した。"
+      },
+      {
+        "floor": 55,
+        "title": "雷雲の境界戦",
+        "incident": "五層境界で落雷の影響が強まり、巡回の失敗が増えている。前線を立て直し、実戦の手順も点検する。",
+        "resolution": "落雷への備えと四人の交代手順を照合した。境界の主へ挑むための記録が揃った。"
+      },
+      {
+        "floor": 56,
+        "title": "帯電した桟橋",
+        "incident": "桟橋で道具の不調が続いている。工房の報告と群れの活動を比べ、物資を運ぶ時間と経路を見直す。",
+        "resolution": "不調の出た場所を共有し、補給のたびに状態を確かめる手順を加えた。"
+      },
+      {
+        "floor": 57,
+        "title": "欠けた方位盤",
+        "incident": "方位盤が欠け、同じ道を指しているのか確信が持てない。碑文と地形の特徴から進路を照合する。",
+        "resolution": "方位盤だけに依存しない攻略図になり、次の調査で確かめる箇所も整理できた。"
+      },
+      {
+        "floor": 58,
+        "title": "神殿の雨樋",
+        "incident": "神殿の雨樋が壊れ、保管した道具が傷んでいる。修復を支援し、道具を守れる野営の場所も調べる。",
+        "resolution": "修復と保管の両方に手を入れ、調査を続けるための備えが前線へ戻った。"
+      },
+      {
+        "floor": 59,
+        "title": "空白の浮島図",
+        "incident": "浮島図に、どの調査隊も記入していない一角がある。危険種と碑文の情報から、近づける道を調べる。",
+        "resolution": "分からない場所を残したまま、そこへ調べに行くための道と準備を記録した。"
+      },
+      {
+        "floor": 60,
+        "title": "雷雲街道の引継ぎ",
+        "incident": "境界の決戦へ向け、避雷と運搬の記録を一つにまとめる。長く使った装備も、それぞれの戦い方に合わせて点検する。",
+        "resolution": "前線と迷宮の報告を照合した攻略帳ができた。四人で不足を確かめ、守護者へ向かう。"
+      },
+      {
+        "floor": 61,
+        "title": "漂流船の名札",
+        "incident": "流れ着いた名札と前線の記録が一致しない。持ち主を決めつけず、場所と周囲の危険を調べて写しを残す。",
+        "resolution": "名札が見つかった条件を記録に添えた。推測を事実として伝えず、次の調査へつなぐ。"
+      },
+      {
+        "floor": 62,
+        "title": "鎮魂灯の油皿",
+        "incident": "鎮魂灯が消え、運搬路の目印が途切れた。修復材を届け、灯がなくても確かめられる道を探す。",
+        "resolution": "灯の修復と道の特徴を併記し、前線の目印を一つだけに任せずに済むようになった。"
+      },
+      {
+        "floor": 63,
+        "title": "朽ちた渡し船",
+        "incident": "渡し船が使えなくなり、前線への荷が滞っている。周辺の群れを調べ、別の運搬計画を作る。",
+        "resolution": "運搬できる物と道を照合した図が揃い、無理に古い航路を使わずに済む。"
+      },
+      {
+        "floor": 64,
+        "title": "海霧の伝令帳",
+        "incident": "伝令帳の報告に、海霧で確認できなかった箇所が多い。確実な目撃と推測を分けて調べ直す。",
+        "resolution": "確認した場所を順に書き足し、曖昧な報告からでも調査を続けられる帳面になった。"
+      },
+      {
+        "floor": 65,
+        "title": "呪縛の前線",
+        "incident": "五層境界の影響で前線の立て直しが難しくなっている。支援の手順と備蓄を見直し、守護者への道を確かめる。",
+        "resolution": "誰か一人の備えに頼らず、四人それぞれが対処を選べる攻略記録が整った。"
+      },
+      {
+        "floor": 66,
+        "title": "沈まない積み荷",
+        "incident": "漂う積み荷が、流れの記録と違う場所で見つかる。由来を断定せず、周辺の生態と地形を調べる。",
+        "resolution": "発見場所と流れの記録を揃え、積み荷の噂だけで進路を決めないようにした。"
+      },
+      {
+        "floor": 67,
+        "title": "船団の交差路",
+        "incident": "複数の古い航路が交差し、今使える道が分かりにくい。前線と迷宮の報告を照合する。",
+        "resolution": "航路ごとの危険と確認地点を分け、行き先に合わせて道を選べるようになった。"
+      },
+      {
+        "floor": 68,
+        "title": "返らなかった鐘音",
+        "incident": "連絡の鐘が届かない区域がある。音だけに頼らず報告を残せる場所と、そこへ通う道を調べる。",
+        "resolution": "鐘が聞こえない時にも引き継げる記録を作り、前線の連絡を補強した。"
+      },
+      {
+        "floor": 69,
+        "title": "死海の保管庫",
+        "incident": "保管庫に残された古い記録が湿り、読めなくなりつつある。碑文と現在の巡回を照らし合わせて写しを残す。",
+        "resolution": "読めた部分と不明な部分を分けて残した。失われる前に調査の続きへ渡すことができる。"
+      },
+      {
+        "floor": 70,
+        "title": "鎮魂街道の決戦録",
+        "incident": "境界を越えるため、船団の航路と前線の備えを総点検する。守護者への対抗策も、実戦の記録から確かめたい。",
+        "resolution": "巡回、補給、仲間の役割が一枚の攻略図に揃い、四人で決戦へ向かう準備ができた。"
+      },
+      {
+        "floor": 71,
+        "title": "鏡に映らない標識",
+        "incident": "鏡面回廊で標識の見え方が食い違う。反射だけで道を決めず、地形と碑文から確かめ直す。",
+        "resolution": "実際に通った道と反射に見えた道を別に記録し、攻略図を読み違えにくくした。"
+      },
+      {
+        "floor": 72,
+        "title": "割れた採光筒",
+        "incident": "採光筒が割れ、結晶の道具の点検が進まない。工房へ素材を届け、暗い区間の巡回も重ねる。",
+        "resolution": "修復と点検の記録が揃い、明るさが変わっても道を確認できる手掛かりが残った。"
+      },
+      {
+        "floor": 73,
+        "title": "二つの足音",
+        "incident": "同じ足音が別の方向から聞こえるという報告がある。危険種の実際の活動域と、反響の記録を比べる。",
+        "resolution": "聞こえたことと見たことを分けることで、次の調査でも比較できる記録になった。"
+      },
+      {
+        "floor": 74,
+        "title": "虹彩の補給帳",
+        "incident": "結晶の色を目印にした補給帳が読みにくくなった。色に頼らない区別と、現在の運搬路を調べる。",
+        "resolution": "形と場所の特徴も加えた補給帳になり、違う見え方の報告を共有しやすくした。"
+      },
+      {
+        "floor": 75,
+        "title": "鏡面の大章",
+        "incident": "七十五層の境界で、調査図どうしの食い違いが増えている。長い決戦に備え、実際の道と記録を丹念に照合する。",
+        "resolution": "確かめた事実と残る疑問を分けた攻略帳が揃った。鏡に映るものだけを頼りにせず、大章の門へ進む。"
+      },
+      {
+        "floor": 76,
+        "title": "結晶管のひび",
+        "incident": "結晶管のひびで前線の道具が安定しない。修復材を届け、危険の出方を巡回記録へ残す。",
+        "resolution": "故障の位置と使い方を合わせて記録し、工房へ戻すべき道具を見分けやすくした。"
+      },
+      {
+        "floor": 77,
+        "title": "曇った写し鏡",
+        "incident": "碑文を写す鏡が曇り、読み取りに差が出ている。断片を勝手に補わず、別の記録と照合する。",
+        "resolution": "読めた範囲と比較に使った記録を残し、推測だけが広まることを防いだ。"
+      },
+      {
+        "floor": 78,
+        "title": "交わる屈折線",
+        "incident": "屈折した光を目印にすると別の回廊へ着いてしまう。地形を基準に、前線までの経路を調べ直す。",
+        "resolution": "光の見え方が変わっても確かめられる攻略図になり、巡回の引き継ぎがしやすくなった。"
+      },
+      {
+        "floor": 79,
+        "title": "欠けた水晶目録",
+        "incident": "工房の目録が欠け、どの材料が不足しているか曖昧になった。手に入る資源と調査記録から補給を組み直す。",
+        "resolution": "目録を想像で埋めず、確保した物資と必要な物資を分けて前線へ伝えた。"
+      },
+      {
+        "floor": 80,
+        "title": "鏡面街道の総覧",
+        "incident": "次の境界に備え、鏡面回廊の巡回と装備を総点検する。主への対抗手順も、四人で実際に確かめる。",
+        "resolution": "反射に惑わされず道と危険を伝えられる攻略記録が揃い、守護者へ向かう準備ができた。"
+      },
+      {
+        "floor": 81,
+        "title": "宙に浮く測量点",
+        "incident": "測量の基準にした石が宙へ浮き、古い地図と現在地が合わなくなった。位置の変わらない手掛かりを探す。",
+        "resolution": "基準を選んだ理由も地図へ残し、別の調査隊が同じ条件で確認できるようになった。"
+      },
+      {
+        "floor": 82,
+        "title": "重力錘の不足",
+        "incident": "前線を支える錘の修復が追い付かない。物資を届けながら、装置に頼れない場合の運搬路も探す。",
+        "resolution": "修復計画と迂回の記録が揃い、一つの装置が止まっても準備を選べるようになった。"
+      },
+      {
+        "floor": 83,
+        "title": "上下の入れ替わる図",
+        "incident": "同じ回廊を上下逆に描いた報告が届いた。誤りと決めつける前に、書いた時の条件を調べる。",
+        "resolution": "条件と見え方を併記した地図になり、食い違う報告を比較する手掛かりが残った。"
+      },
+      {
+        "floor": 84,
+        "title": "空中橋の継ぎ目",
+        "incident": "空中橋の継ぎ目にずれが見つかった。前線と迷宮の両側から調べ、使える区間を確かめる。",
+        "resolution": "橋の修復を支える情報と、通れない時の道を合わせて記録できた。"
+      },
+      {
+        "floor": 85,
+        "title": "断裂する境界",
+        "incident": "五層境界で重力の乱れが強まっている。装備と手順を揃え、守護者へ向かう前線を確保する。",
+        "resolution": "変化の大きい道でも役割を確認できる攻略図ができた。四人で備えを見直して出撃する。"
+      },
+      {
+        "floor": 86,
+        "title": "浮遊する保管棚",
+        "incident": "保管棚が動き、必要な道具を取り出すのに支障が出た。修復と整理を支え、運搬路も確認する。",
+        "resolution": "道具を置く場所だけでなく、確認して引き継ぐ手順も前線の記録へ加えた。"
+      },
+      {
+        "floor": 87,
+        "title": "戻る伝令の影",
+        "incident": "伝令が来た道を見失うという報告が続く。影の見え方を目印にせず、地形と記録を照合する。",
+        "resolution": "見え方の変化と実際の道を分けて残し、帰還路を確かめる材料が増えた。"
+      },
+      {
+        "floor": 88,
+        "title": "崩れない階段",
+        "incident": "支えを失った階段が残り続けている。安全だと決めつけず、周辺の生態と碑文から調査を進める。",
+        "resolution": "分からない構造を無理に説明せず、近づける区間と確認したことを地図へ残した。"
+      },
+      {
+        "floor": 89,
+        "title": "空中都市の道案内",
+        "incident": "古い案内図と現在の通路が大きく異なる。使われなくなった名称も残しながら、前線の道を調べ直す。",
+        "resolution": "古い記録を読むための手掛かりと、今進むための地図を一緒に引き継げるようになった。"
+      },
+      {
+        "floor": 90,
+        "title": "虚空街道の決戦図",
+        "incident": "境界の主に備え、重力観測と補給の記録をまとめ直す。地上へ近づく期待も、確認した事実と分けて語りたい。",
+        "resolution": "期待と備えの両方を四人で確かめた。積み重ねた攻略記録を持ち、守護者の門へ向かう。"
+      },
+      {
+        "floor": 91,
+        "title": "紅玉炉の灰",
+        "incident": "紅玉炉の灰が前線へ降り、道具と標識が傷み始めた。修復を支え、主の影響が及ぶ道を調べる。",
+        "resolution": "修復した物と残る危険を分けて記録し、次の巡回へ備えを引き継いだ。"
+      },
+      {
+        "floor": 92,
+        "title": "消えない足元灯",
+        "incident": "古い足元灯が消えずに残っている。使える道の印かどうかを、周囲の生態と実際の巡回から確かめる。",
+        "resolution": "灯があることと安全であることを分けて記録し、進む者が判断できる攻略図へ戻した。"
+      },
+      {
+        "floor": 93,
+        "title": "螺旋の荷札",
+        "incident": "同じ荷札が別の回廊から届く。運搬の記録を揃え、物資が迷いやすい分岐を調べてほしい。",
+        "resolution": "分岐ごとの受け渡し先を確かめ、長い補給線のどこを見直すべきか記録できた。"
+      },
+      {
+        "floor": 94,
+        "title": "沈黙した管制室",
+        "incident": "前線の管制室から連絡がなくなった。記録の写しと巡回路を確保し、連絡が途切れても情報を残せるようにする。",
+        "resolution": "一か所に集めるだけでなく、前線へ記録を渡す手順も攻略帳へ加えた。"
+      },
+      {
+        "floor": 95,
+        "title": "最後の境界隊",
+        "incident": "五層境界の決戦を前に、補給隊から総点検の依頼が届いた。主へ向かう道と帰還する道を、同じ重さで確かめる。",
+        "resolution": "四人の備えと前線の支えが揃った。先へ進むためだけでなく、戻るための記録も持って出撃する。"
+      },
+      {
+        "floor": 96,
+        "title": "折り返された号令",
+        "incident": "号令が別の回廊で繰り返され、前線の判断が混乱している。音の記録と実際の危険を分けて調べ直す。",
+        "resolution": "聞こえた順序と確認した場所を揃え、四人で判断を共有できる報告へまとめた。"
+      },
+      {
+        "floor": 97,
+        "title": "磨り減った転移標",
+        "incident": "転移標の刻みが薄れ、古い移動記録を読み取りにくい。碑文と現在の道を照合して写しを残す。",
+        "resolution": "読めない部分を残したまま、今確かめられる経路を記録した。無理な近道を選ばずに済む。"
+      },
+      {
+        "floor": 98,
+        "title": "終幕前の備蓄庫",
+        "incident": "終幕の階梯へ向かう物資が集まり、前線の保管が追い付かない。工房と巡回の報告を整理し、必要な備えを見直す。",
+        "resolution": "物資だけでなく、どの道で誰へ引き継ぐかまで整った。長い攻略の最後へ備えることができる。"
+      },
+      {
+        "floor": 99,
+        "title": "百層へ渡す手記",
+        "incident": "次の層へ持っていく手記をまとめる依頼が来た。分からなかったことも含め、ここまでの道を記録へ残す。",
+        "resolution": "答えの出たことと残る謎を分けた手記ができた。四人はそれぞれの経験を持って、最後の層へ進む。"
+      },
+      {
+        "floor": 100,
+        "title": "最後の帰還名簿",
+        "incident": "最終の大章に備え、帰還を支える名簿と攻略記録を揃える。勝利だけを予定に書かず、四人が戻るための道も確かめたい。",
+        "resolution": "補給と地図、装備と役割が一つに揃った。私は帰還の予定を記し、四人で最後の守護者へ向かう。"
+      }
+    ]
+  },
+  "campaignQuests": [
+    {
+      "id": "Q_F007_SUPPLY_1",
+      "floor": 7,
+      "chain": "SUPPLY",
+      "step": 1,
+      "title": "第7層 切れた巻き上げ索：巡回路に残された印",
+      "briefing": "採掘用の索が切れ、前線に道具を届けられない。工房は修復材を求め、調査隊は周辺の危険種を追っている。\n巨石の遺跡群から補給隊の標識が消えた。崩れた坑道へ通じる道を調べ、行き交う脅威を減らしてほしい。",
+      "completion": "巡回図に安全な道と危険な道を書き分けた。補給係は防毒幕の修復へ人手を回せる。",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "EXPLORE",
+          "spot": 1,
+          "required": 80
+        },
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_NORMAL_WINS",
+          "required": 30
+        }
+      ],
+      "reward": {
+        "col": 346,
+        "lowOre": 2,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_SUPPLY_2",
+      "floor": 7,
+      "chain": "SUPPLY",
+      "step": 2,
+      "title": "第7層 工房へ渡す修復材",
+      "briefing": "防毒幕の修復に使う鉱石と運搬費を、街の補給係へ届ける。仲間それぞれの財布には手を付けず、私の持ち分から用意する。",
+      "completion": "防毒幕の修復が始まった。{ally_tank}は搬送役と前線の交代手順を決め、私は次の巡回へ向かう。",
+      "prerequisite": "Q_F007_SUPPLY_1",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "DELIVERY",
+          "col": 692,
+          "lowOre": 12,
+          "midOre": 0
+        }
+      ],
+      "reward": {
+        "col": 346,
+        "lowOre": 2,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_SUPPLY_3",
+      "floor": 7,
+      "chain": "SUPPLY",
+      "step": 3,
+      "title": "第7層 前線へ届く足音",
+      "briefing": "攻城前線：破城の陣に物資を届け切るため、周囲の道を確保し、現地で通用する武器を点検する。",
+      "completion": "補給係から前線へ到着の報告が届いた。{ally_heal}は各自の薬袋を確かめ、四人で次の出発日を決めた。",
+      "prerequisite": "Q_F007_SUPPLY_2",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "EXPLORE",
+          "spot": 2,
+          "required": 100
+        },
+        {
+          "kind": "WEAPON",
+          "required": 5
+        }
+      ],
+      "reward": {
+        "col": 692,
+        "lowOre": 2,
+        "midOre": 1,
+        "soulDust": 2
+      }
+    },
+    {
+      "id": "Q_F007_ECOLOGY_1",
+      "floor": 7,
+      "chain": "ECOLOGY",
+      "step": 1,
+      "title": "第7層 群れの移動を追う",
+      "briefing": "石造迷宮・黒鉄荒野腐食粘体と石造迷宮・黒鉄荒野腐食粘体の活動が崩れた坑道で重なっている。両方の群れを調べ、移動の変化を記録する。",
+      "completion": "二つの群れの動きに、灼熱煤煙ガスの影響が見えた。{ally_dps}は危険種の通り道を地図へ記した。",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_KILL_ENEMY_F007_0",
+          "required": 12,
+          "label": "石造迷宮・黒鉄荒野腐食粘体"
+        },
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_KILL_ENEMY_F007_1",
+          "required": 12,
+          "label": "石造迷宮・黒鉄荒野腐食粘体"
+        }
+      ],
+      "reward": {
+        "col": 346,
+        "lowOre": 2,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_ECOLOGY_2",
+      "floor": 7,
+      "chain": "ECOLOGY",
+      "step": 2,
+      "title": "第7層 危険種の巣を断つ",
+      "briefing": "巨石の遺跡群で紅蓮の死霊・怨霊騎士の脅威を減らす。討伐のたび、逃げ道と補給路を確かめながら記録を重ねる。",
+      "completion": "前線と外縁の間を行き来できるようになった。次は迷宮側から流れ込む脅威を止める。",
+      "prerequisite": "Q_F007_ECOLOGY_1",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_KILL_ENEMY_F007_4",
+          "required": 7,
+          "label": "紅蓮の死霊・怨霊騎士"
+        }
+      ],
+      "reward": {
+        "col": 692,
+        "lowOre": 2,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_ECOLOGY_3",
+      "floor": 7,
+      "chain": "ECOLOGY",
+      "step": 3,
+      "title": "第7層 迷宮側の脅威を除く",
+      "briefing": "白夜の亜竜・結晶竜が迷宮の出入口を脅かす。古代鍛冶炉の動力室の外縁も調べ、封印へ向かう道と主へ直行する道を比較する。",
+      "completion": "迷宮の出入口を確保した。封印へ向かうか、そのまま主へ挑むかは、四人の判断に委ねられる。",
+      "prerequisite": "Q_F007_ECOLOGY_2",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_KILL_ENEMY_F007_5",
+          "required": 7,
+          "label": "白夜の亜竜・結晶竜"
+        },
+        {
+          "kind": "EXPLORE",
+          "spot": 3,
+          "required": 80
+        }
+      ],
+      "reward": {
+        "col": 692,
+        "lowOre": 2,
+        "midOre": 1,
+        "soulDust": 2
+      }
+    },
+    {
+      "id": "Q_F007_ARCHIVE_1",
+      "floor": 7,
+      "chain": "ARCHIVE",
+      "step": 1,
+      "title": "第7層 欠けた碑文の写し",
+      "briefing": "崩れた坑道に残された碑文を写し、今の地図と照らし合わせる。古い地名と新しい道の食い違いを見つけたい。",
+      "completion": "一枚の写しでは結論は出ない。私は調べた場所を書き足し、記録係へ手渡した。",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "EXPLORE",
+          "spot": 1,
+          "required": 100
+        },
+        {
+          "kind": "COUNTER",
+          "key": "monoliths",
+          "required": 1
+        }
+      ],
+      "reward": {
+        "col": 346,
+        "lowOre": 2,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_ARCHIVE_2",
+      "floor": 7,
+      "chain": "ARCHIVE",
+      "step": 2,
+      "title": "第7層 四人で確かめる手順",
+      "briefing": "破砕の石碑祠を調べながら、受け流し、交代、弱点への体幹攻撃を実戦で試す。四人それぞれの判断で立て直せる手順を探す。",
+      "completion": "{ally_tank}が受け止め、{ally_dps}が交代を提案し、{ally_heal}が次の一手を支える。私は試した手順を記録した。",
+      "prerequisite": "Q_F007_ARCHIVE_1",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "EXPLORE",
+          "spot": 4,
+          "required": 80
+        },
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_TACTICS",
+          "required": 22
+        }
+      ],
+      "reward": {
+        "col": 346,
+        "lowOre": 2,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_ARCHIVE_3",
+      "floor": 7,
+      "chain": "ARCHIVE",
+      "step": 3,
+      "title": "第7層 決戦路の照合",
+      "briefing": "巨神兵の地下工場の道筋と巡回記録を照らし合わせる。大扉を見つけるだけでなく、出撃と帰還を支える記録を揃えてほしい。",
+      "completion": "巡回と補給、生態調査と碑文が一枚の攻略図にまとまった。私は{boss_name}へ向かう最後の道を確かめる。\n修復に必要な材と移動記録を工房へ渡した。索を直す間にも使える迂回路が残った。",
+      "prerequisite": "Q_F007_ARCHIVE_2",
+      "requiredForBoss": true,
+      "objectives": [
+        {
+          "kind": "EXPLORE",
+          "spot": 5,
+          "required": 100
+        },
+        {
+          "kind": "COUNTER",
+          "key": "monoliths",
+          "required": 2
+        },
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_NORMAL_WINS",
+          "required": 120
+        }
+      ],
+      "reward": {
+        "col": 692,
+        "lowOre": 2,
+        "midOre": 1,
+        "soulDust": 2
+      }
+    },
+    {
+      "id": "Q_F007_COMPANION_1",
+      "floor": 7,
+      "chain": "COMPANION",
+      "step": 1,
+      "title": "第7層 野営の食卓",
+      "briefing": "崩れた坑道を歩く日の合間に、手に入れた食材で野営食を作る。急ぐ日にも、四人で準備を話す時間を取ろう。",
+      "completion": "温かな食事を囲み、それぞれが今日見つけたことを話した。明日は違う進路も試せそうだ。",
+      "requiredForBoss": false,
+      "objectives": [
+        {
+          "kind": "COUNTER",
+          "key": "QUEST_MEALS",
+          "required": 2
+        }
+      ],
+      "reward": {
+        "col": 346,
+        "lowOre": 3,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_COMPANION_2",
+      "floor": 7,
+      "chain": "COMPANION",
+      "step": 2,
+      "title": "第7層 帰らなかった調査員",
+      "briefing": "先行調査隊の帰還が遅れている。救援信号を見つけたら、護衛対象を生かしたまま危険地帯を抜けてほしい。",
+      "completion": "救出した調査員から、まだ地図にない道の話を聞いた。四人の次の調査に役立てよう。",
+      "prerequisite": "Q_F007_COMPANION_1",
+      "requiredForBoss": false,
+      "objectives": [
+        {
+          "kind": "COUNTER",
+          "key": "vipSurvived",
+          "required": 1
+        }
+      ],
+      "reward": {
+        "col": 692,
+        "lowOre": 3,
+        "midOre": 0,
+        "soulDust": 0
+      }
+    },
+    {
+      "id": "Q_F007_COMPANION_3",
+      "floor": 7,
+      "chain": "COMPANION",
+      "step": 3,
+      "title": "第7層 次の一歩のために",
+      "briefing": "{boss_name}との戦いを終えたら、四人でこの層の記録を読み返す。残した依頼と次の層へ持っていく準備を確かめよう。",
+      "completion": "{ally_dps}、{ally_tank}、{ally_heal}と、私たち四人の仕事を振り返った。この層で結んだ道は、後から来る者にも残る。",
+      "prerequisite": "Q_F007_COMPANION_2",
+      "requiredForBoss": false,
+      "objectives": [
+        {
+          "kind": "BOSS",
+          "required": 2
+        }
+      ],
+      "reward": {
+        "col": 1038,
+        "lowOre": 3,
+        "midOre": 1,
+        "soulDust": 2
+      }
+    }
+  ],
+  "reachableCombatRules": {
+    "version": "1.0.0",
+    "minimumTelegraphCounts": 6,
+    "openingBreakResistanceCounts": 20,
+    "normalWeightBps": 30000,
+    "frontPressureDamageBps": 6000,
+    "unsealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 9033,
+      "waitBps": 4472,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    },
+    "sealed": {
+      "openingPartyWaitCounts": 0,
+      "damageBps": 13580,
+      "waitBps": 10000,
+      "frontPressureWeight": 0,
+      "gimmickWeightBps": 10000,
+      "frontPressureDamageBps": 6000
+    }
+  },
+  "encounterRulesetVersion": "1.0.0",
+  "encounters": {
+    "rules": {
+      "version": "1.0.0",
+      "escapeCounts": 25,
+      "goldenBugChance": 0.01,
+      "rareSpots": [
+        "SPOT_02_FIELD",
+        "SPOT_06_LABYRINTH"
+      ],
+      "rareDefMultiplier": 3,
+      "rareAgiMultiplier": 1.6,
+      "rareEvadeBps": 4500,
+      "goldenBugSkeleton": "SKEL_INSECT",
+      "goldenBugReward": {
+        "colMultiplier": [
+          8,
+          10
+        ],
+        "lowOre": [
+          6,
+          10
+        ],
+        "midOre": [
+          3,
+          5
+        ],
+        "highOre": [
+          1,
+          2
+        ]
+      },
+      "redReward": {
+        "colMultiplier": [
+          6,
+          8
+        ],
+        "lowOre": [
+          2,
+          4
+        ],
+        "midOre": [
+          2,
+          3
+        ],
+        "highOre": [
+          0,
+          1
+        ]
+      },
+      "blackChestAffixChance": 0.25,
+      "blackChestAffix": "DECISIVE",
+      "redAffix": "BETRAYER",
+      "vipTargetChance": 0.5,
+      "vipInitialHpBps": 6000,
+      "vipReconDepths": 3,
+      "partHighOreReward": 1,
+      "parts": [
+        {
+          "id": "RIGHT_ARM",
+          "name": "剛殻の右腕",
+          "row": "FRONT",
+          "move": "右腕の強撃",
+          "weight": 25,
+          "damageMult": 1.25,
+          "baseDelay": 14,
+          "postDelay": 12,
+          "targetRule": "HATE",
+          "telegraphCounts": 6,
+          "cooldown": 24
+        },
+        {
+          "id": "MIASMA_SAC",
+          "name": "瘴気袋",
+          "row": "FRONT",
+          "move": "瘴気散布",
+          "weight": 20,
+          "damageMult": 0.6,
+          "baseDelay": 14,
+          "postDelay": 12,
+          "targetRule": "FRONT",
+          "telegraphCounts": 6,
+          "cooldown": 30,
+          "ailment": "AIL_01_POISON",
+          "ailmentChance": 0.65
+        }
+      ]
+    },
+    "rabbit": {
+      "id": "ENEMY_F007_RARE_RABBIT",
+      "name": "ラグー・ラビット",
+      "floor": 7,
+      "rank": "NORMAL",
+      "xpReward": 1750,
+      "progressionRulesetVersion": "1.0.0",
+      "skeleton": "SKEL_SLIME",
+      "ai": "AI_03_HEXER",
+      "hp": 1240,
+      "atk": 243,
+      "def": 351,
+      "agi": 51,
+      "maxBreak": 60,
+      "weakPhysical": "STRIKE",
+      "resistPhysical": "SLASH_PIERCE",
+      "weakElement": "ICE",
+      "element": "DARK",
+      "behaviorNodes": [
+        {
+          "id": "ENEMY_F007_0_NORMAL",
+          "name": "連撃",
+          "weight": 55,
+          "damageMult": 1,
+          "baseDelay": 12,
+          "postDelay": 0,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": false,
+          "telegraphCounts": 0,
+          "cooldown": 0,
+          "phase": 1,
+          "ailment": "AIL_01_POISON"
+        },
+        {
+          "id": "ENEMY_F007_0_HEAVY",
+          "name": "崩撃",
+          "weight": 30,
+          "damageMult": 2.7,
+          "baseDelay": 14,
+          "postDelay": 28,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 6,
+          "cooldown": 24,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F007_0_ULT",
+          "name": "深淵の咆哮",
+          "weight": 15,
+          "damageMult": 4.2,
+          "baseDelay": 18,
+          "postDelay": 45,
+          "targetRule": "ALL",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 8,
+          "cooldown": 40,
+          "phase": 2
+        }
+      ],
+      "phase2Concept": "武装変形",
+      "soul": {
+        "id": "SOUL_ENEMY_F007_RARE_RABBIT",
+        "monsterId": "ENEMY_F007_RARE_RABBIT",
+        "name": "ラグー・ラビットの魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "AILMENT_RESIST_AND_HP",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_SLIME",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      "soulDropRate": 0.12,
+      "encounterKind": "RARE_RABBIT",
+      "evasionBps": 4500
+    },
+    "goldenBug": {
+      "id": "ENEMY_F007_GOLDEN_BUG",
+      "name": "黄金結晶虫",
+      "floor": 7,
+      "rank": "NORMAL",
+      "xpReward": 1750,
+      "progressionRulesetVersion": "1.0.0",
+      "skeleton": "SKEL_INSECT",
+      "ai": "AI_03_HEXER",
+      "hp": 1071,
+      "atk": 287,
+      "def": 336,
+      "agi": 88,
+      "maxBreak": 60,
+      "weakPhysical": "STRIKE",
+      "resistPhysical": "SLASH",
+      "weakElement": "ICE",
+      "element": "DARK",
+      "behaviorNodes": [
+        {
+          "id": "ENEMY_F007_0_NORMAL",
+          "name": "連撃",
+          "weight": 55,
+          "damageMult": 1,
+          "baseDelay": 12,
+          "postDelay": 0,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": false,
+          "telegraphCounts": 0,
+          "cooldown": 0,
+          "phase": 1,
+          "ailment": "AIL_01_POISON"
+        },
+        {
+          "id": "ENEMY_F007_0_HEAVY",
+          "name": "崩撃",
+          "weight": 30,
+          "damageMult": 2.7,
+          "baseDelay": 14,
+          "postDelay": 28,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 6,
+          "cooldown": 24,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F007_0_ULT",
+          "name": "深淵の咆哮",
+          "weight": 15,
+          "damageMult": 4.2,
+          "baseDelay": 18,
+          "postDelay": 45,
+          "targetRule": "ALL",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 8,
+          "cooldown": 40,
+          "phase": 2
+        }
+      ],
+      "phase2Concept": "武装変形",
+      "soul": {
+        "id": "SOUL_ENEMY_F007_GOLDEN_BUG",
+        "monsterId": "ENEMY_F007_GOLDEN_BUG",
+        "name": "黄金結晶虫の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "AILMENT_INFLICT_UP",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_INSECT",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      "soulDropRate": 0.12,
+      "encounterKind": "GOLDEN_BUG",
+      "evasionBps": 4500
+    }
+  },
+  "milestoneRulesetVersion": "1.0.0",
+  "milestoneRules": {
+    "standardMilestones": [
+      {
+        "id": "M01_KEY_OUTPOST",
+        "spot": "SPOT_03_OUTPOST",
+        "colRewardMult": 3,
+        "uniqueRateAddPphm": 1000,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 5
+      },
+      {
+        "id": "M02_SUB_BOSS",
+        "spot": "SPOT_04_SUB_DUNGEON",
+        "colRewardMult": 6,
+        "uniqueRateAddPphm": 1000,
+        "sealsBossGimmick": true,
+        "unlocksMaxFloorLevelCap": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 2,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 10
+      },
+      {
+        "id": "M03_SHRINE_TRIAL",
+        "spot": "SPOT_05_SHRINE",
+        "colRewardMult": 3.5,
+        "uniqueRateAddPphm": 1000,
+        "trialCycle": [
+          "PARRY_COUNT",
+          "SWITCH_COUNT",
+          "WEAK_BREAK_COUNT"
+        ],
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 50,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M04_BOUNTY_ELITE_A",
+        "spot": "SPOT_02_FIELD",
+        "colRewardMult": 4,
+        "uniqueRateAddPphm": 1000,
+        "requiredKills": 3,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 3,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M05_BOUNTY_ELITE_B",
+        "spot": "SPOT_06_LABYRINTH",
+        "colRewardMult": 4.5,
+        "uniqueRateAddPphm": 1000,
+        "requiredKills": 3,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 4,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M06_VIP_RESCUE",
+        "spot": "ANY_DUNGEON",
+        "colRewardMult": 4,
+        "uniqueRateAddPphm": 1000,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 2
+        }
+      },
+      {
+        "id": "M07_RELIC_LORE",
+        "spot": "ANY_DUNGEON",
+        "colRewardMult": 3,
+        "uniqueRateAddPphm": 1000,
+        "requiredMonoliths": 2,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 40,
+          "cleanse": 0
+        }
+      },
+      {
+        "id": "M08_LABY_MAP_50",
+        "spot": "SPOT_06_LABYRINTH",
+        "colRewardMult": 0,
+        "uniqueRateAddPphm": 1000,
+        "unlocksMidpointCampfire": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 8
+      },
+      {
+        "id": "M09_LABY_MAP_80",
+        "spot": "SPOT_06_LABYRINTH",
+        "colRewardMult": 0,
+        "uniqueRateAddPphm": 1000,
+        "unlocksBossDoorShortcut": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 0,
+          "soulDust": 0,
+          "cleanse": 0
+        },
+        "requiredDepth": 15
+      },
+      {
+        "id": "M10_FLOOR_100",
+        "spot": "ALL_SPOTS",
+        "colRewardMult": 8,
+        "uniqueRateAddPphm": 1000,
+        "unlocksPityCounter": true,
+        "itemRewards": {
+          "lowOre": 0,
+          "midOre": 0,
+          "highOre": 3,
+          "soulDust": 0,
+          "cleanse": 0
+        }
+      }
+    ],
+    "executionVersion": "1.0.0",
+    "trialRequirements": {
+      "PARRY_COUNT": {
+        "base": 3,
+        "floorDivisor": 10,
+        "cap": 15
+      },
+      "SWITCH_COUNT": {
+        "base": 4,
+        "floorDivisor": 10,
+        "cap": 15
+      },
+      "WEAK_BREAK_COUNT": {
+        "base": 2,
+        "floorDivisor": 12,
+        "cap": 10
+      }
+    },
+    "monolithFallbacks": [
+      {
+        "spot": "SPOT_02_FIELD",
+        "depth": 2,
+        "lane": 0
+      },
+      {
+        "spot": "SPOT_03_OUTPOST",
+        "depth": 2,
+        "lane": 1
+      }
+    ]
+  },
+  "swordSkillRulesetVersion": "2.0.0",
+  "swordSkills": [
+    {
+      "skillId": "SK_SW1_01",
+      "nameJa": "スラント・エッジ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 22,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.35,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH",
+        "STARTER"
+      ],
+      "effectSummary": "CritRate +10%, Combo Starter",
+      "execution": {
+        "critBps": 1000
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_02",
+      "nameJa": "ホリゾンタル・アーク",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 26,
+      "baseDelay": 10,
+      "postDelay": 15,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 15,
+      "tags": [
+        "SLASH",
+        "AOE_ROW"
+      ],
+      "effectSummary": "ATK -10% (2T) on hit (35% base chance)",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.1,
+            "chance": 0.35,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_03",
+      "nameJa": "ヴァーティカル・クロス",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 35,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.75,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "BreakDamage x1.25 vs GUARD/SUPER_ARMOR",
+      "execution": {
+        "guardBreakMult": 1.25
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_04",
+      "nameJa": "ソニック・リープ",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 38,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.8,
+      "breakDamage": 24,
+      "tags": [
+        "THRUST",
+        "RANGED_LUNGE",
+        "INTERRUPT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores Front Row, Bonus Break +15 vs Casting/Preparing enemies",
+      "execution": {
+        "castingBreakFlat": 15
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_05",
+      "nameJa": "ヴォーパル・ストライク",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 52,
+      "baseDelay": 15,
+      "postDelay": 23,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 2.45,
+      "breakDamage": 38,
+      "tags": [
+        "THRUST",
+        "HEAVY",
+        "PIERCE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores 25% Enemy DEF, Shatter bonus +30% vs Freeze",
+      "execution": {
+        "defIgnoreBps": 2500,
+        "shatterBonusBps": 3000
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_06",
+      "nameJa": "ノヴァ・アセンション",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 64,
+      "baseDelay": 16,
+      "postDelay": 25,
+      "target": "SINGLE_FRONT",
+      "hits": 4,
+      "totalMultiplier": 2.8,
+      "breakDamage": 45,
+      "tags": [
+        "SLASH",
+        "THRUST",
+        "MULTI_HIT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "4th hit guaranteed Crit + CTB Delay +12c",
+      "execution": {
+        "finalCrit": true,
+        "enemyWait": 12
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_07",
+      "nameJa": "構え崩し",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 8,
+      "postDelay": 12,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.25,
+      "breakDamage": 22,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "構え中の敵への体幹ダメージ1.5倍",
+      "execution": {
+        "guardBreakMult": 1.5
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_08",
+      "nameJa": "護輪斬",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 25,
+      "baseDelay": 10,
+      "postDelay": 16,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.15,
+      "breakDamage": 14,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "自身のDEFを2行動10%上げる",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.1,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_09",
+      "nameJa": "追風の二閃",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 34,
+      "baseDelay": 11,
+      "postDelay": 18,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.7,
+      "breakDamage": 25,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "生存する仲間のSPを4回復",
+      "execution": {
+        "allySp": 4
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_10",
+      "nameJa": "石突穿ち",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 40,
+      "baseDelay": 14,
+      "postDelay": 22,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.95,
+      "breakDamage": 35,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF15%無視、詠唱中は体幹+10",
+      "execution": {
+        "defIgnoreBps": 1500,
+        "castingBreakFlat": 10
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_11",
+      "nameJa": "断層の一文字",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 62,
+      "baseDelay": 18,
+      "postDelay": 30,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.6,
+      "breakDamage": 65,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF30%無視の体幹重視の一撃",
+      "execution": {
+        "defIgnoreBps": 3000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_SW1_12",
+      "nameJa": "天蓋の六連",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 70,
+      "baseDelay": 20,
+      "postDelay": 34,
+      "target": "SINGLE_ANY",
+      "hits": 6,
+      "totalMultiplier": 3.1,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "最終段会心、BREAK成立で仲間SP+8",
+      "execution": {
+        "finalCrit": true,
+        "onBreakAllySp": 8
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SWORD_1H"
+    },
+    {
+      "skillId": "SK_RAP_01",
+      "nameJa": "リニア・スラスト",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 20,
+      "baseDelay": 8,
+      "postDelay": 12,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 14,
+      "tags": [
+        "THRUST",
+        "FAST",
+        "STARTER"
+      ],
+      "effectSummary": "CritRate +15%, Self AGI +10% (2T) on Crit",
+      "execution": {
+        "critBps": 1500,
+        "onCritBuff": {
+          "stat": "AGI",
+          "potency": 0.1,
+          "turns": 2
+        }
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_02",
+      "nameJa": "パラレル・スティング",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 24,
+      "baseDelay": 9,
+      "postDelay": 13,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.4,
+      "breakDamage": 16,
+      "tags": [
+        "THRUST",
+        "BLEED"
+      ],
+      "effectSummary": "Bleed 1 Stack (3T, Base 35% per hit)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.35,
+            "stacks": 1,
+            "perHit": true,
+            "duration": 30
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_03",
+      "nameJa": "トライアングル・ゾーン",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 34,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 1.74,
+      "breakDamage": 24,
+      "tags": [
+        "THRUST",
+        "EVASION_BUFF",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Self EVA +15% (2T) after execution",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "EVA",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_04",
+      "nameJa": "スター・スプラッシュ",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 38,
+      "baseDelay": 11,
+      "postDelay": 15,
+      "target": "SINGLE_ANY",
+      "hits": 4,
+      "totalMultiplier": 1.88,
+      "breakDamage": 26,
+      "tags": [
+        "THRUST",
+        "CRIT_AMP",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "CritDamage +0.35 when used in Switch Chain",
+      "execution": {
+        "switchCritDamageBps": 3500
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_05",
+      "nameJa": "クアドラプル・ペイン",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 48,
+      "baseDelay": 13,
+      "postDelay": 20,
+      "target": "SINGLE_FRONT",
+      "hits": 4,
+      "totalMultiplier": 2.32,
+      "breakDamage": 32,
+      "tags": [
+        "THRUST",
+        "BLEED",
+        "DELAY_PUSH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Bleed (Base 45% per hit), Final hit CTB Delay +10c",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": true
+          }
+        ],
+        "enemyWait": 10
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_06",
+      "nameJa": "シューティング・スター",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 60,
+      "baseDelay": 14,
+      "postDelay": 21,
+      "target": "SINGLE_ANY",
+      "hits": 6,
+      "totalMultiplier": 2.7,
+      "breakDamage": 38,
+      "tags": [
+        "THRUST",
+        "SPEED_SCALE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores 20% DEF, Self next BaseDelay -30%",
+      "execution": {
+        "defIgnoreBps": 2000,
+        "nextBaseMultiplier": 0.7
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_07",
+      "nameJa": "浅傷の刺突",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 18,
+      "baseDelay": 7,
+      "postDelay": 11,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.1,
+      "breakDamage": 14,
+      "tags": [
+        "THRUST"
+      ],
+      "effectSummary": "40%で出血1層を与える",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_08",
+      "nameJa": "空隙の一針",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 25,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 18,
+      "tags": [
+        "THRUST"
+      ],
+      "effectSummary": "DEF10%無視、会心率+8%",
+      "execution": {
+        "critBps": 800,
+        "defIgnoreBps": 1000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_09",
+      "nameJa": "縫い止め",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 32,
+      "baseDelay": 10,
+      "postDelay": 17,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.65,
+      "breakDamage": 28,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "詠唱中の敵への体幹+16",
+      "execution": {
+        "castingBreakFlat": 16
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_10",
+      "nameJa": "返しの三穿",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 39,
+      "baseDelay": 12,
+      "postDelay": 21,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 1.95,
+      "breakDamage": 25,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "会心時にSPを3回復",
+      "execution": {
+        "critSp": 3
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_11",
+      "nameJa": "霜脈の五針",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 59,
+      "baseDelay": 17,
+      "postDelay": 29,
+      "target": "SINGLE_ANY",
+      "hits": 5,
+      "totalMultiplier": 2.65,
+      "breakDamage": 42,
+      "tags": [
+        "THRUST",
+        "ICE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "45%でDEFを2行動10%下げる氷の刺突",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "DEF",
+            "potency": -0.1,
+            "chance": 0.45,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_RAP_12",
+      "nameJa": "一点集束",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 68,
+      "baseDelay": 18,
+      "postDelay": 32,
+      "target": "SINGLE_BACK",
+      "hits": 6,
+      "totalMultiplier": 3,
+      "breakDamage": 50,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "後衛を狙いDEF25%無視、条件成立で会心",
+      "execution": {
+        "defIgnoreBps": 2500,
+        "conditionalCrit": true
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "RAPIER"
+    },
+    {
+      "skillId": "SK_AXE_01",
+      "nameJa": "ブルータル・チョップ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 25,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.55,
+      "breakDamage": 26,
+      "tags": [
+        "SLASH",
+        "STRIKE",
+        "SHATTER"
+      ],
+      "effectSummary": "Break +26, Triggers Shatter x1.50 vs Freeze",
+      "execution": {
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_02",
+      "nameJa": "ワールウィンド・クリーヴ",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 30,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.4,
+      "breakDamage": 22,
+      "tags": [
+        "SLASH",
+        "AOE_ROW"
+      ],
+      "effectSummary": "Sweeps Front Row, Hate Multiplier x1.3",
+      "execution": {
+        "hateMult": 1.3
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_03",
+      "nameJa": "アーマー・スプリッター",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 40,
+      "baseDelay": 15,
+      "postDelay": 22,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.05,
+      "breakDamage": 38,
+      "tags": [
+        "SLASH",
+        "STRIKE",
+        "DEF_DOWN",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Inflicts DEF -20% (3T, Base 65%)",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "DEF",
+            "potency": -0.2,
+            "chance": 0.65,
+            "turns": 3
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_04",
+      "nameJa": "ボルカニック・クラッシュ",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 44,
+      "baseDelay": 15,
+      "postDelay": 22,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 2.1,
+      "breakDamage": 36,
+      "tags": [
+        "SLASH",
+        "FIRE",
+        "BURN",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Inflicts Burn (3T, Base 50%), Damage +20% vs Burned targets",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_02_BURN",
+            "chance": 0.5,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 30
+          }
+        ],
+        "burnDamageMult": 1.2
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_05",
+      "nameJa": "ギロチン・エクスキューション",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 58,
+      "baseDelay": 18,
+      "postDelay": 27,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.85,
+      "breakDamage": 52,
+      "tags": [
+        "SLASH",
+        "HEAVY",
+        "EXECUTE",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Final Damage x1.30 vs Break or HP <= 30% targets",
+      "execution": {
+        "executeMult": 1.3,
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_06",
+      "nameJa": "カタクリズム・レイジ",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 70,
+      "baseDelay": 19,
+      "postDelay": 28,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 3.3,
+      "breakDamage": 65,
+      "tags": [
+        "SLASH",
+        "STRIKE",
+        "SUPER_ARMOR",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Uninterruptible during cast, Inflicts DEF -25% & ATK -15% (3T)",
+      "execution": {
+        "superArmor": true,
+        "debuffs": [
+          {
+            "stat": "DEF",
+            "potency": -0.25,
+            "chance": 1,
+            "turns": 3
+          },
+          {
+            "stat": "ATK",
+            "potency": -0.15,
+            "chance": 1,
+            "turns": 3
+          }
+        ],
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_07",
+      "nameJa": "柄打ち",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 10,
+      "postDelay": 16,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.15,
+      "breakDamage": 28,
+      "tags": [
+        "STRIKE"
+      ],
+      "effectSummary": "構え中の敵への体幹1.6倍",
+      "execution": {
+        "guardBreakMult": 1.6
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_08",
+      "nameJa": "裂地払い",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 27,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "50%で前衛のATKを2行動8%下げる",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.08,
+            "chance": 0.5,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_09",
+      "nameJa": "重圧の打ち込み",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 37,
+      "baseDelay": 15,
+      "postDelay": 25,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.95,
+      "breakDamage": 42,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "防御構えを貫く二段攻撃",
+      "execution": {
+        "ignoreGuard": true
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_10",
+      "nameJa": "峰越え",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 43,
+      "baseDelay": 16,
+      "postDelay": 27,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 2.1,
+      "breakDamage": 36,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "後衛にも届きDEF20%無視",
+      "execution": {
+        "defIgnoreBps": 2000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_11",
+      "nameJa": "礫砕き",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 64,
+      "baseDelay": 22,
+      "postDelay": 37,
+      "target": "SINGLE_FRONT",
+      "hits": 3,
+      "totalMultiplier": 2.9,
+      "breakDamage": 70,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "凍結砕きの威力1.4倍と追加体幹25",
+      "execution": {
+        "shatterMult": 1.4,
+        "shatterBreak": 25
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_AXE_12",
+      "nameJa": "断崖の薙ぎ",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 73,
+      "baseDelay": 24,
+      "postDelay": 40,
+      "target": "ALL_FRONT",
+      "hits": 2,
+      "totalMultiplier": 3.05,
+      "breakDamage": 55,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "低HPの敵への威力1.2倍の前衛全体攻撃",
+      "execution": {
+        "superArmor": true,
+        "executeMult": 1.2
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "AXE_2H"
+    },
+    {
+      "skillId": "SK_SCY_01",
+      "nameJa": "クレセント・リープ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 24,
+      "baseDelay": 10,
+      "postDelay": 15,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 16,
+      "tags": [
+        "SLASH",
+        "AOE_ROW",
+        "BLEED"
+      ],
+      "effectSummary": "Front Row AOE, Bleed 1 Stack (3T, Base 40%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 30
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_02",
+      "nameJa": "ヴェノム・サイズ",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 26,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 1.4,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH",
+        "POISON",
+        "RANGED_HOOK"
+      ],
+      "effectSummary": "Targets Any Row, Poison 1 Stack (4T, Base 55%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.55,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 4
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_03",
+      "nameJa": "グリム・ハーベスト",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 38,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.8,
+      "breakDamage": 26,
+      "tags": [
+        "SLASH",
+        "DRAIN",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Bleed 1 Stack per hit (Base 40%), Drains 15% of damage as HP",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": true
+          }
+        ],
+        "drainBps": 1500
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_04",
+      "nameJa": "カース・バインディング",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 42,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.9,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "CURSE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Inflicts Curse (3T, Base 60%: Heal -50%, Buff Block, Damage Taken +15%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 0.6,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 30
+          }
+        ],
+        "enhancedCurse": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_05",
+      "nameJa": "ペイン・エクストラクター",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 54,
+      "baseDelay": 16,
+      "postDelay": 24,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 2.4,
+      "breakDamage": 36,
+      "tags": [
+        "SLASH",
+        "AILMENT_BURST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Final Damage +20% per distinct ailment on target (up to +60%)",
+      "execution": {
+        "ailmentDamageBps": 2000,
+        "ailmentDamageCapBps": 6000
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_06",
+      "nameJa": "アビス・レクイエム",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 66,
+      "baseDelay": 17,
+      "postDelay": 26,
+      "target": "ALL_ENEMIES",
+      "hits": 3,
+      "totalMultiplier": 2.55,
+      "breakDamage": 40,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "AOE_ALL",
+        "DRAIN",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "All Enemies AOE, Bleed +2 Stacks & Curse, Instant Hemorrhage at 5 Stacks, 20% HP Drain",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 1,
+            "stacks": 2,
+            "perHit": false
+          },
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 1,
+            "stacks": 1,
+            "perHit": false
+          }
+        ],
+        "drainBps": 2000
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_07",
+      "nameJa": "刈り残し",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.2,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "35%で毒1層を与える",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.35,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_08",
+      "nameJa": "宵の輪刃",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 26,
+      "baseDelay": 11,
+      "postDelay": 17,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.2,
+      "breakDamage": 16,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "与えたダメージの10%を吸収",
+      "execution": {
+        "drainBps": 1000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_09",
+      "nameJa": "影縫いの鎌",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 35,
+      "baseDelay": 13,
+      "postDelay": 22,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.8,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "敵の状態異常数に応じて威力が上がる",
+      "execution": {
+        "ailmentDamageBps": 800,
+        "ailmentDamageCapBps": 2400
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_10",
+      "nameJa": "腐葉の刈り取り",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 42,
+      "baseDelay": 15,
+      "postDelay": 25,
+      "target": "ROW_FRONT",
+      "hits": 3,
+      "totalMultiplier": 1.9,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "30%で前衛へ呪詛を与える",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 0.3,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_11",
+      "nameJa": "命脈断ち",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 61,
+      "baseDelay": 20,
+      "postDelay": 33,
+      "target": "SINGLE_ANY",
+      "hits": 4,
+      "totalMultiplier": 2.75,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF15%無視と15%吸収",
+      "execution": {
+        "drainBps": 1500,
+        "defIgnoreBps": 1500
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_SCY_12",
+      "nameJa": "灰野の大旋回",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 72,
+      "baseDelay": 23,
+      "postDelay": 38,
+      "target": "ALL_FRONT",
+      "hits": 3,
+      "totalMultiplier": 2.85,
+      "breakDamage": 52,
+      "tags": [
+        "SLASH",
+        "DARK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "40%で前衛全体へ強化呪詛を与える",
+      "execution": {
+        "enhancedCurse": true,
+        "ailments": [
+          {
+            "id": "AIL_06_CURSE",
+            "chance": 0.4,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "SCYTHE"
+    },
+    {
+      "skillId": "SK_KAT_01",
+      "nameJa": "抜刀・緋扇",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 23,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.4,
+      "breakDamage": 18,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "CRIT_UP"
+      ],
+      "effectSummary": "CritRate +20%, +15% Bleed infliction bonus",
+      "execution": {
+        "critBps": 2000,
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.15,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_02",
+      "nameJa": "威風・金剛立ち",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 26,
+      "baseDelay": 10,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH",
+        "PROVOKE",
+        "TANK_SKILL"
+      ],
+      "effectSummary": "Hate x2.5 (+350 Flat Hate), Self DEF +15% (2T)",
+      "execution": {
+        "hateMult": 2.5,
+        "hateFlat": 350,
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_03",
+      "nameJa": "連閃・双月",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 36,
+      "baseDelay": 12,
+      "postDelay": 17,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.84,
+      "breakDamage": 28,
+      "tags": [
+        "SLASH",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "CritRate +15%, Bleed 1 Stack per hit (Base 45%)",
+      "execution": {
+        "critBps": 1500,
+        "ailments": [
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": true
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_04",
+      "nameJa": "居合・白夜霜刃",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 40,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.9,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "ICE",
+        "FREEZE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Front Row AOE, Inflicts Freeze (1T, Base 45%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_05_FREEZE",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 10
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_05",
+      "nameJa": "絶空・兜割り",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 54,
+      "baseDelay": 15,
+      "postDelay": 23,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.6,
+      "breakDamage": 44,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "HEAVY",
+        "PIERCE",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Ignores Guard Mitigation & 30% Enemy DEF, Triggers Shatter",
+      "execution": {
+        "defIgnoreBps": 3000,
+        "ignoreGuard": true,
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_06",
+      "nameJa": "無明・天閃八重桜",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 68,
+      "baseDelay": 16,
+      "postDelay": 25,
+      "target": "SINGLE_ANY",
+      "hits": 8,
+      "totalMultiplier": 3.04,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "IAI",
+        "MULTI_HIT",
+        "BLEED",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "CritRate +25%, Final Damage x1.25 when Parry Tension active",
+      "execution": {
+        "critBps": 2500,
+        "parryDamageMult": 1.25
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_07",
+      "nameJa": "小夜の返し",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 21,
+      "baseDelay": 8,
+      "postDelay": 13,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "受け流し後の反撃倍率1.4",
+      "execution": {
+        "parryDamageMult": 1.4
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_08",
+      "nameJa": "霞渡り",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 25,
+      "baseDelay": 9,
+      "postDelay": 15,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.2,
+      "breakDamage": 15,
+      "tags": [
+        "SLASH"
+      ],
+      "effectSummary": "自身の回避率を2行動8%上げる",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "EVA",
+            "potency": 0.08,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_09",
+      "nameJa": "波折り",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 34,
+      "baseDelay": 12,
+      "postDelay": 19,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.65,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "40%でATKを2行動10%下げる",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.1,
+            "chance": 0.4,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_10",
+      "nameJa": "残照の追い太刀",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 41,
+      "baseDelay": 13,
+      "postDelay": 22,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 2,
+      "breakDamage": 30,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "スイッチ連携時の会心ダメージを上げる",
+      "execution": {
+        "switchCritDamageBps": 2500
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_11",
+      "nameJa": "無風の構え斬り",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 60,
+      "baseDelay": 18,
+      "postDelay": 30,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 2.55,
+      "breakDamage": 50,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "使用後の耐性を2行動15%上げる",
+      "execution": {
+        "superArmor": true,
+        "buffs": [
+          {
+            "stat": "RES",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_KAT_12",
+      "nameJa": "月輪重ね",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 69,
+      "baseDelay": 20,
+      "postDelay": 33,
+      "target": "ROW_FRONT",
+      "hits": 5,
+      "totalMultiplier": 2.8,
+      "breakDamage": 48,
+      "tags": [
+        "SLASH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "前衛列へ五連斬、最終段は会心",
+      "execution": {
+        "finalCrit": true
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "KATANA"
+    },
+    {
+      "skillId": "SK_DAG_01",
+      "nameJa": "クイック・スリット",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 18,
+      "baseDelay": 7,
+      "postDelay": 11,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.24,
+      "breakDamage": 12,
+      "tags": [
+        "SLASH",
+        "THRUST",
+        "FAST",
+        "STARTER"
+      ],
+      "effectSummary": "Fastest Skill in Game, Refunds +8 SP on Crit",
+      "execution": {
+        "critSp": 8
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_02",
+      "nameJa": "ヴァイパー・ファング",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 22,
+      "baseDelay": 8,
+      "postDelay": 12,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 14,
+      "tags": [
+        "THRUST",
+        "POISON",
+        "PARALYSIS"
+      ],
+      "effectSummary": "Poison 1 Stack (Base 60%) & Paralysis (2T, Base 35%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.6,
+            "stacks": 1,
+            "perHit": false
+          },
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.35,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 20
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_03",
+      "nameJa": "シャドウ・スティッチ",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 32,
+      "baseDelay": 10,
+      "postDelay": 14,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.68,
+      "breakDamage": 22,
+      "tags": [
+        "THRUST",
+        "ATK_DOWN",
+        "DELAY_PUSH",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "ATK -15% (3T, Base 65%) & CTB Delay +8c",
+      "execution": {
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.15,
+            "chance": 0.65,
+            "turns": 3
+          }
+        ],
+        "enemyWait": 8
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_04",
+      "nameJa": "トリック・アクセル",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 35,
+      "baseDelay": 9,
+      "postDelay": 13,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.74,
+      "breakDamage": 20,
+      "tags": [
+        "SLASH",
+        "SUPPORT_LINK",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Reduces Next Acting Ally PostDelay by -25% & Grants +10 SP",
+      "execution": {
+        "allyPostMultiplier": 0.75,
+        "allySp": 10
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_05",
+      "nameJa": "サイレント・アサシネーション",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 46,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 2.28,
+      "breakDamage": 30,
+      "tags": [
+        "THRUST",
+        "ASSASSIN",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Guaranteed Crit vs Back Row, Break, or Paralyzed/Frozen targets",
+      "execution": {
+        "conditionalCrit": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_06",
+      "nameJa": "ファントム・ヴェノム・レイン",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 56,
+      "baseDelay": 13,
+      "postDelay": 19,
+      "target": "ROW_ANY",
+      "hits": 5,
+      "totalMultiplier": 2.5,
+      "breakDamage": 34,
+      "tags": [
+        "THRUST",
+        "AOE_ROW",
+        "POISON",
+        "BLEED",
+        "PARALYSIS",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Selected Row 5-hit AOE, Inflicts Poison +2, Bleed +1, Paralysis (Base 45%)",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.45,
+            "stacks": 2,
+            "perHit": false
+          },
+          {
+            "id": "AIL_03_BLEED",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false
+          },
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_07",
+      "nameJa": "縁切り",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 18,
+      "baseDelay": 7,
+      "postDelay": 10,
+      "target": "SINGLE_ANY",
+      "hits": 2,
+      "totalMultiplier": 1.1,
+      "breakDamage": 13,
+      "tags": [
+        "THRUST"
+      ],
+      "effectSummary": "後衛にも届く会心率+10%の二連撃",
+      "execution": {
+        "critBps": 1000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_08",
+      "nameJa": "痺れ針",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 24,
+      "baseDelay": 9,
+      "postDelay": 14,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.25,
+      "breakDamage": 18,
+      "tags": [
+        "THRUST",
+        "BOLT"
+      ],
+      "effectSummary": "25%で麻痺を与える雷の刺突",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.25,
+            "stacks": 1,
+            "perHit": false
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_09",
+      "nameJa": "裏縫い",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 32,
+      "baseDelay": 10,
+      "postDelay": 17,
+      "target": "SINGLE_BACK",
+      "hits": 3,
+      "totalMultiplier": 1.75,
+      "breakDamage": 24,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "後衛限定、DEF20%無視",
+      "execution": {
+        "defIgnoreBps": 2000
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_10",
+      "nameJa": "逃げ水",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 38,
+      "baseDelay": 11,
+      "postDelay": 20,
+      "target": "SINGLE_ANY",
+      "hits": 3,
+      "totalMultiplier": 1.8,
+      "breakDamage": 22,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "ヘイトを下げ、自身の回避率を2行動12%上げる",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "EVA",
+            "potency": 0.12,
+            "turns": 2
+          }
+        ],
+        "hateMult": 0.7
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_11",
+      "nameJa": "毒雨の六針",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 57,
+      "baseDelay": 16,
+      "postDelay": 27,
+      "target": "ROW_FRONT",
+      "hits": 6,
+      "totalMultiplier": 2.5,
+      "breakDamage": 36,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "各段20%で毒を積む六連刺突",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_01_POISON",
+            "chance": 0.2,
+            "stacks": 1,
+            "perHit": true
+          }
+        ]
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_DAG_12",
+      "nameJa": "退路なき急襲",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 66,
+      "baseDelay": 18,
+      "postDelay": 30,
+      "target": "SINGLE_ANY",
+      "hits": 5,
+      "totalMultiplier": 2.95,
+      "breakDamage": 45,
+      "tags": [
+        "THRUST",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "低HPの敵への威力1.3倍、会心でSP+2",
+      "execution": {
+        "executeMult": 1.3,
+        "critSp": 2
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "DAGGER"
+    },
+    {
+      "skillId": "SK_MAC_01",
+      "nameJa": "ヘヴィ・バッシュ",
+      "tier": 1,
+      "branch": "A",
+      "unlockProf": 0,
+      "spCost": 24,
+      "baseDelay": 11,
+      "postDelay": 17,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.45,
+      "breakDamage": 32,
+      "tags": [
+        "STRIKE",
+        "BREAK_FOCUS",
+        "SHATTER"
+      ],
+      "effectSummary": "High Break (32), CTB Delay +6c",
+      "execution": {
+        "enemyWait": 6,
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_02",
+      "nameJa": "フォートレス・ガードスタンプ",
+      "tier": 1,
+      "branch": "B",
+      "unlockProf": 50,
+      "spCost": 28,
+      "baseDelay": 11,
+      "postDelay": 16,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 28,
+      "tags": [
+        "STRIKE",
+        "PROVOKE",
+        "TANK_SKILL"
+      ],
+      "effectSummary": "Hate x3.0 (+450 Flat Hate), Self DEF +20% & RES +15% (3T)",
+      "execution": {
+        "hateMult": 3,
+        "hateFlat": 450,
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.2,
+            "turns": 3
+          },
+          {
+            "stat": "RES",
+            "potency": 0.15,
+            "turns": 3
+          }
+        ]
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_03",
+      "nameJa": "アース・シェイカー",
+      "tier": 2,
+      "branch": "A",
+      "unlockProf": 120,
+      "spCost": 38,
+      "baseDelay": 14,
+      "postDelay": 21,
+      "target": "ROW_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.85,
+      "breakDamage": 48,
+      "tags": [
+        "STRIKE",
+        "AOE_ROW",
+        "DELAY_PUSH",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Front Row AOE, High Break (48), CTB Delay +10c to all hit",
+      "execution": {
+        "enemyWait": 10,
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_04",
+      "nameJa": "グレイシャー・ブレイカー",
+      "tier": 2,
+      "branch": "B",
+      "unlockProf": 350,
+      "spCost": 42,
+      "baseDelay": 14,
+      "postDelay": 20,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.96,
+      "breakDamage": 56,
+      "tags": [
+        "STRIKE",
+        "SHATTER",
+        "PARALYSIS",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Paralysis (2T, Base 45%), Enhanced Shatter x2.20 & Break 80 vs Freeze",
+      "execution": {
+        "ailments": [
+          {
+            "id": "AIL_04_PARALYSIS",
+            "chance": 0.45,
+            "stacks": 1,
+            "perHit": false,
+            "duration": 20
+          }
+        ],
+        "shatterMult": 2.2,
+        "shatterBreak": 80
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_05",
+      "nameJa": "メテオ・インパクト",
+      "tier": 3,
+      "branch": "A",
+      "unlockProf": 200,
+      "spCost": 56,
+      "baseDelay": 17,
+      "postDelay": 26,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 2.75,
+      "breakDamage": 75,
+      "tags": [
+        "STRIKE",
+        "HEAVY",
+        "BREAK_FOCUS",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Massive Break (75), Grants +20 SP to all allies on Break trigger",
+      "execution": {
+        "onBreakAllySp": 20,
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_06",
+      "nameJa": "タイタン・ラグナロク",
+      "tier": 3,
+      "branch": "B",
+      "unlockProf": 500,
+      "spCost": 68,
+      "baseDelay": 18,
+      "postDelay": 27,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 3.1,
+      "breakDamage": 95,
+      "tags": [
+        "STRIKE",
+        "AOE_ROW",
+        "SUPER_ARMOR",
+        "SHATTER",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "Highest Break in Game (95), ATK -20% & DEF -20% (3T), Ally Front Row Shield (15% MaxHP)",
+      "execution": {
+        "superArmor": true,
+        "debuffs": [
+          {
+            "stat": "ATK",
+            "potency": -0.2,
+            "chance": 1,
+            "turns": 3
+          },
+          {
+            "stat": "DEF",
+            "potency": -0.2,
+            "chance": 1,
+            "turns": 3
+          }
+        ],
+        "frontShieldBps": 1500,
+        "shatter": true
+      },
+      "catalogVersion": "1.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_07",
+      "nameJa": "石門打ち",
+      "tier": 1,
+      "branch": "C",
+      "unlockProf": 25,
+      "spCost": 20,
+      "baseDelay": 10,
+      "postDelay": 15,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.15,
+      "breakDamage": 26,
+      "tags": [
+        "STRIKE"
+      ],
+      "effectSummary": "構え中の敵への体幹1.5倍",
+      "execution": {
+        "guardBreakMult": 1.5
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_08",
+      "nameJa": "庇護の振り下ろし",
+      "tier": 1,
+      "branch": "D",
+      "unlockProf": 80,
+      "spCost": 27,
+      "baseDelay": 12,
+      "postDelay": 18,
+      "target": "SINGLE_FRONT",
+      "hits": 1,
+      "totalMultiplier": 1.3,
+      "breakDamage": 20,
+      "tags": [
+        "STRIKE"
+      ],
+      "effectSummary": "前衛へ最大HP5%分の盾を与える",
+      "execution": {
+        "frontShieldBps": 500
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_09",
+      "nameJa": "残響打",
+      "tier": 2,
+      "branch": "C",
+      "unlockProf": 240,
+      "spCost": 36,
+      "baseDelay": 14,
+      "postDelay": 23,
+      "target": "ROW_FRONT",
+      "hits": 2,
+      "totalMultiplier": 1.75,
+      "breakDamage": 38,
+      "tags": [
+        "STRIKE",
+        "BOLT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "詠唱中の体幹+12、雷の前衛列攻撃",
+      "execution": {
+        "castingBreakFlat": 12
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_10",
+      "nameJa": "重城の槌",
+      "tier": 2,
+      "branch": "D",
+      "unlockProf": 420,
+      "spCost": 43,
+      "baseDelay": 16,
+      "postDelay": 26,
+      "target": "SINGLE_FRONT",
+      "hits": 2,
+      "totalMultiplier": 2,
+      "breakDamage": 40,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEFを2行動15%上げ、ヘイト+80",
+      "execution": {
+        "buffs": [
+          {
+            "stat": "DEF",
+            "potency": 0.15,
+            "turns": 2
+          }
+        ],
+        "hateFlat": 80
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_11",
+      "nameJa": "城壁砕き",
+      "tier": 3,
+      "branch": "C",
+      "unlockProf": 650,
+      "spCost": 63,
+      "baseDelay": 22,
+      "postDelay": 36,
+      "target": "SINGLE_ANY",
+      "hits": 1,
+      "totalMultiplier": 2.8,
+      "breakDamage": 75,
+      "tags": [
+        "STRIKE",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "DEF35%無視と防御貫通の重撃",
+      "execution": {
+        "defIgnoreBps": 3500,
+        "ignoreGuard": true
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    },
+    {
+      "skillId": "SK_MAC_12",
+      "nameJa": "雷環の三打",
+      "tier": 3,
+      "branch": "D",
+      "unlockProf": 850,
+      "spCost": 72,
+      "baseDelay": 24,
+      "postDelay": 39,
+      "target": "ALL_FRONT",
+      "hits": 3,
+      "totalMultiplier": 3,
+      "breakDamage": 58,
+      "tags": [
+        "STRIKE",
+        "BOLT",
+        "SWITCH_ELIGIBLE"
+      ],
+      "effectSummary": "前衛へ最大HP8%の盾、BREAKで仲間SP+6",
+      "execution": {
+        "frontShieldBps": 800,
+        "onBreakAllySp": 6
+      },
+      "catalogVersion": "2.0.0",
+      "weaponType": "MACE_2H"
+    }
+  ],
+  "skillMasteryRules": {
+    "version": "1.0.0",
+    "maxCap": 1000,
+    "floorCapSource": "CardinalFloorScaler.getProficiencyCap",
+    "gainPerHitCast": {
+      "1": 3,
+      "2": 4,
+      "3": 5
+    },
+    "damageBonusBps": 1500,
+    "breakBonusBps": 1000,
+    "spSaving": 3,
+    "postReductionBps": 1000,
+    "milestones": [
+      100,
+      300,
+      600,
+      900
+    ]
+  },
+  "equipmentRules": {
+    "version": "1.0.0",
+    "affixes": {
+      "ATK_UP": {
+        "weaponAtkBps": 1200
+      },
+      "CRIT_UP": {
+        "critRateBps": 500
+      },
+      "BREAK_UP": {
+        "breakDamageBps": 1000
+      },
+      "POST_DELAY_REDUCTION": {
+        "postDelayReductionBps": 1000
+      },
+      "DECISIVE": {
+        "lowHpDamageBps": 3500
+      },
+      "BETRAYER": {
+        "critDamageBps": 1000
+      }
+    },
+    "imprints": {
+      "GALE_IMPRINT": {
+        "postDelayReductionBps": [
+          800,
+          1800
+        ],
+        "critRateBps": [
+          400,
+          1000
+        ]
+      },
+      "SIEGE_IMPRINT": {
+        "breakDamageBps": [
+          1200,
+          2800
+        ],
+        "defIgnoreBps": [
+          1000,
+          2000
+        ]
+      },
+      "ABYSS_IMPRINT": {
+        "ailmentChanceBps": [
+          1500,
+          3500
+        ],
+        "lifeStealBps": [
+          300,
+          700
+        ]
+      },
+      "OVERLORD_IMPRINT": {
+        "damageBps": [
+          1000,
+          2200
+        ],
+        "switchDamageBps": [
+          1500,
+          3000
+        ]
+      }
+    },
+    "signatureIds": [
+      "COUNTER_BREAKER",
+      "GALE_CHAIN",
+      "TECTONIC_CRUSH"
+    ]
+  },
+  "telemetryRulesetVersion": "1.0.0",
+  "telemetryRules": {
+    "version": "1.0.0",
+    "triggers": [
+      {
+        "id": "CLUTCH_HP10",
+        "rank1Threshold": 500,
+        "hook": "ON_ACTOR_TURN_START",
+        "label": "瀕死からの勝利"
+      },
+      {
+        "id": "PARRY_MASTER",
+        "rank1Threshold": 500,
+        "hook": "ON_PARRY_SUCCESS",
+        "label": "受け流し成功"
+      },
+      {
+        "id": "SWITCH_CHAIN",
+        "rank1Threshold": 500,
+        "hook": "ON_SWITCH_ENTRY",
+        "label": "スイッチ参加"
+      },
+      {
+        "id": "BREAK_CRUSHER",
+        "rank1Threshold": 500,
+        "hook": "ON_DAMAGE_CALC",
+        "label": "体幹崩壊"
+      },
+      {
+        "id": "SKILL_SEEKER",
+        "rank1Threshold": 2000,
+        "hook": "ON_SKILL_CAST",
+        "label": "剣技発動"
+      },
+      {
+        "id": "CRISIS_EDGE",
+        "rank1Threshold": 500,
+        "hook": "ON_DAMAGE_CALC",
+        "label": "大技への踏み込み"
+      },
+      {
+        "id": "FRONT_TANK",
+        "rank1Threshold": 1500,
+        "hook": "ON_DAMAGE_TAKEN",
+        "label": "前衛で単体被弾"
+      },
+      {
+        "id": "SOUL_RESONANCE",
+        "rank1Threshold": 500,
+        "hook": "ON_SOUL_BURST",
+        "label": "熟練魂の解放"
+      },
+      {
+        "id": "WEAK_HUNTER",
+        "rank1Threshold": 1000,
+        "hook": "ON_DAMAGE_CALC",
+        "label": "二重弱点攻撃"
+      },
+      {
+        "id": "FLAWLESS_WIN",
+        "rank1Threshold": 500,
+        "hook": "ON_COMBAT_START",
+        "label": "無傷の勝利"
+      }
+    ],
+    "rankCountMultipliers": [
+      1,
+      3,
+      10
+    ],
+    "rankEffectMultipliers": [
+      1,
+      1.5,
+      2
+    ],
+    "lateVictoryFloor": 70,
+    "lateVictoryParries": 3,
+    "lateVictoryTripleChains": 1,
+    "lateVictoryRequiredWins": 30,
+    "trialIntelColMultiplier": 8,
+    "execution": {
+      "version": "1.0.0",
+      "eventWindowCounts": 30,
+      "clutchAtkHpBps": 5000,
+      "crisisHpBps": 3000,
+      "opcodeTypes": [
+        "OP_TURN_HEAL",
+        "OP_DMG_MITIGATE",
+        "OP_BUFF_ATK_PCT",
+        "OP_PASSIVE_ATK",
+        "OP_REDUCE_WAIT",
+        "OP_REDUCE_POST",
+        "OP_BREAK_AMP",
+        "OP_SP_SAVER",
+        "OP_CRIT_UP"
+      ]
+    }
+  },
+  "authorityRulesetVersion": "1.0.0",
+  "authorityRules": {
+    "version": "1.0.0",
+    "statPriority": [
+      "STR",
+      "AGI",
+      "DEX",
+      "VIT"
+    ],
+    "oneHand": [
+      "SWORD_1H",
+      "RAPIER",
+      "KATANA",
+      "DAGGER"
+    ],
+    "heavy": [
+      "AXE_2H",
+      "SCYTHE",
+      "MACE_2H"
+    ],
+    "baseHits": {
+      "TOPOLOGY_DUAL": 7,
+      "TOPOLOGY_TITAN": 3,
+      "TOPOLOGY_AEGIS": 4,
+      "TOPOLOGY_IAI": 9
+    },
+    "minHits": 5,
+    "maxHits": 24,
+    "agiDivisor": 120,
+    "dexDivisor": 250,
+    "totalDamageDenominator": 2000,
+    "baseDamageUnits": 12000,
+    "maxGrowthDamageUnits": 3000,
+    "normalHitWeight": 85,
+    "finishHitWeight": 220,
+    "passiveStepCount": 250,
+    "passiveStepBps": 50,
+    "passives": [
+      {
+        "trigger": "CLUTCH_HP10",
+        "opcode": "LOW_HP_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "PARRY_MASTER",
+        "opcode": "POST_PARRY_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "SWITCH_CHAIN",
+        "opcode": "SWITCH_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "BREAK_CRUSHER",
+        "opcode": "BREAK_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "SKILL_SEEKER",
+        "opcode": "SKILL_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "CRISIS_EDGE",
+        "opcode": "TELEGRAPH_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "FRONT_TANK",
+        "opcode": "CAST_DAMAGE_REDUCTION",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "SOUL_RESONANCE",
+        "opcode": "SOUL_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "WEAK_HUNTER",
+        "opcode": "DOUBLE_WEAK_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      },
+      {
+        "trigger": "FLAWLESS_WIN",
+        "opcode": "FLAWLESS_DAMAGE",
+        "baseBps": 500,
+        "growthCapBps": 2000
+      }
+    ],
+    "elementPriority": [
+      "FIRE",
+      "ICE",
+      "BOLT",
+      "DARK",
+      "NONE"
+    ],
+    "equipment": {
+      "dualSubAtkBps": 6500,
+      "dualNormalSp": 22,
+      "titanWeightBreakBpsPerWt": 200,
+      "aegisShieldAtkBps": 10000,
+      "aegisParryExtraCounts": 2,
+      "aegisCounterHpBps": 500,
+      "iaiBaseDelayBps": 5000,
+      "iaiCritDamageBps": 22500,
+      "iaiCastEvadeBps": 5000,
+      "shieldWeaponDefBps": 6500,
+      "shieldWeightWT": 8,
+      "titanSubAtkBps": 6500
+    },
+    "execution": {
+      "version": "1.0.0",
+      "parryWindowCounts": 30,
+      "lowHpBps": 3000,
+      "ultimateBaseDelay": 18,
+      "ultimatePostDelay": 45,
+      "mirrorTelegraphCounts": 6,
+      "dualNormalHits": 2
+    }
+  },
+  "bossRulesetVersion": "1.0.0",
+  "economyRulesetVersion": "1.0.0",
+  "facilities": {
+    "intel": [
+      {
+        "id": "SUB_ROUTE",
+        "flag": 1,
+        "colMultiplier": 2,
+        "name": "封印路の道標",
+        "col": 692
+      },
+      {
+        "id": "SHRINE_ROUTE",
+        "flag": 2,
+        "colMultiplier": 1.5,
+        "name": "祠への道標",
+        "col": 519
+      },
+      {
+        "id": "RECON",
+        "flag": 4,
+        "colMultiplier": 3,
+        "name": "探索索敵手記",
+        "col": 1038
+      }
+    ],
+    "meals": {
+      "BASIC": {
+        "name": "野戦の黒パンと獣肉スープ",
+        "cost": {
+          "meat": 0,
+          "herb": 0,
+          "rabbit": 0
+        },
+        "healPct": 0.3,
+        "maxHpBps": 1000,
+        "defBps": 1000,
+        "atkBps": 0,
+        "allStatsBps": 0,
+        "critRateBps": 0,
+        "turnSpRegen": 0,
+        "environmentSlipMultiplier": 1,
+        "lootMultiplier": 1
+      },
+      "MID": {
+        "name": "深淵香草のローストミート",
+        "cost": {
+          "meat": 2,
+          "herb": 1,
+          "rabbit": 0
+        },
+        "healPct": 0.6,
+        "maxHpBps": 0,
+        "defBps": 0,
+        "atkBps": 1500,
+        "allStatsBps": 0,
+        "critRateBps": 0,
+        "turnSpRegen": 2,
+        "environmentSlipMultiplier": 0.5,
+        "lootMultiplier": 1
+      },
+      "PREMIUM": {
+        "name": "極上ラグー・シチュー",
+        "cost": {
+          "meat": 0,
+          "herb": 0,
+          "rabbit": 1
+        },
+        "healPct": 1,
+        "maxHpBps": 0,
+        "defBps": 0,
+        "atkBps": 0,
+        "allStatsBps": 1500,
+        "critRateBps": 1000,
+        "turnSpRegen": 0,
+        "environmentSlipMultiplier": 1,
+        "lootMultiplier": 1.25
+      }
+    },
+    "ingredientDrops": {
+      "NORMAL": {
+        "meat": [
+          0.25,
+          1,
+          1
+        ],
+        "herb": [
+          0.15,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ELITE": {
+        "meat": [
+          0.6,
+          1,
+          2
+        ],
+        "herb": [
+          0.35,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "SUB_BOSS": {
+        "meat": [
+          1,
+          2,
+          2
+        ],
+        "herb": [
+          1,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "FLOOR_BOSS": {
+        "meat": [
+          1,
+          3,
+          3
+        ],
+        "herb": [
+          1,
+          2,
+          2
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "SAFE_GATHER": {
+        "meat": [
+          0,
+          0,
+          0
+        ],
+        "herb": [
+          0.5,
+          1,
+          1
+        ],
+        "rabbit": [
+          0,
+          0,
+          0
+        ]
+      },
+      "RARE_RABBIT": {
+        "meat": [
+          0,
+          0,
+          0
+        ],
+        "herb": [
+          0,
+          0,
+          0
+        ],
+        "rabbit": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "recovery": {
+      "baseColMultiplier": 0.5,
+      "perItemColMultiplier": 0.25
+    },
+    "soulGrowth": {
+      "fusionColMultipliers": [
+        0.5,
+        1,
+        2,
+        4
+      ],
+      "bossDust": [
+        80,
+        180,
+        400,
+        800
+      ],
+      "bossCol": 346
+    },
+    "rareRabbitNodeChance": 0.02
+  },
+  "trapRulesetVersion": "1.0.0",
+  "trap": {
+    "context": {
+      "rulesetVersion": "1.0.0",
+      "floor": 7,
+      "dc": 150,
+      "effect": "POISON",
+      "openingCounts": 30,
+      "mimicChanceOnFailure": 0.3
+    },
+    "mimic": {
+      "id": "ENEMY_F007_TRAP_MIMIC",
+      "name": "アビス・ミミック",
+      "floor": 7,
+      "rank": "ELITE",
+      "mutationId": "MUT_01",
+      "xpReward": 3500,
+      "progressionRulesetVersion": "1.0.0",
+      "skeleton": "SKEL_ARMOR",
+      "ai": "AI_02_CRUSHER",
+      "hp": 3519,
+      "atk": 556,
+      "def": 130,
+      "agi": 38,
+      "maxBreak": 130,
+      "weakPhysical": "STRIKE",
+      "resistPhysical": "SLASH_PIERCE",
+      "weakElement": "ICE",
+      "element": "DARK",
+      "behaviorNodes": [
+        {
+          "id": "ENEMY_F007_TRAP_MIMIC_0",
+          "name": "連撃",
+          "weight": 55,
+          "damageMult": 1,
+          "baseDelay": 12,
+          "postDelay": 0,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": false,
+          "telegraphCounts": 0,
+          "cooldown": 0,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F007_TRAP_MIMIC_1",
+          "name": "崩撃",
+          "weight": 30,
+          "damageMult": 2.7,
+          "baseDelay": 14,
+          "postDelay": 28,
+          "targetRule": "HATE",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 6,
+          "cooldown": 24,
+          "phase": 1
+        },
+        {
+          "id": "ENEMY_F007_TRAP_MIMIC_2",
+          "name": "深淵の咆哮",
+          "weight": 15,
+          "damageMult": 4.2,
+          "baseDelay": 18,
+          "postDelay": 45,
+          "targetRule": "ALL",
+          "isTelegraphedSkill": true,
+          "telegraphCounts": 8,
+          "cooldown": 40,
+          "phase": 2
+        }
+      ],
+      "phase2Concept": "擬態甲殻を開き、牙を広げる",
+      "soul": {
+        "id": "SOUL_ENEMY_F007_TRAP_MIMIC",
+        "monsterId": "ENEMY_F007_TRAP_MIMIC",
+        "name": "アビス・ミミックの魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "DARK",
+        "passive": "PARRY_BREAK_AND_GUARD",
+        "effectMultiplier": 1,
+        "craftCategory": "SIEGE_IMPRINT",
+        "skeleton": "SKEL_ARMOR",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      "soulDropRate": 0.35,
+      "encounterKind": "TRAP_MIMIC"
+    }
+  },
+  "progressionRulesetVersion": "1.0.0",
+  "scalingRulesetVersion": "2.2.0",
+  "soulRulesetVersion": "1.0.0",
+  "masterDataDigest": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c",
+  "floor": 7,
+  "masterSeed": 42,
+  "ecosystem": {
+    "floor": 7,
+    "context": {
+      "floor": 7,
+      "tier": 1,
+      "theme": "石造迷宮・黒鉄荒野",
+      "element": "DARK",
+      "gimmick": {
+        "id": "GMK_F007_SOOT_GAS",
+        "name": "灼熱煤煙ガス",
+        "effect": "10c毎火傷スリップ ＆ 命中率-20%",
+        "sealMilestone": "M02_SUB_BOSS",
+        "opcodes": {
+          "burnSlip": true,
+          "accuracyPenalty": 0.2
+        }
+      },
+      "palette": [
+        "#1C222D",
+        "#00F0FF",
+        "#04060B",
+        "#080C14",
+        "#111827",
+        "#1E293B",
+        "#334155",
+        "#475569",
+        "#64748B",
+        "#94A3B8",
+        "#CBD5E1",
+        "#E2E8F0",
+        "#FFFFFF",
+        "#C9A66B",
+        "#9F3445",
+        "#397F70"
+      ],
+      "spots": {
+        "town": "鉄槌都市ドヴェル",
+        "field": "巨石の遺跡群",
+        "outpost": "攻城前線：破城の陣",
+        "subDungeon": "古代鍛冶炉の動力室",
+        "shrine": "破砕の石碑祠",
+        "labyrinth": "巨神兵の地下工場"
+      },
+      "scaling": {
+        "scalingRulesetVersion": "2.2.0",
+        "floor": 7,
+        "tier": 1,
+        "levelCapInitial": 68,
+        "levelCapMax": 70,
+        "proficiencyCap": 248.5,
+        "baseCol": 346,
+        "baseMapReward": 419,
+        "totalMapRewardCol": 2303,
+        "enemyBaseHp": 1128,
+        "enemyBaseAtk": 287,
+        "enemyBaseDef": 90,
+        "enemyBaseAgi": 50,
+        "subBossHp": 2864,
+        "floorBossHp": 6365,
+        "weaponBaseAtk": 193,
+        "commonMaxPlus5Atk": 250,
+        "lateBloomerMaxPlus15Atk": 386,
+        "floorUniqueMaxPlus10Atk": 446
+      }
+    },
+    "monsters": [
+      {
+        "id": "ENEMY_F007_0",
+        "name": "石造迷宮・黒鉄荒野腐食粘体",
+        "floor": 7,
+        "rank": "NORMAL",
+        "xpReward": 1750,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_SLIME",
+        "ai": "AI_03_HEXER",
+        "hp": 1240,
+        "atk": 243,
+        "def": 117,
+        "agi": 32,
+        "maxBreak": 60,
+        "weakPhysical": "STRIKE",
+        "resistPhysical": "SLASH_PIERCE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_0_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
+          },
+          {
+            "id": "ENEMY_F007_0_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_0_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_0",
+          "monsterId": "ENEMY_F007_0",
+          "name": "石造迷宮・黒鉄荒野腐食粘体の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "AILMENT_RESIST_AND_HP",
+          "effectMultiplier": 1,
+          "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_SLIME",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4699999999999998,
+            "element": "DARK",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F007_1",
+        "name": "石造迷宮・黒鉄荒野腐食粘体",
+        "floor": 7,
+        "rank": "NORMAL",
+        "xpReward": 1750,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_SLIME",
+        "ai": "AI_03_HEXER",
+        "hp": 1240,
+        "atk": 243,
+        "def": 117,
+        "agi": 32,
+        "maxBreak": 60,
+        "weakPhysical": "STRIKE",
+        "resistPhysical": "SLASH_PIERCE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_1_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
+          },
+          {
+            "id": "ENEMY_F007_1_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_1_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_1",
+          "monsterId": "ENEMY_F007_1",
+          "name": "石造迷宮・黒鉄荒野腐食粘体の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "AILMENT_RESIST_AND_HP",
+          "effectMultiplier": 1,
+          "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_SLIME",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4699999999999998,
+            "element": "DARK",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F007_2",
+        "name": "石造迷宮・黒鉄荒野亜竜・結晶竜",
+        "floor": 7,
+        "rank": "NORMAL",
+        "xpReward": 1750,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_DRAKE",
+        "ai": "AI_04_GUARDIAN",
+        "hp": 1522,
+        "atk": 373,
+        "def": 112,
+        "agi": 47,
+        "maxBreak": 60,
+        "weakPhysical": "PIERCE",
+        "resistPhysical": "STRIKE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_2_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_2_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_2_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_2",
+          "monsterId": "ENEMY_F007_2",
+          "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "ALL_STATS_PCT_UP",
+          "effectMultiplier": 1,
+          "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_DRAKE",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4699999999999998,
+            "element": "DARK",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F007_3",
+        "name": "石造迷宮・黒鉄荒野捕食植物・樹精",
+        "floor": 7,
+        "rank": "NORMAL",
+        "xpReward": 1750,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_PLANT",
+        "ai": "AI_03_HEXER",
+        "hp": 1410,
+        "atk": 272,
+        "def": 94,
+        "agi": 37,
+        "maxBreak": 60,
+        "weakPhysical": "SLASH",
+        "resistPhysical": "STRIKE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_3_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
+          },
+          {
+            "id": "ENEMY_F007_3_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_3_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_3",
+          "monsterId": "ENEMY_F007_3",
+          "name": "石造迷宮・黒鉄荒野捕食植物・樹精の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "COMMON_SOUL",
+          "element": "DARK",
+          "passive": "TURN_HP_SP_REGEN",
+          "effectMultiplier": 1,
+          "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_PLANT",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4699999999999998,
+            "element": "DARK",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 0.12
+      },
+      {
+        "id": "ENEMY_F007_4",
+        "name": "紅蓮の死霊・怨霊騎士",
+        "floor": 7,
+        "rank": "ELITE",
+        "mutationId": "MUT_06",
+        "xpReward": 3500,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_WRAITH",
+        "ai": "AI_03_HEXER",
+        "hp": 2165,
+        "atk": 548,
+        "def": 76,
+        "agi": 57,
+        "maxBreak": 100,
+        "weakPhysical": "SLASH",
+        "resistPhysical": "STRIKE",
+        "weakElement": "ICE",
+        "element": "FIRE",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_4_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1,
+            "ailment": "AIL_01_POISON"
+          },
+          {
+            "id": "ENEMY_F007_4_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_4_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_4",
+          "monsterId": "ENEMY_F007_4",
+          "name": "紅蓮の死霊・怨霊騎士の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "ELITE_SOUL",
+          "element": "FIRE",
+          "passive": "HP_DRAIN_AND_MAX_SP",
+          "effectMultiplier": 1,
+          "craftCategory": "ABYSS_IMPRINT",
+          "skeleton": "SKEL_WRAITH",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4699999999999998,
+            "element": "FIRE",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 0.35
+      },
+      {
+        "id": "ENEMY_F007_5",
+        "name": "白夜の亜竜・結晶竜",
+        "floor": 7,
+        "rank": "ELITE",
+        "mutationId": "MUT_07",
+        "xpReward": 3500,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_DRAKE",
+        "ai": "AI_04_GUARDIAN",
+        "hp": 3654,
+        "atk": 503,
+        "def": 129,
+        "agi": 47,
+        "maxBreak": 100,
+        "weakPhysical": "PIERCE",
+        "resistPhysical": "STRIKE",
+        "weakElement": "FIRE",
+        "element": "ICE",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_5_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_5_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_5_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_5",
+          "monsterId": "ENEMY_F007_5",
+          "name": "白夜の亜竜・結晶竜の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "ELITE_SOUL",
+          "element": "ICE",
+          "passive": "ALL_STATS_PCT_UP",
+          "effectMultiplier": 1,
+          "craftCategory": "OVERLORD_IMPRINT",
+          "skeleton": "SKEL_DRAKE",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4699999999999998,
+            "element": "ICE",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 0.35
+      },
+      {
+        "id": "ENEMY_F007_6",
+        "name": "熔鉄のヘルハウンド群長",
+        "floor": 7,
+        "rank": "SUB_BOSS",
+        "xpReward": 7000,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_KOBOLD",
+        "ai": "AI_04_GUARDIAN",
+        "hp": 2864,
+        "atk": 482,
+        "def": 85,
+        "agi": 52,
+        "maxBreak": 130,
+        "weakPhysical": "PIERCE",
+        "resistPhysical": "NONE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_6_NORMAL",
+            "name": "連撃",
+            "weight": 55,
+            "damageMult": 1,
+            "baseDelay": 12,
+            "postDelay": 0,
+            "targetRule": "SNIPE_DELAY",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_6_HEAVY",
+            "name": "崩撃",
+            "weight": 30,
+            "damageMult": 2.7,
+            "baseDelay": 14,
+            "postDelay": 28,
+            "targetRule": "HATE",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_6_ULT",
+            "name": "深淵の咆哮",
+            "weight": 15,
+            "damageMult": 4.2,
+            "baseDelay": 18,
+            "postDelay": 45,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2
+          }
+        ],
+        "phase2Concept": "武装変形",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_6",
+          "monsterId": "ENEMY_F007_6",
+          "name": "熔鉄のヘルハウンド群長の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "ELITE_SOUL",
+          "element": "DARK",
+          "passive": "STR_DEX_BALANCED",
+          "effectMultiplier": 1,
+          "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_KOBOLD",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "damageMult": 2.4699999999999998,
+            "element": "DARK",
+            "breakDamage": 40
+          }
+        },
+        "soulDropRate": 1
+      },
+      {
+        "id": "ENEMY_F007_7",
+        "name": "熔鉄の巨神・ヴルカン・タイタン",
+        "floor": 7,
+        "rank": "FLOOR_BOSS",
+        "xpReward": 14000,
+        "progressionRulesetVersion": "1.0.0",
+        "skeleton": "SKEL_ASSASSIN",
+        "ai": "AI_04_GUARDIAN",
+        "hp": 6365,
+        "atk": 380,
+        "def": 165,
+        "agi": 70,
+        "maxBreak": 150,
+        "weakPhysical": "STRIKE",
+        "resistPhysical": "NONE",
+        "weakElement": "ICE",
+        "element": "DARK",
+        "behaviorNodes": [
+          {
+            "id": "ENEMY_F007_7_NORMAL",
+            "name": "モルテン・ハンマー(火傷)",
+            "weight": 41.25,
+            "damageMult": 6.7,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_7_HEAVY",
+            "name": "アンヴィル・クラッシュ",
+            "weight": 30,
+            "damageMult": 8.04,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 7,
+            "cooldown": 24,
+            "phase": 1
+          },
+          {
+            "id": "ENEMY_F007_7_ULT",
+            "name": "ラグナロク・フォージ",
+            "weight": 15,
+            "damageMult": 10.05,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 8,
+            "cooldown": 40,
+            "phase": 2,
+            "execution": {
+              "hitCount": 1,
+              "targetRule": "ALL",
+              "ailments": [
+                {
+                  "id": "AIL_02_BURN",
+                  "stacks": 2,
+                  "chance": 1
+                }
+              ],
+              "defIgnoreBps": 0,
+              "defDownBps": 0,
+              "defDownCounts": 0
+            }
+          },
+          {
+            "id": "ENEMY_F007_7_GIMMICK",
+            "name": "灼熱煤煙ガス",
+            "weight": 480,
+            "damageMult": 19.698,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": true,
+            "telegraphCounts": 6,
+            "cooldown": 0,
+            "phase": 1,
+            "sealMilestone": "M02_SUB_BOSS",
+            "ailment": "AIL_06_CURSE",
+            "ailmentChance": 0.75,
+            "additionalAilments": []
+          },
+          {
+            "id": "ENEMY_F007_7_PHASE1",
+            "name": "スラグ・アーマー",
+            "weight": 13.75,
+            "damageMult": 6.7,
+            "baseDelay": 4,
+            "postDelay": 0,
+            "targetRule": "ALL",
+            "isTelegraphedSkill": false,
+            "telegraphCounts": 0,
+            "cooldown": 0,
+            "phase": 1
+          }
+        ],
+        "environmentalAura": {
+          "id": "GMK_F007_SOOT_GAS",
+          "name": "灼熱煤煙ガス",
+          "effect": "10c毎火傷スリップ ＆ 命中率-20%",
+          "sealMilestone": "M02_SUB_BOSS",
+          "opcodes": {
+            "burnSlip": true,
+            "accuracyPenalty": 0.2
+          }
+        },
+        "phase2Concept": "全身赤熱化・二連大槌",
+        "soul": {
+          "id": "SOUL_ENEMY_F007_7",
+          "monsterId": "ENEMY_F007_7",
+          "name": "熔鉄巨神の魂",
+          "floor": 7,
+          "rank": 1,
+          "grade": "BOSS_UNIQUE_SOUL",
+          "element": "DARK",
+          "passive": "CRIT_RATE_AND_BLEED",
+          "effectMultiplier": 1,
+          "craftCategory": "GALE_IMPRINT",
+          "skeleton": "SKEL_ASSASSIN",
+          "rulesetVersion": "1.0.0",
+          "burst": {
+            "spCost": 40,
+            "breakDamage": 40,
+            "damageMult": 3.5,
+            "ailment": "AIL_02_BURN",
+            "guaranteedAilment": true,
+            "element": "DARK"
+          }
+        },
+        "soulDropRate": 1
+      }
+    ],
+    "souls": [
+      {
+        "id": "SOUL_ENEMY_F007_0",
+        "monsterId": "ENEMY_F007_0",
+        "name": "石造迷宮・黒鉄荒野腐食粘体の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "AILMENT_RESIST_AND_HP",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_SLIME",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F007_1",
+        "monsterId": "ENEMY_F007_1",
+        "name": "石造迷宮・黒鉄荒野腐食粘体の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "AILMENT_RESIST_AND_HP",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_SLIME",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F007_2",
+        "monsterId": "ENEMY_F007_2",
+        "name": "石造迷宮・黒鉄荒野亜竜・結晶竜の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "ALL_STATS_PCT_UP",
+        "effectMultiplier": 1,
+        "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_DRAKE",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F007_3",
+        "monsterId": "ENEMY_F007_3",
+        "name": "石造迷宮・黒鉄荒野捕食植物・樹精の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "COMMON_SOUL",
+        "element": "DARK",
+        "passive": "TURN_HP_SP_REGEN",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_PLANT",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F007_4",
+        "monsterId": "ENEMY_F007_4",
+        "name": "紅蓮の死霊・怨霊騎士の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "FIRE",
+        "passive": "HP_DRAIN_AND_MAX_SP",
+        "effectMultiplier": 1,
+        "craftCategory": "ABYSS_IMPRINT",
+        "skeleton": "SKEL_WRAITH",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "FIRE",
+          "breakDamage": 40
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F007_5",
+        "monsterId": "ENEMY_F007_5",
+        "name": "白夜の亜竜・結晶竜の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "ICE",
+        "passive": "ALL_STATS_PCT_UP",
+        "effectMultiplier": 1,
+        "craftCategory": "OVERLORD_IMPRINT",
+        "skeleton": "SKEL_DRAKE",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "ICE",
+          "breakDamage": 40
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F007_6",
+        "monsterId": "ENEMY_F007_6",
+        "name": "熔鉄のヘルハウンド群長の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "ELITE_SOUL",
+        "element": "DARK",
+        "passive": "STR_DEX_BALANCED",
+        "effectMultiplier": 1,
+        "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_KOBOLD",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "damageMult": 2.4699999999999998,
+          "element": "DARK",
+          "breakDamage": 40
+        }
+      },
+      {
+        "id": "SOUL_ENEMY_F007_7",
+        "monsterId": "ENEMY_F007_7",
+        "name": "熔鉄巨神の魂",
+        "floor": 7,
+        "rank": 1,
+        "grade": "BOSS_UNIQUE_SOUL",
+        "element": "DARK",
+        "passive": "CRIT_RATE_AND_BLEED",
+        "effectMultiplier": 1,
+        "craftCategory": "GALE_IMPRINT",
+        "skeleton": "SKEL_ASSASSIN",
+        "rulesetVersion": "1.0.0",
+        "burst": {
+          "spCost": 40,
+          "breakDamage": 40,
+          "damageMult": 3.5,
+          "ailment": "AIL_02_BURN",
+          "guaranteedAilment": true,
+          "element": "DARK"
+        }
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M01_KEY_OUTPOST",
+      "bit": 0,
+      "spot": "SPOT_03_OUTPOST",
+      "name": "第7層 前線基地「攻城前線：破城の陣」の確保",
+      "rewardCol": 1038,
+      "rewards": {
+        "col": 1038,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "OUTPOST_DEFENSE",
+        "required": 5
+      },
+      "unlocks": [
+        "UNIQUE_DROP",
+        "BARGAIN_1"
+      ]
+    },
+    {
+      "id": "M02_SUB_BOSS",
+      "bit": 1,
+      "spot": "SPOT_04_SUB_DUNGEON",
+      "name": "第7層 「古代鍛冶炉の動力室」の封印核",
+      "rewardCol": 2076,
+      "rewards": {
+        "col": 2076,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 2,
+        "soulDust": 0,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "KILL",
+        "targetId": "ENEMY_F007_6",
+        "required": 1,
+        "depthRequired": 10
+      },
+      "unlocks": [
+        "BOSS_GIMMICK_SEALED",
+        "LEVEL_CAP_MAX"
+      ]
+    },
+    {
+      "id": "M03_SHRINE_TRIAL",
+      "bit": 2,
+      "spot": "SPOT_05_SHRINE",
+      "name": "第7層 「破砕の石碑祠」の武技試練",
+      "rewardCol": 1211,
+      "rewards": {
+        "col": 1211,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 50,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "PARRY_COUNT",
+        "required": 3
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M04_BOUNTY_ELITE_A",
+      "bit": 3,
+      "spot": "SPOT_02_FIELD",
+      "name": "第7層 紅蓮の死霊・怨霊騎士の討伐",
+      "rewardCol": 1384,
+      "rewards": {
+        "col": 1384,
+        "lowOre": 0,
+        "midOre": 3,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "KILL",
+        "targetId": "ENEMY_F007_4",
+        "required": 3
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M05_BOUNTY_ELITE_B",
+      "bit": 4,
+      "spot": "SPOT_06_LABYRINTH",
+      "name": "第7層 白夜の亜竜・結晶竜の討伐",
+      "rewardCol": 1557,
+      "rewards": {
+        "col": 1557,
+        "lowOre": 0,
+        "midOre": 4,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "KILL",
+        "targetId": "ENEMY_F007_5",
+        "required": 3
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M06_VIP_RESCUE",
+      "bit": 5,
+      "spot": "ANY_DUNGEON",
+      "name": "第7層 先行調査隊の救援",
+      "rewardCol": 1384,
+      "rewards": {
+        "col": 1384,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 2
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "VIP_SURVIVED",
+        "required": 1
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M07_RELIC_LORE",
+      "bit": 6,
+      "spot": "ANY_DUNGEON",
+      "name": "第7層 古代石碑の解読",
+      "rewardCol": 1038,
+      "rewards": {
+        "col": 1038,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 40,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "MONOLITH",
+        "required": 2
+      },
+      "unlocks": []
+    },
+    {
+      "id": "M08_LABY_MAP_50",
+      "bit": 7,
+      "spot": "SPOT_06_LABYRINTH",
+      "name": "第7層 迷宮中間篝火の確保",
+      "rewardCol": 0,
+      "rewards": {
+        "col": 0,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "LABYRINTH_MAP",
+        "required": 50,
+        "depthRequired": 8
+      },
+      "unlocks": [
+        "MIDPOINT_CAMP",
+        "BARGAIN_2"
+      ]
+    },
+    {
+      "id": "M09_LABY_MAP_80",
+      "bit": 8,
+      "spot": "SPOT_06_LABYRINTH",
+      "name": "第7層 階層主の大扉の発見",
+      "rewardCol": 0,
+      "rewards": {
+        "col": 0,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 0,
+        "soulDust": 0,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "LABYRINTH_MAP_AND_DEPTH_15",
+        "required": 80,
+        "depthRequired": 15
+      },
+      "unlocks": [
+        "BOSS_DOOR"
+      ]
+    },
+    {
+      "id": "M10_FLOOR_100",
+      "bit": 9,
+      "spot": "ALL_SPOTS",
+      "name": "第7層 階層全域の完全踏破",
+      "rewardCol": 2768,
+      "rewards": {
+        "col": 2768,
+        "lowOre": 0,
+        "midOre": 0,
+        "highOre": 3,
+        "soulDust": 0,
+        "cleanse": 0
+      },
+      "uniqueRateAddPphm": 1000,
+      "condition": {
+        "kind": "FLOOR_MAP",
+        "required": 100
+      },
+      "unlocks": [
+        "PITY_ELIGIBLE"
+      ]
+    }
+  ],
+  "economy": {
+    "floor": 7,
+    "stock": [
+      {
+        "id": "SHOP_F7_SWORD_1H_COMMON",
+        "name": "片手直剣・標準",
+        "floor": 7,
+        "weaponType": "SWORD_1H",
+        "rarity": "COMMON",
+        "baseAtk": 193,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 193,
+        "weightWT": 3,
+        "price": 865,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_SWORD_1H_MAGIC",
+        "name": "片手直剣・精製",
+        "floor": 7,
+        "weaponType": "SWORD_1H",
+        "rarity": "MAGIC",
+        "baseAtk": 193,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 216,
+        "weightWT": 3,
+        "price": 1557,
+        "affixes": [
+          "POST_DELAY_REDUCTION"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_RAPIER_COMMON",
+        "name": "細剣・標準",
+        "floor": 7,
+        "weaponType": "RAPIER",
+        "rarity": "COMMON",
+        "baseAtk": 177,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 177,
+        "weightWT": 2,
+        "price": 865,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_RAPIER_MAGIC",
+        "name": "細剣・精製",
+        "floor": 7,
+        "weaponType": "RAPIER",
+        "rarity": "MAGIC",
+        "baseAtk": 177,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 198,
+        "weightWT": 2,
+        "price": 1557,
+        "affixes": [
+          "POST_DELAY_REDUCTION"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_AXE_2H_COMMON",
+        "name": "両手斧・標準",
+        "floor": 7,
+        "weaponType": "AXE_2H",
+        "rarity": "COMMON",
+        "baseAtk": 235,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 235,
+        "weightWT": 5.5,
+        "price": 865,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_AXE_2H_MAGIC",
+        "name": "両手斧・精製",
+        "floor": 7,
+        "weaponType": "AXE_2H",
+        "rarity": "MAGIC",
+        "baseAtk": 235,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 263,
+        "weightWT": 5.5,
+        "price": 1557,
+        "affixes": [
+          "POST_DELAY_REDUCTION"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_SCYTHE_COMMON",
+        "name": "大鎌・標準",
+        "floor": 7,
+        "weaponType": "SCYTHE",
+        "rarity": "COMMON",
+        "baseAtk": 216,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 216,
+        "weightWT": 4.5,
+        "price": 865,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_SCYTHE_MAGIC",
+        "name": "大鎌・精製",
+        "floor": 7,
+        "weaponType": "SCYTHE",
+        "rarity": "MAGIC",
+        "baseAtk": 216,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 241,
+        "weightWT": 4.5,
+        "price": 1557,
+        "affixes": [
+          "ATK_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_KATANA_COMMON",
+        "name": "刀・標準",
+        "floor": 7,
+        "weaponType": "KATANA",
+        "rarity": "COMMON",
+        "baseAtk": 208,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 208,
+        "weightWT": 3.5,
+        "price": 865,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_KATANA_MAGIC",
+        "name": "刀・精製",
+        "floor": 7,
+        "weaponType": "KATANA",
+        "rarity": "MAGIC",
+        "baseAtk": 208,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 232,
+        "weightWT": 3.5,
+        "price": 1557,
+        "affixes": [
+          "POST_DELAY_REDUCTION"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_DAGGER_COMMON",
+        "name": "短剣・標準",
+        "floor": 7,
+        "weaponType": "DAGGER",
+        "rarity": "COMMON",
+        "baseAtk": 164,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 164,
+        "weightWT": 1.5,
+        "price": 865,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_DAGGER_MAGIC",
+        "name": "短剣・精製",
+        "floor": 7,
+        "weaponType": "DAGGER",
+        "rarity": "MAGIC",
+        "baseAtk": 164,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 183,
+        "weightWT": 1.5,
+        "price": 1557,
+        "affixes": [
+          "POST_DELAY_REDUCTION"
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_MACE_2H_COMMON",
+        "name": "両手大槌・標準",
+        "floor": 7,
+        "weaponType": "MACE_2H",
+        "rarity": "COMMON",
+        "baseAtk": 241,
+        "plusLevel": 0,
+        "maxPlusLevel": 5,
+        "atk": 241,
+        "weightWT": 6,
+        "price": 865,
+        "affixes": [],
+        "sockets": [
+          null
+        ]
+      },
+      {
+        "id": "SHOP_F7_MACE_2H_MAGIC",
+        "name": "両手大槌・精製",
+        "floor": 7,
+        "weaponType": "MACE_2H",
+        "rarity": "MAGIC",
+        "baseAtk": 241,
+        "plusLevel": 2,
+        "maxPlusLevel": 5,
+        "atk": 269,
+        "weightWT": 6,
+        "price": 1557,
+        "affixes": [
+          "ATK_UP"
+        ],
+        "sockets": [
+          null
+        ]
+      }
+    ],
+    "shields": [
+      {
+        "id": "SHIELD_F7_COMMON",
+        "name": "標準大盾",
+        "floor": 7,
+        "weaponType": "SHIELD",
+        "rarity": "COMMON",
+        "plusLevel": 0,
+        "def": 125,
+        "weightWT": 8,
+        "price": 865
+      },
+      {
+        "id": "SHIELD_F7_MAGIC",
+        "name": "精製大盾",
+        "floor": 7,
+        "weaponType": "SHIELD",
+        "rarity": "MAGIC",
+        "plusLevel": 2,
+        "def": 140,
+        "weightWT": 8,
+        "price": 1557
+      }
+    ],
+    "recipes": [
+      {
+        "id": "ABYSS_IMPRINT_F7_ENEMY_F007_4",
+        "soulId": "SOUL_ENEMY_F007_4",
+        "soulCount": 1,
+        "oreType": "MID_ORE",
+        "oreCount": 5,
+        "col": 1384,
+        "imprintAffix": "ABYSS_IMPRINT",
+        "name": "深淵の刻印",
+        "effects": [
+          0.15,
+          0.03
+        ]
+      },
+      {
+        "id": "OVERLORD_IMPRINT_F7_ENEMY_F007_5",
+        "soulId": "SOUL_ENEMY_F007_5",
+        "soulCount": 1,
+        "oreType": "HIGH_ORE",
+        "oreCount": 2,
+        "col": 2076,
+        "imprintAffix": "OVERLORD_IMPRINT",
+        "name": "覇道の刻印",
+        "effects": [
+          0.1,
+          0.15
+        ]
+      },
+      {
+        "id": "GALE_IMPRINT_F7_ENEMY_F007_6",
+        "soulId": "SOUL_ENEMY_F007_6",
+        "soulCount": 1,
+        "oreType": "MID_ORE",
+        "oreCount": 5,
+        "col": 1384,
+        "imprintAffix": "GALE_IMPRINT",
+        "name": "疾風の刻印",
+        "effects": [
+          0.08,
+          0.04
+        ]
+      }
+    ]
+  },
+  "uniqueWeapon": {
+    "uniqueItemId": "UNQ_F007_MACE_2H",
+    "floorNumber": 7,
+    "displayName": "《骨喰の破砕槌・タイタンブレイカー》",
+    "weaponType": "MACE_2H",
+    "physicalAttribute": "STRIKE",
+    "elementAttribute": "FIRE",
+    "baseAtk": 349,
+    "maxPlus10Atk": 558,
+    "maxPlusLevel": 10,
+    "weightWT": 6,
+    "socketCount": 3,
+    "passiveArchetype": "TECTONIC_CRUSH",
+    "bladeGeometry": {
+      "scale": 1.2,
+      "edge": "STRAIGHT",
+      "vein": "LINE",
+      "paletteTier": 1
+    },
+    "palette": [
+      "#1C222D",
+      "#00F0FF",
+      "#04060B",
+      "#080C14",
+      "#111827",
+      "#1E293B",
+      "#334155",
+      "#475569",
+      "#64748B",
+      "#94A3B8",
+      "#CBD5E1",
+      "#E2E8F0",
+      "#FFFFFF",
+      "#C9A66B",
+      "#9F3445",
+      "#397F70"
+    ],
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M30 44L28 12L32 3L36 12L34 44Z\" fill=\"#1C222D\" stroke=\"#00F0FF\"/><path d=\"M23 45H41M32 46V59\" stroke=\"#00F0FF\" stroke-width=\"3\"/></svg>"
+  },
+  "narrative": {
+    "floor": 7,
+    "anchors": {
+      "ANC_01_ARRIVAL": "港のない街へ、古い船の鐘が届く。塩を含んだ霧の中で、灯台だけが位置を変えない。 {player_name}は{player_weapon}を確かめる。{ally_dps}、{ally_tank}、{ally_heal}もそれぞれの荷を背負い直した。ここが第{floor}層、{tier_theme}だ。",
+      "ANC_02_OUTPOST_CRISIS": "鎮魂の鐘が途絶え、野営地では眠る者の名前を互いに呼び続けていた。 {ally_tank}「ここは俺が支える。{player_name}、{sub_dungeon_name}へ進む道を一緒に探そう」",
+      "ANC_03_GIMMICK_SEAL": "聖堂の鐘を鳴らすと、味方の声を真似ていた囁きが一斉に引いていく。 {ally_heal}「{gimmick_name}の気配が消えました。準備を整えてから、{boss_name}へ向かいましょう」",
+      "ANC_04_BOSS_ENCOUNTER": "{boss_name}が大扉の奥で待ち受ける。{ally_dps}「予兆は私も見る。大技のあとはスイッチで繋ごう」",
+      "ANC_05_AFTERMATH_LORE": "港へ戻った者たちは生存者名簿を読み上げた。一人ずつ返事があり、最後まで誰も席を立たなかった。 {player_name}は{ally_tank}と拳を合わせ、{ally_dps}の呼吸が戻るのを待った。{ally_heal}も座り込み、次に進む時刻をみんなで決める。"
+    },
+    "bossEncounter": {
+      "sealed": "{gimmick_name}はもう流れ込まない。{boss_name}が失われた力の源へ目を向けた隙に、{player_name}たちは陣形を取る。",
+      "unsealed": "{gimmick_name}が視界を奪う。{ally_tank}「まだ源が動いている。退く判断も任せるが、戦うなら一人で受けるな」",
+      "phase2": "守護者は錆びた鎖を引きちぎり、亡霊の帆を背に広げた。 {ally_dps}「来るよ、{player_name}！ 受け流すなら今、繋ぐなら私たちが合わせる！」"
+    },
+    "rumors": [
+      "第{floor}層の街から届いた報告だ。鎮魂の鐘が途絶え、野営地では眠る者の名前を互いに呼び続けていた。 {sub_dungeon_name}を調べれば、{gimmick_name}を止める手掛かりがある。",
+      "{tier_low_ore}は普段の探索で集めよう。{tier_high_ore}が必要になったら、中ボスか封印密室を狙うといい。",
+      "{player_weapon_type}を鍛えるのもいいが、{ally_dps_weapon}や{ally_tank_weapon}を使う仲間の判断も聞いてみよう。{unique_weapon}を探すなら、前線の確保と依頼を忘れずに。"
+    ],
+    "gazette": {
+      "headline": "黒鉄新聞 第7層攻略号外：熔鉄の巨神・ヴルカン・タイタン討伐",
+      "body": "港へ戻った者たちは生存者名簿を読み上げた。一人ずつ返事があり、最後まで誰も席を立たなかった。 {player_name}、{ally_dps}、{ally_tank}、{ally_heal}の共同報告として、迷宮の変化と補給路の安全が記録された。"
+    },
+    "monoliths": [
+      "船底から見つかった銘板には、空を渡る船の設計番号が打たれていた。"
+    ],
+    "allyDialogue": {
+      "DPS": "{ally_dps}「{ally_dps_weapon}は自分で仕上げてきた。次の連携も相談しよう」",
+      "TANK": "{ally_tank}「{ally_tank_weapon}の具合はいい。{gimmick_name}を封じる順番を考えよう」",
+      "HEAL": "{ally_heal}「薬は各自で補充しておきました。出発前に一度、全員の顔を見ておきたいです」"
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "scope": "OWNER_ONLY_NORMAL_GAME_REVIEW_NOT_RELEASE_OR_LEGACY_BATTLE_LAB",
+  "baseCommit": "ec5f1808b95a0255fe7e51c13919fea6f6d1e65b",
+  "createdAt": "2026-11-14T02:12:23.674Z",
+  "inputDigest": "2ee7274037573562823d041352d91abbd1f71d2b05868ec30722d7270f275b6f",
+  "files": [
+    {
+      "path": "assets/BattleStage-BJVuRReP.js",
+      "bytes": 13585,
+      "sha256": "5a18da5a2d44d2a09414b7014292bc11d7d996c51a5e864512bef3b8198aeb17"
+    },
+    {
+      "path": "assets/CombatMaterials-B0HoOCuF.js",
+      "bytes": 467,
+      "sha256": "f6d90ef0fa7325ba3b93080ca878dc458d8c9e2ffc121c23eccf60323d6a331a"
+    },
+    {
+      "path": "assets/DisplayStudy-O0JHxuIa.js",
+      "bytes": 104506,
+      "sha256": "3aea7b984c083f3ff4a3819eca0cd0593c6f132b8ea75c552d2d2685710f3d4b"
+    },
+    {
+      "path": "assets/PreparationPortrait-CxpSjmBZ.js",
+      "bytes": 1869,
+      "sha256": "328d856091075ba3a44c1bc6bef520268997f1b55b2b17dc2c9b505e17f6f251"
+    },
+    {
+      "path": "assets/ProceduralWeaponAndPaperDollRenderer-fen_FnZU.js",
+      "bytes": 17948,
+      "sha256": "76f7dc491be6ba3ae7b98c9864b0fc142480f19ad2a56fe68f374c2153e9e8d1"
+    },
+    {
+      "path": "assets/UIPrimitives-cb9ig8a_.js",
+      "bytes": 378965,
+      "sha256": "167fe2d170264da26ec79f33a41a63386b20a5ea076dda71260ce729d1906d9f"
+    },
+    {
+      "path": "assets/battle-CemI2ZN9.css",
+      "bytes": 45918,
+      "sha256": "23237398a05c08ca3cd50a508d4b662786e0e1dac62407c5a822ecc93a7ca046"
+    },
+    {
+      "path": "assets/battle-DrQmBTD0.js",
+      "bytes": 87759,
+      "sha256": "7dffd1b8aa92807765b6fa2be88215a67065e65b5049840421a850f73e697c42"
+    },
+    {
+      "path": "assets/battleDeviceLab-B5vgJDJZ.js",
+      "bytes": 13541,
+      "sha256": "c0dcab7c77946b514b087b14236cd254c2731dd719f586add0373b8634317b5c"
+    },
+    {
+      "path": "assets/battleDeviceLab-BzkR8ojX.css",
+      "bytes": 2579,
+      "sha256": "ab688f16b50f03d9284adf68cae0b98085d1fdd4fe04c78bae793f7c8abc3f44"
+    },
+    {
+      "path": "assets/battleFlowLab--35yeapV.css",
+      "bytes": 3631,
+      "sha256": "04f0ac7b801c144a55f43100cef6473a2fa38fd69572631f9c1a037998e6cd1e"
+    },
+    {
+      "path": "assets/battleFlowLab-DRP0BTE7.js",
+      "bytes": 8811,
+      "sha256": "8dfe285aab915a092d81a9103891c4ffead8a5e2cc3ce11f71960ae8639690aa"
+    },
+    {
+      "path": "assets/combatLab-CbeMw73m.css",
+      "bytes": 2301,
+      "sha256": "47d5c9e328daf994afcc22f0fa81d66db1b573c0f22f680322399bad0cb93747"
+    },
+    {
+      "path": "assets/combatLab-KDK_36Sj.js",
+      "bytes": 31780,
+      "sha256": "7700f673da573c8314917e6a284b00d787985a08adef09a8608ecfb3bea05cdc"
+    },
+    {
+      "path": "assets/cycle-presentation-CtcscyT_.js",
+      "bytes": 55960,
+      "sha256": "f68af8ee71fbdcc57de3806b7f9fcd29cd6d879d834fde40538b89a5f7d9f60b"
+    },
+    {
+      "path": "assets/cycle-presentation-D7BbxSwn.css",
+      "bytes": 61702,
+      "sha256": "c1880953296474e7bd5feebccd698672f3009c73eede825a6ec2b45f1e59eda8"
+    },
+    {
+      "path": "assets/display-D4CX6ZRI.css",
+      "bytes": 4395,
+      "sha256": "76a0ff2871675113890af9d7d1ae8dee20e4446bd96b03a1872eb76545b34f99"
+    },
+    {
+      "path": "assets/dist-Bshg8IO3.js",
+      "bytes": 721744,
+      "sha256": "abf1000f069fee558aa433d26d51aca80c412b6527d3f78c484a832684a222bd"
+    },
+    {
+      "path": "assets/loadoutQualityLab-DC5nS7cf.js",
+      "bytes": 7581,
+      "sha256": "e657db3430baf3c67662d877b6779ca2e5d5f9a0a4fe194b4459f695d3f0143a"
+    },
+    {
+      "path": "assets/main-C5X5uNat.js",
+      "bytes": 223845,
+      "sha256": "9bb797eb7c32f66ab7ecf3b58b9ccd7f4e18d44de2cf0e4bb7b468a6535b537f"
+    },
+    {
+      "path": "assets/main-npLkc6RI.css",
+      "bytes": 89232,
+      "sha256": "a09cb3363c6297b3a79b7566d61a9448a11ebda9628dc6e5d703757717427220"
+    },
+    {
+      "path": "assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "bytes": 670,
+      "sha256": "418c206484b89b68ef5f067277831e583fc9193a62aadf4de269acaaeb12a85f"
+    },
+    {
+      "path": "assets/necromanceDisplay-B-dPbeyu.js",
+      "bytes": 1910,
+      "sha256": "50d2f343af265f8a3a468079049685dc64de600397e761c52cfc8d98e8386aa7"
+    },
+    {
+      "path": "assets/necromanceOpening-ChH4B2G_.css",
+      "bytes": 36385,
+      "sha256": "5ad7b6fa2d8519c78da80f33c6706dda5014e60b85f6b6e2867f2bd22c9c9ab7"
+    },
+    {
+      "path": "assets/necromanceOpening-bVyaK2cP.js",
+      "bytes": 75137,
+      "sha256": "cb9b5c4193f7d5a7d5e82b1a500ba72dcb03a829cf29abf08a5004528ea42693"
+    },
+    {
+      "path": "assets/necromanceTactics-D1Ux-wKU.js",
+      "bytes": 46268,
+      "sha256": "75cf457e11827fb267d58952fa7ba4f21287bf9b11b9c95a172b0f5fcc3cfc16"
+    },
+    {
+      "path": "assets/normal-390x844-CevHO4Zd.png",
+      "bytes": 116016,
+      "sha256": "182543ab7dfdbb565944b5bedd15ea6643a8bfb971ca276b3dd64b9761694033"
+    },
+    {
+      "path": "assets/pixelLab-Dbc5c8E-.js",
+      "bytes": 16672,
+      "sha256": "b102450dcb62abe6fee52b80309a4a89c8ff0ff4c70773e60366cb5eaba8e091"
+    },
+    {
+      "path": "assets/skill-lab-D7G8VdQL.css",
+      "bytes": 4385,
+      "sha256": "14a482916654f239517808e77e6344268af588f748f01a9580142b8fe2785115"
+    },
+    {
+      "path": "assets/skillLab-VZXENT2k.js",
+      "bytes": 7984,
+      "sha256": "0f74837882cf5d5121df2477010128a3cac229373785045a6ca0e7d4120886e9"
+    },
+    {
+      "path": "assets/ui-theme-Ct8Gf3Ga.js",
+      "bytes": 7480,
+      "sha256": "368aa116f2d80eafa44f6acefd5f747ab51cb04cf95f978d84ff43f0c21e6c43"
+    },
+    {
+      "path": "assets/ui-theme-vRVPFaHX.css",
+      "bytes": 19054,
+      "sha256": "dec537b6f44ab0abfd808c5aee85fe9ac7d06ed1e57b5d6d197d306afd7eca2a"
+    },
+    {
+      "path": "battle-device-lab.html",
+      "bytes": 4261,
+      "sha256": "78a9e0448f673c286091f328f13de1e5d0a434643f58bde76079fd8a3e61dc03"
+    },
+    {
+      "path": "battle-flow-lab.html",
+      "bytes": 2085,
+      "sha256": "c44bc5747f445af816958c7e077e6cb404fc3505bcc02ae0eaac5fb8e658aed1"
+    },
+    {
+      "path": "boss-rehearsal.html",
+      "bytes": 1849,
+      "sha256": "4d64c263a99184b4798cf75af49b64ce9cb5a0ac661a62f63b7e8382957d4eb1"
+    },
+    {
+      "path": "combat-lab.html",
+      "bytes": 636,
+      "sha256": "119b74796cf85f69a44ba9df1df63620596f6f102c87104dd3449168910e8e4e"
+    },
+    {
+      "path": "floors/floor_001_manifest.json",
+      "bytes": 180304,
+      "sha256": "a45389ae47c8aac1139fbc42e3e2703b93071bcdec43fd29b4903ed57d8acce0"
+    },
+    {
+      "path": "floors/floor_002_manifest.json",
+      "bytes": 179980,
+      "sha256": "aafa6c99638b236f1a38469800f5b45513a67451c1d9bd99ed627c368160b301"
+    },
+    {
+      "path": "floors/floor_003_manifest.json",
+      "bytes": 180737,
+      "sha256": "9ea470f1c3ad10100196930e6d6c36863f6a8abc059e29383e39ba2a280b8b59"
+    },
+    {
+      "path": "floors/floor_004_manifest.json",
+      "bytes": 180163,
+      "sha256": "fc540d74df8d880d4b767dc792e5553c34d0b15473dca8c51a09cbf90d5514ee"
+    },
+    {
+      "path": "floors/floor_005_manifest.json",
+      "bytes": 184572,
+      "sha256": "7992bbf2d00a559aeeeff723c99d7774b5d9e39f5c4899f68b75341fab0b8c5d"
+    },
+    {
+      "path": "floors/floor_006_manifest.json",
+      "bytes": 180067,
+      "sha256": "a87ef30f15fe1a4f9e3336d0b8be50938ba62c98dcfb7973847d7891aabd3853"
+    },
+    {
+      "path": "floors/floor_007_manifest.json",
+      "bytes": 180757,
+      "sha256": "d4f6e41b8e251f38fd22ab470e62106668e3cfcd75e513f84f6f373b161ea613"
+    },
+    {
+      "path": "floors/floor_008_manifest.json",
+      "bytes": 180580,
+      "sha256": "dd1e4a2091de984318971c55be530fea09a8970eeb7bc7a7ff999790f6741a23"
+    },
+    {
+      "path": "floors/floor_009_manifest.json",
+      "bytes": 180741,
+      "sha256": "22e37aebe96fc4068ce29b6a538929eca86fec3e045ce5ea41b739a968765ab6"
+    },
+    {
+      "path": "floors/floor_010_manifest.json",
+      "bytes": 184393,
+      "sha256": "f0b0ea6bcc58d991cac05499ab581719dffcc5684db11055265eb205e87514d9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1738,
+      "sha256": "a1eca2cc7ed5d66356ab5bd97a5e6ff2b2af4d6bc6542dbf861e415b8f4f988b"
+    },
+    {
+      "path": "loadout-quality-lab.html",
+      "bytes": 664,
+      "sha256": "11776058380d2e14a61d46a2478a0abcbbd7c1ff840ce56a53ed64c9f19ecf7c"
+    },
+    {
+      "path": "necromance-display.html",
+      "bytes": 1248,
+      "sha256": "59ab7693f485275124bf86420cfb15d5e574df42199de2469a4c62380aa79aae"
+    },
+    {
+      "path": "necromance-opening.html",
+      "bytes": 1599,
+      "sha256": "f4f73951c8a9f4b87462896ea9f4c740c57b7b70bd7b340a095344e94f737f03"
+    },
+    {
+      "path": "necromance-tactics.html",
+      "bytes": 1268,
+      "sha256": "bc7ca65e2547bb73efad1b249b26919ee54030cbd86e266131f11f79bddabf36"
+    },
+    {
+      "path": "pixel-lab.html",
+      "bytes": 537,
+      "sha256": "006a8fa6dc3b043b18e2b5a641ce0969fd54aea2013b5826cc11a2b53a77d9cb"
+    },
+    {
+      "path": "pixel-pilot/catalog.json",
+      "bytes": 166718,
+      "sha256": "315f5280d9a9e9668d35355a3f07effc65c40e55471af9dd5f0bd55379f7fd14"
+    },
+    {
+      "path": "pixel-studio/catalog.json",
+      "bytes": 1418037,
+      "sha256": "f75e8912693f799c4f6f052d0edec3899f0618fcad09ec75162908ba9a5bb79f"
+    },
+    {
+      "path": "pixel-studio/sword/combat-rig.json",
+      "bytes": 42915,
+      "sha256": "d0cf7a29d52b31d7bbcb220aaeb4734551ccf91fbdbcc78610cef48d77b67f1c"
+    },
+    {
+      "path": "pixel-studio/sword/polish-rig.json",
+      "bytes": 47476,
+      "sha256": "d4190f401e81d275b266dad8b022e496bb0a9116077cd2c9fd762bd6a2cca782"
+    },
+    {
+      "path": "pixel-studio/sword/rig.json",
+      "bytes": 42266,
+      "sha256": "63deb47bfd5c948f5628a853bdccaa9f6bca73af29515e2c78ecf7b2d6599fb0"
+    },
+    {
+      "path": "progression-device.html",
+      "bytes": 1780,
+      "sha256": "ae323c9f32f1309f27ff6332e9294a329d9b97046ac31bdbfddfadf864ad43c9"
+    },
+    {
+      "path": "review-portal.js",
+      "bytes": 4204,
+      "sha256": "e328fbd1f5d1684a9b160ea3a5038fe4b7f93a8d4d62c40bd3e18642dd2ea250"
+    },
+    {
+      "path": "review.html",
+      "bytes": 3971,
+      "sha256": "3ed3ce087aecf50a8236a7a2c192a4851936f0de4d718ca69d0fb811ceb7c04a"
+    },
+    {
+      "path": "skill-lab.html",
+      "bytes": 552,
+      "sha256": "6227cac91ca61937bce437ce06e184a60f3d89fdf3756e58e22b2545fad1db64"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 3160,
+      "sha256": "93a727101c55c6d6e0c99ae190e6d7b6becc748e48ee0d03567e92b2899cfdb8"
+    }
+  ]
+}

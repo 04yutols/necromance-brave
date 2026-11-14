@@ -1,0 +1,55 @@
+
+> @necromance/ui-client@2.0.0 build:display
+> tsc --noEmit -p tsconfig.json && vite build --mode display-study && node ../../scripts/build-service-worker.mjs
+
+vite v8.3.5 building client environment for display-study...
+transforming...
+✓ 342 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/pixel-lab.html                                             0.53 kB │ gzip:   0.31 kB
+dist/skill-lab.html                                             0.55 kB │ gzip:   0.35 kB
+dist/combat-lab.html                                            0.63 kB │ gzip:   0.37 kB
+dist/loadout-quality-lab.html                                   0.66 kB │ gzip:   0.38 kB
+dist/necromance-display.html                                    1.24 kB │ gzip:   0.81 kB
+dist/necromance-tactics.html                                    1.26 kB │ gzip:   0.66 kB
+dist/necromance-opening.html                                    1.59 kB │ gzip:   0.72 kB
+dist/index.html                                                 1.73 kB │ gzip:   0.70 kB
+dist/progression-device.html                                    1.78 kB │ gzip:   0.77 kB
+dist/boss-rehearsal.html                                        1.84 kB │ gzip:   0.80 kB
+dist/battle-flow-lab.html                                       2.08 kB │ gzip:   0.95 kB
+dist/battle-device-lab.html                                     4.26 kB │ gzip:   2.15 kB
+dist/assets/normal-390x844-CevHO4Zd.png                       116.01 kB
+dist/assets/combatLab-CbeMw73m.css                              2.30 kB │ gzip:   0.83 kB
+dist/assets/battleDeviceLab-BzkR8ojX.css                        2.57 kB │ gzip:   1.14 kB
+dist/assets/battleFlowLab--35yeapV.css                          3.63 kB │ gzip:   1.13 kB
+dist/assets/skill-lab-D7G8VdQL.css                              4.38 kB │ gzip:   1.51 kB
+dist/assets/display-D4CX6ZRI.css                                4.39 kB │ gzip:   1.61 kB
+dist/assets/ui-theme-vRVPFaHX.css                              19.05 kB │ gzip:   5.27 kB
+dist/assets/necromanceOpening-ChH4B2G_.css                     36.38 kB │ gzip:   6.98 kB
+dist/assets/battle-CemI2ZN9.css                                45.91 kB │ gzip:   8.95 kB
+dist/assets/cycle-presentation-D7BbxSwn.css                    61.70 kB │ gzip:  12.97 kB
+dist/assets/main-npLkc6RI.css                                  89.23 kB │ gzip:  14.65 kB
+dist/assets/CombatMaterials-B0HoOCuF.js                         0.46 kB │ gzip:   0.33 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js                  0.67 kB │ gzip:   0.38 kB
+dist/assets/PreparationPortrait-CxpSjmBZ.js                     1.86 kB │ gzip:   1.06 kB
+dist/assets/necromanceDisplay-B-dPbeyu.js                       1.91 kB │ gzip:   1.02 kB
+dist/assets/ui-theme-Ct8Gf3Ga.js                                7.48 kB │ gzip:   3.59 kB
+dist/assets/loadoutQualityLab-DC5nS7cf.js                       7.58 kB │ gzip:   3.80 kB
+dist/assets/skillLab-VZXENT2k.js                                7.98 kB │ gzip:   3.79 kB
+dist/assets/battleFlowLab-DRP0BTE7.js                           8.81 kB │ gzip:   3.88 kB
+dist/assets/battleDeviceLab-B5vgJDJZ.js                        13.54 kB │ gzip:   5.69 kB
+dist/assets/BattleStage-BJVuRReP.js                            13.58 kB │ gzip:   5.64 kB
+dist/assets/pixelLab-Dbc5c8E-.js                               16.67 kB │ gzip:   6.74 kB
+dist/assets/ProceduralWeaponAndPaperDollRenderer-fen_FnZU.js   17.94 kB │ gzip:   8.05 kB
+dist/assets/combatLab-KDK_36Sj.js                              31.78 kB │ gzip:  10.15 kB
+dist/assets/necromanceTactics-D1Ux-wKU.js                      46.26 kB │ gzip:  10.47 kB
+dist/assets/cycle-presentation-CtcscyT_.js                     55.96 kB │ gzip:  22.41 kB
+dist/assets/necromanceOpening-bVyaK2cP.js                      75.13 kB │ gzip:  26.53 kB
+dist/assets/battle-DrQmBTD0.js                                 87.75 kB │ gzip:  29.84 kB
+dist/assets/DisplayStudy-O0JHxuIa.js                          104.50 kB │ gzip:  23.83 kB
+dist/assets/main-C5X5uNat.js                                  223.84 kB │ gzip:  71.24 kB
+dist/assets/UIPrimitives-cb9ig8a_.js                          378.96 kB │ gzip: 108.57 kB
+dist/assets/dist-Bshg8IO3.js                                  721.74 kB │ gzip: 208.46 kB
+
+✓ built in 225ms

@@ -1,0 +1,16 @@
+{
+  "scope": "LOCAL_DESKTOP_WEBKIT_HTTP_NORMAL_START_AND_BATTLE_RELOAD_NOT_PHYSICAL_IPHONE_SAFARI",
+  "passed": true,
+  "tests": 1,
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "secureContext": false,
+    "randomUUID": "undefined"
+  },
+  "worldId": "4d751416-8587-4c89-9d36-87dd09ec4c0e",
+  "initialRevision": 0,
+  "finalRevision": 5,
+  "rootText200": true,
+  "exactReload": true,
+  "errors": []
+}

@@ -1,0 +1,31 @@
+
+Running 2 tests using 1 worker
+(node:7825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:7950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+·
+
+  1) tests/necromance-natural-play.spec.ts:138:27 › normal opening journey main ────────────────────
+
+    TimeoutError: locator.innerText: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-route-choice="OBSERVE_REMAINS"]')
+
+
+      42 |   }
+      43 |   async click(locator: Locator) {
+    > 44 |     const label = (await locator.innerText()).trim().replace(/\s+/g, ' ');
+         |                                  ^
+      45 |     await locator.click();
+      46 |     this.record('click', label);
+      47 |     // Preserve a readable cadence in the recording without changing the game's clock.
+        at VisiblePlayer.click (/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:44:34)
+        at VisiblePlayer.explore (/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:62:16)
+        at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:221:18
+
+    Error Context: ../../dist/necromance-verification/gc08-final02/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/error-context.md
+
+  1 failed
+    tests/necromance-natural-play.spec.ts:138:27 › normal opening journey main ─────────────────────
+  1 passed (1.4m)

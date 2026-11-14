@@ -1,0 +1,47 @@
+{
+  "scope": "AUTOMATED_REVIEW_PORTAL_TRANSPORT_TEST_NOT_HUMAN",
+  "id": "owner-1794622345115-3e236711",
+  "receivedAt": "2026-11-14T02:12:25.115Z",
+  "buildDigest": "2ee7274037573562823d041352d91abbd1f71d2b05868ec30722d7270f275b6f",
+  "report": {
+    "scope": "OWNER_PHYSICAL_REVIEW_SELF_REPORT_NOT_FIRST_TIME_UNASSISTED_OR_AUTOMATED_GATE",
+    "buildDigest": "2ee7274037573562823d041352d91abbd1f71d2b05868ec30722d7270f275b6f",
+    "device": "AUTOMATED TRANSPORT CHECK NOT IPHONE",
+    "minutes": null,
+    "experience": "experienced",
+    "physicalAttestation": true,
+    "checks": {
+      "flow": "not_checked",
+      "touch": "not_checked",
+      "insets": "not_checked",
+      "resize": "not_checked",
+      "resume": "not_checked",
+      "reading": "not_checked",
+      "sound": "not_checked",
+      "offline": "not_checked"
+    },
+    "answers": {
+      "purpose": "",
+      "reward": "",
+      "preparation": "",
+      "battle": "",
+      "notes": "Automated fixture only. No physical or first-time evidence.",
+      "assistance": ""
+    },
+    "observedAt": "2026-11-14T02:12:25.100Z",
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "width": 390,
+      "height": 844,
+      "pixelRatio": 1,
+      "secureContext": true,
+      "serviceWorkerControlled": false
+    },
+    "gameObservation": {
+      "worldId": "38bb58ae-fc56-452e-85e7-a1746cdf6c98",
+      "revision": 0,
+      "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+      "kind": "NECROMANCE"
+    }
+  }
+}

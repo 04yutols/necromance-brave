@@ -33,3 +33,7 @@ node docs/design/necromance-reframe/validate-game-cycle-plan.mjs
 [NB0〜NB7の全体ロードマップ](docs/design/quality-improvement-roadmap.md)と[NBタスクJSON](docs/design/necromance-reframe/agent-tasks.json)は、採用規則と既存工程の正本として保持する。GCタスクは2026-11-12に確認した退行・接続不足の是正を管理し、NBの完了履歴や規則を上書きしない。各番号の状態はそれぞれのJSONだけで管理する。
 
 `ui-ux-revamp-roadmap.md` と `ui-ux-zero-base-redesign-tracker.md` は過去の刷新履歴。そこにある「完了」「実機検証完了」は現行の品質合格を意味しない。現在の着手先には本書から進む。
+
+## iPhone・Safariの確認を引き継ぐとき
+
+[GC-08の実機レビュー手順](docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/owner-review.md)に固定ビルド・ローカル配信の起動方法・記録先をまとめた。進捗と最新証跡は引き続きGC JSONを読む。過去の配信URLや自己申告だけから、初見・実機・長時間を合格にしない。

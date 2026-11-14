@@ -1,0 +1,26 @@
+{
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+  "seed": 101,
+  "viewport": [
+    320,
+    568
+  ],
+  "fieldObservation": {
+    "resultId": "N_supply_result_0f9f79b49cf5865ebd0250e749df9ff6",
+    "observedAtTick": 20,
+    "passage": "PASSABLE",
+    "recovered": true
+  },
+  "returnObservation": {
+    "resultId": "N_supply_result_5478a3929055eca9d0ca5394eb539921",
+    "observedAtTick": 23,
+    "ownerId": "N_hero_3732aed6cef0462f9250697f3b22d3d6"
+  },
+  "avoidedClaimAfterContact": true,
+  "duplicateNoticeAfterReload": false,
+  "maxNoticesPerScreen": 1,
+  "paid": 14,
+  "hpRecovered": 166,
+  "medicineUsed": 1,
+  "errors": []
+}

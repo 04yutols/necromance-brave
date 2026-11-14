@@ -54,6 +54,10 @@ export const STEPS = {
     inputs: ['packages/ui-client/tests/necromance-battle-cycle.spec.ts'] },
   'results-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'results'), format: 'json', timeoutMs: 450000,
     inputs: ['packages/ui-client/tests/necromance-results.spec.ts'] },
+  'device-accessibility-ui-tests': {...node('scripts/audit-necromance-display.mjs','--suite','accessibility'),format:'json',timeoutMs:450000,inputs:['packages/ui-client/tests/necromance-device-accessibility.spec.ts','packages/ui-client/tests/cycle-test-driver.ts']},
+  'device-metrics-ui-tests': {...node('scripts/audit-necromance-display.mjs','--suite','metrics'),format:'json',timeoutMs:330000,inputs:['packages/ui-client/tests/necromance-device-metrics.spec.ts','packages/ui-client/tests/cycle-test-driver.ts']},
+  'release-recovery-ui-tests': {...node('scripts/audit-necromance-display.mjs','--suite','recovery'),format:'json',timeoutMs:630000,inputs:['packages/ui-client/tests/necromance-release-recovery.spec.ts','packages/ui-client/tests/cycle-test-driver.ts']},
+  'review-portal-transport': {...node('scripts/audit-necromance-review-portal.mjs'),format:'json',timeoutMs:90000,inputs:['scripts/serve-necromance-review.mjs','packages/ui-client/review-portal.html','packages/ui-client/review-portal.js']},
   'cycle-presentation-ui-tests': { ...node('scripts/audit-necromance-display.mjs','--suite','cycle-presentation'),format:'json',timeoutMs:450000,inputs:['packages/ui-client/tests/necromance-cycle-presentation.spec.ts','packages/ui-client/tests/visible-layout.ts'] },
   'preparation-ui-tests': { ...node('scripts/audit-necromance-display.mjs', '--suite', 'preparation'), format: 'json', timeoutMs: 450000,
     inputs: ['packages/ui-client/tests/necromance-preparation.spec.ts'] },
@@ -111,6 +115,7 @@ PROFILES['cycle-results-ui'] = [...common, 'cycle-plan', 'results-tests', 'build
 PROFILES['cycle-preparation-ui'] = [...common, 'cycle-plan', 'equipment-engine-tests', 'equipment-runtime-tests', 'results-tests', 'build-ui-display', 'preparation-ui-tests', 'results-ui-tests', 'battle-cycle-ui-tests', 'exploration-ui-tests', 'cycle-input-ui-tests', 'lifecycle-tests', 'command-tests', 'form-tests', 'gate-tests'];
 PROFILES['cycle-journey-ui'] = [...PROFILES['cycle-preparation-ui'].slice(0,-1), 'display-baselines', 'opening-ui-tests', 'tactical-ui-tests', 'natural-play-browser', 'gate-tests'];
 PROFILES['cycle-presentation-ui'] = [...PROFILES['cycle-journey-ui'].slice(0,-1),'cycle-presentation-ui-tests','presentation-ui-tests','late-combat-ui-tests','gate-tests'];
+PROFILES['cycle-device-ui'] = [...PROFILES['cycle-presentation-ui'].slice(0,-1),'device-accessibility-ui-tests','device-metrics-ui-tests','release-recovery-ui-tests','opening-world-ui','review-portal-transport','gate-tests'];
 PROFILES['tactical-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests',
   'command-tests', 'form-tests', 'execution-contract-tests', 'combat-1000', 'gate-tests'];
 PROFILES['presentation-ui'] = [...common, 'build-ui-display', 'opening-ui-tests', 'tactical-ui-tests', 'presentation-ui-tests', 'late-combat-ui-tests', 'lifecycle-tests', 'gate-tests'];

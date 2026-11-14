@@ -1,0 +1,16 @@
+{
+  "version": "nb-opening-presentation-1.0.0",
+  "cueEventId": "N_event_8681e691479619c03259b4bcc06b31a8",
+  "hit": {
+    "actorId": "N_enemy_f6b85652c4691230096ef2c4b2734e73",
+    "targetId": "N_hero_a13b6bb169a1a4b71b2fee01dd9d37ef",
+    "abilityId": "ENEMY_ATTACK",
+    "damage": 153,
+    "effective": true
+  },
+  "optInAudioCalls": 1,
+  "optInVibrationCalls": 1,
+  "reducedMotionCalls": 0,
+  "replayedCalls": 0,
+  "motionCalls": 3
+}

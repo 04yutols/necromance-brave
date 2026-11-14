@@ -1,0 +1,708 @@
+[
+  {
+    "index": 1,
+    "elapsedMs": 161,
+    "section": "introduction",
+    "kind": "open",
+    "control": "タイトル"
+  },
+  {
+    "index": 2,
+    "elapsedMs": 339,
+    "section": "introduction",
+    "kind": "click",
+    "control": "魔界の序盤を始める・再開する"
+  },
+  {
+    "index": 3,
+    "elapsedMs": 553,
+    "section": "introduction",
+    "kind": "click",
+    "control": "冒険を始める START JOURNEY (TAP TO BEGIN)"
+  },
+  {
+    "index": 4,
+    "elapsedMs": 4165,
+    "section": "introduction",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 5,
+    "elapsedMs": 4360,
+    "section": "introduction",
+    "kind": "click",
+    "control": "目的 / 目的への前進 旅に出る理由 親友と結ばれた主人公が、旅の目的を確かめます。 世界時間の経過なし"
+  },
+  {
+    "index": 6,
+    "elapsedMs": 4562,
+    "section": "introduction",
+    "kind": "click",
+    "control": "依頼"
+  },
+  {
+    "index": 7,
+    "elapsedMs": 4735,
+    "section": "introduction",
+    "kind": "select",
+    "control": "依頼のカテゴリ",
+    "value": "見聞きした物語"
+  },
+  {
+    "index": 8,
+    "elapsedMs": 4928,
+    "section": "introduction",
+    "kind": "click",
+    "control": "記録を読む"
+  },
+  {
+    "index": 9,
+    "elapsedMs": 5126,
+    "section": "introduction",
+    "kind": "click",
+    "control": "次のページ"
+  },
+  {
+    "index": 10,
+    "elapsedMs": 5326,
+    "section": "introduction",
+    "kind": "click",
+    "control": "読み終える"
+  },
+  {
+    "index": 11,
+    "elapsedMs": 5529,
+    "section": "introduction",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 12,
+    "elapsedMs": 5727,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "移動 / 目的への前進 王都の入口 王都へ続く入口。魔狼の縄張りです。 世界時間 +3 tick"
+  },
+  {
+    "index": 13,
+    "elapsedMs": 5926,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "遭遇 / 目的への前進 魔狼・疾風獣 通常戦。勝利すると身体の扱いを選べます。 時間は戦闘の行動で進みます。"
+  },
+  {
+    "index": 14,
+    "elapsedMs": 6127,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 15,
+    "elapsedMs": 6593,
+    "section": "first-encounter",
+    "kind": "reload",
+    "control": "戦闘途中"
+  },
+  {
+    "index": 16,
+    "elapsedMs": 10260,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 17,
+    "elapsedMs": 10827,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 18,
+    "elapsedMs": 11027,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 19,
+    "elapsedMs": 11226,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "縛魂の楔 死霊術 / 12 SP / 敵 行動後の待ち 40 CTB"
+  },
+  {
+    "index": 20,
+    "elapsedMs": 11792,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 21,
+    "elapsedMs": 11993,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 22,
+    "elapsedMs": 12376,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "死霊にする 魔狼・疾風獣の身体。残滓から新しい個体を結びます。費用なし。 世界時間 +1 tick"
+  },
+  {
+    "index": 23,
+    "elapsedMs": 12576,
+    "section": "first-encounter",
+    "kind": "click",
+    "control": "移動 / 目的への前進 街道の退避場所 街道の安全点。回復、編成、訓練ができます。 世界時間 +3 tick"
+  },
+  {
+    "index": 24,
+    "elapsedMs": 12780,
+    "section": "preparation",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 25,
+    "elapsedMs": 12976,
+    "section": "preparation",
+    "kind": "click",
+    "control": "出撃に加える"
+  },
+  {
+    "index": 26,
+    "elapsedMs": 13178,
+    "section": "preparation",
+    "kind": "click",
+    "control": "準備"
+  },
+  {
+    "index": 27,
+    "elapsedMs": 13349,
+    "section": "preparation",
+    "kind": "select",
+    "control": "準備のカテゴリ",
+    "value": "技と訓練"
+  },
+  {
+    "index": 28,
+    "elapsedMs": 13542,
+    "section": "preparation",
+    "kind": "click",
+    "control": "勇者の技を学ぶ"
+  },
+  {
+    "index": 29,
+    "elapsedMs": 13742,
+    "section": "preparation",
+    "kind": "click",
+    "control": "習得した技を装着"
+  },
+  {
+    "index": 30,
+    "elapsedMs": 13943,
+    "section": "preparation",
+    "kind": "click",
+    "control": "準備"
+  },
+  {
+    "index": 31,
+    "elapsedMs": 14114,
+    "section": "preparation",
+    "kind": "select",
+    "control": "準備のカテゴリ",
+    "value": "回復"
+  },
+  {
+    "index": 32,
+    "elapsedMs": 14309,
+    "section": "preparation",
+    "kind": "click",
+    "control": "回復する"
+  },
+  {
+    "index": 33,
+    "elapsedMs": 14512,
+    "section": "preparation",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 34,
+    "elapsedMs": 14683,
+    "section": "preparation",
+    "kind": "select",
+    "control": "一覧のカテゴリ",
+    "value": "全ての個体"
+  },
+  {
+    "index": 35,
+    "elapsedMs": 14879,
+    "section": "preparation",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 36,
+    "elapsedMs": 15076,
+    "section": "preparation",
+    "kind": "click",
+    "control": "移動 / 目的への前進 崩落した街道 崩落した街道。調査して先へ進みます。 世界時間 +3 tick"
+  },
+  {
+    "index": 37,
+    "elapsedMs": 15275,
+    "section": "preparation",
+    "kind": "click",
+    "control": "調査 / 目的への前進 街道を調べる 現在地で調査します。結果は依頼の記録に残ります。 世界時間 +2 tick"
+  },
+  {
+    "index": 38,
+    "elapsedMs": 15476,
+    "section": "detour",
+    "kind": "click",
+    "control": "寄り道 殻の跡が続く横道 寄り道。殻の跡が残る横道を探ります。 世界時間 +3 tick"
+  },
+  {
+    "index": 39,
+    "elapsedMs": 15676,
+    "section": "detour",
+    "kind": "click",
+    "control": "遭遇 甲殻蟲・大蜘蛛 通常戦。勝利すると身体の扱いを選べます。 時間は戦闘の行動で進みます。"
+  },
+  {
+    "index": 40,
+    "elapsedMs": 15876,
+    "section": "detour",
+    "kind": "click",
+    "control": "指示"
+  },
+  {
+    "index": 41,
+    "elapsedMs": 16047,
+    "section": "detour",
+    "kind": "select",
+    "control": "任意指示",
+    "value": "指示先　シディエル"
+  },
+  {
+    "index": 42,
+    "elapsedMs": 16217,
+    "section": "detour",
+    "kind": "select",
+    "control": "指示する技",
+    "value": "霊骸の構え / 0 SP"
+  },
+  {
+    "index": 43,
+    "elapsedMs": 16410,
+    "section": "detour",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 44,
+    "elapsedMs": 16609,
+    "section": "detour",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP / 敵 行動後の待ち 24 CTB"
+  },
+  {
+    "index": 45,
+    "elapsedMs": 17677,
+    "section": "detour",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP / 敵 行動後の待ち 36 CTB"
+  },
+  {
+    "index": 46,
+    "elapsedMs": 18243,
+    "section": "detour",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP / 敵 行動後の待ち 36 CTB"
+  },
+  {
+    "index": 47,
+    "elapsedMs": 18810,
+    "section": "detour",
+    "kind": "click",
+    "control": "死霊にする 甲殻蟲・大蜘蛛の身体。残滓から新しい個体を結びます。費用なし。 世界時間 +1 tick"
+  },
+  {
+    "index": 48,
+    "elapsedMs": 19010,
+    "section": "detour",
+    "kind": "click",
+    "control": "移動 / 目的への前進 崩落した街道 崩落した街道。調査して先へ進みます。 世界時間 +3 tick"
+  },
+  {
+    "index": 49,
+    "elapsedMs": 19209,
+    "section": "detour",
+    "kind": "click",
+    "control": "移動 街道の退避場所 街道の安全点。回復、編成、訓練ができます。 世界時間 +3 tick"
+  },
+  {
+    "index": 50,
+    "elapsedMs": 19417,
+    "section": "detour",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 51,
+    "elapsedMs": 19588,
+    "section": "detour",
+    "kind": "select",
+    "control": "一覧のカテゴリ",
+    "value": "待機中"
+  },
+  {
+    "index": 52,
+    "elapsedMs": 19759,
+    "section": "detour",
+    "kind": "select",
+    "control": "比較対象",
+    "value": "シディエル"
+  },
+  {
+    "index": 53,
+    "elapsedMs": 19960,
+    "section": "detour",
+    "kind": "click",
+    "control": "出撃に加える"
+  },
+  {
+    "index": 54,
+    "elapsedMs": 20160,
+    "section": "detour",
+    "kind": "click",
+    "control": "準備"
+  },
+  {
+    "index": 55,
+    "elapsedMs": 20330,
+    "section": "detour",
+    "kind": "select",
+    "control": "準備のカテゴリ",
+    "value": "回復"
+  },
+  {
+    "index": 56,
+    "elapsedMs": 20526,
+    "section": "detour",
+    "kind": "click",
+    "control": "回復する"
+  },
+  {
+    "index": 57,
+    "elapsedMs": 20726,
+    "section": "detour",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 58,
+    "elapsedMs": 20897,
+    "section": "detour",
+    "kind": "select",
+    "control": "一覧のカテゴリ",
+    "value": "全ての個体"
+  },
+  {
+    "index": 59,
+    "elapsedMs": 21095,
+    "section": "detour",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 60,
+    "elapsedMs": 21293,
+    "section": "detour",
+    "kind": "click",
+    "control": "移動 崩落した街道 崩落した街道。調査して先へ進みます。 世界時間 +3 tick"
+  },
+  {
+    "index": 61,
+    "elapsedMs": 21493,
+    "section": "guardian",
+    "kind": "click",
+    "control": "移動 / 目的への前進 街道の奥 本筋。街道の奥で番獣に備えます。 世界時間 +3 tick"
+  },
+  {
+    "index": 62,
+    "elapsedMs": 21694,
+    "section": "guardian",
+    "kind": "click",
+    "control": "遭遇 / 目的への前進 番獣 強敵。事前に安全点で準備できます。 時間は戦闘の行動で進みます。"
+  },
+  {
+    "index": 63,
+    "elapsedMs": 21893,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 64,
+    "elapsedMs": 23960,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 65,
+    "elapsedMs": 24160,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 66,
+    "elapsedMs": 24360,
+    "section": "guardian",
+    "kind": "click",
+    "control": "縛魂の楔 死霊術 / 12 SP / 敵 行動後の待ち 27 CTB"
+  },
+  {
+    "index": 67,
+    "elapsedMs": 25427,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 68,
+    "elapsedMs": 25626,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 69,
+    "elapsedMs": 25827,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 70,
+    "elapsedMs": 26893,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 71,
+    "elapsedMs": 27960,
+    "section": "guardian",
+    "kind": "click",
+    "control": "誓いの突破 勇者 / 15 SP / 敵 行動後の待ち 30 CTB"
+  },
+  {
+    "index": 72,
+    "elapsedMs": 29026,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 73,
+    "elapsedMs": 29226,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 74,
+    "elapsedMs": 29426,
+    "section": "guardian",
+    "kind": "click",
+    "control": "縛魂の楔 死霊術 / 12 SP / 敵 行動後の待ち 27 CTB"
+  },
+  {
+    "index": 75,
+    "elapsedMs": 29993,
+    "section": "guardian",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP / 敵 行動後の待ち 20 CTB"
+  },
+  {
+    "index": 76,
+    "elapsedMs": 31060,
+    "section": "guardian",
+    "kind": "click",
+    "control": "状態"
+  },
+  {
+    "index": 77,
+    "elapsedMs": 31260,
+    "section": "guardian",
+    "kind": "click",
+    "control": "行動"
+  },
+  {
+    "index": 78,
+    "elapsedMs": 31461,
+    "section": "guardian",
+    "kind": "click",
+    "control": "武器攻撃 勇者 / 0 SP / 敵 行動後の待ち 20 CTB"
+  },
+  {
+    "index": 79,
+    "elapsedMs": 31844,
+    "section": "guardian",
+    "kind": "click",
+    "control": "調査 / 目的への前進 亡骸を調べる 現在地で調査します。結果は依頼の記録に残ります。 世界時間 +2 tick"
+  },
+  {
+    "index": 80,
+    "elapsedMs": 32044,
+    "section": "guardian",
+    "kind": "click",
+    "control": "調査 / 目的への前進 周囲を見渡す 現在地で調査します。結果は依頼の記録に残ります。 世界時間 +2 tick"
+  },
+  {
+    "index": 81,
+    "elapsedMs": 32243,
+    "section": "guardian",
+    "kind": "click",
+    "control": "調査 / 目的への前進 街道の先を確かめる 現在地で調査します。結果は依頼の記録に残ります。 世界時間 +2 tick"
+  },
+  {
+    "index": 82,
+    "elapsedMs": 32445,
+    "section": "return",
+    "kind": "click",
+    "control": "帰還 / 目的への前進 拠点へ帰還 確かめた帰路を使って戻ります。帰還だけではHPとSPは回復しません。 世界時間 +12 tick"
+  },
+  {
+    "index": 83,
+    "elapsedMs": 32641,
+    "section": "return",
+    "kind": "click",
+    "control": "依頼"
+  },
+  {
+    "index": 84,
+    "elapsedMs": 32812,
+    "section": "return",
+    "kind": "select",
+    "control": "依頼のカテゴリ",
+    "value": "見聞きした物語"
+  },
+  {
+    "index": 85,
+    "elapsedMs": 33009,
+    "section": "return",
+    "kind": "click",
+    "control": "記録を読む"
+  },
+  {
+    "index": 86,
+    "elapsedMs": 33294,
+    "section": "return",
+    "kind": "reload",
+    "control": "物語の途中"
+  },
+  {
+    "index": 87,
+    "elapsedMs": 33510,
+    "section": "return",
+    "kind": "click",
+    "control": "一覧へ戻る"
+  },
+  {
+    "index": 88,
+    "elapsedMs": 33707,
+    "section": "return",
+    "kind": "click",
+    "control": "準備"
+  },
+  {
+    "index": 89,
+    "elapsedMs": 33883,
+    "section": "return",
+    "kind": "select",
+    "control": "準備のカテゴリ",
+    "value": "回復"
+  },
+  {
+    "index": 90,
+    "elapsedMs": 34077,
+    "section": "return",
+    "kind": "click",
+    "control": "回復する"
+  },
+  {
+    "index": 91,
+    "elapsedMs": 34278,
+    "section": "return",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 92,
+    "elapsedMs": 34448,
+    "section": "return",
+    "kind": "select",
+    "control": "一覧のカテゴリ",
+    "value": "全ての個体"
+  },
+  {
+    "index": 93,
+    "elapsedMs": 34655,
+    "section": "return",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 94,
+    "elapsedMs": 34860,
+    "section": "return",
+    "kind": "click",
+    "control": "死霊"
+  },
+  {
+    "index": 95,
+    "elapsedMs": 35061,
+    "section": "return",
+    "kind": "click",
+    "control": "出撃から外す"
+  },
+  {
+    "index": 96,
+    "elapsedMs": 35260,
+    "section": "return",
+    "kind": "click",
+    "control": "出撃に加える"
+  },
+  {
+    "index": 97,
+    "elapsedMs": 35467,
+    "section": "redeploy",
+    "kind": "click",
+    "control": "探索"
+  },
+  {
+    "index": 98,
+    "elapsedMs": 35669,
+    "section": "redeploy",
+    "kind": "click",
+    "control": "移動 王都の入口 王都へ続く入口。魔狼の縄張りです。 世界時間 +3 tick"
+  },
+  {
+    "index": 99,
+    "elapsedMs": 35950,
+    "section": "redeploy",
+    "kind": "reload",
+    "control": "再出撃後"
+  }
+]

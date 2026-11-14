@@ -1,0 +1,214 @@
+{
+  "config": {
+    "argv": [
+      "/Users/yuto/.nvm/versions/node/v22.22.0/bin/node",
+      "/Users/yuto/workspace/necromance-brave/node_modules/@playwright/test/cli.js",
+      "test",
+      "necromance-natural-play.spec.ts",
+      "--output",
+      "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc08-final02/natural-play-browser/browser-artifacts/tests",
+      "--reporter=json"
+    ],
+    "configFile": "/Users/yuto/workspace/necromance-brave/packages/ui-client/playwright.config.ts",
+    "rootDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc08-final02/natural-play-browser/browser-artifacts/tests",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc08-final02/natural-play-browser/browser-artifacts/tests",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+        "snapshotDir": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "browserName": "chromium",
+          "channel": "chrome",
+          "baseURL": "http://127.0.0.1:4183",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4183",
+      "url": "http://127.0.0.1:4183",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "necromance-natural-play.spec.ts",
+      "file": "necromance-natural-play.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "normal opening journey main",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 43373,
+                  "error": {
+                    "message": "TimeoutError: locator.innerText: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-route-choice=\"OBSERVE_REMAINS\"]')\u001b[22m\n",
+                    "stack": "TimeoutError: locator.innerText: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-route-choice=\"OBSERVE_REMAINS\"]')\u001b[22m\n\n    at VisiblePlayer.click (/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:44:34)\n    at VisiblePlayer.explore (/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:62:16)\n    at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:221:18",
+                    "location": {
+                      "file": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts",
+                      "column": 34,
+                      "line": 44
+                    },
+                    "snippet": "  42 |   }\n  43 |   async click(locator: Locator) {\n> 44 |     const label = (await locator.innerText()).trim().replace(/\\s+/g, ' ');\n     |                                  ^\n  45 |     await locator.click();\n  46 |     this.record('click', label);\n  47 |     // Preserve a readable cadence in the recording without changing the game's clock."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts",
+                        "column": 34,
+                        "line": 44
+                      },
+                      "message": "TimeoutError: locator.innerText: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-route-choice=\"OBSERVE_REMAINS\"]')\u001b[22m\n\n\n  42 |   }\n  43 |   async click(locator: Locator) {\n> 44 |     const label = (await locator.innerText()).trim().replace(/\\s+/g, ' ');\n     |                                  ^\n  45 |     await locator.click();\n  46 |     this.record('click', label);\n  47 |     // Preserve a readable cadence in the recording without changing the game's clock.\n    at VisiblePlayer.click (/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:44:34)\n    at VisiblePlayer.explore (/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:62:16)\n    at /Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts:221:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-14T01:46:20.732Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc08-final02/natural-play-browser/browser-artifacts/tests/necromance-natural-play-normal-opening-journey-main/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/yuto/workspace/necromance-brave/packages/ui-client/tests/necromance-natural-play.spec.ts",
+                    "column": 34,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d5da770061ede0235282-ad6d1728730a395ec4f5",
+          "file": "necromance-natural-play.spec.ts",
+          "line": 138,
+          "column": 27
+        },
+        {
+          "title": "normal opening journey detour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 37164,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-14T01:47:05.157Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d5da770061ede0235282-979ca7fc30a1283590b4",
+          "file": "necromance-natural-play.spec.ts",
+          "line": 138,
+          "column": 27
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-14T01:46:19.472Z",
+    "duration": 83268.61600000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

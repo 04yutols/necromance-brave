@@ -170,3 +170,11 @@ regional profileは生成392件、正規CTBと局地経路を使う336条件、�
 `node scripts/verify-necromance.mjs --profile cycle-presentation-ui --output dist/necromance-verification/cycle-presentation-UNIQUE` を使う。cycle-journey-uiの全ステップにcycle-presentation-ui-tests、presentation-ui-tests、late-combat-ui-testsを加える。新規開始から拠点・探索・戦闘の4サイズ、単一の主人公とキャンバス、予兆/資源/主要技の初期表示、静止ピクセルと素材障害時の代替、表示による保存不変を検証する。ソース・寸法・画像・保存を新しい場所へ記録する。
 
 既存の剣リグの接触、保存確定後の新規結果だけの音/振動、任意設定、形態/救援の区別、深度96/100の操作と途中再開・最終保存一致は保持する。演出用の全内容無スクロール収容を要求せず、表示した操作への到達性、横はみ出しなし、各ポートレートの実寸、キャンバスと舞台の実寸一致を照合する。隔離した形態・救援・後半戦は通常の到達や魔神化習得へ合算しない。初見人手・物理実機・長時間・配布判定とgameゲートは別の未実証として保持する。
+
+## 端末条件・保存復帰・実機レビューの自動回帰（GC-08、2026-11-14）
+
+`node scripts/verify-necromance.mjs --profile cycle-device-ui --output dist/necromance-verification/cycle-device-UNIQUE`を使う。cycle-presentation-uiにdevice-accessibility-ui-tests、device-metrics-ui-tests、release-recovery-ui-tests、opening-world-ui、review-portal-transportを加える。模擬インセットと200%文字、キーボードとその制限、4段階の応答、容量エラーの原子性、複数タブ、通常オフライン、512KiB以上の正規再生保存、旧版原文保管・非対応・破損、隔離した魔神化の途中再開を用途別に監査する。これらを物理端末や全ての進行での獲得成功へ広げない。
+
+連続試験は`serve-necromance-review.mjs`で新しく固定コピーを作り、そのプライベートHTTPオリジンを`NECROMANCE_TEST_BASE_URL`へ明示して、`node scripts/audit-necromance-display.mjs --suite soak --output dist/necromance-verification/soak-UNIQUE`を使う。既定値は実時間30分。`NECROMANCE_SOAK_MS`で短縮した実行はハーネス確認とし、30分の証跡にしない。固定コピーは試験中の再ビルドによる入力変更を避け、ビルドmanifestとdigestを保存する。個体・報酬・コマンド・再読込・待機中の不変性とGC後のヒープ推移を記録する。画面に接続された要素数とCDPのキャッシュ等を含む全ノード数は別々に記録する。物理端末の発熱・OS中断・90分や初見人手の代わりにはしない。
+
+確認フォームの通信試験は`automated`モードの独立したlocalhostサーバーを使用し、所有者の実機レビューへ混入させない。人手のレビュー、初見の理解、HTTPSのオフライン、物理30/90分が未実証である限りGC-08をDONEやgameゲートの合格へ変更しない。

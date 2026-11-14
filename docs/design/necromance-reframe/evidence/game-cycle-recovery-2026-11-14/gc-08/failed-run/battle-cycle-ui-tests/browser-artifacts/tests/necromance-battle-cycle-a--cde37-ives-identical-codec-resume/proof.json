@@ -1,0 +1,107 @@
+{
+  "scope": "ISOLATED_EXISTING_AUDIT_REPLAY_NOT_NORMAL_PROGRESS",
+  "data": {
+    "before": "60a3c6a97c32ae4d21276c70b24a65d54b1b5362f0d1d4425a68d459851efb76",
+    "reserved": "980b5649c2168551f6ca1ac16f728147eab50cff797fa5396089f5d866018897",
+    "receiver": "N_individual_c60f8af8980bcc9c74b6ba2c71a5be36",
+    "frames": [
+      {
+        "width": 320,
+        "height": 568,
+        "panel": "directive",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "panel": "status",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "panel": "form",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "panel": "actions",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 645,
+        "panel": "directive",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 645,
+        "panel": "status",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 645,
+        "panel": "form",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 645,
+        "panel": "actions",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "panel": "directive",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "panel": "status",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "panel": "form",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "panel": "actions",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "panel": "directive",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "panel": "status",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "panel": "form",
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "panel": "actions",
+        "noHorizontalOverflow": true
+      }
+    ]
+  },
+  "digest": "400cea622286bd52a54e91c0afc20a00ec76963e5d251c3e323d4ba34c741a0a"
+}

@@ -1,0 +1,88 @@
+{
+  "scope": "GC08_AUTOMATED_CYCLE_DEVICE_SIMULATION_AND_ACTUAL_CHROME_30_MINUTES_NOT_HUMAN_OR_PHYSICAL_PHONE_GATE",
+  "passed": true,
+  "implementationBaseCommit": "ec5f180",
+  "profile": "cycle-device-ui",
+  "steps": 31,
+  "browserTests": {
+    "preparation-ui-tests": 4,
+    "results-ui-tests": 6,
+    "battle-cycle-ui-tests": 6,
+    "exploration-ui-tests": 4,
+    "cycle-input-ui-tests": 6,
+    "display-baselines": 24,
+    "opening-ui-tests": 3,
+    "tactical-ui-tests": 3,
+    "natural-play-browser": 2,
+    "cycle-presentation-ui-tests": 6,
+    "presentation-ui-tests": 4,
+    "late-combat-ui-tests": 2,
+    "device-accessibility-ui-tests": 4,
+    "device-metrics-ui-tests": 1,
+    "release-recovery-ui-tests": 7,
+    "opening-world-ui": 2
+  },
+  "browserTestTotal": 84,
+  "nodeTests": 67,
+  "portalTransportTests": 1,
+  "totalProfileTests": 152,
+  "additionalForcedRetryTests": 1,
+  "actual30MinuteSoakTests": 1,
+  "totalCurrentChecks": 155,
+  "desktopWebKitAdditionalProbe": {
+    "passed": true,
+    "proof": "webkit-probes/04/proof.json",
+    "scope": "LOCAL_DESKTOP_WEBKIT_HTTP_NORMAL_START_AND_BATTLE_RELOAD_NOT_PHYSICAL_IPHONE_SAFARI",
+    "randomUUID": "undefined",
+    "exactReload": true
+  },
+  "report": "run/report.json",
+  "reportSha256": "fafe12219f195ae4db4543bd1b8fc5d43e491d47ea3f71054f26c1c958ad676c",
+  "soak": {
+    "proof": "soak/tests/necromance-soak-actual-wal-98047-entity-receipts-and-reloads/proof.json",
+    "elapsedMs": 1800355,
+    "rounds": 73,
+    "heapGrowthAfterGc": 8208020,
+    "connectedDomRange": [
+      142,
+      142
+    ],
+    "cdpNodeRange": [
+      270,
+      563
+    ],
+    "lastSaveBytes": 769919,
+    "errors": []
+  },
+  "provenance": {
+    "passed": true,
+    "scope": "SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY",
+    "expectedCopies": 178,
+    "graphDigest": "5975c7e8d809ebacd53c08d201ab5dd90080fd8092817f30fee671ae8e076bb1",
+    "sourceFiles": 389,
+    "compiledOutputs": 1136
+  },
+  "physicalOwnerReports": 0,
+  "physicalGate": "NOT_EXECUTED_UNLESS_REVIEWED_SEPARATELY",
+  "firstTimeHumanReview": "NOT_EXECUTED",
+  "physical30And90Minutes": "NOT_EXECUTED",
+  "gameGate": "NOT_READY",
+  "productionRulesChanged": false,
+  "newRulesetIssued": false,
+  "saveCodecChanged": false,
+  "failedAttemptRetained": "failed-run/report.json",
+  "nativeSelectKeyboard": "PARTIAL_BARE_CHROME_SELECT_ARROW_KEYS_UNRESPONSIVE",
+  "userDevice": "iPhone Safari",
+  "sourceRuntimeFrozenPreview": "phone-preview/build.json",
+  "desktopWebKitSmokeTests": 1,
+  "finalProvenance": {
+    "passed": true,
+    "scope": "SOURCE_PROVENANCE_AND_OWNED_COPIES_ONLY",
+    "expectedCopies": 178,
+    "graphDigest": "f4217ae135f33534fd401db6350df8693620166ebb58daf16cc42971f19dde51",
+    "sourceFiles": 389,
+    "compiledOutputs": 1136
+  },
+  "finalPlan": "final-plan.json",
+  "finalState": "VERIFYING"
+}

@@ -1,0 +1,450 @@
+{
+  "summary": {
+    "count": 43,
+    "inputAcceptedP50Ms": 0,
+    "inputAcceptedP95Ms": 0.1,
+    "saveCommittedP50Ms": 15.8,
+    "saveCommittedP95Ms": 17.7,
+    "presentationStartedP50Ms": 18.2,
+    "presentationStartedP95Ms": 22.2,
+    "controlRestoredP50Ms": 18.5,
+    "controlRestoredP95Ms": 330.6,
+    "maxInputAcceptedMs": 0.1,
+    "hiddenPauses": 0,
+    "resumes": 0
+  },
+  "samples": [
+    {
+      "index": 1,
+      "operationKind": "OPENING_MOVE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16.5,
+      "presentationStartedMs": 21.7,
+      "controlRestoredMs": 21.7,
+      "hadPlayback": false,
+      "revision": 15
+    },
+    {
+      "index": 2,
+      "operationKind": "OPENING_ENCOUNTER",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.5,
+      "presentationStartedMs": 17.7,
+      "controlRestoredMs": 17.7,
+      "hadPlayback": false,
+      "revision": 16
+    },
+    {
+      "index": 3,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.4,
+      "presentationStartedMs": 17.4,
+      "controlRestoredMs": 17.4,
+      "hadPlayback": true,
+      "revision": 17
+    },
+    {
+      "index": 4,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 2.4,
+      "presentationStartedMs": 4.6,
+      "controlRestoredMs": 4.6,
+      "hadPlayback": true,
+      "revision": 18
+    },
+    {
+      "index": 5,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.6,
+      "presentationStartedMs": 18.2,
+      "controlRestoredMs": 18.2,
+      "hadPlayback": true,
+      "revision": 19
+    },
+    {
+      "index": 6,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16,
+      "presentationStartedMs": 18,
+      "controlRestoredMs": 18,
+      "hadPlayback": true,
+      "revision": 20
+    },
+    {
+      "index": 7,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 3.7,
+      "presentationStartedMs": 7.1,
+      "controlRestoredMs": 7.1,
+      "hadPlayback": true,
+      "revision": 21
+    },
+    {
+      "index": 8,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0.1,
+      "saveCommittedMs": 15.8,
+      "presentationStartedMs": 18.1,
+      "controlRestoredMs": 18.1,
+      "hadPlayback": true,
+      "revision": 22
+    },
+    {
+      "index": 9,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 4.3,
+      "presentationStartedMs": 8.9,
+      "controlRestoredMs": 8.9,
+      "hadPlayback": true,
+      "revision": 23
+    },
+    {
+      "index": 10,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16.4,
+      "presentationStartedMs": 18.4,
+      "controlRestoredMs": 330.9,
+      "hadPlayback": true,
+      "revision": 24
+    },
+    {
+      "index": 11,
+      "operationKind": "ACQUIRE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.4,
+      "presentationStartedMs": 20.7,
+      "controlRestoredMs": 20.7,
+      "hadPlayback": false,
+      "revision": 25
+    },
+    {
+      "index": 12,
+      "operationKind": "RETURN",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.6,
+      "presentationStartedMs": 18.1,
+      "controlRestoredMs": 18.1,
+      "hadPlayback": false,
+      "revision": 26
+    },
+    {
+      "index": 13,
+      "operationKind": "RECOVER",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.7,
+      "presentationStartedMs": 18.6,
+      "controlRestoredMs": 18.6,
+      "hadPlayback": false,
+      "revision": 27
+    },
+    {
+      "index": 14,
+      "operationKind": "OPENING_MOVE",
+      "inputAcceptedMs": 0.1,
+      "saveCommittedMs": 15.4,
+      "presentationStartedMs": 20.5,
+      "controlRestoredMs": 20.5,
+      "hadPlayback": false,
+      "revision": 28
+    },
+    {
+      "index": 15,
+      "operationKind": "OPENING_ENCOUNTER",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16,
+      "presentationStartedMs": 18.2,
+      "controlRestoredMs": 18.2,
+      "hadPlayback": false,
+      "revision": 29
+    },
+    {
+      "index": 16,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.7,
+      "presentationStartedMs": 17.8,
+      "controlRestoredMs": 17.8,
+      "hadPlayback": true,
+      "revision": 30
+    },
+    {
+      "index": 17,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 6.5,
+      "presentationStartedMs": 8.9,
+      "controlRestoredMs": 8.9,
+      "hadPlayback": true,
+      "revision": 31
+    },
+    {
+      "index": 18,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 19,
+      "presentationStartedMs": 21.8,
+      "controlRestoredMs": 21.8,
+      "hadPlayback": true,
+      "revision": 32
+    },
+    {
+      "index": 19,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.7,
+      "presentationStartedMs": 18,
+      "controlRestoredMs": 18,
+      "hadPlayback": true,
+      "revision": 33
+    },
+    {
+      "index": 20,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 2.8,
+      "presentationStartedMs": 5,
+      "controlRestoredMs": 5,
+      "hadPlayback": true,
+      "revision": 34
+    },
+    {
+      "index": 21,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.4,
+      "presentationStartedMs": 17.7,
+      "controlRestoredMs": 17.7,
+      "hadPlayback": true,
+      "revision": 35
+    },
+    {
+      "index": 22,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0.1,
+      "saveCommittedMs": 7,
+      "presentationStartedMs": 10.4,
+      "controlRestoredMs": 10.4,
+      "hadPlayback": true,
+      "revision": 36
+    },
+    {
+      "index": 23,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.6,
+      "presentationStartedMs": 17.9,
+      "controlRestoredMs": 330.6,
+      "hadPlayback": true,
+      "revision": 37
+    },
+    {
+      "index": 24,
+      "operationKind": "ACQUIRE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.9,
+      "presentationStartedMs": 22.8,
+      "controlRestoredMs": 22.8,
+      "hadPlayback": false,
+      "revision": 38
+    },
+    {
+      "index": 25,
+      "operationKind": "RETURN",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.9,
+      "presentationStartedMs": 18.7,
+      "controlRestoredMs": 18.7,
+      "hadPlayback": false,
+      "revision": 39
+    },
+    {
+      "index": 26,
+      "operationKind": "RECOVER",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.7,
+      "presentationStartedMs": 18.5,
+      "controlRestoredMs": 18.5,
+      "hadPlayback": false,
+      "revision": 40
+    },
+    {
+      "index": 27,
+      "operationKind": "OPENING_MOVE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.8,
+      "presentationStartedMs": 21.8,
+      "controlRestoredMs": 21.8,
+      "hadPlayback": false,
+      "revision": 41
+    },
+    {
+      "index": 28,
+      "operationKind": "OPENING_ENCOUNTER",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.9,
+      "presentationStartedMs": 18.1,
+      "controlRestoredMs": 18.1,
+      "hadPlayback": false,
+      "revision": 42
+    },
+    {
+      "index": 29,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16.9,
+      "presentationStartedMs": 19,
+      "controlRestoredMs": 19,
+      "hadPlayback": true,
+      "revision": 43
+    },
+    {
+      "index": 30,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 4.4,
+      "presentationStartedMs": 6.8,
+      "controlRestoredMs": 6.8,
+      "hadPlayback": true,
+      "revision": 44
+    },
+    {
+      "index": 31,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.8,
+      "presentationStartedMs": 18.1,
+      "controlRestoredMs": 18.1,
+      "hadPlayback": true,
+      "revision": 45
+    },
+    {
+      "index": 32,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 18.2,
+      "presentationStartedMs": 20.3,
+      "controlRestoredMs": 20.3,
+      "hadPlayback": true,
+      "revision": 46
+    },
+    {
+      "index": 33,
+      "operationKind": "ADVANCE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 3.4,
+      "presentationStartedMs": 5.5,
+      "controlRestoredMs": 5.5,
+      "hadPlayback": true,
+      "revision": 47
+    },
+    {
+      "index": 34,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16.3,
+      "presentationStartedMs": 18.6,
+      "controlRestoredMs": 18.6,
+      "hadPlayback": true,
+      "revision": 48
+    },
+    {
+      "index": 35,
+      "operationKind": "ACT_FORM",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.8,
+      "presentationStartedMs": 17.9,
+      "controlRestoredMs": 330.9,
+      "hadPlayback": true,
+      "revision": 49
+    },
+    {
+      "index": 36,
+      "operationKind": "ACQUIRE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 17.7,
+      "presentationStartedMs": 24,
+      "controlRestoredMs": 24,
+      "hadPlayback": false,
+      "revision": 50
+    },
+    {
+      "index": 37,
+      "operationKind": "RETURN",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.9,
+      "presentationStartedMs": 18.7,
+      "controlRestoredMs": 18.7,
+      "hadPlayback": false,
+      "revision": 51
+    },
+    {
+      "index": 38,
+      "operationKind": "RECOVER",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16.2,
+      "presentationStartedMs": 19.1,
+      "controlRestoredMs": 19.1,
+      "hadPlayback": false,
+      "revision": 52
+    },
+    {
+      "index": 39,
+      "operationKind": "OPENING_MOVE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.9,
+      "presentationStartedMs": 21.8,
+      "controlRestoredMs": 21.8,
+      "hadPlayback": false,
+      "revision": 53
+    },
+    {
+      "index": 40,
+      "operationKind": "OPENING_MOVE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16,
+      "presentationStartedMs": 20.8,
+      "controlRestoredMs": 20.8,
+      "hadPlayback": false,
+      "revision": 54
+    },
+    {
+      "index": 41,
+      "operationKind": "OPENING_MOVE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16,
+      "presentationStartedMs": 21.1,
+      "controlRestoredMs": 21.1,
+      "hadPlayback": false,
+      "revision": 55
+    },
+    {
+      "index": 42,
+      "operationKind": "OPENING_INVESTIGATE",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 16.2,
+      "presentationStartedMs": 22.2,
+      "controlRestoredMs": 22.2,
+      "hadPlayback": false,
+      "revision": 56
+    },
+    {
+      "index": 43,
+      "operationKind": "RETURN",
+      "inputAcceptedMs": 0,
+      "saveCommittedMs": 15.8,
+      "presentationStartedMs": 18.5,
+      "controlRestoredMs": 18.5,
+      "hadPlayback": false,
+      "revision": 57
+    }
+  ],
+  "hidden": 0,
+  "resumes": 0
+}

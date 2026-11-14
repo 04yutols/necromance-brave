@@ -1,0 +1,315 @@
+{
+  "scope": "NORMAL_NEW_SAVE_TWO_TAB_CONFLICT_NOT_CLOUD_SYNC",
+  "data": {
+    "winningGeneration": 2,
+    "winningRevision": 1
+  },
+  "save": {
+    "actors": {
+      "releasedIds": [],
+      "undeadById": {}
+    },
+    "combat": null,
+    "events": {
+      "nextSeq": 1,
+      "outbox": []
+    },
+    "expedition": {
+      "depth": 1,
+      "encounterSerial": 0,
+      "id": null,
+      "location": "SAFE",
+      "registeredSafeDepths": [
+        0
+      ],
+      "registeredSafeSiteIds": [
+        "B0"
+      ],
+      "serial": 0,
+      "siteId": "B0",
+      "visitedSiteIds": [
+        "B0"
+      ]
+    },
+    "identity": {
+      "cohabitingSoulId": "N_soul_d14d84968d43d7974e5f1c93d5bed4ba",
+      "name": "レディイン",
+      "prngStates": {
+        "combat": 42
+      },
+      "protagonistId": "N_hero_d14d84968d43d7974e5f1c93d5bed4ba",
+      "seed": 42
+    },
+    "inventory": {
+      "resourcesByOwner": {
+        "N_hero_d14d84968d43d7974e5f1c93d5bed4ba": {
+          "hp": 429,
+          "sp": 100
+        }
+      },
+      "wallet": {
+        "col": 0,
+        "researchRemnants": 0
+      },
+      "weapon": {
+        "depth": 1,
+        "id": "N_weapon_d14d84968d43d7974e5f1c93d5bed4ba"
+      }
+    },
+    "kind": "NECROMANCE",
+    "knowledge": {
+      "factsByViewer": {
+        "N_hero_d14d84968d43d7974e5f1c93d5bed4ba": {
+          "NB_FACT_BOUND_FRIEND": {
+            "observationId": "N_initial_knowledge_d14d84968d43d7974e5f1c93d5bed4ba",
+            "observedAtRevision": 0,
+            "observedByCommandId": null,
+            "sourceResultId": "N_initial_identity_d14d84968d43d7974e5f1c93d5bed4ba"
+          }
+        }
+      }
+    },
+    "ownership": {
+      "deployedIds": [],
+      "opportunities": [],
+      "ownedIds": []
+    },
+    "presentation": {
+      "acknowledgedResultIds": [],
+      "narrative": {
+        "cursor": null,
+        "entries": [
+          {
+            "bindings": {
+              "player_name": "レディイン"
+            },
+            "entryId": "N_story_entry_75a7c254d40efb4ae7d974e8b72ebe20",
+            "groupKey": "N_initial_identity_d14d84968d43d7974e5f1c93d5bed4ba:NBO_TEXT_BEGIN",
+            "observedAtRevision": 0,
+            "sceneId": "NBO_TEXT_BEGIN",
+            "siteId": "B0",
+            "sourceResultId": "N_initial_identity_d14d84968d43d7974e5f1c93d5bed4ba"
+          }
+        ],
+        "mode": "NORMAL",
+        "packageDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6",
+        "resumePages": {},
+        "seenPages": {},
+        "skippedEntryIds": []
+      }
+    },
+    "progression": {
+      "core": "DOMINION",
+      "formLearning": null,
+      "hero": {
+        "level": 1,
+        "xp": 0
+      },
+      "highestSafeDepth": 0,
+      "necromancy": {
+        "level": 1,
+        "xp": 0
+      },
+      "rewards": {},
+      "training": {
+        "learned": [
+          "NRA_HERO_ATTACK",
+          "NRA_HERO_DEFEND",
+          "NRA_BIND"
+        ],
+        "lessonResults": [],
+        "loadout": {
+          "free": null,
+          "hero": [],
+          "necromancy": "NRA_BIND"
+        }
+      }
+    },
+    "receipts": {
+      "byProducer": {
+        "OPENING_UI": {
+          "entries": {
+            "1": {
+              "commandId": "OPENING_UI_1",
+              "digest": "5a9dcba9d4a42f750217570fff0b601d4873e7d220461ad00a89f34c0f25c343",
+              "result": {
+                "commandId": "OPENING_UI_1",
+                "eventIds": [],
+                "revision": 1
+              }
+            }
+          },
+          "highWater": 1
+        }
+      },
+      "commands": [
+        {
+          "actionSeq": 1,
+          "commandId": "OPENING_UI_1",
+          "expectedRevision": 0,
+          "operation": {
+            "kind": "WORLD_WAIT",
+            "ticks": 3
+          },
+          "producerId": "OPENING_UI"
+        }
+      ],
+      "initial": {
+        "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+        "seed": 42,
+        "worldId": "06d48e2b-4ed1-4b8a-8126-0d84c8bb2449"
+      }
+    },
+    "revision": 1,
+    "rules": {
+      "abilityVersion": "NRA-FOUNDATION-1.0.0",
+      "eventVersion": "NB-SUPPLY-CONTACT-EVENT-1.0.0",
+      "family": "NECROMANCE",
+      "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "foundationVersion": "1.0.0",
+      "rulesDigest": "a6aee5e68698a2403c6aa1a28302b517e3897880c4f6dce1b0717a0e91db16e9",
+      "rulesetVersion": "NB-SUPPLY-CONTACT-1.0.0",
+      "scalingVersion": "2.2.0"
+    },
+    "schemaVersion": "1.4.0",
+    "story": {
+      "activeEncounterId": null,
+      "encounters": {},
+      "facts": {},
+      "firstOpportunityId": null,
+      "results": {},
+      "version": "NB-OPENING-1.0.0"
+    },
+    "world": {
+      "contact": {
+        "fieldReport": null,
+        "purchased": 0,
+        "used": 0
+      },
+      "ctbCarry": 0,
+      "manualPause": false,
+      "observation": null,
+      "optional": null,
+      "supply": {
+        "acceptedThrough": 3,
+        "carry": 0,
+        "due": null,
+        "events": [
+          {
+            "causalResultIds": [],
+            "definitionId": "NBJ_B0_SALVAGE",
+            "instanceId": "N_supply_job_578cd266eb2aeb7312d4b8573ccfe4c6",
+            "kind": "JOB_ENDED",
+            "occurrence": 1,
+            "ownerId": "N_supply_team_d14d84968d43d7974e5f1c93d5bed4ba",
+            "participants": [
+              "N_supply_member_47dfe189ab7d161dea475ef9cf261b39",
+              "N_supply_member_3c31e0d66336bc3fa6257bb7715aa401"
+            ],
+            "payload": {
+              "outcome": "PROVISIONS_UNAVAILABLE"
+            },
+            "resultId": "N_supply_result_34ba3cb83b7ac149e79096b365b36494",
+            "scope": "FACTION_JOB",
+            "tick": 1
+          }
+        ],
+        "faction": {
+          "cargo": 0,
+          "crew": [
+            {
+              "attackWait": 12,
+              "carrying": 2,
+              "hp": 571,
+              "id": "N_supply_member_47dfe189ab7d161dea475ef9cf261b39",
+              "level": 3,
+              "name": "シオエル",
+              "role": "ESCORT",
+              "stats": {
+                "agi": 12,
+                "atk": 120,
+                "def": 21,
+                "dex": 10,
+                "maxHp": 571,
+                "maxSp": 100
+              },
+              "weaponDepth": 1
+            },
+            {
+              "attackWait": 16,
+              "carrying": 1,
+              "hp": 429,
+              "id": "N_supply_member_3c31e0d66336bc3fa6257bb7715aa401",
+              "level": 1,
+              "name": "アギエル",
+              "role": "CARRIER",
+              "stats": {
+                "agi": 8,
+                "atk": 20,
+                "def": 14,
+                "dex": 8,
+                "maxHp": 429,
+                "maxSp": 100
+              },
+              "weaponDepth": null
+            }
+          ],
+          "id": "N_supply_team_d14d84968d43d7974e5f1c93d5bed4ba",
+          "jobId": "N_supply_job_578cd266eb2aeb7312d4b8573ccfe4c6",
+          "medicines": 0,
+          "rations": 0,
+          "wallet": 14
+        },
+        "fight": null,
+        "initial": {
+          "rulesVersion": "NB-SUPPLY-1.0.0",
+          "seed": 42,
+          "worldId": "06d48e2b-4ed1-4b8a-8126-0d84c8bb2449"
+        },
+        "kind": "NECROMANCE_SUPPLY",
+        "knownSites": [
+          "B0",
+          "D1_ENTRY"
+        ],
+        "market": {
+          "medicines": 4,
+          "rations": 9,
+          "salvage": 0,
+          "treasury": 224
+        },
+        "optional": {
+          "id": "N_supply_yard_61b3bc5f711d6f5d11fc944c59e16e38",
+          "remaining": 2,
+          "route": "UNSURVEYED"
+        },
+        "receipts": [
+          {
+            "command": {
+              "commandId": "OPENING_UI_1",
+              "expectedRevision": 0,
+              "throughTick": 3
+            },
+            "digest": "bb72e746562b76038e6aa055d310a1d616878f976e5ba98f4313a7a55871ee15",
+            "resultIds": [
+              "N_supply_result_34ba3cb83b7ac149e79096b365b36494"
+            ]
+          }
+        ],
+        "revision": 1,
+        "rules": {
+          "digest": "3f7c027bf2bc73988d10f1a1433959380dfdbce23ce955d8f74e6373c2b8c807",
+          "foundationDigest": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+          "openingDigest": "d4871cb23ddcc2d17ae3f46ad809256babe7fed9ce00e3056aa18a657fc74e9b",
+          "openingVersion": "NB-NARRATIVE-1.0.0",
+          "scalingVersion": "2.2.0",
+          "version": "NB-SUPPLY-1.0.0"
+        },
+        "schemaVersion": "1.0.0",
+        "site": "B0",
+        "stage": "DONE"
+      },
+      "tick": 3
+    },
+    "worldId": "06d48e2b-4ed1-4b8a-8126-0d84c8bb2449"
+  }
+}

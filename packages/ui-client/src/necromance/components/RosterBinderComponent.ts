@@ -15,7 +15,7 @@ export class RosterBinderComponent {
       ${p.filtersHtml}
       <div class="nc-roster-cards" aria-label="個体の一覧">${p.cards.map(c=>`<article data-roster-card="${esc(c.id)}" data-selected="${c.selected}">
         <div class="nc-roster-art" aria-hidden="true">${undeadArtworkSvg(c.speciesId,c.dispersed?'dispersed':c.deployed?'deployed':'reserve')}</div>
-        <strong>${esc(c.name)} <small>#${esc(c.id.slice(-6))}</small></strong><p>${esc(c.species)} / Lv.${c.level} / ${esc(c.policy)}${c.dispersed?' / 離散':''}</p>
+        <span data-individual-state="${c.dispersed?'DISPERSED':c.deployed?'DEPLOYED':'RESERVE'}">${c.dispersed?'離散中':c.deployed?'出撃中':'待機中'}</span><strong>${esc(c.name)} <small>#${esc(c.id.slice(-6))}</small></strong><p>${esc(c.species)} / Lv.${c.level} / ${esc(c.policy)}${c.dispersed?' / 離散':''}</p>
         <p>HP ${c.hp}/${c.maxHp} / SP ${c.sp}/${c.maxSp}</p>
         <button type="button" data-roster-inspect="${esc(c.id)}">詳細と方針を確認</button>
         <button type="button" data-roster-action="${c.deployed?'remove':'add'}" data-actor-id="${esc(c.id)}" ${c.reason?'disabled aria-description="'+esc(c.reason)+'"':''}>${c.deployed?'出撃から外す':'出撃に加える'}</button>

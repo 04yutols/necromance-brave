@@ -85,14 +85,16 @@ class VisiblePlayer {
     }
     await this.click(tab(page, '探索'));
   }
-  async fight() {
+  async fight(allowDefeat = false) {
     const page = this.page;
     for (let action = 0; action < 100; action++) {
       await expect.poll(() => phase(page).evaluateAll(stages => stages[0]?.getAttribute('data-phase'))).not.toBe('AUTO_PENDING');
       if (!await phase(page).count() || await phase(page).getAttribute('data-phase') === 'SETTLED') {
         await expect(page.locator('[data-screen="explore"]')).toBeVisible();
-        await expect(page.locator('[data-battle-result] summary')).toContainText('勝利');
-        return;
+        const ended=decodeNecromanceSave(await durable(page)).combat!;
+        expect(['VICTORY',...(allowDefeat?['DEFEAT']:[])]).toContain(ended.outcome);
+        await expect(stage(page)).toContainText(ended.outcome==='VICTORY'?'勝利':'敗北');
+        return ended.outcome;
       }
       const revision = await phase(page).getAttribute('data-revision');
       await this.heroDecision();
@@ -215,9 +217,22 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     }
 
     player.section = 'guardian';
+    let guardianRecoveries=0;
     await player.explore('D1_GATE');
     await player.explore('NBO_ENCOUNTER_GUARDIAN');
-    await player.fight();
+    while(await player.fight(true)==='DEFEAT'){
+      expect(++guardianRecoveries,'Normal random starts must recover within two visible preparation attempts').toBeLessThanOrEqual(2);
+      player.section='guardian-recovery';
+      await player.recover();
+      for(let repeat=0;repeat<2;repeat++){
+        await player.explore('D1_STREET');await player.explore('D1_SAFE');await player.explore('D1_ENTRY');
+        await player.explore('NBO_ENCOUNTER_WOLF_REVISIT');await player.fight();
+        await player.click(page.locator('[data-route-choice$="_MATERIAL"]'));
+        await player.explore('D1_SAFE');await player.recover();
+      }
+      await player.explore('D1_STREET');await player.explore('D1_GATE');
+      player.section='guardian';await player.explore('NBO_ENCOUNTER_GUARDIAN');
+    }
     await player.explore('OBSERVE_REMAINS');
     await player.explore('LOOK_AROUND');
     await player.explore('CONFIRM_PASSAGE');
@@ -247,8 +262,10 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     expect(final.progression.formLearning).toBeNull();
     expect(final.ownership.ownedIds).toHaveLength(route.branch ? 2 : 1);
     expect(new Set(final.ownership.deployedIds)).toEqual(new Set(final.ownership.ownedIds));
-    expect(battles).toHaveLength(route.branch ? 3 : 2);
-    expect(battles.every(battle => battle.outcome === 'VICTORY')).toBe(true);
+    expect(battles).toHaveLength((route.branch ? 3 : 2)+guardianRecoveries*3);
+    expect(battles.filter(battle=>battle.outcome==='DEFEAT')).toHaveLength(guardianRecoveries);
+    expect(battles.every(battle=>battle.outcome==='VICTORY'||battle.definitionId==='NBO_ENCOUNTER_GUARDIAN'&&battle.outcome==='DEFEAT')).toBe(true);
+    expect(battles.at(-1)!.outcome).toBe('VICTORY');
     expect(final.receipts.initial.purpose).toBeUndefined();
     expect(final.receipts.commands.every(command => command.producerId === 'OPENING_UI' && !command.operation.kind.startsWith('AUDIT_'))).toBe(true);
     expect(errors).toEqual([]);
@@ -258,7 +275,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     summary = {
       scope: 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW', route: route.id, viewport: size,
       seed: final.receipts.initial.seed, worldId: final.worldId, rulesetVersion: final.rules.rulesetVersion,
-      browserInputs, clickInputs: player.inputs.filter(input => input.kind === 'click').length,
+      guardianRecoveries, preparationRevisits:guardianRecoveries*2, browserInputs, clickInputs: player.inputs.filter(input => input.kind === 'click').length,
       selectInputs: player.inputs.filter(input => input.kind === 'select').length, reloads: checkpoints,
       elapsedMs: Math.round(performance.now() - player.started), commandCount: actions.length,
       automaticAdvances: actions.filter(action => action === 'ADVANCE').length,
@@ -273,6 +290,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await page.screenshot({ path: info.outputPath('redeployed.png') });
     await page.waitForTimeout(700);
   } finally {
+    try{await writeFile(info.outputPath('last-save.json'),await durable(page));await page.screenshot({path:info.outputPath('last-frame.png')});}catch{}
     await writeFile(info.outputPath('input-log.json'), JSON.stringify(player.inputs, null, 2) + '\n');
     await context.close();
     await video.saveAs(info.outputPath('journey.webm'));

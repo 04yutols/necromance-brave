@@ -1,0 +1,11 @@
+{
+  "scope": "OWNER_ONLY_NORMAL_GAME_REVIEW_NOT_RELEASE_OR_LEGACY_BATTLE_LAB",
+  "submissionMode": "owner",
+  "url": "http://192.168.1.145:4198/review.html",
+  "gameUrl": "http://192.168.1.145:4198/necromance-opening.html",
+  "output": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/gc08-phone-20261114-01",
+  "inputDigest": "2ee7274037573562823d041352d91abbd1f71d2b05868ec30722d7270f275b6f",
+  "secureContextExpected": false,
+  "physicalResults": "NOT_EXECUTED_UNTIL_OWNER_SUBMITS",
+  "offlineOnPrivateHttp": "UNAVAILABLE_REQUIRES_HTTPS"
+}

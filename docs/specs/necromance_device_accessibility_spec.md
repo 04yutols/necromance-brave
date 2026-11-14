@@ -62,3 +62,9 @@ PCブラウザーのウィンドウ幅変更のみをもって実機合格とは
 1. iPhone Safari実機: セーフエリア侵入の有無、Dynamic Island干渉、スワイプ誤操作、誤タップ率。
 2. Android Chrome実機: スクロール時のアドレスバー伸縮、戻るボタン挙動、フォントレンダリング。
 3. VoiceOver / TalkBack 実機読み上げ: 主人公・死霊の状態、戦闘予兆、勝敗結果の把握容易性。
+
+## GC-08の現行UI検証とiPhone確認環境（2026-11-14）
+
+`node scripts/verify-necromance.mjs --profile cycle-device-ui --output dist/necromance-verification/cycle-device-UNIQUE`を使う。セーフエリア47px/34pxの模擬、画面寸法・回転、root文字サイズ32px、保存不変、フォーカスと読み上げ用ツリー、文字による個体状態を確認し、新しいTestInfo出力へ保存する。これらはChromeの自動試験であり、実機のアドレスバーやVoiceOverの実測ではない。裸のHTML selectでも矢印操作が反応しない環境では、当該選択をネイティブ自動選択APIで行ったことをproofに明記し、完全なキーボード操作へ合算しない。
+
+物理iPhoneのSafariは、登録済みの`serve-necromance-review.mjs`から通常ゲームの固定コピーを配信し、同じWi-Fiで確認する。`--output`には新しい場所、`--host auto`にはローカルのプライベートIPを使う。旧戦闘ラボの配布器は通常ゲームの証跡にしない。レビューは既プレイ者本人の申告として保存し、フォームの自動通信試験は別モードで記録する。HTTP環境でのオフライン確認は未確認に固定し、HTTPS・物理30/90分・OS中断・読み上げはそれぞれの実測を要求する。

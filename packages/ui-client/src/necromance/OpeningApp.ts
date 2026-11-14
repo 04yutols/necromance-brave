@@ -116,6 +116,16 @@ document.addEventListener('visibilitychange', () => {
   scheduleAutomaticTurn();
 });
 
+// Older/insecure browser contexts may expose getRandomValues without randomUUID.
+// The persisted initial UUID remains replay input; execution never regenerates it.
+function newWorldId() {
+  if(typeof crypto.randomUUID==='function')return crypto.randomUUID();
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+  const h=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
+}
+
 function frame(stage: string, footer = '') {
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
@@ -251,7 +261,7 @@ async function commit(operation?: Operation) {
   try {
     if (!operation && !save) {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: crypto.randomUUID(), seed, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
+      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
       tSaved = performance.now();
     } else if (operation && save) {
       const wasFighting = battleActive();
@@ -470,6 +480,7 @@ root.addEventListener('click', async event => {
     tab = target.dataset.tab as Tab;
     notice = '';
     render(true);
+    root.querySelector<HTMLElement>('h1')?.focus({preventScroll:true});
     return;
   }
   if (target.dataset.primaryAction) {

@@ -1,0 +1,31 @@
+import {expect} from '@playwright/test';
+import type {Page,TestInfo} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+import {decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
+import type {NecromanceSave,StoredNecromance} from '@necromance/core-runtime';
+import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
+export const tab=(p:Page,id:string)=>p.locator('nav [data-tab="'+id+'"]');
+export const run=(p:Page,id:string)=>p.locator('[data-run="'+id+'"]');
+export const select=(p:Page,name:string)=>p.getByRole('combobox',{name,exact:true});
+export async function record(page:Page):Promise<StoredNecromance>{return page.evaluate(database=>new Promise<StoredNecromance>((resolve,reject)=>{
+ const r=indexedDB.open(database,1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('save','readonly'),q=tx.objectStore('save').get('current');tx.oncomplete=()=>{db.close();resolve(q.result);};tx.onerror=()=>reject(tx.error);};
+}),NECROMANCE_DATABASE);}
+export const raw=async(p:Page)=>(await record(p)).current!;
+/** Fast UI polling. Codec replay is still required for every recorded checkpoint. */
+export const state=async(p:Page)=>JSON.parse(await raw(p)) as NecromanceSave;
+export async function start(p:Page,seed=42){await p.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);await p.goto('/necromance-opening.html');await p.locator('[data-start]').click();await expect(tab(p,'home')).toBeVisible();}
+export async function commit(p:Page,selector:string){const before=await state(p);await p.locator(selector).click();await expect.poll(async()=>(await state(p)).revision).toBeGreaterThan(before.revision);return state(p);}
+export const route=(p:Page,id:string)=>commit(p,'[data-route-choice="'+id+'"]');
+export async function category(p:Page,id:string){await tab(p,'prep').click();await select(p,'準備のカテゴリ').selectOption(id);}
+export async function recover(p:Page){await category(p,'recovery');return commit(p,'[data-run="recover"]');}
+export async function finish(p:Page){for(let i=0;i<100;i++){
+ await expect.poll(async()=>(await state(p)).combat!.phase).not.toBe('AUTO_PENDING');const s=await state(p);
+ if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');await expect(p.locator('[data-screen="explore"]')).toBeVisible();return;}
+ const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected a public-state hero decision');await commit(p,'[data-command="'+op.abilityId+'"]');
+}throw new Error('Battle did not settle within 100 hero opportunities');}
+export async function first(p:Page){await tab(p,'explore').click();for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await route(p,id);}
+export async function evidence(p:Page,info:TestInfo,scope:string,data:unknown){const saved=await raw(p);decodeNecromanceSave(saved);await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:JSON.parse(saved)},null,2)+'\n');await p.screenshot({path:info.outputPath('screen.png')});}
+/** Deliberate isolation/fault harness only; never use for a visible-start journey. */
+export async function restoreRecord(p:Page,value:StoredNecromance){await p.evaluate(({database,value})=>new Promise<void>((resolve,reject)=>{
+ const r=indexedDB.open(database,1);r.onupgradeneeded=()=>r.result.createObjectStore('save');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('save','readwrite');tx.objectStore('save').put(value,'current');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>reject(tx.error);};
+}),{database:NECROMANCE_DATABASE,value});}

@@ -6,7 +6,7 @@ import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runt
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 const clock = (page: Page) => page.locator('[data-world-tick]');
-const action = (page: Page, id: string) => page.locator(`[data-run="${id}"]`);
+const action = (page: Page, id: string) => page.locator(`[data-run="${id}"], [data-route-choice="${id}"]`);
 const screen = (page: Page, name: string) => page.getByRole('navigation', { name: '序盤の画面' }).getByRole('button', { name, exact: true });
 async function worldPanel(page: Page) {
   await screen(page, '準備').click();
@@ -98,19 +98,17 @@ test('a field encounter changes the route and the return report unlocks a real p
     };
     crypto.randomUUID = () => '524c60e5-bd7c-489b-83cf-4c51ac2d6af0';
   });
-  const go = action(page, 'explore');
-  const route = page.getByRole('combobox', { name: '探索の行き先と行動', exact: true });
+  const route = (id:string)=>page.locator('[data-route-choice="'+id+'"]');
   const notice = page.locator('[data-supply-notice]');
   const move = async (site: string) => {
-    await route.selectOption(site);
-    await go.click();
+    await route(site).click();
     await expect.poll(async () => (await stored(page)).expedition.siteId).toBe(site);
   };
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await expect(notice).toHaveCount(0);
   await screen(page, '探索').click();
-  await go.click();
+  await route('begin').click();
   // This fixed seed and two short waits align the field crossing with the crew's return.
   await worldPanel(page);
   await action(page, 'world-wait').click();
@@ -120,8 +118,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   await screen(page, '探索').click();
   await move('D1_ENTRY');
   await expect(notice).toHaveCount(0);
-  await route.selectOption('NBO_ENCOUNTER_FIRST');
-  await go.click();
+  await route('NBO_ENCOUNTER_FIRST').click();
   const phase = page.locator('[data-phase]');
   for (let i = 0; i < 20; i++) {
     await expect.poll(async () => (await stored(page)).combat?.phase).toMatch(/WAITING_INPUT|SETTLED/);
@@ -134,16 +131,17 @@ test('a field encounter changes the route and the return report unlocks a real p
     await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(battleSave.revision);
   }
   await expect(phase).toHaveCount(0);
-  const body = page.getByRole('combobox', { name: '身体の扱い', exact: true });
-  await body.selectOption({ label: '死霊にする' });
-  await go.click();
-  const claim = route.locator('option[value="shared-salvage"]');
+  const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;
+  await route(body.opportunityId+'_ACQUIRE').click();
+  const claim = route('shared-salvage');
   await expect(claim).toHaveCount(1);
-  await expect(notice).toHaveCount(1);
-  await expect(notice).toContainText('補給隊と行き会いました。');
-  await expect(page.getByText('共有回収は補給隊が済ませました。', { exact: false })).toHaveCount(0);
+  await expect(route('world-talk')).toHaveCount(1);
+  await expect(route('world-talk')).toContainText('補給隊との接触');
+  const fieldNotices=await route('world-talk').count()+await notice.count();
+  expect(fieldNotices).toBe(1);
+  await expect(page.getByText('回収は補給隊が済ませました。', { exact: false })).toHaveCount(0);
   const beforeTalk = await stored(page);
-  await action(page, 'world-talk').click();
+  await route('world-talk').click();
   await expect(claim).toHaveCount(0);
   await expect(notice).toHaveCount(0);
   const talked = await stored(page);
@@ -152,7 +150,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   expect(talked.world!.contact!.fieldReport?.recovered).toBe(true);
   expect(talked.world!.optional).toBeNull();
   await page.reload();
-  await expect(page.getByText('共有回収は補給隊が済ませました。', { exact: false })).toBeVisible();
+  await expect(page.getByText('回収は補給隊が済ませました。', { exact: false })).toBeVisible();
   await expect(notice).toHaveCount(0);
   await action(page, 'return').click();
   await expect(notice).toHaveCount(1);
@@ -174,7 +172,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   await screen(page, '探索').click();
   await move('D1_ENTRY');
   const beforeUse = await stored(page);
-  await action(page, 'world-treat').click();
+  await route('world-use-medicine').click();
   await expect(page.getByText('主人公の傷を手当てしました。')).toBeVisible();
   const used = await stored(page);
   const hero = used.identity.protagonistId;
@@ -185,7 +183,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   await writeFile(info.outputPath('supply-contact-browser.json'), JSON.stringify({
     rulesetVersion: used.rules.rulesetVersion, seed: used.identity.seed, viewport: [320, 568],
     fieldObservation: talked.world!.contact!.fieldReport, returnObservation: observed.world!.observation,
-    avoidedClaimAfterContact: true, duplicateNoticeAfterReload: false, maxNoticesPerScreen: 1,
+    avoidedClaimAfterContact: true, duplicateNoticeAfterReload: false, maxNoticesPerScreen: fieldNotices,
     paid: observed.inventory.wallet.col - bought.inventory.wallet.col, hpRecovered, medicineUsed: 1,
     errors
   }, null, 2) + '\n');

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-14-gc07-done-1",
+  "revision": "2026-11-14-gc08-verify-1",
   "scope": "GAME_CYCLE_RECOVERY_NOT_GAME_RULESET",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
@@ -577,7 +577,7 @@
     {
       "id": "GC-08",
       "title": "初見・実機・長時間の評価",
-      "status": "NOT_STARTED",
+      "status": "VERIFYING",
       "dependsOn": [
         "GC-07"
       ],
@@ -614,7 +614,11 @@
         "packages/ui-client/",
         "scripts/",
         "package.json",
-        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12"
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-12",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/",
+        "docs/specs/necromance_device_accessibility_spec.md",
+        "docs/specs/necromance_natural_play_review_spec.md",
+        "docs/specs/necromance_verification_spec.md"
       ],
       "deliverables": [
         "初見の理解と誤操作の記録",
@@ -626,12 +630,22 @@
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node scripts/verify-necromance.mjs --profile cycle-device-ui --output dist/necromance-verification/cycle-device-UNIQUE"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/review.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/verification.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/run/report.json",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/owner-review.md",
+        "docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/archive-check.json"
+      ],
       "remaining": [
-        "device/release-recovery等の端末・保存復帰用E2Eを現行の可視操作へ移し、物理端末・初見の実測とは分ける",
-        "opening-world等の未実行UIプロファイルにも旧選択欄依存が残る。今回の137件を全UI/E2Eの合格へ広げず、物理端末・初見・長時間の条件と分けて確認する"
+        "iPhone Safariの物理端末での操作・画面端・文字拡大・アプリ切替復帰を本人の結果として記録する。使用予定端末はiPhone Safari、今回受領0件",
+        "初見・無助言5人、理解4人以上の暫定基準を人数・助言・誤操作・待ちとともに確認する。既プレイ者向けフォームを初見集計へ使わない",
+        "物理端末30分15戦以上／90分45戦以上の発熱・OS中断・ロック復帰と実機の応答を確認する。PC Chromeの実時間30分73反復は別条件",
+        "HTTPS環境のオフライン、VoiceOver、Android Chrome/TalkBack、およびnative selectの実際のキーボード操作は未実証として残す",
+        "通常乱数の番獣での敗北を保持した。回帰の成功を全seedの勝率・バランスやリリース品質へ広げず、人手レビューで再評価する"
       ]
     }
   ]
