@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-14-ur05-battle-decisions-1",
+  "revision": "2026-11-14-ur05-language-quality-gates-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -583,7 +583,8 @@
         "docs/design/necromance-reframe/ui-renewal/wireframe-flows.json",
         "docs/design/necromance-reframe/ui-renewal/art-direction.md",
         "docs/design/necromance-reframe/ui-renewal/character-direction.md",
-        "docs/design/necromance-reframe/ui-renewal/journey-review.md"
+        "docs/design/necromance-reframe/ui-renewal/journey-review.md",
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -614,13 +615,15 @@
       ],
       "deliverables": [
         "主要5場面と副画面の完成見本",
-        "画面間の整合・素材・状態の一覧"
+        "画面間の整合・素材・状態の一覧",
+        "全画面の日本語の推敲・用語採否と未解決の記録"
       ],
       "acceptanceCriteria": [
         "拠点・準備・探索・戦闘・リザルトの5場面を同等品質で提示する",
         "残りの領域も画面台帳へ紐付け、戦闘以外を旧UIのまま残さない",
         "実データ相当の長い名称・個体数・不足・異常状態でも読める",
-        "押す前に結果を予想できる操作名と正規の現地選択を用い、一周の判断に対する点検・残件を記録する"
+        "押す前に結果を予想できる操作名と正規の現地選択を用い、一周の判断に対する点検・残件を記録する",
+        "全16領域と展開面の日本語を文脈付きで推敲し、用語・語順・主語/対象・不足/失敗文の採否と未解決を記録する"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -643,16 +646,20 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/cycle-01/verification.json",
         "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json",
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/verification.json"
       ],
       "remaining": [
+        "全画面の日本語を推敲し、language-qualityのJP01〜04と追加の文脈上の指摘を修正する",
         "探索の選択肢の薄さを試遊の仮説へ残し、全画面の採否とUR-06/07への引継ぎをまとめる",
         "強化/分解の消費確認と再構成など、残る準備の展開面を仕上げる",
         "長い呼称・対象消失・処理中・保存失敗/復旧の表示を操作単位で整合する",
         "文字200%の読み順とスクロール負担の設計上の限界を全画面で整理する",
         "装備と本人の造形対応、非狼の状態差、接触相手/物語人物の専用表示を整え、同等品質の採否を確定する"
       ],
-      "nextAction": "強化・分解・再構成の確認/結果と、対象消失・処理中・保存失敗の見本を仕上げ、全画面の完成見本と残る素材の採否をまとめる"
+      "nextAction": "強化・分解・再構成の確認/結果と、日本語JP01〜04の修正を進め、全画面の採否・推敲と残る素材を整理する"
     },
     {
       "id": "UR-06",
@@ -690,7 +697,8 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/necromance-reframe/ui-renewal/journey-review.md",
         "docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md",
-        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md"
+        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/TacticalBattle.ts"
@@ -718,7 +726,8 @@
         "拠点→行き先→準備→探索→戦闘→成果→帰還→育成→再出撃を操作できる",
         "模擬状態の範囲と正規接続の有無を明記し、通常Runtime成功へ数えない",
         "基本攻撃に追加の進行ボタンを要求せず、対象/指示/費用が理解できる",
-        "マップの発見・目的地の選択・準備からの復帰・調査前後の道の変化を追え、探索の選択理由と消耗/獲得から再出撃へつながる仮説を示す"
+        "マップの発見・目的地の選択・準備からの復帰・調査前後の道の変化を追え、探索の選択理由と消耗/獲得から再出撃へつながる仮説を示す",
+        "一周を通して操作前の予想と結果に合う日本語か、説明の重複や曖昧な戻り先がないかを点検する"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -770,7 +779,8 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/necromance-reframe/ui-renewal/journey-review.md",
         "docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md",
-        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md"
+        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -799,7 +809,8 @@
         "本人の画面評価と無助言の初見評価を区別する",
         "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
         "実装の基準となる各画面と未解決の限界を明示する",
-        "操作前の予想・選んだ道の理由・得たものと次に変える準備を聞き、唯一の進行ボタンを押すだけの体験になっていないか評価する"
+        "操作前の予想・選んだ道の理由・得たものと次に変える準備を聞き、唯一の進行ボタンを押すだけの体験になっていないか評価する",
+        "無助言で操作文や費用の意味を説明できるかを観測し、聞き返し・誤解・読みにくい語と修正/再確認を記録する"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -1173,7 +1184,8 @@
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
-        "docs/specs/necromance_rules_authority_spec.md"
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
       ],
       "entryPoints": [
         "scripts/lib/necromance-verification.mjs",
@@ -1202,7 +1214,8 @@
       "acceptanceCriteria": [
         "16領域の全てに実装と検証の対応を記載する",
         "通常開始の一周と隔離条件を区別し、旧保存・競合・容量・破損を保全する",
-        "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す"
+        "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す",
+        "実データの名前・個数・費用・未確定/完了と日本語表示を照合し、見本の固定値だけで言語確認を合格にしない"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -1251,7 +1264,8 @@
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
-        "docs/specs/necromance_rules_authority_spec.md"
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
       ],
       "entryPoints": [
         "docs/specs/necromance_device_accessibility_spec.md",
@@ -1280,7 +1294,8 @@
       "acceptanceCriteria": [
         "iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する",
         "専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する",
-        "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける"
+        "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
+        "実機の改行・文字拡大・読み順/読み上げと、日本語の理解を記録して修正後を再確認する"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",

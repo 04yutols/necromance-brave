@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur05-language-quality-gates-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-05",
+      "title": "全画面の完成見本",
+      "status": "IN_PROGRESS",
+      "nextAction": "強化・分解・再構成の確認/結果と、日本語JP01〜04の修正を進め、全画面の採否・推敲と残る素材を整理する"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 10,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 5
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

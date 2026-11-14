@@ -14,6 +14,7 @@
 8. [造形・演出の方向性](docs/design/necromance-reframe/ui-renewal/art-direction.md)、[本人/死霊の比較案](docs/design/necromance-reframe/ui-renewal/character-direction.md)、[5場面の比較画像](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/direction-board-1440.png)
 9. [最新の線画と展開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-04/wireframes-02/review.md) / [配置・文字拡大の採否](docs/design/necromance-reframe/ui-renewal/wireframe-review.md)
 10. [完成見本の最新初稿・採否と残件](docs/design/necromance-reframe/ui-renewal/mockup-review.md) / [最新の開ける画面見本](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/mockup-study.html) / [戦況・技・対象・限定指示の契約](docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md) / [帰還から次の準備への契約](docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md) / [一周の体験点検](docs/design/necromance-reframe/ui-renewal/journey-review.md)
+11. [日本語の仕上げ工程と推敲待ち](docs/design/necromance-reframe/ui-renewal/language-quality.md)
 
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 

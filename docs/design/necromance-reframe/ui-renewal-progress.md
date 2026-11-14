@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-14-ur05-battle-decisions-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-14-ur05-language-quality-gates-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,10 +29,11 @@
 
 **UR-05 全画面の完成見本**
 
-強化・分解・再構成の確認/結果と、対象消失・処理中・保存失敗の見本を仕上げ、全画面の完成見本と残る素材の採否をまとめる
+強化・分解・再構成の確認/結果と、日本語JP01〜04の修正を進め、全画面の採否・推敲と残る素材を整理する
 
 残件:
 
+- 全画面の日本語を推敲し、language-qualityのJP01〜04と追加の文脈上の指摘を修正する
 - 探索の選択肢の薄さを試遊の仮説へ残し、全画面の採否とUR-06/07への引継ぎをまとめる
 - 強化/分解の消費確認と再構成など、残る準備の展開面を仕上げる
 - 長い呼称・対象消失・処理中・保存失敗/復旧の表示を操作単位で整合する
@@ -56,6 +57,9 @@
 - [ui-renewal/battle-decision-contract.md](ui-renewal/battle-decision-contract.md)
 - [evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md)
 - [evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json)
+- [ui-renewal/language-quality.md](ui-renewal/language-quality.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/review.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/verification.json)
 
 ## 判定の範囲
 
