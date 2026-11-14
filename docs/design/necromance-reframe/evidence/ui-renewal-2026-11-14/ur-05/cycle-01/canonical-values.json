@@ -1,0 +1,13 @@
+{
+  "scope": "DISPLAY_VALUES_NOT_RUNTIME_RESULTS",
+  "passed": true,
+  "checks": {
+    "drop": true,
+    "heroGrowth": true,
+    "necromancyGrowth": true,
+    "acquiredStats": true,
+    "newXpIsZero": true,
+    "newExcludedFromReward": true,
+    "fullRosterPostGrowth": true
+  }
+}

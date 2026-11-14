@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur05-cycle-decisions-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-05",
+      "title": "全画面の完成見本",
+      "status": "IN_PROGRESS",
+      "nextAction": "戦果と身体三択をまとめた基準から、技/対象/限定指示の展開面と死霊0〜3体の戦場配置を仕上げ、320幅/文字200%で判断を読み直す"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 10,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 5
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

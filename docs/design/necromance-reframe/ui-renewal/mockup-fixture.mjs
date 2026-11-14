@@ -43,6 +43,7 @@ export async function createMockupData(root){
   // These are declared knowledge examples for visual review, not Runtime projections or saves.
   const opening=NecromanceOpeningRules.snapshot();
   const mapExamples={
+    ENTRY_REVISIT:{current:'D1_ENTRY',visited:['B0','D1_ENTRY','D1_SAFE'],facts:['NBO_PURPOSE','NBO_BODY_DECIDED','NBO_SAFE_REGISTERED']},
     HUB:{current:'B0',visited:['B0'],facts:['NBO_PURPOSE']},
     FIELD_UNSURVEYED:{current:'D1_STREET',visited:['B0','D1_ENTRY','D1_SAFE','D1_STREET'],facts:['NBO_PURPOSE','NBO_BODY_DECIDED','NBO_SAFE_REGISTERED']},
     FIELD_SURVEYED:{current:'D1_STREET',visited:['B0','D1_ENTRY','D1_SAFE','D1_STREET'],facts:['NBO_PURPOSE','NBO_BODY_DECIDED','NBO_SAFE_REGISTERED','NBO_STREET_SURVEYED']},
@@ -52,11 +53,29 @@ export async function createMockupData(root){
     const visible=new Set([e.current,...edges.flatMap(edge=>[edge.a,edge.b])]);
     return [id,{...e,nodes:opening.sites.filter(site=>visible.has(site.id)),edges,source:opening.version,scope:'DECLARED_DISPLAY_KNOWLEDGE_EXAMPLE_NOT_SAVE_OR_RUNTIME_PROJECTION'}];
   }));
+  const dropInput={worldId:'WF05_DISPLAY_ONLY',encounterId:'WF05_DISPLAY_ENCOUNTER',depth:1,rank:'NORMAL',rngState:7,lottery:{unlockedDepth:1,cachedBaseUniqueRate:0,uniquePityPoints:0}};
+  const drop=Equipment.rollBattleDrop(dropInput);
+  const growthAfter={hero:NecromanceRules.grantGrowth(growth.hero,enemy.xp,1).growth,necromancy:NecromanceRules.grantGrowth(growth.necromancy,enemy.xp,1).growth};
+  const heroAfter=Equipment.heroStats18(growthAfter,starter.items);
+  const beforeIds=owned.slice(0,3).map(u=>u.id);
+  const acquired={id:'WF05_ACQUIRED_WOLF',coreId:'WF05_ACQUIRED_CORE',speciesId:'NRS_WOLF',species:NecromanceRules.species('NRS_WOLF').skeletonDefinition.nameJa,name:SyllableNameGenerator.generateCharacterName(new SeededPRNG(8301)),level:1,xp:0,state:'RESERVE',stats:Equipment.undeadStats18('NRS_WOLF',1,growthAfter.necromancy.level,heroAfter).stats18};
+  const dropCost=Equipment.upgradeCost(drop.item);
+  const journey={scope:'DECLARED_CYCLE_DISPLAY_EXAMPLE_NOT_RUNTIME_RECEIPTS',location:NecromanceOpeningRules.site('D1_ENTRY'),encounter:NecromanceOpeningRules.encounter('NBO_ENCOUNTER_WOLF_REVISIT'),
+    dropInput,drop:drop.item,dropArt:weaponSvg(drop.item),growthBefore:growth,growthAfter,heroAfter,
+    resourcesBefore:{hp:hero.maxHp,sp:hero.maxSp},resourcesAfter:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost},
+    walletBefore:{col:0,remnants:0},walletAfter:{col:enemy.col,remnants:0},colGained:enemy.col,remnantsIfMaterial:executionTuning.materialPerBody,
+    fullRosterDisplay:{scope:'INDEPENDENT_OWNED_12_BOUNDARY',levelsAfter:Object.fromEntries(owned.map(u=>[u.id,NecromanceRules.grantGrowth({level:2,xp:0},enemy.xp,1).growth.level]))},
+    preAcquisitionOwnedIds:beforeIds,individualGrants:owned.slice(0,3).map(u=>({individualId:u.id,before:{level:2,xp:0},after:NecromanceRules.grantGrowth({level:2,xp:0},enemy.xp,1).growth})),acquired,
+    equipmentComparison:{before:heroAfter,after:Equipment.heroStats18(growthAfter,starter.items.map(i=>i.slot===drop.item.slot?drop.item:i))},dropCost,
+    growthXp:enemy.xp,bodyChoices:['ACQUIRE','MATERIAL','PASS'],newIndividualGrowthIncludesThisVictory:false,
+  };
+  const routePurposes={D1_SAFE:{kind:'安全点',note:'傷の回復と編成を整える。回復は別に選びます。'},D1_SIDE_SHELL:{kind:'寄り道',note:'殻の跡が続く横道。まだ見ていない場所を探る。'},D1_SIDE_WISP:{kind:'寄り道',note:'淡い灯の浮かぶ回廊。まだ見ていない場所を探る。'},D1_GATE:{kind:'本筋',note:'街道の奥へ進み、旅を進める。'}};
+  const knownSpecies=Object.fromEntries(['NRS_WOLF','NRS_SHELL','NRS_WISP'].map(id=>{const species=NecromanceRules.species(id);return [id,{name:species.skeletonDefinition.nameJa,ability:abilities.find(a=>a.abilityId===species.abilityId)}];}));
   return {
     scope:'STATIC_UI_DISPLAY_FIXTURE_NOT_SAVE_OR_REACHED_GAME_PROGRESS',rulesetVersion:null,normalSaveCreated:false,commandExecution:false,
     numericSources:{equipment:Equipment.version,foundation:NecromanceRules.version,encounter:'NecromanceExecutionRules.encounter',wait:'NecromanceExecutionRules.wait',damage:'NecromanceExecutionRules.damage'},
     assumptions:['成長/所持/習得/装着/資源を想定した独立の表示スナップショット','画像の武器は静止造形案。実装備との部品接続は未制作','戦闘/報酬/到達/事件を実行・認証しない'],
-    maps,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
+    maps,routePurposes,knownSpecies,journey,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
     growth,hero,resources:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost},enemy:{...enemy,hp:enemy.maxHp,damageSample:damage},
     owned,current,candidate,comparison:{before:hero,after:compared,upgraded:upgradedHero},upgrade:Equipment.upgradeCost(candidate),dismantle:Equipment.dismantleValue(candidate),
     wallet:{col:Equipment.upgradeCost(candidate).col+enemy.col,remnants:3},rewardSample:{xp:enemy.xp,col:enemy.col,acquiredSpeciesId:'NRS_WOLF',materialAlternative:executionTuning.materialPerBody},

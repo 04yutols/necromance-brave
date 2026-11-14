@@ -2,7 +2,7 @@
 
 2026-11-14 / UR-05。基準main `4c148f2`。主要5場面と残り11領域の初稿を制作した。完成基準には残件があり、UR-05はIN_PROGRESSを維持する。現在の品質点はnull、gameはNOT_READY。
 
-[最新の開ける画面見本](../evidence/ui-renewal-2026-11-14/ur-05/map-01/mockup-study.html) / [マップの導線と検査](../evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md) / [ゲーム体験の再点検](journey-review.md)。[初稿の5場面](../evidence/ui-renewal-2026-11-14/ur-05/composition-01/primary-scenes.png)は変更前の履歴として保持する。ソースのmockup-study.htmlは置換前のテンプレートなので、表示確認には証跡のHTMLを使う。公開済みSiteや実行可能な新ゲームではない。
+[最新の開ける画面見本](../evidence/ui-renewal-2026-11-14/ur-05/cycle-01/mockup-study.html) / [戦果・身体・帰還から準備への修正](../evidence/ui-renewal-2026-11-14/ur-05/cycle-01/review.md) / [ゲーム体験の再点検](journey-review.md)。[初稿の5場面](../evidence/ui-renewal-2026-11-14/ur-05/composition-01/primary-scenes.png)と[マップ修正](../evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md)は履歴として保持する。ソースのmockup-study.htmlは置換前のテンプレートなので、表示確認には証跡のHTMLを使う。公開済みSiteや実行可能な新ゲームではない。
 
 ## 採用する構成と理由
 
@@ -43,3 +43,7 @@ UR-05の残件を解消してからUR-06で一周の操作試作へ進む。技�
 ## ユーザー指摘後の修正
 
 map-01で、マップ入口・現在地・正規地点名・通行可能な経路・選択と移動の区別、拠点/現地への閉じ方、調査前後の表示を修正した。マップ内の地点選択と準備画面への往復だけが表示用に動作し、出発・移動・調査を実行しない。これは一周の操作試作の完了ではない。地図にしただけで冒険の判断が面白くなったとせず、journey-reviewのJ07〜J10を後続へ引き継ぐ。
+
+cycle-01では[一周の表示契約](cycle-decision-contract.md)と[mockup-journey-panels.js](mockup-journey-panels.js)を追加した。勝利と身体三択を一つにし、帰還成果から同じ品の比較・新個体の詳細へつなぐ16展開面を制作した。個体化/素材化/見送りと、素材不足/強化可能な例を分けた。既存の個体を新規として表示する初稿の誤りを直し、新個体は別ID/Lv.1/XP0、獲得前の所持だけが今回の経験値対象となる。
+
+品のドロップ・成長・装着前後を正規Rulesから計算し、成長の差と装備の差を混ぜない。表示上の戻りは同じ身体結果・対象IDを保持する。処理の実行はつながず、body選択や帰還ボタンは意図の記録に留める。現地再開や一周の操作感を実証したとは扱わない。25展開面のうち戦闘詳細/限定指示/変身/再構成などの完成見本は引き続き不足する。

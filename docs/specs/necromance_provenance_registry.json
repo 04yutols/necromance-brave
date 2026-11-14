@@ -380,7 +380,8 @@
     "docs/design/necromance-reframe/ui-renewal/assets/ur05/ruins-road-v1.png",
     "docs/design/necromance-reframe/ui-renewal/assets/ur05/forge-v1.png",
     "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-form-cutout-v1.png",
-    "docs/design/necromance-reframe/ui-renewal/journey-review.md"
+    "docs/design/necromance-reframe/ui-renewal/journey-review.md",
+    "docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md"
   ],
   "components": [
     {
@@ -609,7 +610,10 @@
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/layout-audit.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/boards.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/behavior.cjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/map-01/run/map-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/map-01/run/map-check.cjs",
+    "docs/design/necromance-reframe/ui-renewal/mockup-journey-panels.js",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/cycle-01/run/cycle-check.cjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/cycle-01/run/boards.cjs"
   ],
   "originals": [
     {

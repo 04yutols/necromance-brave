@@ -1,0 +1,142 @@
+{
+  "scope": "CYCLE_DISPLAY_CONTRACTS_NOT_RUNTIME_OR_RELEASE_PASS",
+  "status": "COMPLETE",
+  "passed": true,
+  "baseCommit": "981dcb0",
+  "commands": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "passed": true
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+      "passed": true
+    }
+  ],
+  "provenanceTestsPassed": 15,
+  "expandedViewCount": 16,
+  "displayContracts": [
+    {
+      "id": "victory-has-exclusive-body-choices-without-extra-result-advance",
+      "passed": true
+    },
+    {
+      "id": "full-roster-only-blocks-acquire",
+      "passed": true
+    },
+    {
+      "id": "body-click-does-not-fabricate-processing-or-rewards",
+      "passed": true
+    },
+    {
+      "id": "encounter-cancel-does-not-show-victory-or-passed-body",
+      "passed": true
+    },
+    {
+      "id": "body-resolution-snapshots-are-exclusive",
+      "passed": true
+    },
+    {
+      "id": "pending-body-blocks-return-and-keeps-decision",
+      "passed": true
+    },
+    {
+      "id": "result-item-keeps-id-and-choice-on-back",
+      "passed": true
+    },
+    {
+      "id": "acquisition-does-not-also-grant-upgrade-material",
+      "passed": true
+    },
+    {
+      "id": "new-individual-has-distinct-id-level-one-and-zero-xp",
+      "passed": true
+    },
+    {
+      "id": "field-individual-and-map-return-to-same-field-context",
+      "passed": true
+    },
+    {
+      "id": "entry-revisit-does-not-offer-street-investigation",
+      "passed": true
+    },
+    {
+      "id": "canonical-drop-growth-and-retained-resources",
+      "passed": true
+    }
+  ],
+  "expandedLayoutCases": 64,
+  "mapContracts": 9,
+  "mapLayoutCases": 12,
+  "baseDisplayContracts": 9,
+  "baseLayoutCases": 320,
+  "dimensionFailures": 0,
+  "canonicalValues": {
+    "scope": "DISPLAY_VALUES_NOT_RUNTIME_RESULTS",
+    "passed": true,
+    "checks": {
+      "drop": true,
+      "heroGrowth": true,
+      "necromancyGrowth": true,
+      "acquiredStats": true,
+      "newXpIsZero": true,
+      "newExcludedFromReward": true,
+      "fullRosterPostGrowth": true
+    }
+  },
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentsUnchanged": true,
+    "oldGraphDigest": "11a680ef2c2f7afec56f5fe4e7325efa56b2ed5a3fa5e4bd4357eaff445ca566",
+    "newGraphDigest": "d5fbf56472b6550b73221d33be4fda7fee1b206540f3394eb00310b92c7a75bd"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 45,
+    "pictographScanPassed": true
+  },
+  "artifactSha256": {
+    "mockup-study.html": "84c9335d4c048f326d2d46ad0bdf908465036586f13d4a2ca961e0c6d42884e8",
+    "inputs.json": "fd23fe707ea36ebeb736a92f81fbf428b5103139c0f68eb70e4eaca46ece888b",
+    "fixture.json": "72f564bc66e63afd10c65954d541733d7be7273ffe6ab93ae8489e1e9bc8cae4",
+    "cycle-check.json": "6c2c0604a9a8351ab901f6cd499f4ef11e69f36b75871cc80e91e7ef84ad3809",
+    "map-check.json": "253d2a512a737cca174e2b1d9a1a509ee20a6b85fe8ee83b3bdc200463b16c3d",
+    "behavior.json": "9327266e008d262800bde374a82b38e6b03b24d191b2361fa9992ed64e9382f4",
+    "layout-audit.json": "5dc2bb00608475ecdeba1e387921d35e301e39dcd02dc1b537796dbe483b411a",
+    "cycle-decisions.png": "578753da91005a91cee1b75c928e00881fb496bc76fa7950c6300d822462f7d3",
+    "cycle-outcomes.png": "d40e9cda5f31da2d16b6c1ca38c685235019b199f927816b9a2378227aeecdda"
+  },
+  "taskStatus": "IN_PROGRESS",
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "notExecuted": [
+    "正規戦闘から決着・身体処理後の自動復帰",
+    "正規帰還・回復・装着・強化と保存への接続",
+    "探索の選択肢の薄さの解消と再出撃動機の人手評価",
+    "戦闘詳細/限定指示/魔神化/再構成などの完成見本",
+    "3体配置と文字拡大での読み取りの合格",
+    "新UIの物理端末評価・Site公開"
+  ]
+}

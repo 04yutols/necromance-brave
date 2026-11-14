@@ -1,0 +1,44 @@
+{
+  "scope": "STATIC_DISPLAY_BEHAVIOR_NOT_GAME_EXECUTION",
+  "passed": true,
+  "checks": [
+    {
+      "id": "four-common-battle-commands-44px-visible",
+      "passed": true
+    },
+    {
+      "id": "attack-intent-does-not-execute-runtime-or-require-advance",
+      "passed": true
+    },
+    {
+      "id": "sp-shortage-reflects-real-ability-cost",
+      "passed": true
+    },
+    {
+      "id": "owned-12-prevents-only-acquisition-and-explains-why",
+      "passed": true
+    },
+    {
+      "id": "available-body-slot-keeps-acquisition",
+      "passed": true
+    },
+    {
+      "id": "upgrade-shortage-keeps-free-equip",
+      "passed": true
+    },
+    {
+      "id": "no-deployed-undead-disables-directive",
+      "passed": true
+    },
+    {
+      "id": "error-recovery-is-preview-only",
+      "passed": true
+    },
+    {
+      "id": "200-percent-secondary-actions-and-reservation-remain-reachable",
+      "passed": true
+    }
+  ],
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false
+}
