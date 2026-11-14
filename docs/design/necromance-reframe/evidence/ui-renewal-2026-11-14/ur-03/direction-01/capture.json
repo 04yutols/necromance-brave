@@ -1,0 +1,12 @@
+{
+  "scope": "DESIGN_BOARD_ONLY_NOT_GAME_UI_OR_DEVICE_TEST",
+  "browser": "Desktop Chromium",
+  "images": 7,
+  "imagesDecoded": true,
+  "viewports": [
+    1440,
+    320
+  ],
+  "horizontalOverflowAt320": false,
+  "gameRuntimeExecuted": false
+}

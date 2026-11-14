@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-14-ur02-architecture-1",
+  "revision": "2026-11-14-ur03-art-study-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -301,7 +301,7 @@
     {
       "id": "UR-02",
       "title": "冒険一周の情報設計",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-01"
       ],
@@ -369,19 +369,17 @@
       "evidence": [
         "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md",
         "docs/design/necromance-reframe/ui-renewal/screen-contracts.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-02/architecture-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-02/architecture-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/state-transitions.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-02/architecture-02/review.md"
       ],
-      "remaining": [
-        "未決身体・敗北・出発前準備の往復を、状態に応じた戻り先と合法操作で点検する",
-        "対象消滅・保存失敗/競合・途中再開時の下書きと閲覧位置の扱いを確定する",
-        "320幅の戦況と技/指示/状態の競合を情報設計として絞り、UR-03/04へ渡す"
-      ],
-      "nextAction": "初版の16領域/API対応を検査し、未決身体・敗北・準備から戻る場合の状態遷移を点検して情報設計を固める"
+      "remaining": [],
+      "nextAction": "情報設計をUR-03/04へ渡す。状態契約18列の操作実証は後続の試作・実装で行う"
     },
     {
       "id": "UR-03",
       "title": "世界観と造形・演出の方向性",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-02"
       ],
@@ -411,12 +409,17 @@
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
-        "docs/specs/necromance_rules_authority_spec.md"
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md",
+        "docs/design/necromance-reframe/ui-renewal/state-transitions.md",
+        "docs/design/necromance-reframe/ui-renewal/reference-study.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningScenery.ts",
         "packages/ui-client/src/necromance/HeroSwordPlayback.ts",
-        "packages/ui-client/src/renderer/CombatMaterials.ts"
+        "packages/ui-client/src/renderer/CombatMaterials.ts",
+        "packages/ui-client/src/necromance/BattlePlayback.ts",
+        "packages/cardinal-engine/src/visual/CardinalCharacterPresentation.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -446,13 +449,17 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
-      "remaining": [
-        "実在するキャラ・敵・武具・動きの利用先と不足を記録する",
-        "拠点・準備・探索・戦闘・リザルトを同じ世界観で比較する",
-        "親友魂の所在、主人公本人の姿と一形態が規則に一致する"
+      "evidence": [
+        "docs/design/necromance-reframe/ui-renewal/art-direction.md",
+        "docs/design/necromance-reframe/ui-renewal/asset-adoption.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/review.md"
       ],
-      "nextAction": "既存素材を実際に見て造形の基準を選ぶ"
+      "remaining": [
+        "通常姿と魔神化を同じ本人と読める造形案を具体化する",
+        "死霊と生体/人物の仮描画の差し替え優先度を確定する",
+        "表示用の候補と正規遭遇の種/個体IDの対応を点検し、UR-04へ渡す"
+      ],
+      "nextAction": "5場面の造形比較を基に、通常姿/本人一形態の対比と死霊/人物の差し替え案を具体化する"
     },
     {
       "id": "UR-04",

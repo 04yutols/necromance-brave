@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-14-ur02-architecture-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-14-ur03-art-study-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -10,8 +10,8 @@
 | --- | --- | --- | --- |
 | UR-00 | 最新入口・刷新計画・進捗管理 | DONE | なし |
 | UR-01 | 参考作品と現行体験の比較調査 | DONE | UR-00 |
-| UR-02 | 冒険一周の情報設計 | IN_PROGRESS | UR-01 |
-| UR-03 | 世界観と造形・演出の方向性 | NOT_STARTED | UR-02 |
+| UR-02 | 冒険一周の情報設計 | DONE | UR-01 |
+| UR-03 | 世界観と造形・演出の方向性 | IN_PROGRESS | UR-02 |
 | UR-04 | 全画面のワイヤーフレーム | NOT_STARTED | UR-02, UR-03 |
 | UR-05 | 全画面の完成見本 | NOT_STARTED | UR-04 |
 | UR-06 | 冒険一周の操作試作 | NOT_STARTED | UR-05 |
@@ -27,21 +27,21 @@
 
 ## 現在の作業と次の行動
 
-**UR-02 冒険一周の情報設計**
+**UR-03 世界観と造形・演出の方向性**
 
-初版の16領域/API対応を検査し、未決身体・敗北・準備から戻る場合の状態遷移を点検して情報設計を固める
+5場面の造形比較を基に、通常姿/本人一形態の対比と死霊/人物の差し替え案を具体化する
 
 残件:
 
-- 未決身体・敗北・出発前準備の往復を、状態に応じた戻り先と合法操作で点検する
-- 対象消滅・保存失敗/競合・途中再開時の下書きと閲覧位置の扱いを確定する
-- 320幅の戦況と技/指示/状態の競合を情報設計として絞り、UR-03/04へ渡す
+- 通常姿と魔神化を同じ本人と読める造形案を具体化する
+- 死霊と生体/人物の仮描画の差し替え優先度を確定する
+- 表示用の候補と正規遭遇の種/個体IDの対応を点検し、UR-04へ渡す
 
 成果・作業記録:
 
-- [ui-renewal/interaction-architecture.md](ui-renewal/interaction-architecture.md)
-- [ui-renewal/screen-contracts.json](ui-renewal/screen-contracts.json)
-- [evidence/ui-renewal-2026-11-14/ur-02/architecture-01/review.md](evidence/ui-renewal-2026-11-14/ur-02/architecture-01/review.md)
+- [ui-renewal/art-direction.md](ui-renewal/art-direction.md)
+- [ui-renewal/asset-adoption.json](ui-renewal/asset-adoption.json)
+- [evidence/ui-renewal-2026-11-14/ur-03/direction-01/review.md](evidence/ui-renewal-2026-11-14/ur-03/direction-01/review.md)
 
 ## 判定の範囲
 

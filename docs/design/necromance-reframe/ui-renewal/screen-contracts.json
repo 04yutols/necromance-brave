@@ -14,7 +14,10 @@
     "scrollAnchor",
     "draftAbilityId",
     "draftTargetId",
-    "draftDirective"
+    "draftDirective",
+    "viewedRevision",
+    "expandedPanel",
+    "focusReturnId"
   ],
   "contextFieldsAre": "表示用の設計上の候補。通常保存schemaに追加したフィールドではない",
   "storeApiGaps": [
@@ -32,11 +35,13 @@
         "S02",
         "S07",
         "S06",
-        "S05"
+        "S05",
+        "S08",
+        "S16"
       ],
       "selection": "保存の有無と実行版だけを案内。新規は既存保存を自動破棄しない",
       "commitBoundary": "load/start/明示復旧",
-      "returnContext": "最後に確定した保存から状態別の画面へ入る",
+      "returnContext": "確定保存の状態を投影。未解決保存事故はS16、本文cursorはS06、戦闘はS07、未決身体はS08、その他は実在の安全点/現地。重なった本文と戦闘は同じ画面へ読み取り面を重ねる",
       "runtimeOperations": [],
       "persistence": [
         "STORE_RECOVERY"
@@ -63,7 +68,8 @@
         "S11",
         "S12",
         "S13",
-        "S14"
+        "S14",
+        "S09"
       ],
       "closeTo": [
         "S03",
@@ -155,7 +161,8 @@
       "runtimeOperations": [
         "OPENING_BEGIN",
         "OPENING_MOVE",
-        "CAMPAIGN_ENTER"
+        "CAMPAIGN_ENTER",
+        "RECOVER"
       ],
       "persistence": [
         "LOCAL_VIEW",
@@ -171,7 +178,10 @@
         "UNAVAILABLE",
         "BUSY",
         "ERROR",
-        "RESUMED"
+        "RESUMED",
+        "RECOVERY_REQUIRED",
+        "RECONSTRUCTION_REQUIRED",
+        "DESTINATION_CHANGED"
       ],
       "implementation": "NOT_IMPLEMENTED_NEW_UI"
     },
@@ -296,7 +306,10 @@
         "UNAVAILABLE",
         "BUSY",
         "ERROR",
-        "RESUMED"
+        "RESUMED",
+        "STALE_TARGET",
+        "STORAGE_STOPPED",
+        "READING_PAUSED"
       ],
       "implementation": "NOT_IMPLEMENTED_NEW_UI"
     },
@@ -305,10 +318,17 @@
       "surface": "残された身体の判断",
       "entryFrom": [
         "S09",
-        "S05"
+        "S05",
+        "S01",
+        "S12",
+        "S14",
+        "S16"
       ],
       "closeTo": [
-        "S05"
+        "S05",
+        "S12",
+        "S14",
+        "S16"
       ],
       "selection": "個体化/素材/見送りを比較。満杯は理由を示す",
       "commitBoundary": "機会IDに対する一つの選択だけを確定",
@@ -330,7 +350,9 @@
         "UNAVAILABLE",
         "BUSY",
         "ERROR",
-        "RESUMED"
+        "RESUMED",
+        "OWNERSHIP_FULL",
+        "CHOICE_PENDING"
       ],
       "implementation": "NOT_IMPLEMENTED_NEW_UI"
     },
@@ -344,7 +366,8 @@
         "S08",
         "S05",
         "S11",
-        "S12"
+        "S12",
+        "S02"
       ],
       "selection": "確定済みの現在戦闘の結果を示す。前の勝利と混同しない",
       "commitBoundary": "閲覧だけで新しい報酬を発行しない",
@@ -363,7 +386,10 @@
         "UNAVAILABLE",
         "BUSY",
         "ERROR",
-        "RESUMED"
+        "RESUMED",
+        "VICTORY",
+        "DEFEAT",
+        "RETREAT"
       ],
       "implementation": "NOT_IMPLEMENTED_NEW_UI"
     },
@@ -451,13 +477,15 @@
         "S02",
         "S04",
         "S10",
-        "S09"
+        "S09",
+        "S08"
       ],
       "closeTo": [
         "S02",
         "S04",
         "S10",
-        "S09"
+        "S09",
+        "S08"
       ],
       "selection": "同種の別個体・核・成長・出撃/待機/離散を区別する",
       "commitBoundary": "安全点の条件に沿って3枠の配備や方針・再構成を確定",
@@ -532,12 +560,14 @@
       "entryFrom": [
         "S02",
         "S05",
-        "S06"
+        "S06",
+        "S08"
       ],
       "closeTo": [
         "S02",
         "S05",
-        "S06"
+        "S06",
+        "S08"
       ],
       "selection": "依頼・知識・本文・過去成果を分類。未来の名前や件数を漏らさない",
       "commitBoundary": "一覧の閲覧は投影。本文は表示コマンドへ分ける",
@@ -610,13 +640,15 @@
         "S01",
         "S02",
         "S05",
-        "S07"
+        "S07",
+        "S08"
       ],
       "closeTo": [
         "S01",
         "S02",
         "S05",
-        "S07"
+        "S07",
+        "S08"
       ],
       "selection": "表示設定と世界の明示停止を分ける。保存事故の理由を明示",
       "commitBoundary": "音/動き/振動は表示設定、停止はWORLD_SET_PAUSE。復旧はStoreで明示",
@@ -643,5 +675,15 @@
       ],
       "implementation": "NOT_IMPLEMENTED_NEW_UI"
     }
-  ]
+  ],
+  "interactionPolicy": {
+    "source": "docs/design/necromance-reframe/ui-renewal/state-transitions.md",
+    "pendingBody": "閲覧は可能。移動/遭遇/帰還の確定はRuntimeのidle/noPendingで拒否。閉じても選択しない",
+    "departurePreparation": "行き先IDと呼出元を保持し、準備の確定後に同じ候補へ戻る。最新revisionで可否/費用を再計算",
+    "defeat": "現在のcombat.encounterId/outcomeを表示し、正規保存の安全点へ戻る。RECOVERとRECONSTRUCTは別入力",
+    "staleDraft": "保存revision変更時に対象/能力/費用/指示を再検証。無効なら確定を止め選び直す。別対象へ自動置換しない",
+    "reload": "未確定下書きは破棄。codecが受理した保存から状態を再投影し、未決身体/本文cursor/戦闘を再開。演出は再送しない",
+    "storageFailure": "入力を停止し原因を表示。loadで確定保存を読み直す。結果不明の入力を自動再送しない",
+    "smallBattle": "常用操作と手番/予兆/HP/SPを残し、技・対象・指示・状態の展開は同じ一領域を切替。詳細を重ねない"
+  }
 }

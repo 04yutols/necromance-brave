@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "ART_REUSE_DESIGN_NOT_NEW_GAME_ASSETS_OR_RELEASE_ACCEPTANCE",
+  "rulesetVersion": null,
+  "status": "DRAFT",
+  "visualReview": {
+    "date": "2026-11-14",
+    "method": "LOCAL_EXISTING_CONTACT_SHEETS_AND_CURRENT_SOURCE",
+    "paths": ["docs/design/sword-polish/review-motion.png", "docs/verification/pixel-studio-cast.png", "docs/design/combat-presentation/contact-sheet.png", "docs/design/enemy-combatants/contact-sheet.png", "docs/design/enemy-apex/contact-sheet.png"],
+    "limits": ["静止画と接触列の確認。今回の端末上の動きと音は未確認", "古い資料の人数/戦闘方式/合格を新UIへ転用しない"]
+  },
+  "assets": [
+    {"id":"A01","label":"主人公の顔・髪・基本姿","decision":"REUSE_WITH_REVISION","sourcePaths":["docs/design/sword-polish/sources/approved-player.png","packages/cardinal-engine/src/visual/CardinalCharacterPresentation.ts"],"screenRoles":["S02","S04","S05","S07","S10","S11","S13"],"adoptionReason":"顔/髪/接地を引き継ぎ、同じ装備IDで準備と戦場を共通描画","gap":"通常姿の魔族・死霊術師らしい装束/所作が弱い。装飾の追加だけで解決したとしない"},
+    {"id":"A02","label":"片手剣の動作と接触","decision":"REUSE_WITH_REVISION","sourcePaths":["packages/ui-client/src/necromance/HeroSwordPlayback.ts","packages/cardinal-engine/src/visual/CardinalCharacterPresentation.ts","docs/design/sword-horizontal/contact-sheet.png"],"screenRoles":["S07"],"adoptionReason":"予備動作/踏込/命中/戻りと同一人物を維持","gap":"現UIは3種の見た目へ複数能力を束ね300ms再生。術/補助まで同じ斬撃にしない。実機テンポ未評価"},
+    {"id":"A03","label":"旧DPS/TANK/HEALの人物","decision":"PRESERVE_NOT_PARTY","sourcePaths":["packages/cardinal-engine/src/visual/CardinalPixelStudio.ts","docs/design/pixel-studio/SOURCES.json"],"screenRoles":["S06","S15"],"adoptionReason":"互換素材として保存。人物役へ使う場合は役と出所を再確認","gap":"旧生者パーティや親友の別身体へ流用しない"},
+    {"id":"A04","label":"武器/副装備の合成","decision":"REUSE_WITH_REVISION","sourcePaths":["packages/ui-client/src/renderer/ProceduralWeaponAndPaperDollRenderer.ts","packages/ui-client/src/necromance/HeroSwordPlayback.ts"],"screenRoles":["S07","S10","S11"],"adoptionReason":"実装備IDとarchetypeを共通入力にして外観比較","gap":"表示エンジン全武器対応と正規ゲームの入手/装備対応を区別。斧/鎌等が通常入手可能と宣伝しない"},
+    {"id":"A05","label":"狼/殻/霊体の死霊","decision":"REUSE_WITH_REVISION","sourcePaths":["packages/ui-client/src/necromance/HeroSwordPlayback.ts","packages/cardinal-engine/src/visual/CardinalEnemyPresentation.ts"],"screenRoles":["S07","S08","S12"],"adoptionReason":"四足/殻/浮遊の輪郭と動きを再利用","gap":"狼はStudio素材、殻はINSECT、霊体はWRAITHへ仮対応。死霊らしさ/別個体/離散/再構成の視認性が不足"},
+    {"id":"A06","label":"追加の敵部品・強敵","decision":"REUSE_FOR_MATCHING_SPECIES","sourcePaths":["packages/cardinal-engine/src/visual/EnemyPixelParts.ts","packages/cardinal-engine/src/visual/CardinalEnemyPresentation.ts"],"screenRoles":["S05","S07"],"adoptionReason":"生態/由来に一致する敵だけを描画","gap":"表示資産があるだけで全て正規遭遇と接続済みではない。種とIDの対応表が必要"},
+    {"id":"A07","label":"物語人物への代替モンスター","decision":"REPLACE_FOR_STORY_PERSON","sourcePaths":["packages/ui-client/src/necromance/HeroSwordPlayback.ts"],"screenRoles":["S06","S07"],"adoptionReason":"旧代替表示を保全し、新UIの完成見本から切り離す","gap":"PERSONをDEMON_LARGE、指揮官をKOBOLD_LORD_BLADE、騎士をKOBOLD_LORD_SHIELDへ割当中。人物の専用造形が必要"},
+    {"id":"A08","label":"本人の魔神化","decision":"REPLACE_TINT_ONLY_FINISH","sourcePaths":["packages/ui-client/src/necromance/HeroSwordPlayback.ts","packages/core-runtime/src/necromance/NecromanceForm.ts"],"screenRoles":["S07","S13"],"adoptionReason":"同じ本人の顔/装備/位置/対象IDを維持","gap":"現状は赤系の色変換中心。固有輪郭と持続/回復の読み分けは要設計。二人目/召喚枠/魂の分離にしない"},
+    {"id":"A09","label":"12テーマの背景SVG","decision":"RETAIN_AS_FALLBACK","sourcePaths":["packages/ui-client/src/necromance/OpeningScenery.ts"],"screenRoles":["S02","S05","S07","S10"],"adoptionReason":"現在地だけから背景を選ぶ安全な投影を保持","gap":"色違いと似た塔形が多い。拠点の生活/探索の奥行/戦場の接地/帰還の安堵を個別に設計"},
+    {"id":"A10","label":"汎用Paper Doll SVG","decision":"RETAIN_AS_FALLBACK","sourcePaths":["packages/ui-client/src/renderer/ProceduralWeaponAndPaperDollRenderer.ts"],"screenRoles":["S07","S11","S12"],"adoptionReason":"読込失敗/低負荷でも対象と装備を識別できる代替","gap":"最終ビジュアルの主役として全面に使わない。読込時の跳ねと二重人物表示を防ぐ"},
+    {"id":"A11","label":"戦闘の文字/数値/音/振動","decision":"REUSE_WITH_REVISION","sourcePaths":["packages/ui-client/src/necromance/BattlePlayback.ts"],"screenRoles":["S07","S09"],"adoptionReason":"保存成功後のcue、音/振動OFF、reduced-motionを保持","gap":"合成音の音色と連続再生は今回未聴取。音質合格にしない。iPhoneで振動可能と仮定しない"},
+    {"id":"A12","label":"親友魂の見せ方","decision":"NEW_DESIGN_REQUIRED","sourcePaths":["docs/specs/necromance_rules_authority_spec.md"],"screenRoles":["S06","S07","S13"],"adoptionReason":"同じ身体の内側の灯/台詞の話者区別として案を作る","gap":"常時浮く人影/武器内の別人格/独立キャラ欄を採用しない。具体画案は未作成"},
+    {"id":"A13","label":"装備/獲得/帰還の魅力","decision":"NEW_COMPOSITION_REQUIRED","sourcePaths":["packages/ui-client/src/necromance/ResultsView.ts","packages/ui-client/src/necromance/PreparationViews.ts"],"screenRoles":["S08","S09","S10","S11","S12"],"adoptionReason":"実際の品と個体を大きく示し、変化の差分へつなぐ","gap":"枠を増やすだけでは魅力にならない。素材/費用/結果の優先を分ける"}
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "scope": "ART_DIRECTION_ONLY_NOT_NORMAL_RUNTIME",
+  "rulesetVersion": null,
+  "gameSaveCreated": false,
+  "sourcePaths": {
+    "catalog": "packages/ui-client/public/pixel-studio/catalog.json",
+    "rig": "packages/ui-client/public/pixel-studio/sword/polish-rig.json",
+    "template": "docs/design/necromance-reframe/ui-renewal/direction-study.html"
+  },
+  "sourceHashes": {
+    "catalog": "f75e8912693f799c4f6f052d0edec3899f0618fcad09ec75162908ba9a5bb79f",
+    "rig": "d4190f401e81d275b266dad8b022e496bb0a9116077cd2c9fd762bd6a2cca782",
+    "template": "f3657799cbf0f97a444092ee0d4e663367336140a14de2e0543cde5afa8119aa"
+  },
+  "characterVersion": "character-presentation-3",
+  "characterDigest": "29a2877aca507037b3ab2704b6d549ee72acd1b2995b0e505fd7d5924fce5675",
+  "recipes": {
+    "hero": {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "ur03-study-protagonist",
+        "itemId": "ur03-study-weapon",
+        "enemyId": "ur03-study-enemy",
+        "cloth": 1,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 3971082027
+      },
+      "skill": "FIRE_SWEEP",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "37e75e3cc44c38409080a520ef76b03991912b9348280ed2507e680cf5a5e4f0",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "ur03-study-protagonist",
+          "itemId": "ur03-study-weapon",
+          "enemyId": "ur03-study-enemy",
+          "cloth": 1,
+          "gem": 2,
+          "enemyTone": 0,
+          "sparkSeed": 3971082027
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "FIRE_FINISH",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "duration": 1180,
+      "impactAt": 500,
+      "stop": 52,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          90
+        ],
+        [
+          250,
+          200
+        ],
+        [
+          410,
+          248
+        ],
+        [
+          500,
+          320
+        ],
+        [
+          552,
+          368
+        ],
+        [
+          700,
+          450
+        ],
+        [
+          820,
+          520
+        ],
+        [
+          1000,
+          620
+        ],
+        [
+          1180,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 410,
+          "seed": 3504058465,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 582,
+          "seed": 3804020449,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 410,
+          "end": 647,
+          "seed": 839860149,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 500,
+          "end": 650,
+          "seed": 1349273669,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 535,
+          "end": 800,
+          "seed": 3165638074,
+          "limit": 5
+        }
+      ],
+      "characterVersion": "character-presentation-3",
+      "character": {
+        "seed": 7,
+        "actor": "PLAYER",
+        "weapon": "SWORD_1H",
+        "subEquipment": "EMPTY",
+        "subjectId": "ur03-study-protagonist",
+        "itemId": "ur03-study-weapon",
+        "floor": 1,
+        "rarity": "COMMON",
+        "enemy": "WOLF",
+        "enemyId": "ur03-study-enemy"
+      },
+      "characterDigest": "29a2877aca507037b3ab2704b6d549ee72acd1b2995b0e505fd7d5924fce5675"
+    },
+    "shield": {
+      "version": "combat-presentation-1.0.1",
+      "libraryDigest": "47a7dae84ee49f02802f2bf387aa7aebd9cd57486cecaeb70018666b289ed592",
+      "scene": {
+        "version": "pixel-studio-1.0.0",
+        "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+        "seed": 7,
+        "actor": "PLAYER",
+        "enemy": "WOLF",
+        "weapon": "SWORD_1H",
+        "subjectId": "ur03-study-protagonist",
+        "itemId": "ur03-study-weapon",
+        "enemyId": "ur03-study-enemy",
+        "cloth": 1,
+        "gem": 2,
+        "enemyTone": 0,
+        "sparkSeed": 3971082027
+      },
+      "skill": "FIRE_SWEEP",
+      "tier": 2,
+      "motion": {
+        "version": "sword-study-1.0.0",
+        "rigDigest": "cc439677445f03d97c5aa83b282bcf4496263462a0eadf9807e6ec497d10a3e7",
+        "scene": {
+          "version": "pixel-studio-1.0.0",
+          "catalogDigest": "d72450ca9bd51d487e71a88ea8d84e3e1cf6472879f09a73ea2d7f5f191c2933",
+          "seed": 7,
+          "actor": "PLAYER",
+          "enemy": "WOLF",
+          "weapon": "SWORD_1H",
+          "subjectId": "ur03-study-protagonist",
+          "itemId": "ur03-study-weapon",
+          "enemyId": "ur03-study-enemy",
+          "cloth": 1,
+          "gem": 2,
+          "enemyTone": 0,
+          "sparkSeed": 3971082027
+        },
+        "accent": {
+          "version": "sword-skill-accent-1",
+          "style": "FIRE_FINISH",
+          "digest": "e0f39831945540276c6a20f3a89464b55c3592c90c7fa96fb8e7ea82283547f3"
+        },
+        "layout": "FIT_SCENE_1",
+        "motion": {
+          "version": "sword-motion-3.0.0",
+          "style": "SWEEP",
+          "digest": "409b94072ecbb7db3f257b111301f60b081d320adb81a70b9a893702d018377f"
+        }
+      },
+      "duration": 1180,
+      "impactAt": 500,
+      "stop": 52,
+      "clock": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          90
+        ],
+        [
+          250,
+          200
+        ],
+        [
+          410,
+          248
+        ],
+        [
+          500,
+          320
+        ],
+        [
+          552,
+          368
+        ],
+        [
+          700,
+          450
+        ],
+        [
+          820,
+          520
+        ],
+        [
+          1000,
+          620
+        ],
+        [
+          1180,
+          760
+        ]
+      ],
+      "cues": [
+        {
+          "role": "TELL",
+          "start": 0,
+          "end": 410,
+          "seed": 3504058465,
+          "limit": 2
+        },
+        {
+          "role": "COAT",
+          "start": 80,
+          "end": 582,
+          "seed": 3804020449,
+          "limit": 3
+        },
+        {
+          "role": "TRAIL",
+          "start": 410,
+          "end": 647,
+          "seed": 839860149,
+          "limit": 2
+        },
+        {
+          "role": "CONTACT",
+          "start": 500,
+          "end": 650,
+          "seed": 1349273669,
+          "limit": 3
+        },
+        {
+          "role": "RESIDUE",
+          "start": 535,
+          "end": 800,
+          "seed": 3165638074,
+          "limit": 5
+        }
+      ],
+      "characterVersion": "character-presentation-3",
+      "character": {
+        "seed": 7,
+        "actor": "PLAYER",
+        "weapon": "RAPIER",
+        "subEquipment": "SHIELD",
+        "subjectId": "ur03-study-protagonist",
+        "itemId": "ur03-study-weapon",
+        "floor": 1,
+        "rarity": "COMMON",
+        "enemy": "WOLF",
+        "enemyId": "ur03-study-enemy",
+        "subItemId": "ur03-study-shield",
+        "subFloor": 1,
+        "subRarity": "COMMON"
+      },
+      "characterDigest": "29a2877aca507037b3ab2704b6d549ee72acd1b2995b0e505fd7d5924fce5675"
+    },
+    "wolf": {
+      "version": "pixel-studio-1.0.0",
+      "catalogDigest": "1763cb35519d9a11aa3ce903ac228ffebaec1fa3a04aca2f82c9cab83b24ae86",
+      "seed": 7,
+      "actor": "PLAYER",
+      "enemy": "WOLF",
+      "weapon": "SWORD_1H",
+      "subjectId": "ur03-study-protagonist",
+      "itemId": "ur03-study-weapon",
+      "enemyId": "ur03-study-enemy",
+      "cloth": 1,
+      "gem": 2,
+      "enemyTone": 0,
+      "sparkSeed": 3971082027
+    }
+  },
+  "samples": [
+    {
+      "key": "hero",
+      "sourceDimensions": [
+        256,
+        224
+      ],
+      "bounds": [
+        65,
+        101,
+        155,
+        207
+      ],
+      "rgbaSha256": "abc97d28832a06dcffff1ccba8c07c8a51048fa33688b7bbba61946714c9a34a",
+      "pngSha256": "957ff84ae9d62df8a9a41b5b3a9162649b44755cccabf4869c5889eff112d7b8"
+    },
+    {
+      "key": "attack",
+      "sourceDimensions": [
+        256,
+        224
+      ],
+      "bounds": [
+        65,
+        100,
+        233,
+        207
+      ],
+      "rgbaSha256": "8431061f87fb0c0dadbb46ac5aa8c50998f335c09f515043e0dc2a07cc790ca1",
+      "pngSha256": "528a677a4504a44f0fc4e7e1070ebe49ebe91b18a6b724c523845d23d5672586"
+    },
+    {
+      "key": "shield",
+      "sourceDimensions": [
+        256,
+        224
+      ],
+      "bounds": [
+        63,
+        101,
+        153,
+        207
+      ],
+      "rgbaSha256": "06fc4dbf466a6d4e91f2bb8e3bcefae289a659f17472cbd2881f6b7da5895665",
+      "pngSha256": "4c24103c759bafe6cf8d41452ecf3f3b22c7c5bdb9113e61825c9d1c6a279e32"
+    },
+    {
+      "key": "wolf",
+      "sourceDimensions": [
+        256,
+        224
+      ],
+      "bounds": [
+        73,
+        120,
+        182,
+        207
+      ],
+      "rgbaSha256": "53b0b3ecaef64f7f53d6ffa99e53de788a6c9b64655628a1d694a8b94bf06583",
+      "pngSha256": "3e4d2ff7943b5d581ba4f23d7050b59eeb2b9d8089ec2e55d0fcbb46cc828cde"
+    },
+    {
+      "key": "armor",
+      "sourceDimensions": [
+        256,
+        224
+      ],
+      "bounds": [
+        100,
+        80,
+        188,
+        207
+      ],
+      "rgbaSha256": "89e3fda81a42d4ede272dc06879c603b0a699629741b565d6e9ae2ec8660c68a",
+      "pngSha256": "a47648b27d031b74693d2cefff4182599de6d07be6dc7c06de8c4e41ff6efaef"
+    }
+  ],
+  "htmlSha256": "eb2c180f9d8a5e33b214cabaeae3f385781cca988de630f3b624a7e8a0a25be9"
+}

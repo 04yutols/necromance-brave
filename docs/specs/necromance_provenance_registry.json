@@ -353,7 +353,11 @@
     "docs/design/necromance-reframe/ui-renewal/reference-observations.json",
     "docs/design/necromance-reframe/ui-renewal/portrait-options.md",
     "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md",
-    "docs/design/necromance-reframe/ui-renewal/screen-contracts.json"
+    "docs/design/necromance-reframe/ui-renewal/screen-contracts.json",
+    "docs/design/necromance-reframe/ui-renewal/state-transitions.md",
+    "docs/design/necromance-reframe/ui-renewal/art-direction.md",
+    "docs/design/necromance-reframe/ui-renewal/asset-adoption.json",
+    "docs/design/necromance-reframe/ui-renewal/direction-study.html"
   ],
   "components": [
     {
@@ -573,7 +577,8 @@
     "scripts/serve-necromance-review.mjs",
     "packages/ui-client/tests/necromance-soak.spec.ts",
     "scripts/audit-necromance-review-portal.mjs",
-    "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
+    "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+    "docs/design/necromance-reframe/ui-renewal/render-direction-study.mjs"
   ],
   "originals": [
     {

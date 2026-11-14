@@ -1,0 +1,74 @@
+{
+  "scope": "DESIGN_SOURCE_AND_REFERENCE_VALIDATION_NOT_GAME_RUNTIME_OR_QUALITY_PASS",
+  "baseCommit": "f86d895d028bb4aa6bd7e31a402f6eecff1ebffc",
+  "passed": true,
+  "commands": [
+    {
+      "id": "ur",
+      "passed": true,
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
+    },
+    {
+      "id": "gc",
+      "passed": true,
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+    },
+    {
+      "id": "nb",
+      "passed": true,
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs"
+    },
+    {
+      "id": "provenance",
+      "passed": true,
+      "command": "node scripts/sync-necromance-provenance.mjs --check"
+    },
+    {
+      "id": "provenance-tests",
+      "passed": true,
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs"
+    }
+  ],
+  "flowCasesSourceReviewed": 18,
+  "screenRoles": 16,
+  "assetDecisions": 13,
+  "assetReferences": 27,
+  "markdownLinks": 39,
+  "productionComponentsUnchanged": true,
+  "productionSourceDigestUnchanged": true,
+  "oldNbGcPlansUnchanged": true,
+  "graphDigest": "7f008b88d547820af21de187d3787eb5b0444206e9eb696cd07d84e0d41e0ee9",
+  "designCapture": {
+    "scope": "DESIGN_BOARD_ONLY_NOT_GAME_UI_OR_DEVICE_TEST",
+    "browser": "Desktop Chromium",
+    "images": 7,
+    "imagesDecoded": true,
+    "viewports": [
+      1440,
+      320
+    ],
+    "horizontalOverflowAt320": false,
+    "gameRuntimeExecuted": false
+  },
+  "rulesetIssued": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "notExecuted": [
+    "New game UI",
+    "Human prototype evaluation",
+    "Physical iPhone Safari",
+    "Audio listening",
+    "New normal/form artwork",
+    "Full battle/cycle runtime audit"
+  ],
+  "inputHashes": {
+    "CURRENT_WORK.md": "e49407aa032e762b9c89341c6b24a36ffab9b5d9cb4002fd72601a7463cff7cc",
+    "docs/design/necromance-reframe/ui-renewal-tasks.json": "44036a620bcedbf620d9ed5a300b99ead7e5bbbcc911f3e987b4a374ec758b7a",
+    "docs/design/necromance-reframe/ui-renewal/screen-contracts.json": "e253b48af29e5a4b6effab1168dfa54871655b2e46f377018c57d38f7c580013",
+    "docs/design/necromance-reframe/ui-renewal/state-transitions.md": "da43e1ce733a1c8ad836881f4d694351b18614907afd6cb292dfb04ed4e6d66a",
+    "docs/design/necromance-reframe/ui-renewal/art-direction.md": "270e3d0192b655286bb19baa9ae67d5b3f4b188f26eaf7d6a395195aac9a6975",
+    "docs/design/necromance-reframe/ui-renewal/asset-adoption.json": "b4282406e14509598aed3cf86e087ac1cfed0c0082f0fd88fc147880621f2a9f",
+    "docs/design/necromance-reframe/ui-renewal/direction-study.html": "f3657799cbf0f97a444092ee0d4e663367336140a14de2e0543cde5afa8119aa",
+    "docs/design/necromance-reframe/ui-renewal/render-direction-study.mjs": "e8f1ed7b5ee8526f9e78bf54bf2b662e8e2df6979631120e1888921834257509"
+  }
+}

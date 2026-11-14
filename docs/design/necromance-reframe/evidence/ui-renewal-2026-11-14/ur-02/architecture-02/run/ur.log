@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur03-art-study-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-03",
+      "title": "世界観と造形・演出の方向性",
+      "status": "IN_PROGRESS",
+      "nextAction": "5場面の造形比較を基に、通常姿/本人一形態の対比と死霊/人物の差し替え案を具体化する"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 12,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 3
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}
