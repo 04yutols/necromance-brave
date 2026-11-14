@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur05-battle-decisions-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-05",
+      "title": "全画面の完成見本",
+      "status": "IN_PROGRESS",
+      "nextAction": "強化・分解・再構成の確認/結果と、対象消失・処理中・保存失敗の見本を仕上げ、全画面の完成見本と残る素材の採否をまとめる"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 10,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 5
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

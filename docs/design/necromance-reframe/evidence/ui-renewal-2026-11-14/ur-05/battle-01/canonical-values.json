@@ -1,0 +1,14 @@
+{
+  "scope": "DECLARED_DISPLAY_VALUES_NOT_RUNTIME_PREDICTION",
+  "passed": true,
+  "checks": {
+    "abilityCosts": true,
+    "targetKinds": true,
+    "heroWaits": true,
+    "formCosts": true,
+    "formTuning": true,
+    "autonomy": true,
+    "undeadWaits": true,
+    "enemyIntent": true
+  }
+}

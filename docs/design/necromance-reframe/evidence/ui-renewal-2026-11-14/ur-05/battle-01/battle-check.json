@@ -1,0 +1,1357 @@
+{
+  "scope": "STATIC_BATTLE_DRAFTS_NOT_RUNTIME_OR_HUMAN_UX_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "id": "zero-through-three-actors-keep-unique-ids",
+      "passed": true
+    },
+    {
+      "id": "basic-attack-and-defend-are-one-unexecuted-intent-with-correct-target",
+      "passed": true
+    },
+    {
+      "id": "skills-keep-canonical-cost-and-wait",
+      "passed": true
+    },
+    {
+      "id": "ally-targets-use-actor-ids-and-own-self-target",
+      "passed": true
+    },
+    {
+      "id": "directive-draft-is-attached-to-owner-action-and-survives-status",
+      "passed": true
+    },
+    {
+      "id": "pending-reservation-remains-unmodified-while-replacement-is-drafted",
+      "passed": true
+    },
+    {
+      "id": "reservation-cancellation-is-not-immediate",
+      "passed": true
+    },
+    {
+      "id": "directive-own-sp-shortage-is-distinct-from-owner-cost",
+      "passed": true
+    },
+    {
+      "id": "dispersed-actor-has-no-body-or-directive-choice",
+      "passed": true
+    },
+    {
+      "id": "owner-sp-shortage-keeps-zero-cost-basics",
+      "passed": true
+    },
+    {
+      "id": "vanished-target-never-substitutes-or-commits",
+      "passed": true
+    },
+    {
+      "id": "form-activation-is-one-owner-input-with-combined-cost",
+      "passed": true
+    },
+    {
+      "id": "return-to-basics-shows-attached-form-cost",
+      "passed": true
+    },
+    {
+      "id": "form-combined-shortage-and-recovering-keep-normal-actions",
+      "passed": true
+    },
+    {
+      "id": "active-form-dismissal-requires-explicit-normal-action",
+      "passed": true
+    },
+    {
+      "id": "resumed-window-clears-uncommitted-draft",
+      "passed": true
+    },
+    {
+      "id": "expanded-text-keeps-header-back-and-single-pinned-confirmation",
+      "passed": true
+    },
+    {
+      "id": "changed-display-party-never-substitutes-draft-receiver",
+      "passed": true
+    },
+    {
+      "id": "expanded-status-scales-unit-resource-text",
+      "passed": true
+    },
+    {
+      "id": "automatic-processing-has-no-manual-advance",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "id": "COMMANDS-0-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 593,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-0-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 347,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-0-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-0-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-0-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-0-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-0-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-0-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-0-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-0-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-0-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-0-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-0-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-0-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-0-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 521,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-0-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 274,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-0-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-0-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-0-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-0-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-0-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-0-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-0-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-0-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-0-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-0-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-0-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-0-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-1-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 593,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-1-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 347,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-1-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-1-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-1-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-1-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-1-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-1-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-1-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-1-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-1-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-1-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-1-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-1-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-1-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 521,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-1-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 274,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-1-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-1-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-1-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-1-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-1-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-1-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-1-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-1-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-1-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-1-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-1-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-1-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-2-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 593,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-2-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 347,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-2-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-2-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-2-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-2-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-2-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-2-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-2-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-2-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-2-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-2-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-2-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-2-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-2-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 521,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-2-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 274,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-2-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-2-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-2-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-2-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-2-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-2-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-2-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-2-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-2-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-2-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-2-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-2-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-3-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 593,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-3-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 347,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-3-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-3-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-3-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-3-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-3-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-3-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-3-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-3-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-3-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-3-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-3-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-3-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-3-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 521,
+      "footerInside": true
+    },
+    {
+      "id": "COMMANDS-3-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 274,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-3-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "SKILLS-3-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-3-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-3-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-3-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE-3-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-3-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "STATUS-3-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-3-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-3-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-3-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "RETREAT-3-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-UNLEARNED-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-UNLEARNED-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-UNLEARNED-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-UNLEARNED-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-UNLEARNED-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-UNLEARNED-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-UNLEARNED-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-UNLEARNED-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-READY-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-READY-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-READY-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-READY-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-READY-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-READY-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-READY-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-READY-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-ACTIVE-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-ACTIVE-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-ACTIVE-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 625,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-ACTIVE-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 376,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-ACTIVE-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-ACTIVE-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-ACTIVE-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 544,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-ACTIVE-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 298,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-RECOVERING-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-RECOVERING-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-RECOVERING-1",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 648,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-RECOVERING-1",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 389,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-RECOVERING-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET-RECOVERING-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-RECOVERING-2",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM-RECOVERING-2",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "DEFAULT",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "DEFAULT",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "RESERVATION",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 551,
+      "footerInside": true
+    },
+    {
+      "id": "RESERVATION",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 299,
+      "footerInside": true
+    },
+    {
+      "id": "ALLY_DISPERSED",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "ALLY_DISPERSED",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE_SP_LOW",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "DIRECTIVE_SP_LOW",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET_GONE",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "TARGET_GONE",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "FORM_SP_LOW",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "FORM_SP_LOW",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    },
+    {
+      "id": "AUTOMATIC",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 589,
+      "footerInside": true
+    },
+    {
+      "id": "AUTOMATIC",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "footerInside": true
+    }
+  ],
+  "pageErrors": [],
+  "failures": [],
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "qualityScore": null
+}

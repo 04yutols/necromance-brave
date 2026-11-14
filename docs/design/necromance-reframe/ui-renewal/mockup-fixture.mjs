@@ -1,4 +1,4 @@
-import {NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceOpeningRules,NecromanceExecutionRules as Execution,NecromanceAuthoring,CardinalVisualGenerator,SeededPRNG,SyllableNameGenerator,CardinalPixelStudio,renderEnemyFrame,executionTuning} from '../../../../packages/cardinal-engine/dist/index.js';
+import {NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceOpeningRules,NecromanceExecutionRules as Execution,NecromanceAuthoring,CardinalVisualGenerator,SeededPRNG,SyllableNameGenerator,CardinalPixelStudio,renderEnemyFrame,executionTuning,necromanceCombatTuning,chooseNecromanceAutonomy} from '../../../../packages/cardinal-engine/dist/index.js';
 import {readFile} from 'node:fs/promises';
 import {stripTypeScriptTypes} from 'node:module';
 import {encodePixelApng} from '../../../../scripts/lib/pixel-apng.mjs';
@@ -71,11 +71,26 @@ export async function createMockupData(root){
   };
   const routePurposes={D1_SAFE:{kind:'安全点',note:'傷の回復と編成を整える。回復は別に選びます。'},D1_SIDE_SHELL:{kind:'寄り道',note:'殻の跡が続く横道。まだ見ていない場所を探る。'},D1_SIDE_WISP:{kind:'寄り道',note:'淡い灯の浮かぶ回廊。まだ見ていない場所を探る。'},D1_GATE:{kind:'本筋',note:'街道の奥へ進み、旅を進める。'}};
   const knownSpecies=Object.fromEntries(['NRS_WOLF','NRS_SHELL','NRS_WISP'].map(id=>{const species=NecromanceRules.species(id);return [id,{name:species.skeletonDefinition.nameJa,ability:abilities.find(a=>a.abilityId===species.abilityId)}];}));
+  const battleAbilities=Object.fromEntries(['NRA_HERO_ATTACK','NRA_HERO_DEFEND','NRA_HERO_BREAK','NRA_HERO_GUARD','NRA_BIND','NRA_RESONANCE','NRA_UNDEAD_ATTACK','NRA_UNDEAD_GUARD','NRA_PURSUIT','NRA_CARAPACE','NRA_DISRUPT','NRA_DEMON_STRIKE','NRA_DEMON_GUARD','NRA_DEMON_SUPPORT'].map(id=>{
+    const rule=NecromanceRules.ability(id),label=abilities.find(a=>a.abilityId===id);
+    return [id,{...rule,name:label.name,description:label.description,heroWait:Execution.wait(rule.nextWait,hero.agi)}];
+  }));
+  const battleActors=owned.slice(0,3).map((u,i)=>{
+    const ability=NecromanceRules.species(u.speciesId).abilityId,policy=['ASSAULT','GUARD','DISRUPT'][i];
+    const autonomyInput={actorId:u.id,speciesAbility:ability,policy,sp:u.stats.maxSp,abilityCost:battleAbilities[ability].spCost,enemyId:'WF05_BATTLE_ENEMY',intentTargetId:Execution.wait(NecromanceRules.ability('NRA_UNDEAD_ATTACK').nextWait,u.stats.agi)>=necromanceCombatTuning.windupCounts?'WF05_BATTLE_HERO':null,interruptible:true,targetAlreadyGuarded:false};
+    return {...u,policy,abilityId:ability,resources:{hp:u.stats.maxHp,sp:u.stats.maxSp},nextAt:Execution.wait(NecromanceRules.ability('NRA_UNDEAD_ATTACK').nextWait,u.stats.agi),autonomyInput,autonomy:chooseNecromanceAutonomy(autonomyInput),autonomyLow:chooseNecromanceAutonomy({...autonomyInput,sp:battleAbilities[ability].spCost-1}),waitByAbility:Object.fromEntries(['NRA_UNDEAD_ATTACK','NRA_UNDEAD_GUARD',ability].map(id=>[id,Execution.wait(battleAbilities[id].nextWait,u.stats.agi)])),abilityWait:Execution.wait(battleAbilities[ability].nextWait,u.stats.agi)};
+  });
+  const battle={scope:'DECLARED_TACTICAL_DISPLAY_NOT_RUNTIME_PROJECTION_OR_SAVE',heroId:'WF05_BATTLE_HERO',enemyId:'WF05_BATTLE_ENEMY',abilities:battleAbilities,actors:battleActors,
+    equipped:['NRA_HERO_BREAK','NRA_HERO_GUARD','NRA_BIND','NRA_RESONANCE'],formTuning:NecromanceRules.snapshot().tuning.form,
+    formCostByAbility:Object.fromEntries(Object.values(battleAbilities).filter(a=>a.user==='PROTAGONIST').map(a=>[a.id,a.spCost+NecromanceRules.snapshot().tuning.form.activationSp])),
+    intent:{label:'強撃の構え',targetId:'WF05_BATTLE_HERO',resolveAt:necromanceCombatTuning.windupCounts},
+    enemyNextAt:necromanceCombatTuning.windupCounts,pending:{actorId:battleActors[0].id,abilityId:'NRA_PURSUIT',targetId:'WF05_BATTLE_ENEMY'},
+    assumptions:['習得/装着・手番・公開予兆・資源・待ち位置を宣言した表示例','自律候補は正規chooseNecromanceAutonomyへの明示入力。Runtimeの防護機会/予測は未実行','対象/資格/費用の表示境界例であり通常Runtimeの可否判定ではない']};
   return {
     scope:'STATIC_UI_DISPLAY_FIXTURE_NOT_SAVE_OR_REACHED_GAME_PROGRESS',rulesetVersion:null,normalSaveCreated:false,commandExecution:false,
     numericSources:{equipment:Equipment.version,foundation:NecromanceRules.version,encounter:'NecromanceExecutionRules.encounter',wait:'NecromanceExecutionRules.wait',damage:'NecromanceExecutionRules.damage'},
     assumptions:['成長/所持/習得/装着/資源を想定した独立の表示スナップショット','画像の武器は静止造形案。実装備との部品接続は未制作','戦闘/報酬/到達/事件を実行・認証しない'],
-    maps,routePurposes,knownSpecies,journey,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
+    maps,routePurposes,knownSpecies,journey,battle,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
     growth,hero,resources:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost},enemy:{...enemy,hp:enemy.maxHp,damageSample:damage},
     owned,current,candidate,comparison:{before:hero,after:compared,upgraded:upgradedHero},upgrade:Equipment.upgradeCost(candidate),dismantle:Equipment.dismantleValue(candidate),
     wallet:{col:Equipment.upgradeCost(candidate).col+enemy.col,remnants:3},rewardSample:{xp:enemy.xp,col:enemy.col,acquiredSpeciesId:'NRS_WOLF',materialAlternative:executionTuning.materialPerBody},

@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-14-ur05-cycle-decisions-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-14-ur05-battle-decisions-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,16 +29,15 @@
 
 **UR-05 全画面の完成見本**
 
-戦果と身体三択をまとめた基準から、技/対象/限定指示の展開面と死霊0〜3体の戦場配置を仕上げ、320幅/文字200%で判断を読み直す
+強化・分解・再構成の確認/結果と、対象消失・処理中・保存失敗の見本を仕上げ、全画面の完成見本と残る素材の採否をまとめる
 
 残件:
 
-- 探索の選択肢の薄さを試遊の仮説へ残し、勝利/身体/帰還/準備の見本をUR-06/07へ渡す全体の採否をまとめる
-- 死霊3体の戦場配置と対象表示、配備0の余白を仕上げる
-- 25展開面の技/対象/指示/変身・比較/消費・再構成へ完成見本を適用する
-- 320幅/文字200%の戦況視認とスクロール負担を修正する
-- 長い呼称・対象消滅・処理中・個別の不足/復旧を操作単位で確認する
-- 装備と本人の造形対応、接触相手の専用表示を整え、同等品質の採否を確定する
+- 探索の選択肢の薄さを試遊の仮説へ残し、全画面の採否とUR-06/07への引継ぎをまとめる
+- 強化/分解の消費確認と再構成など、残る準備の展開面を仕上げる
+- 長い呼称・対象消失・処理中・保存失敗/復旧の表示を操作単位で整合する
+- 文字200%の読み順とスクロール負担の設計上の限界を全画面で整理する
+- 装備と本人の造形対応、非狼の状態差、接触相手/物語人物の専用表示を整え、同等品質の採否を確定する
 
 成果・作業記録:
 
@@ -54,6 +53,9 @@
 - [ui-renewal/cycle-decision-contract.md](ui-renewal/cycle-decision-contract.md)
 - [evidence/ui-renewal-2026-11-14/ur-05/cycle-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/cycle-01/review.md)
 - [evidence/ui-renewal-2026-11-14/ur-05/cycle-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/cycle-01/verification.json)
+- [ui-renewal/battle-decision-contract.md](ui-renewal/battle-decision-contract.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json)
 
 ## 判定の範囲
 

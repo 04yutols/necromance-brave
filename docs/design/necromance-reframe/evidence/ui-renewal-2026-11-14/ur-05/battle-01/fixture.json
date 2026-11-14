@@ -1,0 +1,1723 @@
+{
+  "scope": "STATIC_UI_DISPLAY_FIXTURE_NOT_SAVE_OR_REACHED_GAME_PROGRESS",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "commandExecution": false,
+  "numericSources": {
+    "equipment": "NB-EQUIPMENT-1.0.0",
+    "foundation": "1.0.0",
+    "encounter": "NecromanceExecutionRules.encounter",
+    "wait": "NecromanceExecutionRules.wait",
+    "damage": "NecromanceExecutionRules.damage"
+  },
+  "assumptions": [
+    "成長/所持/習得/装着/資源を想定した独立の表示スナップショット",
+    "画像の武器は静止造形案。実装備との部品接続は未制作",
+    "戦闘/報酬/到達/事件を実行・認証しない"
+  ],
+  "maps": {
+    "ENTRY_REVISIT": {
+      "current": "D1_ENTRY",
+      "visited": [
+        "B0",
+        "D1_ENTRY",
+        "D1_SAFE"
+      ],
+      "facts": [
+        "NBO_PURPOSE",
+        "NBO_BODY_DECIDED",
+        "NBO_SAFE_REGISTERED"
+      ],
+      "nodes": [
+        {
+          "id": "B0",
+          "label": "魔界縁辺の拠点",
+          "depth": null,
+          "safe": true
+        },
+        {
+          "id": "D1_ENTRY",
+          "label": "王都の入口",
+          "depth": 1,
+          "safe": false
+        },
+        {
+          "id": "D1_SAFE",
+          "label": "街道の退避場所",
+          "depth": 1,
+          "safe": true
+        },
+        {
+          "id": "D1_STREET",
+          "label": "崩落した街道",
+          "depth": 1,
+          "safe": false
+        }
+      ],
+      "edges": [
+        {
+          "a": "B0",
+          "b": "D1_ENTRY",
+          "requiresFact": "NBO_PURPOSE"
+        },
+        {
+          "a": "D1_ENTRY",
+          "b": "D1_SAFE",
+          "requiresFact": "NBO_BODY_DECIDED"
+        },
+        {
+          "a": "D1_SAFE",
+          "b": "D1_STREET",
+          "requiresFact": "NBO_SAFE_REGISTERED"
+        }
+      ],
+      "source": "NB-OPENING-1.0.0",
+      "scope": "DECLARED_DISPLAY_KNOWLEDGE_EXAMPLE_NOT_SAVE_OR_RUNTIME_PROJECTION"
+    },
+    "HUB": {
+      "current": "B0",
+      "visited": [
+        "B0"
+      ],
+      "facts": [
+        "NBO_PURPOSE"
+      ],
+      "nodes": [
+        {
+          "id": "B0",
+          "label": "魔界縁辺の拠点",
+          "depth": null,
+          "safe": true
+        },
+        {
+          "id": "D1_ENTRY",
+          "label": "王都の入口",
+          "depth": 1,
+          "safe": false
+        }
+      ],
+      "edges": [
+        {
+          "a": "B0",
+          "b": "D1_ENTRY",
+          "requiresFact": "NBO_PURPOSE"
+        }
+      ],
+      "source": "NB-OPENING-1.0.0",
+      "scope": "DECLARED_DISPLAY_KNOWLEDGE_EXAMPLE_NOT_SAVE_OR_RUNTIME_PROJECTION"
+    },
+    "FIELD_UNSURVEYED": {
+      "current": "D1_STREET",
+      "visited": [
+        "B0",
+        "D1_ENTRY",
+        "D1_SAFE",
+        "D1_STREET"
+      ],
+      "facts": [
+        "NBO_PURPOSE",
+        "NBO_BODY_DECIDED",
+        "NBO_SAFE_REGISTERED"
+      ],
+      "nodes": [
+        {
+          "id": "B0",
+          "label": "魔界縁辺の拠点",
+          "depth": null,
+          "safe": true
+        },
+        {
+          "id": "D1_ENTRY",
+          "label": "王都の入口",
+          "depth": 1,
+          "safe": false
+        },
+        {
+          "id": "D1_SAFE",
+          "label": "街道の退避場所",
+          "depth": 1,
+          "safe": true
+        },
+        {
+          "id": "D1_STREET",
+          "label": "崩落した街道",
+          "depth": 1,
+          "safe": false
+        }
+      ],
+      "edges": [
+        {
+          "a": "B0",
+          "b": "D1_ENTRY",
+          "requiresFact": "NBO_PURPOSE"
+        },
+        {
+          "a": "D1_ENTRY",
+          "b": "D1_SAFE",
+          "requiresFact": "NBO_BODY_DECIDED"
+        },
+        {
+          "a": "D1_SAFE",
+          "b": "D1_STREET",
+          "requiresFact": "NBO_SAFE_REGISTERED"
+        }
+      ],
+      "source": "NB-OPENING-1.0.0",
+      "scope": "DECLARED_DISPLAY_KNOWLEDGE_EXAMPLE_NOT_SAVE_OR_RUNTIME_PROJECTION"
+    },
+    "FIELD_SURVEYED": {
+      "current": "D1_STREET",
+      "visited": [
+        "B0",
+        "D1_ENTRY",
+        "D1_SAFE",
+        "D1_STREET"
+      ],
+      "facts": [
+        "NBO_PURPOSE",
+        "NBO_BODY_DECIDED",
+        "NBO_SAFE_REGISTERED",
+        "NBO_STREET_SURVEYED"
+      ],
+      "nodes": [
+        {
+          "id": "B0",
+          "label": "魔界縁辺の拠点",
+          "depth": null,
+          "safe": true
+        },
+        {
+          "id": "D1_ENTRY",
+          "label": "王都の入口",
+          "depth": 1,
+          "safe": false
+        },
+        {
+          "id": "D1_SAFE",
+          "label": "街道の退避場所",
+          "depth": 1,
+          "safe": true
+        },
+        {
+          "id": "D1_STREET",
+          "label": "崩落した街道",
+          "depth": 1,
+          "safe": false
+        },
+        {
+          "id": "D1_SIDE_SHELL",
+          "label": "殻の跡が続く横道",
+          "depth": 1,
+          "safe": false
+        },
+        {
+          "id": "D1_SIDE_WISP",
+          "label": "灯の浮かぶ回廊",
+          "depth": 1,
+          "safe": false
+        },
+        {
+          "id": "D1_GATE",
+          "label": "街道の奥",
+          "depth": 1,
+          "safe": false
+        }
+      ],
+      "edges": [
+        {
+          "a": "B0",
+          "b": "D1_ENTRY",
+          "requiresFact": "NBO_PURPOSE"
+        },
+        {
+          "a": "D1_ENTRY",
+          "b": "D1_SAFE",
+          "requiresFact": "NBO_BODY_DECIDED"
+        },
+        {
+          "a": "D1_SAFE",
+          "b": "D1_STREET",
+          "requiresFact": "NBO_SAFE_REGISTERED"
+        },
+        {
+          "a": "D1_STREET",
+          "b": "D1_SIDE_SHELL",
+          "requiresFact": "NBO_STREET_SURVEYED"
+        },
+        {
+          "a": "D1_STREET",
+          "b": "D1_SIDE_WISP",
+          "requiresFact": "NBO_STREET_SURVEYED"
+        },
+        {
+          "a": "D1_STREET",
+          "b": "D1_GATE",
+          "requiresFact": "NBO_STREET_SURVEYED"
+        }
+      ],
+      "source": "NB-OPENING-1.0.0",
+      "scope": "DECLARED_DISPLAY_KNOWLEDGE_EXAMPLE_NOT_SAVE_OR_RUNTIME_PROJECTION"
+    }
+  },
+  "routePurposes": {
+    "D1_SAFE": {
+      "kind": "安全点",
+      "note": "傷の回復と編成を整える。回復は別に選びます。"
+    },
+    "D1_SIDE_SHELL": {
+      "kind": "寄り道",
+      "note": "殻の跡が続く横道。まだ見ていない場所を探る。"
+    },
+    "D1_SIDE_WISP": {
+      "kind": "寄り道",
+      "note": "淡い灯の浮かぶ回廊。まだ見ていない場所を探る。"
+    },
+    "D1_GATE": {
+      "kind": "本筋",
+      "note": "街道の奥へ進み、旅を進める。"
+    }
+  },
+  "knownSpecies": {
+    "NRS_WOLF": {
+      "name": "魔狼・疾風獣",
+      "ability": {
+        "abilityId": "NRA_PURSUIT",
+        "source": "UNDEAD",
+        "name": "骨牙の追撃",
+        "description": "狼型の死霊が間合いを詰め、敵一体を攻撃する。"
+      }
+    },
+    "NRS_SHELL": {
+      "name": "甲殻蟲・大蜘蛛",
+      "ability": {
+        "abilityId": "NRA_CARAPACE",
+        "source": "UNDEAD",
+        "name": "甲殻の庇護",
+        "description": "甲殻型の死霊が味方一体を護る。"
+      }
+    },
+    "NRS_WISP": {
+      "name": "死霊・怨霊騎士",
+      "ability": {
+        "abilityId": "NRA_DISRUPT",
+        "source": "UNDEAD",
+        "name": "亡響の乱れ",
+        "description": "浮遊霊型の死霊が敵一体の行動を妨げる。"
+      }
+    }
+  },
+  "journey": {
+    "scope": "DECLARED_CYCLE_DISPLAY_EXAMPLE_NOT_RUNTIME_RECEIPTS",
+    "location": {
+      "id": "D1_ENTRY",
+      "label": "王都の入口",
+      "depth": 1,
+      "safe": false
+    },
+    "encounter": {
+      "id": "NBO_ENCOUNTER_WOLF_REVISIT",
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_BODY_DECIDED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE"
+    },
+    "dropInput": {
+      "worldId": "WF05_DISPLAY_ONLY",
+      "encounterId": "WF05_DISPLAY_ENCOUNTER",
+      "depth": 1,
+      "rank": "NORMAL",
+      "rngState": 7,
+      "lottery": {
+        "unlockedDepth": 1,
+        "cachedBaseUniqueRate": 0,
+        "uniquePityPoints": 0
+      }
+    },
+    "drop": {
+      "id": "N_equip_9d95ba6ee448aa6a7d077ca9",
+      "slot": "WEAPON",
+      "archetype": "HEXBINDER",
+      "rarity": "RARE",
+      "depth": 1,
+      "plusLevel": 0,
+      "name": "精錬・冥術の剣",
+      "signaturePassive": null,
+      "stats": {
+        "maxHp": 0,
+        "maxSp": 0,
+        "spRegen": 1,
+        "patk": 103,
+        "matk": 125,
+        "critRateBps": 437,
+        "critMultBps": 1667,
+        "pdef": 0,
+        "mdef": 0,
+        "guardBps": 0,
+        "agi": 2,
+        "dex": 2,
+        "poise": 0,
+        "ailmentResBps": 0,
+        "heavyResBps": 0,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      }
+    },
+    "dropArt": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 280\" role=\"img\" aria-label=\"精錬・冥術の剣\"><defs><linearGradient id=\"wNequip9d95ba6ee448aa6a7d077ca9steel\" x1=\"0\" x2=\"1\"><stop stop-color=\"#243236\"/><stop offset=\".36\" stop-color=\"#aebbb0\"/><stop offset=\".49\" stop-color=\"#e3e2c9\"/><stop offset=\".51\" stop-color=\"#536567\"/><stop offset=\"1\" stop-color=\"#243236\"/></linearGradient><linearGradient id=\"wNequip9d95ba6ee448aa6a7d077ca9cloth\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#4d2932\"/><stop offset=\"1\" stop-color=\"#243236\"/></linearGradient><radialGradient id=\"wNequip9d95ba6ee448aa6a7d077ca9soul\"><stop stop-color=\"#f0f6d7\"/><stop offset=\".22\" stop-color=\"#00F0FF\"/><stop offset=\"1\" stop-color=\"#00F0FF\" stop-opacity=\"0\"/></radialGradient><pattern id=\"wNequip9d95ba6ee448aa6a7d077ca9hatch\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><path d=\"M-1 7L7 -1\" stroke=\"#e3e2c9\" stroke-width=\".6\" opacity=\".27\"/></pattern></defs><path d=\"M60 12L76 48V133L76 140L72 145L76 150L76 194L60 207L44 194V48Z\" fill=\"url(#wNequip9d95ba6ee448aa6a7d077ca9steel)\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M60 19L45 48V190L60 200Z\" fill=\"#e3e2c9\" stroke=\"none\" stroke-width=\"1\" stroke-linejoin=\"round\" /><path d=\"M60 42V190\" fill=\"none\" stroke=\"#243236\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><path d=\"M62 48V181\" fill=\"none\" stroke=\"#00F0FF\" stroke-width=\"1.3\" stroke-linejoin=\"round\" opacity=\".65\"/><path d=\"M29 195L42 190L53 201H67L78 190L91 195L80 207L64 209H56L40 207Z\" fill=\"#c5ad77\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M54 211H66L64 254H56Z\" fill=\"#4d2932\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M55 216L65 213\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 223L65 220\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 230L65 227\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 237L65 234\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 244L65 241\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 251L65 248\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M54 254L60 269L67 254L60 249Z\" fill=\"#c5ad77\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><circle cx=\"60\" cy=\"203\" r=\"3.5\" fill=\"#00F0FF\" /><path d=\"M54 70l-4 4l4 5\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"0.9\" stroke-linejoin=\"round\" /><path d=\"M54 88l-4 4l4 5\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"0.9\" stroke-linejoin=\"round\" /><path d=\"M45 52H58V184H45Z\" fill=\"url(#wNequip9d95ba6ee448aa6a7d077ca9hatch)\" stroke=\"none\" stroke-width=\"1\" stroke-linejoin=\"round\" /></svg>",
+    "growthBefore": {
+      "hero": {
+        "level": 3,
+        "xp": 0
+      },
+      "necromancy": {
+        "level": 2,
+        "xp": 0
+      }
+    },
+    "growthAfter": {
+      "hero": {
+        "level": 3,
+        "xp": 250
+      },
+      "necromancy": {
+        "level": 3,
+        "xp": 50
+      }
+    },
+    "heroAfter": {
+      "maxHp": 1127,
+      "maxSp": 125,
+      "spRegen": 9,
+      "patk": 130,
+      "matk": 139,
+      "critRateBps": 925,
+      "critMultBps": 16450,
+      "pdef": 128,
+      "mdef": 101,
+      "guardBps": 13135,
+      "agi": 13,
+      "dex": 16,
+      "poise": 75,
+      "ailmentResBps": 1720,
+      "heavyResBps": 1846,
+      "linkHpBps": 970,
+      "linkAtkBps": 635,
+      "linkDefBps": 900
+    },
+    "resourcesBefore": {
+      "hp": 1127,
+      "sp": 123
+    },
+    "resourcesAfter": {
+      "hp": 1036,
+      "sp": 111
+    },
+    "walletBefore": {
+      "col": 0,
+      "remnants": 0
+    },
+    "walletAfter": {
+      "col": 140,
+      "remnants": 0
+    },
+    "colGained": 140,
+    "remnantsIfMaterial": 1,
+    "fullRosterDisplay": {
+      "scope": "INDEPENDENT_OWNED_12_BOUNDARY",
+      "levelsAfter": {
+        "WF05_INDIVIDUAL_01": 3,
+        "WF05_INDIVIDUAL_02": 3,
+        "WF05_INDIVIDUAL_03": 3,
+        "WF05_INDIVIDUAL_04": 3,
+        "WF05_INDIVIDUAL_05": 3,
+        "WF05_INDIVIDUAL_06": 3,
+        "WF05_INDIVIDUAL_07": 3,
+        "WF05_INDIVIDUAL_08": 3,
+        "WF05_INDIVIDUAL_09": 3,
+        "WF05_INDIVIDUAL_10": 3,
+        "WF05_INDIVIDUAL_11": 3,
+        "WF05_INDIVIDUAL_12": 3
+      }
+    },
+    "preAcquisitionOwnedIds": [
+      "WF05_INDIVIDUAL_01",
+      "WF05_INDIVIDUAL_02",
+      "WF05_INDIVIDUAL_03"
+    ],
+    "individualGrants": [
+      {
+        "individualId": "WF05_INDIVIDUAL_01",
+        "before": {
+          "level": 2,
+          "xp": 0
+        },
+        "after": {
+          "level": 3,
+          "xp": 50
+        }
+      },
+      {
+        "individualId": "WF05_INDIVIDUAL_02",
+        "before": {
+          "level": 2,
+          "xp": 0
+        },
+        "after": {
+          "level": 3,
+          "xp": 50
+        }
+      },
+      {
+        "individualId": "WF05_INDIVIDUAL_03",
+        "before": {
+          "level": 2,
+          "xp": 0
+        },
+        "after": {
+          "level": 3,
+          "xp": 50
+        }
+      }
+    ],
+    "acquired": {
+      "id": "WF05_ACQUIRED_WOLF",
+      "coreId": "WF05_ACQUIRED_CORE",
+      "speciesId": "NRS_WOLF",
+      "species": "魔狼・疾風獣",
+      "name": "Nova",
+      "level": 1,
+      "xp": 0,
+      "state": "RESERVE",
+      "stats": {
+        "maxHp": 352,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 24,
+        "matk": 24,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 9,
+        "mdef": 9,
+        "guardBps": 10000,
+        "agi": 10,
+        "dex": 8,
+        "poise": 11,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      }
+    },
+    "equipmentComparison": {
+      "before": {
+        "maxHp": 1127,
+        "maxSp": 125,
+        "spRegen": 9,
+        "patk": 130,
+        "matk": 139,
+        "critRateBps": 925,
+        "critMultBps": 16450,
+        "pdef": 128,
+        "mdef": 101,
+        "guardBps": 13135,
+        "agi": 13,
+        "dex": 16,
+        "poise": 75,
+        "ailmentResBps": 1720,
+        "heavyResBps": 1846,
+        "linkHpBps": 970,
+        "linkAtkBps": 635,
+        "linkDefBps": 900
+      },
+      "after": {
+        "maxHp": 1127,
+        "maxSp": 125,
+        "spRegen": 9,
+        "patk": 143,
+        "matk": 183,
+        "critRateBps": 982,
+        "critMultBps": 16667,
+        "pdef": 128,
+        "mdef": 101,
+        "guardBps": 13135,
+        "agi": 14,
+        "dex": 16,
+        "poise": 75,
+        "ailmentResBps": 1720,
+        "heavyResBps": 1846,
+        "linkHpBps": 970,
+        "linkAtkBps": 635,
+        "linkDefBps": 900
+      }
+    },
+    "dropCost": {
+      "col": 32,
+      "remnants": 1,
+      "nextPlusLevel": 1
+    },
+    "growthXp": 250,
+    "bodyChoices": [
+      "ACQUIRE",
+      "MATERIAL",
+      "PASS"
+    ],
+    "newIndividualGrowthIncludesThisVictory": false
+  },
+  "battle": {
+    "scope": "DECLARED_TACTICAL_DISPLAY_NOT_RUNTIME_PROJECTION_OR_SAVE",
+    "heroId": "WF05_BATTLE_HERO",
+    "enemyId": "WF05_BATTLE_ENEMY",
+    "abilities": {
+      "NRA_HERO_ATTACK": {
+        "id": "NRA_HERO_ATTACK",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 0,
+        "nextWait": 12,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO",
+        "name": "武器攻撃",
+        "description": "主人公が手にした武器で敵一体を攻撃する。",
+        "heroWait": 19
+      },
+      "NRA_HERO_DEFEND": {
+        "id": "NRA_HERO_DEFEND",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "SELF",
+        "effect": "GUARD",
+        "spCost": 0,
+        "nextWait": 12,
+        "potencyBps": 5000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO",
+        "name": "身構え",
+        "description": "主人公が自分への攻撃に備える。",
+        "heroWait": 19
+      },
+      "NRA_HERO_BREAK": {
+        "id": "NRA_HERO_BREAK",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 15,
+        "nextWait": 18,
+        "potencyBps": 15000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO",
+        "name": "誓いの突破",
+        "description": "勇者の力を武器へ乗せ、敵一体を攻める。",
+        "heroWait": 28
+      },
+      "NRA_HERO_GUARD": {
+        "id": "NRA_HERO_GUARD",
+        "source": "HERO",
+        "user": "PROTAGONIST",
+        "target": "ALLY",
+        "effect": "GUARD",
+        "spCost": 10,
+        "nextWait": 14,
+        "potencyBps": 5000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "HERO",
+        "name": "誓いの護り",
+        "description": "勇者の意志を防護へ変え、味方一体を護る。",
+        "heroWait": 22
+      },
+      "NRA_BIND": {
+        "id": "NRA_BIND",
+        "source": "NECROMANCY",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "BIND",
+        "spCost": 12,
+        "nextWait": 16,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY",
+        "name": "縛魂の楔",
+        "description": "主人公が術式の楔で敵一体の動きを拘束する。",
+        "heroWait": 25
+      },
+      "NRA_RESONANCE": {
+        "id": "NRA_RESONANCE",
+        "source": "RESONANCE",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 20,
+        "nextWait": 20,
+        "potencyBps": 17500,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": null,
+        "name": "残響の誓撃",
+        "description": "勇者の力と死霊術の共鳴を主人公自身の一撃へつなぐ。",
+        "heroWait": 31
+      },
+      "NRA_UNDEAD_ATTACK": {
+        "id": "NRA_UNDEAD_ATTACK",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 0,
+        "nextWait": 14,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY",
+        "name": "死霊の一撃",
+        "description": "死霊が元の身体の特性を用いて敵一体を攻撃する。",
+        "heroWait": 22
+      },
+      "NRA_UNDEAD_GUARD": {
+        "id": "NRA_UNDEAD_GUARD",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "SELF",
+        "effect": "GUARD",
+        "spCost": 0,
+        "nextWait": 14,
+        "potencyBps": 5000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY",
+        "name": "霊骸の構え",
+        "description": "死霊が霊骸を構え、自分への攻撃に備える。",
+        "heroWait": 22
+      },
+      "NRA_PURSUIT": {
+        "id": "NRA_PURSUIT",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 12,
+        "nextWait": 16,
+        "potencyBps": 12500,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY",
+        "name": "骨牙の追撃",
+        "description": "狼型の死霊が間合いを詰め、敵一体を攻撃する。",
+        "heroWait": 25
+      },
+      "NRA_CARAPACE": {
+        "id": "NRA_CARAPACE",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ALLY",
+        "effect": "GUARD",
+        "spCost": 12,
+        "nextWait": 18,
+        "potencyBps": 6500,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY",
+        "name": "甲殻の庇護",
+        "description": "甲殻型の死霊が味方一体を護る。",
+        "heroWait": 28
+      },
+      "NRA_DISRUPT": {
+        "id": "NRA_DISRUPT",
+        "source": "UNDEAD",
+        "user": "UNDEAD",
+        "target": "ENEMY",
+        "effect": "INTERRUPT",
+        "spCost": 12,
+        "nextWait": 18,
+        "potencyBps": 10000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ANY",
+        "preparationSource": "NECROMANCY",
+        "name": "亡響の乱れ",
+        "description": "浮遊霊型の死霊が敵一体の行動を妨げる。",
+        "heroWait": 28
+      },
+      "NRA_DEMON_STRIKE": {
+        "id": "NRA_DEMON_STRIKE",
+        "source": "DEMON_FORM",
+        "user": "PROTAGONIST",
+        "target": "ENEMY",
+        "effect": "DAMAGE",
+        "spCost": 20,
+        "nextWait": 18,
+        "potencyBps": 18000,
+        "duration": {
+          "unit": "ACTION_RESOLUTION"
+        },
+        "requiredCore": null,
+        "requiredForm": "ACTIVE",
+        "preparationSource": null,
+        "name": "冥光断",
+        "description": "魔神化した主人公が敵一体を攻撃する。",
+        "heroWait": 28
+      },
+      "NRA_DEMON_GUARD": {
+        "id": "NRA_DEMON_GUARD",
+        "source": "DEMON_FORM",
+        "user": "PROTAGONIST",
+        "target": "ALLY",
+        "effect": "GUARD",
+        "spCost": 20,
+        "nextWait": 18,
+        "potencyBps": 8000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ACTIVE",
+        "preparationSource": null,
+        "name": "魂環守護",
+        "description": "魔神化した主人公が味方一体へ有限の防護を置く。",
+        "heroWait": 28
+      },
+      "NRA_DEMON_SUPPORT": {
+        "id": "NRA_DEMON_SUPPORT",
+        "source": "DEMON_FORM",
+        "user": "PROTAGONIST",
+        "target": "DEPLOYED_UNDEAD",
+        "effect": "SUPPORT",
+        "spCost": 20,
+        "nextWait": 18,
+        "potencyBps": 14000,
+        "duration": {
+          "unit": "ACTOR_OPPORTUNITY",
+          "owner": "USER",
+          "opportunities": 1,
+          "expiresAt": "FUTURE_OPPORTUNITY_START"
+        },
+        "requiredCore": null,
+        "requiredForm": "ACTIVE",
+        "preparationSource": null,
+        "name": "残響指揮",
+        "description": "魔神化した主人公が出撃死霊一体へ有限の支援を置く。",
+        "heroWait": 28
+      }
+    },
+    "actors": [
+      {
+        "id": "WF05_INDIVIDUAL_01",
+        "coreId": "WF05_CORE_0",
+        "speciesId": "NRS_WOLF",
+        "name": "ノリアン",
+        "species": "魔狼・疾風獣",
+        "level": 2,
+        "stats": {
+          "maxHp": 383,
+          "maxSp": 100,
+          "spRegen": 6,
+          "patk": 32,
+          "matk": 32,
+          "critRateBps": 500,
+          "critMultBps": 15000,
+          "pdef": 11,
+          "mdef": 11,
+          "guardBps": 10000,
+          "agi": 13,
+          "dex": 9,
+          "poise": 12,
+          "ailmentResBps": 860,
+          "heavyResBps": 1846,
+          "linkHpBps": 0,
+          "linkAtkBps": 0,
+          "linkDefBps": 0
+        },
+        "state": "DEPLOYED",
+        "policy": "ASSAULT",
+        "abilityId": "NRA_PURSUIT",
+        "resources": {
+          "hp": 383,
+          "sp": 100
+        },
+        "nextAt": 22,
+        "autonomyInput": {
+          "actorId": "WF05_INDIVIDUAL_01",
+          "speciesAbility": "NRA_PURSUIT",
+          "policy": "ASSAULT",
+          "sp": 100,
+          "abilityCost": 12,
+          "enemyId": "WF05_BATTLE_ENEMY",
+          "intentTargetId": null,
+          "interruptible": true,
+          "targetAlreadyGuarded": false
+        },
+        "autonomy": {
+          "abilityId": "NRA_PURSUIT",
+          "targetId": "WF05_BATTLE_ENEMY",
+          "reason": "SPECIES_PURSUIT",
+          "fallbackReason": null
+        },
+        "autonomyLow": {
+          "abilityId": "NRA_UNDEAD_ATTACK",
+          "targetId": "WF05_BATTLE_ENEMY",
+          "reason": "LEGAL_BASIC_ATTACK",
+          "fallbackReason": "INSUFFICIENT_OWN_SP"
+        },
+        "waitByAbility": {
+          "NRA_UNDEAD_ATTACK": 22,
+          "NRA_UNDEAD_GUARD": 22,
+          "NRA_PURSUIT": 25
+        },
+        "abilityWait": 25
+      },
+      {
+        "id": "WF05_INDIVIDUAL_02",
+        "coreId": "WF05_CORE_1",
+        "speciesId": "NRS_SHELL",
+        "name": "ユディド",
+        "species": "甲殻蟲・大蜘蛛",
+        "level": 2,
+        "stats": {
+          "maxHp": 522,
+          "maxSp": 100,
+          "spRegen": 6,
+          "patk": 25,
+          "matk": 25,
+          "critRateBps": 500,
+          "critMultBps": 15000,
+          "pdef": 24,
+          "mdef": 24,
+          "guardBps": 10000,
+          "agi": 9,
+          "dex": 9,
+          "poise": 12,
+          "ailmentResBps": 860,
+          "heavyResBps": 1846,
+          "linkHpBps": 0,
+          "linkAtkBps": 0,
+          "linkDefBps": 0
+        },
+        "state": "RESERVE",
+        "policy": "GUARD",
+        "abilityId": "NRA_CARAPACE",
+        "resources": {
+          "hp": 522,
+          "sp": 100
+        },
+        "nextAt": 32,
+        "autonomyInput": {
+          "actorId": "WF05_INDIVIDUAL_02",
+          "speciesAbility": "NRA_CARAPACE",
+          "policy": "GUARD",
+          "sp": 100,
+          "abilityCost": 12,
+          "enemyId": "WF05_BATTLE_ENEMY",
+          "intentTargetId": null,
+          "interruptible": true,
+          "targetAlreadyGuarded": false
+        },
+        "autonomy": {
+          "abilityId": "NRA_UNDEAD_ATTACK",
+          "targetId": "WF05_BATTLE_ENEMY",
+          "reason": "LEGAL_BASIC_ATTACK",
+          "fallbackReason": "NO_EFFECTIVE_POLICY_ACTION"
+        },
+        "autonomyLow": {
+          "abilityId": "NRA_UNDEAD_ATTACK",
+          "targetId": "WF05_BATTLE_ENEMY",
+          "reason": "LEGAL_BASIC_ATTACK",
+          "fallbackReason": "INSUFFICIENT_OWN_SP"
+        },
+        "waitByAbility": {
+          "NRA_UNDEAD_ATTACK": 32,
+          "NRA_UNDEAD_GUARD": 32,
+          "NRA_CARAPACE": 40
+        },
+        "abilityWait": 40
+      },
+      {
+        "id": "WF05_INDIVIDUAL_03",
+        "coreId": "WF05_CORE_2",
+        "speciesId": "NRS_WISP",
+        "name": "オディアス",
+        "species": "死霊・怨霊騎士",
+        "level": 2,
+        "stats": {
+          "maxHp": 424,
+          "maxSp": 100,
+          "spRegen": 6,
+          "patk": 27,
+          "matk": 27,
+          "critRateBps": 500,
+          "critMultBps": 15000,
+          "pdef": 15,
+          "mdef": 15,
+          "guardBps": 10000,
+          "agi": 10,
+          "dex": 11,
+          "poise": 12,
+          "ailmentResBps": 860,
+          "heavyResBps": 1846,
+          "linkHpBps": 0,
+          "linkAtkBps": 0,
+          "linkDefBps": 0
+        },
+        "state": "RESERVE",
+        "policy": "DISRUPT",
+        "abilityId": "NRA_DISRUPT",
+        "resources": {
+          "hp": 424,
+          "sp": 100
+        },
+        "nextAt": 28,
+        "autonomyInput": {
+          "actorId": "WF05_INDIVIDUAL_03",
+          "speciesAbility": "NRA_DISRUPT",
+          "policy": "DISRUPT",
+          "sp": 100,
+          "abilityCost": 12,
+          "enemyId": "WF05_BATTLE_ENEMY",
+          "intentTargetId": null,
+          "interruptible": true,
+          "targetAlreadyGuarded": false
+        },
+        "autonomy": {
+          "abilityId": "NRA_DISRUPT",
+          "targetId": "WF05_BATTLE_ENEMY",
+          "reason": "INTERRUPT_VISIBLE_PREPARATION",
+          "fallbackReason": null
+        },
+        "autonomyLow": {
+          "abilityId": "NRA_UNDEAD_ATTACK",
+          "targetId": "WF05_BATTLE_ENEMY",
+          "reason": "LEGAL_BASIC_ATTACK",
+          "fallbackReason": "INSUFFICIENT_OWN_SP"
+        },
+        "waitByAbility": {
+          "NRA_UNDEAD_ATTACK": 28,
+          "NRA_UNDEAD_GUARD": 28,
+          "NRA_DISRUPT": 36
+        },
+        "abilityWait": 36
+      }
+    ],
+    "equipped": [
+      "NRA_HERO_BREAK",
+      "NRA_HERO_GUARD",
+      "NRA_BIND",
+      "NRA_RESONANCE"
+    ],
+    "formTuning": {
+      "opportunities": 3,
+      "recoveryNormalActions": 2,
+      "activationSp": 20
+    },
+    "formCostByAbility": {
+      "NRA_HERO_ATTACK": 20,
+      "NRA_HERO_DEFEND": 20,
+      "NRA_HERO_BREAK": 35,
+      "NRA_HERO_GUARD": 30,
+      "NRA_BIND": 32,
+      "NRA_RESONANCE": 40,
+      "NRA_DEMON_STRIKE": 40,
+      "NRA_DEMON_GUARD": 40,
+      "NRA_DEMON_SUPPORT": 40
+    },
+    "intent": {
+      "label": "強撃の構え",
+      "targetId": "WF05_BATTLE_HERO",
+      "resolveAt": 36
+    },
+    "enemyNextAt": 36,
+    "pending": {
+      "actorId": "WF05_INDIVIDUAL_01",
+      "abilityId": "NRA_PURSUIT",
+      "targetId": "WF05_BATTLE_ENEMY"
+    },
+    "assumptions": [
+      "習得/装着・手番・公開予兆・資源・待ち位置を宣言した表示例",
+      "自律候補は正規chooseNecromanceAutonomyへの明示入力。Runtimeの防護機会/予測は未実行",
+      "対象/資格/費用の表示境界例であり通常Runtimeの可否判定ではない"
+    ]
+  },
+  "openingInvestigation": {
+    "id": "SURVEY_STREET",
+    "siteId": "D1_STREET",
+    "eventId": "NBO_SURVEY",
+    "label": "街道を調べる"
+  },
+  "growth": {
+    "hero": {
+      "level": 3,
+      "xp": 0
+    },
+    "necromancy": {
+      "level": 2,
+      "xp": 0
+    }
+  },
+  "hero": {
+    "maxHp": 1127,
+    "maxSp": 123,
+    "spRegen": 9,
+    "patk": 130,
+    "matk": 130,
+    "critRateBps": 925,
+    "critMultBps": 16450,
+    "pdef": 128,
+    "mdef": 96,
+    "guardBps": 13135,
+    "agi": 13,
+    "dex": 16,
+    "poise": 75,
+    "ailmentResBps": 1720,
+    "heavyResBps": 1846,
+    "linkHpBps": 620,
+    "linkAtkBps": 385,
+    "linkDefBps": 550
+  },
+  "resources": {
+    "hp": 1036,
+    "sp": 111
+  },
+  "enemy": {
+    "speciesId": "NRS_WOLF",
+    "rank": "NORMAL",
+    "maxHp": 363,
+    "maxSp": 100,
+    "atk": 155,
+    "def": 10,
+    "agi": 10,
+    "dex": 8,
+    "xp": 250,
+    "col": 140,
+    "weakPhysical": "SLASH",
+    "resistPhysical": "NONE",
+    "hp": 363,
+    "damageSample": 91
+  },
+  "owned": [
+    {
+      "id": "WF05_INDIVIDUAL_01",
+      "coreId": "WF05_CORE_0",
+      "speciesId": "NRS_WOLF",
+      "name": "ノリアン",
+      "species": "魔狼・疾風獣",
+      "level": 2,
+      "stats": {
+        "maxHp": 383,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 32,
+        "matk": 32,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 11,
+        "mdef": 11,
+        "guardBps": 10000,
+        "agi": 13,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "DEPLOYED"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_02",
+      "coreId": "WF05_CORE_1",
+      "speciesId": "NRS_SHELL",
+      "name": "ユディド",
+      "species": "甲殻蟲・大蜘蛛",
+      "level": 2,
+      "stats": {
+        "maxHp": 522,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 25,
+        "matk": 25,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 24,
+        "mdef": 24,
+        "guardBps": 10000,
+        "agi": 9,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_03",
+      "coreId": "WF05_CORE_2",
+      "speciesId": "NRS_WISP",
+      "name": "オディアス",
+      "species": "死霊・怨霊騎士",
+      "level": 2,
+      "stats": {
+        "maxHp": 424,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 27,
+        "matk": 27,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 15,
+        "mdef": 15,
+        "guardBps": 10000,
+        "agi": 10,
+        "dex": 11,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_04",
+      "coreId": "WF05_CORE_3",
+      "speciesId": "NRS_WOLF",
+      "name": "アドエル",
+      "species": "魔狼・疾風獣",
+      "level": 2,
+      "stats": {
+        "maxHp": 383,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 32,
+        "matk": 32,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 11,
+        "mdef": 11,
+        "guardBps": 10000,
+        "agi": 13,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_05",
+      "coreId": "WF05_CORE_4",
+      "speciesId": "NRS_SHELL",
+      "name": "Silver",
+      "species": "甲殻蟲・大蜘蛛",
+      "level": 2,
+      "stats": {
+        "maxHp": 522,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 25,
+        "matk": 25,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 24,
+        "mdef": 24,
+        "guardBps": 10000,
+        "agi": 9,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "DISPERSED"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_06",
+      "coreId": "WF05_CORE_5",
+      "speciesId": "NRS_WISP",
+      "name": "ルリイン",
+      "species": "死霊・怨霊騎士",
+      "level": 2,
+      "stats": {
+        "maxHp": 424,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 27,
+        "matk": 27,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 15,
+        "mdef": 15,
+        "guardBps": 10000,
+        "agi": 10,
+        "dex": 11,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_07",
+      "coreId": "WF05_CORE_6",
+      "speciesId": "NRS_WOLF",
+      "name": "Gale",
+      "species": "魔狼・疾風獣",
+      "level": 2,
+      "stats": {
+        "maxHp": 383,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 32,
+        "matk": 32,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 11,
+        "mdef": 11,
+        "guardBps": 10000,
+        "agi": 13,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_08",
+      "coreId": "WF05_CORE_7",
+      "speciesId": "NRS_SHELL",
+      "name": "Falcon",
+      "species": "甲殻蟲・大蜘蛛",
+      "level": 2,
+      "stats": {
+        "maxHp": 522,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 25,
+        "matk": 25,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 24,
+        "mdef": 24,
+        "guardBps": 10000,
+        "agi": 9,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_09",
+      "coreId": "WF05_CORE_8",
+      "speciesId": "NRS_WISP",
+      "name": "セラアン",
+      "species": "死霊・怨霊騎士",
+      "level": 2,
+      "stats": {
+        "maxHp": 424,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 27,
+        "matk": 27,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 15,
+        "mdef": 15,
+        "guardBps": 10000,
+        "agi": 10,
+        "dex": 11,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_10",
+      "coreId": "WF05_CORE_9",
+      "speciesId": "NRS_WOLF",
+      "name": "ハライン",
+      "species": "魔狼・疾風獣",
+      "level": 2,
+      "stats": {
+        "maxHp": 383,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 32,
+        "matk": 32,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 11,
+        "mdef": 11,
+        "guardBps": 10000,
+        "agi": 13,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_11",
+      "coreId": "WF05_CORE_10",
+      "speciesId": "NRS_SHELL",
+      "name": "オナアン",
+      "species": "甲殻蟲・大蜘蛛",
+      "level": 2,
+      "stats": {
+        "maxHp": 522,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 25,
+        "matk": 25,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 24,
+        "mdef": 24,
+        "guardBps": 10000,
+        "agi": 9,
+        "dex": 9,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    },
+    {
+      "id": "WF05_INDIVIDUAL_12",
+      "coreId": "WF05_CORE_11",
+      "speciesId": "NRS_WISP",
+      "name": "Shadow",
+      "species": "死霊・怨霊騎士",
+      "level": 2,
+      "stats": {
+        "maxHp": 424,
+        "maxSp": 100,
+        "spRegen": 6,
+        "patk": 27,
+        "matk": 27,
+        "critRateBps": 500,
+        "critMultBps": 15000,
+        "pdef": 15,
+        "mdef": 15,
+        "guardBps": 10000,
+        "agi": 10,
+        "dex": 11,
+        "poise": 12,
+        "ailmentResBps": 860,
+        "heavyResBps": 1846,
+        "linkHpBps": 0,
+        "linkAtkBps": 0,
+        "linkDefBps": 0
+      },
+      "state": "RESERVE"
+    }
+  ],
+  "current": {
+    "id": "N_equip_df3db394562e7ca51f819673",
+    "slot": "WEAPON",
+    "archetype": "BASTION",
+    "rarity": "COMMON",
+    "depth": 1,
+    "plusLevel": 0,
+    "name": "重装の剣",
+    "signaturePassive": null,
+    "stats": {
+      "maxHp": 0,
+      "maxSp": 0,
+      "spRegen": 1,
+      "patk": 90,
+      "matk": 81,
+      "critRateBps": 380,
+      "critMultBps": 1450,
+      "pdef": 0,
+      "mdef": 0,
+      "guardBps": 0,
+      "agi": 1,
+      "dex": 2,
+      "poise": 0,
+      "ailmentResBps": 0,
+      "heavyResBps": 0,
+      "linkHpBps": 0,
+      "linkAtkBps": 0,
+      "linkDefBps": 0
+    }
+  },
+  "candidate": {
+    "id": "WF05_CANDIDATE",
+    "slot": "WEAPON",
+    "archetype": "WARDEN",
+    "rarity": "RARE",
+    "depth": 2,
+    "plusLevel": 1,
+    "name": "精錬・破呪の剣",
+    "signaturePassive": null,
+    "stats": {
+      "maxHp": 0,
+      "maxSp": 0,
+      "spRegen": 1,
+      "patk": 127,
+      "matk": 114,
+      "critRateBps": 458,
+      "critMultBps": 1750,
+      "pdef": 0,
+      "mdef": 0,
+      "guardBps": 0,
+      "agi": 2,
+      "dex": 3,
+      "poise": 0,
+      "ailmentResBps": 0,
+      "heavyResBps": 0,
+      "linkHpBps": 0,
+      "linkAtkBps": 0,
+      "linkDefBps": 0
+    }
+  },
+  "comparison": {
+    "before": {
+      "maxHp": 1127,
+      "maxSp": 123,
+      "spRegen": 9,
+      "patk": 130,
+      "matk": 130,
+      "critRateBps": 925,
+      "critMultBps": 16450,
+      "pdef": 128,
+      "mdef": 96,
+      "guardBps": 13135,
+      "agi": 13,
+      "dex": 16,
+      "poise": 75,
+      "ailmentResBps": 1720,
+      "heavyResBps": 1846,
+      "linkHpBps": 620,
+      "linkAtkBps": 385,
+      "linkDefBps": 550
+    },
+    "after": {
+      "maxHp": 1127,
+      "maxSp": 123,
+      "spRegen": 9,
+      "patk": 167,
+      "matk": 163,
+      "critRateBps": 1003,
+      "critMultBps": 16750,
+      "pdef": 128,
+      "mdef": 96,
+      "guardBps": 13135,
+      "agi": 14,
+      "dex": 17,
+      "poise": 75,
+      "ailmentResBps": 1720,
+      "heavyResBps": 1846,
+      "linkHpBps": 620,
+      "linkAtkBps": 385,
+      "linkDefBps": 550
+    },
+    "upgraded": {
+      "maxHp": 1127,
+      "maxSp": 123,
+      "spRegen": 9,
+      "patk": 173,
+      "matk": 168,
+      "critRateBps": 1025,
+      "critMultBps": 16833,
+      "pdef": 128,
+      "mdef": 96,
+      "guardBps": 13135,
+      "agi": 14,
+      "dex": 17,
+      "poise": 75,
+      "ailmentResBps": 1720,
+      "heavyResBps": 1846,
+      "linkHpBps": 620,
+      "linkAtkBps": 385,
+      "linkDefBps": 550
+    }
+  },
+  "upgrade": {
+    "col": 53,
+    "remnants": 1,
+    "nextPlusLevel": 2
+  },
+  "dismantle": {
+    "col": 82,
+    "remnants": 2
+  },
+  "wallet": {
+    "col": 193,
+    "remnants": 3
+  },
+  "rewardSample": {
+    "xp": 250,
+    "col": 140,
+    "acquiredSpeciesId": "NRS_WOLF",
+    "materialAlternative": 1
+  },
+  "skills": [
+    {
+      "id": "NRA_HERO_ATTACK",
+      "name": "武器攻撃",
+      "description": "主人公が手にした武器で敵一体を攻撃する。",
+      "sp": 0,
+      "wait": 19,
+      "source": "HERO"
+    },
+    {
+      "id": "NRA_HERO_DEFEND",
+      "name": "身構え",
+      "description": "主人公が自分への攻撃に備える。",
+      "sp": 0,
+      "wait": 19,
+      "source": "HERO"
+    },
+    {
+      "id": "NRA_HERO_BREAK",
+      "name": "誓いの突破",
+      "description": "勇者の力を武器へ乗せ、敵一体を攻める。",
+      "sp": 15,
+      "wait": 28,
+      "source": "HERO"
+    },
+    {
+      "id": "NRA_BIND",
+      "name": "縛魂の楔",
+      "description": "主人公が術式の楔で敵一体の動きを拘束する。",
+      "sp": 12,
+      "wait": 25,
+      "source": "NECROMANCY"
+    },
+    {
+      "id": "NRA_PURSUIT",
+      "name": "骨牙の追撃",
+      "description": "狼型の死霊が間合いを詰め、敵一体を攻撃する。",
+      "sp": 12,
+      "wait": 25,
+      "source": "UNDEAD"
+    },
+    {
+      "id": "NRA_RESONANCE",
+      "name": "残響の誓撃",
+      "description": "勇者の力と死霊術の共鳴を主人公自身の一撃へつなぐ。",
+      "sp": 20,
+      "wait": 31,
+      "source": "RESONANCE"
+    }
+  ],
+  "weaponArt": {
+    "current": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 280\" role=\"img\" aria-label=\"重装の剣\"><defs><linearGradient id=\"wNequipdf3db394562e7ca51f819673steel\" x1=\"0\" x2=\"1\"><stop stop-color=\"#243236\"/><stop offset=\".36\" stop-color=\"#aebbb0\"/><stop offset=\".49\" stop-color=\"#e3e2c9\"/><stop offset=\".51\" stop-color=\"#536567\"/><stop offset=\"1\" stop-color=\"#243236\"/></linearGradient><linearGradient id=\"wNequipdf3db394562e7ca51f819673cloth\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#4d2932\"/><stop offset=\"1\" stop-color=\"#243236\"/></linearGradient><radialGradient id=\"wNequipdf3db394562e7ca51f819673soul\"><stop stop-color=\"#f0f6d7\"/><stop offset=\".22\" stop-color=\"#00F0FF\"/><stop offset=\"1\" stop-color=\"#00F0FF\" stop-opacity=\"0\"/></radialGradient><pattern id=\"wNequipdf3db394562e7ca51f819673hatch\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><path d=\"M-1 7L7 -1\" stroke=\"#e3e2c9\" stroke-width=\".6\" opacity=\".27\"/></pattern></defs><path d=\"M60 12L76 48V133L76 194L60 207L44 194V48Z\" fill=\"url(#wNequipdf3db394562e7ca51f819673steel)\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M60 19L45 48V190L60 200Z\" fill=\"#e3e2c9\" stroke=\"none\" stroke-width=\"1\" stroke-linejoin=\"round\" /><path d=\"M60 42V190\" fill=\"none\" stroke=\"#243236\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><path d=\"M62 48V181\" fill=\"none\" stroke=\"#00F0FF\" stroke-width=\"1.3\" stroke-linejoin=\"round\" opacity=\".65\"/><path d=\"M23 195L42 190L53 201H67L78 190L97 195L80 207L64 209H56L40 207Z\" fill=\"#c5ad77\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M31 195L26 181L39 190M89 195L94 181L81 190\" fill=\"#c5ad77\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M54 211H66L64 254H56Z\" fill=\"#4d2932\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M55 216L65 213\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 223L65 220\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 230L65 227\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 237L65 234\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 244L65 241\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 251L65 248\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M54 254L60 269L67 254L60 249Z\" fill=\"#c5ad77\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><circle cx=\"60\" cy=\"203\" r=\"3.5\" fill=\"#00F0FF\" /><path d=\"M45 52H58V184H45Z\" fill=\"url(#wNequipdf3db394562e7ca51f819673hatch)\" stroke=\"none\" stroke-width=\"1\" stroke-linejoin=\"round\" /></svg>",
+    "candidate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 280\" role=\"img\" aria-label=\"精錬・破呪の剣\"><defs><linearGradient id=\"wWF05CANDIDATEsteel\" x1=\"0\" x2=\"1\"><stop stop-color=\"#243236\"/><stop offset=\".36\" stop-color=\"#aebbb0\"/><stop offset=\".49\" stop-color=\"#e3e2c9\"/><stop offset=\".51\" stop-color=\"#536567\"/><stop offset=\"1\" stop-color=\"#243236\"/></linearGradient><linearGradient id=\"wWF05CANDIDATEcloth\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#315b57\"/><stop offset=\"1\" stop-color=\"#243236\"/></linearGradient><radialGradient id=\"wWF05CANDIDATEsoul\"><stop stop-color=\"#f0f6d7\"/><stop offset=\".22\" stop-color=\"#00F0FF\"/><stop offset=\"1\" stop-color=\"#00F0FF\" stop-opacity=\"0\"/></radialGradient><pattern id=\"wWF05CANDIDATEhatch\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><path d=\"M-1 7L7 -1\" stroke=\"#e3e2c9\" stroke-width=\".6\" opacity=\".27\"/></pattern></defs><path d=\"M60 12L79 48V133L79 140L75 145L79 150L79 194L60 207L41 194V48Z\" fill=\"url(#wWF05CANDIDATEsteel)\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M60 19L42 48V190L60 200Z\" fill=\"#e3e2c9\" stroke=\"none\" stroke-width=\"1\" stroke-linejoin=\"round\" /><path d=\"M60 42V190\" fill=\"none\" stroke=\"#243236\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><path d=\"M62 48V181\" fill=\"none\" stroke=\"#00F0FF\" stroke-width=\"1.3\" stroke-linejoin=\"round\" opacity=\".65\"/><path d=\"M29 195L42 190L53 201H67L78 190L91 195L80 207L64 209H56L40 207Z\" fill=\"#c5ad77\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M54 211H66L64 254H56Z\" fill=\"#315b57\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M55 216L65 213\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 223L65 220\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 230L65 227\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 237L65 234\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 244L65 241\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M55 251L65 248\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><path d=\"M54 254L60 269L67 254L60 249Z\" fill=\"#c5ad77\" stroke=\"#243236\" stroke-width=\"2\" stroke-linejoin=\"round\" /><circle cx=\"60\" cy=\"203\" r=\"3.5\" fill=\"#00F0FF\" /><path d=\"M54 70l-4 4l4 5\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"0.9\" stroke-linejoin=\"round\" /><path d=\"M54 88l-4 4l4 5\" fill=\"none\" stroke=\"#c5ad77\" stroke-width=\"0.9\" stroke-linejoin=\"round\" /><path d=\"M42 52H58V184H42Z\" fill=\"url(#wWF05CANDIDATEhatch)\" stroke=\"none\" stroke-width=\"1\" stroke-linejoin=\"round\" /></svg>"
+  },
+  "nativeArt": {
+    "enemy": "data:image/png;base64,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",
+    "shell": "data:image/png;base64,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",
+    "wisp": "data:image/png;base64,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"
+  },
+  "story": {
+    "sceneId": "NBO_TEXT_BEGIN",
+    "title": "下り道の入口",
+    "lines": [
+      {
+        "speaker": "PROTAGONIST",
+        "text": "魔王を追う。奪われた命の報いは、あいつに受けさせる。"
+      },
+      {
+        "speaker": "COMPANION_SOUL",
+        "text": "声は届いているね。歩く身体は一つでも、ここにいる。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "scope": "BATTLE_DISPLAY_DRAFTS_NOT_RUNTIME_OR_RELEASE_PASS",
+  "status": "COMPLETE",
+  "passed": true,
+  "baseCommit": "c46da6b",
+  "commands": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "passed": true
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+      "passed": true
+    }
+  ],
+  "provenanceTestsPassed": 15,
+  "battleDisplayContracts": [
+    {
+      "id": "zero-through-three-actors-keep-unique-ids",
+      "passed": true
+    },
+    {
+      "id": "basic-attack-and-defend-are-one-unexecuted-intent-with-correct-target",
+      "passed": true
+    },
+    {
+      "id": "skills-keep-canonical-cost-and-wait",
+      "passed": true
+    },
+    {
+      "id": "ally-targets-use-actor-ids-and-own-self-target",
+      "passed": true
+    },
+    {
+      "id": "directive-draft-is-attached-to-owner-action-and-survives-status",
+      "passed": true
+    },
+    {
+      "id": "pending-reservation-remains-unmodified-while-replacement-is-drafted",
+      "passed": true
+    },
+    {
+      "id": "reservation-cancellation-is-not-immediate",
+      "passed": true
+    },
+    {
+      "id": "directive-own-sp-shortage-is-distinct-from-owner-cost",
+      "passed": true
+    },
+    {
+      "id": "dispersed-actor-has-no-body-or-directive-choice",
+      "passed": true
+    },
+    {
+      "id": "owner-sp-shortage-keeps-zero-cost-basics",
+      "passed": true
+    },
+    {
+      "id": "vanished-target-never-substitutes-or-commits",
+      "passed": true
+    },
+    {
+      "id": "form-activation-is-one-owner-input-with-combined-cost",
+      "passed": true
+    },
+    {
+      "id": "return-to-basics-shows-attached-form-cost",
+      "passed": true
+    },
+    {
+      "id": "form-combined-shortage-and-recovering-keep-normal-actions",
+      "passed": true
+    },
+    {
+      "id": "active-form-dismissal-requires-explicit-normal-action",
+      "passed": true
+    },
+    {
+      "id": "resumed-window-clears-uncommitted-draft",
+      "passed": true
+    },
+    {
+      "id": "expanded-text-keeps-header-back-and-single-pinned-confirmation",
+      "passed": true
+    },
+    {
+      "id": "changed-display-party-never-substitutes-draft-receiver",
+      "passed": true
+    },
+    {
+      "id": "expanded-status-scales-unit-resource-text",
+      "passed": true
+    },
+    {
+      "id": "automatic-processing-has-no-manual-advance",
+      "passed": true
+    }
+  ],
+  "battleLayoutCases": 158,
+  "battleDimensionFailures": 0,
+  "cycleDisplayContracts": 12,
+  "cycleLayoutCases": 64,
+  "mapDisplayContracts": 9,
+  "mapLayoutCases": 12,
+  "baseLayoutCases": 320,
+  "baseDimensionFailures": 0,
+  "canonicalValues": {
+    "scope": "DECLARED_DISPLAY_VALUES_NOT_RUNTIME_PREDICTION",
+    "passed": true,
+    "checks": {
+      "abilityCosts": true,
+      "targetKinds": true,
+      "heroWaits": true,
+      "formCosts": true,
+      "formTuning": true,
+      "autonomy": true,
+      "undeadWaits": true,
+      "enemyIntent": true
+    }
+  },
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentsUnchanged": true,
+    "oldGraphDigest": "d5fbf56472b6550b73221d33be4fda7fee1b206540f3394eb00310b92c7a75bd",
+    "newGraphDigest": "0361dd0f30ad3c01b600672e0566475a01aaae9776ade83873863be9f5b83c5f"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 47,
+    "pictographScanPassed": true
+  },
+  "artifactSha256": {
+    "mockup-study.html": "e924c99098076a386c6597a06627bd7b6886f3d2fefe1d11dfc96378f01a6692",
+    "inputs.json": "133ac17942b803d072e02f48fab0e939efd8cb5193b4f5a7fec91a1e71040be2",
+    "fixture.json": "8b47fd29fa982e5e9655e5e9b1953dae357536599c4d7a80785268efc1c396b2",
+    "battle-check.json": "644862cae8e86f0f30b14f137e48c9cfcc793561144bcf185aba586a95f36101",
+    "cycle-check.json": "6c2c0604a9a8351ab901f6cd499f4ef11e69f36b75871cc80e91e7ef84ad3809",
+    "map-check.json": "253d2a512a737cca174e2b1d9a1a509ee20a6b85fe8ee83b3bdc200463b16c3d",
+    "layout-audit.json": "37ad37001fd2f18090f92a7e70abf9482e2a2504abd4cb80c42eda7ee56da637",
+    "battle-decisions.png": "deb44c565026653458b0bd8b15c3a6fd288cb1a7f0b4b1ee0c3f6efb5738f536",
+    "battle-boundaries.png": "25a9f79d7e7a3c11d9b12301eb9fcd0eba5a9f35a7fadc4af032efc31ae3f704"
+  },
+  "regressionInput": "ui-renewal-battle-20261114-07",
+  "finalInput": "ui-renewal-battle-20261114-08",
+  "finalChange": "Status unit resource text scales at 200 percent; numeric fixture bytes unchanged",
+  "taskStatus": "IN_PROGRESS",
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "notExecuted": [
+    "通常Runtimeの可否/戦闘/指示の正規実行",
+    "SaveStore・保存互換への新UI接続",
+    "同種3体・救援・全章/全人物の表示の合格",
+    "全動作・接触・音と静止代替の仕上げ",
+    "長い名称/操作別処理・失敗/準備確認の完成見本",
+    "実機/読み上げ/人手の理解・戦術・一周の評価"
+  ]
+}
