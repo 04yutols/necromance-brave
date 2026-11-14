@@ -1,0 +1,75 @@
+{
+  "scope": "WIREFRAME_LAYOUT_DRAFT_NOT_GAME_RUNTIME_OR_USABILITY_ACCEPTANCE",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "inputSha256": {
+    "contracts": "6b89fbf4291e6af69e142679349cef5de62b8d8ed4cc7f4bb6a968153d6bd3dc",
+    "template": "c0b69e594c42f6e67b9f79c3f122d9a8beee63b9bf0fa73fff3b22b41a8b9c8b",
+    "flows": "1df2969207d3196f94543ad0dff30d47f61ee5eb4bfbe472ddf74ef4b2e53fd9"
+  },
+  "htmlSha256": "13c53370e1b2705157c7a6a8b1caa2f6e097fdb438e077943ef18019098e1523",
+  "screenRoles": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+  ],
+  "states": [
+    "NORMAL",
+    "EMPTY",
+    "INSUFFICIENT",
+    "UNAVAILABLE",
+    "RESUMED",
+    "BUSY",
+    "ERROR"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "expandedViews": [
+    "B_SKILLS",
+    "B_TARGET",
+    "B_DIRECTIVE",
+    "B_ATTACHED",
+    "B_REPLACE",
+    "B_STATUS",
+    "B_FORM_READY",
+    "B_FORM_CONFIRM",
+    "B_FORM_ACTIVE",
+    "B_FORM_RELEASE",
+    "B_FORM_RECOVER",
+    "P_PREP",
+    "P_RECOVER",
+    "E_LIST",
+    "E_COMPARE",
+    "E_UPGRADE",
+    "E_DISMANTLE",
+    "R_LIST",
+    "R_FORMATION",
+    "R_RECONSTRUCT",
+    "R_POLICY",
+    "P_RETURN",
+    "F_ENCOUNTER",
+    "F_RETURN",
+    "B_RETREAT"
+  ]
+}

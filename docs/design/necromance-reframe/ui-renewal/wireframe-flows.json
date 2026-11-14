@@ -1,0 +1,976 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "WIREFRAME_EXPANSION_AND_RETURN_DESIGN_NOT_GAME_RUNTIME",
+  "rulesetVersion": null,
+  "normalSaveInjectionAllowed": false,
+  "commandExecution": false,
+  "defaultContext": {
+    "originRole": "S04",
+    "selectedDestinationId": "D1_ENTRY",
+    "selectedItemId": "WF_ITEM_01",
+    "selectedActorId": "WF_UNDEAD_02",
+    "draftAbilityId": "NRA_HERO_BREAK",
+    "draftTargetId": "WF_ENEMY_01",
+    "draftDirective": null
+  },
+  "contextPurpose": "比較専用の仮ID。通常保存/獲得/敵/個体を生成しない",
+  "abilitySamples": [
+    {
+      "id": "NRA_HERO_BREAK",
+      "name": "誓いの突破",
+      "sp": 15
+    },
+    {
+      "id": "NRA_BIND",
+      "name": "縛魂の楔",
+      "sp": 12
+    },
+    {
+      "id": "NRA_PURSUIT",
+      "name": "骨牙の追撃",
+      "sp": 12
+    },
+    {
+      "id": "NRA_HERO_ATTACK",
+      "sp": 0,
+      "name": "武器攻撃"
+    },
+    {
+      "id": "NRA_HERO_DEFEND",
+      "sp": 0,
+      "name": "身構え"
+    }
+  ],
+  "sampleScope": "習得・装着済みと仮定した表示見本。通常進行での到達実証ではない",
+  "views": [
+    {
+      "id": "B_SKILLS",
+      "role": "S07",
+      "title": "技を選ぶ",
+      "rows": [
+        [
+          "誓いの突破",
+          "15 SP / 敵一体 / 待ち：正規予測"
+        ],
+        [
+          "縛魂の楔",
+          "12 SP / 敵一体 / 待ち：正規予測"
+        ],
+        [
+          "習得済み・装着済みの技だけを表示",
+          "費用と使えない理由を技のそばへ"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "誓いの突破",
+          "to": "B_TARGET"
+        },
+        {
+          "label": "通常行動へ",
+          "to": "BASE"
+        }
+      ],
+      "abilityId": "NRA_HERO_BREAK",
+      "commitOps": [],
+      "boundary": "LOCAL_VIEW"
+    },
+    {
+      "id": "B_TARGET",
+      "role": "S07",
+      "title": "対象と実行",
+      "rows": [
+        [
+          "誓いの突破",
+          "15 SP / 待ち：正規予測"
+        ],
+        [
+          "対象：敵一体",
+          "戦場の対象も同じ枠で強調"
+        ],
+        [
+          "添える指示：なし",
+          "編集しても本人の技・対象は保持"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "実行する",
+          "to": "COMMIT",
+          "operation": "ACT_TACTICAL"
+        },
+        {
+          "label": "指示を添える",
+          "to": "B_DIRECTIVE"
+        },
+        {
+          "label": "技を選び直す",
+          "to": "B_SKILLS"
+        }
+      ],
+      "abilityId": "NRA_HERO_BREAK",
+      "commitOps": [
+        "ACT_TACTICAL",
+        "ACT_FORM"
+      ],
+      "boundary": "ONE_OWNER_ACTION",
+      "retains": [
+        "draftAbilityId",
+        "draftTargetId",
+        "draftDirective"
+      ]
+    },
+    {
+      "id": "B_DIRECTIVE",
+      "role": "S07",
+      "title": "指示の下書き",
+      "rows": [
+        [
+          "配備中の死霊 → 固有行動 → 対象",
+          "離散・待機中の個体は指示先にしない"
+        ],
+        [
+          "骨牙の追撃",
+          "12 SP / 死霊本人が自然手番で支払う"
+        ],
+        [
+          "次の自然な手番への予約",
+          "ここでは手番を使わず、即時実行もしない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "行動へ添える",
+          "to": "B_ATTACHED"
+        },
+        {
+          "label": "現在の予約と比較",
+          "to": "B_REPLACE"
+        },
+        {
+          "label": "対象選択へ戻る",
+          "to": "B_TARGET"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_DRAFT",
+      "retains": [
+        "draftAbilityId",
+        "draftTargetId"
+      ]
+    },
+    {
+      "id": "B_ATTACHED",
+      "role": "S07",
+      "title": "技と指示を確認",
+      "rows": [
+        [
+          "誓いの突破 → 敵一体",
+          "15 SP / 待ち：正規予測"
+        ],
+        [
+          "添える指示：配備個体の骨牙の追撃",
+          "死霊の次の自然手番で実行。追加手番なし"
+        ],
+        [
+          "技・対象・指示を一入力で再検査",
+          "本人行動が不正なら指示も確定しない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "実行する",
+          "to": "COMMIT",
+          "operation": "ACT_TACTICAL"
+        },
+        {
+          "label": "指示を編集",
+          "to": "B_DIRECTIVE"
+        },
+        {
+          "label": "状況を見る",
+          "to": "B_STATUS"
+        }
+      ],
+      "commitOps": [
+        "ACT_TACTICAL",
+        "ACT_FORM"
+      ],
+      "boundary": "ONE_OWNER_ACTION",
+      "retains": [
+        "draftAbilityId",
+        "draftTargetId",
+        "draftDirective"
+      ]
+    },
+    {
+      "id": "B_REPLACE",
+      "role": "S07",
+      "title": "予約の置き換え",
+      "rows": [
+        [
+          "現在：配備個体への予約一件",
+          "保存済みの実行待ち"
+        ],
+        [
+          "新しい下書き：選んだ行動と対象",
+          "まだ保存していない"
+        ],
+        [
+          "本人行動の確定時に旧予約を置き換える",
+          "未実行予約は編成全体で一件"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "置換案を添える",
+          "to": "B_ATTACHED"
+        },
+        {
+          "label": "元の予約を維持",
+          "to": "B_TARGET"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_DRAFT"
+    },
+    {
+      "id": "B_STATUS",
+      "role": "S07",
+      "title": "戦況と状態",
+      "rows": [
+        [
+          "予兆・対象・行動順",
+          "公開済みの情報だけを見る"
+        ],
+        [
+          "配備個体のHP/SP・方針・予約",
+          "個体IDに対応した現在状態"
+        ],
+        [
+          "状態異常・期限と失効理由",
+          "内部耐性や未来抽選は表示しない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "選択へ戻る",
+          "to": "HISTORY"
+        },
+        {
+          "label": "本人の形態",
+          "to": "B_FORM_READY"
+        },
+        {
+          "label": "撤退を確認",
+          "to": "B_RETREAT"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_VIEW",
+      "retains": [
+        "draftAbilityId",
+        "draftTargetId",
+        "draftDirective"
+      ]
+    },
+    {
+      "id": "B_FORM_READY",
+      "role": "S07",
+      "title": "本人の魔神化",
+      "rows": [
+        [
+          "発動可能（習得済みの状態見本）",
+          "本人の通常行動に起動を添える"
+        ],
+        [
+          "起動 20 SP ＋ 選んだ技のSP",
+          "合計の可否は正規Runtimeから表示"
+        ],
+        [
+          "起動を含め本人3機会",
+          "追加手番・全快・指示枠の追加はない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "起動案を添える",
+          "to": "B_FORM_CONFIRM"
+        },
+        {
+          "label": "選択へ戻る",
+          "to": "B_ATTACHED"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_DRAFT"
+    },
+    {
+      "id": "B_FORM_CONFIRM",
+      "role": "S07",
+      "title": "本人行動と起動",
+      "rows": [
+        [
+          "誓いの突破 → 選択対象",
+          "技と起動の合計SPを確認"
+        ],
+        [
+          "指示の下書きも同じ入力へ",
+          "合計資源/資格/対象を正規Runtimeが一括検査"
+        ],
+        [
+          "同じ本人の一形態",
+          "魂の不可逆な物語状態と通常負荷は別"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "起動して実行",
+          "to": "COMMIT",
+          "operation": "ACT_FORM"
+        },
+        {
+          "label": "起動案を外す",
+          "to": "B_ATTACHED"
+        }
+      ],
+      "commitOps": [
+        "ACT_FORM"
+      ],
+      "boundary": "ONE_OWNER_ACTION"
+    },
+    {
+      "id": "B_FORM_ACTIVE",
+      "role": "S07",
+      "title": "魔神化中と解除",
+      "rows": [
+        [
+          "本人の残り機会を表示",
+          "保存された持続を読み、閲覧で減らさない"
+        ],
+        [
+          "通常技に任意解除を添えられる",
+          "無料行動・返金・順番の初期化はない"
+        ],
+        [
+          "解除後は通常行動で回復",
+          "親友の永久寿命を削るゲージは作らない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "解除案を確認",
+          "to": "B_FORM_RELEASE"
+        },
+        {
+          "label": "技の選択へ",
+          "to": "B_SKILLS"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_DRAFT"
+    },
+    {
+      "id": "B_FORM_RELEASE",
+      "role": "S07",
+      "title": "通常行動と解除",
+      "rows": [
+        [
+          "合法な通常技と対象",
+          "通常行動に任意解除を添える"
+        ],
+        [
+          "返金・無料手番は発生しない",
+          "解除は本人の同じ入力として扱う"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "解除して実行",
+          "to": "COMMIT",
+          "operation": "ACT_FORM"
+        },
+        {
+          "label": "戻る",
+          "to": "B_FORM_ACTIVE"
+        }
+      ],
+      "commitOps": [
+        "ACT_FORM"
+      ],
+      "boundary": "ONE_OWNER_ACTION"
+    },
+    {
+      "id": "B_FORM_RECOVER",
+      "role": "S07",
+      "title": "形態の回復中",
+      "rows": [
+        [
+          "通常行動あと残り回数",
+          "正規状態を読む。閲覧や他者の手番で減らさない"
+        ],
+        [
+          "起動・永久寿命の消費なし",
+          "本人の合法な通常行動を選ぶ"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "通常行動へ",
+          "to": "BASE"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_VIEW"
+    },
+    {
+      "id": "P_PREP",
+      "role": "S04",
+      "title": "出発前に整える",
+      "rows": [
+        [
+          "出発先：選択済みの地点",
+          "準備中も選んだ地点を保持"
+        ],
+        [
+          "本人の回復・配備の再構成",
+          "回復/再構成は別々に確定する"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "武具を整える",
+          "to": "E_LIST"
+        },
+        {
+          "label": "死霊を整える",
+          "to": "R_LIST"
+        },
+        {
+          "label": "回復を確認",
+          "to": "P_RECOVER"
+        },
+        {
+          "label": "出発確認へ",
+          "to": "BASE"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_VIEW",
+      "retains": [
+        "selectedDestinationId",
+        "originRole"
+      ]
+    },
+    {
+      "id": "P_RECOVER",
+      "role": "S04",
+      "title": "安全点で回復",
+      "rows": [
+        [
+          "主人公と離散していない死霊のHP/SP",
+          "離散個体の再構成とは別操作"
+        ],
+        [
+          "現在の安全点で回復可能か確認",
+          "帰還や画面を閉じただけでは回復しない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "回復する",
+          "to": "COMMIT",
+          "operation": "RECOVER"
+        },
+        {
+          "label": "準備へ戻る",
+          "to": "P_PREP"
+        }
+      ],
+      "commitOps": [
+        "RECOVER"
+      ],
+      "boundary": "DOMAIN_COMMAND",
+      "retains": [
+        "selectedDestinationId"
+      ]
+    },
+    {
+      "id": "E_LIST",
+      "role": "S11",
+      "title": "武具を選ぶ",
+      "rows": [
+        [
+          "部位：主武器 / 他の部位へ切替",
+          "実際の所持品だけを絞り込む"
+        ],
+        [
+          "装着中の品 / 選択した候補",
+          "表示名でなく安定した品IDで保持"
+        ],
+        [
+          "候補の名称が長くても折り返す",
+          "品を選んだだけでは装着しない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "比較を見る",
+          "to": "E_COMPARE"
+        },
+        {
+          "label": "強化を確認",
+          "to": "E_UPGRADE"
+        },
+        {
+          "label": "出発確認へ",
+          "to": "DEPARTURE"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_VIEW",
+      "retains": [
+        "selectedItemId",
+        "selectedDestinationId",
+        "scrollAnchor"
+      ]
+    },
+    {
+      "id": "E_COMPARE",
+      "role": "S11",
+      "title": "変更前と変更後",
+      "rows": [
+        [
+          "装着中 → 選択した品",
+          "比較時は両方の品と部位を同じ面へ"
+        ],
+        [
+          "変化する能力 / 詳細18能力",
+          "比較と総合能力は正規Rulesの投影"
+        ],
+        [
+          "費用と条件を実行前に示す",
+          "選択品が消えたら確定を止め一覧へ"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "装着する",
+          "to": "COMMIT",
+          "operation": "EQUIP_ITEM"
+        },
+        {
+          "label": "一覧に戻る",
+          "to": "E_LIST"
+        },
+        {
+          "label": "出発確認へ",
+          "to": "DEPARTURE"
+        }
+      ],
+      "commitOps": [
+        "EQUIP_ITEM"
+      ],
+      "boundary": "DOMAIN_COMMAND",
+      "retains": [
+        "selectedItemId",
+        "selectedDestinationId"
+      ]
+    },
+    {
+      "id": "E_UPGRADE",
+      "role": "S11",
+      "title": "強化を確定する前に",
+      "rows": [
+        [
+          "対象品 / 現在の強化段階 → 次",
+          "対象IDを保持する"
+        ],
+        [
+          "費用 Col・研究残滓 / 現在所持",
+          "正規Rulesから必要量と不足を並べる"
+        ],
+        [
+          "強化後の差分と上限",
+          "素材消費はこの確定操作だけ"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "強化する",
+          "to": "COMMIT",
+          "operation": "UPGRADE_ITEM"
+        },
+        {
+          "label": "比較へ戻る",
+          "to": "E_COMPARE"
+        }
+      ],
+      "commitOps": [
+        "UPGRADE_ITEM"
+      ],
+      "boundary": "DOMAIN_COMMAND"
+    },
+    {
+      "id": "E_DISMANTLE",
+      "role": "S11",
+      "title": "品を分解する",
+      "rows": [
+        [
+          "失う品：選択した対象ID",
+          "装着品は保護され分解不可"
+        ],
+        [
+          "失う品と還元内容を確認",
+          "正規Rulesの還元を表示"
+        ],
+        [
+          "元の品は失われる",
+          "一覧の選択を勝手に次の品へ移して再実行しない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "この品を分解",
+          "to": "COMMIT",
+          "operation": "DISMANTLE_ITEM"
+        },
+        {
+          "label": "やめる",
+          "to": "E_LIST"
+        }
+      ],
+      "commitOps": [
+        "DISMANTLE_ITEM"
+      ],
+      "boundary": "DOMAIN_COMMAND"
+    },
+    {
+      "id": "R_LIST",
+      "role": "S12",
+      "title": "個体を選ぶ",
+      "rows": [
+        [
+          "配備0〜3体 / 所持は出撃込み12体",
+          "同種の別個体もIDと呼称で区別"
+        ],
+        [
+          "配備・待機・離散で絞り込む",
+          "戦闘中の待機交代は提供しない"
+        ],
+        [
+          "一覧の閲覧位置を保持する",
+          "個体を選んでも編成は未確定"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "編成を編集",
+          "to": "R_FORMATION"
+        },
+        {
+          "label": "同じ核から再構成",
+          "to": "R_RECONSTRUCT"
+        },
+        {
+          "label": "出発確認へ",
+          "to": "DEPARTURE"
+        }
+      ],
+      "commitOps": [],
+      "boundary": "LOCAL_VIEW",
+      "retains": [
+        "selectedActorId",
+        "selectedDestinationId",
+        "scrollAnchor"
+      ]
+    },
+    {
+      "id": "R_FORMATION",
+      "role": "S12",
+      "title": "配備を編集",
+      "rows": [
+        [
+          "主人公 ＋ 死霊0〜3体",
+          "0体/1体/2体も合法"
+        ],
+        [
+          "配備枠と待機個体を比較",
+          "同じ核の二重配備はしない"
+        ],
+        [
+          "離散中は再構成が必要",
+          "同じ遠征へ再投入する操作は出さない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "編成を確定",
+          "to": "COMMIT",
+          "operation": "PREPARE"
+        },
+        {
+          "label": "個体一覧へ",
+          "to": "R_LIST"
+        },
+        {
+          "label": "出発確認へ",
+          "to": "DEPARTURE"
+        }
+      ],
+      "commitOps": [
+        "PREPARE"
+      ],
+      "boundary": "DOMAIN_COMMAND",
+      "retains": [
+        "selectedActorId",
+        "selectedDestinationId"
+      ]
+    },
+    {
+      "id": "R_RECONSTRUCT",
+      "role": "S12",
+      "title": "同じ個体を再構成",
+      "rows": [
+        [
+          "選択個体：離散 / 同じ核・個体ID",
+          "同じ成長・履歴を引き継ぐ"
+        ],
+        [
+          "安全点で無料の再構成",
+          "新しい死体や親友の魂を要求しない"
+        ],
+        [
+          "再構成から獲得/経験/報酬を作らない",
+          "ロードだけで身体を戻さない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "再構成する",
+          "to": "COMMIT",
+          "operation": "RECONSTRUCT"
+        },
+        {
+          "label": "一覧へ戻る",
+          "to": "R_LIST"
+        }
+      ],
+      "commitOps": [
+        "RECONSTRUCT"
+      ],
+      "boundary": "DOMAIN_COMMAND",
+      "retains": [
+        "selectedActorId",
+        "selectedDestinationId"
+      ]
+    },
+    {
+      "id": "R_POLICY",
+      "role": "S12",
+      "title": "方針と固有行動",
+      "rows": [
+        [
+          "攻勢 / 防護 / 妨害",
+          "安全点の方針と戦闘内の変更を分ける"
+        ],
+        [
+          "種の固有行動と特性",
+          "同じ成長・資格から合法な候補を投影"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "方針を確定",
+          "to": "COMMIT",
+          "operation": "PREPARE_TACTICS"
+        },
+        {
+          "label": "個体一覧へ",
+          "to": "R_LIST"
+        }
+      ],
+      "commitOps": [
+        "PREPARE_TACTICS"
+      ],
+      "boundary": "DOMAIN_COMMAND"
+    },
+    {
+      "id": "P_RETURN",
+      "role": "S04",
+      "title": "準備から出発確認へ",
+      "rows": [
+        [
+          "同じ選択地点へ復帰",
+          "準備の確定後は現在HP/SPと配備を再表示"
+        ],
+        [
+          "選択品・個体・地点を再検査",
+          "消えた候補を別対象へ自動置換しない"
+        ],
+        [
+          "行き先が不適合なら理由と選び直し",
+          "複数コマンドを暗黙に出発へ束ねない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "出発を確定",
+          "to": "COMMIT",
+          "operation": "OPENING_MOVE"
+        },
+        {
+          "label": "準備を続ける",
+          "to": "P_PREP"
+        }
+      ],
+      "commitOps": [
+        "OPENING_MOVE",
+        "CAMPAIGN_ENTER"
+      ],
+      "boundary": "DOMAIN_COMMAND",
+      "retains": [
+        "selectedDestinationId",
+        "originRole"
+      ]
+    },
+    {
+      "id": "F_ENCOUNTER",
+      "role": "S05",
+      "title": "遭遇の確認",
+      "rows": [
+        [
+          "選んだ正規の遭遇",
+          "敵の公開情報と目的を確認"
+        ],
+        [
+          "消耗を踏まえ準備を選ぶ",
+          "由来不明の種や未開示の真相は表示しない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "戦闘を始める",
+          "to": "COMMIT",
+          "operation": "OPENING_ENCOUNTER"
+        },
+        {
+          "label": "現地へ戻る",
+          "to": "BASE"
+        }
+      ],
+      "commitOps": [
+        "OPENING_ENCOUNTER",
+        "CAMPAIGN_HUNT",
+        "CAMPAIGN_CONFRONT"
+      ],
+      "boundary": "DOMAIN_COMMAND"
+    },
+    {
+      "id": "F_RETURN",
+      "role": "S05",
+      "title": "帰還を確認",
+      "rows": [
+        [
+          "確かめた帰路から帰還",
+          "未決の身体がある場合は先に判断"
+        ],
+        [
+          "帰還だけでは回復しない",
+          "成果から回復/再構成/次の準備へ"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "帰還する",
+          "to": "COMMIT",
+          "operation": "RETURN"
+        },
+        {
+          "label": "現地にとどまる",
+          "to": "BASE"
+        }
+      ],
+      "commitOps": [
+        "RETURN",
+        "CAMPAIGN_RETURN"
+      ],
+      "boundary": "DOMAIN_COMMAND"
+    },
+    {
+      "id": "B_RETREAT",
+      "role": "S07",
+      "title": "戦闘から退く",
+      "rows": [
+        [
+          "利用できる本人手番で撤退",
+          "戦闘の決着と退避先は正規Runtimeが決める"
+        ],
+        [
+          "撤退と拠点帰還は別",
+          "勝利報酬や回復を作らない"
+        ]
+      ],
+      "actions": [
+        {
+          "label": "戦闘から退く",
+          "to": "COMMIT",
+          "operation": "RETREAT"
+        },
+        {
+          "label": "戦闘に戻る",
+          "to": "BASE"
+        }
+      ],
+      "commitOps": [
+        "RETREAT"
+      ],
+      "boundary": "DOMAIN_COMMAND"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "BATTLE_CHOOSE",
+      "views": [
+        "B_SKILLS",
+        "B_TARGET",
+        "B_DIRECTIVE",
+        "B_ATTACHED"
+      ],
+      "commit": "ACT_TACTICAL",
+      "invariant": "選択/予約は下書き、本人一行動に一括確定"
+    },
+    {
+      "id": "BATTLE_FORM",
+      "views": [
+        "B_FORM_READY",
+        "B_FORM_CONFIRM"
+      ],
+      "commit": "ACT_FORM",
+      "invariant": "本人の同じ合法行動へ起動を添える"
+    },
+    {
+      "id": "EQUIP_RETURN",
+      "views": [
+        "P_PREP",
+        "E_LIST",
+        "E_COMPARE",
+        "P_RETURN"
+      ],
+      "commit": "EQUIP_ITEM",
+      "invariant": "品/地点を保持。出発は別の明示確定"
+    },
+    {
+      "id": "RECONSTRUCT_RETURN",
+      "views": [
+        "P_PREP",
+        "R_LIST",
+        "R_RECONSTRUCT",
+        "P_RETURN"
+      ],
+      "commit": "RECONSTRUCT",
+      "invariant": "同じ核/個体から安全点で再構成。地点候補を保持"
+    }
+  ],
+  "availabilitySource": "AUTHORED_STATE_FIXTURES_NOT_GAME_RULES"
+}

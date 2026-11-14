@@ -1,0 +1,27 @@
+/* UR-05 composition studies only. No game rules, fixed screen ratios or live UI dependency. */
+@layer nb-study {
+ .nb-study{--ink:#101a1e;--surface:#1c2a30;--paper:#efe8d9;--muted:#a7b8bc;--gold:#d8b375;--link:#8bc7bc;--danger:#e69386;--edge:#43565d;--space:8px;color:var(--paper);background:var(--ink);font:16px/1.5 'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;color-scheme:dark}
+ .nb-study *{box-sizing:border-box}
+ .nb-study h1,.nb-study h2{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-weight:500;line-height:1.35}
+ .nb-study h1{font-size:1.75rem}.nb-study h2{font-size:1.25rem}
+ .nb-study p{margin:0 0 1em}.nb-study img{max-width:100%}
+ .nb-study button{font:inherit;min-height:44px;padding:10px 16px;border:1px solid var(--edge);background:var(--surface);color:var(--paper);cursor:pointer}
+ .nb-study button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+ .nb-study button:disabled{color:var(--muted);border-style:dashed;cursor:default}
+ .nb-study .primary{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+ .nb-study .secondary{background:transparent;border-color:var(--edge)}
+ .nb-study .danger{color:var(--danger);border-color:var(--danger)}
+ .nb-study .frame{height:100dvh;max-width:440px;display:flex;flex-direction:column;margin-inline:auto;isolation:isolate}
+ .nb-study .heading{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--edge)}
+ .nb-study .content{flex:1;min-height:0;overflow:auto;padding:16px}
+ .nb-study .controls{flex:none;padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid var(--edge)}
+ .nb-study .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+ .nb-study .label{font-size:.875rem;color:var(--muted)}
+ .nb-study .numbers{font-variant-numeric:tabular-nums}
+ .nb-study .comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-block:1px solid var(--edge);padding-block:16px}
+ .nb-study .selection{border-inline-start:3px solid var(--gold);padding-inline-start:12px}
+ .nb-study .reason{border-inline-start:3px solid var(--danger);padding:8px 12px;background:var(--surface)}
+ .nb-study .pixel{image-rendering:pixelated;object-fit:contain}
+ .nb-study .commit-summary{font-size:.875rem;border-bottom:1px solid var(--edge);padding-bottom:8px;margin-bottom:12px}
+ @media(prefers-reduced-motion:reduce){.nb-study *{animation:none!important;transition:none!important}}
+}

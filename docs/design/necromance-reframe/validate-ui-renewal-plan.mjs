@@ -116,6 +116,28 @@ if(tasks.get('UR-02')?.evidence.includes('docs/design/necromance-reframe/ui-rene
     if(screen.implementation!=='NOT_IMPLEMENTED_NEW_UI')errors.push(screen.id+': design cannot claim implemented UI');
   }
 }
+if(tasks.get('UR-04')?.status==='DONE'){
+  const base='docs/design/necromance-reframe/ui-renewal/';
+  const flows=await json(base+'wireframe-flows.json'),wires=await json(base+'wireframe-contracts.json');
+  if(flows.rulesetVersion!==null||flows.normalSaveInjectionAllowed!==false||flows.commandExecution!==false)errors.push('Wireframe flows cannot issue a game version/save/command');
+  if(JSON.stringify(wires.screens.map(s=>s.id))!==JSON.stringify(expectedScreens)||JSON.stringify(wires.viewports)!==JSON.stringify([{width:320,height:568},{width:390,height:844}]))errors.push('Wireframe roles or dimensions differ');
+  const views=new Set(flows.views.map(v=>v.id));
+  const special=new Set(['BASE','COMMIT','DEPARTURE','HISTORY','ORIGIN','NONE']);
+  const runtime=await read('packages/core-runtime/src/necromance/NecromanceRuntime.ts');
+  const operations=new Set([...runtime.matchAll(/\b([A-Z][A-Z0-9_]+): \[/g)].map(m=>m[1]));
+  if(views.size!==flows.views.length||!flows.journeys?.length)errors.push('Duplicate wireframe view or missing journey');
+  for(const view of flows.views){
+    if(!expectedScreens.includes(view.role)||!view.title||!view.rows?.length||!view.actions?.length||!view.boundary)errors.push('Incomplete wireframe view: '+view.id);
+    for(const op of view.commitOps??[])if(!operations.has(op)||op.startsWith('AUDIT_'))errors.push('Invalid wireframe operation: '+op);
+    for(const action of view.actions??[]){
+      if(!special.has(action.to)&&!views.has(action.to)&&!expectedScreens.some(s=>'ROLE:'+s===action.to))errors.push('Unknown wireframe destination: '+action.to);
+      if(action.operation&&!(view.commitOps??[]).includes(action.operation))errors.push('Wireframe action outside declared boundary: '+view.id);
+    }
+  }
+  for(const journey of flows.journeys??[])if(journey.views.some(id=>!views.has(id))||!operations.has(journey.commit)||!journey.invariant)errors.push('Invalid wireframe journey: '+journey.id);
+  for(const screen of wires.screens)if(wires.states.some(state=>!screen.stateNotes[state]))errors.push('Incomplete wireframe states: '+screen.id);
+  for(const path of ['wireframe-flows.json','wireframe-review.md','mockup-brief.md','mockup-foundation.css'])await reference(base+path);
+}
 const shortPath=path=>path.replace('docs/design/necromance-reframe/','');
 const progress=[
   '# 全画面刷新の進捗（自動生成）','',
@@ -134,5 +156,6 @@ try{if(await read(progressPath)!==progress)errors.push('Stale progress view: reg
 const registry=await json('docs/specs/necromance_provenance_registry.json');
 for(const path of ['docs/design/necromance-reframe/ui-renewal/reference-observations.json','docs/design/necromance-reframe/ui-renewal/portrait-options.md','docs/design/necromance-reframe/ui-renewal/interaction-architecture.md','docs/design/necromance-reframe/ui-renewal/screen-contracts.json',progressPath,planPath,plan.roadmap,plan.rubric,plan.screenInventory,plan.referenceCatalog,'docs/design/necromance-reframe/ui-renewal/decisions.md','docs/design/necromance-reframe/ui-renewal/reference-study.md'])if(!registry.documents.includes(path))errors.push('Unregistered design authority: '+path);
 if(!registry.buildInputs.includes('docs/design/necromance-reframe/validate-ui-renewal-plan.mjs'))errors.push('Unregistered validator');
+if(tasks.get('UR-04')?.status==='DONE')for(const path of ['wireframe-flows.json','wireframe-contracts.json','wireframe-study.html','wireframe-review.md','mockup-brief.md','mockup-foundation.css'])if(!registry.documents.includes('docs/design/necromance-reframe/ui-renewal/'+path))errors.push('Unregistered wireframe authority: '+path);
 console.log(JSON.stringify({scope:plan.scope,revision:plan.revision,passed:!errors.length,taskCount:tasks.size,screenRoles:plan.screens.length,current:current.map(t=>({id:t.id,title:t.title,status:t.status,nextAction:t.nextAction})),ready:ready.map(t=>t.id),statusCounts:Object.fromEntries(states.map(s=>[s,plan.tasks.filter(t=>t.status===s).length])),quality:plan.qualityEvaluation,errors},null,2));
 if(errors.length)process.exitCode=1;

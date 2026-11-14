@@ -364,7 +364,11 @@
     "docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png",
     "docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png",
     "docs/design/necromance-reframe/ui-renewal/wireframe-contracts.json",
-    "docs/design/necromance-reframe/ui-renewal/wireframe-study.html"
+    "docs/design/necromance-reframe/ui-renewal/wireframe-study.html",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-flows.json",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-review.md",
+    "docs/design/necromance-reframe/ui-renewal/mockup-brief.md",
+    "docs/design/necromance-reframe/ui-renewal/mockup-foundation.css"
   ],
   "components": [
     {

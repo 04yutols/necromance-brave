@@ -1,0 +1,103 @@
+{
+  "scope": "WIREFRAME_DESIGN_VERIFICATION_NOT_GAME_RUNTIME_OR_RELEASE_PASS",
+  "passed": true,
+  "baseCommit": "24c2cb1f67d6b43cd68d463dc92bcbbb7a21870e",
+  "commands": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "passed": true
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+      "passed": true
+    }
+  ],
+  "provenanceTestsPassed": 15,
+  "layout": {
+    "screenRoles": 16,
+    "expandedViews": 25,
+    "states": 7,
+    "viewports": [
+      {
+        "width": 320,
+        "height": 568
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "textScale": [
+      1,
+      2
+    ],
+    "layoutCases": 1148,
+    "flowChecks": [
+      "direct-NRA_HERO_ATTACK",
+      "direct-NRA_HERO_DEFEND",
+      "free-basic-with-sp-shortage",
+      "ownership-full-alternatives",
+      "operation-specific-shortage",
+      "storage-error-recovery",
+      "battle-status-return-retains-draft",
+      "resume-clears-uncommitted-drafts",
+      "E_LIST-departure-context",
+      "R_LIST-departure-context",
+      "empty-title-keeps-new-start",
+      "invalid-destination-not-confirmable",
+      "unsupported-save-keeps-original",
+      "pending-body-read-only-comparison",
+      "battle-escape-requires-explicit-retreat",
+      "closing-body-does-not-resolve-choice",
+      "large-text-target-cost-summary-visible",
+      "normal-battle-first-view"
+    ]
+  },
+  "abilitySamplesFromCanonicalRules": 5,
+  "markdownReferences": 62,
+  "productionComponentsUnchanged": true,
+  "productionSourceDigestUnchanged": true,
+  "nbGcPlanBytesUnchanged": true,
+  "graphDigest": "836ce9db43ba03ef3d0e0d4874beb2a2aa131e61035a0557d8cf01f5c8c74ab8",
+  "rulesetIssued": false,
+  "normalSaveCreated": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "notExecuted": [
+    "Player/first-time UX evaluation",
+    "Physical iPhone Safari",
+    "New production UI and saves",
+    "New headless battle trials",
+    "Finished high-fidelity mockups",
+    "Audio/motion quality review"
+  ],
+  "sourceHashes": {
+    "CURRENT_WORK.md": "0a8c4ee6a36235fe74c78d1e806ece00c667c8e5edb3fa302a6b2db9bbcc8f42",
+    "docs/design/necromance-reframe/ui-renewal-tasks.json": "b2c493bfdcef12e3539d1d9ffff5d62acb3ef8905bf10d64358bdb9c0ea36753",
+    "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs": "53f896f312822c92e6eb3162f7f657321c322cbaebebb8507a11253432b8d8fd",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-contracts.json": "6b89fbf4291e6af69e142679349cef5de62b8d8ed4cc7f4bb6a968153d6bd3dc",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-flows.json": "1df2969207d3196f94543ad0dff30d47f61ee5eb4bfbe472ddf74ef4b2e53fd9",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-study.html": "c0b69e594c42f6e67b9f79c3f122d9a8beee63b9bf0fa73fff3b22b41a8b9c8b",
+    "docs/design/necromance-reframe/ui-renewal/render-wireframe-study.mjs": "1be0112cf221d406cff51f33c6a1567110bb0a51b111b94be4c5768e1d84a66b",
+    "docs/design/necromance-reframe/ui-renewal/wireframe-review.md": "97ea5e6192c10aab0e4dee9b48355a85b4ccd9296cd83ac25ddeba1cfb59d209",
+    "docs/design/necromance-reframe/ui-renewal/mockup-brief.md": "1b3dde5b5ea11ee41247f7db7f519d3956677a975fa14647dff06b35bbebb836",
+    "docs/design/necromance-reframe/ui-renewal/mockup-foundation.css": "fcdd963fe07768397b6d850dc609a2b9a5a3e02c3695704cc3621bee4de90882"
+  }
+}

@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-14-ur04-wireframes-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-14-ur05-mockup-foundation-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -12,8 +12,8 @@
 | UR-01 | 参考作品と現行体験の比較調査 | DONE | UR-00 |
 | UR-02 | 冒険一周の情報設計 | DONE | UR-01 |
 | UR-03 | 世界観と造形・演出の方向性 | DONE | UR-02 |
-| UR-04 | 全画面のワイヤーフレーム | IN_PROGRESS | UR-02, UR-03 |
-| UR-05 | 全画面の完成見本 | NOT_STARTED | UR-04 |
+| UR-04 | 全画面のワイヤーフレーム | DONE | UR-02, UR-03 |
+| UR-05 | 全画面の完成見本 | IN_PROGRESS | UR-04 |
 | UR-06 | 冒険一周の操作試作 | NOT_STARTED | UR-05 |
 | UR-07 | 試作の人手評価と設計修正 | NOT_STARTED | UR-06 |
 | UR-08 | 新しい画面基盤と操作契約 | NOT_STARTED | UR-07 |
@@ -27,21 +27,21 @@
 
 ## 現在の作業と次の行動
 
-**UR-04 全画面のワイヤーフレーム**
+**UR-05 全画面の完成見本**
 
-全16領域の配置初版を基に、戦闘と準備の詳細展開・状態差・小画面の密度を点検する
+線画と造形の基準から、拠点・準備・探索・戦闘・帰還の5場面を実データ相当の内容で完成見本へ描く
 
 残件:
 
-- 16領域×7状態の初版を320/390で点検し、必須情報と操作の優先順位を修正する
-- 技/対象/指示/詳細の展開と準備比較の表示切替を線画で具体化する
-- 不足/空/復帰/保存事故と文字200%を含む配置を点検し、完成見本へ渡す
+- 拠点・準備・探索・戦闘・リザルトの5場面を同等品質で提示する
+- 残りの領域も画面台帳へ紐付け、戦闘以外を旧UIのまま残さない
+- 実データ相当の長い名称・個体数・不足・異常状態でも読める
 
 成果・作業記録:
 
-- [ui-renewal/wireframe-contracts.json](ui-renewal/wireframe-contracts.json)
-- [ui-renewal/wireframe-study.html](ui-renewal/wireframe-study.html)
-- [evidence/ui-renewal-2026-11-14/ur-04/wireframes-01/review.md](evidence/ui-renewal-2026-11-14/ur-04/wireframes-01/review.md)
+- [ui-renewal/mockup-brief.md](ui-renewal/mockup-brief.md)
+- [ui-renewal/mockup-foundation.css](ui-renewal/mockup-foundation.css)
+- [evidence/ui-renewal-2026-11-14/ur-05/start-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/start-01/review.md)
 
 ## 判定の範囲
 

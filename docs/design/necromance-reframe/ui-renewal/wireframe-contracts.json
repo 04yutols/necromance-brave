@@ -23,7 +23,7 @@
     "BUSY",
     "ERROR"
   ],
-  "reviewStatus": "DRAFT_NOT_ALL_STATES_VISUALLY_REVIEWED",
+  "reviewStatus": "LAYOUT_REVIEWED_WITH_AUTOMATION_AND_SAMPLED_VISUALS_NOT_PLAYER_ACCEPTED",
   "screens": [
     {
       "id": "S01",
