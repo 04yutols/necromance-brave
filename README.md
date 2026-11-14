@@ -1,4 +1,4 @@
-> 現在の開発・引継ぎは **[CURRENT_WORK.md](CURRENT_WORK.md)** から開始してください。最新の優先ロードマップは「序盤一周のUX是正」、状態はGCタスクJSONです。以下の起動・長編説明には旧方式の互換経路を含み、新方式の実装・配布品質は最新入口の実証範囲を参照してください。
+> 現在の開発・引継ぎは **[CURRENT_WORK.md](CURRENT_WORK.md)** から開始してください。最新の優先ロードマップは[全画面・ゲーム体験の刷新](docs/design/necromance-reframe/ui-renewal-roadmap.md)、進捗の正本はURタスクJSONです。以下には旧方式の説明を含みます。GCの機能修復と自動試験の成功を、商品UI・実機・配布品質の合格に置き換えないでください。
 
 # Necromance Brave
 

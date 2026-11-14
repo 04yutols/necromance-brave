@@ -1,0 +1,14 @@
+{
+  "scope": "INITIAL_REFERENCE_RESEARCH_NOT_COMPLETED_VISUAL_OR_HUMAN_REVIEW",
+  "date": "2026-11-14",
+  "catalog": "docs/design/necromance-reframe/ui-renewal/reference-sources.json",
+  "catalogSha256": "7b8c2f05209906b46be4f16fb59281ecbeec08515c06d5682d471215962e00a8",
+  "candidateCount": 4,
+  "officialArticleBodiesRead": 2,
+  "videoMetadataOnly": 1,
+  "dynamicPageSearchExcerptOnly": 1,
+  "currentMarketRankingVerified": false,
+  "productHandsOn": false,
+  "referenceVisualComparisonComplete": false,
+  "nextAction": "市場実績の時点と縦画面候補、公式映像の場面/時刻/操作列を追加し、3作品以上の採否比較を完成する"
+}

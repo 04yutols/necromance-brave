@@ -648,5 +648,7 @@
         "通常乱数の番獣での敗北を保持した。回帰の成功を全seedの勝率・バランスやリリース品質へ広げず、人手レビューで再評価する"
       ]
     }
-  ]
+  ],
+  "uiPriority": "SUPPORTING_REPAIR_BASELINE",
+  "latestUiRoadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md"
 }

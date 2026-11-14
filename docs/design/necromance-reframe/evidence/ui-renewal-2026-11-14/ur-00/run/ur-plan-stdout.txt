@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur-research-start-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-01",
+      "title": "参考作品と現行体験の比較調査",
+      "status": "IN_PROGRESS",
+      "nextAction": "公式映像の拠点・準備・戦闘・成果の場面/時刻を記録し、直近の市場実績と縦画面候補を補って比較資料を仕上げる"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 14,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 1
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

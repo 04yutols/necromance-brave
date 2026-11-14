@@ -1,4 +1,4 @@
-> 2026-11-12の優先着手先は [CURRENT_WORK.md](../../CURRENT_WORK.md) と [ゲームサイクル改善ロードマップ](necromance-reframe/game-cycle-recovery-roadmap.md)。本書とNB JSONは全体工程・採用規則の正本として保持し、GC是正作業の現在状態はGC JSONで管理する。
+> 2026-11-14の最新優先作業は [CURRENT_WORK.md](../../CURRENT_WORK.md) と[全画面・ゲーム体験の刷新ロードマップ](necromance-reframe/ui-renewal-roadmap.md)。状態はUR JSONで管理する。本書とNB JSONは規則・全体工程、GCは機能修復履歴として保持し、URの現在地と区別する。
 
 > NB3-03の実装範囲: [正規物語パック/表示](../specs/necromance_story_runtime_spec.md)に検閲・16変数・正式ベイク、本人の観測とページ/既読/再開を接続する。最新実行版NB-NARRATIVE-1.0.0は旧5版の再生を保持。48通常経路×表示3方式で序盤22場面を監査し、全12章＋EX/世界/UI/実機は別に残す。完了状態と証跡はタスクJSONを参照する。
 

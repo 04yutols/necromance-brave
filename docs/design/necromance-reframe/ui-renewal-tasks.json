@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": "1.0.0",
+  "revision": "2026-11-14-ur-research-start-1",
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "entry": "CURRENT_WORK.md",
+  "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+  "nbPlan": "docs/design/necromance-reframe/agent-tasks.json",
+  "gcPlan": "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+  "rubric": "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+  "screenInventory": "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+  "referenceCatalog": "docs/design/necromance-reframe/ui-renewal/reference-sources.json",
+  "statusVocabulary": [
+    "NOT_STARTED",
+    "IN_PROGRESS",
+    "VERIFYING",
+    "DONE"
+  ],
+  "rulesetVersion": null,
+  "qualityEvaluation": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "screens": [
+    {
+      "id": "S01",
+      "title": "タイトル・開始・再開",
+      "implementationTasks": [
+        "UR-08",
+        "UR-13"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "拠点",
+      "implementationTasks": [
+        "UR-09"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "行き先・経路選択",
+      "implementationTasks": [
+        "UR-09"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "出撃前の準備確認",
+      "implementationTasks": [
+        "UR-09",
+        "UR-10"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "探索・移動・調査",
+      "implementationTasks": [
+        "UR-09"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "物語・会話・選択",
+      "implementationTasks": [
+        "UR-09"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "戦闘",
+      "implementationTasks": [
+        "UR-11"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "死霊獲得・身体の扱い",
+      "implementationTasks": [
+        "UR-12"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "戦闘の決着と戦利品",
+      "implementationTasks": [
+        "UR-12"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "遠征完了・帰還リザルト",
+      "implementationTasks": [
+        "UR-12"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "武具・装備・鍛冶",
+      "implementationTasks": [
+        "UR-10"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "死霊の所持・編成・育成",
+      "implementationTasks": [
+        "UR-10"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "主人公の成長・技・連結",
+      "implementationTasks": [
+        "UR-10"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "依頼・知識・物語記録",
+      "implementationTasks": [
+        "UR-09",
+        "UR-13"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "世界・勢力・接触・通知",
+      "implementationTasks": [
+        "UR-09",
+        "UR-13"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "設定・保存・中断復帰",
+      "implementationTasks": [
+        "UR-08",
+        "UR-13"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "UR-00",
+      "title": "最新入口・刷新計画・進捗管理",
+      "status": "DONE",
+      "dependsOn": [],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "docs/design/necromance-reframe/game-cycle-recovery-roadmap.md",
+        "docs/design/necromance-reframe/game-cycle-recovery-tasks.json",
+        "docs/design/necromance-reframe/ui-ux-revamp-roadmap.md",
+        "docs/design/necromance-reframe/ui-ux-zero-base-redesign-tracker.md",
+        "docs/specs/necromance_zero_base_uiux_spec.md",
+        "docs/specs/necromance_advanced_uiux_design_spec.md",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "計画・画面台帳・品質表・最新入口",
+        "状態・依存・出所・引継ぎの検査"
+      ],
+      "acceptanceCriteria": [
+        "最新入口からURの状態・次の行動を一意に追える",
+        "16領域と担当、設計から配布までの依存を記載する",
+        "旧NB/GCの状態と証跡を保持し、新資料を出所へ登録する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-00/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-00/verification.json"
+      ],
+      "remaining": [],
+      "nextAction": "計画整備を完了。UR-01の参考作品と現行体験の比較調査へ進む"
+    },
+    {
+      "id": "UR-01",
+      "title": "参考作品と現行体験の比較調査",
+      "status": "IN_PROGRESS",
+      "dependsOn": [
+        "UR-00"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "docs/design/necromance-reframe/ui-renewal/reference-study.md",
+        "docs/design/necromance-reframe/ui-renewal/reference-sources.json"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "公式出所と市場実績の比較",
+        "3作品以上の実画面・操作列・採否と縦画面への適合"
+      ],
+      "acceptanceCriteria": [
+        "人気の証拠に時点・地域・機種を付け、画面の適合性と区別する",
+        "本文・映像・実操作・仮説を区別し、3作品以上の画面と操作列を比較する",
+        "16領域の参照先と採否、複数の適合案をUR-02へ渡す"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [
+        "docs/design/necromance-reframe/ui-renewal/reference-study.md",
+        "docs/design/necromance-reframe/ui-renewal/reference-sources.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-01/research-start.json"
+      ],
+      "remaining": [
+        "候補の市場実績を時点・地域・機種付きで照合し、縦画面の比較候補を追加する",
+        "公式映像の該当場面と操作列を視認し、3作品以上の利点・負担・採否を比較する",
+        "16領域への適用と少なくとも2通りの縦画面適合案をまとめる"
+      ],
+      "nextAction": "公式映像の拠点・準備・戦闘・成果の場面/時刻を記録し、直近の市場実績と縦画面候補を補って比較資料を仕上げる"
+    },
+    {
+      "id": "UR-02",
+      "title": "冒険一周の情報設計",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-01"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningApp.ts",
+        "packages/ui-client/src/necromance/OpeningChoices.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "全体遷移図と役割別の画面構成",
+        "各確定操作・閲覧・戻り先・保存境界"
+      ],
+      "acceptanceCriteria": [
+        "16領域の統合・分割・遷移と戻り先を説明する",
+        "拠点と準備を含む一周を複数案から選び、採否理由を記録する",
+        "未実装や未解放を実装済みの情報として描かず、正規APIに対応づける"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "16領域の統合・分割・遷移と戻り先を説明する",
+        "拠点と準備を含む一周を複数案から選び、採否理由を記録する",
+        "未実装や未解放を実装済みの情報として描かず、正規APIに対応づける"
+      ],
+      "nextAction": "参考調査の根拠を受け、役割と遷移を設計する"
+    },
+    {
+      "id": "UR-03",
+      "title": "世界観と造形・演出の方向性",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-02"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningScenery.ts",
+        "packages/ui-client/src/necromance/HeroSwordPlayback.ts",
+        "packages/ui-client/src/renderer/CombatMaterials.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "既存素材・モーション採否台帳",
+        "アート方向・文字・色・余白・音・動きの基準"
+      ],
+      "acceptanceCriteria": [
+        "実在するキャラ・敵・武具・動きの利用先と不足を記録する",
+        "拠点・準備・探索・戦闘・リザルトを同じ世界観で比較する",
+        "親友魂の所在、主人公本人の姿と一形態が規則に一致する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "実在するキャラ・敵・武具・動きの利用先と不足を記録する",
+        "拠点・準備・探索・戦闘・リザルトを同じ世界観で比較する",
+        "親友魂の所在、主人公本人の姿と一形態が規則に一致する"
+      ],
+      "nextAction": "既存素材を実際に見て造形の基準を選ぶ"
+    },
+    {
+      "id": "UR-04",
+      "title": "全画面のワイヤーフレーム",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-02",
+        "UR-03"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "全16領域のワイヤーと主要状態",
+        "表示寸法とシート/戻る/確定の比較"
+      ],
+      "acceptanceCriteria": [
+        "320×568と390×844を基本に全領域の構成を提示する",
+        "通常・空・不足・使用不可・中断・異常と操作の帰結を扱う",
+        "初期表示の判断と常用操作を守り、固定比率と5タブを前提にしない"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "320×568と390×844を基本に全領域の構成を提示する",
+        "通常・空・不足・使用不可・中断・異常と操作の帰結を扱う",
+        "初期表示の判断と常用操作を守り、固定比率と5タブを前提にしない"
+      ],
+      "nextAction": "画面の役割から線画と操作位置を比較する"
+    },
+    {
+      "id": "UR-05",
+      "title": "全画面の完成見本",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-04"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "主要5場面と副画面の完成見本",
+        "画面間の整合・素材・状態の一覧"
+      ],
+      "acceptanceCriteria": [
+        "拠点・準備・探索・戦闘・リザルトの5場面を同等品質で提示する",
+        "残りの領域も画面台帳へ紐付け、戦闘以外を旧UIのまま残さない",
+        "実データ相当の長い名称・個体数・不足・異常状態でも読める"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "拠点・準備・探索・戦闘・リザルトの5場面を同等品質で提示する",
+        "残りの領域も画面台帳へ紐付け、戦闘以外を旧UIのまま残さない",
+        "実データ相当の長い名称・個体数・不足・異常状態でも読める"
+      ],
+      "nextAction": "完成見本を作り、品質表に沿って問題を残す"
+    },
+    {
+      "id": "UR-06",
+      "title": "冒険一周の操作試作",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-05"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/TacticalBattle.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "触れる一周と入力記録",
+        "通常・敗北復帰・準備差分の試作"
+      ],
+      "acceptanceCriteria": [
+        "拠点→行き先→準備→探索→戦闘→成果→帰還→育成→再出撃を操作できる",
+        "模擬状態の範囲と正規接続の有無を明記し、通常Runtime成功へ数えない",
+        "基本攻撃に追加の進行ボタンを要求せず、対象/指示/費用が理解できる"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "拠点→行き先→準備→探索→戦闘→成果→帰還→育成→再出撃を操作できる",
+        "模擬状態の範囲と正規接続の有無を明記し、通常Runtime成功へ数えない",
+        "基本攻撃に追加の進行ボタンを要求せず、対象/指示/費用が理解できる"
+      ],
+      "nextAction": "一周を触れる形にして操作の意味を確認する"
+    },
+    {
+      "id": "UR-07",
+      "title": "試作の人手評価と設計修正",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-06"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/specs/necromance_natural_play_review_spec.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "本人と初見の試作レビュー",
+        "採否・修正・再評価記録"
+      ],
+      "acceptanceCriteria": [
+        "本人の画面評価と無助言の初見評価を区別する",
+        "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
+        "実装の基準となる各画面と未解決の限界を明示する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "本人の画面評価と無助言の初見評価を区別する",
+        "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
+        "実装の基準となる各画面と未解決の限界を明示する"
+      ],
+      "nextAction": "レビューできる完成試作を提示し、結果に基づき修正する"
+    },
+    {
+      "id": "UR-08",
+      "title": "新しい画面基盤と操作契約",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-07"
+      ],
+      "screens": [
+        "S01",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningApp.ts",
+        "packages/ui-client/src/necromance/opening.css"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "新ナビゲーション・レイアウト・シート",
+        "Runtime入力/閲覧/設定/保存の分離"
+      ],
+      "acceptanceCriteria": [
+        "登録済みソースをビルドし、正規API・既存保存と版を保持する",
+        "戻り先・フォーカス・ローディング・エラー・動きOFFを扱う",
+        "クリックの見た目と確定Operationが一致し、閲覧で進行しない"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "登録済みソースをビルドし、正規API・既存保存と版を保持する",
+        "戻り先・フォーカス・ローディング・エラー・動きOFFを扱う",
+        "クリックの見た目と確定Operationが一致し、閲覧で進行しない"
+      ],
+      "nextAction": "採用した画面構成と入力契約の基盤を実装する"
+    },
+    {
+      "id": "UR-09",
+      "title": "拠点・行き先・探索・物語の実装",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-08"
+      ],
+      "screens": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S14",
+        "S15"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningView.ts",
+        "packages/ui-client/src/necromance/OpeningChoices.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "旅の目的と経路・本文・記録",
+        "世界接触と通知の実装"
+      ],
+      "acceptanceCriteria": [
+        "現在地・未踏・目的・合法な経路だけを表示する",
+        "拠点と実際の帰還を区別し、本文/観測/既読/中断を保持する",
+        "世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "現在地・未踏・目的・合法な経路だけを表示する",
+        "拠点と実際の帰還を区別し、本文/観測/既読/中断を保持する",
+        "世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない"
+      ],
+      "nextAction": "通常開始から拠点と現地の体験を接続する"
+    },
+    {
+      "id": "UR-10",
+      "title": "武具・鍛冶・死霊・成長の実装",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-08"
+      ],
+      "screens": [
+        "S04",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/PreparationViews.ts",
+        "packages/ui-client/src/necromance/components/SoulForgeComponent.ts",
+        "packages/ui-client/src/necromance/components/RosterBinderComponent.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "装備・鍛冶・個体・配備・育成の画面",
+        "費用・比較・強化後の差分"
+      ],
+      "acceptanceCriteria": [
+        "五枠の比較・装着・強化・分解を正規計算で行う",
+        "別個体・所持12体・配備3体・方針・離散/再構成を明示する",
+        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "五枠の比較・装着・強化・分解を正規計算で行う",
+        "別個体・所持12体・配備3体・方針・離散/再構成を明示する",
+        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する"
+      ],
+      "nextAction": "比較と育成をゲームとして判断できる形で実装する"
+    },
+    {
+      "id": "UR-11",
+      "title": "戦闘画面と演出の実装",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-08"
+      ],
+      "screens": [
+        "S07"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/TacticalBattle.ts",
+        "packages/ui-client/src/necromance/BattlePlayback.ts",
+        "packages/ui-client/src/necromance/HeroSwordPlayback.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "新戦場と判断・コマンド・限定指示",
+        "既存素材を活かした接触・被弾・回復・決着"
+      ],
+      "acceptanceCriteria": [
+        "予兆・行動順・味方状態・対象・費用・待ち・指示を読める",
+        "主人公手番で止まり、確定後は敵/死霊が自動で進み、追加の次へ操作を求めない",
+        "指示上限と一形態・費用・解除・保存再開を正規Runtimeで保持する"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "予兆・行動順・味方状態・対象・費用・待ち・指示を読める",
+        "主人公手番で止まり、確定後は敵/死霊が自動で進み、追加の次へ操作を求めない",
+        "指示上限と一形態・費用・解除・保存再開を正規Runtimeで保持する"
+      ],
+      "nextAction": "新しい戦闘構成を正規CTBと既存演出に接続する"
+    },
+    {
+      "id": "UR-12",
+      "title": "獲得・戦利品・帰還リザルトの実装",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-09",
+        "UR-10",
+        "UR-11"
+      ],
+      "screens": [
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "packages/ui-client/src/necromance/ResultsView.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "身体の扱いと戦闘・遠征成果",
+        "比較・準備・再出撃への導線"
+      ],
+      "acceptanceCriteria": [
+        "個体化・素材・見送り、勝利/敗北/撤退を区別する",
+        "確定済みの成長・品・消耗だけを表示し、再送/再読込で再付与しない",
+        "遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "個体化・素材・見送り、勝利/敗北/撤退を区別する",
+        "確定済みの成長・品・消耗だけを表示し、再送/再読込で再付与しない",
+        "遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる"
+      ],
+      "nextAction": "冒険の成果が準備と次の目的につながるようにする"
+    },
+    {
+      "id": "UR-13",
+      "title": "全画面の接続と保存互換の回帰",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-12"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "scripts/lib/necromance-verification.mjs",
+        "packages/ui-client/tests/necromance-natural-play.spec.ts",
+        "packages/ui-client/tests/necromance-release-recovery.spec.ts"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "全画面の通常一周・中断・異常・設定",
+        "新しい可視操作での回帰証跡"
+      ],
+      "acceptanceCriteria": [
+        "16領域の全てに実装と検証の対応を記載する",
+        "通常開始の一周と隔離条件を区別し、旧保存・競合・容量・破損を保全する",
+        "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "16領域の全てに実装と検証の対応を記載する",
+        "通常開始の一周と隔離条件を区別し、旧保存・競合・容量・破損を保全する",
+        "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す"
+      ],
+      "nextAction": "通常の可視UIで一周し、全画面の状態を回帰する"
+    },
+    {
+      "id": "UR-14",
+      "title": "実機・初見・戦術と品質の評価",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-13"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "docs/specs/necromance_device_accessibility_spec.md",
+        "docs/specs/necromance_natural_play_review_spec.md",
+        ".agents/skills/cardinal-combat-balancer/SKILL.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "新UIの品質評価表と人手・物理端末記録",
+        "正規戦術・反復・長時間・到達条件の評価"
+      ],
+      "acceptanceCriteria": [
+        "iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する",
+        "専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する",
+        "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する",
+        "専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する",
+        "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける"
+      ],
+      "nextAction": "新しいUIを実際の利用条件と戦術で評価する"
+    },
+    {
+      "id": "UR-15",
+      "title": "配布候補の整備と公開条件の判定",
+      "status": "NOT_STARTED",
+      "dependsOn": [
+        "UR-14"
+      ],
+      "screens": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "readFirst": [
+        "AGENTS.md",
+        "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+        "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/specs/necromance_rules_authority_spec.md"
+      ],
+      "entryPoints": [
+        "scripts/serve-necromance-review.mjs",
+        "docs/specs/necromance_verification_spec.md"
+      ],
+      "changeScope": [
+        "CURRENT_WORK.md",
+        "AGENTS.md",
+        "README.md",
+        "docs/design/quality-improvement-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+        "docs/design/necromance-reframe/ui-renewal-tasks.json",
+        "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "docs/design/necromance-reframe/ui-renewal/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/specs/necromance_provenance_registry.json",
+        "packages/ui-client/",
+        "scripts/",
+        "docs/design/necromance-reframe/ui-renewal-progress.md"
+      ],
+      "deliverables": [
+        "確認用URL・ビルド出所・対応範囲",
+        "残件・品質点・配布可否と公開手順"
+      ],
+      "acceptanceCriteria": [
+        "ローカルWi-Fi、外部の確認URL、製品公開を区別し、アクセスを実確認する",
+        "選んだ配信先の対象SKILL.mdを読み、必要な契約と公開範囲を確認する",
+        "未実証と対応端末・保存制約を明示し、UR完了だけでgameゲートを合格にしない"
+      ],
+      "verificationCommands": [
+        "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "node scripts/sync-necromance-provenance.mjs --check"
+      ],
+      "evidence": [],
+      "remaining": [
+        "ローカルWi-Fi、外部の確認URL、製品公開を区別し、アクセスを実確認する",
+        "選んだ配信先の対象SKILL.mdを読み、必要な契約と公開範囲を確認する",
+        "未実証と対応端末・保存制約を明示し、UR完了だけでgameゲートを合格にしない"
+      ],
+      "nextAction": "対象ビルドとレビュー可能な配布候補を整える"
+    }
+  ]
+}

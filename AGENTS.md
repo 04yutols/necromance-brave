@@ -1,4 +1,4 @@
-> 現在の着手入口（2026-11-12）は [CURRENT_WORK.md](CURRENT_WORK.md)。優先作業は序盤一周のUX是正。GCタスクの状態・依存・着手ファイルは [GC JSON](docs/design/necromance-reframe/game-cycle-recovery-tasks.json)、全体NB工程の状態は既存agent-tasks.jsonを維持する。旧UI刷新トラッカーの完了記載を現行品質・実機の合格へ代用しない。
+> 現在の着手入口（2026-11-14）は [CURRENT_WORK.md](CURRENT_WORK.md)。最新の優先作業は[全画面・ゲーム体験の刷新](docs/design/necromance-reframe/ui-renewal-roadmap.md)、状態・依存・次の行動の正本は[UR JSON](docs/design/necromance-reframe/ui-renewal-tasks.json)。ユーザーの最新指示により、スマホ縦画面を保持しつつ、既存の5タブ・3ゾーン固定比率6:80:14を新UIの必須条件にしない。旧配置を前提にせず、全体設計・完成見本・操作試作と人手評価から実装へ進む。ゲーム規則・保存・既存素材を保持する。GCは機能修復履歴・回帰基準、NBは全体工程の正本として保持し、旧UIトラッカーの完了を現行品質へ代用しない。
 
 > NB3-03で[正規物語パックと表示契約](docs/specs/necromance_story_runtime_spec.md)を追加した。最新実行版は`NB-NARRATIVE-1.0.0`/保存schema 1.2.0で、旧5版の再生とNB2監査の既定版を保持する。登録済み序盤22場面の検閲/16変数/正式ベイクと、本人観測・表示/既読/途中再開を分離する。`npm run verify:necromance:story -- --output dist/necromance-verification/story-UNIQUE`で48正常経路×表示3方式を監査する。全12章＋EX、世界、UI/自然進行/実機の合格へ推測しない。
 

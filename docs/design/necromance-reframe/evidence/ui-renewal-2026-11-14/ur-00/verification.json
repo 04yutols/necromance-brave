@@ -1,0 +1,46 @@
+{
+  "scope": "UI_RENEWAL_PLAN_AND_SOURCE_OWNERSHIP_NOT_GAMEPLAY_OR_VISUAL_QUALITY_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ur-plan",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "name": "gc-plan",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "name": "nb-plan",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "name": "provenance",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "name": "provenance-tests",
+      "passed": true,
+      "exitCode": 0
+    }
+  ],
+  "checkedMarkdownLinks": 29,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": "UR-01",
+  "setupTask": "UR-00 DONE",
+  "qualityScore": null,
+  "qualityTarget": 100,
+  "gameGate": "NOT_READY",
+  "planSha256": "2ff270c44509d5904c3bd47b330b06b0119b2aa12ac52640061ff5fcdf999856",
+  "oldNbBytesUnchanged": true,
+  "oldGcTasksUnchanged": true,
+  "gameProductionCodeChanged": false,
+  "newRulesetIssued": false,
+  "provenanceTests": 15,
+  "output": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/ui-renewal-plan-20261114-01"
+}

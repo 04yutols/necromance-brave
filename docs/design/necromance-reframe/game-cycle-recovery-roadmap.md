@@ -1,4 +1,6 @@
-# 現在の優先ロードマップ: ゲームサイクル改善
+> 2026-11-14以降の最新優先作業は[全画面・ゲーム体験の刷新](ui-renewal-roadmap.md)。入口は[CURRENT_WORK.md](../../../CURRENT_WORK.md)、現在の進捗はUR JSONを読む。GCの状態・証跡は保持し、GC-08の未確認をDONEにせず、新UIの完成度へ転用しない。
+
+# ゲームサイクル改善ロードマップ（機能修復の履歴）
 
 制定日: 2026-11-12。着手入口は [CURRENT_WORK.md](../../../CURRENT_WORK.md)、進捗・依存・合格条件の正本は [GCタスクJSON](game-cycle-recovery-tasks.json)。状態はJSONだけで更新する。
 
@@ -34,4 +36,4 @@ GC-00から順に進める。完了タスクがあっても一周の評価を自
 
 ## ロードマップの優先関係
 
-現在の是正作業は本書、状態はGC JSON。全体の規則・工程は[NBロードマップ](../quality-improvement-roadmap.md)と[NB JSON](agent-tasks.json)。旧UI刷新2資料は履歴として残す。計画検査はこの関係とファイル参照・依存・課題対応を検証し、ゲームの完成や実機合格を判定しない。
+本書が管理した是正作業の状態はGC JSON。最新の刷新はUR JSON。全体の規則・工程は[NBロードマップ](../quality-improvement-roadmap.md)と[NB JSON](agent-tasks.json)。旧UI刷新2資料は履歴として残す。計画検査はこの関係とファイル参照・依存・課題対応を検証し、ゲームの完成や実機合格を判定しない。

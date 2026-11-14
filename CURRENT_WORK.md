@@ -1,39 +1,45 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-14。現在の優先作業は **序盤の冒険一周のUX是正**。
+更新日: 2026-11-14。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
 
-## 最新のロードマップと進捗
+## 最新のロードマップと進捗の正本
 
-1. **[現在のロードマップ: ゲームサイクル改善](docs/design/necromance-reframe/game-cycle-recovery-roadmap.md)**
-2. **[現在の進捗の正本: GCタスクJSON](docs/design/necromance-reframe/game-cycle-recovery-tasks.json)**
-3. [一巡全体の評価・19件の課題](docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md)
-4. [UI・戦闘・技術基盤の評価](docs/design/necromance-reframe/uiux-quality-review-2026-11-12.md)
+1. **[最新ロードマップ: 全画面・ゲーム体験の刷新](docs/design/necromance-reframe/ui-renewal-roadmap.md)**
+2. **[人が読む進捗一覧（自動生成）](docs/design/necromance-reframe/ui-renewal-progress.md)**
+3. **[最新の状態・依存・次の行動: URタスクJSON](docs/design/necromance-reframe/ui-renewal-tasks.json)**
+4. [品質目標と100点の評価表](docs/design/necromance-reframe/ui-renewal/quality-rubric.md)
+5. [全画面・状態の台帳](docs/design/necromance-reframe/ui-renewal/screen-inventory.md)
+6. [参考作品の比較調査](docs/design/necromance-reframe/ui-renewal/reference-study.md)
 
-着手するGCタスク、状態、依存、readFirst、entryPoints、changeScope、合格条件、最新の証跡はJSONを読む。次のコマンドが現在の着手先を表示する。ロードマップ本文やこの入口へ状態を重複記入しない。
+工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh
 git status --short --branch
 git log -3 --oneline
 git remote -v
+node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs
 node docs/design/necromance-reframe/validate-agent-plan.mjs
 node docs/design/necromance-reframe/validate-game-cycle-plan.mjs
 ```
 
 ## 別チャットで再開するとき
 
-- `AGENTS.md` と本書を読み、GCタスクJSONのIN_PROGRESSまたはVERIFYINGを引き継ぐ。なければ検査が表示する着手可能タスクから依存順に進める。
-- 対象タスクのreadFirst、entryPoints、最新証跡を読む。計画を最初から作り直さない。
-- 保存・獲得・世界時間・数式は正規Rules/Runtimeを使い、UI独自の回復・報酬を作らない。新実行版を暗黙に発行しない。
-- 可視UIだけの進行と、隔離チェックポイントからの確認を別の証跡にする。新しい出力先を使い、実証後だけDONEにする。
-- 実装、採用理由、検証、残件をGCタスクJSONと証跡へ記録し、関連変更をローカルmainへコミットする。
-- 実機・初見人手・長時間・配布判定は未確認のまま残す。自動テストやGCのDONEをgameゲートの合格に代用しない。
+- AGENTS.md→本書→UR JSONのIN_PROGRESSまたはVERIFYING→対象のreadFirst・entryPoints・evidence・remaining・nextActionを読む。旧計画のcurrentから新しい着手先を推測しない。
+- URはユーザーが承認した全画面刷新の計画。再開時に同じ計画を作り直さず、設計・完成見本・操作試作・人手評価・実装・実証を依存順に進める。
+- 固定の5タブや6:80:14、縦積みカードを要件として戻さない。スマホ縦画面と安全な入力を保ち、プレイヤーの判断から構成する。
+- 主人公＋死霊0〜3体、所持12体、魂の同居、手番停止CTBと限定指示、二重成長・一形態、正規Rules/Runtime・保存互換は保持する。
+- 参考資料の事実・実画面の観測・実機操作・設計仮説を分ける。試作の模擬状態を正規進行の成功へ数えない。
+- 新規ソース・正本をレジストリへ登録し、新しい場所へ検証する。担当タスクのchangeScopeを守り、成果・採否・関連API・証跡・状態・次の行動を更新してローカルmainへコミットする。
+- テスト件数やDONE率を品質点・完成率へ換算しない。未確認は未確認として残す。
 
 ## 既存計画との関係
 
-[NB0〜NB7の全体ロードマップ](docs/design/quality-improvement-roadmap.md)と[NBタスクJSON](docs/design/necromance-reframe/agent-tasks.json)は、採用規則と既存工程の正本として保持する。GCタスクは2026-11-12に確認した退行・接続不足の是正を管理し、NBの完了履歴や規則を上書きしない。各番号の状態はそれぞれのJSONだけで管理する。
+[NBロードマップ](docs/design/quality-improvement-roadmap.md)と[NB JSON](docs/design/necromance-reframe/agent-tasks.json)はゲーム規則・全体工程の正本。
 
-`ui-ux-revamp-roadmap.md` と `ui-ux-zero-base-redesign-tracker.md` は過去の刷新履歴。そこにある「完了」「実機検証完了」は現行の品質合格を意味しない。現在の着手先には本書から進む。
+[GCロードマップ](docs/design/necromance-reframe/game-cycle-recovery-roadmap.md)と[GC JSON](docs/design/necromance-reframe/game-cycle-recovery-tasks.json)は機能修復履歴・既存回帰基準。GC-08の未確認は保持する。GCの現在タスクはURの優先作業ではない。
 
-## iPhone・Safariの確認を引き継ぐとき
+旧ui-ux-revamp-roadmap、ui-ux-zero-base-redesign-tracker、advanced/zero-base仕様は過去の提案。完了記載や固定レイアウトを現行品質・採用要件に使わない。
 
-[GC-08の実機レビュー手順](docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/owner-review.md)に固定ビルド・ローカル配信の起動方法・記録先をまとめた。進捗と最新証跡は引き続きGC JSONを読む。過去の配信URLや自己申告だけから、初見・実機・長時間を合格にしない。
+## 既存UIの評価と実機確認
+
+[修復前の一周評価](docs/design/necromance-reframe/game-cycle-ux-review-2026-11-12.md)、[修復後のGC-08記録](docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/review.md)、[旧UIのiPhone確認手順](docs/design/necromance-reframe/evidence/game-cycle-recovery-2026-11-14/gc-08/owner-review.md)を基準として保持する。過去のURLが稼働中とは仮定しない。旧UIへのレビューと、これから作る新UIの評価を分ける。

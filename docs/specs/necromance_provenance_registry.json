@@ -341,7 +341,15 @@
     "docs/specs/necromance_verification_spec.md",
     "docs/specs/necromance_world_factions_spec.md",
     "docs/specs/necromance_zero_base_uiux_spec.md",
-    "docs/specs/spec01_master_data_authority_spec.md"
+    "docs/specs/spec01_master_data_authority_spec.md",
+    "docs/design/necromance-reframe/ui-renewal-roadmap.md",
+    "docs/design/necromance-reframe/ui-renewal-tasks.json",
+    "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
+    "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
+    "docs/design/necromance-reframe/ui-renewal/decisions.md",
+    "docs/design/necromance-reframe/ui-renewal/reference-study.md",
+    "docs/design/necromance-reframe/ui-renewal/reference-sources.json",
+    "docs/design/necromance-reframe/ui-renewal-progress.md"
   ],
   "components": [
     {
@@ -560,7 +568,8 @@
     "packages/ui-client/review-portal.js",
     "scripts/serve-necromance-review.mjs",
     "packages/ui-client/tests/necromance-soak.spec.ts",
-    "scripts/audit-necromance-review-portal.mjs"
+    "scripts/audit-necromance-review-portal.mjs",
+    "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
   ],
   "originals": [
     {

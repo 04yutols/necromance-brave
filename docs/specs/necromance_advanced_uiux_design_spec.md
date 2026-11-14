@@ -1,4 +1,4 @@
-> 2026-11-12の位置付け: 過去のUI刷新提案・参考資料。現在の是正作業は [CURRENT_WORK.md](../../CURRENT_WORK.md)。本書の要素禁止や目標点、実機の合格を採用済み規則と推定しない。ゲーム規則はnecromance_rules_authority_spec.mdを優先する。
+> 過去のUI刷新提案・参考資料。2026-11-14以降の最新入口は[CURRENT_WORK.md](../../CURRENT_WORK.md)、表示の刷新は[URロードマップ](../design/necromance-reframe/ui-renewal-roadmap.md)で管理する。本書の固定比率・操作の禁止・目標点・実機の合格を新UIへ自動採用しない。ゲーム規則はnecromance_rules_authority_spec.mdを優先する。
 
 # ネクロマンスブレイブ UI/UX高度化設計仕様書 (Advanced UI/UX Design Specification)
 
