@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur05-map-journey-review-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-05",
+      "title": "全画面の完成見本",
+      "status": "IN_PROGRESS",
+      "nextAction": "マップと現地調査の区別を基準に、探索の選択理由・戦闘から冒険再開・帰還成果から次の準備という一周の判断を先に点検し、残る詳細展開と3体配置へ反映する"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 10,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 5
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

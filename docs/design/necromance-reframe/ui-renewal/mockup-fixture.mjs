@@ -1,4 +1,4 @@
-import {NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules as Execution,NecromanceAuthoring,CardinalVisualGenerator,SeededPRNG,SyllableNameGenerator,CardinalPixelStudio,renderEnemyFrame,executionTuning} from '../../../../packages/cardinal-engine/dist/index.js';
+import {NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceOpeningRules,NecromanceExecutionRules as Execution,NecromanceAuthoring,CardinalVisualGenerator,SeededPRNG,SyllableNameGenerator,CardinalPixelStudio,renderEnemyFrame,executionTuning} from '../../../../packages/cardinal-engine/dist/index.js';
 import {readFile} from 'node:fs/promises';
 import {stripTypeScriptTypes} from 'node:module';
 import {encodePixelApng} from '../../../../scripts/lib/pixel-apng.mjs';
@@ -40,10 +40,23 @@ export async function createMockupData(root){
   const shell=renderEnemyFrame('INSECT','IDLE',200,2),wisp=renderEnemyFrame('WRAITH','IDLE',200,0);
   const narrative=JSON.parse(await readFile(root+'/docs/specs/necromance_story_intent.json','utf8'));
   const text=narrative.scenes.find(s=>s.id==='NBO_TEXT_BEGIN');
+  // These are declared knowledge examples for visual review, not Runtime projections or saves.
+  const opening=NecromanceOpeningRules.snapshot();
+  const mapExamples={
+    HUB:{current:'B0',visited:['B0'],facts:['NBO_PURPOSE']},
+    FIELD_UNSURVEYED:{current:'D1_STREET',visited:['B0','D1_ENTRY','D1_SAFE','D1_STREET'],facts:['NBO_PURPOSE','NBO_BODY_DECIDED','NBO_SAFE_REGISTERED']},
+    FIELD_SURVEYED:{current:'D1_STREET',visited:['B0','D1_ENTRY','D1_SAFE','D1_STREET'],facts:['NBO_PURPOSE','NBO_BODY_DECIDED','NBO_SAFE_REGISTERED','NBO_STREET_SURVEYED']},
+  };
+  const maps=Object.fromEntries(Object.entries(mapExamples).map(([id,e])=>{
+    const edges=opening.edges.filter(edge=>e.facts.includes(edge.requiresFact));
+    const visible=new Set([e.current,...edges.flatMap(edge=>[edge.a,edge.b])]);
+    return [id,{...e,nodes:opening.sites.filter(site=>visible.has(site.id)),edges,source:opening.version,scope:'DECLARED_DISPLAY_KNOWLEDGE_EXAMPLE_NOT_SAVE_OR_RUNTIME_PROJECTION'}];
+  }));
   return {
     scope:'STATIC_UI_DISPLAY_FIXTURE_NOT_SAVE_OR_REACHED_GAME_PROGRESS',rulesetVersion:null,normalSaveCreated:false,commandExecution:false,
     numericSources:{equipment:Equipment.version,foundation:NecromanceRules.version,encounter:'NecromanceExecutionRules.encounter',wait:'NecromanceExecutionRules.wait',damage:'NecromanceExecutionRules.damage'},
     assumptions:['成長/所持/習得/装着/資源を想定した独立の表示スナップショット','画像の武器は静止造形案。実装備との部品接続は未制作','戦闘/報酬/到達/事件を実行・認証しない'],
+    maps,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
     growth,hero,resources:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost},enemy:{...enemy,hp:enemy.maxHp,damageSample:damage},
     owned,current,candidate,comparison:{before:hero,after:compared,upgraded:upgradedHero},upgrade:Equipment.upgradeCost(candidate),dismantle:Equipment.dismantleValue(candidate),
     wallet:{col:Equipment.upgradeCost(candidate).col+enemy.col,remnants:3},rewardSample:{xp:enemy.xp,col:enemy.col,acquiredSpeciesId:'NRS_WOLF',materialAlternative:executionTuning.materialPerBody},

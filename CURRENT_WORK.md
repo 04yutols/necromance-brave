@@ -13,7 +13,7 @@
 7. [冒険一周の情報設計](docs/design/necromance-reframe/ui-renewal/interaction-architecture.md)と[状態別の戻り方](docs/design/necromance-reframe/ui-renewal/state-transitions.md)
 8. [造形・演出の方向性](docs/design/necromance-reframe/ui-renewal/art-direction.md)、[本人/死霊の比較案](docs/design/necromance-reframe/ui-renewal/character-direction.md)、[5場面の比較画像](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/direction-board-1440.png)
 9. [最新の線画と展開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-04/wireframes-02/review.md) / [配置・文字拡大の採否](docs/design/necromance-reframe/ui-renewal/wireframe-review.md)
-10. [完成見本の最新初稿・採否と残件](docs/design/necromance-reframe/ui-renewal/mockup-review.md) / [開ける画面見本](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/mockup-study.html) / [主要5場面](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/primary-scenes.png)
+10. [完成見本の最新初稿・採否と残件](docs/design/necromance-reframe/ui-renewal/mockup-review.md) / [最新の開ける画面見本](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/map-01/mockup-study.html) / [マップと冒険一周の体験点検](docs/design/necromance-reframe/ui-renewal/journey-review.md)
 
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 

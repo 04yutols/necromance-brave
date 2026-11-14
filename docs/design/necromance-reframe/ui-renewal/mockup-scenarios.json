@@ -3,26 +3,226 @@
   "scope": "STATIC_HIGH_FIDELITY_UI_COMPOSITIONS_NOT_RUNTIME_OR_RELEASE_ACCEPTANCE",
   "rulesetVersion": null,
   "normalSaveInjectionAllowed": false,
-  "viewports": [{"width": 390, "height": 844}, {"width": 320, "height": 568}],
-  "states": ["NORMAL", "INSUFFICIENT", "EMPTY", "RESUMED", "ERROR"],
-  "primary": ["S02", "S11", "S05", "S07", "S10"],
-  "screens": [
-    {"id":"S01","title":"はじめる・続ける","heading":"ネクロマンスブレイブ","eyebrow":"魔界を下り、魔王を追う","art":"outpost","actions":["続きから","新しい旅","保存の復旧"]},
-    {"id":"S02","title":"拠点","heading":"魔界縁辺の拠点","eyebrow":"旅支度を整える","art":"outpost","actions":["行き先を選ぶ","武具・鍛冶","死霊","本人の成長"]},
-    {"id":"S03","title":"行き先","heading":"下り道をたどる","eyebrow":"知っている道から","art":"road","actions":["この行き先を確認","現在地へ戻る"]},
-    {"id":"S04","title":"出発前の確認","heading":"街道へ出発する","eyebrow":"目的と準備","art":"outpost","actions":["出発する","準備を整える"]},
-    {"id":"S05","title":"探索","heading":"崩落した街道","eyebrow":"陥没した王都への道","art":"road","actions":["調査する","行き先を見る","遭遇を確認","帰還を確認"]},
-    {"id":"S06","title":"物語","heading":"下り道の入口","eyebrow":"観測した物語","art":"outpost","actions":["続きを読む","閉じる"]},
-    {"id":"S07","title":"戦闘","heading":"主人公の手番","eyebrow":"街道の遭遇","art":"road","actions":["攻撃","防御","技","指示"]},
-    {"id":"S08","title":"身体の扱い","heading":"この身体をどうするか","eyebrow":"今回の獲得機会","art":"road","actions":["死霊にする","素材を採る","見送る","所持個体を見る"]},
-    {"id":"S09","title":"戦闘の成果","heading":"戦闘に勝利","eyebrow":"今回の決着","art":"road","actions":["身体の扱いへ","現地へ戻る"]},
-    {"id":"S10","title":"帰還の成果","heading":"持ち帰ったもの","eyebrow":"拠点に帰還","art":"outpost","actions":["準備を整える","拠点へ"]},
-    {"id":"S11","title":"武具・鍛冶","heading":"武具を整える","eyebrow":"鍛冶場","art":"forge","actions":["装着する","強化を確認","品の一覧","分解を確認"]},
-    {"id":"S12","title":"死霊の編成","heading":"核と身体を整える","eyebrow":"同じ個体と、次の旅へ","art":"outpost","actions":["編成を確定","個体を選ぶ","方針・技","再構成を確認"]},
-    {"id":"S13","title":"本人の成長","heading":"二つの力を育てる","eyebrow":"勇者と死霊術師","art":"forge","actions":["装着を確認","技を見る","連結を整える"]},
-    {"id":"S14","title":"目的と記録","heading":"確かめたこと","eyebrow":"旅の記録","art":"road","actions":["記録を読む","目的へ戻る"]},
-    {"id":"S15","title":"世界との接触","heading":"街道の補給隊","eyebrow":"いま接触できる相手","art":"outpost","actions":["接触を確認","物資を見る","閉じる"]},
-    {"id":"S16","title":"設定と保存","heading":"旅の設定","eyebrow":"表示と保存の回復","art":"outpost","actions":["設定を閉じる","保存を読み直す","バックアップを見る"]}
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 568
+    }
   ],
-  "limits": ["静止表示用データ。画面内の確定操作は実行しない", "キャラクターは造形用の静止素材で、戦闘モーションへ未接続", "未開示の物語人物を通常魔物の代替素材で表示しない"]
+  "states": [
+    "NORMAL",
+    "INSUFFICIENT",
+    "EMPTY",
+    "RESUMED",
+    "ERROR"
+  ],
+  "primary": [
+    "S02",
+    "S11",
+    "S05",
+    "S07",
+    "S10"
+  ],
+  "screens": [
+    {
+      "id": "S01",
+      "title": "はじめる・続ける",
+      "heading": "ネクロマンスブレイブ",
+      "eyebrow": "魔界を下り、魔王を追う",
+      "art": "outpost",
+      "actions": [
+        "続きから",
+        "新しい旅",
+        "保存の復旧"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "拠点",
+      "heading": "魔界縁辺の拠点",
+      "eyebrow": "旅支度を整える",
+      "art": "outpost",
+      "actions": [
+        "マップ",
+        "武具・鍛冶",
+        "死霊",
+        "本人の成長"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "マップ",
+      "heading": "下り道をたどる",
+      "eyebrow": "現在地と通れる道",
+      "art": "road",
+      "actions": [
+        "出発準備へ",
+        "マップを閉じる"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "出発前の確認",
+      "heading": "選んだ地点へ出発する",
+      "eyebrow": "目的と準備",
+      "art": "outpost",
+      "actions": [
+        "出発する",
+        "準備を整える"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "探索",
+      "heading": "崩落した街道",
+      "eyebrow": "陥没した王都への道",
+      "art": "road",
+      "actions": [
+        "街道を調べる",
+        "マップ",
+        "帰還を確認"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "物語",
+      "heading": "下り道の入口",
+      "eyebrow": "観測した物語",
+      "art": "outpost",
+      "actions": [
+        "続きを読む",
+        "閉じる"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "戦闘",
+      "heading": "主人公の手番",
+      "eyebrow": "街道の遭遇",
+      "art": "road",
+      "actions": [
+        "攻撃",
+        "防御",
+        "技",
+        "指示"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "身体の扱い",
+      "heading": "この身体をどうするか",
+      "eyebrow": "今回の獲得機会",
+      "art": "road",
+      "actions": [
+        "死霊にする",
+        "素材を採る",
+        "見送る",
+        "所持個体を見る"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "戦闘の成果",
+      "heading": "戦闘に勝利",
+      "eyebrow": "今回の決着",
+      "art": "road",
+      "actions": [
+        "身体の扱いへ",
+        "現地へ戻る"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "帰還の成果",
+      "heading": "持ち帰ったもの",
+      "eyebrow": "拠点に帰還",
+      "art": "outpost",
+      "actions": [
+        "準備を整える",
+        "拠点へ"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "武具・鍛冶",
+      "heading": "武具を整える",
+      "eyebrow": "鍛冶場",
+      "art": "forge",
+      "actions": [
+        "装着する",
+        "強化を確認",
+        "品の一覧",
+        "分解を確認"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "死霊の編成",
+      "heading": "核と身体を整える",
+      "eyebrow": "同じ個体と、次の旅へ",
+      "art": "outpost",
+      "actions": [
+        "編成を確定",
+        "個体を選ぶ",
+        "方針・技",
+        "再構成を確認"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "本人の成長",
+      "heading": "二つの力を育てる",
+      "eyebrow": "勇者と死霊術師",
+      "art": "forge",
+      "actions": [
+        "装着を確認",
+        "技を見る",
+        "連結を整える"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "目的と記録",
+      "heading": "確かめたこと",
+      "eyebrow": "旅の記録",
+      "art": "road",
+      "actions": [
+        "記録を読む",
+        "目的へ戻る"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "世界との接触",
+      "heading": "街道の補給隊",
+      "eyebrow": "いま接触できる相手",
+      "art": "outpost",
+      "actions": [
+        "接触を確認",
+        "物資を見る",
+        "閉じる"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "設定と保存",
+      "heading": "旅の設定",
+      "eyebrow": "表示と保存の回復",
+      "art": "outpost",
+      "actions": [
+        "設定を閉じる",
+        "保存を読み直す",
+        "バックアップを見る"
+      ]
+    }
+  ],
+  "limits": [
+    "静止表示用データ。画面内の確定操作は実行しない",
+    "キャラクターは造形用の静止素材で、戦闘モーションへ未接続",
+    "未開示の物語人物を通常魔物の代替素材で表示しない"
+  ]
 }

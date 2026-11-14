@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-14-ur05-composition-draft-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-14-ur05-map-journey-review-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,10 +29,11 @@
 
 **UR-05 全画面の完成見本**
 
-完成見本の初稿から、配備0〜3体の戦場配置と技/対象/限定指示の詳細展開を仕上げ、320幅/文字200%で戦況と選択を読み直す
+マップと現地調査の区別を基準に、探索の選択理由・戦闘から冒険再開・帰還成果から次の準備という一周の判断を先に点検し、残る詳細展開と3体配置へ反映する
 
 残件:
 
+- 冒険一周の点検J07〜J10を優先し、分岐を選ぶ理由・調査の意味・成果から再出撃への動機を見本と操作試作へ引き継ぐ
 - 死霊3体の戦場配置と対象表示、配備0の余白を仕上げる
 - 25展開面の技/対象/指示/変身・比較/消費・再構成へ完成見本を適用する
 - 320幅/文字200%の戦況視認とスクロール負担を修正する
@@ -47,6 +48,9 @@
 - [ui-renewal/mockup-review.md](ui-renewal/mockup-review.md)
 - [evidence/ui-renewal-2026-11-14/ur-05/composition-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/composition-01/review.md)
 - [evidence/ui-renewal-2026-11-14/ur-05/composition-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/composition-01/verification.json)
+- [ui-renewal/journey-review.md](ui-renewal/journey-review.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md)
+- [evidence/ui-renewal-2026-11-14/ur-05/map-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/map-01/verification.json)
 
 ## 判定の範囲
 

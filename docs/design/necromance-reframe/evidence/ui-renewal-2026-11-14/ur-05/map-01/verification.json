@@ -1,0 +1,108 @@
+{
+  "scope": "MAP_DISPLAY_AND_DESIGN_REVIEW_NOT_GAMEPLAY_OR_RELEASE_PASS",
+  "status": "COMPLETE",
+  "passed": true,
+  "baseCommit": "642357b",
+  "commands": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "passed": true
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+      "passed": true
+    }
+  ],
+  "provenanceTestsPassed": 15,
+  "mapChecks": [
+    {
+      "id": "hub-map-button-opens-local-map-without-moving",
+      "passed": true
+    },
+    {
+      "id": "hub-only-knows-canonical-initial-edge",
+      "passed": true
+    },
+    {
+      "id": "selecting-map-point-updates-detail-without-travel",
+      "passed": true
+    },
+    {
+      "id": "preparation-and-back-retain-map-selection",
+      "passed": true
+    },
+    {
+      "id": "field-has-real-investigation-and-no-invented-encounter",
+      "passed": true
+    },
+    {
+      "id": "distant-known-node-does-not-enable-fast-travel",
+      "passed": true
+    },
+    {
+      "id": "adjacent-known-node-enables-one-move-intent",
+      "passed": true
+    },
+    {
+      "id": "closing-field-map-returns-to-field",
+      "passed": true
+    },
+    {
+      "id": "surveyed-display-example-reveals-only-rules-branches",
+      "passed": true
+    }
+  ],
+  "layouts": 12,
+  "existingDisplayContracts": 9,
+  "allRoleDimensionCases": 320,
+  "allRoleDimensionFailures": 0,
+  "productionSourceUnchanged": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentsUnchanged": true,
+    "oldGraphDigest": "57c78e66e51878af6e1b135410178564ce1e4547365612491ebdd1f75b4bf231",
+    "newGraphDigest": "11a680ef2c2f7afec56f5fe4e7325efa56b2ed5a3fa5e4bd4357eaff445ca566"
+  },
+  "markdownLinksChecked": 44,
+  "artifactSha256": {
+    "mockup-study.html": "f20784ecc5ff24681444de6a1d7b3cda755143d26ae94114df94728ab61dcbe8",
+    "inputs.json": "989aa8c07e48850b8e70db9190a31558618a8da8c32e70cb67db9cca1ba62d9b",
+    "fixture.json": "0871317f1329b5a058d7a09654277b9e8588b307216987f86e61786e5aa94885",
+    "map-check.json": "253d2a512a737cca174e2b1d9a1a509ee20a6b85fe8ee83b3bdc200463b16c3d",
+    "behavior.json": "9327266e008d262800bde374a82b38e6b03b24d191b2361fa9992ed64e9382f4",
+    "layout-audit.json": "daef881f0fb7b99fe9ceaf6c73f1fbdc23f490dcb1e953febffaab0eb7f28783"
+  },
+  "taskStatus": "IN_PROGRESS",
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "notExecuted": [
+    "序盤の調査が解錠中心で選択の理由が薄い問題の解消",
+    "戦闘から探索へ戻る一周の操作試作",
+    "帰還成果から育成・再出撃への動機の人手評価",
+    "全12章＋EXのマップ",
+    "正規Runtime接続と通常進行での検証",
+    "実機評価・公開"
+  ],
+  "decisionReview": "docs/design/necromance-reframe/ui-renewal/journey-review.md"
+}
