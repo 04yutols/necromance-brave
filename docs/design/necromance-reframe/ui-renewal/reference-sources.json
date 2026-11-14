@@ -1,5 +1,5 @@
 {
-  "scope": "REFERENCE_RESEARCH_NOT_GAME_RULESET_OR_CURRENT_HIT_RANKING",
+  "scope": "DATED_MARKET_SIGNALS_AND_SAMPLED_UI_REFERENCE_NOT_RANKING_OR_HANDS_ON",
   "checkedAt": "2026-11-14",
   "sources": [
     {
@@ -8,14 +8,14 @@
       "url": "https://www.youtube.com/watch?v=AMO-eAwvvuY",
       "publisher": "Official ATLUS West",
       "publishedAt": "2024-04-22",
-      "evidenceLevel": "METADATA_ONLY_VIDEO_NOT_VIEWED",
+      "evidenceLevel": "OFFICIAL_VIDEO_SAMPLES_OBSERVED",
       "verifiedFacts": [
         "公式紹介動画の検索メタデータに旅の日常・世界地図・街の施設・UI・編成の章立てがある"
       ],
       "unverified": [
-        "現行製品版の各画面の入力数・戻り先",
-        "映像の該当場面の視認と時刻",
-        "2026-11-14時点のヒット順位"
+        "現行製品版の全メニューと全操作",
+        "実ゲームでの操作数・戻り操作の実測",
+        "iPhoneでの適合・初見の理解"
       ],
       "hypothesis": "目的・施設・準備・旅先を一つの旅の構成として整理する参考",
       "areas": [
@@ -30,7 +30,25 @@
         "独立した生者の複数手番"
       ],
       "checkedAt": "2026-11-14",
-      "adoptionStatus": "HYPOTHESIS_NOT_APPROVED_LAYOUT"
+      "adoptionStatus": "STRUCTURAL_RESEARCH_HANDOFF_NOT_FINAL_LAYOUT",
+      "layoutDecision": "USE_STRUCTURAL_REFERENCE_WITH_VERSION_LIMITS",
+      "marketSignal": {
+        "sourceUrl": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/",
+        "checkedAt": "2026-11-14",
+        "period": "閲覧時の直近30日",
+        "region": "Steamストア表示。地域別の販売内訳ではない",
+        "platform": "Steam PC",
+        "metric": "直近レビュー304件・好評84%",
+        "notEquivalentTo": "販売数・世界順位・全機種の評価ではない"
+      },
+      "visualSource": "https://www.youtube.com/watch?v=AMO-eAwvvuY",
+      "observationIds": [
+        "M-MENU",
+        "M-PARTY",
+        "M-MAP-1",
+        "M-MAP-2",
+        "M-TOWN"
+      ]
     },
     {
       "id": "REF-HADES2",
@@ -38,14 +56,14 @@
       "url": "https://www.supergiantgames.com/blog/hades2-warsong-update/",
       "publisher": "Supergiant Games",
       "publishedAt": "2025-02-19",
-      "evidenceLevel": "OFFICIAL_ARTICLE_READ_NOT_PRODUCT_PLAY",
+      "evidenceLevel": "OFFICIAL_VIDEO_SAMPLES_OBSERVED",
       "verifiedFacts": [
         "開発元が拠点での交流と成長メニューの造形・効果の更新を説明している"
       ],
       "unverified": [
-        "帰還から準備・出発までの実際の操作列",
-        "現行版の画面と一周を通した実測",
-        "2026-11-14時点のヒット順位"
+        "現行製品版の全メニューと全操作",
+        "実ゲームでの操作数・戻り操作の実測",
+        "iPhoneでの適合・初見の理解"
       ],
       "hypothesis": "帰還した場所の魅力と成長の変化を再出発の動機へつなぐ参考",
       "areas": [
@@ -59,7 +77,24 @@
         "周回ごとの進行喪失を本作へ追加すること"
       ],
       "checkedAt": "2026-11-14",
-      "adoptionStatus": "HYPOTHESIS_NOT_APPROVED_LAYOUT"
+      "adoptionStatus": "STRUCTURAL_RESEARCH_HANDOFF_NOT_FINAL_LAYOUT",
+      "layoutDecision": "USE_STRUCTURAL_REFERENCE_WITH_VERSION_LIMITS",
+      "marketSignal": {
+        "sourceUrl": "https://store.steampowered.com/app/1145350/Hades_II/",
+        "checkedAt": "2026-11-14",
+        "period": "閲覧時の直近30日",
+        "region": "Steamストア表示。地域別の販売内訳ではない",
+        "platform": "Steam PC",
+        "metric": "直近レビュー709件・好評95%",
+        "notEquivalentTo": "販売数・世界順位・映像版の評価ではない"
+      },
+      "visualSource": "https://www.youtube.com/watch?v=XucgtuFqIec",
+      "observationIds": [
+        "H-GROWTH-1",
+        "H-GROWTH-2",
+        "H-PRACTICE",
+        "H-BASE"
+      ]
     },
     {
       "id": "REF-HSR",
@@ -88,7 +123,8 @@
         "独立した生者4人の戦闘"
       ],
       "checkedAt": "2026-11-14",
-      "adoptionStatus": "HYPOTHESIS_NOT_APPROVED_LAYOUT"
+      "adoptionStatus": "DEFERRED_SEARCH_EXCERPT_NOT_LAYOUT_EVIDENCE",
+      "layoutDecision": "DEFER_NO_DIRECT_VISUAL_EVIDENCE"
     },
     {
       "id": "REF-EXP33",
@@ -96,14 +132,14 @@
       "url": "https://blog.playstation.com/2024/08/28/new-clair-obscur-expedition-33-gameplay-fighting-and-exploring-the-flying-waters-region/",
       "publisher": "Sandfall Interactive / PlayStation.Blog",
       "publishedAt": "2024-08-28",
-      "evidenceLevel": "OFFICIAL_ARTICLE_READ_NOT_PRODUCT_PLAY",
+      "evidenceLevel": "OFFICIAL_VIDEO_SAMPLES_OBSERVED",
       "verifiedFacts": [
         "開発者が行動順の表示、戦略を考えるコマンド選択、探索と戦闘後の育成を説明している"
       ],
       "unverified": [
-        "現行版の実画面と入力の時系列",
-        "敵の予兆・技選択・結果演出を見比べた評価",
-        "2026-11-14時点のヒット順位"
+        "現行製品版の全メニューと全操作",
+        "実ゲームでの操作数・戻り操作の実測",
+        "iPhoneでの適合・初見の理解"
       ],
       "hypothesis": "キャラクターの見せ場と判断する情報を同じ戦闘体験へまとめる参考",
       "areas": [
@@ -117,7 +153,69 @@
         "自由照準や未採用の弱点破壊機構"
       ],
       "checkedAt": "2026-11-14",
-      "adoptionStatus": "HYPOTHESIS_NOT_APPROVED_LAYOUT"
+      "adoptionStatus": "STRUCTURAL_RESEARCH_HANDOFF_NOT_FINAL_LAYOUT",
+      "layoutDecision": "USE_STRUCTURAL_REFERENCE_WITH_VERSION_LIMITS",
+      "marketSignal": {
+        "sourceUrl": "https://www.expedition33.com/post/1st-anniversary-of-clair-obscur-expedition-33",
+        "checkedAt": "2026-11-14",
+        "period": "発売1周年・2026-04-24の発表",
+        "region": "地域別内訳なし",
+        "platform": "機種別内訳なし",
+        "metric": "開発元の累計販売800万本の発表",
+        "notEquivalentTo": "2026-11-14現在の販売数や直近順位ではない"
+      },
+      "visualSource": "https://www.youtube.com/watch?v=55rUagD9sVQ",
+      "observationIds": [
+        "E-FIELD",
+        "E-LOOT",
+        "E-HIT",
+        "E-COMMAND",
+        "E-ACTION"
+      ]
+    },
+    {
+      "id": "REF-AFK",
+      "title": "AFK Journey",
+      "url": "https://www.apple.com/newsroom/2024/12/apple-honors-2024-app-store-award-winners/",
+      "publisher": "Apple / Farlight Games",
+      "publishedAt": "2024-12-11",
+      "checkedAt": "2026-11-14",
+      "evidenceLevel": "OFFICIAL_PORTRAIT_MARKETING_IMAGE_OBSERVED",
+      "verifiedFacts": [
+        "Appleの2024 iPhone Game of the Year受賞掲載と縦画面の戦闘画像を確認"
+      ],
+      "unverified": [
+        "画像の版番号と現行全画面",
+        "実ゲームの操作列と操作数",
+        "本作の縦画面での使いやすさ"
+      ],
+      "hypothesis": "中央の戦場、上の敵情報、下の味方という役割を小画面へ適合する",
+      "areas": [
+        "S05",
+        "S07",
+        "S12"
+      ],
+      "notAdopted": [
+        "5人編成",
+        "放置による進行と報酬",
+        "UI上の倍速等を未実装のまま採用"
+      ],
+      "adoptionStatus": "PORTRAIT_LAYOUT_COUNTERPOINT_NOT_INTERACTION_PROOF",
+      "layoutDecision": "USE_PORTRAIT_SPATIAL_REFERENCE_ONLY",
+      "visualSource": "https://www.apple.com/newsroom/images/2024/12/apple-honors-2024-app-store-award-winners/article/Apple-App-Store-Awards-2024-AFK-Journey_inline.jpg.large.jpg",
+      "observationIds": [
+        "A-PORTRAIT"
+      ],
+      "marketSignal": {
+        "sourceUrl": "https://apps.apple.com/us/app/afk-journey/id1628970855",
+        "checkedAt": "2026-11-14",
+        "period": "閲覧時点",
+        "region": "US App Store",
+        "platform": "iPhone/iPad",
+        "metric": "4.8/5・評価表示75K。2024年の受賞は別の過去実績",
+        "notEquivalentTo": "売上・DL数・全地域の順位ではない"
+      }
     }
-  ]
+  ],
+  "observations": "docs/design/necromance-reframe/ui-renewal/reference-observations.json"
 }

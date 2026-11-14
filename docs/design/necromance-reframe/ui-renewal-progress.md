@@ -2,15 +2,15 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-14-ur-research-start-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-14-ur02-architecture-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
 | ID | 作業 | 状態 | 依存 |
 | --- | --- | --- | --- |
 | UR-00 | 最新入口・刷新計画・進捗管理 | DONE | なし |
-| UR-01 | 参考作品と現行体験の比較調査 | IN_PROGRESS | UR-00 |
-| UR-02 | 冒険一周の情報設計 | NOT_STARTED | UR-01 |
+| UR-01 | 参考作品と現行体験の比較調査 | DONE | UR-00 |
+| UR-02 | 冒険一周の情報設計 | IN_PROGRESS | UR-01 |
 | UR-03 | 世界観と造形・演出の方向性 | NOT_STARTED | UR-02 |
 | UR-04 | 全画面のワイヤーフレーム | NOT_STARTED | UR-02, UR-03 |
 | UR-05 | 全画面の完成見本 | NOT_STARTED | UR-04 |
@@ -27,21 +27,21 @@
 
 ## 現在の作業と次の行動
 
-**UR-01 参考作品と現行体験の比較調査**
+**UR-02 冒険一周の情報設計**
 
-公式映像の拠点・準備・戦闘・成果の場面/時刻を記録し、直近の市場実績と縦画面候補を補って比較資料を仕上げる
+初版の16領域/API対応を検査し、未決身体・敗北・準備から戻る場合の状態遷移を点検して情報設計を固める
 
 残件:
 
-- 候補の市場実績を時点・地域・機種付きで照合し、縦画面の比較候補を追加する
-- 公式映像の該当場面と操作列を視認し、3作品以上の利点・負担・採否を比較する
-- 16領域への適用と少なくとも2通りの縦画面適合案をまとめる
+- 未決身体・敗北・出発前準備の往復を、状態に応じた戻り先と合法操作で点検する
+- 対象消滅・保存失敗/競合・途中再開時の下書きと閲覧位置の扱いを確定する
+- 320幅の戦況と技/指示/状態の競合を情報設計として絞り、UR-03/04へ渡す
 
 成果・作業記録:
 
-- [ui-renewal/reference-study.md](ui-renewal/reference-study.md)
-- [ui-renewal/reference-sources.json](ui-renewal/reference-sources.json)
-- [evidence/ui-renewal-2026-11-14/ur-01/research-start.json](evidence/ui-renewal-2026-11-14/ur-01/research-start.json)
+- [ui-renewal/interaction-architecture.md](ui-renewal/interaction-architecture.md)
+- [ui-renewal/screen-contracts.json](ui-renewal/screen-contracts.json)
+- [evidence/ui-renewal-2026-11-14/ur-02/architecture-01/review.md](evidence/ui-renewal-2026-11-14/ur-02/architecture-01/review.md)
 
 ## 判定の範囲
 

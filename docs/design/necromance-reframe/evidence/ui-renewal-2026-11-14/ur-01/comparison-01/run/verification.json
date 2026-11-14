@@ -1,0 +1,60 @@
+{
+  "scope": "REFERENCE_RECORDS_AND_DRAFT_INFORMATION_ARCHITECTURE_NOT_GAMEPLAY_UI_OR_HUMAN_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ur-plan",
+      "passed": true
+    },
+    {
+      "name": "gc-plan",
+      "passed": true
+    },
+    {
+      "name": "nb-plan",
+      "passed": true
+    },
+    {
+      "name": "provenance",
+      "passed": true
+    },
+    {
+      "name": "provenance-tests",
+      "passed": true
+    }
+  ],
+  "checkedMarkdownLinks": 31,
+  "officialVideoWorksObserved": 3,
+  "portraitMarketingImagesObserved": 1,
+  "observations": 15,
+  "sampledSequences": 3,
+  "screenRoleCoverage": 16,
+  "marketSignals": 4,
+  "handsOnGameOperation": false,
+  "wholeVideosWatched": false,
+  "current": "UR-02 IN_PROGRESS",
+  "completed": "UR-01",
+  "newUiImplementation": "NOT_IMPLEMENTED",
+  "authorityDocumentVersion": "NB-RULES-DESIGN-1.11.0",
+  "documentChangeScope": "UI-01 layout constraint only",
+  "generatorComponentDigestsUnchanged": true,
+  "gameProductionCodeChanged": false,
+  "oldNbAndGcBytesUnchanged": true,
+  "newRulesetIssued": false,
+  "saveCodecChanged": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "provenanceTests": 15,
+  "sourceHashes": {
+    "docs/design/necromance-reframe/ui-renewal-tasks.json": "19a250f33b9fc2969ceff4429b32ed25b1bc749c1dfab6d3c9970c40628c01ec",
+    "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs": "be0cc2308338638f5d61e6817f1bdbc8897f1425bf3b0160d66ba8e8b23412a9",
+    "docs/design/necromance-reframe/ui-renewal/reference-sources.json": "32318e22f5f528dfcd916b7a0c3010d1e8dcfbcb5458ab88ca271074086e6148",
+    "docs/design/necromance-reframe/ui-renewal/reference-observations.json": "3723f9da64769ba2fb082476a5fea2f74cbf93f5e5150f5489bd13f019e52711",
+    "docs/design/necromance-reframe/ui-renewal/reference-study.md": "a626f9fee9768787904bc371543051e36dd392d8e8901ecdb369164666c1947c",
+    "docs/design/necromance-reframe/ui-renewal/portrait-options.md": "1c84d89770e0cd2e63018d4dc7d05a1e370c979f0e61f1cd57b1b170f854f8fc",
+    "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md": "04f428262425cb78a2a1d46a0ae5ac2610e2e866bb2f4f5f91be02c085877f5e",
+    "docs/design/necromance-reframe/ui-renewal/screen-contracts.json": "f937beaf53885be738017ad063cba66ffea2f873e940d2a17fe525c0bc5354a5",
+    "docs/specs/necromance_rules_authority_spec.md": "1663e7d08dab7ea1342c37110bdd76190233a0fb1bae95588061769c3b4d9b1e"
+  },
+  "output": "/Users/yuto/workspace/necromance-brave/dist/necromance-verification/ui-renewal-research-20261114-01"
+}

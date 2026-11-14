@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-14-ur02-architecture-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-02",
+      "title": "冒険一周の情報設計",
+      "status": "IN_PROGRESS",
+      "nextAction": "初版の16領域/API対応を検査し、未決身体・敗北・準備から戻る場合の状態遷移を点検して情報設計を固める"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 13,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 2
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

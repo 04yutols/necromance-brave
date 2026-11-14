@@ -1,0 +1,327 @@
+{
+  "scope": "SAMPLED_OFFICIAL_VIDEO_AND_MARKETING_IMAGE_OBSERVATIONS_NOT_HANDS_ON_OR_CURRENT_BUILD_VALIDATION",
+  "checkedAt": "2026-11-14",
+  "method": "CUAで公式映像を再生・停止・シークし、スクリーンショットとvideo.currentTimeで照合。静止画は公式画像を視認。全編通覧ではない。画像の製品素材への転用はしていない。",
+  "handsOnGameOperation": false,
+  "observations": [
+    {
+      "id": "M-MENU",
+      "referenceId": "REF-METAPHOR",
+      "sourceUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY",
+      "seekUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY&t=1032s",
+      "observedTimeSeconds": 1032.904,
+      "versionScope": "2024-04-22公式紹介・開発時映像",
+      "observed": "メニュー分類と人物の造形を同じ画面に置く",
+      "designInference": "巨大な斜め文字の配置を縦画面へそのまま移さない",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "M-PARTY",
+      "referenceId": "REF-METAPHOR",
+      "sourceUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY",
+      "seekUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY&t=1042s",
+      "observedTimeSeconds": 1042.904,
+      "versionScope": "2024-04-22公式紹介・開発時映像",
+      "observed": "左に個体一覧、右に選択対象の大きな造形",
+      "designInference": "一覧と詳細を区別する。独立生者4人の操作方式は採らない",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "M-MAP-1",
+      "referenceId": "REF-METAPHOR",
+      "sourceUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY",
+      "seekUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY&t=620s",
+      "observedTimeSeconds": 620.45,
+      "versionScope": "2024-04-22公式紹介・開発時映像",
+      "observed": "経路の図と地点の一覧が並ぶ",
+      "designInference": "地点間の関係を表示する。未到達へ直接移動する機能とは扱わない",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "M-MAP-2",
+      "referenceId": "REF-METAPHOR",
+      "sourceUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY",
+      "seekUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY&t=630s",
+      "observedTimeSeconds": 630.45,
+      "versionScope": "2024-04-22公式紹介・開発時映像",
+      "observed": "同じ地図の中で選択位置が変化する",
+      "designInference": "選択した地点の情報と実行操作を結び付ける",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "M-TOWN",
+      "referenceId": "REF-METAPHOR",
+      "sourceUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY",
+      "seekUrl": "https://www.youtube.com/watch?v=AMO-eAwvvuY&t=650s",
+      "observedTimeSeconds": 650.45,
+      "versionScope": "2024-04-22公式紹介・開発時映像",
+      "observed": "街の情景に移り、場所と会話の印が見える",
+      "designInference": "拠点の目的と施設への行動を情景に結び付ける",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "H-GROWTH-1",
+      "referenceId": "REF-HADES2",
+      "sourceUrl": "https://www.youtube.com/watch?v=XucgtuFqIec",
+      "seekUrl": "https://www.youtube.com/watch?v=XucgtuFqIec&t=1457s",
+      "observedTimeSeconds": 1457.324,
+      "versionScope": "2024-04-17 Technical Test・製品版ではない",
+      "observed": "育成候補と効果・費用・使用枠が同じ画面にある",
+      "designInference": "選択前に費用と作用を読めるようにする",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "H-GROWTH-2",
+      "referenceId": "REF-HADES2",
+      "sourceUrl": "https://www.youtube.com/watch?v=XucgtuFqIec",
+      "seekUrl": "https://www.youtube.com/watch?v=XucgtuFqIec&t=1482s",
+      "observedTimeSeconds": 1482.324,
+      "versionScope": "2024-04-17 Technical Test・製品版ではない",
+      "observed": "解放後に所持数と使用枠、見える隣接候補が変わる",
+      "designInference": "確定済みの変更だけを結果に反映する",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "H-PRACTICE",
+      "referenceId": "REF-HADES2",
+      "sourceUrl": "https://www.youtube.com/watch?v=XucgtuFqIec",
+      "seekUrl": "https://www.youtube.com/watch?v=XucgtuFqIec&t=1677s",
+      "observedTimeSeconds": 1677.287,
+      "versionScope": "2024-04-17 Technical Test・製品版ではない",
+      "observed": "拠点の訓練場所で行動の操作案内と実演がある",
+      "designInference": "説明から使い方の理解へつなぐ。アクション入力は採らない",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "H-BASE",
+      "referenceId": "REF-HADES2",
+      "sourceUrl": "https://www.youtube.com/watch?v=XucgtuFqIec",
+      "seekUrl": "https://www.youtube.com/watch?v=XucgtuFqIec&t=1717s",
+      "observedTimeSeconds": 1717.287,
+      "versionScope": "2024-04-17 Technical Test・製品版ではない",
+      "observed": "出発前の拠点に会話の場面がある",
+      "designInference": "帰還と準備を場所の体験として扱う",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "E-FIELD",
+      "referenceId": "REF-EXP33",
+      "sourceUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ",
+      "seekUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ&t=189s",
+      "observedTimeSeconds": 189.11,
+      "versionScope": "2024-08-28 First Look・開発中映像",
+      "observed": "探索の情景と人物の移動が画面の中心になる",
+      "designInference": "探索の行動候補を情景から切り離して並べ続けない",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "E-LOOT",
+      "referenceId": "REF-EXP33",
+      "sourceUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ",
+      "seekUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ&t=199s",
+      "observedTimeSeconds": 199.11,
+      "versionScope": "2024-08-28 First Look・開発中映像",
+      "observed": "獲得内容を情景上の小領域で知らせる",
+      "designInference": "軽い獲得通知と、選択が必要な身体処理を区別する",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "E-HIT",
+      "referenceId": "REF-EXP33",
+      "sourceUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ",
+      "seekUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ&t=249s",
+      "observedTimeSeconds": 249.11,
+      "versionScope": "2024-08-28 First Look・開発中映像",
+      "observed": "戦場の接触と被害表示、端の行動順・味方資源が同居する",
+      "designInference": "戦場を主役にしながら判断に必要な状態を保持する",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "E-COMMAND",
+      "referenceId": "REF-EXP33",
+      "sourceUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ",
+      "seekUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ&t=269s",
+      "observedTimeSeconds": 269.11,
+      "versionScope": "2024-08-28 First Look・開発中映像",
+      "observed": "本人の近くに行動分類が表示される",
+      "designInference": "行動の選択を戦場と結び付ける。斜め配置は縦画面で再設計する",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "E-ACTION",
+      "referenceId": "REF-EXP33",
+      "sourceUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ",
+      "seekUrl": "https://www.youtube.com/watch?v=55rUagD9sVQ&t=274s",
+      "observedTimeSeconds": 274.11,
+      "versionScope": "2024-08-28 First Look・開発中映像",
+      "observed": "コマンドの場面から攻撃演出と追加入力の表示へ変わる",
+      "designInference": "入力確定から演出へつなぐ。タイミング入力は採用しない",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    },
+    {
+      "id": "A-PORTRAIT",
+      "referenceId": "REF-AFK",
+      "sourceUrl": "https://www.apple.com/newsroom/images/2024/12/apple-honors-2024-app-store-award-winners/article/Apple-App-Store-Awards-2024-AFK-Journey_inline.jpg.large.jpg",
+      "seekUrl": "https://www.apple.com/newsroom/images/2024/12/apple-honors-2024-app-store-award-winners/article/Apple-App-Store-Awards-2024-AFK-Journey_inline.jpg.large.jpg",
+      "observedTimeSeconds": null,
+      "versionScope": "2024-12-11 Apple公開画像・現行版未確認",
+      "observed": "縦画面の中央を戦場に使い、上に敵情報、下に味方の肖像を置く",
+      "designInference": "縦画面の役割分担を参考にする。放置・倍速・5人編成は採らない",
+      "capture": "BROWSER_SCREENSHOT_VIEWED_IN_SESSION_NOT_REPUBLISHED"
+    }
+  ],
+  "sequences": [
+    {
+      "referenceId": "REF-METAPHOR",
+      "observationIds": [
+        "M-MAP-1",
+        "M-MAP-2",
+        "M-TOWN"
+      ],
+      "scope": "映像上の地点選択変化と街への移行。実際の入力数は未計測"
+    },
+    {
+      "referenceId": "REF-HADES2",
+      "observationIds": [
+        "H-GROWTH-1",
+        "H-GROWTH-2",
+        "H-PRACTICE"
+      ],
+      "scope": "映像上の育成前後と訓練。間の全操作を観測したものではない"
+    },
+    {
+      "referenceId": "REF-EXP33",
+      "observationIds": [
+        "E-FIELD",
+        "E-LOOT",
+        "E-COMMAND",
+        "E-ACTION"
+      ],
+      "scope": "映像上の探索・獲得表示・コマンド・攻撃。操作数や反応時間は未計測"
+    }
+  ],
+  "roleMapping": [
+    {
+      "screenId": "S01",
+      "observationIds": [],
+      "policy": "INDEPENDENT_CANONICAL_CONTRACT",
+      "reason": "保存・本人観測・身体資格・遠征成果・世界接触等の固有契約を優先する"
+    },
+    {
+      "screenId": "S02",
+      "observationIds": [
+        "H-BASE",
+        "M-TOWN"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S03",
+      "observationIds": [
+        "M-MAP-1",
+        "M-MAP-2"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S04",
+      "observationIds": [
+        "H-GROWTH-1",
+        "H-GROWTH-2"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S05",
+      "observationIds": [
+        "E-FIELD"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S06",
+      "observationIds": [],
+      "policy": "INDEPENDENT_CANONICAL_CONTRACT",
+      "reason": "保存・本人観測・身体資格・遠征成果・世界接触等の固有契約を優先する"
+    },
+    {
+      "screenId": "S07",
+      "observationIds": [
+        "E-HIT",
+        "E-COMMAND",
+        "A-PORTRAIT"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S08",
+      "observationIds": [],
+      "policy": "INDEPENDENT_CANONICAL_CONTRACT",
+      "reason": "保存・本人観測・身体資格・遠征成果・世界接触等の固有契約を優先する"
+    },
+    {
+      "screenId": "S09",
+      "observationIds": [
+        "E-LOOT"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S10",
+      "observationIds": [],
+      "policy": "INDEPENDENT_CANONICAL_CONTRACT",
+      "reason": "保存・本人観測・身体資格・遠征成果・世界接触等の固有契約を優先する"
+    },
+    {
+      "screenId": "S11",
+      "observationIds": [
+        "H-GROWTH-1",
+        "M-PARTY"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S12",
+      "observationIds": [
+        "M-PARTY",
+        "A-PORTRAIT"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S13",
+      "observationIds": [
+        "H-GROWTH-1",
+        "H-GROWTH-2"
+      ],
+      "policy": "STRUCTURAL_ADAPTATION",
+      "reason": "参考の表示構造を本作の規則へ適合する"
+    },
+    {
+      "screenId": "S14",
+      "observationIds": [],
+      "policy": "INDEPENDENT_CANONICAL_CONTRACT",
+      "reason": "保存・本人観測・身体資格・遠征成果・世界接触等の固有契約を優先する"
+    },
+    {
+      "screenId": "S15",
+      "observationIds": [],
+      "policy": "INDEPENDENT_CANONICAL_CONTRACT",
+      "reason": "保存・本人観測・身体資格・遠征成果・世界接触等の固有契約を優先する"
+    },
+    {
+      "screenId": "S16",
+      "observationIds": [],
+      "policy": "INDEPENDENT_CANONICAL_CONTRACT",
+      "reason": "保存・本人観測・身体資格・遠征成果・世界接触等の固有契約を優先する"
+    }
+  ]
+}

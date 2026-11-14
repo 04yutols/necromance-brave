@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-14-ur-research-start-1",
+  "revision": "2026-11-14-ur02-architecture-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -223,7 +223,7 @@
     {
       "id": "UR-01",
       "title": "参考作品と現行体験の比較調査",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-00"
       ],
@@ -290,19 +290,18 @@
       "evidence": [
         "docs/design/necromance-reframe/ui-renewal/reference-study.md",
         "docs/design/necromance-reframe/ui-renewal/reference-sources.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-01/research-start.json"
+        "docs/design/necromance-reframe/ui-renewal/reference-observations.json",
+        "docs/design/necromance-reframe/ui-renewal/portrait-options.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-01/comparison-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-01/comparison-01/verification.json"
       ],
-      "remaining": [
-        "候補の市場実績を時点・地域・機種付きで照合し、縦画面の比較候補を追加する",
-        "公式映像の該当場面と操作列を視認し、3作品以上の利点・負担・採否を比較する",
-        "16領域への適用と少なくとも2通りの縦画面適合案をまとめる"
-      ],
-      "nextAction": "公式映像の拠点・準備・戦闘・成果の場面/時刻を記録し、直近の市場実績と縦画面候補を補って比較資料を仕上げる"
+      "remaining": [],
+      "nextAction": "比較調査を引継ぎ、UR-02の全画面と一周の情報設計を進める"
     },
     {
       "id": "UR-02",
       "title": "冒険一周の情報設計",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-01"
       ],
@@ -349,7 +348,8 @@
         "docs/design/necromance-reframe/ui-renewal/",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
         "docs/specs/necromance_provenance_registry.json",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/specs/necromance_rules_authority_spec.md"
       ],
       "deliverables": [
         "全体遷移図と役割別の画面構成",
@@ -366,13 +366,17 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
-      "remaining": [
-        "16領域の統合・分割・遷移と戻り先を説明する",
-        "拠点と準備を含む一周を複数案から選び、採否理由を記録する",
-        "未実装や未解放を実装済みの情報として描かず、正規APIに対応づける"
+      "evidence": [
+        "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md",
+        "docs/design/necromance-reframe/ui-renewal/screen-contracts.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-02/architecture-01/review.md"
       ],
-      "nextAction": "参考調査の根拠を受け、役割と遷移を設計する"
+      "remaining": [
+        "未決身体・敗北・出発前準備の往復を、状態に応じた戻り先と合法操作で点検する",
+        "対象消滅・保存失敗/競合・途中再開時の下書きと閲覧位置の扱いを確定する",
+        "320幅の戦況と技/指示/状態の競合を情報設計として絞り、UR-03/04へ渡す"
+      ],
+      "nextAction": "初版の16領域/API対応を検査し、未決身体・敗北・準備から戻る場合の状態遷移を点検して情報設計を固める"
     },
     {
       "id": "UR-03",

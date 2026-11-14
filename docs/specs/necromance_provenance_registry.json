@@ -349,7 +349,11 @@
     "docs/design/necromance-reframe/ui-renewal/decisions.md",
     "docs/design/necromance-reframe/ui-renewal/reference-study.md",
     "docs/design/necromance-reframe/ui-renewal/reference-sources.json",
-    "docs/design/necromance-reframe/ui-renewal-progress.md"
+    "docs/design/necromance-reframe/ui-renewal-progress.md",
+    "docs/design/necromance-reframe/ui-renewal/reference-observations.json",
+    "docs/design/necromance-reframe/ui-renewal/portrait-options.md",
+    "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md",
+    "docs/design/necromance-reframe/ui-renewal/screen-contracts.json"
   ],
   "components": [
     {

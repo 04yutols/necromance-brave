@@ -1,0 +1,647 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "UI_INFORMATION_ARCHITECTURE_DRAFT_NOT_IMPLEMENTED_OR_NEW_EXECUTION_VERSION",
+  "rulesetVersion": null,
+  "layoutBase": "A_WITH_COMPARISON_FROM_B",
+  "normalSaveInjectionAllowed": false,
+  "sourceAuthority": "docs/specs/necromance_rules_authority_spec.md",
+  "contextFields": [
+    "originRole",
+    "returnRole",
+    "selectedActorId",
+    "selectedItemId",
+    "selectedDestinationId",
+    "scrollAnchor",
+    "draftAbilityId",
+    "draftTargetId",
+    "draftDirective"
+  ],
+  "contextFieldsAre": "表示用の設計上の候補。通常保存schemaに追加したフィールドではない",
+  "storeApiGaps": [
+    "SaveStore.import/restoreBackupは存在するが、新画面の取込/バックアップ復旧のUIは未実装",
+    "出力ファイル・上書き確認・非対応版の扱いはUR-08/13のUI接続時に実装・検証する"
+  ],
+  "screens": [
+    {
+      "id": "S01",
+      "surface": "タイトルと復帰の入口",
+      "entryFrom": [
+        "SYSTEM"
+      ],
+      "closeTo": [
+        "S02",
+        "S07",
+        "S06",
+        "S05"
+      ],
+      "selection": "保存の有無と実行版だけを案内。新規は既存保存を自動破棄しない",
+      "commitBoundary": "load/start/明示復旧",
+      "returnContext": "最後に確定した保存から状態別の画面へ入る",
+      "runtimeOperations": [],
+      "persistence": [
+        "STORE_RECOVERY"
+      ],
+      "sourcePaths": [
+        "packages/core-runtime/src/necromance/NecromanceSaveStore.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S02",
+      "surface": "情景と目的を持つ拠点",
+      "entryFrom": [
+        "S01",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "closeTo": [
+        "S03",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S16"
+      ],
+      "selection": "施設や準備先の選択は閲覧。拠点表示を帰還や回復と扱わない",
+      "commitBoundary": "回復は本人が確定する",
+      "returnContext": "各準備画面から同じ拠点文脈へ戻る",
+      "runtimeOperations": [
+        "RECOVER"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningView.ts",
+        "packages/ui-client/src/necromance/OpeningChoices.ts",
+        "packages/core-runtime/src/necromance/NecromanceResults.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S03",
+      "surface": "現在地と行き先の地図",
+      "entryFrom": [
+        "S02",
+        "S05"
+      ],
+      "closeTo": [
+        "S04",
+        "S02",
+        "S05"
+      ],
+      "selection": "候補を選ぶだけでは移動しない。合法な経路と既知情報を表示",
+      "commitBoundary": "選択した合法な隣接移動を一件確定",
+      "returnContext": "前の地点選択と閲覧位置を保持して戻る",
+      "runtimeOperations": [
+        "OPENING_MOVE"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningChoices.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S04",
+      "surface": "出発先と準備の確認",
+      "entryFrom": [
+        "S03",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "closeTo": [
+        "S05",
+        "S11",
+        "S12",
+        "S13",
+        "S03"
+      ],
+      "selection": "目的と行き先を保持し、実HP/SPと不足を示す",
+      "commitBoundary": "現在の合法な出発/移動だけを確定",
+      "returnContext": "準備から元の出発先へ戻り、再検査する",
+      "runtimeOperations": [
+        "OPENING_BEGIN",
+        "OPENING_MOVE",
+        "CAMPAIGN_ENTER"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningChoices.ts",
+        "packages/ui-client/src/necromance/OpeningView.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S05",
+      "surface": "現地の情景と進行",
+      "entryFrom": [
+        "S04",
+        "S07",
+        "S08",
+        "S09",
+        "S06"
+      ],
+      "closeTo": [
+        "S03",
+        "S06",
+        "S07",
+        "S15",
+        "S10"
+      ],
+      "selection": "調査/移動/遭遇/任意再戦/帰還の意味を区別する",
+      "commitBoundary": "現地で合法なOperation一件を確定",
+      "returnContext": "詳細閲覧を閉じると同じ現地へ戻る",
+      "runtimeOperations": [
+        "OPENING_MOVE",
+        "OPENING_INVESTIGATE",
+        "OPENING_ENCOUNTER",
+        "CAMPAIGN_SURVEY",
+        "CAMPAIGN_DESCEND",
+        "CAMPAIGN_HUNT",
+        "CAMPAIGN_CONFRONT",
+        "CAMPAIGN_RETURN",
+        "RETURN"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningChoices.ts",
+        "packages/ui-client/src/necromance/OpeningView.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S06",
+      "surface": "本人が観測した会話と本文",
+      "entryFrom": [
+        "S05",
+        "S14"
+      ],
+      "closeTo": [
+        "S05",
+        "S14"
+      ],
+      "selection": "本文を開く/送ることと、調査や事件の結果を区別する",
+      "commitBoundary": "表示カーソルは通常コマンドで保存。本文閲覧で世界/報酬を進めない",
+      "returnContext": "途中位置を保持し、呼出元へ戻る",
+      "runtimeOperations": [
+        "STORY_OPEN",
+        "STORY_NEXT",
+        "STORY_CLOSE",
+        "STORY_SKIP",
+        "STORY_SET_MODE"
+      ],
+      "persistence": [
+        "READ_CURSOR"
+      ],
+      "sourcePaths": [
+        "packages/core-runtime/src/narrative/NecromanceStoryRuntime.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S07",
+      "surface": "戦場と手番判断",
+      "entryFrom": [
+        "S05"
+      ],
+      "closeTo": [
+        "S09",
+        "S05",
+        "S16"
+      ],
+      "selection": "技/対象/指示/形態を選び直せる。指示単独で行動を確定しない",
+      "commitBoundary": "合法な本人一行動へ指示と方針/形態を添えて一度確定",
+      "returnContext": "自動進行後に本人手番へ。端末復帰は確定保存から",
+      "runtimeOperations": [
+        "ACT_TACTICAL",
+        "ACT_FORM",
+        "ADVANCE",
+        "RETREAT"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/TacticalBattle.ts",
+        "packages/ui-client/src/necromance/BattlePlayback.ts",
+        "packages/ui-client/src/necromance/OpeningApp.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S08",
+      "surface": "残された身体の判断",
+      "entryFrom": [
+        "S09",
+        "S05"
+      ],
+      "closeTo": [
+        "S05"
+      ],
+      "selection": "個体化/素材/見送りを比較。満杯は理由を示す",
+      "commitBoundary": "機会IDに対する一つの選択だけを確定",
+      "returnContext": "未決なら条件を保持し、合法な進行だけ許す",
+      "runtimeOperations": [
+        "ACQUIRE",
+        "WORLD_CLAIM_SALVAGE"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningChoices.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S09",
+      "surface": "戦闘の決着と獲得",
+      "entryFrom": [
+        "S07"
+      ],
+      "closeTo": [
+        "S08",
+        "S05",
+        "S11",
+        "S12"
+      ],
+      "selection": "確定済みの現在戦闘の結果を示す。前の勝利と混同しない",
+      "commitBoundary": "閲覧だけで新しい報酬を発行しない",
+      "returnContext": "冒険継続/身体判断/敗北復帰へ結果に応じて進む",
+      "runtimeOperations": [],
+      "persistence": [
+        "LOCAL_VIEW"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/ResultsView.ts",
+        "packages/core-runtime/src/necromance/NecromanceResults.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S10",
+      "surface": "帰還と今回の総決算",
+      "entryFrom": [
+        "S05"
+      ],
+      "closeTo": [
+        "S02",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "selection": "実際の帰還確定後の遠征成果を投影する",
+      "commitBoundary": "帰還Operation以外の表示操作では遠征を終わらせない",
+      "returnContext": "成果から準備へ入り、拠点と次の目的へ戻る",
+      "runtimeOperations": [
+        "RETURN",
+        "CAMPAIGN_RETURN"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/ResultsView.ts",
+        "packages/core-runtime/src/necromance/NecromanceResults.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S11",
+      "surface": "武具の一覧・比較・鍛冶",
+      "entryFrom": [
+        "S02",
+        "S04",
+        "S10",
+        "S09"
+      ],
+      "closeTo": [
+        "S02",
+        "S04",
+        "S10",
+        "S09"
+      ],
+      "selection": "部位・候補の閲覧は無料。選択品と装備品の差を同時に示す",
+      "commitBoundary": "費用と失う物を読んだ上で装着/強化/分解を明示確定",
+      "returnContext": "同じ候補/部位を保持し、無効なら実在候補に戻す",
+      "runtimeOperations": [
+        "EQUIP_ITEM",
+        "UPGRADE_ITEM",
+        "DISMANTLE_ITEM"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/PreparationViews.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S12",
+      "surface": "死霊の所持・詳細・編成",
+      "entryFrom": [
+        "S02",
+        "S04",
+        "S10",
+        "S09"
+      ],
+      "closeTo": [
+        "S02",
+        "S04",
+        "S10",
+        "S09"
+      ],
+      "selection": "同種の別個体・核・成長・出撃/待機/離散を区別する",
+      "commitBoundary": "安全点の条件に沿って3枠の配備や方針・再構成を確定",
+      "returnContext": "同じ個体へ戻る。遠征中の離散個体を再投入しない",
+      "runtimeOperations": [
+        "PREPARE",
+        "PREPARE_TACTICS",
+        "RECONSTRUCT",
+        "CATCH_UP"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/PreparationViews.ts",
+        "packages/ui-client/src/necromance/components/RosterBinderComponent.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S13",
+      "surface": "本人の技能・成長・連結",
+      "entryFrom": [
+        "S02",
+        "S04",
+        "S10"
+      ],
+      "closeTo": [
+        "S02",
+        "S04",
+        "S10"
+      ],
+      "selection": "本人の二つの成長と死霊への連結の作用を分けて表示する",
+      "commitBoundary": "正規の習得・装着・配分を明示確定",
+      "returnContext": "対象と比較を保持し元の準備文脈へ戻る",
+      "runtimeOperations": [
+        "TRAIN",
+        "PREPARE_TACTICS",
+        "PREPARE",
+        "ALLOCATE_LINK_POINTS"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningView.ts",
+        "packages/ui-client/src/necromance/PreparationViews.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S14",
+      "surface": "目的と観測済みの記録",
+      "entryFrom": [
+        "S02",
+        "S05",
+        "S06"
+      ],
+      "closeTo": [
+        "S02",
+        "S05",
+        "S06"
+      ],
+      "selection": "依頼・知識・本文・過去成果を分類。未来の名前や件数を漏らさない",
+      "commitBoundary": "一覧の閲覧は投影。本文は表示コマンドへ分ける",
+      "returnContext": "履歴の選択位置と呼出元を保持",
+      "runtimeOperations": [
+        "STORY_OPEN",
+        "STORY_NEXT",
+        "STORY_CLOSE"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "READ_CURSOR"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningView.ts",
+        "packages/core-runtime/src/narrative/NecromanceStoryRuntime.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S15",
+      "surface": "世界の接触と報告",
+      "entryFrom": [
+        "S05",
+        "S02"
+      ],
+      "closeTo": [
+        "S05",
+        "S02"
+      ],
+      "selection": "実際に届いた情報と通知済みを区別する",
+      "commitBoundary": "観測/接触/売買/手当てを正規コマンドで確定",
+      "returnContext": "同じ因果の通知を再読込で繰り返さず元へ戻る",
+      "runtimeOperations": [
+        "WORLD_OBSERVE_SUPPLY",
+        "WORLD_CONTACT_SUPPLY",
+        "WORLD_BUY_MEDICINE",
+        "WORLD_USE_MEDICINE"
+      ],
+      "persistence": [
+        "LOCAL_VIEW",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/OpeningChoices.ts",
+        "packages/ui-client/src/necromance/OpeningView.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    },
+    {
+      "id": "S16",
+      "surface": "設定と保存の回復",
+      "entryFrom": [
+        "S01",
+        "S02",
+        "S05",
+        "S07"
+      ],
+      "closeTo": [
+        "S01",
+        "S02",
+        "S05",
+        "S07"
+      ],
+      "selection": "表示設定と世界の明示停止を分ける。保存事故の理由を明示",
+      "commitBoundary": "音/動き/振動は表示設定、停止はWORLD_SET_PAUSE。復旧はStoreで明示",
+      "returnContext": "確定済み保存を唯一の基準として戻り、過去の演出を再発火させない",
+      "runtimeOperations": [
+        "WORLD_SET_PAUSE"
+      ],
+      "persistence": [
+        "LOCAL_PREFERENCE",
+        "STORE_RECOVERY",
+        "DOMAIN_COMMAND"
+      ],
+      "sourcePaths": [
+        "packages/ui-client/src/necromance/BattlePlayback.ts",
+        "packages/core-runtime/src/necromance/NecromanceSaveStore.ts"
+      ],
+      "states": [
+        "NORMAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "BUSY",
+        "ERROR",
+        "RESUMED"
+      ],
+      "implementation": "NOT_IMPLEMENTED_NEW_UI"
+    }
+  ]
+}

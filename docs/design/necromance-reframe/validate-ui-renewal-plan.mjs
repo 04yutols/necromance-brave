@@ -83,6 +83,39 @@ for(const source of catalog.sources??[]){
   sourceIds.add(source.id);
 }
 if(sourceIds.size<3)errors.push('At least three reference candidates required');
+if(tasks.get('UR-01')?.status==='DONE'){
+  const observationsPath='docs/design/necromance-reframe/ui-renewal/reference-observations.json';
+  const observations=await json(observationsPath);
+  const index=new Map(observations.observations.map(o=>[o.id,o]));
+  if(index.size!==observations.observations.length||observations.handsOnGameOperation!==false)errors.push('Research must keep unique observations and separate hands-on scope');
+  const sampled=catalog.sources.filter(s=>s.evidenceLevel==='OFFICIAL_VIDEO_SAMPLES_OBSERVED');
+  if(sampled.length<3)errors.push('Completed research requires at least three visually sampled official videos');
+  for(const source of sampled){
+    const market=source.marketSignal;
+    if(!market||!['sourceUrl','checkedAt','period','region','platform','metric','notEquivalentTo'].every(k=>typeof market[k]==='string'&&market[k]))errors.push('Missing dated market signal: '+source.id);
+    const sequence=observations.sequences.find(s=>s.referenceId===source.id);
+    if(!sequence||sequence.observationIds.length<2){errors.push('Missing sampled sequence: '+source.id);continue;}
+    let previous=-1;
+    for(const id of sequence.observationIds){const item=index.get(id);if(!item||item.referenceId!==source.id||!Number.isFinite(item.observedTimeSeconds)||item.observedTimeSeconds<=previous||!item.versionScope||!item.observed||!item.designInference)errors.push('Incomplete/nonchronological visual observation: '+id);previous=item?.observedTimeSeconds??previous;}
+  }
+  if(JSON.stringify(observations.roleMapping.map(m=>m.screenId))!==JSON.stringify(expectedScreens))errors.push('Research mapping must cover all 16 roles');
+  for(const map of observations.roleMapping){if(!map.reason||!['STRUCTURAL_ADAPTATION','INDEPENDENT_CANONICAL_CONTRACT'].includes(map.policy)||map.observationIds.some(id=>!index.has(id)))errors.push('Invalid reference role mapping: '+map.screenId);}
+  for(const path of [observationsPath,'docs/design/necromance-reframe/ui-renewal/portrait-options.md'])await reference(path);
+}
+if(tasks.get('UR-02')?.evidence.includes('docs/design/necromance-reframe/ui-renewal/screen-contracts.json')){
+  const contract=await json('docs/design/necromance-reframe/ui-renewal/screen-contracts.json');
+  if(contract.rulesetVersion!==null||contract.normalSaveInjectionAllowed!==false||JSON.stringify(contract.screens.map(s=>s.id))!==JSON.stringify(expectedScreens))errors.push('Invalid screen design scope or coverage');
+  const runtime=await read('packages/core-runtime/src/necromance/NecromanceRuntime.ts');
+  const operations=new Set([...runtime.matchAll(/\b([A-Z][A-Z0-9_]+): \[/g)].map(m=>m[1]));
+  for(const screen of contract.screens){
+    for(const key of ['entryFrom','closeTo','persistence','states','sourcePaths'])if(!Array.isArray(screen[key])||!screen[key].length)errors.push(screen.id+': missing design '+key);
+    for(const key of ['selection','commitBoundary','returnContext'])if(!screen[key])errors.push(screen.id+': missing '+key);
+    for(const id of [...screen.entryFrom,...screen.closeTo])if(id!=='SYSTEM'&&!expectedScreens.includes(id))errors.push(screen.id+': unknown design destination '+id);
+    for(const op of screen.runtimeOperations)if(!operations.has(op)||op.startsWith('AUDIT_'))errors.push(screen.id+': unknown/audit operation '+op);
+    for(const path of screen.sourcePaths)await reference(path);
+    if(screen.implementation!=='NOT_IMPLEMENTED_NEW_UI')errors.push(screen.id+': design cannot claim implemented UI');
+  }
+}
 const shortPath=path=>path.replace('docs/design/necromance-reframe/','');
 const progress=[
   '# 全画面刷新の進捗（自動生成）','',
@@ -99,7 +132,7 @@ const progress=[
 if(args.includes('--write-progress'))await writeFile(resolve(root,progressPath),progress);
 try{if(await read(progressPath)!==progress)errors.push('Stale progress view: regenerate with --write-progress');}catch{errors.push('Missing generated progress view');}
 const registry=await json('docs/specs/necromance_provenance_registry.json');
-for(const path of [progressPath,planPath,plan.roadmap,plan.rubric,plan.screenInventory,plan.referenceCatalog,'docs/design/necromance-reframe/ui-renewal/decisions.md','docs/design/necromance-reframe/ui-renewal/reference-study.md'])if(!registry.documents.includes(path))errors.push('Unregistered design authority: '+path);
+for(const path of ['docs/design/necromance-reframe/ui-renewal/reference-observations.json','docs/design/necromance-reframe/ui-renewal/portrait-options.md','docs/design/necromance-reframe/ui-renewal/interaction-architecture.md','docs/design/necromance-reframe/ui-renewal/screen-contracts.json',progressPath,planPath,plan.roadmap,plan.rubric,plan.screenInventory,plan.referenceCatalog,'docs/design/necromance-reframe/ui-renewal/decisions.md','docs/design/necromance-reframe/ui-renewal/reference-study.md'])if(!registry.documents.includes(path))errors.push('Unregistered design authority: '+path);
 if(!registry.buildInputs.includes('docs/design/necromance-reframe/validate-ui-renewal-plan.mjs'))errors.push('Unregistered validator');
 console.log(JSON.stringify({scope:plan.scope,revision:plan.revision,passed:!errors.length,taskCount:tasks.size,screenRoles:plan.screens.length,current:current.map(t=>({id:t.id,title:t.title,status:t.status,nextAction:t.nextAction})),ready:ready.map(t=>t.id),statusCounts:Object.fromEntries(states.map(s=>[s,plan.tasks.filter(t=>t.status===s).length])),quality:plan.qualityEvaluation,errors},null,2));
 if(errors.length)process.exitCode=1;
