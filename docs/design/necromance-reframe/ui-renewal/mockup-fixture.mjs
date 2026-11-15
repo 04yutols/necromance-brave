@@ -86,11 +86,24 @@ export async function createMockupData(root){
     intent:{label:'強撃の構え',targetId:'WF05_BATTLE_HERO',resolveAt:necromanceCombatTuning.windupCounts},
     enemyNextAt:necromanceCombatTuning.windupCounts,pending:{actorId:battleActors[0].id,abilityId:'NRA_PURSUIT',targetId:'WF05_BATTLE_ENEMY'},
     assumptions:['習得/装着・手番・公開予兆・資源・待ち位置を宣言した表示例','自律候補は正規chooseNecromanceAutonomyへの明示入力。Runtimeの防護機会/予測は未実行','対象/資格/費用の表示境界例であり通常Runtimeの可否判定ではない']};
+  const preparationItems=Object.fromEntries([['DROP',drop.item,{col:journey.walletAfter.col,remnants:executionTuning.materialPerBody}],['CANDIDATE',candidate,{col:Equipment.upgradeCost(candidate).col+enemy.col,remnants:3}],['EQUIPPED',current,{col:journey.walletAfter.col,remnants:0}]].map(([key,item,wallet])=>{
+    const upgradeCost=Equipment.upgradeCost(item),upgradeItem=Equipment.buildItem({...item,plusLevel:upgradeCost.nextPlusLevel}),dismantle=Equipment.dismantleValue(item);
+    const replace=target=>starter.items.map(i=>i.slot===target.slot?target:i);
+    const nextCost=Equipment.upgradeCost(upgradeItem),nextItem=Equipment.buildItem({...upgradeItem,plusLevel:nextCost.nextPlusLevel});
+    return [key,{walletByChoice:Object.fromEntries(['ACQUIRE','MATERIAL','PASS'].map(choice=>[choice,key==='DROP'?{col:wallet.col,remnants:choice==='MATERIAL'?executionTuning.materialPerBody:0}:wallet])),dismantledWalletByChoice:Object.fromEntries(['ACQUIRE','MATERIAL','PASS'].map(choice=>[choice,{col:wallet.col+dismantle.col,remnants:(key==='DROP'&&choice!=='MATERIAL'?0:wallet.remnants)+dismantle.remnants}])),before:item,after:upgradeItem,nextItem,nextCost,dismantleAfterUpgrade:Equipment.dismantleValue(upgradeItem),wallet,upgradeCost,dismantle,art:weaponSvg(item),comparisonAfter:{before:Equipment.heroStats18(growthAfter,replace(upgradeItem)),after:Equipment.heroStats18(growthAfter,replace(nextItem))},comparison:{before:Equipment.heroStats18(growthAfter,replace(item)),after:Equipment.heroStats18(growthAfter,replace(upgradeItem))},walletAfterUpgrade:{col:wallet.col-upgradeCost.col,remnants:wallet.remnants-upgradeCost.remnants},walletAfterDismantle:{col:wallet.col+dismantle.col,remnants:wallet.remnants+dismantle.remnants}}];
+  }));
+  const preparationIndividual=owned[1],preparationGrowth=journey.individualGrants.find(g=>g.individualId===preparationIndividual.id).after;
+  const reconstructedStats=Equipment.undeadStats18(preparationIndividual.speciesId,preparationGrowth.level,growthAfter.necromancy.level,heroAfter).stats18;
+  const preparation={core:'DOMINION',scope:'DECLARED_PREPARATION_DISPLAY_NOT_RUNTIME_RECEIPT_OR_SAVE',items:preparationItems,
+    destination:NecromanceOpeningRules.site('D1_ENTRY'),safeLocation:NecromanceOpeningRules.site('B0'),
+    individual:{id:preparationIndividual.id,coreId:preparationIndividual.coreId,name:preparationIndividual.name,species:preparationIndividual.species,speciesId:preparationIndividual.speciesId,growth:preparationGrowth,stats:reconstructedStats,before:{hp:0,sp:reconstructedStats.maxSp-NecromanceRules.ability('NRA_CARAPACE').spCost},after:{hp:reconstructedStats.maxHp,sp:reconstructedStats.maxSp},reconstructionCost:{col:0,remnants:0}},
+    deployedIds:[owned[0].id,preparationIndividual.id],beforeHero:journey.resourcesAfter,afterRecovery:{hp:heroAfter.maxHp,sp:heroAfter.maxSp},
+    assumptions:['安全点の再構成/回復と遠征中の不可は独立した表示仮定','完了面は明示した比較例。確認ボタンで正規処理や完了面への遷移を発生させない','強化・分解は同じ品IDを保持し、失敗面は最後に確認した状態を表示する']};
   return {
     scope:'STATIC_UI_DISPLAY_FIXTURE_NOT_SAVE_OR_REACHED_GAME_PROGRESS',rulesetVersion:null,normalSaveCreated:false,commandExecution:false,
     numericSources:{equipment:Equipment.version,foundation:NecromanceRules.version,encounter:'NecromanceExecutionRules.encounter',wait:'NecromanceExecutionRules.wait',damage:'NecromanceExecutionRules.damage'},
     assumptions:['成長/所持/習得/装着/資源を想定した独立の表示スナップショット','画像の武器は静止造形案。実装備との部品接続は未制作','戦闘/報酬/到達/事件を実行・認証しない'],
-    maps,routePurposes,knownSpecies,journey,battle,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
+    maps,routePurposes,knownSpecies,journey,battle,preparation,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
     growth,hero,resources:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost},enemy:{...enemy,hp:enemy.maxHp,damageSample:damage},
     owned,current,candidate,comparison:{before:hero,after:compared,upgraded:upgradedHero},upgrade:Equipment.upgradeCost(candidate),dismantle:Equipment.dismantleValue(candidate),
     wallet:{col:Equipment.upgradeCost(candidate).col+enemy.col,remnants:3},rewardSample:{xp:enemy.xp,col:enemy.col,acquiredSpeciesId:'NRS_WOLF',materialAlternative:executionTuning.materialPerBody},
