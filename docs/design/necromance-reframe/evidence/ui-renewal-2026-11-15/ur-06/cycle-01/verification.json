@@ -1,0 +1,173 @@
+{
+  "scope": "ISOLATED_MEMORY_RUNTIME_VISIBLE_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+  "status": "COMPLETE",
+  "passed": true,
+  "baseCommit": "f2a1a39",
+  "recordedDate": "2026-11-15",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": true,
+  "runtimeStateCreated": true,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "browserContracts": [
+    {
+      "id": "no-blank-start-and-isolated-runtime-without-persistence",
+      "passed": true
+    },
+    {
+      "id": "map-preparation-item-comparison-and-back-retain-destination-without-resource-spend",
+      "passed": true
+    },
+    {
+      "id": "basic-attack-automatically-advances-and-never-needs-an-advance-button",
+      "passed": true
+    },
+    {
+      "id": "body-choice-is-exclusive-and-returns-to-the-same-field-with-a-new-individual",
+      "passed": true
+    },
+    {
+      "id": "return-results-item-and-roster-roundtrips-keep-reward-and-do-not-heal",
+      "passed": true
+    },
+    {
+      "id": "second-expedition-material-choice-and-upgrade-use-the-same-item-and-real-cost",
+      "passed": true
+    },
+    {
+      "id": "survey-opens-canonical-routes-and-map-browsing-does-not-move",
+      "passed": true
+    },
+    {
+      "id": "retreat-and-cancel-do-not-grant-rewards-or-heal",
+      "passed": true
+    },
+    {
+      "id": "directive-draft-is-one-input-on-the-hero-action-and-executes-on-a-natural-turn",
+      "passed": true
+    },
+    {
+      "id": "defense-sequence-is-bounded-with-real-consumption-and-no-fabricated-defeat",
+      "passed": true
+    },
+    {
+      "id": "canonical-preset-3-and-roster-scroll-keeps-separate-ids",
+      "passed": true
+    },
+    {
+      "id": "canonical-preset-12-and-roster-scroll-keeps-separate-ids",
+      "passed": true
+    },
+    {
+      "id": "full-roster-body-choice-is-disabled-but-material-remains-available",
+      "passed": true
+    },
+    {
+      "id": "policy-change-is-a-canonical-preparation-input-and-keeps-formation-and-resources",
+      "passed": true
+    },
+    {
+      "id": "invalid-seed-is-rejected-before-resetting-the-current-session",
+      "passed": true
+    },
+    {
+      "id": "every-captured-run-replays-with-the-independent-canonical-runtime",
+      "passed": true
+    }
+  ],
+  "layoutObservations": 244,
+  "layoutFailures": 0,
+  "pageErrors": [],
+  "independentlyReplayedRuns": 7,
+  "observedViews": [
+    "MAP",
+    "PREPARATION",
+    "INVENTORY",
+    "ITEM_COMPARE",
+    "FIELD",
+    "ENCOUNTER_CONFIRM",
+    "BATTLE",
+    "RESULT",
+    "RETURN_CONFIRM",
+    "JOURNEY_RESULT",
+    "ROSTER",
+    "HUB",
+    "UPGRADE_CONFIRM",
+    "FIELD_MAP",
+    "MOVE_CONFIRM",
+    "SAFE",
+    "BATTLE_STATUS",
+    "RETREAT_CONFIRM",
+    "SKILLS",
+    "TARGET",
+    "DIRECTIVE"
+  ],
+  "navigationRegressionChecks": 6,
+  "provenanceTestsPassed": 15,
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "86bd9dd877479dcff88a7d4c3946e69a78a02000a63630d3c7b61554184717e2"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 85,
+    "textFiles": 21,
+    "failures": [],
+    "pictographScanPassed": true,
+    "forbiddenTermsScanPassed": true
+  },
+  "artifactInputsMatchCurrentSources": true,
+  "browserInput": "dist/necromance-verification/ur06-cycle-20261115-11",
+  "browserOutput": "dist/necromance-verification/ur06-cycle-check-20261115-10",
+  "commandRecord": "run/commands.json",
+  "testSourceSha256": "fd8a3db2d83fc2c46983ed49cdcae7facb05fac7fcec72b72af7b3c5e0ffcf5e",
+  "artifactSha256": {
+    "checks/battle-320-1.png": "7f29f389607008ccb798452328c85d2a6d90369ec809ab613a43f006382f7633",
+    "checks/battle-320-2.png": "3105876b08af9caeb3e84a7a6f32b63d0e4aa0734b80c46f66199f7f12476fa5",
+    "checks/battle-390-1.png": "bb19cb51f5a04e8eb35b86ea8f2f50a7c45118fc4b75af078a47795aa865d31b",
+    "checks/battle-390-2.png": "4f1d993a0f92dd473aaa0edf6df23e314fc9d34d6e864023aa754dc87b056497",
+    "checks/cycle-prototype-check.json": "ad0455aed0ffe8b680f3826e62e5382e934379ee2eb37de68364f458f26344a9",
+    "checks/defense-sequence.png": "74559f1bc6034935b0511bad2059b50e9311a9a76ec44ccc5cd17b1d4133c4f8",
+    "checks/directive-attached.png": "5dcb1f38f011d830754ee7681caf2b30c1604e556cbacc20b09646a4ec15d37f",
+    "checks/hub.png": "e4bd1eae722a760fe9867c93327874c5d32f60fbf20bb3f50eb66a0af447483d",
+    "checks/return-results.png": "8dbd87a364a65dd444fecfd2d6b177a618d0d0cf5291a243db36a7ce52a2ab23",
+    "checks/small-200-field.png": "b80ac6c0a6a02a1cf18025da32ec0ef3f5ec1665e2e89a2783a604798197888c",
+    "checks/small-200-field_map.png": "1073e86b371dfe6ad87d12dbf6ea3395c85c262f8a31e12e09272718e2b20e35",
+    "checks/small-200-return_confirm.png": "ba608b040db5ff792ec49b89a8a7a2f38be17b34a41dd50673edf3a29db571b1",
+    "checks/surveyed-map.png": "30f5faa2f0d59f8126c822bf10e125358f5fdee61a262dbae1a635717c453932",
+    "checks/victory-body.png": "dd6ca6fd061c36194175584d1e323d8b0b3c952effe63e0a48a2c0aa60a18061",
+    "cycle-prototype.html": "da7017725baf81bcd1bd60d92399efaf42c68d4f0bdda064d56dddbc983319d1",
+    "inputs.json": "9c863c7ac4266a7fb5d49459161d2ac7ba57136c6a8eb86394027670a5a9670d",
+    "review.md": "3b00d816ab346cde3397fd406bb11dc74ce3889d42cc9a2c74ae4aaa629fc28e",
+    "run/commands.json": "48b4efa647ad2e9f7d714c4b675678af0cf5297cdcb3b75a02fdfe819ccbddba",
+    "run/cycle-prototype-check.cjs": "fd8a3db2d83fc2c46983ed49cdcae7facb05fac7fcec72b72af7b3c5e0ffcf5e",
+    "run/final-audit.json": "8e7ef33d8af36195318c01f6676fe7addaad19fb0601571027d8d4977a2badce",
+    "run/gc.log": "00f63a83d20c92ef68bad4857f6abdb14dd59993709475498f7f7eccee003836",
+    "run/navigation-check.json": "1dadfcf88b0d0ca9981cef726040dd2b2dfb0352915ca8984e3dec9afd4c58e7",
+    "run/nb.log": "4d0c5354fbc3dcc8913e2b5de0f1c2f6bda5c8e7b9146185f9b9c5adc43f739f",
+    "run/provenance-tests.log": "f91f9f6690383864eebb32d43fb413c7a781bc46c560f3dfe3fc7d303804e2ef",
+    "run/provenance.log": "e04dda1616817d812e00c6edd8b11dd1468a61613c6716162c68e04f243b29ef",
+    "run/ur.log": "4234dfddaaa9012198429535af7233110eb96b42cc57c921f6af85d1b84d4aee"
+  },
+  "notExecuted": [
+    "冒頭/本文途中/記録・本人の技セットと成長詳細・世界との接触など全16領域の可視操作",
+    "実際の敗北/離散後の立て直しと停止/中断からの再開",
+    "SaveStore/IndexedDB/通常保存の取込・書出し・故障/競合・再読込の新UI接続",
+    "魔神化の到達/学習/途中再開、本番の全装備/全ポーズ/攻撃・被弾・接触・音",
+    "J07/J10の人手の理解/楽しさ・スクロール負担、本人/初見・iPhone Safari・読み上げ・30/90分の品質評価"
+  ]
+}

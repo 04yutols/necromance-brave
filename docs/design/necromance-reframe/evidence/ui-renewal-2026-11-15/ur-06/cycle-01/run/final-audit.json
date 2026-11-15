@@ -1,0 +1,24 @@
+{
+  "scope": "SOURCE_PRESERVATION_AND_PROTOTYPE_INPUTS_NOT_RELEASE_PASS",
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "86bd9dd877479dcff88a7d4c3946e69a78a02000a63630d3c7b61554184717e2"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 85,
+    "textFiles": 21,
+    "failures": [],
+    "pictographScanPassed": true,
+    "forbiddenTermsScanPassed": true
+  },
+  "artifactInputsMatchCurrentSources": true
+}

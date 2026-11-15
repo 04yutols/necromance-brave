@@ -1,0 +1,30 @@
+{
+  "scope": "ISOLATED_PROTOTYPE_VERIFICATION_NOT_NORMAL_SAVE_OR_RELEASE",
+  "render": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-cycle-20261115-11",
+  "browser": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs dist/necromance-verification/ur06-cycle-20261115-11 dist/necromance-verification/ur06-cycle-check-20261115-10",
+  "navigation": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/run/navigation-check.mjs docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/fixture.json dist/necromance-verification/ur06-navigation-20261115-02",
+  "validators": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs"
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check"
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs"
+    }
+  ],
+  "finalOutput": "dist/necromance-verification/ur06-cycle-final-20261115-02",
+  "freshOutputRequiredForReproduction": true
+}

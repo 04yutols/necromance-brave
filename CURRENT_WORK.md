@@ -23,7 +23,9 @@
 
 15. [敗北・撤退・保存復旧の最新見本と検証](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/review.md) / [全画面の採否と操作試作へ渡す条件](docs/design/necromance-reframe/ui-renewal/mockup-adoption-review.md)
 
-16. [操作試作の着手範囲と専用ナビ状態](docs/design/necromance-reframe/ui-renewal/prototype-start.md)。完成見本との接続・一周の操作は作業中。
+16. [操作試作の着手範囲と専用ナビ状態](docs/design/necromance-reframe/ui-renewal/prototype-start.md)。一周の初版は接続済み。残る画面と復帰経路は作業中。
+
+17. [現在操作できる一周の試作・検証と残件](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md) / [一時状態・正規Runtime・入力記録の契約](docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md)。開発用の一時メモリのみ。通常保存は作らない。
 
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 

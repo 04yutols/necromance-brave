@@ -403,7 +403,8 @@
     "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v2.png",
     "docs/design/necromance-reframe/ui-renewal/recovery-decision-contract.md",
     "docs/design/necromance-reframe/ui-renewal/mockup-adoption-review.md",
-    "docs/design/necromance-reframe/ui-renewal/prototype-start.md"
+    "docs/design/necromance-reframe/ui-renewal/prototype-start.md",
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md"
   ],
   "components": [
     {
@@ -653,7 +654,12 @@
     "docs/design/necromance-reframe/ui-renewal/mockup-recovery-panels.js",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/run/recovery-check.cjs",
     "docs/design/necromance-reframe/ui-renewal/prototype-navigation.mjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/run/navigation-check.mjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/run/navigation-check.mjs",
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle-session.mjs",
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle-client.mjs",
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle.css",
+    "docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs"
   ],
   "originals": [
     {

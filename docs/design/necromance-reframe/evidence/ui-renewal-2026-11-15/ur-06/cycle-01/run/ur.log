@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-15-ur06-visible-cycle-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-06",
+      "title": "冒険一周の操作試作",
+      "status": "IN_PROGRESS",
+      "nextAction": "一周の初版を基準に本文・記録・本人の技セットと、敗北/離散/中断からの復帰を接続する。全16領域の残りとJ07/J10の観測条件を整え、実証できた範囲でUR-07へ引き継ぐ"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 9,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 6
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}
