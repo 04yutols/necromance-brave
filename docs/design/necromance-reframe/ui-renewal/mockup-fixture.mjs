@@ -4,10 +4,13 @@ import {stripTypeScriptTypes} from 'node:module';
 import {encodePixelApng} from '../../../../scripts/lib/pixel-apng.mjs';
 
 // Display-only fixtures. No Runtime command, SaveStore, codec or authoring pack is created.
-export async function createMockupData(root){
+export async function createMockupData(root,{longNames=false}={}){
+  const nameSamples=longNames?Array.from({length:4096},(_,seed)=>({seed,name:SyllableNameGenerator.generateCharacterName(new SeededPRNG(seed))})):[];
+  const longestNames=[...new Map(nameSamples.map(n=>[n.name,n])).values()].filter(n=>/^[\p{Script=Katakana}]+$/u.test(n.name)).sort((a,b)=>b.name.length-a.name.length||a.seed-b.seed).slice(0,13);
+  if(longNames&&longestNames.length<13)throw Error('Missing legal name samples');
   const growth={hero:{level:3,xp:0},necromancy:{level:2,xp:0}};
   const starter=Equipment.starterSet('WF05_DISPLAY_ONLY',1),current=starter.items.find(i=>i.slot==='WEAPON');
-  const candidate=Equipment.buildItem({id:'WF05_CANDIDATE',slot:'WEAPON',archetype:'WARDEN',rarity:'RARE',depth:2,plusLevel:1});
+  const candidate=Equipment.buildItem({id:'WF05_CANDIDATE',slot:'WEAPON',archetype:'WARDEN',rarity:longNames?'FLOOR_UNIQUE':'RARE',depth:longNames?100:2,plusLevel:1});
   const hero=Equipment.heroStats18(growth,starter.items);
   const compared=Equipment.heroStats18(growth,starter.items.map(i=>i.slot==='WEAPON'?candidate:i));
   const upgraded=Equipment.buildItem({...candidate,plusLevel:Equipment.upgradeCost(candidate).nextPlusLevel});
@@ -22,7 +25,7 @@ export async function createMockupData(root){
   const owned=Array.from({length:12},(_,i)=>{
     const speciesId=['NRS_WOLF','NRS_SHELL','NRS_WISP'][i%3],id='WF05_INDIVIDUAL_'+String(i+1).padStart(2,'0');
     const stats=Equipment.undeadStats18(speciesId,2,2,hero);
-    return {id,coreId:'WF05_CORE_'+i,speciesId,name:SyllableNameGenerator.generateCharacterName(new SeededPRNG(7300+i)),species:NecromanceRules.species(speciesId).skeletonDefinition.nameJa,level:2,stats:stats.stats18,state:i===4?'DISPERSED':i===0?'DEPLOYED':'RESERVE'};
+    return {id,coreId:'WF05_CORE_'+i,speciesId,name:longNames?longestNames[i].name:SyllableNameGenerator.generateCharacterName(new SeededPRNG(7300+i)),species:NecromanceRules.species(speciesId).skeletonDefinition.nameJa,level:2,stats:stats.stats18,state:i===4?'DISPERSED':i===0?'DEPLOYED':'RESERVE'};
   });
   const artSource=await readFile(root+'/packages/ui-client/src/renderer/BlackIronArt.ts','utf8');
   const art=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(artSource)).toString('base64'));
@@ -58,7 +61,7 @@ export async function createMockupData(root){
   const growthAfter={hero:NecromanceRules.grantGrowth(growth.hero,enemy.xp,1).growth,necromancy:NecromanceRules.grantGrowth(growth.necromancy,enemy.xp,1).growth};
   const heroAfter=Equipment.heroStats18(growthAfter,starter.items);
   const beforeIds=owned.slice(0,3).map(u=>u.id);
-  const acquired={id:'WF05_ACQUIRED_WOLF',coreId:'WF05_ACQUIRED_CORE',speciesId:'NRS_WOLF',species:NecromanceRules.species('NRS_WOLF').skeletonDefinition.nameJa,name:SyllableNameGenerator.generateCharacterName(new SeededPRNG(8301)),level:1,xp:0,state:'RESERVE',stats:Equipment.undeadStats18('NRS_WOLF',1,growthAfter.necromancy.level,heroAfter).stats18};
+  const acquired={id:'WF05_ACQUIRED_WOLF',coreId:'WF05_ACQUIRED_CORE',speciesId:'NRS_WOLF',species:NecromanceRules.species('NRS_WOLF').skeletonDefinition.nameJa,name:longNames?longestNames[12].name:SyllableNameGenerator.generateCharacterName(new SeededPRNG(8301)),level:1,xp:0,state:'RESERVE',stats:Equipment.undeadStats18('NRS_WOLF',1,growthAfter.necromancy.level,heroAfter).stats18};
   const dropCost=Equipment.upgradeCost(drop.item);
   const journey={scope:'DECLARED_CYCLE_DISPLAY_EXAMPLE_NOT_RUNTIME_RECEIPTS',location:NecromanceOpeningRules.site('D1_ENTRY'),encounter:NecromanceOpeningRules.encounter('NBO_ENCOUNTER_WOLF_REVISIT'),
     dropInput,drop:drop.item,dropArt:weaponSvg(drop.item),growthBefore:growth,growthAfter,heroAfter,
@@ -101,6 +104,7 @@ export async function createMockupData(root){
     assumptions:['安全点の再構成/回復と遠征中の不可は独立した表示仮定','完了面は明示した比較例。確認ボタンで正規処理や完了面への遷移を発生させない','強化・分解は同じ品IDを保持し、失敗面は最後に確認した状態を表示する']};
   return {
     scope:'STATIC_UI_DISPLAY_FIXTURE_NOT_SAVE_OR_REACHED_GAME_PROGRESS',rulesetVersion:null,normalSaveCreated:false,commandExecution:false,
+    displayVariant:{id:longNames?'LONG_NAMES':'NORMAL',scope:'DECLARED_DISPLAY_BOUNDARY_NOT_REACHED_GAME_PROGRESS',nameGenerator:'SyllableNameGenerator.generateCharacterName',samples:longNames?longestNames:[],sampleCount:nameSamples.length,characterNameLimit:6,equipmentSource:'NecromanceEquipmentRules.buildItem',candidateDepth:candidate.depth},
     numericSources:{equipment:Equipment.version,foundation:NecromanceRules.version,encounter:'NecromanceExecutionRules.encounter',wait:'NecromanceExecutionRules.wait',damage:'NecromanceExecutionRules.damage'},
     assumptions:['成長/所持/習得/装着/資源を想定した独立の表示スナップショット','画像の武器は静止造形案。実装備との部品接続は未制作','戦闘/報酬/到達/事件を実行・認証しない'],
     maps,routePurposes,knownSpecies,journey,battle,preparation,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),

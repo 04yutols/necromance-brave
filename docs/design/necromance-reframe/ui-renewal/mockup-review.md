@@ -2,7 +2,7 @@
 
 2026-11-14 / UR-05。基準main `4c148f2`。主要5場面と残り11領域の初稿を制作した。完成基準には残件があり、UR-05はIN_PROGRESSを維持する。現在の品質点はnull、gameはNOT_READY。
 
-[最新の開ける画面見本](../evidence/ui-renewal-2026-11-14/ur-05/preparation-01/mockup-study.html) / [戦況・技・対象・指示の修正](../evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md) / [ゲーム体験の再点検](journey-review.md)。[初稿の5場面](../evidence/ui-renewal-2026-11-14/ur-05/composition-01/primary-scenes.png)、[マップ修正](../evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md)、[戦果・身体・帰還から準備への修正](../evidence/ui-renewal-2026-11-14/ur-05/cycle-01/review.md)は履歴として保持する。ソースのmockup-study.htmlは置換前のテンプレートなので、表示確認には証跡のHTMLを使う。公開済みSiteや実行可能な新ゲームではない。
+[最新の開ける画面見本](../evidence/ui-renewal-2026-11-15/ur-05/language-01/mockup-study.html) / [戦況・技・対象・指示の修正](../evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md) / [ゲーム体験の再点検](journey-review.md)。[初稿の5場面](../evidence/ui-renewal-2026-11-14/ur-05/composition-01/primary-scenes.png)、[マップ修正](../evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md)、[戦果・身体・帰還から準備への修正](../evidence/ui-renewal-2026-11-14/ur-05/cycle-01/review.md)は履歴として保持する。ソースのmockup-study.htmlは置換前のテンプレートなので、表示確認には証跡のHTMLを使う。公開済みSiteや実行可能な新ゲームではない。
 
 ## 採用する構成と理由
 
@@ -53,3 +53,7 @@ battle-01で[戦闘表示契約](battle-decision-contract.md)とmockup-battle-pa
 preparation-01で[準備の表示契約](preparation-decision-contract.md)とmockup-preparation-panels.jsを追加した。報酬と基本装備からそれぞれ選んだ品を保持し、強化の能力差/費用、分解の喪失/資源、同じ核からの再構成と回復の違いを示す。処理中/保存未確認/対象消失/遠征中の不可を分けた。編成は0体を許可し、下書きで現在の配備や流派coreを変えない。JP01〜04も見本へ適用した。
 
 [最新の準備見本と採否](../evidence/ui-renewal-2026-11-14/ur-05/preparation-01/review.md)。文字200%では費用・能力差を読むスクロールが必要になる。表示寸法の成功を理解や誤操作防止の合格にせず、UR-06/07へ課題として渡す。全画面の日本語・長い名称・人物/状態別素材の残件を解消してからUR-05の完了を判断する。
+
+language-01で[全16領域の一次推敲](copy-review.md)とJP05〜20を適用した。武具/技の操作語、主人公の手番、指示と魔神化、保存の復旧を整理し、記録画面の安全点名を正規のD1_SAFEへ一致させた。選択品の希少度が固定RAREになる不整合も修正した。正式な物語本文と能力名/説明は保持する。
+
+[最新の通常見本・長い名称の別見本・検証](../evidence/ui-renewal-2026-11-15/ur-05/language-01/review.md)。文字200%の基本装備面は重複要約と装飾画像を省き、同じ名称・能力・費用を読む。所持12体の長い一覧、残る異常状態、装備/人物/非狼素材の完成度は未解決。UR-05とgameの状態は維持する。

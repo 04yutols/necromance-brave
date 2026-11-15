@@ -1,0 +1,243 @@
+{
+  "scope": "LANGUAGE_AND_NAME_DISPLAY_NOT_RUNTIME_OR_RELEASE_PASS",
+  "status": "COMPLETE",
+  "passed": true,
+  "baseCommit": "da3031c",
+  "recordedDate": "2026-11-15",
+  "taskStatus": "IN_PROGRESS",
+  "commands": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "passed": true
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+      "passed": true
+    }
+  ],
+  "languageContracts": [
+    {
+      "id": "NORMAL-fixture-preserves-scope-canonical-names-and-equipment",
+      "passed": true
+    },
+    {
+      "id": "NORMAL-equipment-and-skill-actions-explain-what-is-selected",
+      "passed": true
+    },
+    {
+      "id": "NORMAL-journal-uses-canonical-safe-site-without-renaming-story",
+      "passed": true
+    },
+    {
+      "id": "NORMAL-formal-story-and-adopted-skill-text-is-preserved",
+      "passed": true
+    },
+    {
+      "id": "NORMAL-replacement-wording-does-not-replace-current-reservation",
+      "passed": true
+    },
+    {
+      "id": "NORMAL-form-selection-keeps-combined-cost-and-no-immediate-execution",
+      "passed": true
+    },
+    {
+      "id": "NORMAL-all-actor-names-remain-readable-in-full-status",
+      "passed": true
+    },
+    {
+      "id": "LONG_NAMES-fixture-preserves-scope-canonical-names-and-equipment",
+      "passed": true
+    },
+    {
+      "id": "LONG_NAMES-equipment-and-skill-actions-explain-what-is-selected",
+      "passed": true
+    },
+    {
+      "id": "LONG_NAMES-journal-uses-canonical-safe-site-without-renaming-story",
+      "passed": true
+    },
+    {
+      "id": "LONG_NAMES-formal-story-and-adopted-skill-text-is-preserved",
+      "passed": true
+    },
+    {
+      "id": "LONG_NAMES-replacement-wording-does-not-replace-current-reservation",
+      "passed": true
+    },
+    {
+      "id": "LONG_NAMES-form-selection-keeps-combined-cost-and-no-immediate-execution",
+      "passed": true
+    },
+    {
+      "id": "LONG_NAMES-all-actor-names-remain-readable-in-full-status",
+      "passed": true
+    }
+  ],
+  "languageLayoutCases": 1000,
+  "languageDimensionFailures": 0,
+  "coverage": {
+    "baseRoles": 16,
+    "existingDetailViews": 37,
+    "battlePanels": 8,
+    "variants": [
+      "NORMAL",
+      "LONG_NAMES"
+    ],
+    "textScales": [
+      1,
+      2
+    ],
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 320,
+        "height": 568
+      }
+    ],
+    "deduplicatedRoleVisits": true
+  },
+  "regression": {
+    "battleContracts": 20,
+    "battleLayouts": 158,
+    "preparationContracts": 17,
+    "preparationLayouts": 84,
+    "cycleContracts": 12,
+    "cycleLayouts": 148,
+    "mapContracts": 9,
+    "mapLayouts": 12,
+    "baseLayouts": 320,
+    "dimensionFailures": 0
+  },
+  "equipmentScrollComparison": {
+    "scope": "STATIC_CSS_DISTANCE_NOT_USABILITY_SCORE",
+    "size": "320x568",
+    "textScale": 2,
+    "cases": {
+      "NORMAL": {
+        "beforeCssPx": 1285,
+        "afterCssPx": 964
+      },
+      "LONG_NAMES": {
+        "beforeCssPx": 1453,
+        "afterCssPx": 1090
+      }
+    },
+    "maximumRosterScrollCssPx": 4127
+  },
+  "provenanceTestsPassed": 15,
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "graphDigest": "201b2a56626db2cfcba48b22b149eba8e8acc03945f1eeadbf281f4b47e8894b",
+    "productionDisplaySourcesUnchanged": true,
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    }
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 100,
+    "failures": [],
+    "pictographScanPassed": true
+  },
+  "finalInputs": {
+    "normal": "dist/necromance-verification/ui-renewal-language-20261115-03",
+    "longNames": "dist/necromance-verification/ui-renewal-long-names-20261115-03"
+  },
+  "languageCheckOutput": "dist/necromance-verification/language-check-20261115-05",
+  "artifactSha256": {
+    "fixture.json": "94a92b832a4f452be2759f697c230e32d8c47615e9af41d4572b364913c2f50b",
+    "NORMAL-S14-large.png": "d6d35354d69f0bc0d7192d07b6bc685beeeb14997153d8231539ef00cda02f29",
+    "LONG_NAMES-S16-small.png": "d8270b97bf0a7b54f036ae33547bdbf99541cc2e7354010d5d848577f5edf74d",
+    "NORMAL-S12-small.png": "d2422bada7b8a9e574e61dd67e6747efe1a4bab4cfd0ef37f7883d0fd4d16e19",
+    "copy-texts.json": "393a0639b56b7a7c060f719292dff7ed0a2c1727777505fbaeeb5187822d4e01",
+    "NORMAL-S12-large.png": "3878c0c28302220f174580082ec89e7016447bf55779cc6f7ec03fe6ca4bbb03",
+    "NORMAL-S14-small.png": "319c9825afa498aa02c9f3eedda4f1f6221975d35f62582ea822ef9c3ad3d2b6",
+    "LONG_NAMES-S16-large.png": "d6200ab184eb42834689f051694bc6befc701aa3f2c2c5601a9fd8205db85aa2",
+    "LONG_NAMES-status-200-small.png": "fc40b3e1a6ab90ea5e1e0c46eacba44cb69e305604777568943d3cee20c1ab05",
+    "map-check.json": "253d2a512a737cca174e2b1d9a1a509ee20a6b85fe8ee83b3bdc200463b16c3d",
+    "LONG_NAMES-S11-large.png": "2715c41e77bf12f515cd58001bd811bd8822306ef47aaf832abcf8834e07ccb6",
+    "NORMAL-S13-small.png": "998c05a0ec798349061889fe637af3984fb60351d20eee413e43f5b54436a2b9",
+    "NORMAL-status-200-small.png": "fc40b3e1a6ab90ea5e1e0c46eacba44cb69e305604777568943d3cee20c1ab05",
+    "long-equipment-200-small.png": "fd90a5f1e55b4107ff17bd121a5fe83416ac422dcb71f188e6f22f3c0740673a",
+    "NORMAL-status-200-large.png": "58b70273158d6a064c35d347057340f48c47214d82f49075fe26cdabb52f6d5a",
+    "long-equipment-200-large.png": "67297431280a4e1933f5bfced67c2749f972d47279da36652e957bcd7353f2c4",
+    "LONG_NAMES-S11-small.png": "898e9dc305b37eed81d28a02a544938b8b7b7268187f1315f737aa546b5c2b17",
+    "NORMAL-S13-large.png": "6c5537aac4dcb9c0d3abea7bb39919e349a6dd44fb0220a18bcd47e2c148c367",
+    "LONG_NAMES-status-200-large.png": "e85d8e5db4ebd470ea4cbb98be332c96a40c46fc873178124fba2e18ca62b4af",
+    "NORMAL-S16-large.png": "2603f59855e807eb052eef5a11b81994e7f8061b588cc91aff94b61f269e60fe",
+    "NORMAL-directive-large.png": "39f5178f5a1676e031607e84d4757ed0767d19fdad872150b854323c7f987958",
+    "cycle-check.json": "0fc9c8b7f639cfd7ec9d583248ffca1b311c02ef472942cf8cf3a036294afa67",
+    "LONG_NAMES-S14-small.png": "4c5adace77d0774e6a0f0236aa8ef361683c8ce96f1f373cd1a80cca42d513c1",
+    "mockup-study.html": "25d3ecc71af4bb54807e17b4b5b5b3976bb1946a57058d8baa2188dda9c39edc",
+    "battle-check.json": "ee28cb6f1d0f831f108b06d0afdb9a581caa06e880f4c246f513869df6dc6c7d",
+    "LONG_NAMES-S12-large.png": "8d4e327ab25aec9d5105f53a372d93b9f5fee4aa91b96f9f8910f0d6e44b4a9f",
+    "inputs.json": "16f34a6f0d78edb75de1ed3b525acf64f69c0c5ec81a5efa793110234a77b213",
+    "LONG_NAMES-S12-small.png": "73ca322bf3701b4901cf8748b5af801f5ad827fead3866ac1ae6b66f32c04ac4",
+    "NORMAL-directive-small.png": "23321ff36d34435a0ca99744f1bc5b2a9450e7d5cef0a13aaf98a699b1014477",
+    "NORMAL-S16-small.png": "e7f58a197e002f6655acd7fe734463f49eec864f42a4e937f3e68ae3a6a6d838",
+    "LONG_NAMES-S14-large.png": "109a5257fd76cf66ab76417b7cd174af0273d47f0f6eeb5bd57c17e33568e66f",
+    "preparation-check.json": "4db5589c8c611fa09b2d1be0ad359cbadccc5206fba1566c887342acb5b7dd29",
+    "review.md": "c7bbbcbd3a0d85ea1d51f6121032dd49f7752318cdc7e3231e8ec96c92b51275",
+    "LONG_NAMES-S13-large.png": "8e98d132b7a851da165aa934558f6cd8a6680b6384cbfe0172e3402de41ac776",
+    "LONG_NAMES-directive-small.png": "162bc2923057094780c6ee20f9a62a42b1f0a47c1b5e224ec6e2a1d5a7f7702c",
+    "language-check.json": "18fb23ddda469740755c78c1e8834b3ae9fbd2020f19305b7ceabd0999a06cf5",
+    "NORMAL-S11-small.png": "5b171017955a2142ebf07afa1200d265c47d82740cfeecb9cb58825a22f4c2cd",
+    "LONG_NAMES-S13-small.png": "ab5f61f53555af0ef31a253006cc5d60d2c4b6461d3747d3b991c20e2600262c",
+    "NORMAL-S11-large.png": "9813092a2164dccd76d56f729674c92e024eebeb557451124e6633ed09352799",
+    "LONG_NAMES-directive-large.png": "f0d07878c4ddec5fc24aff9ebe60458948e8752dbd42402f8cd7e9051a61e603",
+    "layout-audit.json": "29aa6c68f1f4de5afd9777ee3d9a2fa8e5b08243664b03e3f34d48c50eae1c6a",
+    "long-names/fixture.json": "46976c6cc5dcef82881b53d70b3bd74292d32d174aa0ec6bd685bf0c55c0f9e4",
+    "long-names/mockup-study.html": "d17e658fe4687f9eb9631ccad86e8bce0d21c748882e8b5a106e21aad7dc60ba",
+    "long-names/inputs.json": "c790907c1dee4b585071aade0eb82ccf2a3fe456c8a3788d4468ddd852a0aa94"
+  },
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "notExecuted": [
+    "新UIの正規Runtime/SaveStore接続と通常進行・報酬/重複排除の実証",
+    "全章/全人物の正式本文の推敲・実装後の動的な単複/費用の確認",
+    "人物/接触相手/非狼の状態差/装備造形対応と音・動作の仕上げ",
+    "残る敗北/撤退・非対応保存/競合などの操作別異常面",
+    "初見・本人の理解、スクロール負担、実機iPhone Safari・読み上げ評価"
+  ],
+  "renderCommands": [
+    "node docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs --output dist/necromance-verification/ui-renewal-language-20261115-03",
+    "node docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs --output dist/necromance-verification/ui-renewal-long-names-20261115-03 --long-names"
+  ],
+  "browserCommands": [
+    "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/run/language-check.cjs dist/necromance-verification/ui-renewal-language-20261115-03 dist/necromance-verification/ui-renewal-long-names-20261115-03 dist/necromance-verification/language-check-20261115-05",
+    "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/run/battle-check.cjs dist/necromance-verification/ui-renewal-language-20261115-03 dist/necromance-verification/language-battle-20261115-02",
+    "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/preparation-check.cjs dist/necromance-verification/ui-renewal-language-20261115-03 dist/necromance-verification/language-preparation-20261115-02",
+    "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/cycle-01/run/cycle-check.cjs dist/necromance-verification/ui-renewal-language-20261115-03 dist/necromance-verification/language-cycle-20261115-02",
+    "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/map-01/run/map-check.cjs dist/necromance-verification/ui-renewal-language-20261115-03 dist/necromance-verification/language-map-20261115-02",
+    "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/layout-audit.cjs dist/necromance-verification/ui-renewal-language-20261115-03 dist/necromance-verification/language-base-20261115-02"
+  ]
+}

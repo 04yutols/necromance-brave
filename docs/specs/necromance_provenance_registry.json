@@ -384,7 +384,8 @@
     "docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md",
     "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
     "docs/design/necromance-reframe/ui-renewal/language-quality.md",
-    "docs/design/necromance-reframe/ui-renewal/preparation-decision-contract.md"
+    "docs/design/necromance-reframe/ui-renewal/preparation-decision-contract.md",
+    "docs/design/necromance-reframe/ui-renewal/copy-review.md"
   ],
   "components": [
     {
@@ -622,7 +623,8 @@
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/run/boards.cjs",
     "docs/design/necromance-reframe/ui-renewal/mockup-preparation-panels.js",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/preparation-check.cjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/boards.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/boards.cjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/run/language-check.cjs"
   ],
   "originals": [
     {

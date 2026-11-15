@@ -1,0 +1,146 @@
+{
+  "scope": "STATIC_HIGH_FIDELITY_UI_COMPOSITIONS_NOT_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "inputSha256": {
+    "mockup-study.html": "949b1763f6e58e132fba9be83790d8012fb904f5fcf064514cf8de43e24b3119",
+    "mockup-foundation.css": "fcdd963fe07768397b6d850dc609a2b9a5a3e02c3695704cc3621bee4de90882",
+    "mockup-theme.css": "d8d3dfb1a8469c835ca271415015898a3c2ee8f86f837f4dc27f5ee3a24a9f7c",
+    "mockup-scenarios.json": "5aa5aee3b4310fa3e3b67359559fbfe4b1d2c6d4ffe5432c0f3b59825bf23325",
+    "mockup-fixture.mjs": "e54122d71c480a423948f29d5f1e38c8942c7c0a3232614eb224416ab09a7781",
+    "mockup-journey-panels.js": "2bb790012388fc403e8cf78910a7291eae08305e33b9af9d426537746bd28cac",
+    "mockup-battle-panels.js": "2b153ad94907fefd73a2da65636004d06356a79cb253ae6fe6fe47ff2b5f230e",
+    "mockup-preparation-panels.js": "df2f2434d5b101c3c4313fb4b41c2f1ed0fd6fd8e3743bb6560d63f3f2de62e6",
+    "render-mockup-study.mjs": "17475682674ab728db5abd9f04a6584f071b1044b6147e6cef10a49a282ad170",
+    "assets/ur05/generation-record.json": "9439d94aa3489b2a2c2995fd308bceb3b41060b9939270fe27b44bd4f30b1562"
+  },
+  "sourceHashes": {
+    "packages/cardinal-engine/src/execution/NecromanceEquipmentRules.ts": "c1c58fdb95f2539489105794a21e997832bb805ad3ef27aa789f0fc27e8802d6",
+    "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts": "ecaaabc8c1aa70f2716340bce5bb52c27dfbd882054b8e14044a02492fb8e0c9",
+    "packages/core-runtime/src/narrative/NecromanceOpeningRuntime.ts": "91d38a087b0d42baa12197300b249c62cf8a40a03a43e33614a4f147ea494ff3",
+    "packages/ui-client/src/necromance/OpeningChoices.ts": "aa4d639f4c863cced88ed77be93eb6a1d66c39d1df5c6fb29f030294f4f415b8",
+    "packages/core-runtime/src/necromance/NecromanceRuntime.ts": "2224549d2f4701e3c3bd9c5fbb38ab9280e96464b157d63cee9cdf4405dc0fbe",
+    "packages/core-runtime/src/necromance/NecromanceResults.ts": "c7a167562f06e2eb0cf067174ddce8549ff36ec5201aaaf345fe41881d4f95f1",
+    "packages/core-runtime/src/necromance/NecromanceCombat.ts": "f34d27147573ea7534c5beefdc8389026d71030ca8806354143a7f1fbd2d368a",
+    "packages/core-runtime/src/necromance/NecromanceForm.ts": "15ce4b620be3c2ab7932a9851ac19087e66de78385b1a4c1b4b4b790abbfea01",
+    "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts": "08a74acd7485a0f68a497bbebfe5f60cd5cec08b4323005ca69ca161c0df1f97",
+    "packages/ui-client/src/renderer/BlackIronArt.ts": "e3668167ddb7788db0b3cce041ca3e40de06574261997b82c49e243f031a5f67",
+    "packages/ui-client/public/pixel-studio/catalog.json": "f75e8912693f799c4f6f052d0edec3899f0618fcad09ec75162908ba9a5bb79f",
+    "docs/specs/necromance_story_intent.json": "91d0c51a09fa4cf87e4d1dca6cc986131a1f875df3ec825334f656d6a46cb508"
+  },
+  "assetHashes": {
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png": "e02604f2023adc9852bef0bcf26b19a2526a5f0e62143c839842a51d1332be09",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/wolf-bound-cutout-v1.png": "0507146cabb43949eee8dba743e94be979ffb0d51ec08aa97b3204816be54b49",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/outpost-v1.png": "522b10b6e4c6e27f03fb0f97f78a0fc03c4b6548f35a4fb76dc220e16930ae4b",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/ruins-road-v1.png": "9c3b56be9cc9d47bdc3304c43d295a338a869fa1684e49388c87dbdae1a14a4b",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/forge-v1.png": "80159047bfa64baf33f758fbe05fb15c58d6915875da8a31d245faa629f726c5",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-form-cutout-v1.png": "a84d484d3b183ffced8f84bb0613a76f29bb82661b9464544821f6f3e19df91e"
+  },
+  "htmlSha256": "d17e658fe4687f9eb9631ccad86e8bce0d21c748882e8b5a106e21aad7dc60ba",
+  "screenRoles": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+  ],
+  "states": [
+    "NORMAL",
+    "INSUFFICIENT",
+    "EMPTY",
+    "RESUMED",
+    "ERROR"
+  ],
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "numericSources": {
+    "equipment": "NB-EQUIPMENT-1.0.0",
+    "foundation": "1.0.0",
+    "encounter": "NecromanceExecutionRules.encounter",
+    "wait": "NecromanceExecutionRules.wait",
+    "damage": "NecromanceExecutionRules.damage"
+  },
+  "displayVariant": {
+    "id": "LONG_NAMES",
+    "scope": "DECLARED_DISPLAY_BOUNDARY_NOT_REACHED_GAME_PROGRESS",
+    "nameGenerator": "SyllableNameGenerator.generateCharacterName",
+    "samples": [
+      {
+        "seed": 42,
+        "name": "レディイン"
+      },
+      {
+        "seed": 57,
+        "name": "ノディアス"
+      },
+      {
+        "seed": 500,
+        "name": "クディアス"
+      },
+      {
+        "seed": 717,
+        "name": "シディイン"
+      },
+      {
+        "seed": 812,
+        "name": "ヴディエル"
+      },
+      {
+        "seed": 819,
+        "name": "ノディフィ"
+      },
+      {
+        "seed": 915,
+        "name": "セディエル"
+      },
+      {
+        "seed": 1000,
+        "name": "シディアン"
+      },
+      {
+        "seed": 1027,
+        "name": "ヴディイン"
+      },
+      {
+        "seed": 1064,
+        "name": "シディエル"
+      },
+      {
+        "seed": 1282,
+        "name": "ユディフィ"
+      },
+      {
+        "seed": 1328,
+        "name": "アディイン"
+      },
+      {
+        "seed": 1632,
+        "name": "ロディフィ"
+      }
+    ],
+    "sampleCount": 4096,
+    "characterNameLimit": 6,
+    "equipmentSource": "NecromanceEquipmentRules.buildItem",
+    "candidateDepth": 100
+  }
+}
