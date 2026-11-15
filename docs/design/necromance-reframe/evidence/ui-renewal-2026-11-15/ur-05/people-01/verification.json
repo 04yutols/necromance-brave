@@ -1,0 +1,258 @@
+{
+  "scope": "STATIC_STORY_PERSON_DESIGN_NOT_RUNTIME_AUTHORIZATION_OR_RELEASE_PASS",
+  "status": "COMPLETE",
+  "passed": true,
+  "baseCommit": "417e109",
+  "recordedDate": "2026-11-15",
+  "taskStatus": "IN_PROGRESS",
+  "commands": {
+    "validators": [
+      {
+        "id": "ur",
+        "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "passed": true
+      },
+      {
+        "id": "gc",
+        "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "passed": true
+      },
+      {
+        "id": "nb",
+        "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "passed": true
+      },
+      {
+        "id": "provenance",
+        "command": "node scripts/sync-necromance-provenance.mjs --check",
+        "passed": true
+      },
+      {
+        "id": "provenance-tests",
+        "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+        "passed": true
+      }
+    ],
+    "builds": "run/commands.json",
+    "browserCheck": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/run/people-check.cjs dist/necromance-verification/people-builds-20261115-02.json dist/necromance-verification/people-check-20261115-03"
+  },
+  "personContracts": [
+    {
+      "id": "exact-origin-pairs-are-required-without-scaling-species-fallback",
+      "passed": true
+    },
+    {
+      "id": "commander-person-origin-does-not-select-the-monarch",
+      "passed": true
+    },
+    {
+      "id": "unobserved-and-closed-contexts-do-not-read-an-origin-or-load-an-image",
+      "passed": true
+    },
+    {
+      "id": "unknown-person-never-uses-a-label-or-picture-from-a-different-person",
+      "passed": true
+    },
+    {
+      "id": "concealed-output-has-no-future-names-identities-counts-or-png-payload",
+      "passed": true
+    },
+    {
+      "id": "observed-output-loads-only-the-exact-person-without-private-catalog",
+      "passed": true
+    },
+    {
+      "id": "only-explicit-developer-output-contains-the-full-person-review",
+      "passed": true
+    },
+    {
+      "id": "normal-all-screen-mockup-is-byte-identical-and-contains-no-new-person-data",
+      "passed": true
+    },
+    {
+      "id": "selected-art-is-rgba-with-transparent-surroundings-and-visible-subject",
+      "passed": true
+    },
+    {
+      "id": "observed-pages-keep-their-disclosed-label-after-real-image-failure-and-reload",
+      "passed": true
+    },
+    {
+      "id": "concealed-unknown-and-released-pages-have-no-person-image-or-name",
+      "passed": true
+    }
+  ],
+  "layoutCases": 60,
+  "dimensionFailures": 0,
+  "pageErrors": [],
+  "alpha": [
+    {
+      "assetId": "commander",
+      "sha256": "bd5f4bd8c8f8569d963b33f71c6d9705172a6d8054bceb55f7a2deb027cee707",
+      "width": 1111,
+      "height": 1415,
+      "zeroAlpha": 959353,
+      "highAlpha": 559160,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "assetId": "knight",
+      "sha256": "21037644c4f389161ae4cd35a352b3592e41fc0cb15ac12c016d1f0d6498ffd8",
+      "width": 1111,
+      "height": 1415,
+      "zeroAlpha": 1005705,
+      "highAlpha": 485680,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "assetId": "predecessor",
+      "sha256": "b1fc1213045e8b332e5f19bc661c0956c3555dfe2c5a1a8824e7bca3767ce7cc",
+      "width": 1064,
+      "height": 1478,
+      "zeroAlpha": 772625,
+      "highAlpha": 706760,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "assetId": "monarch",
+      "sha256": "0037918777b0d448c03ab7d9fd6ef8ce0ab8c1d22663f67b1fff51f710e8dc19",
+      "width": 1111,
+      "height": 1415,
+      "zeroAlpha": 801023,
+      "highAlpha": 719061,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "selectedRasterAssets": 4,
+  "rejectedVariantsPreserved": 2,
+  "imageGeneration": {
+    "tool": "image_gen.imagegen",
+    "mode": "BUILT_IN",
+    "record": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/generation-record.json",
+    "originalsAndReferencesVerified": true,
+    "postGenerationBitmapEditing": false
+  },
+  "provenanceTestsPassed": 15,
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "854aff2c0d5bd03022b8b65ddb057e3ff830f9b33a292f4ecb64ba677ebf5a40"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 125,
+    "textFiles": 27,
+    "failures": [],
+    "pictographScanPassed": true,
+    "forbiddenTermsScanPassed": true
+  },
+  "finalArtifactInputsMatchSources": true,
+  "normalHtml": {
+    "byteIdentical": true,
+    "bytes": 20310114,
+    "sha256": "d56f4803e5881186d2a6ca051fb16764bcab4b79495ddd89501b0ec725e2d1a8"
+  },
+  "inputs": {
+    "observed": {
+      "COMMANDER": "dist/necromance-verification/people-commander-20261115-02",
+      "KNIGHT": "dist/necromance-verification/people-knight-20261115-02",
+      "PREDECESSOR": "dist/necromance-verification/people-predecessor-20261115-02",
+      "MONARCH": "dist/necromance-verification/people-monarch-20261115-02"
+    },
+    "normalMockup": "dist/necromance-verification/ui-renewal-people-preserve-20261115-01",
+    "concealed": "dist/necromance-verification/people-hidden-20261115-02",
+    "developer": "dist/necromance-verification/people-developer-20261115-02"
+  },
+  "artifactSha256": {
+    "checks/commander-failed-large.png": "89711668a01df149464d2da01657e3c913cf8f408e0ebad1e840af13341779d0",
+    "checks/commander-failed-small.png": "cf8ee3a3878dbc61c1b198ede3d824a5bf9b340750fb65928ca04f65467a5961",
+    "checks/commander-ready-large.png": "445529e26e826aa12c2c32eb9b21d3d7799b503c391f1ae42d8111f8921a0154",
+    "checks/commander-ready-small.png": "ef6482975fa810c000e9eade36bb36f0c4bfa1b35070d0f0148f3f9199a3d8db",
+    "checks/developer-art-board.png": "2adfc5960befe1f42cfe84b860705771f48a7a83f0342aa88e2194ba4e2cb89b",
+    "checks/developer-people-board.png": "6e346ecc93972144f4e1c51ef4e26631bf7a86f7ef0a0402e01eea0a5a929664",
+    "checks/hidden-large.png": "4c1f0390bdef6284040c9f74f77b4da76b6f3ed62b0603ac19958df7f860d44d",
+    "checks/hidden-small.png": "b90c3f8bbbc183670081e3c8c8b7428e630a668a02a1e4d297017db19739d8f8",
+    "checks/knight-failed-large.png": "9b3b302ebd4a3cb9d5b943e22806bea2d96edf39a97d0c76d702a7d00a3b2d0d",
+    "checks/knight-failed-small.png": "4fe9a99ee763fe888f28e351b8baa5bfd174b09264a586279e74a9d31b5940f0",
+    "checks/knight-ready-large.png": "048ebb2707bd844aa3889b70e59e065a7dac70b7375d655c358f27863dd44938",
+    "checks/knight-ready-small.png": "63634a52c0773d05079f77072e7757e4f0172b8b0c3882aadd2473b2626286c9",
+    "checks/monarch-failed-large.png": "4e36e2ebcde04f6bfb6dc9c9cd4e82e6e587a9f6f20ebecb53aaffc30014ca61",
+    "checks/monarch-failed-small.png": "c88b09ecc03811a1c7258bf38a8c63f3328f1f3e56c3203b2a35e9d2d45619b0",
+    "checks/monarch-ready-large.png": "791875f9ede259d11361023abc6efa4c9460f33d134e8c751362b5678d062cd4",
+    "checks/monarch-ready-small.png": "6b919e3951764062543c37ff6d25143e5bd9dfb7156126f5f24c8aa0ed431811",
+    "checks/people-check.json": "9422c33d00458fa011fd04877dc5635d9289802137c22e4032744f5cd6496a68",
+    "checks/predecessor-failed-large.png": "b8350db6b1cace6e536b30aef5f11a0e520ab22035c4ae7be28fff8039865346",
+    "checks/predecessor-failed-small.png": "6aa98a1b9e684c638abab30f5dc9eef080e680cc6707e3314bedeba1cad17d5d",
+    "checks/predecessor-ready-large.png": "ecf21a0e591ede3bdc9c786da18e91c924f4f50ad8c5f53a38b2a9531fe80437",
+    "checks/predecessor-ready-small.png": "9e1c8d4869c82ef2bd8f7c375dbf2ebb9126f72a22863bdca51a45cd698d7d81",
+    "checks/released-large.png": "4c1f0390bdef6284040c9f74f77b4da76b6f3ed62b0603ac19958df7f860d44d",
+    "checks/released-small.png": "b90c3f8bbbc183670081e3c8c8b7428e630a668a02a1e4d297017db19739d8f8",
+    "checks/released.html": "23309b65696e77458e8b82a61c2d1cd16049df4b2b6cb59215031d90b10d4e83",
+    "checks/unknown-large.png": "bacbeeb01aa96eb0f43808f7ae169bec51bbec14178067209e43db501d61e753",
+    "checks/unknown-small.png": "5c8fe332ffd0a44fd25ca0bebe53ec66ef94296aa920e17640bba45fa5f90570",
+    "checks/unknown.html": "223a0757bde8b34f0801cc5adfe7196b8f3180c7d65c2d3f92e1e4d8d82aa08c",
+    "concealed/inputs.json": "65780b14e06f24aff5c48b667114114f4f2aa8128ff38969075125e8de624aa6",
+    "concealed/people-study.html": "23309b65696e77458e8b82a61c2d1cd16049df4b2b6cb59215031d90b10d4e83",
+    "developer-only/inputs.json": "7b60621207a823ba74aff4fc651213decb9c421b60577f78bd5e1f464bd2621b",
+    "developer-only/people-study.html": "b1b0b92e1896f7caabc1838e1eec3ac5e69024f38d6037f4de9c79a6186e465f",
+    "observed-commander/inputs.json": "5c229a5559d50b7237e0f9441146c3d96443fad4453d6745af0e035fe9a9a013",
+    "observed-commander/people-study.html": "4fdd2ecbdef58f526f2657554d7882ef7e25eeac4e0338077063780d905d0b24",
+    "observed-knight/inputs.json": "ec8492afa8d161a095647aee16603252fb4ed06629f182ee60e0e448101f3127",
+    "observed-knight/people-study.html": "42477811d4fbf37fdca3187dc15839002b5d9de0cc77f4558c883d57388de31d",
+    "observed-monarch/inputs.json": "a4822569500bca97d470e290d7c80b3ab2faa91ddbec4289bf5547b59329c188",
+    "observed-monarch/people-study.html": "c919caf6437209c6b8c444572def40427d94fa0614518445a129781be6ad30ef",
+    "observed-predecessor/inputs.json": "b9a18a9f2d159eb4e7ee3d7f5806c54056b55b7c67c06516036976bc0aec5872",
+    "observed-predecessor/people-study.html": "d3c5eaca0ed79e291b429b8342deeb74c2bb828aa9393789d7162e0456d360df",
+    "review.md": "1e61efbd29c6fd9b7191db7122a2ab459c0796bfa91ab57bb226fd9ddc9f2c65",
+    "run/build-map.json": "ded0942f54d5aa7b852d4551d14e00c90fb1e011c5bf6516ce84be78958eafef",
+    "run/commands.json": "5eb1fd5126ac71e51f8ca61b672361c4d708a7ff698267ddf4f588702485e0ad",
+    "run/final-audit.json": "7795f732b66777522940ee156dffa2de88d1e276919ab0f7f7f83d1aa87a264c",
+    "run/gc.log": "00f63a83d20c92ef68bad4857f6abdb14dd59993709475498f7f7eccee003836",
+    "run/nb.log": "4d0c5354fbc3dcc8913e2b5de0f1c2f6bda5c8e7b9146185f9b9c5adc43f739f",
+    "run/people-check.cjs": "0657e104d53f196cfc370a8bb02a273da6fbf44dc2b8d676eaf8ebfe46347d45",
+    "run/provenance-tests.log": "15d008877427eced763026f3842879246346d9897d6e6a4398f97a9776d73f42",
+    "run/provenance.log": "9d4cd1002142f43cf3c6e0a52573b5345cfaa1390a9d6fb6eeef6b54b776e588",
+    "run/ur.log": "5d8d03485be3a9e8eccfeff0800d5591146f9689db4de2167d8de876865eae9b"
+  },
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "notExecuted": [
+    "Runtimeからの観測/知識/戦闘由来による人物開示の認可と通常到達",
+    "本番リグ・全装備/全ポーズ・握り/接地/接触・音",
+    "正規Runtime/SaveStoreの操作・一周・再送/再読込",
+    "残る敗北/撤退・非対応保存/競合の完成見本と全画面の同等品質の採否",
+    "人手/初見・iPhone Safari・読み上げ・スクロール負担の評価"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "observed": {
+    "COMMANDER": "dist/necromance-verification/people-commander-20261115-02",
+    "KNIGHT": "dist/necromance-verification/people-knight-20261115-02",
+    "PREDECESSOR": "dist/necromance-verification/people-predecessor-20261115-02",
+    "MONARCH": "dist/necromance-verification/people-monarch-20261115-02"
+  },
+  "normalMockup": "dist/necromance-verification/ui-renewal-people-preserve-20261115-01",
+  "concealed": "dist/necromance-verification/people-hidden-20261115-02",
+  "developer": "dist/necromance-verification/people-developer-20261115-02"
+}

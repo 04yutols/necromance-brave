@@ -1,0 +1,655 @@
+{
+  "scope": "STATIC_STORY_PERSON_DISCLOSURE_NOT_RUNTIME_AUTHORIZATION_OR_RELEASE_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "id": "exact-origin-pairs-are-required-without-scaling-species-fallback",
+      "passed": true
+    },
+    {
+      "id": "commander-person-origin-does-not-select-the-monarch",
+      "passed": true
+    },
+    {
+      "id": "unobserved-and-closed-contexts-do-not-read-an-origin-or-load-an-image",
+      "passed": true
+    },
+    {
+      "id": "unknown-person-never-uses-a-label-or-picture-from-a-different-person",
+      "passed": true
+    },
+    {
+      "id": "concealed-output-has-no-future-names-identities-counts-or-png-payload",
+      "passed": true
+    },
+    {
+      "id": "observed-output-loads-only-the-exact-person-without-private-catalog",
+      "passed": true
+    },
+    {
+      "id": "only-explicit-developer-output-contains-the-full-person-review",
+      "passed": true
+    },
+    {
+      "id": "normal-all-screen-mockup-is-byte-identical-and-contains-no-new-person-data",
+      "passed": true
+    },
+    {
+      "id": "selected-art-is-rgba-with-transparent-surroundings-and-visible-subject",
+      "passed": true
+    },
+    {
+      "id": "observed-pages-keep-their-disclosed-label-after-real-image-failure-and-reload",
+      "passed": true
+    },
+    {
+      "id": "concealed-unknown-and-released-pages-have-no-person-image-or-name",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "id": "commander",
+      "state": "READY",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "commander",
+      "state": "READY",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "commander",
+      "state": "READY",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "commander",
+      "state": "READY",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "commander",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "commander",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "commander",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "commander",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "commander",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "commander",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "commander",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "commander",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "knight",
+      "state": "READY",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "knight",
+      "state": "READY",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "knight",
+      "state": "READY",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "knight",
+      "state": "READY",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "knight",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "knight",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "knight",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "knight",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "knight",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "knight",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "knight",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "knight",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "predecessor",
+      "state": "READY",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "predecessor",
+      "state": "READY",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "predecessor",
+      "state": "READY",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "predecessor",
+      "state": "READY",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 401
+    },
+    {
+      "id": "predecessor",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "predecessor",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "predecessor",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "predecessor",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 401
+    },
+    {
+      "id": "predecessor",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "predecessor",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "predecessor",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "predecessor",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 401
+    },
+    {
+      "id": "monarch",
+      "state": "READY",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "monarch",
+      "state": "READY",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "monarch",
+      "state": "READY",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "monarch",
+      "state": "READY",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "monarch",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "monarch",
+      "state": "FAILED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "monarch",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "monarch",
+      "state": "FAILED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "monarch",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "monarch",
+      "state": "RESTORED",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "monarch",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "monarch",
+      "state": "RESTORED",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "hidden",
+      "state": "NO_PERSON",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "hidden",
+      "state": "NO_PERSON",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "hidden",
+      "state": "NO_PERSON",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "hidden",
+      "state": "NO_PERSON",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "unknown",
+      "state": "NO_PERSON",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "unknown",
+      "state": "NO_PERSON",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "unknown",
+      "state": "NO_PERSON",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "unknown",
+      "state": "NO_PERSON",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    },
+    {
+      "id": "released",
+      "state": "NO_PERSON",
+      "scale": 1,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 771
+    },
+    {
+      "id": "released",
+      "state": "NO_PERSON",
+      "scale": 1,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 495
+    },
+    {
+      "id": "released",
+      "state": "NO_PERSON",
+      "scale": 2,
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 728
+    },
+    {
+      "id": "released",
+      "state": "NO_PERSON",
+      "scale": 2,
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 452
+    }
+  ],
+  "alpha": [
+    {
+      "assetId": "commander",
+      "sha256": "bd5f4bd8c8f8569d963b33f71c6d9705172a6d8054bceb55f7a2deb027cee707",
+      "width": 1111,
+      "height": 1415,
+      "zeroAlpha": 959353,
+      "highAlpha": 559160,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "assetId": "knight",
+      "sha256": "21037644c4f389161ae4cd35a352b3592e41fc0cb15ac12c016d1f0d6498ffd8",
+      "width": 1111,
+      "height": 1415,
+      "zeroAlpha": 1005705,
+      "highAlpha": 485680,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "assetId": "predecessor",
+      "sha256": "b1fc1213045e8b332e5f19bc661c0956c3555dfe2c5a1a8824e7bca3767ce7cc",
+      "width": 1064,
+      "height": 1478,
+      "zeroAlpha": 772625,
+      "highAlpha": 706760,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "assetId": "monarch",
+      "sha256": "0037918777b0d448c03ab7d9fd6ef8ce0ab8c1d22663f67b1fff51f710e8dc19",
+      "width": 1111,
+      "height": 1415,
+      "zeroAlpha": 801023,
+      "highAlpha": 719061,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "qualityScore": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false
+}

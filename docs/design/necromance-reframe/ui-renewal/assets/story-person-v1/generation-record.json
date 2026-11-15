@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "DEVELOPER_STORY_PERSON_STATIC_CONCEPT_NOT_RUNTIME_RIG_OR_NARRATIVE_BAKE",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "tool": "image_gen.imagegen",
+  "mode": "BUILT_IN",
+  "createdAt": "2026-11-15",
+  "skill": "/Users/yuto/.codex/skills/.system/imagegen/SKILL.md",
+  "entries": [
+    {
+      "id": "commander",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/commander-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-f511e77e-807f-49e6-9ef1-78162d547b60.png",
+      "prompt": "Use case: stylized-concept. Asset: Necromance Brave static story-person design, role COMMANDER, one full-body transparent cutout. Images 1 and 2 are STYLE references only: authored clustered pixel RPG art, worn iron and leather, compact roughly 3.5-head adult proportions and restrained charcoal/deep teal/ivory. Do NOT copy the hero or supply workers' identities. Subject: a formidable humanoid military commander, a proud martial officer and swordsman serving a demon ruler. Broad, squared iron pauldrons, a short asymmetric dark mantle, plain battle-worn plate over leather, one substantial steel sword held diagonally downward in a disciplined stance, grounded boots, recognizable uncovered adult face with dark swept-back hair. Humanoid face and hands, no beast muzzle, animal ears, wolf silhouette, tail, fur, shell, ghost hood or monster body. Distinguish from the small brown-haired red-scarf hero: no red scarf, no youthful hero face. A restrained hard stare and controlled stance, no gore or theatrical attack effect. The clothing/hair are VISUAL PROPOSALS, not new lore or named equipment. Entire body, complete sword and boots within margins, three-quarter facing slightly left. Genuinely transparent alpha, no backdrop, floor/shadow plate, lettering, labels, logos, icons, soul-core glyph or extra character. Do not show a floating spirit or any hidden cosmic/angelic information. High quality crisp pixel clusters and material lighting consistent with the references, no smooth vector or photorealism.",
+      "transparentBackgroundRequested": true,
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png",
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png"
+      ],
+      "adoption": "STATIC_PERSON_DESIGN_PROPOSAL_NOT_LORE_RIG_OR_NARRATIVE_BAKE",
+      "outputSha256": "bd5f4bd8c8f8569d963b33f71c6d9705172a6d8054bceb55f7a2deb027cee707",
+      "outputDimensions": [
+        1111,
+        1415
+      ],
+      "pngColorType": 6,
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png": "4f1a765ff90af1ccf2400c0b989a34d88acc7a654dbee57f9665127a8f96f02b",
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png": "2372db9833d3eb1c87b6fa5532fc8af9b39184b1b2bfd53e28cce411ad3a7441"
+      }
+    },
+    {
+      "id": "knight",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/knight-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-9e29112f-11b1-4a64-975a-6ec27f074862.png",
+      "prompt": "Use case: stylized-concept. Asset: Necromance Brave story-person design, role KNIGHT in the transformed/cursed confrontation, one full-body transparent cutout. Images 1 and 2 are STYLE references only: detailed clustered pixel RPG art, worn materials, compact adult proportions. Create a visibly young adult humanoid knight, recognizable exposed strained face, short light-ash hair, slender articulated pale iron plate and faded desaturated blue cloth. This person was a knight before a fatal wound and the curse of ancient equipment distorted the body: show an uneven braced posture, warped sharp plate at one shoulder/forearm and contained dark maroon/deep-violet fissures running FROM the old sword INTO nearby armor. Keep two humanoid arms, two legs, human face and intact overall knight identity. Make the sword feel ancient through worn metal and an unusual crooked guard, not a new named weapon. The change must be visible through armor silhouette and posture, not just recoloring or bright eyes. No blood, exposed wound or gore. Do NOT use insect armor anatomy, extra legs, spider carapace, shell monster, wolf head, ordinary undead teal core, ghost hood or detached soul. No red hero scarf or copied brown-haired hero face. Full body and entire sword, three-quarter facing slightly left, clear transparent margins. The exact hair/clothes are visual proposals, not new biography or abilities. Genuine transparent alpha, crisp authored pixel clusters, no painting blur, photorealism or smooth vector look. No background, ground/shadow plate, text, labels, borders, logos, extra people, halos or cosmic/angel motifs.",
+      "transparentBackgroundRequested": true,
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png",
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png"
+      ],
+      "adoption": "STATIC_PERSON_DESIGN_PROPOSAL_NOT_LORE_RIG_OR_NARRATIVE_BAKE",
+      "outputSha256": "21037644c4f389161ae4cd35a352b3592e41fc0cb15ac12c016d1f0d6498ffd8",
+      "outputDimensions": [
+        1111,
+        1415
+      ],
+      "pngColorType": 6,
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png": "4f1a765ff90af1ccf2400c0b989a34d88acc7a654dbee57f9665127a8f96f02b",
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png": "2372db9833d3eb1c87b6fa5532fc8af9b39184b1b2bfd53e28cce411ad3a7441"
+      }
+    },
+    {
+      "id": "predecessor",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/predecessor-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-ce8051a7-dbf4-4466-b563-25ba8f17d902.png",
+      "prompt": "Use case: stylized-concept. Asset: Necromance Brave story-person design, role PREDECESSOR, a former human military commander whose personality/soul is bound, one full-body transparent cutout. Images 1 and 2 are STYLE references only: detailed clustered pixel JRPG shading, worn iron/leather/cloth, compact adult proportions, charcoal/deep teal/ivory. Subject: an imposing veteran officer with a distinct weary mature human face, long tied-back iron-grey hair and a short grey beard, old battered officer's plate, heavy weathered mantle hanging from one shoulder, grounded armored boots and a chipped old sword lowered in a stiff involuntary stance. Small dark maroon/deep-violet stress seams bind the armor joints and cross the breastplate like tense threads, a restrained visual suggestion of personality restraint. Keep a solid recognizable humanoid body and exposed face; no generic hooded wraith, floating rag, skull, skeletal face, teal diamond soul-core, summon seal, chest orb or ghost emerging from him. This is a person, not a collectible undead species. Do not portray a released/revived version or add a companion. Exact age/hair/armor details are design proposals only, not added canon. Make him different from the broad dark-haired commander and the young slender knight; worn inherited-authority silhouette, heavy mantle, calm exhausted eyes. Full body and complete blade inside generous transparent margins, three-quarter slightly left. No blood, gore, text, lettering, logos, diagrams, borders, ground, shadow plate or background. Genuine transparent alpha. Pixel clusters as references, no photorealism or smooth vector illustration.",
+      "transparentBackgroundRequested": true,
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png",
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png"
+      ],
+      "adoption": "STATIC_PERSON_DESIGN_PROPOSAL_NOT_LORE_RIG_OR_NARRATIVE_BAKE",
+      "outputSha256": "b1fc1213045e8b332e5f19bc661c0956c3555dfe2c5a1a8824e7bca3767ce7cc",
+      "outputDimensions": [
+        1064,
+        1478
+      ],
+      "pngColorType": 6,
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png": "4f1a765ff90af1ccf2400c0b989a34d88acc7a654dbee57f9665127a8f96f02b",
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png": "2372db9833d3eb1c87b6fa5532fc8af9b39184b1b2bfd53e28cce411ad3a7441"
+      }
+    },
+    {
+      "id": "monarch",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v2.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-625e18be-7bd1-4c58-ae02-f235d904e159.png",
+      "prompt": "Use case: stylized-concept. A SINGLE full-body pixel RPG character sprite for Necromance Brave, role MONARCH. Images 1 and 2 are style references for clean isolated sprites only. A humanoid royal necromancer with a calm exposed face, long silver hair, thin dark iron circlet, high collar, dark charcoal and burgundy layered robes edged in bone ivory, and one narrow staff planted beside the boots. Compact four-head-tall JRPG proportions, adult face, same pixel density and crisp clustered shading as the references. Three-quarter stance slightly left. Distinct from the armored commander: long robe silhouette and quiet staff-bearing posture. All head, hair, staff and feet contained in frame. TRUE EMPTY TRANSPARENT ALPHA around the exact hard outer silhouette, clean transparent margins. Outside the person and staff there is NOTHING: no ambient shading, haze, vignette, grey matte, illumination, aura, ground, shadow or background pixels. Shadows exist only INSIDE the clothes. No soul figures, undead core mark, wings, monster anatomy, symbols, labels, letters, border or other characters. This is a standalone sprite cutout, not a character illustration with a presentation background. Costume is a visual proposal, not new lore or secret information.",
+      "transparentBackgroundRequested": true,
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png",
+        "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/commander-v1.png"
+      ],
+      "adoption": "STATIC_PERSON_DESIGN_PROPOSAL_NOT_LORE_RIG_OR_NARRATIVE_BAKE",
+      "outputSha256": "0037918777b0d448c03ab7d9fd6ef8ce0ab8c1d22663f67b1fff51f710e8dc19",
+      "outputDimensions": [
+        1111,
+        1415
+      ],
+      "pngColorType": 6,
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png": "4f1a765ff90af1ccf2400c0b989a34d88acc7a654dbee57f9665127a8f96f02b",
+        "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/commander-v1.png": "bd5f4bd8c8f8569d963b33f71c6d9705172a6d8054bceb55f7a2deb027cee707"
+      }
+    }
+  ],
+  "rejectedVariants": [
+    {
+      "id": "monarch-initial",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-4a58f264-e854-447b-ba6e-67789e898dd2.png",
+      "prompt": "Use case: stylized-concept. Asset: Necromance Brave story-person design, role MONARCH, the demon ruler confronted at the throne, one full-body transparent cutout. Images 1 and 2 are STYLE references only: high-quality clustered pixel RPG art, worn dark material textures, restrained charcoal, bone ivory, deep teal and old brass, compact adult proportions. Make a distinctly humanoid sovereign and master necromancer, readable exposed adult face with a calm inscrutable expression, long straight pale-silver hair, a thin dark iron circlet, high-collared long layered black and deep burgundy robes, structured shoulder pieces and spare bone-ivory edge trim. One narrow staff with a dark faceted metal finial held grounded at the side, the free hand held quietly near the chest. This is an intelligent person, not a monster: no huge demon beast, skeletal face, wolf or insect anatomy, floating ghost hood, tail, wings or extra limbs. Distinct silhouette from armored military officers: tall collar, long robes, controlled vertical staff and still posture. No hero red scarf or copied hero identity. Do not reveal secret motives through heavenly symbols, angels, cosmic machinery, code, eyes in the sky or divine light. No soul figures, regular undead core diamond, captive spirit orb or summon ring. Costume/hair/staff details are visual proposals, not named equipment, additional powers or biography. Entire body/staff/feet visible with transparent margin, three-quarter slightly left. True transparent alpha, no ground or shadow plate, throne, environment, text, lettering, logos, border or other people. Crisp pixel clusters as references, no blur, vector illustration or photorealism.",
+      "reason": "Background haze and proportions not adopted",
+      "outputSha256": "8bf32e3c5e64e26b18f2fe3145bd087c4e006d030aab32d715061f7f344f571c",
+      "outputDimensions": [
+        1024,
+        1536
+      ],
+      "pngColorType": 6
+    },
+    {
+      "id": "monarch-clean-attempt",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-06c70df7-7637-47be-9ac5-940e9ab032a0.png",
+      "prompt": "Use case: background-extraction / identity-preserve. Image 1 is the edit target. Remove ONLY all background, haze, grey matte, halo, glow and shadow plate around this single sovereign character. Every pixel outside the character/staff outline must be genuinely transparent alpha, with no fog or grey gradient surrounding the silhouette. Preserve the character exactly: exposed calm face, pale-silver hair, small iron circlet, high collar, long burgundy/charcoal robes with ivory edging, hands, boots and full staff, pose, centered full-body composition, clustered pixel shading. Do not redesign, recolor or crop the person, hair, hem, staff tip or boots. Do not introduce extra subjects, symbols, text, border or environmental elements. Deliver an isolated full-body transparent cutout with a clean clear margin, no aura. Static Necromance Brave story-person design.",
+      "reason": "Haze remained; retained as unadopted source",
+      "outputSha256": "6940b2ed7cc5ffb63a56f059c9675024aed8a52edd3d9c8f1ed5ad72d616c455",
+      "outputDimensions": [
+        1024,
+        1536
+      ],
+      "pngColorType": 6
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "DEVELOPER_STORY_PERSON_STATIC_ART_NOT_BAKED_NARRATIVE_OR_RUNTIME_GATE",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "originalsModified": false,
+  "sourceHashes": {
+    "docs/specs/necromance_rules_authority_spec.md": "1663e7d08dab7ea1342c37110bdd76190233a0fb1bae95588061769c3b4d9b1e",
+    "docs/specs/necromance_campaign_spec.md": "6e2e06c79260e833601853d050190d26f3f2f085d39c43b6f10097146b8b83d0",
+    "docs/design/necromance-reframe/abyss-chapter-design.md": "ea2cc3619c71a05c7fb15399c5c4ae3fe4f5f6559f630270ff48adbd3683819c",
+    "docs/design/necromance-reframe/sources/00-character-overview.md": "cea59c767fdb1f7da40a7c2d60e6ba5ea684c14174554288243a29e28fd68dc3",
+    "docs/design/necromance-reframe/sources/35-part-one-lore.md": "0eef19bda29c1915e60e3d3e2a5168172cbc9056491c89d4baffe609b0da6a19",
+    "docs/design/necromance-reframe/sources/36-part-one-plot.md": "8e392798376c35a1614bab1d3fd0de46956410d8aa1506fe275693adc67eb86e",
+    "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md": "ec094ce584b9c02ca2b7454031c3061d4bd65590b0b73c43e9c5efa414b38a93",
+    "packages/cardinal-engine/src/story/NecromanceCampaignPackage.ts": "4307e6c2ffb157c1e3f15a721c9ec7fec0a4449cb650c68e5cc697ee141dc73b",
+    "packages/ui-client/src/necromance/BattleArtwork.ts": "77a8ecfaa63a504076bc5c4c865df5adaed63c2d76fd29920d89036042dce181"
+  },
+  "people": [
+    {
+      "role": "COMMANDER",
+      "label": "軍団長",
+      "origin": {
+        "kind": "PERSON",
+        "sourceId": "NB_ACTOR_LEGION_COMMANDER"
+      },
+      "assetId": "commander",
+      "ordinaryAcquisitionEligible": false,
+      "adoptedFacts": [
+        "魔王軍に忠誠を誓う武人。死霊術を嫌悪する",
+        "砦の非殺傷対決。第8章の介入と同じ人物"
+      ],
+      "visualProposals": [
+        "幅のある鉄の肩、短い外套、斜めの剣",
+        "獣の顔・狼の輪郭を使わない"
+      ],
+      "notEstablishedAsLore": [
+        "age",
+        "hair/eye color",
+        "specific armor or named weapon",
+        "additional powers, lineage or biography"
+      ]
+    },
+    {
+      "role": "KNIGHT",
+      "label": "変貌した騎士",
+      "origin": {
+        "kind": "TRANSFORMED_PERSON",
+        "sourceId": "NB_BEAT_KNIGHT_KILLED"
+      },
+      "assetId": "knight",
+      "ordinaryAcquisitionEligible": false,
+      "adoptedFacts": [
+        "若い騎士が致命傷と古代武具の呪いで変貌する",
+        "人に由来し、身体の獲得/素材化は発生しない"
+      ],
+      "visualProposals": [
+        "細身の騎士鎧と乱れた姿勢、武具から鎧へ伝う濁り",
+        "昆虫の殻/脚を種の数式IDから描かない"
+      ],
+      "notEstablishedAsLore": [
+        "age",
+        "hair/eye color",
+        "specific armor or named weapon",
+        "additional powers, lineage or biography"
+      ]
+    },
+    {
+      "role": "PREDECESSOR",
+      "label": "魂を縛られた先代団長",
+      "origin": {
+        "kind": "PERSONALITY_BOUND",
+        "sourceId": "NB_BEAT_PREDECESSOR_RELEASED"
+      },
+      "assetId": "predecessor",
+      "ordinaryAcquisitionEligible": false,
+      "adoptedFacts": [
+        "かつて人類最強と謳われた総長の恩師",
+        "腐海の森で魂を縛られた人物として対峙する。勝利と人格的解放を分ける"
+      ],
+      "visualProposals": [
+        "古びた団長の鎧と重い外套、抑えた拘束の滲み",
+        "一般怨霊のフードと核印に置換しない"
+      ],
+      "notEstablishedAsLore": [
+        "age",
+        "hair/eye color",
+        "specific armor or named weapon",
+        "additional powers, lineage or biography"
+      ]
+    },
+    {
+      "role": "MONARCH",
+      "label": "魔王",
+      "origin": {
+        "kind": "PERSON",
+        "sourceId": "NB_BEAT_MONARCH_DEFEATED"
+      },
+      "assetId": "monarch",
+      "ordinaryAcquisitionEligible": false,
+      "adoptedFacts": [
+        "玉座で対峙する魔王。世界最高峰の死霊術師",
+        "決着/最期の観測/回収抵抗/EX開示を通常獲得と分離する"
+      ],
+      "visualProposals": [
+        "高い襟と長い衣、細い王冠、抑えた術者の所作",
+        "汎用大型魔物・怨霊・天界の意匠で置換しない"
+      ],
+      "notEstablishedAsLore": [
+        "age",
+        "hair/eye color",
+        "specific armor or named weapon",
+        "additional powers, lineage or biography"
+      ]
+    }
+  ],
+  "projectionContract": {
+    "input": "Explicitly declared CURRENT_CONFRONTATION plus observed=true plus exact storyActor.origin kind/sourceId",
+    "notRuntimeAuthorization": true,
+    "default": "HIDDEN without person catalog, names, counts or asset bytes in rendered HTML",
+    "unknown": "UNAVAILABLE without species fallback or catalog lookup by scaling species",
+    "releasedOrClosed": "HIDDEN; never fabricate reconstructed story people",
+    "developerReview": "Separate explicit flag and separate file; never embedded or linked in normal mockup",
+    "imageFailure": "Keep only matched disclosed label and neutral outline; never another creature"
+  }
+}

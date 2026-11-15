@@ -14,7 +14,8 @@
       "docs/design/enemy-apex/contact-sheet.png",
       "docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png",
       "docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png",
-      "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/visual-decisions.png"
+      "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/visual-decisions.png",
+      "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/checks/developer-art-board.png"
     ],
     "limits": [
       "静止画と接触列の確認。今回の端末上の動きと音は未確認",
@@ -166,7 +167,14 @@
       "adoptionReason": "旧代替表示を保全し、新UIの完成見本から切り離す",
       "gap": "正規軍団長はPERSONであり、先にあるPERSON条件でDEMON_LARGEへ入る。KOBOLD_LORD_BLADE分岐の存在を通常保存での表示実績と混同しない。騎士/先代/魔王も専用の姿が必要",
       "bindingContract": "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
-      "priority": "P0"
+      "priority": "P0",
+      "ur05StaticStudy": {
+        "status": "DEDICATED_STATIC_DESIGN_REVIEWED_PRODUCTION_PENDING",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md",
+        "generationRecord": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/generation-record.json",
+        "adoptionReason": "人物の由来・既存因果と専用の輪郭を対応させ、数式用の種と外見を分離する",
+        "limits": "髪/装束/年齢感は造形案。物語本文・Runtime観測権限・通常保存・本番動作は実装/変更しない"
+      }
     },
     {
       "id": "A08",

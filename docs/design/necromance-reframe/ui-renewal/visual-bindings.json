@@ -61,7 +61,14 @@
       "normalAcquisitionEligible": false,
       "priority": "P0",
       "designDue": "UR-05",
-      "productionDue": "UR-11"
+      "productionDue": "UR-11",
+      "ur05DedicatedStaticDesign": {
+        "status": "STATIC_DESIGN_REVIEWED_PRODUCTION_ADAPTER_AND_RIG_PENDING",
+        "assetId": "commander",
+        "contract": "docs/design/necromance-reframe/ui-renewal/story-person-art-contract.json",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md",
+        "disclosure": "Only exact kind/sourceId in declared observed confrontation; developer catalog separated; not Runtime authorization"
+      }
     },
     {
       "role": "KNIGHT",
@@ -75,7 +82,14 @@
       "normalAcquisitionEligible": false,
       "priority": "P0",
       "designDue": "UR-05",
-      "productionDue": "UR-11"
+      "productionDue": "UR-11",
+      "ur05DedicatedStaticDesign": {
+        "status": "STATIC_DESIGN_REVIEWED_PRODUCTION_ADAPTER_AND_RIG_PENDING",
+        "assetId": "knight",
+        "contract": "docs/design/necromance-reframe/ui-renewal/story-person-art-contract.json",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md",
+        "disclosure": "Only exact kind/sourceId in declared observed confrontation; developer catalog separated; not Runtime authorization"
+      }
     },
     {
       "role": "PREDECESSOR",
@@ -89,7 +103,14 @@
       "normalAcquisitionEligible": false,
       "priority": "P0",
       "designDue": "UR-05",
-      "productionDue": "UR-11"
+      "productionDue": "UR-11",
+      "ur05DedicatedStaticDesign": {
+        "status": "STATIC_DESIGN_REVIEWED_PRODUCTION_ADAPTER_AND_RIG_PENDING",
+        "assetId": "predecessor",
+        "contract": "docs/design/necromance-reframe/ui-renewal/story-person-art-contract.json",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md",
+        "disclosure": "Only exact kind/sourceId in declared observed confrontation; developer catalog separated; not Runtime authorization"
+      }
     },
     {
       "role": "MONARCH",
@@ -103,7 +124,14 @@
       "normalAcquisitionEligible": false,
       "priority": "P0",
       "designDue": "UR-05",
-      "productionDue": "UR-11"
+      "productionDue": "UR-11",
+      "ur05DedicatedStaticDesign": {
+        "status": "STATIC_DESIGN_REVIEWED_PRODUCTION_ADAPTER_AND_RIG_PENDING",
+        "assetId": "monarch",
+        "contract": "docs/design/necromance-reframe/ui-renewal/story-person-art-contract.json",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md",
+        "disclosure": "Only exact kind/sourceId in declared observed confrontation; developer catalog separated; not Runtime authorization"
+      }
     }
   ],
   "openingEncounters": [
@@ -206,7 +234,8 @@
     "equipment": "Same item ID/recipe across normal/form bases; root equipped item remains unchanged during comparison",
     "undead": "Dedicated shell/wisp wild/bound art; same core/individual mark; dispersed without body; unknown/failure without species substitution",
     "supply": "Dedicated ESCORT/CARRIER illustration and canonical generated names; outside ownership/commands",
-    "storyActors": "All four dedicated story-person designs remain pending; no future source IDs embedded",
-    "productionRigReady": false
+    "storyActors": "Four dedicated static designs reviewed in separate people-01 study; no future data added to normal all-screen mockup; Runtime authorization/production rig pending UR-11",
+    "productionRigReady": false,
+    "storyPersonEvidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md"
   }
 }

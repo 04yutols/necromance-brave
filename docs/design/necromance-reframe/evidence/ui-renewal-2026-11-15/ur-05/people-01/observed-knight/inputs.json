@@ -1,0 +1,19 @@
+{
+  "scope": "DECLARED_OBSERVED_CONFRONTATION_NOT_REACHED_SAVE",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "inputSha256": {
+    "story-person-art.mjs": "033ac44b1dfc0c9eec951989206761c4577d62679c76b91aef77223556be2550",
+    "render-story-person-study.mjs": "c29a60068b09b196804dcfe29b5c7ca0878b6fdd5a0d6fe65ec0a0769031df1f",
+    "story-person-art-contract.json": "c0905ac744305a67cf2f2f5a26d4927cd0e89877a810a133aa9ef8aeab95bbaf",
+    "assets/story-person-v1/generation-record.json": "12975dad50201fc3bde71634840f9ba58a7f2ed0b18ac3a4938d4185e6f5bb8a"
+  },
+  "disclosedAssets": [
+    {
+      "sha256": "21037644c4f389161ae4cd35a352b3592e41fc0cb15ac12c016d1f0d6498ffd8",
+      "path": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/knight-v1.png"
+    }
+  ],
+  "htmlSha256": "42477811d4fbf37fdca3187dc15839002b5d9de0cc77f4558c883d57388de31d"
+}

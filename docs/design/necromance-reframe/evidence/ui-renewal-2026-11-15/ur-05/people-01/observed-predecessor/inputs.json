@@ -1,0 +1,19 @@
+{
+  "scope": "DECLARED_OBSERVED_CONFRONTATION_NOT_REACHED_SAVE",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "inputSha256": {
+    "story-person-art.mjs": "033ac44b1dfc0c9eec951989206761c4577d62679c76b91aef77223556be2550",
+    "render-story-person-study.mjs": "c29a60068b09b196804dcfe29b5c7ca0878b6fdd5a0d6fe65ec0a0769031df1f",
+    "story-person-art-contract.json": "c0905ac744305a67cf2f2f5a26d4927cd0e89877a810a133aa9ef8aeab95bbaf",
+    "assets/story-person-v1/generation-record.json": "12975dad50201fc3bde71634840f9ba58a7f2ed0b18ac3a4938d4185e6f5bb8a"
+  },
+  "disclosedAssets": [
+    {
+      "sha256": "b1fc1213045e8b332e5f19bc661c0956c3555dfe2c5a1a8824e7bca3767ce7cc",
+      "path": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/predecessor-v1.png"
+    }
+  ],
+  "htmlSha256": "d3c5eaca0ed79e291b429b8342deeb74c2bb828aa9393789d7162e0456d360df"
+}

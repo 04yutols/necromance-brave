@@ -1,0 +1,19 @@
+{
+  "scope": "DECLARED_OBSERVED_CONFRONTATION_NOT_REACHED_SAVE",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "inputSha256": {
+    "story-person-art.mjs": "033ac44b1dfc0c9eec951989206761c4577d62679c76b91aef77223556be2550",
+    "render-story-person-study.mjs": "c29a60068b09b196804dcfe29b5c7ca0878b6fdd5a0d6fe65ec0a0769031df1f",
+    "story-person-art-contract.json": "c0905ac744305a67cf2f2f5a26d4927cd0e89877a810a133aa9ef8aeab95bbaf",
+    "assets/story-person-v1/generation-record.json": "12975dad50201fc3bde71634840f9ba58a7f2ed0b18ac3a4938d4185e6f5bb8a"
+  },
+  "disclosedAssets": [
+    {
+      "sha256": "0037918777b0d448c03ab7d9fd6ef8ce0ab8c1d22663f67b1fff51f710e8dc19",
+      "path": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v2.png"
+    }
+  ],
+  "htmlSha256": "c919caf6437209c6b8c444572def40427d94fa0614518445a129781be6ad30ef"
+}

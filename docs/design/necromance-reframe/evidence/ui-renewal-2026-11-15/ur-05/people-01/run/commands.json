@@ -1,0 +1,13 @@
+{
+  "builds": [
+    "node docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs --output dist/necromance-verification/people-hidden-20261115-02",
+    "node docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs --output dist/necromance-verification/people-developer-20261115-02 --developer-review",
+    "node docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs --output dist/necromance-verification/people-commander-20261115-02 --observed-role COMMANDER",
+    "node docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs --output dist/necromance-verification/people-knight-20261115-02 --observed-role KNIGHT",
+    "node docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs --output dist/necromance-verification/people-predecessor-20261115-02 --observed-role PREDECESSOR",
+    "node docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs --output dist/necromance-verification/people-monarch-20261115-02 --observed-role MONARCH"
+  ],
+  "preservedNormalBuild": "dist/necromance-verification/ui-renewal-people-preserve-20261115-01",
+  "check": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/run/people-check.cjs dist/necromance-verification/people-builds-20261115-02.json dist/necromance-verification/people-check-20261115-03",
+  "freshOutputRequiredForReproduction": true
+}

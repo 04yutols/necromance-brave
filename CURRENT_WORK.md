@@ -19,6 +19,8 @@
 
 13. [死霊の状態・補給隊・同じ主人公と装備の最新見本](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md) / [採否と未完了](docs/design/necromance-reframe/ui-renewal/visual-state-review.md)
 
+14. [物語人物の専用造形・開発用の比較（物語情報あり）](docs/design/necromance-reframe/ui-renewal/story-person-review.md)。通常の画面見本とは別ファイル。本番の表示接続・動作は後続。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh

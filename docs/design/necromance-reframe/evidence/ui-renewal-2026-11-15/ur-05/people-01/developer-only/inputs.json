@@ -1,0 +1,31 @@
+{
+  "scope": "DEVELOPER_ONLY_STORY_SPOILERS",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "inputSha256": {
+    "story-person-art.mjs": "033ac44b1dfc0c9eec951989206761c4577d62679c76b91aef77223556be2550",
+    "render-story-person-study.mjs": "c29a60068b09b196804dcfe29b5c7ca0878b6fdd5a0d6fe65ec0a0769031df1f",
+    "story-person-art-contract.json": "c0905ac744305a67cf2f2f5a26d4927cd0e89877a810a133aa9ef8aeab95bbaf",
+    "assets/story-person-v1/generation-record.json": "12975dad50201fc3bde71634840f9ba58a7f2ed0b18ac3a4938d4185e6f5bb8a"
+  },
+  "disclosedAssets": [
+    {
+      "sha256": "bd5f4bd8c8f8569d963b33f71c6d9705172a6d8054bceb55f7a2deb027cee707",
+      "path": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/commander-v1.png"
+    },
+    {
+      "sha256": "21037644c4f389161ae4cd35a352b3592e41fc0cb15ac12c016d1f0d6498ffd8",
+      "path": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/knight-v1.png"
+    },
+    {
+      "sha256": "b1fc1213045e8b332e5f19bc661c0956c3555dfe2c5a1a8824e7bca3767ce7cc",
+      "path": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/predecessor-v1.png"
+    },
+    {
+      "sha256": "0037918777b0d448c03ab7d9fd6ef8ce0ab8c1d22663f67b1fff51f710e8dc19",
+      "path": "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v2.png"
+    }
+  ],
+  "htmlSha256": "b1b0b92e1896f7caabc1838e1eec3ac5e69024f38d6037f4de9c79a6186e465f"
+}
