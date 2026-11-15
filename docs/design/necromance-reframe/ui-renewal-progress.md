@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-15-ur05-story-person-design-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-15-ur06-navigation-start-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -13,8 +13,8 @@
 | UR-02 | 冒険一周の情報設計 | DONE | UR-01 |
 | UR-03 | 世界観と造形・演出の方向性 | DONE | UR-02 |
 | UR-04 | 全画面のワイヤーフレーム | DONE | UR-02, UR-03 |
-| UR-05 | 全画面の完成見本 | IN_PROGRESS | UR-04 |
-| UR-06 | 冒険一周の操作試作 | NOT_STARTED | UR-05 |
+| UR-05 | 全画面の完成見本 | DONE | UR-04 |
+| UR-06 | 冒険一周の操作試作 | IN_PROGRESS | UR-05 |
 | UR-07 | 試作の人手評価と設計修正 | NOT_STARTED | UR-06 |
 | UR-08 | 新しい画面基盤と操作契約 | NOT_STARTED | UR-07 |
 | UR-09 | 拠点・行き先・探索・物語の実装 | NOT_STARTED | UR-08 |
@@ -27,46 +27,20 @@
 
 ## 現在の作業と次の行動
 
-**UR-05 全画面の完成見本**
+**UR-06 冒険一周の操作試作**
 
-敗北/撤退・非対応保存/競合の異常面を整合し、全画面の採否とUR-06/07へ渡す観測条件を仕上げる
+実装した専用ナビ状態を完成見本へつなぎ、選んだ行き先と同じ品/個体を保持して出発→探索→戦闘→成果→帰還→育成→再出撃へ広げる。追加の手番進行ボタンを置かず、J07/J10の観測条件を記録する
 
 残件:
 
-- 全16領域/既存展開面の一次推敲を保持し、残る異常展開面の文言と動的な名称/単複の確認範囲を整える
-- 探索の選択肢の薄さを試遊の仮説へ残し、全画面の採否とUR-06/07への引継ぎをまとめる
-- 正規の長い名称の境界見本は追加済み。未確認の敗北/撤退・非対応保存/競合など、残る操作別異常面を整合する
-- 文字200%の装備重複は削減済み。所持12体の一覧など長いスクロールの採否とUR-06/07の観測条件を整理する
-- 通常/魔神化の武器、殻/霊体、補給隊、物語人物4役の静止造形は追加済み。人物の通常表示接続/本番リグは後続と区別し、全画面の同等品質の採否を仕上げる
+- 拠点→行き先→準備→探索→戦闘→成果→帰還→育成→再出撃を操作できる
+- 模擬状態の範囲と正規接続の有無を明記し、通常Runtime成功へ数えない
+- 基本攻撃に追加の進行ボタンを要求せず、対象/指示/費用が理解できる
 
 成果・作業記録:
 
-- [ui-renewal/mockup-brief.md](ui-renewal/mockup-brief.md)
-- [ui-renewal/mockup-foundation.css](ui-renewal/mockup-foundation.css)
-- [evidence/ui-renewal-2026-11-14/ur-05/start-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/start-01/review.md)
-- [ui-renewal/mockup-review.md](ui-renewal/mockup-review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/composition-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/composition-01/review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/composition-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/composition-01/verification.json)
-- [ui-renewal/journey-review.md](ui-renewal/journey-review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/map-01/review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/map-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/map-01/verification.json)
-- [ui-renewal/cycle-decision-contract.md](ui-renewal/cycle-decision-contract.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/cycle-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/cycle-01/review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/cycle-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/cycle-01/verification.json)
-- [ui-renewal/battle-decision-contract.md](ui-renewal/battle-decision-contract.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/battle-01/review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/battle-01/verification.json)
-- [ui-renewal/language-quality.md](ui-renewal/language-quality.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/language-gate-01/verification.json)
-- [evidence/ui-renewal-2026-11-14/ur-05/preparation-01/review.md](evidence/ui-renewal-2026-11-14/ur-05/preparation-01/review.md)
-- [evidence/ui-renewal-2026-11-14/ur-05/preparation-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/preparation-01/verification.json)
-- [evidence/ui-renewal-2026-11-15/ur-05/language-01/review.md](evidence/ui-renewal-2026-11-15/ur-05/language-01/review.md)
-- [evidence/ui-renewal-2026-11-15/ur-05/language-01/verification.json](evidence/ui-renewal-2026-11-15/ur-05/language-01/verification.json)
-- [evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md](evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md)
-- [evidence/ui-renewal-2026-11-15/ur-05/visual-01/verification.json](evidence/ui-renewal-2026-11-15/ur-05/visual-01/verification.json)
-- [evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md](evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md)
-- [evidence/ui-renewal-2026-11-15/ur-05/people-01/verification.json](evidence/ui-renewal-2026-11-15/ur-05/people-01/verification.json)
+- [evidence/ui-renewal-2026-11-15/ur-06/navigation-01/review.md](evidence/ui-renewal-2026-11-15/ur-06/navigation-01/review.md)
+- [evidence/ui-renewal-2026-11-15/ur-06/navigation-01/navigation-check.json](evidence/ui-renewal-2026-11-15/ur-06/navigation-01/navigation-check.json)
 
 ## 判定の範囲
 

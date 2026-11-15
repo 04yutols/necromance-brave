@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "REGRESSION_INPUT_ISOLATION_NOT_RUNTIME_OR_RELEASE_PASS",
+  "regressionInput": "dist/necromance-verification/ui-renewal-recovery-20261115-02",
+  "finalInput": "dist/necromance-verification/ui-renewal-recovery-20261115-03",
+  "difference": "Recovery-only module and guarded recovery session entry; all other HTML and display fixture bytes identical",
+  "unaffectedMarkupAndFixturesIdentical": true
+}

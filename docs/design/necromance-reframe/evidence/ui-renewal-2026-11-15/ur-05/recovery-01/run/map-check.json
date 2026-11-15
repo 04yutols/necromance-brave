@@ -1,0 +1,388 @@
+{
+  "scope": "DISPLAY_NAVIGATION_AND_KNOWLEDGE_EXAMPLES_NOT_RUNTIME_OR_HUMAN_UX_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "id": "hub-map-button-opens-local-map-without-moving",
+      "passed": true
+    },
+    {
+      "id": "hub-only-knows-canonical-initial-edge",
+      "passed": true
+    },
+    {
+      "id": "selecting-map-point-updates-detail-without-travel",
+      "passed": true
+    },
+    {
+      "id": "preparation-and-back-retain-map-selection",
+      "passed": true
+    },
+    {
+      "id": "field-has-real-investigation-and-no-invented-encounter",
+      "passed": true
+    },
+    {
+      "id": "distant-known-node-does-not-enable-fast-travel",
+      "passed": true
+    },
+    {
+      "id": "adjacent-known-node-enables-one-move-intent",
+      "passed": true
+    },
+    {
+      "id": "closing-field-map-returns-to-field",
+      "passed": true
+    },
+    {
+      "id": "surveyed-display-example-reveals-only-rules-branches",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "context": "HUB",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 52.380950927734375,
+          "height": 52.3809814453125
+        },
+        {
+          "width": 52.38092041015625,
+          "height": 52.380950927734375
+        }
+      ]
+    },
+    {
+      "context": "HUB",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 44.4444580078125,
+          "height": 44.44439697265625
+        },
+        {
+          "width": 44.4444580078125,
+          "height": 44.4444580078125
+        }
+      ]
+    },
+    {
+      "context": "HUB",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 52.380950927734375,
+          "height": 52.3809814453125
+        },
+        {
+          "width": 52.38092041015625,
+          "height": 52.38092041015625
+        }
+      ]
+    },
+    {
+      "context": "HUB",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 44.4444580078125,
+          "height": 44.44439697265625
+        },
+        {
+          "width": 44.4444580078125,
+          "height": 44.4444580078125
+        }
+      ]
+    },
+    {
+      "context": "FIELD_UNSURVEYED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 54.166656494140625,
+          "height": 54.166748046875
+        },
+        {
+          "width": 54.166656494140625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.16668701171875,
+          "height": 54.1666259765625
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.16668701171875
+        }
+      ]
+    },
+    {
+      "context": "FIELD_UNSURVEYED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.443603515625,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        }
+      ]
+    },
+    {
+      "context": "FIELD_UNSURVEYED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 54.166656494140625,
+          "height": 54.166748046875
+        },
+        {
+          "width": 54.166656494140625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.16668701171875,
+          "height": 54.1666259765625
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.16668701171875
+        }
+      ]
+    },
+    {
+      "context": "FIELD_UNSURVEYED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.443603515625,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        }
+      ]
+    },
+    {
+      "context": "FIELD_SURVEYED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 54.166656494140625,
+          "height": 54.166748046875
+        },
+        {
+          "width": 54.166656494140625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.16668701171875,
+          "height": 54.1666259765625
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.166656494140625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.16668701171875
+        }
+      ]
+    },
+    {
+      "context": "FIELD_SURVEYED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.443603515625,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.443634033203125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.443634033203125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        }
+      ]
+    },
+    {
+      "context": "FIELD_SURVEYED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 54.166656494140625,
+          "height": 54.166748046875
+        },
+        {
+          "width": 54.166656494140625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.16668701171875,
+          "height": 54.1666259765625
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.166656494140625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.16668701171875
+        },
+        {
+          "width": 54.1666259765625,
+          "height": 54.1666259765625
+        }
+      ]
+    },
+    {
+      "context": "FIELD_SURVEYED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "footerInside": true,
+      "points": [
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.443603515625,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.44366455078125
+        },
+        {
+          "width": 44.44366455078125,
+          "height": 44.443634033203125
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "qualityScore": null
+}

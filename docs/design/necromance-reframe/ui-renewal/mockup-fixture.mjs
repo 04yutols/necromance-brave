@@ -2,6 +2,7 @@ import {NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceOpeningR
 import {readFile} from 'node:fs/promises';
 import {stripTypeScriptTypes} from 'node:module';
 import {encodePixelApng} from '../../../../scripts/lib/pixel-apng.mjs';
+import {recoveryDisplayFixture} from './recovery-display-fixture.mjs';
 
 // Display-only fixtures. No Runtime command, SaveStore, codec or authoring pack is created.
 export async function createMockupData(root,{longNames=false}={}){
@@ -108,7 +109,7 @@ export async function createMockupData(root,{longNames=false}={}){
     numericSources:{equipment:Equipment.version,foundation:NecromanceRules.version,encounter:'NecromanceExecutionRules.encounter',wait:'NecromanceExecutionRules.wait',damage:'NecromanceExecutionRules.damage'},
     assumptions:['成長/所持/習得/装着/資源を想定した独立の表示スナップショット','画像の武器は静止造形案。実装備との部品接続は未制作','戦闘/報酬/到達/事件を実行・認証しない'],
     supplyDisplay:{scope:'DECLARED_KNOWN_CREW_NOT_RUNTIME_CONTACT',crew:NecromanceSupplyRules.generate(7,'WF05_DISPLAY_ONLY').crew.map(({role,name})=>({role,name}))},
-    maps,routePurposes,knownSpecies,journey,battle,preparation,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
+    maps,routePurposes,knownSpecies,journey,battle,preparation,recovery:recoveryDisplayFixture({journey,preparation,resources:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost}}),openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
     growth,hero,resources:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost},enemy:{...enemy,hp:enemy.maxHp,damageSample:damage},
     owned,current,candidate,comparison:{before:hero,after:compared,upgraded:upgradedHero},upgrade:Equipment.upgradeCost(candidate),dismantle:Equipment.dismantleValue(candidate),
     wallet:{col:Equipment.upgradeCost(candidate).col+enemy.col,remnants:3},rewardSample:{xp:enemy.xp,col:enemy.col,acquiredSpeciesId:'NRS_WOLF',materialAlternative:executionTuning.materialPerBody},

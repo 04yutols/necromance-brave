@@ -1,0 +1,135 @@
+{
+  "scope": "ISOLATED_NAVIGATION_NOT_COMPLETE_GAME_CYCLE_OR_RUNTIME_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "id": "normal-save-and-authoring-packs-are-not-prototype-state",
+      "passed": true
+    },
+    {
+      "id": "browsing-preparation-and-item-comparison-preserves-destination-and-item",
+      "passed": true
+    },
+    {
+      "id": "unseen-or-disconnected-sites-do-not-start-an-expedition-or-consume-an-input",
+      "passed": true
+    },
+    {
+      "id": "item-disappearance-and-game-operations-are-rejected-without-partial-state",
+      "passed": true
+    },
+    {
+      "id": "navigation-keeps-resources-ownership-and-input-fixture-unchanged",
+      "passed": true
+    },
+    {
+      "id": "input-log-is-sequential-isolated-and-not-a-command-receipt",
+      "passed": true
+    }
+  ],
+  "inputs": [
+    {
+      "seq": 1,
+      "input": {
+        "kind": "OPEN_MAP"
+      },
+      "resultView": "MAP"
+    },
+    {
+      "seq": 2,
+      "input": {
+        "kind": "SELECT_SITE",
+        "siteId": "D1_ENTRY"
+      },
+      "resultView": "MAP"
+    },
+    {
+      "seq": 3,
+      "input": {
+        "kind": "OPEN_PREPARATION"
+      },
+      "resultView": "PREPARATION"
+    },
+    {
+      "seq": 4,
+      "input": {
+        "kind": "OPEN_ITEM_COMPARE",
+        "itemId": "WF05_CANDIDATE"
+      },
+      "resultView": "ITEM_COMPARE"
+    },
+    {
+      "seq": 5,
+      "input": {
+        "kind": "BACK"
+      },
+      "resultView": "PREPARATION"
+    },
+    {
+      "seq": 6,
+      "input": {
+        "kind": "BACK"
+      },
+      "resultView": "MAP"
+    },
+    {
+      "seq": 7,
+      "input": {
+        "kind": "SELECT_SITE",
+        "siteId": "B0"
+      },
+      "resultView": "MAP"
+    },
+    {
+      "seq": 8,
+      "input": {
+        "kind": "SELECT_SITE",
+        "siteId": "D1_ENTRY"
+      },
+      "resultView": "MAP"
+    },
+    {
+      "seq": 9,
+      "input": {
+        "kind": "OPEN_PREPARATION"
+      },
+      "resultView": "PREPARATION"
+    }
+  ],
+  "final": {
+    "scope": "ISOLATED_UI_PROTOTYPE_NAVIGATION_NOT_GAME_PROGRESS",
+    "view": "PREPARATION",
+    "selectedSiteId": "D1_ENTRY",
+    "selectedItemId": "WF05_CANDIDATE",
+    "trail": [],
+    "inputSeq": 9,
+    "resources": {
+      "hp": 1036,
+      "sp": 111
+    },
+    "wallet": {
+      "col": 193,
+      "remnants": 3
+    },
+    "ownedIds": [
+      "WF05_INDIVIDUAL_01",
+      "WF05_INDIVIDUAL_02",
+      "WF05_INDIVIDUAL_03",
+      "WF05_INDIVIDUAL_04",
+      "WF05_INDIVIDUAL_05",
+      "WF05_INDIVIDUAL_06",
+      "WF05_INDIVIDUAL_07",
+      "WF05_INDIVIDUAL_08",
+      "WF05_INDIVIDUAL_09",
+      "WF05_INDIVIDUAL_10",
+      "WF05_INDIVIDUAL_11",
+      "WF05_INDIVIDUAL_12"
+    ],
+    "rulesetVersion": null,
+    "commandExecution": false,
+    "normalSaveCreated": false
+  },
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "qualityScore": null
+}

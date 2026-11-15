@@ -1,0 +1,11 @@
+{
+  "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/run/navigation-check.mjs dist/necromance-verification/ui-renewal-recovery-20261115-03/fixture.json dist/necromance-verification/ur06-navigation-20261115-01",
+  "inputSha256": {
+    "docs/design/necromance-reframe/ui-renewal/prototype-navigation.mjs": "f1926560c6499acd0cf690a24809b73d2de601b31474403484a71a886810f54f",
+    "dist/necromance-verification/ui-renewal-recovery-20261115-03/fixture.json": "119ca2eb029c856beb4844fa37c86236e68037e8072eb5a4e9fdde4bd7463abf",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/run/navigation-check.mjs": "6aaa2193d6798036e102c4f08dd9d635b2ba0c810f43e578dbc9e46b487503c8"
+  },
+  "freshOutputRequiredForReproduction": true,
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false
+}

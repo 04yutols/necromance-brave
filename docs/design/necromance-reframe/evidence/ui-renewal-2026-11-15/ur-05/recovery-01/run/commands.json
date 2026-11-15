@@ -1,0 +1,87 @@
+{
+  "buildCommands": [
+    "node docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs --output dist/necromance-verification/ui-renewal-recovery-20261115-02",
+    "node docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs --output dist/necromance-verification/ui-renewal-recovery-long-20261115-02 --long-names",
+    "node docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs --output dist/necromance-verification/ui-renewal-recovery-20261115-03",
+    "node docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs --output dist/necromance-verification/ui-renewal-recovery-long-20261115-03 --long-names"
+  ],
+  "regressions": [
+    {
+      "id": "recovery",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/run/recovery-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02 dist/necromance-verification/ui-renewal-recovery-long-20261115-02 dist/necromance-verification/recovery-check-20261115-02",
+      "passed": true
+    },
+    {
+      "id": "preparation",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/preparation-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02 dist/necromance-verification/recovery-preparation-20261115-01",
+      "passed": true
+    },
+    {
+      "id": "battle",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/run/battle-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02 dist/necromance-verification/recovery-battle-20261115-01",
+      "passed": true
+    },
+    {
+      "id": "cycle",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/cycle-01/run/cycle-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02 dist/necromance-verification/recovery-cycle-20261115-01",
+      "passed": true
+    },
+    {
+      "id": "map",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/map-01/run/map-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02 dist/necromance-verification/recovery-map-20261115-01",
+      "passed": true
+    },
+    {
+      "id": "visual",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/run/visual-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02 dist/necromance-verification/recovery-visual-20261115-01",
+      "passed": true
+    },
+    {
+      "id": "language",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/run/language-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02 dist/necromance-verification/ui-renewal-recovery-long-20261115-02 dist/necromance-verification/recovery-language-20261115-01",
+      "passed": true
+    },
+    {
+      "id": "base",
+      "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/layout-audit.cjs dist/necromance-verification/ui-renewal-recovery-20261115-02",
+      "passed": true
+    }
+  ],
+  "finalRecoveryCommand": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/run/recovery-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-03 dist/necromance-verification/ui-renewal-recovery-long-20261115-03 dist/necromance-verification/recovery-check-20261115-03",
+  "finalLanguageCommand": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/run/language-check.cjs dist/necromance-verification/ui-renewal-recovery-20261115-03 dist/necromance-verification/ui-renewal-recovery-long-20261115-03 dist/necromance-verification/recovery-language-20261115-02",
+  "validators": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+      "passed": true
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check",
+      "passed": true
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+      "passed": true
+    }
+  ],
+  "inputs": {
+    "regressionNormal": "dist/necromance-verification/ui-renewal-recovery-20261115-02",
+    "regressionLong": "dist/necromance-verification/ui-renewal-recovery-long-20261115-02",
+    "finalNormal": "dist/necromance-verification/ui-renewal-recovery-20261115-03",
+    "finalLong": "dist/necromance-verification/ui-renewal-recovery-long-20261115-03"
+  },
+  "freshOutputRequiredForReproduction": true,
+  "boardInput": "Regression normal input; non-recovery markup and fixture byte identical to final input"
+}

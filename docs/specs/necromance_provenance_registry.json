@@ -400,7 +400,10 @@
     "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/knight-v1.png",
     "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/predecessor-v1.png",
     "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v1.png",
-    "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v2.png"
+    "docs/design/necromance-reframe/ui-renewal/assets/story-person-v1/monarch-v2.png",
+    "docs/design/necromance-reframe/ui-renewal/recovery-decision-contract.md",
+    "docs/design/necromance-reframe/ui-renewal/mockup-adoption-review.md",
+    "docs/design/necromance-reframe/ui-renewal/prototype-start.md"
   ],
   "components": [
     {
@@ -645,7 +648,12 @@
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/run/visual-check.cjs",
     "docs/design/necromance-reframe/ui-renewal/story-person-art.mjs",
     "docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/run/people-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/run/people-check.cjs",
+    "docs/design/necromance-reframe/ui-renewal/recovery-display-fixture.mjs",
+    "docs/design/necromance-reframe/ui-renewal/mockup-recovery-panels.js",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/run/recovery-check.cjs",
+    "docs/design/necromance-reframe/ui-renewal/prototype-navigation.mjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/run/navigation-check.mjs"
   ],
   "originals": [
     {

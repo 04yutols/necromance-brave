@@ -51,7 +51,7 @@ window.createNecromancePreparationPanels=function(h){
  }
  function footer(id,choice='ACQUIRE',origin=null){const def=byId[id],m=itemModel(choice);if(!def)throw Error('Unknown preparation footer');let buttons='';
   if(def.case==='BUSY')buttons=action('保存中','none',true);
-  else if(def.case==='FAILED')buttons=action('保存を読み直す','reload')+link('最後に確認した所持品','P_ITEM_LIST',choice);
+  else if(def.case==='FAILED')buttons=action('保存を読み直す','reload')+link('最後に確認した所持品','P_ITEM_LIST',choice)+link('復旧方法を確認','R_SAVE_FAILED',choice);
   else if(def.case==='MISSING')buttons=link('最新の一覧を確認',id.includes('RECONSTRUCT')?'P_PREP_HUB':'P_ITEM_LIST',choice);
   else if(id.startsWith('P_UPGRADE')&&id!=='P_UPGRADE_DONE')buttons=action('強化する','upgrade',dismantled||m.wallet.col<m.cost.col||m.wallet.remnants<m.cost.remnants)+link('比較へ戻る',origin||'J_LOOT_COMPARE',choice);
   else if(id==='P_UPGRADE_DONE')buttons=link('所持品へ戻る','P_ITEM_LIST',choice);

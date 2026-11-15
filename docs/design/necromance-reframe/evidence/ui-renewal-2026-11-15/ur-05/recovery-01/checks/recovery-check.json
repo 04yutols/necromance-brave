@@ -1,0 +1,1665 @@
+{
+  "scope": "STATIC_RECOVERY_DISPLAYS_NOT_RUNTIME_STORAGE_OR_RELEASE_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "id": "opening-defeat-respects-registered-safe-site-and-rescue-failure-keeps-hero-hp",
+      "passed": true
+    },
+    {
+      "id": "retreat-keeps-current-field-and-does-not-show-a-return-or-victory",
+      "passed": true
+    },
+    {
+      "id": "failed-battle-has-no-body-choice-or-new-reward-and-retains-identity-and-growth",
+      "passed": true
+    },
+    {
+      "id": "save-wait-and-restore-wait-block-back-and-all-actions-without-announcing-completion",
+      "passed": true
+    },
+    {
+      "id": "failure-conflict-quota-and-simulation-fault-remain-distinct-and-never-auto-retry",
+      "passed": true
+    },
+    {
+      "id": "unsupported-or-corrupt-current-save-does-not-infer-wallet-or-start-a-new-game",
+      "passed": true
+    },
+    {
+      "id": "backup-selection-requires-review-and-cancel-keeps-current-data",
+      "passed": true
+    },
+    {
+      "id": "unusable-backup-and-rejected-import-never-offer-a-replacement-as-success",
+      "passed": true
+    },
+    {
+      "id": "successful-reload-is-a-separate-example-and-resume-does-not-replay-a-command",
+      "passed": true
+    },
+    {
+      "id": "missing-or-unsupported-backup-remains-unavailable-after-viewing-recovery-help",
+      "passed": true
+    },
+    {
+      "id": "settings-and-failed-upgrade-link-to-recovery-without-changing-the-item",
+      "passed": true
+    },
+    {
+      "id": "retreat-confirmation-cancel-keeps-the-battle-selection-and-emits-no-action",
+      "passed": true
+    }
+  ],
+  "views": 20,
+  "layouts": [
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 367,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 634,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 634,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 634,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 1,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 2,
+      "variant": "NORMAL",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_BASE",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 367,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_DEFEAT_SAFE",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESCUE_FAILED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 634,
+      "shortControls": []
+    },
+    {
+      "id": "R_RETREAT_FIELD",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_MENU",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 634,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BUSY",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_FAILED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CONFLICT",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_QUOTA",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_BLOCKED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SIMULATION_FAULT",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_UNSUPPORTED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_CORRUPT",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUPS",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_BACKUP_UNSUPPORTED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_NO_BACKUP",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 652,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 388,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_CONFIRM",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 634,
+      "shortControls": []
+    },
+    {
+      "id": "R_RESTORE_BUSY",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 370,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_IMPORT_REJECTED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 705,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 1,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 441,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "large",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "shortControls": []
+    },
+    {
+      "id": "R_SAVE_RELOADED",
+      "scale": 2,
+      "variant": "LONG_NAMES",
+      "size": "small",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "shortControls": []
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "normalFixtureUnchanged": true,
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "gameRuntimeExecuted": false,
+  "physicalDeviceEvaluated": false,
+  "qualityScore": null
+}

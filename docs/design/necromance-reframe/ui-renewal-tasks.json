@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-15-ur05-story-person-design-1",
+  "revision": "2026-11-15-ur06-navigation-start-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -548,7 +548,7 @@
     {
       "id": "UR-05",
       "title": "全画面の完成見本",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-04"
       ],
@@ -588,7 +588,9 @@
         "docs/design/necromance-reframe/ui-renewal/copy-review.md",
         "docs/design/necromance-reframe/ui-renewal/visual-state-review.md",
         "docs/design/necromance-reframe/ui-renewal/story-person-review.md",
-        "docs/design/necromance-reframe/ui-renewal/story-person-art-contract.json"
+        "docs/design/necromance-reframe/ui-renewal/story-person-art-contract.json",
+        "docs/design/necromance-reframe/ui-renewal/recovery-decision-contract.md",
+        "docs/design/necromance-reframe/ui-renewal/mockup-adoption-review.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -609,7 +611,9 @@
         "docs/design/necromance-reframe/ui-renewal/mockup-artwork.mjs",
         "docs/design/necromance-reframe/ui-renewal/mockup-visual-panels.js",
         "docs/design/necromance-reframe/ui-renewal/story-person-art.mjs",
-        "docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs"
+        "docs/design/necromance-reframe/ui-renewal/render-story-person-study.mjs",
+        "docs/design/necromance-reframe/ui-renewal/mockup-recovery-panels.js",
+        "docs/design/necromance-reframe/ui-renewal/recovery-display-fixture.mjs"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -669,21 +673,18 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/people-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/verification.json",
+        "docs/design/necromance-reframe/ui-renewal/mockup-adoption-review.md"
       ],
-      "remaining": [
-        "全16領域/既存展開面の一次推敲を保持し、残る異常展開面の文言と動的な名称/単複の確認範囲を整える",
-        "探索の選択肢の薄さを試遊の仮説へ残し、全画面の採否とUR-06/07への引継ぎをまとめる",
-        "正規の長い名称の境界見本は追加済み。未確認の敗北/撤退・非対応保存/競合など、残る操作別異常面を整合する",
-        "文字200%の装備重複は削減済み。所持12体の一覧など長いスクロールの採否とUR-06/07の観測条件を整理する",
-        "通常/魔神化の武器、殻/霊体、補給隊、物語人物4役の静止造形は追加済み。人物の通常表示接続/本番リグは後続と区別し、全画面の同等品質の採否を仕上げる"
-      ],
-      "nextAction": "敗北/撤退・非対応保存/競合の異常面を整合し、全画面の採否とUR-06/07へ渡す観測条件を仕上げる"
+      "remaining": [],
+      "nextAction": "完成見本の採否と残る体験仮説を引き継ぎ、UR-06で拠点から再出撃までの操作試作を実装する"
     },
     {
       "id": "UR-06",
       "title": "冒険一周の操作試作",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-05"
       ],
@@ -717,10 +718,17 @@
         "docs/design/necromance-reframe/ui-renewal/journey-review.md",
         "docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md",
         "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
-        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md",
+        "docs/design/necromance-reframe/ui-renewal/mockup-adoption-review.md",
+        "docs/design/necromance-reframe/ui-renewal/recovery-decision-contract.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/prototype-start.md"
       ],
       "entryPoints": [
-        "packages/ui-client/src/necromance/TacticalBattle.ts"
+        "packages/ui-client/src/necromance/TacticalBattle.ts",
+        "docs/design/necromance-reframe/ui-renewal/mockup-study.html",
+        "docs/design/necromance-reframe/ui-renewal/render-mockup-study.mjs",
+        "docs/design/necromance-reframe/ui-renewal/prototype-navigation.mjs"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -735,7 +743,8 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/"
       ],
       "deliverables": [
         "触れる一周と入力記録",
@@ -754,13 +763,16 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/navigation-check.json"
+      ],
       "remaining": [
         "拠点→行き先→準備→探索→戦闘→成果→帰還→育成→再出撃を操作できる",
         "模擬状態の範囲と正規接続の有無を明記し、通常Runtime成功へ数えない",
         "基本攻撃に追加の進行ボタンを要求せず、対象/指示/費用が理解できる"
       ],
-      "nextAction": "一周を触れる形にして操作の意味を確認する"
+      "nextAction": "実装した専用ナビ状態を完成見本へつなぎ、選んだ行き先と同じ品/個体を保持して出発→探索→戦闘→成果→帰還→育成→再出撃へ広げる。追加の手番進行ボタンを置かず、J07/J10の観測条件を記録する"
     },
     {
       "id": "UR-07",

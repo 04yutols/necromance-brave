@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-15-ur06-navigation-start-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-06",
+      "title": "冒険一周の操作試作",
+      "status": "IN_PROGRESS",
+      "nextAction": "実装した専用ナビ状態を完成見本へつなぎ、選んだ行き先と同じ品/個体を保持して出発→探索→戦闘→成果→帰還→育成→再出撃へ広げる。追加の手番進行ボタンを置かず、J07/J10の観測条件を記録する"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 9,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 6
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}
