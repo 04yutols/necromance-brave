@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "UR05_STATIC_ART_COMPONENTS_NOT_PRODUCTION_RIG_OR_RUNTIME",
+  "rulesetVersion": null,
+  "tool": "image_gen.imagegen",
+  "mode": "BUILT_IN",
+  "skill": "/Users/yuto/.codex/skills/.system/imagegen/SKILL.md",
+  "createdAt": "2026-11-15",
+  "normalSaveCreated": false,
+  "entries": [
+    {
+      "id": "hero-normal-base",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-0ade29e1-09d7-4feb-b6be-2fa540435604.png",
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: precise-object-edit / identity-preserve. Asset: Necromance Brave normal hero base for a static equipment-composition UI. Image 1 is the edit target. Remove ONLY the entire sword including blade, guard, jewel, grip and pommel from the character's RIGHT-side hand. Preserve the same one hero, youthful face, brown spiky hair, red eyes, red scarf, deep teal/charcoal outfit, shoulder armor, boots, same three-quarter pose facing right, scale and silhouette. Keep the hand at its existing location, naturally closed with a small empty grip aperture; no object remains in the hand. Do not redraw or redesign the outfit. The empty hand is for a separately rendered canonical weapon overlay. Full body with transparent margin, same centered composition. Pixel art with crisp clustered shading as the reference. Genuine transparent background with alpha. No second person, no soul outside the body, no weapon anywhere, no shield, no extra equipment, no glow, no ground, no text, no border. Do not crop head/scarf/boots. Keep the original hand and shoulder position as precisely as possible.",
+      "adoption": "STATIC_UI_COMPOSITION_NOT_ANIMATION_OR_GAMEPLAY_IDENTITY",
+      "outputSha256": "4f1a765ff90af1ccf2400c0b989a34d88acc7a654dbee57f9665127a8f96f02b",
+      "outputDimensions": [
+        1111,
+        1416
+      ],
+      "pngColorType": 6,
+      "alphaInspection": {
+        "width": 1111,
+        "height": 1416,
+        "zeroAlpha": 1038162,
+        "opaque": 512,
+        "halfBounds": [
+          [
+            104,
+            85,
+            556,
+            1308
+          ],
+          [
+            0.5,
+            75,
+            250.5,
+            1307
+          ]
+        ]
+      },
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png": "e02604f2023adc9852bef0bcf26b19a2526a5f0e62143c839842a51d1332be09"
+      },
+      "weaponSocket": {
+        "x": 760,
+        "y": 907,
+        "rotation": 140,
+        "scale": 1.8,
+        "localGrip": [
+          60,
+          230
+        ]
+      }
+    },
+    {
+      "id": "hero-form-base",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-form-base-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-53daba73-618a-4ee3-9f59-09b9fb685a48.png",
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-form-cutout-v1.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: precise-object-edit / identity-preserve. Asset: Necromance Brave transformed hero base for static equipment composition. Image 1 is the edit target. Remove ONLY the entire sword including blade, guard, red jewel, grip and pommel from the hand at the RIGHT of the picture. Keep the empty right-side hand naturally closed in exactly the same position. Preserve this same one person: youthful face, brown spiky hair, red eyes, red scarf, compact proportions, charcoal and ivory angular armor, burgundy chest/forearm markings and short split mantle, same three-quarter right-facing stance, boots and alignment. Do not redesign the person or their form. The empty gripping hand is for a separate code-rendered equipment overlay. Full body, centered, generous transparent margin, true transparent alpha. Crisp clustered pixel art identical in style. No weapon left anywhere, no extra hand, no second person, no separate soul or companion, no horns, wings, glow, background, ground, text or border. Preserve head/scarf/boots without cropping.",
+      "adoption": "STATIC_UI_COMPOSITION_NOT_ANIMATION_OR_GAMEPLAY_IDENTITY",
+      "outputSha256": "6dc201b40ecbcd485cf0aec5e4ef618b46aadf853d04331bc2a0e75125b14fb1",
+      "outputDimensions": [
+        1137,
+        1383
+      ],
+      "pngColorType": 6,
+      "alphaInspection": {
+        "width": 1137,
+        "height": 1383,
+        "zeroAlpha": 974218,
+        "opaque": 1915,
+        "halfBounds": [
+          [
+            103,
+            36,
+            569,
+            1300
+          ],
+          [
+            0.5,
+            28,
+            322.5,
+            1297
+          ]
+        ]
+      },
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-form-cutout-v1.png": "a84d484d3b183ffced8f84bb0613a76f29bb82661b9464544821f6f3e19df91e"
+      },
+      "weaponSocket": {
+        "x": 783,
+        "y": 906,
+        "rotation": 140,
+        "scale": 1.8,
+        "localGrip": [
+          60,
+          230
+        ]
+      }
+    },
+    {
+      "id": "shell-states",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/shell-states-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-c808185f-dfd9-4122-9c3c-bcaab9cfd6d8.png",
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/LONG_NAMES-S12-large.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: stylized-concept, identity-preserve. Asset: ONE two-frame horizontal transparent sprite-state sheet for the shell species in Necromance Brave. Image 1 (hero) is STYLE REFERENCE ONLY: crisp clustered pixel art, authored shading, worn dark materials, readable at small size. Image 2 (roster screenshot) is SHAPE REFERENCE: use ONLY the middle low eight-legged armored spider-like shell creature, not the wolf, wraith or UI. Output a wide 2:1 sheet divided into EXACTLY two equal square cells, no drawn divider, generous clear transparent margins and the same ground baseline. LEFT cell: free-roaming wild armored spider, low chitinous carapace and eight articulated legs, muted weathered charcoal/purple/olive shell, no soul-core mark and no ownership jewelry. RIGHT cell: the SAME creature as a bound undead, same shell proportions and leg structure; slightly settled protective posture, a small angular ivory/teal core seam INSIDE the carapace and fine bone-colored seams that follow the armor plates. Bound form must differ structurally by internal core and plate seams, not a global recolor. Keep all eight legs, whole shell and clear silhouettes entirely inside each respective cell. No human face or soul figure, no rings floating around it, no collars, no skeletal wolf markings, no additional creatures. No letters, labels, borders, gridlines, UI, ground, shadows plate, backgrounds or watermark. Actual transparent alpha background. This is a static state comparison sheet, not a baked animation, new species or reward. Same high quality world as reference hero.",
+      "adoption": "STATIC_UI_COMPOSITION_NOT_ANIMATION_OR_GAMEPLAY_IDENTITY",
+      "outputSha256": "207a9b96761c8defa66fcc091f38fe2f72e0b87e5590879e596e859c18beb9d4",
+      "outputDimensions": [
+        1774,
+        887
+      ],
+      "pngColorType": 6,
+      "alphaInspection": {
+        "width": 1774,
+        "height": 887,
+        "zeroAlpha": 1225526,
+        "opaque": 273,
+        "halfBounds": [
+          [
+            105,
+            306,
+            805,
+            653
+          ],
+          [
+            100,
+            305,
+            807,
+            653
+          ]
+        ]
+      },
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png": "e02604f2023adc9852bef0bcf26b19a2526a5f0e62143c839842a51d1332be09",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/LONG_NAMES-S12-large.png": "8d4e327ab25aec9d5105f53a372d93b9f5fee4aa91b96f9f8910f0d6e44b4a9f"
+      },
+      "frames": {
+        "live": [
+          100,
+          305,
+          707,
+          348
+        ],
+        "bound": [
+          987,
+          305,
+          707,
+          348
+        ]
+      }
+    },
+    {
+      "id": "wisp-states",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/wisp-states-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-7ec495b2-ffe5-4e15-8e13-7793cdad73a7.png",
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/LONG_NAMES-S12-large.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: stylized-concept, identity-preserve. Asset: ONE two-frame horizontal transparent state sheet for the wisp/wraith species in Necromance Brave. Image 1 (hero) is STYLE reference only: detailed crisp clustered pixel art with worn charcoal, ivory and muted teal. Image 2 (roster screenshot) is SHAPE reference: use ONLY the third floating hooded wraith creature with a dark empty face, tapering ragged hem and mist-like arms, not the hero, wolf, spider, UI or text. Make a wide 2:1 sheet divided invisibly into two equal square cells with generous transparent margins and the same hover baseline. LEFT cell: wild unbound wraith, dark empty hood, navy/slate ghostly fabric, loosely trailing fog arms, ragged floating hem, absolutely no ownership mark. RIGHT cell: the SAME species bound as an undead, same hood/empty face and floating silhouette, composed protective posture, small ivory/teal core knot INSIDE its chest, a few contained ivory seams gathering the hem into a readable shape. Not merely recoloring: the bound chest/core and hem structure must visibly differ. No human facial features, no visible captive soul, no friend or hero ghost, no floating halos or circles, no skull mask, no weapons. Exactly one complete creature per cell, fully contained. True transparent alpha. No backdrop, floor, ground shadow plate, captions, labels, lettering, grid or borders. Static visual comparison only, not animation frames or new gameplay lore.",
+      "adoption": "STATIC_UI_COMPOSITION_NOT_ANIMATION_OR_GAMEPLAY_IDENTITY",
+      "outputSha256": "ba0a7aef5b64d58a3828a244244f1904ede095d43debdc70d8a8953607b9b48d",
+      "outputDimensions": [
+        1774,
+        887
+      ],
+      "pngColorType": 6,
+      "alphaInspection": {
+        "width": 1774,
+        "height": 887,
+        "zeroAlpha": 1155427,
+        "opaque": 1891,
+        "halfBounds": [
+          [
+            177,
+            67,
+            775,
+            855
+          ],
+          [
+            186,
+            69,
+            613,
+            848
+          ]
+        ]
+      },
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png": "e02604f2023adc9852bef0bcf26b19a2526a5f0e62143c839842a51d1332be09",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/LONG_NAMES-S12-large.png": "8d4e327ab25aec9d5105f53a372d93b9f5fee4aa91b96f9f8910f0d6e44b4a9f"
+      },
+      "frames": {
+        "live": [
+          177,
+          67,
+          598,
+          788
+        ],
+        "bound": [
+          1064,
+          67,
+          598,
+          788
+        ]
+      }
+    },
+    {
+      "id": "supply-crew",
+      "output": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png",
+      "toolOutputFile": "/Users/yuto/.codex/generated_images/01a1ab3c-2f7a-7ea3-8430-d4191d0f98db/exec-b818d84f-24a3-4c19-9e72-04f0c8d479e7.png",
+      "referencePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png"
+      ],
+      "transparentBackgroundRequested": true,
+      "prompt": "Use case: stylized-concept. Asset: Necromance Brave static world-contact illustration, a small two-member supply/recovery crew, true transparent cutout. Image 1 is ONLY a style reference for clustered pixel JRPG proportions, authored textures, charcoal/deep teal/ivory and restrained warm light. Do NOT copy the hero's face, spiky hair, red scarf or outfit. Exactly TWO distinct adult workers, full bodies, near each other as ONE world-contact group: an escort on the left with a practical worn iron helmet, short dark travel coat, boots and one plain sheathed short sword; and a carrier on the right with a hooded leather cap, rough canvas clothes, a wooden back-frame carrying a tied canvas sack and rolled cloth, unarmed hands holding a folded cargo list without writing. Compact JRPG proportions, distinct readable faces/hairstyles from the hero, three-quarter stances facing slightly toward the viewer. This is a modest road salvage/supply crew at a border outpost, not heroic party members, no new nobles, no unique lore symbols, no state flags. Match the worn stone/iron/leather world and detailed pixel art of the reference without photorealism or vector style. Feet on one baseline, all equipment and cargo inside frame with transparent margin. No hero, no third person, no undead markings, no soul/core, no ghost, no floating symbols, no environment, no ground plate, no UI, labels, legible lettering, watermark or border. The escort carries a weapon; the carrier has no weapon. This is a static design study for known role ESCORT/CARRIER, not a recruitment or battle formation.",
+      "adoption": "STATIC_UI_COMPOSITION_NOT_ANIMATION_OR_GAMEPLAY_IDENTITY",
+      "outputSha256": "2372db9833d3eb1c87b6fa5532fc8af9b39184b1b2bfd53e28cce411ad3a7441",
+      "outputDimensions": [
+        1217,
+        1293
+      ],
+      "pngColorType": 6,
+      "alphaInspection": {
+        "width": 1217,
+        "height": 1293,
+        "zeroAlpha": 646084,
+        "opaque": 949,
+        "halfBounds": [
+          [
+            64,
+            18,
+            609,
+            1277
+          ],
+          [
+            0.5,
+            98,
+            566.5,
+            1277
+          ]
+        ]
+      },
+      "referenceHashes": {
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05/hero-normal-cutout-v1.png": "e02604f2023adc9852bef0bcf26b19a2526a5f0e62143c839842a51d1332be09"
+      }
+    }
+  ]
+}

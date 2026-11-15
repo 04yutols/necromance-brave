@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-15-ur05-visual-states-and-equipment-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-05",
+      "title": "全画面の完成見本",
+      "status": "IN_PROGRESS",
+      "nextAction": "物語人物4役の由来と採用資料を照合して専用造形を進め、敗北/撤退・非対応保存/競合の異常面と全画面の採否を仕上げる"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 10,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 5
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

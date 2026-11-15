@@ -1,0 +1,256 @@
+{
+  "scope": "STATIC_VISUAL_BINDINGS_NOT_RUNTIME_RIG_OR_RELEASE_PASS",
+  "status": "COMPLETE",
+  "passed": true,
+  "baseCommit": "d945c0d",
+  "recordedDate": "2026-11-15",
+  "taskStatus": "IN_PROGRESS",
+  "commands": {
+    "validators": [
+      {
+        "id": "ur",
+        "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+        "passed": true
+      },
+      {
+        "id": "gc",
+        "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+        "passed": true
+      },
+      {
+        "id": "nb",
+        "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+        "passed": true
+      },
+      {
+        "id": "provenance",
+        "command": "node scripts/sync-necromance-provenance.mjs --check",
+        "passed": true
+      },
+      {
+        "id": "provenance-tests",
+        "command": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+        "passed": true
+      }
+    ],
+    "browserRegressions": [
+      {
+        "id": "battle",
+        "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/battle-01/run/battle-check.cjs dist/necromance-verification/ui-renewal-visual-20261115-04 dist/necromance-verification/visual-battle-20261115-02",
+        "passed": true
+      },
+      {
+        "id": "preparation",
+        "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/preparation-check.cjs dist/necromance-verification/ui-renewal-visual-20261115-04 dist/necromance-verification/visual-preparation-20261115-02",
+        "passed": true
+      },
+      {
+        "id": "cycle",
+        "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/cycle-01/run/cycle-check.cjs dist/necromance-verification/ui-renewal-visual-20261115-04 dist/necromance-verification/visual-cycle-20261115-02",
+        "passed": true
+      },
+      {
+        "id": "map",
+        "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/map-01/run/map-check.cjs dist/necromance-verification/ui-renewal-visual-20261115-04 dist/necromance-verification/visual-map-20261115-02",
+        "passed": true
+      },
+      {
+        "id": "base",
+        "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/composition-01/run/layout-audit.cjs dist/necromance-verification/ui-renewal-visual-20261115-04 dist/necromance-verification/visual-base-20261115-02",
+        "passed": true
+      },
+      {
+        "id": "language",
+        "command": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/run/language-check.cjs dist/necromance-verification/ui-renewal-visual-20261115-04 dist/necromance-verification/ui-renewal-visual-long-20261115-03 dist/necromance-verification/visual-language-20261115-02",
+        "passed": true
+      }
+    ]
+  },
+  "visualContracts": [
+    {
+      "id": "canonical-weapon-recipes-use-the-displayed-item-and-same-item-in-both-forms",
+      "passed": true
+    },
+    {
+      "id": "equipment-comparison-does-not-equip-or-change-the-current-item",
+      "passed": true
+    },
+    {
+      "id": "every-weapon-keeps-its-id-and-wallet-when-form-view-is-toggled",
+      "passed": true
+    },
+    {
+      "id": "equipment-view-back-preserves-insufficient-wallet-and-base-context",
+      "passed": true
+    },
+    {
+      "id": "wild-and-bound-frames-differ-and-disperse-without-a-body",
+      "passed": true
+    },
+    {
+      "id": "owned-dispersed-individual-has-core-and-zero-hp-without-sprite",
+      "passed": true
+    },
+    {
+      "id": "same-species-individuals-keep-separate-id-and-core-records",
+      "passed": true
+    },
+    {
+      "id": "unknown-species-and-image-failure-do-not-use-another-species",
+      "passed": true
+    },
+    {
+      "id": "supply-crew-is-canonical-named-world-roles-outside-owned-roster",
+      "passed": true
+    },
+    {
+      "id": "future-story-people-and-scaling-identities-are-not-embedded",
+      "passed": true
+    }
+  ],
+  "visualViews": 17,
+  "visualLayoutCases": 68,
+  "dimensionFailures": 0,
+  "newRasterAssets": 5,
+  "imageGeneration": {
+    "tool": "image_gen.imagegen",
+    "mode": "BUILT_IN",
+    "record": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+    "originalsPreserved": true,
+    "postGenerationBitmapEditing": false
+  },
+  "regression": {
+    "battleContracts": 20,
+    "battleLayouts": 158,
+    "preparationContracts": 17,
+    "preparationLayouts": 84,
+    "cycleContracts": 12,
+    "cycleViews": 54,
+    "cycleLayouts": 216,
+    "mapContracts": 9,
+    "mapLayouts": 12,
+    "languageContracts": 14,
+    "languageLayouts": 1136,
+    "baseLayouts": 320,
+    "failures": 0
+  },
+  "provenanceTestsPassed": 15,
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "50114d5bef1a20f2672428a279aaa6222800d993afd65ccea91c258322ca2edd"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 113,
+    "failures": [],
+    "pictographScanPassed": true
+  },
+  "finalInputs": {
+    "normal": "dist/necromance-verification/ui-renewal-visual-20261115-05",
+    "longNames": "dist/necromance-verification/ui-renewal-visual-long-20261115-04"
+  },
+  "browserInputs": {
+    "normal": "dist/necromance-verification/ui-renewal-visual-20261115-04",
+    "longNames": "dist/necromance-verification/ui-renewal-visual-long-20261115-03"
+  },
+  "finalInputDifference": "Only provenance sourceHashes includes Supply Rules; HTML and fixture bytes identical to browser inputs",
+  "identicalHtmlAndFixtureConfirmed": true,
+  "visualCheckOutput": "dist/necromance-verification/visual-check-20261115-05",
+  "staticHtmlBytes": {
+    "beforeSharedSources": 36207781,
+    "afterSharedSources": 20310114,
+    "scope": "MOCKUP_ONLY_NOT_PRODUCTION_LOADING_BENCHMARK"
+  },
+  "artifactSha256": {
+    "V_SHELL_DISPERSED-small.png": "c2a094cce72618ff7802bcf59444b2edd6d1a42020f58507b68d2cb187a4597c",
+    "fixture.json": "69a45ae40a495ebb08976764ab394cee44e3fd3fae295f0fbc0b0e44ddd05746",
+    "V_WISP_DEPLOYED-small.png": "05b93cacbeea7383eb75701ec72049f7a9f713f4df68dbffb8f2ff37ff53c242",
+    "V_ARM_CURRENT-large.png": "8039fe03fc92d68988a699802c629c215db1ee7a05e7613471e047a8f328ba0e",
+    "supply-crew-small.png": "f7786be1eac1528e7bba795609884e9cf7c904abb6f3b2f083f3a7640efff5ae",
+    "current-weapon-large.png": "8039fe03fc92d68988a699802c629c215db1ee7a05e7613471e047a8f328ba0e",
+    "V_ARM_CURRENT_FORM-small.png": "9e1cc76739363ba16b7c7cc0a9c6c39363ec6ddf7964f61f75896ff46f1940a1",
+    "V_ARM_FORM-small.png": "5174682d588f7b103310bc3e929873faa09ca8d87bda9a2e385cabd6f84fdebf",
+    "V_ARM_CANDIDATE-small.png": "ea5ae776d8e216ab6f8dbe6be121a80b5275f61e32ab0133dac6c2ff79c12680",
+    "V_ARM_DROP-large.png": "5a00104f01caec41645636511c8566bd1dce957063730ca9073bbf3912901d82",
+    "V_ARM_CANDIDATE-large.png": "4d515c1e71927fa325ed58e39be72d75a73b05ab4e1c36ea39920da8e8e24d86",
+    "V_ARM_DROP-small.png": "1dffce579b983c5197f14549c0d46f7c4bd7e6e2a624961de3fafe4b7ffc7213",
+    "V_ARM_FORM-large.png": "9a37ff46eadd7a6d0437806b7dfadb936a32e5bcd33cf6e35ad0bc7950d7f625",
+    "current-weapon-small.png": "c1caf22c9854623d60ff8ec4579219c5b0479c1154e50de87f780edc4026dcfa",
+    "V_ARM_CURRENT_FORM-large.png": "bde4e2ebed531556ad67e488796e4a8560aae2c78817fc366334403d86700bbe",
+    "V_WISP_DEPLOYED-large.png": "995fc31b4a58562101a56ad702616ee73c851d124256cc381708703dd1778065",
+    "V_ARM_CURRENT-small.png": "c1caf22c9854623d60ff8ec4579219c5b0479c1154e50de87f780edc4026dcfa",
+    "V_SHELL_DISPERSED-large.png": "6c1a0b580407f51e8b13ee3dd8f81346b2e6eb94fd855decb5d7581b1733d1cb",
+    "supply-crew-large.png": "7c9357eb9f2026d704deb30145f16311e43cb50be4cb992ab922f28ba1fe421f",
+    "map-check.json": "253d2a512a737cca174e2b1d9a1a509ee20a6b85fe8ee83b3bdc200463b16c3d",
+    "shell-dispersed-small.png": "c2a094cce72618ff7802bcf59444b2edd6d1a42020f58507b68d2cb187a4597c",
+    "V_WISP_RESTORED-small.png": "ab876517562706ebbdfcf8a77277ca9c99e06c328aa10800ef0c33275b92f152",
+    "V_SHELL_WILD-small.png": "2281825fb7e193e54749a11af79ab546001286634a1f3c7462f37fc576559fb7",
+    "V_WISP_RESTORED-large.png": "64b9ea302b34c4166008ef3660d6cc19c3cfa7b512f2dae578ba65a345ee32d0",
+    "V_SHELL_WILD-large.png": "55df2559ba7b0375900f8120661bc76935fa5427cfef2ce56600117f8f64775d",
+    "shell-dispersed-large.png": "6c1a0b580407f51e8b13ee3dd8f81346b2e6eb94fd855decb5d7581b1733d1cb",
+    "V_UNSUPPORTED-large.png": "e31694a516859349bfc36ef84985b0ffb296ee57f07dbfe3f5acf801b5fbe1c2",
+    "visual-decisions.png": "b086002aec7b28bc12d42b763e69f5484a92b0a1adb47607e31f93824e6c78b1",
+    "cycle-check.json": "8878a89558f51c6d95005e44645e9157c4d2f56338c326c1ecfa79e64190240e",
+    "roster-states-small.png": "06ee01b99babf3acf51a53a180e4e4283bbbcd7d91678f2c360057624dc0f046",
+    "shell-bound-small.png": "c1fd04bcee11c4dc23095b9bacfeb1a4c2eeaad9d4835f21ff9d3fefafe4e89e",
+    "mockup-study.html": "d56f4803e5881186d2a6ca051fb16764bcab4b79495ddd89501b0ec725e2d1a8",
+    "V_SHELL_RESTORED-small.png": "5f411d056bfde2f0f9f528c8fd9061eec18d1cafda551a02fd1d36af53fd952a",
+    "V_WISP_DISPERSED-small.png": "f15df6dac1ec88f164319121f65bd9e02f65be61f0f8cc0b3aff422e3e523a94",
+    "V_IMAGE_FAILED-large.png": "e790ef1d5dcf3300d98b6a034dcf900202aa56a6be7b37a08a4a88b75d75dd03",
+    "battle-check.json": "ee28cb6f1d0f831f108b06d0afdb9a581caa06e880f4c246f513869df6dc6c7d",
+    "same-weapon-form-large.png": "9a37ff46eadd7a6d0437806b7dfadb936a32e5bcd33cf6e35ad0bc7950d7f625",
+    "wisp-bound-small.png": "05b93cacbeea7383eb75701ec72049f7a9f713f4df68dbffb8f2ff37ff53c242",
+    "inputs.json": "3047836b2488da78820614feb30aa12b00bdb2a5a7ce28ccc1f3db3b0097fe42",
+    "wisp-bound-large.png": "995fc31b4a58562101a56ad702616ee73c851d124256cc381708703dd1778065",
+    "same-weapon-form-small.png": "5174682d588f7b103310bc3e929873faa09ca8d87bda9a2e385cabd6f84fdebf",
+    "V_WISP_DISPERSED-large.png": "b1a73f8cd0230ed79af419ba168b84fe6623bc0502320b6abb1634894691307b",
+    "V_SHELL_RESTORED-large.png": "3ea4a06e590e71b5c30541238fe081a7f8f9e6bd56cef31b631a95f86f248c87",
+    "V_IMAGE_FAILED-small.png": "8020dfc261505f48af58e8668cd6a9d153a5709d6a135ba100d32a6985b37d87",
+    "shell-bound-large.png": "79d5c51eab9bc36581cf42bc4717f442cffb6fa09c878aed39d499eb602018be",
+    "roster-states-large.png": "8466746385c62280e8d229d4629c7d763dbdd9801bd3e2f976196af437e50e42",
+    "V_UNSUPPORTED-small.png": "2fdedd5011b351abd63c041ddc951780e8547467e6e3ccd00eae7c5dfc471007",
+    "image-fallback-large.png": "79d5c51eab9bc36581cf42bc4717f442cffb6fa09c878aed39d499eb602018be",
+    "wisp-dispersed-small.png": "f15df6dac1ec88f164319121f65bd9e02f65be61f0f8cc0b3aff422e3e523a94",
+    "V_SHELL_DEPLOYED-small.png": "c1fd04bcee11c4dc23095b9bacfeb1a4c2eeaad9d4835f21ff9d3fefafe4e89e",
+    "V_ARM_DROP_FORM-small.png": "afdbc54f53979b8c7d1ecc29490110b4041e0ea4b0d9c96f7edec685347ed76c",
+    "V_WISP_WILD-large.png": "c3a6236d8fa0410c6ab5c7c1d0ee91cb65a880cd8cc666884e8cb86568e23e8f",
+    "preparation-check.json": "4db5589c8c611fa09b2d1be0ad359cbadccc5206fba1566c887342acb5b7dd29",
+    "review.md": "077e63c01612005d75ec1da0fc8638b648778153ed8ae0624e9be1b47f1dc194",
+    "candidate-weapon-large.png": "4d515c1e71927fa325ed58e39be72d75a73b05ab4e1c36ea39920da8e8e24d86",
+    "V_SUPPLY-small.png": "f7786be1eac1528e7bba795609884e9cf7c904abb6f3b2f083f3a7640efff5ae",
+    "language-check.json": "be2d0c7a605dfa798c927c9b751b1bcdcb06788864e671b67b5192a4b20229a8",
+    "V_SUPPLY-large.png": "7c9357eb9f2026d704deb30145f16311e43cb50be4cb992ab922f28ba1fe421f",
+    "candidate-weapon-small.png": "ea5ae776d8e216ab6f8dbe6be121a80b5275f61e32ab0133dac6c2ff79c12680",
+    "V_ARM_DROP_FORM-large.png": "101d0c3fe4fed5f4f3511c05eedbb52d2c705946dd17ae859f03b9fc6ac48067",
+    "visual-check.json": "0ce673550cc436c7ddd68ea754980165a56e393315b18757b2e416fd31bd49e6",
+    "V_SHELL_DEPLOYED-large.png": "79d5c51eab9bc36581cf42bc4717f442cffb6fa09c878aed39d499eb602018be",
+    "V_WISP_WILD-small.png": "a845ddbf6f82eb8615f07fd6d6af697ca3ca0706bb0728482ea99f37a50eed5b",
+    "layout-audit.json": "29aa6c68f1f4de5afd9777ee3d9a2fa8e5b08243664b03e3f34d48c50eae1c6a",
+    "image-fallback-small.png": "92e6424b2d27188d5bd628eb5eb19c3e228c1723a82c1f96ab23eed8fa447c8e",
+    "wisp-dispersed-large.png": "b1a73f8cd0230ed79af419ba168b84fe6623bc0502320b6abb1634894691307b",
+    "long-names/fixture.json": "417c5827725b7f14367b8620ef4c37e476d03d71c7fc78d7c657f4bdccfcc8fa",
+    "long-names/mockup-study.html": "9a4674db1874ce7f5510850ac91d52974ff0b7ac938eda28739e7bb50abca10d",
+    "long-names/inputs.json": "5cb69e1677590ea9a5d5823c163f8720237d694c42be3c208ce8bd5ac3583246"
+  },
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "notExecuted": [
+    "物語人物4役の専用造形と由来/表示条件の通常画面接続",
+    "本番リグの全装備/全ポーズ/接地/握り/攻撃・被弾・接触・音",
+    "正規Runtime/SaveStoreでの装備変更・再構成・接触と通常進行",
+    "残る敗北/撤退・非対応保存/競合の完成見本と全画面の同等品質の採否",
+    "本人/初見・実機iPhone Safari/読み上げ・スクロール負担の評価"
+  ]
+}

@@ -4,8 +4,8 @@
   "rulesetVersion": null,
   "status": "DIRECTION_ADOPTED_PRODUCTION_ASSETS_PENDING",
   "visualReview": {
-    "date": "2026-11-14",
-    "method": "LOCAL_EXISTING_CONTACT_SHEETS_AND_CURRENT_SOURCE",
+    "date": "2026-11-15",
+    "method": "PRESERVED_SOURCES_AND_UR05_STATIC_COMPOSITION_REVIEW",
     "paths": [
       "docs/design/sword-polish/review-motion.png",
       "docs/verification/pixel-studio-cast.png",
@@ -13,7 +13,8 @@
       "docs/design/enemy-combatants/contact-sheet.png",
       "docs/design/enemy-apex/contact-sheet.png",
       "docs/design/necromance-reframe/ui-renewal/concepts/hero-normal-form-v1.png",
-      "docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png"
+      "docs/design/necromance-reframe/ui-renewal/concepts/wolf-states-v1.png",
+      "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/visual-decisions.png"
     ],
     "limits": [
       "静止画と接触列の確認。今回の端末上の動きと音は未確認",
@@ -43,7 +44,13 @@
       "gap": "通常姿の魔族・死霊術師らしい装束/所作が弱い。装飾の追加だけで解決したとしない",
       "bindingContract": "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
       "priority": "P0",
-      "direction": "docs/design/necromance-reframe/ui-renewal/character-direction.md"
+      "direction": "docs/design/necromance-reframe/ui-renewal/character-direction.md",
+      "ur05StaticStudy": {
+        "status": "STATIC_COMPOSITION_ADOPTED_PRODUCTION_PENDING",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md",
+        "generationRecord": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+        "limits": "通常Runtime/保存/本番リグ・全動作と実機評価は未完了"
+      }
     },
     {
       "id": "A02",
@@ -95,7 +102,13 @@
       "adoptionReason": "実装備IDとarchetypeを共通入力にして外観比較",
       "gap": "表示エンジン全武器対応と正規ゲームの入手/装備対応を区別。斧/鎌等が通常入手可能と宣伝しない",
       "bindingContract": "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
-      "priority": "P1"
+      "priority": "P1",
+      "ur05StaticStudy": {
+        "status": "STATIC_COMPOSITION_ADOPTED_PRODUCTION_PENDING",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md",
+        "generationRecord": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+        "limits": "通常Runtime/保存/本番リグ・全動作と実機評価は未完了"
+      }
     },
     {
       "id": "A05",
@@ -114,7 +127,13 @@
       "gap": "狼はStudio素材、殻はINSECT、霊体はWRAITHへ仮対応。死霊らしさ/別個体/離散/再構成の視認性が不足。狼の旧catalog描画はtoneを適用せず、殻のRUST/MOSSは同じ値、霊体は双方ASH。色名だけで生体と死霊を区別した扱いにしない",
       "bindingContract": "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
       "priority": "P0",
-      "direction": "docs/design/necromance-reframe/ui-renewal/character-direction.md"
+      "direction": "docs/design/necromance-reframe/ui-renewal/character-direction.md",
+      "ur05StaticStudy": {
+        "status": "STATIC_COMPOSITION_ADOPTED_PRODUCTION_PENDING",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md",
+        "generationRecord": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+        "limits": "通常Runtime/保存/本番リグ・全動作と実機評価は未完了"
+      }
     },
     {
       "id": "A06",
@@ -165,7 +184,13 @@
       "gap": "現在は赤系色変換と頭/胸の小さな描画。新案は本人の外套/鎧で差を出すが動作部品は未制作",
       "bindingContract": "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
       "priority": "P0",
-      "direction": "docs/design/necromance-reframe/ui-renewal/character-direction.md"
+      "direction": "docs/design/necromance-reframe/ui-renewal/character-direction.md",
+      "ur05StaticStudy": {
+        "status": "STATIC_COMPOSITION_ADOPTED_PRODUCTION_PENDING",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md",
+        "generationRecord": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+        "limits": "通常Runtime/保存/本番リグ・全動作と実機評価は未完了"
+      }
     },
     {
       "id": "A09",
@@ -253,6 +278,28 @@
       ],
       "adoptionReason": "実際の品と個体を大きく示し、変化の差分へつなぐ",
       "gap": "枠を増やすだけでは魅力にならない。素材/費用/結果の優先を分ける",
+      "bindingContract": "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
+      "priority": "P1",
+      "ur05StaticStudy": {
+        "status": "STATIC_COMPOSITION_ADOPTED_PRODUCTION_PENDING",
+        "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md",
+        "generationRecord": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+        "limits": "通常Runtime/保存/本番リグ・全動作と実機評価は未完了"
+      }
+    },
+    {
+      "id": "A14",
+      "label": "補給隊の護衛と荷役",
+      "decision": "DEDICATED_STATIC_DESIGN_ADOPTED",
+      "sourcePaths": [
+        "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png",
+        "packages/cardinal-engine/src/world/NecromanceSupplyRules.ts"
+      ],
+      "screenRoles": [
+        "S15"
+      ],
+      "adoptionReason": "正規ESCORT/CARRIERの仕事を示す専用姿。名前は同じRulesの正規生成。主人公の編成・所持へ入れない",
+      "gap": "通常の接触状態/可否との本番接続、歩行/仕事/被害の動作と全人物は未実証",
       "bindingContract": "docs/design/necromance-reframe/ui-renewal/visual-bindings.json",
       "priority": "P1"
     }

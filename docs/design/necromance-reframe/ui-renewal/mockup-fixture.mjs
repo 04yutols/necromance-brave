@@ -1,4 +1,4 @@
-import {NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceOpeningRules,NecromanceExecutionRules as Execution,NecromanceAuthoring,CardinalVisualGenerator,SeededPRNG,SyllableNameGenerator,CardinalPixelStudio,renderEnemyFrame,executionTuning,necromanceCombatTuning,chooseNecromanceAutonomy} from '../../../../packages/cardinal-engine/dist/index.js';
+import {NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceOpeningRules,NecromanceExecutionRules as Execution,NecromanceAuthoring,CardinalVisualGenerator,SeededPRNG,SyllableNameGenerator,CardinalPixelStudio,renderEnemyFrame,executionTuning,necromanceCombatTuning,chooseNecromanceAutonomy,NecromanceSupplyRules} from '../../../../packages/cardinal-engine/dist/index.js';
 import {readFile} from 'node:fs/promises';
 import {stripTypeScriptTypes} from 'node:module';
 import {encodePixelApng} from '../../../../scripts/lib/pixel-apng.mjs';
@@ -107,6 +107,7 @@ export async function createMockupData(root,{longNames=false}={}){
     displayVariant:{id:longNames?'LONG_NAMES':'NORMAL',scope:'DECLARED_DISPLAY_BOUNDARY_NOT_REACHED_GAME_PROGRESS',nameGenerator:'SyllableNameGenerator.generateCharacterName',samples:longNames?longestNames:[],sampleCount:nameSamples.length,characterNameLimit:6,equipmentSource:'NecromanceEquipmentRules.buildItem',candidateDepth:candidate.depth},
     numericSources:{equipment:Equipment.version,foundation:NecromanceRules.version,encounter:'NecromanceExecutionRules.encounter',wait:'NecromanceExecutionRules.wait',damage:'NecromanceExecutionRules.damage'},
     assumptions:['成長/所持/習得/装着/資源を想定した独立の表示スナップショット','画像の武器は静止造形案。実装備との部品接続は未制作','戦闘/報酬/到達/事件を実行・認証しない'],
+    supplyDisplay:{scope:'DECLARED_KNOWN_CREW_NOT_RUNTIME_CONTACT',crew:NecromanceSupplyRules.generate(7,'WF05_DISPLAY_ONLY').crew.map(({role,name})=>({role,name}))},
     maps,routePurposes,knownSpecies,journey,battle,preparation,openingInvestigation:NecromanceOpeningRules.investigation('SURVEY_STREET'),
     growth,hero,resources:{hp:hero.maxHp-damage,sp:hero.maxSp-NecromanceRules.ability('NRA_BIND').spCost},enemy:{...enemy,hp:enemy.maxHp,damageSample:damage},
     owned,current,candidate,comparison:{before:hero,after:compared,upgraded:upgradedHero},upgrade:Equipment.upgradeCost(candidate),dismantle:Equipment.dismantleValue(candidate),

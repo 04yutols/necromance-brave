@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-15-ur05-language-and-name-review-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-15-ur05-visual-states-and-equipment-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-05 全画面の完成見本**
 
-装備と本人の造形対応、非狼の状態差、接触相手/物語人物の専用表示と残る異常面を仕上げ、全画面の採否をUR-06へ渡せる状態にする
+物語人物4役の由来と採用資料を照合して専用造形を進め、敗北/撤退・非対応保存/競合の異常面と全画面の採否を仕上げる
 
 残件:
 
@@ -37,7 +37,7 @@
 - 探索の選択肢の薄さを試遊の仮説へ残し、全画面の採否とUR-06/07への引継ぎをまとめる
 - 正規の長い名称の境界見本は追加済み。未確認の敗北/撤退・非対応保存/競合など、残る操作別異常面を整合する
 - 文字200%の装備重複は削減済み。所持12体の一覧など長いスクロールの採否とUR-06/07の観測条件を整理する
-- 装備と本人の造形対応、非狼の状態差、接触相手/物語人物の専用表示を整え、同等品質の採否を確定する
+- 通常/魔神化の武器合成、殻/霊体の状態差、補給隊の静止姿は追加済み。軍団長/騎士/先代団長/魔王の専用造形と同等品質の採否を仕上げる
 
 成果・作業記録:
 
@@ -63,6 +63,8 @@
 - [evidence/ui-renewal-2026-11-14/ur-05/preparation-01/verification.json](evidence/ui-renewal-2026-11-14/ur-05/preparation-01/verification.json)
 - [evidence/ui-renewal-2026-11-15/ur-05/language-01/review.md](evidence/ui-renewal-2026-11-15/ur-05/language-01/review.md)
 - [evidence/ui-renewal-2026-11-15/ur-05/language-01/verification.json](evidence/ui-renewal-2026-11-15/ur-05/language-01/verification.json)
+- [evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md](evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md)
+- [evidence/ui-renewal-2026-11-15/ur-05/visual-01/verification.json](evidence/ui-renewal-2026-11-15/ur-05/visual-01/verification.json)
 
 ## 判定の範囲
 

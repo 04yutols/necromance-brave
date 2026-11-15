@@ -1,0 +1,733 @@
+{
+  "scope": "STATIC_ART_BINDINGS_NOT_RUNTIME_OR_HUMAN_PASS",
+  "passed": true,
+  "checks": [
+    {
+      "id": "canonical-weapon-recipes-use-the-displayed-item-and-same-item-in-both-forms",
+      "passed": true
+    },
+    {
+      "id": "equipment-comparison-does-not-equip-or-change-the-current-item",
+      "passed": true
+    },
+    {
+      "id": "every-weapon-keeps-its-id-and-wallet-when-form-view-is-toggled",
+      "passed": true
+    },
+    {
+      "id": "equipment-view-back-preserves-insufficient-wallet-and-base-context",
+      "passed": true
+    },
+    {
+      "id": "wild-and-bound-frames-differ-and-disperse-without-a-body",
+      "passed": true
+    },
+    {
+      "id": "owned-dispersed-individual-has-core-and-zero-hp-without-sprite",
+      "passed": true
+    },
+    {
+      "id": "same-species-individuals-keep-separate-id-and-core-records",
+      "passed": true
+    },
+    {
+      "id": "unknown-species-and-image-failure-do-not-use-another-species",
+      "passed": true
+    },
+    {
+      "id": "supply-crew-is-canonical-named-world-roles-outside-owned-roster",
+      "passed": true
+    },
+    {
+      "id": "future-story-people-and-scaling-identities-are-not-embedded",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "view": "V_SHELL_WILD",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_WILD",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_WILD",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_WILD",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DEPLOYED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DEPLOYED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DEPLOYED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DEPLOYED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DISPERSED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DISPERSED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DISPERSED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_DISPERSED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_RESTORED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_RESTORED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_RESTORED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SHELL_RESTORED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_WILD",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_WILD",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_WILD",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_WILD",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DEPLOYED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DEPLOYED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DEPLOYED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DEPLOYED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DISPERSED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DISPERSED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DISPERSED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_DISPERSED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_RESTORED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_RESTORED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_RESTORED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_WISP_RESTORED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CANDIDATE",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CANDIDATE",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CANDIDATE",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CANDIDATE",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 367,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 367,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_FORM",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_FORM",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_FORM",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 631,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_FORM",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 367,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT_FORM",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT_FORM",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT_FORM",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 631,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_CURRENT_FORM",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 367,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP_FORM",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP_FORM",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP_FORM",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 631,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_ARM_DROP_FORM",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 367,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_UNSUPPORTED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_UNSUPPORTED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_UNSUPPORTED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_UNSUPPORTED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_IMAGE_FAILED",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_IMAGE_FAILED",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_IMAGE_FAILED",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_IMAGE_FAILED",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SUPPLY",
+      "size": "large",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SUPPLY",
+      "size": "small",
+      "scale": "1",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 411,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SUPPLY",
+      "size": "large",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 679,
+      "imagesDecoded": true,
+      "footerInside": true
+    },
+    {
+      "view": "V_SUPPLY",
+      "size": "small",
+      "scale": "2",
+      "rootOverflow": false,
+      "contentOverflow": false,
+      "contentHeight": 415,
+      "imagesDecoded": true,
+      "footerInside": true
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "qualityScore": null,
+  "normalSaveCreated": false,
+  "gameRuntimeExecuted": false
+}

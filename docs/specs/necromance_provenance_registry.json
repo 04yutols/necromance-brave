@@ -385,7 +385,14 @@
     "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
     "docs/design/necromance-reframe/ui-renewal/language-quality.md",
     "docs/design/necromance-reframe/ui-renewal/preparation-decision-contract.md",
-    "docs/design/necromance-reframe/ui-renewal/copy-review.md"
+    "docs/design/necromance-reframe/ui-renewal/copy-review.md",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-form-base-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/shell-states-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/wisp-states-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/supply-crew-v1.png",
+    "docs/design/necromance-reframe/ui-renewal/visual-state-review.md"
   ],
   "components": [
     {
@@ -624,7 +631,10 @@
     "docs/design/necromance-reframe/ui-renewal/mockup-preparation-panels.js",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/preparation-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-05/preparation-01/run/boards.cjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/run/language-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/language-01/run/language-check.cjs",
+    "docs/design/necromance-reframe/ui-renewal/mockup-artwork.mjs",
+    "docs/design/necromance-reframe/ui-renewal/mockup-visual-panels.js",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/run/visual-check.cjs"
   ],
   "originals": [
     {

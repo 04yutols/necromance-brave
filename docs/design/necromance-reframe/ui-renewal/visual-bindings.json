@@ -197,5 +197,16 @@
     "全14骨格や描画資産を通常獲得可能としない"
   ],
   "currentImplementationAsOf": "fbc265d",
-  "proposedBindingStatus": "DESIGN_ADOPTED_IMPLEMENTATION_PENDING_UR10_UR11"
+  "proposedBindingStatus": "DESIGN_ADOPTED_IMPLEMENTATION_PENDING_UR10_UR11",
+  "ur05StaticStudy": {
+    "reviewedAt": "2026-11-15",
+    "scope": "STATIC_COMPOSITIONS_NOT_PRODUCTION_BINDINGS",
+    "evidence": "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/visual-01/review.md",
+    "generationRecord": "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json",
+    "equipment": "Same item ID/recipe across normal/form bases; root equipped item remains unchanged during comparison",
+    "undead": "Dedicated shell/wisp wild/bound art; same core/individual mark; dispersed without body; unknown/failure without species substitution",
+    "supply": "Dedicated ESCORT/CARRIER illustration and canonical generated names; outside ownership/commands",
+    "storyActors": "All four dedicated story-person designs remain pending; no future source IDs embedded",
+    "productionRigReady": false
+  }
 }
