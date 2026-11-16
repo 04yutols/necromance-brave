@@ -1,0 +1,33 @@
+{
+  "scope": "ISOLATED_VISIBLE_DEFEAT_AND_RECONSTRUCTION_NOT_NORMAL_SAVE_OR_RELEASE",
+  "render": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-recovery-20261116-01",
+  "browser": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/run/recovery-check.cjs dist/necromance-verification/ur06-recovery-20261116-01 dist/necromance-verification/ur06-recovery-check-20261116-01",
+  "cycleRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs dist/necromance-verification/ur06-recovery-20261116-01 dist/necromance-verification/ur06-recovery-cycle-regression-20261116-01",
+  "readingRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/run/reading-growth-check.cjs dist/necromance-verification/ur06-recovery-20261116-01 dist/necromance-verification/ur06-recovery-reading-regression-20261116-01",
+  "validators": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs"
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check"
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs"
+    }
+  ],
+  "validatorOutput": "dist/necromance-verification/ur06-recovery-governance-20261116-01",
+  "finalRender": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-recovery-final-20261116-01",
+  "finalBrowserInputByteIdentical": true,
+  "freshOutputRequiredForReproduction": true
+}

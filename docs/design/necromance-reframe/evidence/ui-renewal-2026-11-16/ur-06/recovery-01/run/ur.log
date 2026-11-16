@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-16-ur06-defeat-reconstruction-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-06",
+      "title": "冒険一周の操作試作",
+      "status": "IN_PROGRESS",
+      "nextAction": "世界との接触/取引と冒頭、停止/中断の残る操作を正規APIへ接続する。J07/J10の観測条件を整え、人手評価へ渡せる範囲を実証してからUR-07へ進む"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 9,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 6
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}
