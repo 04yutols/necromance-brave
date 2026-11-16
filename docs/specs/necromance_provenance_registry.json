@@ -404,7 +404,8 @@
     "docs/design/necromance-reframe/ui-renewal/recovery-decision-contract.md",
     "docs/design/necromance-reframe/ui-renewal/mockup-adoption-review.md",
     "docs/design/necromance-reframe/ui-renewal/prototype-start.md",
-    "docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md"
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md",
+    "docs/design/necromance-reframe/ui-renewal/prototype-reading-growth-contract.md"
   ],
   "components": [
     {
@@ -659,7 +660,10 @@
     "docs/design/necromance-reframe/ui-renewal/prototype-cycle-client.mjs",
     "docs/design/necromance-reframe/ui-renewal/prototype-cycle.css",
     "docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs",
+    "docs/design/necromance-reframe/ui-renewal/prototype-progression.mjs",
+    "docs/design/necromance-reframe/ui-renewal/prototype-progression-panels.mjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/run/reading-growth-check.cjs"
   ],
   "originals": [
     {

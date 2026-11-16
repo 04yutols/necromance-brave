@@ -1,6 +1,7 @@
 import {NECROMANCE_EQUIPMENT_VERSION, NecromanceOpeningRules as Opening, NecromanceRules as Rules, NecromanceExecutionRules as Execution, NecromanceEquipmentRules as Equipment, NecromanceAuthoring} from '../../../../packages/cardinal-engine/dist/index.js';
 import {createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,getNecromanceOpeningProgress,abilityUnavailable,predictNecromanceUndeadAction,NecromanceResultsProjector} from '../../../../packages/core-runtime/dist/index.js';
 import {createPrototypeNavigation} from './prototype-navigation.mjs';
+import {projectPrototypeProgression,changePrototypeLoadout} from './prototype-progression.mjs';
 
 const titleByAbility=new Map(NecromanceAuthoring.resources().abilities.entries.map(a=>[a.abilityId,a]));
 export const prototypeScope='ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE';
@@ -13,7 +14,7 @@ export function createCyclePrototype({seed=7,rosterSize=0}={}) {
   const results=new NecromanceResultsProjector(),trace=[];
   results.read(game);
   let battleStartEventSeq=1;
-  let seq=0,initializing=true,navigation,view=null,selectedSiteId=null,returnView=null,comparisonReturn=null,notice='',error='',selection={abilityId:null,targetId:null,directive:null},formation=[];
+  let seq=0,initializing=true,navigation,view=null,selectedSiteId=null,returnView=null,comparisonReturn=null,notice='',error='',selection={abilityId:null,targetId:null,directive:null},formation=[],auxiliaryStack=[],loadoutDraft=null,battleReturnView='BATTLE',growthTab='OVERVIEW';
   function command(operation,source='USER') {
     const input={producerId:'UR06_MEMORY',actionSeq:seq+1,commandId:'UR06_MEMORY_'+(seq+1),expectedRevision:game.revision,operation};
     const before=game,after=applyNecromanceCommand(before,input).save;if(operation.kind==='OPENING_ENCOUNTER')battleStartEventSeq=before.events.nextSeq;
@@ -73,8 +74,10 @@ export function createCyclePrototype({seed=7,rosterSize=0}={}) {
   }
   function snapshot(){
     navigation.replaceDisplayData(navigationData());const p=progress(),nav=navigation.snapshot(),item=selectedItem(),projection=results.read(game),safe=game.expedition.location==='SAFE';
+    const progression=projectPrototypeProgression(game,view==='GROWTH'||view==='LOADOUT_CONFIRM'?loadoutDraft:null,available);
     return {scope:prototypeScope,rulesetVersion:null,runtimeVersion:game.rules.rulesetVersion,runtimeStateCreated:true,gameRuntimeExecuted:true,normalSaveCreated:false,persisted:false,revision:game.revision,
       view:view||nav.view,nav,selectedSiteId:view==='FIELD_MAP'||view==='MOVE_CONFIRM'?selectedSiteId:nav.selectedSiteId,site:p.location,map:mapProjection(),moves:p.moves,investigations:p.investigations,encounters:p.encounters.map(e=>{const d=Opening.encounter(e.id);return {...e,label:d.origin==='UNKNOWN'?'番獣':Rules.species(d.speciesId).skeletonDefinition.nameJa};}),encounterId:view==='ENCOUNTER_CONFIRM'?selectedSiteId:null,
+      journal:progression.journal,reading:progression.reading,growthPanel:{...progression.growth,tab:growthTab,stats18:view==='GROWTH'?actorStats18(game,hero()):null},simulation:{prngStates:structuredClone(game.identity.prngStates),worldTick:game.world?.tick??null,combatCount:game.combat?.count??null,combatActionCount:game.combat?.actionCount??null},
       safe,hero:{name:game.identity.name,resource:structuredClone(game.inventory.resourcesByOwner[hero()]),stats:actorStats(game,hero()),growth:structuredClone({hero:game.progression.hero,necromancy:game.progression.necromancy})},wallet:structuredClone(game.inventory.wallet),
       owned:game.ownership.ownedIds.map(id=>({...structuredClone(game.actors.undeadById[id]),resource:structuredClone(game.inventory.resourcesByOwner[id]),stats:actorStats(game,id),deployed:game.ownership.deployedIds.includes(id)})),
       deployedIds:[...game.ownership.deployedIds],formation:[...formation],core:game.progression.core,
@@ -97,7 +100,7 @@ export function createCyclePrototype({seed=7,rosterSize=0}={}) {
       else if(input.kind==='INVESTIGATE'&&['FIELD','SAFE'].includes(stage)){command({kind:'OPENING_INVESTIGATE',investigationId:input.id});notice='調査した内容を記録しました。マップで通れる道を確認できます。';}
       else if(input.kind==='ENCOUNTER'&&stage==='FIELD'){if(!progress().encounters.some(e=>e.id===input.id))throw Error('ENCOUNTER_UNAVAILABLE');returnView='FIELD';selectedSiteId=input.id;view='ENCOUNTER_CONFIRM';}
       else if(input.kind==='START_BATTLE'&&stage==='ENCOUNTER_CONFIRM'){command({kind:'OPENING_ENCOUNTER',definitionId:selectedSiteId});selection={abilityId:null,targetId:null,directive:null};view='BATTLE';}
-      else if(input.kind==='BATTLE_PANEL'&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(stage)){if(!['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(input.panel))throw Error('WRONG_VIEW');view=input.panel;}
+      else if(input.kind==='BATTLE_PANEL'&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(stage)){if(input.panel==='BATTLE_STATUS')battleReturnView=stage;if(!['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(input.panel))throw Error('WRONG_VIEW');view=input.panel;}
       else if(input.kind==='SELECT_ABILITY'&&['SKILLS','BATTLE'].includes(stage)){const a=battleProjection().abilities.find(a=>a.id===input.id);if(!a)throw Error('ABILITY_UNAVAILABLE');selection={...selection,abilityId:a.id,targetId:a.targets[0]?.id||null};view='TARGET';}
       else if(input.kind==='SELECT_TARGET'&&stage==='TARGET'){const a=battleProjection().abilities.find(a=>a.id===selection.abilityId);if(!a?.targets.some(t=>t.id===input.id))throw Error('TARGET_UNAVAILABLE');selection.targetId=input.id;}
       else if(input.kind==='ATTACH_DIRECTIVE'&&stage==='DIRECTIVE'){const b=battleProjection(),u=b.directives.find(u=>u.id===input.actorId),a=u?.abilities.find(a=>a.id===input.abilityId);if(!a?.targets.some(t=>t.id===input.targetId))throw Error('DIRECTIVE_UNAVAILABLE');selection.directive={actorId:u.id,abilityId:a.id,targetId:input.targetId};view='TARGET';}
@@ -126,15 +129,29 @@ export function createCyclePrototype({seed=7,rosterSize=0}={}) {
       else if(input.kind==='EQUIP_ITEM'&&stage==='ITEM_COMPARE'){command({kind:'EQUIP_ITEM',itemId:selectedItem()?.id});notice='選んだ品を装備しました。';}
       else if(input.kind==='UPGRADE_CONFIRM'&&stage==='ITEM_COMPARE'){view='UPGRADE_CONFIRM';}
       else if(input.kind==='UPGRADE_ITEM'&&stage==='UPGRADE_CONFIRM'){command({kind:'UPGRADE_ITEM',itemId:selectedItem()?.id});view=null;notice='同じ品を強化しました。';}
+      else if(input.kind==='OPEN_JOURNAL'&&['HUB','PREPARATION','FIELD','SAFE','JOURNEY_RESULT','BATTLE_STATUS','TARGET','GROWTH'].includes(stage)){auxiliaryStack.push(view);view='JOURNAL';}
+      else if(input.kind==='OPEN_STORY'&&stage==='JOURNAL'){const entry=projectPrototypeProgression(game,null,available).journal.story.entries.find(e=>e.entryId===input.entryId);if(!entry)throw Error('UNKNOWN_OBSERVED_STORY_ENTRY');command({kind:'STORY_OPEN',entryId:entry.entryId,pageIndex:null});auxiliaryStack.push(view);view='STORY';}
+      else if(input.kind==='NEXT_STORY'&&stage==='STORY'){command({kind:'STORY_NEXT'});if(!game.presentation.narrative.cursor)view=auxiliaryStack.pop();}
+      else if(input.kind==='CLOSE_STORY'&&stage==='STORY'){command({kind:'STORY_CLOSE'});view=auxiliaryStack.pop();}
+      else if(input.kind==='SKIP_STORY'&&stage==='STORY'){command({kind:'STORY_SKIP',entryId:game.presentation.narrative.cursor.entryId});view=auxiliaryStack.pop();}
+      else if(input.kind==='OPEN_GROWTH'&&['HUB','PREPARATION','FIELD','SAFE','JOURNEY_RESULT','JOURNAL'].includes(stage)){auxiliaryStack.push(view);loadoutDraft=structuredClone(game.progression.training.loadout);growthTab='OVERVIEW';view='GROWTH';}
+      else if(input.kind==='GROWTH_TAB'&&stage==='GROWTH'){if(!['OVERVIEW','LEARN','LOADOUT'].includes(input.tab))throw Error('WRONG_VIEW');growthTab=input.tab;}
+      else if(input.kind==='TRAIN'&&stage==='GROWTH'){command({kind:'TRAIN',lessonId:input.lessonId});notice='技を習得しました。使う技をセットできます。';}
+      else if(input.kind==='CHOOSE_LOADOUT'&&stage==='GROWTH'){if(input.id!==null&&!game.progression.training.learned.includes(input.id))throw Error('NOT_LEARNED');loadoutDraft=changePrototypeLoadout(loadoutDraft,input.slot,input.id);}
+      else if(input.kind==='CONFIRM_LOADOUT'&&stage==='GROWTH'){view='LOADOUT_CONFIRM';}
+      else if(input.kind==='APPLY_LOADOUT'&&stage==='LOADOUT_CONFIRM'){command({kind:'PREPARE_TACTICS',loadout:loadoutDraft,policies:{}});view='GROWTH';notice='使う技をセットしました。';}
       else if(input.kind==='BACK'){
-        if(!view){const prior=navigation.snapshot().view;navigation.dispatch(input);if(prior==='ITEM_COMPARE'&&comparisonReturn){view=comparisonReturn;comparisonReturn=null;}}
+        if(stage==='STORY'){command({kind:'STORY_CLOSE'});view=auxiliaryStack.pop();}
+        else if(stage==='JOURNAL'||stage==='GROWTH'){view=auxiliaryStack.pop();if(stage==='GROWTH')loadoutDraft=null;}
+        else if(stage==='LOADOUT_CONFIRM')view='GROWTH';
+        else if(!view){const prior=navigation.snapshot().view;navigation.dispatch(input);if(prior==='ITEM_COMPARE'&&comparisonReturn){view=comparisonReturn;comparisonReturn=null;}}
         else if(stage==='INVENTORY')view=returnView==='HUB'||returnView==='PREPARATION'?null:returnView;
         else if(stage==='FIELD_MAP')view=game.expedition.location==='SAFE'?'SAFE':'FIELD';
         else if(stage==='MOVE_CONFIRM')view='FIELD_MAP';
         else if(stage==='ROSTER'){view=returnView==='HUB'||returnView==='PREPARATION'?null:returnView;formation=[...game.ownership.deployedIds];}
         else if(stage==='UPGRADE_CONFIRM')view=null;
         else if(stage==='RETURN_CONFIRM'||stage==='ENCOUNTER_CONFIRM')view=returnView;
-        else if(['SKILLS','BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage))view=stage==='RETREAT_CONFIRM'?'BATTLE_STATUS':'BATTLE';
+        else if(['SKILLS','BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage))view=stage==='RETREAT_CONFIRM'?'BATTLE_STATUS':stage==='BATTLE_STATUS'?battleReturnView:'BATTLE';
         else if(stage==='TARGET')view='SKILLS';else if(stage==='DIRECTIVE')view='TARGET';else throw Error('NO_BACK_TARGET');
       }
       else throw Error('WRONG_VIEW');

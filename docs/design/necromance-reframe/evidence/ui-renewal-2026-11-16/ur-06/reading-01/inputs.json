@@ -1,0 +1,42 @@
+{
+  "scope": "DEVELOPER_ISOLATED_MEMORY_RUNTIME_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+  "rulesetVersion": null,
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "gameRuntimeExecuted": false,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "sourceHashes": {
+    "docs/design/necromance-reframe/ui-renewal/prototype-navigation.mjs": "e1bc6e35a74b0fe027c7afa54fcb14c18f755d7e963ae646b69a1d12009cdc10",
+    "docs/design/necromance-reframe/ui-renewal/prototype-progression.mjs": "26fea210f0f79a2304cdc5220d65c9febe0385c6aa5a8d26371e9808a1587ce6",
+    "docs/design/necromance-reframe/ui-renewal/prototype-progression-panels.mjs": "b7a217e4bec15a13f7dc8f263e3883ad3782dc14841713da9438933c055d0296",
+    "packages/ui-client/src/necromance/OpeningChoices.ts": "aa4d639f4c863cced88ed77be93eb6a1d66c39d1df5c6fb29f030294f4f415b8",
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle-session.mjs": "e61b961ecc0f2f8a044d408a467ca9ba10bf519d0688475ef63a4174ab93e9fd",
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle-client.mjs": "cdae4e4064f01ce1f4bc3792ad0b190f39dab8190a7a625af2bd3843127cc0e9",
+    "docs/design/necromance-reframe/ui-renewal/prototype-cycle.css": "afe58bdedb3a967962887204f64c3043fa908a701845becf276ebb79827073d5",
+    "docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs": "bf53ef385ef912b03268847cae1fc881c075f48f05757631809f958a72131ce8",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/generation-record.json": "9439d94aa3489b2a2c2995fd308bceb3b41060b9939270fe27b44bd4f30b1562",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/generation-record.json": "4a6b52289682e7bd30945646d8fd13a3811838cb7937d55a8f20b48e34e55d89",
+    "packages/ui-client/src/renderer/BlackIronArt.ts": "e3668167ddb7788db0b3cce041ca3e40de06574261997b82c49e243f031a5f67"
+  },
+  "imageHashes": {
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/wolf-bound-cutout-v1.png": "0507146cabb43949eee8dba743e94be979ffb0d51ec08aa97b3204816be54b49",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/outpost-v1.png": "522b10b6e4c6e27f03fb0f97f78a0fc03c4b6548f35a4fb76dc220e16930ae4b",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/ruins-road-v1.png": "9c3b56be9cc9d47bdc3304c43d295a338a869fa1684e49388c87dbdae1a14a4b",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05/forge-v1.png": "80159047bfa64baf33f758fbe05fb15c58d6915875da8a31d245faa629f726c5",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/hero-normal-base-v1.png": "4f1a765ff90af1ccf2400c0b989a34d88acc7a654dbee57f9665127a8f96f02b",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/shell-states-v1.png": "207a9b96761c8defa66fcc091f38fe2f72e0b87e5590879e596e859c18beb9d4",
+    "docs/design/necromance-reframe/ui-renewal/assets/ur05-v2/wisp-states-v1.png": "ba0a7aef5b64d58a3828a244244f1904ede095d43debdc70d8a8953607b9b48d"
+  },
+  "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+  "componentDigests": {
+    "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+    "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+    "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+    "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+    "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+  },
+  "bundleSha256": "bc5dc1f9dfac4fa9730adf7db9e62e99a30ab7d94b0c9829a8f61bb83d67bbc1",
+  "htmlSha256": "47ebdb471eaaf064359855158655f7546c2fd99868d479dcc1b27aed5fb57d03",
+  "htmlBytes": 20273488,
+  "buildDoesNotExecuteGame": true
+}

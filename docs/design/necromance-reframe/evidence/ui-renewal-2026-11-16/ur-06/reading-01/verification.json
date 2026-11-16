@@ -1,0 +1,137 @@
+{
+  "scope": "ISOLATED_NARRATIVE_AND_LOADOUT_UI_NOT_NORMAL_SAVE_OR_RELEASE",
+  "status": "PASSED_WITHIN_RECORDED_SCOPE",
+  "passed": true,
+  "baseCommit": "b1381b4",
+  "recordedDate": "2026-11-16",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": true,
+  "runtimeStateCreated": true,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "browserContracts": {
+    "added": 14,
+    "cycleRegression": 16,
+    "total": 30
+  },
+  "layoutObservations": {
+    "added": 130,
+    "cycleRegression": 244,
+    "total": 374
+  },
+  "layoutFailures": [],
+  "pageErrors": [],
+  "independentlyReplayedRuns": {
+    "added": 2,
+    "cycleRegression": 7,
+    "total": 9
+  },
+  "observedViews": [
+    "BATTLE",
+    "BATTLE_STATUS",
+    "DIRECTIVE",
+    "ENCOUNTER_CONFIRM",
+    "FIELD",
+    "FIELD_MAP",
+    "GROWTH",
+    "HUB",
+    "INVENTORY",
+    "ITEM_COMPARE",
+    "JOURNAL",
+    "JOURNEY_RESULT",
+    "LOADOUT_CONFIRM",
+    "MAP",
+    "MOVE_CONFIRM",
+    "PREPARATION",
+    "RESULT",
+    "RETREAT_CONFIRM",
+    "RETURN_CONFIRM",
+    "ROSTER",
+    "SAFE",
+    "SKILLS",
+    "STORY",
+    "TARGET",
+    "UPGRADE_CONFIRM"
+  ],
+  "provenanceTestsPassed": 15,
+  "validators": {
+    "ur": true,
+    "gc": true,
+    "nb": true,
+    "provenance": true
+  },
+  "canonicalBehavior": {
+    "storyCommandsChangeOnlyPresentation": true,
+    "trainingAdvancesCanonicalPreparationTicks": true,
+    "learningDoesNotAutoEquip": true,
+    "loadoutCommitPreservesPoliciesResourcesAndTime": true,
+    "unobservedStoryNotListed": true
+  },
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "d6328d478a2a06ba9aa4411d61fc346912b7b104570c8135345136c103550d33"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 73,
+    "textFiles": 21,
+    "failures": [],
+    "pictographScanPassed": true,
+    "forbiddenTermsScanPassed": true
+  },
+  "artifactInputsMatchCurrentSources": true,
+  "browserInputByteIdenticalToFinal": true,
+  "browserInput": "dist/necromance-verification/ur06-reading-20261116-03",
+  "browserOutput": "dist/necromance-verification/ur06-reading-check-20261116-02",
+  "cycleRegressionOutput": "dist/necromance-verification/ur06-cycle-regression-20261116-01",
+  "finalRender": "dist/necromance-verification/ur06-reading-final-20261116-02",
+  "commandRecord": "run/commands.json",
+  "sourceHashes": {
+    "newBrowserTest": "c0bc835603c9c7eb6341fb606ed65b6f3a0fb09ba536401a158024a723b87717",
+    "unchangedRegressionTest": "fd8a3db2d83fc2c46983ed49cdcae7facb05fac7fcec72b72af7b3c5e0ffcf5e"
+  },
+  "artifactSha256": {
+    "checks/growth-required.png": "a9adf2f7e94f2f6e7f17e8e9bcba2841b7599bac6d3ce2467a68ba88249ccd50",
+    "checks/journal-observed.png": "aa6da1b9bbf10daa141d3106282dc11e8ae490383a9fc62030f4c2b83ee64454",
+    "checks/loadout-320-200.png": "6191121513e315e5159f7748c97a1515798498b625e58b80153f16bac97a5f10",
+    "checks/loadout-confirm.png": "e46c1768f7fb6f83bb3013c91ab3c035f99e51c46991d683f0c3ec98ecd92cca",
+    "checks/reading-growth-check.json": "1a7e5201f50bf1e82379c22c70bfb38bb06bc4c1abf5a17f64ee0a35e6a88088",
+    "checks/story-320-200.png": "fd60d3962b48e7fa0b3428a622fd286970b69e903f18c7d38c3a7d95df586ae3",
+    "checks/story-first-page.png": "288d3bc33c5258c0103338960d1f11e66fae5381b1db9049fb76ae53504aa91f",
+    "checks/story-resumed.png": "60d6d18c62452c5979d2de0721c86aeb5a213421898327c90f1fdb7e801a7493",
+    "checks/target-after-reading.png": "6a87548c0f418346d864592c64042dab3123280ba3d9e9065f171331ed918a51",
+    "cycle-prototype.html": "47ebdb471eaaf064359855158655f7546c2fd99868d479dcc1b27aed5fb57d03",
+    "inputs.json": "92e27f9399669769fdd0d1d3ff197732290a0840a8b9f4e8cb6bca8b271191a5",
+    "review.md": "c76f5c98693accad5de3a64da4400ece6a4548467755b53470aae9839e1fb98b",
+    "run/commands.json": "1d8e297df81902f3e1c7689f695add59d670bfaaad38155d19637a70f95f8634",
+    "run/cycle-regression.json": "1e492872357db9d8a20c97c798f5836e3ea83b8ff1f11474c42fec1cf9c824d7",
+    "run/final-audit.json": "d1b951e2fc8959aaa161d40f7849dcd12e5aa46ce7c4c2f60ae86bcb081f1bb4",
+    "run/gc.log": "00f63a83d20c92ef68bad4857f6abdb14dd59993709475498f7f7eccee003836",
+    "run/nb.log": "4d0c5354fbc3dcc8913e2b5de0f1c2f6bda5c8e7b9146185f9b9c5adc43f739f",
+    "run/provenance-tests.log": "3253ff9d40200a446e7dbfcb47203d2cd85d9d8b8a76c936b7a07e0cac16bc31",
+    "run/provenance.log": "7fb4291395cc991b917e845f4aff524e8edeee74c000526a8116a30218388e51",
+    "run/reading-growth-check.cjs": "c0bc835603c9c7eb6341fb606ed65b6f3a0fb09ba536401a158024a723b87717",
+    "run/ur.log": "4b04f0a70299a5c558590e134eaa53e459c1ba8d62b8723ebcb43f995d00c486"
+  },
+  "notExecuted": [
+    "Human/first-play/Japanese-understanding or physical iPhone Safari review; accessibility speech and keyboard journey; 30/90-minute or quality scoring",
+    "Visible actual defeat and dispersed-core recovery; persistence interruption/conflict/reload recovery; normal SaveStore/IndexedDB/localStorage integration",
+    "Opening experience before automatic OPENING_BEGIN; world contact/trade and remaining sixteen-domain operations",
+    "J07 exploration-choice value and J10 round-trip/scroll usability measurement",
+    "Final production battle animation/audio and equipment poses; natural demon-form learning and mid-form resume; production UI replacement or publication"
+  ]
+}

@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-15-ur06-visible-cycle-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-16-ur06-reading-growth-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,14 +29,14 @@
 
 **UR-06 冒険一周の操作試作**
 
-一周の初版を基準に本文・記録・本人の技セットと、敗北/離散/中断からの復帰を接続する。全16領域の残りとJ07/J10の観測条件を整え、実証できた範囲でUR-07へ引き継ぐ
+敗北/離散後の同じ個体からの立て直しと、世界との接触・停止/中断の残る操作を正規APIへ接続する。J07/J10の観測条件を整え、人手評価へ渡せる範囲を実証してからUR-07へ進む
 
 残件:
 
-- 一周の初版は一時メモリの正規Runtimeで接続済み。本文/記録・本人の成長と技セット・世界との接触など、残る16領域の操作をつなぐ
-- 実際の敗北後の立て直し、離散後の同じ核の再構成、停止/中断からの復帰を可視操作で実証する
+- 一周の初版・観測済み本文/記録/途中再開・本人の成長/習得/技セットは一時メモリの正規Runtimeで接続済み。自動確認前の冒頭、世界との接触など、残る16領域の操作をつなぐ
+- 実際の敗北後の立て直し、離散後の同じ核の再構成、停止/中断からの復帰を可視操作で実証する。本文の途中再開は保存復旧の成功に数えない
 - J07の探索の薄さとJ10の往復/スクロール負担を、試作の入力・初期化条件・人手の理解と区別して観測できるようにする
-- 新しい画面/復帰文の日本語を一周の文脈で点検し、キーボード/フォーカスと誤操作の観測条件を整える
+- 新しい画面/復帰文の日本語を一周の文脈で点検し、キーボード/フォーカスと誤操作の観測条件を整える。初見・iPhone Safari評価は未実施
 
 成果・作業記録:
 
@@ -44,6 +44,8 @@
 - [evidence/ui-renewal-2026-11-15/ur-06/navigation-01/navigation-check.json](evidence/ui-renewal-2026-11-15/ur-06/navigation-01/navigation-check.json)
 - [evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md](evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md)
 - [evidence/ui-renewal-2026-11-15/ur-06/cycle-01/verification.json](evidence/ui-renewal-2026-11-15/ur-06/cycle-01/verification.json)
+- [evidence/ui-renewal-2026-11-16/ur-06/reading-01/review.md](evidence/ui-renewal-2026-11-16/ur-06/reading-01/review.md)
+- [evidence/ui-renewal-2026-11-16/ur-06/reading-01/verification.json](evidence/ui-renewal-2026-11-16/ur-06/reading-01/verification.json)
 
 ## 判定の範囲
 

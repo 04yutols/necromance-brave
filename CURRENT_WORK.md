@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-15。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
+更新日: 2026-11-16。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
 
 ## 最新のロードマップと進捗の正本
 
@@ -25,7 +25,7 @@
 
 16. [操作試作の着手範囲と専用ナビ状態](docs/design/necromance-reframe/ui-renewal/prototype-start.md)。一周の初版は接続済み。残る画面と復帰経路は作業中。
 
-17. [現在操作できる一周の試作・検証と残件](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md) / [一時状態・正規Runtime・入力記録の契約](docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md)。開発用の一時メモリのみ。通常保存は作らない。
+17. [現在操作できる一周の試作・検証と残件](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/review.md) / [一時状態・正規Runtime・入力記録の契約](docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md) / [物語記録・成長・技セットの契約](docs/design/necromance-reframe/ui-renewal/prototype-reading-growth-contract.md)。開発用の一時メモリのみ。通常保存は作らない。冒険一周の初版は[前回証跡](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md)に保持する。
 
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 

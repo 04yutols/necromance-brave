@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-15-ur06-visible-cycle-1",
+  "revision": "2026-11-16-ur06-reading-growth-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -724,7 +724,10 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/review.md",
         "docs/design/necromance-reframe/ui-renewal/prototype-start.md",
         "docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/prototype-reading-growth-contract.md",
+        "docs/specs/necromance_story_runtime_spec.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/TacticalBattle.ts",
@@ -734,7 +737,9 @@
         "docs/design/necromance-reframe/ui-renewal/prototype-cycle-session.mjs",
         "docs/design/necromance-reframe/ui-renewal/prototype-cycle-client.mjs",
         "docs/design/necromance-reframe/ui-renewal/prototype-cycle.css",
-        "docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs"
+        "docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs",
+        "docs/design/necromance-reframe/ui-renewal/prototype-progression.mjs",
+        "docs/design/necromance-reframe/ui-renewal/prototype-progression-panels.mjs"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -750,7 +755,8 @@
         "packages/ui-client/",
         "scripts/",
         "docs/design/necromance-reframe/ui-renewal-progress.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/"
       ],
       "deliverables": [
         "触れる一周と入力記録",
@@ -773,15 +779,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/navigation-01/navigation-check.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/verification.json"
       ],
       "remaining": [
-        "一周の初版は一時メモリの正規Runtimeで接続済み。本文/記録・本人の成長と技セット・世界との接触など、残る16領域の操作をつなぐ",
-        "実際の敗北後の立て直し、離散後の同じ核の再構成、停止/中断からの復帰を可視操作で実証する",
+        "一周の初版・観測済み本文/記録/途中再開・本人の成長/習得/技セットは一時メモリの正規Runtimeで接続済み。自動確認前の冒頭、世界との接触など、残る16領域の操作をつなぐ",
+        "実際の敗北後の立て直し、離散後の同じ核の再構成、停止/中断からの復帰を可視操作で実証する。本文の途中再開は保存復旧の成功に数えない",
         "J07の探索の薄さとJ10の往復/スクロール負担を、試作の入力・初期化条件・人手の理解と区別して観測できるようにする",
-        "新しい画面/復帰文の日本語を一周の文脈で点検し、キーボード/フォーカスと誤操作の観測条件を整える"
+        "新しい画面/復帰文の日本語を一周の文脈で点検し、キーボード/フォーカスと誤操作の観測条件を整える。初見・iPhone Safari評価は未実施"
       ],
-      "nextAction": "一周の初版を基準に本文・記録・本人の技セットと、敗北/離散/中断からの復帰を接続する。全16領域の残りとJ07/J10の観測条件を整え、実証できた範囲でUR-07へ引き継ぐ"
+      "nextAction": "敗北/離散後の同じ個体からの立て直しと、世界との接触・停止/中断の残る操作を正規APIへ接続する。J07/J10の観測条件を整え、人手評価へ渡せる範囲を実証してからUR-07へ進む"
     },
     {
       "id": "UR-07",

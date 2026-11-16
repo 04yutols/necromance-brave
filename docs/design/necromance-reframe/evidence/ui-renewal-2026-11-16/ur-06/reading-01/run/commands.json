@@ -1,0 +1,39 @@
+{
+  "scope": "ISOLATED_PROTOTYPE_VERIFICATION_NOT_NORMAL_SAVE_OR_RELEASE",
+  "render": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-reading-20261116-03",
+  "browser": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/run/reading-growth-check.cjs dist/necromance-verification/ur06-reading-20261116-03 dist/necromance-verification/ur06-reading-check-20261116-02",
+  "cycleRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs dist/necromance-verification/ur06-reading-20261116-03 dist/necromance-verification/ur06-cycle-regression-20261116-01",
+  "initialFailedBrowser": {
+    "input": "dist/necromance-verification/ur06-reading-20261116-02",
+    "output": "dist/necromance-verification/ur06-reading-check-20261116-01",
+    "cause": "Test assumed TRAIN did not advance world time. Kept canonical preparationTicks behavior; corrected the test and pre-operation copy. Runtime unchanged."
+  },
+  "validators": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs"
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check"
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs"
+    }
+  ],
+  "validatorOutput": "dist/necromance-verification/ur06-reading-governance-20261116-01",
+  "finalRender": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-reading-final-20261116-02",
+  "finalBrowserInputByteIdentical": true,
+  "freshOutputRequiredForReproduction": true,
+  "finalProvenanceOutput": "dist/necromance-verification/ur06-reading-final-20261116-02/provenance.log",
+  "finalAuditOutput": "dist/necromance-verification/ur06-reading-audit-20261116-01/final-audit.json"
+}
