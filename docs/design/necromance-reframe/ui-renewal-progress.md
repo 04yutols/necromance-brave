@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-16-ur06-defeat-reconstruction-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-19-ur06-world-contact-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,14 +29,14 @@
 
 **UR-06 冒険一周の操作試作**
 
-世界との接触/取引と冒頭、停止/中断の残る操作を正規APIへ接続する。J07/J10の観測条件を整え、人手評価へ渡せる範囲を実証してからUR-07へ進む
+自動確認前の冒頭と設定・表示停止/中断/再開の残る操作を接続する。通常保存の復旧とは区別し、J07/J10と人手評価の観測条件を整えてからUR-07へ進む
 
 残件:
 
-- 一周・観測済み本文/記録・成長/技セット・序盤の主人公敗北と離散後の復帰は一時メモリの正規Runtimeで接続/実証済み。自動確認前の冒頭、世界との接触など、残る16領域の操作をつなぐ
-- 停止/保存中断/競合からの復帰を可視操作で実証する。本文の途中再開や一時セッションの敗北復帰を、永続保存の復旧へ代用しない。救援失敗・他地域の退避は今回未実証
-- J07の探索の薄さとJ10の往復/スクロール負担を、試作の入力・初期化条件・人手の理解と区別して観測できるようにする
-- 新しい画面/復帰文の日本語を一周の文脈で点検し、キーボード/フォーカスと誤操作の観測条件を整える。初見・iPhone Safari評価は未実施
+- 一周・本文/記録・成長/技セット・序盤の敗北/離散後の復帰と補給隊の接触/報告/取引/携行薬/任意回収は一時メモリの正規Runtimeで接続/実証済み。自動確認前の冒頭、設定と停止/中断の残る操作をつなぐ
+- 停止/保存中断/競合からの復帰を可視操作で実証する。本文の途中再開や一時セッションの復帰を、永続保存の復旧へ代用しない。救援失敗・他地域の退避・全勢力は今回未実証
+- J07の探索の薄さとJ10の往復/スクロール負担を、試作の入力・初期化条件・人手の理解と区別して観測できるようにする。任意回収の接続だけで探索価値の合格にしない
+- 日本語と全画面の戻り方を一周で点検し、キーボード/フォーカスと誤操作の観測条件を整える。初見・iPhone Safari評価は未実施
 
 成果・作業記録:
 
@@ -48,6 +48,8 @@
 - [evidence/ui-renewal-2026-11-16/ur-06/reading-01/verification.json](evidence/ui-renewal-2026-11-16/ur-06/reading-01/verification.json)
 - [evidence/ui-renewal-2026-11-16/ur-06/recovery-01/review.md](evidence/ui-renewal-2026-11-16/ur-06/recovery-01/review.md)
 - [evidence/ui-renewal-2026-11-16/ur-06/recovery-01/verification.json](evidence/ui-renewal-2026-11-16/ur-06/recovery-01/verification.json)
+- [evidence/ui-renewal-2026-11-19/ur-06/world-01/review.md](evidence/ui-renewal-2026-11-19/ur-06/world-01/review.md)
+- [evidence/ui-renewal-2026-11-19/ur-06/world-01/verification.json](evidence/ui-renewal-2026-11-19/ur-06/world-01/verification.json)
 
 ## 判定の範囲
 

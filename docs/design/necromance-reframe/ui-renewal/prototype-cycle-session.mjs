@@ -1,5 +1,5 @@
-import {NECROMANCE_EQUIPMENT_VERSION, NecromanceOpeningRules as Opening, NecromanceRules as Rules, NecromanceExecutionRules as Execution, NecromanceEquipmentRules as Equipment, NecromanceAuthoring} from '../../../../packages/cardinal-engine/dist/index.js';
-import {createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,getNecromanceOpeningProgress,abilityUnavailable,predictNecromanceUndeadAction,NecromanceResultsProjector} from '../../../../packages/core-runtime/dist/index.js';
+import {NECROMANCE_EQUIPMENT_VERSION, NecromanceOpeningRules as Opening, NecromanceRules as Rules, NecromanceExecutionRules as Execution, NecromanceEquipmentRules as Equipment, NecromanceAuthoring,NecromanceWorldRules} from '../../../../packages/cardinal-engine/dist/index.js';
+import {createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,getNecromanceOpeningProgress,abilityUnavailable,predictNecromanceUndeadAction,NecromanceResultsProjector,projectNecromanceWorld,canClaimOpeningSalvage} from '../../../../packages/core-runtime/dist/index.js';
 import {createPrototypeNavigation} from './prototype-navigation.mjs';
 import {projectPrototypeProgression,changePrototypeLoadout} from './prototype-progression.mjs';
 
@@ -74,9 +74,13 @@ export function createCyclePrototype({seed=7,rosterSize=0}={}) {
   }
   function snapshot(){
     navigation.replaceDisplayData(navigationData());const p=progress(),nav=navigation.snapshot(),item=selectedItem(),projection=results.read(game),safe=game.expedition.location==='SAFE';
+    const world=projectNecromanceWorld(game),worldChecks=['WORLD_OBSERVE_SUPPLY','WORLD_CONTACT_SUPPLY','WORLD_BUY_MEDICINE','WORLD_USE_MEDICINE','WORLD_CLAIM_SALVAGE','WORLD_WAIT'];
+    const worldReasons=Object.fromEntries(worldChecks.map(kind=>[kind,available(kind==='WORLD_WAIT'?{kind,ticks:NecromanceWorldRules.snapshot().movementTicks}:{kind})]));
+    worldReasons.CONFIRM_MEDICINE_BUY=worldReasons.WORLD_BUY_MEDICINE;worldReasons.CONFIRM_MEDICINE_TREAT=worldReasons.WORLD_USE_MEDICINE;worldReasons.CONFIRM_SALVAGE=worldReasons.WORLD_CLAIM_SALVAGE;
     const progression=projectPrototypeProgression(game,view==='GROWTH'||view==='LOADOUT_CONFIRM'?loadoutDraft:null,available);
     return {scope:prototypeScope,rulesetVersion:null,runtimeVersion:game.rules.rulesetVersion,runtimeStateCreated:true,gameRuntimeExecuted:true,normalSaveCreated:false,persisted:false,revision:game.revision,
       view:view||nav.view,nav,selectedSiteId:view==='FIELD_MAP'||view==='MOVE_CONFIRM'?selectedSiteId:nav.selectedSiteId,site:p.location,map:mapProjection(),moves:p.moves,investigations:p.investigations,encounters:p.encounters.map(e=>{const d=Opening.encounter(e.id);return {...e,label:d.origin==='UNKNOWN'?'番獣':Rules.species(d.speciesId).skeletonDefinition.nameJa};}),encounterId:view==='ENCOUNTER_CONFIRM'?selectedSiteId:null,
+      worldPanel:{...world,canClaim:canClaimOpeningSalvage(game),reasons:worldReasons},
       journal:progression.journal,reading:progression.reading,growthPanel:{...progression.growth,tab:growthTab,stats18:view==='GROWTH'?actorStats18(game,hero()):null},simulation:{prngStates:structuredClone(game.identity.prngStates),worldTick:game.world?.tick??null,combatCount:game.combat?.count??null,combatActionCount:game.combat?.actionCount??null},
       safe,hero:{name:game.identity.name,resource:structuredClone(game.inventory.resourcesByOwner[hero()]),stats:actorStats(game,hero()),growth:structuredClone({hero:game.progression.hero,necromancy:game.progression.necromancy})},wallet:structuredClone(game.inventory.wallet),
       expedition:structuredClone(game.expedition),battleSite:projection.lastBattle?Opening.site(game.story.encounters[projection.lastBattle.encounterId].siteId):null,
@@ -131,6 +135,12 @@ export function createCyclePrototype({seed=7,rosterSize=0}={}) {
       else if(input.kind==='EQUIP_ITEM'&&stage==='ITEM_COMPARE'){command({kind:'EQUIP_ITEM',itemId:selectedItem()?.id});notice='選んだ品を装備しました。';}
       else if(input.kind==='UPGRADE_CONFIRM'&&stage==='ITEM_COMPARE'){view='UPGRADE_CONFIRM';}
       else if(input.kind==='UPGRADE_ITEM'&&stage==='UPGRADE_CONFIRM'){command({kind:'UPGRADE_ITEM',itemId:selectedItem()?.id});view=null;notice='同じ品を強化しました。';}
+      else if(input.kind==='OPEN_WORLD'&&['HUB','PREPARATION','FIELD','SAFE','JOURNEY_RESULT'].includes(stage)){auxiliaryStack.push(view);view='WORLD';}
+      else if(['CONFIRM_MEDICINE_BUY','CONFIRM_MEDICINE_TREAT','CONFIRM_SALVAGE'].includes(input.kind)&&stage==='WORLD'){const kind=({CONFIRM_MEDICINE_BUY:'WORLD_BUY_MEDICINE',CONFIRM_MEDICINE_TREAT:'WORLD_USE_MEDICINE',CONFIRM_SALVAGE:'WORLD_CLAIM_SALVAGE'})[input.kind],reason=available({kind});if(reason)throw Error(reason);view=({CONFIRM_MEDICINE_BUY:'WORLD_BUY_CONFIRM',CONFIRM_MEDICINE_TREAT:'WORLD_TREAT_CONFIRM',CONFIRM_SALVAGE:'WORLD_SALVAGE_CONFIRM'})[input.kind];}
+      else if(['WORLD_OBSERVE_SUPPLY','WORLD_CONTACT_SUPPLY','WORLD_WAIT'].includes(input.kind)&&stage==='WORLD'){command(input.kind==='WORLD_WAIT'?{kind:input.kind,ticks:NecromanceWorldRules.snapshot().movementTicks}:{kind:input.kind});notice=input.kind==='WORLD_WAIT'?'この場所でしばらく待ちました。':input.kind==='WORLD_OBSERVE_SUPPLY'?'届いた報告を確認しました。':'補給隊から現地の様子を聞きました。';}
+      else if(input.kind==='WORLD_BUY_MEDICINE'&&stage==='WORLD_BUY_CONFIRM'){command({kind:'WORLD_BUY_MEDICINE'});view='WORLD';notice='携行薬を1個購入しました。HPは変わりません。';}
+      else if(input.kind==='WORLD_USE_MEDICINE'&&stage==='WORLD_TREAT_CONFIRM'){command({kind:'WORLD_USE_MEDICINE'});view='WORLD';notice='携行薬を1個使い、主人公の傷を手当てしました。';}
+      else if(input.kind==='WORLD_CLAIM_SALVAGE'&&stage==='WORLD_SALVAGE_CONFIRM'){command({kind:'WORLD_CLAIM_SALVAGE'});view='WORLD';notice='回収へ向かった結果を確認できます。';}
       else if(input.kind==='OPEN_JOURNAL'&&['HUB','PREPARATION','FIELD','SAFE','JOURNEY_RESULT','BATTLE_STATUS','TARGET','GROWTH'].includes(stage)){auxiliaryStack.push(view);view='JOURNAL';}
       else if(input.kind==='OPEN_STORY'&&stage==='JOURNAL'){const entry=projectPrototypeProgression(game,null,available).journal.story.entries.find(e=>e.entryId===input.entryId);if(!entry)throw Error('UNKNOWN_OBSERVED_STORY_ENTRY');command({kind:'STORY_OPEN',entryId:entry.entryId,pageIndex:null});auxiliaryStack.push(view);view='STORY';}
       else if(input.kind==='NEXT_STORY'&&stage==='STORY'){command({kind:'STORY_NEXT'});if(!game.presentation.narrative.cursor)view=auxiliaryStack.pop();}
@@ -143,7 +153,9 @@ export function createCyclePrototype({seed=7,rosterSize=0}={}) {
       else if(input.kind==='CONFIRM_LOADOUT'&&stage==='GROWTH'){view='LOADOUT_CONFIRM';}
       else if(input.kind==='APPLY_LOADOUT'&&stage==='LOADOUT_CONFIRM'){command({kind:'PREPARE_TACTICS',loadout:loadoutDraft,policies:{}});view='GROWTH';notice='使う技をセットしました。';}
       else if(input.kind==='BACK'){
-        if(stage==='STORY'){command({kind:'STORY_CLOSE'});view=auxiliaryStack.pop();}
+        if(['WORLD_BUY_CONFIRM','WORLD_TREAT_CONFIRM','WORLD_SALVAGE_CONFIRM'].includes(stage))view='WORLD';
+        else if(stage==='WORLD')view=auxiliaryStack.pop();
+        else if(stage==='STORY'){command({kind:'STORY_CLOSE'});view=auxiliaryStack.pop();}
         else if(stage==='JOURNAL'||stage==='GROWTH'){view=auxiliaryStack.pop();if(stage==='GROWTH')loadoutDraft=null;}
         else if(stage==='LOADOUT_CONFIRM')view='GROWTH';
         else if(!view){const prior=navigation.snapshot().view;navigation.dispatch(input);if(prior==='ITEM_COMPARE'&&comparisonReturn){view=comparisonReturn;comparisonReturn=null;}}

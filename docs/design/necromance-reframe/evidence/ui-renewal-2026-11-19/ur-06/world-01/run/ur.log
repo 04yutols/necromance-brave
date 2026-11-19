@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-19-ur06-world-contact-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-06",
+      "title": "冒険一周の操作試作",
+      "status": "IN_PROGRESS",
+      "nextAction": "自動確認前の冒頭と設定・表示停止/中断/再開の残る操作を接続する。通常保存の復旧とは区別し、J07/J10と人手評価の観測条件を整えてからUR-07へ進む"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 9,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 6
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

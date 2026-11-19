@@ -1,0 +1,233 @@
+{
+  "scope": "ISOLATED_VISIBLE_WORLD_CONTACT_AND_TRADE_NOT_NORMAL_SAVE_OR_RELEASE",
+  "sourcePreservation": {
+    "passed": true,
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "a61c6fd64027a9cb6eda3e1813e19b8657a8e852a5068ddd9e793df4b4071119"
+  },
+  "documentCheck": {
+    "passed": true,
+    "markdownLinks": 84,
+    "textFiles": 22,
+    "failures": [],
+    "pictographScanPassed": true,
+    "forbiddenTermsScanPassed": true
+  },
+  "artifactInputsMatchCurrentSources": true,
+  "browserInputByteIdenticalToFinal": true,
+  "status": "PASSED_WITHIN_RECORDED_SCOPE",
+  "passed": true,
+  "baseCommit": "0f00071",
+  "recordedDate": "2026-11-19",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "gameRuntimeExecuted": true,
+  "runtimeStateCreated": true,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "browserContracts": {
+    "added": 11,
+    "cycleRegression": 16,
+    "readingRegression": 14,
+    "recoveryRegression": 12,
+    "total": 53
+  },
+  "layoutObservations": {
+    "added": 94,
+    "cycleRegression": 244,
+    "readingRegression": 130,
+    "recoveryRegression": 337,
+    "total": 805
+  },
+  "layoutFailures": [],
+  "pageErrors": [],
+  "independentlyReplayedRecords": {
+    "added": 6,
+    "cycleRegression": 7,
+    "readingRegression": 2,
+    "recoveryRegression": 7,
+    "total": 22
+  },
+  "observedViews": [
+    "BATTLE",
+    "BATTLE_STATUS",
+    "DIRECTIVE",
+    "ENCOUNTER_CONFIRM",
+    "FIELD",
+    "FIELD_MAP",
+    "GROWTH",
+    "HUB",
+    "INVENTORY",
+    "ITEM_COMPARE",
+    "JOURNAL",
+    "JOURNEY_RESULT",
+    "LOADOUT_CONFIRM",
+    "MAP",
+    "MOVE_CONFIRM",
+    "PREPARATION",
+    "RESULT",
+    "RETREAT_CONFIRM",
+    "RETURN_CONFIRM",
+    "ROSTER",
+    "SAFE",
+    "SKILLS",
+    "STORY",
+    "TARGET",
+    "UPGRADE_CONFIRM",
+    "WORLD",
+    "WORLD_BUY_CONFIRM",
+    "WORLD_SALVAGE_CONFIRM",
+    "WORLD_TREAT_CONFIRM"
+  ],
+  "provenanceTestsPassed": 15,
+  "validators": {
+    "ur": true,
+    "gc": true,
+    "nb": true,
+    "provenance": true
+  },
+  "canonicalBehavior": {
+    "observedReportOnly": true,
+    "fieldContactRequiresCanonicalColocation": true,
+    "noRealtimeAdvanceFromViewing": true,
+    "realPriceStockWalletConservation": true,
+    "purchaseConfirmCancelNoMutation": true,
+    "purchaseDoubleClickPaysOnceAndStaysOnResult": true,
+    "canonicalReceiptIdempotent": true,
+    "projectedTreatmentAndOneMedicine": true,
+    "noSpOrUndeadHealingFromMedicine": true,
+    "canonicalOptionalSalvageResult": true,
+    "canonicalPositiveWorldActionTime": true
+  },
+  "boundaryRejections": [
+    {
+      "operation": {
+        "kind": "WORLD_BUY_MEDICINE"
+      },
+      "code": "SUPPLY_TRADE_UNAVAILABLE",
+      "revision": 1,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_OBSERVE_SUPPLY"
+      },
+      "code": "NO_NEW_SUPPLY_REPORT",
+      "revision": 3,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_BUY_MEDICINE"
+      },
+      "code": "SUPPLY_INSUFFICIENT_COL",
+      "revision": 3,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_CONTACT_SUPPLY"
+      },
+      "code": "SUPPLY_CONTACT_UNAVAILABLE",
+      "revision": 4,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_CLAIM_SALVAGE"
+      },
+      "code": "OPTIONAL_CLAIM_UNAVAILABLE",
+      "revision": 13,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_USE_MEDICINE"
+      },
+      "code": "SUPPLY_TREATMENT_UNAVAILABLE",
+      "revision": 39,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_USE_MEDICINE"
+      },
+      "code": "SUPPLY_TREATMENT_UNAVAILABLE",
+      "revision": 42,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_USE_MEDICINE"
+      },
+      "code": "SUPPLY_MEDICINE_REQUIRED",
+      "revision": 55,
+      "passed": true
+    },
+    {
+      "operation": {
+        "kind": "WORLD_BUY_MEDICINE"
+      },
+      "code": "SUPPLY_MEDICINE_SOLD_OUT",
+      "revision": 59,
+      "passed": true
+    }
+  ],
+  "browserInput": "dist/necromance-verification/ur06-world-20261119-03",
+  "browserOutput": "dist/necromance-verification/ur06-world-check-20261119-03",
+  "finalRender": "dist/necromance-verification/ur06-world-final-20261119-01",
+  "commandRecord": "run/commands.json",
+  "testSourceSha256": {
+    "added": "864acc4fdb0d68aa34ee504ad9856d57c42b85e9a44454255f19570262daf706",
+    "unchangedCycleRegression": "fd8a3db2d83fc2c46983ed49cdcae7facb05fac7fcec72b72af7b3c5e0ffcf5e",
+    "unchangedReadingRegression": "c0bc835603c9c7eb6341fb606ed65b6f3a0fb09ba536401a158024a723b87717",
+    "unchangedRecoveryRegression": "ffcd0d704a217d0f5a9b2933baa601bbf689181176f5ba97a75bbf7f0779f848"
+  },
+  "artifactSha256": {
+    "checks/field-contact.png": "6063f0fc20b2cee9cd35e0e8a0f9b4fa1dae83d8e0c33d77b9133b1f21b47145",
+    "checks/medicine-used.png": "9aeebcb4748d644d054d24a1c2966d94f9b94d7a091e4e19f3c9be32dd215cb9",
+    "checks/purchase-confirm-320-200.png": "04ca1cdbb906436a5d7a2cf7bc693b509a45a8293d6f2549b03f11d8821a2f76",
+    "checks/report-with-insufficient-col.png": "8d3e0c6d1dae44862bdc227a7c63b3ec9e8f62a34faeca7aaa3da0eb6e42d44a",
+    "checks/reported-shop-320-200.png": "c279603aad1280cd0907a42aa3d210b5f199004269315e7e7c5e00327f0efabc",
+    "checks/reported-shop.png": "3a2173782a8c0dde4695a1bd4399e2d6d563f66aef5deb10717db9a3a08d612a",
+    "checks/salvage-confirm-320-200.png": "dd5554c16a125e2a356f2e0af25cd249e05f130f5348eccea70e985bbd6e9588",
+    "checks/sold-out.png": "1c8a3916802acd5820d0904268a5217b531ddcd229f078e675b611b1778c4178",
+    "checks/treatment-confirm-320-200.png": "9609c834b61664e8a2ec053c7d58d878d6c88a118af9c2bd2a96007e2f5aaee7",
+    "checks/unreceived-report-320-200.png": "5294ad0223170ebf829eabb0a2e063298d51e9cec3a0d333a6a602424650976a",
+    "checks/world-check.json": "f1f6ee3011cdced82fdaccc670110f8ba8cba913f1b5d9fd1268b720a55aaf4c",
+    "cycle-prototype.html": "de8a8589270a6551c878fa09b7ac70eec709a4dc786fb07c3fd4ddff0ecf0ff8",
+    "inputs.json": "871e43271294349b9445628cfcd32b6db099a33b112b580ddc483182f4c629f9",
+    "review.md": "850d103261d28b09fb005db490cbca1202517a8b51431c4ad620f4ab23f6ea11",
+    "run/commands.json": "a5347eaa88264878cab99a66303f978848065e4237684ce1252128b6944a778b",
+    "run/cycle-regression.json": "b04520cfbfe183a1ed83b99f1077f0141b084fbfcfe9bbf654c860e200c407f0",
+    "run/final-audit.json": "be16f6d85a1b3c053717c1bfd26cfd18f85a200f82d153bc1afafef3912faec4",
+    "run/gc.log": "00f63a83d20c92ef68bad4857f6abdb14dd59993709475498f7f7eccee003836",
+    "run/nb.log": "4d0c5354fbc3dcc8913e2b5de0f1c2f6bda5c8e7b9146185f9b9c5adc43f739f",
+    "run/provenance-tests.log": "fa14b7b5414e11577826a7c4b0cd02e5a96bcab14c4c61033d5ecb62c8b3b615",
+    "run/provenance.log": "75d8a848fc059f58de658ce4c4841f9de02eab05ee053d2b4f1a15a64590e5a9",
+    "run/reading-regression.json": "cbab202138b8bb219fb63612c77fe47162258be7ecadd6880c065d0b2d41ea8c",
+    "run/recovery-regression.json": "cc97b56a3fda7068a099b1a902ff3bf84076e189f45fc097b4b6c948b723b666",
+    "run/ur.log": "eed51ecee1482adbb7e15583c6a13b59af3660b103ee778ffddd3bc97b4bf115",
+    "run/world-check.cjs": "864acc4fdb0d68aa34ee504ad9856d57c42b85e9a44454255f19570262daf706"
+  },
+  "notExecuted": [
+    "Opening before automatic OPENING_BEGIN; settings/manual pause and interrupted-session UI",
+    "Normal persistence, write/conflict/reload/backup recovery and production UI replacement/publication",
+    "All factions/chapters, rescue failure, other regional retreat and natural demon-form learning or resume",
+    "Human/first-play/Japanese understanding, physical iPhone Safari, speech/keyboard journey, long-play and quality scoring",
+    "J07 exploration value and J10 round-trip/scroll usability measurement; recommended tactics or battle balance",
+    "Final production animation/audio and all equipment poses"
+  ]
+}

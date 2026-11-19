@@ -1,0 +1,40 @@
+{
+  "scope": "ISOLATED_VISIBLE_WORLD_CONTACT_AND_TRADE_NOT_NORMAL_SAVE_OR_RELEASE",
+  "render": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-world-20261119-03",
+  "browser": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/run/world-check.cjs dist/necromance-verification/ur06-world-20261119-03 dist/necromance-verification/ur06-world-check-20261119-03",
+  "cycleRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs dist/necromance-verification/ur06-world-20261119-03 dist/necromance-verification/ur06-world-cycle-regression-20261119-03",
+  "readingRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/run/reading-growth-check.cjs dist/necromance-verification/ur06-world-20261119-03 dist/necromance-verification/ur06-world-reading-regression-20261119-03",
+  "recoveryRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/run/recovery-check.cjs dist/necromance-verification/ur06-world-20261119-03 dist/necromance-verification/ur06-world-recovery-regression-20261119-02",
+  "initialFailedBrowser": {
+    "input": "dist/necromance-verification/ur06-world-20261119-01",
+    "output": "dist/necromance-verification/ur06-world-check-20261119-01",
+    "cause": "After one payment, the second click hit the newly rendered back button and returned to HUB. Ignore repeated pointer clicks (event.detail > 1); keep single keyboard clicks and canonical receipt handling."
+  },
+  "intermediatePassedBrowser": "dist/necromance-verification/ur06-world-check-20261119-02",
+  "validators": [
+    {
+      "id": "ur",
+      "command": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs"
+    },
+    {
+      "id": "gc",
+      "command": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs"
+    },
+    {
+      "id": "nb",
+      "command": "node docs/design/necromance-reframe/validate-agent-plan.mjs"
+    },
+    {
+      "id": "provenance",
+      "command": "node scripts/sync-necromance-provenance.mjs --check"
+    },
+    {
+      "id": "provenance-tests",
+      "command": "node --test scripts/__tests__/necromance-provenance.test.mjs"
+    }
+  ],
+  "validatorOutput": "dist/necromance-verification/ur06-world-governance-20261119-01",
+  "finalRender": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-world-final-20261119-01",
+  "finalBrowserInputByteIdentical": true,
+  "freshOutputRequiredForReproduction": true
+}

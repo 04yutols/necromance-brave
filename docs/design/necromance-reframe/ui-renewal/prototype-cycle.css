@@ -11,3 +11,5 @@
 .cycle-growth-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}.cycle-growth-tabs button{font-size:.875em}.cycle-loadout-slot{margin-top:24px;padding-top:16px;border-top:1px solid var(--edge)}.cycle-loadout-slot article{padding-block:12px;border-bottom:1px solid var(--edge)}.cycle-loadout-slot article>button{width:100%}.cycle-speaker{color:var(--gold);margin-top:24px!important}.cycle-story-text{font-size:1.0625em;line-height:1.85;white-space:pre-wrap}.cycle-frame details>summary{min-height:44px;padding-block:12px;cursor:pointer}.cycle-frame[style*="--cycle-scale: 2"] .cycle-growth-tabs{grid-template-columns:minmax(0,1fr)}
 
 .cycle-hub-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.cycle-hub-menu>button:last-child{grid-column:1/-1}.cycle-frame[style*="--cycle-scale: 2"] .cycle-hub-menu{grid-template-columns:minmax(0,1fr)}
+
+.cycle-supply-crew{display:block;width:100%;height:175px;object-fit:contain;image-rendering:pixelated;margin-block:16px}.cycle-frame[style*="--cycle-scale: 2"] .cycle-supply-crew{display:none}

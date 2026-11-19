@@ -1,0 +1,5779 @@
+{
+  "scope": "ISOLATED_NARRATIVE_AND_LOADOUT_UI_NOT_NORMAL_SAVE_OR_RELEASE",
+  "passed": true,
+  "checks": [
+    {
+      "id": "journal-contains-only-observed-opening-entries-and-current-canonical-objective",
+      "passed": true
+    },
+    {
+      "id": "formal-page-text-speaker-and-package-are-rendered-without-an-independent-soul-actor",
+      "passed": true
+    },
+    {
+      "id": "next-close-and-resume-preserve-gameplay-and-the-exact-reading-page",
+      "passed": true
+    },
+    {
+      "id": "reading-to-the-end-and-rereading-do-not-grant-rewards-or-change-observed-branches",
+      "passed": true
+    },
+    {
+      "id": "skip-only-marks-the-observed-entry-read-and-emits-no-game-events",
+      "passed": true
+    },
+    {
+      "id": "unobserved-story-and-unlearned-loadout-inputs-are-rejected-atomically",
+      "passed": true
+    },
+    {
+      "id": "initial-growth-requirements-and-free-unlearned-slots-are-clear",
+      "passed": true
+    },
+    {
+      "id": "learning-is-canonical-and-separate-from-loadout-and-level-progression",
+      "passed": true
+    },
+    {
+      "id": "loadout-draft-cancel-keeps-current-slots-and-incompatible-or-duplicate-choices-are-blocked",
+      "passed": true
+    },
+    {
+      "id": "nested-record-reading-retains-the-loadout-draft-and-returns-to-growth",
+      "passed": true
+    },
+    {
+      "id": "explicit-confirmation-applies-one-canonical-loadout-operation-without-changing-resources-or-policies",
+      "passed": true
+    },
+    {
+      "id": "preparation-destination-and-battle-target-and-directive-survive-record-reading",
+      "passed": true
+    },
+    {
+      "id": "reading-pages-are-pinned-to-their-new-page-scroll-origin",
+      "passed": true
+    },
+    {
+      "id": "complete-command-records-replay-with-independent-runtime-including-presentation-and-training",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "NEXT_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "NEXT_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "NEXT_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "NEXT_STORY",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "SKIP_STORY",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "TRAIN",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "TRAIN",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "TRAIN",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_LOADOUT",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM_LOADOUT",
+      "view": "LOADOUT_CONFIRM",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_LOADOUT",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_LOADOUT",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM_LOADOUT",
+      "view": "LOADOUT_CONFIRM",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "APPLY_LOADOUT",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_MAP",
+      "view": "MAP",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "SELECT_SITE",
+      "view": "MAP",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_PREPARATION",
+      "view": "PREPARATION",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "PREPARATION",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "DEPART",
+      "view": "FIELD",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "ENCOUNTER",
+      "view": "ENCOUNTER_CONFIRM",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "START_BATTLE",
+      "view": "BATTLE",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 516,
+      "shortControls": 0
+    },
+    {
+      "label": "BATTLE_PANEL",
+      "view": "SKILLS",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 569,
+      "shortControls": 0
+    },
+    {
+      "label": "SELECT_ABILITY",
+      "view": "TARGET",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 569,
+      "shortControls": 0
+    },
+    {
+      "label": "BATTLE_PANEL",
+      "view": "DIRECTIVE",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 569,
+      "shortControls": 0
+    },
+    {
+      "label": "ATTACH_DIRECTIVE",
+      "view": "TARGET",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 569,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "NEXT_STORY",
+      "view": "STORY",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "TARGET",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 569,
+      "shortControls": 0
+    },
+    {
+      "label": "ACT",
+      "view": "BATTLE",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 546,
+      "shortControls": 0
+    },
+    {
+      "label": "ACT",
+      "view": "BATTLE",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 546,
+      "shortControls": 0
+    },
+    {
+      "label": "ACT",
+      "view": "RESULT",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 717,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_BODY",
+      "view": "FIELD",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 654,
+      "shortControls": 0
+    },
+    {
+      "label": "RETURN_CONFIRM",
+      "view": "RETURN_CONFIRM",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "RETURN",
+      "view": "JOURNEY_RESULT",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_JOURNEY",
+      "view": "HUB",
+      "width": 388,
+      "height": 842,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 707,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "OVERVIEW",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_LOADOUT",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM_LOADOUT",
+      "view": "LOADOUT_CONFIRM",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM",
+      "view": "LOADOUT_CONFIRM",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 622,
+      "shortControls": 0
+    },
+    {
+      "label": "STORY",
+      "view": "STORY",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 622,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 390,
+      "height": 800,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "OVERVIEW",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_LOADOUT",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM_LOADOUT",
+      "view": "LOADOUT_CONFIRM",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM",
+      "view": "LOADOUT_CONFIRM",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "STORY",
+      "view": "STORY",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 390,
+      "height": 800,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 613,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "OVERVIEW",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_LOADOUT",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM_LOADOUT",
+      "view": "LOADOUT_CONFIRM",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM",
+      "view": "LOADOUT_CONFIRM",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 346,
+      "shortControls": 0
+    },
+    {
+      "label": "STORY",
+      "view": "STORY",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 346,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 320,
+      "height": 524,
+      "scale": "1",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 399,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_GROWTH",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "OVERVIEW",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 292,
+      "shortControls": 0
+    },
+    {
+      "label": "CHOOSE_LOADOUT",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 292,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM_LOADOUT",
+      "view": "LOADOUT_CONFIRM",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 244,
+      "shortControls": 0
+    },
+    {
+      "label": "CONFIRM",
+      "view": "LOADOUT_CONFIRM",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 244,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 292,
+      "shortControls": 0
+    },
+    {
+      "label": "GROWTH_TAB",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "STORY",
+      "view": "STORY",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "GROWTH",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_JOURNAL",
+      "view": "JOURNAL",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "OPEN_STORY",
+      "view": "STORY",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "NEXT_STORY",
+      "view": "STORY",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "CLOSE_STORY",
+      "view": "JOURNAL",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    },
+    {
+      "label": "BACK",
+      "view": "HUB",
+      "width": 320,
+      "height": 524,
+      "scale": "2",
+      "overflow": false,
+      "contentOverflow": false,
+      "contentHeight": 337,
+      "shortControls": 0
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "runs": [
+    {
+      "reproduction": {
+        "scope": "ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+        "case": {
+          "seed": 7,
+          "rosterSize": 0
+        },
+        "runtimeInitialInput": {
+          "worldId": "UR06_CYCLE_7_0",
+          "seed": 7,
+          "rulesetVersion": "NB-EQUIPMENT-1.0.0"
+        },
+        "normalSaveCreated": false,
+        "persisted": false,
+        "trace": [
+          {
+            "seq": 1,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 1,
+              "commandId": "UR06_MEMORY_1",
+              "expectedRevision": 0,
+              "operation": {
+                "kind": "OPENING_BEGIN"
+              }
+            },
+            "resultRevision": 1,
+            "events": [
+              {
+                "eventId": "N_event_a5a03b96282016c6178daf6bfcfb0043",
+                "seq": 1,
+                "causeCommandId": "UR06_MEMORY_1",
+                "kind": "STORY_RESULT_COMMITTED",
+                "payload": {
+                  "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                  "definitionId": "NBO_BEGIN",
+                  "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                  "causalResultIds": [
+                    "N_initial_identity_0060e36e3ad046be42faf74380eba396"
+                  ]
+                },
+                "encounterCount": null
+              },
+              {
+                "eventId": "N_event_eb365faadbe8049de40441b40e0e769d",
+                "seq": 2,
+                "causeCommandId": "UR06_MEMORY_1",
+                "kind": "KNOWLEDGE_RECORDED",
+                "payload": {
+                  "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                  "factId": "NBO_PURPOSE",
+                  "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                  "observationId": "N_observation_5f6c61369ed8a5f95c25770d4eae5518"
+                },
+                "encounterCount": null
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 1
+          },
+          {
+            "seq": 2,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 2,
+              "commandId": "UR06_MEMORY_2",
+              "expectedRevision": 1,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 2,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99"
+            },
+            "view": "STORY",
+            "revision": 2
+          },
+          {
+            "seq": 3,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 3,
+              "commandId": "UR06_MEMORY_3",
+              "expectedRevision": 2,
+              "operation": {
+                "kind": "STORY_NEXT"
+              }
+            },
+            "resultRevision": 3,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "NEXT_STORY"
+            },
+            "view": "STORY",
+            "revision": 3
+          },
+          {
+            "seq": 4,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 4,
+              "commandId": "UR06_MEMORY_4",
+              "expectedRevision": 3,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 4,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 4
+          },
+          {
+            "seq": 5,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 5,
+              "commandId": "UR06_MEMORY_5",
+              "expectedRevision": 4,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 5,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99"
+            },
+            "view": "STORY",
+            "revision": 5
+          },
+          {
+            "seq": 6,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 6,
+              "commandId": "UR06_MEMORY_6",
+              "expectedRevision": 5,
+              "operation": {
+                "kind": "STORY_NEXT"
+              }
+            },
+            "resultRevision": 6,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "NEXT_STORY"
+            },
+            "view": "STORY",
+            "revision": 6
+          },
+          {
+            "seq": 7,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 7,
+              "commandId": "UR06_MEMORY_7",
+              "expectedRevision": 6,
+              "operation": {
+                "kind": "STORY_NEXT"
+              }
+            },
+            "resultRevision": 7,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "NEXT_STORY"
+            },
+            "view": "STORY",
+            "revision": 7
+          },
+          {
+            "seq": 8,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 8,
+              "commandId": "UR06_MEMORY_8",
+              "expectedRevision": 7,
+              "operation": {
+                "kind": "STORY_NEXT"
+              }
+            },
+            "resultRevision": 8,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "NEXT_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 8
+          },
+          {
+            "seq": 9,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 9,
+              "commandId": "UR06_MEMORY_9",
+              "expectedRevision": 8,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 9,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99"
+            },
+            "view": "STORY",
+            "revision": 9
+          },
+          {
+            "seq": 10,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 10,
+              "commandId": "UR06_MEMORY_10",
+              "expectedRevision": 9,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 10,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "JOURNAL",
+            "revision": 10
+          },
+          {
+            "seq": 11,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 11,
+              "commandId": "UR06_MEMORY_11",
+              "expectedRevision": 10,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_e7b465c961da13c5c1572dab0cd090e6",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 11,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_e7b465c961da13c5c1572dab0cd090e6"
+            },
+            "view": "STORY",
+            "revision": 11
+          },
+          {
+            "seq": 12,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 12,
+              "commandId": "UR06_MEMORY_12",
+              "expectedRevision": 11,
+              "operation": {
+                "kind": "STORY_SKIP",
+                "entryId": "N_story_entry_e7b465c961da13c5c1572dab0cd090e6"
+              }
+            },
+            "resultRevision": 12,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "SKIP_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 12
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 12
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 12
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LEARN"
+            },
+            "view": "GROWTH",
+            "revision": 12
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 12
+          }
+        ],
+        "build": {
+          "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+          "bundleSha256": "8379b6bbfbb723ae52b46d646d470579529eaea6db54ef96bf5f0ede83cd59e1",
+          "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+          "componentDigests": {
+            "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+            "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+            "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+            "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+            "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+          }
+        }
+      },
+      "snapshot": {
+        "scope": "ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+        "rulesetVersion": null,
+        "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+        "runtimeStateCreated": true,
+        "gameRuntimeExecuted": true,
+        "normalSaveCreated": false,
+        "persisted": false,
+        "revision": 12,
+        "view": "HUB",
+        "nav": {
+          "scope": "ISOLATED_UI_PROTOTYPE_NAVIGATION_NOT_GAME_PROGRESS",
+          "view": "HUB",
+          "selectedSiteId": null,
+          "selectedItemId": null,
+          "trail": [],
+          "inputSeq": 0,
+          "resources": {
+            "hp": 985,
+            "sp": 121
+          },
+          "wallet": {
+            "col": 0,
+            "researchRemnants": 0
+          },
+          "ownedIds": [],
+          "rulesetVersion": null,
+          "commandExecution": false,
+          "normalSaveCreated": false
+        },
+        "selectedSiteId": null,
+        "site": {
+          "id": "B0",
+          "label": "魔界縁辺の拠点",
+          "depth": null,
+          "safe": true
+        },
+        "map": {
+          "current": "B0",
+          "nodes": [
+            {
+              "id": "B0",
+              "label": "魔界縁辺の拠点",
+              "depth": null,
+              "safe": true
+            },
+            {
+              "id": "D1_ENTRY",
+              "label": "王都の入口",
+              "depth": 1,
+              "safe": false
+            }
+          ],
+          "edges": [
+            {
+              "a": "B0",
+              "b": "D1_ENTRY",
+              "requiresFact": "NBO_PURPOSE"
+            }
+          ]
+        },
+        "moves": [
+          {
+            "id": "D1_ENTRY",
+            "label": "王都の入口",
+            "depth": 1,
+            "safe": false
+          }
+        ],
+        "investigations": [],
+        "encounters": [],
+        "encounterId": null,
+        "worldPanel": {
+          "scope": "OPENING_WORLD_PLAYER_VIEW",
+          "tick": 0,
+          "ctbCarry": 0,
+          "pauseReasons": [],
+          "b0Stock": 0,
+          "reportAvailable": false,
+          "report": null,
+          "optional": null,
+          "stateChanged": false,
+          "contact": {
+            "canTalk": false,
+            "fieldReport": null,
+            "report": null,
+            "medicine": 0,
+            "shop": null,
+            "treatment": 0
+          },
+          "canClaim": false,
+          "reasons": {
+            "WORLD_OBSERVE_SUPPLY": "NO_NEW_SUPPLY_REPORT",
+            "WORLD_CONTACT_SUPPLY": "SUPPLY_CONTACT_UNAVAILABLE",
+            "WORLD_BUY_MEDICINE": "SUPPLY_TRADE_UNAVAILABLE",
+            "WORLD_USE_MEDICINE": "SUPPLY_MEDICINE_REQUIRED",
+            "WORLD_CLAIM_SALVAGE": "OPTIONAL_CLAIM_UNAVAILABLE",
+            "WORLD_WAIT": null,
+            "CONFIRM_MEDICINE_BUY": "SUPPLY_TRADE_UNAVAILABLE",
+            "CONFIRM_MEDICINE_TREAT": "SUPPLY_MEDICINE_REQUIRED",
+            "CONFIRM_SALVAGE": "OPTIONAL_CLAIM_UNAVAILABLE"
+          }
+        },
+        "journal": {
+          "objective": "王都の入口へ向かう",
+          "completed": [
+            {
+              "id": "NBO_BEGIN",
+              "title": "旅の目的を確かめる"
+            }
+          ],
+          "story": {
+            "scope": "OBSERVED_OPENING_AND_CITY_ENTRY_NARRATIVE",
+            "rulesetVersion": "NB-EQUIPMENT-1.0.0",
+            "packageDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6",
+            "stateChanged": false,
+            "mode": "NORMAL",
+            "cursor": null,
+            "unreadCount": 0,
+            "entries": [
+              {
+                "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99",
+                "sceneId": "NBO_TEXT_BEGIN",
+                "sourceResultId": "N_initial_identity_0060e36e3ad046be42faf74380eba396",
+                "siteId": "B0",
+                "observedAtRevision": 0,
+                "title": "下り道の入口",
+                "objective": "魔界の下り道を調べる",
+                "channel": "SCENE",
+                "pages": [
+                  {
+                    "pageIndex": 0,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "魔王は、親友だった勇者を殺した。そして、その魂をShadowの魂へ縛り付けた。仇である魔王への道を求め、今は魔界縁辺の拠点にいる。ここから先は、陥没した王都へ下る道だ。",
+                    "seen": true
+                  },
+                  {
+                    "pageIndex": 1,
+                    "role": "PROTAGONIST",
+                    "speaker": "Shadow",
+                    "text": "魔王を追う。奪われた命の報いは、あいつに受けさせる。",
+                    "seen": true
+                  },
+                  {
+                    "pageIndex": 2,
+                    "role": "COMPANION_SOUL",
+                    "speaker": "同居する親友",
+                    "text": "声は届いているね。歩く身体は一つでも、ここにいる。",
+                    "seen": true
+                  },
+                  {
+                    "pageIndex": 3,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "Shadowは闇の力を持つ魔族のネクロマンサーであり、勇者でもある。武器を振るうのも術を結ぶのも、同じ一つの身体だ。親友の声は、その内側から届く。",
+                    "seen": true
+                  }
+                ],
+                "read": true,
+                "skipped": false,
+                "resumePage": 3
+              },
+              {
+                "entryId": "N_story_entry_e7b465c961da13c5c1572dab0cd090e6",
+                "sceneId": "NBO_TEXT_BEGIN_AFTER",
+                "sourceResultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                "siteId": "B0",
+                "observedAtRevision": 1,
+                "title": "王都へ",
+                "objective": "王都へ下り、通れる街道を調べる",
+                "channel": "SCENE",
+                "pages": [
+                  {
+                    "pageIndex": 0,
+                    "role": "PROTAGONIST",
+                    "speaker": "Shadow",
+                    "text": "まずは王都へ。通れる道を確かめる。",
+                    "seen": true
+                  },
+                  {
+                    "pageIndex": 1,
+                    "role": "COMPANION_SOUL",
+                    "speaker": "同居する親友",
+                    "text": "戻る道も見ておこう。進めなくなってからでは遅い。",
+                    "seen": true
+                  }
+                ],
+                "read": true,
+                "skipped": true,
+                "resumePage": 1
+              }
+            ]
+          }
+        },
+        "reading": null,
+        "growthPanel": {
+          "learned": [
+            {
+              "id": "NRA_HERO_ATTACK",
+              "name": "武器攻撃",
+              "description": "主人公が手にした武器で敵一体を攻撃する。",
+              "source": "HERO",
+              "sp": 0,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_HERO_DEFEND",
+              "name": "身構え",
+              "description": "主人公が自分への攻撃に備える。",
+              "source": "HERO",
+              "sp": 0,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_BIND",
+              "name": "縛魂の楔",
+              "description": "主人公が術式の楔で敵一体の動きを拘束する。",
+              "source": "NECROMANCY",
+              "sp": 12,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            }
+          ],
+          "loadout": {
+            "hero": [],
+            "necromancy": "NRA_BIND",
+            "free": null
+          },
+          "draft": {
+            "hero": [],
+            "necromancy": "NRA_BIND",
+            "free": null
+          },
+          "minimumLevel": 2,
+          "choices": {},
+          "lessons": [],
+          "saveReason": null,
+          "changed": false,
+          "tab": "LEARN",
+          "stats18": null
+        },
+        "simulation": {
+          "prngStates": {
+            "combat": 7
+          },
+          "worldTick": 0,
+          "combatCount": null,
+          "combatActionCount": null
+        },
+        "safe": true,
+        "hero": {
+          "name": "Shadow",
+          "resource": {
+            "hp": 985,
+            "sp": 121
+          },
+          "stats": {
+            "maxHp": 985,
+            "maxSp": 121,
+            "atk": 121,
+            "def": 121,
+            "agi": 9,
+            "dex": 13
+          },
+          "growth": {
+            "hero": {
+              "level": 1,
+              "xp": 0
+            },
+            "necromancy": {
+              "level": 1,
+              "xp": 0
+            }
+          }
+        },
+        "wallet": {
+          "col": 0,
+          "researchRemnants": 0
+        },
+        "expedition": {
+          "id": null,
+          "serial": 0,
+          "location": "SAFE",
+          "depth": 1,
+          "registeredSafeDepths": [
+            0
+          ],
+          "encounterSerial": 0,
+          "siteId": "B0",
+          "visitedSiteIds": [
+            "B0"
+          ],
+          "registeredSafeSiteIds": [
+            "B0"
+          ]
+        },
+        "battleSite": null,
+        "moveReasons": {
+          "D1_ENTRY": null
+        },
+        "formationReason": null,
+        "owned": [],
+        "deployedIds": [],
+        "formation": [],
+        "core": "DOMINION",
+        "items": [
+          {
+            "id": "N_equip_9c240198f7b691861cc17c83",
+            "slot": "WEAPON",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の剣",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "spRegen": 1,
+              "patk": 90,
+              "matk": 81,
+              "critRateBps": 380,
+              "critMultBps": 1450,
+              "pdef": 0,
+              "mdef": 0,
+              "guardBps": 0,
+              "agi": 1,
+              "dex": 2,
+              "poise": 0,
+              "ailmentResBps": 0,
+              "heavyResBps": 0,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_616bd3881046a47a0ee333c7",
+            "slot": "HEAD",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の兜",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 111,
+              "maxSp": 7,
+              "spRegen": 0,
+              "patk": 0,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 27,
+              "mdef": 26,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 3,
+              "poise": 0,
+              "ailmentResBps": 980,
+              "heavyResBps": 0,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_96073d47fca3e015bbc42e23",
+            "slot": "BODY",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の鎧",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 306,
+              "maxSp": 0,
+              "spRegen": 0,
+              "patk": 0,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 43,
+              "mdef": 26,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 0,
+              "poise": 25,
+              "ailmentResBps": 0,
+              "heavyResBps": 780,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_7f64f1598bae9270f9aaa5e9",
+            "slot": "ARM",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の籠手盾",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 139,
+              "maxSp": 0,
+              "spRegen": 0,
+              "patk": 10,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 37,
+              "mdef": 11,
+              "guardBps": 3135,
+              "agi": 0,
+              "dex": 0,
+              "poise": 34,
+              "ailmentResBps": 0,
+              "heavyResBps": 1066,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_3ebe2ead5575696ea3e0e9cb",
+            "slot": "ACCESSORY",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の護符",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 14,
+              "spRegen": 2,
+              "patk": 0,
+              "matk": 16,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 0,
+              "mdef": 11,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 0,
+              "poise": 0,
+              "ailmentResBps": 740,
+              "heavyResBps": 0,
+              "linkHpBps": 270,
+              "linkAtkBps": 135,
+              "linkDefBps": 200
+            },
+            "equipped": true
+          }
+        ],
+        "equippedWeapon": {
+          "id": "N_equip_9c240198f7b691861cc17c83",
+          "slot": "WEAPON",
+          "archetype": "BASTION",
+          "rarity": "COMMON",
+          "depth": 1,
+          "plusLevel": 0,
+          "name": "重装の剣",
+          "signaturePassive": null,
+          "stats": {
+            "maxHp": 0,
+            "maxSp": 0,
+            "spRegen": 1,
+            "patk": 90,
+            "matk": 81,
+            "critRateBps": 380,
+            "critMultBps": 1450,
+            "pdef": 0,
+            "mdef": 0,
+            "guardBps": 0,
+            "agi": 1,
+            "dex": 2,
+            "poise": 0,
+            "ailmentResBps": 0,
+            "heavyResBps": 0,
+            "linkHpBps": 0,
+            "linkAtkBps": 0,
+            "linkDefBps": 0
+          }
+        },
+        "selectedItem": null,
+        "pendingBody": null,
+        "battle": null,
+        "lastBattle": null,
+        "lastJourney": null,
+        "recoverReason": null,
+        "returnReason": "NOT_ON_EXPEDITION",
+        "notice": "",
+        "error": "",
+        "traceCount": 28,
+        "canBegin": false
+      }
+    },
+    {
+      "reproduction": {
+        "scope": "ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+        "case": {
+          "seed": 7,
+          "rosterSize": 1
+        },
+        "runtimeInitialInput": {
+          "worldId": "UR06_CYCLE_7_1",
+          "seed": 7,
+          "rulesetVersion": "NB-EQUIPMENT-1.0.0"
+        },
+        "normalSaveCreated": false,
+        "persisted": false,
+        "trace": [
+          {
+            "seq": 1,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 1,
+              "commandId": "UR06_MEMORY_1",
+              "expectedRevision": 0,
+              "operation": {
+                "kind": "OPENING_BEGIN"
+              }
+            },
+            "resultRevision": 1,
+            "events": [
+              {
+                "eventId": "N_event_772a92670646740568a5bc656259d8ba",
+                "seq": 1,
+                "causeCommandId": "UR06_MEMORY_1",
+                "kind": "STORY_RESULT_COMMITTED",
+                "payload": {
+                  "resultId": "N_story_result_789abee61df41116d1ea74b5bfc30ec9",
+                  "definitionId": "NBO_BEGIN",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "causalResultIds": [
+                    "N_initial_identity_bbce79e1a108c2c4a10293f94571bdf5"
+                  ]
+                },
+                "encounterCount": null
+              },
+              {
+                "eventId": "N_event_e728e3ebcf704f43fd626a35305d02df",
+                "seq": 2,
+                "causeCommandId": "UR06_MEMORY_1",
+                "kind": "KNOWLEDGE_RECORDED",
+                "payload": {
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "factId": "NBO_PURPOSE",
+                  "resultId": "N_story_result_789abee61df41116d1ea74b5bfc30ec9",
+                  "observationId": "N_observation_9415902f2512eeabdd95ff3d666eb797"
+                },
+                "encounterCount": null
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 2,
+              "commandId": "UR06_MEMORY_2",
+              "expectedRevision": 1,
+              "operation": {
+                "kind": "OPENING_MOVE",
+                "destinationId": "D1_ENTRY"
+              }
+            },
+            "resultRevision": 2,
+            "events": [
+              {
+                "eventId": "N_event_7668ab7183df993e800cd779f8f1d26a",
+                "seq": 3,
+                "causeCommandId": "UR06_MEMORY_2",
+                "kind": "ROUTE_REACHED",
+                "payload": {
+                  "resultId": "N_route_result_7bc9380437cfdd0a6c1947d36533100e",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "from": "B0",
+                  "destinationId": "D1_ENTRY",
+                  "depth": 1
+                },
+                "encounterCount": null
+              },
+              {
+                "eventId": "N_event_aa32e5ea8d7b6a7e1f562edd8d8ba86c",
+                "seq": 4,
+                "causeCommandId": "UR06_MEMORY_2",
+                "kind": "STORY_RESULT_COMMITTED",
+                "payload": {
+                  "resultId": "N_story_result_1e2149275c27fda548bf9f5899e278a8",
+                  "definitionId": "NBO_EDGE",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "causalResultIds": [
+                    "N_story_result_789abee61df41116d1ea74b5bfc30ec9",
+                    "N_route_result_7bc9380437cfdd0a6c1947d36533100e"
+                  ]
+                },
+                "encounterCount": null
+              },
+              {
+                "eventId": "N_event_88a26eb16874c47379b9bb727daae43b",
+                "seq": 5,
+                "causeCommandId": "UR06_MEMORY_2",
+                "kind": "KNOWLEDGE_RECORDED",
+                "payload": {
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "factId": "NBO_EDGE_REACHED",
+                  "resultId": "N_story_result_1e2149275c27fda548bf9f5899e278a8",
+                  "observationId": "N_observation_39c72dddf2f5eaa1f1a45ad45cdbe9f2"
+                },
+                "encounterCount": null
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 3,
+              "commandId": "UR06_MEMORY_3",
+              "expectedRevision": 2,
+              "operation": {
+                "kind": "OPENING_ENCOUNTER",
+                "definitionId": "NBO_ENCOUNTER_FIRST"
+              }
+            },
+            "resultRevision": 3,
+            "events": []
+          },
+          {
+            "seq": 4,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 4,
+              "commandId": "UR06_MEMORY_4",
+              "expectedRevision": 3,
+              "operation": {
+                "kind": "ACT_TACTICAL",
+                "abilityId": "NRA_HERO_ATTACK",
+                "targetId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                "directive": null,
+                "policyChanges": {}
+              }
+            },
+            "resultRevision": 4,
+            "events": [
+              {
+                "eventId": "N_event_32d09e2c40aee1921544a89b180ca225",
+                "seq": 6,
+                "causeCommandId": "UR06_MEMORY_4",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "targetId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                  "abilityId": "NRA_HERO_ATTACK",
+                  "opportunitySeq": 1,
+                  "reason": "PLAYER",
+                  "fallbackReason": null,
+                  "spCost": 0,
+                  "damage": 184,
+                  "effective": true
+                },
+                "encounterCount": 0
+              }
+            ]
+          },
+          {
+            "seq": 5,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 5,
+              "commandId": "UR06_MEMORY_5",
+              "expectedRevision": 4,
+              "operation": {
+                "kind": "ADVANCE"
+              }
+            },
+            "resultRevision": 5,
+            "events": [
+              {
+                "eventId": "N_event_529a97c34db4e7c39a15ddacdc5b93c7",
+                "seq": 7,
+                "causeCommandId": "UR06_MEMORY_5",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                  "targetId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "abilityId": "ENEMY_ATTACK",
+                  "damage": 102,
+                  "effective": true
+                },
+                "encounterCount": 0
+              }
+            ]
+          },
+          {
+            "seq": 6,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 6,
+              "commandId": "UR06_MEMORY_6",
+              "expectedRevision": 5,
+              "operation": {
+                "kind": "ACT_TACTICAL",
+                "abilityId": "NRA_HERO_ATTACK",
+                "targetId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                "directive": null,
+                "policyChanges": {}
+              }
+            },
+            "resultRevision": 6,
+            "events": [
+              {
+                "eventId": "N_event_33ebd941119c1dd6883d243c69ec7eb6",
+                "seq": 8,
+                "causeCommandId": "UR06_MEMORY_6",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "targetId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                  "abilityId": "NRA_HERO_ATTACK",
+                  "opportunitySeq": 2,
+                  "reason": "PLAYER",
+                  "fallbackReason": null,
+                  "spCost": 0,
+                  "damage": 117,
+                  "effective": true
+                },
+                "encounterCount": 27
+              }
+            ]
+          },
+          {
+            "seq": 7,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 7,
+              "commandId": "UR06_MEMORY_7",
+              "expectedRevision": 6,
+              "operation": {
+                "kind": "ADVANCE"
+              }
+            },
+            "resultRevision": 7,
+            "events": [
+              {
+                "eventId": "N_event_036e95c4693bb19f2cb44bb754cd8344",
+                "seq": 9,
+                "causeCommandId": "UR06_MEMORY_7",
+                "kind": "ENEMY_PREPARED",
+                "payload": {
+                  "actorId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                  "kind": "HEAVY",
+                  "targetId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "resolveAt": 84
+                },
+                "encounterCount": 48
+              }
+            ]
+          },
+          {
+            "seq": 8,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 8,
+              "commandId": "UR06_MEMORY_8",
+              "expectedRevision": 7,
+              "operation": {
+                "kind": "ACT_TACTICAL",
+                "abilityId": "NRA_HERO_ATTACK",
+                "targetId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                "directive": null,
+                "policyChanges": {}
+              }
+            },
+            "resultRevision": 8,
+            "events": [
+              {
+                "eventId": "N_event_4c706dcf3efda526a58876ddf1b3ddd5",
+                "seq": 10,
+                "causeCommandId": "UR06_MEMORY_8",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "targetId": "N_enemy_d4a073663264c7b3375fa17209bd4fd4",
+                  "abilityId": "NRA_HERO_ATTACK",
+                  "opportunitySeq": 3,
+                  "reason": "PLAYER",
+                  "fallbackReason": null,
+                  "spCost": 0,
+                  "damage": 62,
+                  "effective": true
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_f4ae877115082b9cde542e6e3d9cde7a",
+                "seq": 11,
+                "causeCommandId": "UR06_MEMORY_8",
+                "kind": "GROWTH_GRANTED",
+                "payload": {
+                  "rewardId": "N_reward_d4a073663264c7b3375fa17209bd4fd4",
+                  "preAcquisitionOwnedIds": [],
+                  "grants": [
+                    {
+                      "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                      "track": "HERO",
+                      "before": {
+                        "level": 1,
+                        "xp": 0
+                      },
+                      "after": {
+                        "level": 2,
+                        "xp": 150
+                      },
+                      "cap": 10,
+                      "discardedXp": 0
+                    },
+                    {
+                      "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                      "track": "NECROMANCY",
+                      "before": {
+                        "level": 1,
+                        "xp": 0
+                      },
+                      "after": {
+                        "level": 2,
+                        "xp": 150
+                      },
+                      "cap": 10,
+                      "discardedXp": 0
+                    }
+                  ]
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_936d3b2989aa96bde302df8d9cf854c2",
+                "seq": 12,
+                "causeCommandId": "UR06_MEMORY_8",
+                "kind": "EQUIPMENT_DROPPED",
+                "payload": {
+                  "encounterId": "N_encounter_772a92670646740568a5bc656259d8ba",
+                  "item": {
+                    "id": "N_equip_e7faf7c250fef28fd84914de",
+                    "slot": "ARM",
+                    "archetype": "EXECUTIONER",
+                    "rarity": "COMMON",
+                    "depth": 1,
+                    "plusLevel": 0,
+                    "name": "剛撃の籠手盾",
+                    "signaturePassive": null,
+                    "stats": {
+                      "maxHp": 112,
+                      "maxSp": 0,
+                      "spRegen": 0,
+                      "patk": 13,
+                      "matk": 0,
+                      "critRateBps": 0,
+                      "critMultBps": 0,
+                      "pdef": 29,
+                      "mdef": 12,
+                      "guardBps": 2850,
+                      "agi": 0,
+                      "dex": 0,
+                      "poise": 23,
+                      "ailmentResBps": 0,
+                      "heavyResBps": 902,
+                      "linkHpBps": 0,
+                      "linkAtkBps": 0,
+                      "linkDefBps": 0
+                    }
+                  },
+                  "autoDismantled": false
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_ba541269f1dcd6eda28a605f85de5f62",
+                "seq": 13,
+                "causeCommandId": "UR06_MEMORY_8",
+                "kind": "COMBAT_SETTLED",
+                "payload": {
+                  "encounterId": "N_encounter_772a92670646740568a5bc656259d8ba",
+                  "outcome": "VICTORY",
+                  "objective": "DEFEAT"
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_c8f0c7fceffa73e3d7d2766662e4c06c",
+                "seq": 14,
+                "causeCommandId": "UR06_MEMORY_8",
+                "kind": "STORY_RESULT_COMMITTED",
+                "payload": {
+                  "resultId": "N_story_result_c43263767943c7f67d8c6aed5c0db153",
+                  "definitionId": "NBO_FIRST",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "causalResultIds": [
+                    "N_story_result_1e2149275c27fda548bf9f5899e278a8",
+                    "N_victory_d4a073663264c7b3375fa17209bd4fd4"
+                  ]
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_f8fd8184763e41f6b85d3cbee235ffc1",
+                "seq": 15,
+                "causeCommandId": "UR06_MEMORY_8",
+                "kind": "KNOWLEDGE_RECORDED",
+                "payload": {
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "factId": "NBO_FIRST_VICTORY",
+                  "resultId": "N_story_result_c43263767943c7f67d8c6aed5c0db153",
+                  "observationId": "N_observation_4ac8cf41b15106f9ec9e40c2fd9aa124"
+                },
+                "encounterCount": 54
+              }
+            ]
+          },
+          {
+            "seq": 9,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 9,
+              "commandId": "UR06_MEMORY_9",
+              "expectedRevision": 8,
+              "operation": {
+                "kind": "ACQUIRE",
+                "opportunityId": "N_opportunity_d4a073663264c7b3375fa17209bd4fd4",
+                "choice": "ACQUIRE"
+              }
+            },
+            "resultRevision": 9,
+            "events": [
+              {
+                "eventId": "N_event_306e60bfe0d87aa3b6e20e7a1fdce5c0",
+                "seq": 16,
+                "causeCommandId": "UR06_MEMORY_9",
+                "kind": "ACQUISITION_RESOLVED",
+                "payload": {
+                  "opportunityId": "N_opportunity_d4a073663264c7b3375fa17209bd4fd4",
+                  "bodyId": "N_body_d4a073663264c7b3375fa17209bd4fd4",
+                  "encounterId": "N_encounter_772a92670646740568a5bc656259d8ba",
+                  "victoryResultId": "N_victory_d4a073663264c7b3375fa17209bd4fd4",
+                  "speciesId": "NRS_WOLF",
+                  "choice": "ACQUIRE",
+                  "individualId": "N_individual_099287efebfb7b2347e05b728f1b03da"
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_59702af5fa6a9710b4a6a85a28a5f60b",
+                "seq": 17,
+                "causeCommandId": "UR06_MEMORY_9",
+                "kind": "STORY_RESULT_COMMITTED",
+                "payload": {
+                  "resultId": "N_story_result_caf6f67a711cbf52715d0f129f29f1fd",
+                  "definitionId": "NBO_DECIDE",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "causalResultIds": [
+                    "N_story_result_c43263767943c7f67d8c6aed5c0db153",
+                    "N_event_306e60bfe0d87aa3b6e20e7a1fdce5c0"
+                  ]
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_f9752897ad11a629c16b4d7c8b9780e9",
+                "seq": 18,
+                "causeCommandId": "UR06_MEMORY_9",
+                "kind": "KNOWLEDGE_RECORDED",
+                "payload": {
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "factId": "NBO_BODY_DECIDED",
+                  "resultId": "N_story_result_caf6f67a711cbf52715d0f129f29f1fd",
+                  "observationId": "N_observation_6aecd4b2e65ee6400c1338d55fefa695"
+                },
+                "encounterCount": 54
+              }
+            ]
+          },
+          {
+            "seq": 10,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 10,
+              "commandId": "UR06_MEMORY_10",
+              "expectedRevision": 9,
+              "operation": {
+                "kind": "RETURN"
+              }
+            },
+            "resultRevision": 10,
+            "events": [
+              {
+                "eventId": "N_event_fb268adaecf1929dd147b2c783bd1d73",
+                "seq": 19,
+                "causeCommandId": "UR06_MEMORY_10",
+                "kind": "ROUTE_REACHED",
+                "payload": {
+                  "resultId": "N_route_result_b983f30625b1506b36e1804d761de681",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "from": "D1_ENTRY",
+                  "destinationId": "B0",
+                  "depth": null
+                },
+                "encounterCount": 54
+              }
+            ]
+          },
+          {
+            "seq": 11,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 11,
+              "commandId": "UR06_MEMORY_11",
+              "expectedRevision": 10,
+              "operation": {
+                "kind": "RECOVER"
+              }
+            },
+            "resultRevision": 11,
+            "events": []
+          },
+          {
+            "seq": 12,
+            "source": "INITIALIZATION",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 12,
+              "commandId": "UR06_MEMORY_12",
+              "expectedRevision": 11,
+              "operation": {
+                "kind": "PREPARE",
+                "deployedIds": [
+                  "N_individual_099287efebfb7b2347e05b728f1b03da"
+                ],
+                "core": "DOMINION"
+              }
+            },
+            "resultRevision": 12,
+            "events": [
+              {
+                "eventId": "N_event_6a01c4323f4a2b0dc2cbc9ee8f97c18b",
+                "seq": 20,
+                "causeCommandId": "UR06_MEMORY_12",
+                "kind": "PARTY_PREPARED",
+                "payload": {
+                  "deployedIds": [
+                    "N_individual_099287efebfb7b2347e05b728f1b03da"
+                  ],
+                  "core": "DOMINION"
+                },
+                "encounterCount": 54
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 12
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LEARN"
+            },
+            "view": "GROWTH",
+            "revision": 12
+          },
+          {
+            "seq": 13,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 13,
+              "commandId": "UR06_MEMORY_13",
+              "expectedRevision": 12,
+              "operation": {
+                "kind": "TRAIN",
+                "lessonId": "HERO"
+              }
+            },
+            "resultRevision": 13,
+            "events": [
+              {
+                "eventId": "N_event_b4af08619bb7b0bffe454360c3fdd2d9",
+                "seq": 21,
+                "causeCommandId": "UR06_MEMORY_13",
+                "kind": "ABILITY_LEARNED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "abilityId": "NRA_HERO_BREAK",
+                  "sourceResultId": "N_lesson_ee8c2c725969d2ccf1a777b0df06553c"
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_0bc5aa638414823fd029897e0d24ae31",
+                "seq": 22,
+                "causeCommandId": "UR06_MEMORY_13",
+                "kind": "ABILITY_LEARNED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "abilityId": "NRA_HERO_GUARD",
+                  "sourceResultId": "N_lesson_ee8c2c725969d2ccf1a777b0df06553c"
+                },
+                "encounterCount": 54
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "TRAIN",
+              "lessonId": "HERO"
+            },
+            "view": "GROWTH",
+            "revision": 13
+          },
+          {
+            "seq": 14,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 14,
+              "commandId": "UR06_MEMORY_14",
+              "expectedRevision": 13,
+              "operation": {
+                "kind": "TRAIN",
+                "lessonId": "CORE"
+              }
+            },
+            "resultRevision": 14,
+            "events": [
+              {
+                "eventId": "N_event_aa2d90480eb20bc4f1e97ef083ea2673",
+                "seq": 23,
+                "causeCommandId": "UR06_MEMORY_14",
+                "kind": "ABILITY_LEARNED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "abilityId": "NRA_DOMINION",
+                  "sourceResultId": "N_lesson_063dd73ac300b8182e19bcfd64374910"
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_fde7732206536daf31f8e18ad67cbe45",
+                "seq": 24,
+                "causeCommandId": "UR06_MEMORY_14",
+                "kind": "ABILITY_LEARNED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "abilityId": "NRA_BINDING",
+                  "sourceResultId": "N_lesson_063dd73ac300b8182e19bcfd64374910"
+                },
+                "encounterCount": 54
+              },
+              {
+                "eventId": "N_event_2c6c84e29d3b9642f2a75dd9fd5562d2",
+                "seq": 25,
+                "causeCommandId": "UR06_MEMORY_14",
+                "kind": "ABILITY_LEARNED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "abilityId": "NRA_WARD",
+                  "sourceResultId": "N_lesson_063dd73ac300b8182e19bcfd64374910"
+                },
+                "encounterCount": 54
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "TRAIN",
+              "lessonId": "CORE"
+            },
+            "view": "GROWTH",
+            "revision": 14
+          },
+          {
+            "seq": 15,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 15,
+              "commandId": "UR06_MEMORY_15",
+              "expectedRevision": 14,
+              "operation": {
+                "kind": "TRAIN",
+                "lessonId": "RESONANCE"
+              }
+            },
+            "resultRevision": 15,
+            "events": [
+              {
+                "eventId": "N_event_f2d8052f8a39ff86c5c59c5790ba2a33",
+                "seq": 26,
+                "causeCommandId": "UR06_MEMORY_15",
+                "kind": "ABILITY_LEARNED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "abilityId": "NRA_RESONANCE",
+                  "sourceResultId": "N_lesson_e244626dfb55c92839202050056247d0"
+                },
+                "encounterCount": 54
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "TRAIN",
+              "lessonId": "RESONANCE"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_LOADOUT",
+              "slot": "hero",
+              "id": "NRA_HERO_BREAK"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CONFIRM_LOADOUT"
+            },
+            "view": "LOADOUT_CONFIRM",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_LOADOUT",
+              "slot": "hero",
+              "id": "NRA_HERO_BREAK"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_LOADOUT",
+              "slot": "free",
+              "id": "NRA_RESONANCE"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "OVERVIEW"
+            },
+            "view": "GROWTH",
+            "revision": 15
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 15
+          },
+          {
+            "seq": 16,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 16,
+              "commandId": "UR06_MEMORY_16",
+              "expectedRevision": 15,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 16,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7"
+            },
+            "view": "STORY",
+            "revision": 16
+          },
+          {
+            "seq": 17,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 17,
+              "commandId": "UR06_MEMORY_17",
+              "expectedRevision": 16,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 17,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 17
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 17
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 17
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CONFIRM_LOADOUT"
+            },
+            "view": "LOADOUT_CONFIRM",
+            "revision": 17
+          },
+          {
+            "seq": 18,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 18,
+              "commandId": "UR06_MEMORY_18",
+              "expectedRevision": 17,
+              "operation": {
+                "kind": "PREPARE_TACTICS",
+                "loadout": {
+                  "hero": [
+                    "NRA_HERO_BREAK"
+                  ],
+                  "necromancy": "NRA_BIND",
+                  "free": "NRA_RESONANCE"
+                },
+                "policies": {}
+              }
+            },
+            "resultRevision": 18,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "APPLY_LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_MAP"
+            },
+            "view": "MAP",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "SELECT_SITE",
+              "siteId": "D1_ENTRY"
+            },
+            "view": "MAP",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_PREPARATION"
+            },
+            "view": "PREPARATION",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 18
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "PREPARATION",
+            "revision": 18
+          },
+          {
+            "seq": 19,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 19,
+              "commandId": "UR06_MEMORY_19",
+              "expectedRevision": 18,
+              "operation": {
+                "kind": "OPENING_MOVE",
+                "destinationId": "D1_ENTRY"
+              }
+            },
+            "resultRevision": 19,
+            "events": [
+              {
+                "eventId": "N_event_e0d67d0ed68c6da45cb8b1d556b8f159",
+                "seq": 27,
+                "causeCommandId": "UR06_MEMORY_19",
+                "kind": "ROUTE_REACHED",
+                "payload": {
+                  "resultId": "N_route_result_72312c8f52a01bf9d7d120af954352c5",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "from": "B0",
+                  "destinationId": "D1_ENTRY",
+                  "depth": 1
+                },
+                "encounterCount": null
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "DEPART"
+            },
+            "view": "FIELD",
+            "revision": 19
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "ENCOUNTER",
+              "id": "NBO_ENCOUNTER_WOLF_REVISIT"
+            },
+            "view": "ENCOUNTER_CONFIRM",
+            "revision": 19
+          },
+          {
+            "seq": 20,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 20,
+              "commandId": "UR06_MEMORY_20",
+              "expectedRevision": 19,
+              "operation": {
+                "kind": "OPENING_ENCOUNTER",
+                "definitionId": "NBO_ENCOUNTER_WOLF_REVISIT"
+              }
+            },
+            "resultRevision": 20,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "START_BATTLE"
+            },
+            "view": "BATTLE",
+            "revision": 20
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BATTLE_PANEL",
+              "panel": "SKILLS"
+            },
+            "view": "SKILLS",
+            "revision": 20
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "SELECT_ABILITY",
+              "id": "NRA_HERO_BREAK"
+            },
+            "view": "TARGET",
+            "revision": 20
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BATTLE_PANEL",
+              "panel": "DIRECTIVE"
+            },
+            "view": "DIRECTIVE",
+            "revision": 20
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "ATTACH_DIRECTIVE",
+              "actorId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+              "abilityId": "NRA_PURSUIT",
+              "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900"
+            },
+            "view": "TARGET",
+            "revision": 20
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 20
+          },
+          {
+            "seq": 21,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 21,
+              "commandId": "UR06_MEMORY_21",
+              "expectedRevision": 20,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 21,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7"
+            },
+            "view": "STORY",
+            "revision": 21
+          },
+          {
+            "seq": 22,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 22,
+              "commandId": "UR06_MEMORY_22",
+              "expectedRevision": 21,
+              "operation": {
+                "kind": "STORY_NEXT"
+              }
+            },
+            "resultRevision": 22,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "NEXT_STORY"
+            },
+            "view": "STORY",
+            "revision": 22
+          },
+          {
+            "seq": 23,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 23,
+              "commandId": "UR06_MEMORY_23",
+              "expectedRevision": 22,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 23,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 23
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "TARGET",
+            "revision": 23
+          },
+          {
+            "seq": 24,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 24,
+              "commandId": "UR06_MEMORY_24",
+              "expectedRevision": 23,
+              "operation": {
+                "kind": "ACT_TACTICAL",
+                "abilityId": "NRA_HERO_BREAK",
+                "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                "directive": {
+                  "actorId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+                  "abilityId": "NRA_PURSUIT",
+                  "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900"
+                },
+                "policyChanges": {}
+              }
+            },
+            "resultRevision": 24,
+            "events": [
+              {
+                "eventId": "N_event_b4faa27c02f9a39bfbe757655eeacbe9",
+                "seq": 28,
+                "causeCommandId": "UR06_MEMORY_24",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                  "abilityId": "NRA_HERO_BREAK",
+                  "opportunitySeq": 1,
+                  "reason": "PLAYER",
+                  "fallbackReason": null,
+                  "spCost": 15,
+                  "damage": 181,
+                  "effective": true
+                },
+                "encounterCount": 0
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "ACT"
+            },
+            "view": "BATTLE",
+            "revision": 24
+          },
+          {
+            "seq": 25,
+            "source": "AUTOMATIC",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 25,
+              "commandId": "UR06_MEMORY_25",
+              "expectedRevision": 24,
+              "operation": {
+                "kind": "ADVANCE"
+              }
+            },
+            "resultRevision": 25,
+            "events": [
+              {
+                "eventId": "N_event_7930260edfd8e3be7c3b913ca0ecf4e7",
+                "seq": 29,
+                "causeCommandId": "UR06_MEMORY_25",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+                  "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                  "abilityId": "NRA_PURSUIT",
+                  "opportunitySeq": 1,
+                  "reason": "RESERVATION",
+                  "fallbackReason": null,
+                  "spCost": 12,
+                  "damage": 22,
+                  "effective": true
+                },
+                "encounterCount": 0
+              }
+            ]
+          },
+          {
+            "seq": 26,
+            "source": "AUTOMATIC",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 26,
+              "commandId": "UR06_MEMORY_26",
+              "expectedRevision": 25,
+              "operation": {
+                "kind": "ADVANCE"
+              }
+            },
+            "resultRevision": 26,
+            "events": [
+              {
+                "eventId": "N_event_95f43b4e5591616f97c444ec2df3033c",
+                "seq": 30,
+                "causeCommandId": "UR06_MEMORY_26",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                  "targetId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+                  "abilityId": "ENEMY_ATTACK",
+                  "damage": 154,
+                  "effective": true
+                },
+                "encounterCount": 0
+              }
+            ]
+          },
+          {
+            "seq": 27,
+            "source": "AUTOMATIC",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 27,
+              "commandId": "UR06_MEMORY_27",
+              "expectedRevision": 26,
+              "operation": {
+                "kind": "ADVANCE"
+              }
+            },
+            "resultRevision": 27,
+            "events": [
+              {
+                "eventId": "N_event_da0893e0b9bbfe29bb8f15c8304ec229",
+                "seq": 31,
+                "causeCommandId": "UR06_MEMORY_27",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+                  "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                  "abilityId": "NRA_PURSUIT",
+                  "opportunitySeq": 2,
+                  "reason": "SPECIES_PURSUIT",
+                  "fallbackReason": null,
+                  "spCost": 12,
+                  "damage": 22,
+                  "effective": true
+                },
+                "encounterCount": 32
+              }
+            ]
+          },
+          {
+            "seq": 28,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 28,
+              "commandId": "UR06_MEMORY_28",
+              "expectedRevision": 27,
+              "operation": {
+                "kind": "ACT_TACTICAL",
+                "abilityId": "NRA_HERO_ATTACK",
+                "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                "directive": null,
+                "policyChanges": {}
+              }
+            },
+            "resultRevision": 28,
+            "events": [
+              {
+                "eventId": "N_event_c6034b435d3fdbaa46ba0263ce550c0c",
+                "seq": 32,
+                "causeCommandId": "UR06_MEMORY_28",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                  "abilityId": "NRA_HERO_ATTACK",
+                  "opportunitySeq": 2,
+                  "reason": "PLAYER",
+                  "fallbackReason": null,
+                  "spCost": 0,
+                  "damage": 115,
+                  "effective": true
+                },
+                "encounterCount": 33
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "ACT",
+              "abilityId": "NRA_HERO_ATTACK"
+            },
+            "view": "BATTLE",
+            "revision": 28
+          },
+          {
+            "seq": 29,
+            "source": "AUTOMATIC",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 29,
+              "commandId": "UR06_MEMORY_29",
+              "expectedRevision": 28,
+              "operation": {
+                "kind": "ADVANCE"
+              }
+            },
+            "resultRevision": 29,
+            "events": [
+              {
+                "eventId": "N_event_9f81e84714ed34b609f66ba26837af9f",
+                "seq": 33,
+                "causeCommandId": "UR06_MEMORY_29",
+                "kind": "ENEMY_PREPARED",
+                "payload": {
+                  "actorId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                  "kind": "HEAVY",
+                  "targetId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+                  "resolveAt": 84
+                },
+                "encounterCount": 48
+              }
+            ]
+          },
+          {
+            "seq": 30,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 30,
+              "commandId": "UR06_MEMORY_30",
+              "expectedRevision": 29,
+              "operation": {
+                "kind": "ACT_TACTICAL",
+                "abilityId": "NRA_HERO_ATTACK",
+                "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                "directive": null,
+                "policyChanges": {}
+              }
+            },
+            "resultRevision": 30,
+            "events": [
+              {
+                "eventId": "N_event_bfdb9e3365b2edfba8344afa94285768",
+                "seq": 34,
+                "causeCommandId": "UR06_MEMORY_30",
+                "kind": "ACTION_RESOLVED",
+                "payload": {
+                  "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900",
+                  "abilityId": "NRA_HERO_ATTACK",
+                  "opportunitySeq": 3,
+                  "reason": "PLAYER",
+                  "fallbackReason": null,
+                  "spCost": 0,
+                  "damage": 23,
+                  "effective": true
+                },
+                "encounterCount": 55
+              },
+              {
+                "eventId": "N_event_702409c9e8a3a3496e8779be890ab3e0",
+                "seq": 35,
+                "causeCommandId": "UR06_MEMORY_30",
+                "kind": "GROWTH_GRANTED",
+                "payload": {
+                  "rewardId": "N_reward_d513a2e555c05bf42a6c4d1d7efac900",
+                  "preAcquisitionOwnedIds": [
+                    "N_individual_099287efebfb7b2347e05b728f1b03da"
+                  ],
+                  "grants": [
+                    {
+                      "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                      "track": "HERO",
+                      "before": {
+                        "level": 2,
+                        "xp": 150
+                      },
+                      "after": {
+                        "level": 3,
+                        "xp": 200
+                      },
+                      "cap": 10,
+                      "discardedXp": 0
+                    },
+                    {
+                      "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                      "track": "NECROMANCY",
+                      "before": {
+                        "level": 2,
+                        "xp": 150
+                      },
+                      "after": {
+                        "level": 3,
+                        "xp": 200
+                      },
+                      "cap": 10,
+                      "discardedXp": 0
+                    },
+                    {
+                      "recipientId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+                      "track": "INDIVIDUAL",
+                      "before": {
+                        "level": 1,
+                        "xp": 0
+                      },
+                      "after": {
+                        "level": 2,
+                        "xp": 150
+                      },
+                      "cap": 10,
+                      "discardedXp": 0
+                    }
+                  ]
+                },
+                "encounterCount": 55
+              },
+              {
+                "eventId": "N_event_6be427e52312d6fe6aa2cdbb8aceb630",
+                "seq": 36,
+                "causeCommandId": "UR06_MEMORY_30",
+                "kind": "EQUIPMENT_DROPPED",
+                "payload": {
+                  "encounterId": "N_encounter_e728e3ebcf704f43fd626a35305d02df",
+                  "item": {
+                    "id": "N_equip_fc0fee6d69cc5a75ac9b9168",
+                    "slot": "ACCESSORY",
+                    "archetype": "BASTION",
+                    "rarity": "COMMON",
+                    "depth": 1,
+                    "plusLevel": 0,
+                    "name": "重装の護符",
+                    "signaturePassive": null,
+                    "stats": {
+                      "maxHp": 0,
+                      "maxSp": 14,
+                      "spRegen": 2,
+                      "patk": 0,
+                      "matk": 16,
+                      "critRateBps": 0,
+                      "critMultBps": 0,
+                      "pdef": 0,
+                      "mdef": 11,
+                      "guardBps": 0,
+                      "agi": 0,
+                      "dex": 0,
+                      "poise": 0,
+                      "ailmentResBps": 740,
+                      "heavyResBps": 0,
+                      "linkHpBps": 270,
+                      "linkAtkBps": 135,
+                      "linkDefBps": 200
+                    }
+                  },
+                  "autoDismantled": false
+                },
+                "encounterCount": 55
+              },
+              {
+                "eventId": "N_event_6a47451830502b8ca1eeab3b196867c9",
+                "seq": 37,
+                "causeCommandId": "UR06_MEMORY_30",
+                "kind": "COMBAT_SETTLED",
+                "payload": {
+                  "encounterId": "N_encounter_e728e3ebcf704f43fd626a35305d02df",
+                  "outcome": "VICTORY",
+                  "objective": "DEFEAT"
+                },
+                "encounterCount": 55
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "ACT",
+              "abilityId": "NRA_HERO_ATTACK"
+            },
+            "view": "RESULT",
+            "revision": 30
+          },
+          {
+            "seq": 31,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 31,
+              "commandId": "UR06_MEMORY_31",
+              "expectedRevision": 30,
+              "operation": {
+                "kind": "ACQUIRE",
+                "opportunityId": "N_opportunity_d513a2e555c05bf42a6c4d1d7efac900",
+                "choice": "MATERIAL"
+              }
+            },
+            "resultRevision": 31,
+            "events": [
+              {
+                "eventId": "N_event_ffcb13fd80f75f25fccbcf5827e5d496",
+                "seq": 38,
+                "causeCommandId": "UR06_MEMORY_31",
+                "kind": "ACQUISITION_RESOLVED",
+                "payload": {
+                  "opportunityId": "N_opportunity_d513a2e555c05bf42a6c4d1d7efac900",
+                  "bodyId": "N_body_d513a2e555c05bf42a6c4d1d7efac900",
+                  "encounterId": "N_encounter_e728e3ebcf704f43fd626a35305d02df",
+                  "victoryResultId": "N_victory_d513a2e555c05bf42a6c4d1d7efac900",
+                  "speciesId": "NRS_WOLF",
+                  "choice": "MATERIAL",
+                  "individualId": null
+                },
+                "encounterCount": 55
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_BODY",
+              "choice": "MATERIAL"
+            },
+            "view": "FIELD",
+            "revision": 31
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "RETURN_CONFIRM"
+            },
+            "view": "RETURN_CONFIRM",
+            "revision": 31
+          },
+          {
+            "seq": 32,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 32,
+              "commandId": "UR06_MEMORY_32",
+              "expectedRevision": 31,
+              "operation": {
+                "kind": "RETURN"
+              }
+            },
+            "resultRevision": 32,
+            "events": [
+              {
+                "eventId": "N_event_78646bfe64741459118356f939097b02",
+                "seq": 39,
+                "causeCommandId": "UR06_MEMORY_32",
+                "kind": "ROUTE_REACHED",
+                "payload": {
+                  "resultId": "N_route_result_b0e0889afa0a510a6ab9c547b498ad16",
+                  "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "from": "D1_ENTRY",
+                  "destinationId": "B0",
+                  "depth": null
+                },
+                "encounterCount": 55
+              }
+            ]
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "RETURN"
+            },
+            "view": "JOURNEY_RESULT",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_JOURNEY"
+            },
+            "view": "HUB",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LEARN"
+            },
+            "view": "GROWTH",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_LOADOUT",
+              "slot": "hero",
+              "id": "NRA_HERO_GUARD"
+            },
+            "view": "GROWTH",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CONFIRM_LOADOUT"
+            },
+            "view": "LOADOUT_CONFIRM",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "OVERVIEW"
+            },
+            "view": "GROWTH",
+            "revision": 32
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 32
+          },
+          {
+            "seq": 33,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 33,
+              "commandId": "UR06_MEMORY_33",
+              "expectedRevision": 32,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 33,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7"
+            },
+            "view": "STORY",
+            "revision": 33
+          },
+          {
+            "seq": 34,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 34,
+              "commandId": "UR06_MEMORY_34",
+              "expectedRevision": 33,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 34,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LEARN"
+            },
+            "view": "GROWTH",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_LOADOUT",
+              "slot": "hero",
+              "id": "NRA_HERO_GUARD"
+            },
+            "view": "GROWTH",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CONFIRM_LOADOUT"
+            },
+            "view": "LOADOUT_CONFIRM",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "OVERVIEW"
+            },
+            "view": "GROWTH",
+            "revision": 34
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 34
+          },
+          {
+            "seq": 35,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 35,
+              "commandId": "UR06_MEMORY_35",
+              "expectedRevision": 34,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 35,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7"
+            },
+            "view": "STORY",
+            "revision": 35
+          },
+          {
+            "seq": 36,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 36,
+              "commandId": "UR06_MEMORY_36",
+              "expectedRevision": 35,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 36,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LEARN"
+            },
+            "view": "GROWTH",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_LOADOUT",
+              "slot": "hero",
+              "id": "NRA_HERO_GUARD"
+            },
+            "view": "GROWTH",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CONFIRM_LOADOUT"
+            },
+            "view": "LOADOUT_CONFIRM",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "OVERVIEW"
+            },
+            "view": "GROWTH",
+            "revision": 36
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 36
+          },
+          {
+            "seq": 37,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 37,
+              "commandId": "UR06_MEMORY_37",
+              "expectedRevision": 36,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 37,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7"
+            },
+            "view": "STORY",
+            "revision": 37
+          },
+          {
+            "seq": 38,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 38,
+              "commandId": "UR06_MEMORY_38",
+              "expectedRevision": 37,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 38,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_GROWTH"
+            },
+            "view": "GROWTH",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LEARN"
+            },
+            "view": "GROWTH",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "LOADOUT"
+            },
+            "view": "GROWTH",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CHOOSE_LOADOUT",
+              "slot": "hero",
+              "id": "NRA_HERO_GUARD"
+            },
+            "view": "GROWTH",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CONFIRM_LOADOUT"
+            },
+            "view": "LOADOUT_CONFIRM",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "GROWTH_TAB",
+              "tab": "OVERVIEW"
+            },
+            "view": "GROWTH",
+            "revision": 38
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 38
+          },
+          {
+            "seq": 39,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 39,
+              "commandId": "UR06_MEMORY_39",
+              "expectedRevision": 38,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 39,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7"
+            },
+            "view": "STORY",
+            "revision": 39
+          },
+          {
+            "seq": 40,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 40,
+              "commandId": "UR06_MEMORY_40",
+              "expectedRevision": 39,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 40,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 40
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "GROWTH",
+            "revision": 40
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 40
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_JOURNAL"
+            },
+            "view": "JOURNAL",
+            "revision": 40
+          },
+          {
+            "seq": 41,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 41,
+              "commandId": "UR06_MEMORY_41",
+              "expectedRevision": 40,
+              "operation": {
+                "kind": "STORY_OPEN",
+                "entryId": "N_story_entry_4b34ce93b0deb11f3a4a1fc428f9d760",
+                "pageIndex": null
+              }
+            },
+            "resultRevision": 41,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "OPEN_STORY",
+              "entryId": "N_story_entry_4b34ce93b0deb11f3a4a1fc428f9d760"
+            },
+            "view": "STORY",
+            "revision": 41
+          },
+          {
+            "seq": 42,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 42,
+              "commandId": "UR06_MEMORY_42",
+              "expectedRevision": 41,
+              "operation": {
+                "kind": "STORY_NEXT"
+              }
+            },
+            "resultRevision": 42,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "NEXT_STORY"
+            },
+            "view": "STORY",
+            "revision": 42
+          },
+          {
+            "seq": 43,
+            "source": "USER",
+            "input": {
+              "producerId": "UR06_MEMORY",
+              "actionSeq": 43,
+              "commandId": "UR06_MEMORY_43",
+              "expectedRevision": 42,
+              "operation": {
+                "kind": "STORY_CLOSE"
+              }
+            },
+            "resultRevision": 43,
+            "events": []
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "CLOSE_STORY"
+            },
+            "view": "JOURNAL",
+            "revision": 43
+          },
+          {
+            "source": "UI",
+            "input": {
+              "kind": "BACK"
+            },
+            "view": "HUB",
+            "revision": 43
+          }
+        ],
+        "build": {
+          "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+          "bundleSha256": "8379b6bbfbb723ae52b46d646d470579529eaea6db54ef96bf5f0ede83cd59e1",
+          "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+          "componentDigests": {
+            "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+            "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+            "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+            "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+            "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+          }
+        }
+      },
+      "snapshot": {
+        "scope": "ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+        "rulesetVersion": null,
+        "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+        "runtimeStateCreated": true,
+        "gameRuntimeExecuted": true,
+        "normalSaveCreated": false,
+        "persisted": false,
+        "revision": 43,
+        "view": "HUB",
+        "nav": {
+          "scope": "ISOLATED_UI_PROTOTYPE_NAVIGATION_NOT_GAME_PROGRESS",
+          "view": "HUB",
+          "selectedSiteId": null,
+          "selectedItemId": null,
+          "trail": [],
+          "inputSeq": 0,
+          "resources": {
+            "hp": 1056,
+            "sp": 123
+          },
+          "wallet": {
+            "col": 280,
+            "researchRemnants": 1
+          },
+          "ownedIds": [
+            "N_individual_099287efebfb7b2347e05b728f1b03da"
+          ],
+          "rulesetVersion": null,
+          "commandExecution": false,
+          "normalSaveCreated": false
+        },
+        "selectedSiteId": null,
+        "site": {
+          "id": "B0",
+          "label": "魔界縁辺の拠点",
+          "depth": null,
+          "safe": true
+        },
+        "map": {
+          "current": "B0",
+          "nodes": [
+            {
+              "id": "B0",
+              "label": "魔界縁辺の拠点",
+              "depth": null,
+              "safe": true
+            },
+            {
+              "id": "D1_ENTRY",
+              "label": "王都の入口",
+              "depth": 1,
+              "safe": false
+            },
+            {
+              "id": "D1_SAFE",
+              "label": "街道の退避場所",
+              "depth": 1,
+              "safe": true
+            }
+          ],
+          "edges": [
+            {
+              "a": "B0",
+              "b": "D1_ENTRY",
+              "requiresFact": "NBO_PURPOSE"
+            },
+            {
+              "a": "D1_ENTRY",
+              "b": "D1_SAFE",
+              "requiresFact": "NBO_BODY_DECIDED"
+            }
+          ]
+        },
+        "moves": [
+          {
+            "id": "D1_ENTRY",
+            "label": "王都の入口",
+            "depth": 1,
+            "safe": false
+          }
+        ],
+        "investigations": [],
+        "encounters": [],
+        "encounterId": null,
+        "worldPanel": {
+          "scope": "OPENING_WORLD_PLAYER_VIEW",
+          "tick": 31,
+          "ctbCarry": 1,
+          "pauseReasons": [],
+          "b0Stock": 0,
+          "reportAvailable": false,
+          "report": null,
+          "optional": null,
+          "stateChanged": false,
+          "contact": {
+            "canTalk": false,
+            "fieldReport": null,
+            "report": null,
+            "medicine": 0,
+            "shop": null,
+            "treatment": 0
+          },
+          "canClaim": false,
+          "reasons": {
+            "WORLD_OBSERVE_SUPPLY": "NO_NEW_SUPPLY_REPORT",
+            "WORLD_CONTACT_SUPPLY": "SUPPLY_CONTACT_UNAVAILABLE",
+            "WORLD_BUY_MEDICINE": "SUPPLY_TRADE_UNAVAILABLE",
+            "WORLD_USE_MEDICINE": "SUPPLY_MEDICINE_REQUIRED",
+            "WORLD_CLAIM_SALVAGE": "OPTIONAL_CLAIM_UNAVAILABLE",
+            "WORLD_WAIT": null,
+            "CONFIRM_MEDICINE_BUY": "SUPPLY_TRADE_UNAVAILABLE",
+            "CONFIRM_MEDICINE_TREAT": "SUPPLY_MEDICINE_REQUIRED",
+            "CONFIRM_SALVAGE": "OPTIONAL_CLAIM_UNAVAILABLE"
+          }
+        },
+        "journal": {
+          "objective": "街道の退避場所を確保する",
+          "completed": [
+            {
+              "id": "NBO_BEGIN",
+              "title": "旅の目的を確かめる"
+            },
+            {
+              "id": "NBO_EDGE",
+              "title": "王都の入口へ向かう"
+            },
+            {
+              "id": "NBO_FIRST",
+              "title": "入口の魔狼を退ける"
+            },
+            {
+              "id": "NBO_DECIDE",
+              "title": "残された身体の扱いを決める"
+            }
+          ],
+          "story": {
+            "scope": "OBSERVED_OPENING_AND_CITY_ENTRY_NARRATIVE",
+            "rulesetVersion": "NB-EQUIPMENT-1.0.0",
+            "packageDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6",
+            "stateChanged": false,
+            "mode": "NORMAL",
+            "cursor": null,
+            "unreadCount": 4,
+            "entries": [
+              {
+                "entryId": "N_story_entry_4b34ce93b0deb11f3a4a1fc428f9d760",
+                "sceneId": "NBO_TEXT_BEGIN",
+                "sourceResultId": "N_initial_identity_bbce79e1a108c2c4a10293f94571bdf5",
+                "siteId": "B0",
+                "observedAtRevision": 0,
+                "title": "下り道の入口",
+                "objective": "魔界の下り道を調べる",
+                "channel": "SCENE",
+                "pages": [
+                  {
+                    "pageIndex": 0,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "魔王は、親友だった勇者を殺した。そして、その魂をShadowの魂へ縛り付けた。仇である魔王への道を求め、今は魔界縁辺の拠点にいる。ここから先は、陥没した王都へ下る道だ。",
+                    "seen": true
+                  },
+                  {
+                    "pageIndex": 1,
+                    "role": "PROTAGONIST",
+                    "speaker": "Shadow",
+                    "text": "魔王を追う。奪われた命の報いは、あいつに受けさせる。",
+                    "seen": true
+                  },
+                  {
+                    "pageIndex": 2,
+                    "role": "COMPANION_SOUL",
+                    "speaker": "同居する親友",
+                    "text": "声は届いているね。歩く身体は一つでも、ここにいる。",
+                    "seen": false
+                  },
+                  {
+                    "pageIndex": 3,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "Shadowは闇の力を持つ魔族のネクロマンサーであり、勇者でもある。武器を振るうのも術を結ぶのも、同じ一つの身体だ。親友の声は、その内側から届く。",
+                    "seen": false
+                  }
+                ],
+                "read": false,
+                "skipped": false,
+                "resumePage": 1
+              },
+              {
+                "entryId": "N_story_entry_15cd07f72586fc074c9f4909c6c9dc47",
+                "sceneId": "NBO_TEXT_BEGIN_AFTER",
+                "sourceResultId": "N_story_result_789abee61df41116d1ea74b5bfc30ec9",
+                "siteId": "B0",
+                "observedAtRevision": 1,
+                "title": "王都へ",
+                "objective": "王都へ下り、通れる街道を調べる",
+                "channel": "SCENE",
+                "pages": [
+                  {
+                    "pageIndex": 0,
+                    "role": "PROTAGONIST",
+                    "speaker": "Shadow",
+                    "text": "まずは王都へ。通れる道を確かめる。",
+                    "seen": false
+                  },
+                  {
+                    "pageIndex": 1,
+                    "role": "COMPANION_SOUL",
+                    "speaker": "同居する親友",
+                    "text": "戻る道も見ておこう。進めなくなってからでは遅い。",
+                    "seen": false
+                  }
+                ],
+                "read": false,
+                "skipped": false,
+                "resumePage": 0
+              },
+              {
+                "entryId": "N_story_entry_d9f798846da618884dd41269acb6c0ea",
+                "sceneId": "NBO_TEXT_EDGE",
+                "sourceResultId": "N_story_result_1e2149275c27fda548bf9f5899e278a8",
+                "siteId": "D1_ENTRY",
+                "observedAtRevision": 2,
+                "title": "陥没した王都",
+                "objective": "街道の入口を確保する",
+                "channel": "SCENE",
+                "pages": [
+                  {
+                    "pageIndex": 0,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "崩れた街並みの向こうで、街道がさらに下へ続いている。入口を塞いでいた獣が、こちらを向いた。",
+                    "seen": false
+                  },
+                  {
+                    "pageIndex": 1,
+                    "role": "COMPANION_SOUL",
+                    "speaker": "同居する親友",
+                    "text": "来るぞ。",
+                    "seen": false
+                  },
+                  {
+                    "pageIndex": 2,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "Shadowは自分の武器を構えた。闇を宿すその身体で、勇者の力を振るう。",
+                    "seen": false
+                  }
+                ],
+                "read": false,
+                "skipped": false,
+                "resumePage": 0
+              },
+              {
+                "entryId": "N_story_entry_e7ae0d8e8e0e0568eac502098535a3e4",
+                "sceneId": "NBO_TEXT_FIRST",
+                "sourceResultId": "N_story_result_c43263767943c7f67d8c6aed5c0db153",
+                "siteId": "D1_ENTRY",
+                "observedAtRevision": 8,
+                "title": "残された身体",
+                "objective": "身体に残るものを確かめる",
+                "channel": "SCENE",
+                "pages": [
+                  {
+                    "pageIndex": 0,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "獣は動かなくなった。身体には、かつての動きをなぞるような残滓が留まっている。",
+                    "seen": false
+                  },
+                  {
+                    "pageIndex": 1,
+                    "role": "PROTAGONIST",
+                    "speaker": "Shadow",
+                    "text": "この身体なら、残滓を核に死霊を結べる。死んだ獣そのものを、生き返らせるわけじゃない。",
+                    "seen": false
+                  },
+                  {
+                    "pageIndex": 2,
+                    "role": "COMPANION_SOUL",
+                    "speaker": "同居する親友",
+                    "text": "こうして内側にいるのとは、違うんだな。",
+                    "seen": false
+                  },
+                  {
+                    "pageIndex": 3,
+                    "role": "PROTAGONIST",
+                    "speaker": "Shadow",
+                    "text": "ああ。親友のままだ。",
+                    "seen": false
+                  }
+                ],
+                "read": false,
+                "skipped": false,
+                "resumePage": 0
+              },
+              {
+                "entryId": "N_story_entry_b43f2d9dcf85613e66aee1996273d4d7",
+                "sceneId": "NBO_TEXT_ACQUIRED",
+                "sourceResultId": "N_story_result_caf6f67a711cbf52715d0f129f29f1fd",
+                "siteId": "D1_ENTRY",
+                "observedAtRevision": 9,
+                "title": "ひとつの核",
+                "objective": "近くの準備点で編成を確かめる",
+                "channel": "SCENE",
+                "pages": [
+                  {
+                    "pageIndex": 0,
+                    "role": "NARRATOR",
+                    "speaker": null,
+                    "text": "ひとつの核が結ばれた。生まれた死霊は、これから同じ個体として戦いを重ねていく。",
+                    "seen": true
+                  },
+                  {
+                    "pageIndex": 1,
+                    "role": "PROTAGONIST",
+                    "speaker": "Shadow",
+                    "text": "連れていくなら、先に形を整える。",
+                    "seen": true
+                  }
+                ],
+                "read": true,
+                "skipped": false,
+                "resumePage": 1
+              }
+            ]
+          }
+        },
+        "reading": null,
+        "growthPanel": {
+          "learned": [
+            {
+              "id": "NRA_HERO_ATTACK",
+              "name": "武器攻撃",
+              "description": "主人公が手にした武器で敵一体を攻撃する。",
+              "source": "HERO",
+              "sp": 0,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_HERO_DEFEND",
+              "name": "身構え",
+              "description": "主人公が自分への攻撃に備える。",
+              "source": "HERO",
+              "sp": 0,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_BIND",
+              "name": "縛魂の楔",
+              "description": "主人公が術式の楔で敵一体の動きを拘束する。",
+              "source": "NECROMANCY",
+              "sp": 12,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_HERO_BREAK",
+              "name": "誓いの突破",
+              "description": "勇者の力を武器へ乗せ、敵一体を攻める。",
+              "source": "HERO",
+              "sp": 15,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_HERO_GUARD",
+              "name": "誓いの護り",
+              "description": "勇者の意志を防護へ変え、味方一体を護る。",
+              "source": "HERO",
+              "sp": 10,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_DOMINION",
+              "name": "弔いの号令",
+              "description": "使役の術式で出撃死霊一体の働きを支える。",
+              "source": "NECROMANCY",
+              "sp": 12,
+              "requiredCore": "DOMINION",
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_BINDING",
+              "name": "縛魂の重楔",
+              "description": "呪縛の術式で敵一体の動きを拘束する。",
+              "source": "NECROMANCY",
+              "sp": 15,
+              "requiredCore": "BINDING",
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_WARD",
+              "name": "葬護の帳",
+              "description": "葬護の術式で味方一体へ防護を置く。",
+              "source": "NECROMANCY",
+              "sp": 12,
+              "requiredCore": "WARD",
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            },
+            {
+              "id": "NRA_RESONANCE",
+              "name": "残響の誓撃",
+              "description": "勇者の力と死霊術の共鳴を主人公自身の一撃へつなぐ。",
+              "source": "RESONANCE",
+              "sp": 20,
+              "requiredCore": null,
+              "requiredForm": "ANY",
+              "user": "PROTAGONIST"
+            }
+          ],
+          "loadout": {
+            "hero": [
+              "NRA_HERO_BREAK"
+            ],
+            "necromancy": "NRA_BIND",
+            "free": "NRA_RESONANCE"
+          },
+          "draft": {
+            "hero": [
+              "NRA_HERO_BREAK"
+            ],
+            "necromancy": "NRA_BIND",
+            "free": "NRA_RESONANCE"
+          },
+          "minimumLevel": 2,
+          "choices": {},
+          "lessons": [],
+          "saveReason": null,
+          "changed": false,
+          "tab": "OVERVIEW",
+          "stats18": null
+        },
+        "simulation": {
+          "prngStates": {
+            "combat": 4167084909
+          },
+          "worldTick": 31,
+          "combatCount": 55,
+          "combatActionCount": 7
+        },
+        "safe": true,
+        "hero": {
+          "name": "Shadow",
+          "resource": {
+            "hp": 1056,
+            "sp": 123
+          },
+          "stats": {
+            "maxHp": 1127,
+            "maxSp": 125,
+            "atk": 139,
+            "def": 128,
+            "agi": 13,
+            "dex": 16
+          },
+          "growth": {
+            "hero": {
+              "level": 3,
+              "xp": 200
+            },
+            "necromancy": {
+              "level": 3,
+              "xp": 200
+            }
+          }
+        },
+        "wallet": {
+          "col": 280,
+          "researchRemnants": 1
+        },
+        "expedition": {
+          "id": null,
+          "serial": 2,
+          "location": "SAFE",
+          "depth": 1,
+          "registeredSafeDepths": [
+            0
+          ],
+          "encounterSerial": 2,
+          "siteId": "B0",
+          "visitedSiteIds": [
+            "B0",
+            "D1_ENTRY"
+          ],
+          "registeredSafeSiteIds": [
+            "B0"
+          ]
+        },
+        "battleSite": {
+          "id": "D1_ENTRY",
+          "label": "王都の入口",
+          "depth": 1,
+          "safe": false
+        },
+        "moveReasons": {
+          "D1_ENTRY": null
+        },
+        "formationReason": null,
+        "owned": [
+          {
+            "individualId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+            "coreId": "N_core_099287efebfb7b2347e05b728f1b03da",
+            "name": "レディイン",
+            "origin": {
+              "kind": "ECOLOGICAL_MONSTER",
+              "speciesId": "NRS_WOLF",
+              "encounterId": "N_encounter_772a92670646740568a5bc656259d8ba",
+              "bodyId": "N_body_d4a073663264c7b3375fa17209bd4fd4",
+              "opportunityId": "N_opportunity_d4a073663264c7b3375fa17209bd4fd4",
+              "victoryResultId": "N_victory_d4a073663264c7b3375fa17209bd4fd4"
+            },
+            "growth": {
+              "level": 2,
+              "xp": 150
+            },
+            "policy": "ASSAULT",
+            "favorite": false,
+            "dispersedExpeditionId": null,
+            "reconstructReason": null,
+            "resource": {
+              "hp": 186,
+              "sp": 76
+            },
+            "stats": {
+              "maxHp": 396,
+              "maxSp": 100,
+              "atk": 32,
+              "def": 11,
+              "agi": 13,
+              "dex": 9
+            },
+            "deployed": true
+          }
+        ],
+        "deployedIds": [
+          "N_individual_099287efebfb7b2347e05b728f1b03da"
+        ],
+        "formation": [],
+        "core": "DOMINION",
+        "items": [
+          {
+            "id": "N_equip_a110e77e1ced85b1ef7ecf3f",
+            "slot": "WEAPON",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の剣",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 0,
+              "spRegen": 1,
+              "patk": 90,
+              "matk": 81,
+              "critRateBps": 380,
+              "critMultBps": 1450,
+              "pdef": 0,
+              "mdef": 0,
+              "guardBps": 0,
+              "agi": 1,
+              "dex": 2,
+              "poise": 0,
+              "ailmentResBps": 0,
+              "heavyResBps": 0,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_7ba558ac81200748803eda36",
+            "slot": "HEAD",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の兜",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 111,
+              "maxSp": 7,
+              "spRegen": 0,
+              "patk": 0,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 27,
+              "mdef": 26,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 3,
+              "poise": 0,
+              "ailmentResBps": 980,
+              "heavyResBps": 0,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_3d7bff463defc5a1e8b864c4",
+            "slot": "BODY",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の鎧",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 306,
+              "maxSp": 0,
+              "spRegen": 0,
+              "patk": 0,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 43,
+              "mdef": 26,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 0,
+              "poise": 25,
+              "ailmentResBps": 0,
+              "heavyResBps": 780,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_093a24d2d11bafd89152f101",
+            "slot": "ARM",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の籠手盾",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 139,
+              "maxSp": 0,
+              "spRegen": 0,
+              "patk": 10,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 37,
+              "mdef": 11,
+              "guardBps": 3135,
+              "agi": 0,
+              "dex": 0,
+              "poise": 34,
+              "ailmentResBps": 0,
+              "heavyResBps": 1066,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_04fb8fb3e9843ca691c89bb7",
+            "slot": "ACCESSORY",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の護符",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 14,
+              "spRegen": 2,
+              "patk": 0,
+              "matk": 16,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 0,
+              "mdef": 11,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 0,
+              "poise": 0,
+              "ailmentResBps": 740,
+              "heavyResBps": 0,
+              "linkHpBps": 270,
+              "linkAtkBps": 135,
+              "linkDefBps": 200
+            },
+            "equipped": true
+          },
+          {
+            "id": "N_equip_e7faf7c250fef28fd84914de",
+            "slot": "ARM",
+            "archetype": "EXECUTIONER",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "剛撃の籠手盾",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 112,
+              "maxSp": 0,
+              "spRegen": 0,
+              "patk": 13,
+              "matk": 0,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 29,
+              "mdef": 12,
+              "guardBps": 2850,
+              "agi": 0,
+              "dex": 0,
+              "poise": 23,
+              "ailmentResBps": 0,
+              "heavyResBps": 902,
+              "linkHpBps": 0,
+              "linkAtkBps": 0,
+              "linkDefBps": 0
+            },
+            "equipped": false
+          },
+          {
+            "id": "N_equip_fc0fee6d69cc5a75ac9b9168",
+            "slot": "ACCESSORY",
+            "archetype": "BASTION",
+            "rarity": "COMMON",
+            "depth": 1,
+            "plusLevel": 0,
+            "name": "重装の護符",
+            "signaturePassive": null,
+            "stats": {
+              "maxHp": 0,
+              "maxSp": 14,
+              "spRegen": 2,
+              "patk": 0,
+              "matk": 16,
+              "critRateBps": 0,
+              "critMultBps": 0,
+              "pdef": 0,
+              "mdef": 11,
+              "guardBps": 0,
+              "agi": 0,
+              "dex": 0,
+              "poise": 0,
+              "ailmentResBps": 740,
+              "heavyResBps": 0,
+              "linkHpBps": 270,
+              "linkAtkBps": 135,
+              "linkDefBps": 200
+            },
+            "equipped": false
+          }
+        ],
+        "equippedWeapon": {
+          "id": "N_equip_a110e77e1ced85b1ef7ecf3f",
+          "slot": "WEAPON",
+          "archetype": "BASTION",
+          "rarity": "COMMON",
+          "depth": 1,
+          "plusLevel": 0,
+          "name": "重装の剣",
+          "signaturePassive": null,
+          "stats": {
+            "maxHp": 0,
+            "maxSp": 0,
+            "spRegen": 1,
+            "patk": 90,
+            "matk": 81,
+            "critRateBps": 380,
+            "critMultBps": 1450,
+            "pdef": 0,
+            "mdef": 0,
+            "guardBps": 0,
+            "agi": 1,
+            "dex": 2,
+            "poise": 0,
+            "ailmentResBps": 0,
+            "heavyResBps": 0,
+            "linkHpBps": 0,
+            "linkAtkBps": 0,
+            "linkDefBps": 0
+          }
+        },
+        "selectedItem": null,
+        "pendingBody": null,
+        "battle": null,
+        "lastBattle": {
+          "id": "N_event_6a47451830502b8ca1eeab3b196867c9",
+          "encounterId": "N_encounter_e728e3ebcf704f43fd626a35305d02df",
+          "outcome": "VICTORY",
+          "col": 140,
+          "xp": 250,
+          "grants": [
+            {
+              "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+              "track": "HERO",
+              "before": {
+                "level": 2,
+                "xp": 150
+              },
+              "after": {
+                "level": 3,
+                "xp": 200
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+              "track": "NECROMANCY",
+              "before": {
+                "level": 2,
+                "xp": 150
+              },
+              "after": {
+                "level": 3,
+                "xp": 200
+              },
+              "cap": 10,
+              "discardedXp": 0
+            },
+            {
+              "recipientId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+              "track": "INDIVIDUAL",
+              "before": {
+                "level": 1,
+                "xp": 0
+              },
+              "after": {
+                "level": 2,
+                "xp": 150
+              },
+              "cap": 10,
+              "discardedXp": 0
+            }
+          ],
+          "spSpent": 39,
+          "actions": 7,
+          "count": 55,
+          "body": {
+            "opportunityId": "N_opportunity_d513a2e555c05bf42a6c4d1d7efac900",
+            "bodyId": "N_body_d513a2e555c05bf42a6c4d1d7efac900",
+            "encounterId": "N_encounter_e728e3ebcf704f43fd626a35305d02df",
+            "victoryResultId": "N_victory_d513a2e555c05bf42a6c4d1d7efac900",
+            "speciesId": "NRS_WOLF",
+            "choice": "MATERIAL",
+            "individualId": null
+          },
+          "drops": [
+            {
+              "item": {
+                "id": "N_equip_fc0fee6d69cc5a75ac9b9168",
+                "slot": "ACCESSORY",
+                "archetype": "BASTION",
+                "rarity": "COMMON",
+                "depth": 1,
+                "plusLevel": 0,
+                "name": "重装の護符",
+                "signaturePassive": null,
+                "stats": {
+                  "maxHp": 0,
+                  "maxSp": 14,
+                  "spRegen": 2,
+                  "patk": 0,
+                  "matk": 16,
+                  "critRateBps": 0,
+                  "critMultBps": 0,
+                  "pdef": 0,
+                  "mdef": 11,
+                  "guardBps": 0,
+                  "agi": 0,
+                  "dex": 0,
+                  "poise": 0,
+                  "ailmentResBps": 740,
+                  "heavyResBps": 0,
+                  "linkHpBps": 270,
+                  "linkAtkBps": 135,
+                  "linkDefBps": 200
+                }
+              },
+              "autoDismantled": false,
+              "colGained": 0,
+              "remnantsGained": 0
+            }
+          ]
+        },
+        "lastJourney": {
+          "id": "UR06_MEMORY_19",
+          "startRevision": 18,
+          "endRevision": 32,
+          "status": "RETURNED",
+          "from": "魔界縁辺の拠点",
+          "location": "魔界縁辺の拠点",
+          "highestDepth": 1,
+          "startTick": 19,
+          "endTick": 31,
+          "colGained": 140,
+          "colSpent": 0,
+          "remnantsGained": 1,
+          "remnantsSpent": 0,
+          "medicineUsed": 0,
+          "recoveries": 0,
+          "resources": [
+            {
+              "ownerId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+              "name": "Shadow",
+              "before": {
+                "hp": 1056,
+                "sp": 123
+              },
+              "after": {
+                "hp": 1056,
+                "sp": 123
+              },
+              "maxHp": 1127,
+              "maxSp": 125,
+              "dispersed": false
+            },
+            {
+              "ownerId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+              "name": "レディイン",
+              "before": {
+                "hp": 340,
+                "sp": 100
+              },
+              "after": {
+                "hp": 186,
+                "sp": 76
+              },
+              "maxHp": 396,
+              "maxSp": 100,
+              "dispersed": false
+            }
+          ],
+          "storyResults": [],
+          "openingComplete": false,
+          "battles": [
+            {
+              "id": "N_event_6a47451830502b8ca1eeab3b196867c9",
+              "encounterId": "N_encounter_e728e3ebcf704f43fd626a35305d02df",
+              "outcome": "VICTORY",
+              "col": 140,
+              "xp": 250,
+              "grants": [
+                {
+                  "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "track": "HERO",
+                  "before": {
+                    "level": 2,
+                    "xp": 150
+                  },
+                  "after": {
+                    "level": 3,
+                    "xp": 200
+                  },
+                  "cap": 10,
+                  "discardedXp": 0
+                },
+                {
+                  "recipientId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+                  "track": "NECROMANCY",
+                  "before": {
+                    "level": 2,
+                    "xp": 150
+                  },
+                  "after": {
+                    "level": 3,
+                    "xp": 200
+                  },
+                  "cap": 10,
+                  "discardedXp": 0
+                },
+                {
+                  "recipientId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+                  "track": "INDIVIDUAL",
+                  "before": {
+                    "level": 1,
+                    "xp": 0
+                  },
+                  "after": {
+                    "level": 2,
+                    "xp": 150
+                  },
+                  "cap": 10,
+                  "discardedXp": 0
+                }
+              ],
+              "spSpent": 39,
+              "actions": 7,
+              "count": 55,
+              "body": {
+                "opportunityId": "N_opportunity_d513a2e555c05bf42a6c4d1d7efac900",
+                "bodyId": "N_body_d513a2e555c05bf42a6c4d1d7efac900",
+                "encounterId": "N_encounter_e728e3ebcf704f43fd626a35305d02df",
+                "victoryResultId": "N_victory_d513a2e555c05bf42a6c4d1d7efac900",
+                "speciesId": "NRS_WOLF",
+                "choice": "MATERIAL",
+                "individualId": null
+              },
+              "drops": [
+                {
+                  "item": {
+                    "id": "N_equip_fc0fee6d69cc5a75ac9b9168",
+                    "slot": "ACCESSORY",
+                    "archetype": "BASTION",
+                    "rarity": "COMMON",
+                    "depth": 1,
+                    "plusLevel": 0,
+                    "name": "重装の護符",
+                    "signaturePassive": null,
+                    "stats": {
+                      "maxHp": 0,
+                      "maxSp": 14,
+                      "spRegen": 2,
+                      "patk": 0,
+                      "matk": 16,
+                      "critRateBps": 0,
+                      "critMultBps": 0,
+                      "pdef": 0,
+                      "mdef": 11,
+                      "guardBps": 0,
+                      "agi": 0,
+                      "dex": 0,
+                      "poise": 0,
+                      "ailmentResBps": 740,
+                      "heavyResBps": 0,
+                      "linkHpBps": 270,
+                      "linkAtkBps": 135,
+                      "linkDefBps": 200
+                    }
+                  },
+                  "autoDismantled": false,
+                  "colGained": 0,
+                  "remnantsGained": 0
+                }
+              ]
+            }
+          ]
+        },
+        "recoverReason": null,
+        "returnReason": "NOT_ON_EXPEDITION",
+        "notice": "",
+        "error": "",
+        "traceCount": 145,
+        "canBegin": false
+      }
+    }
+  ],
+  "gameRuntimeExecuted": true,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "qualityScore": null
+}
