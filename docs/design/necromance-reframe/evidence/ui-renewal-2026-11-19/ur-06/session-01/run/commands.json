@@ -1,0 +1,22 @@
+{
+  "scope": "ISOLATED_BROWSER_SESSION_PROTOTYPE",
+  "render": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-session-20261119-02",
+  "renderRegression": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-session-regression-20261119-02 --cycle-regression",
+  "browser": {
+    "cycle": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs dist/necromance-verification/ur06-session-regression-20261119-02 dist/necromance-verification/ur06-session-cycle-check-20261119-02",
+    "reading": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/run/reading-growth-check.cjs dist/necromance-verification/ur06-session-regression-20261119-02 dist/necromance-verification/ur06-session-reading-check-20261119-02",
+    "recovery": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/run/recovery-check.cjs dist/necromance-verification/ur06-session-regression-20261119-02 dist/necromance-verification/ur06-session-recovery-check-20261119-02",
+    "world": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/run/world-check.cjs dist/necromance-verification/ur06-session-regression-20261119-02 dist/necromance-verification/ur06-session-world-check-20261119-02",
+    "native": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/run/session-check.cjs dist/necromance-verification/ur06-session-20261119-02 dist/necromance-verification/ur06-session-native-check-20261119-02"
+  },
+  "validators": {
+    "ur": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+    "gc": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+    "nb": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+    "provenance": "node scripts/sync-necromance-provenance.mjs --check",
+    "provenance-tests": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+    "final-render": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur06-session-final-20261119-01"
+  },
+  "validatorOutput": "dist/necromance-verification/ur06-session-governance-20261119-01",
+  "freshOutputRequiredForReproduction": true
+}

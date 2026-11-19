@@ -1,0 +1,102 @@
+{
+  "scope": "ISOLATED_BROWSER_SESSION_PROTOTYPE",
+  "passed": true,
+  "recordedDate": "2026-11-19",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "baseCommit": "cfaddbe",
+  "taskStatus": "DONE",
+  "nextTask": "UR-07",
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "native": {
+    "checks": [
+      "title-and-reading-do-not-commit-the-purpose",
+      "settings-and-session-pause-keep-the-reading-cursor",
+      "purpose-is-explicit-and-unlocks-the-map-once",
+      "preparation-retains-destination-and-keyboard-focus-on-resume",
+      "confirmed-action-pauses-before-auto-advance-then-resumes-without-replaying",
+      "command-record-replays-and-file-reload-returns-to-title"
+    ],
+    "layoutObservations": 4,
+    "replayedRecords": 1,
+    "artifact": "checks/session-check.json"
+  },
+  "regressions": {
+    "cycle": {
+      "checks": 16,
+      "layouts": 244,
+      "records": 7,
+      "artifact": "run/cycle-regression.json.gz"
+    },
+    "reading": {
+      "checks": 14,
+      "layouts": 130,
+      "records": 2,
+      "artifact": "run/reading-regression.json.gz"
+    },
+    "recovery": {
+      "checks": 12,
+      "layouts": 337,
+      "records": 7,
+      "artifact": "run/recovery-regression.json.gz"
+    },
+    "world": {
+      "checks": 11,
+      "layouts": 94,
+      "records": 6,
+      "artifact": "run/world-regression.json.gz"
+    }
+  },
+  "browserChecks": 59,
+  "layoutObservations": 809,
+  "independentlyReplayedRecords": 23,
+  "sourcePreservation": {
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "c797065605b09959c3184b20363fb6780e3ae6a705579db2797813567a3f4e39",
+    "checkedLinks": 74
+  },
+  "validators": {
+    "ur": true,
+    "gc": true,
+    "nb": true,
+    "provenance": true,
+    "provenanceTestsPassed": 15
+  },
+  "finalMatchesTestedTitleBuild": true,
+  "sameBundleAsCycleRegression": true,
+  "commandRecord": "run/commands.json",
+  "artifactSha256": {
+    "cycle-prototype.html": "7ffdf9f7c69d4cead72a84e181e2339ca017ae8981a8ce6076e5d904f55a7ea1",
+    "inputs.json": "7d228a39aeb93e44ec1164061e671b29a04e919c4cc2b6cecd44d8a6fd41d65b",
+    "review.md": "4399401daac92b18ea83c4af9dd74368ae715be8dc9a4d4caa23bde0a4d2d3be",
+    "checks/prologue-320-200.png": "314eee6a78c932394bdcbb310cf2e52dec581831992573ae2dba9a87060ccb6d",
+    "checks/purpose-390-200.png": "a2e0bd19a396c9e3b74caa56945f122a5e743cca04399661dbcc0f801f615738",
+    "checks/session-check.json": "50634ac76fa44ca3cbbec4b9e505ec53a7ea19bee5182de23f4489a7bd0b9f96",
+    "checks/suspended-320-200.png": "9c93438a3d3e80c0690e2e5aedf913a7e79c16e9fcecb2a9efb863631f700fdd",
+    "checks/title.png": "19ce2f809df6d9189cd561ba68978e6a1aa01fe94c1d9f6a1f60265b091c390b",
+    "run/commands.json": "34134286d3a6ca2f6584feb2cc9137a709d70c0e638f894f0bfb1ae8642c635d",
+    "run/cycle-regression.json.gz": "6b80f99211308bdd754889b296a96182a795fc7707469bde82267d55e5eab0fa",
+    "run/final-render.txt": "2c2f2d9a4f79847edcc51cbaca1d8a014c48feb097c3bf7a55b2277f4e24bf45",
+    "run/gc.txt": "00f63a83d20c92ef68bad4857f6abdb14dd59993709475498f7f7eccee003836",
+    "run/nb.txt": "4d0c5354fbc3dcc8913e2b5de0f1c2f6bda5c8e7b9146185f9b9c5adc43f739f",
+    "run/provenance-tests.txt": "88f67c0c778471075cad99f18909c943ee6dffe690b832b2845e617c558bf0f7",
+    "run/provenance.txt": "85255cd7a37914e6803151ffb4659b539943af6d9f0df5dada4e6ded210d925c",
+    "run/reading-regression.json.gz": "b64bd574ad8bfa0c2f6c924c876ac9e226056e768b5c685b1ba05199a8959641",
+    "run/recovery-regression.json.gz": "256e5775d6a2a9f943ae044d9387202dbebfc84f94f49e164ef68f4172bcf39e",
+    "run/session-check.cjs": "5ee94b69f51a58d041ea5232dee080a47aa17a3a9470e28b7cf31c4384a5003e",
+    "run/ur.txt": "3888eb12f66a134c9e4eb604514d00caa279e0e71511ae60a56c7a6588b6fa8e",
+    "run/world-regression.json.gz": "36c652628b474adc58a322d7944257b0cf449dd04aa35f9f43bef7512e42df36"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-19-ur06-world-contact-1",
+  "revision": "2026-11-19-ur07-play-review-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -684,7 +684,7 @@
     {
       "id": "UR-06",
       "title": "冒険一周の操作試作",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-05"
       ],
@@ -732,7 +732,9 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/review.md",
         "docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md",
         "docs/specs/necromance_supply_runtime_spec.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/prototype-session-contract.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/TacticalBattle.ts",
@@ -792,20 +794,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/verification.json"
       ],
-      "remaining": [
-        "一周・本文/記録・成長/技セット・序盤の敗北/離散後の復帰と補給隊の接触/報告/取引/携行薬/任意回収は一時メモリの正規Runtimeで接続/実証済み。自動確認前の冒頭、設定と停止/中断の残る操作をつなぐ",
-        "停止/保存中断/競合からの復帰を可視操作で実証する。本文の途中再開や一時セッションの復帰を、永続保存の復旧へ代用しない。救援失敗・他地域の退避・全勢力は今回未実証",
-        "J07の探索の薄さとJ10の往復/スクロール負担を、試作の入力・初期化条件・人手の理解と区別して観測できるようにする。任意回収の接続だけで探索価値の合格にしない",
-        "日本語と全画面の戻り方を一周で点検し、キーボード/フォーカスと誤操作の観測条件を整える。初見・iPhone Safari評価は未実施"
-      ],
-      "nextAction": "自動確認前の冒頭と設定・表示停止/中断/再開の残る操作を接続する。通常保存の復旧とは区別し、J07/J10と人手評価の観測条件を整えてからUR-07へ進む"
+      "remaining": [],
+      "nextAction": "標準のタイトル開始・一時中断再開を含む操作試作の完了。人手評価、J07/J10、日本語の理解をUR-07へ引き継ぐ。永続保存の復旧はUR-13で検証する"
     },
     {
       "id": "UR-07",
       "title": "試作の人手評価と設計修正",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-06"
       ],
@@ -839,11 +838,15 @@
         "docs/design/necromance-reframe/ui-renewal/journey-review.md",
         "docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md",
         "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
-        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md",
+        "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md",
+        "docs/design/necromance-reframe/ui-renewal/prototype-session-contract.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/review.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
-        "docs/specs/necromance_natural_play_review_spec.md"
+        "docs/specs/necromance_natural_play_review_spec.md",
+        "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -858,7 +861,8 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/"
       ],
       "deliverables": [
         "本人と初見の試作レビュー",
@@ -877,13 +881,15 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md"
+      ],
       "remaining": [
         "本人の画面評価と無助言の初見評価を区別する",
         "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
         "実装の基準となる各画面と未解決の限界を明示する"
       ],
-      "nextAction": "レビューできる完成試作を提示し、結果に基づき修正する"
+      "nextAction": "標準試作のタイトルから一周し、本人レビューと無助言の初見評価を記録する。J07/J10、日本語の誤解と迷いを観測し、重大な構成問題を修正して再確認する"
     },
     {
       "id": "UR-08",

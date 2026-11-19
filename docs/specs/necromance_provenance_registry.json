@@ -407,7 +407,9 @@
     "docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md",
     "docs/design/necromance-reframe/ui-renewal/prototype-reading-growth-contract.md",
     "docs/design/necromance-reframe/ui-renewal/prototype-recovery-contract.md",
-    "docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md"
+    "docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md",
+    "docs/design/necromance-reframe/ui-renewal/prototype-session-contract.md",
+    "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md"
   ],
   "components": [
     {
@@ -668,7 +670,8 @@
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/run/reading-growth-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/run/recovery-check.cjs",
     "docs/design/necromance-reframe/ui-renewal/prototype-world-panels.mjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/run/world-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/run/world-check.cjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/run/session-check.cjs"
   ],
   "originals": [
     {
