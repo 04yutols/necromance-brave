@@ -409,7 +409,8 @@
     "docs/design/necromance-reframe/ui-renewal/prototype-recovery-contract.md",
     "docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md",
     "docs/design/necromance-reframe/ui-renewal/prototype-session-contract.md",
-    "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md"
+    "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md",
+    "docs/design/necromance-reframe/ui-renewal/story-presentation-study.md"
   ],
   "components": [
     {

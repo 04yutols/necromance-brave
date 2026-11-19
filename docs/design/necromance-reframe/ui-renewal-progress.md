@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-19-ur07-play-review-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-20-ur07-story-presentation-review-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,17 +29,19 @@
 
 **UR-07 試作の人手評価と設計修正**
 
-標準試作のタイトルから一周し、本人レビューと無助言の初見評価を記録する。J07/J10、日本語の誤解と迷いを観測し、重大な構成問題を修正して再確認する
+序章のページ形式について、場面内会話と現在の表示方式を比較できる試作を用意する。本人レビューと無助言の一周評価で、J07/J10・日本語・重大な構成問題を記録し修正する
 
 残件:
 
 - 本人の画面評価と無助言の初見評価を区別する
 - 助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する
 - 実装の基準となる各画面と未解決の限界を明示する
+- 本人指摘のページ式序章を比較調査した。場面内の短い会話と一続きの読み物を比較し、タイトルからマップまでの迷いと理解を記録する
 
 成果・作業記録:
 
 - [ui-renewal/prototype-play-review.md](ui-renewal/prototype-play-review.md)
+- [ui-renewal/story-presentation-study.md](ui-renewal/story-presentation-study.md)
 
 ## 判定の範囲
 
