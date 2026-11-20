@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-20-ur07-exploration-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur07-mobile-exploration-study-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -53,6 +53,7 @@
 - [ui-renewal/exploration-reference-study.md](ui-renewal/exploration-reference-study.md)
 - [evidence/ui-renewal-2026-11-20/ur-07/exploration-01/review.md](evidence/ui-renewal-2026-11-20/ur-07/exploration-01/review.md)
 - [evidence/ui-renewal-2026-11-20/ur-07/exploration-01/verification.json](evidence/ui-renewal-2026-11-20/ur-07/exploration-01/verification.json)
+- [ui-renewal/mobile-exploration-study.md](ui-renewal/mobile-exploration-study.md)
 
 ## 判定の範囲
 

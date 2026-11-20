@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-20。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
+更新日: 2026-11-21。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
 
 ## 最新のロードマップと進捗の正本
 
@@ -9,7 +9,7 @@
 3. **[最新の状態・依存・次の行動: URタスクJSON](docs/design/necromance-reframe/ui-renewal-tasks.json)**
 4. [品質目標と100点の評価表](docs/design/necromance-reframe/ui-renewal/quality-rubric.md)
 5. [全画面・状態の台帳](docs/design/necromance-reframe/ui-renewal/screen-inventory.md)
-6. [参考作品の比較調査](docs/design/necromance-reframe/ui-renewal/reference-study.md) / [UR-07 ストーリー表示の10作品比較](docs/design/necromance-reframe/ui-renewal/story-presentation-study.md) / [出発前の準備の6作品比較](docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md) / [現地探索の5作品比較](docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md)
+6. [参考作品の比較調査](docs/design/necromance-reframe/ui-renewal/reference-study.md) / [UR-07 ストーリー表示の10作品比較](docs/design/necromance-reframe/ui-renewal/story-presentation-study.md) / [出発前の準備の6作品比較](docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md) / [現地探索の5作品比較](docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md) / [スマホRPGの探索方式とプレイヤーの要望](docs/design/necromance-reframe/ui-renewal/mobile-exploration-study.md)
 7. [冒険一周の情報設計](docs/design/necromance-reframe/ui-renewal/interaction-architecture.md)と[状態別の戻り方](docs/design/necromance-reframe/ui-renewal/state-transitions.md)
 8. [造形・演出の方向性](docs/design/necromance-reframe/ui-renewal/art-direction.md)、[本人/死霊の比較案](docs/design/necromance-reframe/ui-renewal/character-direction.md)、[5場面の比較画像](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/direction-board-1440.png)
 9. [最新の線画と展開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-04/wireframes-02/review.md) / [配置・文字拡大の採否](docs/design/necromance-reframe/ui-renewal/wireframe-review.md)

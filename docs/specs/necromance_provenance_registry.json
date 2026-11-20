@@ -412,7 +412,8 @@
     "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md",
     "docs/design/necromance-reframe/ui-renewal/story-presentation-study.md",
     "docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md",
-    "docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md"
+    "docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md",
+    "docs/design/necromance-reframe/ui-renewal/mobile-exploration-study.md"
   ],
   "components": [
     {
