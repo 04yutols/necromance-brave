@@ -1,0 +1,153 @@
+{
+  "scope": "UR07_OPENING_EXPLORATION_SCENE",
+  "passed": true,
+  "recordedDate": "2026-11-20",
+  "baseCommit": "779036a",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "newRuntimeRoutesImplemented": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "adjacentFieldMovementInputs": {
+    "scene": 1,
+    "menuComparison": 4
+  },
+  "nativeChecks": [
+    "departure-map-uses-geography-and-first-contact-appears-in-the-scene",
+    "battle-and-body-choice-return-to-the-place-and-reveal-the-way-to-shelter",
+    "survey-reveals-three-routes-in-place-and-the-map-does-not-spend-time",
+    "a-side-fight-yields-material-and-the-other-branch-can-be-left-unfought",
+    "all-committed-actions-replay-without-new-rules-or-persistence"
+  ],
+  "browserEngines": {
+    "chromium": {
+      "layouts": [
+        {
+          "name": "departure-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "entrance-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "before-survey-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "fork-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "fork-320-200",
+          "width": 320,
+          "height": 524,
+          "contentHeight": 370,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        }
+      ],
+      "replayedRecords": 2,
+      "artifact": "run/exploration-chromium.json.gz"
+    },
+    "webkit": {
+      "layouts": [
+        {
+          "name": "departure-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "entrance-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "before-survey-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "fork-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "fork-320-200",
+          "width": 320,
+          "height": 524,
+          "contentHeight": 370,
+          "overflow": false,
+          "footerVisible": true,
+          "shortControls": 0
+        }
+      ],
+      "replayedRecords": 2,
+      "artifact": "run/exploration-webkit.json.gz"
+    }
+  },
+  "regressions": {
+    "map-departure": {
+      "checks": 6,
+      "layouts": 4,
+      "artifact": "run/map-departure-regression.json.gz"
+    },
+    "opening": {
+      "checks": 5,
+      "layouts": 3,
+      "artifact": "run/opening-regression.json.gz"
+    }
+  },
+  "htmlSha256": "7371f4bcf57adbc3a00ea8d5d6c5c200a01bdf65a6a999c142687ba9e4dcf7ef",
+  "validators": {
+    "urPlan": true,
+    "gcPlan": true,
+    "nbPlan": true,
+    "provenance": true,
+    "provenanceTestsPassed": 15
+  },
+  "identicalFreshRebuild": true
+}

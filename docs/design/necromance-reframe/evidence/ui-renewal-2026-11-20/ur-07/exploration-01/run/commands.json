@@ -1,0 +1,21 @@
+{
+  "scope": "UR07_OPENING_EXPLORATION_SCENE",
+  "nativeBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-exploration-20261120-03",
+  "priorExplorationBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-exploration-menus-20261120-03 --exploration-regression",
+  "nativeChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/run/exploration-check.cjs dist/necromance-verification/ur07-exploration-20261120-03 dist/necromance-verification/ur07-explore-chromium-20261120-03 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/run/exploration-check.cjs dist/necromance-verification/ur07-exploration-20261120-03 dist/necromance-verification/ur07-explore-webkit-20261120-03 webkit"
+  },
+  "regressions": {
+    "mapDeparture": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/run/map-departure-check.cjs dist/necromance-verification/ur07-exploration-menus-20261120-03 dist/necromance-verification/ur07-explore-departure-regression-20261120-03 chromium",
+    "opening": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/run/opening-check.cjs dist/necromance-verification/ur07-exploration-20261120-03 dist/necromance-verification/ur07-explore-opening-regression-20261120-03"
+  },
+  "validators": [
+    "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+    "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+    "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+    "node scripts/sync-necromance-provenance.mjs --check",
+    "node --test scripts/__tests__/necromance-provenance.test.mjs"
+  ],
+  "freshOutputRequired": true
+}

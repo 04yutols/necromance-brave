@@ -1,3 +1,4 @@
+import {createPrototypeFieldPanels} from './prototype-field-panels.mjs';
 import {createPrototypeWorldPanels} from './prototype-world-panels.mjs';
 import {createPrototypeProgressionPanels} from './prototype-progression-panels.mjs';
 import {createCyclePrototype} from './prototype-cycle-session.mjs';
@@ -37,8 +38,13 @@ function baseRecoverySummary(s){
    row(name,'HP '+before.hp+' → '+after.hp+' / SP '+before.sp+' → '+after.sp)).join('')+'</section>';
 }
 const isBattle=s=>Boolean(s.battle)&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'].includes(s.view);
+const enemyArt={NRS_WOLF:'wolf',NRS_SHELL:'shell-live',NRS_WISP:'wisp-live'};
+const fieldPanels=createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,mapDiagram,errors});
 const coords={B0:[48,300],D1_ENTRY:[105,245],D1_SAFE:[160,190],D1_STREET:[215,135],D1_SIDE_SHELL:[70,65],D1_SIDE_WISP:[305,70],D1_GATE:[210,30]};
-function mapDiagram(s){return `<svg class="cycle-map" viewBox="0 0 360 335" aria-label="観測した経路">${s.map.edges.map(e=>`<path d="M${coords[e.a]} L${coords[e.b]}"/>`).join('')}${s.map.nodes.map(n=>{const [x,y]=coords[n.id];return `<g><circle cx="${x}" cy="${y}" r="${n.id===s.map.current?9:5}" class="${n.id===s.selectedSiteId?'chosen':''}"/><text x="${Math.min(225,Math.max(15,x-36))}" y="${y+24}">${esc(n.label)}</text></g>`;}).join('')}</svg>`;}
+function mapDiagram(s){
+ const visited=new Set(s.expedition.visitedSiteIds);
+ const selected=['FIELD','SAFE'].includes(s.view)?null:s.selectedSiteId;
+ return `<svg class="cycle-map" role="img" viewBox="0 0 360 335" aria-label="観測した経路。現在地 ${esc(s.site.label)}">${s.map.edges.map(e=>`<path d="M${coords[e.a]} L${coords[e.b]}"/>`).join('')}${s.map.nodes.map(n=>{const [x,y]=coords[n.id];return `<g><circle cx="${x}" cy="${y}" r="${n.id===s.map.current?9:5}" class="${n.id===s.map.current?'current':n.id===selected?'chosen':visited.has(n.id)?'visited':'suspected'}"/><text x="${Math.min(225,Math.max(15,x-36))}" y="${y+24}">${esc(n.label)}</text></g>`;}).join('')}</svg>`;}
 function map(s){return `<div class="cycle-pad"><span class="eyebrow">現在地</span><h1>${esc(s.site.label)}</h1>${note('地点を選び、行き先と通れる道を確認できます。')}${mapDiagram(s)}<div class="cycle-list">${s.map.nodes.map(n=>btn(n.label+(n.id===s.site.id?'（現在地）':''),{kind:'SELECT_SITE',siteId:n.id},n.id===s.selectedSiteId)).join('')}</div>${s.selectedSiteId&&s.moveReasons[s.selectedSiteId]?message(errors[s.moveReasons[s.selectedSiteId]]||'今はこの地点へ移動できません。'):''}${note(s.selectedSiteId?'選択：'+s.map.nodes.find(n=>n.id===s.selectedSiteId).label:'地図の地点を選んでください。')}${s.selectedSiteId&&!s.moves.some(n=>n.id===s.selectedSiteId)?message(s.selectedSiteId===s.site.id?'ここは現在地です。別の地点を選んでください。':'この地点へは直接移動できません。通れる道を順に進みます。'):''}</div>`;}
 function departureMap(s){
  const connected=s.moves;
@@ -59,8 +65,8 @@ function departureMap(s){
   </div>
   ${destination?`<section class="cycle-departure-detail" aria-label="出発先の情報">
    <h2>${esc(destination.label)}</h2>
-   ${row('目的',purpose)}
-   ${row('危険の情報',s.knownThreats.length?'遭遇済み：'+s.knownThreats.join('、'):'未確認')}
+   ${s.explorationStyle==='menus'?row('目的',purpose)+row('危険の情報',s.knownThreats.length?'遭遇済み：'+s.knownThreats.join('、'):'未確認'):
+      s.knownThreats.length?row('現地で遭遇した敵',s.knownThreats.join('、')):''}
    ${reason?message(errors[reason]||'今はこの地点へ出発できません。'):''}
    ${reason==='RECONSTRUCTION_REQUIRED'?btn('死霊の編成を確認',{kind:'OPEN_ROSTER'}):''}
    ${row('配備中の死霊',deployed.map(unit=>unit.name).join('、')||'なし')}
@@ -95,7 +101,7 @@ function battle(s){const b=s.battle;if(!b)return '';const enemy=b.participants.f
  else if(s.view==='DIRECTIVE')detail=`<div class="cycle-pad"><h2>死霊の次の手番へ、一件</h2>${note('即時実行や追加の手番にはなりません。消費するSPは指示を受ける死霊のものです。')}<div class="cycle-list">${b.directives.flatMap(u=>u.abilities.flatMap(a=>a.targets.map(t=>`<section><h3>${esc(u.name)} / ${esc(a.name)}</h3>${row('対象',t.label)}${row('死霊の消費',a.sp+' SP')}${btn('この指示を添える',{kind:'ATTACH_DIRECTIVE',actorId:u.id,abilityId:a.id,targetId:t.id},false,a.sp>(s.owned.find(p=>p.individualId===u.id)?.resource.sp||0))}</section>`))).join('')||message('今、指示できる死霊はいません。')}</div></div>`;
  else if(s.view==='BATTLE_STATUS')detail=`<div class="cycle-pad"><h2>全員の状態と行動順</h2>${b.participants.filter(p=>p.alive).sort((a,z)=>a.nextAt-z.nextAt||a.tieKey-z.tieKey).map(p=>row(p.label,'HP '+p.resource.hp+' / SP '+p.resource.sp)).join('')}${note(b.pendingDirective?'実行待ちの指示が1件あります。':'実行待ちの指示はありません。')}${btn('目的と記録',{kind:'OPEN_JOURNAL'})}${btn('撤退を確認',{kind:'RETREAT_CONFIRM'})}</div>`;
  else if(s.view==='RETREAT_CONFIRM')detail=`<div class="cycle-pad"><h2>戦闘から退きますか</h2>${note('この戦闘の勝利報酬や身体は得られません。回復はせず、戦闘の規則に従った退避先へ戻ります。')}${row('この戦闘の撤退先',s.site.label)}</div>`;
- const field=`<div class="cycle-battle-scene">${image('road','cycle-backdrop')}<span class="cycle-player">${hero(s)}</span>${s.owned.filter(u=>u.deployed).map((u,i)=>`<span class="cycle-battle-ally ally-${i}">${undead(u)}</span>`).join('')}<span class="cycle-enemy">${b.enemySpeciesId?image({NRS_WOLF:'wolf',NRS_SHELL:'shell-live',NRS_WISP:'wisp-live'}[b.enemySpeciesId],'',b.enemyLabel):'<span class="unknown-enemy">番獣</span>'}</span><div class="cycle-enemy-health">${esc(b.enemyLabel)} / HP ${enemy.resource.hp} / ${enemy.stats.maxHp}</div></div>`;
+ const field=`<div class="cycle-battle-scene">${image('road','cycle-backdrop')}<span class="cycle-player">${hero(s)}</span>${s.owned.filter(u=>u.deployed).map((u,i)=>`<span class="cycle-battle-ally ally-${i}">${undead(u)}</span>`).join('')}<span class="cycle-enemy">${b.enemySpeciesId?image(enemyArt[b.enemySpeciesId],'',b.enemyLabel):'<span class="unknown-enemy">番獣</span>'}</span><div class="cycle-enemy-health">${esc(b.enemyLabel)} / HP ${enemy.resource.hp} / ${enemy.stats.maxHp}</div></div>`;
  return `${s.view==='BATTLE'?field:''}${s.view==='BATTLE'?`<div class="cycle-pad">${row('敵の構え',b.telegraph?(b.telegraph.kind==='HEAVY'?'強撃':'呪詛')+' → '+b.telegraph.targetLabel+' / あと '+Math.max(0,b.telegraph.resolveAt-b.count)+' CTB':'公開された予兆なし')}${s.owned.filter(u=>u.deployed).map(u=>row(u.name,u.dispersedExpeditionId===null?'HP '+u.resource.hp+' / SP '+u.resource.sp:'離散')).join('')}${note(b.pendingDirective?'実行待ちの指示：1件':'実行待ちの指示：なし')}${b.recentActions.length?'<h3>直前の行動</h3>'+b.recentActions.map(a=>row(a.actor,a.ability+(a.damage?' / '+a.damage+' ダメージ':''))).join(''):''}</div>`:detail}`;
 }
 function result(s){const r=s.lastBattle;return `<div class="cycle-pad"><span class="eyebrow">${esc(s.site.label)}</span><h1>${r?.outcome==='VICTORY'?'勝利':r?.outcome==='RETREAT'?'戦闘から撤退':'敗北・安全点へ退避'}</h1>${r?.outcome==='VICTORY'?`${row('獲得したCol','+'+r.col)}${row('獲得した経験値',r.xp)}${r.drops.map(({item:i})=>`<section class="cycle-prize"><h2>${esc(i.name)}</h2>${note('所持品へ追加済み')}</section>`).join('')}`:message('今回の勝利報酬はありません。それまでの確定した成果は残ります。')}${r?.outcome==='DEFEAT'?row('戦っていた場所',s.battleSite.label)+row('退避先',s.site.label)+(s.baseRecovery?baseRecoverySummary(s):note('退避だけではHP・SPは回復しません。安全点で立て直せます。'))+s.owned.filter(u=>u.deployed).map(u=>row(u.name,u.dispersedExpeditionId!==null?'離散中 / 個体と成長は保持':'HP '+u.resource.hp+' / SP '+u.resource.sp)).join(''):''}${s.pendingBody?`<h2>残された身体</h2><p>${esc(s.pendingBody.label)}</p>${row('所持',s.owned.length+' / 12体')}${s.pendingBody.full?message('所持枠がいっぱいです。素材か見送りを選べます。'):''}<div class="cycle-list">${btn('死霊にする',{kind:'CHOOSE_BODY',choice:'ACQUIRE'},true,s.pendingBody.full)}${btn('素材を採る',{kind:'CHOOSE_BODY',choice:'MATERIAL'})}${btn('見送る',{kind:'CHOOSE_BODY',choice:'PASS'})}</div>${note('一つだけ選びます。選んだ後は同じ現在地へ戻ります。')}`:''}${vitals(s)}${s.autoRecoverAtBase?'':note('回復・再構成は自動で行いません。')}</div>`;}
@@ -150,6 +156,7 @@ function content(s){
  if(s.view==='HUB')return scene(s)+`<div class="cycle-pad"><span class="eyebrow">次の目的</span><h1>王都へ続く道を確かめる</h1>${note('マップで行き先を選び、旅の支度を整えよう。')}${row('現在の目的',s.journal.objective)}${recoveryHint(s)}${vitals(s)}<div class="cycle-hub-menu">${btn('武具・鍛冶',{kind:'OPEN_INVENTORY'})}${btn('死霊の編成',{kind:'OPEN_ROSTER'})}${btn('主人公の成長・技',{kind:'OPEN_GROWTH'})}${btn('目的と記録',{kind:'OPEN_JOURNAL'})}${btn(s.worldPanel.reportAvailable?'補給隊の報告あり':'補給隊・携行薬',{kind:'OPEN_WORLD'})}${baseRecoveryButton(s)}</div>${s.autoRecoverAtBase?'':recoveryCopy()}</div>`;
  if(s.view==='PREPARATION'&&s.departureStyle==='map')return optionalPreparation(s);
  if(s.view==='PREPARATION')return scene(s)+`<div class="cycle-pad"><span class="eyebrow">マップで選んだ目的地</span><h1>${esc(s.map.nodes.find(n=>n.id===s.selectedSiteId)?.label)}</h1>${recoveryHint(s)}${vitals(s)}${row('配備',s.deployedIds.length+' / 3体')}${btn('主人公の成長・技',{kind:'OPEN_GROWTH'})}${btn('目的と記録',{kind:'OPEN_JOURNAL'})}<div class="cycle-list">${btn('武具を比べる',{kind:'OPEN_INVENTORY'})}${btn('死霊を整える',{kind:'OPEN_ROSTER'})}${btn(s.worldPanel.reportAvailable?'補給隊の報告あり':'補給隊・携行薬',{kind:'OPEN_WORLD'})}${baseRecoveryButton(s)}</div>${s.autoRecoverAtBase?'':recoveryCopy()}${note('確認したら、選んだ行き先へ出発できます。')}</div>`;
+ if(['FIELD','SAFE'].includes(s.view)&&s.explorationStyle==='scene')return fieldPanels.render(s);
  if(['FIELD','SAFE'].includes(s.view))return scene(s,s.view==='SAFE'?'outpost':'road')+`<div class="cycle-pad"><span class="eyebrow">現在地</span><h1>${esc(s.site.label)}</h1>${recoveryHint(s)}${vitals(s)}${s.investigations.map(i=>btn(i.label,{kind:'INVESTIGATE',id:i.id},true)).join('')}${s.encounters.map(e=>btn(e.label+'との遭遇を確認',{kind:'ENCOUNTER',id:e.id})).join('')}${s.safe?`<div class="cycle-list">${btn('回復する',{kind:'RECOVER'})}${btn('死霊を整える',{kind:'OPEN_ROSTER'})}</div>${recoveryCopy()}`:''}${btn(s.worldPanel.contact.canTalk?'補給隊に話を聞く':'補給隊・携行薬',{kind:'OPEN_WORLD'})}${btn('目的と記録',{kind:'OPEN_JOURNAL'})}${note(s.investigations.length?'周囲を調べると、通れる道や分かったことが記録されます。':'マップで進む道と戻れる安全点を確認できます。')}</div>`;
  if(s.view==='MOVE_CONFIRM')return `<div class="cycle-pad"><h1>${esc(s.map.nodes.find(n=>n.id===s.selectedSiteId)?.label)}へ</h1>${vitals(s)}${s.moveReasons[s.selectedSiteId]?message(errors[s.moveReasons[s.selectedSiteId]]||'今は移動できません。'):''}${note(s.autoRecoverAtBase&&s.selectedSiteId==='B0'?'拠点に着くとHP・SPが回復します。':'現在の傷と消耗を保ったまま移動します。')}</div>`;
  if(s.view==='ENCOUNTER_CONFIRM')return scene(s,'road')+`<div class="cycle-pad"><h1>${esc(s.encounters.find(e=>e.id===s.encounterId)?.label||'魔物')}と対峙する</h1>${vitals(s)}${note('現在の編成と資源で戦闘を始めます。戦う前なら引き返せます。')}</div>`;
@@ -178,6 +185,7 @@ function footer(s){const v=s.view,b=s.battle;
  if(v==='ITEM_COMPARE')return btn('装備する',{kind:'EQUIP_ITEM'},true,Boolean(s.selectedItem?.equipReason))+btn('強化を確認',{kind:'UPGRADE_CONFIRM'});
  if(v==='UPGRADE_CONFIRM')return btn('費用を支払い、強化する',{kind:'UPGRADE_ITEM'},true,Boolean(s.selectedItem?.upgradeReason));
  if(v==='ROSTER')return btn('編成を確定',{kind:'PREPARE'},true,Boolean(s.formationReason));
+ if(['FIELD','SAFE'].includes(v)&&s.explorationStyle==='scene')return btn('拠点へ帰還',{kind:'RETURN_CONFIRM'},false,Boolean(s.returnReason));
  if(v==='FIELD'||v==='SAFE')return btn('マップ',{kind:'OPEN_MAP'},true)+btn('帰還を確認',{kind:'RETURN_CONFIRM'},false,Boolean(s.returnReason));
  if(v==='MOVE_CONFIRM')return btn('ここへ移動',{kind:'MOVE'},true,Boolean(s.moveReasons[s.selectedSiteId]));
  if(v==='ENCOUNTER_CONFIRM')return btn('戦闘を始める',{kind:'START_BATTLE'},true);
@@ -226,16 +234,22 @@ function render() {
  const suspended = s.view === 'SUSPENDED';
  const busy = !suspended && s.battle?.phase === 'AUTO_PENDING';
  const departureMapView = s.view==='MAP'&&s.departureStyle==='map';
+ const fieldSceneView = ['FIELD','SAFE'].includes(s.view)&&s.explorationStyle==='scene';
+ if(fieldSceneView&&body.dataset.lastFieldSite!==s.site.id){
+  scrollByView.delete(s.view);
+  body.dataset.lastFieldSite=s.site.id;
+ }
  const back = !viewsWithoutBack.includes(s.view) && !(s.view==='PREPARATION'&&s.departureStyle==='map');
  const currency = !isBattle(s) && !['TITLE','SUSPENDED','OPENING_OBJECTIVE','OPENING_SCENE'].includes(s.view)
   ? '<span class="cycle-currency">'+s.wallet.col+' Col</span>' : '';
  const pause = showSessionControls && !suspended ? btn('中断・設定',{kind:'SUSPEND_SESSION'}) : '';
  body.dataset.view = s.view;
  body.dataset.departureMap = String(departureMapView);
+ body.dataset.fieldScene = String(fieldSceneView);
  body.dataset.busy = String(busy);
  body.style.setProperty('--cycle-scale', scale);
  body.innerHTML = `<header class="cycle-header">${back?btn('戻る',{kind:'BACK'},false,busy):''}
-  <div><b>${names[s.view]||s.view}</b>${s.view==='TITLE'||departureMapView?'':'<small>'+esc(s.site.label)+'</small>'}</div>${currency}${pause}</header>
+  <div><b>${names[s.view]||s.view}</b>${s.view==='TITLE'||departureMapView||fieldSceneView?'':'<small>'+esc(s.site.label)+'</small>'}</div>${currency}${pause}</header>
   ${isBattle(s)?'<div class="cycle-battle-pinned">'+vitals(s)+message(busy?'行動を処理中':s.view==='BATTLE'?'主人公の手番':'行動を選択中')+'</div>':''}
   <main class="cycle-content" tabindex="0">${s.error?message(errors[s.error]||'この操作は今できません。対象と状態を確認してください。'):''}${s.notice?message(s.notice):''}${content(s)}</main>
   <footer class="cycle-footer ${s.view==='BATTLE'?'battle-commands':''}">${footer(s)}</footer>`;
@@ -263,7 +277,7 @@ function render() {
  updateAutomaticProgress(busy, suspended);
 }
 function dispatch(input){if(input.kind==='SUSPEND_SESSION')interruptedFocus=JSON.stringify(input);const resetView=({OPEN_PROLOGUE:'OPENING_SCENE',WORLD_OBSERVE_SUPPLY:'WORLD',WORLD_CONTACT_SUPPLY:'WORLD',WORLD_BUY_MEDICINE:'WORLD',WORLD_USE_MEDICINE:'WORLD',WORLD_CLAIM_SALVAGE:'WORLD',OPEN_WORLD:'WORLD',CONFIRM_MEDICINE_BUY:'WORLD_BUY_CONFIRM',CONFIRM_MEDICINE_TREAT:'WORLD_TREAT_CONFIRM',CONFIRM_SALVAGE:'WORLD_SALVAGE_CONFIRM',OPEN_STORY:'STORY',NEXT_STORY:'STORY',OPEN_GROWTH:'GROWTH',GROWTH_TAB:'GROWTH',CONFIRM_LOADOUT:'LOADOUT_CONFIRM',APPLY_LOADOUT:'GROWTH'})[input.kind];if(resetView){scrollByView.delete(resetView);if(body.dataset.view===resetView)body.querySelector('main').scrollTop=0;}if(input.kind==='START_BATTLE'){for(const key of ['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'])scrollByView.delete(key);}session.dispatch(input);render();}
-function reset(){const seedField=document.getElementById('prototype-seed');if(!seedField.value||!seedField.checkValidity()){seedField.reportValidity();return;}body.dataset.view='';stopTimer();automaticCount=0;interruptedFocus=null;openingBackgroundOpen=false;scrollByView.clear();session=createCyclePrototype({startAtTitle:showSessionControls,autoRecoverAtBase:build.autoRecoverAtBase,departureStyle:document.getElementById('prototype-departure-style').value,openingStyle:document.getElementById('prototype-opening-style').value,seed:Number(document.getElementById('prototype-seed').value),rosterSize:Number(document.getElementById('prototype-roster').value)});render();}
+function reset(){const seedField=document.getElementById('prototype-seed');if(!seedField.value||!seedField.checkValidity()){seedField.reportValidity();return;}body.dataset.view='';body.dataset.lastFieldSite='';stopTimer();automaticCount=0;interruptedFocus=null;openingBackgroundOpen=false;scrollByView.clear();session=createCyclePrototype({startAtTitle:showSessionControls,explorationStyle:build.defaultExplorationStyle,autoRecoverAtBase:build.autoRecoverAtBase,departureStyle:document.getElementById('prototype-departure-style').value,openingStyle:document.getElementById('prototype-opening-style').value,seed:Number(document.getElementById('prototype-seed').value),rosterSize:Number(document.getElementById('prototype-roster').value)});render();}
 body.addEventListener('click',e=>{if(e.detail>1)return;const b=e.target.closest('button[data-input]');if(b&&!b.disabled)dispatch(JSON.parse(b.dataset.input));});
 document.getElementById('prototype-reset').addEventListener('click',reset);
 const scaleField = document.getElementById('prototype-scale');

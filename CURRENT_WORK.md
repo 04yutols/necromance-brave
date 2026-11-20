@@ -9,7 +9,7 @@
 3. **[最新の状態・依存・次の行動: URタスクJSON](docs/design/necromance-reframe/ui-renewal-tasks.json)**
 4. [品質目標と100点の評価表](docs/design/necromance-reframe/ui-renewal/quality-rubric.md)
 5. [全画面・状態の台帳](docs/design/necromance-reframe/ui-renewal/screen-inventory.md)
-6. [参考作品の比較調査](docs/design/necromance-reframe/ui-renewal/reference-study.md) / [UR-07 ストーリー表示の10作品比較](docs/design/necromance-reframe/ui-renewal/story-presentation-study.md) / [出発前の準備の6作品比較](docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md)
+6. [参考作品の比較調査](docs/design/necromance-reframe/ui-renewal/reference-study.md) / [UR-07 ストーリー表示の10作品比較](docs/design/necromance-reframe/ui-renewal/story-presentation-study.md) / [出発前の準備の6作品比較](docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md) / [現地探索の5作品比較](docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md)
 7. [冒険一周の情報設計](docs/design/necromance-reframe/ui-renewal/interaction-architecture.md)と[状態別の戻り方](docs/design/necromance-reframe/ui-renewal/state-transitions.md)
 8. [造形・演出の方向性](docs/design/necromance-reframe/ui-renewal/art-direction.md)、[本人/死霊の比較案](docs/design/necromance-reframe/ui-renewal/character-direction.md)、[5場面の比較画像](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/direction-board-1440.png)
 9. [最新の線画と展開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-04/wireframes-02/review.md) / [配置・文字拡大の採否](docs/design/necromance-reframe/ui-renewal/wireframe-review.md)
@@ -25,7 +25,7 @@
 
 16. [操作試作の着手範囲と専用ナビ状態](docs/design/necromance-reframe/ui-renewal/prototype-start.md)。一周の初版は接続済み。残る画面と復帰経路は作業中。
 
-17. [現在操作できる一周の試作・検証と残件](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md) / [帰還時の自動回復](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md) / [序章の比較試作](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md) / [一時状態・正規Runtime・入力記録の契約](docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md) / [補給隊・携行薬・任意回収の契約](docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md)。 [一周の人手評価手順](docs/design/necromance-reframe/ui-renewal/prototype-play-review.md)。
+17. [現在操作できる一周の試作・検証と残件](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/review.md) / [マップからの出発導線](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md) / [帰還時の自動回復](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md) / [序章の比較試作](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md) / [一時状態・正規Runtime・入力記録の契約](docs/design/necromance-reframe/ui-renewal/prototype-cycle-contract.md) / [補給隊・携行薬・任意回収の契約](docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md)。 [一周の人手評価手順](docs/design/necromance-reframe/ui-renewal/prototype-play-review.md)。
 
 18. 操作試作の履歴は[補給隊との接触・取引](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/review.md)、 [敗北・離散からの立て直し](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/review.md)、[本文・成長・技セット](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/review.md)、[冒険一周の初版](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md)を保持する。
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-20-ur07-map-departure-1",
+  "revision": "2026-11-20-ur07-exploration-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -846,7 +846,9 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md",
         "docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/review.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -896,16 +898,19 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/verification.json",
+        "docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/verification.json"
       ],
       "remaining": [
         "本人の画面評価と無助言の初見評価を区別する",
         "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
         "実装の基準となる各画面と未解決の限界を明示する",
         "拠点会話とページ式の比較試作は実装・自動検証済み。タイトルからマップまでの操作数、迷い、親友との関係と旅の目的の理解を人手比較する",
-        "マップからの直接出発・任意準備・正規の出発阻害理由を試作し、自動検証した。本人と無助言の初見で、目的・出発の選択・準備と戻り方の理解を比較する。強敵・救援で専用準備が必要な場面は未採否"
+        "マップからの直接出発・任意準備と、現地の調査・分岐・戦うか戻るかの選択を試作した。序盤区間で、手掛かりを見て行き先を自分で選べるかを人手で評価する。強敵・救援の専用準備と序盤以外の経路設計は未採否"
       ],
-      "nextAction": "本人と無助言の初見で、序章・出発・探索・戦闘・帰還・再出発を通して評価する。J07の行き先の判断とJ10の画面往復、自然な日本語、iPhone Safariでの操作を記録して修正する"
+      "nextAction": "本人と無助言の初見で、iPhone Safariの探索を中心に冒険一周を評価する。目印から進む道・寄り道・引き返しを選ぶ理由と、移動や調査で迷う箇所、戦闘・帰還後の状態、画面往復を記録して修正する"
     },
     {
       "id": "UR-08",

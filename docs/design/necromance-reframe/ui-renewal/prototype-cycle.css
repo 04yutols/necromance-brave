@@ -151,3 +151,66 @@
  grid-row:1;
  grid-column:3;
 }
+
+.cycle-field-overview {padding:12px 16px;background:#111f24}
+.cycle-field-overview h1 {margin:0 0 4px}
+.cycle-field-resources {display:flex;flex-wrap:wrap;gap:4px 16px;color:#cfddd9;font-variant-numeric:tabular-nums;font-size:.875em}
+.cycle-field-landscape {position:relative;isolation:isolate}
+.cycle-field-landscape .cycle-scene {height:clamp(182px,29dvh,252px)}
+.cycle-field-landscape .cycle-backdrop {object-position:center 61%}
+.cycle-field-landscape .cycle-hero {left:28px;bottom:13px;height:min(180px,24dvh)}
+.cycle-field-landscape .cycle-ally {bottom:14px}
+.cycle-field-enemy {position:absolute;bottom:21px;right:16px;width:44%;height:85px;object-fit:contain;object-position:right bottom;image-rendering:pixelated;pointer-events:none}
+.cycle-field-subjects {
+ display:flex;
+ justify-content:flex-end;
+ flex-wrap:wrap;
+ gap:8px;
+ position:absolute;
+ inset:auto 16px 10px;
+}
+.cycle-field-subjects button.primary {
+ color:#fff3dc;
+ background:#332f23;
+ border-color:#b59361;
+ box-shadow:0 2px 12px #081313;
+}
+.cycle-field-subjects button:focus-visible {outline-offset:2px}
+.cycle-field-routes {margin-bottom:18px}
+.cycle-field-path-list,.cycle-field-services {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cycle-field-path {display:flex;flex-direction:column;gap:4px;min-width:0}
+.cycle-field-path button {display:block;width:100%;text-align:left;background:#21383b;border-left:3px solid var(--link)}
+.cycle-field-path small {color:var(--muted);font-size:.8em;padding-inline:3px}
+.cycle-field-services {margin:12px 0}
+.cycle-field-services:first-child {margin-top:0}
+.cycle-expedition details {border-block:1px solid var(--edge)}
+.cycle-expedition .cycle-map circle.current {fill:var(--gold);stroke:var(--paper);stroke-width:2}
+.cycle-expedition .cycle-map circle.suspected {fill:#1b3033}
+.cycle-frame[data-field-scene="true"] .cycle-footer button {border-color:#74918a}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-field-path-list,
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-field-services {grid-template-columns:minmax(0,1fr)}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-field-landscape .cycle-scene {height:clamp(96px,19dvh,158px)}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-field-landscape .cycle-hero {height:100%;bottom:0}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-field-enemy {height:68px;top:24px;bottom:auto}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-field-subjects {
+ position:static;
+ padding:8px 16px 0;
+ justify-content:stretch;
+}
+
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-expedition {display:flex;flex-direction:column}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-field-landscape.is-passive {order:1}
+
+.cycle-field-map-legend {display:flex;flex-wrap:wrap;gap:5px 16px;font-size:.8em}
+.cycle-field-map-legend span::before {
+ content:"";
+ display:inline-block;
+ width:.55em;
+ height:.55em;
+ margin-right:.4em;
+ border-radius:100%;
+ border:1px solid #bdd9ce;
+ background:#93c9ba;
+}
+.cycle-field-map-legend span:first-child::before {border-color:var(--paper);background:var(--gold)}
+.cycle-field-map-legend span:last-child::before {background:transparent}

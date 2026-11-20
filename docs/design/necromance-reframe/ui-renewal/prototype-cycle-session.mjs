@@ -7,10 +7,11 @@ const titleByAbility=new Map(NecromanceAuthoring.resources().abilities.entries.m
 export const prototypeScope='ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE';
 const diagnostic=e=>e?.diagnostic?.code||e?.message||'PROTOTYPE_INPUT_REJECTED';
 
-export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,openingStyle='pages',departureStyle='preparation',autoRecoverAtBase=false}={}) {
+export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,openingStyle='pages',departureStyle='preparation',explorationStyle='menus',autoRecoverAtBase=false}={}) {
   if(![0,1,3,12].includes(rosterSize))throw Error('UNSUPPORTED_PROTOTYPE_CASE');
   if (!['scene','pages'].includes(openingStyle)) throw Error('UNSUPPORTED_OPENING_STYLE');
   if (!['map','preparation'].includes(departureStyle)) throw Error('UNSUPPORTED_DEPARTURE_STYLE');
+  if (!['scene','menus'].includes(explorationStyle)) throw Error('UNSUPPORTED_EXPLORATION_STYLE');
   const initialInput={worldId:'UR06_CYCLE_'+seed+'_'+rosterSize,seed,rulesetVersion:NECROMANCE_EQUIPMENT_VERSION};
   let game=createNecromanceGame(initialInput);
   const results=new NecromanceResultsProjector(),trace=[];
@@ -82,6 +83,14 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
   function resetNavigation(){navigation=createPrototypeNavigation(navigationData());view=null;}
   resetNavigation();
   if (showOpening) view = 'TITLE';
+  function moveTo(destinationId) {
+    command({kind:'OPENING_MOVE',destinationId});
+    view=game.expedition.location==='SAFE'?'SAFE':'FIELD';
+    if(game.expedition.siteId==='B0'){
+      resetNavigation();
+      if(baseRecovery)notice='拠点でHP・SPが回復しました。';
+    }
+  }
   const currentView = () => view || navigation.snapshot().view;
   const displayedView = () => game.world.manualPause ? 'SUSPENDED' : currentView();
   const openingParent = () => auxiliaryStack.at(-1) === 'TITLE';
@@ -120,10 +129,13 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
         .filter(e=>e.siteId===nav.selectedSiteId)
         .map(e=>encounterLabel(Opening.encounter(e.definitionId))))] : [];
     return {scope:prototypeScope,rulesetVersion:null,runtimeVersion:game.rules.rulesetVersion,runtimeStateCreated:true,gameRuntimeExecuted:true,normalSaveCreated:false,persisted:false,revision:game.revision,
-      view:displayedView(),suspendedFrom:game.world.manualPause?currentView():null,openingReading:openingParent(),nav,selectedSiteId:view==='FIELD_MAP'||view==='MOVE_CONFIRM'?selectedSiteId:nav.selectedSiteId,site:p.location,map:mapProjection(),moves:p.moves,investigations:p.investigations,encounters:p.encounters.map(e=>({...e,label:encounterLabel(Opening.encounter(e.id))})),encounterId:view==='ENCOUNTER_CONFIRM'?selectedSiteId:null,
+      view:displayedView(),suspendedFrom:game.world.manualPause?currentView():null,openingReading:openingParent(),nav,selectedSiteId:view==='FIELD_MAP'||view==='MOVE_CONFIRM'?selectedSiteId:nav.selectedSiteId,site:p.location,map:mapProjection(),moves:p.moves,investigations:p.investigations,encounters:p.encounters.map(e=>{
+        const definition=Opening.encounter(e.id);
+        return {...e,label:encounterLabel(definition),visibleSpeciesId:definition.origin==='UNKNOWN'?null:definition.speciesId};
+      }),encounterId:view==='ENCOUNTER_CONFIRM'?selectedSiteId:null,
       worldPanel:{...world,canClaim:canClaimOpeningSalvage(game),reasons:worldReasons},
       journal:progression.journal,reading:progression.reading,growthPanel:{...progression.growth,tab:growthTab,stats18:view==='GROWTH'?actorStats18(game,hero()):null},simulation:{prngStates:structuredClone(game.identity.prngStates),worldTick:game.world?.tick??null,combatCount:game.combat?.count??null,combatActionCount:game.combat?.actionCount??null},
-      departureStyle,knownThreats,autoRecoverAtBase,baseRecovery:structuredClone(baseRecovery),
+      departureStyle,explorationStyle,knownThreats,autoRecoverAtBase,baseRecovery:structuredClone(baseRecovery),
       safe,hero:{name:game.identity.name,resource:structuredClone(game.inventory.resourcesByOwner[hero()]),stats:actorStats(game,hero()),growth:structuredClone({hero:game.progression.hero,necromancy:game.progression.necromancy})},wallet:structuredClone(game.inventory.wallet),
       expedition:structuredClone(game.expedition),battleSite:projection.lastBattle?Opening.site(game.story.encounters[projection.lastBattle.encounterId].siteId):null,
       moveReasons:Object.fromEntries(p.moves.map(site=>[site.id,available({kind:'OPENING_MOVE',destinationId:site.id})])),formationReason:view==='ROSTER'?available({kind:'PREPARE',deployedIds:formation,core:game.progression.core}):null,
@@ -163,21 +175,22 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       else if(input.kind==='OPEN_MAP'&&['FIELD','SAFE'].includes(stage)){view='FIELD_MAP';selectedSiteId=null;}
       else if(input.kind==='SELECT_SITE'&&stage==='FIELD_MAP'){if(!mapProjection().nodes.some(s=>s.id===input.siteId))throw Error('SITE_NOT_VISIBLE');selectedSiteId=input.siteId;}
       else if(input.kind==='CONFIRM_MOVE'&&stage==='FIELD_MAP'){if(!progress().moves.some(s=>s.id===selectedSiteId))throw Error('DESTINATION_NOT_CONNECTED');view='MOVE_CONFIRM';}
-      else if(input.kind==='MOVE'&&stage==='MOVE_CONFIRM'){
-        command({kind:'OPENING_MOVE',destinationId:selectedSiteId});
-        view=game.expedition.location==='SAFE'?'SAFE':'FIELD';
-        if(game.expedition.siteId==='B0'){
-          resetNavigation();
-          if (baseRecovery) notice='拠点でHP・SPが回復しました。';
-        }
+      else if(input.kind==='MOVE'&&stage==='MOVE_CONFIRM'){moveTo(selectedSiteId);}
+      else if(input.kind==='FIELD_WALK'&&explorationStyle==='scene'&&['FIELD','SAFE'].includes(stage)){
+        const {from,siteId}=input;
+        if(from!==game.expedition.siteId||siteId==='B0'||!progress().moves.some(site=>site.id===siteId))throw Error('DESTINATION_NOT_CONNECTED');
+        moveTo(siteId);
       }
       else if(input.kind==='DEPART'&&stage===(departureStyle==='map'?'MAP':'PREPARATION')){
         const {selectedSiteId:destinationId} = navigation.snapshot();
         if(!progress().moves.some(site=>site.id===destinationId))throw Error('DESTINATION_NOT_CONNECTED');
-        command({kind:'OPENING_MOVE',destinationId});
-        view=game.expedition.location==='SAFE'?'SAFE':'FIELD';
+        moveTo(destinationId);
       }
-      else if(input.kind==='INVESTIGATE'&&['FIELD','SAFE'].includes(stage)){command({kind:'OPENING_INVESTIGATE',investigationId:input.id});notice='調査した内容を記録しました。マップで通れる道を確認できます。';}
+      else if(input.kind==='INVESTIGATE'&&['FIELD','SAFE'].includes(stage)){
+        command({kind:'OPENING_INVESTIGATE',investigationId:input.id});
+        notice=explorationStyle==='menus'?'調査した内容を記録しました。マップで通れる道を確認できます。':
+          input.id==='SURVEY_STREET'?'瓦礫の脇から先へ続く道が見えた。':'調べたことを旅の記録に残した。';
+      }
       else if(input.kind==='ENCOUNTER'&&stage==='FIELD'){if(!progress().encounters.some(e=>e.id===input.id))throw Error('ENCOUNTER_UNAVAILABLE');returnView='FIELD';selectedSiteId=input.id;view='ENCOUNTER_CONFIRM';}
       else if(input.kind==='START_BATTLE'&&stage==='ENCOUNTER_CONFIRM'){command({kind:'OPENING_ENCOUNTER',definitionId:selectedSiteId});selection={abilityId:null,targetId:null,directive:null};view='BATTLE';}
       else if(input.kind==='BATTLE_PANEL'&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(stage)){if(input.panel==='BATTLE_STATUS')battleReturnView=stage;if(!['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(input.panel))throw Error('WRONG_VIEW');view=input.panel;}
@@ -265,5 +278,5 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
     if(game.world.manualPause||game.combat?.phase!=='AUTO_PENDING')return snapshot();
     command({kind:'ADVANCE'},'AUTOMATIC');if(game.combat.phase==='SETTLED')view='RESULT';return snapshot();
   }
-  return {snapshot,dispatch,advanceOne,trace:()=>structuredClone(trace),reproduction:()=>structuredClone({scope:prototypeScope,case:{seed,rosterSize,startAtTitle:showOpening,openingStyle,departureStyle,autoRecoverAtBase},runtimeInitialInput:initialInput,normalSaveCreated:false,persisted:false,trace})};
+  return {snapshot,dispatch,advanceOne,trace:()=>structuredClone(trace),reproduction:()=>structuredClone({scope:prototypeScope,case:{seed,rosterSize,startAtTitle:showOpening,openingStyle,departureStyle,explorationStyle,autoRecoverAtBase},runtimeInitialInput:initialInput,normalSaveCreated:false,persisted:false,trace})};
 }

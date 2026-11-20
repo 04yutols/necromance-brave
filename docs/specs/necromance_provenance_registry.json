@@ -411,7 +411,8 @@
     "docs/design/necromance-reframe/ui-renewal/prototype-session-contract.md",
     "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md",
     "docs/design/necromance-reframe/ui-renewal/story-presentation-study.md",
-    "docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md"
+    "docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md",
+    "docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md"
   ],
   "components": [
     {
@@ -676,7 +677,9 @@
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/run/session-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/run/opening-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/run/return-check.cjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/run/map-departure-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/run/map-departure-check.cjs",
+    "docs/design/necromance-reframe/ui-renewal/prototype-field-panels.mjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/run/exploration-check.cjs"
   ],
   "originals": [
     {
