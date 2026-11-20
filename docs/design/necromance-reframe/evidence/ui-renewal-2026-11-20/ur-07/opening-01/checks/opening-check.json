@@ -1,0 +1,512 @@
+{
+  "passed": true,
+  "checks": [
+    "observed-dialogue-and-narration-in-the-location-with-one-body",
+    "optional-background-and-suspend-resume-do-not-start-the-journey",
+    "map-opens-after-one-canonical-purpose-command-and-returns-to-hub",
+    "page-style-remains-playable-from-the-same-seed-and-reaches-the-same-map",
+    "required-inputs-are-two-versus-seven-and-both-variants-replay"
+  ],
+  "layouts": [
+    {
+      "label": "scene-390-100",
+      "view": "OPENING_SCENE",
+      "width": 390,
+      "scale": "1",
+      "overflow": false,
+      "contentHeight": 647,
+      "headerHeight": 57,
+      "heroClipped": false,
+      "footerVisible": true,
+      "shortControls": 0
+    },
+    {
+      "label": "scene-320-200",
+      "view": "OPENING_SCENE",
+      "width": 320,
+      "scale": "2",
+      "overflow": false,
+      "contentHeight": 215,
+      "headerHeight": 127,
+      "heroClipped": false,
+      "footerVisible": true,
+      "shortControls": 0
+    },
+    {
+      "label": "map-320-200",
+      "view": "MAP",
+      "width": 320,
+      "scale": "2",
+      "overflow": false,
+      "contentHeight": 133,
+      "headerHeight": 300,
+      "heroClipped": false,
+      "footerVisible": true,
+      "shortControls": 0
+    }
+  ],
+  "errors": [],
+  "requiredInputs": {
+    "scene": 2,
+    "pages": 7
+  },
+  "records": [
+    {
+      "scope": "ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+      "case": {
+        "seed": 7,
+        "rosterSize": 0,
+        "startAtTitle": true,
+        "openingStyle": "scene"
+      },
+      "runtimeInitialInput": {
+        "worldId": "UR06_CYCLE_7_0",
+        "seed": 7,
+        "rulesetVersion": "NB-EQUIPMENT-1.0.0"
+      },
+      "normalSaveCreated": false,
+      "persisted": false,
+      "trace": [
+        {
+          "source": "UI",
+          "input": {
+            "kind": "OPEN_PROLOGUE"
+          },
+          "view": "OPENING_SCENE",
+          "revision": 0
+        },
+        {
+          "seq": 1,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 1,
+            "commandId": "UR06_MEMORY_1",
+            "expectedRevision": 0,
+            "operation": {
+              "kind": "WORLD_SET_PAUSE",
+              "paused": true
+            }
+          },
+          "resultRevision": 1,
+          "events": []
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "SUSPEND_SESSION"
+          },
+          "view": "SUSPENDED",
+          "revision": 1
+        },
+        {
+          "seq": 2,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 2,
+            "commandId": "UR06_MEMORY_2",
+            "expectedRevision": 1,
+            "operation": {
+              "kind": "WORLD_SET_PAUSE",
+              "paused": false
+            }
+          },
+          "resultRevision": 2,
+          "events": []
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "RESUME_SESSION"
+          },
+          "view": "OPENING_SCENE",
+          "revision": 2
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "BACK"
+          },
+          "view": "TITLE",
+          "revision": 2
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "OPEN_PROLOGUE"
+          },
+          "view": "OPENING_SCENE",
+          "revision": 2
+        },
+        {
+          "seq": 3,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 3,
+            "commandId": "UR06_MEMORY_3",
+            "expectedRevision": 2,
+            "operation": {
+              "kind": "OPENING_BEGIN"
+            }
+          },
+          "resultRevision": 3,
+          "events": [
+            {
+              "eventId": "N_event_a5a03b96282016c6178daf6bfcfb0043",
+              "seq": 1,
+              "causeCommandId": "UR06_MEMORY_3",
+              "kind": "STORY_RESULT_COMMITTED",
+              "payload": {
+                "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                "definitionId": "NBO_BEGIN",
+                "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                "causalResultIds": [
+                  "N_initial_identity_0060e36e3ad046be42faf74380eba396"
+                ]
+              },
+              "encounterCount": null
+            },
+            {
+              "eventId": "N_event_eb365faadbe8049de40441b40e0e769d",
+              "seq": 2,
+              "causeCommandId": "UR06_MEMORY_3",
+              "kind": "KNOWLEDGE_RECORDED",
+              "payload": {
+                "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                "factId": "NBO_PURPOSE",
+                "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                "observationId": "N_observation_5f6c61369ed8a5f95c25770d4eae5518"
+              },
+              "encounterCount": null
+            }
+          ]
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "CONFIRM_PURPOSE"
+          },
+          "view": "MAP",
+          "revision": 3
+        }
+      ],
+      "build": {
+        "entryMode": "title",
+        "defaultOpeningStyle": "scene",
+        "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+        "bundleSha256": "4af454fcf8e480decc5b1c082e809395faf2f80367f04f92c1d2222820a25f9a",
+        "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+        "componentDigests": {
+          "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+          "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+          "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+          "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+          "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+        }
+      }
+    },
+    {
+      "scope": "ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+      "case": {
+        "seed": 7,
+        "rosterSize": 0,
+        "startAtTitle": true,
+        "openingStyle": "pages"
+      },
+      "runtimeInitialInput": {
+        "worldId": "UR06_CYCLE_7_0",
+        "seed": 7,
+        "rulesetVersion": "NB-EQUIPMENT-1.0.0"
+      },
+      "normalSaveCreated": false,
+      "persisted": false,
+      "trace": [
+        {
+          "seq": 1,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 1,
+            "commandId": "UR06_MEMORY_1",
+            "expectedRevision": 0,
+            "operation": {
+              "kind": "STORY_OPEN",
+              "entryId": "N_story_entry_93a5def8e3e358f7bdcb99f720059f99",
+              "pageIndex": null
+            }
+          },
+          "resultRevision": 1,
+          "events": []
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "OPEN_PROLOGUE"
+          },
+          "view": "STORY",
+          "revision": 1
+        },
+        {
+          "seq": 2,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 2,
+            "commandId": "UR06_MEMORY_2",
+            "expectedRevision": 1,
+            "operation": {
+              "kind": "STORY_NEXT"
+            }
+          },
+          "resultRevision": 2,
+          "events": []
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "NEXT_STORY"
+          },
+          "view": "STORY",
+          "revision": 2
+        },
+        {
+          "seq": 3,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 3,
+            "commandId": "UR06_MEMORY_3",
+            "expectedRevision": 2,
+            "operation": {
+              "kind": "STORY_NEXT"
+            }
+          },
+          "resultRevision": 3,
+          "events": []
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "NEXT_STORY"
+          },
+          "view": "STORY",
+          "revision": 3
+        },
+        {
+          "seq": 4,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 4,
+            "commandId": "UR06_MEMORY_4",
+            "expectedRevision": 3,
+            "operation": {
+              "kind": "STORY_NEXT"
+            }
+          },
+          "resultRevision": 4,
+          "events": []
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "NEXT_STORY"
+          },
+          "view": "STORY",
+          "revision": 4
+        },
+        {
+          "seq": 5,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 5,
+            "commandId": "UR06_MEMORY_5",
+            "expectedRevision": 4,
+            "operation": {
+              "kind": "STORY_NEXT"
+            }
+          },
+          "resultRevision": 5,
+          "events": []
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "NEXT_STORY"
+          },
+          "view": "OPENING_OBJECTIVE",
+          "revision": 5
+        },
+        {
+          "seq": 6,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 6,
+            "commandId": "UR06_MEMORY_6",
+            "expectedRevision": 5,
+            "operation": {
+              "kind": "OPENING_BEGIN"
+            }
+          },
+          "resultRevision": 6,
+          "events": [
+            {
+              "eventId": "N_event_a5a03b96282016c6178daf6bfcfb0043",
+              "seq": 1,
+              "causeCommandId": "UR06_MEMORY_6",
+              "kind": "STORY_RESULT_COMMITTED",
+              "payload": {
+                "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                "definitionId": "NBO_BEGIN",
+                "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                "causalResultIds": [
+                  "N_initial_identity_0060e36e3ad046be42faf74380eba396"
+                ]
+              },
+              "encounterCount": null
+            },
+            {
+              "eventId": "N_event_eb365faadbe8049de40441b40e0e769d",
+              "seq": 2,
+              "causeCommandId": "UR06_MEMORY_6",
+              "kind": "KNOWLEDGE_RECORDED",
+              "payload": {
+                "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                "factId": "NBO_PURPOSE",
+                "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                "observationId": "N_observation_5f6c61369ed8a5f95c25770d4eae5518"
+              },
+              "encounterCount": null
+            }
+          ]
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "CONFIRM_PURPOSE"
+          },
+          "view": "HUB",
+          "revision": 6
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "OPEN_MAP"
+          },
+          "view": "MAP",
+          "revision": 6
+        }
+      ],
+      "build": {
+        "entryMode": "title",
+        "defaultOpeningStyle": "scene",
+        "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+        "bundleSha256": "4af454fcf8e480decc5b1c082e809395faf2f80367f04f92c1d2222820a25f9a",
+        "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+        "componentDigests": {
+          "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+          "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+          "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+          "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+          "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+        }
+      }
+    },
+    {
+      "scope": "ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE",
+      "case": {
+        "seed": 7,
+        "rosterSize": 0,
+        "startAtTitle": true,
+        "openingStyle": "scene"
+      },
+      "runtimeInitialInput": {
+        "worldId": "UR06_CYCLE_7_0",
+        "seed": 7,
+        "rulesetVersion": "NB-EQUIPMENT-1.0.0"
+      },
+      "normalSaveCreated": false,
+      "persisted": false,
+      "trace": [
+        {
+          "source": "UI",
+          "input": {
+            "kind": "OPEN_PROLOGUE"
+          },
+          "view": "OPENING_SCENE",
+          "revision": 0
+        },
+        {
+          "seq": 1,
+          "source": "USER",
+          "input": {
+            "producerId": "UR06_MEMORY",
+            "actionSeq": 1,
+            "commandId": "UR06_MEMORY_1",
+            "expectedRevision": 0,
+            "operation": {
+              "kind": "OPENING_BEGIN"
+            }
+          },
+          "resultRevision": 1,
+          "events": [
+            {
+              "eventId": "N_event_a5a03b96282016c6178daf6bfcfb0043",
+              "seq": 1,
+              "causeCommandId": "UR06_MEMORY_1",
+              "kind": "STORY_RESULT_COMMITTED",
+              "payload": {
+                "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                "definitionId": "NBO_BEGIN",
+                "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                "causalResultIds": [
+                  "N_initial_identity_0060e36e3ad046be42faf74380eba396"
+                ]
+              },
+              "encounterCount": null
+            },
+            {
+              "eventId": "N_event_eb365faadbe8049de40441b40e0e769d",
+              "seq": 2,
+              "causeCommandId": "UR06_MEMORY_1",
+              "kind": "KNOWLEDGE_RECORDED",
+              "payload": {
+                "ownerId": "N_hero_0060e36e3ad046be42faf74380eba396",
+                "factId": "NBO_PURPOSE",
+                "resultId": "N_story_result_1f5b32f4770e77dca2295eb2acc48414",
+                "observationId": "N_observation_5f6c61369ed8a5f95c25770d4eae5518"
+              },
+              "encounterCount": null
+            }
+          ]
+        },
+        {
+          "source": "UI",
+          "input": {
+            "kind": "CONFIRM_PURPOSE"
+          },
+          "view": "MAP",
+          "revision": 1
+        }
+      ],
+      "build": {
+        "entryMode": "title",
+        "defaultOpeningStyle": "scene",
+        "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+        "bundleSha256": "4af454fcf8e480decc5b1c082e809395faf2f80367f04f92c1d2222820a25f9a",
+        "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+        "componentDigests": {
+          "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+          "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+          "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+          "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+          "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+        }
+      }
+    }
+  ]
+}

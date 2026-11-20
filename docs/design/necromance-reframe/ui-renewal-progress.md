@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-20-ur07-story-presentation-review-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-20-ur07-opening-comparison-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,19 +29,21 @@
 
 **UR-07 試作の人手評価と設計修正**
 
-序章のページ形式について、場面内会話と現在の表示方式を比較できる試作を用意する。本人レビューと無助言の一周評価で、J07/J10・日本語・重大な構成問題を記録し修正する
+拠点会話とページ式の本人レビューを行い、無助言の初見評価では冒険を一周する。最初の目的と行き先の理解、J07/J10、日本語の迷いを観測して修正する
 
 残件:
 
 - 本人の画面評価と無助言の初見評価を区別する
 - 助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する
 - 実装の基準となる各画面と未解決の限界を明示する
-- 本人指摘のページ式序章を比較調査した。場面内の短い会話と一続きの読み物を比較し、タイトルからマップまでの迷いと理解を記録する
+- 拠点会話とページ式の比較試作は実装・自動検証済み。タイトルからマップまでの操作数、迷い、親友との関係と旅の目的の理解を人手比較する
 
 成果・作業記録:
 
 - [ui-renewal/prototype-play-review.md](ui-renewal/prototype-play-review.md)
 - [ui-renewal/story-presentation-study.md](ui-renewal/story-presentation-study.md)
+- [evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md](evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md)
+- [evidence/ui-renewal-2026-11-20/ur-07/opening-01/verification.json](evidence/ui-renewal-2026-11-20/ur-07/opening-01/verification.json)
 
 ## 判定の範囲
 

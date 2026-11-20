@@ -1,0 +1,141 @@
+{
+  "scope": "UR07_OPENING_PRESENTATION_COMPARISON",
+  "passed": true,
+  "recordedDate": "2026-11-20",
+  "baseCommit": "be43278",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "requiredInputsFromTitleToMap": {
+    "scene": 2,
+    "pages": 7
+  },
+  "nativeChecks": [
+    "observed-dialogue-and-narration-in-the-location-with-one-body",
+    "optional-background-and-suspend-resume-do-not-start-the-journey",
+    "map-opens-after-one-canonical-purpose-command-and-returns-to-hub",
+    "page-style-remains-playable-from-the-same-seed-and-reaches-the-same-map",
+    "required-inputs-are-two-versus-seven-and-both-variants-replay"
+  ],
+  "nativeRecordCount": 3,
+  "nativeLayouts": [
+    {
+      "label": "scene-390-100",
+      "view": "OPENING_SCENE",
+      "width": 390,
+      "scale": "1",
+      "overflow": false,
+      "contentHeight": 647,
+      "headerHeight": 57,
+      "heroClipped": false,
+      "footerVisible": true,
+      "shortControls": 0
+    },
+    {
+      "label": "scene-320-200",
+      "view": "OPENING_SCENE",
+      "width": 320,
+      "scale": "2",
+      "overflow": false,
+      "contentHeight": 215,
+      "headerHeight": 127,
+      "heroClipped": false,
+      "footerVisible": true,
+      "shortControls": 0
+    },
+    {
+      "label": "map-320-200",
+      "view": "MAP",
+      "width": 320,
+      "scale": "2",
+      "overflow": false,
+      "contentHeight": 133,
+      "headerHeight": 300,
+      "heroClipped": false,
+      "footerVisible": true,
+      "shortControls": 0
+    }
+  ],
+  "regressions": {
+    "session": {
+      "checks": 6,
+      "layoutObservations": 4,
+      "replayedRecords": 1,
+      "artifact": "run/session-regression.json.gz"
+    },
+    "cycle": {
+      "checks": 16,
+      "layoutObservations": 244,
+      "replayedRecords": 7,
+      "artifact": "run/cycle-regression.json.gz"
+    },
+    "reading": {
+      "checks": 14,
+      "layoutObservations": 130,
+      "replayedRecords": 2,
+      "artifact": "run/reading-regression.json.gz"
+    },
+    "recovery": {
+      "checks": 12,
+      "layoutObservations": 337,
+      "replayedRecords": 7,
+      "artifact": "run/recovery-regression.json.gz"
+    },
+    "world": {
+      "checks": 11,
+      "layoutObservations": 94,
+      "replayedRecords": 6,
+      "artifact": "run/world-regression.json.gz"
+    }
+  },
+  "regressionScope": "Same JavaScript bundle with legacy entry modes. Final CSS changes are scoped to the new opening scene and verified in the native check.",
+  "browserChecks": 64,
+  "sourcePreservation": {
+    "productionSourceDigest": "506f8ba6a7d7f4c0c855d948377324dbf9fa7f67fca8466b61cb5f1b608ad75f",
+    "componentDigests": {
+      "foundation": "dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc",
+      "authoring": "a263294f416c29412122633b15d0343eaba121d4f9ff2a8f7c73391a241455d8",
+      "mcp": "3d0c296f592001f0b3d5b09fd2a88bae93c8a2c026071560491e4e723e22e430",
+      "narrative": "e48a45067112f37ac2a3c4e373330d81ab6c6c259d99aa168028dac7cbaac709",
+      "legacy": "62c7a8bf96b176acb268a1b30bf552fbb95314662e0a29e0c2adbd9ddf2c988c"
+    },
+    "graphDigest": "02a1421bef88c85d91baede3d3643d3dc9f3d88e458c85a4e27084ad1ca827fe",
+    "checkedLinks": 65
+  },
+  "validators": {
+    "ur": true,
+    "gc": true,
+    "nb": true,
+    "provenance": true,
+    "provenanceTestsPassed": 15
+  },
+  "finalMatchesTestedDefault": true,
+  "commandRecord": "run/commands.json",
+  "artifactSha256": {
+    "cycle-prototype.html": "37a8594099f65385e257f1fb1e794f163cdaf94bbce02c4870d4013c0ae04df2",
+    "inputs.json": "f61d58579e710f1e87f6fa89868b9b87429bb19e32654226f6aebb3511a22f6f",
+    "review.md": "aefc057dbdc6a45e056d6ace1d8b0390829baf78163f34092cc76135f76be2ed",
+    "checks/opening-check.json": "696dd092eb4d020be5fbfe76aec8e0e994333f6ece0a2f0a8bf1bf4c1b394d2a",
+    "checks/pages-390-100.png": "03b7038552120c25ba6a8fd742430fb02b95c139548e254e52611fc4fb710cee",
+    "checks/scene-320-200.png": "aec810a318d0264d81f0dd36a8ff9a6fea9259a19af53b829fff82742201fb81",
+    "checks/scene-390-100.png": "2342337625a52461f7e9d209b3c7c9738866a0358a12021f4d6bcd7b61474008",
+    "run/commands.json": "afe67baebe6f1e210bd5230a6231301c9a608286309bd738e10ea45f95f69656",
+    "run/cycle-regression.json.gz": "be74d530f5fa93ebf5cdbaecae78ed0025025972d9a25afd1d5711480d94d919",
+    "run/final.txt": "ab5f7aba7a12e5ce4b55cbe4c1a2fefc129d680c578950f4800738c36cf0ab20",
+    "run/gc.txt": "00f63a83d20c92ef68bad4857f6abdb14dd59993709475498f7f7eccee003836",
+    "run/nb.txt": "4d0c5354fbc3dcc8913e2b5de0f1c2f6bda5c8e7b9146185f9b9c5adc43f739f",
+    "run/opening-check.cjs": "8c36e5125bf3c9a15a4de4e61f967fe773b3ca0d451f99c07b3722edb828812b",
+    "run/provenance-tests.txt": "9391e91c263db495ffdc8099426825bfd0da73a417624046d313afc5fc1c7678",
+    "run/provenance.txt": "7f538e9a39f8f56a1a5f24c924751a5acf9e94e9df0bd721a80d94d98c508e8f",
+    "run/reading-regression.json.gz": "141c1e4d9280703e4b1e2cac4432ef3a8f4cd49c2756c133916e51a0f8710edc",
+    "run/recovery-regression.json.gz": "89da9d1a0e7a385b26bfde9442baaa0ba555d0a4d3909eaf2c67e605a7434271",
+    "run/session-regression.json.gz": "9ec1f5becb3728465a4ec24d29463cf236ef711fce60b9c5e6be978a0811a287",
+    "run/ur.txt": "d4df26d07e76ae406264a1aaaa13cacd623854f4106c902ebea14e5aae7eda3a",
+    "run/world-regression.json.gz": "1b3f0cbd6d42d540d5eaf459f3a76405af8d7c33241e282977b7a9684e4d979c"
+  }
+}

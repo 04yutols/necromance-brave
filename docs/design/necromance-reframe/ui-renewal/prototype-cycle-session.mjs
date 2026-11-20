@@ -7,8 +7,9 @@ const titleByAbility=new Map(NecromanceAuthoring.resources().abilities.entries.m
 export const prototypeScope='ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE';
 const diagnostic=e=>e?.diagnostic?.code||e?.message||'PROTOTYPE_INPUT_REJECTED';
 
-export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false}={}) {
+export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,openingStyle='pages'}={}) {
   if(![0,1,3,12].includes(rosterSize))throw Error('UNSUPPORTED_PROTOTYPE_CASE');
+  if (!['scene','pages'].includes(openingStyle)) throw Error('UNSUPPORTED_OPENING_STYLE');
   const initialInput={worldId:'UR06_CYCLE_'+seed+'_'+rosterSize,seed,rulesetVersion:NECROMANCE_EQUIPMENT_VERSION};
   let game=createNecromanceGame(initialInput);
   const results=new NecromanceResultsProjector(),trace=[];
@@ -110,13 +111,18 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false}={}
       } else if (game.combat?.phase === 'AUTO_PENDING') {
         throw Error('AUTOMATIC_IN_PROGRESS');
       } else if (input.kind === 'OPEN_PROLOGUE' && stage === 'TITLE') {
-        const prologue = projectNecromanceStory(game, 'HISTORY').entries.find(entry => entry.sceneId === 'NBO_TEXT_BEGIN');
-        command({kind:'STORY_OPEN',entryId:prologue.entryId,pageIndex:prologue.read?0:null});
-        auxiliaryStack.push('TITLE');
-        view = 'STORY';
-      } else if (input.kind === 'CONFIRM_PURPOSE' && stage === 'OPENING_OBJECTIVE') {
+        if (openingStyle === 'scene') {
+          view = 'OPENING_SCENE';
+        } else {
+          const prologue = projectNecromanceStory(game, 'HISTORY').entries.find(entry => entry.sceneId === 'NBO_TEXT_BEGIN');
+          command({kind:'STORY_OPEN',entryId:prologue.entryId,pageIndex:prologue.read?0:null});
+          auxiliaryStack.push('TITLE');
+          view = 'STORY';
+        }
+      } else if (input.kind === 'CONFIRM_PURPOSE' && ['OPENING_SCENE','OPENING_OBJECTIVE'].includes(stage)) {
         command({kind:'OPENING_BEGIN'});
         resetNavigation();
+        if (stage === 'OPENING_SCENE') navigation.dispatch({kind:'OPEN_MAP'});
       } else if(['OPEN_MAP','SELECT_SITE','OPEN_PREPARATION','OPEN_ITEM_COMPARE'].includes(input.kind)&&!view){navigation.dispatch(input);}
       else if(input.kind==='OPEN_MAP'&&['FIELD','SAFE'].includes(stage)){view='FIELD_MAP';selectedSiteId=null;}
       else if(input.kind==='SELECT_SITE'&&stage==='FIELD_MAP'){if(!mapProjection().nodes.some(s=>s.id===input.siteId))throw Error('SITE_NOT_VISIBLE');selectedSiteId=input.siteId;}
@@ -183,7 +189,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false}={}
       else if(input.kind==='CONFIRM_LOADOUT'&&stage==='GROWTH'){view='LOADOUT_CONFIRM';}
       else if(input.kind==='APPLY_LOADOUT'&&stage==='LOADOUT_CONFIRM'){command({kind:'PREPARE_TACTICS',loadout:loadoutDraft,policies:{}});view='GROWTH';notice='使う技をセットしました。';}
       else if(input.kind==='BACK'){
-        if (stage === 'OPENING_OBJECTIVE') view = 'TITLE';
+        if (['OPENING_SCENE','OPENING_OBJECTIVE'].includes(stage)) view = 'TITLE';
         else if(['WORLD_BUY_CONFIRM','WORLD_TREAT_CONFIRM','WORLD_SALVAGE_CONFIRM'].includes(stage))view='WORLD';
         else if(stage==='WORLD')view=auxiliaryStack.pop();
         else if(stage==='STORY'){command({kind:'STORY_CLOSE'});view=auxiliaryStack.pop();}
@@ -208,5 +214,5 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false}={}
     if(game.world.manualPause||game.combat?.phase!=='AUTO_PENDING')return snapshot();
     command({kind:'ADVANCE'},'AUTOMATIC');if(game.combat.phase==='SETTLED')view='RESULT';return snapshot();
   }
-  return {snapshot,dispatch,advanceOne,trace:()=>structuredClone(trace),reproduction:()=>structuredClone({scope:prototypeScope,case:{seed,rosterSize,startAtTitle:showOpening},runtimeInitialInput:initialInput,normalSaveCreated:false,persisted:false,trace})};
+  return {snapshot,dispatch,advanceOne,trace:()=>structuredClone(trace),reproduction:()=>structuredClone({scope:prototypeScope,case:{seed,rosterSize,startAtTitle:showOpening,openingStyle},runtimeInitialInput:initialInput,normalSaveCreated:false,persisted:false,trace})};
 }

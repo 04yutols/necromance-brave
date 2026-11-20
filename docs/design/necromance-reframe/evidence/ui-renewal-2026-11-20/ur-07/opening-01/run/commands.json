@@ -1,0 +1,27 @@
+{
+  "scope": "UR07_OPENING_PRESENTATION_COMPARISON",
+  "native": [
+    "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-opening-20261120-03",
+    "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/run/opening-check.cjs dist/necromance-verification/ur07-opening-20261120-03 dist/necromance-verification/ur07-opening-check-20261120-03"
+  ],
+  "regressionBuilds": [
+    "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-opening-cycle-20261120-01 --cycle-regression",
+    "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-opening-pages-20261120-01 --page-regression"
+  ],
+  "regressions": {
+    "session": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/run/session-check.cjs dist/necromance-verification/ur07-opening-pages-20261120-01 dist/necromance-verification/ur07-opening-session-check-20261120-01",
+    "cycle": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/run/cycle-prototype-check.cjs dist/necromance-verification/ur07-opening-cycle-20261120-01 dist/necromance-verification/ur07-opening-cycle-check-20261120-01",
+    "reading": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/run/reading-growth-check.cjs dist/necromance-verification/ur07-opening-cycle-20261120-01 dist/necromance-verification/ur07-opening-reading-check-20261120-01",
+    "recovery": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/run/recovery-check.cjs dist/necromance-verification/ur07-opening-cycle-20261120-01 dist/necromance-verification/ur07-opening-recovery-check-20261120-01",
+    "world": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/run/world-check.cjs dist/necromance-verification/ur07-opening-cycle-20261120-01 dist/necromance-verification/ur07-opening-world-check-20261120-01"
+  },
+  "validators": {
+    "ur": "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+    "gc": "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+    "nb": "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+    "provenance": "node scripts/sync-necromance-provenance.mjs --check",
+    "provenance-tests": "node --test scripts/__tests__/necromance-provenance.test.mjs",
+    "final": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-opening-final-20261120-01"
+  },
+  "freshOutputRequired": true
+}

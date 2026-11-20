@@ -1,0 +1,1 @@
+{"passed":true,"output":"dist/necromance-verification/ur07-opening-final-20261120-01","htmlBytes":22882717,"persistenceConnected":false}
