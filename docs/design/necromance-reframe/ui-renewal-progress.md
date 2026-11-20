@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-20-ur07-opening-comparison-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-20-ur07-departure-study-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-07 試作の人手評価と設計修正**
 
-拠点会話とページ式の本人レビューを行い、無助言の初見評価では冒険を一周する。最初の目的と行き先の理解、J07/J10、日本語の迷いを観測して修正する
+通常探索の出発でマップ内の行き先情報と任意の準備を試作する。帰還時の自動回復、拠点会話とページ式、出発経路、冒険一周の本人・無助言初見評価を行う
 
 残件:
 
@@ -37,6 +37,7 @@
 - 助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する
 - 実装の基準となる各画面と未解決の限界を明示する
 - 拠点会話とページ式の比較試作は実装・自動検証済み。タイトルからマップまでの操作数、迷い、親友との関係と旅の目的の理解を人手比較する
+- 6作品比較に沿って通常探索のマップから直接出発できる案と任意準備への導線を比較試作し、配備変更・出発不可時の理由の理解を人手で確かめる。帰還時の自動回復は試作・自動確認済み
 
 成果・作業記録:
 
@@ -44,6 +45,9 @@
 - [ui-renewal/story-presentation-study.md](ui-renewal/story-presentation-study.md)
 - [evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md](evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md)
 - [evidence/ui-renewal-2026-11-20/ur-07/opening-01/verification.json](evidence/ui-renewal-2026-11-20/ur-07/opening-01/verification.json)
+- [ui-renewal/departure-preparation-study.md](ui-renewal/departure-preparation-study.md)
+- [evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md](evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md)
+- [evidence/ui-renewal-2026-11-20/ur-07/departure-01/verification.json](evidence/ui-renewal-2026-11-20/ur-07/departure-01/verification.json)
 
 ## 判定の範囲
 

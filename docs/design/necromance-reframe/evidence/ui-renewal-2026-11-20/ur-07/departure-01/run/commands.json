@@ -1,0 +1,15 @@
+{
+  "scope": "UR07_PROTOTYPE_BASE_ARRIVAL",
+  "nativeBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-return-20261120-02",
+  "nativeCheck": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/run/return-check.cjs dist/necromance-verification/ur07-return-20261120-02 dist/necromance-verification/ur07-return-check-20261120-02",
+  "openingRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/run/opening-check.cjs dist/necromance-verification/ur07-return-20261120-02 dist/necromance-verification/ur07-return-opening-check-20261120-02",
+  "legacyBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-return-legacy-20261120-02 --cycle-regression",
+  "legacyRecoveryRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/run/recovery-check.cjs dist/necromance-verification/ur07-return-legacy-20261120-02 dist/necromance-verification/ur07-return-legacy-check-20261120-02",
+  "validators": [
+    "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+    "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+    "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+    "node scripts/sync-necromance-provenance.mjs --check"
+  ],
+  "freshOutputRequired": true
+}

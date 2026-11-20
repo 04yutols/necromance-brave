@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-20-ur07-opening-comparison-1",
+  "revision": "2026-11-20-ur07-departure-study-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -843,7 +843,9 @@
         "docs/design/necromance-reframe/ui-renewal/prototype-session-contract.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/session-01/review.md",
         "docs/design/necromance-reframe/ui-renewal/story-presentation-study.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -888,15 +890,19 @@
         "docs/design/necromance-reframe/ui-renewal/prototype-play-review.md",
         "docs/design/necromance-reframe/ui-renewal/story-presentation-study.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/verification.json",
+        "docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/verification.json"
       ],
       "remaining": [
         "本人の画面評価と無助言の初見評価を区別する",
         "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
         "実装の基準となる各画面と未解決の限界を明示する",
-        "拠点会話とページ式の比較試作は実装・自動検証済み。タイトルからマップまでの操作数、迷い、親友との関係と旅の目的の理解を人手比較する"
+        "拠点会話とページ式の比較試作は実装・自動検証済み。タイトルからマップまでの操作数、迷い、親友との関係と旅の目的の理解を人手比較する",
+        "6作品比較に沿って通常探索のマップから直接出発できる案と任意準備への導線を比較試作し、配備変更・出発不可時の理由の理解を人手で確かめる。帰還時の自動回復は試作・自動確認済み"
       ],
-      "nextAction": "拠点会話とページ式の本人レビューを行い、無助言の初見評価では冒険を一周する。最初の目的と行き先の理解、J07/J10、日本語の迷いを観測して修正する"
+      "nextAction": "通常探索の出発でマップ内の行き先情報と任意の準備を試作する。帰還時の自動回復、拠点会話とページ式、出発経路、冒険一周の本人・無助言初見評価を行う"
     },
     {
       "id": "UR-08",

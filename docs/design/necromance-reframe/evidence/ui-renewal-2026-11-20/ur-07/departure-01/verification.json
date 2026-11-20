@@ -1,0 +1,65 @@
+{
+  "scope": "UR07_PROTOTYPE_BASE_ARRIVAL",
+  "passed": true,
+  "recordedDate": "2026-11-20",
+  "baseCommit": "157aaed",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "preparationRedesignImplemented": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "nativeChecks": [
+    "victory-then-return-heals-once-without-changing-rewards",
+    "full-party-return-adds-only-travel-time",
+    "map-arrival-heals-the-hero-and-undead-with-the-same-ids",
+    "field-safe-point-retains-manual-healing-and-dispersal-persists-at-base",
+    "defeat-returned-to-base-heals-without-a-victory-or-body",
+    "recorded-arrival-and-recovery-replay-and-retry-without-duplication"
+  ],
+  "replayedRecords": 5,
+  "nativeLayouts": [
+    {
+      "label": "return-390-100",
+      "width": 390,
+      "overflow": false,
+      "contentHeight": 675,
+      "shortControls": 0
+    },
+    {
+      "label": "return-320-200",
+      "width": 320,
+      "overflow": false,
+      "contentHeight": 253,
+      "shortControls": 0
+    }
+  ],
+  "artifact": "run/return.json.gz",
+  "htmlSha256": "614562edc103fd001603d080819d246098908ee76030b09557913f02cf55a176",
+  "regressions": {
+    "opening": {
+      "checks": 5,
+      "layouts": 3,
+      "artifact": "run/opening-regression.json.gz"
+    },
+    "legacyRecovery": {
+      "checks": 12,
+      "layouts": 337,
+      "replayedRecords": 7,
+      "artifact": "run/legacy-recovery-regression.json.gz"
+    }
+  },
+  "validators": {
+    "urPlan": true,
+    "gcPlan": true,
+    "nbPlan": true,
+    "provenance": true,
+    "provenanceTestsPassed": 15
+  },
+  "identicalFreshRebuild": true
+}

@@ -7,7 +7,7 @@ const titleByAbility=new Map(NecromanceAuthoring.resources().abilities.entries.m
 export const prototypeScope='ISOLATED_MEMORY_RUNTIME_UI_PROTOTYPE_NOT_NORMAL_SAVE_OR_RELEASE';
 const diagnostic=e=>e?.diagnostic?.code||e?.message||'PROTOTYPE_INPUT_REJECTED';
 
-export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,openingStyle='pages'}={}) {
+export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,openingStyle='pages',autoRecoverAtBase=false}={}) {
   if(![0,1,3,12].includes(rosterSize))throw Error('UNSUPPORTED_PROTOTYPE_CASE');
   if (!['scene','pages'].includes(openingStyle)) throw Error('UNSUPPORTED_OPENING_STYLE');
   const initialInput={worldId:'UR06_CYCLE_'+seed+'_'+rosterSize,seed,rulesetVersion:NECROMANCE_EQUIPMENT_VERSION};
@@ -15,13 +15,42 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
   const results=new NecromanceResultsProjector(),trace=[];
   results.read(game);
   let battleStartEventSeq=1;
+  let baseRecovery = null;
   let seq=0,initializing=true,navigation,view=null,selectedSiteId=null,returnView=null,comparisonReturn=null,notice='',error='',selection={abilityId:null,targetId:null,directive:null},formation=[],auxiliaryStack=[],loadoutDraft=null,battleReturnView='BATTLE',growthTab='OVERVIEW';
+  function resolveCommand(before, operation, actionSeq) {
+    const input = {producerId:'UR06_MEMORY',actionSeq,commandId:'UR06_MEMORY_'+actionSeq,expectedRevision:before.revision,operation};
+    return {before,input,after:applyNecromanceCommand(before,input).save};
+  }
+  function publishCommand({before,input,after}, source) {
+    if (input.operation.kind === 'OPENING_ENCOUNTER') battleStartEventSeq = before.events.nextSeq;
+    game = after;
+    seq = input.actionSeq;
+    results.observe(before,after);
+    trace.push({seq,source:initializing?'INITIALIZATION':source,input,resultRevision:after.revision,events:after.events.outbox.filter(e=>e.seq>=before.events.nextSeq)});
+  }
   function command(operation,source='USER') {
-    const input={producerId:'UR06_MEMORY',actionSeq:seq+1,commandId:'UR06_MEMORY_'+(seq+1),expectedRevision:game.revision,operation};
-    const before=game,after=applyNecromanceCommand(before,input).save;if(operation.kind==='OPENING_ENCOUNTER')battleStartEventSeq=before.events.nextSeq;
-    game=after;seq++;results.observe(before,after);
-    trace.push({seq,source:initializing?'INITIALIZATION':source,input,resultRevision:game.revision,events:after.events.outbox.filter(e=>e.seq>=before.events.nextSeq)});
-    return game;
+    const action = resolveCommand(game, operation, seq+1);
+    const arrived = action.before.expedition.siteId !== 'B0' && action.after.expedition.siteId === 'B0';
+    const recoverable = arrived && autoRecoverAtBase && !initializing ? [action.after.identity.protagonistId,
+      ...action.after.ownership.ownedIds.filter(id=>action.after.actors.undeadById[id].dispersedExpeditionId===null)] : [];
+    const depleted = recoverable.filter(id => {
+      const {hp,sp} = action.after.inventory.resourcesByOwner[id];
+      const {maxHp,maxSp} = actorStats(action.after,id);
+      return hp < maxHp || sp < maxSp;
+    });
+    // Resolve both commands before publishing so a rejection cannot leave a half-finished arrival.
+    const recovery = depleted.length ? resolveCommand(action.after,{kind:'RECOVER'},seq+2) : null;
+    publishCommand(action,source);
+    if (arrived || action.after.expedition.siteId !== 'B0') baseRecovery = null;
+    if (recovery) {
+      publishCommand(recovery,'AUTOMATIC');
+      const protagonist = game.identity.protagonistId;
+      baseRecovery = depleted.map(id=>({
+        name:id===protagonist?'主人公':game.actors.undeadById[id].name,
+        before:recovery.before.inventory.resourcesByOwner[id],
+        after:recovery.after.inventory.resourcesByOwner[id],
+      }));
+    }
   }
   const auto=source=>{let n=0;while(game.combat?.phase==='AUTO_PENDING'){if(n++>=512)throw Error('PROTOTYPE_AUTOMATIC_LIMIT');command({kind:'ADVANCE'},source);}};
   const showOpening = startAtTitle && rosterSize === 0;
@@ -88,6 +117,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       view:displayedView(),suspendedFrom:game.world.manualPause?currentView():null,openingReading:openingParent(),nav,selectedSiteId:view==='FIELD_MAP'||view==='MOVE_CONFIRM'?selectedSiteId:nav.selectedSiteId,site:p.location,map:mapProjection(),moves:p.moves,investigations:p.investigations,encounters:p.encounters.map(e=>{const d=Opening.encounter(e.id);return {...e,label:d.origin==='UNKNOWN'?'番獣':Rules.species(d.speciesId).skeletonDefinition.nameJa};}),encounterId:view==='ENCOUNTER_CONFIRM'?selectedSiteId:null,
       worldPanel:{...world,canClaim:canClaimOpeningSalvage(game),reasons:worldReasons},
       journal:progression.journal,reading:progression.reading,growthPanel:{...progression.growth,tab:growthTab,stats18:view==='GROWTH'?actorStats18(game,hero()):null},simulation:{prngStates:structuredClone(game.identity.prngStates),worldTick:game.world?.tick??null,combatCount:game.combat?.count??null,combatActionCount:game.combat?.actionCount??null},
+      autoRecoverAtBase,baseRecovery:structuredClone(baseRecovery),
       safe,hero:{name:game.identity.name,resource:structuredClone(game.inventory.resourcesByOwner[hero()]),stats:actorStats(game,hero()),growth:structuredClone({hero:game.progression.hero,necromancy:game.progression.necromancy})},wallet:structuredClone(game.inventory.wallet),
       expedition:structuredClone(game.expedition),battleSite:projection.lastBattle?Opening.site(game.story.encounters[projection.lastBattle.encounterId].siteId):null,
       moveReasons:Object.fromEntries(p.moves.map(site=>[site.id,available({kind:'OPENING_MOVE',destinationId:site.id})])),formationReason:view==='ROSTER'?available({kind:'PREPARE',deployedIds:formation,core:game.progression.core}):null,
@@ -127,7 +157,14 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       else if(input.kind==='OPEN_MAP'&&['FIELD','SAFE'].includes(stage)){view='FIELD_MAP';selectedSiteId=null;}
       else if(input.kind==='SELECT_SITE'&&stage==='FIELD_MAP'){if(!mapProjection().nodes.some(s=>s.id===input.siteId))throw Error('SITE_NOT_VISIBLE');selectedSiteId=input.siteId;}
       else if(input.kind==='CONFIRM_MOVE'&&stage==='FIELD_MAP'){if(!progress().moves.some(s=>s.id===selectedSiteId))throw Error('DESTINATION_NOT_CONNECTED');view='MOVE_CONFIRM';}
-      else if(input.kind==='MOVE'&&stage==='MOVE_CONFIRM'){command({kind:'OPENING_MOVE',destinationId:selectedSiteId});view=game.expedition.location==='SAFE'?'SAFE':'FIELD';if(game.expedition.siteId==='B0')resetNavigation();}
+      else if(input.kind==='MOVE'&&stage==='MOVE_CONFIRM'){
+        command({kind:'OPENING_MOVE',destinationId:selectedSiteId});
+        view=game.expedition.location==='SAFE'?'SAFE':'FIELD';
+        if(game.expedition.siteId==='B0'){
+          resetNavigation();
+          if (baseRecovery) notice='拠点でHP・SPが回復しました。';
+        }
+      }
       else if(input.kind==='DEPART'&&stage==='PREPARATION'){command({kind:'OPENING_MOVE',destinationId:navigation.snapshot().selectedSiteId});view='FIELD';}
       else if(input.kind==='INVESTIGATE'&&['FIELD','SAFE'].includes(stage)){command({kind:'OPENING_INVESTIGATE',investigationId:input.id});notice='調査した内容を記録しました。マップで通れる道を確認できます。';}
       else if(input.kind==='ENCOUNTER'&&stage==='FIELD'){if(!progress().encounters.some(e=>e.id===input.id))throw Error('ENCOUNTER_UNAVAILABLE');returnView='FIELD';selectedSiteId=input.id;view='ENCOUNTER_CONFIRM';}
@@ -157,7 +194,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       else if(input.kind==='SET_POLICY'&&stage==='ROSTER'){command({kind:'PREPARE_TACTICS',loadout:game.progression.training.loadout,policies:{[input.id]:input.policy}});notice='死霊の方針を変更しました。';}
       else if(input.kind==='PREPARE'&&stage==='ROSTER'){command({kind:'PREPARE',deployedIds:formation,core:game.progression.core});notice='編成を変更しました。';}
       else if(input.kind==='RECONSTRUCT'&&stage==='ROSTER'){command({kind:'RECONSTRUCT',individualId:input.id});notice='同じ核から身体を再構成しました。';}
-      else if(input.kind==='RECOVER'&&['HUB','PREPARATION','SAFE','ROSTER','JOURNEY_RESULT'].includes(stage)){command({kind:'RECOVER'});notice='主人公と、身体のある死霊を回復しました。';}
+      else if(input.kind==='RECOVER'&&['HUB','PREPARATION','SAFE','ROSTER','JOURNEY_RESULT'].includes(stage)&&(!autoRecoverAtBase||game.expedition.siteId!=='B0')){command({kind:'RECOVER'});notice='主人公と、身体のある死霊を回復しました。';}
       else if(input.kind==='EQUIP_ITEM'&&stage==='ITEM_COMPARE'){command({kind:'EQUIP_ITEM',itemId:selectedItem()?.id});notice='選んだ品を装備しました。';}
       else if(input.kind==='UPGRADE_CONFIRM'&&stage==='ITEM_COMPARE'){view='UPGRADE_CONFIRM';}
       else if(input.kind==='UPGRADE_ITEM'&&stage==='UPGRADE_CONFIRM'){command({kind:'UPGRADE_ITEM',itemId:selectedItem()?.id});view=null;notice='同じ品を強化しました。';}
@@ -214,5 +251,5 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
     if(game.world.manualPause||game.combat?.phase!=='AUTO_PENDING')return snapshot();
     command({kind:'ADVANCE'},'AUTOMATIC');if(game.combat.phase==='SETTLED')view='RESULT';return snapshot();
   }
-  return {snapshot,dispatch,advanceOne,trace:()=>structuredClone(trace),reproduction:()=>structuredClone({scope:prototypeScope,case:{seed,rosterSize,startAtTitle:showOpening,openingStyle},runtimeInitialInput:initialInput,normalSaveCreated:false,persisted:false,trace})};
+  return {snapshot,dispatch,advanceOne,trace:()=>structuredClone(trace),reproduction:()=>structuredClone({scope:prototypeScope,case:{seed,rosterSize,startAtTitle:showOpening,openingStyle,autoRecoverAtBase},runtimeInitialInput:initialInput,normalSaveCreated:false,persisted:false,trace})};
 }
