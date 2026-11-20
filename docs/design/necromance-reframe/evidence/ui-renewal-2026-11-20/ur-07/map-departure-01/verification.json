@@ -1,0 +1,136 @@
+{
+  "scope": "UR07_MAP_DEPARTURE_COMPARISON",
+  "passed": true,
+  "recordedDate": "2026-11-20",
+  "baseCommit": "5786b14",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "persistenceConnected": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "conditionalBossPreparationImplemented": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "requiredInputsAfterSelection": {
+    "map": 1,
+    "preparation": 2
+  },
+  "nativeChecks": [
+    "first-map-shows-purpose-and-resources-with-unknown-threats-before-commit",
+    "the-new-route-departs-once-in-one-input-and-continues-through-return",
+    "the-comparison-route-departs-in-two-inputs-with-identical-runtime-state",
+    "optional-preparation-keeps-the-destination-and-updates-equipment-and-formation",
+    "a-live-dispersal-blocks-departure-until-reconstructed-from-the-map",
+    "all-runs-replay-independently-and-preserve-no-persistence"
+  ],
+  "htmlSha256": "d749a7d6445d5029769142b747a570a71f3626f4e1b3399e2c88412e275b0fe2",
+  "regressions": {
+    "return-regression": {
+      "checks": 6,
+      "layouts": 2,
+      "artifact": "run/return-regression.json.gz"
+    },
+    "opening-regression": {
+      "checks": 5,
+      "layouts": 3,
+      "artifact": "run/opening-regression.json.gz"
+    }
+  },
+  "browserEngines": {
+    "chromium": {
+      "layouts": [
+        {
+          "label": "map-390-100",
+          "width": 390,
+          "height": 800,
+          "overflow": false,
+          "contentHeight": 675,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "label": "map-320-200",
+          "width": 320,
+          "height": 524,
+          "overflow": false,
+          "contentHeight": 306,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "label": "prep-390-100",
+          "width": 390,
+          "height": 800,
+          "overflow": false,
+          "contentHeight": 675,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "label": "blocked-390-100",
+          "width": 390,
+          "height": 800,
+          "overflow": false,
+          "contentHeight": 675,
+          "footerVisible": true,
+          "shortControls": 0
+        }
+      ],
+      "replayedRecords": 5,
+      "artifact": "run/map-departure-chromium.json.gz"
+    },
+    "webkit": {
+      "layouts": [
+        {
+          "label": "map-390-100",
+          "width": 390,
+          "height": 800,
+          "overflow": false,
+          "contentHeight": 675,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "label": "map-320-200",
+          "width": 320,
+          "height": 524,
+          "overflow": false,
+          "contentHeight": 306,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "label": "prep-390-100",
+          "width": 390,
+          "height": 800,
+          "overflow": false,
+          "contentHeight": 675,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "label": "blocked-390-100",
+          "width": 390,
+          "height": 800,
+          "overflow": false,
+          "contentHeight": 675,
+          "footerVisible": true,
+          "shortControls": 0
+        }
+      ],
+      "replayedRecords": 5,
+      "artifact": "run/map-departure-webkit.json.gz"
+    }
+  },
+  "validators": {
+    "urPlan": true,
+    "gcPlan": true,
+    "nbPlan": true,
+    "provenance": true,
+    "provenanceTestsPassed": 15
+  },
+  "identicalFreshRebuild": true
+}

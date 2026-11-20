@@ -1,0 +1,20 @@
+{
+  "scope": "UR07_MAP_DEPARTURE_COMPARISON",
+  "nativeBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-map-departure-20261120-02",
+  "legacyPreparationBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-map-old-prep-20261120-02 --preparation-regression",
+  "returnRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/run/return-check.cjs dist/necromance-verification/ur07-map-old-prep-20261120-02 dist/necromance-verification/ur07-map-return-regression-20261120-02",
+  "openingRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/run/opening-check.cjs dist/necromance-verification/ur07-map-departure-20261120-02 dist/necromance-verification/ur07-map-opening-regression-20261120-02",
+  "validators": [
+    "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+    "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+    "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+    "node scripts/sync-necromance-provenance.mjs --check",
+    "node --test scripts/__tests__/necromance-provenance.test.mjs"
+  ],
+  "freshOutputRequired": true,
+  "nativeChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/run/map-departure-check.cjs dist/necromance-verification/ur07-map-departure-20261120-03 dist/necromance-verification/ur07-map-chromium-20261120-01 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/run/map-departure-check.cjs dist/necromance-verification/ur07-map-departure-20261120-03 dist/necromance-verification/ur07-map-webkit-20261120-01 webkit"
+  },
+  "identicalFreshRebuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-map-departure-20261120-03"
+}
