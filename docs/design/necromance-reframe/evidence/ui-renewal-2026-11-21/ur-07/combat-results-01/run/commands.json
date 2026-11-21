@@ -1,0 +1,9 @@
+{
+  "build": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-combat-results-20261121-04",
+  "browserChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/run/combat-results-check.cjs dist/necromance-verification/ur07-combat-results-20261121-04 dist/necromance-verification/ur07-combat-results-chromium-20261121-04 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/run/combat-results-check.cjs dist/necromance-verification/ur07-combat-results-20261121-04 dist/necromance-verification/ur07-combat-results-webkit-20261121-04 webkit"
+  },
+  "freshOutputRequired": true,
+  "fieldRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/run/field-feedback-check.cjs dist/necromance-verification/ur07-combat-results-20261121-04 dist/necromance-verification/ur07-combat-results-field-20261121-04 chromium"
+}

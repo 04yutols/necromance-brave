@@ -213,10 +213,18 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       }
       else if(input.kind==='RETREAT_CONFIRM'&&stage==='BATTLE_STATUS'){view='RETREAT_CONFIRM';}
       else if(input.kind==='RETREAT'&&stage==='RETREAT_CONFIRM'){command({kind:'RETREAT'});view='RESULT';selection={abilityId:null,targetId:null,directive:null};}
-      else if(input.kind==='CHOOSE_BODY'&&stage==='RESULT'){command({kind:'ACQUIRE',opportunityId:pending()?.opportunityId,choice:input.choice});view='FIELD';notice='身体の扱いを決めました。冒険を続けられます。';}
+      else if(input.kind==='CHOOSE_BODY'&&stage==='RESULT'){
+        const opportunityId=pending()?.opportunityId;
+        command({kind:'ACQUIRE',opportunityId,choice:input.choice});
+        const outcome=game.ownership.opportunities.find(o=>o.opportunityId===opportunityId);
+        const individual=game.actors.undeadById[outcome.individualId];
+        view='FIELD';
+        notice=outcome.choice==='ACQUIRE'?(individual?individual.name+'が死霊になった。':'死霊化に失敗した。'):
+          outcome.choice==='MATERIAL'?'研究のための素材を採った。':'身体を見送った。';
+      }
       else if(input.kind==='CLOSE_RESULT'&&stage==='RESULT'&&!pending()){if(game.expedition.siteId==='B0')resetNavigation();else view=game.expedition.location==='SAFE'?'SAFE':'FIELD';}
       else if(input.kind==='RETURN_CONFIRM'&&['FIELD','SAFE'].includes(stage)){returnView=stage;view='RETURN_CONFIRM';}
-      else if(input.kind==='RETURN'&&stage==='RETURN_CONFIRM'){command({kind:'RETURN'});view='JOURNEY_RESULT';}
+      else if(input.kind==='RETURN'&&stage==='RETURN_CONFIRM'){command({kind:'RETURN'});resetNavigation();view='JOURNEY_RESULT';}
       else if(input.kind==='CLOSE_JOURNEY'&&stage==='JOURNEY_RESULT'){resetNavigation();}
       else if(input.kind==='OPEN_INVENTORY'&&['HUB','PREPARATION','JOURNEY_RESULT'].includes(stage)){returnView=stage;view='INVENTORY';}
       else if(input.kind==='OPEN_COMPARE'&&['INVENTORY','JOURNEY_RESULT'].includes(stage)){comparisonReturn=stage;navigation.dispatch({kind:'OPEN_ITEM_COMPARE',itemId:input.itemId});view=null;}

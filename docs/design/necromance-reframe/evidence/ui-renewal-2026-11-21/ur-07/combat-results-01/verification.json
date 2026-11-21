@@ -1,0 +1,202 @@
+{
+  "scope": "UR07_COMBAT_RESULTS",
+  "passed": true,
+  "baseCommit": "b73826c",
+  "date": "2026-11-21",
+  "taskStatus": "IN_PROGRESS",
+  "physicalDeviceRetestPerformed": false,
+  "firstPlayReviewPerformed": false,
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "probabilisticAcquisitionImplemented": false,
+  "normalSaveCreated": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "htmlSha256": "50273478f297c4dc15d96e09507e613173961d7555bccf26f983dd006aa21a27",
+  "viewportCases": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "engine": "chromium",
+      "checks": [
+        "basic-action-advances-automatically-with-fixed-visible-commands",
+        "reading-a-skill-and-its-target-does-not-advance-the-turn",
+        "loot-and-body-choice-fit-and-claim-once-then-return-to-the-field",
+        "full-roster-leaves-loot-visible-and-material-choice-legal",
+        "both-browser-runs-replay-as-existing-canonical-commands"
+      ],
+      "layouts": [
+        {
+          "name": "battle-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 257,
+          "contentHeight": 257,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "battle-390",
+          "width": 390,
+          "height": 800,
+          "bodyHeight": 533,
+          "contentHeight": 533,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "victory-390",
+          "width": 390,
+          "height": 800,
+          "bodyHeight": 622,
+          "contentHeight": 622,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "victory-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 346,
+          "contentHeight": 346,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "journey-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 399,
+          "contentHeight": 399,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "full-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 346,
+          "contentHeight": 346,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        }
+      ],
+      "errors": [],
+      "artifact": "run/combat-results-chromium.json.gz"
+    },
+    "webkit": {
+      "passed": true,
+      "engine": "webkit",
+      "checks": [
+        "basic-action-advances-automatically-with-fixed-visible-commands",
+        "reading-a-skill-and-its-target-does-not-advance-the-turn",
+        "loot-and-body-choice-fit-and-claim-once-then-return-to-the-field",
+        "full-roster-leaves-loot-visible-and-material-choice-legal",
+        "both-browser-runs-replay-as-existing-canonical-commands"
+      ],
+      "layouts": [
+        {
+          "name": "battle-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 257,
+          "contentHeight": 257,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "battle-390",
+          "width": 390,
+          "height": 800,
+          "bodyHeight": 533,
+          "contentHeight": 533,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "victory-390",
+          "width": 390,
+          "height": 800,
+          "bodyHeight": 622,
+          "contentHeight": 622,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "victory-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 346,
+          "contentHeight": 346,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "journey-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 399,
+          "contentHeight": 399,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        },
+        {
+          "name": "full-320",
+          "width": 320,
+          "height": 524,
+          "bodyHeight": 346,
+          "contentHeight": 346,
+          "scrollNeeded": false,
+          "scrollX": false,
+          "footerVisible": true,
+          "shortControls": 0
+        }
+      ],
+      "errors": [],
+      "artifact": "run/combat-results-webkit.json.gz"
+    }
+  },
+  "fieldRegression": {
+    "passed": true,
+    "engine": "chromium",
+    "checks": [
+      "same-screen-map-and-notebook-keep-field-state-and-focus",
+      "empty-ground-is-safe-and-explicit-battle-starts-once-without-a-confirmation-view",
+      "the-field-and-its-actions-fit-without-scrolling-and-retreat-from-a-side-path-still-works"
+    ],
+    "errors": [],
+    "artifact": "run/field-regression-chromium.json.gz"
+  }
+}

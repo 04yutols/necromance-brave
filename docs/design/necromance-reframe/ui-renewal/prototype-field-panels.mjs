@@ -7,7 +7,7 @@ const signs = {
 };
 const investigationLabels = {SURVEY_STREET:'瓦礫の脇を調べる'};
 
-export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,mapDiagram,errors,walkScene}) {
+export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,mapDiagram,errors,walkScene,sheet}) {
   function landmark(s) {
     const enemy=s.encounters[0];
     const art=enemyArt[enemy?.visibleSpeciesId];
@@ -49,12 +49,6 @@ export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,ma
   function chart(s) {
     return `<div class="cycle-field-map-legend"><span>現在地</span><span>訪問済み</span><span>未踏</span></div>
       ${mapDiagram(s)}`;
-  }
-  function sheet(id,title,content) {
-    return `<dialog id="${id}" class="cycle-field-sheet" aria-labelledby="${id}-title">
-      <header><h2 id="${id}-title">${title}</h2><button type="button" data-field-sheet-close>閉じる</button></header>
-      <div class="cycle-field-sheet-content">${content}</div>
-    </dialog>`;
   }
   function footer(s) {
     return btn('拠点へ帰還',{kind:'RETURN_CONFIRM'},false,Boolean(s.returnReason))+
