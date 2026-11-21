@@ -229,7 +229,9 @@ function footer(s){const v=s.view,b=s.battle;
  if(v==='RESULT'&&build.compactCombat)return combatSummary.battleFooter(s);
  if(v==='RESULT')return s.pendingBody?note('身体の扱いを選ぶと、冒険を続けられます。'):btn('現在地で立て直す',{kind:'CLOSE_RESULT'},true);
  if(v==='RETURN_CONFIRM')return btn('拠点へ帰還する',{kind:'RETURN'},true,Boolean(s.returnReason));
- if(v==='JOURNEY_RESULT')return btn('拠点で次の準備へ',{kind:'CLOSE_JOURNEY'},true);
+ if(v==='JOURNEY_RESULT')return build.compactCombat
+  ?btn('マップ',{kind:'OPEN_MAP'},true)+btn('拠点へ',{kind:'CLOSE_JOURNEY'})
+  :btn('拠点で次の準備へ',{kind:'CLOSE_JOURNEY'},true);
  return btn('戻る',{kind:'BACK'},true);
 }
 const combatPanelNames={SKILLS:'技を選ぶ',SKILL_DETAIL:'技の詳細',TARGET:'技の確認',DIRECTIVE:'死霊への指示',BATTLE_STATUS:'戦況',RETREAT_CONFIRM:'撤退'};
@@ -350,7 +352,8 @@ function render() {
  body.dataset.bodyChoice = String(build.compactCombat&&s.view==='RESULT'&&Boolean(s.pendingBody));
  body.style.setProperty('--cycle-scale', scale);
  const alerts=(s.error?message(errors[s.error]||'この操作は今できません。対象と状態を確認してください。'):'')+(s.notice?message(s.notice):'');
- const commands=panelOpen?combatPanel(s):`<footer class="cycle-footer ${s.view==='BATTLE'?'battle-commands':''}">${footer(s)}</footer>`;
+ const toolbar=s.view==='BATTLE'?'battle-commands':build.compactCombat&&s.view==='JOURNEY_RESULT'?'journey-commands':'';
+ const commands=panelOpen?combatPanel(s):`<footer class="cycle-footer ${toolbar}">${footer(s)}</footer>`;
  if(keepBattle){
   body.querySelector('footer').outerHTML=commands;
   oldArea.querySelector('.cycle-combat-alerts').innerHTML=alerts;
@@ -380,9 +383,11 @@ function render() {
  }
  area.setAttribute('aria-label', compactBattle?'戦場':names[s.view]||s.view);
  (panel||area).scrollTop = scrollByView.get(s.view)||0;
- if (inside || (panelOpen && !oldPanel) || (oldPanel && compactBattle)) {
+ const fromMap=oldView==='MAP'&&s.view==='JOURNEY_RESULT';
+ if (inside || (panelOpen && !oldPanel) || (oldPanel && compactBattle) || fromMap) {
   const restoring = oldView==='SUSPENDED' && !suspended;
-  const desired = oldPanel&&s.view==='BATTLE'&&!busy?combatOpener:restoring&&!panelOpen?interruptedFocus:oldView===s.view?oldFocus:null;
+  const desired = oldPanel&&s.view==='BATTLE'&&!busy?combatOpener:
+    restoring&&!panelOpen?interruptedFocus:fromMap?JSON.stringify({kind:'OPEN_MAP'}):oldView===s.view?oldFocus:null;
   const button = [...body.querySelectorAll('[data-input]')].find(e=>e.dataset.input===desired&&!e.disabled);
   const scaleControl = active?.id==='cycle-text-scale' && suspended ? body.querySelector('#cycle-text-scale') : null;
   (scaleControl||button||panel||area).focus({preventScroll:true});

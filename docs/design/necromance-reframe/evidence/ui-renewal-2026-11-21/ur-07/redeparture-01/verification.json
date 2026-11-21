@@ -1,0 +1,139 @@
+{
+  "scope": "UR07_REDEPARTURE",
+  "date": "2026-11-21",
+  "baseCommit": "f955ba7",
+  "passed": true,
+  "taskStatus": "VERIFYING",
+  "firstPlayReviewPerformed": false,
+  "physicalDeviceRetestPerformed": false,
+  "ownerAcceptedPriorSkillDecision": true,
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "probabilisticAcquisitionImplemented": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "htmlSha256": "bf681d5fe3f78e98ee0b469a03fc0bba210668c5075c141b21c9618f400353ca",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "checks": [
+        "normal-first-victory-leads-to-a-compact-return-screen-with-map-and-hub",
+        "claimed-equipment-and-the-same-undead-can-be-prepared-from-the-results",
+        "viewing-the-map-and-going-back-preserve-the-confirmed-journey-and-world-time",
+        "next-expedition-and-battle-retain-the-equipped-item-and-individual",
+        "canonical-replay-executes-the-same-operations-without-duplicating-rewards"
+      ],
+      "layouts": [
+        {
+          "name": "return-320",
+          "width": 320,
+          "bodyHeight": 399,
+          "scrollNeeded": false,
+          "footerVisible": true,
+          "controlHeights": [
+            44.390625,
+            44.390625
+          ]
+        },
+        {
+          "name": "return-390",
+          "width": 390,
+          "bodyHeight": 675,
+          "scrollNeeded": false,
+          "footerVisible": true,
+          "controlHeights": [
+            44.390625,
+            44.390625
+          ]
+        }
+      ],
+      "operations": [
+        "OPENING_BEGIN",
+        "OPENING_MOVE",
+        "OPENING_ENCOUNTER",
+        "ACT_TACTICAL",
+        "ADVANCE",
+        "ACT_TACTICAL",
+        "ADVANCE",
+        "ACT_TACTICAL",
+        "ACQUIRE",
+        "RETURN",
+        "RECOVER",
+        "EQUIP_ITEM",
+        "PREPARE",
+        "OPENING_MOVE",
+        "OPENING_ENCOUNTER"
+      ],
+      "errors": [],
+      "artifact": "run/redeparture-chromium.json.gz"
+    },
+    "webkit": {
+      "passed": true,
+      "checks": [
+        "normal-first-victory-leads-to-a-compact-return-screen-with-map-and-hub",
+        "claimed-equipment-and-the-same-undead-can-be-prepared-from-the-results",
+        "viewing-the-map-and-going-back-preserve-the-confirmed-journey-and-world-time",
+        "next-expedition-and-battle-retain-the-equipped-item-and-individual",
+        "canonical-replay-executes-the-same-operations-without-duplicating-rewards"
+      ],
+      "layouts": [
+        {
+          "name": "return-320",
+          "width": 320,
+          "bodyHeight": 399,
+          "scrollNeeded": false,
+          "footerVisible": true,
+          "controlHeights": [
+            44.390625,
+            44.390625
+          ]
+        },
+        {
+          "name": "return-390",
+          "width": 390,
+          "bodyHeight": 675,
+          "scrollNeeded": false,
+          "footerVisible": true,
+          "controlHeights": [
+            44.390625,
+            44.390625
+          ]
+        }
+      ],
+      "operations": [
+        "OPENING_BEGIN",
+        "OPENING_MOVE",
+        "OPENING_ENCOUNTER",
+        "ACT_TACTICAL",
+        "ADVANCE",
+        "ACT_TACTICAL",
+        "ADVANCE",
+        "ACT_TACTICAL",
+        "ACQUIRE",
+        "RETURN",
+        "RECOVER",
+        "EQUIP_ITEM",
+        "PREPARE",
+        "OPENING_MOVE",
+        "OPENING_ENCOUNTER"
+      ],
+      "errors": [],
+      "artifact": "run/redeparture-webkit.json.gz"
+    }
+  },
+  "skillRegression": {
+    "passed": true,
+    "checks": [
+      "details-are-discoverable-and-read-only-on-the-same-battlefield",
+      "use-and-details-remain-separate-at-200-percent-text",
+      "one-press-casts-the-unique-target-and-resolves-once-without-a-confirmation",
+      "victory-body-choice-and-return-keep-the-existing-rewards",
+      "multiple-targets-require-a-choice-and-unequipped-skills-cannot-be-cast",
+      "details-can-deliberately-open-the-draft-for-one-undead-directive"
+    ],
+    "errors": [],
+    "artifact": "run/skill-regression-chromium.json"
+  }
+}

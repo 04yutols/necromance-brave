@@ -478,6 +478,9 @@
 .cycle-frame[data-body-choice="true"] .cycle-footer button:first-child {grid-column:1/-1}
 .cycle-frame[data-body-choice="true"][style*="--cycle-scale: 2"] .cycle-footer {grid-template-columns:minmax(0,1fr)}
 .cycle-frame[style*="--cycle-scale: 2"] .cycle-compact-loot {flex-wrap:wrap}
+.cycle-frame[style*="--cycle-scale: 1"] .cycle-footer.journey-commands {
+ grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+}
 @media(max-height:650px) {
  .cycle-frame[style*="--cycle-scale: 1"] .cycle-compact-result {padding:10px 14px}
  .cycle-compact-result > h1 {margin-bottom:6px}

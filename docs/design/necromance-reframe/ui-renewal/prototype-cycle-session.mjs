@@ -18,6 +18,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
   results.read(game);
   let battleStartEventSeq=1;
   let inspectedSkillId=null;
+  let mapFromJourney=false;
   let baseRecovery = null;
   let seq=0,initializing=true,navigation,view=null,selectedSiteId=null,returnView=null,comparisonReturn=null,notice='',error='',selection={abilityId:null,targetId:null,directive:null},formation=[],auxiliaryStack=[],loadoutDraft=null,battleReturnView='BATTLE',growthTab='OVERVIEW';
   function resolveCommand(before, operation, actionSeq) {
@@ -191,6 +192,11 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
         resetNavigation();
         if (stage === 'OPENING_SCENE') navigation.dispatch({kind:'OPEN_MAP'});
       } else if(['OPEN_MAP','SELECT_SITE','OPEN_PREPARATION','OPEN_ITEM_COMPARE'].includes(input.kind)&&!view){navigation.dispatch(input);}
+      else if(input.kind==='OPEN_MAP'&&stage==='JOURNEY_RESULT'){
+        navigation.dispatch(input);
+        mapFromJourney=true;
+        view=null;
+      }
       else if(input.kind==='OPEN_MAP'&&['FIELD','SAFE'].includes(stage)){view='FIELD_MAP';selectedSiteId=null;}
       else if(input.kind==='SELECT_SITE'&&stage==='FIELD_MAP'){if(!mapProjection().nodes.some(s=>s.id===input.siteId))throw Error('SITE_NOT_VISIBLE');selectedSiteId=input.siteId;}
       else if(input.kind==='CONFIRM_MOVE'&&stage==='FIELD_MAP'){if(!progress().moves.some(s=>s.id===selectedSiteId))throw Error('DESTINATION_NOT_CONNECTED');view='MOVE_CONFIRM';}
@@ -204,6 +210,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
         const {selectedSiteId:destinationId} = navigation.snapshot();
         if(!progress().moves.some(site=>site.id===destinationId))throw Error('DESTINATION_NOT_CONNECTED');
         moveTo(destinationId);
+        mapFromJourney=false;
       }
       else if(input.kind==='INVESTIGATE'&&['FIELD','SAFE'].includes(stage)){
         command({kind:'OPENING_INVESTIGATE',investigationId:input.id});
@@ -315,7 +322,12 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
         else if(stage==='STORY'){command({kind:'STORY_CLOSE'});view=auxiliaryStack.pop();}
         else if(stage==='JOURNAL'||stage==='GROWTH'){view=auxiliaryStack.pop();if(stage==='GROWTH')loadoutDraft=null;}
         else if(stage==='LOADOUT_CONFIRM')view='GROWTH';
-        else if(!view){const prior=navigation.snapshot().view;navigation.dispatch(input);if(prior==='ITEM_COMPARE'&&comparisonReturn){view=comparisonReturn;comparisonReturn=null;}}
+        else if(!view){
+          const prior=navigation.snapshot().view;
+          navigation.dispatch(input);
+          if(prior==='ITEM_COMPARE'&&comparisonReturn){view=comparisonReturn;comparisonReturn=null;}
+          else if(prior==='MAP'&&mapFromJourney){view='JOURNEY_RESULT';mapFromJourney=false;}
+        }
         else if(stage==='INVENTORY')view=returnView==='HUB'||returnView==='PREPARATION'?null:returnView;
         else if(stage==='FIELD_MAP')view=game.expedition.location==='SAFE'?'SAFE':'FIELD';
         else if(stage==='MOVE_CONFIRM')view='FIELD_MAP';

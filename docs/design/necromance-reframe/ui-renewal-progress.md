@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-21-ur07-skill-tap-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur07-redeparture-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -15,7 +15,7 @@
 | UR-04 | 全画面のワイヤーフレーム | DONE | UR-02, UR-03 |
 | UR-05 | 全画面の完成見本 | DONE | UR-04 |
 | UR-06 | 冒険一周の操作試作 | DONE | UR-05 |
-| UR-07 | 試作の人手評価と設計修正 | IN_PROGRESS | UR-06 |
+| UR-07 | 試作の人手評価と設計修正 | VERIFYING | UR-06 |
 | UR-08 | 新しい画面基盤と操作契約 | NOT_STARTED | UR-07 |
 | UR-09 | 拠点・行き先・探索・物語の実装 | NOT_STARTED | UR-08 |
 | UR-10 | 武具・鍛冶・死霊・成長の実装 | NOT_STARTED | UR-08 |
@@ -29,7 +29,7 @@
 
 **UR-07 試作の人手評価と設計修正**
 
-技の一押し発動と詳細を見る操作の区別、対象が複数の技の判断をiPhone Safariおよび無助言初見で確認し、UR-08・UR-11へ渡す
+無助言初見でタイトルから帰還、準備の変更、再出撃までを確認する。判断や誤タップで見つかった問題を反映し、共通の戻り先と確定処理をUR-08に渡す
 
 残件:
 
@@ -44,6 +44,8 @@
 - 戦利品から武具比較へ進み帰還成果へ戻る導線は、本人から操作できたとの確認を得た。装備候補と比較・装着の一画面化はUR-10へ引き継ぐ
 - 本人の試遊で指摘された技選択時の画面切り替えを、戦場を残した下部パネルへ変更した。実機と無助言初見で、技選択・対象・確定のテンポを再評価する
 - 合法な対象が一つの技を主ボタンで即時発動し、詳細だけを読むボタンを隣に置いた。誤タップ、詳細の発見、複数対象の選択を実機と無助言初見で再評価する
+- 技の即時発動と詳細を分ける方式に本人の了承を得た。初見・実機での押し分けとは別に扱う
+- 成果から装備・編成を変え、マップを経て再出撃する経路を自動検証済み。迷いと準備を変えた理由を無助言初見で確認する
 
 成果・作業記録:
 
@@ -72,6 +74,8 @@
 - [evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/verification.json](evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/verification.json)
 - [evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md](evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md)
 - [evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/verification.json](evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/verification.json)
+- [evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md](evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md)
+- [evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/verification.json](evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/verification.json)
 
 ## 判定の範囲
 
