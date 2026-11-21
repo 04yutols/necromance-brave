@@ -8,6 +8,7 @@ export interface RouteChoiceItem {
   timeLabel: string;
   reason: string;
   recommended: boolean;
+  hasTravelDetail: boolean;
 }
 export interface ExpeditionUnit {
   id: string; name: string; detail: string;
@@ -32,11 +33,17 @@ export class AbyssDescentComponent {
       <section class="nc-resource-actions" aria-label="冒険中の準備"><button type="button" data-tab="prep">準備・回復を確認</button><button type="button" data-tab="roster">死霊の編成を確認</button></section></section>`;
   }
   static render(props:AbyssDescentProps) {
-    const renderChoice=(c:RouteChoiceItem)=>`<button type="button" class="nc-choice${c.kind==='身体の扱い'?' nc-body-choice':''}" data-route-choice="${esc(c.id)}"
+    const renderChoice=(c:RouteChoiceItem)=>{
+      const action=`<button type="button" class="nc-choice${c.kind==='身体の扱い'?' nc-body-choice':''}" data-route-choice="${esc(c.id)}"
       data-choice-kind="${esc(c.kind)}" ${c.reason?'disabled aria-description="'+esc(c.reason)+'"':''}>
       ${c.kind==='身体の扱い'?'':`<span class="nc-choice-kind">${esc(c.kind)}${c.recommended?' / 目的への前進':''}</span>`}
-      <strong>${esc(c.title)}</strong><span>${esc(c.description)}</span>
+      <strong>${esc(c.title)}${c.hasTravelDetail?'へ進む':''}</strong>${c.hasTravelDetail?'':'<span>'+esc(c.description)+'</span>'}
       <small>${esc(c.reason||c.timeLabel)}</small></button>`;
+      if(!c.hasTravelDetail)return action;
+      return `<div class="nc-travel-choice">${action}
+        <button type="button" data-route-detail="${esc(c.id)}" aria-haspopup="dialog" aria-label="${esc(c.title)}への経路詳細">詳細</button>
+      </div>`;
+    };
     const groups=[
       ['身体の扱い',['身体の扱い']],
       ['行き先',['移動','帰路']],
@@ -57,9 +64,10 @@ export class AbyssDescentComponent {
       ${props.resultHtml??''}
       <div class="nc-expedition-time">${esc(props.time)}。確定した行動と戦闘の経過で進みます。</div>
       ${this.resources(props.party)}
-      ${props.knownEdges.length?`<details class="nc-known-map"><summary>確認済みの地図と帰路</summary>
+      ${props.knownEdges.length?`<button type="button" class="nc-known-map" data-open-known-map aria-haspopup="dialog">確認済みの地図と帰路</button>
+        <template data-known-map>
         <ul>${props.knownEdges.map(e=>`<li>${esc(e.from)} <span aria-label="接続">―</span> ${esc(e.to)}</li>`).join('')}</ul>
-        <p>現在地から選べる場所は「行き先」に表示します。</p></details>`:''}
+        </template>`:''}
       ${renderGroups(false)}
       ${props.contextHtml}
     </section>`;

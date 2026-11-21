@@ -2545,10 +2545,7 @@
 #nb-opening .nc-party > div:first-child { grid-column: 1 / -1; }
 #nb-opening .nc-party > div:not(:first-child) > span { grid-column: 1 / -1; }
 #nb-opening .nc-party button { padding: .35rem; font-size: .75rem; }
-#nb-opening .nc-known-map { padding: .5rem; border: 1px solid #455349; border-radius: 5px; font-size: .75rem; }
-#nb-opening .nc-known-map summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
-#nb-opening .nc-known-map ul { padding-left: 1rem; margin-block: .3rem; }
-#nb-opening .nc-known-map li { padding-block: .3rem; }
+#nb-opening button.nc-known-map { min-height:44px; text-align:left; border-color:#455349; font-size:.875rem; }
 #nb-opening .nc-choice-group h2 { margin-bottom: .3rem; font-size: .85rem; color: #e8d3a6; }
 #nb-opening .nc-choice-list { display: grid; grid-template-columns: 1fr; gap: .35rem; }
 #nb-opening button.nc-choice { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: .3rem; min-height: 76px; padding: .65rem; text-align: left; background: #1b2a2c; border: 1px solid #53645b; }

@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "engine": "webkit",
+  "checks": [
+    "route-detail-retains-the-stage-and-returns-to-the-same-scroll-and-opener",
+    "known-map-uses-the-same-panel-and-remains-read-only",
+    "tapping-the-backdrop-dismisses-without-writing",
+    "enlarged-text-keeps-both-dismissal-and-confirmation-reachable",
+    "confirmation-writes-one-opening-move-with-the-previewed-cost"
+  ],
+  "layouts": [
+    {
+      "name": "route-320",
+      "top": 321.40625,
+      "bottom": 568,
+      "width": 320,
+      "horizontalOverflow": false,
+      "controlsFit": true
+    },
+    {
+      "name": "known-map-320",
+      "top": 417,
+      "bottom": 568,
+      "width": 320,
+      "horizontalOverflow": false,
+      "controlsFit": true
+    },
+    {
+      "name": "route-390",
+      "top": 597.40625,
+      "bottom": 844,
+      "width": 390,
+      "horizontalOverflow": false,
+      "controlsFit": true
+    },
+    {
+      "name": "route-320-text200",
+      "top": 136.328125,
+      "bottom": 568,
+      "width": 320,
+      "horizontalOverflow": false,
+      "controlsFit": true
+    }
+  ],
+  "errors": []
+}

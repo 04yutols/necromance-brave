@@ -107,6 +107,14 @@
 #nb-opening button.nc-choice { border-radius:6px; background:#1a2c31; padding:10px; gap:5px; }
 #nb-opening button.nc-choice:has(.nc-choice-kind) { border-left:3px solid #698b82; }
 #nb-opening .nc-choice strong { font-size:0.9375rem; }
+#nb-opening .nc-travel-choice { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px; }
+#nb-opening .nc-travel-choice > button[data-route-detail] { min-width:52px;min-height:44px;align-self:start; }
+#nb-opening:has(dialog.nb-bottom-sheet[open]) [data-opening-stage] { overflow:hidden; }
+#nb-opening .nb-sheet-body p { margin:0 0 12px;line-height:1.6; }
+#nb-opening .nb-sheet-body dl { display:grid;gap:6px;margin:0 0 12px; }
+#nb-opening .nb-sheet-body dl div { display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr);gap:8px; }
+#nb-opening .nb-sheet-body dd { margin:0; }
+#nb-opening .nb-sheet-body [data-confirm-route] { width:100%;background:#d5b779;color:#182126;font-weight:700; }
 #nb-opening .nc-party > div { box-shadow:none; background:#16262b; }
 #nb-opening button.nc-body-choice { min-height:60px; padding:5px 8px; gap:2px; }
 /* One scene owns every actor and its pixel canvas. UI panels never duplicate the hero. */

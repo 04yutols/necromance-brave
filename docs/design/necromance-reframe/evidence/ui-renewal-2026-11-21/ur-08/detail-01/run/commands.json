@@ -1,0 +1,10 @@
+{
+  "build": "npm run build -w @necromance/ui-client",
+  "server": "npm run preview -w @necromance/ui-client -- --port 4231 --strictPort",
+  "browserChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/run/detail-check.cjs http://127.0.0.1:4231 dist/necromance-verification/ur08-detail-chromium-20261121-03 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/run/detail-check.cjs http://127.0.0.1:4231 dist/necromance-verification/ur08-detail-webkit-20261121-03 webkit"
+  },
+  "freshOutputRequired": true,
+  "existingTests": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4231 PLAYWRIGHT_CHANNEL=chromium npm test -w @necromance/ui-client -- --output ../../dist/necromance-verification/ur08-detail-regression-20261121-02/test-output tests/necromance-exploration.spec.ts tests/necromance-cycle-input.spec.ts"
+}

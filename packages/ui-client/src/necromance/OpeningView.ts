@@ -607,7 +607,7 @@ function exploration(save: NecromanceSave, values: Selections, button: Button, r
   const routes: RouteChoiceItem[] = choices.map(item => {
     const preview = explorationPreview(save, item.operation);
     return { id:item.id, title:item.title, kind:explorationKind(save,item), description:item.description,
-      reason:preview.reason, recommended:item.id===recommended?.id,
+      reason:preview.reason, recommended:item.id===recommended?.id, hasTravelDetail:item.operation.kind==='OPENING_MOVE',
       timeLabel:preview.ticks===null ? (item.operation.kind==='OPENING_ENCOUNTER'?'時間は戦闘の行動で進みます。':'') :
         preview.ticks>0 ? '世界時間 +'+preview.ticks+' tick' : '世界時間の経過なし' };
   });

@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-21-ur08-entry-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur08-detail-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,18 +29,19 @@
 
 **UR-08 新しい画面基盤と操作契約**
 
-入口の保存確認・開始・復旧を正規IndexedDBで検証済み。次は共通の詳細パネルと呼出元への戻り・フォーカスを本番UIに接続する
+序盤の経路詳細と地図からの戻りをIndexedDBで確認済み。次は中断・再開と表示設定を本番UIに接続する
 
 残件:
 
-- 採用済みの詳細パネル、呼出元への戻りとフォーカスの共通処理を本番UIへ接続する
-- 中断・再開と動きなどの表示設定を正規Runtimeと分離して接続する
-- 入口に続いて、閲覧で進行せず確定時だけ正規Operationを発行することを共通操作で検証する
+- 中断・再開、動きなどの表示設定を正規Runtimeと分離して本番UIに接続する
+- 中断復帰で元の場面と操作位置を確認し、表示設定と再開の保存・世界時間への作用を正規状態で検証する
 
 成果・作業記録:
 
 - [evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md](evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md)
 - [evidence/ui-renewal-2026-11-21/ur-08/entry-01/verification.json](evidence/ui-renewal-2026-11-21/ur-08/entry-01/verification.json)
+- [evidence/ui-renewal-2026-11-21/ur-08/detail-01/review.md](evidence/ui-renewal-2026-11-21/ur-08/detail-01/review.md)
+- [evidence/ui-renewal-2026-11-21/ur-08/detail-01/verification.json](evidence/ui-renewal-2026-11-21/ur-08/detail-01/verification.json)
 
 ## 判定の範囲
 

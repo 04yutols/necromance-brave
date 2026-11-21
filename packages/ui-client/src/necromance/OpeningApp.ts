@@ -5,9 +5,10 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback, committedBattleCues, describeBattleCue } from './BattlePlayback.js';
 import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
-import { diagnostic, explorationChoices, openingCommand, openingError } from './OpeningChoices.js';
+import { diagnostic, explorationChoices, explorationPreview, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
+import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
 import {battleResultText} from './ResultsView.js';
@@ -39,6 +40,7 @@ const routineUndeadDelay = 48;
 let automaticTurnDelay = standardTurnDelay;
 let commands = new Map<string, Operation>();
 let currentPrimaryAction: PrimaryAction | undefined;
+let detailSheet: BottomSheetComponent | undefined;
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
 interface OpeningMetricSample {
@@ -185,6 +187,8 @@ function render(preserveFocus = false) {
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
     ['select', 'run', 'command', 'tab', 'battlePanel'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
+  detailSheet?.close(false);
+  detailSheet = undefined;
   commands = new Map();
   currentPrimaryAction = undefined;
   const current = save;
@@ -378,6 +382,35 @@ function getProgressionAction(): Operation | undefined {
   return undefined;
 }
 
+function openDetail(opener: HTMLButtonElement, title: string, contentHtml: string) {
+  const sheet = new BottomSheetComponent({ title, contentHtml, onClose: () => {
+    if (detailSheet === sheet) detailSheet = undefined;
+  }});
+  detailSheet = sheet;
+  sheet.open(root, opener, root.querySelector<HTMLElement>('[data-opening-stage]'));
+}
+
+function travelChoice(current: NecromanceSave, id: string) {
+  return explorationChoices(current).find(item => item.id === id && item.operation.kind === 'OPENING_MOVE');
+}
+
+function openTravelDetail(current: NecromanceSave, opener: HTMLButtonElement, id: string) {
+  const choice = travelChoice(current, id);
+  if (!choice) return;
+  const preview = explorationPreview(current, choice.operation);
+  const currentLocation = root.querySelector('[data-exploration-location]')?.textContent ?? '';
+  const label = current.expedition.siteId === 'B0' ? '出発する' : 'ここへ進む';
+  const elapsed = preview.ticks === null ? '' : preview.ticks === 0 ? '経過なし' : '+' + preview.ticks + ' tick';
+  openDetail(opener, choice.title, `
+    <dl>
+      <div><dt>出発地点</dt><dd>${esc(currentLocation)}</dd></div>
+      ${elapsed ? `<div><dt>世界時間</dt><dd>${elapsed}</dd></div>` : ''}
+    </dl>
+    <p>${esc(choice.description)}</p>
+    ${preview.reason ? `<p>${esc(preview.reason)}</p>` :
+      `<button type="button" data-confirm-route="${esc(choice.id)}">${label}</button>`}`);
+}
+
 let longPressTimer: ReturnType<typeof setTimeout> | undefined;
 let fastSkipInterval: ReturnType<typeof setInterval> | undefined;
 let didFastSkip = false;
@@ -395,6 +428,7 @@ function clearLongPress() {
 
 root.addEventListener('pointerdown', event => {
   clearLongPress();
+  if (detailSheet) return;
   const target = event.target instanceof Element ? event.target : null;
   if (!target || target.closest('button, a, input, select, textarea, label')) return;
   const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
@@ -450,6 +484,25 @@ root.addEventListener('click', event => {
   if (entryState !== 'ready') return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
+  if (detailSheet) {
+    if (target.dataset.confirmRoute && detailSheet.getElement().contains(target)) {
+      const choice = travelChoice(save, target.dataset.confirmRoute);
+      if (choice) {
+        detailSheet.close(false);
+        detailSheet = undefined;
+        void commit(choice.operation);
+      }
+    }
+    return;
+  }
+  if (tab === 'explore' && !battleActive() && !save.campaign?.active) {
+    if (target.dataset.routeDetail) { openTravelDetail(save, target, target.dataset.routeDetail); return; }
+    if ('openKnownMap' in target.dataset) {
+      const map = root.querySelector<HTMLTemplateElement>('template[data-known-map]');
+      if (map) openDetail(target, '確認済みの地図と帰路', map.innerHTML);
+      return;
+    }
+  }
   if(target.dataset.resultOpen){
     tab='quests';values.questCategory='results';values.journeyResult=target.dataset.resultOpen;render(true);return;
   }
@@ -605,7 +658,7 @@ root.addEventListener('click', event => {
 });
 
 root.addEventListener('change', event => {
-  if (busy || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
+  if (busy || detailSheet || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
   const key = event.target.dataset.select;
   if(key==='rosterCategory')values.rosterPage='0';
   if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');

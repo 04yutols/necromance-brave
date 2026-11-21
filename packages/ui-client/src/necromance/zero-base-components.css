@@ -1030,98 +1030,50 @@
 /* ==========================================================================
    7. Bottom Sheet / Half-Modal Styles
    ========================================================================== */
-.nb-bottom-sheet-backdrop {
+dialog.nb-bottom-sheet {
   position: fixed;
-  inset: 0;
-  background: rgba(8, 10, 12, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 200;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.nb-bottom-sheet-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.nb-bottom-sheet {
-  width: 100%;
-  max-width: 480px;
-  margin-inline: auto;
-  max-height: 70vh;
-  background: #141c20;
-  border-top: 1px solid var(--nb-hero-gold);
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.85);
-  display: flex;
-  flex-direction: column;
-  transform: translateY(100%);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: min(100%, 480px);
+  max-width: none;
+  max-height: min(76dvh, 560px);
+  margin: 0 auto;
+  padding: 0 0 env(safe-area-inset-bottom, 0px);
+  color: #eee7d7;
+  background: #142226;
+  border: 1px solid #62766d;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 32px #081115a6;
   overflow: hidden;
 }
 
-.nb-bottom-sheet.is-open {
-  transform: translateY(0);
-}
-
-.nb-sheet-drag-handle {
-  width: 100%;
-  padding: 0.5rem 0 0.2rem;
+dialog.nb-bottom-sheet[open] {
   display: flex;
-  justify-content: center;
-  cursor: grab;
-  touch-action: none;
+  flex-direction: column;
 }
 
-.nb-sheet-drag-pill {
-  width: 36px;
-  height: 4px;
-  background: var(--nb-slate-dark);
-  border-radius: 2px;
-}
+dialog.nb-bottom-sheet::backdrop { background: #081115a6; }
 
 .nb-sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 1rem 0.6rem;
-  border-bottom: 0.7px solid var(--nb-slate-dark);
+  gap: 12px;
+  flex: none;
+  padding: 8px 14px;
+  border-bottom: 1px solid #405358;
 }
 
-.nb-sheet-title {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--nb-hero-gold-bright);
-}
-
-.nb-sheet-subtitle {
-  font-size: 0.65rem;
-  color: var(--nb-relic-muted);
-}
-
-.nb-sheet-close-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.3rem;
-  min-width: 44px;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.nb-sheet-title { margin: 0; font-size: 1.125rem; line-height: 1.45; color: #f0d8ab; }
+.nb-sheet-subtitle { color: #bcd1c5; }
+.nb-sheet-close-btn { flex: none; min-width: 44px; min-height: 44px; }
 
 .nb-sheet-body {
-  padding: 1rem;
-  overflow-y: auto;
-  flex: 1;
-  color: var(--nb-relic-paper);
+  padding: 12px 14px 16px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
