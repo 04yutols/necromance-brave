@@ -1,0 +1,10 @@
+{
+  "build": "npm run build -w @necromance/ui-client",
+  "server": "npm run preview -w @necromance/ui-client -- --port 4228 --strictPort",
+  "browserChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/run/entry-check.cjs http://127.0.0.1:4228 dist/necromance-verification/ur08-entry-chromium-20261121-02 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/run/entry-check.cjs http://127.0.0.1:4228 dist/necromance-verification/ur08-entry-webkit-20261121-02 webkit"
+  },
+  "freshOutputRequired": true,
+  "existingTests": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4228 PLAYWRIGHT_CHANNEL=chromium npm test -w @necromance/ui-client -- --output ../../dist/necromance-verification/ur08-entry-regression-20261121-01 tests/necromance-release-recovery.spec.ts tests/necromance-opening.spec.ts --grep 'normal opening keeps|second tab|cached opening entry|quota failure|stale tab|old execution upgrade|normal start works'"
+}

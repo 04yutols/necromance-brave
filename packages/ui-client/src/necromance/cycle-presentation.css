@@ -41,12 +41,63 @@
 #nb-opening .nc-home .no-objective { border-color:#655a43; background:#282c28; padding:10px; box-shadow:none; }
 #nb-opening .nc-home .no-objective p { font-size:0.875rem; }
 #nb-opening .nc-home .no-objective small { display:block; margin-bottom:4px; }
-#nb-opening .nb-title-stage { min-height:100%; height:auto; padding:0; }
-#nb-opening .nb-title-backdrop-wrapper { inset:0 0 40%; opacity:.75; }
-#nb-opening .nb-title-content { height:auto; min-height:480px; padding:24px 16px; gap:24px; box-sizing:border-box; }
-#nb-opening .nb-title-main { font-size:clamp(23px,6vw,32px); letter-spacing:.04em; }
-#nb-opening .nb-title-version { font-size:0.75rem; color:#d6c7a5; }
-#nb-opening .nb-title-lore-card { background:#15272bee; }
+#nb-opening[data-opening-entry] {
+  width:min(100%,480px);
+  grid-template-rows:minmax(0,1fr);
+}
+#nb-opening .nc-entry {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:#101b20;
+}
+#nb-opening .nc-entry-scene {
+  flex:1 0 clamp(120px,30dvh,220px);
+  position:relative;
+  overflow:hidden;
+}
+#nb-opening .nc-entry-scene svg { width:100%;height:100%;position:absolute;inset:0; }
+#nb-opening .nc-entry-scene::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 58%,#101b20);
+}
+#nb-opening .nc-entry-content {
+  display:grid;
+  gap:16px;
+  padding:0 clamp(16px,6vw,32px) max(18px,env(safe-area-inset-bottom,0px));
+}
+#nb-opening .nc-entry-content h1 {
+  margin:0;
+  color:#f0d8ab;
+  font:600 clamp(1.5rem,6.5vw,2.125rem)/1.4 'Hiragino Mincho ProN','Yu Mincho',serif;
+  overflow-wrap:anywhere;
+}
+#nb-opening .nc-entry-content p { margin:0;color:#d0ddd6;font-size:1rem;line-height:1.65; }
+#nb-opening .nc-entry-action {
+  min-height:48px;
+  border-color:#edcf96;
+  color:#182126;
+  background:#d5b779;
+  font-weight:700;
+}
+#nb-opening .nc-entry-action:hover { background:#e4c991; }
+#nb-opening .nc-entry-back {
+  display:grid;
+  place-items:center;
+  min-height:44px;
+  color:#bde0d0;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
+#nb-opening .nc-entry a:focus-visible,
+#nb-opening .nc-entry button:focus-visible { outline:2px solid #f0d8ab;outline-offset:2px; }
+@media(prefers-reduced-motion:reduce) {
+  #nb-opening .nc-entry-action { transition:none; }
+}
 #nb-opening .nc-forge, #nb-opening .nc-roster { padding:4px 0; gap:10px; }
 #nb-opening .nc-roster-art { width:64px; height:64px; }
 #nb-opening .nc-roster-cards article { padding:12px; box-shadow:none; }

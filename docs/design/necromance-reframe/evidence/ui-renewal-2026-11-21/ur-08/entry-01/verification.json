@@ -1,0 +1,151 @@
+{
+  "scope": "UR08_PRODUCTION_OPENING_ENTRY",
+  "date": "2026-11-21",
+  "baseCommit": "b155fb9",
+  "passed": true,
+  "taskStatus": "IN_PROGRESS",
+  "openingHtmlSha256": "10b92d8b7e56ee9a8eeeb59648a0cb9a40ce02d567955cad3fa208d2e276513d",
+  "realIndexedDbExercised": true,
+  "firstPlayReviewPerformed": false,
+  "physicalDeviceTestPerformed": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "engine": "chromium",
+      "checks": [
+        "real-loading-exposes-status-without-starting-or-overwriting-a-save",
+        "one-keyboard-confirmation-writes-one-normal-save-and-shows-starting",
+        "automatic-resume-opens-the-valid-save-without-a-rewrite",
+        "unsupported-execution-version-is-explained-and-preserved",
+        "explicit-retry-restores-focus-and-loads-recovered-data-without-writing"
+      ],
+      "layouts": [
+        {
+          "name": "loading-320",
+          "width": 320,
+          "height": 568,
+          "firstActionInViewport": true,
+          "actionHeight": null,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "title-320",
+          "width": 320,
+          "height": 568,
+          "firstActionInViewport": true,
+          "actionHeight": 48,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "title-390",
+          "width": 390,
+          "height": 844,
+          "firstActionInViewport": true,
+          "actionHeight": 48,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "starting-390",
+          "width": 390,
+          "height": 844,
+          "firstActionInViewport": true,
+          "actionHeight": null,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "unsupported-390",
+          "width": 390,
+          "height": 844,
+          "firstActionInViewport": true,
+          "actionHeight": 44,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "recovery-320",
+          "width": 320,
+          "height": 568,
+          "firstActionInViewport": true,
+          "actionHeight": 48,
+          "horizontalOverflow": false
+        }
+      ],
+      "errors": [],
+      "artifact": "run/entry-chromium.json"
+    },
+    "webkit": {
+      "passed": true,
+      "engine": "webkit",
+      "checks": [
+        "real-loading-exposes-status-without-starting-or-overwriting-a-save",
+        "one-keyboard-confirmation-writes-one-normal-save-and-shows-starting",
+        "automatic-resume-opens-the-valid-save-without-a-rewrite",
+        "unsupported-execution-version-is-explained-and-preserved",
+        "explicit-retry-restores-focus-and-loads-recovered-data-without-writing"
+      ],
+      "layouts": [
+        {
+          "name": "loading-320",
+          "width": 320,
+          "height": 568,
+          "firstActionInViewport": true,
+          "actionHeight": null,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "title-320",
+          "width": 320,
+          "height": 568,
+          "firstActionInViewport": true,
+          "actionHeight": 48,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "title-390",
+          "width": 390,
+          "height": 844,
+          "firstActionInViewport": true,
+          "actionHeight": 48,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "starting-390",
+          "width": 390,
+          "height": 844,
+          "firstActionInViewport": true,
+          "actionHeight": null,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "unsupported-390",
+          "width": 390,
+          "height": 844,
+          "firstActionInViewport": true,
+          "actionHeight": 44,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "recovery-320",
+          "width": 320,
+          "height": 568,
+          "firstActionInViewport": true,
+          "actionHeight": 48,
+          "horizontalOverflow": false
+        }
+      ],
+      "errors": [],
+      "artifact": "run/entry-webkit.json"
+    }
+  },
+  "existingTests": {
+    "engine": "chromium",
+    "passed": 7,
+    "failed": 0,
+    "artifacts": {
+      "lastRun": "run/regression-last-run.json",
+      "focused": "run/regression-focused.json",
+      "opening": "run/regression-opening.json"
+    }
+  }
+}

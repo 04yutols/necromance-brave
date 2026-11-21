@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-21-ur07-owner-cycle-1",
+  "revision": "2026-11-21-ur08-entry-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -804,7 +804,7 @@
     {
       "id": "UR-07",
       "title": "試作の人手評価と設計修正",
-      "status": "VERIFYING",
+      "status": "DONE",
       "dependsOn": [
         "UR-06"
       ],
@@ -883,15 +883,13 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/"
       ],
       "deliverables": [
-        "本人と初見の試作レビュー",
+        "本人の試作レビューと初見・実機評価への引き継ぎ",
         "採否・修正・再評価記録"
       ],
       "acceptanceCriteria": [
-        "本人の画面評価と無助言の初見評価を区別する",
-        "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
-        "実装の基準となる各画面と未解決の限界を明示する",
-        "操作前の予想・選んだ道の理由・得たものと次に変える準備を聞き、唯一の進行ボタンを押すだけの体験になっていないか評価する",
-        "無助言で操作文や費用の意味を説明できるかを観測し、聞き返し・誤解・読みにくい語と修正/再確認を記録する"
+        "本人の試遊と自動検証を分け、指摘への設計修正と一周の確認を記録する",
+        "本人の着手了承を記録し、初見・実機の未実施と見やすさ・直感性の評価をUR-14へ引き継ぐ",
+        "実装の基準となる画面、正規Runtimeとの境界と未解決の限界を明示する"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -927,29 +925,16 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/verification.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-owner-01/owner-review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-owner-01/owner-review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md"
       ],
-      "remaining": [
-        "本人の画面評価と無助言の初見評価を区別する",
-        "助言・理解・迷い・待ち・誤タップを記録し、重大な構成問題を修正する",
-        "実装の基準となる各画面と未解決の限界を明示する",
-        "拠点会話とページ式の比較試作は実装・自動検証済み。タイトルからマップまでの操作数、迷い、親友との関係と旅の目的の理解を人手比較する",
-        "マップからの直接出発・任意準備と、現地の調査・分岐・戦うか戻るかの選択を試作した。序盤区間で、手掛かりを見て行き先を自分で選べるかを人手で評価する。強敵・救援の専用準備と序盤以外の経路設計は未採否",
-        "探索の操作試作への本人了承を記録した。風景の手掛かり・寄り道・帰路の無助言初見評価は残す",
-        "戦闘では、本人の手番と敵・死霊の自動行動、技・対象・指示の画面往復、決着後に同じ現地へ戻る流れを本人・初見で確認する",
-        "戦闘の手番と予兆、勝利と帰還の報酬・身体選択を通常の縦画面にまとめた。修正後の本人・初見での理解を記録する。死霊化の確率化は既存正規仕様からの変更として、率・失敗時・開幕進行・再生契約を決める",
-        "戦利品から武具比較へ進み帰還成果へ戻る導線は、本人から操作できたとの確認を得た。装備候補と比較・装着の一画面化はUR-10へ引き継ぐ",
-        "本人の試遊で指摘された技選択時の画面切り替えを、戦場を残した下部パネルへ変更した。実機と無助言初見で、技選択・対象・確定のテンポを再評価する",
-        "合法な対象が一つの技を主ボタンで即時発動し、詳細だけを読むボタンを隣に置いた。誤タップ、詳細の発見、複数対象の選択を実機と無助言初見で再評価する",
-        "技の即時発動と詳細を分ける方式に本人の了承を得た。初見・実機での押し分けとは別に扱う",
-        "帰還・準備・再出撃の標準経路を自動検証し、案内後に本人から一周できたと報告を得た。迷いと準備を変えた理由は無助言初見で確認する"
-      ],
-      "nextAction": "本人の完走は記録済み。初めて触る人に操作の案内をせず、帰還後に成果を理解し、準備を一つ変えて再出撃できるかを確認する。発見した問題を反映してUR-08へ渡す"
+      "remaining": [],
+      "nextAction": "本人の了承に基づく操作試作の引き継ぎを完了。初見・実機は実装版をUR-14で評価する"
     },
     {
       "id": "UR-08",
       "title": "新しい画面基盤と操作契約",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-07"
       ],
@@ -966,7 +951,8 @@
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-owner-01/owner-review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningApp.ts",
@@ -985,7 +971,8 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/"
       ],
       "deliverables": [
         "新ナビゲーション・レイアウト・シート",
@@ -1002,13 +989,16 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
-      "remaining": [
-        "登録済みソースをビルドし、正規API・既存保存と版を保持する",
-        "戻り先・フォーカス・ローディング・エラー・動きOFFを扱う",
-        "クリックの見た目と確定Operationが一致し、閲覧で進行しない"
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/verification.json"
       ],
-      "nextAction": "採用した画面構成と入力契約の基盤を実装する"
+      "remaining": [
+        "採用済みの詳細パネル、呼出元への戻りとフォーカスの共通処理を本番UIへ接続する",
+        "中断・再開と動きなどの表示設定を正規Runtimeと分離して接続する",
+        "入口に続いて、閲覧で進行せず確定時だけ正規Operationを発行することを共通操作で検証する"
+      ],
+      "nextAction": "入口の保存確認・開始・復旧を正規IndexedDBで検証済み。次は共通の詳細パネルと呼出元への戻り・フォーカスを本番UIに接続する"
     },
     {
       "id": "UR-09",
@@ -1394,7 +1384,8 @@
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-owner-01/owner-review.md"
       ],
       "entryPoints": [
         "docs/specs/necromance_device_accessibility_spec.md",
@@ -1424,7 +1415,8 @@
         "iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する",
         "専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する",
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
-        "実機の改行・文字拡大・読み順/読み上げと、日本語の理解を記録して修正後を再確認する"
+        "実機の改行・文字拡大・読み順/読み上げと、日本語の理解を記録して修正後を再確認する",
+        "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -1436,7 +1428,8 @@
       "remaining": [
         "iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する",
         "専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する",
-        "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける"
+        "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
+        "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
       "nextAction": "新しいUIを実際の利用条件と戦術で評価する"
     },

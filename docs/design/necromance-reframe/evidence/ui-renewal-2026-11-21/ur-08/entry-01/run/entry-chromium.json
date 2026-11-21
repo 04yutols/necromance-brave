@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "engine": "chromium",
+  "checks": [
+    "real-loading-exposes-status-without-starting-or-overwriting-a-save",
+    "one-keyboard-confirmation-writes-one-normal-save-and-shows-starting",
+    "automatic-resume-opens-the-valid-save-without-a-rewrite",
+    "unsupported-execution-version-is-explained-and-preserved",
+    "explicit-retry-restores-focus-and-loads-recovered-data-without-writing"
+  ],
+  "layouts": [
+    {
+      "name": "loading-320",
+      "width": 320,
+      "height": 568,
+      "firstActionInViewport": true,
+      "actionHeight": null,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "title-320",
+      "width": 320,
+      "height": 568,
+      "firstActionInViewport": true,
+      "actionHeight": 48,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "title-390",
+      "width": 390,
+      "height": 844,
+      "firstActionInViewport": true,
+      "actionHeight": 48,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "starting-390",
+      "width": 390,
+      "height": 844,
+      "firstActionInViewport": true,
+      "actionHeight": null,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "unsupported-390",
+      "width": 390,
+      "height": 844,
+      "firstActionInViewport": true,
+      "actionHeight": 44,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "recovery-320",
+      "width": 320,
+      "height": 568,
+      "firstActionInViewport": true,
+      "actionHeight": 48,
+      "horizontalOverflow": false
+    }
+  ],
+  "errors": []
+}

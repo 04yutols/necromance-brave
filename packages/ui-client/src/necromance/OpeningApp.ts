@@ -30,7 +30,7 @@ let save: NecromanceSave | undefined;
 let tab: Tab = 'home';
 let notice = '';
 let busy = false;
-let needsReload = false;
+let entryState: 'loading' | 'starting' | 'ready' | 'recovery' | 'unsupported' = 'loading';
 let resumed = false;
 let finishingHit = false;
 let automaticTurn: number | undefined;
@@ -97,10 +97,10 @@ Object.defineProperty(window, '__nbOpeningMetrics', {
 
 function scheduleAutomaticTurn() {
   window.clearTimeout(automaticTurn);
-  if (busy || needsReload || document.hidden || save?.world?.manualPause || save?.combat?.phase !== 'AUTO_PENDING') return;
+  if (busy || entryState !== 'ready' || document.hidden || save?.world?.manualPause || save?.combat?.phase !== 'AUTO_PENDING') return;
   const revision = save.revision;
   automaticTurn = window.setTimeout(() => {
-    if (!busy && !needsReload && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
+    if (!busy && entryState === 'ready' && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
       save.combat?.phase === 'AUTO_PENDING') void commit({ kind: 'ADVANCE' });
   }, automaticTurnDelay);
 }
@@ -154,6 +154,32 @@ function frame(stage: string, footer = '') {
   `.trim();
 }
 
+function renderEntry() {
+  const content = {
+    loading: ['保存を確認しています', 'この端末の冒険を探しています。'],
+    starting: ['冒険を始めています', 'この端末に冒険を保存しています。'],
+    ready: ['ネクロマンスブレイブ', '親友の魂とともに、魔族の勇者は魔界を下る。'],
+    recovery: ['端末の保存を確認', notice],
+    unsupported: ['この画面では開けない保存', notice],
+  }[entryState];
+  const waiting = entryState === 'loading' || entryState === 'starting';
+  const action = entryState === 'ready'
+    ? '<button type="button" class="nc-entry-action" data-start>冒険を始める</button>'
+    : entryState === 'recovery'
+      ? '<button type="button" class="nc-entry-action" data-reload>保存を読み直す</button>'
+      : '';
+  return `
+    <main class="nc-entry" aria-labelledby="nc-entry-heading">
+      <div class="nc-entry-scene" aria-hidden="true">${scenerySvg('outpost')}</div>
+      <div class="nc-entry-content">
+        <h1 id="nc-entry-heading" tabindex="-1">${esc(content[0])}</h1>
+        <p${waiting ? ' role="status"' : ''}>${esc(content[1])}</p>
+        ${action}
+        ${waiting ? '' : '<a class="nc-entry-back" href="./">タイトル選択へ戻る</a>'}
+      </div>
+    </main>`;
+}
+
 function render(preserveFocus = false) {
   const focused = document.activeElement;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
@@ -161,38 +187,20 @@ function render(preserveFocus = false) {
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   commands = new Map();
   currentPrimaryAction = undefined;
-  if (needsReload || !save) {
-    const titleStageHtml = `
-      <main class="no-stage nb-title-stage" aria-label="ネクロマンスブレイブ">
-        <div class="nb-title-backdrop-wrapper">
-          ${scenerySvg('outpost')}
-        </div>
-        <div class="nb-title-content">
-          <div class="nb-title-emblem">
-            <span class="nb-title-sub">魔界下降ダークファンタジーRPG</span>
-            <h1 class="nb-title-main" tabindex="-1">ネクロマンスブレイブ</h1>
-            <span class="nb-title-version">魔族の勇者と、魂を結んだ親友の旅</span>
-          </div>
-          <div class="no-panel nb-title-lore-card">
-            <p>${needsReload ? esc(notice) : '親友の魂とともに進む魔族の勇者。魔物の死霊と力を合わせ、魔界を下り魔王を目指す。'}</p>
-          </div>
-          <div class="no-controls nb-title-cta-container">
-            ${needsReload
-              ? '<button type="button" class="nb-title-cta-btn is-reload" data-reload>保存を読み直す</button>'
-              : '<button type="button" class="nb-title-cta-btn" data-start><span class="nb-cta-lead">冒険を始める</span><span class="nb-cta-sub">START JOURNEY (TAP TO BEGIN)</span></button>'}
-          </div>
-        </div>
-      </main>
-    `.trim();
-
-    root.innerHTML = frame(titleStageHtml, '<a class="no-link nb-title-back-link" href="./">タイトル選択へ戻る</a>');
+  const current = save;
+  const showEntry = entryState !== 'ready' || !current;
+  if (showEntry) {
+    root.dataset.openingEntry = entryState;
+    root.innerHTML = renderEntry();
   } else if (battleActive() || finishingHit) {
-    const view = tacticalBattle(save, battleChoices, resumed, playback, true);
+    delete root.dataset.openingEntry;
+    const view = tacticalBattle(current, battleChoices, resumed, playback, true);
     commands = view.commands;
     root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''), '');
-    playback.attachSword(root, save);
+    playback.attachSword(root, current);
   } else {
-    const view = openingView(save, tab, values, notice,results.read(save));
+    delete root.dataset.openingEntry;
+    const view = openingView(current, tab, values, notice,results.read(current));
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -206,47 +214,48 @@ function render(preserveFocus = false) {
     root.innerHTML = frame(view.html,
       `${primaryHtml}<nav class="no-nav" aria-label="序盤の画面">${Object.entries(tabs).map(([id, title]) => nav(id as Tab, title, tab === id)).join('')}</nav>`);
   }
-  if(save && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
+  if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const replacement = focusKey && focusId ?
     root.querySelector<HTMLElement>(`[data-${focusKey === 'battlePanel' ? 'battle-panel' : focusKey}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
   if (preserveFocus) (replacement ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
-let loadPromise: Promise<void> | null = null;
-
-function load(): Promise<void> {
+async function load(restoreFocus = false) {
+  if (busy) return;
   busy = true;
-  loadPromise = (async () => {
-    try {
-      save = await store.load();
-      if(save)results.read(save);
-      playback.cues = [];
-      if (save && save.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(save.rules.rulesetVersion)) {
-        needsReload = true;
-        notice = 'この保存の実行版に対応する画面で開いてください。';
-      } else {
-        needsReload = false;
-        notice = '';
-        resumed = Boolean(battleActive());
-        if (save?.presentation?.narrative?.cursor) {
-          tab = 'quests';
-          values.questCategory = 'story';
-        } else if (save?.campaign?.active || save?.expedition.location === 'FIELD') tab = 'explore';
-      }
-    } catch {
-      needsReload = true;
-      notice = '保存を読み込めませんでした。ブラウザーの保存設定を確認して読み直してください。';
-    } finally {
-      busy = false;
-      render();
-      scheduleAutomaticTurn();
-      loadPromise = null;
+  entryState = 'loading';
+  render(restoreFocus);
+  try {
+    const loaded = await store.load();
+    playback.cues = [];
+    battleChoices = {};
+    save = loaded;
+    if (loaded && loaded.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(loaded.rules.rulesetVersion)) {
+      entryState = 'unsupported';
+      notice = 'この保存の実行版に対応する画面で開いてください。';
+    } else {
+      if (loaded) results.read(loaded);
+      entryState = 'ready';
+      notice = '';
+      resumed = Boolean(battleActive());
+      if (loaded?.presentation?.narrative?.cursor) {
+        tab = 'quests';
+        values.questCategory = 'story';
+      } else if (loaded?.campaign?.active || loaded?.expedition.location === 'FIELD') tab = 'explore';
     }
-  })();
-  return loadPromise;
+  } catch {
+    save = undefined;
+    entryState = 'recovery';
+    notice = '保存を読み込めませんでした。ブラウザーの保存設定を確認して読み直してください。';
+  } finally {
+    busy = false;
+    render(restoreFocus);
+    scheduleAutomaticTurn();
+  }
 }
 
 async function commit(operation?: Operation) {
+  if (busy || entryState !== 'ready') return;
   const t0 = performance.now();
   busy = true;
   root.setAttribute('aria-busy', 'true');
@@ -260,8 +269,11 @@ async function commit(operation?: Operation) {
   let play = false;
   try {
     if (!operation && !save) {
+      entryState = 'starting';
+      render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
       save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
+      entryState = 'ready';
       tSaved = performance.now();
     } else if (operation && save) {
       const wasFighting = battleActive();
@@ -316,8 +328,9 @@ async function commit(operation?: Operation) {
     }
   } catch (error) {
     const code = diagnostic(error);
-    needsReload = !code || ['STORAGE_CONFLICT', 'STORE_STOPPED', 'SUPPLY_SIMULATION_FAULT'].includes(code) ||
-      operation?.kind === 'ADVANCE' && code !== 'WORLD_HIDDEN_PAUSED';
+    const mustReload = !operation || !code || ['STORAGE_CONFLICT', 'STORE_STOPPED', 'SUPPLY_SIMULATION_FAULT'].includes(code) ||
+      operation.kind === 'ADVANCE' && code !== 'WORLD_HIDDEN_PAUSED';
+    if (mustReload) entryState = 'recovery';
     notice = code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
   } finally {
     busy = false;
@@ -395,7 +408,7 @@ root.addEventListener('pointerdown', event => {
     showRipple(event.clientX, event.clientY, stage);
     fastSkipInterval = setInterval(() => {
       const nextOp = getProgressionAction();
-      if (nextOp && !busy && !needsReload) {
+      if (nextOp && !busy && entryState === 'ready') {
         void commit(nextOp);
       } else if (!nextOp) {
         clearLongPress();
@@ -408,15 +421,15 @@ root.addEventListener('pointerup', clearLongPress);
 root.addEventListener('pointercancel', clearLongPress);
 root.addEventListener('pointerleave', clearLongPress);
 
-root.addEventListener('click', async event => {
-  if (loadPromise) await loadPromise;
+root.addEventListener('click', event => {
+  if (busy) return;
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
   if (!target) {
     // Anywhere-tap: Stage blank space or text click
     const clickTarget = event.target instanceof Element ? event.target : null;
     const isInteractive = clickTarget?.closest('button, a, input, select, textarea, label');
     const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
-    if (!isInteractive && stage && clickTarget && stage.contains(clickTarget) && !busy && !needsReload) {
+    if (!isInteractive && stage && clickTarget && stage.contains(clickTarget) && entryState === 'ready') {
       if (didFastSkip) {
         didFastSkip = false;
         return;
@@ -432,9 +445,9 @@ root.addEventListener('click', async event => {
     }
     return;
   }
-  if (target.disabled || busy || finishingHit) return;
-  if ('reload' in target.dataset) { void load(); return; }
-  if (needsReload) return;
+  if (target.disabled || finishingHit) return;
+  if ('reload' in target.dataset && entryState === 'recovery') { void load(true); return; }
+  if (entryState !== 'ready') return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
   if(target.dataset.resultOpen){
@@ -592,7 +605,7 @@ root.addEventListener('click', async event => {
 });
 
 root.addEventListener('change', event => {
-  if (busy || needsReload || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
+  if (busy || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
   const key = event.target.dataset.select;
   if(key==='rosterCategory')values.rosterPage='0';
   if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');
@@ -600,5 +613,4 @@ root.addEventListener('change', event => {
   render(true);
 });
 
-render();
 void load();
