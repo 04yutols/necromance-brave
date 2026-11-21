@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "engine": "chromium",
+  "checks": [
+    "viewing-supply-and-the-clock-does-not-advance-time-or-reveal-unobserved-reports",
+    "cancelled-waits-are-read-only-and-confirmed-waits-respect-manual-pause",
+    "the-local-report-is-observed-once-and-removes-an-already-claimed-opportunity",
+    "one-confirmed-purchase-charges-the-projected-price-without-healing",
+    "medicine-uses-one-item-and-updates-only-the-protagonists-hp",
+    "the-real-stock-reaches-zero-and-blocks-another-purchase"
+  ],
+  "errors": [],
+  "ticks": {
+    "waited": 3,
+    "contacted": 20,
+    "bought": 24,
+    "used": 29
+  }
+}

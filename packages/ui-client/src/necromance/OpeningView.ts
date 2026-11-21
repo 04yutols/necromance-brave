@@ -13,6 +13,7 @@ import { atDepartureHub, completedObjectives, departureDestinationTitle, explora
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
 import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
+import { worldEntry, worldWaitTicks } from './WorldPanel.js';
 import {
   AbyssDescentComponent,
 } from './components/index.js';
@@ -188,37 +189,8 @@ function exploreProgressHud(save: NecromanceSave) {
   </div>`;
 }
 
-function homeClockBanner(save: NecromanceSave) {
-  const tick = save.world ? save.world.tick : 0;
-  const paused = Boolean(save.world?.manualPause);
-  const contact = save.world?.contact ? projectNecromanceWorld(save).contact : null;
-  const clockSvg = `<svg class="nb-widget-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="12 7 12 12 15 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
-  const supplySvg = `<svg class="nb-widget-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8H19L21 19H3L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V6C9 4.3 10.3 3 12 3C13.7 3 15 4.3 15 6V8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
-  return `<div class="nb-home-ribbon">
-    <div class="nb-world-clock-badge">
-      ${clockSvg}
-      <span class="nb-clock-title">魔界時間</span>
-      <span class="nb-clock-tick">${tick} tick</span>
-      <span class="nb-clock-status ${paused ? 'is-paused' : 'is-running'}">${paused ? '停止中' : '稼働中'}</span>
-    </div>
-    ${contact ? `<div class="nb-supply-badge">
-      ${supplySvg}
-      <span class="nb-supply-title">補給隊</span>
-      <span class="nb-supply-med">薬 ${contact.medicine}個</span>
-    </div>` : ''}
-  </div>`;
-}
-
 function roster(save: NecromanceSave, values: Selections, button: Button) {
   return rosterPreparation(save,values,button);
-}
-
-const supplyOutcomes: Record<string, string> = { VICTORY: '回収場の戦闘に勝利', RETREAT: '撤退して帰還', PASSAGE_BLOCKED: '通路が閉塞', PROVISIONS_UNAVAILABLE: '予算不足で出発中止' };
-
-function supplyNotice(save: NecromanceSave, button: Button) {
-  if (!save.world?.contact || save.presentation?.narrative?.cursor || !projectNecromanceWorld(save).reportAvailable) return '';
-  return '<aside class="no-panel" data-supply-notice><p>補給隊の報告が届きました。</p>' +
-    controls(button('world-observe', '補給隊の報告を読む', { kind: 'WORLD_OBSERVE_SUPPLY' })) + '</aside>';
 }
 
 function preparation(save: NecromanceSave, values: Selections, button: Button) {
@@ -270,15 +242,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
       '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
   }
   if (category === 'supply') {
-    const contact = projectNecromanceWorld(save).contact!;
-    const report = contact.report;
-    const shop = contact.shop;
-    return top + panel('<h2>縁辺拠点の補給</h2>' + detail('携行薬', contact.medicine + ' 個') +
-      (report ? detail('補給隊の記録', (supplyOutcomes[String(report.outcome)] ?? '報告あり') + ' / 確認 ' + report.observedAtTick + ' tick') : '') +
-      (shop ? detail('在庫と価格', shop.stock + ' 個 / 1個 ' + shop.price + ' COL') +
-        detail('所持金', save.inventory.wallet.col + ' COL') + '<p>遠征中、戦闘の合間に主人公のHPを回復できます。</p>' +
-        controls(button('world-buy', '携行薬を1個買う', { kind: 'WORLD_BUY_MEDICINE' })) :
-        '<p>補給隊の報告を読んだ後、拠点で取引できます。</p>')) + supplyNotice(save, button);
+    return top + panel('<h2>補給</h2>' + worldEntry(save, 'prep'));
   }
   if (category === 'world') {
     if (!save.world) return top + panel('<h2>世界時計への切り替え</h2><p>縁辺の拠点で切り替えると、この時点から補給隊が動き始めます。切り替え前の保存を保管します。</p>') +
@@ -286,10 +250,9 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
     const view = projectNecromanceWorld(save), paused = save.world.manualPause;
     return top + panel('<h2>世界時間</h2>' + detail('現在', view.tick + ' tick' + (paused ? ' / 停止中' : '')) +
       (view.b0Stock === null ? '' : detail('拠点の回収物在庫', String(view.b0Stock))) +
-      (!view.contact && view.report ? detail('確認した報告', (supplyOutcomes[String(view.report.outcome)] ?? '補給隊が報告') + ' / 記録 ' + view.report.observedAtTick + ' tick') : '')) +
+      worldEntry(save, 'prep')) +
       controls(button('world-pause', paused ? '世界時間を再開' : '世界時間を停止', { kind: 'WORLD_SET_PAUSE', paused: !paused }),
-        button('world-wait', '3 tick待つ', { kind: 'WORLD_WAIT', ticks: 3 })) +
-      (!view.contact && view.reportAvailable ? controls(button('world-observe', '補給隊の報告を読む', { kind: 'WORLD_OBSERVE_SUPPLY' })) : '') +
+        button('world-wait', worldWaitTicks + ' tick待つ', { kind: 'WORLD_WAIT', ticks: worldWaitTicks })) +
       (!view.contact && save.expedition.siteId === 'B0' ? controls(button('upgrade-world', '補給隊の取引に対応する', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION })) : '');
   }
   if (category === 'recovery') {
@@ -583,7 +546,7 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
   const landscape = pending ? '' : AbyssDescentComponent.landscape('CAMPAIGN_D' + campaign.depth, sceneryBanner(save),
     (travel ? AbyssDescentComponent.marker(campaign.canDescend ? 'path' : campaign.canConfront ? 'encounter' : 'inspect', travel) : '') +
     (hunt ? AbyssDescentComponent.marker('encounter', hunt) : ''));
-  return '<section class="nc-campaign-exploration">' + landscape + storyHtml + resultHtml + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
+  return '<section class="nc-campaign-exploration">' + landscape + worldEntry(save, 'field') + storyHtml + resultHtml + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
     (observedEntry ? '<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') :
       '<p>' + description + '</p>') +
     refitHint +
@@ -652,7 +615,7 @@ function departureMap(save: NecromanceSave, values: Selections) {
         }).join('')}
       </ul>
     </div>
-    ${details}${preparation}
+    ${details}${preparation}${worldEntry(save, 'map')}
     ${other ? `<div class="nc-map-actions">${other}</div>` : ''}
     </section>${departureSummary(save)}`;
   const primaryAction: PrimaryAction | undefined = selected && !selectionReason ?
@@ -701,17 +664,11 @@ function exploration(save: NecromanceSave, values: Selections, button: Button, r
     .filter(e=>known.has(e.a)&&known.has(e.b)&&save.story?.facts[e.requiresFact])
     .map(e=>({from:NecromanceOpeningRules.site(e.a).label,to:NecromanceOpeningRules.site(e.b).label}));
   const world=save.world?projectNecromanceWorld(save):undefined;
-  const fieldReport=world?.contact?.fieldReport;
   const contextHtml=(progress.pendingAcquisitions.length?'<p class="nc-advice">所持 '+save.ownership.ownedIds.length+' / 12体。身体の扱いは一つだけ選べます。選択後に前進・帰還ができます。</p>':'')+
-    (progress.location.safe?'<p class="nc-advice">ここは安全点です。準備で回復・編成できます。移動や再読込だけでは回復しません。</p>':'')+
-    (fieldReport?panel('<h2>補給隊から聞いた話</h2><p>'+esc(fieldReport.recovered?'回収は補給隊が済ませました。':
-      fieldReport.passage==='BLOCKED'?'脇道は塞がっているとの報告です。':'回収場への脇道を確認したとの報告です。')+'</p>'+detail('確認時刻',fieldReport.observedAtTick+' tick')):'')+
-    (world?.optional?'<p class="nc-advice" data-salvage-result>共有の回収場：'+esc(world.optional.status==='WON'?'物資 '+world.optional.quantity+' 個を確保しました。':
-      world.optional.status==='EXPIRED'?'回収の期限が過ぎました。':'物資は先に回収されていました。')+'</p>':'')+
-    (world?.contact?'<p class="nc-advice">携行薬 '+world.contact.medicine+' 個。戦闘の合間の手当てに使えます。</p>':'');
+    (progress.location.safe?'<p class="nc-advice">ここは安全点です。準備で回復・編成できます。移動や再読込だけでは回復しません。</p>':'');
   return AbyssDescentComponent.render({siteId:progress.location.id,location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     scenery:sceneryBanner(save),time:world?'世界時間 '+world.tick+' tick'+(world.pauseReasons.length?' / 停止中':''):'世界時計はこの保存では未対応',
-    party,routes,knownEdges,contextHtml,resultHtml,storyHtml});
+    party,routes,knownEdges,contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
 }
 
 export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save)) {
@@ -845,12 +802,13 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         ${goal(save)}
         <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">マップ</button>
           <button type="button" data-tab="prep">武具・道具</button><button type="button" data-tab="roster">死霊の編成</button></div>
+        ${worldEntry(save, 'hub')}
         ${localStory(story, siteId, button)}
         ${sceneryBanner(save)}
         <div class="nc-home-hero">${openingHeroPortrait(save)}<div><h2>魔族の勇者</h2>
           <p>勇者 Lv.${save.progression.hero.level} / 死霊術 Lv.${save.progression.necromancy.level}</p>
           <p>親友の魂は、主人公と一つの身体に同居しています。</p><p class="nc-home-vitals">HP ${hp.hp}/${max.maxHp}<br>SP ${hp.sp}/${max.maxSp}</p></div></div>
-        ${homeClockBanner(save)}${supplyNotice(save,button)}</section>`;
+        </section>`;
       primaryAction = away ? { id: 'primary-return-home', label: '拠点へ帰還する', operation: returnAction,
         disabled: Boolean(returnReason), reason: returnReason } : undefined;
       break;

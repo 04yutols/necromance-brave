@@ -9,6 +9,7 @@ import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoic
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
+import { worldPanel } from './WorldPanel.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
 import {battleResultText} from './ResultsView.js';
@@ -45,6 +46,7 @@ let automaticTurnDelay = standardTurnDelay;
 let commands = new Map<string, Operation>();
 let currentPrimaryAction: PrimaryAction | undefined;
 let detailSheet: BottomSheetComponent | undefined;
+let worldSheet: { sheet: BottomSheetComponent; source: string; confirmed: Map<string, Operation> } | undefined;
 let storyReturn: { tab: Tab; position: ReturnType<typeof stagePosition> } | undefined;
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
@@ -157,13 +159,14 @@ function frame(stage: string, footer = '') {
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
   const tick = save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤';
+  const identity = `<strong class="nb-zero-header-title">ネクロマンスブレイブ</strong><span class="nb-zero-header-meta">${tick}</span>`;
 
   return `
     <header class="nb-frame-header nb-zero-header">
       <div class="nb-zero-header-left">
         <span class="nb-header-gem"></span>
-        <strong class="nb-zero-header-title">ネクロマンスブレイブ</strong>
-        <span class="nb-zero-header-meta">${tick}</span>
+        ${save?.world && !battleActive() && !finishingHit ?
+          `<button type="button" class="nc-clock-entry" data-open-world="clock" aria-haspopup="dialog" aria-label="世界時間 ${save.world.tick} tick">${identity}</button>` : identity}
       </div>
       <div class="nb-zero-header-right">
         <div class="nb-res-pill">
@@ -217,6 +220,7 @@ function render(preserveFocus = false) {
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
+  worldSheet = undefined;
   commands = new Map();
   currentPrimaryAction = undefined;
   const current = save;
@@ -350,10 +354,6 @@ async function commit(operation?: Operation) {
       if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
-      if (operation.kind === 'WORLD_OBSERVE_SUPPLY' && save.world?.contact) {
-        tab = 'prep';
-        values.prepCategory = 'supply';
-      }
       if(operation.kind==='UPGRADE_EXECUTION'&&operation.rulesetVersion===NECROMANCE_EQUIPMENT_VERSION){
         tab='prep';values.prepCategory='equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
       }
@@ -428,9 +428,40 @@ async function commit(operation?: Operation) {
 function openDetail(opener: HTMLButtonElement, title: string, contentHtml: string, dismissible = true) {
   const sheet = new BottomSheetComponent({ title, contentHtml, dismissible, onClose: () => {
     if (detailSheet === sheet) detailSheet = undefined;
+    if (worldSheet?.sheet === sheet) worldSheet = undefined;
   }});
   detailSheet = sheet;
   sheet.open(root, opener, root.querySelector<HTMLElement>('[data-opening-stage]'));
+  return sheet;
+}
+
+function openWorldPanel(opener: HTMLButtonElement, result = '') {
+  if (!save?.world || !opener.dataset.openWorld) return;
+  const { html, confirmed } = worldPanel(save, undefined, result);
+  const sheet = openDetail(opener, '補給隊・世界時間', html);
+  worldSheet = { sheet, source: opener.dataset.openWorld, confirmed };
+}
+
+async function handleWorldPanel(target: HTMLButtonElement, panel: NonNullable<typeof worldSheet>) {
+  if (!save?.world) return;
+  const selected = target.dataset.worldChoice;
+  if (selected || 'worldBack' in target.dataset) {
+    const { html, confirmed } = worldPanel(save, selected);
+    panel.confirmed = confirmed;
+    panel.sheet.setContent(html);
+    const body = panel.sheet.getElement().querySelector<HTMLElement>('.nb-sheet-body');
+    if (body) body.scrollTop = 0;
+    const focus = selected ? '[data-world-back]' : `[data-world-choice="${CSS.escape(target.dataset.worldBack ?? '')}"]`;
+    body?.querySelector<HTMLElement>(focus)?.focus({ preventScroll: true });
+    return;
+  }
+  const operation = panel.confirmed.get(target.dataset.worldCommit ?? '');
+  if (!operation) return;
+  const position = stagePosition();
+  await commit(operation);
+  if (entryState !== 'ready' || !save.world) return;
+  const opener = restoreStage(position, `[data-open-world="${CSS.escape(panel.source)}"]`);
+  if (opener) openWorldPanel(opener, notice);
 }
 
 function stagePosition() {
@@ -519,6 +550,10 @@ root.addEventListener('click', event => {
   if (!save) return;
   if (detailSheet) {
     if (!detailSheet.getElement().contains(target)) return;
+    if (worldSheet?.sheet === detailSheet) {
+      if (event.detail < 2) void handleWorldPanel(target, worldSheet);
+      return;
+    }
     if ('resumeSession' in target.dataset && save.world?.manualPause) {
       void resumeSession();
       return;
@@ -534,6 +569,7 @@ root.addEventListener('click', event => {
     return;
   }
   if ('sessionSettings' in target.dataset) { void openSessionSettings(); return; }
+  if (target.dataset.openWorld) { void openWorldPanel(target); return; }
   if ('storyJournal' in target.dataset) {
     tab = 'quests';
     values.questCategory = 'story';

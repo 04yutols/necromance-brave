@@ -3,6 +3,7 @@ import { routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
+import { NecromanceWorldRules } from '@necromance/cardinal-engine';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 async function stored(page:Page){
@@ -64,11 +65,19 @@ for(const [width,height] of [[320,568],[390,844]]){
     const next=page.locator('.nb-frame-footer [data-primary-action]');await expect(next).toHaveText('街道の退避場所へ進む');
     await expect(page.locator('[data-route-choice="NBO_ENCOUNTER_WOLF_REVISIT"]')).toHaveAttribute('data-choice-kind','任意の再戦');
     await expect(page.locator('[data-salvage-result]')).toHaveCount(0);
+    const supply=page.getByRole('dialog',{name:'補給隊・世界時間'});
     if(width===390){
-      await route(page,'shared-salvage');const optional=(await stored(page)).world!.optional!;
-      await expect(page.locator('[data-salvage-result]')).toContainText(optional.status==='WON'?'物資 '+optional.quantity+' 個を確保':
+      const beforeClaim=await stored(page);
+      await page.locator('[data-open-world="field"]').click();
+      await supply.locator('[data-world-choice="salvage"]').click();
+      const claimed=await click(page,'[data-world-commit="salvage"]'), optional=claimed.world!.optional!;
+      expect(claimed.world!.tick-beforeClaim.world!.tick).toBe(NecromanceWorldRules.snapshot().optionalTravelTicks);
+      expect(claimed.story).toEqual(beforeClaim.story);
+      expect(claimed.progression.rewards).toEqual(beforeClaim.progression.rewards);
+      await expect(supply.locator('[data-salvage-result]')).toContainText(optional.status==='WON'?'物資 '+optional.quantity+'個を確保':
         optional.status==='EXPIRED'?'期限が過ぎ':'先に回収');
-      await expect(page.locator('[data-route-choice="shared-salvage"]')).toHaveCount(0);
+      await expect(supply.locator('[data-world-choice="salvage"]')).toHaveCount(0);
+      await supply.getByRole('button',{name:'閉じる',exact:true}).click();
     }
     const ticksBefore=(await stored(page)).world!.tick;
     await page.locator('[data-route-detail="D1_SAFE"]').click();
@@ -94,11 +103,15 @@ for(const [width,height] of [[320,568],[390,844]]){
     const base=await stored(page);expect(base.story!.results.NBO_RETURN).toBeTruthy();
     const world=projectNecromanceWorld(base);
     if(world.reportAvailable){
-      await route(page,'world-observe');await expect(page.locator('[data-screen="prep"]')).toBeVisible();
+      await page.locator('[data-open-world="map"]').click();
+      await click(page,'[data-world-commit="report"]');
       const shop=projectNecromanceWorld(await stored(page)).contact!.shop!;
-      if(shop.stock>0&&base.inventory.wallet.col>=shop.price)await click(page,'[data-run="world-buy"]');
-      await page.locator('nav [data-tab="explore"]').click();
-      await expect(page.locator('[data-route-choice="world-buy"]')).toHaveCount(1);
+      if(shop.stock>0&&base.inventory.wallet.col>=shop.price){
+        await supply.locator('[data-world-choice="buy"]').click();
+        await click(page,'[data-world-commit="buy"]');
+      }
+      await expect(supply.locator('[data-world-choice="buy"]')).toHaveCount(1);
+      await supply.getByRole('button',{name:'閉じる',exact:true}).click();
     }
     await page.locator('nav [data-tab="roster"]').click();await click(page,'[data-roster-action="add"]');
     await page.locator('nav [data-tab="explore"]').click();

@@ -1,6 +1,6 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, NECROMANCE_SUPPLY_CONTACT_VERSION,
   NECROMANCE_CAMPAIGN_COMMANDER_VERSION, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, canClaimOpeningSalvage, getNecromanceOpeningProgress, projectNecromanceWorld,
+import { applyNecromanceCommand, getNecromanceOpeningProgress,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 
@@ -19,7 +19,7 @@ const errors: Record<string, string> = {
   INVALID_FORMATION: '出撃できる死霊は3体までです。',
   RETURN_ROUTE_UNKNOWN: '拠点へ続く帰還経路を確かめてください。',
   DUPLICATE_LOADOUT: '別の枠に装着されています。元の枠を先に空けてください。',
-  WORLD_MANUALLY_PAUSED: '準備または戦闘の演出画面から世界時間を再開してください。',
+  WORLD_MANUALLY_PAUSED: '「中断中」から冒険を再開してください。',
   WORLD_READING_PAUSED: '読んでいる物語を閉じてください。',
   WORLD_HIDDEN_PAUSED: '画面を表示してから操作してください。',
   WORLD_UPGRADE_REQUIRES_B0: '縁辺の拠点へ帰還してから世界時計へ切り替えてください。',
@@ -28,8 +28,11 @@ const errors: Record<string, string> = {
   SUPPLY_CONTACT_UNAVAILABLE: 'いま聞ける報告はありません。',
   SUPPLY_TRADE_UNAVAILABLE: '補給隊の報告を読んだ後、縁辺の拠点で取引できます。',
   SUPPLY_MEDICINE_SOLD_OUT: '携行薬は売り切れです。',
+  SUPPLY_MEDICINE_REQUIRED: '携行薬を持っていません。',
   SUPPLY_INSUFFICIENT_COL: '所持金が足りません。',
-  SUPPLY_TREATMENT_UNAVAILABLE: '携行薬は遠征中、戦闘の合間に傷を手当てできます。',
+  SUPPLY_TREATMENT_UNAVAILABLE: '遠征中、戦闘の合間に負傷した主人公に使えます。',
+  OPTIONAL_CLAIM_UNAVAILABLE: '今は共有の回収場へ向かえません。',
+  NO_NEW_SUPPLY_REPORT: '新しい報告はありません。',
   STORAGE_CONFLICT: '別のタブで進行が更新されました。',
   STORE_STOPPED: '保存を読み直してください。',
   EQUIPMENT_SYSTEM_REQUIRED: '武具システムに対応していません。',
@@ -127,25 +130,9 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
   const moves = view.moves.map(site => ({ id: site.id, title: site.label, description: routes[site.id],
       label: site.label + 'へ進む', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
   if (view.location.id !== 'B0') moves.sort((a, b) => Number(b.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(b.id)) - Number(a.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(a.id)));
-  const optional: Choice[] = canClaimOpeningSalvage(save) ? [{ id: 'shared-salvage', title: '共有の回収場',
-    description: '任意の回収。補給隊と到着が重なると、一組だけが物資を回収できます。',
-    label: '共有の回収場へ向かう', operation: { kind: 'WORLD_CLAIM_SALVAGE' } }] : [];
   const context: Choice[] = [];
   if (view.location.id !== 'B0') context.push({id:'return',title:'拠点へ帰還',label:'拠点へ帰還する',
     description:'確かめた帰路を使って戻ります。帰還だけではHPとSPは回復しません。',operation:{kind:'RETURN'}});
-  if (save.world) {
-    const world = projectNecromanceWorld(save), contact = world.contact;
-    if (save.world.manualPause) context.push({id:'world-resume',title:'世界時間を再開',label:'世界時間を再開する',
-      description:'自分で停止した世界時間を再開します。',operation:{kind:'WORLD_SET_PAUSE',paused:false}});
-    if (world.reportAvailable) context.push({id:'world-observe',title:'補給隊の報告',label:'補給隊の報告を読む',
-      description:'届いた報告を確認します。読んだ情報だけが取引や案内に反映されます。',operation:{kind:'WORLD_OBSERVE_SUPPLY'}});
-    if (contact?.canTalk) context.push({id:'world-talk',title:'補給隊との接触',label:'回収場の様子を聞く',
-      description:'現地で行き会った補給隊に、回収場と脇道の様子を聞きます。',operation:{kind:'WORLD_CONTACT_SUPPLY'}});
-    if (contact && contact.medicine > 0 && save.expedition.location === 'FIELD') context.push({id:'world-use-medicine',title:'携行薬で手当て',
-      label:'携行薬を使う',description:'携行薬1個。現在の回復量 '+contact.treatment+' HP。戦闘の合間に主人公を手当てします。',operation:{kind:'WORLD_USE_MEDICINE'}});
-    if (contact?.shop) context.push({id:'world-buy',title:'携行薬を補充',label:'携行薬を1個買う',
-      description:'在庫 '+contact.shop.stock+' 個。1個 '+contact.shop.price+' Col。',operation:{kind:'WORLD_BUY_MEDICINE'}});
-  }
   if (view.location.id === 'B0' && view.complete && save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION) {
     context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',
       description:'序盤の調査記録と個体を保ち、次の地域への経路を開きます。',operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_CAMPAIGN_COMMANDER_VERSION}});
@@ -156,7 +143,7 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       title:'接続済みの物語を更新',label:'物語の最新版へ切り替える',description:'保存を保管して、対応する物語の経路へ更新します。',
       operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_CAMPAIGN_COMMANDER_VERSION}});
   }
-  return [...investigations, ...encounters, ...moves, ...optional, ...context];
+  return [...investigations, ...encounters, ...moves, ...context];
 }
 
 export function explorationKind(save: NecromanceSave, item: Choice) {
@@ -170,8 +157,6 @@ export function explorationKind(save: NecromanceSave, item: Choice) {
   if(op.kind==='ACQUIRE')return '身体の扱い';
   if(op.kind==='RETURN')return '帰還';
   if(op.kind==='OPENING_BEGIN')return '目的';
-  if(op.kind==='WORLD_CLAIM_SALVAGE')return '任意の回収';
-  if(op.kind==='WORLD_USE_MEDICINE'||op.kind==='WORLD_BUY_MEDICINE')return '手当て・補給';
   if(op.kind==='UPGRADE_EXECUTION'||op.kind==='CAMPAIGN_ENTER')return '次の地域';
   return '報告・接触';
 }

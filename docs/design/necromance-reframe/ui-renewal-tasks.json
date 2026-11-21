@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-21-ur09-story-1",
+  "revision": "2026-11-22-ur09-world-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1004,7 +1004,7 @@
     {
       "id": "UR-09",
       "title": "拠点・行き先・探索・物語の実装",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-08"
       ],
@@ -1036,14 +1036,17 @@
         "docs/design/necromance-reframe/ui-renewal/prototype-reading-growth-contract.md",
         "docs/specs/necromance_story_runtime_spec.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/story-01/review.md",
-        "docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md"
+        "docs/design/necromance-reframe/ui-renewal/prototype-world-contract.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/review.md",
+        "docs/specs/necromance_opening_world_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningView.ts",
         "packages/ui-client/src/necromance/OpeningChoices.ts",
         "packages/ui-client/src/necromance/OpeningApp.ts",
         "packages/ui-client/src/necromance/components/AbyssDescentComponent.ts",
-        "packages/ui-client/src/necromance/StoryView.ts"
+        "packages/ui-client/src/necromance/StoryView.ts",
+        "packages/ui-client/src/necromance/WorldPanel.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -1059,7 +1062,8 @@
         "packages/ui-client/",
         "scripts/",
         "docs/design/necromance-reframe/ui-renewal-progress.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/"
       ],
       "deliverables": [
         "旅の目的と経路・本文・記録",
@@ -1082,17 +1086,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/story-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/story-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/story-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/verification.json"
       ],
-      "remaining": [
-        "世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない"
-      ],
-      "nextAction": "拠点と現地に補給隊・携行薬への入口を置き、世界時間の経過・停止、観測済み報告、購入・手当て・任意回収の確定を正規保存で確認する"
+      "remaining": [],
+      "nextAction": "拠点・マップ・現地・会話・補給を正規保存へ接続した。UR-10で武具と編成の準備面を進める"
     },
     {
       "id": "UR-10",
       "title": "武具・鍛冶・死霊・成長の実装",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-08"
       ],
@@ -1111,7 +1115,10 @@
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/preparation-decision-contract.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/PreparationViews.ts",
@@ -1156,7 +1163,7 @@
         "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する",
         "通常文字のスマホ縦画面では、候補を選び、現装備との差を比較し、装着するまでを一画面の操作領域で行える。所持品一覧や詳しい能力値は必要なときに開き、文字拡大時は読める大きさと操作を保つ"
       ],
-      "nextAction": "比較と育成をゲームとして判断できる形で実装する"
+      "nextAction": "五つの装備枠から候補を選び、現装備との差と装着ボタンをスマホ縦画面の一画面に集める。任意準備からマップへ戻り、変えた装備で再出撃できることを確認する"
     },
     {
       "id": "UR-11",

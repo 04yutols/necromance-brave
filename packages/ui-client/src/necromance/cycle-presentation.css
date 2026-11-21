@@ -16,6 +16,10 @@
   font-size:.75rem;
 }
 #nb-opening .nc-session-motion { display:grid;gap:6px; }
+#nb-opening .nb-frame-header .nc-clock-entry { display:grid; align-content:center; justify-items:start; min-height:44px; padding:0; border:0; background:none; box-shadow:none; text-align:start; }
+#nb-opening .nc-clock-entry .nb-zero-header-meta { color:#a9cabb; text-decoration:underline; text-underline-offset:3px; }
+#nb-opening .nc-world-entry { min-height:44px; padding:6px 8px; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-world-entry small { display:block; color:#efd4a0; }
 #nb-opening [data-resume-session] {
   width:100%;
   margin-top:12px;
@@ -190,6 +194,7 @@
 #nb-opening .nc-field-enemy .art-line, #nb-opening .nc-field-enemy .art-rib, #nb-opening .nc-field-enemy .art-light { fill:none; stroke:#2b2428; stroke-width:2; }
 #nb-opening .nc-field-return button.nc-choice { min-height:44px; padding:6px 10px; width:100%; }
 #nb-opening .nc-field-return button > span, #nb-opening .nc-field-return button:enabled > small { display:none; }
+#nb-opening .nc-field-return:has(.nc-world-entry) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
 #nb-opening .nc-exploration .nc-resource-actions { flex-wrap:wrap; }
 #nb-opening .nc-exploration .nc-resource-actions button { flex:1 1 9em; min-width:0; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-exploration .nc-party span { white-space:normal; overflow-wrap:anywhere; }
@@ -199,6 +204,17 @@
 #nb-opening .nb-sheet-body dl div { display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr);gap:8px; }
 #nb-opening .nb-sheet-body dd { margin:0; }
 #nb-opening .nb-sheet-body [data-confirm-route] { width:100%;background:#d5b779;color:#182126;font-weight:700; }
+#nb-opening .nc-world-panel { display:grid; gap:8px; min-width:0; }
+#nb-opening .nc-world-panel p { margin:0; line-height:1.5; font-size:.875rem; }
+#nb-opening .nc-world-panel h3 { margin:0; color:#ecd39f; }
+#nb-opening .nc-world-facts { display:flex; flex-wrap:wrap; gap:6px 14px; padding:8px; background:#203332; border:1px solid #536660; border-radius:5px; }
+#nb-opening .nc-world-result { padding:6px 8px; border-left:3px solid var(--nc-green); }
+#nb-opening .nc-world-actions, #nb-opening .nc-world-confirm-actions { display:grid; gap:6px; }
+#nb-opening .nc-world-confirm-actions { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); }
+#nb-opening .nc-world-actions button, #nb-opening .nc-world-confirm-actions button { width:100%; min-height:44px; padding:5px 7px; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-world-actions small { display:block; padding:2px 4px; color:#d9c5a0; }
+#nb-opening .nc-world-confirm-actions .nc-world-confirm { color:#182126; background:#d5b779; font-weight:700; }
+#nb-opening .nc-world-help summary { min-height:44px; align-content:center; }
 #nb-opening .nc-party > div { box-shadow:none; background:#16262b; }
 #nb-opening button.nc-body-choice { min-height:60px; padding:5px 8px; gap:2px; }
 /* One scene owns every actor and its pixel canvas. UI panels never duplicate the hero. */
