@@ -9,7 +9,7 @@ import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
 import {equipmentPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
-import { completedObjectives, explorationChoices, explorationKind, explorationPreview, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
+import { atDepartureHub, completedObjectives, departureDestinationTitle, explorationChoices, explorationKind, explorationPreview, isDepartureDestination, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
 import { undeadArtworkSvg } from './BattleArtwork.js';
 import {
   AbyssDescentComponent,
@@ -599,6 +599,57 @@ function departureSummary(save: NecromanceSave) {
     '<p>回復は準備から行えます。装着・強化・方針と調査の進捗を引き継ぎます。</p>'+controls('<button type="button" data-tab="roster">死霊を見直す</button>','<button type="button" data-tab="prep">回復・武具を見直す</button>')+'</section>');
 }
 
+function departureMap(save: NecromanceSave, values: Selections) {
+  const progress = getNecromanceOpeningProgress(save);
+  const choices = explorationChoices(save);
+  const destinations = choices.filter(isDepartureDestination);
+  const selected = destinations.find(choice => choice.id === values.mapDestination);
+  const title = selected ? departureDestinationTitle(save, selected) : values.mapDestinationName;
+  const selectionReason = selected ? unavailable(save, selected.operation) :
+    title ? 'この行き先へは今は出発できません。出発できる地点を選んでください。' : '';
+  const world = save.world ? projectNecromanceWorld(save) : undefined;
+  const travel = selected?.operation.kind === 'OPENING_MOVE' ? selected.operation.destinationId : undefined;
+  const visited = (id: string) => save.expedition.visitedSiteIds?.some(site => site === id);
+  const [hero, ...party] = expeditionParty(save);
+  const details = title ? `<section class="nc-map-selection" aria-label="選んだ行き先">
+    <h2>${esc(title)}</h2>
+    ${travel ? detail('現地の危険', travel === 'D1_ENTRY' && save.story?.results.NBO_FIRST ? '魔狼との遭遇を確認済み' : '未確認') : ''}
+    <p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}</p>
+    <p>${party.length ? '死霊 ' + party.map(undead => esc(undead.name)).join('、') : '主人公のみ'}${world?.contact ? ' · 携行薬 ' + world.contact.medicine + '個' : ''}</p>
+    ${party.length ? `<details><summary>死霊のHP・SP</summary><ul>${party.map(undead =>
+      `<li data-expedition-actor="${esc(undead.id)}">${esc(undead.name)} · HP ${undead.hp}/${undead.maxHp} · SP ${undead.sp}/${undead.maxSp}</li>`).join('')}</ul></details>` : ''}
+    ${selectionReason ? `<p role="status">${esc(selectionReason)}</p>` : ''}
+    </section>` : '';
+  const preparation = `<div class="nc-map-preparation" aria-label="出発前の準備">
+    <button type="button" data-map-preparation="prep">武具・道具</button>
+    <button type="button" data-map-preparation="roster">死霊の編成</button></div>`;
+  const other = choices.filter(choice => !isDepartureDestination(choice)).map(choice => {
+    const reason = unavailable(save, choice.operation);
+    return `<button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
+      ${reason ? `<p>${esc(reason)}</p>` : ''}`;
+  }).join('');
+  const html = `<section class="nc-departure-map" aria-label="マップ">
+    <div class="nc-map-landscape">
+      ${sceneryBanner(save)}
+      <ul class="nc-map-path" aria-label="現在地と行き先">
+        <li class="nc-map-here nc-location"><small>現在地</small><strong data-exploration-location>${esc(progress.location.label)}</strong><small>拠点 / 安全点</small></li>
+        ${destinations.map(choice => {
+          const kind = choice.operation.kind === 'CAMPAIGN_ENTER' ? '確保済み' : visited(choice.id) ? '訪問済み' : '未踏';
+          return `<li><button type="button" data-map-destination="${esc(choice.id)}" data-route-choice="${esc(choice.id)}" aria-pressed="${selected?.id === choice.id}">
+            <strong>${esc(departureDestinationTitle(save, choice))}</strong><small>${kind}</small></button></li>`;
+        }).join('')}
+      </ul>
+    </div>
+    ${details}${preparation}
+    ${other ? `<div class="nc-map-actions">${other}</div>` : ''}
+    </section>${departureSummary(save)}`;
+  const primaryAction: PrimaryAction | undefined = selected && !selectionReason ?
+    { id: 'depart-map', label: '出発する', operation: selected.operation } :
+    destinations.length || title ? { id: 'depart-map', label: '出発する', disabled: true,
+      reason: selectionReason || 'マップで行き先を選んでください。' } : undefined;
+  return { html, primaryAction };
+}
+
 function exploration(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults) {
   const resultHtml=results.lastBattle?battleResultView(results.lastBattle,save):'';
   if (save.campaign?.active) return resultHtml+campaignExploration(save, values, button);
@@ -626,7 +677,7 @@ function exploration(save: NecromanceSave, values: Selections, button: Button, r
       world.optional.status==='EXPIRED'?'回収の期限が過ぎました。':'物資は先に回収されていました。')+'</p>':'')+
     (world?.contact?'<p class="nc-advice">携行薬 '+world.contact.medicine+' 個。戦闘の合間の手当てに使えます。</p>':'')+
     (save.presentation?.narrative?.cursor?controls(nav('quests','読んでいる物語へ戻る')):'');
-  return sceneryBanner(save,progress.pendingAcquisitions.length>0)+departureSummary(save)+AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
+  return sceneryBanner(save,progress.pendingAcquisitions.length>0)+AbyssDescentComponent.render({location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     objective:objective(save),time:world?'世界時間 '+world.tick+' tick'+(world.pauseReasons.length?' / 停止中':''):'世界時計はこの保存では未対応',
     party,routes,knownEdges,contextHtml,resultHtml});
 }
@@ -645,15 +696,19 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   switch (tab) {
     case 'roster': {
       content = roster(save, values, button);
-      primaryAction = { id: 'primary-prep-cta', label: '出撃準備を整える', tab: 'prep' };
+      primaryAction = values.returnToMap && atDepartureHub(save) ?
+        { id: 'primary-back-to-map', label: 'マップへ戻る', tab: 'explore' } :
+        { id: 'primary-prep-cta', label: '出撃準備を整える', tab: 'prep' };
       break;
     }
     case 'prep': {
       content = preparation(save, values, button);
-      if (values.prepCategory === 'recovery') {
+      if (values.returnToMap && atDepartureHub(save)) {
+        primaryAction = { id: 'primary-back-to-map', label: 'マップへ戻る', tab: 'explore' };
+      } else if (values.prepCategory === 'recovery') {
         primaryAction = { id: 'primary-recover', label: '主人公と死霊を全回復', operation: { kind: 'RECOVER' } };
       } else {
-        primaryAction = { id: 'primary-explore-cta', label: '行き先を確認する', tab: 'explore' };
+        primaryAction = { id: 'primary-explore-cta', label: atDepartureHub(save) ? 'マップを開く' : '探索へ戻る', tab: 'explore' };
       }
       break;
     }
@@ -689,6 +744,12 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'explore': {
+      if (atDepartureHub(save)) {
+        const map = departureMap(save, values);
+        content = map.html;
+        primaryAction = map.primaryAction;
+        break;
+      }
       content = exploration(save, values, button,results);
       if (save.campaign?.active) {
         const campaign = projectNecromanceCampaign(save);
@@ -745,23 +806,23 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'home': {
-      const away = save.expedition.siteId !== 'B0' || Boolean(save.campaign?.active);
+      const away = !atDepartureHub(save);
       const returnAction: Operation = save.campaign?.active ? { kind: 'CAMPAIGN_RETURN' } : { kind: 'RETURN' };
       const returnReason = away ? unavailable(save, returnAction) : '';
       const awayNotice = away ? panel('<h2>現在は遠征中です</h2><p>拠点の表示を開いています。帰還はまだ確定していません。</p>' +
         (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + '<button type="button" data-tab="explore">冒険へ戻る</button>') : '';
       const hero=save.identity.protagonistId, hp=save.inventory.resourcesByOwner[hero], max=actorStats(save,hero);
-      content = awayNotice + `<section class="nc-home" aria-label="拠点での準備">
+      content = away ? awayNotice : `<section class="nc-home" aria-label="拠点での準備">
+        ${goal(save)}
+        <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">マップ</button>
+          <button type="button" data-tab="prep">武具・道具</button><button type="button" data-tab="roster">死霊の編成</button></div>
         ${sceneryBanner(save)}
         <div class="nc-home-hero">${openingHeroPortrait(save)}<div><h2>魔族の勇者</h2>
           <p>勇者 Lv.${save.progression.hero.level} / 死霊術 Lv.${save.progression.necromancy.level}</p>
           <p>親友の魂は、主人公と一つの身体に同居しています。</p><p class="nc-home-vitals">HP ${hp.hp}/${max.maxHp}<br>SP ${hp.sp}/${max.maxSp}</p></div></div>
-        ${goal(save)}
-        <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">${away?'冒険の画面へ戻る':'行き先を選ぶ'}</button>
-          <button type="button" data-tab="prep">回復・武具を整える</button><button type="button" data-tab="roster">死霊の編成・方針</button></div>
-        ${departureSummary(save)}${homeClockBanner(save)}${supplyNotice(save,button)}</section>`;
+        ${homeClockBanner(save)}${supplyNotice(save,button)}</section>`;
       primaryAction = away ? { id: 'primary-return-home', label: '拠点へ帰還する', operation: returnAction,
-        disabled: Boolean(returnReason), reason: returnReason } : { id: 'primary-explore-cta', label: '行き先を確認する', tab: 'explore' };
+        disabled: Boolean(returnReason), reason: returnReason } : undefined;
       break;
     }
   }
@@ -778,7 +839,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
     </section>`:'';
   const lastJourney=results.journeys.at(-1);
-  const reportCard=tab==='home'&&lastJourney?journeyResultCard(lastJourney):'';
+  const reportCard=tab==='home'&&atDepartureHub(save)&&lastJourney?journeyResultCard(lastJourney):'';
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
@@ -793,13 +854,14 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     primaryAction,
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}">
       <header class="nb-stage-header ${tab==='explore'&&progress.pendingAcquisitions.length?'nb-visually-hidden':''}">
-        <small class="nb-stage-badge">${tabs[tab]}</small>
-        <h1 tabindex="-1" class="nb-stage-title">${esc(site)}</h1>
+        ${tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
+        <h1 tabindex="-1" class="nb-stage-title">${tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
       </header>
       <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>
-      ${recovery}
-      ${reportCard}
+      ${tab !== 'home' ? recovery : ''}
       ${content}
+      ${tab === 'home' ? recovery : ''}
+      ${reportCard}
     </main>`,
   };
 }

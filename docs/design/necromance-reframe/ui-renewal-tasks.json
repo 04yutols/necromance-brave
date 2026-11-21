@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-21-ur08-session-1",
+  "revision": "2026-11-21-ur09-map-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1028,11 +1028,14 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/session-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md",
-        "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md"
+        "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningView.ts",
-        "packages/ui-client/src/necromance/OpeningChoices.ts"
+        "packages/ui-client/src/necromance/OpeningChoices.ts",
+        "packages/ui-client/src/necromance/OpeningApp.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -1047,7 +1050,8 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/"
       ],
       "deliverables": [
         "旅の目的と経路・本文・記録",
@@ -1064,13 +1068,16 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/verification.json"
+      ],
       "remaining": [
-        "現在地・未踏・目的・合法な経路だけを表示する",
-        "拠点と実際の帰還を区別し、本文/観測/既読/中断を保持する",
+        "現地の風景から、確認済みの経路・調査対象・遭遇を選び、現地の現在地と決着後の復帰を正規保存で確認する",
+        "本文の観測・表示・既読・中断と記録の往復を本番画面で保持する",
         "世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない"
       ],
-      "nextAction": "拠点で次の目的とマップを初期表示し、地点の選択と出発を分ける。任意準備から同じ候補へ戻り、正規移動で探索へ入るところから実装する"
+      "nextAction": "探索の風景に現在地から選べる移動・調査・遭遇を置く。魔物に近づく操作から確認を挟まず戦闘へ入り、決着後に同じ現地へ戻ることを検証する"
     },
     {
       "id": "UR-10",
@@ -1231,7 +1238,9 @@
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/ResultsView.ts"
@@ -1258,7 +1267,9 @@
       "acceptanceCriteria": [
         "個体化・素材・見送り、勝利/敗北/撤退を区別する",
         "確定済みの成長・品・消耗だけを表示し、再送/再読込で再付与しない",
-        "遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる"
+        "遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる",
+        "試作で採用した拠点到着時の自動回復を正規保存と旧版再生に整合させ、帰還直後の資源表示を検証する",
+        "死霊化の成功と失敗を正規の確率判定で一度だけ確定し、戦利品・本文進行・旧版再生と整合する"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -1270,7 +1281,9 @@
       "remaining": [
         "個体化・素材・見送り、勝利/敗北/撤退を区別する",
         "確定済みの成長・品・消耗だけを表示し、再送/再読込で再付与しない",
-        "遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる"
+        "遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる",
+        "試作で採用した拠点到着時の自動回復を正規保存と旧版再生に整合させ、帰還直後の資源表示を検証する",
+        "死霊化の成功と失敗を正規の確率判定で一度だけ確定し、戦利品・本文進行・旧版再生と整合する"
       ],
       "nextAction": "冒険の成果が準備と次の目的につながるようにする"
     },

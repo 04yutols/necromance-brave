@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {NecromanceRules,canonicalJson,sha256} from '@necromance/cardinal-engine';
@@ -16,7 +17,7 @@ const panel=(page:Page,id:string)=>page.locator('.nt-tabs [data-battle-panel="'+
 const select=(page:Page,name:string)=>page.getByRole('combobox',{name,exact:true});
 async function dispatch(page:Page,selector:string){const b=await stored(page);await page.locator(selector).click();
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(b.revision);return stored(page);}
-const route=(page:Page,id:string)=>dispatch(page,'[data-route-choice="'+id+'"]');
+const route=async(page:Page,id:string)=>dispatch(page,await routeCommitSelector(page,id));
 async function hero(page:Page){await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');}
 async function start(page:Page,width=390,height=844){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);

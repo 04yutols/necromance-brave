@@ -69,7 +69,7 @@ const milestones = [
 export const objective = (save: NecromanceSave) =>
   milestones.find(([id]) => !save.story!.results[id])?.[1] ??
   (save.expedition.siteId !== 'B0' ? '序盤の調査は完了。帰還して次の地域への準備を整えられます。' :
-    save.campaign ? '準備を整え、接続済みの連絡路の深度 ' + save.campaign.connectedThrough + ' から再開する。' : '準備を整え、次の地域への連絡路を開く。');
+    save.campaign ? '確保した連絡路の深度 ' + save.campaign.connectedThrough + ' から探索を再開する。' : '幽霊都市への連絡路を開く。');
 export const completedObjectives = (save: NecromanceSave) =>
   [...milestones, ['NBO_SHELL', '殻の跡が続く横道を調べた'], ['NBO_WISP', '灯の浮かぶ回廊を調べた']]
     .filter(([id]) => save.story!.results[id]).map(([id, title]) => ({ id, title }));
@@ -80,6 +80,16 @@ export interface Choice {
   description: string;
   label: string;
   operation: Operation;
+}
+
+export const atDepartureHub = (save: NecromanceSave) => save.expedition.siteId === 'B0' && !save.campaign?.active;
+
+export const isDepartureDestination = (choice: Choice) =>
+  choice.operation.kind === 'OPENING_MOVE' || choice.operation.kind === 'CAMPAIGN_ENTER';
+
+export function departureDestinationTitle(save: NecromanceSave, choice: Choice) {
+  return choice.operation.kind === 'CAMPAIGN_ENTER' && save.campaign ?
+    '連絡路 深度 ' + save.campaign.connectedThrough : choice.title;
 }
 const routes: Record<string, string> = {
   B0: '出発した拠点。回復や編成の見直しができます。',

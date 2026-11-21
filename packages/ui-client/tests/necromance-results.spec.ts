@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256} from '@necromance/cardinal-engine';
@@ -13,7 +14,7 @@ async function stored(page:Page){
 }
 async function click(page:Page,selector:string){const before=await stored(page);await page.locator(selector).click();
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);return stored(page);}
-const route=(page:Page,id:string)=>click(page,'[data-route-choice="'+id+'"]');
+const route=async(page:Page,id:string)=>click(page,await routeCommitSelector(page,id));
 const category=(page:Page)=>page.getByRole('combobox',{name:'準備のカテゴリ',exact:true});
 async function start(page:Page,width=390,height=844){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);

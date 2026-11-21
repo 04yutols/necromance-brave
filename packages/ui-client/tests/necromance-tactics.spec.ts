@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -139,7 +140,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
   expect(await stored(page)).toEqual(before);
   await page.locator('nav [data-tab="explore"]').click();
   await page.locator('[data-route-choice="begin"]').click();
-  await page.locator('[data-route-choice="D1_ENTRY"]').click();
+  await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
   await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();
   await panel(page, 'form').click();
   await expect(page.getByText(/未習得。序盤では発動できません/)).toBeVisible();

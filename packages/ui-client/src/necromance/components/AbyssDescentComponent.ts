@@ -33,6 +33,7 @@ export class AbyssDescentComponent {
       <section class="nc-resource-actions" aria-label="冒険中の準備"><button type="button" data-tab="prep">準備・回復を確認</button><button type="button" data-tab="roster">死霊の編成を確認</button></section></section>`;
   }
   static render(props:AbyssDescentProps) {
+    const hasBodyChoice = props.routes.some(choice => choice.kind === '身体の扱い');
     const renderChoice=(c:RouteChoiceItem)=>{
       const action=`<button type="button" class="nc-choice${c.kind==='身体の扱い'?' nc-body-choice':''}" data-route-choice="${esc(c.id)}"
       data-choice-kind="${esc(c.kind)}" ${c.reason?'disabled aria-description="'+esc(c.reason)+'"':''}>
@@ -59,7 +60,7 @@ export class AbyssDescentComponent {
     return `<section class="nc-exploration" aria-label="冒険の状況">
       <div class="nc-location"><span data-exploration-location>${esc(props.location)}</span>
         <span>${props.depth===null?'拠点':'深度 '+props.depth} / ${props.safe?'安全点':'遠征中'}</span></div>
-      <section class="nc-objective" aria-label="現在の目的"><small>現在の目的</small><h2>${esc(props.objective)}</h2></section>
+      ${hasBodyChoice ? '' : `<section class="nc-objective" aria-label="現在の目的"><small>現在の目的</small><h2>${esc(props.objective)}</h2></section>`}
       ${renderGroups(true)}
       ${props.resultHtml??''}
       <div class="nc-expedition-time">${esc(props.time)}。確定した行動と戦闘の経過で進みます。</div>

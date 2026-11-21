@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules} from '@necromance/cardinal-engine';
@@ -11,7 +12,7 @@ async function record(page:Page){return page.evaluate(database=>new Promise<{cur
 }),NECROMANCE_DATABASE);}
 const stored=async(page:Page)=>decodeNecromanceSave((await record(page)).current);
 async function click(page:Page,selector:string){const before=await stored(page);await page.locator(selector).click();await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);return stored(page);}
-const route=(page:Page,id:string)=>click(page,'[data-route-choice="'+id+'"]');
+const route=async(page:Page,id:string)=>click(page,await routeCommitSelector(page,id));
 const prep=(page:Page)=>page.getByRole('combobox',{name:'準備のカテゴリ',exact:true});
 const item=(page:Page)=>page.getByRole('combobox',{name:'比較する武具',exact:true});
 async function finish(page:Page){for(let i=0;i<80;i++){

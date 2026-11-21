@@ -5,7 +5,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback, committedBattleCues, describeBattleCue } from './BattlePlayback.js';
 import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
-import { diagnostic, explorationChoices, explorationPreview, openingCommand, openingError } from './OpeningChoices.js';
+import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, explorationPreview, isDepartureDestination, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
@@ -193,7 +193,7 @@ function renderEntry() {
 function render(preserveFocus = false) {
   const focused = document.activeElement;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab', 'battlePanel'].find(key => focused.dataset[key]) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
@@ -217,19 +217,19 @@ function render(preserveFocus = false) {
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
-    // HOME画面ではStrongholdHubComponent自身が特大出撃ボタンを持つため重複排除
-    if (view.primaryAction && (tab !== 'home' || view.primaryAction.operation)) {
+    if (view.primaryAction) {
       const pa = view.primaryAction;
       const tabAttr = pa.tab ? `data-tab="${esc(pa.tab)}"` : '';
       const disabledAttr = pa.disabled ? `disabled aria-description="${esc(pa.reason ?? '')}"` : '';
       primaryHtml = `<div class="nb-primary-action-deck"><button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     root.innerHTML = frame(view.html,
-      `${primaryHtml}<nav class="no-nav" aria-label="序盤の画面">${Object.entries(tabs).map(([id, title]) => nav(id as Tab, title, tab === id)).join('')}</nav>`);
+      `${primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(tabs).map(([id, title]) =>
+        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id)).join('')}</nav>`);
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const replacement = focusKey && focusId ?
-    root.querySelector<HTMLElement>(`[data-${focusKey === 'battlePanel' ? 'battle-panel' : focusKey}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
+    root.querySelector<HTMLElement>(`[data-${focusKey.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
   if (preserveFocus) (replacement ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
@@ -240,6 +240,9 @@ async function load(restoreFocus = false) {
   render(restoreFocus);
   try {
     const loaded = await store.load();
+    delete values.mapDestination;
+    delete values.mapDestinationName;
+    delete values.returnToMap;
     playback.cues = [];
     battleChoices = {};
     save = loaded;
@@ -295,6 +298,11 @@ async function commit(operation?: Operation) {
       tSaved = performance.now();
       save = store.snapshot();
       results.observe(before,save);
+      if (!atDepartureHub(save)) {
+        delete values.mapDestination;
+        delete values.mapDestinationName;
+        delete values.returnToMap;
+      }
       const toggledPause = operation.kind === 'WORLD_SET_PAUSE';
       if (!toggledPause) playback.cues = committedBattleCues(before, save, result);
       const routineUndead = operation.kind === 'ADVANCE' && before.campaign?.active && before.combat && save.combat?.phase !== 'SETTLED' &&
@@ -567,6 +575,34 @@ root.addEventListener('click', event => {
     return;
   }
   if ('sessionSettings' in target.dataset) { void openSessionSettings(); return; }
+  if (atDepartureHub(save) && !battleActive()) {
+    if (target.dataset.mapDestination && tab === 'explore') {
+      const destination = explorationChoices(save).find(choice => choice.id === target.dataset.mapDestination && isDepartureDestination(choice));
+      if (destination) {
+        values.mapDestination = destination.id;
+        values.mapDestinationName = departureDestinationTitle(save, destination);
+        render(true);
+      }
+      return;
+    }
+    if ((target.dataset.mapPreparation === 'prep' || target.dataset.mapPreparation === 'roster') && tab === 'explore') {
+      tab = target.dataset.mapPreparation;
+      values.returnToMap = '1';
+      if (tab === 'prep' && !values.prepCategory) values.prepCategory = 'equipment';
+      notice = '';
+      render(true);
+      return;
+    }
+    if (target.dataset.primaryAction === 'primary-back-to-map' && values.returnToMap) {
+      tab = 'explore';
+      delete values.returnToMap;
+      notice = '';
+      render(true);
+      const selected = root.querySelector<HTMLElement>('[data-map-destination][aria-pressed="true"]');
+      selected?.focus();
+      return;
+    }
+  }
   if (tab === 'explore' && !battleActive() && !save.campaign?.active) {
     if (target.dataset.routeDetail) { openTravelDetail(save, target, target.dataset.routeDetail); return; }
     if ('openKnownMap' in target.dataset) {
@@ -616,6 +652,7 @@ root.addEventListener('click', event => {
   }
   if (target.dataset.tab && Object.hasOwn(tabs, target.dataset.tab)) {
     tab = target.dataset.tab as Tab;
+    if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
     notice = '';
     render(true);
     root.querySelector<HTMLElement>('h1')?.focus({preventScroll:true});

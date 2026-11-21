@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { NECROMANCE_SUPPLY_CONTACT_VERSION } from '@necromance/cardinal-engine';
@@ -7,7 +8,7 @@ import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/Necro
 
 const clock = (page: Page) => page.locator('[data-world-tick]');
 const action = (page: Page, id: string) => page.locator(`[data-run="${id}"], [data-route-choice="${id}"]`);
-const screen = (page: Page, name: string) => page.getByRole('navigation', { name: '序盤の画面' }).getByRole('button', { name, exact: true });
+const screen = (page: Page, name: string) => page.getByRole('navigation', { name: '冒険の画面' }).getByRole('button', { name, exact: true });
 async function worldPanel(page: Page) {
   await screen(page, '準備').click();
   await page.getByRole('combobox', { name: '準備のカテゴリ' }).selectOption('world');
@@ -101,13 +102,13 @@ test('a field encounter changes the route and the return report unlocks a real p
   const route = (id:string)=>page.locator('[data-route-choice="'+id+'"]');
   const notice = page.locator('[data-supply-notice]');
   const move = async (site: string) => {
-    await route(site).click();
+    await page.locator(await routeCommitSelector(page, site)).click();
     await expect.poll(async () => (await stored(page)).expedition.siteId).toBe(site);
   };
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await expect(notice).toHaveCount(0);
-  await screen(page, '探索').click();
+  await screen(page, 'マップ').click();
   await route('begin').click();
   // This fixed seed and two short waits align the field crossing with the crew's return.
   await worldPanel(page);
@@ -115,7 +116,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   await expect(clock(page)).toHaveText('3');
   await action(page, 'world-wait').click();
   await expect(clock(page)).toHaveText('6');
-  await screen(page, '探索').click();
+  await screen(page, 'マップ').click();
   await move('D1_ENTRY');
   await expect(notice).toHaveCount(0);
   await route('NBO_ENCOUNTER_FIRST').click();
@@ -169,7 +170,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   expect(bought.world!.contact!.purchased).toBe(1);
   await page.reload();
   expect(await stored(page)).toEqual(bought);
-  await screen(page, '探索').click();
+  await screen(page, 'マップ').click();
   await move('D1_ENTRY');
   const beforeUse = await stored(page);
   await route('world-use-medicine').click();

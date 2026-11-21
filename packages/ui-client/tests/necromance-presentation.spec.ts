@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -63,7 +64,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="explore"]').click();
-  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator('[data-route-choice="'+id+'"]').click();
+  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator(await routeCommitSelector(page,id)).click();
   await expect(page.locator('[data-shape="wolf"][data-art-role="ENEMY"]')).toBeVisible();
   await expect(page.locator('[data-shape="hero"] .art-blade').first()).toBeVisible();
   const phase = page.locator('[data-phase]');
@@ -200,7 +201,7 @@ test('the original sword rig reaches the committed target and finishes the battl
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="explore"]').click();
-  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator('[data-route-choice="'+id+'"]').click();
+  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator(await routeCommitSelector(page,id)).click();
   const tableau = page.locator('[data-hero-sword-ready="true"]');
   await expect(tableau).toBeVisible();
   await expect(page.locator('.nb-tableau .nb-unit[data-art-role="ENEMY"]')).toHaveAttribute('data-pixel-rendered', 'true');

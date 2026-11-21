@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-21-ur08-session-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur09-map-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,16 +29,18 @@
 
 **UR-09 拠点・行き先・探索・物語の実装**
 
-拠点で次の目的とマップを初期表示し、地点の選択と出発を分ける。任意準備から同じ候補へ戻り、正規移動で探索へ入るところから実装する
+探索の風景に現在地から選べる移動・調査・遭遇を置く。魔物に近づく操作から確認を挟まず戦闘へ入り、決着後に同じ現地へ戻ることを検証する
 
 残件:
 
-- 現在地・未踏・目的・合法な経路だけを表示する
-- 拠点と実際の帰還を区別し、本文/観測/既読/中断を保持する
+- 現地の風景から、確認済みの経路・調査対象・遭遇を選び、現地の現在地と決着後の復帰を正規保存で確認する
+- 本文の観測・表示・既読・中断と記録の往復を本番画面で保持する
 - 世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない
 
 成果・作業記録:
 
+- [evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md](evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md)
+- [evidence/ui-renewal-2026-11-21/ur-09/map-01/verification.json](evidence/ui-renewal-2026-11-21/ur-09/map-01/verification.json)
 
 ## 判定の範囲
 

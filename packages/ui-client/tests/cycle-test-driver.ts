@@ -15,7 +15,15 @@ export const raw=async(p:Page)=>(await record(p)).current!;
 export const state=async(p:Page)=>JSON.parse(await raw(p)) as NecromanceSave;
 export async function start(p:Page,seed=42){await p.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);await p.goto('/necromance-opening.html');await p.locator('[data-start]').click();await expect(tab(p,'home')).toBeVisible();}
 export async function commit(p:Page,selector:string){const before=await state(p);await p.locator(selector).click();await expect.poll(async()=>(await state(p)).revision).toBeGreaterThan(before.revision);return state(p);}
-export const route=(p:Page,id:string)=>commit(p,'[data-route-choice="'+id+'"]');
+export const mapDeparture = '[data-primary-action="depart-map"]';
+export async function routeCommitSelector(page: Page, id: string) {
+  const selector = `[data-route-choice="${id}"]`;
+  const target = page.locator(selector);
+  if (!await target.getAttribute('data-map-destination')) return selector;
+  await target.click();
+  return mapDeparture;
+}
+export const route = async (page: Page, id: string) => commit(page, await routeCommitSelector(page, id));
 export async function category(p:Page,id:string){await tab(p,'prep').click();await select(p,'準備のカテゴリ').selectOption(id);}
 export async function recover(p:Page){await category(p,'recovery');return commit(p,'[data-run="recover"]');}
 export async function finish(p:Page){for(let i=0;i<100;i++){

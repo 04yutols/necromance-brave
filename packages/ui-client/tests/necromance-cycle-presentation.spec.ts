@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo,Locator} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
@@ -14,7 +15,7 @@ async function start(page:Page){
   await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();
 }
 async function enterBattle(page:Page){await page.locator('nav [data-tab="explore"]').click();
-  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator('[data-route-choice="'+id+'"]').click();
+  for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator(await routeCommitSelector(page,id)).click();
   await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');
 }
 async function insideViewport(page:Page,loc:Locator){
@@ -32,7 +33,7 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   expect(header.titleHeight).toBeLessThan(20);expect(header.metaTop).toBeGreaterThanOrEqual(header.titleBottom-1);
   await page.screenshot({path:info.outputPath('home.png')});
   await page.locator('nav [data-tab="prep"]').click();await page.locator('nav [data-tab="home"]').click();expect(await stored(page)).toBe(home);
-  await page.locator('nav [data-tab="explore"]').click();await page.locator('[data-route-choice="begin"]').click();await page.locator('[data-route-choice="D1_ENTRY"]').click();
+  await page.locator('nav [data-tab="explore"]').click();await page.locator('[data-route-choice="begin"]').click();await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
   await expect(page.locator('[data-scene-theme="ruins"]')).toBeVisible();await page.screenshot({path:info.outputPath('exploration.png')});
   await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');
   await expect(page.locator('[data-hero-sword-ready]')).toBeVisible();await expect(page.locator('[data-art-role="PROTAGONIST"]')).toHaveCount(1);await expect(page.locator('.nb-hero-sword')).toHaveCount(1);

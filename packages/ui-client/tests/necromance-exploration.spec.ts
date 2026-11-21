@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
@@ -20,7 +21,7 @@ async function click(page:Page,selector:string){
   const before=await stored(page);await page.locator(selector).click();
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);return stored(page);
 }
-const route=(page:Page,id:string)=>click(page,'[data-route-choice="'+id+'"]');
+const route=async(page:Page,id:string)=>click(page,await routeCommitSelector(page,id));
 async function firstBattle(page:Page){await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await finish(page);}
 async function finish(page:Page){
   for(let i=0;i<60;i++){
@@ -48,8 +49,9 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(page.locator('[data-route-choice]')).toHaveCount(1);
     await expect(page.locator('[data-exploration-location]')).toHaveText('魔界縁辺の拠点');
     await expect(page.locator('.nc-location')).toContainText('拠点 / 安全点');
-    await expect(page.locator('.nc-exploration')).not.toContainText('未知の残滓');
-    await expect(page.locator('.nc-exploration')).not.toContainText('灯の浮かぶ回廊');
+    const map = page.getByRole('region', { name: 'マップ', exact: true });
+    await expect(map).not.toContainText('未知の残滓');
+    await expect(map).not.toContainText('灯の浮かぶ回廊');
     await firstBattle(page);
     const pending=await stored(page),opportunity=pending.ownership.opportunities.find(o=>o.choice===null)!;
     await expect(page.locator('[data-choice-kind="身体の扱い"]')).toHaveCount(3);
@@ -96,8 +98,10 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('nav [data-tab="roster"]').click();await click(page,'[data-roster-action="add"]');
     await page.locator('nav [data-tab="explore"]').click();
     const formed=await stored(page),undeadId=formed.ownership.deployedIds[0];expect(undeadId).toBeTruthy();
-    await expect(page.locator('[data-expedition-actor="'+undeadId+'"]')).toContainText('HP '+formed.inventory.resourcesByOwner[undeadId].hp+'/');
-    expect(await page.locator('.nc-exploration').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+    await map.locator('[data-map-destination="D1_ENTRY"]').click();
+    await map.getByText('死霊のHP・SP',{exact:true}).click();
+    await expect(map.locator('[data-expedition-actor="'+undeadId+'"]')).toContainText('HP '+formed.inventory.resourcesByOwner[undeadId].hp+'/');
+    expect(await map.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     await screenshot(page,info,'base-and-next-region');await route(page,'campaign-enable');await route(page,'campaign-enter');
     expect((await stored(page)).campaign!.active).toBe(true);
     await expect(page.getByRole('region',{name:'部隊の現在資源'})).toBeVisible();

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { routeCommitSelector } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -29,7 +30,7 @@ async function stored(page: Page) {
   return decodeNecromanceSave(await readStoredSave(page));
 }
 async function chooseRoute(page: Page, id: string) {
-  await page.locator(`[data-route-choice="${id}"]`).click();
+  await page.locator(await routeCommitSelector(page, id)).click();
 }
 async function move(page: Page, destinationId: string) {
   await chooseRoute(page, destinationId);
@@ -298,7 +299,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await tab(page, 'explore').click();
   const beforeCampaign = await stored(page);
   await run(page, 'campaign-enable').click();
-  await run(page, 'campaign-enter').click();
+  await chooseRoute(page, 'campaign-enter');
   await run(page, 'campaign-descend').click();
   const beforeTravel = await stored(page);
   for (const depth of [2, 5, 8]) {

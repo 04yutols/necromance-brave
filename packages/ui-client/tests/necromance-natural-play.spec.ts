@@ -8,7 +8,7 @@ test.use({actionTimeout:15000});
 type Input = { index: number; elapsedMs: number; section: string; kind: 'open' | 'click' | 'select' | 'reload'; control: string; value?: string };
 const stage = (page: Page) => page.locator('[data-opening-stage]');
 const phase = (page: Page) => page.locator('[data-phase]');
-const tab = (page: Page, name: string) => page.getByRole('navigation', { name: '序盤の画面' }).getByRole('button', { name, exact: true });
+const tab = (page: Page, name: string) => page.getByRole('navigation', { name: '冒険の画面' }).getByRole('button', { name: name === '探索' ? /^(探索|マップ)$/ : name, exact: true });
 const battleTab = (page: Page, name: string) => page.getByRole('group', { name: '戦闘の表示' }).getByRole('button', { name, exact: true });
 const command = (page: Page, id: string) => page.locator(`[data-command="${id}"]`);
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
@@ -59,7 +59,10 @@ class VisiblePlayer {
     this.record('reload', label);
   }
   async explore(value: string) {
-    await this.click(this.page.locator(`[data-route-choice="${value}"]`));
+    const target = this.page.locator(`[data-route-choice="${value}"]`);
+    const fromMap = await target.getAttribute('data-map-destination');
+    await this.click(target);
+    if (fromMap) await this.click(this.page.getByRole('button', { name: '出発する', exact: true }));
   }
   async readStory() {
     const page = this.page;

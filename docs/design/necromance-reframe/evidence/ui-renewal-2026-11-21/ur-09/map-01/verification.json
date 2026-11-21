@@ -1,0 +1,65 @@
+{
+  "scope": "UR09_PRODUCTION_HUB_MAP_DEPARTURE",
+  "date": "2026-11-21",
+  "baseCommit": "9e6e97a",
+  "passed": true,
+  "taskStatus": "IN_PROGRESS",
+  "seed": 42,
+  "openingHtmlSha256": "17c4137576abccb849e2cbe82e057237b4eca4a829b40eeeeb84bb6a5ff0c1d7",
+  "rulesComponentsMatchUR08": true,
+  "realIndexedDbExercised": true,
+  "firstPlayReviewPerformed": false,
+  "physicalDeviceTestPerformed": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "engine": "chromium",
+      "checks": [
+        "hub-and-map-browsing-are-read-only-and-unrevealed-routes-stay-hidden",
+        "departure-remains-visible-with-200-percent-text-at-320",
+        "equipment-browsing-returns-to-the-same-destination-and-focus",
+        "one-confirmed-departure-persists-across-reload",
+        "the-three-body-choices-fit-on-the-field-screen-at-320",
+        "viewing-the-hub-from-the-field-is-distinct-from-returning",
+        "formation-commit-updates-the-selected-map-and-keeps-the-same-individual-on-departure"
+      ],
+      "errors": [],
+      "revisions": {
+        "firstDeparture": 2,
+        "returned": 13,
+        "prepared": 14,
+        "secondDeparture": 15
+      },
+      "artifact": "run/map-chromium.json"
+    },
+    "webkit": {
+      "passed": true,
+      "engine": "webkit",
+      "checks": [
+        "hub-and-map-browsing-are-read-only-and-unrevealed-routes-stay-hidden",
+        "departure-remains-visible-with-200-percent-text-at-320",
+        "equipment-browsing-returns-to-the-same-destination-and-focus",
+        "one-confirmed-departure-persists-across-reload",
+        "the-three-body-choices-fit-on-the-field-screen-at-320",
+        "viewing-the-hub-from-the-field-is-distinct-from-returning",
+        "formation-commit-updates-the-selected-map-and-keeps-the-same-individual-on-departure"
+      ],
+      "errors": [],
+      "revisions": {
+        "firstDeparture": 2,
+        "returned": 13,
+        "prepared": 14,
+        "secondDeparture": 15
+      },
+      "artifact": "run/map-webkit.json"
+    }
+  },
+  "existingTests": {
+    "engine": "chromium",
+    "passed": 32,
+    "failed": 0,
+    "artifact": "run/regression-chromium.json.gz"
+  }
+}
