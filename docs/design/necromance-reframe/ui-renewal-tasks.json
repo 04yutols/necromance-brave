@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-21-ur08-detail-1",
+  "revision": "2026-11-21-ur08-session-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -934,7 +934,7 @@
     {
       "id": "UR-08",
       "title": "新しい画面基盤と操作契約",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-07"
       ],
@@ -994,18 +994,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/session-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/session-01/verification.json"
       ],
-      "remaining": [
-        "中断・再開、動きなどの表示設定を正規Runtimeと分離して本番UIに接続する",
-        "中断復帰で元の場面と操作位置を確認し、表示設定と再開の保存・世界時間への作用を正規状態で検証する"
-      ],
-      "nextAction": "序盤の経路詳細と地図からの戻りをIndexedDBで確認済み。次は中断・再開と表示設定を本番UIに接続する"
+      "remaining": [],
+      "nextAction": "正規の開始と復旧、詳細の往復、中断・再開と表示設定を本番の入口へ接続した。UR-09から各画面へ展開する"
     },
     {
       "id": "UR-09",
       "title": "拠点・行き先・探索・物語の実装",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-08"
       ],
@@ -1026,7 +1025,10 @@
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
-        "docs/specs/necromance_rules_authority_spec.md"
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/session-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningView.ts",
@@ -1068,7 +1070,7 @@
         "拠点と実際の帰還を区別し、本文/観測/既読/中断を保持する",
         "世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない"
       ],
-      "nextAction": "通常開始から拠点と現地の体験を接続する"
+      "nextAction": "拠点で次の目的とマップを初期表示し、地点の選択と出発を分ける。任意準備から同じ候補へ戻り、正規移動で探索へ入るところから実装する"
     },
     {
       "id": "UR-10",

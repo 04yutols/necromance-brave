@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-21-ur08-detail-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur08-session-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -16,8 +16,8 @@
 | UR-05 | 全画面の完成見本 | DONE | UR-04 |
 | UR-06 | 冒険一周の操作試作 | DONE | UR-05 |
 | UR-07 | 試作の人手評価と設計修正 | DONE | UR-06 |
-| UR-08 | 新しい画面基盤と操作契約 | IN_PROGRESS | UR-07 |
-| UR-09 | 拠点・行き先・探索・物語の実装 | NOT_STARTED | UR-08 |
+| UR-08 | 新しい画面基盤と操作契約 | DONE | UR-07 |
+| UR-09 | 拠点・行き先・探索・物語の実装 | IN_PROGRESS | UR-08 |
 | UR-10 | 武具・鍛冶・死霊・成長の実装 | NOT_STARTED | UR-08 |
 | UR-11 | 戦闘画面と演出の実装 | NOT_STARTED | UR-08 |
 | UR-12 | 獲得・戦利品・帰還リザルトの実装 | NOT_STARTED | UR-09, UR-10, UR-11 |
@@ -27,21 +27,18 @@
 
 ## 現在の作業と次の行動
 
-**UR-08 新しい画面基盤と操作契約**
+**UR-09 拠点・行き先・探索・物語の実装**
 
-序盤の経路詳細と地図からの戻りをIndexedDBで確認済み。次は中断・再開と表示設定を本番UIに接続する
+拠点で次の目的とマップを初期表示し、地点の選択と出発を分ける。任意準備から同じ候補へ戻り、正規移動で探索へ入るところから実装する
 
 残件:
 
-- 中断・再開、動きなどの表示設定を正規Runtimeと分離して本番UIに接続する
-- 中断復帰で元の場面と操作位置を確認し、表示設定と再開の保存・世界時間への作用を正規状態で検証する
+- 現在地・未踏・目的・合法な経路だけを表示する
+- 拠点と実際の帰還を区別し、本文/観測/既読/中断を保持する
+- 世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない
 
 成果・作業記録:
 
-- [evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md](evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md)
-- [evidence/ui-renewal-2026-11-21/ur-08/entry-01/verification.json](evidence/ui-renewal-2026-11-21/ur-08/entry-01/verification.json)
-- [evidence/ui-renewal-2026-11-21/ur-08/detail-01/review.md](evidence/ui-renewal-2026-11-21/ur-08/detail-01/review.md)
-- [evidence/ui-renewal-2026-11-21/ur-08/detail-01/verification.json](evidence/ui-renewal-2026-11-21/ur-08/detail-01/verification.json)
 
 ## 判定の範囲
 

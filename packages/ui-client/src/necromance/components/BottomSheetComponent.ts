@@ -6,6 +6,7 @@ export interface BottomSheetOptions {
   contentHtml: string;
   onClose?: () => void;
   maxHeightVh?: number;
+  dismissible?: boolean;
 }
 
 /** Native modal sheet. The caller supplies already-escaped content and owns any confirmed action. */
@@ -26,12 +27,15 @@ export class BottomSheetComponent {
           <h2 class="nb-sheet-title">${esc(options.title)}</h2>
           ${options.subtitle ? `<span class="nb-sheet-subtitle">${esc(options.subtitle)}</span>` : ''}
         </div>
-        <button type="button" class="nb-sheet-close-btn" autofocus>閉じる</button>
+        ${options.dismissible === false ? '' : '<button type="button" class="nb-sheet-close-btn" autofocus>閉じる</button>'}
       </header>
       <div class="nb-sheet-body">${options.contentHtml}</div>`;
     this.sheet.querySelector('.nb-sheet-close-btn')?.addEventListener('click', () => this.close());
+    this.sheet.addEventListener('cancel', event => {
+      if (options.dismissible === false) event.preventDefault();
+    });
     this.sheet.addEventListener('click', event => {
-      if (event.target !== this.sheet) return;
+      if (options.dismissible === false || event.target !== this.sheet) return;
       const bounds = this.sheet.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right ||
           event.clientY < bounds.top || event.clientY > bounds.bottom) this.close();

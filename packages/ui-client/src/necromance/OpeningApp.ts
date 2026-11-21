@@ -25,6 +25,10 @@ if (root) root.classList.add('nb-zero-base-root');
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
 const values: Selections = {};
 const playback = new BattlePlayback();
+const motionSettingKey = 'necromance-opening-motion';
+try {
+  playback.set('motion', localStorage.getItem(motionSettingKey) !== 'off');
+} catch { /* Keep the default when the browser blocks presentation preferences. */ }
 const results = new NecromanceResultsProjector();
 let battleChoices: BattleChoices = {};
 let save: NecromanceSave | undefined;
@@ -99,11 +103,12 @@ Object.defineProperty(window, '__nbOpeningMetrics', {
 
 function scheduleAutomaticTurn() {
   window.clearTimeout(automaticTurn);
-  if (busy || entryState !== 'ready' || document.hidden || save?.world?.manualPause || save?.combat?.phase !== 'AUTO_PENDING') return;
+  if (busy || entryState !== 'ready' || document.hidden || save?.world?.manualPause ||
+    save?.presentation?.narrative?.cursor || save?.combat?.phase !== 'AUTO_PENDING') return;
   const revision = save.revision;
   automaticTurn = window.setTimeout(() => {
     if (!busy && entryState === 'ready' && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
-      save.combat?.phase === 'AUTO_PENDING') void commit({ kind: 'ADVANCE' });
+      !save.presentation?.narrative?.cursor && save.combat?.phase === 'AUTO_PENDING') void commit({ kind: 'ADVANCE' });
   }, automaticTurnDelay);
 }
 
@@ -150,6 +155,9 @@ function frame(stage: string, footer = '') {
           <span class="nb-res-num">${remnants}</span>
         </div>
       </div>
+      <button type="button" class="nc-session-button" data-session-settings aria-haspopup="dialog">${save?.world?.manualPause
+        ? '中断中'
+        : save?.world ? '中断・設定' : '表示設定'}</button>
     </header>
     <div data-opening-stage class="nb-zero-stage-container">${stage}</div>
     <footer class="nb-frame-footer nb-zero-thumb-console">${footer}</footer>
@@ -192,6 +200,7 @@ function render(preserveFocus = false) {
   commands = new Map();
   currentPrimaryAction = undefined;
   const current = save;
+  root.dataset.sessionMotionEnabled = String(playback.motion);
   const showEntry = entryState !== 'ready' || !current;
   if (showEntry) {
     root.dataset.openingEntry = entryState;
@@ -286,14 +295,15 @@ async function commit(operation?: Operation) {
       tSaved = performance.now();
       save = store.snapshot();
       results.observe(before,save);
-      playback.cues = committedBattleCues(before, save, result);
+      const toggledPause = operation.kind === 'WORLD_SET_PAUSE';
+      if (!toggledPause) playback.cues = committedBattleCues(before, save, result);
       const routineUndead = operation.kind === 'ADVANCE' && before.campaign?.active && before.combat && save.combat?.phase !== 'SETTLED' &&
         (before.combat.depth === campaignThroneApproachRules.defenseDepth || before.combat.depth === campaignFinaleRules.depth) &&
         before.combat.participants.some(actor => actor.id === before.combat!.activeId && actor.role === 'UNDEAD') &&
         before.combat.control?.pendingDirective?.actorId !== before.combat.activeId &&
         playback.cues.every(cue => ['hit', 'guard', 'support', 'ineffective'].includes(cue.kind));
-      automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
-      play = playback.cues.length > 0 && !routineUndead;
+      if (!toggledPause) automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
+      play = !toggledPause && playback.cues.length > 0 && !routineUndead;
       if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) battleChoices = {};
       if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
@@ -365,6 +375,7 @@ async function commit(operation?: Operation) {
 
 
 function showRipple(clientX: number, clientY: number, stage: HTMLElement) {
+  if (!playback.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const rect = stage.getBoundingClientRect();
   const ripple = document.createElement('div');
   ripple.className = 'nb-anywhere-ripple';
@@ -382,12 +393,67 @@ function getProgressionAction(): Operation | undefined {
   return undefined;
 }
 
-function openDetail(opener: HTMLButtonElement, title: string, contentHtml: string) {
-  const sheet = new BottomSheetComponent({ title, contentHtml, onClose: () => {
+function openDetail(opener: HTMLButtonElement, title: string, contentHtml: string, dismissible = true) {
+  const sheet = new BottomSheetComponent({ title, contentHtml, dismissible, onClose: () => {
     if (detailSheet === sheet) detailSheet = undefined;
   }});
   detailSheet = sheet;
   sheet.open(root, opener, root.querySelector<HTMLElement>('[data-opening-stage]'));
+}
+
+function stagePosition() {
+  const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
+  return {
+    scrollTop: stage?.scrollTop ?? 0,
+    disclosures: Array.from(stage?.querySelectorAll('details') ?? [], detail => detail.open),
+  };
+}
+
+function restoreStage(position: ReturnType<typeof stagePosition>) {
+  const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
+  const opener = root.querySelector<HTMLButtonElement>('[data-session-settings]');
+  if (stage) {
+    stage.querySelectorAll('details').forEach((detail, index) => {
+      if (position.disclosures[index] !== undefined) detail.open = position.disclosures[index];
+    });
+    stage.scrollTop = position.scrollTop;
+  }
+  opener?.focus({ preventScroll: true });
+  return opener;
+}
+
+function setMotion(enabled: boolean) {
+  playback.set('motion', enabled);
+  if (!enabled) playback.stopSword();
+  root.dataset.sessionMotionEnabled = String(enabled);
+  root.querySelector<HTMLElement>('.nc-battle')?.setAttribute('data-motion-enabled', String(enabled));
+  try {
+    localStorage.setItem(motionSettingKey, enabled ? 'on' : 'off');
+  } catch { /* The preference still works for this session. */ }
+}
+
+async function openSessionSettings() {
+  const position = stagePosition();
+  if (save?.world && !save.world.manualPause) await commit({ kind: 'WORLD_SET_PAUSE', paused: true });
+  if (entryState !== 'ready' || !save || save.world && !save.world.manualPause) return;
+  const opener = restoreStage(position);
+  if (!opener) return;
+  const paused = Boolean(save.world?.manualPause);
+  openDetail(opener, paused ? '中断・設定' : '表示設定', `
+    ${paused ? '<p>冒険を中断しています。</p>' : ''}
+    <label class="nc-session-motion">演出の動き
+      <select data-session-motion>
+        <option value="on"${playback.motion ? ' selected' : ''}>あり</option>
+        <option value="off"${playback.motion ? '' : ' selected'}>なし</option>
+      </select>
+    </label>
+    ${paused ? '<button type="button" data-resume-session autofocus>冒険を再開</button>' : ''}`, !paused);
+}
+
+async function resumeSession() {
+  const position = stagePosition();
+  await commit({ kind: 'WORLD_SET_PAUSE', paused: false });
+  if (entryState === 'ready' && save?.world && !save.world.manualPause) restoreStage(position);
 }
 
 function travelChoice(current: NecromanceSave, id: string) {
@@ -485,7 +551,12 @@ root.addEventListener('click', event => {
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
   if (detailSheet) {
-    if (target.dataset.confirmRoute && detailSheet.getElement().contains(target)) {
+    if (!detailSheet.getElement().contains(target)) return;
+    if ('resumeSession' in target.dataset && save.world?.manualPause) {
+      void resumeSession();
+      return;
+    }
+    if (target.dataset.confirmRoute) {
       const choice = travelChoice(save, target.dataset.confirmRoute);
       if (choice) {
         detailSheet.close(false);
@@ -495,6 +566,7 @@ root.addEventListener('click', event => {
     }
     return;
   }
+  if ('sessionSettings' in target.dataset) { void openSessionSettings(); return; }
   if (tab === 'explore' && !battleActive() && !save.campaign?.active) {
     if (target.dataset.routeDetail) { openTravelDetail(save, target, target.dataset.routeDetail); return; }
     if ('openKnownMap' in target.dataset) {
@@ -658,10 +730,16 @@ root.addEventListener('click', event => {
 });
 
 root.addEventListener('change', event => {
-  if (busy || detailSheet || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement) || !event.target.dataset.select) return;
+  if (busy || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement)) return;
+  if (detailSheet) {
+    if ('sessionMotion' in event.target.dataset && detailSheet.getElement().contains(event.target)) setMotion(event.target.value === 'on');
+    return;
+  }
   const key = event.target.dataset.select;
+  if (!key) return;
   if(key==='rosterCategory')values.rosterPage='0';
-  if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');
+  if (key === 'media-motion' && battleActive()) setMotion(event.target.value === 'on');
+  else if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');
   else (battleActive() ? battleChoices : values)[key] = event.target.value;
   render(true);
 });

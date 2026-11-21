@@ -1,0 +1,48 @@
+{
+  "scope": "UR08_PRODUCTION_SESSION",
+  "date": "2026-11-21",
+  "baseCommit": "45f9bca",
+  "passed": true,
+  "taskStatus": "DONE",
+  "openingHtmlSha256": "dce52b61f7fdfe31d87eae9c25f03859b0999b698e730902a4c0186671f0d968",
+  "realIndexedDbExercised": true,
+  "engineComponentDigestsMatchDetailBuild": true,
+  "firstPlayReviewPerformed": false,
+  "physicalDeviceTestPerformed": false,
+  "qualityScore": null,
+  "gameGate": "NOT_READY",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "engine": "chromium",
+      "checks": [
+        "pause-and-resume-restore-the-exploration-position-without-elapsing-game-time",
+        "motion-setting-changes-presentation-without-writing-the-save",
+        "resuming-manual-pause-keeps-the-story-cursor-and-its-reading-stop",
+        "saved-automatic-battle-stays-paused-across-reload-and-advances-once-after-resuming",
+        "motion-off-keeps-written-results-and-survives-reload-without-replaying-past-actions"
+      ],
+      "errors": [],
+      "artifact": "run/session-chromium.json"
+    },
+    "webkit": {
+      "passed": true,
+      "engine": "webkit",
+      "checks": [
+        "pause-and-resume-restore-the-exploration-position-without-elapsing-game-time",
+        "motion-setting-changes-presentation-without-writing-the-save",
+        "resuming-manual-pause-keeps-the-story-cursor-and-its-reading-stop",
+        "saved-automatic-battle-stays-paused-across-reload-and-advances-once-after-resuming",
+        "motion-off-keeps-written-results-and-survives-reload-without-replaying-past-actions"
+      ],
+      "errors": [],
+      "artifact": "run/session-webkit.json"
+    }
+  },
+  "existingTests": {
+    "engine": "chromium",
+    "passed": 14,
+    "failed": 0,
+    "artifact": "run/regression-chromium.json.gz"
+  }
+}

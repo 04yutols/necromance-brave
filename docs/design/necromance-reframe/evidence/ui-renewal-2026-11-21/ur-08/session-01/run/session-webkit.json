@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "engine": "webkit",
+  "checks": [
+    "pause-and-resume-restore-the-exploration-position-without-elapsing-game-time",
+    "motion-setting-changes-presentation-without-writing-the-save",
+    "resuming-manual-pause-keeps-the-story-cursor-and-its-reading-stop",
+    "saved-automatic-battle-stays-paused-across-reload-and-advances-once-after-resuming",
+    "motion-off-keeps-written-results-and-survives-reload-without-replaying-past-actions"
+  ],
+  "errors": []
+}

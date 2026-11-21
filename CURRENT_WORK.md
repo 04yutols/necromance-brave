@@ -29,7 +29,7 @@
 
 18. 操作試作の履歴は[補給隊との接触・取引](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-19/ur-06/world-01/review.md)、 [敗北・離散からの立て直し](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/recovery-01/review.md)、[本文・成長・技セット](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-16/ur-06/reading-01/review.md)、[冒険一周の初版](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-06/cycle-01/review.md)を保持する。
 
-19. [本番UIの共通詳細パネルと戻り先](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/review.md) / [本番UIの入口、保存の読み直し、初見評価の引き継ぎ](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md)。
+19. [本番UIの中断・再開と表示設定](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/session-01/review.md) / [本番UIの共通詳細パネルと戻り先](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/review.md) / [本番UIの入口、保存の読み直し、初見評価の引き継ぎ](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/entry-01/review.md)。
 
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
