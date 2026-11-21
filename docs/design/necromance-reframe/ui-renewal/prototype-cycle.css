@@ -322,3 +322,45 @@
 .cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-terrain {order:1;margin-top:10px}
 .cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-marker {width:auto}
 .cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-enemy {display:none}
+
+.cycle-frame[data-field-toolbar="true"] .cycle-footer {
+ grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr));
+}
+.cycle-frame[data-field-toolbar="true"][style*="--cycle-scale: 1"] .cycle-content {
+ display:flex;
+ flex-direction:column;
+}
+.cycle-frame[data-field-toolbar="true"][style*="--cycle-scale: 1"] .cycle-expedition {
+ display:flex;
+ flex:1;
+ flex-direction:column;
+ min-height:0;
+}
+.cycle-frame[data-field-toolbar="true"][style*="--cycle-scale: 1"] .cycle-walk-scene {
+ flex:1;
+ min-height:185px;
+}
+.cycle-frame[data-field-toolbar="true"][style*="--cycle-scale: 1"] .cycle-walk-terrain {height:100%}
+.cycle-frame[data-field-toolbar="true"][style*="--cycle-scale: 2"] .cycle-footer {
+ grid-template-columns:minmax(0,1fr);
+}
+.cycle-field-sheet {
+ width:min(380px,calc(100% - 20px));
+ max-height:75dvh;
+ padding:0;
+ overflow:auto;
+ color:var(--paper);
+ background:#17272c;
+ border:1px solid var(--edge);
+}
+.cycle-field-sheet::backdrop {background:#081115bd}
+.cycle-field-sheet header {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:10px 14px;
+ background:var(--ink);
+}
+.cycle-field-sheet header h2 {margin:0}
+.cycle-field-sheet-content {padding:10px 14px}

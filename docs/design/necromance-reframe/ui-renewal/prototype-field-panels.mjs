@@ -12,7 +12,7 @@ export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,ma
     const enemy=s.encounters[0];
     const art=enemyArt[enemy?.visibleSpeciesId];
     const actions=s.investigations.map(i=>btn(investigationLabels[i.id]||i.label,{kind:'INVESTIGATE',id:i.id},true));
-    actions.push(...s.encounters.map(e=>btn(e.label+'に近づく',{kind:'ENCOUNTER',id:e.id},true)));
+    actions.push(...s.encounters.map(e=>btn(e.label+(s.directFieldBattle?'と戦う':'に近づく'),{kind:'ENCOUNTER',id:e.id},true)));
     return `<div class="cycle-field-landscape${actions.length?'':' is-passive'}">
       ${scene(s,'road')}
       ${art?image(art,'cycle-field-enemy'):''}
@@ -39,33 +39,43 @@ export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,ma
     </section>`;
   }
 
+  function services(s) {
+    return `<div class="cycle-field-services">
+      ${s.safe?btn('ここで手当てする',{kind:'RECOVER'})+btn('死霊の編成',{kind:'OPEN_ROSTER'}):''}
+      ${btn(s.worldPanel.contact.canTalk?'補給隊に話を聞く':'補給・携行薬',{kind:'OPEN_WORLD'})}
+      ${btn('旅の記録',{kind:'OPEN_JOURNAL'})}
+    </div>`;
+  }
+  function chart(s) {
+    return `<div class="cycle-field-map-legend"><span>現在地</span><span>訪問済み</span><span>未踏</span></div>
+      ${mapDiagram(s)}`;
+  }
+  function sheet(id,title,content) {
+    return `<dialog id="${id}" class="cycle-field-sheet" aria-labelledby="${id}-title">
+      <header><h2 id="${id}-title">${title}</h2><button type="button" data-field-sheet-close>閉じる</button></header>
+      <div class="cycle-field-sheet-content">${content}</div>
+    </dialog>`;
+  }
+  function footer(s) {
+    return btn('拠点へ帰還',{kind:'RETURN_CONFIRM'},false,Boolean(s.returnReason))+
+      '<button type="button" data-field-sheet="field-map-sheet" aria-haspopup="dialog">地図</button>'+
+      '<button type="button" data-field-sheet="field-tools-sheet" aria-haspopup="dialog">手帳</button>';
+  }
   function render(s) {
     const { hp,sp }=s.hero.resource;
     const { maxHp,maxSp }=s.hero.stats;
-    const contact=s.worldPanel.contact;
+    const walk=s.explorationStyle==='walk';
+    const toolbar=walk&&s.directFieldBattle;
     return `<div class="cycle-expedition">
       <div class="cycle-field-overview">
         <h1>${esc(s.site.label)}</h1>
         <div class="cycle-field-resources" aria-label="主人公の状態"><span>HP ${hp} / ${maxHp}</span><span>SP ${sp} / ${maxSp}</span></div>
       </div>
-      ${s.explorationStyle==='walk'?walkScene.render(s):landmark(s)}
-      <div class="cycle-pad">
-        ${s.safe?`<div class="cycle-field-services">
-          ${btn('ここで手当てする',{kind:'RECOVER'})}
-          ${btn('死霊の編成',{kind:'OPEN_ROSTER'})}
-        </div>`:''}
-        ${s.explorationStyle==='walk'?'':paths(s)}
-        <details><summary>街道の地図</summary>
-          <div class="cycle-field-map-legend"><span>現在地</span><span>訪問済み</span><span>未踏</span></div>
-          ${mapDiagram(s)}
-        </details>
-        <div class="cycle-field-services">
-          ${btn(contact.canTalk?'補給隊に話を聞く':'補給・携行薬',{kind:'OPEN_WORLD'})}
-          ${btn('旅の記録',{kind:'OPEN_JOURNAL'})}
-        </div>
-      </div>
+      ${walk?walkScene.render(s):landmark(s)}
+      ${toolbar ? sheet('field-map-sheet','街道の地図',chart(s))+sheet('field-tools-sheet','手帳',services(s)) :
+        `<div class="cycle-pad">${walk?'':paths(s)}<details><summary>街道の地図</summary>${chart(s)}</details>${services(s)}</div>`}
     </div>`;
   }
 
-  return {render};
+  return {render,footer};
 }

@@ -190,6 +190,7 @@ function footer(s){const v=s.view,b=s.battle;
  if(v==='ITEM_COMPARE')return btn('装備する',{kind:'EQUIP_ITEM'},true,Boolean(s.selectedItem?.equipReason))+btn('強化を確認',{kind:'UPGRADE_CONFIRM'});
  if(v==='UPGRADE_CONFIRM')return btn('費用を支払い、強化する',{kind:'UPGRADE_ITEM'},true,Boolean(s.selectedItem?.upgradeReason));
  if(v==='ROSTER')return btn('編成を確定',{kind:'PREPARE'},true,Boolean(s.formationReason));
+ if(['FIELD','SAFE'].includes(v)&&s.explorationStyle==='walk'&&s.directFieldBattle)return fieldPanels.footer(s);
  if(['FIELD','SAFE'].includes(v)&&s.explorationStyle!=='menus')return btn('拠点へ帰還',{kind:'RETURN_CONFIRM'},false,Boolean(s.returnReason));
  if(v==='FIELD'||v==='SAFE')return btn('マップ',{kind:'OPEN_MAP'},true)+btn('帰還を確認',{kind:'RETURN_CONFIRM'},false,Boolean(s.returnReason));
  if(v==='MOVE_CONFIRM')return btn('ここへ移動',{kind:'MOVE'},true,Boolean(s.moveReasons[s.selectedSiteId]));
@@ -292,6 +293,7 @@ function render() {
  body.dataset.view = s.view;
  body.dataset.departureMap = String(departureMapView);
  body.dataset.fieldScene = String(fieldSceneView);
+ body.dataset.fieldToolbar = String(fieldSceneView&&s.explorationStyle==='walk'&&s.directFieldBattle);
  body.dataset.busy = String(busy);
  body.style.setProperty('--cycle-scale', scale);
  body.innerHTML = `<header class="cycle-header">${back?btn('戻る',{kind:'BACK'},false,busy):''}
@@ -324,8 +326,8 @@ function render() {
  document.getElementById('prototype-status').textContent = s.runtimeVersion+' / 一時メモリのみ / 入力記録 '+session.trace().filter(t=>t.source==='UI').length+'件';
  updateAutomaticProgress(busy, suspended);
 }
-function dispatch(input){if(input.kind==='SUSPEND_SESSION')interruptedFocus=JSON.stringify(input);const resetView=({OPEN_PROLOGUE:'OPENING_SCENE',WORLD_OBSERVE_SUPPLY:'WORLD',WORLD_CONTACT_SUPPLY:'WORLD',WORLD_BUY_MEDICINE:'WORLD',WORLD_USE_MEDICINE:'WORLD',WORLD_CLAIM_SALVAGE:'WORLD',OPEN_WORLD:'WORLD',CONFIRM_MEDICINE_BUY:'WORLD_BUY_CONFIRM',CONFIRM_MEDICINE_TREAT:'WORLD_TREAT_CONFIRM',CONFIRM_SALVAGE:'WORLD_SALVAGE_CONFIRM',OPEN_STORY:'STORY',NEXT_STORY:'STORY',OPEN_GROWTH:'GROWTH',GROWTH_TAB:'GROWTH',CONFIRM_LOADOUT:'LOADOUT_CONFIRM',APPLY_LOADOUT:'GROWTH'})[input.kind];if(resetView){scrollByView.delete(resetView);if(body.dataset.view===resetView)body.querySelector('main').scrollTop=0;}if(input.kind==='START_BATTLE'){for(const key of ['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'])scrollByView.delete(key);}session.dispatch(input);render();}
-function reset(){const seedField=document.getElementById('prototype-seed');if(!seedField.value||!seedField.checkValidity()){seedField.reportValidity();return;}body.dataset.view='';body.dataset.lastFieldSite='';lastTouchInput=null;stopTimer();automaticCount=0;interruptedFocus=null;openingBackgroundOpen=false;scrollByView.clear();session=createCyclePrototype({startAtTitle:showSessionControls,explorationStyle:document.getElementById('prototype-exploration-style').value,autoRecoverAtBase:build.autoRecoverAtBase,departureStyle:document.getElementById('prototype-departure-style').value,openingStyle:document.getElementById('prototype-opening-style').value,seed:Number(document.getElementById('prototype-seed').value),rosterSize:Number(document.getElementById('prototype-roster').value)});render();}
+function dispatch(input){if(input.kind==='SUSPEND_SESSION')interruptedFocus=JSON.stringify(input);const resetView=({OPEN_PROLOGUE:'OPENING_SCENE',WORLD_OBSERVE_SUPPLY:'WORLD',WORLD_CONTACT_SUPPLY:'WORLD',WORLD_BUY_MEDICINE:'WORLD',WORLD_USE_MEDICINE:'WORLD',WORLD_CLAIM_SALVAGE:'WORLD',OPEN_WORLD:'WORLD',CONFIRM_MEDICINE_BUY:'WORLD_BUY_CONFIRM',CONFIRM_MEDICINE_TREAT:'WORLD_TREAT_CONFIRM',CONFIRM_SALVAGE:'WORLD_SALVAGE_CONFIRM',OPEN_STORY:'STORY',NEXT_STORY:'STORY',OPEN_GROWTH:'GROWTH',GROWTH_TAB:'GROWTH',CONFIRM_LOADOUT:'LOADOUT_CONFIRM',APPLY_LOADOUT:'GROWTH'})[input.kind];if(resetView){scrollByView.delete(resetView);if(body.dataset.view===resetView)body.querySelector('main').scrollTop=0;}if(input.kind==='START_BATTLE'||input.kind==='ENCOUNTER'){for(const key of ['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'])scrollByView.delete(key);}session.dispatch(input);render();}
+function reset(){const seedField=document.getElementById('prototype-seed');if(!seedField.value||!seedField.checkValidity()){seedField.reportValidity();return;}body.dataset.view='';body.dataset.lastFieldSite='';lastTouchInput=null;stopTimer();automaticCount=0;interruptedFocus=null;openingBackgroundOpen=false;scrollByView.clear();session=createCyclePrototype({startAtTitle:showSessionControls,explorationStyle:document.getElementById('prototype-exploration-style').value,directFieldBattle:build.directFieldBattle,autoRecoverAtBase:build.autoRecoverAtBase,departureStyle:document.getElementById('prototype-departure-style').value,openingStyle:document.getElementById('prototype-opening-style').value,seed:Number(document.getElementById('prototype-seed').value),rosterSize:Number(document.getElementById('prototype-roster').value)});render();}
 body.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button||button.disabled)return;
@@ -334,6 +336,14 @@ body.addEventListener('click',event=>{
  const inputKey=body.dataset.view+' '+(button.dataset.input||'');
  if(event.detail>1&&(!touch||inputKey===lastTouchInput))return;
  if(touch)lastTouchInput=inputKey;
+ if(button.hasAttribute('data-field-sheet')){
+  if(!queuedWalk){
+   button.focus({preventScroll:true});
+   document.getElementById(button.dataset.fieldSheet).showModal();
+  }
+  return;
+ }
+ if(button.hasAttribute('data-field-sheet-close')){button.closest('dialog').close();return;}
  if(button.matches('[data-walk-target],[data-walk-ground]'))approach(event,button);
  else if(button.dataset.input)dispatch(JSON.parse(button.dataset.input));
 });

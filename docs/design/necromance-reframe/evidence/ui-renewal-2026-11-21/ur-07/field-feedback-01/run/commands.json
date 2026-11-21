@@ -1,0 +1,8 @@
+{
+  "build": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-field-feedback-20261121-02",
+  "browserChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/run/field-feedback-check.cjs dist/necromance-verification/ur07-field-feedback-20261121-02 dist/necromance-verification/ur07-field-feedback-chromium-20261121-02 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/run/field-feedback-check.cjs dist/necromance-verification/ur07-field-feedback-20261121-02 dist/necromance-verification/ur07-field-feedback-webkit-20261121-02 webkit"
+  },
+  "freshOutputRequired": true
+}

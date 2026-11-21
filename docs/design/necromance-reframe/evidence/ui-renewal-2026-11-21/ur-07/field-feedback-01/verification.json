@@ -1,0 +1,81 @@
+{
+  "scope": "UR07_FIELD_FEEDBACK",
+  "passed": true,
+  "baseCommit": "7338bb7",
+  "date": "2026-11-21",
+  "taskStatus": "IN_PROGRESS",
+  "ownerFeedbackOnPriorPrototypeRecorded": true,
+  "physicalDeviceRetestPerformed": false,
+  "firstPlayReviewPerformed": false,
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "htmlSha256": "ca9dd13754cbc1479d9baad30a964b4f327d50560c0525fda66df9cdf73c5ea6",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "engine": "chromium",
+      "checks": [
+        "same-screen-map-and-notebook-keep-field-state-and-focus",
+        "empty-ground-is-safe-and-explicit-battle-starts-once-without-a-confirmation-view",
+        "the-field-and-its-actions-fit-without-scrolling-and-retreat-from-a-side-path-still-works"
+      ],
+      "layouts": [
+        {
+          "name": "fork-390",
+          "width": 390,
+          "mainHeight": 675,
+          "scrollNeeded": false,
+          "visible": true,
+          "visibleFooter": true,
+          "shortActions": 0
+        },
+        {
+          "name": "fork-320",
+          "width": 320,
+          "mainHeight": 399,
+          "scrollNeeded": false,
+          "visible": true,
+          "visibleFooter": true,
+          "shortActions": 0
+        }
+      ],
+      "errors": [],
+      "artifact": "run/field-feedback-chromium.json.gz"
+    },
+    "webkit": {
+      "passed": true,
+      "engine": "webkit",
+      "checks": [
+        "same-screen-map-and-notebook-keep-field-state-and-focus",
+        "empty-ground-is-safe-and-explicit-battle-starts-once-without-a-confirmation-view",
+        "the-field-and-its-actions-fit-without-scrolling-and-retreat-from-a-side-path-still-works"
+      ],
+      "layouts": [
+        {
+          "name": "fork-390",
+          "width": 390,
+          "mainHeight": 675,
+          "scrollNeeded": false,
+          "visible": true,
+          "visibleFooter": true,
+          "shortActions": 0
+        },
+        {
+          "name": "fork-320",
+          "width": 320,
+          "mainHeight": 399,
+          "scrollNeeded": false,
+          "visible": true,
+          "visibleFooter": true,
+          "shortActions": 0
+        }
+      ],
+      "errors": [],
+      "artifact": "run/field-feedback-webkit.json.gz"
+    }
+  }
+}

@@ -42,7 +42,7 @@ export function createPrototypeWalkScene({esc,image,party,enemyArt,errors}) {
     }));
     const foeX=s.site.id==='D1_SIDE_WISP'?25:75;
     const encounters=s.encounters.map((entry,index)=>marker({
-      x:foeX,y:65+index*15,label:entry.label+'に近づく',
+      x:foeX,y:65+index*15,label:entry.label+(s.directFieldBattle?'と戦う':'に近づく'),
       kind:'encounter',art:enemyArt[entry.visibleSpeciesId],input:{kind:'ENCOUNTER',id:entry.id},
     }));
     return `<div class="cycle-walk-scene" data-landscape="${esc(s.site.id)}">
