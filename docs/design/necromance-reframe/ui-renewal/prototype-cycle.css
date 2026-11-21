@@ -214,3 +214,111 @@
 }
 .cycle-field-map-legend span:first-child::before {border-color:var(--paper);background:var(--gold)}
 .cycle-field-map-legend span:last-child::before {background:transparent}
+
+.cycle-walk-scene {position:relative}
+.cycle-walk-terrain {
+ position:relative;
+ height:clamp(305px,48dvh,400px);
+ overflow:hidden;
+ background:#17282c;
+}
+.cycle-walk-terrain .cycle-backdrop {object-position:center 60%}
+.cycle-walk-terrain::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 54%,#101a1e8c);
+ pointer-events:none;
+}
+.cycle-frame .cycle-walk-ground {
+ position:absolute;
+ z-index:1;
+ inset:66% 0 0;
+ width:100%;
+ background:transparent;
+ border:0;
+ padding:0;
+ touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;
+}
+.cycle-walk-party {
+ position:absolute;
+ z-index:2;
+ left:var(--walk-x,38%);
+ top:var(--walk-y,89%);
+ width:clamp(106px,33%,140px);
+ height:clamp(132px,26dvh,173px);
+ transform:translate(-50%,-100%);
+ transition:left 280ms ease-out,top 280ms ease-out;
+ pointer-events:none;
+}
+.cycle-walk-party > .cycle-hero {left:0;bottom:0;width:100%;height:100%}
+.cycle-walk-party .cycle-ally {bottom:-1%;left:-22%}
+.cycle-walk-party .cycle-ally.ally-1 {right:-20%;left:auto;bottom:13%}
+.cycle-walk-party .cycle-ally.ally-2 {right:-23%;left:auto;bottom:-6%}
+.cycle-walk-party .cycle-undead {width:58px;height:57px}
+.cycle-walk-enemy {
+ position:absolute;
+ left:50%;
+ bottom:100%;
+ width:clamp(72px,24vw,104px);
+ height:80px;
+ transform:translateX(-50%);
+ object-fit:contain;
+ object-position:center bottom;
+ image-rendering:pixelated;
+}
+.cycle-walk-markers {position:absolute;inset:0;z-index:3;pointer-events:none}
+.cycle-frame .cycle-walk-marker {
+ position:absolute;
+ display:grid;
+ grid-template-columns:auto 1fr;
+ place-items:center start;
+ gap:0 7px;
+ left:var(--marker-x);
+ top:var(--marker-y);
+ transform:translate(-50%,-50%);
+ min-width:80px;
+ width:max-content;
+ max-width:40%;
+ background:#182f31f2;
+ color:#f0ebe0;
+ border-color:#85aaa3;
+ border-radius:4px;
+ text-align:left;
+ padding:5px 8px;
+ font-size:.875em;
+ line-height:1.25;
+ pointer-events:auto;
+ touch-action:manipulation;
+ box-shadow:0 3px 10px #0b1317ad;
+}
+.cycle-walk-marker[data-walk-target="inspect"],
+.cycle-walk-marker[data-walk-target="encounter"] {background:#382e23f5;border-color:#dbb571}
+.cycle-walk-sign {
+ width:8px;
+ height:8px;
+ border-top:2px solid currentColor;
+ border-right:2px solid currentColor;
+ transform:rotate(45deg);
+ color:var(--link);
+}
+.cycle-walk-marker[data-walk-target="inspect"] .cycle-walk-sign,
+.cycle-walk-marker[data-walk-target="encounter"] .cycle-walk-sign {border:1px solid currentColor;color:#e5c68a}
+.cycle-walk-marker[data-walk-target="encounter"] .cycle-walk-sign {background:currentColor}
+.cycle-walk-detail {grid-column:2;color:#c1d7d1;font-size:.78em}
+.cycle-walk-marker[disabled] .cycle-walk-detail {color:#d7c7bb}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-terrain {height:clamp(145px,28dvh,190px)}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-party {height:106px}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-markers {
+ position:static;
+ display:grid;
+ gap:8px;
+ padding:10px 16px 0;
+}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-marker {position:static;transform:none;max-width:none;padding:8px 12px}
+
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-scene {display:flex;flex-direction:column}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-terrain {order:1;margin-top:10px}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-marker {width:auto}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-walk-enemy {display:none}

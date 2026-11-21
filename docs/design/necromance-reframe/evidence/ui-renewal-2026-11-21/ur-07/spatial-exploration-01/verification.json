@@ -1,0 +1,179 @@
+{
+  "scope": "UR07_SPATIAL_EXPLORATION_COMPARISON",
+  "passed": true,
+  "recordedDate": "2026-11-21",
+  "baseCommit": "a9d1f81",
+  "taskStatus": "IN_PROGRESS",
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "persistenceConnected": false,
+  "normalSaveCreated": false,
+  "humanPlayEvaluated": false,
+  "physicalDeviceEvaluated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "identicalFreshRebuild": true,
+  "canonicalCommandSequencesEqualAcrossBothModes": true,
+  "nativeChecks": [
+    "a-finger-moves-the-character-in-the-scenery-without-changing-runtime-state",
+    "approach-then-inspect-exposes-only-the-canonical-exits-on-the-scene",
+    "the-button-variant-uses-the-same-commands-and-produces-the-same-results",
+    "suspending-an-approach-cancels-the-commit-and-reduced-motion-can-retry",
+    "both-routes-replay-and-leave-no-persistence-side-effects"
+  ],
+  "browserEngines": {
+    "chromium": {
+      "layouts": [
+        {
+          "name": "entrance-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "before-survey-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "fork-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "fork-320",
+          "width": 320,
+          "height": 524,
+          "contentHeight": 399,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "fork-320-200",
+          "width": 320,
+          "height": 524,
+          "contentHeight": 370,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": false
+        },
+        {
+          "name": "fork-buttons-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": false
+        }
+      ],
+      "replayedRecords": 2,
+      "artifact": "run/spatial-chromium.json.gz"
+    },
+    "webkit": {
+      "layouts": [
+        {
+          "name": "entrance-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "before-survey-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "fork-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "fork-320",
+          "width": 320,
+          "height": 524,
+          "contentHeight": 399,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": true
+        },
+        {
+          "name": "fork-320-200",
+          "width": 320,
+          "height": 524,
+          "contentHeight": 370,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": false
+        },
+        {
+          "name": "fork-buttons-390",
+          "width": 390,
+          "height": 800,
+          "contentHeight": 675,
+          "overflow": false,
+          "shortMarkers": false,
+          "markersOverlap": false,
+          "markersOnScene": false
+        }
+      ],
+      "replayedRecords": 2,
+      "artifact": "run/spatial-webkit.json.gz"
+    }
+  },
+  "regressions": {
+    "buttons": {
+      "checks": 5,
+      "layouts": 5,
+      "artifact": "run/buttons-regression.json.gz"
+    },
+    "opening": {
+      "checks": 5,
+      "layouts": 3,
+      "artifact": "run/opening-regression.json.gz"
+    }
+  },
+  "htmlSha256": "c04b66609ca03ee1016d4e104520d178980609f792fee1627b7402ffe4494403",
+  "validators": {
+    "urPlan": true,
+    "gcPlan": true,
+    "nbPlan": true,
+    "provenance": true,
+    "provenanceTestsPassed": 15
+  }
+}

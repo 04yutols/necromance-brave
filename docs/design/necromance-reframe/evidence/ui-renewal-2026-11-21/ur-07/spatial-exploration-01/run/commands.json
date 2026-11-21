@@ -1,0 +1,22 @@
+{
+  "scope": "UR07_SPATIAL_EXPLORATION_COMPARISON",
+  "nativeBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-spatial-exploration-20261121-03",
+  "priorButtonBuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-spatial-button-regression-20261121-03 --field-button-regression",
+  "identicalFreshRebuild": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-spatial-exploration-20261121-04",
+  "nativeChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/spatial-exploration-01/run/spatial-exploration-check.cjs dist/necromance-verification/ur07-spatial-exploration-20261121-03 dist/necromance-verification/ur07-spatial-chromium-20261121-03 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/spatial-exploration-01/run/spatial-exploration-check.cjs dist/necromance-verification/ur07-spatial-exploration-20261121-03 dist/necromance-verification/ur07-spatial-webkit-20261121-03 webkit"
+  },
+  "regressions": {
+    "buttons": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/exploration-01/run/exploration-check.cjs dist/necromance-verification/ur07-spatial-button-regression-20261121-03 dist/necromance-verification/ur07-spatial-buttons-check-20261121-03 chromium",
+    "opening": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/opening-01/run/opening-check.cjs dist/necromance-verification/ur07-spatial-exploration-20261121-03 dist/necromance-verification/ur07-spatial-opening-check-20261121-03"
+  },
+  "validators": [
+    "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
+    "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
+    "node docs/design/necromance-reframe/validate-agent-plan.mjs",
+    "node scripts/sync-necromance-provenance.mjs --check",
+    "node --test scripts/__tests__/necromance-provenance.test.mjs"
+  ],
+  "freshOutputRequired": true
+}

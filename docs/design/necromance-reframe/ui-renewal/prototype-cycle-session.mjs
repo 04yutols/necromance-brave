@@ -11,7 +11,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
   if(![0,1,3,12].includes(rosterSize))throw Error('UNSUPPORTED_PROTOTYPE_CASE');
   if (!['scene','pages'].includes(openingStyle)) throw Error('UNSUPPORTED_OPENING_STYLE');
   if (!['map','preparation'].includes(departureStyle)) throw Error('UNSUPPORTED_DEPARTURE_STYLE');
-  if (!['scene','menus'].includes(explorationStyle)) throw Error('UNSUPPORTED_EXPLORATION_STYLE');
+  if (!['walk','scene','menus'].includes(explorationStyle)) throw Error('UNSUPPORTED_EXPLORATION_STYLE');
   const initialInput={worldId:'UR06_CYCLE_'+seed+'_'+rosterSize,seed,rulesetVersion:NECROMANCE_EQUIPMENT_VERSION};
   let game=createNecromanceGame(initialInput);
   const results=new NecromanceResultsProjector(),trace=[];
@@ -176,7 +176,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       else if(input.kind==='SELECT_SITE'&&stage==='FIELD_MAP'){if(!mapProjection().nodes.some(s=>s.id===input.siteId))throw Error('SITE_NOT_VISIBLE');selectedSiteId=input.siteId;}
       else if(input.kind==='CONFIRM_MOVE'&&stage==='FIELD_MAP'){if(!progress().moves.some(s=>s.id===selectedSiteId))throw Error('DESTINATION_NOT_CONNECTED');view='MOVE_CONFIRM';}
       else if(input.kind==='MOVE'&&stage==='MOVE_CONFIRM'){moveTo(selectedSiteId);}
-      else if(input.kind==='FIELD_WALK'&&explorationStyle==='scene'&&['FIELD','SAFE'].includes(stage)){
+      else if(input.kind==='FIELD_WALK'&&explorationStyle!=='menus'&&['FIELD','SAFE'].includes(stage)){
         const {from,siteId}=input;
         if(from!==game.expedition.siteId||siteId==='B0'||!progress().moves.some(site=>site.id===siteId))throw Error('DESTINATION_NOT_CONNECTED');
         moveTo(siteId);
@@ -189,7 +189,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       else if(input.kind==='INVESTIGATE'&&['FIELD','SAFE'].includes(stage)){
         command({kind:'OPENING_INVESTIGATE',investigationId:input.id});
         notice=explorationStyle==='menus'?'調査した内容を記録しました。マップで通れる道を確認できます。':
-          input.id==='SURVEY_STREET'?'瓦礫の脇から先へ続く道が見えた。':'調べたことを旅の記録に残した。';
+          input.id==='SURVEY_STREET'?'通れる道が見えた。':'調べたことを旅の記録に残した。';
       }
       else if(input.kind==='ENCOUNTER'&&stage==='FIELD'){if(!progress().encounters.some(e=>e.id===input.id))throw Error('ENCOUNTER_UNAVAILABLE');returnView='FIELD';selectedSiteId=input.id;view='ENCOUNTER_CONFIRM';}
       else if(input.kind==='START_BATTLE'&&stage==='ENCOUNTER_CONFIRM'){command({kind:'OPENING_ENCOUNTER',definitionId:selectedSiteId});selection={abilityId:null,targetId:null,directive:null};view='BATTLE';}

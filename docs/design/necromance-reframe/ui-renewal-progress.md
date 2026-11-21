@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-21-ur07-mobile-exploration-study-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur07-spatial-exploration-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-07 試作の人手評価と設計修正**
 
-本人と無助言の初見で、iPhone Safariの探索を中心に冒険一周を評価する。目印から進む道・寄り道・引き返しを選ぶ理由と、移動や調査で迷う箇所、戦闘・帰還後の状態、画面往復を記録して修正する
+本人と無助言の初見で、風景をタップする方式と行き先ボタン方式を同条件で比較する。iPhone Safariで手掛かり・寄り道・帰路の判断と冒険一周の迷いを記録する
 
 残件:
 
@@ -38,6 +38,7 @@
 - 実装の基準となる各画面と未解決の限界を明示する
 - 拠点会話とページ式の比較試作は実装・自動検証済み。タイトルからマップまでの操作数、迷い、親友との関係と旅の目的の理解を人手比較する
 - マップからの直接出発・任意準備と、現地の調査・分岐・戦うか戻るかの選択を試作した。序盤区間で、手掛かりを見て行き先を自分で選べるかを人手で評価する。強敵・救援の専用準備と序盤以外の経路設計は未採否
+- 同一条件の「風景をタップ」と「行き先ボタン」を用意した。手掛かりから自分で道を選ぶか、片手で押せるか、帰路で迷うかを比較する
 
 成果・作業記録:
 
@@ -54,6 +55,8 @@
 - [evidence/ui-renewal-2026-11-20/ur-07/exploration-01/review.md](evidence/ui-renewal-2026-11-20/ur-07/exploration-01/review.md)
 - [evidence/ui-renewal-2026-11-20/ur-07/exploration-01/verification.json](evidence/ui-renewal-2026-11-20/ur-07/exploration-01/verification.json)
 - [ui-renewal/mobile-exploration-study.md](ui-renewal/mobile-exploration-study.md)
+- [evidence/ui-renewal-2026-11-21/ur-07/spatial-exploration-01/review.md](evidence/ui-renewal-2026-11-21/ur-07/spatial-exploration-01/review.md)
+- [evidence/ui-renewal-2026-11-21/ur-07/spatial-exploration-01/verification.json](evidence/ui-renewal-2026-11-21/ur-07/spatial-exploration-01/verification.json)
 
 ## 判定の範囲
 

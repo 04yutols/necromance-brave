@@ -7,7 +7,7 @@ const signs = {
 };
 const investigationLabels = {SURVEY_STREET:'瓦礫の脇を調べる'};
 
-export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,mapDiagram,errors}) {
+export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,mapDiagram,errors,walkScene}) {
   function landmark(s) {
     const enemy=s.encounters[0];
     const art=enemyArt[enemy?.visibleSpeciesId];
@@ -48,13 +48,13 @@ export function createPrototypeFieldPanels({esc,btn,note,scene,image,enemyArt,ma
         <h1>${esc(s.site.label)}</h1>
         <div class="cycle-field-resources" aria-label="主人公の状態"><span>HP ${hp} / ${maxHp}</span><span>SP ${sp} / ${maxSp}</span></div>
       </div>
-      ${landmark(s)}
+      ${s.explorationStyle==='walk'?walkScene.render(s):landmark(s)}
       <div class="cycle-pad">
         ${s.safe?`<div class="cycle-field-services">
           ${btn('ここで手当てする',{kind:'RECOVER'})}
           ${btn('死霊の編成',{kind:'OPEN_ROSTER'})}
         </div>`:''}
-        ${paths(s)}
+        ${s.explorationStyle==='walk'?'':paths(s)}
         <details><summary>街道の地図</summary>
           <div class="cycle-field-map-legend"><span>現在地</span><span>訪問済み</span><span>未踏</span></div>
           ${mapDiagram(s)}
