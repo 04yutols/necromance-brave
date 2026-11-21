@@ -1,0 +1,10 @@
+{
+  "build": "node scripts/sync-necromance-provenance.mjs --write && npm run build -w @necromance/ui-client",
+  "server": "npm run preview -w @necromance/ui-client -- --port 4237 --strictPort",
+  "browserChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/run/field-check.cjs http://127.0.0.1:4237 dist/necromance-verification/ur09-field-chromium-20261121-03 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/run/field-check.cjs http://127.0.0.1:4237 dist/necromance-verification/ur09-field-webkit-20261121-03 webkit"
+  },
+  "freshOutputRequired": true,
+  "existingTests": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4237 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur09-field-regression-20261121-02/report.json\" npm test -w @necromance/ui-client -- --reporter=list,json --workers=4 --output ../../dist/necromance-verification/ur09-field-regression-20261121-02/test-output tests/necromance-world.spec.ts tests/necromance-cycle-presentation.spec.ts tests/necromance-cycle-input.spec.ts tests/necromance-exploration.spec.ts tests/necromance-preparation.spec.ts tests/necromance-results.spec.ts tests/necromance-device-accessibility.spec.ts"
+}

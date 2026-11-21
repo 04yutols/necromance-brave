@@ -70,16 +70,21 @@ for(const [width,height] of [[320,568],[390,844]]){
         optional.status==='EXPIRED'?'期限が過ぎ':'先に回収');
       await expect(page.locator('[data-route-choice="shared-salvage"]')).toHaveCount(0);
     }
-    const ticksBefore=(await stored(page)).world!.tick,preview=await page.locator('[data-route-choice="D1_SAFE"]').innerText();
+    const ticksBefore=(await stored(page)).world!.tick;
+    await page.locator('[data-route-detail="D1_SAFE"]').click();
+    const preview=await page.getByRole('dialog',{name:'街道の退避場所'}).innerText();
+    await page.keyboard.press('Escape');
     await click(page,'.nb-frame-footer [data-primary-action]');const safe=await stored(page);
     expect(safe.expedition.siteId).toBe('D1_SAFE');expect(safe.combat?.phase).toBe('SETTLED');
-    expect(preview).toContain('世界時間 +'+(safe.world!.tick-ticksBefore)+' tick');
+    expect(preview.replace(/\s+/g,' ')).toContain('世界時間 +'+(safe.world!.tick-ticksBefore)+' tick');
     await prepare(page);await click(page,'.nb-frame-footer [data-primary-action]');
     expect((await stored(page)).expedition.siteId).toBe('D1_STREET');
     await route(page,'SURVEY_STREET');const surveyed=await stored(page),view=getNecromanceOpeningProgress(surveyed);
     expect(view.moves).toHaveLength(4);
     for(const m of view.moves)await expect(page.locator('[data-route-choice="'+m.id+'"]')).toHaveCount(1);
-    await page.getByText('確認済みの地図と帰路',{exact:true}).click();await screenshot(page,info,'map-and-alternatives');
+    await page.getByRole('region',{name:'冒険の状況'}).getByRole('button',{name:'マップ',exact:true}).click();
+    await expect(page.getByRole('dialog',{name:'確認済みの地図と帰路'})).toBeVisible();
+    await screenshot(page,info,'map-and-alternatives');
     const revision=surveyed.revision;await page.reload();expect((await stored(page)).revision).toBe(revision);
     await expect(page.locator('[data-route-choice="D1_GATE"]')).toHaveCount(1);
     await route(page,'D1_GATE');await route(page,'NBO_ENCOUNTER_GUARDIAN');await finish(page);
@@ -104,6 +109,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect(await map.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     await screenshot(page,info,'base-and-next-region');await route(page,'campaign-enable');await route(page,'campaign-enter');
     expect((await stored(page)).campaign!.active).toBe(true);
+    await expect(page.getByRole('region',{name:'現地の風景'}).locator('[data-run="campaign-descend"]')).toBeVisible();
     await expect(page.getByRole('region',{name:'部隊の現在資源'})).toBeVisible();
     await click(page,'.nb-frame-footer [data-primary-action]');expect((await stored(page)).campaign!.depth).toBeGreaterThan(1);
     await screenshot(page,info,'campaign-progress');expect(errors).toEqual([]);

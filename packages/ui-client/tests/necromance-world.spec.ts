@@ -137,7 +137,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   const claim = route('shared-salvage');
   await expect(claim).toHaveCount(1);
   await expect(route('world-talk')).toHaveCount(1);
-  await expect(route('world-talk')).toContainText('補給隊との接触');
+  await expect(route('world-talk')).toContainText('回収場の様子を聞く');
   const fieldNotices=await route('world-talk').count()+await notice.count();
   expect(fieldNotices).toBe(1);
   await expect(page.getByText('回収は補給隊が済ませました。', { exact: false })).toHaveCount(0);

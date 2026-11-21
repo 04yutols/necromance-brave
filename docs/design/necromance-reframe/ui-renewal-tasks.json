@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-21-ur09-map-1",
+  "revision": "2026-11-21-ur09-field-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1030,12 +1030,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/map-departure-01/review.md",
         "docs/design/necromance-reframe/ui-renewal/interaction-architecture.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/story-presentation-study.md",
+        "docs/design/necromance-reframe/ui-renewal/prototype-reading-growth-contract.md",
+        "docs/specs/necromance_story_runtime_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningView.ts",
         "packages/ui-client/src/necromance/OpeningChoices.ts",
-        "packages/ui-client/src/necromance/OpeningApp.ts"
+        "packages/ui-client/src/necromance/OpeningApp.ts",
+        "packages/ui-client/src/necromance/components/AbyssDescentComponent.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -1070,14 +1075,15 @@
       ],
       "evidence": [
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/verification.json"
       ],
       "remaining": [
-        "現地の風景から、確認済みの経路・調査対象・遭遇を選び、現地の現在地と決着後の復帰を正規保存で確認する",
         "本文の観測・表示・既読・中断と記録の往復を本番画面で保持する",
         "世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない"
       ],
-      "nextAction": "探索の風景に現在地から選べる移動・調査・遭遇を置く。魔物に近づく操作から確認を挟まず戦闘へ入り、決着後に同じ現地へ戻ることを検証する"
+      "nextAction": "序章と序盤の観測済み本文を拠点・現地の会話として表示し、閉じる・続きから読む・記録から読み返す操作を正規の既読と再開位置へ接続する"
     },
     {
       "id": "UR-10",

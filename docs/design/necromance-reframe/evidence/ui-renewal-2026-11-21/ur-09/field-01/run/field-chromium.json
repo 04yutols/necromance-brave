@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "engine": "chromium",
+  "checks": [
+    "empty-ground-and-local-map-are-read-only",
+    "one-tap-on-the-visible-monster-enters-battle",
+    "victory-and-reload-return-to-the-same-site-with-one-unresolved-body",
+    "reload-opens-a-visited-safe-point-at-its-own-scene",
+    "survey-shows-only-the-four-runtime-paths-within-a-small-screen",
+    "route-details-restore-the-same-sign-and-movement-commits-once",
+    "retreat-follows-the-saved-field-location-without-a-victory-choice"
+  ],
+  "errors": [],
+  "revisions": {
+    "entry": 2,
+    "encounter": 3,
+    "victory": 11,
+    "safe": 13,
+    "surveyed": 15,
+    "gate": 16,
+    "retreated": 18
+  }
+}

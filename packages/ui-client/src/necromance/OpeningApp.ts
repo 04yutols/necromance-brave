@@ -1,5 +1,5 @@
 import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector } from '@necromance/core-runtime';
+import { getNecromanceOpeningProgress, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback, committedBattleCues, describeBattleCue } from './BattlePlayback.js';
@@ -257,7 +257,7 @@ async function load(restoreFocus = false) {
       if (loaded?.presentation?.narrative?.cursor) {
         tab = 'quests';
         values.questCategory = 'story';
-      } else if (loaded?.campaign?.active || loaded?.expedition.location === 'FIELD') tab = 'explore';
+      } else if (loaded && !atDepartureHub(loaded)) tab = 'explore';
     }
   } catch {
     save = undefined;
@@ -472,7 +472,7 @@ function openTravelDetail(current: NecromanceSave, opener: HTMLButtonElement, id
   const choice = travelChoice(current, id);
   if (!choice) return;
   const preview = explorationPreview(current, choice.operation);
-  const currentLocation = root.querySelector('[data-exploration-location]')?.textContent ?? '';
+  const currentLocation = getNecromanceOpeningProgress(current).location.label;
   const label = current.expedition.siteId === 'B0' ? '出発する' : 'ここへ進む';
   const elapsed = preview.ticks === null ? '' : preview.ticks === 0 ? '経過なし' : '+' + preview.ticks + ' tick';
   openDetail(opener, choice.title, `

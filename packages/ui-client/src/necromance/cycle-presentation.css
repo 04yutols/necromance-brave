@@ -1,7 +1,7 @@
 /* GC-07: scoped presentation for the canonical opening UI. Legacy screens keep their own skin. */
 #nb-opening { --nc-safe-top:max(env(safe-area-inset-top,0px),var(--nb-safe-top,0px)); grid-template-rows:minmax(max(calc(2rem + var(--nc-safe-top)),6dvh),auto) minmax(0,1fr) auto; --nc-paper:#eee7d7; --nc-ink:#101b20; --nc-line:#405358; --nc-gold:#dbc08c; --nc-green:#9bc6b6; background:#101b20; }
 #nb-opening .nb-frame-header.nb-zero-header { height:auto; min-height:0; box-sizing:border-box; padding:max(2px,var(--nc-safe-top)) 8px 2px; gap:4px 8px; flex-wrap:wrap; letter-spacing:0; }
-#nb-opening .nb-zero-header-left { display:grid; gap:0; min-width:0; max-width:100%; flex:1 0 7rem; }
+#nb-opening .nb-zero-header-left { display:grid; gap:0; min-width:0; max-width:100%; flex:1 0 clamp(5.625rem,30vw,7rem); }
 #nb-opening .nb-header-gem { display:none; }
 #nb-opening .nb-frame-header .nb-zero-header-title { font-size:clamp(.6875rem,3.1vw,.875rem); line-height:1.25; letter-spacing:0; white-space:normal; }
 #nb-opening .nb-zero-header-meta { font:.625rem/1.2 var(--ui-font,sans-serif); white-space:nowrap; }
@@ -144,10 +144,34 @@
 #nb-opening .nc-result-card, #nb-opening .nc-result-history, #nb-opening .nc-battle-result { background:#18292d; border-color:#52605b; box-shadow:none; }
 #nb-opening .nc-choice-list { gap:8px; }
 #nb-opening button.nc-choice { border-radius:6px; background:#1a2c31; padding:10px; gap:5px; }
-#nb-opening button.nc-choice:has(.nc-choice-kind) { border-left:3px solid #698b82; }
 #nb-opening .nc-choice strong { font-size:0.9375rem; }
-#nb-opening .nc-travel-choice { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px; }
-#nb-opening .nc-travel-choice > button[data-route-detail] { min-width:52px;min-height:44px;align-self:start; }
+#nb-opening .nc-field-bar { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; justify-content:space-between; }
+#nb-opening .nc-field-bar p { margin:0; font-size:.75rem; line-height:1.4; color:var(--nc-green); }
+#nb-opening .nc-field-bar .nc-known-map { min-width:64px; text-align:center; }
+#nb-opening .nc-field-landscape { position:relative; isolation:isolate; border:1px solid #64706f; border-radius:8px; overflow:hidden; background:#1f2b2c; }
+#nb-opening .nc-field-landscape .nc-scenery-banner { position:absolute; inset:0; z-index:-2; height:100%; border:0; }
+#nb-opening .nc-field-landscape::after { content:''; position:absolute; inset:35% 0 0; z-index:-1; background:linear-gradient(transparent,#101a1dd9); }
+#nb-opening .nc-field-markers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:end; gap:10px; min-height:176px; padding:36px 8px 8px; }
+#nb-opening .nc-field-marker { min-width:0; display:grid; align-items:end; gap:4px; }
+#nb-opening .nc-field-marker:has([data-route-detail]) { grid-template-columns:minmax(0,1fr) auto; }
+#nb-opening .nc-field-marker[data-landmark="D1_GATE"] { grid-column:1 / -1; width:65%; justify-self:center; }
+#nb-opening .nc-field-marker[data-landmark="D1_SAFE"]:last-child { grid-column:1 / -1; width:65%; justify-self:start; }
+#nb-opening .nc-field-marker button { min-height:44px; padding:5px 6px; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-field-marker button[data-route-choice], #nb-opening .nc-field-marker [data-run] { min-width:0; gap:1px; width:100%; background:#18293af5; color:#f3eee1; border-color:#939d9c; }
+#nb-opening .nc-field-marker button strong { font-size:.81rem; line-height:1.35; }
+#nb-opening .nc-field-marker button[data-route-choice] span, #nb-opening .nc-field-marker button small { font-size:.69rem; line-height:1.3; }
+#nb-opening .nc-field-marker button small:empty { display:none; }
+#nb-opening .nc-field-marker button[data-route-detail] { min-width:44px; background:#102222ed; }
+#nb-opening .nc-field-marker[data-field-marker="inspect"] button[data-route-choice], #nb-opening .nc-field-marker[data-field-marker="inspect"] [data-run] { border-color:#d4b678; background:#332e22f5; }
+#nb-opening .nc-field-marker[data-field-marker="encounter"] button[data-route-choice], #nb-opening .nc-field-marker[data-field-marker="encounter"] [data-run] { border-color:#c47e72; background:#362729f5; }
+#nb-opening .nc-field-enemy { width:52px; height:40px; margin:-8px 4px -3px 0; align-self:center; fill:#c38d83; }
+#nb-opening .nc-field-enemy .art-metal { fill:#f6c2a1; }
+#nb-opening .nc-field-enemy .art-line, #nb-opening .nc-field-enemy .art-rib, #nb-opening .nc-field-enemy .art-light { fill:none; stroke:#2b2428; stroke-width:2; }
+#nb-opening .nc-field-return button.nc-choice { min-height:44px; padding:6px 10px; width:100%; }
+#nb-opening .nc-field-return button > span, #nb-opening .nc-field-return button:enabled > small { display:none; }
+#nb-opening .nc-exploration .nc-resource-actions { flex-wrap:wrap; }
+#nb-opening .nc-exploration .nc-resource-actions button { flex:1 1 9em; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-exploration .nc-party span { white-space:normal; overflow-wrap:anywhere; }
 #nb-opening:has(dialog.nb-bottom-sheet[open]) [data-opening-stage] { overflow:hidden; }
 #nb-opening .nb-sheet-body p { margin:0 0 12px;line-height:1.6; }
 #nb-opening .nb-sheet-body dl { display:grid;gap:6px;margin:0 0 12px; }
