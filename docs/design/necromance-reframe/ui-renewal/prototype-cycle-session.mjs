@@ -17,6 +17,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
   const results=new NecromanceResultsProjector(),trace=[];
   results.read(game);
   let battleStartEventSeq=1;
+  let inspectedSkillId=null;
   let baseRecovery = null;
   let seq=0,initializing=true,navigation,view=null,selectedSiteId=null,returnView=null,comparisonReturn=null,notice='',error='',selection={abilityId:null,targetId:null,directive:null},formation=[],auxiliaryStack=[],loadoutDraft=null,battleReturnView='BATTLE',growthTab='OVERVIEW';
   function resolveCommand(before, operation, actionSeq) {
@@ -113,15 +114,28 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
     const b=game.combat;if(!b||b.phase==='SETTLED')return null;
     const actor=b.participants.find(p=>p.id===hero()),enemy=b.participants.find(p=>p.role==='ENEMY');
     const targets=(abilityId,actorId=hero())=>b.participants.filter(alive).filter(p=>!abilityUnavailable(game,actorId,abilityId,p.id,false)).map(p=>({id:p.id,label:label(p.id),role:p.role}));
-    const abilities=['NRA_HERO_ATTACK','NRA_HERO_DEFEND',...game.progression.training.learned.filter(id=>!['NRA_HERO_ATTACK','NRA_HERO_DEFEND'].includes(id))].map(id=>({id,name:titleByAbility.get(id)?.name||id,description:titleByAbility.get(id)?.description||'',sp:Rules.ability(id).spCost,wait:Execution.wait(Rules.ability(id).nextWait,actor.stats.agi),targets:targets(id)}));
+    const abilities=game.progression.training.learned.map(id=>{
+      const rules=Rules.ability(id);
+      const legalTargets=targets(id);
+      const reason=abilityUnavailable(game,actor.id,id,legalTargets[0]?.id??actor.id);
+      return {id,name:titleByAbility.get(id)?.name||id,description:titleByAbility.get(id)?.description||'',
+        sp:rules.spCost,wait:Execution.wait(rules.nextWait,actor.stats.agi),targetType:rules.target,effect:rules.effect,
+        targets:legalTargets,blockedReason:legalTargets.length?reason:reason&&reason!=='INVALID_TARGET'?reason:'TARGET_UNAVAILABLE'};
+    });
     const encounters=game.story.encounters[b.encounterId],origin=encounters&&Opening.encounter(encounters.definitionId).origin;
     return {phase:b.phase,activeId:b.activeId,heroId:hero(),enemyId:enemy.id,enemyLabel:origin==='UNKNOWN'?'番獣':Rules.species(b.definition.speciesId).skeletonDefinition.nameJa,enemySpeciesId:origin==='UNKNOWN'?null:b.definition.speciesId,
       participants:b.participants.map(p=>({id:p.id,role:p.role,label:label(p.id),stats:p.stats,resource:game.inventory.resourcesByOwner[p.id],alive:alive(p),nextAt:p.nextAt,tieKey:p.tieKey})),
-      telegraph:b.control.enemyIntent?{...b.control.enemyIntent,targetLabel:label(b.control.enemyIntent.targetId)}:null,count:b.count,abilities,selection:structuredClone(selection),pendingDirective:b.control.pendingDirective,
+      telegraph:b.control.enemyIntent?{...b.control.enemyIntent,targetLabel:label(b.control.enemyIntent.targetId)}:null,count:b.count,abilities,inspectedSkillId,selection:structuredClone(selection),pendingDirective:b.control.pendingDirective,
       selectedActionReason:selection.abilityId&&selection.targetId?abilityUnavailable(game,hero(),selection.abilityId,selection.targetId):null,
       recentActions:game.events.outbox.filter(e=>e.kind==='ACTION_RESOLVED'&&e.seq>=battleStartEventSeq).slice(-4).map(e=>({actor:label(e.payload.actorId),ability:titleByAbility.get(e.payload.abilityId)?.name||({SKIP:'行動できない',HEAVY:'強撃',HEX:'呪詛',ENEMY_ATTACK:'攻撃'})[e.payload.abilityId]||'行動',damage:e.payload.damage??0})),
       directives:b.participants.filter(p=>p.role==='UNDEAD'&&alive(p)).map(p=>({id:p.id,name:label(p.id),prediction:predictNecromanceUndeadAction(game,p.id),abilities:[Rules.species(game.actors.undeadById[p.id].origin.speciesId).abilityId].map(id=>({id,name:titleByAbility.get(id)?.name||id,sp:Rules.ability(id).spCost,targets:targets(id,p.id)}))})),
       actionCount:b.actionCount,retreatReason:available({kind:'RETREAT'}),actorStats:actor.stats};
+  }
+  function act(abilityId,targetId,directive=null) {
+    command({kind:'ACT_TACTICAL',abilityId,targetId,directive,policyChanges:{}});
+    selection={abilityId:null,targetId:null,directive:null};
+    inspectedSkillId=null;
+    view=game.combat.phase==='SETTLED'?'RESULT':'BATTLE';
   }
   function snapshot(){
     navigation.replaceDisplayData(navigationData());const p=progress(),nav=navigation.snapshot(),item=selectedItem(),projection=results.read(game),safe=game.expedition.location==='SAFE';
@@ -203,15 +217,30 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       }
       else if(input.kind==='START_BATTLE'&&stage==='ENCOUNTER_CONFIRM'){enterBattle(selectedSiteId);}
       else if(input.kind==='BATTLE_PANEL'&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(stage)){if(input.panel==='BATTLE_STATUS')battleReturnView=stage;if(!['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(input.panel))throw Error('WRONG_VIEW');view=input.panel;}
-      else if(input.kind==='CLOSE_COMBAT_PANEL'&&['SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage)){
+      else if(input.kind==='CLOSE_COMBAT_PANEL'&&['SKILLS','SKILL_DETAIL','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage)){
         selection={abilityId:null,targetId:null,directive:null};
+        inspectedSkillId=null;
         view='BATTLE';
       }
-      else if(input.kind==='SELECT_ABILITY'&&['SKILLS','BATTLE'].includes(stage)){
+      else if(input.kind==='INSPECT_SKILL'&&stage==='SKILLS'){
+        if(!battleProjection().abilities.some(ability=>ability.id===input.id))throw Error('ABILITY_UNAVAILABLE');
+        inspectedSkillId=input.id;
+        view='SKILL_DETAIL';
+      }
+      else if(input.kind==='USE_SKILL'&&stage==='SKILLS'){
+        const ability=battleProjection().abilities.find(ability=>ability.id===input.id);
+        if(!ability||ability.blockedReason)throw Error(ability?.blockedReason||'ABILITY_UNAVAILABLE');
+        if(ability.targets.length!==1)throw Error('TARGET_SELECTION_REQUIRED');
+        act(ability.id,ability.targets[0].id);
+      }
+      else if(input.kind==='SELECT_ABILITY'&&['SKILLS','SKILL_DETAIL','BATTLE'].includes(stage)){
         const ability=battleProjection().abilities.find(a=>a.id===input.id);
         if(!ability)throw Error('ABILITY_UNAVAILABLE');
         const currentTarget=selection.abilityId===ability.id&&ability.targets.find(target=>target.id===selection.targetId);
-        selection={...selection,abilityId:ability.id,targetId:(currentTarget||ability.targets[0])?.id||null};
+        // With several targets, require a fresh choice before confirming.
+        const target=currentTarget||(ability.targets.length===1?ability.targets[0]:null);
+        selection={...selection,abilityId:ability.id,targetId:target?.id||null};
+        inspectedSkillId=null;
         view='TARGET';
       }
       else if(input.kind==='SELECT_TARGET'&&stage==='TARGET'){const a=battleProjection().abilities.find(a=>a.id===selection.abilityId);if(!a?.targets.some(t=>t.id===input.id))throw Error('TARGET_UNAVAILABLE');selection.targetId=input.id;}
@@ -219,7 +248,7 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       else if(input.kind==='CLEAR_DIRECTIVE'&&stage==='TARGET'){selection.directive=null;}
       else if(input.kind==='ACT'&&['BATTLE','TARGET'].includes(stage)){
         const abilityId=stage==='TARGET'?selection.abilityId:input.abilityId,targetId=stage==='TARGET'?selection.targetId:abilityId==='NRA_HERO_DEFEND'?hero():game.combat.participants.find(p=>p.role==='ENEMY').id;
-        command({kind:'ACT_TACTICAL',abilityId,targetId,directive:stage==='TARGET'?selection.directive:null,policyChanges:{}});selection={abilityId:null,targetId:null,directive:null};view=game.combat.phase==='SETTLED'?'RESULT':'BATTLE';
+        act(abilityId,targetId,stage==='TARGET'?selection.directive:null);
       }
       else if(input.kind==='RETREAT_CONFIRM'&&stage==='BATTLE_STATUS'){view='RETREAT_CONFIRM';}
       else if(input.kind==='RETREAT'&&stage==='RETREAT_CONFIRM'){command({kind:'RETREAT'});view='RESULT';selection={abilityId:null,targetId:null,directive:null};}
@@ -293,7 +322,8 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
         else if(stage==='ROSTER'){view=['HUB','MAP','PREPARATION'].includes(returnView)?null:returnView;formation=[...game.ownership.deployedIds];}
         else if(stage==='UPGRADE_CONFIRM')view=null;
         else if(stage==='RETURN_CONFIRM'||stage==='ENCOUNTER_CONFIRM')view=returnView;
-        else if(stage==='SKILLS'){selection={abilityId:null,targetId:null,directive:null};view='BATTLE';}
+        else if(stage==='SKILLS'){selection={abilityId:null,targetId:null,directive:null};inspectedSkillId=null;view='BATTLE';}
+        else if(stage==='SKILL_DETAIL'){inspectedSkillId=null;view='SKILLS';}
         else if(['BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage))view=stage==='RETREAT_CONFIRM'?'BATTLE_STATUS':battleReturnView;
         else if(stage==='TARGET')view='SKILLS';else if(stage==='DIRECTIVE')view='TARGET';else throw Error('NO_BACK_TARGET');
       }

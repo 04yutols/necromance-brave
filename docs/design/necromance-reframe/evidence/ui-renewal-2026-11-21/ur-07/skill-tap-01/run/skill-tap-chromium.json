@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "engine": "chromium",
+  "checks": [
+    "details-are-discoverable-and-read-only-on-the-same-battlefield",
+    "use-and-details-remain-separate-at-200-percent-text",
+    "one-press-casts-the-unique-target-and-resolves-once-without-a-confirmation",
+    "victory-body-choice-and-return-keep-the-existing-rewards",
+    "multiple-targets-require-a-choice-and-unequipped-skills-cannot-be-cast",
+    "details-can-deliberately-open-the-draft-for-one-undead-directive"
+  ],
+  "layouts": [
+    {
+      "name": "quick-320",
+      "scene": true,
+      "panel": true,
+      "horizontalOverflow": false,
+      "separateTapTargets": true
+    },
+    {
+      "name": "detail-320",
+      "scene": true,
+      "panel": true,
+      "horizontalOverflow": false,
+      "separateTapTargets": null
+    },
+    {
+      "name": "quick-390",
+      "scene": true,
+      "panel": true,
+      "horizontalOverflow": false,
+      "separateTapTargets": true
+    },
+    {
+      "name": "quick-320-text200",
+      "scene": true,
+      "panel": true,
+      "horizontalOverflow": false,
+      "separateTapTargets": true
+    },
+    {
+      "name": "detail-320-text200",
+      "scene": true,
+      "panel": true,
+      "horizontalOverflow": false,
+      "separateTapTargets": null
+    },
+    {
+      "name": "target-320",
+      "scene": true,
+      "panel": true,
+      "horizontalOverflow": false,
+      "separateTapTargets": null
+    }
+  ],
+  "errors": []
+}

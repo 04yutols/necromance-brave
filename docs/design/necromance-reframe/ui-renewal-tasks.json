@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-21-ur07-combat-panel-1",
+  "revision": "2026-11-21-ur07-skill-tap-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -854,7 +854,8 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -919,7 +920,9 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/verification.json"
       ],
       "remaining": [
         "本人の画面評価と無助言の初見評価を区別する",
@@ -931,9 +934,10 @@
         "戦闘では、本人の手番と敵・死霊の自動行動、技・対象・指示の画面往復、決着後に同じ現地へ戻る流れを本人・初見で確認する",
         "戦闘の手番と予兆、勝利と帰還の報酬・身体選択を通常の縦画面にまとめた。修正後の本人・初見での理解を記録する。死霊化の確率化は既存正規仕様からの変更として、率・失敗時・開幕進行・再生契約を決める",
         "戦利品から武具比較へ進み帰還成果へ戻る導線は、本人から操作できたとの確認を得た。装備候補と比較・装着の一画面化はUR-10へ引き継ぐ",
-        "本人の試遊で指摘された技選択時の画面切り替えを、戦場を残した下部パネルへ変更した。実機と無助言初見で、技選択・対象・確定のテンポを再評価する"
+        "本人の試遊で指摘された技選択時の画面切り替えを、戦場を残した下部パネルへ変更した。実機と無助言初見で、技選択・対象・確定のテンポを再評価する",
+        "合法な対象が一つの技を主ボタンで即時発動し、詳細だけを読むボタンを隣に置いた。誤タップ、詳細の発見、複数対象の選択を実機と無助言初見で再評価する"
       ],
-      "nextAction": "下部パネルで技を確定するまでのテンポと対象の理解をiPhone Safariおよび無助言初見で確認し、開閉・フォーカス・確定をUR-08とUR-11へ引き継ぐ"
+      "nextAction": "技の一押し発動と詳細を見る操作の区別、対象が複数の技の判断をiPhone Safariおよび無助言初見で確認し、UR-08・UR-11へ渡す"
     },
     {
       "id": "UR-08",
@@ -1182,7 +1186,8 @@
         "予兆・行動順・味方状態・対象・費用・待ち・指示を読める",
         "主人公手番で止まり、確定後は敵/死霊が自動で進み、追加の次へ操作を求めない",
         "指示上限と一形態・費用・解除・保存再開を正規Runtimeで保持する",
-        "技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する"
+        "技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する",
+        "対象が一つの技はワンタップで確定し、効果を読む操作は手番を進めない。複数対象と死霊への限定指示は同じ戦場で明示して確定する"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -1195,7 +1200,8 @@
         "予兆・行動順・味方状態・対象・費用・待ち・指示を読める",
         "主人公手番で止まり、確定後は敵/死霊が自動で進み、追加の次へ操作を求めない",
         "指示上限と一形態・費用・解除・保存再開を正規Runtimeで保持する",
-        "技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する"
+        "技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する",
+        "対象が一つの技はワンタップで確定し、効果を読む操作は手番を進めない。複数対象と死霊への限定指示は同じ戦場で明示して確定する"
       ],
       "nextAction": "新しい戦闘構成を正規CTBと既存演出に接続する"
     },

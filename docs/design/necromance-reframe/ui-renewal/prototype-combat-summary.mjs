@@ -21,13 +21,38 @@ export function createPrototypeCombatSummary({esc,btn,row,note,sheet,baseRecover
     </div>`;
   }
   const actionCost=a=>a.sp+' SP / 次の手番まで '+a.wait+' CTB';
+  const targetName=(s,target)=>target.role==='ENEMY'?s.battle.enemyLabel:target.label;
   function skillList(s) {
     const {abilities,directives}=s.battle;
     const choices=directives.length?abilities:abilities.filter(a=>!['NRA_HERO_ATTACK','NRA_HERO_DEFEND'].includes(a.id));
     return `<div class="cycle-pad cycle-combat-choice">
-      <div class="cycle-combat-actions">${choices.map(a=>
-        btn(a.name+'　'+actionCost(a),{kind:'SELECT_ABILITY',id:a.id},false,!a.targets.length)).join('')||note('攻撃と防御は戦闘画面から使えます。')}
+      <div class="cycle-combat-actions">${choices.map(a=>{
+        const direct=a.targets.length===1;
+        const action=direct?'を使う':a.targets.length>1?'の対象を選ぶ':'';
+        return `<div class="cycle-skill-option">
+          ${btn(a.name+action+'　'+a.sp+' SP',{kind:direct?'USE_SKILL':'SELECT_ABILITY',id:a.id},direct,Boolean(a.blockedReason))}
+          ${btn('詳細',{kind:'INSPECT_SKILL',id:a.id},false,false,undefined,a.name+'の詳細')}
+        </div>`;
+      }).join('')||note('攻撃と防御は戦闘画面から使えます。')}
       </div>
+    </div>`;
+  }
+  function skillDetail(s,message,errors) {
+    const a=s.battle.abilities.find(ability=>ability.id===s.battle.inspectedSkillId);
+    if(!a)return '';
+    const scope={SELF:'自分',ENEMY:'敵1体',ALLY:'味方1体',DEPLOYED_UNDEAD:'配備中の死霊1体'}[a.targetType];
+    const target=a.targets.length===1?targetName(s,a.targets[0]):scope;
+    const effect={
+      BIND:'拘束が効くと、敵の行動を遅らせ、出ている予兆を中断できます。',
+      GUARD:'対象が受けるダメージを軽減します。'
+    }[a.effect];
+    return `<div class="cycle-pad cycle-combat-choice">
+      <p class="cycle-combat-cost">${esc(actionCost(a))}</p>
+      ${row('対象',target)}
+      ${a.description?note(a.description):''}
+      ${effect?note(effect):''}
+      ${a.blockedReason?message(errors[a.blockedReason]||'今はこの技を使えません。'):
+        s.battle.directives.length?btn('対象と指示を設定',{kind:'SELECT_ABILITY',id:a.id}):''}
     </div>`;
   }
   function targetChoice(s,message,errors) {
@@ -37,12 +62,11 @@ export function createPrototypeCombatSummary({esc,btn,row,note,sheet,baseRecover
     const directive=b.selection.directive;
     const actor=b.directives.find(u=>u.id===directive?.actorId);
     const ability=actor?.abilities.find(a=>a.id===directive?.abilityId);
-    const targetName=t=>t.role==='ENEMY'?b.enemyLabel:t.label;
     return `<div class="cycle-pad cycle-combat-choice">
       ${selected?`<p class="cycle-combat-cost">${esc(actionCost(selected))}</p>`:''}
-      ${target?row('対象',targetName(target)):''}
-      ${selected?.targets.length>1?`<div class="cycle-combat-actions" aria-label="対象を選ぶ">
-        ${selected.targets.map(t=>btn(targetName(t),{kind:'SELECT_TARGET',id:t.id},false,false,t.id===b.selection.targetId)).join('')}
+      ${target&&selected.targets.length===1?row('対象',targetName(s,target)):''}
+      ${selected?.targets.length>1?`<div class="cycle-combat-actions cycle-target-options" role="group" aria-label="対象を選ぶ">
+        ${selected.targets.map(t=>btn(targetName(s,t),{kind:'SELECT_TARGET',id:t.id},false,false,t.id===b.selection.targetId)).join('')}
       </div>`:''}
       ${b.selectedActionReason?message(errors[b.selectedActionReason]||'今はこの技を使えません。'):''}
       ${actor&&ability?row('添える指示',actor.name+' / '+ability.name+' / '+ability.sp+' SP'):''}
@@ -120,5 +144,5 @@ export function createPrototypeCombatSummary({esc,btn,row,note,sheet,baseRecover
       ${btn('死霊の編成を整える',{kind:'OPEN_ROSTER'})}
     </div>`;
   }
-  return {battleStatus,skillList,targetChoice,actionLog,battleHistory,battleResult,battleFooter,journeyResult};
+  return {battleStatus,skillList,skillDetail,targetChoice,actionLog,battleHistory,battleResult,battleFooter,journeyResult};
 }

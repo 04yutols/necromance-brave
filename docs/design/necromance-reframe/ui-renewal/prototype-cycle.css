@@ -387,6 +387,11 @@
 .cycle-combat-actions {display:grid;gap:6px;margin-top:8px}
 .cycle-combat-actions button {text-align:left}
 .cycle-combat-actions button[aria-pressed="true"] {border-color:var(--gold);color:var(--gold)}
+.cycle-skill-option {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cycle-frame .cycle-skill-option button {touch-action:manipulation}
+.cycle-frame .cycle-skill-option button:last-child {min-width:52px;text-align:center}
+.cycle-target-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-target-options {grid-template-columns:minmax(0,1fr)}
 .cycle-frame[style*="--cycle-scale: 2"] .cycle-combat-status,
 .cycle-frame[style*="--cycle-scale: 2"] .cycle-combat-choice {padding-inline:10px}
 .cycle-frame[style*="--cycle-scale: 2"] .cycle-combat-status .cycle-resource-limit {display:none}
@@ -401,6 +406,7 @@
 .cycle-frame[data-compact-battle="true"][style*="--cycle-scale: 2"] .cycle-header small {display:none}
 .cycle-frame[data-compact-battle="true"][style*="--cycle-scale: 2"] .battle-commands {grid-template-columns:repeat(2,minmax(0,1fr))}
 .cycle-frame[data-compact-battle="true"][style*="--cycle-scale: 2"] .cycle-combat-latest {display:none}
+.cycle-frame[data-combat-panel-open="true"][style*="--cycle-scale: 2"] .cycle-enemy-health {display:none}
 .cycle-player.is-targeted .cycle-hero,
 .cycle-battle-ally.is-targeted .cycle-undead,
 .cycle-enemy.is-targeted {filter:drop-shadow(0 0 4px #ffd17b) drop-shadow(0 0 6px #ffd17b)}

@@ -11,8 +11,8 @@ const assets=JSON.parse(document.getElementById('prototype-assets').textContent)
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 for(const [key,data]of Object.entries(assets.images)){const match=/^data:([^;]+);base64,(.*)$/.exec(data);if(!match)throw Error('Invalid prototype art');const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));assets.images[key]=URL.createObjectURL(new Blob([bytes],{type:match[1]}));}
 const slots={WEAPON:'武器',HEAD:'頭防具',BODY:'胴防具',ARM:'腕防具',ACCESSORY:'装飾品'},rarities={COMMON:'標準',RARE:'希少',EPIC:'極上',FLOOR_UNIQUE:'秘宝'};
-const names={TITLE:'タイトル',OPENING_SCENE:'序章',OPENING_OBJECTIVE:'旅の目的',SUSPENDED:'中断中',WORLD:'補給隊・携行薬',WORLD_BUY_CONFIRM:'購入の確認',WORLD_TREAT_CONFIRM:'手当ての確認',WORLD_SALVAGE_CONFIRM:'回収の確認',JOURNAL:'目的と記録',STORY:'物語',GROWTH:'主人公の成長',LOADOUT_CONFIRM:'技セットの確認',HUB:'拠点',MAP:'マップ',PREPARATION:'出発前の準備',ITEM_COMPARE:'武具の比較',INVENTORY:'所持している品',FIELD:'探索',SAFE:'安全点',FIELD_MAP:'マップ',MOVE_CONFIRM:'移動先の確認',ENCOUNTER_CONFIRM:'遭遇',BATTLE:'戦闘',SKILLS:'技を選ぶ',TARGET:'行動を決める',DIRECTIVE:'指示を添える',BATTLE_STATUS:'戦況',RETREAT_CONFIRM:'撤退の確認',RESULT:'戦闘の結果',RETURN_CONFIRM:'帰還の確認',JOURNEY_RESULT:'帰還の成果',ROSTER:'死霊の編成',UPGRADE_CONFIRM:'強化の確認'};
-const errors={GROWTH_REQUIRED:'習得には勇者と死霊術の両方の成長が必要です。',LESSON_ALREADY_LEARNED:'この技は習得済みです。',DUPLICATE_LOADOUT:'別の枠へセットしています。先にそちらを外してください。',INELIGIBLE_LOADOUT:'現在の中核ではセットできません。',INVALID_LOADOUT:'勇者の技は二つまでです。',SAFE_POINT_REQUIRED:'安全点で変更できます。',NOT_LEARNED:'まだ習得していません。',OWNERSHIP_FULL:'所持している死霊が12体です。素材か見送りを選んでください。',INVALID_FORMATION:'配備できる死霊は3体までです。',INSUFFICIENT_REMNANTS:'研究残滓が足りません。',INSUFFICIENT_COL:'所持金が足りません。',RECONSTRUCTION_REQUIRED:'離散した死霊を再構成するか、編成から外してください。',RECOVERY_REQUIRED:'主人公を回復してから出発してください。',INSUFFICIENT_OWN_SP:'SPが足りません。',NOT_ON_EXPEDITION:'今は帰還できません。',ACQUISITION_CHOICE_REQUIRED:'先に身体の扱いを選んでください。',AUTOMATIC_IN_PROGRESS:'行動を処理しています。',TARGET_UNAVAILABLE:'選んだ対象がいません。選び直してください。'};
+const names={TITLE:'タイトル',OPENING_SCENE:'序章',OPENING_OBJECTIVE:'旅の目的',SUSPENDED:'中断中',WORLD:'補給隊・携行薬',WORLD_BUY_CONFIRM:'購入の確認',WORLD_TREAT_CONFIRM:'手当ての確認',WORLD_SALVAGE_CONFIRM:'回収の確認',JOURNAL:'目的と記録',STORY:'物語',GROWTH:'主人公の成長',LOADOUT_CONFIRM:'技セットの確認',HUB:'拠点',MAP:'マップ',PREPARATION:'出発前の準備',ITEM_COMPARE:'武具の比較',INVENTORY:'所持している品',FIELD:'探索',SAFE:'安全点',FIELD_MAP:'マップ',MOVE_CONFIRM:'移動先の確認',ENCOUNTER_CONFIRM:'遭遇',BATTLE:'戦闘',SKILLS:'技を選ぶ',SKILL_DETAIL:'技の詳細',TARGET:'行動を決める',DIRECTIVE:'指示を添える',BATTLE_STATUS:'戦況',RETREAT_CONFIRM:'撤退の確認',RESULT:'戦闘の結果',RETURN_CONFIRM:'帰還の確認',JOURNEY_RESULT:'帰還の成果',ROSTER:'死霊の編成',UPGRADE_CONFIRM:'強化の確認'};
+const errors={GROWTH_REQUIRED:'習得には勇者と死霊術の両方の成長が必要です。',LESSON_ALREADY_LEARNED:'この技は習得済みです。',DUPLICATE_LOADOUT:'別の枠へセットしています。先にそちらを外してください。',INELIGIBLE_LOADOUT:'現在の中核ではセットできません。',INVALID_LOADOUT:'勇者の技は二つまでです。',SAFE_POINT_REQUIRED:'安全点で変更できます。',NOT_LEARNED:'まだ習得していません。',OWNERSHIP_FULL:'所持している死霊が12体です。素材か見送りを選んでください。',INVALID_FORMATION:'配備できる死霊は3体までです。',INSUFFICIENT_REMNANTS:'研究残滓が足りません。',INSUFFICIENT_COL:'所持金が足りません。',RECONSTRUCTION_REQUIRED:'離散した死霊を再構成するか、編成から外してください。',RECOVERY_REQUIRED:'主人公を回復してから出発してください。',INSUFFICIENT_OWN_SP:'SPが足りません。',NOT_EQUIPPED:'使う技にセットされていません。',TARGET_SELECTION_REQUIRED:'この技の対象を選んでください。',NOT_ON_EXPEDITION:'今は帰還できません。',ACQUISITION_CHOICE_REQUIRED:'先に身体の扱いを選んでください。',AUTOMATIC_IN_PROGRESS:'行動を処理しています。',TARGET_UNAVAILABLE:'選んだ対象がいません。選び直してください。'};
 let session, timer = null, automaticCount = 0, scale = 1, interruptedFocus = null, combatOpener = null;
 let openingBackgroundOpen = false;
 let walkPosition, queuedWalk=null, lastTouchInput=null;
@@ -20,7 +20,7 @@ const walkDuration=280;
 const scrollByView = new Map();
 const showSessionControls = build.entryMode !== 'cycle';
 const viewsWithoutBack = ['TITLE','SUSPENDED','HUB','FIELD','SAFE','BATTLE','RESULT','JOURNEY_RESULT'];
-const btn=(label,input,primary=false,disabled=false,pressed)=>`<button type="button" ${primary?'class="primary"':''} data-input="${esc(JSON.stringify(input))}" ${disabled?'disabled':''}${pressed===undefined?'':' aria-pressed="'+pressed+'"'}>${esc(label)}</button>`;
+const btn=(label,input,primary=false,disabled=false,pressed,accessibleName)=>`<button type="button" ${primary?'class="primary"':''} data-input="${esc(JSON.stringify(input))}" ${disabled?'disabled':''}${pressed===undefined?'':' aria-pressed="'+pressed+'"'}${accessibleName?' aria-label="'+esc(accessibleName)+'"':''}>${esc(label)}</button>`;
 const row=(label,value)=>`<div class="cycle-row"><span>${esc(label)}</span><b>${esc(value)}</b></div>`;
 const note=text=>`<p class="cycle-note">${esc(text)}</p>`;
 const message=text=>`<p class="cycle-message" role="status">${esc(text)}</p>`;
@@ -42,7 +42,7 @@ function baseRecoverySummary(s){
  return '<section class="cycle-list"><h2>拠点で回復</h2>'+s.baseRecovery.map(({name,before,after})=>
    row(name,'HP '+before.hp+' → '+after.hp+' / SP '+before.sp+' → '+after.sp)).join('')+'</section>';
 }
-const isBattle=s=>Boolean(s.battle)&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'].includes(s.view);
+const isBattle=s=>Boolean(s.battle)&&['BATTLE','SKILLS','SKILL_DETAIL','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'].includes(s.view);
 const enemyArt={NRS_WOLF:'wolf',NRS_SHELL:'shell-live',NRS_WISP:'wisp-live'};
 function sheet(id,title,content) {
  return `<dialog id="${id}" class="cycle-field-sheet" aria-labelledby="${id}-title">
@@ -121,6 +121,7 @@ function battleScene(s){
 function battle(s){const b=s.battle;if(!b)return '';const selected=b.abilities.find(a=>a.id===b.selection.abilityId);let detail='';
  if(build.compactCombat&&s.view==='SKILLS')return combatSummary.skillList(s);
  if(build.compactCombat&&s.view==='TARGET')return combatSummary.targetChoice(s,message,errors);
+ if(build.compactCombat&&s.view==='SKILL_DETAIL')return combatSummary.skillDetail(s,message,errors);
  if(s.view==='SKILLS')detail=`<div class="cycle-pad"><h2>技を選ぶ</h2><div class="cycle-list">${b.abilities.map(a=>`<section><h3>${esc(a.name)}</h3>${note(a.description)}${row('主人公の消費',a.sp+' SP')+row('次の行動まで',a.wait+' CTB')}${btn('対象を選ぶ',{kind:'SELECT_ABILITY',id:a.id},false,!a.targets.length)}</section>`).join('')}</div></div>`;
  else if(s.view==='TARGET')detail=`<div class="cycle-pad"><h2>${esc(selected?.name)}</h2>${note(selected?.description||'')}${row('主人公の消費',(selected?.sp||0)+' SP')}${selected?row('次の行動まで',selected.wait+' CTB'):''}${b.selectedActionReason?message(errors[b.selectedActionReason]||'今はこの技を使えません。'):''}<div class="cycle-list">${selected?.targets.map(t=>btn(t.label,{kind:'SELECT_TARGET',id:t.id},t.id===b.selection.targetId)).join('')||message('使える対象がいません。技を選び直してください。')}</div>${b.selection.directive?message('添える指示：'+s.owned.find(u=>u.individualId===b.selection.directive.actorId)?.name+(b.pendingDirective?'。実行待ちの指示を置き換えます。':'')):note(b.pendingDirective?'実行待ちの指示は維持します。':'添える指示はありません。')}${btn('指示を選ぶ',{kind:'BATTLE_PANEL',panel:'DIRECTIVE'},false,!b.directives.length)}${btn('状況を確認',{kind:'BATTLE_PANEL',panel:'BATTLE_STATUS'})}${btn('記録を読む',{kind:'OPEN_JOURNAL'})}${b.selection.directive?btn('添える指示を外す',{kind:'CLEAR_DIRECTIVE'}):''}</div>`;
  else if(s.view==='DIRECTIVE')detail=`<div class="cycle-pad"><h2>死霊の次の手番へ、一件</h2>${note('即時実行や追加の手番にはなりません。消費するSPは指示を受ける死霊のものです。')}<div class="cycle-list">${b.directives.flatMap(u=>u.abilities.flatMap(a=>a.targets.map(t=>`<section><h3>${esc(u.name)} / ${esc(a.name)}</h3>${row('対象',t.label)}${row('死霊の消費',a.sp+' SP')}${btn('この指示を添える',{kind:'ATTACH_DIRECTIVE',actorId:u.id,abilityId:a.id,targetId:t.id},false,a.sp>(s.owned.find(p=>p.individualId===u.id)?.resource.sp||0))}</section>`))).join('')||message('今、指示できる死霊はいません。')}</div></div>`;
@@ -231,10 +232,11 @@ function footer(s){const v=s.view,b=s.battle;
  if(v==='JOURNEY_RESULT')return btn('拠点で次の準備へ',{kind:'CLOSE_JOURNEY'},true);
  return btn('戻る',{kind:'BACK'},true);
 }
-const combatPanelNames={SKILLS:'技を選ぶ',TARGET:'技の確認',DIRECTIVE:'死霊への指示',BATTLE_STATUS:'戦況',RETREAT_CONFIRM:'撤退'};
+const combatPanelNames={SKILLS:'技を選ぶ',SKILL_DETAIL:'技の詳細',TARGET:'技の確認',DIRECTIVE:'死霊への指示',BATTLE_STATUS:'戦況',RETREAT_CONFIRM:'撤退'};
 function combatPanel(s){
  const first=s.view==='SKILLS';
- const title=s.view==='TARGET'?s.battle.abilities.find(a=>a.id===s.battle.selection.abilityId)?.name:combatPanelNames[s.view];
+ const skillId=s.view==='SKILL_DETAIL'?s.battle.inspectedSkillId:s.view==='TARGET'?s.battle.selection.abilityId:null;
+ const title=s.battle.abilities.find(a=>a.id===skillId)?.name||combatPanelNames[s.view];
  const close=first?btn('閉じる',{kind:'BACK'}):btn('閉じる',{kind:'CLOSE_COMBAT_PANEL'});
  const confirm=['TARGET','RETREAT_CONFIRM'].includes(s.view)?`<div class="cycle-combat-confirm">${footer(s)}</div>`:'';
  return `<footer id="cycle-combat-panel" class="cycle-combat-panel" aria-labelledby="cycle-combat-panel-title">
@@ -393,6 +395,7 @@ function dispatch(input){
  if(input.kind==='SUSPEND_SESSION')interruptedFocus=JSON.stringify(input);
  if(input.kind==='BATTLE_PANEL'&&body.dataset.view==='BATTLE')combatOpener=JSON.stringify(input);
  if(['SELECT_ABILITY','ATTACH_DIRECTIVE'].includes(input.kind))scrollByView.delete('TARGET');
+ if(input.kind==='INSPECT_SKILL')scrollByView.delete('SKILL_DETAIL');
  const resetView=({OPEN_PROLOGUE:'OPENING_SCENE',WORLD_OBSERVE_SUPPLY:'WORLD',WORLD_CONTACT_SUPPLY:'WORLD',WORLD_BUY_MEDICINE:'WORLD',WORLD_USE_MEDICINE:'WORLD',WORLD_CLAIM_SALVAGE:'WORLD',OPEN_WORLD:'WORLD',CONFIRM_MEDICINE_BUY:'WORLD_BUY_CONFIRM',CONFIRM_MEDICINE_TREAT:'WORLD_TREAT_CONFIRM',CONFIRM_SALVAGE:'WORLD_SALVAGE_CONFIRM',OPEN_STORY:'STORY',NEXT_STORY:'STORY',OPEN_GROWTH:'GROWTH',GROWTH_TAB:'GROWTH',CONFIRM_LOADOUT:'LOADOUT_CONFIRM',APPLY_LOADOUT:'GROWTH'})[input.kind];
  if(resetView){scrollByView.delete(resetView);if(body.dataset.view===resetView)body.querySelector('main').scrollTop=0;}
  if(input.kind==='START_BATTLE'||input.kind==='ENCOUNTER'){for(const key of ['BATTLE',...Object.keys(combatPanelNames)])scrollByView.delete(key);combatOpener=null;}

@@ -1,0 +1,147 @@
+{
+  "scope": "UR07_SKILL_TAP",
+  "date": "2026-11-21",
+  "baseCommit": "5f8d474",
+  "passed": true,
+  "taskStatus": "IN_PROGRESS",
+  "firstPlayReviewPerformed": false,
+  "physicalDeviceRetestPerformed": false,
+  "ownerSkillTapFeedbackRecorded": true,
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "rulesetVersion": null,
+  "normalSaveCreated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "probabilisticAcquisitionImplemented": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "htmlSha256": "bdd0d04667730642b2838355d14559171b40a2a342e516a70002da7f94999469",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "engine": "chromium",
+      "checks": [
+        "details-are-discoverable-and-read-only-on-the-same-battlefield",
+        "use-and-details-remain-separate-at-200-percent-text",
+        "one-press-casts-the-unique-target-and-resolves-once-without-a-confirmation",
+        "victory-body-choice-and-return-keep-the-existing-rewards",
+        "multiple-targets-require-a-choice-and-unequipped-skills-cannot-be-cast",
+        "details-can-deliberately-open-the-draft-for-one-undead-directive"
+      ],
+      "layouts": [
+        {
+          "name": "quick-320",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": true
+        },
+        {
+          "name": "detail-320",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": null
+        },
+        {
+          "name": "quick-390",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": true
+        },
+        {
+          "name": "quick-320-text200",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": true
+        },
+        {
+          "name": "detail-320-text200",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": null
+        },
+        {
+          "name": "target-320",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": null
+        }
+      ],
+      "errors": [],
+      "artifact": "run/skill-tap-chromium.json"
+    },
+    "webkit": {
+      "passed": true,
+      "engine": "webkit",
+      "checks": [
+        "details-are-discoverable-and-read-only-on-the-same-battlefield",
+        "use-and-details-remain-separate-at-200-percent-text",
+        "one-press-casts-the-unique-target-and-resolves-once-without-a-confirmation",
+        "victory-body-choice-and-return-keep-the-existing-rewards",
+        "multiple-targets-require-a-choice-and-unequipped-skills-cannot-be-cast",
+        "details-can-deliberately-open-the-draft-for-one-undead-directive"
+      ],
+      "layouts": [
+        {
+          "name": "quick-320",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": true
+        },
+        {
+          "name": "detail-320",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": null
+        },
+        {
+          "name": "quick-390",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": true
+        },
+        {
+          "name": "quick-320-text200",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": true
+        },
+        {
+          "name": "detail-320-text200",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": null
+        },
+        {
+          "name": "target-320",
+          "scene": true,
+          "panel": true,
+          "horizontalOverflow": false,
+          "separateTapTargets": null
+        }
+      ],
+      "errors": [],
+      "artifact": "run/skill-tap-webkit.json"
+    }
+  },
+  "fieldRegression": {
+    "passed": true,
+    "engine": "chromium",
+    "checks": [
+      "same-screen-map-and-notebook-keep-field-state-and-focus",
+      "empty-ground-is-safe-and-explicit-battle-starts-once-without-a-confirmation-view",
+      "the-field-and-its-actions-fit-without-scrolling-and-retreat-from-a-side-path-still-works"
+    ],
+    "errors": [],
+    "artifact": "run/field-regression-chromium.json.gz"
+  }
+}
