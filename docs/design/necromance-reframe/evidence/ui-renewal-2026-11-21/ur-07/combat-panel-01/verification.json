@@ -1,0 +1,219 @@
+{
+  "scope": "UR07_COMBAT_PANEL",
+  "date": "2026-11-21",
+  "baseCommit": "3d2132e",
+  "passed": true,
+  "taskStatus": "IN_PROGRESS",
+  "firstPlayReviewPerformed": false,
+  "physicalDeviceRetestPerformed": false,
+  "ownerSkillScreenTransitionFeedbackRecorded": true,
+  "rulesetVersion": null,
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "normalSaveCreated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "probabilisticAcquisitionImplemented": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "htmlSha256": "e9212c04f2353866412b41e80a00490b82e38ec4aaa859102d12d70cafac3db9",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "checks": [
+        "battle-stays-mounted-and-same-size-from-skills-to-target-and-status",
+        "escape-closes-draft-and-restores-focus-without-spending-a-turn",
+        "pending-skill-survives-pause-and-200-percent-text",
+        "one-confirmation-closes-panel-and-automatically-reaches-next-hero-turn",
+        "directive-is-chosen-in-the-same-panel-and-sent-with-the-hero-action"
+      ],
+      "layouts": [
+        {
+          "name": "skills-320",
+          "battleHeight": 144.125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": null,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "target-320",
+          "battleHeight": 144.125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "target-390",
+          "battleHeight": 333,
+          "panelHeight": 320,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "target-320-text200",
+          "battleHeight": 71.53125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "directive-320",
+          "battleHeight": 144.125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        }
+      ],
+      "errors": [],
+      "artifact": "run/combat-panel-chromium.json"
+    },
+    "webkit": {
+      "passed": true,
+      "checks": [
+        "battle-stays-mounted-and-same-size-from-skills-to-target-and-status",
+        "escape-closes-draft-and-restores-focus-without-spending-a-turn",
+        "pending-skill-survives-pause-and-200-percent-text",
+        "one-confirmation-closes-panel-and-automatically-reaches-next-hero-turn",
+        "directive-is-chosen-in-the-same-panel-and-sent-with-the-hero-action"
+      ],
+      "layouts": [
+        {
+          "name": "skills-320",
+          "battleHeight": 144.125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": null,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "target-320",
+          "battleHeight": 144.125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "target-390",
+          "battleHeight": 333,
+          "panelHeight": 320,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "target-320-text200",
+          "battleHeight": 71.53125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "name": "directive-320",
+          "battleHeight": 144.125,
+          "panelHeight": 232.875,
+          "panelVisible": true,
+          "battleVisible": true,
+          "confirmVisible": true,
+          "horizontalOverflow": false
+        }
+      ],
+      "errors": [],
+      "artifact": "run/combat-panel-webkit.json"
+    }
+  },
+  "resultsRegression": {
+    "passed": true,
+    "engine": "chromium",
+    "checks": [
+      "basic-action-advances-automatically-with-fixed-visible-commands",
+      "reading-a-skill-and-its-target-does-not-advance-the-turn",
+      "loot-and-body-choice-fit-and-claim-once-then-return-to-the-field",
+      "full-roster-leaves-loot-visible-and-material-choice-legal",
+      "both-browser-runs-replay-as-existing-canonical-commands"
+    ],
+    "layouts": [
+      {
+        "name": "battle-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 257,
+        "contentHeight": 257,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "battle-390",
+        "width": 390,
+        "height": 800,
+        "bodyHeight": 533,
+        "contentHeight": 533,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "victory-390",
+        "width": 390,
+        "height": 800,
+        "bodyHeight": 622,
+        "contentHeight": 622,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "victory-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 346,
+        "contentHeight": 346,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "journey-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 399,
+        "contentHeight": 399,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "full-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 346,
+        "contentHeight": 346,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      }
+    ],
+    "errors": [],
+    "artifact": "run/combat-results-regression-chromium.json.gz"
+  }
+}

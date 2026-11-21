@@ -13,7 +13,7 @@ for(const [key,data]of Object.entries(assets.images)){const match=/^data:([^;]+)
 const slots={WEAPON:'武器',HEAD:'頭防具',BODY:'胴防具',ARM:'腕防具',ACCESSORY:'装飾品'},rarities={COMMON:'標準',RARE:'希少',EPIC:'極上',FLOOR_UNIQUE:'秘宝'};
 const names={TITLE:'タイトル',OPENING_SCENE:'序章',OPENING_OBJECTIVE:'旅の目的',SUSPENDED:'中断中',WORLD:'補給隊・携行薬',WORLD_BUY_CONFIRM:'購入の確認',WORLD_TREAT_CONFIRM:'手当ての確認',WORLD_SALVAGE_CONFIRM:'回収の確認',JOURNAL:'目的と記録',STORY:'物語',GROWTH:'主人公の成長',LOADOUT_CONFIRM:'技セットの確認',HUB:'拠点',MAP:'マップ',PREPARATION:'出発前の準備',ITEM_COMPARE:'武具の比較',INVENTORY:'所持している品',FIELD:'探索',SAFE:'安全点',FIELD_MAP:'マップ',MOVE_CONFIRM:'移動先の確認',ENCOUNTER_CONFIRM:'遭遇',BATTLE:'戦闘',SKILLS:'技を選ぶ',TARGET:'行動を決める',DIRECTIVE:'指示を添える',BATTLE_STATUS:'戦況',RETREAT_CONFIRM:'撤退の確認',RESULT:'戦闘の結果',RETURN_CONFIRM:'帰還の確認',JOURNEY_RESULT:'帰還の成果',ROSTER:'死霊の編成',UPGRADE_CONFIRM:'強化の確認'};
 const errors={GROWTH_REQUIRED:'習得には勇者と死霊術の両方の成長が必要です。',LESSON_ALREADY_LEARNED:'この技は習得済みです。',DUPLICATE_LOADOUT:'別の枠へセットしています。先にそちらを外してください。',INELIGIBLE_LOADOUT:'現在の中核ではセットできません。',INVALID_LOADOUT:'勇者の技は二つまでです。',SAFE_POINT_REQUIRED:'安全点で変更できます。',NOT_LEARNED:'まだ習得していません。',OWNERSHIP_FULL:'所持している死霊が12体です。素材か見送りを選んでください。',INVALID_FORMATION:'配備できる死霊は3体までです。',INSUFFICIENT_REMNANTS:'研究残滓が足りません。',INSUFFICIENT_COL:'所持金が足りません。',RECONSTRUCTION_REQUIRED:'離散した死霊を再構成するか、編成から外してください。',RECOVERY_REQUIRED:'主人公を回復してから出発してください。',INSUFFICIENT_OWN_SP:'SPが足りません。',NOT_ON_EXPEDITION:'今は帰還できません。',ACQUISITION_CHOICE_REQUIRED:'先に身体の扱いを選んでください。',AUTOMATIC_IN_PROGRESS:'行動を処理しています。',TARGET_UNAVAILABLE:'選んだ対象がいません。選び直してください。'};
-let session, timer = null, automaticCount = 0, scale = 1, interruptedFocus = null;
+let session, timer = null, automaticCount = 0, scale = 1, interruptedFocus = null, combatOpener = null;
 let openingBackgroundOpen = false;
 let walkPosition, queuedWalk=null, lastTouchInput=null;
 const walkDuration=280;
@@ -108,7 +108,17 @@ function optionalPreparation(s){
 function inventory(s){return `<div class="cycle-pad"><h1>次に使う品を選ぶ</h1>${note('所持品を比較できます。比較だけでは装備や所持金は変わりません。')}<div class="cycle-list">${s.items.map(i=>`<section data-item-id="${esc(i.id)}"><span class="eyebrow">${esc(slots[i.slot]||'装備品')}${i.equipped?' / 装備中':''}</span><h2>${esc(i.name)} +${i.plusLevel}</h2>${btn('この品を比べる',{kind:'OPEN_COMPARE',itemId:i.id})}</section>`).join('')}</div></div>`;}
 function item(s,confirm=false){const i=s.selectedItem;if(!i)return '<div class="cycle-pad"><h1>選んだ品がありません</h1></div>';const c=confirm?i.upgradeComparison:i.comparison;return `<div class="cycle-pad"><span class="eyebrow">${esc(slots[i.slot]||'装備品')} / ${esc(rarities[i.rarity]||'品')}</span><h1>${esc(i.name)} +${i.plusLevel}</h1>${i.slot==='WEAPON'?`<svg class="cycle-weapon" viewBox="0 0 120 280">${weapon(i,'comparison').defs}${weapon(i,'comparison').body}</svg>`:''}${row('強化の費用',i.upgrade.col+' Col / 残滓 '+i.upgrade.remnants)}${row('現在の所持',s.wallet.col+' Col / 残滓 '+s.wallet.researchRemnants)}${confirm?message('この品を +'+i.upgrade.nextPlusLevel+' に強化します。費用を支払い、同じ品を残します。'):''}<h2>${confirm?'この品を装備したとき：強化前 → 強化後':'装備したときの能力'}</h2>${[['patk','物理攻撃'],['matk','術式攻撃'],['pdef','物理防御'],['maxSp','SP上限']].map(([k,label])=>row(label,c.before[k]+' → '+c.after[k])).join('')}${note('装備や強化だけでは、現在のHP・SPは回復しません。')}${i.upgradeReason?message(errors[i.upgradeReason]||'この品は今、強化できません。'):''}</div>`;}
 function roster(s){return `<div class="cycle-pad"><h1>同じ個体を、次の旅へ</h1>${s.formationReason?message(errors[s.formationReason]||'この編成は今、確定できません。'):''}${row('所持',s.owned.length+' / 12体')}${row('配備の下書き',s.formation.length+' / 3体')}${note('0体でも出発できます。確定するまで現在の編成は変わりません。')}<div class="cycle-list">${s.owned.map(u=>`<section data-individual-id="${esc(u.individualId)}">${undead(u)}<h2>${esc(u.name)}</h2>${row('成長','Lv.'+u.growth.level+' / 経験値 '+u.growth.xp)}${row('状態',u.dispersedExpeditionId!==null?'離散中':'身体あり')}${row('HP',u.resource.hp+' / '+u.stats.maxHp)}${row('SP',u.resource.sp+' / '+u.stats.maxSp)}${row('現在の方針',({ASSAULT:'攻勢',GUARD:'防護',DISRUPT:'妨害'})[u.policy])}<div class="cycle-policies">${[['ASSAULT','攻勢'],['GUARD','防護'],['DISRUPT','妨害']].map(([policy,name])=>btn(name+'にする',{kind:'SET_POLICY',id:u.individualId,policy},false,!s.safe||u.policy===policy)).join('')}</div>${btn(s.formation.includes(u.individualId)?'編成から外す':'編成に加える',{kind:'TOGGLE_MEMBER',id:u.individualId},s.formation.includes(u.individualId),u.dispersedExpeditionId!==null&&!s.formation.includes(u.individualId))}${u.dispersedExpeditionId!==null?note('無料で同じ核から身体を再構成します。個体と成長を保ち、HP・SPを全回復します。作業の間は世界時間が進みます。')+btn('同じ核から再構成',{kind:'RECONSTRUCT',id:u.individualId},false,Boolean(u.reconstructReason)):''}</section>`).join('')||'<p>まだ死霊を所持していません。</p>'}</div></div>`;}
-function battle(s){const b=s.battle;if(!b)return '';const enemy=b.participants.find(p=>p.role==='ENEMY'),selected=b.abilities.find(a=>a.id===b.selection.abilityId);let detail='';
+function battleScene(s){
+ const b=s.battle;
+ const enemy=b.participants.find(p=>p.role==='ENEMY');
+ return `<div class="cycle-battle-scene">${image('road','cycle-backdrop')}
+  <span class="cycle-player" data-battle-unit="${esc(b.heroId)}">${hero(s)}</span>
+  ${s.owned.filter(u=>u.deployed).map((u,i)=>`<span class="cycle-battle-ally ally-${i}" data-battle-unit="${esc(u.individualId)}">${undead(u)}</span>`).join('')}
+  <span class="cycle-enemy" data-battle-unit="${esc(b.enemyId)}">${b.enemySpeciesId?image(enemyArt[b.enemySpeciesId],'',b.enemyLabel):'<span class="unknown-enemy">番獣</span>'}</span>
+  <div class="cycle-enemy-health">${esc(b.enemyLabel)} / HP ${enemy.resource.hp} / ${enemy.stats.maxHp}</div>
+ </div>`;
+}
+function battle(s){const b=s.battle;if(!b)return '';const selected=b.abilities.find(a=>a.id===b.selection.abilityId);let detail='';
  if(build.compactCombat&&s.view==='SKILLS')return combatSummary.skillList(s);
  if(build.compactCombat&&s.view==='TARGET')return combatSummary.targetChoice(s,message,errors);
  if(s.view==='SKILLS')detail=`<div class="cycle-pad"><h2>技を選ぶ</h2><div class="cycle-list">${b.abilities.map(a=>`<section><h3>${esc(a.name)}</h3>${note(a.description)}${row('主人公の消費',a.sp+' SP')+row('次の行動まで',a.wait+' CTB')}${btn('対象を選ぶ',{kind:'SELECT_ABILITY',id:a.id},false,!a.targets.length)}</section>`).join('')}</div></div>`;
@@ -116,9 +126,9 @@ function battle(s){const b=s.battle;if(!b)return '';const enemy=b.participants.f
  else if(s.view==='DIRECTIVE')detail=`<div class="cycle-pad"><h2>死霊の次の手番へ、一件</h2>${note('即時実行や追加の手番にはなりません。消費するSPは指示を受ける死霊のものです。')}<div class="cycle-list">${b.directives.flatMap(u=>u.abilities.flatMap(a=>a.targets.map(t=>`<section><h3>${esc(u.name)} / ${esc(a.name)}</h3>${row('対象',t.label)}${row('死霊の消費',a.sp+' SP')}${btn('この指示を添える',{kind:'ATTACH_DIRECTIVE',actorId:u.id,abilityId:a.id,targetId:t.id},false,a.sp>(s.owned.find(p=>p.individualId===u.id)?.resource.sp||0))}</section>`))).join('')||message('今、指示できる死霊はいません。')}</div></div>`;
  else if(s.view==='BATTLE_STATUS')detail=`<div class="cycle-pad"><h2>全員の状態と行動順</h2>${b.participants.filter(p=>p.alive).sort((a,z)=>a.nextAt-z.nextAt||a.tieKey-z.tieKey).map(p=>row(p.label,'HP '+p.resource.hp+' / SP '+p.resource.sp)).join('')}${build.compactCombat&&b.recentActions.length?'<h3>直前の行動</h3>'+combatSummary.battleHistory(s):''}${note(b.pendingDirective?'実行待ちの指示が1件あります。':'実行待ちの指示はありません。')}${btn('目的と記録',{kind:'OPEN_JOURNAL'})}${btn('撤退を確認',{kind:'RETREAT_CONFIRM'})}</div>`;
  else if(s.view==='RETREAT_CONFIRM')detail=`<div class="cycle-pad"><h2>戦闘から退きますか</h2>${note('この戦闘の勝利報酬や身体は得られません。回復はせず、戦闘の規則に従った退避先へ戻ります。')}${row('この戦闘の撤退先',s.site.label)}</div>`;
- const field=`<div class="cycle-battle-scene">${image('road','cycle-backdrop')}<span class="cycle-player">${hero(s)}</span>${s.owned.filter(u=>u.deployed).map((u,i)=>`<span class="cycle-battle-ally ally-${i}">${undead(u)}</span>`).join('')}<span class="cycle-enemy">${b.enemySpeciesId?image(enemyArt[b.enemySpeciesId],'',b.enemyLabel):'<span class="unknown-enemy">番獣</span>'}</span><div class="cycle-enemy-health">${esc(b.enemyLabel)} / HP ${enemy.resource.hp} / ${enemy.stats.maxHp}</div></div>`;
- if(build.compactCombat&&s.view==='BATTLE')return field+combatSummary.actionLog(s);
- return `${s.view==='BATTLE'?field:''}${s.view==='BATTLE'?`<div class="cycle-pad">${row('敵の構え',b.telegraph?(b.telegraph.kind==='HEAVY'?'強撃':'呪詛')+' → '+b.telegraph.targetLabel+' / あと '+Math.max(0,b.telegraph.resolveAt-b.count)+' CTB':'公開された予兆なし')}${s.owned.filter(u=>u.deployed).map(u=>row(u.name,u.dispersedExpeditionId===null?'HP '+u.resource.hp+' / SP '+u.resource.sp:'離散')).join('')}${note(b.pendingDirective?'実行待ちの指示：1件':'実行待ちの指示：なし')}${b.recentActions.length?'<h3>直前の行動</h3>'+b.recentActions.map(a=>row(a.actor,a.ability+(a.damage?' / '+a.damage+' ダメージ':''))).join(''):''}</div>`:detail}`;
+ if(s.view!=='BATTLE')return detail;
+ if(build.compactCombat)return battleScene(s)+combatSummary.actionLog(s);
+ return battleScene(s)+`<div class="cycle-pad">${row('敵の構え',b.telegraph?(b.telegraph.kind==='HEAVY'?'強撃':'呪詛')+' → '+b.telegraph.targetLabel+' / あと '+Math.max(0,b.telegraph.resolveAt-b.count)+' CTB':'公開された予兆なし')}${s.owned.filter(u=>u.deployed).map(u=>row(u.name,u.dispersedExpeditionId===null?'HP '+u.resource.hp+' / SP '+u.resource.sp:'離散')).join('')}${note(b.pendingDirective?'実行待ちの指示：1件':'実行待ちの指示：なし')}${b.recentActions.length?'<h3>直前の行動</h3>'+b.recentActions.map(a=>row(a.actor,a.ability+(a.damage?' / '+a.damage+' ダメージ':''))).join(''):''}</div>`;
 }
 function result(s){const r=s.lastBattle;return `<div class="cycle-pad"><span class="eyebrow">${esc(s.site.label)}</span><h1>${r?.outcome==='VICTORY'?'勝利':r?.outcome==='RETREAT'?'戦闘から撤退':'敗北・安全点へ退避'}</h1>${r?.outcome==='VICTORY'?`${row('獲得したCol','+'+r.col)}${row('獲得した経験値',r.xp)}${r.drops.map(({item:i})=>`<section class="cycle-prize"><h2>${esc(i.name)}</h2>${note('所持品へ追加済み')}</section>`).join('')}`:message('今回の勝利報酬はありません。それまでの確定した成果は残ります。')}${r?.outcome==='DEFEAT'?row('戦っていた場所',s.battleSite.label)+row('退避先',s.site.label)+(s.baseRecovery?baseRecoverySummary(s):note('退避だけではHP・SPは回復しません。安全点で立て直せます。'))+s.owned.filter(u=>u.deployed).map(u=>row(u.name,u.dispersedExpeditionId!==null?'離散中 / 個体と成長は保持':'HP '+u.resource.hp+' / SP '+u.resource.sp)).join(''):''}${s.pendingBody?`<h2>残された身体</h2><p>${esc(s.pendingBody.label)}</p>${row('所持',s.owned.length+' / 12体')}${s.pendingBody.full?message('所持枠がいっぱいです。素材か見送りを選べます。'):''}<div class="cycle-list">${btn('死霊にする',{kind:'CHOOSE_BODY',choice:'ACQUIRE'},true,s.pendingBody.full)}${btn('素材を採る',{kind:'CHOOSE_BODY',choice:'MATERIAL'})}${btn('見送る',{kind:'CHOOSE_BODY',choice:'PASS'})}</div>${note('一つだけ選びます。選んだ後は同じ現在地へ戻ります。')}`:''}${vitals(s)}${s.autoRecoverAtBase?'':note('回復・再構成は自動で行いません。')}</div>`;}
 function journey(s){const j=s.lastJourney;return scene(s)+`<div class="cycle-pad"><span class="eyebrow">今回の遠征</span><h1>持ち帰った成果</h1>${baseRecoverySummary(s)}${row('獲得Col','+'+(j?.colGained||0))}${row('獲得した研究残滓',j?.remnantsGained||0)}${row('勇者 / 死霊術','Lv.'+s.hero.growth.hero.level+' / Lv.'+s.hero.growth.necromancy.level)}${s.lastBattle?.drops.map(({item:i})=>`<section class="cycle-prize"><h2>${esc(i.name)}</h2>${btn('この獲得品を比べる',{kind:'OPEN_COMPARE',itemId:i.id})}</section>`).join('')||''}${btn('死霊の編成を整える',{kind:'OPEN_ROSTER'})}${s.baseRecovery?'':vitals(s)}${s.autoRecoverAtBase?'':note('帰還だけでは回復しません。成果を見直しても報酬を再受領しません。')}</div>`;}
@@ -221,6 +231,23 @@ function footer(s){const v=s.view,b=s.battle;
  if(v==='JOURNEY_RESULT')return btn('拠点で次の準備へ',{kind:'CLOSE_JOURNEY'},true);
  return btn('戻る',{kind:'BACK'},true);
 }
+const combatPanelNames={SKILLS:'技を選ぶ',TARGET:'技の確認',DIRECTIVE:'死霊への指示',BATTLE_STATUS:'戦況',RETREAT_CONFIRM:'撤退'};
+function combatPanel(s){
+ const first=s.view==='SKILLS';
+ const title=s.view==='TARGET'?s.battle.abilities.find(a=>a.id===s.battle.selection.abilityId)?.name:combatPanelNames[s.view];
+ const close=first?btn('閉じる',{kind:'BACK'}):btn('閉じる',{kind:'CLOSE_COMBAT_PANEL'});
+ const confirm=['TARGET','RETREAT_CONFIRM'].includes(s.view)?`<div class="cycle-combat-confirm">${footer(s)}</div>`:'';
+ return `<footer id="cycle-combat-panel" class="cycle-combat-panel" aria-labelledby="cycle-combat-panel-title">
+  <section>
+   <div class="cycle-combat-panel-bar">
+    <h2 id="cycle-combat-panel-title">${esc(title||combatPanelNames[s.view])}</h2>
+    ${first?'':btn('戻る',{kind:'BACK'})}${close}
+   </div>
+   <div class="cycle-combat-panel-body" tabindex="-1">${battle(s)}</div>
+   ${confirm}
+  </section>
+ </footer>`;
+}
 function stopTimer() {
  if (timer !== null) clearTimeout(timer);
  timer = null;
@@ -287,14 +314,18 @@ function render() {
  const oldView = body.dataset.view;
  if (oldView === 'OPENING_SCENE') openingBackgroundOpen = body.querySelector('[data-opening-background]').open;
  const oldArea = body.querySelector('main');
+ const oldPanel = body.querySelector('.cycle-combat-panel-body');
  const active = document.activeElement;
  const oldFocus = active?.closest?.('[data-input]')?.dataset.input;
  const inside = body.contains(active);
- if (oldArea && oldView) scrollByView.set(oldView, oldArea.scrollTop);
+ if (oldArea && oldView) scrollByView.set(oldView, (oldPanel||oldArea).scrollTop);
 
  const s = session.snapshot();
  const suspended = s.view === 'SUSPENDED';
  const battleView = isBattle(s);
+ const compactBattle = build.compactCombat && battleView;
+ const panelOpen = compactBattle && s.view !== 'BATTLE';
+ const keepBattle = compactBattle && oldArea?.dataset.battleRevision===String(s.revision);
  const busy = !suspended && s.battle?.phase === 'AUTO_PENDING';
  const departureMapView = s.view==='MAP'&&s.departureStyle==='map';
  const fieldSceneView = ['FIELD','SAFE'].includes(s.view)&&s.explorationStyle!=='menus';
@@ -303,7 +334,7 @@ function render() {
   body.dataset.lastFieldSite=s.site.id;
   walkPosition=initialWalkPosition(s.site.id);
  }
- const back = !viewsWithoutBack.includes(s.view) && !(s.view==='PREPARATION'&&s.departureStyle==='map');
+ const back = !compactBattle && !viewsWithoutBack.includes(s.view) && !(s.view==='PREPARATION'&&s.departureStyle==='map');
  const currency = !isBattle(s) && !['TITLE','SUSPENDED','OPENING_OBJECTIVE','OPENING_SCENE'].includes(s.view)
   ? '<span class="cycle-currency">'+s.wallet.col+' Col</span>' : '';
  const pause = showSessionControls && !suspended ? btn('中断・設定',{kind:'SUSPEND_SESSION'}) : '';
@@ -312,20 +343,31 @@ function render() {
  body.dataset.fieldScene = String(fieldSceneView);
  body.dataset.fieldToolbar = String(fieldSceneView&&s.explorationStyle==='walk'&&s.directFieldBattle);
  body.dataset.busy = String(busy);
- body.dataset.combatContext = String(build.compactCombat&&battleView);
- body.dataset.compactBattle = String(build.compactCombat&&s.view==='BATTLE');
+ body.dataset.compactBattle = String(compactBattle);
+ body.dataset.combatPanelOpen = String(panelOpen);
  body.dataset.bodyChoice = String(build.compactCombat&&s.view==='RESULT'&&Boolean(s.pendingBody));
  body.style.setProperty('--cycle-scale', scale);
- body.innerHTML = `<header class="cycle-header">${back?btn('戻る',{kind:'BACK'},false,busy):''}
-  <div><b>${names[s.view]||s.view}</b>${s.view==='TITLE'||departureMapView||fieldSceneView?'':'<small>'+esc(s.site.label)+'</small>'}</div>${currency}${pause}</header>
+ const alerts=(s.error?message(errors[s.error]||'この操作は今できません。対象と状態を確認してください。'):'')+(s.notice?message(s.notice):'');
+ const commands=panelOpen?combatPanel(s):`<footer class="cycle-footer ${s.view==='BATTLE'?'battle-commands':''}">${footer(s)}</footer>`;
+ if(keepBattle){
+  body.querySelector('footer').outerHTML=commands;
+  oldArea.querySelector('.cycle-combat-alerts').innerHTML=alerts;
+ } else body.innerHTML = `<header class="cycle-header">${back?btn('戻る',{kind:'BACK'},false,busy):''}
+  <div><b>${compactBattle?'戦闘':names[s.view]||s.view}</b>${s.view==='TITLE'||departureMapView||fieldSceneView?'':'<small>'+esc(s.site.label)+'</small>'}</div>${currency}${pause}</header>
   ${battleView?build.compactCombat?combatSummary.battleStatus(s):
     '<div class="cycle-battle-pinned">'+vitals(s)+message(busy?'行動を処理中':s.view==='BATTLE'?'主人公の手番':'行動を選択中')+'</div>':''}
-  <main class="cycle-content" tabindex="0">${s.error?message(errors[s.error]||'この操作は今できません。対象と状態を確認してください。'):''}${s.notice?message(s.notice):''}${content(s)}</main>
-  <footer class="cycle-footer ${s.view==='BATTLE'?'battle-commands':''}">${footer(s)}</footer>`;
+  <main class="cycle-content" tabindex="0"${compactBattle?' data-battle-revision="'+s.revision+'"':''}>${compactBattle?
+    '<div class="cycle-combat-alerts">'+alerts+'</div>'+battleScene(s)+combatSummary.actionLog(s):alerts+content(s)}</main>
+  ${commands}`;
  const actor = body.querySelector('[data-walk-party]');
  if(actor)setWalkPosition(actor,walkPosition);
  const area = body.querySelector('main');
- if (scale === 2) {
+ const panel = body.querySelector('.cycle-combat-panel-body');
+ if (compactBattle) {
+  const highlighted = s.view==='TARGET'?s.battle.selection.targetId:null;
+  for(const unit of area.querySelectorAll('[data-battle-unit]'))unit.classList.toggle('is-targeted',unit.dataset.battleUnit===highlighted);
+ }
+ if (scale === 2 && !compactBattle) {
   const secondary = [...body.querySelectorAll('.cycle-footer button')].slice(1);
   if (secondary.length) {
    const group = document.createElement('div');
@@ -334,20 +376,29 @@ function render() {
    area.append(group);
   }
  }
- area.setAttribute('aria-label', names[s.view]||s.view);
- area.scrollTop = scrollByView.get(s.view)||0;
- if (inside) {
+ area.setAttribute('aria-label', compactBattle?'戦場':names[s.view]||s.view);
+ (panel||area).scrollTop = scrollByView.get(s.view)||0;
+ if (inside || (panelOpen && !oldPanel) || (oldPanel && compactBattle)) {
   const restoring = oldView==='SUSPENDED' && !suspended;
-  const desired = restoring ? interruptedFocus : oldView===s.view ? oldFocus : null;
+  const desired = oldPanel&&s.view==='BATTLE'&&!busy?combatOpener:restoring&&!panelOpen?interruptedFocus:oldView===s.view?oldFocus:null;
   const button = [...body.querySelectorAll('[data-input]')].find(e=>e.dataset.input===desired&&!e.disabled);
   const scaleControl = active?.id==='cycle-text-scale' && suspended ? body.querySelector('#cycle-text-scale') : null;
-  (scaleControl||button||area).focus({preventScroll:true});
+  (scaleControl||button||panel||area).focus({preventScroll:true});
   if (restoring) interruptedFocus = null;
  }
  document.getElementById('prototype-status').textContent = s.runtimeVersion+' / 一時メモリのみ / 入力記録 '+session.trace().filter(t=>t.source==='UI').length+'件';
  updateAutomaticProgress(busy, suspended);
 }
-function dispatch(input){if(input.kind==='SUSPEND_SESSION')interruptedFocus=JSON.stringify(input);const resetView=({OPEN_PROLOGUE:'OPENING_SCENE',WORLD_OBSERVE_SUPPLY:'WORLD',WORLD_CONTACT_SUPPLY:'WORLD',WORLD_BUY_MEDICINE:'WORLD',WORLD_USE_MEDICINE:'WORLD',WORLD_CLAIM_SALVAGE:'WORLD',OPEN_WORLD:'WORLD',CONFIRM_MEDICINE_BUY:'WORLD_BUY_CONFIRM',CONFIRM_MEDICINE_TREAT:'WORLD_TREAT_CONFIRM',CONFIRM_SALVAGE:'WORLD_SALVAGE_CONFIRM',OPEN_STORY:'STORY',NEXT_STORY:'STORY',OPEN_GROWTH:'GROWTH',GROWTH_TAB:'GROWTH',CONFIRM_LOADOUT:'LOADOUT_CONFIRM',APPLY_LOADOUT:'GROWTH'})[input.kind];if(resetView){scrollByView.delete(resetView);if(body.dataset.view===resetView)body.querySelector('main').scrollTop=0;}if(input.kind==='START_BATTLE'||input.kind==='ENCOUNTER'){for(const key of ['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'])scrollByView.delete(key);}session.dispatch(input);render();}
+function dispatch(input){
+ if(input.kind==='SUSPEND_SESSION')interruptedFocus=JSON.stringify(input);
+ if(input.kind==='BATTLE_PANEL'&&body.dataset.view==='BATTLE')combatOpener=JSON.stringify(input);
+ if(['SELECT_ABILITY','ATTACH_DIRECTIVE'].includes(input.kind))scrollByView.delete('TARGET');
+ const resetView=({OPEN_PROLOGUE:'OPENING_SCENE',WORLD_OBSERVE_SUPPLY:'WORLD',WORLD_CONTACT_SUPPLY:'WORLD',WORLD_BUY_MEDICINE:'WORLD',WORLD_USE_MEDICINE:'WORLD',WORLD_CLAIM_SALVAGE:'WORLD',OPEN_WORLD:'WORLD',CONFIRM_MEDICINE_BUY:'WORLD_BUY_CONFIRM',CONFIRM_MEDICINE_TREAT:'WORLD_TREAT_CONFIRM',CONFIRM_SALVAGE:'WORLD_SALVAGE_CONFIRM',OPEN_STORY:'STORY',NEXT_STORY:'STORY',OPEN_GROWTH:'GROWTH',GROWTH_TAB:'GROWTH',CONFIRM_LOADOUT:'LOADOUT_CONFIRM',APPLY_LOADOUT:'GROWTH'})[input.kind];
+ if(resetView){scrollByView.delete(resetView);if(body.dataset.view===resetView)body.querySelector('main').scrollTop=0;}
+ if(input.kind==='START_BATTLE'||input.kind==='ENCOUNTER'){for(const key of ['BATTLE',...Object.keys(combatPanelNames)])scrollByView.delete(key);combatOpener=null;}
+ session.dispatch(input);
+ render();
+}
 function reset(){const seedField=document.getElementById('prototype-seed');if(!seedField.value||!seedField.checkValidity()){seedField.reportValidity();return;}body.dataset.view='';body.dataset.lastFieldSite='';lastTouchInput=null;stopTimer();automaticCount=0;interruptedFocus=null;openingBackgroundOpen=false;scrollByView.clear();session=createCyclePrototype({startAtTitle:showSessionControls,explorationStyle:document.getElementById('prototype-exploration-style').value,directFieldBattle:build.directFieldBattle,autoRecoverAtBase:build.autoRecoverAtBase,departureStyle:document.getElementById('prototype-departure-style').value,openingStyle:document.getElementById('prototype-opening-style').value,seed:Number(document.getElementById('prototype-seed').value),rosterSize:Number(document.getElementById('prototype-roster').value)});render();}
 body.addEventListener('click',event=>{
  const button=event.target.closest('button');
@@ -367,6 +418,12 @@ body.addEventListener('click',event=>{
  if(button.hasAttribute('data-field-sheet-close')){button.closest('dialog').close();return;}
  if(button.matches('[data-walk-target],[data-walk-ground]'))approach(event,button);
  else if(button.dataset.input)dispatch(JSON.parse(button.dataset.input));
+});
+body.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&body.dataset.combatPanelOpen==='true'){
+  event.preventDefault();
+  dispatch({kind:'CLOSE_COMBAT_PANEL'});
+ }
 });
 document.getElementById('prototype-reset').addEventListener('click',reset);
 const scaleField = document.getElementById('prototype-scale');

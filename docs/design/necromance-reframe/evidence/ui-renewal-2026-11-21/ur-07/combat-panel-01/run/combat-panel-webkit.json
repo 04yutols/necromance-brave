@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "engine": "webkit",
+  "checks": [
+    "battle-stays-mounted-and-same-size-from-skills-to-target-and-status",
+    "escape-closes-draft-and-restores-focus-without-spending-a-turn",
+    "pending-skill-survives-pause-and-200-percent-text",
+    "one-confirmation-closes-panel-and-automatically-reaches-next-hero-turn",
+    "directive-is-chosen-in-the-same-panel-and-sent-with-the-hero-action"
+  ],
+  "layouts": [
+    {
+      "name": "skills-320",
+      "battleHeight": 144.125,
+      "panelHeight": 232.875,
+      "panelVisible": true,
+      "battleVisible": true,
+      "confirmVisible": null,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "target-320",
+      "battleHeight": 144.125,
+      "panelHeight": 232.875,
+      "panelVisible": true,
+      "battleVisible": true,
+      "confirmVisible": true,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "target-390",
+      "battleHeight": 333,
+      "panelHeight": 320,
+      "panelVisible": true,
+      "battleVisible": true,
+      "confirmVisible": true,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "target-320-text200",
+      "battleHeight": 71.53125,
+      "panelHeight": 232.875,
+      "panelVisible": true,
+      "battleVisible": true,
+      "confirmVisible": true,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "directive-320",
+      "battleHeight": 144.125,
+      "panelHeight": 232.875,
+      "panelVisible": true,
+      "battleVisible": true,
+      "confirmVisible": true,
+      "horizontalOverflow": false
+    }
+  ],
+  "errors": []
+}

@@ -203,6 +203,10 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       }
       else if(input.kind==='START_BATTLE'&&stage==='ENCOUNTER_CONFIRM'){enterBattle(selectedSiteId);}
       else if(input.kind==='BATTLE_PANEL'&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(stage)){if(input.panel==='BATTLE_STATUS')battleReturnView=stage;if(!['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(input.panel))throw Error('WRONG_VIEW');view=input.panel;}
+      else if(input.kind==='CLOSE_COMBAT_PANEL'&&['SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage)){
+        selection={abilityId:null,targetId:null,directive:null};
+        view='BATTLE';
+      }
       else if(input.kind==='SELECT_ABILITY'&&['SKILLS','BATTLE'].includes(stage)){
         const ability=battleProjection().abilities.find(a=>a.id===input.id);
         if(!ability)throw Error('ABILITY_UNAVAILABLE');
@@ -289,7 +293,8 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
         else if(stage==='ROSTER'){view=['HUB','MAP','PREPARATION'].includes(returnView)?null:returnView;formation=[...game.ownership.deployedIds];}
         else if(stage==='UPGRADE_CONFIRM')view=null;
         else if(stage==='RETURN_CONFIRM'||stage==='ENCOUNTER_CONFIRM')view=returnView;
-        else if(['SKILLS','BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage))view=stage==='RETREAT_CONFIRM'?'BATTLE_STATUS':stage==='BATTLE_STATUS'?battleReturnView:'BATTLE';
+        else if(stage==='SKILLS'){selection={abilityId:null,targetId:null,directive:null};view='BATTLE';}
+        else if(['BATTLE_STATUS','RETREAT_CONFIRM'].includes(stage))view=stage==='RETREAT_CONFIRM'?'BATTLE_STATUS':battleReturnView;
         else if(stage==='TARGET')view='SKILLS';else if(stage==='DIRECTIVE')view='TARGET';else throw Error('NO_BACK_TARGET');
       }
       else throw Error('WRONG_VIEW');

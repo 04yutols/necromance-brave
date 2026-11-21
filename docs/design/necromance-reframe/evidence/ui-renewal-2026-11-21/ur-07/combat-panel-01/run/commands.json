@@ -1,0 +1,9 @@
+{
+  "build": "node docs/design/necromance-reframe/ui-renewal/render-cycle-prototype.mjs --output dist/necromance-verification/ur07-combat-panel-20261121-02",
+  "browserChecks": {
+    "chromium": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/run/combat-panel-check.cjs dist/necromance-verification/ur07-combat-panel-20261121-02 dist/necromance-verification/ur07-combat-panel-panel-chromium-20261121-02 chromium",
+    "webkit": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-panel-01/run/combat-panel-check.cjs dist/necromance-verification/ur07-combat-panel-20261121-02 dist/necromance-verification/ur07-combat-panel-panel-webkit-20261121-02 webkit"
+  },
+  "freshOutputRequired": true,
+  "resultsRegression": "node docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/run/combat-results-check.cjs dist/necromance-verification/ur07-combat-panel-20261121-02 dist/necromance-verification/ur07-combat-panel-results-chromium-20261121-02 chromium"
+}
