@@ -11,6 +11,8 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { atDepartureHub, completedObjectives, departureDestinationTitle, explorationChoices, explorationKind, explorationPreview, isDepartureDestination, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
+import { storyConversation, storyTranscript } from './StoryView.js';
+import type { ObservedStory } from './StoryView.js';
 import {
   AbyssDescentComponent,
 } from './components/index.js';
@@ -370,11 +372,9 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
     '<div class="no-footer">' + controls(nav('home', '拠点へ戻る'), nav('roster', '死霊を選ぶ')) + '</div>';
 }
 
-function quests(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults) {
+function quests(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults, story: ObservedStory) {
   const categories = [['goal', '現在の目的'], ['completed', '達成した依頼'], ['story', '見聞きした物語'],['results','冒険の記録']] as const;
-  const story = projectNecromanceStory(save, 'HISTORY');
-  const entry = story.entries.find(item => item.entryId === story.cursor?.entryId);
-  const category = values.questCategory==='results'?'results':entry ? 'story' : selected(categories, values.questCategory);
+  const category = selected(categories, values.questCategory);
   const top = controls(choice('questCategory', '依頼のカテゴリ', categories, category));
   if(category==='results')return top+resultHistoryView(save,results,values.journeyResult);
   if (category === 'goal') return top + goal(save) + controls(nav('explore', '探索を開く'));
@@ -385,21 +385,28 @@ function quests(save: NecromanceSave, values: Selections, button: Button, result
     return top + controls(choice('result', '達成した依頼', options, id)) +
       panel(`<h2>${esc(results.find(r => r.id === id)!.title)}</h2>` + detail('状態', '達成済み。主人公の調査記録に保存されています。'));
   }
-  if (entry && story.cursor) {
-    const page = entry.pages[story.cursor.pageIndex];
-    return panel(`<h2>${esc(entry.title)}</h2>` + detail('記録', (page.pageIndex + 1) + ' / ' + entry.pages.length) +
-      (page.speaker ? detail('話し手', page.speaker) : '') + `<p>${esc(page.text)}</p>`) + '<div class="no-footer">' + controls(
-      button('close-story', '一覧へ戻る', { kind: 'STORY_CLOSE' }),
-      button('next-story', page.pageIndex + 1 < entry.pages.length ? '次のページ' : '読み終える', { kind: 'STORY_NEXT' })) + '</div>';
-  }
   const options = story.entries.map(e => [e.entryId, e.title] as const).reverse();
   const id = selected(options, values.story), observed = story.entries.find(e => e.entryId === id);
   return top + (!observed ? panel('<p>見聞きした物語がここに記録されます。</p>') :
     controls(choice('story', '見聞きした物語', options, id)) +
-    panel(`<h2>${esc(observed.title)}</h2>` + detail('記録', observed.read ? '確認済み' : '未確認のページあり') +
-      `<p>${esc(observed.objective)}</p>`) + '<div class="no-footer">' + controls(
-      button('open-story', '記録を読む', { kind: 'STORY_OPEN', entryId: id, pageIndex: null }),
+    panel(`<h2>${esc(observed.title)}</h2>` + detail('記録', observed.read ? '確認済み' : '未読の台詞あり') +
+      `<p>${esc(observed.objective)}</p>` + storyTranscript(observed)) + '<div class="no-footer">' + controls(
+      button('open-story', observed.read ? '会話を最初から見る' : observed.pages.some(line => line.seen) ? '続きから読む' : '記録を読む',
+        { kind: 'STORY_OPEN', entryId: id, pageIndex: observed.read ? 0 : null }),
       button('skip-story', '既読にする', { kind: 'STORY_SKIP', entryId: id }, observed.read ? '確認済みです。' : undefined)) + '</div>');
+}
+
+function localStory(story: ObservedStory, siteId: string, button: Button) {
+  const selected = story.entries.find(e => e.entryId === story.cursor?.entryId) ??
+    story.entries.filter(e => e.siteId === siteId && !e.read).at(-1);
+  if (!story.entries.length) return '';
+  const entry = selected?.siteId === siteId ? selected : undefined;
+  const open = entry ?
+    button('local-story', entry.pages.some(line => line.seen) ? '会話の続きを聞く' : siteId === 'B0' && entry.sceneId === 'NBO_TEXT_BEGIN' ? '序章を読む' : '会話を聞く',
+      { kind: 'STORY_OPEN', entryId: entry.entryId, pageIndex: null }) : '';
+  return `<section class="nc-story-notice" aria-label="物語">
+    ${entry ? `<strong>${esc(entry.title)}</strong>` : ''}<div>
+    ${open}<button type="button" data-story-journal>物語の記録</button></div></section>`;
 }
 
 function quickRosterDock(save: NecromanceSave, selectedSlot?: string): string {
@@ -486,7 +493,7 @@ function expeditionParty(save:NecromanceSave) {
   });
 }
 
-function campaignExploration(save: NecromanceSave, values: Selections, button: Button, resultHtml: string) {
+function campaignExploration(save: NecromanceSave, values: Selections, button: Button, resultHtml: string, storyHtml: string) {
   const campaign = projectNecromanceCampaign(save);
   const pending = getNecromanceOpeningProgress(save).pendingAcquisitions[0];
   const destination = campaign.nextDepth ?? campaign.depth + 1;
@@ -576,7 +583,7 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
   const landscape = pending ? '' : AbyssDescentComponent.landscape('CAMPAIGN_D' + campaign.depth, sceneryBanner(save),
     (travel ? AbyssDescentComponent.marker(campaign.canDescend ? 'path' : campaign.canConfront ? 'encounter' : 'inspect', travel) : '') +
     (hunt ? AbyssDescentComponent.marker('encounter', hunt) : ''));
-  return '<section class="nc-campaign-exploration">' + landscape + resultHtml + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
+  return '<section class="nc-campaign-exploration">' + landscape + storyHtml + resultHtml + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
     (observedEntry ? '<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') :
       '<p>' + description + '</p>') +
     refitHint +
@@ -655,9 +662,9 @@ function departureMap(save: NecromanceSave, values: Selections) {
   return { html, primaryAction };
 }
 
-function exploration(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults) {
+function exploration(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults, storyHtml: string) {
   const resultHtml=results.lastBattle?battleResultView(results.lastBattle,save):'';
-  if (save.campaign?.active) return campaignExploration(save, values, button, resultHtml);
+  if (save.campaign?.active) return campaignExploration(save, values, button, resultHtml, storyHtml);
   const progress = getNecromanceOpeningProgress(save), choices = explorationChoices(save);
   if (progress.location.id === 'D1_STREET') {
     // Match the direction of the four paths shown over the street.
@@ -701,11 +708,10 @@ function exploration(save: NecromanceSave, values: Selections, button: Button, r
       fieldReport.passage==='BLOCKED'?'脇道は塞がっているとの報告です。':'回収場への脇道を確認したとの報告です。')+'</p>'+detail('確認時刻',fieldReport.observedAtTick+' tick')):'')+
     (world?.optional?'<p class="nc-advice" data-salvage-result>共有の回収場：'+esc(world.optional.status==='WON'?'物資 '+world.optional.quantity+' 個を確保しました。':
       world.optional.status==='EXPIRED'?'回収の期限が過ぎました。':'物資は先に回収されていました。')+'</p>':'')+
-    (world?.contact?'<p class="nc-advice">携行薬 '+world.contact.medicine+' 個。戦闘の合間の手当てに使えます。</p>':'')+
-    (save.presentation?.narrative?.cursor?controls(nav('quests','読んでいる物語へ戻る')):'');
+    (world?.contact?'<p class="nc-advice">携行薬 '+world.contact.medicine+' 個。戦闘の合間の手当てに使えます。</p>':'');
   return AbyssDescentComponent.render({siteId:progress.location.id,location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     scenery:sceneryBanner(save),time:world?'世界時間 '+world.tick+' tick'+(world.pauseReasons.length?' / 停止中':''):'世界時計はこの保存では未対応',
-    party,routes,knownEdges,contextHtml,resultHtml});
+    party,routes,knownEdges,contextHtml,resultHtml,storyHtml});
 }
 
 export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save)) {
@@ -715,9 +721,30 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     return `<div class="no-action"><button type="button" data-run="${id}" ${reason ? 'disabled aria-description="' + esc(reason) + '"' : ''}>${esc(label)}</button>${reason ? '<small>' + esc(reason) + '</small>' : ''}</div>`;
   };
   const progress = getNecromanceOpeningProgress(save);
-  const site = save.campaign?.active ? projectNecromanceCampaign(save).label : progress.location.label;
+  const campaign = save.campaign?.active ? projectNecromanceCampaign(save) : undefined;
+  const site = campaign?.label ?? progress.location.label;
+  const siteId = campaign ? 'CAMPAIGN_D' + campaign.depth : progress.location.id;
+  const story = projectNecromanceStory(save, 'HISTORY');
+  const readEntry = story.entries.find(entry => entry.entryId === story.cursor?.entryId);
+  const atScene = readEntry?.siteId === siteId && tab === (atDepartureHub(save) ? 'home' : 'explore');
+  const cursor = story.cursor;
   let content: string;
   let primaryAction: PrimaryAction | undefined;
+
+  if (cursor && readEntry && (atScene || tab === 'quests' && values.questCategory !== 'results')) {
+    const scenery = atScene ? sceneryBanner(save) + openingHeroPortrait(save) : '';
+    const pageIndex = cursor.pageIndex;
+    const storyActions = `<div class="nc-story-controls">
+      ${button('close-story', tab === 'quests' ? '一覧へ戻る' : '閉じる', { kind: 'STORY_CLOSE' })}
+      ${button('next-story', pageIndex + 1 < readEntry.pages.length ? '話を続ける' : '読み終える', { kind: 'STORY_NEXT' })}
+    </div>`;
+    return { site, commands, primaryAction, storyActions,
+      html: `<main class="no-stage nb-zero-stage" data-screen="${tab}" data-dialogue-view="${atScene ? 'scene' : 'record'}">
+        <h1 class="nb-stage-title" tabindex="-1">${esc(readEntry.title)}</h1>
+        ${notice ? `<div role="status" class="no-notice">${esc(notice)}</div>` : ''}
+        ${storyConversation(readEntry, pageIndex, scenery)}
+      </main>` };
+  }
 
   switch (tab) {
     case 'roster': {
@@ -739,33 +766,9 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'quests': {
-      content = quests(save, values, button,results);
+      content = quests(save, values, button, results, story);
       if(values.questCategory==='results'){
         primaryAction={id:'primary-result-prep',label:'出撃準備を整える',tab:'prep'};
-        break;
-      }
-      const story = projectNecromanceStory(save, 'HISTORY');
-      const curEntry = story.entries.find(item => item.entryId === story.cursor?.entryId);
-      if (curEntry && story.cursor) {
-        const page = curEntry.pages[story.cursor.pageIndex];
-        primaryAction = {
-          id: 'primary-next-story',
-          label: page.pageIndex + 1 < curEntry.pages.length ? '次のページへ' : '読み終える',
-          operation: { kind: 'STORY_NEXT' },
-        };
-      } else {
-        const options = story.entries.map(e => [e.entryId, e.title] as const).reverse();
-        const id = selected(options, values.story);
-        const targetEntry = story.entries.find(e => e.entryId === id) ?? [...story.entries].reverse().find(e => !e.read);
-        if (targetEntry) {
-          primaryAction = {
-            id: 'primary-open-story',
-            label: targetEntry.read ? '物語を読み返す' : '未読の物語を読む',
-            operation: { kind: 'STORY_OPEN', entryId: targetEntry.entryId, pageIndex: null },
-          };
-        } else {
-          primaryAction = { id: 'primary-explore-cta', label: '行き先を確認する', tab: 'explore' };
-        }
       }
       break;
     }
@@ -776,7 +779,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         primaryAction = map.primaryAction;
         break;
       }
-      content = exploration(save, values, button,results);
+      content = exploration(save, values, button, results, localStory(story, siteId, button));
       if (save.campaign?.active) {
         const campaign = projectNecromanceCampaign(save);
         const pending = getNecromanceOpeningProgress(save).pendingAcquisitions[0];
@@ -842,6 +845,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         ${goal(save)}
         <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">マップ</button>
           <button type="button" data-tab="prep">武具・道具</button><button type="button" data-tab="roster">死霊の編成</button></div>
+        ${localStory(story, siteId, button)}
         ${sceneryBanner(save)}
         <div class="nc-home-hero">${openingHeroPortrait(save)}<div><h2>魔族の勇者</h2>
           <p>勇者 Lv.${save.progression.hero.level} / 死霊術 Lv.${save.progression.necromancy.level}</p>

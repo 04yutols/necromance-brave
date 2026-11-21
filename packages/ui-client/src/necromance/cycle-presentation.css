@@ -59,6 +59,27 @@
 #nb-opening .nc-home .no-objective { border-color:#655a43; background:#282c28; padding:10px; box-shadow:none; }
 #nb-opening .nc-home .no-objective p { font-size:0.875rem; }
 #nb-opening .nc-home .no-objective small { display:block; margin-bottom:4px; }
+#nb-opening .nc-story-notice { min-width:0; padding:8px; border:1px solid #55615c; border-radius:6px; background:#182a2c; }
+#nb-opening .nc-story-notice strong { display:block; color:var(--nc-gold); overflow-wrap:anywhere; }
+#nb-opening .nc-story-notice > div { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+#nb-opening .nc-story-notice button { min-height:44px; padding:4px 10px; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-story-notice .no-action { width:auto; }
+#nb-opening .nc-story-conversation { border:1px solid #526460; border-radius:8px; background:#14262a; min-width:0; overflow:hidden; }
+#nb-opening .nc-story-art { position:relative; min-height:clamp(104px,24dvh,188px); display:grid; place-items:end center; isolation:isolate; }
+#nb-opening .nc-story-art .nc-scenery-banner { position:absolute; inset:0; height:100%; border:0; z-index:-1; }
+#nb-opening .nc-story-art .nc-hero-portrait { width:82px; height:104px; }
+#nb-opening .nc-story-lines { display:grid; min-width:0; }
+#nb-opening .nc-story-line { padding:9px 12px; border-top:1px solid #384b48; line-height:1.6; font-size:.875rem; overflow-wrap:anywhere; }
+#nb-opening .nc-story-line strong { display:block; margin-bottom:2px; color:#ecd39f; }
+#nb-opening .nc-story-line[data-story-role="COMPANION_SOUL"] strong { color:#a6d2ca; }
+#nb-opening .nc-story-line p { margin:0; white-space:pre-wrap; }
+#nb-opening .nc-story-line[data-current-story-line] { background:#213635; border-inline-start:3px solid #d5b779; }
+#nb-opening .nc-story-transcript summary { min-height:44px; align-content:center; color:#eed5a5; }
+#nb-opening .nc-story-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:6px; padding-block:2px 4px; }
+#nb-opening .nc-story-controls .no-action { min-width:0; }
+#nb-opening .nc-story-controls button { width:100%; min-height:44px; padding:6px; font-size:.85rem; line-height:1.4; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-story-controls [data-run="close-story"] { color:#ecdcc0; background:#202e30; border-color:#6a746b; }
+#nb-opening .nc-story-controls [data-run="next-story"] { color:#182126; background:#d5b779; font-weight:700; }
 #nb-opening .nc-departure-map { display:grid; gap:10px; }
 #nb-opening .nc-map-landscape { position:relative; isolation:isolate; overflow:hidden; border:1px solid #54605a; border-radius:8px; background:#17282b; }
 #nb-opening .nc-map-landscape .nc-scenery-banner { position:absolute; inset:0; height:100%; border:0; z-index:-2; }

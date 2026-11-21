@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-21-ur09-field-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur09-story-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,11 +29,10 @@
 
 **UR-09 拠点・行き先・探索・物語の実装**
 
-序章と序盤の観測済み本文を拠点・現地の会話として表示し、閉じる・続きから読む・記録から読み返す操作を正規の既読と再開位置へ接続する
+拠点と現地に補給隊・携行薬への入口を置き、世界時間の経過・停止、観測済み報告、購入・手当て・任意回収の確定を正規保存で確認する
 
 残件:
 
-- 本文の観測・表示・既読・中断と記録の往復を本番画面で保持する
 - 世界時間と補給隊を正規状態に沿って説明し、架空の報酬を描かない
 
 成果・作業記録:
@@ -42,6 +41,8 @@
 - [evidence/ui-renewal-2026-11-21/ur-09/map-01/verification.json](evidence/ui-renewal-2026-11-21/ur-09/map-01/verification.json)
 - [evidence/ui-renewal-2026-11-21/ur-09/field-01/review.md](evidence/ui-renewal-2026-11-21/ur-09/field-01/review.md)
 - [evidence/ui-renewal-2026-11-21/ur-09/field-01/verification.json](evidence/ui-renewal-2026-11-21/ur-09/field-01/verification.json)
+- [evidence/ui-renewal-2026-11-21/ur-09/story-01/review.md](evidence/ui-renewal-2026-11-21/ur-09/story-01/review.md)
+- [evidence/ui-renewal-2026-11-21/ur-09/story-01/verification.json](evidence/ui-renewal-2026-11-21/ur-09/story-01/verification.json)
 
 ## 判定の範囲
 

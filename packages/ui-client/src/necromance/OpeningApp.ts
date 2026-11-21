@@ -45,7 +45,27 @@ let automaticTurnDelay = standardTurnDelay;
 let commands = new Map<string, Operation>();
 let currentPrimaryAction: PrimaryAction | undefined;
 let detailSheet: BottomSheetComponent | undefined;
+let storyReturn: { tab: Tab; position: ReturnType<typeof stagePosition> } | undefined;
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
+
+const readerStorageKey = 'necromance-opening-reader';
+function readerTab(save: NecromanceSave, entryId: string): Tab {
+  try {
+    const [worldId, entry, tab] = (sessionStorage.getItem(readerStorageKey) ?? '').split('|');
+    if (worldId === save.worldId && entry === entryId && (tab === 'home' || tab === 'explore')) {
+      return atDepartureHub(save) ? 'home' : 'explore';
+    }
+  } catch { /* The saved cursor is still available from the journal. */ }
+  return 'quests';
+}
+
+function rememberReader(save: NecromanceSave) {
+  try {
+    const cursor = save.presentation?.narrative?.cursor;
+    if (cursor) sessionStorage.setItem(readerStorageKey, [save.worldId, cursor.entryId, tab].join('|'));
+    else sessionStorage.removeItem(readerStorageKey);
+  } catch { /* Storage settings must not prevent reading. */ }
+}
 
 interface OpeningMetricSample {
   index: number;
@@ -224,7 +244,7 @@ function render(preserveFocus = false) {
       primaryHtml = `<div class="nb-primary-action-deck"><button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     root.innerHTML = frame(view.html,
-      `${primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(tabs).map(([id, title]) =>
+      `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(tabs).map(([id, title]) =>
         nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id)).join('')}</nav>`);
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
@@ -243,6 +263,7 @@ async function load(restoreFocus = false) {
     delete values.mapDestination;
     delete values.mapDestinationName;
     delete values.returnToMap;
+    storyReturn = undefined;
     playback.cues = [];
     battleChoices = {};
     save = loaded;
@@ -255,8 +276,10 @@ async function load(restoreFocus = false) {
       notice = '';
       resumed = Boolean(battleActive());
       if (loaded?.presentation?.narrative?.cursor) {
-        tab = 'quests';
+        const entryId = loaded.presentation.narrative.cursor.entryId;
+        tab = readerTab(loaded, entryId);
         values.questCategory = 'story';
+        values.story = entryId;
       } else if (loaded && !atDepartureHub(loaded)) tab = 'explore';
     }
   } catch {
@@ -266,6 +289,7 @@ async function load(restoreFocus = false) {
   } finally {
     busy = false;
     render(restoreFocus);
+    root.querySelector('[data-current-story-line]')?.scrollIntoView({ block: 'nearest' });
     scheduleAutomaticTurn();
   }
 }
@@ -283,6 +307,7 @@ async function commit(operation?: Operation) {
   playback.stopSword();
   store.setWorldHidden(document.hidden);
   let play = false;
+  let closedStory = false;
   try {
     if (!operation && !save) {
       entryState = 'starting';
@@ -294,9 +319,19 @@ async function commit(operation?: Operation) {
     } else if (operation && save) {
       const wasFighting = battleActive();
       const before = save;
+      const storyPosition = operation.kind === 'STORY_OPEN' && !before.presentation?.narrative?.cursor ? stagePosition() : undefined;
       const result = await store.dispatch(openingCommand(save, operation));
       tSaved = performance.now();
       save = store.snapshot();
+      if (operation.kind === 'STORY_OPEN') {
+        if (storyPosition) storyReturn = { tab, position: storyPosition };
+        values.story = operation.entryId;
+        rememberReader(save);
+      }
+      if (before.presentation?.narrative?.cursor && !save.presentation?.narrative?.cursor) {
+        closedStory = true;
+        rememberReader(save);
+      }
       results.observe(before,save);
       if (!atDepartureHub(save)) {
         delete values.mapDestination;
@@ -359,6 +394,14 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
+    if (closedStory) {
+      const selector = tab === 'quests' ? '[data-run="open-story"]' : '[data-run="local-story"]';
+      if (storyReturn?.tab === tab) restoreStage(storyReturn.position, selector);
+      else root.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+      storyReturn = undefined;
+    } else if (operation?.kind === 'STORY_OPEN' || operation?.kind === 'STORY_NEXT') {
+      root.querySelector('[data-current-story-line]')?.scrollIntoView({ block: 'nearest' });
+    }
     const tPresentation = performance.now();
     const sample: OpeningMetricSample = {
       index: samples.length + 1,
@@ -382,25 +425,6 @@ async function commit(operation?: Operation) {
 
 
 
-function showRipple(clientX: number, clientY: number, stage: HTMLElement) {
-  if (!playback.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const rect = stage.getBoundingClientRect();
-  const ripple = document.createElement('div');
-  ripple.className = 'nb-anywhere-ripple';
-  ripple.style.left = `${clientX - rect.left}px`;
-  ripple.style.top = `${clientY - rect.top}px`;
-  stage.appendChild(ripple);
-  ripple.addEventListener('animationend', () => ripple.remove());
-  setTimeout(() => ripple.remove(), 450);
-}
-
-function getProgressionAction(): Operation | undefined {
-  if (save?.presentation?.narrative?.cursor && currentPrimaryAction?.operation?.kind === 'STORY_NEXT') {
-    return currentPrimaryAction.operation;
-  }
-  return undefined;
-}
-
 function openDetail(opener: HTMLButtonElement, title: string, contentHtml: string, dismissible = true) {
   const sheet = new BottomSheetComponent({ title, contentHtml, dismissible, onClose: () => {
     if (detailSheet === sheet) detailSheet = undefined;
@@ -417,9 +441,9 @@ function stagePosition() {
   };
 }
 
-function restoreStage(position: ReturnType<typeof stagePosition>) {
+function restoreStage(position: ReturnType<typeof stagePosition>, focusSelector = '[data-session-settings]') {
   const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
-  const opener = root.querySelector<HTMLButtonElement>('[data-session-settings]');
+  const opener = root.querySelector<HTMLButtonElement>(focusSelector);
   if (stage) {
     stage.querySelectorAll('details').forEach((detail, index) => {
       if (position.disclosures[index] !== undefined) detail.open = position.disclosures[index];
@@ -485,75 +509,10 @@ function openTravelDetail(current: NecromanceSave, opener: HTMLButtonElement, id
       `<button type="button" data-confirm-route="${esc(choice.id)}">${label}</button>`}`);
 }
 
-let longPressTimer: ReturnType<typeof setTimeout> | undefined;
-let fastSkipInterval: ReturnType<typeof setInterval> | undefined;
-let didFastSkip = false;
-
-function clearLongPress() {
-  if (longPressTimer) {
-    clearTimeout(longPressTimer);
-    longPressTimer = undefined;
-  }
-  if (fastSkipInterval) {
-    clearInterval(fastSkipInterval);
-    fastSkipInterval = undefined;
-  }
-}
-
-root.addEventListener('pointerdown', event => {
-  clearLongPress();
-  if (detailSheet) return;
-  const target = event.target instanceof Element ? event.target : null;
-  if (!target || target.closest('button, a, input, select, textarea, label')) return;
-  const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
-  if (!stage || !stage.contains(target)) return;
-
-  const initialOp = getProgressionAction();
-  if (!initialOp) return;
-
-  longPressTimer = setTimeout(() => {
-    didFastSkip = true;
-    showRipple(event.clientX, event.clientY, stage);
-    fastSkipInterval = setInterval(() => {
-      const nextOp = getProgressionAction();
-      if (nextOp && !busy && entryState === 'ready') {
-        void commit(nextOp);
-      } else if (!nextOp) {
-        clearLongPress();
-      }
-    }, 120);
-  }, 500);
-});
-
-root.addEventListener('pointerup', clearLongPress);
-root.addEventListener('pointercancel', clearLongPress);
-root.addEventListener('pointerleave', clearLongPress);
-
 root.addEventListener('click', event => {
   if (busy) return;
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
-  if (!target) {
-    // Anywhere-tap: Stage blank space or text click
-    const clickTarget = event.target instanceof Element ? event.target : null;
-    const isInteractive = clickTarget?.closest('button, a, input, select, textarea, label');
-    const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
-    if (!isInteractive && stage && clickTarget && stage.contains(clickTarget) && entryState === 'ready') {
-      if (didFastSkip) {
-        didFastSkip = false;
-        return;
-      }
-      if (finishingHit) {
-        return;
-      }
-      const progOp = getProgressionAction();
-      if (progOp) {
-        showRipple(event.clientX, event.clientY, stage);
-        void commit(progOp);
-      }
-    }
-    return;
-  }
-  if (target.disabled || finishingHit) return;
+  if (!target || target.disabled || finishingHit) return;
   if ('reload' in target.dataset && entryState === 'recovery') { void load(true); return; }
   if (entryState !== 'ready') return;
   if ('start' in target.dataset && !save) { void commit(); return; }
@@ -575,6 +534,13 @@ root.addEventListener('click', event => {
     return;
   }
   if ('sessionSettings' in target.dataset) { void openSessionSettings(); return; }
+  if ('storyJournal' in target.dataset) {
+    tab = 'quests';
+    values.questCategory = 'story';
+    notice = '';
+    render(true);
+    return;
+  }
   if (atDepartureHub(save) && !battleActive()) {
     if (target.dataset.mapDestination && tab === 'explore') {
       const destination = explorationChoices(save).find(choice => choice.id === target.dataset.mapDestination && isDepartureDestination(choice));

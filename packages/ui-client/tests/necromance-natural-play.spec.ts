@@ -68,7 +68,7 @@ class VisiblePlayer {
     const page = this.page;
     await this.click(tab(page, '依頼'));
     await this.select('依頼のカテゴリ', { label: '見聞きした物語' });
-    await this.click(button(page, '記録を読む'));
+    await this.click(run(page, 'open-story'));
     for (let i = 0; i < 12 && await run(page, 'next-story').isVisible(); i++) await this.click(run(page, 'next-story'));
     await expect(run(page, 'next-story')).toHaveCount(0);
     await this.click(tab(page, '探索'));
@@ -245,7 +245,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await expect(page.locator('[data-departure-summary]')).toBeVisible();
     await player.click(tab(page, '依頼'));
     await player.select('依頼のカテゴリ', { label: '見聞きした物語' });
-    await player.click(button(page, '記録を読む'));
+    await player.click(run(page, 'open-story'));
     await reload('物語の途中', button(page, '一覧へ戻る'));
     await player.click(button(page, '一覧へ戻る'));
     await player.recover();

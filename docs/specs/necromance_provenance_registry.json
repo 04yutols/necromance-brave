@@ -622,6 +622,7 @@
     "packages/core-runtime/src/__tests__/necromance-equipment-runtime.test.ts",
     "packages/ui-client/tests/visible-layout.ts",
     "packages/ui-client/src/necromance/OpeningScenery.ts",
+    "packages/ui-client/src/necromance/StoryView.ts",
     "packages/ui-client/src/necromance/cycle-presentation.css",
     "packages/ui-client/tests/necromance-cycle-presentation.spec.ts",
     "packages/ui-client/tests/cycle-test-driver.ts",
@@ -694,7 +695,8 @@
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/detail-01/run/detail-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-08/session-01/run/session-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/run/map-check.cjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/run/field-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/run/field-check.cjs",
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/story-01/run/story-check.cjs"
   ],
   "originals": [
     {

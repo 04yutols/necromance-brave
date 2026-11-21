@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "engine": "chromium",
+  "checks": [
+    "explicit-opening-displays-the-observed-prologue-over-the-hub-without-moving",
+    "the-conversation-retains-prior-lines-and-the-companion-is-a-speaker",
+    "close-reopen-and-reload-restore-the-canonical-line-in-the-hub",
+    "manual-pause-and-reading-pause-can-be-released-independently",
+    "the-journal-shows-only-observed-scenes-and-a-read-only-continuous-transcript",
+    "newly-observed-field-dialogue-resumes-at-the-field-and-returns-without-an-encounter",
+    "skipping-marks-only-the-selected-observed-entry-and-keeps-game-state"
+  ],
+  "errors": [],
+  "revisions": {
+    "initial": 0,
+    "prologueOpened": 1,
+    "prologueClosed": 4,
+    "journalFinished": 9,
+    "arrived": 13,
+    "fieldClosed": 15
+  }
+}

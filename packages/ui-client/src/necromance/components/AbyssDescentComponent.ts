@@ -27,6 +27,7 @@ export interface AbyssDescentProps {
   knownEdges: {from: string; to: string}[];
   contextHtml: string;
   resultHtml?: string;
+  storyHtml: string;
 }
 
 /** Displays projected opening choices; gameplay and previews remain Runtime-owned. */
@@ -77,6 +78,7 @@ export class AbyssDescentComponent {
         `<div class="nc-field-bar"><div><p>${position}</p><p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}</p></div>${map}</div>
           ${this.landscape(props.siteId, props.scenery, markers.map(renderChoice).join(''))}`}
       ${returnAction ? `<div class="nc-field-return">${renderChoice(returnAction)}</div>` : ''}
+      ${props.storyHtml}
       ${props.resultHtml??''}
       <div class="nc-expedition-time">${esc(props.time)}。確定した行動と戦闘の経過で進みます。</div>
       ${this.resources(props.party)}

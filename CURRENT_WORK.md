@@ -35,6 +35,8 @@
 
 21. [本番UIの風景探索、戦闘への移行と現地への復帰](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/review.md)。
 
+22. [本番UIの序章・現地会話と物語の記録](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/story-01/review.md)。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh
