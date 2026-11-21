@@ -203,7 +203,13 @@ export function createCyclePrototype({seed=7,rosterSize=0,startAtTitle=false,ope
       }
       else if(input.kind==='START_BATTLE'&&stage==='ENCOUNTER_CONFIRM'){enterBattle(selectedSiteId);}
       else if(input.kind==='BATTLE_PANEL'&&['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(stage)){if(input.panel==='BATTLE_STATUS')battleReturnView=stage;if(!['BATTLE','SKILLS','TARGET','DIRECTIVE','BATTLE_STATUS'].includes(input.panel))throw Error('WRONG_VIEW');view=input.panel;}
-      else if(input.kind==='SELECT_ABILITY'&&['SKILLS','BATTLE'].includes(stage)){const a=battleProjection().abilities.find(a=>a.id===input.id);if(!a)throw Error('ABILITY_UNAVAILABLE');selection={...selection,abilityId:a.id,targetId:a.targets[0]?.id||null};view='TARGET';}
+      else if(input.kind==='SELECT_ABILITY'&&['SKILLS','BATTLE'].includes(stage)){
+        const ability=battleProjection().abilities.find(a=>a.id===input.id);
+        if(!ability)throw Error('ABILITY_UNAVAILABLE');
+        const currentTarget=selection.abilityId===ability.id&&ability.targets.find(target=>target.id===selection.targetId);
+        selection={...selection,abilityId:ability.id,targetId:(currentTarget||ability.targets[0])?.id||null};
+        view='TARGET';
+      }
       else if(input.kind==='SELECT_TARGET'&&stage==='TARGET'){const a=battleProjection().abilities.find(a=>a.id===selection.abilityId);if(!a?.targets.some(t=>t.id===input.id))throw Error('TARGET_UNAVAILABLE');selection.targetId=input.id;}
       else if(input.kind==='ATTACH_DIRECTIVE'&&stage==='DIRECTIVE'){const b=battleProjection(),u=b.directives.find(u=>u.id===input.actorId),a=u?.abilities.find(a=>a.id===input.abilityId);if(!a?.targets.some(t=>t.id===input.targetId))throw Error('DIRECTIVE_UNAVAILABLE');selection.directive={actorId:u.id,abilityId:a.id,targetId:input.targetId};view='TARGET';}
       else if(input.kind==='CLEAR_DIRECTIVE'&&stage==='TARGET'){selection.directive=null;}

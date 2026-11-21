@@ -1,8 +1,8 @@
 export function createPrototypeCombatSummary({esc,btn,row,note,sheet,baseRecoverySummary}) {
   const openSheet=(id,label)=>`<button type="button" data-field-sheet="${id}" aria-haspopup="dialog">${esc(label)}</button>`;
   const resource=(s)=>`<div class="cycle-combat-resources" aria-label="主人公の状態">
-    <span>HP ${s.hero.resource.hp} / ${s.hero.stats.maxHp}</span>
-    <span>SP ${s.hero.resource.sp} / ${s.hero.stats.maxSp}</span>
+    <span>HP ${s.hero.resource.hp}<span class="cycle-resource-limit"> / ${s.hero.stats.maxHp}</span></span>
+    <span>SP ${s.hero.resource.sp}<span class="cycle-resource-limit"> / ${s.hero.stats.maxSp}</span></span>
   </div>`;
   const metrics=(values)=>`<dl class="cycle-result-metrics">${values.map(([label,value])=>
     `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
@@ -14,10 +14,49 @@ export function createPrototypeCombatSummary({esc,btn,row,note,sheet,baseRecover
     const actor=b.participants.find(p=>p.id===b.activeId);
     const turn=b.phase==='AUTO_PENDING'?(actor?.label||'敵と死霊')+'の行動':'主人公の手番';
     const intent=b.telegraph;
-    const forecast=intent?(intent.kind==='HEAVY'?'強撃':'呪詛')+' → '+intent.targetLabel+' / あと '+Math.max(0,intent.resolveAt-b.count)+' CTB':'公開された予兆なし';
+    const forecast=intent?(intent.kind==='HEAVY'?'強撃':'呪詛')+' → '+intent.targetLabel+' / あと '+Math.max(0,intent.resolveAt-b.count)+' CTB':'予兆なし';
+    const enemy=s.view!=='BATTLE'&&b.participants.find(p=>p.role==='ENEMY');
     return `<div class="cycle-combat-status">${resource(s)}
       <p class="cycle-combat-turn" role="status">${esc(turn)}</p>
       <p class="cycle-combat-forecast">${esc(forecast)}</p>
+      ${enemy?`<p class="cycle-combat-opponent">${esc(b.enemyLabel)}　HP ${enemy.resource.hp} / ${enemy.stats.maxHp}</p>`:''}
+    </div>`;
+  }
+  const actionCost=a=>a.sp+' SP / 次の手番まで '+a.wait+' CTB';
+  function skillList(s) {
+    const {abilities,directives}=s.battle;
+    const choices=directives.length?abilities:abilities.filter(a=>!['NRA_HERO_ATTACK','NRA_HERO_DEFEND'].includes(a.id));
+    return `<div class="cycle-pad cycle-combat-choice">
+      <h1>使う技</h1>
+      <div class="cycle-combat-actions">${choices.map(a=>
+        btn(a.name+'　'+actionCost(a),{kind:'SELECT_ABILITY',id:a.id},false,!a.targets.length)).join('')||note('攻撃と防御は戦闘画面から使えます。')}
+      </div>
+    </div>`;
+  }
+  function targetChoice(s,message,errors) {
+    const b=s.battle;
+    const selected=b.abilities.find(a=>a.id===b.selection.abilityId);
+    const target=selected?.targets.find(t=>t.id===b.selection.targetId);
+    const directive=b.selection.directive;
+    const actor=b.directives.find(u=>u.id===directive?.actorId);
+    const ability=actor?.abilities.find(a=>a.id===directive?.abilityId);
+    const targetName=t=>t.role==='ENEMY'?b.enemyLabel:t.label;
+    return `<div class="cycle-pad cycle-combat-choice">
+      <h1>${esc(selected?.name)}</h1>
+      ${selected?`<p class="cycle-combat-cost">${esc(actionCost(selected))}</p>`:''}
+      ${target?row('対象',targetName(target)):''}
+      ${selected?.targets.length>1?`<div class="cycle-combat-actions" aria-label="対象を選ぶ">
+        ${selected.targets.map(t=>btn(targetName(t),{kind:'SELECT_TARGET',id:t.id},false,false,t.id===b.selection.targetId)).join('')}
+      </div>`:''}
+      ${b.selectedActionReason?message(errors[b.selectedActionReason]||'今はこの技を使えません。'):''}
+      ${selected?.description?note(selected.description):''}
+      ${actor&&ability?row('添える指示',actor.name+' / '+ability.name+' / '+ability.sp+' SP'):''}
+      ${b.pendingDirective?note(directive?'確定すると実行待ちの指示を置き換えます。':'実行待ちの指示を維持します。'):''}
+      <div class="cycle-combat-actions">
+        ${b.directives.length?btn(directive?'指示を変更する':'指示を添える',{kind:'BATTLE_PANEL',panel:'DIRECTIVE'}):''}
+        ${directive?btn('指示を外す',{kind:'CLEAR_DIRECTIVE'}):''}
+        ${btn('戦況を確認',{kind:'BATTLE_PANEL',panel:'BATTLE_STATUS'})}
+      </div>
     </div>`;
   }
   function actionLog(s) {
@@ -85,5 +124,5 @@ export function createPrototypeCombatSummary({esc,btn,row,note,sheet,baseRecover
       ${btn('死霊の編成を整える',{kind:'OPEN_ROSTER'})}
     </div>`;
   }
-  return {battleStatus,actionLog,battleHistory,battleResult,battleFooter,journeyResult};
+  return {battleStatus,skillList,targetChoice,actionLog,battleHistory,battleResult,battleFooter,journeyResult};
 }

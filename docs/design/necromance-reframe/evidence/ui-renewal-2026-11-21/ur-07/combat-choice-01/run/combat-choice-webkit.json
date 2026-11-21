@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "engine": "webkit",
+  "checks": [
+    "forecast-and-cost-visible-while-choosing-skill-and-target",
+    "sole-target-needs-no-duplicate-tap",
+    "reading-and-back-preserve-the-target-without-advancing-the-game",
+    "200-percent-text-keeps-cost-and-confirmation-reachable",
+    "directive-is-draft-until-the-hero-command-is-issued-once"
+  ],
+  "layout": {
+    "availableHeight": 151,
+    "scrollHeight": 513,
+    "horizontalScroll": false
+  },
+  "sent": {
+    "seq": 15,
+    "source": "USER",
+    "input": {
+      "producerId": "UR06_MEMORY",
+      "actionSeq": 15,
+      "commandId": "UR06_MEMORY_15",
+      "expectedRevision": 14,
+      "operation": {
+        "kind": "ACT_TACTICAL",
+        "abilityId": "NRA_HERO_DEFEND",
+        "targetId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+        "directive": {
+          "actorId": "N_individual_099287efebfb7b2347e05b728f1b03da",
+          "abilityId": "NRA_PURSUIT",
+          "targetId": "N_enemy_d513a2e555c05bf42a6c4d1d7efac900"
+        },
+        "policyChanges": {}
+      }
+    },
+    "resultRevision": 15,
+    "events": [
+      {
+        "eventId": "N_event_0bc5aa638414823fd029897e0d24ae31",
+        "seq": 22,
+        "causeCommandId": "UR06_MEMORY_15",
+        "kind": "ACTION_RESOLVED",
+        "payload": {
+          "actorId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+          "targetId": "N_hero_bbce79e1a108c2c4a10293f94571bdf5",
+          "abilityId": "NRA_HERO_DEFEND",
+          "opportunitySeq": 1,
+          "reason": "PLAYER",
+          "fallbackReason": null,
+          "spCost": 0,
+          "damage": 0,
+          "effective": true
+        },
+        "encounterCount": 0
+      }
+    ]
+  },
+  "errors": []
+}

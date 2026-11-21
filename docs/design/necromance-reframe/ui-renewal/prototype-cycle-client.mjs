@@ -109,6 +109,8 @@ function inventory(s){return `<div class="cycle-pad"><h1>次に使う品を選�
 function item(s,confirm=false){const i=s.selectedItem;if(!i)return '<div class="cycle-pad"><h1>選んだ品がありません</h1></div>';const c=confirm?i.upgradeComparison:i.comparison;return `<div class="cycle-pad"><span class="eyebrow">${esc(slots[i.slot]||'装備品')} / ${esc(rarities[i.rarity]||'品')}</span><h1>${esc(i.name)} +${i.plusLevel}</h1>${i.slot==='WEAPON'?`<svg class="cycle-weapon" viewBox="0 0 120 280">${weapon(i,'comparison').defs}${weapon(i,'comparison').body}</svg>`:''}${row('強化の費用',i.upgrade.col+' Col / 残滓 '+i.upgrade.remnants)}${row('現在の所持',s.wallet.col+' Col / 残滓 '+s.wallet.researchRemnants)}${confirm?message('この品を +'+i.upgrade.nextPlusLevel+' に強化します。費用を支払い、同じ品を残します。'):''}<h2>${confirm?'この品を装備したとき：強化前 → 強化後':'装備したときの能力'}</h2>${[['patk','物理攻撃'],['matk','術式攻撃'],['pdef','物理防御'],['maxSp','SP上限']].map(([k,label])=>row(label,c.before[k]+' → '+c.after[k])).join('')}${note('装備や強化だけでは、現在のHP・SPは回復しません。')}${i.upgradeReason?message(errors[i.upgradeReason]||'この品は今、強化できません。'):''}</div>`;}
 function roster(s){return `<div class="cycle-pad"><h1>同じ個体を、次の旅へ</h1>${s.formationReason?message(errors[s.formationReason]||'この編成は今、確定できません。'):''}${row('所持',s.owned.length+' / 12体')}${row('配備の下書き',s.formation.length+' / 3体')}${note('0体でも出発できます。確定するまで現在の編成は変わりません。')}<div class="cycle-list">${s.owned.map(u=>`<section data-individual-id="${esc(u.individualId)}">${undead(u)}<h2>${esc(u.name)}</h2>${row('成長','Lv.'+u.growth.level+' / 経験値 '+u.growth.xp)}${row('状態',u.dispersedExpeditionId!==null?'離散中':'身体あり')}${row('HP',u.resource.hp+' / '+u.stats.maxHp)}${row('SP',u.resource.sp+' / '+u.stats.maxSp)}${row('現在の方針',({ASSAULT:'攻勢',GUARD:'防護',DISRUPT:'妨害'})[u.policy])}<div class="cycle-policies">${[['ASSAULT','攻勢'],['GUARD','防護'],['DISRUPT','妨害']].map(([policy,name])=>btn(name+'にする',{kind:'SET_POLICY',id:u.individualId,policy},false,!s.safe||u.policy===policy)).join('')}</div>${btn(s.formation.includes(u.individualId)?'編成から外す':'編成に加える',{kind:'TOGGLE_MEMBER',id:u.individualId},s.formation.includes(u.individualId),u.dispersedExpeditionId!==null&&!s.formation.includes(u.individualId))}${u.dispersedExpeditionId!==null?note('無料で同じ核から身体を再構成します。個体と成長を保ち、HP・SPを全回復します。作業の間は世界時間が進みます。')+btn('同じ核から再構成',{kind:'RECONSTRUCT',id:u.individualId},false,Boolean(u.reconstructReason)):''}</section>`).join('')||'<p>まだ死霊を所持していません。</p>'}</div></div>`;}
 function battle(s){const b=s.battle;if(!b)return '';const enemy=b.participants.find(p=>p.role==='ENEMY'),selected=b.abilities.find(a=>a.id===b.selection.abilityId);let detail='';
+ if(build.compactCombat&&s.view==='SKILLS')return combatSummary.skillList(s);
+ if(build.compactCombat&&s.view==='TARGET')return combatSummary.targetChoice(s,message,errors);
  if(s.view==='SKILLS')detail=`<div class="cycle-pad"><h2>技を選ぶ</h2><div class="cycle-list">${b.abilities.map(a=>`<section><h3>${esc(a.name)}</h3>${note(a.description)}${row('主人公の消費',a.sp+' SP')+row('次の行動まで',a.wait+' CTB')}${btn('対象を選ぶ',{kind:'SELECT_ABILITY',id:a.id},false,!a.targets.length)}</section>`).join('')}</div></div>`;
  else if(s.view==='TARGET')detail=`<div class="cycle-pad"><h2>${esc(selected?.name)}</h2>${note(selected?.description||'')}${row('主人公の消費',(selected?.sp||0)+' SP')}${selected?row('次の行動まで',selected.wait+' CTB'):''}${b.selectedActionReason?message(errors[b.selectedActionReason]||'今はこの技を使えません。'):''}<div class="cycle-list">${selected?.targets.map(t=>btn(t.label,{kind:'SELECT_TARGET',id:t.id},t.id===b.selection.targetId)).join('')||message('使える対象がいません。技を選び直してください。')}</div>${b.selection.directive?message('添える指示：'+s.owned.find(u=>u.individualId===b.selection.directive.actorId)?.name+(b.pendingDirective?'。実行待ちの指示を置き換えます。':'')):note(b.pendingDirective?'実行待ちの指示は維持します。':'添える指示はありません。')}${btn('指示を選ぶ',{kind:'BATTLE_PANEL',panel:'DIRECTIVE'},false,!b.directives.length)}${btn('状況を確認',{kind:'BATTLE_PANEL',panel:'BATTLE_STATUS'})}${btn('記録を読む',{kind:'OPEN_JOURNAL'})}${b.selection.directive?btn('添える指示を外す',{kind:'CLEAR_DIRECTIVE'}):''}</div>`;
  else if(s.view==='DIRECTIVE')detail=`<div class="cycle-pad"><h2>死霊の次の手番へ、一件</h2>${note('即時実行や追加の手番にはなりません。消費するSPは指示を受ける死霊のものです。')}<div class="cycle-list">${b.directives.flatMap(u=>u.abilities.flatMap(a=>a.targets.map(t=>`<section><h3>${esc(u.name)} / ${esc(a.name)}</h3>${row('対象',t.label)}${row('死霊の消費',a.sp+' SP')}${btn('この指示を添える',{kind:'ATTACH_DIRECTIVE',actorId:u.id,abilityId:a.id,targetId:t.id},false,a.sp>(s.owned.find(p=>p.individualId===u.id)?.resource.sp||0))}</section>`))).join('')||message('今、指示できる死霊はいません。')}</div></div>`;
@@ -207,11 +209,11 @@ function footer(s){const v=s.view,b=s.battle;
  if(v==='BATTLE'){
   const busy=b.phase==='AUTO_PENDING';
   return btn('攻撃',{kind:'ACT',abilityId:'NRA_HERO_ATTACK'},true,busy)+btn('防御',{kind:'ACT',abilityId:'NRA_HERO_DEFEND'},false,busy)+
-    btn('技',{kind:'BATTLE_PANEL',panel:'SKILLS'},false,busy)+btn('状況・指示',{kind:'BATTLE_PANEL',panel:'BATTLE_STATUS'},false,busy);
+    btn('技',{kind:'BATTLE_PANEL',panel:'SKILLS'},false,busy)+btn(build.compactCombat?'戦況':'状況・指示',{kind:'BATTLE_PANEL',panel:'BATTLE_STATUS'},false,busy);
  }
  if(v==='SKILLS'||v==='BATTLE_STATUS')return btn('行動へ戻る',{kind:'BACK'},true);
  if(v==='TARGET')return btn((b.abilities.find(a=>a.id===b.selection.abilityId)?.name||'選んだ技')+'を使う',{kind:'ACT'},true,!b.selection.targetId||Boolean(b.selectedActionReason));
- if(v==='DIRECTIVE')return btn('行動へ戻る',{kind:'BACK'},true);
+ if(v==='DIRECTIVE')return btn(build.compactCombat?'技の確認に戻る':'行動へ戻る',{kind:'BACK'},true);
  if(v==='RETREAT_CONFIRM')return btn('戦闘から退く',{kind:'RETREAT'},true,Boolean(b.retreatReason));
  if(v==='RESULT'&&build.compactCombat)return combatSummary.battleFooter(s);
  if(v==='RESULT')return s.pendingBody?note('身体の扱いを選ぶと、冒険を続けられます。'):btn('現在地で立て直す',{kind:'CLOSE_RESULT'},true);
@@ -292,6 +294,7 @@ function render() {
 
  const s = session.snapshot();
  const suspended = s.view === 'SUSPENDED';
+ const battleView = isBattle(s);
  const busy = !suspended && s.battle?.phase === 'AUTO_PENDING';
  const departureMapView = s.view==='MAP'&&s.departureStyle==='map';
  const fieldSceneView = ['FIELD','SAFE'].includes(s.view)&&s.explorationStyle!=='menus';
@@ -309,12 +312,13 @@ function render() {
  body.dataset.fieldScene = String(fieldSceneView);
  body.dataset.fieldToolbar = String(fieldSceneView&&s.explorationStyle==='walk'&&s.directFieldBattle);
  body.dataset.busy = String(busy);
+ body.dataset.combatContext = String(build.compactCombat&&battleView);
  body.dataset.compactBattle = String(build.compactCombat&&s.view==='BATTLE');
  body.dataset.bodyChoice = String(build.compactCombat&&s.view==='RESULT'&&Boolean(s.pendingBody));
  body.style.setProperty('--cycle-scale', scale);
  body.innerHTML = `<header class="cycle-header">${back?btn('戻る',{kind:'BACK'},false,busy):''}
   <div><b>${names[s.view]||s.view}</b>${s.view==='TITLE'||departureMapView||fieldSceneView?'':'<small>'+esc(s.site.label)+'</small>'}</div>${currency}${pause}</header>
-  ${isBattle(s)?build.compactCombat&&s.view==='BATTLE'?combatSummary.battleStatus(s):
+  ${battleView?build.compactCombat?combatSummary.battleStatus(s):
     '<div class="cycle-battle-pinned">'+vitals(s)+message(busy?'行動を処理中':s.view==='BATTLE'?'主人公の手番':'行動を選択中')+'</div>':''}
   <main class="cycle-content" tabindex="0">${s.error?message(errors[s.error]||'この操作は今できません。対象と状態を確認してください。'):''}${s.notice?message(s.notice):''}${content(s)}</main>
   <footer class="cycle-footer ${s.view==='BATTLE'?'battle-commands':''}">${footer(s)}</footer>`;

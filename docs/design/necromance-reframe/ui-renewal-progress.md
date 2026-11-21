@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-21-ur07-combat-results-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-21-ur07-combat-choice-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-07 試作の人手評価と設計修正**
 
-戦闘から結果・身体選択・探索再開を本人と無助言初見で見て、操作と表示をUR-08、UR-11、UR-12へ渡す。確率化の正規ルールと既存版再生・初回進行を別途設計する
+技と指示の確定前に消費・対象・予兆を説明できるか、戦闘から探索再開と帰還までを無助言初見で確認する。確定と復帰の契約をUR-08、UR-11、UR-12へ渡す
 
 残件:
 
@@ -41,6 +41,7 @@
 - 探索の操作試作への本人了承を記録した。風景の手掛かり・寄り道・帰路の無助言初見評価は残す
 - 戦闘では、本人の手番と敵・死霊の自動行動、技・対象・指示の画面往復、決着後に同じ現地へ戻る流れを本人・初見で確認する
 - 戦闘の手番と予兆、勝利と帰還の報酬・身体選択を通常の縦画面にまとめた。修正後の本人・初見での理解を記録する。死霊化の確率化は既存正規仕様からの変更として、率・失敗時・開幕進行・再生契約を決める
+- 戦利品から武具比較へ進み帰還成果へ戻る導線は、本人から操作できたとの確認を得た。装備候補と比較・装着の一画面化はUR-10へ引き継ぐ
 
 成果・作業記録:
 
@@ -63,6 +64,8 @@
 - [evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/verification.json](evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/verification.json)
 - [evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/review.md](evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/review.md)
 - [evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/verification.json](evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/verification.json)
+- [evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/review.md](evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/review.md)
+- [evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/verification.json](evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/verification.json)
 
 ## 判定の範囲
 

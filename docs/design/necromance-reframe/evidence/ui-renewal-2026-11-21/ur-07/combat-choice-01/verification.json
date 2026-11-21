@@ -1,0 +1,135 @@
+{
+  "scope": "UR07_COMBAT_CHOICE",
+  "date": "2026-11-21",
+  "baseCommit": "86fcb20",
+  "passed": true,
+  "taskStatus": "IN_PROGRESS",
+  "firstPlayReviewPerformed": false,
+  "physicalDeviceRetestPerformed": false,
+  "ownerEquipmentComparisonFeedbackRecorded": true,
+  "rulesetVersion": null,
+  "runtimeVersion": "NB-EQUIPMENT-1.0.0",
+  "normalSaveCreated": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null,
+  "probabilisticAcquisitionImplemented": false,
+  "productionSourceAndComponentDigestsMatchPriorPrototype": true,
+  "htmlSha256": "4ac1d5cb27ae790ddab487836d87802be10b981cfed98b04ac49f5b831147b38",
+  "browserEngines": {
+    "chromium": {
+      "passed": true,
+      "checks": [
+        "forecast-and-cost-visible-while-choosing-skill-and-target",
+        "sole-target-needs-no-duplicate-tap",
+        "reading-and-back-preserve-the-target-without-advancing-the-game",
+        "200-percent-text-keeps-cost-and-confirmation-reachable",
+        "directive-is-draft-until-the-hero-command-is-issued-once"
+      ],
+      "layout": {
+        "availableHeight": 151,
+        "scrollHeight": 513,
+        "horizontalScroll": false
+      },
+      "errors": [],
+      "artifact": "run/combat-choice-chromium.json"
+    },
+    "webkit": {
+      "passed": true,
+      "checks": [
+        "forecast-and-cost-visible-while-choosing-skill-and-target",
+        "sole-target-needs-no-duplicate-tap",
+        "reading-and-back-preserve-the-target-without-advancing-the-game",
+        "200-percent-text-keeps-cost-and-confirmation-reachable",
+        "directive-is-draft-until-the-hero-command-is-issued-once"
+      ],
+      "layout": {
+        "availableHeight": 151,
+        "scrollHeight": 513,
+        "horizontalScroll": false
+      },
+      "errors": [],
+      "artifact": "run/combat-choice-webkit.json"
+    }
+  },
+  "resultsRegression": {
+    "passed": true,
+    "engine": "chromium",
+    "checks": [
+      "basic-action-advances-automatically-with-fixed-visible-commands",
+      "reading-a-skill-and-its-target-does-not-advance-the-turn",
+      "loot-and-body-choice-fit-and-claim-once-then-return-to-the-field",
+      "full-roster-leaves-loot-visible-and-material-choice-legal",
+      "both-browser-runs-replay-as-existing-canonical-commands"
+    ],
+    "layouts": [
+      {
+        "name": "battle-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 257,
+        "contentHeight": 257,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "battle-390",
+        "width": 390,
+        "height": 800,
+        "bodyHeight": 533,
+        "contentHeight": 533,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "victory-390",
+        "width": 390,
+        "height": 800,
+        "bodyHeight": 622,
+        "contentHeight": 622,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "victory-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 346,
+        "contentHeight": 346,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "journey-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 399,
+        "contentHeight": 399,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      },
+      {
+        "name": "full-320",
+        "width": 320,
+        "height": 524,
+        "bodyHeight": 346,
+        "contentHeight": 346,
+        "scrollNeeded": false,
+        "scrollX": false,
+        "footerVisible": true,
+        "shortControls": 0
+      }
+    ],
+    "errors": [],
+    "artifact": "run/combat-results-regression-chromium.json.gz"
+  }
+}

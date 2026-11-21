@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-21-ur07-combat-results-1",
+  "revision": "2026-11-21-ur07-combat-choice-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -852,7 +852,8 @@
         "docs/design/necromance-reframe/ui-renewal/mobile-exploration-study.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/spatial-exploration-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/review.md"
       ],
       "entryPoints": [
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -913,7 +914,9 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/field-feedback-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-results-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/combat-choice-01/verification.json"
       ],
       "remaining": [
         "本人の画面評価と無助言の初見評価を区別する",
@@ -923,9 +926,10 @@
         "マップからの直接出発・任意準備と、現地の調査・分岐・戦うか戻るかの選択を試作した。序盤区間で、手掛かりを見て行き先を自分で選べるかを人手で評価する。強敵・救援の専用準備と序盤以外の経路設計は未採否",
         "探索の操作試作への本人了承を記録した。風景の手掛かり・寄り道・帰路の無助言初見評価は残す",
         "戦闘では、本人の手番と敵・死霊の自動行動、技・対象・指示の画面往復、決着後に同じ現地へ戻る流れを本人・初見で確認する",
-        "戦闘の手番と予兆、勝利と帰還の報酬・身体選択を通常の縦画面にまとめた。修正後の本人・初見での理解を記録する。死霊化の確率化は既存正規仕様からの変更として、率・失敗時・開幕進行・再生契約を決める"
+        "戦闘の手番と予兆、勝利と帰還の報酬・身体選択を通常の縦画面にまとめた。修正後の本人・初見での理解を記録する。死霊化の確率化は既存正規仕様からの変更として、率・失敗時・開幕進行・再生契約を決める",
+        "戦利品から武具比較へ進み帰還成果へ戻る導線は、本人から操作できたとの確認を得た。装備候補と比較・装着の一画面化はUR-10へ引き継ぐ"
       ],
-      "nextAction": "戦闘から結果・身体選択・探索再開を本人と無助言初見で見て、操作と表示をUR-08、UR-11、UR-12へ渡す。確率化の正規ルールと既存版再生・初回進行を別途設計する"
+      "nextAction": "技と指示の確定前に消費・対象・予兆を説明できるか、戦闘から探索再開と帰還までを無助言初見で確認する。確定と復帰の契約をUR-08、UR-11、UR-12へ渡す"
     },
     {
       "id": "UR-08",
@@ -1108,7 +1112,8 @@
       "acceptanceCriteria": [
         "五枠の比較・装着・強化・分解を正規計算で行う",
         "別個体・所持12体・配備3体・方針・離散/再構成を明示する",
-        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する"
+        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する",
+        "通常文字のスマホ縦画面では、候補を選び、現装備との差を比較し、装着するまでを一画面の操作領域で行える。所持品一覧や詳しい能力値は必要なときに開き、文字拡大時は読める大きさと操作を保つ"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -1120,7 +1125,8 @@
       "remaining": [
         "五枠の比較・装着・強化・分解を正規計算で行う",
         "別個体・所持12体・配備3体・方針・離散/再構成を明示する",
-        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する"
+        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する",
+        "通常文字のスマホ縦画面では、候補を選び、現装備との差を比較し、装着するまでを一画面の操作領域で行える。所持品一覧や詳しい能力値は必要なときに開き、文字拡大時は読める大きさと操作を保つ"
       ],
       "nextAction": "比較と育成をゲームとして判断できる形で実装する"
     },

@@ -381,6 +381,32 @@
 }
 .cycle-frame .cycle-combat-turn {color:var(--gold);margin:4px 0 0;font-weight:650}
 .cycle-frame .cycle-combat-forecast {color:var(--muted);margin:2px 0 0;font-size:.875em}
+.cycle-frame .cycle-combat-opponent {color:#d0e0dc;margin:2px 0 0;font-size:.875em}
+.cycle-frame .cycle-combat-choice h1 {margin:0 0 4px}
+.cycle-frame .cycle-combat-cost {margin:0;color:var(--gold)}
+.cycle-combat-choice .cycle-row {padding-block:6px}
+.cycle-combat-actions {display:grid;gap:6px;margin-top:8px}
+.cycle-combat-actions button {text-align:left}
+.cycle-combat-actions button[aria-pressed="true"] {border-color:var(--gold);color:var(--gold)}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-combat-status,
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-combat-choice {padding-inline:10px}
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-combat-status .cycle-resource-limit,
+.cycle-frame[style*="--cycle-scale: 2"] .cycle-combat-opponent {display:none}
+.cycle-frame[data-combat-context="true"][style*="--cycle-scale: 2"] .cycle-header {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ gap:4px 8px;
+}
+.cycle-frame[data-combat-context="true"][style*="--cycle-scale: 2"] .cycle-header > div {
+ grid-column:1/-1;
+ grid-row:1;
+}
+.cycle-frame[data-combat-context="true"][style*="--cycle-scale: 2"] .cycle-header small {display:none}
+.cycle-frame[data-combat-context="true"][style*="--cycle-scale: 2"] .cycle-header button {justify-self:start}
+.cycle-frame[data-combat-context="true"][style*="--cycle-scale: 2"] .cycle-header button:last-child {
+ grid-column:2;
+ justify-self:end;
+}
 .cycle-frame[data-compact-battle="true"] .cycle-content {display:flex;flex-direction:column}
 .cycle-frame[data-compact-battle="true"] .cycle-battle-scene {
  flex:1;
