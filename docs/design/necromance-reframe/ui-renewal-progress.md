@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-22-ur09-world-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-22-ur10-equipment-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,17 +29,18 @@
 
 **UR-10 武具・鍛冶・死霊・成長の実装**
 
-五つの装備枠から候補を選び、現装備との差と装着ボタンをスマホ縦画面の一画面に集める。任意準備からマップへ戻り、変えた装備で再出撃できることを確認する
+鍛冶の強化・分解で、選んだ武具・費用または受取・能力差を確定前に確認できるようにする。確定後の武具・所持数・残高と再読込を正規保存で照合する
 
 残件:
 
-- 五枠の比較・装着・強化・分解を正規計算で行う
+- 強化・分解の確認に対象・費用または受取・能力差を出し、確定後の表示と保存を検証する
 - 別個体・所持12体・配備3体・方針・離散/再構成を明示する
 - 勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する
-- 通常文字のスマホ縦画面では、候補を選び、現装備との差を比較し、装着するまでを一画面の操作領域で行える。所持品一覧や詳しい能力値は必要なときに開き、文字拡大時は読める大きさと操作を保つ
 
 成果・作業記録:
 
+- [evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md](evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md)
+- [evidence/ui-renewal-2026-11-22/ur-10/equipment-01/verification.json](evidence/ui-renewal-2026-11-22/ur-10/equipment-01/verification.json)
 
 ## 判定の範囲
 

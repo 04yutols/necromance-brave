@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: five equipment slots, seven archetypes and eighteen stats obey long-lifespan crossover across 95 floors
+ok 1 - five equipment slots, seven archetypes and eighteen stats obey long-lifespan crossover across 95 floors
+  ---
+  duration_ms: 6.286292
+  type: 'test'
+  ...
+# Subtest: necromancy three-choice link point allocation scales undead HP, ATK and DEF deterministically
+ok 2 - necromancy three-choice link point allocation scales undead HP, ATK and DEF deterministically
+  ---
+  duration_ms: 1.652041
+  type: 'test'
+  ...
+# Subtest: 100M-basis unique lottery and pity counter trigger without guaranteed boss first-drop
+ok 3 - 100M-basis unique lottery and pity counter trigger without guaranteed boss first-drop
+  ---
+  duration_ms: 20.557334
+  type: 'test'
+  ...
+# Subtest: upgrading campaign save to NB-EQUIPMENT-1.0.0 initializes 5-slot equipment, link points and 18-stats
+ok 4 - upgrading campaign save to NB-EQUIPMENT-1.0.0 initializes 5-slot equipment, link points and 18-stats
+  ---
+  duration_ms: 27.65675
+  type: 'test'
+  ...
+# Subtest: equipment operations: EQUIP_ITEM, UPGRADE_ITEM, DISMANTLE_ITEM, ALLOCATE_LINK_POINTS and CAMPAIGN_REFIT
+ok 5 - equipment operations: EQUIP_ITEM, UPGRADE_ITEM, DISMANTLE_ITEM, ALLOCATE_LINK_POINTS and CAMPAIGN_REFIT
+  ---
+  duration_ms: 9.426625
+  type: 'test'
+  ...
+# Subtest: Monarch combat at depth 100 under NB-EQUIPMENT-1.0.0 survives HEAVY strike and settles VICTORY across tactics
+ok 6 - Monarch combat at depth 100 under NB-EQUIPMENT-1.0.0 survives HEAVY strike and settles VICTORY across tactics
+  ---
+  duration_ms: 418.92275
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 933.539417

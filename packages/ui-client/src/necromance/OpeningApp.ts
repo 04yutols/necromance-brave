@@ -216,7 +216,7 @@ function renderEntry() {
 function render(preserveFocus = false) {
   const focused = document.activeElement;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice'].find(key => focused.dataset[key]) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'slotSwitch'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
@@ -590,7 +590,7 @@ root.addEventListener('click', event => {
     if ((target.dataset.mapPreparation === 'prep' || target.dataset.mapPreparation === 'roster') && tab === 'explore') {
       tab = target.dataset.mapPreparation;
       values.returnToMap = '1';
-      if (tab === 'prep' && !values.prepCategory) values.prepCategory = 'equipment';
+      if (tab === 'prep') values.prepCategory = 'equipment';
       notice = '';
       render(true);
       return;
@@ -634,10 +634,6 @@ root.addEventListener('click', event => {
     render(true);
     return;
   }
-  if(target.dataset.forgeItem&&save.inventory.equipment){
-    const item=save.inventory.equipment.items.find(i=>i.id===target.dataset.forgeItem);
-    if(item){values.equipmentSlot=item.slot;values.forgeItem=item.id;render(true);}return;
-  }
   if(target.dataset.rosterInspect){
     const index=save.ownership.ownedIds.indexOf(target.dataset.rosterInspect);
     if(index>=0){values.rosterCategory='all';values.rosterPage=String(Math.floor(index/3));values['roster-all']=target.dataset.rosterInspect;render(true);root.querySelector<HTMLElement>('.nc-roster-detail')?.scrollIntoView({block:'start'});}return;
@@ -654,6 +650,7 @@ root.addEventListener('click', event => {
   }
   if (target.dataset.tab && Object.hasOwn(tabs, target.dataset.tab)) {
     tab = target.dataset.tab as Tab;
+    if (tab === 'prep' && target.dataset.prepCategory === 'equipment') values.prepCategory = 'equipment';
     if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
     notice = '';
     render(true);
@@ -713,8 +710,10 @@ root.addEventListener('click', event => {
     }
   }
   if (target.dataset.slotSwitch) {
-    if(!NECROMANCE_EQUIPMENT_SLOTS.includes(target.dataset.slotSwitch as any))return;
-    values.equipmentSlot = target.dataset.slotSwitch;delete values.forgeItem;
+    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(slot => slot === target.dataset.slotSwitch);
+    if (!slot || slot === values.equipmentSlot) return;
+    values.equipmentSlot = slot;
+    delete values.forgeItem;
     render(true);
     return;
   }
@@ -767,6 +766,13 @@ root.addEventListener('click', event => {
     return;
   }
 });
+
+root.addEventListener('toggle', event => {
+  const detail = event.target;
+  if (!(detail instanceof HTMLDetailsElement) || !root.contains(detail)) return;
+  const key = detail.dataset.forgeDisclosure;
+  if (key === 'forgeStats' || key === 'forgeWorkbench') values[key] = detail.open ? 'open' : 'closed';
+}, true);
 
 root.addEventListener('change', event => {
   if (busy || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement)) return;

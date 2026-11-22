@@ -1,6 +1,6 @@
 import {NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules,canUpgradeNecromanceCampaign,hasNecromanceEquipmentSystem} from '@necromance/cardinal-engine';
-import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStats18,NecromancePolicy} from '@necromance/cardinal-engine';
+import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy} from '@necromance/cardinal-engine';
 import {actorStats,actorStats18} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
@@ -13,11 +13,45 @@ type Button=(id:string,label:string,operation:Operation,reason?:string)=>string;
 type Values=Record<string,string>;
 const slotNames:Record<NecromanceEquipmentSlot,string>={WEAPON:'主武器',HEAD:'頭防具',BODY:'胴防具',ARM:'腕防具',ACCESSORY:'装飾品'};
 const statNames=['HP上限','SP上限','SP再生','物理攻撃','術式攻撃','会心率','会心倍率','物理防御','術式防御','防護効果','速度','技量','強靭','状態耐性','重撃耐性','死霊HP連結','死霊攻撃連結','死霊防御連結'];
-const amount=(key:string,n:number)=>key.endsWith('Bps')?(n/100).toFixed(1)+'%':String(n);
+const amount=(key:string,n:number)=>key.endsWith('Bps')?(n/100).toLocaleString('ja-JP',{maximumFractionDigits:2})+'%':String(n);
+const equipmentRarity: Record<NecromanceEquipmentItem['rarity'],string> = {
+  COMMON:'通常', MAGIC:'魔力', RARE:'希少', EPIC:'逸品', FLOOR_UNIQUE:'固有',
+};
+const comparisonPriority: Record<NecromanceEquipmentSlot, NecromanceStatKey18[]> = {
+  WEAPON:['patk','matk','agi'], HEAD:['pdef','mdef','ailmentResBps'],
+  BODY:['maxHp','pdef','mdef'], ARM:['pdef','guardBps','poise'], ACCESSORY:['linkHpBps','linkAtkBps','linkDefBps'],
+};
 function statTable(current:NecromanceStats18,candidate:NecromanceStats18) {
   return `<table class="nc-prep-table"><thead><tr><th>単体能力</th><th>現在</th><th>比較先</th></tr></thead><tbody>${NECROMANCE_STAT_KEYS_18.map((key,i)=>
     `<tr><th scope="row">${statNames[i]}</th><td>${amount(key,current[key])}</td><td>${amount(key,candidate[key])}${candidate[key]!==current[key]?' ('+(candidate[key]>current[key]?'+':'')+amount(key,candidate[key]-current[key])+')':''}</td></tr>`).join('')}</tbody></table>`;
 }
+
+function equipmentComparison(current: NecromanceEquipmentItem, candidate: NecromanceEquipmentItem, count: number, button: Button) {
+  if (current.id === candidate.id) {
+    return `<section class="nc-gear-comparison" aria-label="装着中の武具"><strong>${esc(current.name)} +${current.plusLevel}</strong>
+      <p>${count === 1 ? 'この部位には、ほかの武具がありません。' : '装着中。別の武具を選ぶと比較できます。'}</p></section>`;
+  }
+  const priority = [...new Set([...comparisonPriority[current.slot], ...NECROMANCE_STAT_KEYS_18])];
+  const changed = priority.filter(key => current.stats[key] !== candidate.stats[key]);
+  const increase = changed.find(key => candidate.stats[key] > current.stats[key]);
+  const decrease = changed.find(key => candidate.stats[key] < current.stats[key]);
+  const shown = [...new Set([increase, decrease, ...changed])].filter((key): key is NecromanceStatKey18 => Boolean(key)).slice(0,3);
+  const card = (item: NecromanceEquipmentItem, label: string) =>
+    `<div><small>${label} · ${equipmentRarity[item.rarity]}</small><strong>${esc(item.name)} +${item.plusLevel}</strong></div>`;
+  return `<section class="nc-gear-comparison" aria-label="装着中と候補の比較">
+    <div class="nc-gear-pair">${card(current,'装着中')}${card(candidate,'候補')}</div>
+    ${shown.length ? `<table class="nc-gear-deltas" aria-label="武具の主な能力差">
+      <thead><tr><th scope="col">武具の能力</th><th scope="col">装着中</th><th scope="col">候補</th><th scope="col">差</th></tr></thead>
+      <tbody>${shown.map(key => {
+        const delta = candidate.stats[key] - current.stats[key];
+        return `<tr data-gear-stat="${key}"><th scope="row">${statNames[NECROMANCE_STAT_KEYS_18.indexOf(key)]}</th>
+          <td>${amount(key,current.stats[key])}</td><td>${amount(key,candidate.stats[key])}</td>
+          <td data-gear-delta="${delta}">${delta > 0 ? '+' : ''}${amount(key,delta)}</td></tr>`;
+      }).join('')}</tbody></table>` : '<p>武具の能力値は同じです。</p>'}
+    ${button('equip-item','この武具を装着する',{kind:'EQUIP_ITEM',itemId:candidate.id})}
+  </section>`;
+}
+
 export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button) {
   if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
     const target={kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_VERSION} as const;
@@ -32,23 +66,24 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
   const eq=save.inventory.equipment,slot=selectedValue(NECROMANCE_EQUIPMENT_SLOTS.map(s=>[s,slotNames[s]]),values.equipmentSlot) as NecromanceEquipmentSlot;
   const current=eq.items.find(i=>i.id===eq.equipped[slot])!;
   const selected=eq.items.find(i=>i.id===values.forgeItem&&i.slot===slot)??current;
-  const equipped=eq.equipped[slot]===selected.id;
+  const items=eq.items.filter(item=>item.slot===slot);
   let cost:ReturnType<typeof Equipment.upgradeCost>|undefined,next:NecromanceEquipmentItem|undefined;
   try{cost=Equipment.upgradeCost(selected);next=Equipment.buildItem({...selected,plusLevel:cost.nextPlusLevel});}catch(error){if(diagnostic(error)!=='EQUIPMENT_MAX_PLUS')throw error;}
-  const gain=Equipment.dismantleValue(selected),hero=actorStats18(save,save.identity.protagonistId),resource=save.inventory.resourcesByOwner[save.identity.protagonistId];
-  const detail=`<section aria-label="選択した武具"><h3>${esc(selected.name)} / 強化 +${selected.plusLevel}</h3>
-    <p>${slotNames[slot]} / 深度 ${selected.depth} / ${esc(selected.rarity)} / ${equipped?'装着中':'所持品'}</p>
-    <details><summary>現在装着品と単体18能力を比較</summary>${statTable(current.stats,selected.stats)}</details>
-    ${equipped?'<p>この武具を装着しています。</p>':button('equip-item','選んだ武具を装着する',{kind:'EQUIP_ITEM',itemId:selected.id})}
+  const gain=Equipment.dismantleValue(selected),hero=actorStats18(save,save.identity.protagonistId);
+  const detail=`<details data-forge-disclosure="forgeStats"${values.forgeStats === 'open' ? ' open' : ''}><summary>武具の18能力を比べる</summary>
+    ${statTable(current.stats,selected.stats)}</details>
+    <details data-forge-disclosure="forgeWorkbench"${values.forgeWorkbench === 'open' ? ' open' : ''}><summary>鍛冶で強化・分解する</summary>
+    <p data-forge-wallet>所持 ${save.inventory.wallet.col} Col / 研究残滓 ${save.inventory.wallet.researchRemnants}</p>
+    <h3>${esc(selected.name)} +${selected.plusLevel}</h3>
     <h3>強化</h3>${cost&&next?'<p data-forge-upgrade-cost>強化 +'+cost.nextPlusLevel+' / '+cost.col+' Col・研究残滓 '+cost.remnants+'</p><details><summary>強化後の単体能力を確認</summary>'+statTable(selected.stats,next.stats)+'</details>':'<p>強化上限に到達しています。</p>'}
     ${button('upgrade-item',cost?'強化 +'+cost.nextPlusLevel+' を確定する':'強化上限',{kind:'UPGRADE_ITEM',itemId:selected.id})}
     <h3>分解</h3><p>この武具を失い、${gain.col} Col・研究残滓 ${gain.remnants}を得ます。装着中の武具は分解できません。</p>
     ${button('dismantle-item','選んだ武具の分解を確定する',{kind:'DISMANTLE_ITEM',itemId:selected.id})}
-    <details><summary>主人公の現在の18能力</summary>${statTable(hero,hero)}<p>勇者成長は本人へ、死霊の種と個体育成への連結は一度だけ作用します。</p></details></section>`;
-  return SoulForgeComponent.render({name:save.identity.name,hp:resource.hp,maxHp:hero.maxHp,sp:resource.sp,maxSp:hero.maxSp,
-    col:save.inventory.wallet.col,remnants:save.inventory.wallet.researchRemnants,selectedSlot:slot,selectedId:selected.id,
+    <details><summary>主人公の現在の18能力</summary>${statTable(hero,hero)}<p>勇者成長は本人へ、死霊の種と個体育成への連結は一度だけ作用します。</p></details></details>`;
+  return SoulForgeComponent.render({selectedSlot:slot,selectedId:selected.id,
     slots:NECROMANCE_EQUIPMENT_SLOTS.map(id=>({id,label:slotNames[id],name:eq.items.find(i=>i.id===eq.equipped[id])!.name})),
-    items:eq.items.filter(i=>i.slot===slot).map(i=>({id:i.id,name:i.name,plus:i.plusLevel,equipped:i.id===eq.equipped[slot]})),detailHtml:detail});
+    items:items.map(i=>({id:i.id,name:i.name,plus:i.plusLevel,equipped:i.id===eq.equipped[slot]})),
+    comparisonHtml:equipmentComparison(current,selected,items.length,button),workbenchHtml:detail});
 }
 
 export function rosterPreparation(save:NecromanceSave,values:Values,button:Button) {

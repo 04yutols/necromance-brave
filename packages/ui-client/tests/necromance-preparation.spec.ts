@@ -22,7 +22,8 @@ async function finish(page:Page){for(let i=0;i<80;i++){
 }throw new Error('Battle did not settle');}
 async function start(page:Page,width:number,height:number){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};});
+    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};
+    crypto.randomUUID=()=> 'e840fcdf-b52b-4b50-b9e8-9ca5ea189ef4';});
   await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();await page.locator('nav [data-tab="explore"]').click();
   await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await finish(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
@@ -61,9 +62,80 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('[data-result-open]').click();await page.locator('[data-result-drop="'+drop.id+'"] summary').click();
     await page.locator('[data-result-go="equipment"][data-result-item="'+drop.id+'"]').click();
     await expect(item(page)).toHaveValue(drop.id);await expect(page.locator('[data-slot-switch="'+drop.slot+'"]')).toHaveAttribute('aria-pressed','true');
-    const before=await stored(page),oldEquipped=before.inventory.equipment!.equipped[drop.slot];await click(page,'[data-run="equip-item"]');
+    await prep(page).selectOption('world');
+    await page.locator('nav [data-tab="explore"]').click();
+    const destination = page.locator('[data-map-destination="D1_ENTRY"]');
+    await destination.click();
+    await page.locator('[data-map-preparation="prep"]').click();
+    await expect(prep(page)).toHaveValue('equipment');
+    await expect(item(page)).toHaveValue(drop.id);
+    const before=await stored(page),oldEquipped=before.inventory.equipment!.equipped[drop.slot];
+    const currentItem=before.inventory.equipment!.items.find(item=>item.id===oldEquipped)!;
+    const comparison=page.getByRole('region',{name:'装着中と候補の比較'});
+    await item(page).selectOption(oldEquipped);
+    await expect(comparison).toHaveCount(0);
+    await item(page).selectOption(drop.id);
+    await expect(comparison).toContainText(currentItem.name);
+    await expect(comparison).toContainText(drop.name);
+    const deltas = await comparison.locator('[data-gear-stat]').evaluateAll(rows => rows.map(row => ({
+      key: (row as HTMLElement).dataset.gearStat!,
+      delta: Number(row.querySelector<HTMLElement>('[data-gear-delta]')!.dataset.gearDelta),
+    })));
+    const differences = Object.keys(drop.stats).map(key=>{
+      const stat=key as keyof typeof drop.stats;
+      return drop.stats[stat]-currentItem.stats[stat];
+    });
+    if (differences.some(delta=>delta!==0)) {
+      expect(deltas.length).toBeGreaterThan(0);
+      if (differences.some(delta=>delta>0)) expect(deltas.some(row=>row.delta>0)).toBe(true);
+      if (differences.some(delta=>delta<0)) expect(deltas.some(row=>row.delta<0)).toBe(true);
+    } else {
+      await expect(comparison).toContainText('武具の能力値は同じです。');
+    }
+    for(const {key,delta} of deltas){
+      const stat = key as keyof typeof drop.stats;
+      expect(delta).toBe(drop.stats[stat]-currentItem.stats[stat]);
+    }
+    const equip=page.locator('[data-run="equip-item"]');
+    const stage=page.locator('[data-opening-stage]');
+    const viewport=await stage.boundingBox();
+    for (const control of [page.locator('[data-slot-switch="'+drop.slot+'"]'),item(page),comparison,equip]){
+      const bounds=await control.boundingBox();
+      expect(bounds!.y).toBeGreaterThanOrEqual(viewport!.y);
+      expect(bounds!.y+bounds!.height).toBeLessThanOrEqual(viewport!.y+viewport!.height+1);
+    }
+    const checkpoint=(await record(page)).current;
+    expect(decodeNecromanceSave(checkpoint)).toEqual(before);
+    await writeFile(info.outputPath('comparison-checkpoint.json'),checkpoint+'\n');
+    await page.screenshot({path:info.outputPath('equip-comparison.png')});
+    if(width===320){
+      await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+      await equip.click({trial:true});
+      expect(await stage.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+      expect((await equip.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      expect(await stored(page)).toEqual(before);
+      await page.screenshot({path:info.outputPath('equip-comparison-text-200.png')});
+      await page.evaluate(()=>{document.documentElement.style.fontSize='';});
+    }
+    const fullStats=page.locator('[data-forge-disclosure="forgeStats"]');
+    await fullStats.locator('summary').click();
+    await expect(fullStats.locator('tbody tr')).toHaveCount(18);
+    expect(await stored(page)).toEqual(before);
+    await fullStats.locator('summary').click();
+    await click(page,'[data-run="equip-item"]');
     expect((await stored(page)).inventory.equipment!.equipped[drop.slot]).toBe(drop.id);
+    await page.locator('[data-primary-action="primary-back-to-map"]').click();
+    await expect(destination).toHaveAttribute('aria-pressed','true');
+    await click(page,'[data-primary-action="depart-map"]');
+    expect((await stored(page)).expedition.siteId).toBe('D1_ENTRY');
+    await page.reload();
+    expect((await stored(page)).inventory.equipment!.equipped[drop.slot]).toBe(drop.id);
+    await route(page,'return');
+    await page.locator('nav [data-tab="prep"]').click();
+    await prep(page).selectOption('equipment');
+    await page.locator('[data-slot-switch="'+drop.slot+'"]').click();
     await item(page).selectOption(oldEquipped);const prior=await stored(page),oldItem=prior.inventory.equipment!.items.find(i=>i.id===oldEquipped)!,gain=NecromanceEquipmentRules.dismantleValue(oldItem);
+    await page.locator('[data-forge-disclosure="forgeWorkbench"] > summary').click();
     await expect(page.locator('.nc-forge')).toContainText(gain.col+' Col・研究残滓 '+gain.remnants);await click(page,'[data-run="dismantle-item"]');
     const disassembled=await stored(page);expect(disassembled.inventory.equipment!.items.some(i=>i.id===oldEquipped)).toBe(false);
     expect(disassembled.inventory.wallet.col-prior.inventory.wallet.col).toBe(gain.col);expect(disassembled.inventory.wallet.researchRemnants-prior.inventory.wallet.researchRemnants).toBe(gain.remnants);

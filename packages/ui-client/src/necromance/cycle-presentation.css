@@ -163,9 +163,31 @@
   #nb-opening .nc-entry-action { transition:none; }
 }
 #nb-opening .nc-forge, #nb-opening .nc-roster { padding:4px 0; gap:10px; }
+#nb-opening .nc-forge:has(.nc-gear-picker) { gap:6px; }
+#nb-opening:has(.nc-gear-comparison [data-run="equip-item"]:enabled) [data-primary-action="primary-back-to-map"] { background:#213337; color:#eadbbd; border-color:#6a7f76; }
 #nb-opening .nc-roster-art { width:64px; height:64px; }
 #nb-opening .nc-roster-cards article { padding:12px; box-shadow:none; }
-#nb-opening .nc-forge-slots button { min-height:64px; }
+#nb-opening .nc-forge-slots { grid-template-columns:repeat(5,minmax(0,1fr)); }
+#nb-opening .nc-forge-slots button { min-height:44px; min-width:0; padding:4px 2px; justify-content:center; align-items:center; text-align:center; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-forge-slots [aria-pressed="true"] { color:#ffe4ad; background:#37332b; border-color:#c6a670; }
+#nb-opening .nc-gear-picker { display:grid; grid-template-columns:1fr auto; gap:3px 8px; min-width:0; }
+#nb-opening .nc-gear-picker small { color:var(--nc-green); }
+#nb-opening .nc-gear-picker select { grid-column:1/-1; min-width:0; width:100%; min-height:44px; }
+#nb-opening .nc-gear-comparison { display:grid; gap:6px; min-width:0; padding:7px; border:1px solid #526660; border-radius:7px; background:#15282b; overflow-wrap:anywhere; }
+#nb-opening .nc-gear-comparison p { margin:0; }
+#nb-opening .nc-gear-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+#nb-opening .nc-gear-pair > div { display:grid; align-content:start; padding:5px; border-radius:4px; background:#203235; }
+#nb-opening .nc-gear-pair > div:last-child { background:#313328; }
+#nb-opening .nc-gear-pair small { color:var(--nc-green); }
+#nb-opening .nc-gear-pair strong { font-size:.8125rem; line-height:1.4; }
+#nb-opening .nc-gear-deltas { width:100%; table-layout:fixed; border-collapse:collapse; font-variant-numeric:tabular-nums; line-height:1.35; }
+#nb-opening .nc-gear-deltas th:first-child { width:38%; text-align:left; }
+#nb-opening .nc-gear-deltas th, #nb-opening .nc-gear-deltas td { padding:2px 3px; text-align:right; border-bottom:1px solid #44564f; overflow-wrap:anywhere; }
+#nb-opening .nc-gear-deltas thead { color:var(--nc-green); }
+#nb-opening .nc-gear-deltas [data-gear-delta] { font-weight:700; color:#b3ddc9; }
+#nb-opening .nc-gear-deltas [data-gear-delta^="-"] { color:#f3ba9a; }
+#nb-opening .nc-gear-comparison [data-run="equip-item"] { min-height:44px; width:100%; background:#d5b779; color:#182126; font-weight:700; }
+#nb-opening .nc-forge [data-forge-disclosure] { padding:0 8px; border:1px solid var(--nc-line); border-radius:6px; min-width:0; overflow-wrap:anywhere; }
 #nb-opening .nc-result-card, #nb-opening .nc-result-history, #nb-opening .nc-battle-result { background:#18292d; border-color:#52605b; box-shadow:none; }
 #nb-opening .nc-choice-list { gap:8px; }
 #nb-opening button.nc-choice { border-radius:6px; background:#1a2c31; padding:10px; gap:5px; }

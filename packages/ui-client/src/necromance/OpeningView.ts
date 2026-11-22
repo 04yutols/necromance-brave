@@ -586,10 +586,13 @@ function departureMap(save: NecromanceSave, values: Selections) {
   const travel = selected?.operation.kind === 'OPENING_MOVE' ? selected.operation.destinationId : undefined;
   const visited = (id: string) => save.expedition.visitedSiteIds?.some(site => site === id);
   const [hero, ...party] = expeditionParty(save);
+  const equipment = save.inventory.equipment;
+  const weapon = equipment?.items.find(item => item.id === equipment.equipped.WEAPON);
   const details = title ? `<section class="nc-map-selection" aria-label="選んだ行き先">
     <h2>${esc(title)}</h2>
     ${travel ? detail('現地の危険', travel === 'D1_ENTRY' && save.story?.results.NBO_FIRST ? '魔狼との遭遇を確認済み' : '未確認') : ''}
     <p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}</p>
+    ${weapon ? `<p data-map-weapon>主武器 ${esc(weapon.name)} +${weapon.plusLevel}</p>` : ''}
     <p>${party.length ? '死霊 ' + party.map(undead => esc(undead.name)).join('、') : '主人公のみ'}${world?.contact ? ' · 携行薬 ' + world.contact.medicine + '個' : ''}</p>
     ${party.length ? `<details><summary>死霊のHP・SP</summary><ul>${party.map(undead =>
       `<li data-expedition-actor="${esc(undead.id)}">${esc(undead.name)} · HP ${undead.hp}/${undead.maxHp} · SP ${undead.sp}/${undead.maxSp}</li>`).join('')}</ul></details>` : ''}
@@ -801,7 +804,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       content = away ? awayNotice : `<section class="nc-home" aria-label="拠点での準備">
         ${goal(save)}
         <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">マップ</button>
-          <button type="button" data-tab="prep">武具・道具</button><button type="button" data-tab="roster">死霊の編成</button></div>
+          <button type="button" data-tab="prep" data-prep-category="equipment">武具・道具</button><button type="button" data-tab="roster">死霊の編成</button></div>
         ${worldEntry(save, 'hub')}
         ${localStory(story, siteId, button)}
         ${sceneryBanner(save)}
@@ -828,6 +831,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     </section>`:'';
   const lastJourney=results.journeys.at(-1);
   const reportCard=tab==='home'&&atDepartureHub(save)&&lastJourney?journeyResultCard(lastJourney):'';
+  const equipmentScreen = tab === 'prep' && values.prepCategory === 'equipment' && Boolean(save.inventory.equipment);
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
@@ -841,9 +845,9 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     commands,
     primaryAction,
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}">
-      <header class="nb-stage-header ${tab==='explore'&&progress.pendingAcquisitions.length?'nb-visually-hidden':''}">
+      <header class="nb-stage-header ${equipmentScreen || tab === 'explore' && progress.pendingAcquisitions.length ? 'nb-visually-hidden' : ''}">
         ${tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
-        <h1 tabindex="-1" class="nb-stage-title">${tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
+        <h1 tabindex="-1" class="nb-stage-title">${equipmentScreen ? '武具と鍛冶' : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
       </header>
       <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>
       ${tab !== 'home' ? recovery : ''}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-22-ur09-world-1",
+  "revision": "2026-11-22-ur10-equipment-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1118,9 +1118,11 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md",
         "docs/design/necromance-reframe/ui-renewal/preparation-decision-contract.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md"
       ],
       "entryPoints": [
+        "packages/ui-client/src/necromance/OpeningApp.ts",
         "packages/ui-client/src/necromance/PreparationViews.ts",
         "packages/ui-client/src/necromance/components/SoulForgeComponent.ts",
         "packages/ui-client/src/necromance/components/RosterBinderComponent.ts"
@@ -1135,6 +1137,7 @@
         "docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
         "docs/design/necromance-reframe/ui-renewal/",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/",
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
@@ -1156,14 +1159,16 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
-      "remaining": [
-        "五枠の比較・装着・強化・分解を正規計算で行う",
-        "別個体・所持12体・配備3体・方針・離散/再構成を明示する",
-        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する",
-        "通常文字のスマホ縦画面では、候補を選び、現装備との差を比較し、装着するまでを一画面の操作領域で行える。所持品一覧や詳しい能力値は必要なときに開き、文字拡大時は読める大きさと操作を保つ"
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/equipment-01/verification.json"
       ],
-      "nextAction": "五つの装備枠から候補を選び、現装備との差と装着ボタンをスマホ縦画面の一画面に集める。任意準備からマップへ戻り、変えた装備で再出撃できることを確認する"
+      "remaining": [
+        "強化・分解の確認に対象・費用または受取・能力差を出し、確定後の表示と保存を検証する",
+        "別個体・所持12体・配備3体・方針・離散/再構成を明示する",
+        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する"
+      ],
+      "nextAction": "鍛冶の強化・分解で、選んだ武具・費用または受取・能力差を確定前に確認できるようにする。確定後の武具・所持数・残高と再読込を正規保存で照合する"
     },
     {
       "id": "UR-11",

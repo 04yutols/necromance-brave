@@ -39,6 +39,8 @@
 
 23. [本番UIの補給隊・携行薬・世界時間](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/review.md)。
 
+24. [本番UIの武具選択と装着](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md)。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh
