@@ -1,0 +1,11 @@
+{
+  "build": "node scripts/sync-necromance-provenance.mjs --write && npm run build -w @necromance/ui-client",
+  "preview": "npm run preview -w @necromance/ui-client -- --port 4255 --strictPort",
+  "browserChecks": {
+    "chromium": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4255 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-controls-chromium-20261122-04/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=2 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-controls-chromium-20261122-04/test-output tests/necromance-battle-cycle.spec.ts tests/necromance-cycle-presentation.spec.ts tests/necromance-cycle-input.spec.ts tests/necromance-device-accessibility.spec.ts tests/necromance-presentation.spec.ts",
+    "webkit": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4255 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-controls-webkit-20261122-04/report.json\" npm test -w @necromance/ui-client -- --browser=webkit --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-controls-webkit-20261122-04/test-output tests/necromance-battle-cycle.spec.ts",
+    "journey": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4255 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-controls-journey-20261122-04/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=2 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-controls-journey-20261122-04/test-output tests/necromance-preparation.spec.ts tests/necromance-exploration.spec.ts"
+  },
+  "runtimeTests": "node --test packages/core-runtime/dist/__tests__/necromance-combat.test.js packages/core-runtime/dist/__tests__/necromance-form.test.js > dist/necromance-verification/ur11-controls-runtime-20261122-01.tap",
+  "freshOutputRequired": true
+}

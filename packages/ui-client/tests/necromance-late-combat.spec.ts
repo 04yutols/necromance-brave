@@ -1,3 +1,4 @@
+import { battleCommandSelector } from './cycle-test-driver.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
@@ -30,9 +31,7 @@ for (const depth of [96, 100]) {
     assert.ok(start);
     const saved = encodeNecromanceSave(state), generation = state.revision;
     const script: Command[] = [];
-    const guardTargets = new Map<number, string>();
     for (const command of trace.commands.slice(start)) {
-      if (state.combat!.control?.enemyIntent) guardTargets.set(command.expectedRevision, state.combat!.control.enemyIntent.targetId);
       state = applyNecromanceCommand(state, command).save;
       script.push(command);
       if (state.combat!.phase === 'SETTLED') break;
@@ -108,8 +107,9 @@ for (const depth of [96, 100]) {
       await expect(page.locator('[data-monarch-layout]')).toBeVisible();
       await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeInViewport({ratio:.98});
       for (const id of ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND', 'NRA_HERO_GUARD', 'NRA_HERO_BREAK', 'NRA_WEAPON_APPLICATION']) {
-        await page.locator('[data-command="' + id + '"]').scrollIntoViewIfNeeded();
-        await expect(page.locator('[data-command="' + id + '"]')).toBeInViewport({ ratio: .98 });
+        const control = page.locator(`[data-command="${id}"], [data-battle-target-skill="${id}"]`);
+        await control.scrollIntoViewIfNeeded();
+        await expect(control).toBeInViewport({ ratio: .98 });
       }
       await page.screenshot({ path: info.outputPath('monarch-320x568.png') });
     }
@@ -128,16 +128,10 @@ for (const depth of [96, 100]) {
       if (depth === 100 && !baseline && (operation.abilityId === 'NRA_BIND' || operation.abilityId === 'NRA_HERO_GUARD')) {
         await page.locator('[data-intent]').scrollIntoViewIfNeeded();
         await expect(page.locator('[data-intent]')).toBeInViewport({ ratio: .98 });
-        await page.locator('[data-command="' + operation.abilityId + '"]').scrollIntoViewIfNeeded();
-        await expect(page.locator('[data-command="' + operation.abilityId + '"]')).toBeInViewport({ ratio: .98 });
       }
-      if (depth === 100 && !baseline && operation.abilityId === 'NRA_HERO_GUARD') {
-        const target = page.getByRole('combobox', { name: '味方を対象にする技の対象' });
-        const threat = guardTargets.get(command.expectedRevision);
-        if (threat) await expect(target).toHaveValue(threat);
-        await target.selectOption(operation.targetId);
-      }
-      await page.locator('[data-command="' + operation.abilityId + '"]').click();
+      const selector = baseline ? '[data-command="' + operation.abilityId + '"]' :
+        await battleCommandSelector(page, operation.abilityId, operation.targetId);
+      await page.locator(selector).click();
       heroInputs++;
     }
     await expect(page.locator('[data-screen="explore"]')).toBeVisible();

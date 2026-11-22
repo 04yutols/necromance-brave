@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
@@ -50,7 +50,7 @@ async function checkLinkPreview(page:Page,save:NecromanceSave,id:string,points:N
 async function finish(page:Page){for(let i=0;i<80;i++){
   await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');const s=await stored(page);
   if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');return;}
-  const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected hero input');await click(page,'[data-command="'+op.abilityId+'"]');
+  const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected hero input');await click(page,await battleCommandSelector(page,op.abilityId,op.targetId));
 }throw new Error('Battle did not settle');}
 async function start(page:Page,width:number,height:number){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);

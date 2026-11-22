@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-22-ur11-entry-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-22-ur11-controls-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,19 +29,19 @@
 
 **UR-11 戦闘画面と演出の実装**
 
-主人公の手番に戦場と常用コマンドを残し、技の詳細・複数対象・限定指示を下部パネルで扱う。一意の対象を持つ技の即時確定と、正規CTBから既存演出を経て次の本人手番へ戻る経路を検証する
+戦場と技の下部パネルを保ったまま、既存の攻撃動作に被弾・防護・回復・決着の反応を合わせる。同行0〜3体・救援・離散を含め、予兆と資源の読みやすさも検証する
 
 残件:
 
-- 予兆・行動順・味方状態・対象・費用・待ち・指示を読める
-- 主人公手番で止まり、確定後は敵/死霊が自動で進み、追加の次へ操作を求めない
-- 指示上限と一形態・費用・解除・保存再開を正規Runtimeで保持する
-- 技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する
-- 対象が一つの技はワンタップで確定し、効果を読む操作は手番を進めない。複数対象と死霊への限定指示は同じ戦場で明示して確定する
+- 予兆・行動順・味方の状態を、配備0〜3体・救援・離散・強敵の戦場で判別できるか確かめる
+- 既存の攻撃動作に被弾・防護・回復・決着の反応を合わせ、短い縦画面と文字拡大で確認する
+- 魔神化の一形態・費用・解除と指示上限を、正規保存から再開する本番UIで検証する
 
 成果・作業記録:
 
 - [ui-renewal/battle-decision-contract.md](ui-renewal/battle-decision-contract.md)
+- [evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md](evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md)
+- [evidence/ui-renewal-2026-11-22/ur-11/controls-01/verification.json](evidence/ui-renewal-2026-11-22/ur-11/controls-01/verification.json)
 
 ## 判定の範囲
 

@@ -42,7 +42,10 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   const geometry=await page.locator('.nc-battle-art').evaluate(el=>{const box=el.getBoundingClientRect(),actors=[...el.querySelectorAll('.nb-silhouette')].map(e=>e.getBoundingClientRect());return {height:box.height,actorHeights:actors.map(r=>r.height),within:actors.every(r=>r.top>=box.top&&r.bottom<=box.bottom),canvasWidth:el.querySelector('canvas')!.width};});
   expect(geometry.within).toBe(true);expect(Math.min(...geometry.actorHeights)).toBeGreaterThanOrEqual(72);expect(geometry.canvasWidth).toBeGreaterThan(200);
   await page.screenshot({path:info.outputPath('battle.png')});
-  await page.getByText('技の効果を詳しく読む',{exact:true}).click();await expect(page.locator('.nc-technique-notes')).toContainText('主人公が手にした武器');expect(await stored(page)).toBe(before);
+  await page.locator('[data-battle-panel="skills"]').click();
+  await page.getByRole('combobox',{name:'効果を読む技'}).selectOption('NRA_HERO_ATTACK');
+  await expect(page.locator('.nc-battle-sheet')).toContainText('主人公が手にした武器');
+  expect(await stored(page)).toBe(before);
   const accessibility=await visibleLayout(page);expect(accessibility.controlsReachable).toBeGreaterThan(5);await page.reload();expect(await stored(page)).toBe(before);expect(errors).toEqual([]);
   await proof(page,info,'VISIBLE_NEW_SAVE_SCENE_LAYOUT_AND_EXISTING_PIXEL_MATERIALS_NOT_HUMAN_REVIEW',{width,height,header,geometry,accessibility,errors});
 });

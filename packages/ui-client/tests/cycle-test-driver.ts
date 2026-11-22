@@ -24,12 +24,22 @@ export async function routeCommitSelector(page: Page, id: string) {
   return mapDeparture;
 }
 export const route = async (page: Page, id: string) => commit(page, await routeCommitSelector(page, id));
+export async function battleCommandSelector(page: Page, id: string, targetId: string) {
+  const command = `[data-command="${id}"]`;
+  await expect(page.locator(`${command}, [data-battle-target-skill="${id}"]`)).toBeVisible();
+  const picker = page.locator(`[data-battle-target-skill="${id}"]`);
+  if (await picker.count()) {
+    await picker.click();
+    await select(page,'技の対象').selectOption(targetId);
+  }
+  return command;
+}
 export async function category(p:Page,id:string){await tab(p,'prep').click();await select(p,'準備のカテゴリ').selectOption(id);}
 export async function recover(p:Page){await category(p,'recovery');return commit(p,'[data-run="recover"]');}
 export async function finish(p:Page){for(let i=0;i<100;i++){
  await expect.poll(async()=>(await state(p)).combat!.phase).not.toBe('AUTO_PENDING');const s=await state(p);
  if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');await expect(p.locator('[data-screen="explore"]')).toBeVisible();return;}
- const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected a public-state hero decision');await commit(p,'[data-command="'+op.abilityId+'"]');
+ const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected a public-state hero decision');await commit(p,await battleCommandSelector(p,op.abilityId,op.targetId));
 }throw new Error('Battle did not settle within 100 hero opportunities');}
 export async function first(p:Page){await tab(p,'explore').click();for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await route(p,id);}
 export async function evidence(p:Page,info:TestInfo,scope:string,data:unknown){const saved=await raw(p);decodeNecromanceSave(saved);await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:JSON.parse(saved)},null,2)+'\n');await p.screenshot({path:info.outputPath('screen.png')});}

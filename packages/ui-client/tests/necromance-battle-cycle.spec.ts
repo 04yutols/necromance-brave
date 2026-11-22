@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {NecromanceRules,canonicalJson,sha256} from '@necromance/cardinal-engine';
@@ -30,7 +30,7 @@ async function win(page:Page){
     await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');
     const s=await stored(page);if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');return;}
     const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected tactical input');
-    await dispatch(page,'[data-command="'+op.abilityId+'"]');
+    await dispatch(page,await battleCommandSelector(page,op.abilityId,op.targetId));
   }throw new Error('No battle settlement');
 }
 async function proof(page:Page,info:TestInfo,data:unknown){
@@ -50,10 +50,21 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(page.locator('[data-intent-response]')).toContainText('構えを崩せます');
     await expect(cmd(page,'NRA_BIND')).toContainText('12 SP / 敵');
     const digest=sha256(canonicalJson(before));
-    for(const id of ['status','directive','form','actions']){
+    const battlefield=page.locator('.nc-battle-art');
+    await battlefield.evaluate(el=>{(el as HTMLElement).dataset.testArena='original';});
+    for(const id of ['skills','status','directive','form','actions']){
       await panel(page,id).click();await expect(page.locator('[data-intent]')).toBeVisible();
+      await expect(battlefield).toHaveAttribute('data-test-arena','original');
       expect(sha256(canonicalJson(await stored(page)))).toBe(digest);
     }
+    await panel(page,'skills').click();
+    await expect(page.locator('.nc-battle-sheet')).toContainText('CTB');
+    await page.screenshot({path:info.outputPath('skill-details.png')});
+    await expect(battlefield).toBeInViewport({ratio:1});
+    await expect(page.locator('.nc-battle-sheet')).toBeInViewport({ratio:1});
+    await page.keyboard.press('Escape');
+    await expect(panel(page,'skills')).toBeFocused();
+    expect(sha256(canonicalJson(await stored(page)))).toBe(digest);
     await page.screenshot({path:info.outputPath('visible-threat.png')});await page.reload();await hero(page);
     expect(sha256(canonicalJson(await stored(page)))).toBe(digest);
     await expect(page.getByText('保存した行動順で再開。',{exact:true})).toBeVisible();
@@ -68,6 +79,55 @@ for(const [width,height] of [[320,568],[390,844]]){
     await proof(page,info,{operations:ops,unchangedInspectionDigest:digest,errors});
   });
 }
+test('normal battle keeps explicit ally targeting and an optional order on the same field',async({page},info)=>{
+  test.setTimeout(120000);
+  await start(page,320,568);await win(page);
+  const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;
+  await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
+  await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
+  await page.locator('nav [data-tab="prep"]').click();
+  await select(page,'準備のカテゴリ').selectOption('training');await dispatch(page,'[data-run="train-hero"]');await dispatch(page,'[data-run="equip-hero"]');
+  await select(page,'準備のカテゴリ').selectOption('recovery');
+  await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
+  await page.locator('nav [data-tab="explore"]').click();
+  await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
+  const before=await stored(page),ally=before.ownership.deployedIds[0];
+  const opener=page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]');
+  await opener.click();
+  await expect(cmd(page,'NRA_HERO_GUARD')).toBeDisabled();
+  await expect(select(page,'技の対象')).toHaveValue('');
+  expect(await stored(page)).toEqual(before);
+  await select(page,'技の対象').selectOption(ally);
+  await expect(page.locator('[data-battle-targeted]')).toHaveAttribute('data-art-actor',ally);
+  await page.locator('[data-battle-close]').click();
+  await expect(opener).toBeFocused();
+  await opener.click();await expect(select(page,'技の対象')).toHaveValue('');
+  await select(page,'技の対象').selectOption(ally);
+  await panel(page,'directive').click();
+  await select(page,'任意指示').selectOption(ally);
+  await select(page,'指示する技').selectOption('NRA_UNDEAD_GUARD');
+  await select(page,'指示の対象').selectOption(ally);
+  await expect(page.locator('[data-directive-draft]')).toContainText('SPは死霊が実行時に支払う');
+  await panel(page,'status').click();await select(page,'状態を確認する対象').selectOption(ally);
+  await panel(page,'skills').click();await expect(select(page,'技の対象')).toHaveValue(ally);
+  await expect(page.locator('[data-battle-targeted]')).toHaveAttribute('data-art-actor',ally);
+  await expect(page.locator('.nc-battle-skill-cost')).toContainText('指示あり');
+  expect(await stored(page)).toEqual(before);
+  await page.screenshot({path:info.outputPath('target-and-order.png')});
+  await expect(cmd(page,'NRA_HERO_GUARD')).toBeInViewport({ratio:1});
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await cmd(page,'NRA_HERO_GUARD').click({trial:true});
+  expect(await page.locator('.nc-battle').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await page.screenshot({path:info.outputPath('target-text-200.png')});
+  await page.evaluate(()=>{document.documentElement.style.fontSize='';});
+  await dispatch(page,'[data-command="NRA_HERO_GUARD"]');await hero(page);
+  const after=await stored(page),ops=after.receipts.commands.slice(before.receipts.commands.length).map(command=>command.operation);
+  expect(ops.filter(op=>op.kind.startsWith('ACT'))).toHaveLength(1);
+  expect(ops[0]).toMatchObject({abilityId:'NRA_HERO_GUARD',targetId:ally,directive:{actorId:ally,abilityId:'NRA_UNDEAD_GUARD',targetId:ally}});
+  expect(ops.some(op=>op.kind==='ADVANCE')).toBe(true);
+  await page.reload();await hero(page);expect(await stored(page)).toEqual(after);
+  await proof(page,info,{operations:ops,ally,beforeRevision:before.revision,afterRevision:after.revision});
+});
 test('defeat offers actual recovery and a new attempt without granting rewards',async({page},info)=>{
   await start(page);
   for(let i=0;i<20&&(await stored(page)).combat!.phase!=='SETTLED';i++){

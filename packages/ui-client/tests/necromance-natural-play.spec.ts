@@ -118,11 +118,20 @@ class VisiblePlayer {
       await this.click(battleTab(page, '行動'));
       const bind = command(page, 'NRA_BIND'), guard = command(page, 'NRA_HERO_GUARD');
       if (canInterrupt && await bind.isEnabled()) { await this.click(bind); return; }
-      if (!guarded && await guard.isVisible() && await guard.isEnabled() &&
-          (await choice(page,'味方を対象にする技の対象').locator('option').allTextContents()).includes(targetName)) {
-        await this.select('味方を対象にする技の対象', { label: targetName });
-        await this.click(guard);
-        return;
+      if (!guarded) {
+        const picker = page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]');
+        if (await picker.isVisible() && await picker.isEnabled()) {
+          await this.click(picker);
+          if ((await choice(page,'技の対象').locator('option').allTextContents()).includes(targetName)) {
+            await this.select('技の対象', { label: targetName });
+            await this.click(guard);
+            return;
+          }
+          await this.click(battleTab(page,'行動'));
+        } else if (await guard.isVisible() && await guard.isEnabled() && targetName === '主人公') {
+          await this.click(guard);
+          return;
+        }
       }
     }
     const heroSp = Number((await page.locator('.nc-battle-resources > .nt-vital').first().innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -52,7 +52,7 @@ async function finishBattle(page: Page) {
     }
     const operation = chooseOpeningAuditInput(save);
     if (operation.kind !== 'ACT_TACTICAL') throw new Error('主人公の行動が必要です。');
-    await page.locator(`[data-command="${operation.abilityId}"]`).click();
+    await page.locator(await battleCommandSelector(page,operation.abilityId,operation.targetId)).click();
     await expect.poll(async () => (await currentBattle()).revision).toBeGreaterThan(save.revision);
   }
   throw new Error('戦闘が75行動以内に終了しませんでした。');
@@ -197,7 +197,8 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await select(page, '状態を確認する対象').selectOption(first);
   await expect(page.locator('[data-battle-detail="status"]')).toContainText('SP');
   await page.locator('[data-battle-panel="actions"]').click();
-  await select(page, '味方を対象にする技の対象').selectOption(first);
+  await page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]').click();
+  await select(page, '技の対象').selectOption(first);
   expect(await stored(page)).toEqual(beforeDecision);
   await page.locator('[data-command="NRA_HERO_GUARD"]').click();
   await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(beforeDecision.revision);

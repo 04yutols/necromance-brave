@@ -64,3 +64,7 @@ mockup-battle-panels.jsは表示下書きと未実行の意図だけを扱う。
 2026年11月22日。UR-11の接続箇所を確認した。本番の `TacticalBattle` は予兆、資源、短い行動順と戦場の後ろに、切替ボタンと行動デッキを置く。`OpeningApp` は表示の切替でも戦場を含むフレームを描き直す。最初の実装は、主人公の手番で戦場と常用操作を残し、技の詳細、複数対象、限定指示を試作と同じ下部パネルで扱う。対象を選んだら戦場で対応する個体を示す。 [本番の戦闘表示](../../../../packages/ui-client/src/necromance/TacticalBattle.ts)・[本番の画面接続](../../../../packages/ui-client/src/necromance/OpeningApp.ts)・[技の操作試作](../evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md)
 
 `OpeningApp` の保存確定と自動進行、`BattlePlayback` が確定済みの結果から呼ぶ剣のアニメーションと代替の動きを再利用する。320×568と390×844で、詳細の閲覧前後で手番が保たれ、一意の対象を持つ技が一入力で確定し、選んだ対象への演出後に次の本人手番へ進む経路から検証する。 [演出の接続](../../../../packages/ui-client/src/necromance/BattlePlayback.ts)・[剣のアニメーション](../../../../packages/ui-client/src/necromance/HeroSwordPlayback.ts)
+
+## 本番の操作パネル
+
+本番の行動デッキで、対象が一つの技は一入力で確定する。対象が複数の技は下部パネルを開き、選んだ個体を戦場で強調する。「行動」で常用コマンドへ戻っても下書きを保持し、「閉じる」とEscapeは下書きを破棄する。状態や効果の閲覧では同じ戦場の描画を保つ。短い縦画面では対処の説明と直前の結果を「状態」で読み、戦場・予兆・HP/SP・確定ボタンを優先する。 [本番の技・対象・指示](../evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md)

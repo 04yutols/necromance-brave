@@ -1,0 +1,89 @@
+{
+  "scope": "UR11_PRODUCTION_VISIBLE_BATTLE_CONTROLS_FIRST_SLICE",
+  "date": "2026-11-22",
+  "taskStatus": "IN_PROGRESS",
+  "openingHtmlSha256": "f4d2eca3a2f3a20b22f07f1065ed4f08e13290b4d6ed7d1b4c9646ef9de62ccc",
+  "normalFlow": {
+    "battlefieldDomPreservedOnPanelChanges": true,
+    "inspectionSaveDigest": "094e817e8a8444f52be5ba009b9a0c2b3e899f5ee8033e58c12b32948d43a13a",
+    "singleTargetOperations": [
+      {
+        "abilityId": "NRA_BIND",
+        "directive": null,
+        "kind": "ACT_FORM",
+        "mode": "NONE",
+        "policyChanges": {},
+        "strikeBinding": "KEEP",
+        "targetId": "N_enemy_56808e3371cc037b9c55a89b4317acd3"
+      },
+      {
+        "kind": "ADVANCE"
+      }
+    ],
+    "explicitAllyAndOrder": {
+      "operations": [
+        {
+          "abilityId": "NRA_HERO_GUARD",
+          "directive": {
+            "abilityId": "NRA_UNDEAD_GUARD",
+            "actorId": "N_individual_cd1ceef83aee723543389c78751278e4",
+            "targetId": "N_individual_cd1ceef83aee723543389c78751278e4"
+          },
+          "kind": "ACT_FORM",
+          "mode": "NONE",
+          "policyChanges": {},
+          "strikeBinding": "KEEP",
+          "targetId": "N_individual_cd1ceef83aee723543389c78751278e4"
+        },
+        {
+          "kind": "ADVANCE"
+        },
+        {
+          "kind": "ADVANCE"
+        }
+      ],
+      "ally": "N_individual_cd1ceef83aee723543389c78751278e4",
+      "beforeRevision": 19,
+      "afterRevision": 22
+    },
+    "battlefieldAndReadPanelFitAt320And390": true,
+    "allyConfirmAt320AndAt200TextWithVerticalScroll": true,
+    "reloadAfterActionRetainsSave": true,
+    "existingSwordContactVerifiedInNormalBattle": true
+  },
+  "testReports": {
+    "chromium": {
+      "startTime": "2026-11-22T13:41:15.528Z",
+      "duration": 130742.73200000002,
+      "expected": 27,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "startTime": "2026-11-22T13:41:16.466Z",
+      "duration": 97148.33099999999,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "journey": {
+      "startTime": "2026-11-22T13:42:31.303Z",
+      "duration": 138355.68800000002,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "runtimeUnitTests": {
+    "passed": 25,
+    "failed": 0
+  },
+  "rulesComponentDigestsMatchGrowthBaseline": true,
+  "physicalDeviceTestPerformed": false,
+  "firstPlayReviewPerformed": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null
+}

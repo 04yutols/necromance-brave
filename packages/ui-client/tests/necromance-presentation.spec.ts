@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -230,7 +230,7 @@ test('the original sword rig reaches the committed target and finishes the battl
     const operation = chooseOpeningAuditInput(current);
     if (operation.kind !== 'ACT_TACTICAL') throw new Error('主人公の手番が必要です。');
     const previousImpacts = (await impacts()).length;
-    await command(page, operation.abilityId).click();
+    await page.locator(await battleCommandSelector(page,operation.abilityId,operation.targetId)).click();
     if (operation.abilityId === 'NRA_HERO_ATTACK') await expect.poll(async () => (await impacts()).length).toBe(previousImpacts + 1);
     await expect.poll(async () => (await saveOf(page)).revision).toBeGreaterThan(current.revision);
     if ((await saveOf(page)).combat!.phase === 'SETTLED') break;

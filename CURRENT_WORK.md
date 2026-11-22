@@ -47,6 +47,8 @@
 
 27. [本番UIの勇者の成長と死霊術の連結](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/growth-01/review.md) / [戦闘画面の本番接続の入口](docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md#本番の着手点)。
 
+28. [本番戦闘の技・対象・限定指示](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md)。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh

@@ -34,6 +34,7 @@ try {
 } catch { /* Keep the default when the browser blocks presentation preferences. */ }
 const results = new NecromanceResultsProjector();
 let battleChoices: BattleChoices = {};
+let battleControlOpener = '';
 let save: NecromanceSave | undefined;
 let tab: Tab = 'home';
 let notice = '';
@@ -242,6 +243,7 @@ function render(preserveFocus = false) {
     const view = tacticalBattle(current, battleChoices, resumed, playback, true);
     commands = view.commands;
     root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''), '');
+    paintBattleTarget(view.highlightedTarget);
     playback.attachSword(root, current);
   } else {
     delete root.dataset.openingEntry;
@@ -278,6 +280,39 @@ function render(preserveFocus = false) {
   if (preserveFocus) (replacement ?? rosterFallback ?? allocationFallback ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
+function paintBattleTarget(id: string) {
+  root.querySelectorAll<HTMLElement>('[data-art-actor]').forEach(actor => {
+    actor.toggleAttribute('data-battle-targeted', Boolean(id) && actor.dataset.artActor === id);
+  });
+}
+
+function refreshBattleControls(focusSelector?: string, resetScroll = false) {
+  const battle = root.querySelector<HTMLElement>('[data-live-battle]');
+  const controls = battle?.querySelector<HTMLElement>('[data-battle-controls]');
+  if (!save || !battle || !controls) return;
+  const oldScroll = controls.querySelector('.nc-battle-sheet-body')?.scrollTop ?? 0;
+  const view = tacticalBattle(save, battleChoices, resumed, playback, true);
+  commands = view.commands;
+  controls.innerHTML = view.controlsHtml;
+  battle.dataset.battleSheetOpen = String(view.sheetOpen);
+  paintBattleTarget(view.highlightedTarget);
+  const body = controls.querySelector('.nc-battle-sheet-body');
+  if (body && !resetScroll) body.scrollTop = oldScroll;
+  if (resetScroll) {
+    const stage = battle.closest('[data-opening-stage]');
+    if (stage) stage.scrollTop = 0;
+  }
+  if (focusSelector) controls.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+}
+
+function closeBattleControls() {
+  battleChoices = {};
+  const opener = battleControlOpener || '[data-battle-panel="actions"]';
+  refreshBattleControls(opener, true);
+  root.querySelector(opener)?.scrollIntoView({ block: 'nearest' });
+  battleControlOpener = '';
+}
+
 async function load(restoreFocus = false) {
   if (busy) return;
   busy = true;
@@ -291,6 +326,7 @@ async function load(restoreFocus = false) {
     storyReturn = undefined;
     playback.cues = [];
     battleChoices = {};
+    battleControlOpener = '';
     save = loaded;
     if (loaded && loaded.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(loaded.rules.rulesetVersion)) {
       entryState = 'unsupported';
@@ -375,7 +411,10 @@ async function commit(operation?: Operation) {
         playback.cues.every(cue => ['hit', 'guard', 'support', 'ineffective'].includes(cue.kind));
       if (!toggledPause) automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
       play = !toggledPause && playback.cues.length > 0 && !routineUndead;
-      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) battleChoices = {};
+      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) {
+        battleChoices = {};
+        battleControlOpener = '';
+      }
       if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
       if(operation.kind==='UPGRADE_EXECUTION'&&operation.rulesetVersion===NECROMANCE_EQUIPMENT_VERSION){
@@ -839,10 +878,30 @@ root.addEventListener('click', event => {
     return;
   }
   if (target.dataset.battlePanel && battleActive()) {
-    battleChoices.battlePanel = target.dataset.battlePanel;
-    render(true);
+    const { battlePanel } = target.dataset;
+    const selector = `[data-battle-panel="${CSS.escape(battlePanel)}"]`;
+    if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = selector;
+    battleChoices.battlePanel = battlePanel;
+    refreshBattleControls(battlePanel === 'actions' ? selector : '.nc-battle-sheet h2', true);
     return;
   }
+  if (target.dataset.battleTargetSkill && battleActive()) {
+    battleChoices.battleSkill = target.dataset.battleTargetSkill;
+    battleChoices.battlePanel = 'skills';
+    battleControlOpener = `[data-battle-target-skill="${CSS.escape(battleChoices.battleSkill)}"]`;
+    refreshBattleControls('.nc-battle-sheet h2', true);
+    return;
+  }
+  if ('battleClose' in target.dataset && battleActive()) {
+    closeBattleControls();
+    return;
+  }
+});
+
+root.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || busy || detailSheet || !root.querySelector('[data-battle-sheet-open="true"]')) return;
+  event.preventDefault();
+  closeBattleControls();
 });
 
 root.addEventListener('toggle', event => {
@@ -864,6 +923,10 @@ root.addEventListener('change', event => {
   if (key === 'media-motion' && battleActive()) setMotion(event.target.value === 'on');
   else if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');
   else (battleActive() ? battleChoices : values)[key] = event.target.value;
+  if (battleActive()) {
+    refreshBattleControls(`[data-select="${CSS.escape(key)}"]`);
+    return;
+  }
   render(true);
 });
 

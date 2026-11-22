@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { NECROMANCE_SUPPLY_CONTACT_VERSION } from '@necromance/cardinal-engine';
@@ -132,7 +132,7 @@ test('a field encounter changes the route and the return report unlocks a real p
     await expect(notice).toHaveCount(0);
     const input = chooseOpeningAuditInput(battleSave);
     if (input.kind !== 'ACT_TACTICAL') throw new Error('主人公の手番が必要です。');
-    await page.locator(`[data-command="${input.abilityId}"]`).click();
+    await page.locator(await battleCommandSelector(page,input.abilityId,input.targetId)).click();
     await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(battleSave.revision);
   }
   await expect(phase).toHaveCount(0);

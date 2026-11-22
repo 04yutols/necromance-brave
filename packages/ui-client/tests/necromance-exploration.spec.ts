@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
@@ -29,7 +29,7 @@ async function finish(page:Page){
     await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');
     const s=await stored(page);if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');return;}
     const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected hero input');
-    await click(page,'[data-command="'+op.abilityId+'"]');
+    await click(page,await battleCommandSelector(page,op.abilityId,op.targetId));
   }
   throw new Error('Battle did not settle');
 }
