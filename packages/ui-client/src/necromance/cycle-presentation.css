@@ -165,8 +165,39 @@
 #nb-opening .nc-forge, #nb-opening .nc-roster { padding:4px 0; gap:10px; }
 #nb-opening .nc-forge:has(.nc-gear-picker) { gap:6px; }
 #nb-opening:has(.nc-gear-comparison [data-run="equip-item"]:enabled) [data-primary-action="primary-back-to-map"] { background:#213337; color:#eadbbd; border-color:#6a7f76; }
-#nb-opening .nc-roster-art { width:64px; height:64px; }
-#nb-opening .nc-roster-cards article { padding:12px; box-shadow:none; }
+#nb-opening .nc-roster { gap:6px; min-width:0; overflow-wrap:anywhere; }
+#nb-opening [data-screen="roster"] > .no-notice:not([hidden]) { padding-block:4px; }
+#nb-opening .nc-roster-line { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:2px 8px; }
+#nb-opening .nc-roster-line :is(h2,p), #nb-opening .nc-roster-detail :is(h3,p) { margin:0; }
+#nb-opening .nc-roster-line p, #nb-opening .nc-roster-policy { color:var(--nc-green); }
+#nb-opening .nc-roster-slots button { display:grid; align-content:center; gap:2px; min-width:0; min-height:44px; padding:3px 6px; text-align:left; overflow-wrap:anywhere; background:#233637; }
+#nb-opening .nc-roster-slots button small { color:var(--nc-green); }
+#nb-opening .nc-roster-slots [data-slot-state="empty"] { background:#172529; border-style:dashed; }
+#nb-opening .nc-roster-slots [data-slot-state="dispersed"] { background:#3b2a28; }
+#nb-opening .nc-roster-slots [data-slot-state="dispersed"] small { color:#ffc4ac; }
+#nb-opening .nc-roster-field { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) minmax(0,1.65fr); gap:6px; }
+#nb-opening .nc-roster-field select, #nb-opening .nc-roster-filter select { min-width:0; width:100%; min-height:44px; }
+#nb-opening .nc-roster-tools { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+#nb-opening .nc-roster-filter { flex:1 1 8rem; min-width:0; }
+#nb-opening .nc-roster-cards { gap:5px; }
+#nb-opening .nc-roster-cards article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(33%,7em)); align-items:center; gap:3px 5px; padding:3px 4px; }
+#nb-opening .nc-roster-cards article button { min-width:0; min-height:44px; margin:0; padding:3px 4px; overflow-wrap:anywhere; }
+#nb-opening .nc-roster-cards .nc-roster-entry { display:grid; grid-template-columns:38px minmax(0,1fr) 8px; align-items:center; gap:4px; border-color:transparent; background:transparent; text-align:left; }
+#nb-opening .nc-roster-entry::after { content:""; width:6px; height:6px; border-top:1px solid #a7d6cb; border-right:1px solid #a7d6cb; transform:rotate(45deg); }
+#nb-opening .nc-roster-entry-text { display:grid; min-width:0; line-height:1.3; }
+#nb-opening .nc-roster-entry-text strong small { color:#d4bb88; }
+#nb-opening .nc-roster-art { float:none; width:38px; height:38px; }
+#nb-opening .nc-roster [data-individual-state="DEPLOYED"], #nb-opening .nc-roster [data-roster-detail-state="DEPLOYED"] { color:#f5d48f; }
+#nb-opening .nc-roster [data-individual-state="RESERVE"], #nb-opening .nc-roster [data-roster-detail-state="RESERVE"] { color:#a7d6cb; }
+#nb-opening .nc-roster [data-individual-state="DISPERSED"], #nb-opening .nc-roster [data-roster-detail-state="DISPERSED"] { color:#ffc4ac; }
+#nb-opening .nc-roster-block { grid-column:1/-1; padding:0 4px; color:#e4c5ac; }
+#nb-opening .nc-roster-pager button { min-width:44px; min-height:44px; padding:3px 5px; }
+#nb-opening .nc-roster-empty { margin:0; padding:12px 8px; border:1px dashed var(--nc-line); }
+#nb-opening .nc-roster-detail { display:grid; gap:7px; }
+#nb-opening .nc-roster-detail-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 8px; }
+#nb-opening .nc-roster-detail button { min-height:44px; }
+#nb-opening .nc-roster-reconstruct { display:grid; gap:5px; border-left:3px solid #bb8068; padding:6px 8px; background:#352a2a; }
+#nb-opening .nc-roster-detail [data-run="reconstruct"]:enabled { background:#d5b779; color:#182126; font-weight:700; }
 #nb-opening .nc-forge-slots { grid-template-columns:repeat(5,minmax(0,1fr)); }
 #nb-opening .nc-forge-slots button { min-height:44px; min-width:0; padding:4px 2px; justify-content:center; align-items:center; text-align:center; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-forge-slots [aria-pressed="true"] { color:#ffe4ad; background:#37332b; border-color:#c6a670; }

@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-22-ur10-forge-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-22-ur10-roster-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,11 +29,10 @@
 
 **UR-10 武具・鍛冶・死霊・成長の実装**
 
-死霊の所持一覧と出撃枠を整理し、同種の別個体・待機・離散を見分けて方針変更や再構成に進めるようにする。同じ個体・成長と配備が帰還・再出撃・再読込で保持されることを検証する
+勇者本人の成長と死霊術の連結補正を読み取れる画面に整理する。死霊の種・個体育成の基礎と連結後の実効を正規計算で照合し、育成・配分の変更が再出撃と再読込で保持されることを検証する
 
 残件:
 
-- 別個体・所持12体・配備3体・方針・離散/再構成を明示する
 - 勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する
 
 成果・作業記録:
@@ -42,6 +41,8 @@
 - [evidence/ui-renewal-2026-11-22/ur-10/equipment-01/verification.json](evidence/ui-renewal-2026-11-22/ur-10/equipment-01/verification.json)
 - [evidence/ui-renewal-2026-11-22/ur-10/forge-01/review.md](evidence/ui-renewal-2026-11-22/ur-10/forge-01/review.md)
 - [evidence/ui-renewal-2026-11-22/ur-10/forge-01/verification.json](evidence/ui-renewal-2026-11-22/ur-10/forge-01/verification.json)
+- [evidence/ui-renewal-2026-11-22/ur-10/roster-01/review.md](evidence/ui-renewal-2026-11-22/ur-10/roster-01/review.md)
+- [evidence/ui-renewal-2026-11-22/ur-10/roster-01/verification.json](evidence/ui-renewal-2026-11-22/ur-10/roster-01/verification.json)
 
 ## 判定の範囲
 

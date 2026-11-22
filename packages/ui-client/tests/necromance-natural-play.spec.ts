@@ -211,7 +211,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       await player.explore('D1_STREET');
       await player.explore('D1_SAFE');
       await player.click(tab(page, '死霊'));
-      await player.select('一覧のカテゴリ', { label: '待機中' });
+      await player.select('一覧のカテゴリ', { value: 'reserve' });
       await player.select('比較対象', { index: 1 });
       await expect(page.locator('.nc-prep-table')).toBeVisible();
       await player.click(button(page, '出撃に加える'));

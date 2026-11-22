@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: first solo victory acquires one persistent individual, then formation survives depart/return/reload
+ok 1 - first solo victory acquires one persistent individual, then formation survives depart/return/reload
+  ---
+  duration_ms: 48.157667
+  type: 'test'
+  ...
+# Subtest: reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+ok 2 - reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+  ---
+  duration_ms: 35.989125
+  type: 'test'
+  ...
+# Subtest: same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+ok 3 - same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+  ---
+  duration_ms: 15.395667
+  type: 'test'
+  ...
+# Subtest: capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+ok 4 - capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+  ---
+  duration_ms: 154.666959
+  type: 'test'
+  ...
+# Subtest: release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+ok 5 - release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+  ---
+  duration_ms: 14.550583
+  type: 'test'
+  ...
+# Subtest: prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+ok 6 - prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+  ---
+  duration_ms: 15.432083
+  type: 'test'
+  ...
+# Subtest: codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+ok 7 - codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+  ---
+  duration_ms: 46.854917
+  type: 'test'
+  ...
+# Subtest: store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+ok 8 - store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+  ---
+  duration_ms: 20.834583
+  type: 'test'
+  ...
+# Subtest: failed save and concurrent writer preserve last durable state and never publish candidate results
+ok 9 - failed save and concurrent writer preserve last durable state and never publish candidate results
+  ---
+  duration_ms: 21.10925
+  type: 'test'
+  ...
+# Subtest: opening uses a separate schema, one body, no initial undead, and a pure known-state reader
+ok 10 - opening uses a separate schema, one body, no initial undead, and a pure known-state reader
+  ---
+  duration_ms: 16.108333
+  type: 'test'
+  ...
+# Subtest: route gates and exact operations reject teleportation, unqualified encounters and forged story fields
+ok 11 - route gates and exact operations reject teleportation, unqualified encounters and forged story fields
+  ---
+  duration_ms: 6.023
+  type: 'test'
+  ...
+# Subtest: each first-body choice has one result and reaches the preparation point without requiring an individual
+ok 12 - each first-body choice has one result and reaches the preparation point without requiring an individual
+  ---
+  duration_ms: 167.28675
+  type: 'test'
+  ...
+# Subtest: pending body decisions and active CTB prevent movement, while acknowledgement cannot commit a result
+ok 13 - pending body decisions and active CTB prevent movement, while acknowledgement cannot commit a result
+  ---
+  duration_ms: 10.143125
+  type: 'test'
+  ...
+# Subtest: the guardian grants normal growth once but no body, material, remnant knowledge or first contact
+ok 14 - the guardian grants normal growth once but no body, material, remnant knowledge or first contact
+  ---
+  duration_ms: 93.935417
+  type: 'test'
+  ...
+# Subtest: observation, contact, passage and return require distinct personal actions and survive checkpoint replay
+ok 15 - observation, contact, passage and return require distinct personal actions and survive checkpoint replay
+  ---
+  duration_ms: 400.664708
+  type: 'test'
+  ...
+# Subtest: early return and retry retain knowledge and resources without inventing a completed loop or a safe-depth reward
+ok 16 - early return and retry retain knowledge and resources without inventing a completed loop or a safe-depth reward
+  ---
+  duration_ms: 11.370458
+  type: 'test'
+  ...
+# Subtest: repeat exploration yields distinct same-species individuals and reserve growth, without repeating the first story result
+ok 17 - repeat exploration yields distinct same-species individuals and reserve growth, without repeating the first story result
+  ---
+  duration_ms: 58.476958
+  type: 'test'
+  ...
+# Subtest: codec refuses changed ownership, observations, sites, history, fields and schema even after a caller recomputes JSON
+ok 18 - codec refuses changed ownership, observations, sites, history, fields and schema even after a caller recomputes JSON
+  ---
+  duration_ms: 433.1035
+  type: 'test'
+  ...
+# Subtest: new opening version does not implicitly upgrade old executions or accept the unbaked design as a save
+ok 19 - new opening version does not implicitly upgrade old executions or accept the unbaked design as a save
+  ---
+  duration_ms: 16.704833
+  type: 'test'
+  ...
+# Subtest: opening store publishes knowledge only after durable CAS and retains old originals during restoration
+ok 20 - opening store publishes knowledge only after durable CAS and retains old originals during restoration
+  ---
+  duration_ms: 8.908625
+  type: 'test'
+  ...
+# Subtest: opening save failures and concurrent owners never publish uncommitted story results
+ok 21 - opening save failures and concurrent owners never publish uncommitted story results
+  ---
+  duration_ms: 8.78675
+  type: 'test'
+  ...
+# Subtest: reading known progress never exposes a future contact name, count or result or changes gameplay
+ok 22 - reading known progress never exposes a future contact name, count or result or changes gameplay
+  ---
+  duration_ms: 100.176209
+  type: 'test'
+  ...
+# Subtest: naturally dispersed individual cannot reenter the same expedition and reconstructs with the same core at a safe point
+ok 23 - naturally dispersed individual cannot reenter the same expedition and reconstructs with the same core at a safe point
+  ---
+  duration_ms: 52.510292
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2509.216125

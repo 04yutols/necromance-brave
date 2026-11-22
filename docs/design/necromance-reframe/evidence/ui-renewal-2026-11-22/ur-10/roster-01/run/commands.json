@@ -1,0 +1,16 @@
+{
+  "build": "node scripts/sync-necromance-provenance.mjs --write && npm run build -w @necromance/ui-client",
+  "server": "npm run preview -w @necromance/ui-client -- --port 4248 --strictPort",
+  "browserChecks": {
+    "chromium": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4248 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur10-roster-chromium-20261122-05/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=2 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur10-roster-chromium-20261122-05/test-output tests/necromance-preparation.spec.ts tests/necromance-exploration.spec.ts",
+    "webkit": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4248 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur10-roster-webkit-20261122-05/report.json\" npm test -w @necromance/ui-client -- --browser=webkit --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur10-roster-webkit-20261122-05/test-output tests/necromance-preparation.spec.ts",
+    "openingBeforeFinalSpacing": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4246 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur10-roster-opening-20261122-03/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur10-roster-opening-20261122-03/test-output tests/necromance-opening.spec.ts --grep 'normal opening keeps a real roster'"
+  },
+  "baselineOpening": {
+    "source": "git archive 7b23790 packages/ui-client tsconfig.base.json docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-return.json docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json",
+    "buildAndPreview": "vite build from archived packages/ui-client with the workspace dependencies; vite preview --host 127.0.0.1 --port 4247 --strictPort",
+    "test": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4247 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur10-roster-opening-baseline-20261122-01/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur10-roster-opening-baseline-20261122-01/test-output tests/necromance-opening.spec.ts --grep 'normal opening keeps a real roster'"
+  },
+  "runtimeTests": "node --test packages/core-runtime/dist/__tests__/necromance-lifecycle.test.js packages/core-runtime/dist/__tests__/necromance-opening.test.js > dist/necromance-verification/ur10-roster-runtime-20261122-01.tap",
+  "freshOutputRequired": true
+}

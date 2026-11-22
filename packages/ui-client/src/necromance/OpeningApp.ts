@@ -10,7 +10,7 @@ import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel } from './WorldPanel.js';
-import { forgeConfirmation, forgeResult } from './PreparationViews.js';
+import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSize } from './PreparationViews.js';
 import type { ForgeOperation } from './PreparationViews.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
@@ -217,9 +217,12 @@ function renderEntry() {
 }
 
 function render(preserveFocus = false) {
+  const oldRoster = preserveFocus && tab === 'roster' ? root.querySelector('[data-screen="roster"]') : null;
+  const rosterScroll = oldRoster?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
   const focused = document.activeElement;
+  const rosterActionId = oldRoster && focused instanceof HTMLElement && focused.dataset.rosterAction ? focused.dataset.actorId : undefined;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'slotSwitch'].find(key => focused.dataset[key]) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'slotSwitch', 'rosterPage', 'rosterInspect'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
@@ -256,9 +259,21 @@ function render(preserveFocus = false) {
         nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id)).join('')}</nav>`);
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
-  const replacement = focusKey && focusId ?
-    root.querySelector<HTMLElement>(`[data-${focusKey.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
-  if (preserveFocus) (replacement ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+  const roster = root.querySelector('[data-screen="roster"]');
+  const newRosterStage = roster?.closest<HTMLElement>('[data-opening-stage]');
+  if (newRosterStage && rosterScroll !== undefined) newRosterStage.scrollTop = rosterScroll;
+  const replacement = rosterActionId ?
+    roster?.querySelector<HTMLElement>(`[data-roster-action][data-actor-id="${CSS.escape(rosterActionId)}"]:not(:disabled)`) :
+    focusKey && focusId ?
+      root.querySelector<HTMLElement>(`[data-${focusKey.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
+  let rosterFallback: HTMLElement | null | undefined;
+  if (roster && focusKey === 'run' && focusId === 'policy') {
+    rosterFallback = roster.querySelector<HTMLElement>('[data-select^="policy-"]');
+  } else if (roster && (rosterActionId || focusKey === 'rosterPage')) {
+    rosterFallback = roster.querySelector<HTMLElement>(focusKey === 'rosterPage' ? '[data-roster-page]:enabled' : '[data-roster-action]:enabled') ??
+      roster.querySelector<HTMLElement>('[data-select="rosterCategory"]');
+  }
+  if (preserveFocus) (replacement ?? rosterFallback ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
 async function load(restoreFocus = false) {
@@ -316,6 +331,7 @@ async function commit(operation?: Operation) {
   store.setWorldHidden(document.hidden);
   let play = false;
   let closedStory = false;
+  let reconstructedRoster = false;
   let committed = false;
   try {
     if (!operation && !save) {
@@ -367,6 +383,18 @@ async function commit(operation?: Operation) {
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
       else if (operation.kind === 'EQUIP_ITEM') notice = '装備を変更しました。';
       else if (operation.kind === 'DISMANTLE_ITEM') values.forgeItem = '';
+      else if (tab === 'roster' && operation.kind === 'PREPARE') {
+        const added = save.ownership.deployedIds.find(id => !before.ownership.deployedIds.includes(id));
+        const removed = before.ownership.deployedIds.find(id => !save!.ownership.deployedIds.includes(id));
+        if (added) notice = save.actors.undeadById[added].name + 'を出撃枠に加えました。';
+        if (removed) notice = save.actors.undeadById[removed].name + 'を出撃枠から外しました。';
+      } else if (tab === 'roster' && operation.kind === 'PREPARE_TACTICS') {
+        notice = '個体の方針を更新しました。';
+      } else if (tab === 'roster' && operation.kind === 'RECONSTRUCT') {
+        notice = save.actors.undeadById[operation.individualId].name + 'を同じ核から再構成しました。';
+        if (values.rosterCategory === 'dispersed') selectRosterIndividual(save, operation.individualId, true);
+        reconstructedRoster = true;
+      }
       else if (operation.kind === 'ALLOCATE_LINK_POINTS') notice = '死霊連結補正を配分しました。';
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
       else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') notice = '拠点へ帰還しました。傷がある場合は準備で回復できます。';
@@ -400,6 +428,7 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
+    if (reconstructedRoster) focusRosterDetail();
     if (closedStory) {
       const selector = tab === 'quests' ? '[data-run="open-story"]' : '[data-run="local-story"]';
       if (storyReturn?.tab === tab) restoreStage(storyReturn.position, selector);
@@ -500,6 +529,23 @@ function stagePosition() {
     scrollTop: stage?.scrollTop ?? 0,
     disclosures: Array.from(stage?.querySelectorAll('details') ?? [], detail => detail.open),
   };
+}
+
+function selectRosterIndividual(current: NecromanceSave, id: string, fromOutsideList = false) {
+  const index = current.ownership.ownedIds.indexOf(id);
+  if (index < 0) return false;
+  values.rosterId = id;
+  if (fromOutsideList) {
+    values.rosterCategory = 'all';
+    values.rosterPage = String(Math.floor(index / rosterPageSize));
+  }
+  return true;
+}
+
+function focusRosterDetail() {
+  const heading = root.querySelector<HTMLElement>('.nc-roster-detail h3');
+  heading?.scrollIntoView({ block: 'start' });
+  heading?.focus({ preventScroll: true });
 }
 
 function restoreStage<T extends HTMLElement = HTMLButtonElement>(position: ReturnType<typeof stagePosition>, focusSelector = '[data-session-settings]') {
@@ -655,28 +701,44 @@ root.addEventListener('click', event => {
     const go=target.dataset.resultGo;
     if(go==='explore')tab='explore';
     else if(go==='individual'||go==='formation'){
-      tab='roster';values.rosterCategory='all';if(target.dataset.resultItem)values['roster-all']=target.dataset.resultItem;
-      values.rosterPage=String(Math.max(0,Math.floor(save.ownership.ownedIds.indexOf(target.dataset.resultItem??'')/3)));
+      tab='roster';values.rosterCategory='all';values.rosterPage='0';
+      if(target.dataset.resultItem)selectRosterIndividual(save,target.dataset.resultItem,true);
     }else {
       tab='prep';values.prepCategory=go;
       const item=save.inventory.equipment?.items.find(i=>i.id===target.dataset.resultItem);
       if(go==='equipment'&&item){values.equipmentSlot=item.slot;values.forgeItem=item.id;}
     }
-    render(true);if(go==='individual')root.querySelector<HTMLElement>('.nc-roster-detail')?.scrollIntoView({block:'start'});return;
+    render(true);if(go==='individual')focusRosterDetail();return;
   }
   if (target.dataset.recoveryGo && !battleActive()) {
     tab='prep';values.prepCategory=target.dataset.recoveryGo;
     render(true);
     return;
   }
-  if(target.dataset.rosterInspect){
-    const index=save.ownership.ownedIds.indexOf(target.dataset.rosterInspect);
-    if(index>=0){values.rosterCategory='all';values.rosterPage=String(Math.floor(index/3));values['roster-all']=target.dataset.rosterInspect;render(true);root.querySelector<HTMLElement>('.nc-roster-detail')?.scrollIntoView({block:'start'});}return;
+  const rosterId = target.dataset.rosterInspect ?? target.dataset.rosterSlot;
+  if (rosterId && tab === 'roster') {
+    if (selectRosterIndividual(save, rosterId, Boolean(target.dataset.rosterSlot))) {
+      render(true);
+      focusRosterDetail();
+    }
+    return;
   }
-  if(target.dataset.rosterPick){values.rosterCategory='reserve';values.rosterPage='0';render(true);return;}
-  if(target.dataset.rosterPage){
-    values.rosterPage=String(Math.max(0,(Number(values.rosterPage)||0)+(target.dataset.rosterPage==='next'?1:-1)));
-    delete values['roster-'+(values.rosterCategory||'all')];render(true);root.querySelector<HTMLElement>('.nc-roster-cards')?.scrollIntoView({block:'start'});return;
+  if (tab === 'roster' && 'rosterBack' in target.dataset) {
+    const selected = root.querySelector<HTMLElement>('[data-roster-card][data-selected="true"] [data-roster-inspect]');
+    selected?.focus();
+    selected?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  if (tab === 'roster' && target.dataset.rosterPick) {
+    values.rosterCategory = 'reserve';values.rosterPage = '0';render(true);
+    root.querySelector<HTMLElement>('[data-select="rosterCategory"]')?.focus();
+    return;
+  }
+  if (tab === 'roster' && target.dataset.rosterGoto) {
+    values.rosterPage = target.dataset.rosterGoto;
+    target.focus({ preventScroll: true });
+    render(true);
+    return;
   }
   if (target.dataset.routeChoice && tab === 'explore' && !battleActive() && !save.campaign?.active) {
     const choice = explorationChoices(save).find(item => item.id === target.dataset.routeChoice);
@@ -758,42 +820,15 @@ root.addEventListener('click', event => {
   }
   const registeredOp = commands.get((battleActive() ? target.dataset.command : target.dataset.run) ?? '');
   if (registeredOp) {
+    if (tab === 'roster' && target.dataset.run === 'policy') target.focus({ preventScroll: true });
     void commit(registeredOp);
     return;
   }
-  if (target.dataset.rosterAction && target.dataset.actorId && save) {
-    const act = target.dataset.rosterAction;
-    const actorId = target.dataset.actorId;
-    const deployed = save.ownership.deployedIds;
-    if (act === 'remove') {
-      void commit({ kind: 'PREPARE', core: save.progression.core, deployedIds: deployed.filter(id => id !== actorId) });
-      return;
-    }
-    if (act === 'add') {
-      if (deployed.length < 3 && !deployed.includes(actorId)) {
-        void commit({ kind: 'PREPARE', core: save.progression.core, deployedIds: [...deployed, actorId] });
-      }
-      return;
-    }
-    if (act === 'reconstruct') {
-      void commit({ kind: 'RECONSTRUCT', individualId: actorId });
-      return;
-    }
-    if (act === 'catch-up') {
-      void commit({ kind: 'CATCH_UP', individualId: actorId });
-      return;
-    }
-    if (act === 'toggle-policy') {
-      const actor = save.actors.undeadById[actorId];
-      if (actor) {
-        const policies = ['ASSAULT', 'GUARD', 'DISRUPT'] as const;
-        const curIdx = policies.indexOf(actor.policy as any);
-        const next = policies[(curIdx + 1) % policies.length];
-        values['policy-' + actorId] = next;
-        void commit({ kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [actorId]: next } });
-        return;
-      }
-    }
+  if (tab === 'roster' && target.dataset.rosterAction && target.dataset.actorId) {
+    const operation = rosterFormationOperation(save, target.dataset.actorId);
+    target.focus({ preventScroll: true });
+    if (operation) void commit(operation);
+    return;
   }
   if (target.dataset.battlePanel && battleActive()) {
     battleChoices.battlePanel = target.dataset.battlePanel;

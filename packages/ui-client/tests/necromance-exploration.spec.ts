@@ -117,7 +117,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('nav [data-tab="explore"]').click();
     const formed=await stored(page),undeadId=formed.ownership.deployedIds[0];expect(undeadId).toBeTruthy();
     await map.locator('[data-map-destination="D1_ENTRY"]').click();
-    await map.getByText('死霊のHP・SP',{exact:true}).click();
+    await map.getByText('死霊の方針・HP・SP',{exact:true}).click();
     await expect(map.locator('[data-expedition-actor="'+undeadId+'"]')).toContainText('HP '+formed.inventory.resourcesByOwner[undeadId].hp+'/');
     expect(await map.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     await screenshot(page,info,'base-and-next-region');await route(page,'campaign-enable');await route(page,'campaign-enter');

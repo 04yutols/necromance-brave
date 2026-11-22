@@ -7,7 +7,7 @@ import {uiEscape as esc} from '../UIPrimitives.js';
 import {unavailable,diagnostic} from './OpeningChoices.js';
 import {selectField,selectedValue,policyNames,abilityName} from './TacticalBattle.js';
 import {SoulForgeComponent} from './components/SoulForgeComponent.js';
-import {RosterBinderComponent} from './components/RosterBinderComponent.js';
+import {RosterBinderComponent,rosterStateLabel} from './components/RosterBinderComponent.js';
 
 type Button=(id:string,label:string,operation:Operation,reason?:string)=>string;
 type Values=Record<string,string>;
@@ -148,41 +148,93 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
     comparisonHtml:equipmentComparison(current,selected,items.length,button),workbenchHtml:detail});
 }
 
-export function rosterPreparation(save:NecromanceSave,values:Values,button:Button) {
-  const limits=NecromanceRules.snapshot().tuning.party;
-  const categories=[['all','全ての個体'],['deployed','出撃中'],['reserve','待機中']] as const;
-  const category=selectedValue(categories,values.rosterCategory),deployed=save.ownership.deployedIds;
-  const ids=save.ownership.ownedIds.filter(id=>category==='all'||(category==='deployed')===deployed.includes(id));
-  const pages=Math.max(1,Math.ceil(ids.length/3)),page=Math.max(0,Math.min(pages-1,Number(values.rosterPage)||0)),visible=ids.slice(page*3,page*3+3);
-  const id=visible.includes(values['roster-'+category])?values['roster-'+category]:visible[0];
-  const unit=id?save.actors.undeadById[id]:undefined;
-  let detail='<p>個体を選ぶと、方針・成長・配備条件を確認できます。</p>';
-  if(unit){
-    const field='policy-'+id,policy=selectedValue(Object.entries(policyNames),values[field]??unit.policy) as NecromancePolicy;
-    const compareIds=save.ownership.ownedIds.filter(other=>other!==id),other=selectedValue([['','比較なし'],...compareIds.map(i=>[i,save.actors.undeadById[i].name] as const)],values['compare-'+id]);
-    const base=hasNecromanceEquipmentSystem(save.rules.rulesetVersion)?Equipment.undeadStats18(unit.origin.speciesId,unit.growth.level,save.progression.necromancy.level,actorStats18(save,save.identity.protagonistId)):
-      NecromanceRules.undeadStats(unit.origin.speciesId,unit.growth.level,save.progression.necromancy.level);
-    const stats=actorStats(save,id),resource=save.inventory.resourcesByOwner[id];
-    const statsRows=(actorId:string)=>{const st=actorStats(save,actorId),r=save.inventory.resourcesByOwner[actorId];return `<tr><th>${esc(save.actors.undeadById[actorId].name)}</th><td>${r.hp}/${st.maxHp}</td><td>${st.atk}</td><td>${st.def}</td><td>${st.agi}</td></tr>`;};
-    detail=`<section class="nc-roster-detail" aria-label="選択した個体"><h3>${esc(unit.name)} <small>#${esc(id.slice(-6))}</small></h3>
-      <p>Lv.${unit.growth.level} / HP ${resource.hp}/${stats.maxHp} / SP ${resource.sp}/${stats.maxSp}${unit.dispersedExpeditionId!==null?' / 離散中':''}</p>
-      <p>固有技：${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}。方針に合う有効な行動がなければ、通常攻撃などへ切り替わります。</p>
-      ${selectField(field,'個体の方針',Object.entries(policyNames),policy)}
-      ${button('policy','選んだ方針を確定する',{kind:'PREPARE_TACTICS',loadout:save.progression.training!.loadout,policies:{[id]:policy}},policy===unit.policy?'現在の方針です。別の方針を選ぶと確定できます。':undefined)}
-      ${unit.dispersedExpeditionId!==null?button('reconstruct','同じ核から再構成する',{kind:'RECONSTRUCT',individualId:id}):''}
-      <p>再構成は安全点で行い、離散した同じ遠征へは再投入しません。</p>
+export const rosterPageSize = 3;
+
+export function rosterFormationOperation(save: NecromanceSave, id: string): Operation | undefined {
+  if (!save.ownership.ownedIds.includes(id)) return;
+  const deployed = save.ownership.deployedIds;
+  return { kind: 'PREPARE', core: save.progression.core,
+    deployedIds: deployed.includes(id) ? deployed.filter(member => member !== id) : [...deployed, id] };
+}
+
+export function rosterPreparation(save: NecromanceSave, values: Values, button: Button) {
+  const limits = NecromanceRules.snapshot().tuning.party;
+  const { ownedIds, deployedIds } = save.ownership;
+  const unitById = save.actors.undeadById;
+  const states = Object.fromEntries(ownedIds.map(id => [id, unitById[id].dispersedExpeditionId !== null ?
+    'DISPERSED' : deployedIds.includes(id) ? 'DEPLOYED' : 'RESERVE'] as const));
+  const number = (id: string) => '#' + String(ownedIds.indexOf(id) + 1).padStart(2, '0');
+  const categories = [
+    ['all', 'すべて', ownedIds],
+    ['deployed', '出撃枠', deployedIds],
+    ['reserve', '待機中', ownedIds.filter(id => states[id] === 'RESERVE')],
+    ['dispersed', '離散中', ownedIds.filter(id => states[id] === 'DISPERSED')],
+  ] as const;
+  const [category, , ids] = categories.find(([key]) => key === values.rosterCategory) ?? categories[0];
+  const options = categories.map(([key, label, members]) => [key, `${label}（${members.length}）`] as const);
+  const pages = Math.max(1, Math.ceil(ids.length / rosterPageSize));
+  const page = Math.max(0, Math.min(pages - 1, Number(values.rosterPage) || 0));
+  const visible = ids.slice(page * rosterPageSize, (page + 1) * rosterPageSize);
+  const id = visible.includes(values.rosterId) ? values.rosterId : visible[0];
+  const unit = id ? unitById[id] : undefined;
+  const emptyText = {
+    all: '所持している死霊はまだいません。',
+    deployed: '主人公のみで出撃します。',
+    reserve: '出撃枠に加えられる待機中の死霊はいません。',
+    dispersed: '離散中の死霊はいません。',
+  }[category];
+  let detail = '';
+  if (unit) {
+    const field = 'policy-' + id;
+    const policy = selectedValue(Object.entries(policyNames), values[field] ?? unit.policy) as NecromancePolicy;
+    const compareOptions = [['', '比較なし'] as const, ...ownedIds.filter(other => other !== id)
+      .map(other => [other, unitById[other].name + ' ' + number(other)] as const)];
+    const other = selectedValue(compareOptions, values['compare-' + id]);
+    const base = hasNecromanceEquipmentSystem(save.rules.rulesetVersion) ?
+      Equipment.undeadStats18(unit.origin.speciesId, unit.growth.level, save.progression.necromancy.level, actorStats18(save, save.identity.protagonistId)) :
+      NecromanceRules.undeadStats(unit.origin.speciesId, unit.growth.level, save.progression.necromancy.level);
+    const stats = actorStats(save, id), resource = save.inventory.resourcesByOwner[id];
+    const statsRows = (actorId: string) => {
+      const st = actorStats(save, actorId), r = save.inventory.resourcesByOwner[actorId];
+      return `<tr><th scope="row">${esc(unitById[actorId].name)} ${number(actorId)}</th><td>${r.hp}/${st.maxHp}</td><td>${st.atk}</td><td>${st.def}</td><td>${st.agi}</td></tr>`;
+    };
+    detail = `<section class="nc-roster-detail" id="nc-roster-individual" aria-label="選択した個体">
+      <div class="nc-roster-detail-header"><h3 tabindex="-1">${esc(unit.name)} <small>${number(id)}</small></h3>
+        <button type="button" data-roster-back>一覧へ戻る</button></div>
+      <p><b data-roster-detail-state="${states[id]}">${rosterStateLabel[states[id]]}</b> · Lv.${unit.growth.level} · HP ${resource.hp}/${stats.maxHp} · SP ${resource.sp}/${stats.maxSp}</p>
+      ${states[id] === 'DISPERSED' ? `<section class="nc-roster-reconstruct" aria-label="離散した個体の再構成">
+        <p>安全点で同じ核から体を戻します。費用はかかりません。レベル・経験値・方針を引き継ぎます。${deployedIds.includes(id) ? '出撃枠に入っています。' : '再構成すると出撃枠へ加えられます。'}</p>
+        ${button('reconstruct', '同じ核から再構成する', {kind:'RECONSTRUCT',individualId:id})}</section>` : ''}
+      <p>固有技　${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}</p>
+      <label class="nc-roster-field">個体の方針
+        ${selectField(field, '個体の方針', Object.entries(policyNames), policy)}</label>
+      <small class="nc-roster-policy">現在の方針　${esc(policyNames[unit.policy])}。方針に合う有効な行動がない場合は通常攻撃などを使います。</small>
+      ${button('policy', '選んだ方針を確定する', {kind:'PREPARE_TACTICS',loadout:save.progression.training!.loadout,policies:{[id]:policy}},
+        policy === unit.policy ? '別の方針を選ぶと確定できます。' : undefined)}
       <details><summary>種・個体育成・連結の内訳</summary><p>個体 Lv.${unit.growth.level} / 経験値 ${unit.growth.xp}。術者の死霊術 Lv.${save.progression.necromancy.level}。</p>
-        <p>種と個体育成の基礎：HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
-        <p>連結後の実効：HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
-      ${button('catch-up','追いつき育成を確認・確定する',{kind:'CATCH_UP',individualId:id},unit.growth.level>=NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth)?'追いつき水準に到達済みです。':undefined)}</details>
-      ${selectField('compare-'+id,'比較対象',[['','比較なし'],...compareIds.map(i=>[i,save.actors.undeadById[i].name] as const)],other)}
-      ${other?'<table class="nc-prep-table"><thead><tr><th>個体</th><th>HP</th><th>攻撃</th><th>防御</th><th>速度</th></tr></thead><tbody>'+statsRows(id)+statsRows(other)+'</tbody></table>':''}</section>`;
+        <p>種と個体育成の基礎　HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
+        <p>連結後の実効　HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
+        ${button('catch-up','追いつき育成を確認・確定する',{kind:'CATCH_UP',individualId:id},
+          unit.growth.level>=NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth)?'追いつき水準に到達済みです。':undefined)}</details>
+      <label class="nc-roster-field">比較対象${selectField('compare-' + id, '比較対象', compareOptions, other)}</label>
+      ${other ? '<table class="nc-prep-table"><thead><tr><th>個体</th><th>HP</th><th>攻撃</th><th>防御</th><th>速度</th></tr></thead><tbody>' +
+        statsRows(id) + statsRows(other) + '</tbody></table>' : ''}</section>`;
   }
-  return RosterBinderComponent.render({count:save.ownership.ownedIds.length,max:limits.owned,deployed:deployed.length,limit:limits.deployed,page,pages,
-    slots:Array.from({length:limits.deployed},(_,i)=>{const u=save.actors.undeadById[deployed[i]];return u?{id:u.individualId,name:u.name,dispersed:u.dispersedExpeditionId!==null}:{};}),
-    filtersHtml:selectField('rosterCategory','一覧のカテゴリ',categories,category),
-    cards:visible.map(id=>{const u=save.actors.undeadById[id],s=actorStats(save,id),r=save.inventory.resourcesByOwner[id],chosen=deployed.includes(id);
-      const op:Operation={kind:'PREPARE',core:save.progression.core,deployedIds:chosen?deployed.filter(i=>i!==id):[...deployed,id]};
-      return {id,name:u.name,species:NecromanceRules.species(u.origin.speciesId).skeletonDefinition.nameJa,speciesId:u.origin.speciesId,level:u.growth.level,
-        hp:r.hp,maxHp:s.maxHp,sp:r.sp,maxSp:s.maxSp,policy:policyNames[u.policy],selected:id===unit?.individualId,dispersed:u.dispersedExpeditionId!==null,deployed:chosen,reason:unavailable(save,op)};}),detailHtml:detail});
+  return RosterBinderComponent.render({
+    count: ownedIds.length, max: limits.owned, deployed: deployedIds.length, limit: limits.deployed, page, pages, emptyText,
+    slots: Array.from({length:limits.deployed}, (_, index) => {
+      const id = deployedIds[index], unit = unitById[id];
+      return unit ? { id, name: unit.name, number: number(id), dispersed: states[id] === 'DISPERSED' } : null;
+    }),
+    filtersHtml: `<div class="nc-roster-filter">${selectField('rosterCategory', '一覧のカテゴリ', options, category)}</div>`,
+    cards: visible.map(member => {
+      const unit = unitById[member];
+      return {
+        id: member, number: number(member), name: unit.name, species: NecromanceRules.species(unit.origin.speciesId).skeletonDefinition.nameJa,
+        speciesId: unit.origin.speciesId, level: unit.growth.level, policy: policyNames[unit.policy], selected: id === member,
+        state: states[member], deployed: deployedIds.includes(member), reason: unavailable(save, rosterFormationOperation(save, member)!),
+      };
+    }),
+    detailHtml: detail,
+  });
 }
