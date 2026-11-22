@@ -1,0 +1,11 @@
+{
+  "mode": "built-in imagegen",
+  "prompt": "Use case: stylized-concept. Asset: one original 3:2 landscape backdrop for the battlefield in a portrait pixel-art gothic RPG. An abandoned ash-gray demon kingdom gate at twilight, seen side-on from low height. Layered broken arches, weathered basalt, a weak cold moonlit opening, sparse violet haze, two tiny desaturated copper lights toward the outside. Foreground lower third is a readable broad empty stone fighting platform with low texture and a subtle luminous ground edge. Center and right middle are open, low contrast and dark so light sprites and small ivory HUD overlays are legible. Upper margins can be darkened, framing the distant architecture in a cinematic composition. Pixel-art environmental background with confident hand-placed pixels, earthy purple-black, charcoal, limited desaturated antique-brass hues, crisp pixel clusters, no smooth photoreal rendering. An adult dark fantasy tone, no horror splatter. Finished game background, no character, no creature, no lettering, no frame, no HUD, no logo, no watermark. Landscape source should crop centrally to 4:3 or 2:1 well.",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "packaging": "sips -Z 1080 -s format jpeg -s formatOptions 78",
+  "productionAsset": "packages/ui-client/src/necromance/art/ash-gate.jpg",
+  "appliesTo": "live battle scene theme ruins"
+}

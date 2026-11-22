@@ -159,7 +159,12 @@ function newWorldId() {
   return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
 }
 
-function frame(stage: string, footer = '') {
+function frame(stage: string, footer = '', battle?: { where: string; count: number }) {
+  const sessionButton = `<button type="button" class="nc-session-button" data-session-settings aria-haspopup="dialog">${save?.world?.manualPause
+    ? '中断中' : save?.world ? '中断・設定' : '表示設定'}</button>`;
+  if (battle) return `<header class="nb-frame-header nc-battle-header">
+    <h1 tabindex="-1">${esc(battle.where)}</h1><span data-count>${battle.count} CTB</span>${sessionButton}
+  </header><div data-opening-stage class="nb-zero-stage-container">${stage}</div><footer class="nb-frame-footer"></footer>`;
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
   const tick = save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤';
@@ -182,9 +187,7 @@ function frame(stage: string, footer = '') {
           <span class="nb-res-num">${remnants}</span>
         </div>
       </div>
-      <button type="button" class="nc-session-button" data-session-settings aria-haspopup="dialog">${save?.world?.manualPause
-        ? '中断中'
-        : save?.world ? '中断・設定' : '表示設定'}</button>
+      ${sessionButton}
     </header>
     <div data-opening-stage class="nb-zero-stage-container">${stage}</div>
     <footer class="nb-frame-footer nb-zero-thumb-console">${footer}</footer>
@@ -242,8 +245,8 @@ function render(preserveFocus = false) {
     delete root.dataset.openingEntry;
     const view = tacticalBattle(current, battleChoices, resumed, playback, true);
     commands = view.commands;
-    root.innerHTML = frame(view.html + (notice ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''), '');
-    paintBattleTarget(view.highlightedTarget);
+    root.innerHTML = frame(view.html + (notice && !finishingHit ? `<p role="status" class="no-notice">${esc(notice)}</p>` : ''), '', view);
+    paintBattleTarget(view.highlightedTarget, view.targetCandidates);
     playback.attachSword(root, current);
   } else {
     delete root.dataset.openingEntry;
@@ -280,9 +283,14 @@ function render(preserveFocus = false) {
   if (preserveFocus) (replacement ?? rosterFallback ?? allocationFallback ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
-function paintBattleTarget(id: string) {
+function paintBattleTarget(id: string, candidates: readonly string[]) {
   root.querySelectorAll<HTMLElement>('[data-art-actor]').forEach(actor => {
-    actor.toggleAttribute('data-battle-targeted', Boolean(id) && actor.dataset.artActor === id);
+    const selected = Boolean(id) && actor.dataset.artActor === id;
+    actor.toggleAttribute('data-battle-targeted', selected);
+    const marker = actor.querySelector<HTMLButtonElement>('[data-arena-target]');
+    if (!marker) return;
+    marker.hidden = !candidates.includes(actor.dataset.artActor!);
+    marker.setAttribute('aria-pressed', String(selected));
   });
 }
 
@@ -295,7 +303,7 @@ function refreshBattleControls(focusSelector?: string, resetScroll = false) {
   commands = view.commands;
   controls.innerHTML = view.controlsHtml;
   battle.dataset.battleSheetOpen = String(view.sheetOpen);
-  paintBattleTarget(view.highlightedTarget);
+  paintBattleTarget(view.highlightedTarget, view.targetCandidates);
   const body = controls.querySelector('.nc-battle-sheet-body');
   if (body && !resetScroll) body.scrollTop = oldScroll;
   if (resetScroll) {
@@ -307,7 +315,7 @@ function refreshBattleControls(focusSelector?: string, resetScroll = false) {
 
 function closeBattleControls() {
   battleChoices = {};
-  const opener = battleControlOpener || '[data-battle-panel="actions"]';
+  const opener = battleControlOpener || '[data-battle-panel="skills"]';
   refreshBattleControls(opener, true);
   root.querySelector(opener)?.scrollIntoView({ block: 'nearest' });
   battleControlOpener = '';
@@ -888,7 +896,15 @@ root.addEventListener('click', event => {
     const selector = `[data-battle-panel="${CSS.escape(battlePanel)}"]`;
     if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = selector;
     battleChoices.battlePanel = battlePanel;
-    refreshBattleControls(battlePanel === 'actions' ? selector : '.nc-battle-sheet h2', true);
+    refreshBattleControls(battlePanel === 'actions' ? battleControlOpener || '[data-battle-panel="skills"]' : '.nc-battle-sheet h2', true);
+    return;
+  }
+  if (target.dataset.arenaTarget && !target.hidden && battleActive()) {
+    const picker = root.querySelector<HTMLSelectElement>('[data-select^="battleTarget-"]');
+    if (picker?.dataset.select && Array.from(picker.options).some(option => option.value === target.dataset.arenaTarget)) {
+      battleChoices[picker.dataset.select] = target.dataset.arenaTarget;
+      refreshBattleControls();
+    }
     return;
   }
   if (target.dataset.battleTargetSkill && battleActive()) {

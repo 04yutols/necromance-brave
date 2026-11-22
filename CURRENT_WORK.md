@@ -51,6 +51,8 @@
 
 29. [本番戦闘の接触・防護・離散と戦場の資源表示](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md)。
 
+30. [リリース済み作品の縦画面比較](docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md) / [構成を刷新した本番戦闘と検証](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md)。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh

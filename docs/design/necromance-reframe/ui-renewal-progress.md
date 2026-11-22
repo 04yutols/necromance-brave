@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-22-ur11-feedback-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-22-ur11-portrait-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,11 +29,11 @@
 
 **UR-11 戦闘画面と演出の実装**
 
-通常進行の保存から救援と配備3体の戦況を開き、限定指示の上限と予約の再開を本番UIで検証する。魔神化は主筋での習得経路の接続条件を確認する
+通常進行の救援戦と、限定指示の上限・予約の再開を本番UIで検証する。iPhone Safariで視線移動と操作感を評価する範囲をUR-14へ引き継ぐ。魔神化は主筋での習得経路の接続条件を確認する
 
 残件:
 
-- 配備3体と救援の戦況は隔離検証済み。通常進行の保存から救援戦を開き、敵の対象・防護・結果を操作して確かめる
+- 配備3体の通常戦まで確認済み。通常進行の保存から救援戦を開き、新しい戦場で敵の対象・防護・結果を操作して確かめる
 - 限定指示の上限と予約の再開を正規保存から本番UIで検証する
 - 魔神化は監査モードだけが習得結果を発行する。FORM-01に沿う主筋での習得経路を整えた後、本番UIで起動・費用・解除・保存再開を検証する
 
@@ -44,6 +44,9 @@
 - [evidence/ui-renewal-2026-11-22/ur-11/controls-01/verification.json](evidence/ui-renewal-2026-11-22/ur-11/controls-01/verification.json)
 - [evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md](evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md)
 - [evidence/ui-renewal-2026-11-22/ur-11/feedback-01/verification.json](evidence/ui-renewal-2026-11-22/ur-11/feedback-01/verification.json)
+- [ui-renewal/portrait-battle-study.md](ui-renewal/portrait-battle-study.md)
+- [evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md](evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md)
+- [evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json](evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json)
 
 ## 判定の範囲
 

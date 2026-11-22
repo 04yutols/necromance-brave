@@ -55,7 +55,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const paused = Boolean(save.world?.manualPause);
   const ready = battle.phase === 'WAITING_INPUT' && !paused;
   const tabs: Option[] = [['actions','行動'],['directive','指示'],['status','状態'],['form','魔神化'],['media','演出']];
-  if (automatic) tabs.splice(1,0,['skills','技詳細']);
+  if (automatic) {
+    tabs.splice(1,0,['skills','技詳細']);
+    tabs.push(['more','その他']);
+  }
   const field = selectedValue(tabs, choice.battlePanel);
   let highlightedTarget = '';
   const alive = battle.participants.filter(actor => save.inventory.resourcesByOwner[actor.id].hp > 0);
@@ -180,6 +183,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       ${ready && modeOptions.length > 1 ? '<div class="no-controls">' + selectField('battleForm', '行動に添える形態操作', modeOptions, mode) + '</div>' : ''}
       ${ready && binding && demon ? '<div class="no-controls">' + selectField('battleBinding', '魔神技での拘束の扱い', [['KEEP','拘束を維持'],['RELEASE','魔神の打撃で拘束を放出']], isRelease ? 'RELEASE' : 'KEEP') + '</div>' : ''}
       ${mode !== 'NONE' ? '<p>行動画面で技を選ぶと確定します。</p>' : ''}`,
+    more: ready ? '<button type="button" class="nc-retreat" data-command="retreat">戦闘から撤退する</button>' : '',
   };
   const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
     ctrl.objective === 'RESCUE' ? '救援の検証戦' : '魔神化の検証戦';
@@ -188,6 +192,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   let skillConfirm = '';
   let skillNeedsTarget = false;
   let skillCost = '';
+  let targetCandidates: string[] = [];
 
   const deckCards: ActionCardItem[] = skillIds.map(id => {
     const a = Rules.ability(id);
@@ -206,8 +211,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     if (field === 'skills' && skillId === id) {
       highlightedTarget = targetId;
       skillNeedsTarget = chooseTarget;
+      if (ready && chooseTarget) targetCandidates = possible.map(([id]) => id);
       skillCost = `${cost} SP · ${waitLabel}${directive === 'CANCEL' ? ' · 指示を取消' : directive ? ' · 指示あり' : ''}`;
-      const targetPicker = chooseTarget ? `<label>対象${selectField(targetKey,'技の対象',[['','対象を選ぶ'],...possible],targetId)}</label>` : '';
+      const targetPicker = chooseTarget ? selectField(targetKey,'技の対象',[['','一覧から対象を選ぶ'],...possible],targetId) : '';
       skillPanel = `${targetPicker}<p>${esc(descriptions.get(id) ?? effectNames[a.effect])}</p>
         ${chooseTarget ? '' : `<p>対象　${esc(targetId ? name(targetId) : 'なし')}</p>`}
         ${reason ? `<p>${esc(reason)}</p>` : ''}
@@ -227,7 +233,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       waitLabel,
       chooseTarget,
       spCost: cost,
-      costLabel: `${sourceNames[a.source]} / ${cost} SP`,
+      costLabel: automatic ? `${cost} SP` : `${sourceNames[a.source]} / ${cost} SP`,
       disabled: Boolean(reason),
       reason: reason || undefined,
     };
@@ -238,53 +244,65 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     ...Object.entries(policyChanges).map(([id,p])=>name(id)+'の方針を'+policyNames[p]+'へ変更'),
     mode==='ACTIVATE'?'魔神化を起動（起動 '+formTuning.activationSp+' SPを各技の表示費用に含む）':mode==='DISMISS'?'魔神化を解除':''].filter(Boolean).join('。');
   const interruptible = Boolean(intent && battle.count >= ctrl.interruptImmuneUntil);
+  const countermeasure = interruptible && equippedInterrupt && !abilityUnavailable(save,hero,equippedInterrupt,enemy.id) ?
+    abilityName(equippedInterrupt)+'で構えを崩せます。' : ctrl.interruptImmuneUntil > battle.count ? '中断耐性中・防護が有効' : '狙われた味方を防護';
   const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
-    (interruptible && equippedInterrupt && !abilityUnavailable(save,hero,equippedInterrupt,enemy.id) ? abilityName(equippedInterrupt)+'で構えを崩せます。' :
-      ctrl.interruptImmuneUntil>battle.count ? '敵は中断耐性中。拘束・妨害で止められません。' : '現在使える拘束・妨害の技がありません。')+
-    (intent.kind==='HEX'?'防護は被害を減らしますが、状態異常までは防げません。':'狙われた味方に防護を掛けると被害を減らせます。');
+    countermeasure + (intent.kind==='HEX' ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
+  const mainCards = automatic ? ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'].map(id => deckCards.find(card => card.id === id)!)
+    .concat(deckCards.filter(card => card.id !== 'NRA_HERO_ATTACK' && card.id !== 'NRA_HERO_DEFEND')) : deckCards;
   const actionDeckHtml = ActionDeckComponent.render({
-    isCommandStop:ready, isDemonAwakened:demon, retreatAvailable:ready && (!automatic || field==='actions'),
+    isCommandStop:ready, isDemonAwakened:demon, retreatAvailable:ready && !automatic,
     showNotes: !automatic,
-    commandHelp:automatic?'対象が一つの技は押すと発動します。':'監査用：技を実行後、次の行動を一つずつ解決します。',
-    cards:ready?deckCards:[],
+    compact: automatic,
+    commandHelp:'監査用：技を実行後、次の行動を一つずつ解決します。',
+    cards:ready ? mainCards : automatic ? mainCards.map(card => ({...card, disabled:true, reason:undefined})) : [],
     primaryCta: !ready && !automatic && commands.has('advance') ? {id:'study-advance',label:'監査用：次の行動を解決',commandId:'advance'} : undefined,
     detailHtml: field!=='actions' ? `<section class="nt-panel" data-battle-detail="${esc(field)}">${panels[field]}
       ${ready?'<p class="nc-command-help">選択だけでは未確定です。「行動」で技を押すと、一緒に確定します。</p>':''}</section>` :
-      !ready ? '<p class="nc-command-help">'+(paused?'世界時間を再開すると戦闘を続けます。':automatic?'敵と死霊の行動は自動で進み、主人公の手番で止まります。':'監査画面では一行動ずつ解決します。')+'</p>' : undefined,
+      !ready && !automatic ? '<p class="nc-command-help">監査画面では一行動ずつ解決します。</p>' : undefined,
   });
   const companions=battle.participants.filter(a=>a.role==='UNDEAD'||a.role==='RESCUE');
   if (field === 'status') highlightedTarget = statusId;
-  const tabsHtml = `<div class="nt-tabs" role="group" aria-label="戦闘の表示">${tabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}</button>`).join('')}</div>`;
+  const optionPanels = ['more','form','media'];
+  const visibleTabs = automatic ? tabs.filter(([id]) => {
+    if (id === 'actions') return field !== 'actions';
+    if (optionPanels.includes(field)) return optionPanels.includes(id);
+    if (id === 'form') return form && form.kind !== 'UNLEARNED';
+    return id !== 'media';
+  }) : tabs;
+  const tabsHtml = `<div class="nt-tabs" role="group" aria-label="戦闘の表示">${visibleTabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}</button>`).join('')}</div>`;
   const directions = `<section class="nc-order-summary" aria-label="指示と同時確定" data-order-empty="${!pending && !draft}">
     <p data-confirmed-directive>実行待ちの指示：${esc(pendingLabel)}</p>
     ${draft?'<p data-directive-draft>未確定：'+esc(draft)+'</p>':''}</section>`;
   const companionHtml = companions.length ? `<details class="nc-companion-resources"><summary>死霊・救援の資源と状態（${companions.length}体）</summary>${companions.map(vital).join('')}</details>` : '';
   const sheetOpen = automatic && field !== 'actions';
-  const controlsHtml = tabsHtml + (sheetOpen ? `<section class="nc-battle-sheet" aria-label="${esc(tabs.find(([id])=>id===field)![1])}" data-battle-detail="${esc(field)}">
-    <header><div><h2 tabindex="-1">${esc(field === 'skills' ? skillNeedsTarget ? '技の対象を選ぶ' : abilityName(skillId) : tabs.find(([id])=>id===field)![1])}</h2>
+  const controlsHtml = (!automatic ? tabsHtml : '') + (sheetOpen ? `<section class="nc-battle-sheet" aria-label="${esc(tabs.find(([id])=>id===field)![1])}" data-battle-detail="${esc(field)}">
+    <header><div><h2 tabindex="-1">${esc(field === 'skills' ? skillNeedsTarget ? '戦場で対象を選ぶ' : abilityName(skillId) : tabs.find(([id])=>id===field)![1])}</h2>
       ${field==='skills' ? `<p class="nc-battle-skill-cost">${esc(skillCost)}</p>` : ''}</div><button type="button" data-battle-close>閉じる</button></header>
     <div class="nc-battle-sheet-body">${field==='skills'?skillPanel:panels[field]}
       ${field==='status' ? `<p>${esc(response)}</p>${cueText.length ? `<p>${esc(cueText.join('。'))}</p>` : ''}${companionHtml}` : ''}${directions}</div>
     ${skillConfirm ? `<footer>${skillConfirm}</footer>` : ''}
-    </section>` : directions + (!automatic && field==='actions'?allyTarget:'') + actionDeckHtml + (!automatic ? companionHtml : ''));
+    </section>` : directions + (!automatic ? allyTarget : '') + actionDeckHtml + (!automatic ? companionHtml : '')) + (automatic ? tabsHtml : '');
   const outcome = battle.phase === 'SETTLED' && battle.outcome ? { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' }[battle.outcome] : '';
-  return {ready,commands,cueText,monarchBattle,controlsHtml,highlightedTarget,sheetOpen,
-    get html() { return `<main class="no-stage nt-stage nc-battle"${automatic ? ` data-live-battle data-battle-sheet-open="${sheetOpen}"` : ''}${monarchBattle?' data-monarch-layout':''} data-motion-enabled="${playback.motion}" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
-      <header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-      <section class="nb-decision nc-battle-decision"${ready?' data-ready="true"':''}>
-        <h2>${outcome ? `<span class="nc-battle-outcome" role="status" data-battle-outcome="${battle.outcome}">${outcome}</span>` : paused ? '世界時間は停止中' : ready ? '主人公の手番 / 判断中は時間停止' : esc(name(battle.activeId??''))+'の行動'}</h2>
+  const decision = `<section class="nb-decision nc-battle-decision"${ready?' data-ready="true"':''}>
+        <h2>${outcome ? `<span class="nc-battle-outcome" role="status" data-battle-outcome="${battle.outcome}">${outcome}</span>` : paused ? '世界時間は停止中' : ready ? '主人公の手番' : esc(name(battle.activeId??''))+'の行動'}</h2>
         ${resumed?'<p class="nb-resume">保存した行動順で再開。</p>':''}${statusText?'<p>'+esc(statusText)+'</p>':''}
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
-      </section>
-      <section class="nc-battle-threat" aria-label="予兆と対処">
-        <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${intent ? `<strong>${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong> / あと ${Math.max(0,intent.resolveAt-battle.count)} CTB / 発動 ${intent.resolveAt} CTB` : '公開された予兆なし'}</p>
-        ${intent ? `<p data-intent-response>${esc(response)}</p>` : ''}${duelProgress}
-      </section>
-      <section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}
-</section>
-      <section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>
-      <div class="nc-battle-art" data-scene-theme="${openingScene(save)}">${scenerySvg(openingScene(save))}${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id))}</div>
-      ${cueMarkup}
-      ${automatic ? `<div data-battle-controls>${controlsHtml}</div>` : controlsHtml}
+      </section>`;
+  const threat = `<section class="nc-battle-threat" aria-label="予兆と対処">
+        <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${intent ? `<strong>${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong><span>あと ${Math.max(0,intent.resolveAt-battle.count)} CTB</span>` : '予兆なし'}</p>
+        ${intent && ready ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : ''}${duelProgress}
+      </section>`;
+  const resources = `<section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}</section>`;
+  const timeline = `<section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>`;
+  const scene = openingScene(save);
+  const art = `<div class="nc-battle-art" data-scene-theme="${scene}">${scenerySvg(scene)}
+      ${automatic ? `<div class="nc-arena-hud">${decision}${threat}</div>` : ''}
+      ${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id),automatic)}${automatic ? cueMarkup : ''}</div>`;
+  return {ready,commands,cueText,monarchBattle,controlsHtml,highlightedTarget,targetCandidates,sheetOpen,where,count:battle.count,
+    get html() { return `<main class="no-stage nt-stage nc-battle"${automatic ? ` data-live-battle data-battle-sheet-open="${sheetOpen}"` : ''}${monarchBattle?' data-monarch-layout':''} data-motion-enabled="${playback.motion}" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
+      ${automatic ? `${timeline}${art}<div data-battle-controls>${controlsHtml}</div>` :
+        `<header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
+        ${decision}${threat}${resources}${timeline}${art}${cueMarkup}${controlsHtml}`}
     </main>`; }};
 }

@@ -90,18 +90,22 @@ class VisiblePlayer {
   }
   async fight(allowDefeat = false) {
     const page = this.page;
+    const battleFrame = () => phase(page).evaluateAll(([current]) => ({
+      phase: current?.getAttribute('data-phase'),
+      revision: current?.getAttribute('data-revision'),
+    }));
     for (let action = 0; action < 100; action++) {
-      await expect.poll(() => phase(page).evaluateAll(stages => stages[0]?.getAttribute('data-phase'))).not.toBe('AUTO_PENDING');
-      if (!await phase(page).count() || await phase(page).getAttribute('data-phase') === 'SETTLED') {
+      await expect.poll(async () => (await battleFrame()).phase).not.toBe('AUTO_PENDING');
+      const current = await battleFrame();
+      if (!current.phase || current.phase === 'SETTLED') {
         await expect(page.locator('[data-screen="explore"]')).toBeVisible();
         const ended=decodeNecromanceSave(await durable(page)).combat!;
         expect(['VICTORY',...(allowDefeat?['DEFEAT']:[])]).toContain(ended.outcome);
         await expect(stage(page)).toContainText(ended.outcome==='VICTORY'?'勝利':'敗北');
         return ended.outcome;
       }
-      const revision = await phase(page).getAttribute('data-revision');
       await this.heroDecision();
-      await expect.poll(async () => await phase(page).count() ? await phase(page).getAttribute('data-revision') : 'settled').not.toBe(revision);
+      await expect.poll(async () => (await battleFrame()).revision).not.toBe(current.revision);
     }
     throw new Error('The visible-input battle did not settle within 100 opportunities.');
   }
@@ -134,12 +138,11 @@ class VisiblePlayer {
         }
       }
     }
-    const heroSp = Number((await page.locator('.nc-battle-resources > .nt-vital').first().innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');
+    const heroSp = Number((await page.locator('[data-art-role="PROTAGONIST"] [data-primary-vitals]').innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');
     const heavy = command(page, 'NRA_HERO_BREAK');
     if (heroSp >= 35 && await heavy.isVisible() && await heavy.isEnabled()) { await this.click(heavy); return; }
-    const count = Number((await page.locator('[data-count]').innerText()).match(/^\d+/)?.[0]);
-    const due = Number(intent.match(/発動 (\d+)/)?.[1]);
-    const defend = targetName === '主人公' && due <= count + 18;
+    const wait = Number(intent.match(/あと (\d+) CTB/)?.[1]);
+    const defend = targetName === '主人公' && wait <= 18;
     await this.click(command(page, defend ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK'));
   }
 }

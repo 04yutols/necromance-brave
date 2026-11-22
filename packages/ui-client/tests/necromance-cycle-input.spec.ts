@@ -83,6 +83,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');
     const damaged=await stored(page);expect(damaged.revision).toBeGreaterThan(before.revision);
     expect(damaged.inventory.resourcesByOwner[damaged.identity.protagonistId].hp).toBeLessThan(damaged.combat!.participants.find(p=>p.role==='PROTAGONIST')!.stats.maxHp);
+    await page.locator('[data-battle-panel="more"]').click();
     await page.locator('[data-command="retreat"]').click();
     await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('SETTLED');
     await page.locator('nav [data-tab="home"]').click();

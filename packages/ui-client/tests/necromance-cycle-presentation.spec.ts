@@ -39,8 +39,13 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   await expect(page.locator('[data-hero-sword-ready]')).toBeVisible();await expect(page.locator('[data-art-role="PROTAGONIST"]')).toHaveCount(1);await expect(page.locator('.nb-hero-sword')).toHaveCount(1);
   const before=await stored(page);await insideViewport(page,page.locator('[data-intent]'));await insideViewport(page,page.locator('.nc-battle-art'));
   for(const id of ['NRA_BIND','NRA_HERO_ATTACK']){await insideViewport(page,page.locator('[data-command="'+id+'"]'));await expect(page.locator('[data-command="'+id+'"]')).toBeEnabled();}
-  const geometry=await page.locator('.nc-battle-art').evaluate(el=>{const box=el.getBoundingClientRect(),actors=[...el.querySelectorAll('.nb-silhouette')].map(e=>e.getBoundingClientRect());return {height:box.height,actorHeights:actors.map(r=>r.height),within:actors.every(r=>r.top>=box.top&&r.bottom<=box.bottom),canvasWidth:el.querySelector('canvas')!.width};});
+  const geometry=await page.locator('.nc-battle-art').evaluate(el=>{const box=el.getBoundingClientRect(),actors=[...el.querySelectorAll('.nb-silhouette')].map(e=>e.getBoundingClientRect());return {width:box.width,height:box.height,actorHeights:actors.map(r=>r.height),within:actors.every(r=>r.top>=box.top&&r.bottom<=box.bottom),canvasWidth:el.querySelector('canvas')!.width};});
   expect(geometry.within).toBe(true);expect(Math.min(...geometry.actorHeights)).toBeGreaterThanOrEqual(72);expect(geometry.canvasWidth).toBeGreaterThan(200);
+  expect(Math.max(...geometry.actorHeights)).toBeLessThanOrEqual(208);
+  expect(geometry.width).toBeGreaterThanOrEqual(width-2);
+  expect(geometry.height).toBeGreaterThanOrEqual(height*.38);
+  await expect(page.locator('.nc-battle-header')).toContainText('王都の入口');
+  await expect(page.locator('[data-world-tick], .nb-res-pill, [data-command="retreat"]')).toHaveCount(0);
   await page.screenshot({path:info.outputPath('battle.png')});
   await page.locator('[data-battle-panel="skills"]').click();
   await page.getByRole('combobox',{name:'効果を読む技'}).selectOption('NRA_HERO_ATTACK');
@@ -54,7 +59,8 @@ test('reduced motion keeps the existing static pixel actor without creating a tu
   await expect(page.locator('[data-hero-sword-ready]')).toBeVisible();const before=await stored(page);
   await expect(page.locator('.nb-hero-sword')).toBeVisible();await expect(page.locator('[data-art-role="ENEMY"]')).toHaveAttribute('data-pixel-rendered','true');
   await page.locator('[data-battle-panel="status"]').click();await page.locator('[data-battle-panel="actions"]').click();expect(await stored(page)).toBe(before);
-  await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('[data-battle-panel="media"]').click();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.locator('[data-battle-panel="more"]').click();await page.locator('[data-battle-panel="media"]').click();
   await page.getByRole('combobox',{name:'動き',exact:true}).selectOption('off');await page.locator('[data-battle-panel="actions"]').click();
   await expect(page.locator('[data-motion-enabled]')).toHaveAttribute('data-motion-enabled','false');await expect(page.locator('.nb-hero-sword')).toBeVisible();
   expect(await page.locator('.nc-battle').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);expect(await stored(page)).toBe(before);

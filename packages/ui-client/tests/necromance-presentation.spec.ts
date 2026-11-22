@@ -81,6 +81,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   expect(hit.kind).toBe('ACTION_RESOLVED');
   await expect(result(page)).toContainText('被害 ' + hit.payload.damage);
   expect(await readCounts()).toEqual({ motion: 0, audio: 0, haptics: 0 });
+  await panel(page, 'more').click();
   await panel(page, 'media').click();
   await media(page, '効果音').selectOption('on');
   await media(page, '振動').selectOption('on');

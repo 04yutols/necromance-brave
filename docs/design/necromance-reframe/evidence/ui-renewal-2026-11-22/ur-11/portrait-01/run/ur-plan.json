@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-22-ur11-portrait-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-11",
+      "title": "戦闘画面と演出の実装",
+      "status": "IN_PROGRESS",
+      "nextAction": "通常進行の救援戦と、限定指示の上限・予約の再開を本番UIで検証する。iPhone Safariで視線移動と操作感を評価する範囲をUR-14へ引き継ぐ。魔神化は主筋での習得経路の接続条件を確認する"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 4,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 11
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

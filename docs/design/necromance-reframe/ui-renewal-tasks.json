@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-22-ur11-feedback-1",
+  "revision": "2026-11-22-ur11-portrait-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1194,6 +1194,7 @@
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
+        "docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md",
         "docs/specs/necromance_rules_authority_spec.md"
       ],
@@ -1229,7 +1230,8 @@
         "指示上限と一形態・費用・解除・保存再開を正規Runtimeで保持する",
         "技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する",
         "対象が一つの技はワンタップで確定し、効果を読む操作は手番を進めない。複数対象と死霊への限定指示は同じ戦場で明示して確定する",
-        "被弾・防護・決着は記録済みの結果を演出と文字で確認できる。各個体のHP/SPと離散、敵の予兆の対象を縦画面で追える"
+        "被弾・防護・決着は記録済みの結果を演出と文字で確認できる。各個体のHP/SPと離散、敵の予兆の対象を縦画面で追える",
+        "320×568の初期表示で戦場と主要コマンドを同時に操作できる。複数対象の技は戦場か下部パネルで選び、確定まで保存を変えない"
       ],
       "verificationCommands": [
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
@@ -1242,14 +1244,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/controls-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/feedback-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/feedback-01/verification.json",
+        "docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json"
       ],
       "remaining": [
-        "配備3体と救援の戦況は隔離検証済み。通常進行の保存から救援戦を開き、敵の対象・防護・結果を操作して確かめる",
+        "配備3体の通常戦まで確認済み。通常進行の保存から救援戦を開き、新しい戦場で敵の対象・防護・結果を操作して確かめる",
         "限定指示の上限と予約の再開を正規保存から本番UIで検証する",
         "魔神化は監査モードだけが習得結果を発行する。FORM-01に沿う主筋での習得経路を整えた後、本番UIで起動・費用・解除・保存再開を検証する"
       ],
-      "nextAction": "通常進行の保存から救援と配備3体の戦況を開き、限定指示の上限と予約の再開を本番UIで検証する。魔神化は主筋での習得経路の接続条件を確認する"
+      "nextAction": "通常進行の救援戦と、限定指示の上限・予約の再開を本番UIで検証する。iPhone Safariで視線移動と操作感を評価する範囲をUR-14へ引き継ぐ。魔神化は主筋での習得経路の接続条件を確認する"
     },
     {
       "id": "UR-12",

@@ -413,7 +413,8 @@
     "docs/design/necromance-reframe/ui-renewal/story-presentation-study.md",
     "docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md",
     "docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md",
-    "docs/design/necromance-reframe/ui-renewal/mobile-exploration-study.md"
+    "docs/design/necromance-reframe/ui-renewal/mobile-exploration-study.md",
+    "docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md"
   ],
   "components": [
     {
@@ -550,6 +551,7 @@
     "packages/ui-client/src/main.ts",
     "packages/ui-client/src/necromance/BattleArtwork.ts",
     "packages/ui-client/src/necromance/BattlePlayback.ts",
+    "packages/ui-client/src/necromance/art/ash-gate.jpg",
     "packages/ui-client/src/necromance/DisplayBattle.ts",
     "packages/ui-client/src/necromance/DisplayFixtures.ts",
     "packages/ui-client/src/necromance/DisplayStudy.ts",

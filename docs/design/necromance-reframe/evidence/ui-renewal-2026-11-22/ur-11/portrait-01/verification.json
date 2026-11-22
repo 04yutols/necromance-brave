@@ -1,0 +1,298 @@
+{
+  "scope": "UR11_PRODUCTION_PORTRAIT_BATTLE_LAYOUT",
+  "taskStatus": "IN_PROGRESS",
+  "date": "2026-11-22",
+  "referenceStudy": "docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md",
+  "baseline": {
+    "commit": "80ac015",
+    "standardArenaHeightCssPx": {
+      "320x568": 110,
+      "390x844": 160
+    }
+  },
+  "layout": {
+    "chromium": [
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "arena": {
+          "width": 318,
+          "height": 374,
+          "actorHeights": [
+            109.203125,
+            123
+          ],
+          "within": true,
+          "canvasWidth": 318
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      },
+      {
+        "viewport": [
+          390,
+          645
+        ],
+        "arena": {
+          "width": 388,
+          "height": 451,
+          "actorHeights": [
+            158.703125,
+            158.703125
+          ],
+          "within": true,
+          "canvasWidth": 388
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "arena": {
+          "width": 388,
+          "height": 636,
+          "actorHeights": [
+            158.703125,
+            158.703125
+          ],
+          "within": true,
+          "canvasWidth": 388
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      },
+      {
+        "viewport": [
+          430,
+          932
+        ],
+        "arena": {
+          "width": 428,
+          "height": 724,
+          "actorHeights": [
+            167.8125,
+            167.8125
+          ],
+          "within": true,
+          "canvasWidth": 428
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      }
+    ],
+    "webkit": [
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "arena": {
+          "width": 318,
+          "height": 374,
+          "actorHeights": [
+            109.203125,
+            123
+          ],
+          "within": true,
+          "canvasWidth": 318
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      },
+      {
+        "viewport": [
+          390,
+          645
+        ],
+        "arena": {
+          "width": 388,
+          "height": 451,
+          "actorHeights": [
+            158.703125,
+            158.703125
+          ],
+          "within": true,
+          "canvasWidth": 388
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "arena": {
+          "width": 388,
+          "height": 636,
+          "actorHeights": [
+            158.703125,
+            158.703125
+          ],
+          "within": true,
+          "canvasWidth": 388
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      },
+      {
+        "viewport": [
+          430,
+          932
+        ],
+        "arena": {
+          "width": 428,
+          "height": 724,
+          "actorHeights": [
+            167.8125,
+            167.8125
+          ],
+          "within": true,
+          "canvasWidth": 428
+        },
+        "controls": {
+          "controlsReachable": 9,
+          "visibleControls": 9,
+          "minWidth": 57,
+          "minHeight": 44,
+          "scrollBottomReachable": true,
+          "scrollable": true
+        }
+      }
+    ]
+  },
+  "targetSelection": {
+    "testedFromArenaAndSelect": true,
+    "saveUnchangedUntilCommit": true,
+    "sameArenaDomAcrossPanels": true,
+    "confirmVisibleAt320": true
+  },
+  "threeUndead": {
+    "scope": "NORMAL_START_BROWSER_ACQUISITION_AND_DEPLOYMENT",
+    "viewport": [
+      320,
+      568
+    ],
+    "partyProof": "run/three-party.json"
+  },
+  "reports": {
+    "chromium": {
+      "path": "run/chromium-report.json.gz",
+      "startTime": "2026-11-22T14:35:24.495Z",
+      "duration": 320158.802,
+      "expected": 28,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "chromiumStudyRetry": {
+      "path": "run/chromiumStudyRetry-report.json.gz",
+      "startTime": "2026-11-22T14:41:21.699Z",
+      "duration": 14746.622000000001,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "path": "run/webkit-report.json.gz",
+      "startTime": "2026-11-22T14:38:10.797Z",
+      "duration": 200388.389,
+      "expected": 19,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "journey": {
+      "path": "run/journey-report.json.gz",
+      "startTime": "2026-11-22T14:37:10.245Z",
+      "duration": 265287.038,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "journeyMainRetry": {
+      "path": "run/journeyMainRetry-report.json.gz",
+      "startTime": "2026-11-22T14:41:54.074Z",
+      "duration": 45418.969000000005,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "completedCaseCount": 58,
+  "sameBuildReruns": {
+    "chromiumStudyRetry": "Concurrent scenario observation exceeded its time limit",
+    "journeyMainRetry": "Video context shutdown timed out after redeparture"
+  },
+  "priorRuns": [
+    {
+      "path": "run/initial-fit-report.json.gz",
+      "finding": "Ally target confirm clipped at 320"
+    },
+    {
+      "path": "run/initial-webkit-report.json.gz",
+      "finding": "Native select appeared at 25 CSS pixels"
+    },
+    {
+      "path": "run/journey-polling-report.json.gz",
+      "finding": "One scripted test observed the stage between count and attribute reads at automatic settlement"
+    }
+  ],
+  "notExecuted": [
+    "NORMAL_RESCUE_ON_RENEWED_ARENA",
+    "NORMAL_STORY_FORM_LEARNING",
+    "PHYSICAL_IPHONE_SAFARI",
+    "HUMAN_FIRST_TIME_REVIEW"
+  ],
+  "qualityScore": null
+}

@@ -68,15 +68,14 @@ export function undeadArtworkSvg(speciesId: string, state: 'deployed' | 'reserve
   </svg>`;
 }
 
-export function battleArtwork(save: NecromanceSave, name: (id: string) => string) {
+export function battleArtwork(save: NecromanceSave, name: (id: string) => string, stage = false) {
   const battle = save.combat!, control = battle.control;
   const encounter = save.story?.encounters[battle.encounterId];
   const concealed = encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN';
   const enemyId = concealed ? undefined : battle.definition.speciesId;
   const roleLabels = { PROTAGONIST: '主人公', UNDEAD: '死霊', ENEMY: '敵', RESCUE: '生者' };
   const order = [...battle.participants.filter(actor => actor.role !== 'ENEMY'), ...battle.participants.filter(actor => actor.role === 'ENEMY')];
-  return `<div class="nb-tableau" aria-label="戦場の配置">
-    ${order.map(actor => {
+  const unit = (actor: (typeof order)[number]) => {
       const isHero = actor.role === 'PROTAGONIST';
       const speciesId = actor.role === 'ENEMY' ? enemyId : save.actors.undeadById[actor.id]?.origin.speciesId;
       const shape = actor.role === 'ENEMY' && battle.storyActor ?
@@ -118,8 +117,15 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
         ${companion ? `<div class="nc-actor-resources" data-companion-vitals>
           <span>HP ${resource.hp}</span>
           ${dispersed ? '<strong>離散</strong>' : actor.role === 'UNDEAD' ? `<span>SP ${resource.sp}</span>` : resource.hp === 0 ? '<strong>戦闘不能</strong>' : ''}
-        </div>` : ''}
+        </div>` : stage ? `<div class="nc-actor-resources" data-primary-vitals><span>HP ${resource.hp}/${actor.stats.maxHp}</span>
+          ${isHero ? `<span>SP ${resource.sp}/${actor.stats.maxSp}</span>` : ''}</div>` : ''}
+        ${stage ? `<button type="button" class="nc-arena-target" data-arena-target="${esc(actor.id)}"
+          aria-label="${esc(name(actor.id))}を対象に選ぶ" hidden></button>` : ''}
       </figure>`;
-    }).join('')}
-  </div>`;
+  };
+  if (!stage) return `<div class="nb-tableau" aria-label="戦場の配置">${order.map(unit).join('')}</div>`;
+  const principal = order.filter(actor => actor.role === 'PROTAGONIST' || actor.role === 'ENEMY');
+  const companions = order.filter(actor => actor.role === 'UNDEAD' || actor.role === 'RESCUE');
+  return `<div class="nb-tableau" aria-label="戦場の配置">${principal.map(unit).join('')}
+    ${companions.length ? `<div class="nc-arena-allies">${companions.map(unit).join('')}</div>` : ''}</div>`;
 }
