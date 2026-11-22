@@ -1,6 +1,6 @@
-import {NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
+import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules,canUpgradeNecromanceCampaign,hasNecromanceEquipmentSystem} from '@necromance/cardinal-engine';
-import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy} from '@necromance/cardinal-engine';
+import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy,NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {actorStats,actorStats18} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
@@ -22,8 +22,8 @@ const comparisonPriority: Record<NecromanceEquipmentSlot, NecromanceStatKey18[]>
   WEAPON:['patk','matk','agi'], HEAD:['pdef','mdef','ailmentResBps'],
   BODY:['maxHp','pdef','mdef'], ARM:['pdef','guardBps','poise'], ACCESSORY:['linkHpBps','linkAtkBps','linkDefBps'],
 };
-function statTable(current:NecromanceStats18,candidate:NecromanceStats18) {
-  return `<table class="nc-prep-table"><thead><tr><th>単体能力</th><th>現在</th><th>比較先</th></tr></thead><tbody>${NECROMANCE_STAT_KEYS_18.map((key,i)=>
+function statTable(current:NecromanceStats18,candidate:NecromanceStats18,labels=['現在','比較先']) {
+  return `<table class="nc-prep-table"><thead><tr><th>単体能力</th><th>${esc(labels[0])}</th><th>${esc(labels[1])}</th></tr></thead><tbody>${NECROMANCE_STAT_KEYS_18.map((key,i)=>
     `<tr><th scope="row">${statNames[i]}</th><td>${amount(key,current[key])}</td><td>${amount(key,candidate[key])}${candidate[key]!==current[key]?' ('+(candidate[key]>current[key]?'+':'')+amount(key,candidate[key]-current[key])+')':''}</td></tr>`).join('')}</tbody></table>`;
 }
 
@@ -148,6 +148,103 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
     comparisonHtml:equipmentComparison(current,selected,items.length,button),workbenchHtml:detail});
 }
 
+const signed = (value: number) => value > 0 ? '+' + value : String(value);
+const individualNumber = (save: NecromanceSave, id: string) => '#' + String(save.ownership.ownedIds.indexOf(id) + 1).padStart(2, '0');
+const equipmentActive = (save: NecromanceSave) => hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && Boolean(save.inventory.equipment);
+
+export function growthPreparation(save: NecromanceSave) {
+  const { hero, necromancy, highestSafeDepth } = save.progression;
+  const heroId = save.identity.protagonistId;
+  const baseline: NecromanceSave = { ...save, progression: { ...save.progression, hero: { level: 1, xp: 0 } } };
+  const full = equipmentActive(save) ? [actorStats18(baseline,heroId),actorStats18(save,heroId)] as const : undefined;
+  const primaryStats = ({ maxHp, patk, pdef, agi }: NecromanceStats18) => ({ maxHp, atk:patk, def:pdef, agi });
+  const [before, current] = full ? full.map(primaryStats) : [actorStats(baseline,heroId),actorStats(save,heroId)];
+  const cap = NecromanceRules.levelCap(highestSafeDepth);
+  const growth = (label: string, track: typeof hero) =>
+    `<div><dt>${label}</dt><dd>Lv.${track.level} · ${track.level >= cap ? '現在の成長上限' :
+      `${track.xp} / ${CardinalProgressionRules.requiredXp(track.level)} XP`}</dd></div>`;
+  const stats = [['maxHp','HP上限'],['atk',full ? '物理攻撃' : '攻撃'],['def',full ? '物理防御' : '防御'],['agi','速度']] as const;
+  return `<section class="nc-growth" aria-label="勇者と死霊術の成長">
+    <h2>${esc(save.identity.name)}の成長</h2>
+    <dl class="nc-growth-tracks">${growth('勇者', hero)}${growth('死霊術', necromancy)}</dl>
+    <h3>勇者の成長で伸びた能力</h3>
+    <p>同じ装備と死霊術で、勇者Lv.1のときと比べています。</p>
+    <table class="nc-growth-table" aria-label="勇者レベルによる能力差">
+      <thead><tr><th scope="col">本人の能力</th><th scope="col">Lv.1</th><th scope="col">現在</th><th scope="col">差</th></tr></thead>
+      <tbody>${stats.map(([key,label]) => `<tr data-hero-growth-stat="${key}"><th scope="row">${label}</th>
+        <td data-base>${before[key]}</td><td data-current>${current[key]}</td><td data-delta="${current[key]-before[key]}">${signed(current[key]-before[key])}</td></tr>`).join('')}</tbody>
+    </table>
+    ${full ? `<details><summary>本人の18能力を比べる</summary>${statTable(...full,['勇者Lv.1','現在'])}</details>` : ''}
+    <div class="nc-growth-links">
+      <button type="button" data-tab="prep" data-prep-category="training">技と訓練</button>
+      ${equipmentActive(save) ? '<button type="button" data-tab="prep" data-prep-category="link">死霊の連結を確認</button>' :
+        '<p>武具・鍛冶が使えるようになると、死霊術の連結を配分できます。</p>'}
+    </div>
+  </section>`;
+}
+
+export function linkPreparation(save: NecromanceSave, values: Values, button: Button) {
+  const level = save.progression.necromancy.level;
+  const total = Equipment.availableLinkPoints(level);
+  const current = save.progression.linkAllocation ?? Equipment.defaultLinkAllocation(level);
+  const minor = Math.floor(total * .2);
+  const guardianHp = Math.floor(total * .4);
+  const presets: Record<string, { label: string; points: NecromanceLinkAllocation }> = {
+    current: { label:'現在の配分', points:current },
+    balanced: { label:'均等', points:Equipment.defaultLinkAllocation(level) },
+    assault: { label:'攻撃重視', points:{hpPoints:minor,atkPoints:total-2*minor,defPoints:minor} },
+    guardian: { label:'防御重視', points:{hpPoints:guardianHp,atkPoints:minor,defPoints:total-guardianHp-minor} },
+    vitality: { label:'HP重視', points:{hpPoints:total-2*minor,atkPoints:minor,defPoints:minor} },
+  };
+  const options = Object.entries(presets).map(([key, { label }]) => [key,label] as const);
+  const selected = selectedValue(options, values.linkPreset);
+  const candidate = presets[selected].points;
+  const changed = candidate.hpPoints !== current.hpPoints || candidate.atkPoints !== current.atkPoints || candidate.defPoints !== current.defPoints;
+  const heroId = save.identity.protagonistId;
+  const nowHero = actorStats18(save, heroId);
+  const nextHero = changed ? actorStats18({ ...save, progression:{...save.progression,linkAllocation:candidate} }, heroId) : nowHero;
+  const state = (id: string) => save.actors.undeadById[id].dispersedExpeditionId !== null ? '離散中' :
+    save.ownership.deployedIds.includes(id) ? '出撃中' : '待機中';
+  const members = save.ownership.ownedIds.map(id =>
+    [id, `${save.actors.undeadById[id].name} ${individualNumber(save,id)} · ${state(id)}`] as const);
+  const id = selectedValue(members, values.linkIndividual ?? save.ownership.deployedIds[0]);
+  const unit = save.actors.undeadById[id];
+  const stats = [['maxHp','HP上限','linkHpBps','hpPoints'],['atk','攻撃','linkAtkBps','atkPoints'],['def','防御','linkDefBps','defPoints']] as const;
+  const percent = (key: NecromanceStatKey18, value: number) => (value > 0 ? '+' : '') + amount(key, value);
+  let individual = '<p>死霊を獲得すると、個体ごとの変化をここで確認できます。</p>';
+  if (unit) {
+    const args = [unit.origin.speciesId, unit.growth.level, level] as const;
+    const now = Equipment.undeadStats18(...args, nowHero);
+    const next = changed ? Equipment.undeadStats18(...args, nextHero) : now;
+    individual = `<p>${state(id)} · Lv.${unit.growth.level} · ${unit.growth.xp} XP</p>
+      <table class="nc-growth-table" aria-label="死霊の連結による能力差">
+        <thead><tr><th scope="col">能力</th><th scope="col">基礎</th><th scope="col">現在</th><th scope="col">配分後</th><th scope="col">差</th></tr></thead>
+        <tbody>${stats.map(([key,label]) => `<tr data-link-stat="${key}"><th scope="row">${label}</th><td data-base>${now.base[key]}</td>
+          <td><span data-current>${now.effective[key]}</span><small data-current-bonus>(${signed(now.effective[key]-now.base[key])})</small></td>
+          <td><span data-candidate>${next.effective[key]}</span><small data-candidate-bonus>(${signed(next.effective[key]-next.base[key])})</small></td>
+          <td data-delta="${next.effective[key]-now.effective[key]}">${signed(next.effective[key]-now.effective[key])}</td></tr>`).join('')}</tbody>
+      </table><p class="nc-growth-caption">括弧内は基礎からの上昇</p>`;
+  }
+  return `<section class="nc-growth nc-link-growth" aria-label="死霊術の連結配分">
+    <div class="nc-link-head"><h2>死霊術の連結配分</h2><p>Lv.${level} · 配分枠 ${total}点</p></div>
+    <div class="nc-link-tools">
+      <label class="nc-growth-choice">配分方針${selectField('linkPreset','配分方針',options,selected)}</label>
+      ${unit ? `<label class="nc-growth-choice">確認する死霊${selectField('linkIndividual','確認する死霊',members,id)}</label>` : ''}
+    </div>
+    ${individual}
+    ${button('allocate-link','配分を確定する',{kind:'ALLOCATE_LINK_POINTS',...candidate},
+      !total ? '死霊術が成長すると配分できます。' : !changed ? '現在と同じ配分です。' : undefined)}
+    <details><summary>配分の点数と連結率</summary>
+      <table class="nc-growth-table" aria-label="点数と連結率">
+        <thead><tr><th scope="col">能力</th><th scope="col">現在</th><th scope="col">配分後</th></tr></thead>
+        <tbody>${stats.map(([, label, key, points]) => `<tr data-link-rate="${key}"><th scope="row">${label}</th><td data-current-rate="${nowHero[key]}">${current[points]}点 · ${percent(key, nowHero[key])}</td>
+          <td data-candidate-rate="${nextHero[key]}">${candidate[points]}点 · ${percent(key, nextHero[key])}</td></tr>`).join('')}</tbody>
+      </table>
+      <p>連結率は装備の補正を含みます。種と個体育成で決まる基礎値に一度だけかかり、配分は所持しているすべての死霊に反映されます。</p>
+    </details>
+  </section>`;
+}
+
 export const rosterPageSize = 3;
 
 export function rosterFormationOperation(save: NecromanceSave, id: string): Operation | undefined {
@@ -163,7 +260,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
   const unitById = save.actors.undeadById;
   const states = Object.fromEntries(ownedIds.map(id => [id, unitById[id].dispersedExpeditionId !== null ?
     'DISPERSED' : deployedIds.includes(id) ? 'DEPLOYED' : 'RESERVE'] as const));
-  const number = (id: string) => '#' + String(ownedIds.indexOf(id) + 1).padStart(2, '0');
+  const number = (id: string) => individualNumber(save, id);
   const categories = [
     ['all', 'すべて', ownedIds],
     ['deployed', '出撃枠', deployedIds],
@@ -214,6 +311,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
       <details><summary>種・個体育成・連結の内訳</summary><p>個体 Lv.${unit.growth.level} / 経験値 ${unit.growth.xp}。術者の死霊術 Lv.${save.progression.necromancy.level}。</p>
         <p>種と個体育成の基礎　HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
         <p>連結後の実効　HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
+        ${equipmentActive(save) ? `<button type="button" data-tab="prep" data-prep-category="link" data-link-member="${esc(id)}">この個体で配分を比べる</button>` : ''}
         ${button('catch-up','追いつき育成を確認・確定する',{kind:'CATCH_UP',individualId:id},
           unit.growth.level>=NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth)?'追いつき水準に到達済みです。':undefined)}</details>
       <label class="nc-roster-field">比較対象${selectField('compare-' + id, '比較対象', compareOptions, other)}</label>

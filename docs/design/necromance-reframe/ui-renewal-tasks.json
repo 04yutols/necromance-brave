@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-22-ur10-roster-1",
+  "revision": "2026-11-22-ur11-entry-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1096,7 +1096,7 @@
     {
       "id": "UR-10",
       "title": "武具・鍛冶・死霊・成長の実装",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-08"
       ],
@@ -1121,7 +1121,8 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/forge-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/roster-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/roster-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/growth-01/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/OpeningApp.ts",
@@ -1167,17 +1168,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/forge-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/forge-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/roster-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/roster-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/roster-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/growth-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-10/growth-01/verification.json"
       ],
-      "remaining": [
-        "勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する"
-      ],
-      "nextAction": "勇者本人の成長と死霊術の連結補正を読み取れる画面に整理する。死霊の種・個体育成の基礎と連結後の実効を正規計算で照合し、育成・配分の変更が再出撃と再読込で保持されることを検証する"
+      "remaining": [],
+      "nextAction": "武具・鍛冶・編成・成長を正規の出発と保存へ接続した。UR-11で本番の戦場とコマンドの操作を進める"
     },
     {
       "id": "UR-11",
       "title": "戦闘画面と演出の実装",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-08"
       ],
@@ -1192,10 +1193,13 @@
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
+        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md",
         "docs/specs/necromance_rules_authority_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/TacticalBattle.ts",
+        "packages/ui-client/src/necromance/OpeningApp.ts",
         "packages/ui-client/src/necromance/BattlePlayback.ts",
         "packages/ui-client/src/necromance/HeroSwordPlayback.ts"
       ],
@@ -1231,7 +1235,7 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
+      "evidence": ["docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md"],
       "remaining": [
         "予兆・行動順・味方状態・対象・費用・待ち・指示を読める",
         "主人公手番で止まり、確定後は敵/死霊が自動で進み、追加の次へ操作を求めない",
@@ -1239,7 +1243,7 @@
         "技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する",
         "対象が一つの技はワンタップで確定し、効果を読む操作は手番を進めない。複数対象と死霊への限定指示は同じ戦場で明示して確定する"
       ],
-      "nextAction": "新しい戦闘構成を正規CTBと既存演出に接続する"
+      "nextAction": "主人公の手番に戦場と常用コマンドを残し、技の詳細・複数対象・限定指示を下部パネルで扱う。一意の対象を持つ技の即時確定と、正規CTBから既存演出を経て次の本人手番へ戻る経路を検証する"
     },
     {
       "id": "UR-12",

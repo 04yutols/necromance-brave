@@ -1,12 +1,12 @@
 import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
-  hasNecromanceEquipmentSystem, necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
+  hasNecromanceEquipmentSystem, necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
-import {equipmentPreparation,rosterPreparation} from './PreparationViews.js';
+import {equipmentPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { atDepartureHub, completedObjectives, departureDestinationTitle, explorationChoices, explorationKind, explorationPreview, isDepartureDestination, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
@@ -194,7 +194,7 @@ function roster(save: NecromanceSave, values: Selections, button: Button) {
 }
 
 function preparation(save: NecromanceSave, values: Selections, button: Button) {
-  const categories: Option[] = [['formation', '編成'], ['training', '技と訓練'], ['loadout', '技の装着'], ['weapon', '武器と能力'], ['recovery', '回復'], ['world', '世界時間'], ['equipment', '武具・鍛冶']];
+  const categories: Option[] = [['formation', '編成'], ['training', '技と訓練'], ['loadout', '技の装着'], ['weapon', '武器と能力'], ['recovery', '回復'], ['world', '世界時間'], ['equipment', '武具・鍛冶'], ['growth', '勇者と死霊術の成長']];
   if (save.world?.contact) categories.push(['supply', '補給']);
   if (hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && save.inventory.equipment) {
     categories.push(['link', '死霊連結']);
@@ -202,45 +202,8 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
   const category = selected(categories, values.prepCategory), training = save.progression.training!;
   const top = controls(choice('prepCategory', '準備のカテゴリ', categories, category));
   if (category === 'equipment') return top+equipmentPreparation(save,values,button);
-  if (category === 'link') {
-    const necroLevel = save.progression.necromancy.level;
-    const availablePoints = NecromanceEquipmentRules.availableLinkPoints(necroLevel);
-    const curAllocation = save.progression.linkAllocation ?? NecromanceEquipmentRules.defaultLinkAllocation(necroLevel);
-    const presets: Option[] = [
-      ['current', `現在の配分 (HP ${curAllocation.hpPoints} / 攻 ${curAllocation.atkPoints} / 防 ${curAllocation.defPoints})`],
-      ['balanced', `均等配分 (HP ${necroLevel} / 攻 ${necroLevel} / 防 ${necroLevel})`],
-      ['assault', `攻撃特化 (攻 ${availablePoints - 2 * Math.floor(availablePoints * 0.2)} / HP ${Math.floor(availablePoints * 0.2)} / 防 ${Math.floor(availablePoints * 0.2)})`],
-      ['guardian', `防壁特化 (防 ${availablePoints - Math.floor(availablePoints * 0.4) - Math.floor(availablePoints * 0.2)} / HP ${Math.floor(availablePoints * 0.4)} / 攻 ${Math.floor(availablePoints * 0.2)})`],
-      ['vitality', `生命特化 (HP ${availablePoints - 2 * Math.floor(availablePoints * 0.2)} / 攻 ${Math.floor(availablePoints * 0.2)} / 防 ${Math.floor(availablePoints * 0.2)})`],
-    ];
-    const presetKey = selected(presets, values.linkPreset ?? 'current');
-    let hpPoints = curAllocation.hpPoints, atkPoints = curAllocation.atkPoints, defPoints = curAllocation.defPoints;
-    if (presetKey === 'balanced') {
-      const p = Math.floor(availablePoints / 3);
-      hpPoints = p; atkPoints = p; defPoints = availablePoints - 2 * p;
-    } else if (presetKey === 'assault') {
-      const p = Math.floor(availablePoints * 0.2);
-      hpPoints = p; defPoints = p; atkPoints = availablePoints - 2 * p;
-    } else if (presetKey === 'guardian') {
-      hpPoints = Math.floor(availablePoints * 0.4);
-      atkPoints = Math.floor(availablePoints * 0.2);
-      defPoints = availablePoints - hpPoints - atkPoints;
-    } else if (presetKey === 'vitality') {
-      const p = Math.floor(availablePoints * 0.2);
-      atkPoints = p; defPoints = p; hpPoints = availablePoints - 2 * p;
-    }
-    const isSame = hpPoints === curAllocation.hpPoints && atkPoints === curAllocation.atkPoints && defPoints === curAllocation.defPoints;
-    const allocButton = button('allocate-link', '配分を確定する', { kind: 'ALLOCATE_LINK_POINTS', hpPoints, atkPoints, defPoints }, isSame ? '配分方針を選択してください。' : undefined);
-
-    return top + panel('<h2>死霊連結補正の配分</h2>' +
-      detail('死霊術レベル', `Lv.${necroLevel}`) +
-      detail('利用可能な補正点', `${availablePoints} 点 (全3枠)`) +
-      detail('現在配分', `HP補正: ${curAllocation.hpPoints} 点 / 攻撃補正: ${curAllocation.atkPoints} 点 / 防御補正: ${curAllocation.defPoints} 点`) +
-      detail('配分後の連結率', `HP +${hpPoints}% / 攻撃 +${atkPoints}% / 防御 +${defPoints}%`) +
-      controls(choice('linkPreset', '配分方針', presets, presetKey)) +
-      controls(allocButton)) +
-      '<div class="no-footer">' + controls(nav('home', '拠点へ戻る')) + '</div>';
-  }
+  if (category === 'growth') return top + growthPreparation(save);
+  if (category === 'link') return top + linkPreparation(save, values, button);
   if (category === 'supply') {
     return top + panel('<h2>補給</h2>' + worldEntry(save, 'prep'));
   }
@@ -600,7 +563,8 @@ function departureMap(save: NecromanceSave, values: Selections) {
     </section>` : '';
   const preparation = `<div class="nc-map-preparation" aria-label="出発前の準備">
     <button type="button" data-map-preparation="prep">武具・道具</button>
-    <button type="button" data-map-preparation="roster">死霊の編成</button></div>`;
+    <button type="button" data-map-preparation="roster">死霊の編成</button>
+    <button type="button" data-map-preparation="growth">成長</button></div>`;
   const other = choices.filter(choice => !isDepartureDestination(choice)).map(choice => {
     const reason = unavailable(save, choice.operation);
     return `<button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
@@ -808,7 +772,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         ${sceneryBanner(save)}
         <div class="nc-home-hero">${openingHeroPortrait(save)}<div><h2>魔族の勇者</h2>
           <p>勇者 Lv.${save.progression.hero.level} / 死霊術 Lv.${save.progression.necromancy.level}</p>
-          <p>親友の魂は、主人公と一つの身体に同居しています。</p><p class="nc-home-vitals">HP ${hp.hp}/${max.maxHp}<br>SP ${hp.sp}/${max.maxSp}</p></div></div>
+          <p>親友の魂は、主人公と一つの身体に同居しています。</p><p class="nc-home-vitals">HP ${hp.hp}/${max.maxHp}<br>SP ${hp.sp}/${max.maxSp}</p>
+          <button type="button" data-tab="prep" data-prep-category="growth">成長を見る</button></div></div>
         </section>`;
       primaryAction = away ? { id: 'primary-return-home', label: '拠点へ帰還する', operation: returnAction,
         disabled: Boolean(returnReason), reason: returnReason } : undefined;
@@ -830,7 +795,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   const lastJourney=results.journeys.at(-1);
   const reportCard=tab==='home'&&atDepartureHub(save)&&lastJourney?journeyResultCard(lastJourney):'';
   const equipmentScreen = tab === 'prep' && values.prepCategory === 'equipment' && Boolean(save.inventory.equipment);
-  const compactStageTitle = equipmentScreen || tab === 'roster' || tab === 'explore' && progress.pendingAcquisitions.length;
+  const growthScreen = tab === 'prep' && (values.prepCategory === 'growth' || values.prepCategory === 'link');
+  const compactStageTitle = equipmentScreen || growthScreen || tab === 'roster' || tab === 'explore' && progress.pendingAcquisitions.length;
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
@@ -846,7 +812,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}">
       <header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
-        <h1 tabindex="-1" class="nb-stage-title">${tab === 'roster' ? '死霊の編成' : equipmentScreen ? '武具と鍛冶' : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
+        <h1 tabindex="-1" class="nb-stage-title">${tab === 'roster' ? '死霊の編成' : equipmentScreen ? '武具と鍛冶' : growthScreen ? '成長' : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
       </header>
       <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>
       ${tab !== 'home' ? recovery : ''}

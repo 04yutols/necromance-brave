@@ -1,0 +1,10 @@
+{
+  "build": "node scripts/sync-necromance-provenance.mjs --write && npm run build -w @necromance/ui-client",
+  "server": "npm run preview -w @necromance/ui-client -- --port 4251 --strictPort",
+  "browserChecks": {
+    "chromium": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4251 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur10-growth-chromium-20261122-03/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=2 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur10-growth-chromium-20261122-03/test-output tests/necromance-preparation.spec.ts tests/necromance-exploration.spec.ts",
+    "webkit": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4251 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur10-growth-webkit-20261122-03/report.json\" npm test -w @necromance/ui-client -- --browser=webkit --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur10-growth-webkit-20261122-03/test-output tests/necromance-preparation.spec.ts"
+  },
+  "runtimeTests": "node --test packages/cardinal-engine/dist/__tests__/necromance-equipment.test.js packages/core-runtime/dist/__tests__/necromance-equipment-runtime.test.js packages/core-runtime/dist/__tests__/necromance-lifecycle.test.js packages/core-runtime/dist/__tests__/necromance-opening.test.js > dist/necromance-verification/ur10-growth-rules-20261122-01.tap",
+  "freshOutputRequired": true
+}

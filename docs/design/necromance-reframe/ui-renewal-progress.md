@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-22-ur10-roster-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-22-ur11-entry-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -18,8 +18,8 @@
 | UR-07 | 試作の人手評価と設計修正 | DONE | UR-06 |
 | UR-08 | 新しい画面基盤と操作契約 | DONE | UR-07 |
 | UR-09 | 拠点・行き先・探索・物語の実装 | DONE | UR-08 |
-| UR-10 | 武具・鍛冶・死霊・成長の実装 | IN_PROGRESS | UR-08 |
-| UR-11 | 戦闘画面と演出の実装 | NOT_STARTED | UR-08 |
+| UR-10 | 武具・鍛冶・死霊・成長の実装 | DONE | UR-08 |
+| UR-11 | 戦闘画面と演出の実装 | IN_PROGRESS | UR-08 |
 | UR-12 | 獲得・戦利品・帰還リザルトの実装 | NOT_STARTED | UR-09, UR-10, UR-11 |
 | UR-13 | 全画面の接続と保存互換の回帰 | NOT_STARTED | UR-12 |
 | UR-14 | 実機・初見・戦術と品質の評価 | NOT_STARTED | UR-13 |
@@ -27,22 +27,21 @@
 
 ## 現在の作業と次の行動
 
-**UR-10 武具・鍛冶・死霊・成長の実装**
+**UR-11 戦闘画面と演出の実装**
 
-勇者本人の成長と死霊術の連結補正を読み取れる画面に整理する。死霊の種・個体育成の基礎と連結後の実効を正規計算で照合し、育成・配分の変更が再出撃と再読込で保持されることを検証する
+主人公の手番に戦場と常用コマンドを残し、技の詳細・複数対象・限定指示を下部パネルで扱う。一意の対象を持つ技の即時確定と、正規CTBから既存演出を経て次の本人手番へ戻る経路を検証する
 
 残件:
 
-- 勇者/死霊術の成長と連結を重複計上せず、変更を再出撃へ保持する
+- 予兆・行動順・味方状態・対象・費用・待ち・指示を読める
+- 主人公手番で止まり、確定後は敵/死霊が自動で進み、追加の次へ操作を求めない
+- 指示上限と一形態・費用・解除・保存再開を正規Runtimeで保持する
+- 技・対象・指示・戦況を切り替えても同じ戦場を表示し、選択対象を戦場で確認できる。確定と中断復帰を正規Runtimeと接続する
+- 対象が一つの技はワンタップで確定し、効果を読む操作は手番を進めない。複数対象と死霊への限定指示は同じ戦場で明示して確定する
 
 成果・作業記録:
 
-- [evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md](evidence/ui-renewal-2026-11-22/ur-10/equipment-01/review.md)
-- [evidence/ui-renewal-2026-11-22/ur-10/equipment-01/verification.json](evidence/ui-renewal-2026-11-22/ur-10/equipment-01/verification.json)
-- [evidence/ui-renewal-2026-11-22/ur-10/forge-01/review.md](evidence/ui-renewal-2026-11-22/ur-10/forge-01/review.md)
-- [evidence/ui-renewal-2026-11-22/ur-10/forge-01/verification.json](evidence/ui-renewal-2026-11-22/ur-10/forge-01/verification.json)
-- [evidence/ui-renewal-2026-11-22/ur-10/roster-01/review.md](evidence/ui-renewal-2026-11-22/ur-10/roster-01/review.md)
-- [evidence/ui-renewal-2026-11-22/ur-10/roster-01/verification.json](evidence/ui-renewal-2026-11-22/ur-10/roster-01/verification.json)
+- [ui-renewal/battle-decision-contract.md](ui-renewal/battle-decision-contract.md)
 
 ## 判定の範囲
 

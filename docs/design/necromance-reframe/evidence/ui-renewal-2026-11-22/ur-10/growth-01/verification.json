@@ -1,0 +1,106 @@
+{
+  "scope": "UR10_PRODUCTION_HERO_GROWTH_AND_UNDEAD_LINK_PREVIEW",
+  "date": "2026-11-22",
+  "taskStatus": "DONE",
+  "entry": "necromance-opening.html",
+  "openingHtmlSha256": "cdd4b6e17d93cb2578b41956f97242bee090e0e1418d6f3a3a81ea5468ea87e5",
+  "normalFlow": {
+    "seed": 42,
+    "worldId": "e840fcdf-b52b-4b50-b9e8-9ca5ea189ef4",
+    "browserSave": "IndexedDB",
+    "individualId": "N_individual_293db8300618b56718f683cd4df7a520",
+    "heroGrowth": {
+      "level": 5,
+      "xp": 0
+    },
+    "necromancyGrowth": {
+      "level": 5,
+      "xp": 0
+    },
+    "allocation": {
+      "hpPoints": 2,
+      "atkPoints": 8,
+      "defPoints": 2
+    },
+    "allocationRevision": 70,
+    "departureRevision": 71,
+    "returnRevision": 72,
+    "actorValues": {
+      "base": {
+        "maxHp": 441,
+        "atk": 48,
+        "def": 13
+      },
+      "current": {
+        "maxHp": 514,
+        "atk": 53,
+        "def": 15
+      },
+      "draft": {
+        "maxHp": 483,
+        "atk": 58,
+        "def": 14
+      }
+    },
+    "tests": [
+      "LEGACY_HERO_GROWTH_WITHOUT_ALLOCATION",
+      "HERO_LEVEL_EFFECT_WITH_SAME_GEAR_AND_NECROMANCY",
+      "LINK_USES_CANONICAL_RATES_INCLUDING_GEAR_AND_APPLIES_ONCE",
+      "PREVIEW_SELECTORS_AND_DETAILS_DO_NOT_WRITE",
+      "EXACT_COMMAND_AND_SAVE_REPLAY",
+      "FIELD_BLOCKS_ALLOCATION",
+      "SAME_MAP_DESTINATION_AND_PERSISTENCE_THROUGH_RELOAD_AND_RETURN"
+    ]
+  },
+  "isolatedReserveRoster": {
+    "owned": 12,
+    "firstId": "N_individual_40ce4b6c67b751db0fd449ca8dbe1c6a",
+    "lastId": "N_individual_d58f85e9de0e15c4316374ccffc25319",
+    "selectionKeepsSave": true
+  },
+  "layout": {
+    "normalTextViewports": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "comparisonControlsAndConfirmInView": true,
+    "textScale200PercentViewport": [
+      320,
+      568
+    ],
+    "textScale200PercentVerticalScrollOperableWithoutHorizontalOverflow": true
+  },
+  "testReports": {
+    "chromium": {
+      "startTime": "2026-11-22T04:03:00.574Z",
+      "duration": 130647.181,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "startTime": "2026-11-22T04:03:01.909Z",
+      "duration": 133533.809,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "runtimeUnitTests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "rulesComponentDigestsMatchRosterBaseline": true,
+  "physicalDeviceTestPerformed": false,
+  "firstPlayReviewPerformed": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null
+}

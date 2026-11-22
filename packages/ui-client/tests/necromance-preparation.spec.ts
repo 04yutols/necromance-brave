@@ -2,8 +2,9 @@ import {test,expect} from '@playwright/test';
 import { routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
-import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules} from '@necromance/cardinal-engine';
-import {decodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,actorStats,NECROMANCE_DATABASE,projectNecromanceResults} from '@necromance/core-runtime';
+import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
+import type {NecromanceLinkAllocation} from '@necromance/cardinal-engine';
+import {decodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,NECROMANCE_DATABASE,projectNecromanceResults} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
@@ -21,6 +22,31 @@ const forgeResources=(col:number,remnants:number)=>`${col} Col / 研究残滓 ${
 const forgeWallet=(save:NecromanceSave)=>forgeResources(save.inventory.wallet.col,save.inventory.wallet.researchRemnants);
 const rosterFilter=(page:Page)=>page.getByRole('combobox',{name:'一覧のカテゴリ'});
 const rosterCard=(page:Page,id:string)=>page.locator(`[data-roster-card="${id}"]`);
+const memberSelect=(page:Page)=>page.getByRole('combobox',{name:'確認する死霊',exact:true});
+const linkPreset=(page:Page)=>page.getByRole('combobox',{name:'配分方針',exact:true});
+const allocation=(page:Page)=>page.locator('[data-run="allocate-link"]');
+const signed=(value:number)=>value>0?'+'+value:String(value);
+
+async function checkLinkPreview(page:Page,save:NecromanceSave,id:string,points:NecromanceLinkAllocation) {
+  const unit=save.actors.undeadById[id], heroId=save.identity.protagonistId;
+  const growth=[unit.origin.speciesId,unit.growth.level,save.progression.necromancy.level] as const;
+  const current=actorStats18(save,heroId);
+  const draft={...save,progression:{...save.progression,linkAllocation:points}};
+  const proposed=actorStats18(draft,heroId);
+  const now=NecromanceEquipmentRules.undeadStats18(...growth,current);
+  const next=NecromanceEquipmentRules.undeadStats18(...growth,proposed);
+  const stats=[['maxHp','linkHpBps'],['atk','linkAtkBps'],['def','linkDefBps']] as const;
+  for(const [key,rate] of stats){
+    const row=page.locator(`[data-link-stat="${key}"]`);
+    expect(next.effective[key]).toBe(Math.floor(now.base[key]*(10000+proposed[rate])/10000));
+    await expect(row.locator('[data-base]')).toHaveText(String(now.base[key]));
+    await expect(row.locator('[data-current]')).toHaveText(String(now.effective[key]));
+    await expect(row.locator('[data-candidate]')).toHaveText(String(next.effective[key]));
+    await expect(row.locator('[data-candidate-bonus]')).toHaveText(`(${signed(next.effective[key]-now.base[key])})`);
+    await expect(row.locator('[data-delta]')).toHaveText(signed(next.effective[key]-now.effective[key]));
+  }
+  return {base:now.base,current:now.effective,draft:next.effective,rates:[current,proposed]};
+}
 async function finish(page:Page){for(let i=0;i<80;i++){
   await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');const s=await stored(page);
   if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');return;}
@@ -55,6 +81,12 @@ async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){await
 for(const [width,height] of [[320,568],[390,844]]){
   test(`normal full cycle keeps forged gear roster and connected continuation at ${width}`,async({page,context},info)=>{
     test.setTimeout(180000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);
+    const legacyGrowth=await stored(page);
+    await page.locator('[data-tab="prep"][data-prep-category="growth"]').click();
+    await expect(page.getByRole('region',{name:'勇者と死霊術の成長'})).toContainText('武具・鍛冶が使えるようになると');
+    await expect(page.locator('[data-prep-category="link"]')).toHaveCount(0);
+    expect(await stored(page)).toEqual(legacyGrowth);
+    await page.locator('nav [data-tab="home"]').click();
     await page.locator('[data-result-open]').click();await page.locator('[data-result-go="equipment"]').click();
     const migration=await enable(page),revision=migration.after.revision;await writeFile(info.outputPath('archived-pre-equipment.json'),migration.oldRaw);
     for(const slot of NECROMANCE_EQUIPMENT_SLOTS){await page.locator('[data-slot-switch="'+slot+'"]').click();await expect(page.locator('[data-slot-switch="'+slot+'"]')).toHaveAttribute('aria-pressed','true');expect((await stored(page)).revision).toBe(revision);}
@@ -314,12 +346,75 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('[data-primary-action="primary-back-to-map"]').click();
     await expect(destination).toBeFocused();
     await expect(destination).toHaveAttribute('aria-pressed','true');
+    await page.locator('[data-map-preparation="growth"]').click();
+    const growth=page.getByRole('region',{name:'勇者と死霊術の成長'});
+    const heroId=formed.identity.protagonistId;
+    const hero=formed.progression.hero;
+    const heroBase=actorStats18({...formed,progression:{...formed.progression,hero:{level:1,xp:0}}},heroId);
+    const heroCurrent=actorStats18(formed,heroId);
+    const grownHero=actorStats(formed,heroId);
+    expect(hero.level).toBeGreaterThan(1);
+    await expect(growth).toContainText(`Lv.${hero.level} · ${hero.xp} / ${CardinalProgressionRules.requiredXp(hero.level)} XP`);
+    for(const [display,key] of [['maxHp','maxHp'],['atk','patk'],['def','pdef'],['agi','agi']] as const){
+      const row=growth.locator(`[data-hero-growth-stat="${display}"]`);
+      await expect(row.locator('[data-base]')).toHaveText(String(heroBase[key]));
+      await expect(row.locator('[data-current]')).toHaveText(String(heroCurrent[key]));
+      await expect(row.locator('[data-delta]')).toHaveText(signed(heroCurrent[key]-heroBase[key]));
+    }
+    const allGrowth=growth.getByText('本人の18能力を比べる',{exact:true});
+    await allGrowth.click();await expect(growth.locator('.nc-prep-table tbody tr')).toHaveCount(18);
+    await allGrowth.click();await page.locator('[data-opening-stage]').evaluate(el=>{el.scrollTop=0;});
+    await page.screenshot({path:info.outputPath('hero-growth.png')});
+    await growth.getByRole('button',{name:'死霊の連結を確認'}).click();
+    await expect(memberSelect(page)).toHaveValue(undeadId);
+    await expect(allocation(page)).toBeDisabled();
+    await linkPreset(page).focus();await linkPreset(page).selectOption('assault');
+    await expect(linkPreset(page)).toBeFocused();
+    const total=NecromanceEquipmentRules.availableLinkPoints(formed.progression.necromancy.level), minor=Math.floor(total*.2);
+    const points={hpPoints:minor,atkPoints:total-2*minor,defPoints:minor};
+    const preview=await checkLinkPreview(page,formed,undeadId,points);
+    expect(preview.draft.atk).toBeGreaterThan(preview.current.atk);
+    expect(preview.draft.maxHp).toBeLessThan(preview.current.maxHp);
+    for(const control of [linkPreset(page),memberSelect(page),page.getByRole('table',{name:'死霊の連結による能力差'}),allocation(page)]){
+      await expect(control).toBeInViewport({ratio:1});
+    }
+    await page.screenshot({path:info.outputPath('link-preview.png')});
+    await page.getByText('配分の点数と連結率',{exact:true}).click();
+    for(const key of ['linkHpBps','linkAtkBps','linkDefBps'] as const){
+      const rate=page.locator(`[data-link-rate="${key}"]`);
+      await expect(rate.locator('[data-current-rate]')).toHaveAttribute('data-current-rate',String(preview.rates[0][key]));
+      await expect(rate.locator('[data-candidate-rate]')).toHaveAttribute('data-candidate-rate',String(preview.rates[1][key]));
+    }
+    await page.getByText('配分の点数と連結率',{exact:true}).click();
+    if(width===320){
+      await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+      await allocation(page).click({trial:true});
+      expect(await page.locator('[data-opening-stage]').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+      await page.screenshot({path:info.outputPath('link-preview-text-200.png')});
+      await page.evaluate(()=>{document.documentElement.style.fontSize='';});
+    }
+    expect(await stored(page)).toEqual(formed);
+    const linked=await click(page,'[data-run="allocate-link"]');
+    const linkCommand=linked.receipts.commands.at(-1)!;
+    expect(linkCommand.operation).toEqual({kind:'ALLOCATE_LINK_POINTS',...points});
+    expect(applyNecromanceCommand(formed,linkCommand).save).toEqual(linked);
+    expect(linked.revision).toBe(formed.revision+1);
+    expect(linked.progression.hero).toEqual(formed.progression.hero);
+    expect(linked.actors).toEqual(formed.actors);
+    expect(actorStats(linked,heroId)).toEqual(grownHero);
+    expect(actorStats(linked,undeadId)).toEqual(preview.draft);
+    await expect(linkPreset(page)).toBeFocused();
+    await expect(linkPreset(page)).toHaveValue('current');
+    await expect(allocation(page)).toBeDisabled();
+    await page.locator('[data-primary-action="primary-back-to-map"]').click();
+    await expect(destination).toBeFocused();
+    await expect(destination).toHaveAttribute('aria-pressed','true');
     const selectedMap=page.getByRole('region',{name:'選んだ行き先'});
     await expect(selectedMap.locator('[data-map-party]')).toContainText(formed.actors.undeadById[undeadId].name);
     await selectedMap.getByText('死霊の方針・HP・SP',{exact:true}).click();
     const mapMember=selectedMap.locator('[data-expedition-actor="'+undeadId+'"]');
     await expect(mapMember).toContainText(nextPolicy==='GUARD'?'防護':'妨害');
-    expect(await stored(page)).toEqual(formed);
+    expect(await stored(page)).toEqual(linked);
     await mapMember.scrollIntoViewIfNeeded();
     await page.screenshot({path:info.outputPath('roster-map-return.png')});
     const mapDeparture=await click(page,'[data-primary-action="depart-map"]');
@@ -328,10 +423,22 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect(mapDeparture.actors.undeadById[undeadId]).toEqual(formed.actors.undeadById[undeadId]);
     await page.reload();
     expect(await stored(page)).toEqual(mapDeparture);
+    expect(mapDeparture.progression.linkAllocation).toEqual(points);
+    expect(actorStats(mapDeparture,undeadId)).toEqual(preview.draft);
+    await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('link');
+    await linkPreset(page).selectOption('balanced');await expect(allocation(page)).toBeDisabled();
+    await expect(page.locator('.nc-link-growth')).toContainText('安全点で操作できます。');
+    expect(await stored(page)).toEqual(mapDeparture);
+    await page.locator('nav [data-tab="explore"]').click();
     const mapReturn=await route(page,'return');
     expect(mapReturn.expedition.siteId).toBe('B0');
     expect(mapReturn.ownership.deployedIds).toEqual([undeadId]);
     expect(mapReturn.actors.undeadById[undeadId]).toEqual(formed.actors.undeadById[undeadId]);
+    expect(mapReturn.progression.linkAllocation).toEqual(points);
+    expect(actorStats(mapReturn,undeadId)).toEqual(preview.draft);
+    await writeFile(info.outputPath('growth-proof.json'),JSON.stringify({
+      undeadId,legacyGrowth,formed,linked,mapDeparture,mapReturn,points,preview,
+    },null,2)+'\n');
     await writeFile(info.outputPath('roster-normal-proof.json'),JSON.stringify({
       undeadId,beforeFormation,formed,mapDeparture,mapReturn,nextPolicy,
     },null,2)+'\n');
@@ -462,6 +569,24 @@ test('isolated twelve same-species individuals keep identity through migration p
   expect(empty.actors.undeadById[dispersed.individualId]).toEqual(reconstructed.actors.undeadById[dispersed.individualId]);
   await writeFile(info.outputPath('roster-reconstruction-proof.json'),JSON.stringify({fieldSave,checkpoint,reconstructed,full,empty},null,2)+'\n');
   await evidence(page,info,'ISOLATED_CANONICAL_RUNTIME_ACQUISITIONS_NOT_VISIBLE_ROUTE_TO_12',{sourcePath,sourceSha256:source.sourceSha256,seen,numbers,dispersedId:dispersed.individualId});
+  await rosterCard(page,firstThree[1]).locator('[data-roster-inspect]').click();
+  await page.getByText('種・個体育成・連結の内訳',{exact:true}).click();
+  await page.getByRole('button',{name:'この個体で配分を比べる'}).click();
+  await expect(memberSelect(page)).toHaveValue(firstThree[1]);
+  await expect(memberSelect(page).locator('option')).toHaveCount(12);
+  await linkPreset(page).selectOption('guardian');
+  const total=NecromanceEquipmentRules.availableLinkPoints(empty.progression.necromancy.level);
+  const hpPoints=Math.floor(total*.4),atkPoints=Math.floor(total*.2);
+  const points={hpPoints,atkPoints,defPoints:total-hpPoints-atkPoints};
+  const firstPreview=await checkLinkPreview(page,empty,firstThree[1],points);
+  await memberSelect(page).selectOption(seen.at(-1)!);
+  await expect(memberSelect(page).locator('option:checked')).toContainText('#12');
+  const lastPreview=await checkLinkPreview(page,empty,seen.at(-1)!,points);
+  expect(await stored(page)).toEqual(empty);
+  await page.screenshot({path:info.outputPath('link-reserve.png')});
+  await writeFile(info.outputPath('link-roster-proof.json'),JSON.stringify({
+    firstId:firstThree[1],lastId:seen.at(-1),points,firstPreview,lastPreview,revision:empty.revision,
+  },null,2)+'\n');
 });
 test('isolated full ownership exposes only material or pass for a newly won body',async({page},info)=>{
   test.setTimeout(120000);const source=await fullRoster();let save=source.save;const send=(operation:Operation)=>{const seq=(save.receipts.byProducer.GC05_CAPACITY?.highWater??0)+1;save=applyNecromanceCommand(save,{producerId:'GC05_CAPACITY',actionSeq:seq,commandId:'GC05_CAPACITY_'+seq,expectedRevision:save.revision,operation}).save;};

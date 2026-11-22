@@ -218,7 +218,8 @@ function renderEntry() {
 
 function render(preserveFocus = false) {
   const oldRoster = preserveFocus && tab === 'roster' ? root.querySelector('[data-screen="roster"]') : null;
-  const rosterScroll = oldRoster?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
+  const growthView = preserveFocus && tab === 'prep' && values.prepCategory === 'link' ? root.querySelector('.nc-link-growth') : null;
+  const stageScroll = (oldRoster ?? growthView)?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
   const focused = document.activeElement;
   const rosterActionId = oldRoster && focused instanceof HTMLElement && focused.dataset.rosterAction ? focused.dataset.actorId : undefined;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
@@ -260,8 +261,8 @@ function render(preserveFocus = false) {
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const roster = root.querySelector('[data-screen="roster"]');
-  const newRosterStage = roster?.closest<HTMLElement>('[data-opening-stage]');
-  if (newRosterStage && rosterScroll !== undefined) newRosterStage.scrollTop = rosterScroll;
+  const stage = (roster ?? (growthView && root.querySelector('.nc-link-growth')))?.closest<HTMLElement>('[data-opening-stage]');
+  if (stage && stageScroll !== undefined) stage.scrollTop = stageScroll;
   const replacement = rosterActionId ?
     roster?.querySelector<HTMLElement>(`[data-roster-action][data-actor-id="${CSS.escape(rosterActionId)}"]:not(:disabled)`) :
     focusKey && focusId ?
@@ -273,7 +274,8 @@ function render(preserveFocus = false) {
     rosterFallback = roster.querySelector<HTMLElement>(focusKey === 'rosterPage' ? '[data-roster-page]:enabled' : '[data-roster-action]:enabled') ??
       roster.querySelector<HTMLElement>('[data-select="rosterCategory"]');
   }
-  if (preserveFocus) (replacement ?? rosterFallback ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+  const allocationFallback = focusId === 'allocate-link' ? root.querySelector<HTMLElement>('[data-select="linkPreset"]') : null;
+  if (preserveFocus) (replacement ?? rosterFallback ?? allocationFallback ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
 }
 
 async function load(restoreFocus = false) {
@@ -395,7 +397,10 @@ async function commit(operation?: Operation) {
         if (values.rosterCategory === 'dispersed') selectRosterIndividual(save, operation.individualId, true);
         reconstructedRoster = true;
       }
-      else if (operation.kind === 'ALLOCATE_LINK_POINTS') notice = '死霊連結補正を配分しました。';
+      else if (operation.kind === 'ALLOCATE_LINK_POINTS') {
+        delete values.linkPreset;
+        notice = '死霊術の連結配分を更新しました。';
+      }
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
       else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') notice = '拠点へ帰還しました。傷がある場合は準備で回復できます。';
       else if (operation.kind === 'RECOVER') notice = '主人公と離散していない死霊のHPとSPを回復しました。';
@@ -668,10 +673,11 @@ root.addEventListener('click', event => {
       }
       return;
     }
-    if ((target.dataset.mapPreparation === 'prep' || target.dataset.mapPreparation === 'roster') && tab === 'explore') {
-      tab = target.dataset.mapPreparation;
+    const preparation = target.dataset.mapPreparation;
+    if (tab === 'explore' && (preparation === 'prep' || preparation === 'roster' || preparation === 'growth')) {
+      tab = preparation === 'roster' ? 'roster' : 'prep';
       values.returnToMap = '1';
-      if (tab === 'prep') values.prepCategory = 'equipment';
+      if (tab === 'prep') values.prepCategory = preparation === 'growth' ? 'growth' : 'equipment';
       notice = '';
       render(true);
       return;
@@ -747,7 +753,8 @@ root.addEventListener('click', event => {
   }
   if (target.dataset.tab && Object.hasOwn(tabs, target.dataset.tab)) {
     tab = target.dataset.tab as Tab;
-    if (tab === 'prep' && target.dataset.prepCategory === 'equipment') values.prepCategory = 'equipment';
+    if (tab === 'prep' && target.dataset.prepCategory) values.prepCategory = target.dataset.prepCategory;
+    if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
     if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
     notice = '';
     render(true);
@@ -821,6 +828,7 @@ root.addEventListener('click', event => {
   const registeredOp = commands.get((battleActive() ? target.dataset.command : target.dataset.run) ?? '');
   if (registeredOp) {
     if (tab === 'roster' && target.dataset.run === 'policy') target.focus({ preventScroll: true });
+    if (target.dataset.run === 'allocate-link') target.focus({ preventScroll: true });
     void commit(registeredOp);
     return;
   }

@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: five equipment slots, seven archetypes and eighteen stats obey long-lifespan crossover across 95 floors
+ok 1 - five equipment slots, seven archetypes and eighteen stats obey long-lifespan crossover across 95 floors
+  ---
+  duration_ms: 5.4675
+  type: 'test'
+  ...
+# Subtest: necromancy three-choice link point allocation scales undead HP, ATK and DEF deterministically
+ok 2 - necromancy three-choice link point allocation scales undead HP, ATK and DEF deterministically
+  ---
+  duration_ms: 1.214458
+  type: 'test'
+  ...
+# Subtest: 100M-basis unique lottery and pity counter trigger without guaranteed boss first-drop
+ok 3 - 100M-basis unique lottery and pity counter trigger without guaranteed boss first-drop
+  ---
+  duration_ms: 22.112125
+  type: 'test'
+  ...
+# Subtest: upgrading campaign save to NB-EQUIPMENT-1.0.0 initializes 5-slot equipment, link points and 18-stats
+ok 4 - upgrading campaign save to NB-EQUIPMENT-1.0.0 initializes 5-slot equipment, link points and 18-stats
+  ---
+  duration_ms: 46.571625
+  type: 'test'
+  ...
+# Subtest: equipment operations: EQUIP_ITEM, UPGRADE_ITEM, DISMANTLE_ITEM, ALLOCATE_LINK_POINTS and CAMPAIGN_REFIT
+ok 5 - equipment operations: EQUIP_ITEM, UPGRADE_ITEM, DISMANTLE_ITEM, ALLOCATE_LINK_POINTS and CAMPAIGN_REFIT
+  ---
+  duration_ms: 9.126375
+  type: 'test'
+  ...
+# Subtest: Monarch combat at depth 100 under NB-EQUIPMENT-1.0.0 survives HEAVY strike and settles VICTORY across tactics
+ok 6 - Monarch combat at depth 100 under NB-EQUIPMENT-1.0.0 survives HEAVY strike and settles VICTORY across tactics
+  ---
+  duration_ms: 500.706334
+  type: 'test'
+  ...
+# Subtest: first solo victory acquires one persistent individual, then formation survives depart/return/reload
+ok 7 - first solo victory acquires one persistent individual, then formation survives depart/return/reload
+  ---
+  duration_ms: 36.106959
+  type: 'test'
+  ...
+# Subtest: reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+ok 8 - reward uses the pre-acquisition owned set including reserve individuals; each track gets full XP once
+  ---
+  duration_ms: 13.6385
+  type: 'test'
+  ...
+# Subtest: same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+ok 9 - same input replays its result; changed content or reused acquisition opportunity is refused without mutation
+  ---
+  duration_ms: 15.8075
+  type: 'test'
+  ...
+# Subtest: capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+ok 10 - capacity twelve, ordered three slots, same species with different core IDs, and exclusive material/pass choices
+  ---
+  duration_ms: 78.000084
+  type: 'test'
+  ...
+# Subtest: release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+ok 11 - release requires confirmation, reserve, favorite protection and another owned individual; IDs never return
+  ---
+  duration_ms: 9.779333
+  type: 'test'
+  ...
+# Subtest: prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+ok 12 - prepare/catch-up/recover cannot occur in the field; return alone grants neither safety progress nor healing
+  ---
+  duration_ms: 8.629833
+  type: 'test'
+  ...
+# Subtest: codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+ok 13 - codec refuses unknown versions/fields, altered resources/history/origin, authoring/legacy data and non-JSON
+  ---
+  duration_ms: 10.94725
+  type: 'test'
+  ...
+# Subtest: store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+ok 14 - store commits before observation, preserves three backups/raw archives, and reload matches the accepted revision
+  ---
+  duration_ms: 12.990542
+  type: 'test'
+  ...
+# Subtest: failed save and concurrent writer preserve last durable state and never publish candidate results
+ok 15 - failed save and concurrent writer preserve last durable state and never publish candidate results
+  ---
+  duration_ms: 7.083584
+  type: 'test'
+  ...
+# Subtest: opening uses a separate schema, one body, no initial undead, and a pure known-state reader
+ok 16 - opening uses a separate schema, one body, no initial undead, and a pure known-state reader
+  ---
+  duration_ms: 10.299542
+  type: 'test'
+  ...
+# Subtest: route gates and exact operations reject teleportation, unqualified encounters and forged story fields
+ok 17 - route gates and exact operations reject teleportation, unqualified encounters and forged story fields
+  ---
+  duration_ms: 5.175792
+  type: 'test'
+  ...
+# Subtest: each first-body choice has one result and reaches the preparation point without requiring an individual
+ok 18 - each first-body choice has one result and reaches the preparation point without requiring an individual
+  ---
+  duration_ms: 79.441875
+  type: 'test'
+  ...
+# Subtest: pending body decisions and active CTB prevent movement, while acknowledgement cannot commit a result
+ok 19 - pending body decisions and active CTB prevent movement, while acknowledgement cannot commit a result
+  ---
+  duration_ms: 8.903041
+  type: 'test'
+  ...
+# Subtest: the guardian grants normal growth once but no body, material, remnant knowledge or first contact
+ok 20 - the guardian grants normal growth once but no body, material, remnant knowledge or first contact
+  ---
+  duration_ms: 36.936333
+  type: 'test'
+  ...
+# Subtest: observation, contact, passage and return require distinct personal actions and survive checkpoint replay
+ok 21 - observation, contact, passage and return require distinct personal actions and survive checkpoint replay
+  ---
+  duration_ms: 86.095375
+  type: 'test'
+  ...
+# Subtest: early return and retry retain knowledge and resources without inventing a completed loop or a safe-depth reward
+ok 22 - early return and retry retain knowledge and resources without inventing a completed loop or a safe-depth reward
+  ---
+  duration_ms: 7.778333
+  type: 'test'
+  ...
+# Subtest: repeat exploration yields distinct same-species individuals and reserve growth, without repeating the first story result
+ok 23 - repeat exploration yields distinct same-species individuals and reserve growth, without repeating the first story result
+  ---
+  duration_ms: 17.699833
+  type: 'test'
+  ...
+# Subtest: codec refuses changed ownership, observations, sites, history, fields and schema even after a caller recomputes JSON
+ok 24 - codec refuses changed ownership, observations, sites, history, fields and schema even after a caller recomputes JSON
+  ---
+  duration_ms: 136.996541
+  type: 'test'
+  ...
+# Subtest: new opening version does not implicitly upgrade old executions or accept the unbaked design as a save
+ok 25 - new opening version does not implicitly upgrade old executions or accept the unbaked design as a save
+  ---
+  duration_ms: 11.680792
+  type: 'test'
+  ...
+# Subtest: opening store publishes knowledge only after durable CAS and retains old originals during restoration
+ok 26 - opening store publishes knowledge only after durable CAS and retains old originals during restoration
+  ---
+  duration_ms: 10.182167
+  type: 'test'
+  ...
+# Subtest: opening save failures and concurrent owners never publish uncommitted story results
+ok 27 - opening save failures and concurrent owners never publish uncommitted story results
+  ---
+  duration_ms: 4.516208
+  type: 'test'
+  ...
+# Subtest: reading known progress never exposes a future contact name, count or result or changes gameplay
+ok 28 - reading known progress never exposes a future contact name, count or result or changes gameplay
+  ---
+  duration_ms: 52.8245
+  type: 'test'
+  ...
+# Subtest: naturally dispersed individual cannot reenter the same expedition and reconstructs with the same core at a safe point
+ok 29 - naturally dispersed individual cannot reenter the same expedition and reconstructs with the same core at a safe point
+  ---
+  duration_ms: 29.544125
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1015.431583
