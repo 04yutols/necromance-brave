@@ -3,7 +3,7 @@ import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, enc
 import type { Operation } from '@necromance/core-runtime';
 import checkpoint from '../../../../docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json' with { type: 'json' };
 import { openingCommand, openingError } from './OpeningChoices.js';
-import { BattlePlayback, committedBattleCues } from './BattlePlayback.js';
+import { BattlePlayback } from './BattlePlayback.js';
 import { tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -83,7 +83,7 @@ root.addEventListener('click', event => {
       const before = save;
       const resolved = applyNecromanceCommand(save, openingCommand(save, command));
       save = resolved.save;
-      playback.cues = committedBattleCues(before, save, resolved.result);
+      playback.record(before, save, resolved.result);
       play = playback.cues.length > 0;
       if (command.kind.startsWith('ACT')) choices = {};
       resumed = false;

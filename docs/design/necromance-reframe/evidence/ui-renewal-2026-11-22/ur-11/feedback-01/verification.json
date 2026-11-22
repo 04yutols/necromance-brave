@@ -1,0 +1,142 @@
+{
+  "scope": "UR11_PRODUCTION_COMBAT_FEEDBACK_SECOND_SLICE",
+  "date": "2026-11-22",
+  "taskStatus": "IN_PROGRESS",
+  "openingHtmlSha256": "cb2e8ed597e9e67fe4ee1bf6a1d0ea802845891599619d01210f8a49a40e8469",
+  "normalStart": {
+    "sword": {
+      "firstHitEventId": "N_event_45552e1e9dd47bcb1b83fc450ee37446",
+      "damage": 106,
+      "target": "N_enemy_9b15322f93c31e275ee7c4f1faeaee8f",
+      "reactionAtContact": "−106",
+      "settledHitEventId": "N_event_4f499de2e9c363f6266526029e2776ba",
+      "outcomeAtContact": "勝利",
+      "continuedAfterReload": true,
+      "errors": []
+    },
+    "guard": {
+      "reaction": {
+        "eventId": "N_event_92cb6207905f1b1ce615cc211cb3f073",
+        "target": "N_hero_c539fb53610d2b0f4be7a71b7f8c434f",
+        "popup": "−1 / 防護 146",
+        "notice": "敵 → 主人公　被害 1 / 防護で 146 軽減"
+      },
+      "prevented": 146,
+      "hit": {
+        "actorId": "N_enemy_39c1e54fe36e556195eee810bbfbfd59",
+        "targetId": "N_hero_c539fb53610d2b0f4be7a71b7f8c434f",
+        "abilityId": "ENEMY_ATTACK",
+        "damage": 1,
+        "effective": true
+      }
+    },
+    "medicineHpRecovered": 166,
+    "companionsObserved": [
+      0,
+      1,
+      2
+    ],
+    "dispersalThenRetreatAndSameCoreReconstruction": true,
+    "defeatThenSafeRecoveryAndRetry": true,
+    "journeys": [
+      {
+        "route": "main",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "seed": 791926569,
+        "deployed": 1,
+        "redeployedSite": "D1_ENTRY",
+        "checkpointDigest": "3e19e207e59555a292802ed7607790499c25864a52eb53e4fc8863b7aab62f4c"
+      },
+      {
+        "route": "detour",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "seed": 3033585877,
+        "deployed": 2,
+        "redeployedSite": "D1_ENTRY",
+        "checkpointDigest": "f5bcd18a12e18e8244212a7920dc6c927ec46a8735f842cb5f955d60ab6d5d44"
+      }
+    ]
+  },
+  "productionReplay": {
+    "depths": [
+      96,
+      100
+    ],
+    "matchesCommittedSettlement": true
+  },
+  "isolatedStudies": {
+    "companionsObserved": 3,
+    "rescueTargetShownWithoutIndependentTurn": true,
+    "formActivationDismissalAndCodecResume": true,
+    "viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        645
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        430,
+        932
+      ]
+    ]
+  },
+  "testReports": {
+    "chromium": {
+      "path": "run/chromium-report.json.gz",
+      "startTime": "2026-11-22T14:05:25.403Z",
+      "duration": 114365.451,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "path": "run/webkit-report.json.gz",
+      "startTime": "2026-11-22T14:05:26.238Z",
+      "duration": 189260.634,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "regression": {
+      "path": "run/regression-report.json.gz",
+      "startTime": "2026-11-22T14:05:25.363Z",
+      "duration": 196355.73,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "runtimeUnitTests": {
+    "passed": 25,
+    "path": "run/runtime.tap"
+  },
+  "initialRegression": {
+    "path": "run/initial-regression-report.json.gz",
+    "failures": 2,
+    "cause": "Legacy departure-summary assertion after normal hub return",
+    "rerun": "regression"
+  },
+  "notExecuted": [
+    "NORMAL_STORY_FORM_LEARNING_AND_PRODUCTION_FORM_RESUME",
+    "NORMAL_RESCUE_AND_THREE_UNDEAD_ROUTE",
+    "PHYSICAL_IPHONE_SAFARI",
+    "HUMAN_FIRST_TIME_REVIEW"
+  ],
+  "qualityScore": null
+}

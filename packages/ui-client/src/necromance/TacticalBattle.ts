@@ -5,7 +5,6 @@ import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable,
   hasOpeningRuntime, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork } from './BattleArtwork.js';
-import { describeBattleCue } from './BattlePlayback.js';
 import type { BattlePlayback } from './BattlePlayback.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { ActionDeckComponent } from './components/index.js';
@@ -86,7 +85,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     (ctrl.metrics.heroDamage >= campaignCommanderRules.resolution.heroDamage ? '済' : '未') + '</p>' : '';
   const pending = ctrl.pendingDirective;
   const order = [...alive].filter(actor => actor.role !== 'RESCUE').sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey);
-  const orderHtml = order.map(actor => `<li data-next-at="${actor.nextAt}" data-active="${actor.id === battle.activeId}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}>
+  const orderHtml = order.map(actor => `<li data-next-at="${actor.nextAt}" data-active="${actor.id === battle.activeId}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${intent?.targetId === actor.id ? ' data-enemy-target="true"' : ''}${pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}>
     <span>${actor.id === battle.activeId ? '次' : actor.nextAt}</span><b>${esc(actorLabel(actor))}</b></li>`).join('');
   const vital = (actor: Participant) => {
     const current = save.inventory.resourcesByOwner[actor.id];
@@ -155,7 +154,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const allyTarget = ready && canChooseAllies ? '<div class="no-controls">' +
     selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : '';
 
-  const cueText = playback.cues.map(cue => describeBattleCue(cue, name, abilityName));
+  const cueText = playback.cues.map(cue => playback.description(cue, name, abilityName));
   const cueMarkup = playback.cues.length ? `<p class="nt-cue" role="status">${playback.cues.map((cue, index) =>
     `<span data-cue-kind="${cue.kind}" data-cue-id="${esc(cue.eventId)}">${esc(cueText[index])}</span>`).join('')}</p>` : '';
   const preference = (key: 'motion' | 'sound' | 'haptics', label: string) =>
@@ -267,18 +266,19 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     <div class="nc-battle-sheet-body">${field==='skills'?skillPanel:panels[field]}
       ${field==='status' ? `<p>${esc(response)}</p>${cueText.length ? `<p>${esc(cueText.join('。'))}</p>` : ''}${companionHtml}` : ''}${directions}</div>
     ${skillConfirm ? `<footer>${skillConfirm}</footer>` : ''}
-    </section>` : directions + (!automatic && field==='actions'?allyTarget:'') + actionDeckHtml + companionHtml);
+    </section>` : directions + (!automatic && field==='actions'?allyTarget:'') + actionDeckHtml + (!automatic ? companionHtml : ''));
+  const outcome = battle.phase === 'SETTLED' && battle.outcome ? { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' }[battle.outcome] : '';
   return {ready,commands,cueText,monarchBattle,controlsHtml,highlightedTarget,sheetOpen,
     get html() { return `<main class="no-stage nt-stage nc-battle"${automatic ? ` data-live-battle data-battle-sheet-open="${sheetOpen}"` : ''}${monarchBattle?' data-monarch-layout':''} data-motion-enabled="${playback.motion}" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
       <header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
       <section class="nb-decision nc-battle-decision"${ready?' data-ready="true"':''}>
-        <h2>${battle.phase==='SETTLED'?'戦闘の決着':paused?'世界時間は停止中':ready?'主人公の手番 / 判断中は時間停止':esc(name(battle.activeId??''))+'の行動'}</h2>
+        <h2>${outcome ? `<span class="nc-battle-outcome" role="status" data-battle-outcome="${battle.outcome}">${outcome}</span>` : paused ? '世界時間は停止中' : ready ? '主人公の手番 / 判断中は時間停止' : esc(name(battle.activeId??''))+'の行動'}</h2>
         ${resumed?'<p class="nb-resume">保存した行動順で再開。</p>':''}${statusText?'<p>'+esc(statusText)+'</p>':''}
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
       </section>
       <section class="nc-battle-threat" aria-label="予兆と対処">
-        <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${esc(intent?`${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → ${name(intent.targetId)} / あと ${Math.max(0,intent.resolveAt-battle.count)} CTB / 発動 ${intent.resolveAt} CTB`:'公開された予兆なし')}</p>
-        <p data-intent-response>${esc(response)}</p>${duelProgress}
+        <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${intent ? `<strong>${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong> / あと ${Math.max(0,intent.resolveAt-battle.count)} CTB / 発動 ${intent.resolveAt} CTB` : '公開された予兆なし'}</p>
+        ${intent ? `<p data-intent-response>${esc(response)}</p>` : ''}${duelProgress}
       </section>
       <section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}
 </section>

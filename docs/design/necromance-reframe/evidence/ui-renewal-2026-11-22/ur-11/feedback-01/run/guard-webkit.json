@@ -1,0 +1,16 @@
+{
+  "reaction": {
+    "eventId": "N_event_8c3b9c2c27470c8264b138631be3b33b",
+    "target": "N_hero_00f3ecdff2df840a866bead73e6e1095",
+    "popup": "−1 / 防護 146",
+    "notice": "敵 → 主人公　被害 1 / 防護で 146 軽減"
+  },
+  "prevented": 146,
+  "hit": {
+    "actorId": "N_enemy_5d60b063d19d74bfec5f43b83d91ed8b",
+    "targetId": "N_hero_00f3ecdff2df840a866bead73e6e1095",
+    "abilityId": "ENEMY_ATTACK",
+    "damage": 1,
+    "effective": true
+  }
+}

@@ -186,11 +186,12 @@ test('a field encounter changes the route and the return report unlocks a real p
   await openSupply('field');
   await chooseSupply('use').click();
   await commitSupply('use').click();
-  await expect(supply.getByText('主人公の傷を手当てしました。')).toBeVisible();
+  await expect(supply.getByText('主人公の傷を手当てしました。', { exact: false })).toBeVisible();
   const used = await stored(page);
   const hero = used.identity.protagonistId;
   const hpRecovered = used.inventory.resourcesByOwner[hero].hp - beforeUse.inventory.resourcesByOwner[hero].hp;
   expect(hpRecovered).toBeGreaterThan(0);
+  await expect(supply.locator('.nc-world-result')).toContainText('HP +'+hpRecovered);
   expect(used.world!.contact!.used).toBe(1);
   expect(errors).toEqual([]);
   await writeFile(info.outputPath('supply-contact-browser.json'), JSON.stringify({

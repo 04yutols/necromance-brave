@@ -1,0 +1,30 @@
+{
+  "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
+  "revision": "2026-11-22-ur11-feedback-1",
+  "passed": true,
+  "taskCount": 16,
+  "screenRoles": 16,
+  "current": [
+    {
+      "id": "UR-11",
+      "title": "戦闘画面と演出の実装",
+      "status": "IN_PROGRESS",
+      "nextAction": "通常進行の保存から救援と配備3体の戦況を開き、限定指示の上限と予約の再開を本番UIで検証する。魔神化は主筋での習得経路の接続条件を確認する"
+    }
+  ],
+  "ready": [],
+  "statusCounts": {
+    "NOT_STARTED": 4,
+    "IN_PROGRESS": 1,
+    "VERIFYING": 0,
+    "DONE": 11
+  },
+  "quality": {
+    "status": "NOT_EVALUATED",
+    "score": null,
+    "targetScore": 100,
+    "gameGate": "NOT_READY",
+    "evidence": []
+  },
+  "errors": []
+}

@@ -126,10 +126,22 @@ test('form and rescue scenes retain distinct silhouettes and fit all portrait si
     await expect(page.locator('[data-hero-sword-ready="true"]')).toBeVisible();
     const shapes = page.locator('[data-art-actor]');
     await expect(shapes).toHaveCount(scenario === 'rescue' ? 6 : 5);
+    const undead = page.locator('[data-art-role="UNDEAD"] [data-companion-vitals]');
+    await expect(undead).toHaveCount(3);
+    for (const vitals of await undead.all()) {
+      await expect(vitals).toContainText(/HP \d+/);
+      await expect(vitals).toContainText(/SP \d+/);
+    }
     if (scenario === 'rescue') {
       await expect(page.getByRole('heading', { name: '救援の検証戦' })).toBeVisible();
       await expect(page.locator('[data-shape="living"][data-art-role="RESCUE"]')).toBeVisible();
+      await expect(page.locator('[data-art-role="RESCUE"] figcaption')).toHaveText('救援対象');
+      await expect(page.locator('[data-art-role="RESCUE"] [data-companion-vitals]')).toContainText(/HP \d+/);
       await expect(page.locator('[data-shape="wisp"][data-art-role="ENEMY"]')).toBeVisible();
+      await command(page, 'advance').click();
+      const aimedAt = await page.locator('[data-intent-target]').getAttribute('data-intent-target');
+      await expect(page.locator('[data-art-role="RESCUE"][data-target="true"]')).toHaveAttribute('data-art-actor', aimedAt!);
+      await expect(page.locator('.nb-order [data-role="RESCUE"]')).toHaveCount(0);
     } else {
       await expect(page.locator('[data-shape="demon"][data-art-role="PROTAGONIST"]')).toBeVisible();
       await expect(page.locator('[data-art-role="UNDEAD"][data-shape="shell"]')).toHaveCount(3);
@@ -184,19 +196,23 @@ test('the original sword rig reaches the committed target and finishes the battl
       return random(array);
     };
     crypto.randomUUID = () => '524c60e5-bd7c-489b-83cf-4c51ac2d6af1';
-    const impacts: { eventId: string; phase: string | null; pixels: string }[] = [];
+    const impacts: { eventId: string; phase: string | null; outcome: string | null; pixels: string; target?: string; reaction?: string }[] = [];
     Object.defineProperty(window, '__swordImpacts', { value: impacts });
     new MutationObserver(() => {
       const tableau = document.querySelector<HTMLElement>('[data-sword-frame="impact"]');
       const canvas = tableau?.querySelector('canvas');
       const eventId = tableau?.dataset.swordEvent;
       if (canvas && eventId && !impacts.some(item => item.eventId === eventId)) {
-        impacts.push({ eventId, phase: tableau.closest('[data-phase]')?.getAttribute('data-phase') ?? null, pixels: canvas.toDataURL() });
+        const stage = tableau.closest('[data-phase]');
+        const reaction = tableau.querySelector<HTMLElement>(`[data-reaction-event="${eventId}"]`);
+        impacts.push({ eventId, phase: stage?.getAttribute('data-phase') ?? null,
+          outcome: stage?.querySelector('[data-battle-outcome]')?.textContent ?? null, pixels: canvas.toDataURL(),
+          target: reaction?.closest<HTMLElement>('[data-art-actor]')?.dataset.artActor, reaction: reaction?.textContent ?? undefined });
       }
     }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-sword-frame'] });
   });
   const impacts = () => page.evaluate(() => (window as unknown as {
-    __swordImpacts: { eventId: string; phase: string | null; pixels: string }[]
+    __swordImpacts: { eventId: string; phase: string | null; outcome: string | null; pixels: string; target?: string; reaction?: string }[]
   }).__swordImpacts);
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
@@ -204,6 +220,7 @@ test('the original sword rig reaches the committed target and finishes the battl
   for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator(await routeCommitSelector(page,id)).click();
   const tableau = page.locator('[data-hero-sword-ready="true"]');
   await expect(tableau).toBeVisible();
+  await expect(page.locator('[data-companion-vitals]')).toHaveCount(0);
   await expect(page.locator('.nb-tableau .nb-unit[data-art-role="ENEMY"]')).toHaveAttribute('data-pixel-rendered', 'true');
   const idle = await tableau.locator('canvas').evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL());
   await page.screenshot({ path: info.outputPath('hero-sword-idle-320x568.png') });
@@ -217,6 +234,8 @@ test('the original sword rig reaches the committed target and finishes the battl
   expect(hit.kind).toBe('ACTION_RESOLVED');
   expect(hit.payload).toMatchObject({ actorId: before.identity.protagonistId, abilityId: 'NRA_HERO_ATTACK' });
   expect(Number(hit.payload.damage)).toBeGreaterThan(0);
+  expect(first.target).toBe(hit.payload.targetId);
+  expect(first.reaction).toBe('−' + hit.payload.damage);
   await writeFile(info.outputPath('hero-sword-impact.png'), Buffer.from(first.pixels.split(',')[1], 'base64'));
   await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
   await page.reload();
@@ -237,11 +256,13 @@ test('the original sword rig reaches the committed target and finishes the battl
   }
   const finished = (await impacts()).at(-1)!;
   expect(finished.phase).toBe('SETTLED');
+  expect(finished.outcome).toBe('勝利');
   expect((await saveOf(page)).combat!.outcome).toBe('VICTORY');
   await expect(page.locator('[data-screen="explore"]')).toBeVisible();
   expect(errors).toEqual([]);
   await writeFile(info.outputPath('hero-sword-receipt.json'), JSON.stringify({
-    firstHitEventId: first.eventId, damage: hit.payload.damage, settledHitEventId: finished.eventId,
+    firstHitEventId: first.eventId, damage: hit.payload.damage, target: first.target, reactionAtContact: first.reaction,
+    settledHitEventId: finished.eventId, outcomeAtContact: finished.outcome,
     continuedAfterReload: true, errors
   }, null, 2) + '\n');
 });

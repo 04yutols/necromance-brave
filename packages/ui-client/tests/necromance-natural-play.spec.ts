@@ -107,7 +107,7 @@ class VisiblePlayer {
   }
   private async heroDecision() {
     const page = this.page, intent = await page.locator('[data-intent]').innerText();
-    const targetName = intent.match(/^(?:強撃|呪詛)\s*→\s*(.*?)\s*\/\s*発動/)?.[1];
+    const targetName = (await page.locator('[data-intent-target]').allTextContents())[0];
     if (targetName) {
       await this.click(battleTab(page, '状態'));
       const canInterrupt = !/敵の中断耐性/.test(await page.locator('[data-battle-detail="status"]').innerText());
@@ -232,6 +232,9 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     let guardianRecoveries=0;
     await player.explore('D1_GATE');
     await player.explore('NBO_ENCOUNTER_GUARDIAN');
+    const allies = page.locator('[data-art-role="UNDEAD"] [data-companion-vitals]');
+    await expect(allies).toHaveCount(route.branch ? 2 : 1);
+    for (const vital of await allies.all()) await expect(vital).toContainText(/HP \d+/);
     while(await player.fight(true)==='DEFEAT'){
       expect(++guardianRecoveries,'Normal random starts must recover within two visible preparation attempts').toBeLessThanOrEqual(2);
       player.section='guardian-recovery';
@@ -251,7 +254,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
 
     player.section = 'return';
     await player.explore('return');
-    await expect(page.locator('[data-departure-summary]')).toBeVisible();
+    await expect(button(page, '今回の成果・消耗を確認')).toBeVisible();
     await player.click(tab(page, '依頼'));
     await player.select('依頼のカテゴリ', { label: '見聞きした物語' });
     await player.click(run(page, 'open-story'));

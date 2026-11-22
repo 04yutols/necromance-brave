@@ -1,0 +1,11 @@
+{
+  "build": "node scripts/sync-necromance-provenance.mjs --write && npm run build -w @necromance/ui-client",
+  "preview": "npm run preview -w @necromance/ui-client -- --port 4256 --strictPort",
+  "browserChecks": {
+    "chromium": "mkdir -p 'dist/necromance-verification/ur11-feedback-20261122-b/chromium' && NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4256 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-feedback-20261122-b/chromium/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=2 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-feedback-20261122-b/chromium/test-output necromance-presentation.spec.ts necromance-battle-cycle.spec.ts necromance-world.spec.ts",
+    "webkit": "mkdir -p 'dist/necromance-verification/ur11-feedback-20261122-b/webkit' && NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4256 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-feedback-20261122-b/webkit/report.json\" npm test -w @necromance/ui-client -- --browser=webkit --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-feedback-20261122-b/webkit/test-output necromance-presentation.spec.ts necromance-battle-cycle.spec.ts necromance-world.spec.ts",
+    "regression": "mkdir -p 'dist/necromance-verification/ur11-feedback-20261122-b/regression' && NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4256 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-feedback-20261122-b/regression/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=2 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-feedback-20261122-b/regression/test-output necromance-late-combat.spec.ts necromance-cycle-presentation.spec.ts necromance-device-accessibility.spec.ts necromance-natural-play.spec.ts necromance-results.spec.ts"
+  },
+  "freshOutputRequired": true,
+  "runtimeTests": "node --test packages/core-runtime/dist/__tests__/necromance-combat.test.js packages/core-runtime/dist/__tests__/necromance-form.test.js > dist/necromance-verification/ur11-feedback-20261122-b/runtime.tap"
+}

@@ -3,7 +3,7 @@ import type { NecromanceCue } from '@necromance/cardinal-engine';
 import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
 import { HeroSwordPlayback } from './HeroSwordPlayback.js';
 
-export function committedBattleCues(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
+function committedBattleCues(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
   if (result.revision !== after.revision || result.revision <= before.revision) return [];
   const confirmed = new Set(result.eventIds);
   return necromanceBattleCues(after.events.outbox.filter(event =>
@@ -13,7 +13,7 @@ export function committedBattleCues(before: NecromanceSave, after: NecromanceSav
 const enemySkills: Record<string, string> = { ENEMY_ATTACK: '敵の攻撃', HEAVY: '強撃', HEX: '呪詛' };
 const cueLabels = { guard: '防護を展開', support: '支援を付与', bind: '拘束が有効', interrupt: '妨害が有効', status: '状態が作用',
   tell: '構え', form: '魔神化', contribution: '準備の印が成立', ineffective: '効果なし', skip: '行動不能', hit: '被害' };
-export function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string) {
+function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string) {
   const source = cue.actorId ? actor(cue.actorId) : '';
   const target = cue.targetId ? actor(cue.targetId) : '';
   if (cue.kind === 'hit') return `${source} → ${target}　被害 ${cue.damage}`;
@@ -35,10 +35,11 @@ const motions = {
   rise: [{ transform: 'translateY(0)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }],
 };
 
-function spawnPopup(parent: HTMLElement | null, text: string, extraClass?: string) {
+function spawnPopup(parent: HTMLElement | null, cue: NecromanceCue, text: string, extraClass?: string) {
   if (!parent) return;
   const pop = document.createElement('div');
   pop.className = 'nb-damage-pop' + (extraClass ? ' ' + extraClass : '');
+  pop.dataset.reactionEvent = cue.eventId;
   pop.textContent = text;
   pop.setAttribute('aria-hidden', 'true');
   parent.appendChild(pop);
@@ -52,6 +53,25 @@ export class BattlePlayback {
   haptics = false;
   private context?: AudioContext;
   private readonly sword = new HeroSwordPlayback();
+  private mitigation?: { eventId: string; amount: number };
+
+  record(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
+    this.cues = committedBattleCues(before, after, result);
+    this.mitigation = undefined;
+    const hits = this.cues.filter(cue => cue.kind === 'hit');
+    if (hits.length !== 1 || before.combat?.encounterId !== after.combat?.encounterId) return;
+    const prevented = (after.combat?.control?.metrics.prevented ?? 0) - (before.combat?.control?.metrics.prevented ?? 0);
+    if (prevented > 0) this.mitigation = { eventId: hits[0].eventId, amount: prevented };
+  }
+
+  description(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string) {
+    const prevented = this.preventedAt(cue);
+    return describeBattleCue(cue, actor, ability) + (prevented ? ` / 防護で ${prevented} 軽減` : '');
+  }
+
+  private preventedAt(cue: NecromanceCue) {
+    return this.mitigation?.eventId === cue.eventId ? this.mitigation.amount : 0;
+  }
 
   private get showMotion() {
     return this.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,11 +111,19 @@ export class BattlePlayback {
   play(root: HTMLElement, save?: NecromanceSave, complete?: () => void) {
     const cue = this.cue;
     if (!cue) { complete?.(); return; }
-    if (save && this.canPlaySword(save) && this.sword.play(cue, () => this.feedback(cue, save), complete)) return;
+    const tableau = root.querySelector('.nb-tableau');
+    const unitFor = (id: string | null) => id ? tableau?.querySelector<HTMLElement>(`[data-art-actor="${CSS.escape(id)}"]`) ?? null : null;
+    const actor = unitFor(cue.actorId), target = unitFor(cue.targetId);
+    const contact = () => {
+      if (tableau?.isConnected && this.showMotion && cue.kind === 'hit' && cue.damage !== undefined) {
+        const prevented = this.preventedAt(cue);
+        spawnPopup(target, cue, `−${cue.damage}` + (prevented ? ` / 防護 ${prevented}` : ''), prevented ? 'nb-pop-blocked' : undefined);
+      }
+      if (!tableau || tableau.isConnected) this.feedback(cue, save);
+    };
+    if (save && this.canPlaySword(save) && this.sword.play(cue, contact, complete)) return;
 
     if (this.showMotion) {
-      const unitFor = (id: string | null) => id ? root.querySelector<HTMLElement>(`[data-art-actor="${CSS.escape(id)}"]`) : null;
-      const actor = unitFor(cue.actorId), target = unitFor(cue.targetId);
       const direction = actor && target && target.offsetLeft < actor.offsetLeft ? -1 : 1;
       const shift = (distance: number): Keyframe[] =>
         [{ transform: 'translateX(0)' }, { transform: `translateX(${direction * distance}px)` }, { transform: 'translateX(0)' }];
@@ -119,20 +147,17 @@ export class BattlePlayback {
         setTimeout(() => {
           target.classList.remove('nb-hit-shake', 'nb-hit-flash');
         }, 340);
-        if (cue.damage !== undefined) {
-          spawnPopup(target, `-${cue.damage}`);
-        }
       } else if (cue.kind === 'guard') {
-        spawnPopup(target ?? actor, 'GUARD', 'nb-pop-guard');
+        spawnPopup(target ?? actor, cue, '防護', 'nb-pop-guard');
       } else if (cue.kind === 'interrupt') {
-        spawnPopup(target ?? actor, 'INTERRUPT', 'nb-pop-interrupt');
+        spawnPopup(target ?? actor, cue, '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {
-        spawnPopup(target ?? actor, cue.detail === 'STUN' ? 'STUN' : 'POISON', 'nb-pop-status');
+        spawnPopup(target ?? actor, cue, cue.detail === 'STUN' ? '行動阻害' : '毒', 'nb-pop-status');
       } else if (cue.kind === 'form') {
-        spawnPopup(actor, cue.detail === 'ACTIVE' ? 'DEMON AWAKEN' : 'DEMON RELEASE', 'nb-pop-form');
+        spawnPopup(actor, cue, cue.detail === 'ACTIVE' ? '魔神化' : '魔神化解除', 'nb-pop-form');
       }
     }
-    this.feedback(cue, save);
+    contact();
     if (save && this.showMotion) {
       void this.sword.attach(root, save);
     }

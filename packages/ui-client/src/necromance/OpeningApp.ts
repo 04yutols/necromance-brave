@@ -2,7 +2,7 @@ import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_
 import { getNecromanceOpeningProgress, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
-import { BattlePlayback, committedBattleCues, describeBattleCue } from './BattlePlayback.js';
+import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, explorationPreview, isDepartureDestination, openingCommand, openingError } from './OpeningChoices.js';
@@ -403,7 +403,7 @@ async function commit(operation?: Operation) {
         delete values.returnToMap;
       }
       const toggledPause = operation.kind === 'WORLD_SET_PAUSE';
-      if (!toggledPause) playback.cues = committedBattleCues(before, save, result);
+      if (!toggledPause) playback.record(before, save, result);
       const routineUndead = operation.kind === 'ADVANCE' && before.campaign?.active && before.combat && save.combat?.phase !== 'SETTLED' &&
         (before.combat.depth === campaignThroneApproachRules.defenseDepth || before.combat.depth === campaignFinaleRules.depth) &&
         before.combat.participants.some(actor => actor.id === before.combat!.activeId && actor.role === 'UNDEAD') &&
@@ -440,16 +440,22 @@ async function commit(operation?: Operation) {
         delete values.linkPreset;
         notice = '死霊術の連結配分を更新しました。';
       }
-      else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
+      else if (operation.kind === 'WORLD_USE_MEDICINE' || operation.kind === 'RECOVER') {
+        const previous = before.inventory.resourcesByOwner[before.identity.protagonistId];
+        const current = save.inventory.resourcesByOwner[save.identity.protagonistId];
+        const restored = [current.hp > previous.hp ? `HP +${current.hp - previous.hp}` : '',
+          current.sp > previous.sp ? `SP +${current.sp - previous.sp}` : ''].filter(Boolean);
+        notice = operation.kind === 'WORLD_USE_MEDICINE' ? '主人公の傷を手当てしました。' : '主人公と離散していない死霊のHPとSPを回復しました。';
+        if (restored.length) notice += ' 主人公 ' + restored.join(' / ');
+      }
       else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') notice = '拠点へ帰還しました。傷がある場合は準備で回復できます。';
-      else if (operation.kind === 'RECOVER') notice = '主人公と離散していない死霊のHPとSPを回復しました。';
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPlaySword(save);
         const battleResult=results.read(save).lastBattle;
         notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
         const finalCue = playback.cues.at(-1);
-        if (finalCue && save.combat?.outcome!=='VICTORY') notice += ' ' + describeBattleCue(finalCue, id => {
+        if (finalCue && save.combat?.outcome!=='VICTORY') notice += ' ' + playback.description(finalCue, id => {
           if (id === before.identity.protagonistId) return '主人公';
           return before.actors.undeadById[id]?.name ?? (before.combat?.participants.find(actor => actor.id === id)?.role === 'RESCUE' ? '救援対象' : '敵');
         }, abilityName);

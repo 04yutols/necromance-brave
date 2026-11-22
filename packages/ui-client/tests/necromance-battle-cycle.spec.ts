@@ -46,6 +46,9 @@ for(const [width,height] of [[320,568],[390,844]]){
       await dispatch(page,'[data-command="NRA_HERO_DEFEND"]');await hero(page);
     }
     const before=await stored(page),intent=before.combat!.control!.enemyIntent!;expect(intent).toBeTruthy();
+    await expect(page.locator('[data-intent-target]')).toHaveAttribute('data-intent-target',intent.targetId);
+    await expect(page.locator('[data-target="true"][data-art-actor]')).toHaveAttribute('data-art-actor',intent.targetId);
+    await expect(page.locator('.nb-order [data-enemy-target="true"]')).toHaveAttribute('data-actor-id',intent.targetId);
     await expect(page.locator('[data-intent]')).toContainText('あと '+(intent.resolveAt-before.combat!.count)+' CTB');
     await expect(page.locator('[data-intent-response]')).toContainText('構えを崩せます');
     await expect(cmd(page,'NRA_BIND')).toContainText('12 SP / 敵');
@@ -79,6 +82,43 @@ for(const [width,height] of [[320,568],[390,844]]){
     await proof(page,info,{operations:ops,unchangedInspectionDigest:digest,errors});
   });
 }
+test('the normal field reports the confirmed target and amount of a guarded hit', async ({page}, info) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.addInitScript(() => {
+    const seen: {eventId: string; target: string; popup: string; notice: string}[] = [];
+    Object.defineProperty(window, '__guardedHits', {value:seen});
+    new MutationObserver(records => {
+      for (const record of records) for (const node of record.addedNodes) {
+        if (!(node instanceof HTMLElement) || !node.classList.contains('nb-pop-blocked')) continue;
+        const eventId = node.dataset.reactionEvent!;
+        const target = node.closest<HTMLElement>('[data-art-actor]')!.dataset.artActor!;
+        const notice = document.querySelector(`[data-cue-id="${eventId}"]`)?.textContent ?? '';
+        seen.push({eventId, target, popup:node.textContent ?? '', notice});
+      }
+    }).observe(document, {childList:true, subtree:true});
+  });
+  await start(page, 320, 568);
+  const before = await stored(page);
+  let after = before;
+  for (let i = 0; i < 8 && after.combat!.control!.metrics.prevented === before.combat!.control!.metrics.prevented; i++) {
+    await dispatch(page, '[data-command="NRA_HERO_DEFEND"]');
+    await hero(page);
+    after = await stored(page);
+  }
+  const prevented = after.combat!.control!.metrics.prevented - before.combat!.control!.metrics.prevented;
+  expect(prevented).toBeGreaterThan(0);
+  const reactions = await page.evaluate(() => (window as unknown as {
+    __guardedHits: {eventId: string; target: string; popup: string; notice: string}[]
+  }).__guardedHits);
+  expect(reactions).toHaveLength(1);
+  const [reaction] = reactions;
+  const hit = after.events.outbox.find(event => event.eventId === reaction.eventId)!;
+  expect(hit.kind).toBe('ACTION_RESOLVED');
+  expect(reaction.target).toBe(hit.payload.targetId);
+  expect(reaction.popup).toBe(`−${hit.payload.damage} / 防護 ${prevented}`);
+  expect(reaction.notice).toContain(`防護で ${prevented} 軽減`);
+  await writeFile(info.outputPath('guarded-contact.json'), JSON.stringify({reaction, prevented, hit:hit.payload}, null, 2) + '\n');
+});
 test('normal battle keeps explicit ally targeting and an optional order on the same field',async({page},info)=>{
   test.setTimeout(120000);
   await start(page,320,568);await win(page);
@@ -92,6 +132,9 @@ test('normal battle keeps explicit ally targeting and an optional order on the s
   await page.locator('nav [data-tab="explore"]').click();
   await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
   const before=await stored(page),ally=before.ownership.deployedIds[0];
+  const vitals=page.locator(`[data-art-actor="${ally}"] [data-companion-vitals]`);
+  await expect(vitals).toContainText('HP '+before.inventory.resourcesByOwner[ally].hp);
+  await expect(vitals).toContainText('SP '+before.inventory.resourcesByOwner[ally].sp);
   const opener=page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]');
   await opener.click();
   await expect(cmd(page,'NRA_HERO_GUARD')).toBeDisabled();
@@ -140,6 +183,7 @@ test('defeat offers actual recovery and a new attempt without granting rewards',
   expect((await stored(page)).revision).toBe(revision);
   await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
   const healed=await stored(page);expect(healed.inventory.resourcesByOwner[healed.identity.protagonistId].hp).toBeGreaterThan(0);
+  await expect(page.locator('.no-notice')).toContainText('HP +'+healed.inventory.resourcesByOwner[healed.identity.protagonistId].hp);
   expect(healed.inventory.wallet).toEqual(down.inventory.wallet);expect(healed.ownership.opportunities).toEqual(down.ownership.opportunities);
   await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await hero(page);
   expect((await stored(page)).combat!.encounterId).not.toBe(down.combat!.encounterId);
@@ -162,7 +206,11 @@ test('retreat preserves the acquired individual and uses explicit return before 
     await dispatch(page,'[data-command="NRA_HERO_DEFEND"]');await hero(page);
   }
   const fighting=await stored(page);expect(fighting.actors.undeadById[owned].dispersedExpeditionId).not.toBeNull();
-  await page.locator('.nc-companion-resources summary').click();await expect(page.locator('.nc-companion-resources')).toContainText('離散');
+  const dispersed=page.locator(`[data-art-actor="${owned}"] [data-companion-vitals]`);
+  await expect(dispersed).toContainText('HP 0');
+  await expect(dispersed).toContainText('離散');
+  await expect(page.locator(`.nb-order [data-actor-id="${owned}"]`)).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('dispersed.png')});
   await dispatch(page,'[data-command="retreat"]');const retreated=await stored(page);
   expect(retreated.combat!.outcome).toBe('RETREAT');expect(retreated.expedition.location).toBe('FIELD');
   expect(retreated.inventory.resourcesByOwner).toEqual(fighting.inventory.resourcesByOwner);

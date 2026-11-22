@@ -49,6 +49,8 @@
 
 28. [本番戦闘の技・対象・限定指示](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md)。
 
+29. [本番戦闘の接触・防護・離散と戦場の資源表示](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md)。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh

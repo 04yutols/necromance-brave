@@ -86,9 +86,12 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
         necromanceSilhouette(actor.role, speciesId, isHero && control?.form?.state.kind === 'ACTIVE');
       const resource = save.inventory.resourcesByOwner[actor.id];
       const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
+      const companion = actor.role === 'UNDEAD' || actor.role === 'RESCUE';
+      const dispersed = actor.role === 'UNDEAD' && resource.hp === 0;
+      const enemyTarget = control?.enemyIntent?.targetId === actor.id;
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
         data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"
-        data-down="${resource.hp === 0}" data-tell="${actor.role === 'ENEMY' && !!control?.enemyIntent}" data-target="${control?.enemyIntent?.targetId === actor.id}"
+        data-down="${resource.hp === 0}" data-tell="${actor.role === 'ENEMY' && !!control?.enemyIntent}" data-target="${enemyTarget}"
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}">
         <svg class="nb-silhouette" viewBox="0 0 72 68" aria-hidden="true">
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
@@ -109,9 +112,13 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
             <circle cx="35" cy="39" r="4.5" class="art-sigil-core"/>
           </g>
         </svg>
-        <figcaption title="${esc(name(actor.id))}">${esc(actor.role === 'RESCUE' ? '生者' : name(actor.id))}</figcaption>
+        <figcaption title="${esc(name(actor.id))}">${esc(name(actor.id))}</figcaption>
         <div class="nb-art-hp" role="meter" aria-label="${esc(name(actor.id))}のHP" aria-valuemin="0" aria-valuemax="${actor.stats.maxHp}" aria-valuenow="${resource.hp}">
           <span style="width:${ratio}%"></span></div>
+        ${companion ? `<div class="nc-actor-resources" data-companion-vitals>
+          <span>HP ${resource.hp}</span>
+          ${dispersed ? '<strong>離散</strong>' : actor.role === 'UNDEAD' ? `<span>SP ${resource.sp}</span>` : resource.hp === 0 ? '<strong>戦闘不能</strong>' : ''}
+        </div>` : ''}
       </figure>`;
     }).join('')}
   </div>`;

@@ -1,0 +1,10 @@
+{
+  "firstHitEventId": "N_event_45552e1e9dd47bcb1b83fc450ee37446",
+  "damage": 106,
+  "target": "N_enemy_9b15322f93c31e275ee7c4f1faeaee8f",
+  "reactionAtContact": "−106",
+  "settledHitEventId": "N_event_4f499de2e9c363f6266526029e2776ba",
+  "outcomeAtContact": "勝利",
+  "continuedAfterReload": true,
+  "errors": []
+}
