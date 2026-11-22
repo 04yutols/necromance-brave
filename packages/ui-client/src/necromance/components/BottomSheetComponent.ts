@@ -4,6 +4,7 @@ export interface BottomSheetOptions {
   title: string;
   subtitle?: string;
   contentHtml: string;
+  footerHtml?: string;
   onClose?: () => void;
   maxHeightVh?: number;
   dismissible?: boolean;
@@ -29,13 +30,16 @@ export class BottomSheetComponent {
         </div>
         ${options.dismissible === false ? '' : '<button type="button" class="nb-sheet-close-btn" autofocus>閉じる</button>'}
       </header>
-      <div class="nb-sheet-body">${options.contentHtml}</div>`;
-    this.sheet.querySelector('.nb-sheet-close-btn')?.addEventListener('click', () => this.close());
+      <div class="nb-sheet-body">${options.contentHtml}</div>
+      ${options.footerHtml ? `<footer class="nb-sheet-footer">${options.footerHtml}</footer>` : ''}`;
+    this.sheet.querySelector('.nb-sheet-close-btn')?.addEventListener('click', () => {
+      if (!this.sheet.hasAttribute('aria-busy')) this.close();
+    });
     this.sheet.addEventListener('cancel', event => {
-      if (options.dismissible === false) event.preventDefault();
+      if (options.dismissible === false || this.sheet.hasAttribute('aria-busy')) event.preventDefault();
     });
     this.sheet.addEventListener('click', event => {
-      if (options.dismissible === false || event.target !== this.sheet) return;
+      if (options.dismissible === false || this.sheet.hasAttribute('aria-busy') || event.target !== this.sheet) return;
       const bounds = this.sheet.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right ||
           event.clientY < bounds.top || event.clientY > bounds.bottom) this.close();
@@ -53,6 +57,12 @@ export class BottomSheetComponent {
 
   public getElement(): HTMLDialogElement {
     return this.sheet;
+  }
+
+  public lock(): void {
+    this.sheet.setAttribute('aria-busy', 'true');
+    this.sheet.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    this.sheet.querySelector('[data-sheet-busy]')?.removeAttribute('hidden');
   }
 
   public open(host = document.body, opener: HTMLElement | null = null, scrollContainer: HTMLElement | null = null): void {

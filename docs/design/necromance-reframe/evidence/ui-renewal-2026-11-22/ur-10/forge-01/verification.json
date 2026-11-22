@@ -1,0 +1,118 @@
+{
+  "scope": "UR10_PRODUCTION_FORGE_PREVIEW_COMMIT_AND_RECOVERY",
+  "date": "2026-11-22",
+  "taskStatus": "IN_PROGRESS",
+  "entry": "necromance-opening.html",
+  "openingHtmlSha256": "54850f06bdb15c91fec5a5da2f5138f5f17aea0cb1652add43d2f99f2a77d8b6",
+  "normalFlow": {
+    "seed": 42,
+    "worldId": "e840fcdf-b52b-4b50-b9e8-9ca5ea189ef4",
+    "browserSave": "IndexedDB",
+    "dismantle": {
+      "operation": {
+        "itemId": "N_equip_2c536c672f5d06a032b1f296",
+        "kind": "DISMANTLE_ITEM"
+      },
+      "gain": {
+        "col": 14,
+        "remnants": 1
+      },
+      "beforeRevision": 65,
+      "committedRevision": 66,
+      "selectionCleared": true
+    },
+    "upgrade": {
+      "operation": {
+        "itemId": "N_equip_2ea639b2a5fda9e5f8ac264d",
+        "kind": "UPGRADE_ITEM"
+      },
+      "cost": {
+        "col": 32,
+        "remnants": 1,
+        "nextPlusLevel": 1
+      },
+      "visibleStatDeltas": [
+        {
+          "key": "maxHp",
+          "delta": 14
+        },
+        {
+          "key": "pdef",
+          "delta": 1
+        },
+        {
+          "key": "mdef",
+          "delta": 1
+        }
+      ],
+      "beforeRevision": 66,
+      "committedRevision": 67
+    },
+    "tests": [
+      "VISIBLE_START_AND_NORMAL_BATTLE_DROP",
+      "DISABLED_CONFIRMATION_FOR_INSUFFICIENT_REMNANTS_UNSAFE_POINT_AND_EQUIPPED_DISMANTLE",
+      "CANCEL_LEAVES_THE_SAVE_UNCHANGED_AND_RESTORES_FOCUS",
+      "EXACT_COST_GAIN_AND_STAT_DIFFERENCES",
+      "TWO_IMMEDIATE_CONFIRM_EVENTS_COMMIT_ONCE",
+      "ITEMS_WALLET_AND_UPGRADE_PERSIST_ON_RELOAD",
+      "FORGED_EQUIPMENT_CARRIES_INTO_CONNECTED_REDEPARTURE"
+    ],
+    "conflictRecovery": {
+      "chromium": {
+        "previewRevision": 67,
+        "recoveredRevision": 68,
+        "sameDurableSave": true
+      },
+      "webkit": {
+        "previewRevision": 67,
+        "recoveredRevision": 68,
+        "sameDurableSave": true
+      }
+    }
+  },
+  "layout": {
+    "normalTextViewports": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "upgradeCostMainDeltasAndConfirmInView": true,
+    "textScale200PercentViewport": [
+      320,
+      568
+    ],
+    "textScale200PercentScrollableBodyAndFixedVisibleConfirm": true
+  },
+  "testReports": {
+    "chromium": {
+      "startTime": "2026-11-22T02:43:06.036Z",
+      "duration": 177061.54799999998,
+      "expected": 32,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "startTime": "2026-11-22T02:43:06.877Z",
+      "duration": 155163.057,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "runtimeUnitTests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "rulesComponentDigestsMatchEquipmentBaseline": true,
+  "physicalDeviceTestPerformed": false,
+  "firstPlayReviewPerformed": false,
+  "gameGate": "NOT_READY",
+  "qualityScore": null
+}

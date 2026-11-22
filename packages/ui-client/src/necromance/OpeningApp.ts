@@ -10,6 +10,8 @@ import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel } from './WorldPanel.js';
+import { forgeConfirmation, forgeResult } from './PreparationViews.js';
+import type { ForgeOperation } from './PreparationViews.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
 import {battleResultText} from './ResultsView.js';
@@ -47,6 +49,7 @@ let commands = new Map<string, Operation>();
 let currentPrimaryAction: PrimaryAction | undefined;
 let detailSheet: BottomSheetComponent | undefined;
 let worldSheet: { sheet: BottomSheetComponent; source: string; confirmed: Map<string, Operation> } | undefined;
+let forgeSheet: { sheet: BottomSheetComponent; operation: ForgeOperation } | undefined;
 let storyReturn: { tab: Tab; position: ReturnType<typeof stagePosition> } | undefined;
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
@@ -221,6 +224,7 @@ function render(preserveFocus = false) {
   detailSheet?.close(false);
   detailSheet = undefined;
   worldSheet = undefined;
+  forgeSheet = undefined;
   commands = new Map();
   currentPrimaryAction = undefined;
   const current = save;
@@ -312,6 +316,7 @@ async function commit(operation?: Operation) {
   store.setWorldHidden(document.hidden);
   let play = false;
   let closedStory = false;
+  let committed = false;
   try {
     if (!operation && !save) {
       entryState = 'starting';
@@ -320,6 +325,7 @@ async function commit(operation?: Operation) {
       save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
       entryState = 'ready';
       tSaved = performance.now();
+      committed = true;
     } else if (operation && save) {
       const wasFighting = battleActive();
       const before = save;
@@ -360,8 +366,7 @@ async function commit(operation?: Operation) {
       else if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
       else if (operation.kind === 'EQUIP_ITEM') notice = '装備を変更しました。';
-      else if (operation.kind === 'UPGRADE_ITEM') notice = '装備を強化しました。';
-      else if (operation.kind === 'DISMANTLE_ITEM') notice = '装備を分解しました。';
+      else if (operation.kind === 'DISMANTLE_ITEM') values.forgeItem = '';
       else if (operation.kind === 'ALLOCATE_LINK_POINTS') notice = '死霊連結補正を配分しました。';
       else if (operation.kind === 'WORLD_USE_MEDICINE') notice = '主人公の傷を手当てしました。';
       else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') notice = '拠点へ帰還しました。傷がある場合は準備で回復できます。';
@@ -382,6 +387,7 @@ async function commit(operation?: Operation) {
           operation.choice==='MATERIAL'?'研究素材を採取しました。':'身体を見送りました。';
       }
       resumed = false;
+      committed = true;
     }
   } catch (error) {
     const code = diagnostic(error);
@@ -421,18 +427,42 @@ async function commit(operation?: Operation) {
     } : undefined);
     scheduleAutomaticTurn();
   }
+  return committed;
 }
 
 
 
-function openDetail(opener: HTMLButtonElement, title: string, contentHtml: string, dismissible = true) {
-  const sheet = new BottomSheetComponent({ title, contentHtml, dismissible, onClose: () => {
+function openDetail(opener: HTMLElement, title: string, contentHtml: string, dismissible = true, footerHtml?: string) {
+  const sheet = new BottomSheetComponent({ title, contentHtml, dismissible, footerHtml, onClose: () => {
     if (detailSheet === sheet) detailSheet = undefined;
     if (worldSheet?.sheet === sheet) worldSheet = undefined;
+    if (forgeSheet?.sheet === sheet) forgeSheet = undefined;
   }});
   detailSheet = sheet;
   sheet.open(root, opener, root.querySelector<HTMLElement>('[data-opening-stage]'));
   return sheet;
+}
+
+function openForgePanel(current: NecromanceSave, opener: HTMLButtonElement) {
+  const { forgeAction: kind, forgeItem: itemId } = opener.dataset;
+  if (!itemId || (kind !== 'UPGRADE_ITEM' && kind !== 'DISMANTLE_ITEM')) return;
+  const operation: ForgeOperation = { kind, itemId };
+  const view = forgeConfirmation(current, operation);
+  if (!view) return;
+  const sheet = openDetail(opener, view.title, view.contentHtml, true, view.footerHtml);
+  forgeSheet = { sheet, operation };
+}
+
+async function confirmForge(before: NecromanceSave, { sheet, operation }: NonNullable<typeof forgeSheet>) {
+  const position = stagePosition();
+  sheet.lock();
+  if (!await commit(operation) || !save) return;
+  const selector = operation.kind === 'DISMANTLE_ITEM' ? '[data-select="forgeItem"]' : '[data-forge-action="UPGRADE_ITEM"]';
+  const opener = restoreStage<HTMLElement>(position, selector);
+  if (!opener) return;
+  opener.scrollIntoView({ block: 'nearest' });
+  const result = forgeResult(before, save, operation);
+  openDetail(opener, result.title, result.contentHtml);
 }
 
 function openWorldPanel(opener: HTMLButtonElement, result = '') {
@@ -472,9 +502,9 @@ function stagePosition() {
   };
 }
 
-function restoreStage(position: ReturnType<typeof stagePosition>, focusSelector = '[data-session-settings]') {
+function restoreStage<T extends HTMLElement = HTMLButtonElement>(position: ReturnType<typeof stagePosition>, focusSelector = '[data-session-settings]') {
   const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
-  const opener = root.querySelector<HTMLButtonElement>(focusSelector);
+  const opener = root.querySelector<T>(focusSelector);
   if (stage) {
     stage.querySelectorAll('details').forEach((detail, index) => {
       if (position.disclosures[index] !== undefined) detail.open = position.disclosures[index];
@@ -550,6 +580,10 @@ root.addEventListener('click', event => {
   if (!save) return;
   if (detailSheet) {
     if (!detailSheet.getElement().contains(target)) return;
+    if (forgeSheet?.sheet === detailSheet) {
+      if (target.dataset.forgeCommit === forgeSheet.operation.kind) void confirmForge(save, forgeSheet);
+      return;
+    }
     if (worldSheet?.sheet === detailSheet) {
       if (event.detail < 2) void handleWorldPanel(target, worldSheet);
       return;
@@ -570,6 +604,7 @@ root.addEventListener('click', event => {
   }
   if ('sessionSettings' in target.dataset) { void openSessionSettings(); return; }
   if (target.dataset.openWorld) { void openWorldPanel(target); return; }
+  if (target.dataset.forgeAction) { openForgePanel(save, target); return; }
   if ('storyJournal' in target.dataset) {
     tab = 'quests';
     values.questCategory = 'story';

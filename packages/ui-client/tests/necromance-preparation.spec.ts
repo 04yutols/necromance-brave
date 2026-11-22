@@ -15,6 +15,10 @@ async function click(page:Page,selector:string){const before=await stored(page);
 const route=async(page:Page,id:string)=>click(page,await routeCommitSelector(page,id));
 const prep=(page:Page)=>page.getByRole('combobox',{name:'準備のカテゴリ',exact:true});
 const item=(page:Page)=>page.getByRole('combobox',{name:'比較する武具',exact:true});
+const workbench=(page:Page)=>page.locator('[data-forge-disclosure="forgeWorkbench"]');
+const forgeAction=(page:Page,kind:string)=>workbench(page).locator(`[data-forge-action="${kind}"]`);
+const forgeResources=(col:number,remnants:number)=>`${col} Col / 研究残滓 ${remnants}`;
+const forgeWallet=(save:NecromanceSave)=>forgeResources(save.inventory.wallet.col,save.inventory.wallet.researchRemnants);
 async function finish(page:Page){for(let i=0;i<80;i++){
   await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');const s=await stored(page);
   if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');return;}
@@ -47,15 +51,38 @@ async function enable(page:Page){
 }
 async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){await page.screenshot({path:info.outputPath('screen.png')});await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:await stored(page)},null,2)+'\n');}
 for(const [width,height] of [[320,568],[390,844]]){
-  test(`normal full cycle keeps forged gear roster and connected continuation at ${width}`,async({page},info)=>{
+  test(`normal full cycle keeps forged gear roster and connected continuation at ${width}`,async({page,context},info)=>{
     test.setTimeout(180000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);
     await page.locator('[data-result-open]').click();await page.locator('[data-result-go="equipment"]').click();
     const migration=await enable(page),revision=migration.after.revision;await writeFile(info.outputPath('archived-pre-equipment.json'),migration.oldRaw);
     for(const slot of NECROMANCE_EQUIPMENT_SLOTS){await page.locator('[data-slot-switch="'+slot+'"]').click();await expect(page.locator('[data-slot-switch="'+slot+'"]')).toHaveAttribute('aria-pressed','true');expect((await stored(page)).revision).toBe(revision);}
-    await page.locator('[data-slot-switch="WEAPON"]').click();await expect(page.locator('[data-run="upgrade-item"]')).toBeDisabled();
-    await expect(page.locator('[data-run="dismantle-item"]')).toBeDisabled();await page.screenshot({path:info.outputPath('five-slots.png')});
+    await page.locator('[data-slot-switch="WEAPON"]').click();
+    await workbench(page).locator('summary').first().click();
+    await forgeAction(page,'DISMANTLE_ITEM').click();
+    const protectedPanel=page.getByRole('dialog',{name:'武具を分解'});
+    await expect(protectedPanel.getByRole('button',{name:'分解する'})).toBeDisabled();
+    await expect(protectedPanel).toContainText('装着中の装備は分解できません。');
+    await page.keyboard.press('Escape');
+    await expect(forgeAction(page,'DISMANTLE_ITEM')).toBeFocused();
+    await forgeAction(page,'UPGRADE_ITEM').click();
+    const emptyWalletPanel=page.getByRole('dialog',{name:'武具を強化'});
+    await expect(emptyWalletPanel.getByRole('button',{name:'強化する'})).toBeDisabled();
+    await expect(emptyWalletPanel).toContainText('研究残滓が足りません。');
+    await expect(emptyWalletPanel.getByRole('table',{name:'武具の主な能力差'})).toBeVisible();
+    await emptyWalletPanel.getByRole('button',{name:'閉じる'}).click();
+    await workbench(page).locator('summary').first().click();
+    expect(await stored(page)).toEqual(migration.after);
+    await page.screenshot({path:info.outputPath('five-slots.png')});
     await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await expect(page.locator('.nb-frame-footer [data-primary-action]')).toHaveText('拠点へ帰還する');await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');
-    const fieldRevision=(await stored(page)).revision;await expect(page.locator('[data-run="upgrade-item"]')).toBeDisabled();await expect(page.locator('.nc-forge')).toContainText('安全点');expect((await stored(page)).revision).toBe(fieldRevision);
+    const field=await stored(page);
+    await workbench(page).locator('summary').first().click();
+    await forgeAction(page,'UPGRADE_ITEM').click();
+    const fieldPanel=page.getByRole('dialog',{name:'武具を強化'});
+    await expect(fieldPanel.getByRole('button',{name:'強化する'})).toBeDisabled();
+    await expect(fieldPanel).toContainText('安全点');
+    await fieldPanel.getByRole('button',{name:'閉じる'}).click();
+    await workbench(page).locator('summary').first().click();
+    expect(await stored(page)).toEqual(field);
     await page.locator('nav [data-tab="explore"]').click();await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await finish(page);
     const won=await stored(page),drop=projectNecromanceResults(won).lastBattle!.drops[0].item;
     const body=won.ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_MATERIAL');await route(page,'return');
@@ -135,22 +162,123 @@ for(const [width,height] of [[320,568],[390,844]]){
     await prep(page).selectOption('equipment');
     await page.locator('[data-slot-switch="'+drop.slot+'"]').click();
     await item(page).selectOption(oldEquipped);const prior=await stored(page),oldItem=prior.inventory.equipment!.items.find(i=>i.id===oldEquipped)!,gain=NecromanceEquipmentRules.dismantleValue(oldItem);
-    await page.locator('[data-forge-disclosure="forgeWorkbench"] > summary').click();
-    await expect(page.locator('.nc-forge')).toContainText(gain.col+' Col・研究残滓 '+gain.remnants);await click(page,'[data-run="dismantle-item"]');
+    await workbench(page).locator('summary').first().click();
+    await forgeAction(page,'DISMANTLE_ITEM').click();
+    const dismantle=page.getByRole('dialog',{name:'武具を分解'});
+    await expect(dismantle.locator('.nc-forge-target')).toContainText(oldItem.name);
+    await expect(dismantle).toContainText('この武具は所持品からなくなります。');
+    await expect(dismantle.locator('[data-forge-gain]')).toHaveText(forgeResources(gain.col,gain.remnants));
+    await expect(dismantle.locator('[data-forge-balance]')).toHaveText(forgeWallet(prior));
+    await page.screenshot({path:info.outputPath('forge-dismantle-confirm.png')});
+    await dismantle.getByRole('button',{name:'閉じる'}).click();
+    await expect(forgeAction(page,'DISMANTLE_ITEM')).toBeFocused();
+    expect(await stored(page)).toEqual(prior);
+    await forgeAction(page,'DISMANTLE_ITEM').click();
+    await click(page,'[data-forge-commit="DISMANTLE_ITEM"]');
     const disassembled=await stored(page);expect(disassembled.inventory.equipment!.items.some(i=>i.id===oldEquipped)).toBe(false);
+    expect(disassembled.inventory.equipment!.items).toHaveLength(prior.inventory.equipment!.items.length-1);
     expect(disassembled.inventory.wallet.col-prior.inventory.wallet.col).toBe(gain.col);expect(disassembled.inventory.wallet.researchRemnants-prior.inventory.wallet.researchRemnants).toBe(gain.remnants);
-    await expect(item(page)).toHaveValue(drop.id);const cost=NecromanceEquipmentRules.upgradeCost(drop),beforeUpgrade=await stored(page);
-    await page.locator('[data-run="upgrade-item"]').scrollIntoViewIfNeeded();await expect(page.locator('[data-forge-upgrade-cost]')).toContainText(cost.col+' Col・研究残滓 '+cost.remnants);
-    await expect(page.locator('[data-forge-upgrade-cost]')).toBeInViewport();await page.screenshot({path:info.outputPath('upgrade-cost.png')});
-    await click(page,'[data-run="upgrade-item"]');const upgraded=await stored(page),newItem=upgraded.inventory.equipment!.items.find(i=>i.id===drop.id)!;
-    expect(newItem).toEqual(NecromanceEquipmentRules.buildItem({...drop,plusLevel:cost.nextPlusLevel}));
+    expect(disassembled.receipts.commands.at(-1)?.operation).toEqual({kind:'DISMANTLE_ITEM',itemId:oldEquipped});
+    const dismantleResult=page.getByRole('dialog',{name:'分解しました'});
+    await expect(dismantleResult.locator('.nc-forge-target')).toContainText(oldItem.name);
+    await expect(dismantleResult.locator('[data-forge-balance]')).toHaveText(forgeWallet(disassembled));
+    await page.screenshot({path:info.outputPath('forge-dismantle-result.png')});
+    await dismantleResult.getByRole('button',{name:'閉じる'}).click();
+    await expect(item(page)).toBeFocused();
+    await expect(item(page)).toHaveValue('');
+    await expect(item(page).locator(`option[value="${oldEquipped}"]`)).toHaveCount(0);
+    await expect(forgeAction(page,'UPGRADE_ITEM')).toHaveCount(0);
+    await item(page).selectOption(drop.id);
+    const cost=NecromanceEquipmentRules.upgradeCost(drop),beforeUpgrade=await stored(page);
+    const next=NecromanceEquipmentRules.buildItem({...drop,plusLevel:cost.nextPlusLevel});
+    await forgeAction(page,'UPGRADE_ITEM').click();
+    const upgrade=page.getByRole('dialog',{name:'武具を強化'});
+    await expect(upgrade.locator('.nc-forge-target')).toContainText(drop.name);
+    await expect(upgrade.locator('.nc-forge-target')).toContainText(`+${drop.plusLevel} → +${next.plusLevel}`);
+    await expect(upgrade.locator('[data-forge-cost]')).toHaveText(forgeResources(cost.col,cost.remnants));
+    await expect(upgrade.locator('[data-forge-balance]')).toHaveText(forgeWallet(beforeUpgrade));
+    const forgeDeltas=await upgrade.locator('[data-gear-stat]').evaluateAll(rows=>rows.map(row=>({
+      key:(row as HTMLElement).dataset.gearStat!,
+      delta:Number(row.querySelector<HTMLElement>('[data-gear-delta]')!.dataset.gearDelta),
+    })));
+    expect(forgeDeltas.length).toBeGreaterThan(0);
+    for(const {key,delta} of forgeDeltas){
+      const stat=key as keyof typeof drop.stats;
+      expect(delta).toBe(next.stats[stat]-drop.stats[stat]);
+    }
+    const confirmUpgrade=upgrade.getByRole('button',{name:'強化する'});
+    for (const control of [upgrade.locator('[data-forge-cost]'),upgrade.locator('.nc-gear-deltas'),confirmUpgrade]) {
+      await expect(control).toBeInViewport({ratio:1});
+    }
+    await page.screenshot({path:info.outputPath('forge-upgrade-confirm.png')});
+    const upgradeDetails=upgrade.getByText('武具の18能力を比べる',{exact:true});
+    await upgradeDetails.click();
+    await expect(upgrade.locator('.nc-prep-table tbody tr')).toHaveCount(18);
+    await upgradeDetails.click();
+    if(width===320){
+      await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+      const body=upgrade.locator('.nb-sheet-body');
+      expect(await body.evaluate(el=>el.scrollWidth<=el.clientWidth && el.scrollHeight>el.clientHeight)).toBe(true);
+      expect(await upgrade.getByRole('heading').evaluate(el=>
+        el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight)+1,
+      )).toBe(true);
+      await expect(confirmUpgrade).toBeInViewport({ratio:1});
+      await body.evaluate(el=>{el.scrollTop=el.scrollHeight;});
+      await confirmUpgrade.click({trial:true});
+      await expect(confirmUpgrade).toBeInViewport({ratio:1});
+      await page.screenshot({path:info.outputPath('forge-upgrade-text-200.png')});
+      await page.evaluate(()=>{document.documentElement.style.fontSize='';});
+    }
+    expect(await stored(page)).toEqual(beforeUpgrade);
+    await confirmUpgrade.evaluate((button:HTMLButtonElement)=>{button.click();button.click();});
+    const upgradeResult=page.getByRole('dialog',{name:'強化しました'});
+    await expect(upgradeResult).toBeVisible();
+    const upgraded=await stored(page),newItem=upgraded.inventory.equipment!.items.find(i=>i.id===drop.id)!;
+    expect(upgraded.revision).toBe(beforeUpgrade.revision+1);
+    expect(upgraded.receipts.commands.at(-1)?.operation).toEqual({kind:'UPGRADE_ITEM',itemId:drop.id});
+    expect(newItem).toEqual(next);
     expect(beforeUpgrade.inventory.wallet.col-upgraded.inventory.wallet.col).toBe(cost.col);expect(beforeUpgrade.inventory.wallet.researchRemnants-upgraded.inventory.wallet.researchRemnants).toBe(cost.remnants);
-    await expect(page.locator('[data-run="dismantle-item"]')).toBeDisabled();
+    expect(upgraded.inventory.resourcesByOwner).toEqual(beforeUpgrade.inventory.resourcesByOwner);
+    await expect(upgradeResult.locator('[data-forge-balance]')).toHaveText(forgeWallet(upgraded));
+    await expect(upgradeResult.locator('.nc-forge-target')).toContainText(`+${drop.plusLevel} → +${next.plusLevel}`);
+    await page.screenshot({path:info.outputPath('forge-upgrade-result.png')});
+    await upgradeResult.getByRole('button',{name:'閉じる'}).click();
+    await expect(forgeAction(page,'UPGRADE_ITEM')).toBeFocused();
+    await expect(item(page)).toHaveValue(drop.id);
+    await expect(forgeAction(page,'DISMANTLE_ITEM')).toHaveAttribute('data-forge-item',drop.id);
+    const other = width===320 ? await context.newPage() : undefined;
+    if(other){
+      await other.goto('/necromance-opening.html');
+      await other.locator('nav [data-tab="prep"]').click();
+      await prep(other).selectOption('equipment');
+      await other.locator('[data-slot-switch="WEAPON"]').click();
+      await workbench(other).locator('summary').first().click();
+      await forgeAction(other,'UPGRADE_ITEM').click();
+      await expect(other.locator('[data-forge-commit="UPGRADE_ITEM"]')).toBeEnabled();
+      await page.bringToFront();
+    }
     await page.locator('nav [data-tab="roster"]').click();const undeadId=upgraded.ownership.ownedIds[0];await page.locator('[data-roster-inspect="'+undeadId+'"]').click();
     const policy=page.getByRole('combobox',{name:'個体の方針',exact:true}),nextPolicy=(await policy.inputValue())==='GUARD'?'DISRUPT':'GUARD';
     const beforePolicy=await stored(page);await policy.selectOption(nextPolicy);expect((await stored(page)).revision).toBe(beforePolicy.revision);await click(page,'[data-run="policy"]');
-    expect((await stored(page)).actors.undeadById[undeadId].policy).toBe(nextPolicy);await page.reload();
-    const resumed=await stored(page);expect(resumed.inventory.equipment).toEqual(upgraded.inventory.equipment);expect(resumed.actors.undeadById[undeadId].policy).toBe(nextPolicy);
+    expect((await stored(page)).actors.undeadById[undeadId].policy).toBe(nextPolicy);
+    let conflictRecovery;
+    if(other){
+      const durable=await stored(page);
+      await other.bringToFront();
+      await other.locator('[data-forge-commit="UPGRADE_ITEM"]').click();
+      await expect(other.getByText('別のタブで進行が更新されました。')).toBeVisible();
+      await expect(other.locator('[data-forge-result]')).toHaveCount(0);
+      await other.getByRole('button',{name:'保存を読み直す'}).click();
+      await expect(other.locator('nav [data-tab="home"]')).toBeVisible();
+      expect(await stored(other)).toEqual(durable);
+      conflictRecovery = { previewRevision:upgraded.revision, recoveredRevision:durable.revision, sameDurableSave:true };
+      await other.close();
+    }
+    await page.reload();
+    const resumed=await stored(page);expect(resumed.inventory.equipment).toEqual(upgraded.inventory.equipment);expect(resumed.inventory.wallet).toEqual(upgraded.inventory.wallet);expect(resumed.actors.undeadById[undeadId].policy).toBe(nextPolicy);
+    await writeFile(info.outputPath('forge-proof.json'),JSON.stringify({
+      prior,disassembled,beforeUpgrade,upgraded,resumed,cost,gain,forgeDeltas,conflictRecovery,
+    },null,2)+'\n');
     expect((await record(page)).archives.some(a=>a.raw===migration.oldRaw)).toBe(true);expect(errors).toEqual([]);
     await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');expect(await page.locator('.nc-forge').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     await page.locator('nav [data-tab="roster"]').click();

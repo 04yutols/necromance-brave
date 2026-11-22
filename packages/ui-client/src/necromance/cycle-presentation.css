@@ -188,6 +188,22 @@
 #nb-opening .nc-gear-deltas [data-gear-delta^="-"] { color:#f3ba9a; }
 #nb-opening .nc-gear-comparison [data-run="equip-item"] { min-height:44px; width:100%; background:#d5b779; color:#182126; font-weight:700; }
 #nb-opening .nc-forge [data-forge-disclosure] { padding:0 8px; border:1px solid var(--nc-line); border-radius:6px; min-width:0; overflow-wrap:anywhere; }
+#nb-opening .nc-forge-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+#nb-opening .nc-forge-actions button, #nb-opening [data-forge-commit] { width:100%; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-forge-target small { display:block; color:var(--nc-green); }
+#nb-opening .nb-bottom-sheet:has(.nc-forge-sheet) .nb-sheet-header { gap:6px; padding-inline:10px; }
+#nb-opening .nb-bottom-sheet:has(.nc-forge-sheet) .nb-sheet-title { font-size:1rem; }
+#nb-opening .nc-forge-sheet { display:grid; gap:8px; min-width:0; }
+#nb-opening .nc-forge-sheet p, #nb-opening .nc-forge-sheet dl { margin:0; }
+#nb-opening .nc-forge-sheet dl { padding:6px 8px; border:1px solid #536660; border-radius:5px; background:#203332; }
+#nb-opening .nc-forge-sheet dl div { grid-template-columns:minmax(0,2fr) minmax(0,3fr); font-variant-numeric:tabular-nums; }
+#nb-opening .nc-forge-sheet dt { color:var(--nc-green); }
+#nb-opening .nc-forge-sheet .nc-gear-deltas { font-size:.875rem; }
+#nb-opening .nc-forge-sheet summary { min-height:44px; align-content:center; }
+#nb-opening .nc-forge-confirm { display:grid; gap:5px; padding:6px 14px 10px; border-top:1px solid #405358; }
+#nb-opening .nc-forge-confirm p { margin:0; overflow-wrap:anywhere; }
+#nb-opening [data-forge-commit]:enabled { background:#d5b779; color:#182126; font-weight:700; }
+#nb-opening [data-forge-commit="DISMANTLE_ITEM"]:enabled { background:#794636; border-color:#bb8068; color:#fff1e2; }
 #nb-opening .nc-result-card, #nb-opening .nc-result-history, #nb-opening .nc-battle-result { background:#18292d; border-color:#52605b; box-shadow:none; }
 #nb-opening .nc-choice-list { gap:8px; }
 #nb-opening button.nc-choice { border-radius:6px; background:#1a2c31; padding:10px; gap:5px; }
