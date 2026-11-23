@@ -57,6 +57,8 @@ const panel = (content: string) => '<section class="no-panel">' + content + '</s
 const controls = (...content: string[]) => '<div class="no-controls">' + content.join('') + '</div>';
 const detail = (label: string, value: string) => `<p><small>${esc(label)}</small> ${esc(value)}</p>`;
 const goal = (save: NecromanceSave) => '<div class="no-objective">' + detail('現在の目的', objective(save)) + '</div>';
+const equipmentStatus = (save: NecromanceSave) => save.inventory.equipment ? '装着・強化' :
+  save.story?.results.NBO_RETURN ? '装備と解放条件を見る' : '初回の調査と帰還で解放';
 const noFee = '費用なし。安全点で確定できます。';
 
 const statLabels = ['HP', 'SP', '攻撃', '防御', '速度', '技量'];
@@ -194,7 +196,7 @@ function roster(save: NecromanceSave, values: Selections, button: Button) {
 }
 
 function preparation(save: NecromanceSave, values: Selections, button: Button) {
-  const categories: Option[] = [['formation', '編成'], ['training', '技と訓練'], ['loadout', '技の装着'], ['weapon', '武器と能力'], ['recovery', '回復'], ['world', '世界時間'], ['equipment', '武具・鍛冶'], ['growth', '勇者と死霊術の成長']];
+  const categories: Option[] = [['formation', '編成'], ['training', '技と訓練'], ['loadout', '技の装着'], ['weapon', '武器と能力'], ['recovery', '回復'], ['world', '世界時間'], ['equipment', '装備・鍛冶'], ['growth', '勇者と死霊術の成長']];
   if (save.world?.contact) categories.push(['supply', '補給']);
   if (hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && save.inventory.equipment) {
     categories.push(['link', '死霊連結']);
@@ -547,7 +549,8 @@ function departureMap(save: NecromanceSave, values: Selections) {
   const progress = getNecromanceOpeningProgress(save);
   const choices = explorationChoices(save);
   const destinations = choices.filter(isDepartureDestination);
-  const selected = destinations.find(choice => choice.id === values.mapDestination);
+  const selected = values.mapDestination ? destinations.find(choice => choice.id === values.mapDestination) :
+    destinations.length === 1 ? destinations[0] : undefined;
   const title = selected ? departureDestinationTitle(save, selected) : values.mapDestinationName;
   const selectionReason = selected ? unavailable(save, selected.operation) :
     title ? 'この行き先へは今は出発できません。出発できる地点を選んでください。' : '';
@@ -568,12 +571,13 @@ function departureMap(save: NecromanceSave, values: Selections) {
     ${selectionReason ? `<p role="status">${esc(selectionReason)}</p>` : ''}
     </section>` : '';
   const preparation = `<div class="nc-map-preparation" aria-label="出発前の準備">
-    <button type="button" data-map-preparation="prep">武具・道具</button>
+    <button type="button" data-map-preparation="prep">装備・鍛冶</button>
     <button type="button" data-map-preparation="roster">死霊の編成</button>
     <button type="button" data-map-preparation="growth">成長</button></div>`;
   const other = choices.filter(choice => !isDepartureDestination(choice)).map(choice => {
     const reason = unavailable(save, choice.operation);
-    return `<button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
+    return `<p>${esc(choice.description)}</p>
+      <button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
       ${reason ? `<p>${esc(reason)}</p>` : ''}`;
   }).join('');
   const html = `<section class="nc-departure-map" aria-label="マップ">
@@ -588,8 +592,8 @@ function departureMap(save: NecromanceSave, values: Selections) {
         }).join('')}
       </ul>
     </div>
-    ${details}${preparation}${worldEntry(save, 'map')}
     ${other ? `<div class="nc-map-actions">${other}</div>` : ''}
+    ${details}${preparation}${worldEntry(save, 'map')}
     </section>${departureSummary(save)}`;
   const primaryAction: PrimaryAction | undefined = selected && !selectionReason ?
     { id: 'depart-map', label: '出発する', operation: selected.operation } :
@@ -607,26 +611,25 @@ function exploration(save: NecromanceSave, values: Selections, button: Button, r
     const layout = ['D1_GATE', 'D1_SIDE_SHELL', 'D1_SIDE_WISP', 'D1_SAFE'];
     choices.sort((a, b) => layout.indexOf(a.id) - layout.indexOf(b.id));
   }
+  const nextChoiceId = recommendedExplorationChoice(save, choices)?.id;
   const routes: RouteChoiceItem[] = choices.map(item => {
     const preview = explorationPreview(save, item.operation);
     const route: RouteChoiceItem = {
       id: item.id, title: item.title, label: item.label, kind: explorationKind(save, item), description: item.description,
       reason: preview.reason,
+      recommended: item.id === nextChoiceId && !preview.reason,
       timeLabel: preview.ticks === null ? '' : preview.ticks > 0 ? '世界時間 +' + preview.ticks + ' tick' : '世界時間の経過なし',
     };
     if (item.operation.kind === 'OPENING_MOVE') {
       route.marker = 'path';
-      route.label = item.title;
       route.discovery = save.expedition.visitedSiteIds?.some(siteId => siteId === item.id) ? '訪問済み' : '未踏';
     } else if (item.operation.kind === 'OPENING_INVESTIGATE') {
       route.marker = 'inspect';
-      if (item.id === 'SURVEY_STREET') route.label = '瓦礫を調べる';
     } else if (item.operation.kind === 'OPENING_ENCOUNTER') {
       const encounter = NecromanceOpeningRules.encounter(item.operation.definitionId);
       const speciesId = encounter.origin === 'UNKNOWN' ? undefined : encounter.speciesId;
       const shape = necromanceSilhouette('ENEMY', speciesId);
       route.marker = 'encounter';
-      route.label = item.title + 'に近づく';
       route.art = '<svg class="nc-field-enemy" viewBox="0 0 72 68" aria-hidden="true">' + shapes[shape] + '</svg>';
     }
     return route;
@@ -783,8 +786,9 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       content = away ? awayNotice : `<section class="nc-home" aria-label="拠点での準備">
         ${goal(save)}
         ${save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION ? button('upgrade-cycle', '冒険の最新版へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION }) : ''}
-        <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">マップ</button>
-          <button type="button" data-tab="prep" data-prep-category="equipment">武具・道具</button><button type="button" data-tab="roster">死霊の編成</button></div>
+        <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">マップから出発</button>
+          <button type="button" data-tab="prep" data-prep-category="equipment"><strong>装備・鍛冶</strong><small>${equipmentStatus(save)}</small></button>
+          <button type="button" data-tab="roster"><strong>死霊の編成</strong><small>出撃 ${save.ownership.deployedIds.length}体</small></button></div>
         ${worldEntry(save, 'hub')}
         ${localStory(story, siteId, button)}
         ${sceneryBanner(save)}
@@ -812,7 +816,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     </section>`:'';
   const lastJourney=results.journeys.at(-1);
   const reportCard=tab==='home'&&atDepartureHub(save)&&lastJourney?journeyResultCard(lastJourney):'';
-  const equipmentScreen = tab === 'prep' && values.prepCategory === 'equipment' && Boolean(save.inventory.equipment);
+  const equipmentScreen = tab === 'prep' && values.prepCategory === 'equipment';
   const growthScreen = tab === 'prep' && (values.prepCategory === 'growth' || values.prepCategory === 'link');
   const choosingBody = tab === 'explore' && progress.pendingAcquisitions.length > 0;
   const compactStageTitle = equipmentScreen || growthScreen || tab === 'roster' || choosingBody;
@@ -833,7 +837,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}">
       <header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
-        <h1 tabindex="-1" class="nb-stage-title">${tab === 'roster' ? '死霊の編成' : equipmentScreen ? '武具と鍛冶' : growthScreen ? '成長' : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
+        <h1 tabindex="-1" class="nb-stage-title">${tab === 'roster' ? '死霊の編成' : equipmentScreen ? '装備・鍛冶' : growthScreen ? '成長' : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
       </header>
       <div role="status" class="no-notice" ${visibleNotice ? '' : 'hidden'}>${esc(visibleNotice)}</div>
       ${bindingResult}

@@ -225,6 +225,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(item(page).locator(`option[value="${oldEquipped}"]`)).toHaveCount(0);
     await expect(forgeAction(page,'UPGRADE_ITEM')).toHaveCount(0);
     await item(page).selectOption(drop.id);
+    await expect(forgeAction(page,'UPGRADE_ITEM')).toBeVisible();
     const cost=NecromanceEquipmentRules.upgradeCost(drop),beforeUpgrade=await stored(page);
     const next=NecromanceEquipmentRules.buildItem({...drop,plusLevel:cost.nextPlusLevel});
     await forgeAction(page,'UPGRADE_ITEM').click();

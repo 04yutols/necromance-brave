@@ -19,7 +19,7 @@ const suites = {
   preparation: { files: ['necromance-preparation.spec.ts'], tests: 4, scope: 'VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW', timeout: 420000 },
   results: { files: ['necromance-results.spec.ts'], tests: 7, scope: 'VISIBLE_BINDING_AND_BASE_RECOVERY_WITH_SEPARATE_EQUIPMENT_REPLAY', timeout: 420000 },
   'battle-cycle': { files: ['necromance-battle-cycle.spec.ts'], tests: 10, scope: 'VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE', timeout: 420000 },
-  exploration: { files: ['necromance-exploration.spec.ts'], tests: 4, scope: 'VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE' },
+  exploration: { files: ['necromance-exploration.spec.ts'], tests: 5, scope: 'VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE' },
   'cycle-input': { files: ['necromance-cycle-input.spec.ts'], tests: 6, scope: 'VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY' },
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 410000 },

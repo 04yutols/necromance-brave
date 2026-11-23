@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-23-ur14-start-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-23-ur14-owner-navigation-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,10 +29,11 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-同じWi-Fiで現行ビルドをiPhone Safariへ配信して本人の一周を記録し、初見・戦術・長時間の評価を進める
+修正を反映した別の試遊URLで、拠点から装備を開き、マップから初戦まで迷わず進めるかをiPhone Safariで再確認する。初見・戦術・長時間の評価も続ける
 
 残件:
 
+- 本人の初回試遊で出発・探索・装備に問題を観測。修正した版で同じ端末の導線と一周を確認する
 - iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する
 - 専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する
 - 物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける
@@ -42,6 +43,8 @@
 
 - [evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md](evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md)
 - [evidence/ui-renewal-2026-11-23/ur-14/owner-01/portal-transport.json](evidence/ui-renewal-2026-11-23/ur-14/owner-01/portal-transport.json)
+- [evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/review.md](evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/review.md)
+- [evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/verification.json](evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/verification.json)
 
 ## 判定の範囲
 

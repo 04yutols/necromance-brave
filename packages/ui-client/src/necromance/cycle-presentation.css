@@ -60,6 +60,8 @@
 #nb-opening .nc-hero-portrait[data-portrait-kind="pixel"] > svg { visibility:hidden; }
 #nb-opening .nc-home-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 #nb-opening .nc-home-actions > button:first-child { grid-column:1/-1; min-height:48px; border-color:#c3a875; background:#d5b779; color:#172126; font-size:0.9375rem; }
+#nb-opening .nc-home-actions > button:not(:first-child) { display:grid; align-content:center; gap:2px; min-height:54px; padding:5px; white-space:normal; }
+#nb-opening .nc-home-actions small { color:var(--nc-green); }
 #nb-opening .nc-home .no-objective { border-color:#655a43; background:#282c28; padding:10px; box-shadow:none; }
 #nb-opening .nc-home .no-objective p { font-size:0.875rem; }
 #nb-opening .nc-home .no-objective small { display:block; margin-bottom:4px; }
@@ -105,6 +107,8 @@
 #nb-opening .nc-map-preparation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 #nb-opening .nc-map-preparation button, #nb-opening .nc-map-actions button { min-height:44px; padding:5px 8px; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-map-actions { display:grid; gap:6px; }
+#nb-opening .nc-map-actions p { margin:0; }
+#nb-opening .nc-map-actions button:enabled { color:#182126; background:#d5b779; border-color:#edcf96; font-weight:700; }
 #nb-opening[data-opening-entry] {
   width:min(100%,480px);
   grid-template-rows:minmax(0,1fr);
@@ -333,6 +337,7 @@
 #nb-opening .nc-field-marker button[data-route-detail] { min-width:44px; background:#102222ed; }
 #nb-opening .nc-field-marker[data-field-marker="inspect"] button[data-route-choice], #nb-opening .nc-field-marker[data-field-marker="inspect"] [data-run] { border-color:#d4b678; background:#332e22f5; }
 #nb-opening .nc-field-marker[data-field-marker="encounter"] button[data-route-choice], #nb-opening .nc-field-marker[data-field-marker="encounter"] [data-run] { border-color:#c47e72; background:#362729f5; }
+#nb-opening .nc-field-marker button[data-field-next] { outline:2px solid #edcf96; outline-offset:-2px; }
 #nb-opening .nc-field-enemy { width:52px; height:40px; margin:-8px 4px -3px 0; align-self:center; fill:#c38d83; }
 #nb-opening .nc-field-enemy .art-metal { fill:#f6c2a1; }
 #nb-opening .nc-field-enemy .art-line, #nb-opening .nc-field-enemy .art-rib, #nb-opening .nc-field-enemy .art-light { fill:none; stroke:#2b2428; stroke-width:2; }

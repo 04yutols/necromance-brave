@@ -43,6 +43,51 @@ async function prepare(page:Page){
 }
 async function screenshot(page:Page,info:TestInfo,name:string){await page.screenshot({path:info.outputPath(name+'.png')});}
 
+test('the owner review viewport exposes equipment, the departure route and the first encounter', async ({page}, info) => {
+  await page.setViewportSize({width:402,height:666});
+  await page.goto('/necromance-opening.html');
+  await page.getByRole('button', {name:'冒険を始める',exact:true}).click();
+  const equipment = page.getByRole('button', {name:/^装備・鍛冶/});
+  await expect(equipment).toBeInViewport({ratio:1});
+  const initial = await stored(page);
+  await screenshot(page,info,'hub');
+  await equipment.click();
+  const forge = page.getByRole('region', {name:'武具と鍛冶の案内'});
+  await expect(forge).toContainText('現在の武器は深度 ' + initial.inventory.weapon.depth);
+  await expect(forge).toContainText('王都の調査を終えて拠点に帰ると');
+  await expect(forge.getByRole('button',{name:'装備・鍛冶を始める'})).toHaveCount(0);
+  await screenshot(page,info,'equipment-before-unlock');
+  expect(await stored(page)).toEqual(initial);
+
+  await page.getByRole('navigation').getByRole('button',{name:'拠点',exact:true}).click();
+  await page.getByRole('button',{name:'マップから出発',exact:true}).click();
+  const begin = page.getByRole('button',{name:'王都への旅を始める',exact:true});
+  await expect(begin).toBeInViewport({ratio:1});
+  expect(await stored(page)).toEqual(initial);
+  await begin.click();
+  const destination = page.getByRole('button',{name:/王都の入口/});
+  await expect(destination).toHaveAttribute('aria-pressed','true');
+  const depart = page.getByRole('button',{name:'出発する',exact:true});
+  await expect(depart).toBeInViewport({ratio:1});
+  const beforeDeparture = await stored(page);
+  expect(beforeDeparture.expedition.siteId).toBe('B0');
+  await screenshot(page,info,'map-selected');
+  await depart.click();
+  const field = page.getByRole('region',{name:'現地の風景'});
+  const approach = field.getByRole('button',{name:/に近づく$/});
+  await expect(approach).toHaveAttribute('data-field-next','');
+  await expect(approach).toBeInViewport({ratio:1});
+  expect((await stored(page)).revision).toBe(beforeDeparture.revision + 1);
+  await screenshot(page,info,'field-action');
+  await approach.click();
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');
+  const save = await stored(page);
+  expect(save.expedition.siteId).toBe('D1_ENTRY');
+  expect(save.receipts.commands.map(command => command.operation.kind).filter(kind => kind !== 'ADVANCE'))
+    .toEqual(['OPENING_BEGIN','OPENING_MOVE','OPENING_ENCOUNTER']);
+  await writeFile(info.outputPath('proof.json'),JSON.stringify({scope:'OWNER_VIEWPORT_SIMULATION',width:402,height:666,save},null,2));
+});
+
 for(const [width,height] of [[320,568],[390,844]]){
   test(`visible opening map progresses to the next region at ${width}`,async({page},info)=>{
     test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));

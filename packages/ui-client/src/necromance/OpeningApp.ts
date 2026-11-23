@@ -745,7 +745,7 @@ root.addEventListener('click', event => {
   if (entryState !== 'ready') return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
-  if (detailSheet) {
+  if (detailSheet?.getElement().open) {
     if (!detailSheet.getElement().contains(target)) return;
     if (forgeSheet?.sheet === detailSheet) {
       if (target.dataset.forgeCommit === forgeSheet.operation.kind) void confirmForge(save, forgeSheet);
@@ -998,7 +998,7 @@ root.addEventListener('toggle', event => {
 
 root.addEventListener('change', event => {
   if (busy || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement)) return;
-  if (detailSheet) {
+  if (detailSheet?.getElement().open) {
     if ('sessionMotion' in event.target.dataset && detailSheet.getElement().contains(event.target)) setMotion(event.target.value === 'on');
     return;
   }

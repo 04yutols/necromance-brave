@@ -1,0 +1,115 @@
+{
+  "scope": "UR14_OWNER_REVIEW_AND_NAVIGATION_FOLLOWUP",
+  "ownerObservation": {
+    "receivedAt": "2026-11-23T08:09:00.060Z",
+    "build": "6728389642a3dcdf5d01e335cbc3ecd21432850b",
+    "digest": "e34ea45f8f791a44b8c667a1b31bb1b362a4b3f4c38c837219a9bb6df62c8e57",
+    "browser": "iPhone Safari",
+    "viewport": {
+      "width": 402,
+      "height": 666,
+      "dpr": 3
+    },
+    "minutes": 5,
+    "experience": "PREVIOUSLY_PLAYED",
+    "checks": {
+      "flow": "PROBLEM",
+      "touch": "PROBLEM",
+      "insets": "CHECKED",
+      "resize": "CHECKED"
+    },
+    "saveRevision": 33,
+    "issueIds": [
+      "DEPARTURE_AND_FIELD_DISCOVERABILITY",
+      "EQUIPMENT_ACCESS"
+    ],
+    "fullJourney": "NO_COMPLETION_REPORTED"
+  },
+  "browserRegression": {
+    "chrome": {
+      "exploration": {
+        "build": "c",
+        "tests": 5,
+        "startTime": "2026-11-23T08:18:21.538Z",
+        "audit": {
+          "path": "run/exploration-audit.json.gz",
+          "sha256": "6ae10ca95ecc74626c838fb02790a5292a0e65fec1d134a840005d038c75387e"
+        },
+        "report": {
+          "path": "run/exploration-chrome.json.gz",
+          "sha256": "4df7fec2ece8ea81e2aff23c4238976053d99662f922d212548719cf936c030e"
+        }
+      },
+      "preparation": {
+        "build": "c",
+        "tests": 4,
+        "startTime": "2026-11-23T08:18:21.539Z",
+        "audit": {
+          "path": "run/preparation-audit.json.gz",
+          "sha256": "0a1d51356ff19fb82bd79295a3e788d2cbfc92e16292539ee0238b832a9f936a"
+        },
+        "report": {
+          "path": "run/preparation-chrome.json.gz",
+          "sha256": "b92a5116fded455a54bd1c9e8f296d3ec5948494ec40e49b85d884c46d652f97"
+        }
+      },
+      "natural": {
+        "build": "b",
+        "tests": 2,
+        "startTime": "2026-11-23T08:14:42.061Z",
+        "audit": {
+          "path": "run/natural-audit.json.gz",
+          "sha256": "fb204e052e39705df8b00fc86bf8896cb953912526f79966a18ed1cb0163d543"
+        },
+        "report": {
+          "path": "run/natural-chrome.json.gz",
+          "sha256": "d5f283ec71e4355ccd89de6b48b959e967b478cab1c68e97a658f74af29bff79"
+        }
+      }
+    },
+    "webkit": {
+      "build": "c",
+      "tests": 1,
+      "startTime": "2026-11-23T08:18:54.605Z",
+      "report": {
+        "path": "run/webkit.json.gz",
+        "sha256": "8919b815fa1e1863a97e3cd7dbceb11d28b78a1e5efc09d9efd52b414caed136"
+      }
+    }
+  },
+  "builds": {
+    "b": {
+      "notice": "Navigation updates before the follow-up dialog fix",
+      "log": {
+        "path": "run/build.txt.gz",
+        "sha256": "d668cd546355b9528e032390fdf0480e5e4d71f3460cb8019460a9771407d494"
+      }
+    },
+    "c": {
+      "notice": "Checks the actual modal state when accepting input",
+      "log": {
+        "path": "run/build-c.txt.gz",
+        "sha256": "925c156ef0bf72f983189e7f36faa82d13f4e68a8563b96feae641cca950242d"
+      }
+    }
+  },
+  "earlierRuns": [
+    {
+      "suite": "natural",
+      "build": "a",
+      "result": "LOCAL_TEST_PORT_ALREADY_BOUND"
+    },
+    {
+      "suite": "preparation",
+      "build": "a",
+      "result": "SELECTION_IGNORED_AFTER_CLOSING_RESULT"
+    }
+  ],
+  "notExecuted": [
+    "OWNER_RETEST",
+    "UNASSISTED_FIRST_TIME_REVIEW",
+    "TACTICAL_AND_LONG_SESSION_REVIEW"
+  ],
+  "qualityScore": null,
+  "gameGate": "NOT_READY"
+}

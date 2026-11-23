@@ -10,6 +10,7 @@ export interface RouteChoiceItem {
   description: string;
   timeLabel: string;
   reason: string;
+  recommended?: boolean;
   marker?: FieldMarker;
   discovery?: string;
   art?: string;
@@ -52,6 +53,7 @@ export class AbyssDescentComponent {
     const renderChoice = (choice: RouteChoiceItem) => {
       const body = choice.kind === '身体の扱い';
       const action = `<button type="button" class="nc-choice${body ? ' nc-body-choice' : ''}" data-route-choice="${esc(choice.id)}"
+        ${choice.recommended && choice.marker ? 'data-field-next' : ''}
         data-choice-kind="${esc(choice.kind)}"${choice.reason ? ` disabled aria-description="${esc(choice.reason)}"` : ''}>
         ${choice.art ?? ''}
         <strong>${esc(choice.label)}</strong>

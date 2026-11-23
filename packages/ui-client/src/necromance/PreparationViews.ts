@@ -118,12 +118,22 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
   if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
     const target={kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_CYCLE_VERSION} as const;
     const supported=isNecromanceSupplyContactVersion(save.rules.rulesetVersion)||canUpgradeNecromanceCampaign(save.rules.rulesetVersion,NECROMANCE_EQUIPMENT_CYCLE_VERSION);
-    const reason=save.expedition.siteId!=='B0'||save.campaign?.active?'縁辺の拠点へ帰還してから切り替えられます。':!supported?'この保存からの切替は未対応です。':undefined;
-    return `<section class="nc-forge" aria-label="武具と鍛冶の案内"><h2>武具と鍛冶</h2>
-      <p>序盤の調査を終えて拠点へ帰還すると、武具を扱う方式へ切り替えられます。</p>
-      <p>5部位と18能力で武具を比較・装着・強化・分解できます。初期武具5点と死霊の連結配分を追加し、以後の戦闘で武具を獲得できます。</p>
-      <p>切替前の保存を保管し、所持個体・育成・調査の進捗を引き継ぎます。切替時は生存している本人と死霊のHP/SPを新方式の上限へ整えます。離散は解消しません。</p>
-      ${button('enable-equipment','保存を保管して武具・鍛冶を使う',target,reason)}</section>`;
+    const atBase = save.expedition.siteId === 'B0' && !save.campaign?.active;
+    const firstReturn = Boolean(save.story?.results.NBO_RETURN);
+    const weapon = actorStats(save, save.identity.protagonistId);
+    const available = atBase && firstReturn && supported;
+    const status = !firstReturn ? '王都の調査を終えて拠点に帰ると、装備の変更と鍛冶が使えるようになります。' :
+      !atBase ? '縁辺の拠点へ帰還すると、装備の変更と鍛冶を始められます。' :
+      !supported ? 'この保存では、先に拠点で冒険の最新版に切り替えてください。' :
+      '装備を使えるようにして、最初の武具5点を受け取れます。';
+    return `<section class="nc-forge" aria-label="武具と鍛冶の案内">
+      <h2>装備・鍛冶</h2>
+      <p>現在の武器は深度 ${save.inventory.weapon.depth}。主人公の攻撃 ${weapon.atk}。</p>
+      <p>${status}</p>
+      ${available ? `<details><summary>引き継ぐ内容を確認</summary>
+        <p>切替前の保存を保管し、所持個体・育成・調査の進捗を引き継ぎます。離散していない本人と死霊のHP/SPを上限へ整えます。</p>
+        </details>${button('enable-equipment','装備・鍛冶を始める',target)}` : ''}
+      </section>`;
   }
   const eq=save.inventory.equipment,slot=selectedValue(NECROMANCE_EQUIPMENT_SLOTS.map(s=>[s,slotNames[s]]),values.equipmentSlot) as NecromanceEquipmentSlot;
   const current=eq.items.find(i=>i.id===eq.equipped[slot])!;

@@ -121,13 +121,14 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       });
     });
   }
-  if (view.canBegin) return [{ id: 'begin', title: '旅に出る理由', description: '親友と結ばれた主人公が、旅の目的を確かめます。', label: '旅の目的を確かめる', operation: { kind: 'OPENING_BEGIN' } }];
-  const investigations = view.investigations.map(i => ({ id: i.id, title: i.label, description: '現在地で調査します。結果は依頼の記録に残ります。', label: i.label, operation: { kind: 'OPENING_INVESTIGATE', investigationId: i.id } } as const));
+  if (view.canBegin) return [{ id: 'begin', title: '王都への旅', description: '旅を始めると、ここから王都の入口へ出発できます。', label: '王都への旅を始める', operation: { kind: 'OPENING_BEGIN' } }];
+  const investigations = view.investigations.map(i => ({ id: i.id, title: i.label, description: '現在地で調査します。結果は依頼の記録に残ります。', label: i.id === 'SURVEY_STREET' ? '瓦礫を調べる' : i.label, operation: { kind: 'OPENING_INVESTIGATE', investigationId: i.id } } as const));
   const encounters = view.encounters.map(e => {
     const definition = NecromanceOpeningRules.encounter(e.id);
-    return { id: e.id, title: definition.origin === 'UNKNOWN' ? '番獣' : NecromanceRules.species(definition.speciesId).skeletonDefinition.nameJa,
+    const title = definition.origin === 'UNKNOWN' ? '番獣' : NecromanceRules.species(definition.speciesId).skeletonDefinition.nameJa;
+    return { id: e.id, title,
       description: definition.origin === 'UNKNOWN' ? '強敵。事前に安全点で準備できます。' : '通常戦。勝利すると身体の扱いを選べます。',
-      label: '戦闘を始める', operation: { kind: 'OPENING_ENCOUNTER', definitionId: e.id } } as const;
+      label: title + 'に近づく', operation: { kind: 'OPENING_ENCOUNTER', definitionId: e.id } } as const;
   });
   const moves = view.moves.map(site => ({ id: site.id, title: site.label, description: routes[site.id],
       label: site.label + 'へ進む', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
