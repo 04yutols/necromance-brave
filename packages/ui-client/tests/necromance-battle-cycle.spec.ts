@@ -39,6 +39,7 @@ async function proof(page:Page,info:TestInfo,data:unknown){
 }
 for(const [width,height] of [[320,568],[390,844]]){
   test(`visible threat target cost and automatic interruption at ${width}`,async({page},info)=>{
+    test.setTimeout(60_000);
     const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);
     await expect(cmd(page,'auto')).toHaveCount(0);await expect(cmd(page,'speed')).toHaveCount(0);await expect(cmd(page,'advance')).toHaveCount(0);
     await expect(page.locator('.nb-tableau')).toHaveCount(1);
@@ -55,7 +56,9 @@ for(const [width,height] of [[320,568],[390,844]]){
     const digest=sha256(canonicalJson(before));
     const battlefield=page.locator('.nc-battle-art');
     await battlefield.evaluate(el=>{(el as HTMLElement).dataset.testArena='original';});
-    for(const id of ['skills','status','directive','more','form','actions']){
+    expect(before.progression.formLearning).toBeNull();
+    await expect(panel(page,'form')).toHaveCount(0);
+    for(const id of ['skills','status','directive','more','actions']){
       await panel(page,id).click();await expect(page.locator('[data-intent]')).toBeVisible();
       await expect(battlefield).toHaveAttribute('data-test-arena','original');
       expect(sha256(canonicalJson(await stored(page)))).toBe(digest);

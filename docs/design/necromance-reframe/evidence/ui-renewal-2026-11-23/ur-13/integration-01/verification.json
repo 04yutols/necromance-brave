@@ -1,0 +1,303 @@
+{
+  "scope": "UR13_UI_RENEWAL_INTEGRATION",
+  "date": "2026-11-23",
+  "reviewedSourceBase": "4e629959f95bd09851d533c1a1098a9ae7d139d5",
+  "browser": {
+    "chrome": {
+      "tests": 36,
+      "suites": {
+        "opening": {
+          "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB",
+          "build": "e",
+          "tests": 3,
+          "startTime": "2026-11-23T07:36:03.427Z",
+          "durationMs": 243808,
+          "audit": {
+            "path": "run/opening-audit.json.gz",
+            "sha256": "238c4c4fd288d2a7945d519b3779051a19c4f1b37ca849ba8de46bd5f629df3b"
+          },
+          "playwright": {
+            "path": "run/opening-chrome.json.gz",
+            "sha256": "1a35c1c4b3ff8a2755f2f895ad494468cd116a1f1a4c700bce10c7135f1fb14c"
+          },
+          "chaptersIncludingEx": 13,
+          "commands": 591,
+          "trace": {
+            "path": "run/campaign-command-trace.json.gz",
+            "sha256": "3bf37aa725e7f1dcd383d964d1cca3e40cef77aa051bd2e653b7fd4e684cb8f0"
+          },
+          "pacing": {
+            "path": "run/campaign-pacing.json.gz",
+            "sha256": "dda76734fccd3096b49579f900f512a5cdf8b946cf0276ec5789c8d8134481ef"
+          }
+        },
+        "natural": {
+          "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW",
+          "build": "c",
+          "tests": 2,
+          "startTime": "2026-11-23T07:29:59.717Z",
+          "durationMs": 104620,
+          "audit": {
+            "path": "run/natural-audit.json.gz",
+            "sha256": "8fb0d2d3a4728520aca03df0bebdb42561f9283f61ec1765a1dadb064a4e53cc"
+          },
+          "playwright": {
+            "path": "run/natural-chrome.json.gz",
+            "sha256": "b36eb3bca96faa7fd3aaa73db4cd10329f8c0f32d0a31ea61f9c4a4f98a0e1b0"
+          },
+          "journeys": [
+            {
+              "route": "detour",
+              "seed": 42,
+              "rulesetVersion": "NB-SUPPLY-CONTACT-1.1.0",
+              "checkpointDigest": "1307b3c4493f8214989a1ecd03fb9109aa2cf951d222ead326d302cf4959e570",
+              "returned": true,
+              "redeployedSite": "D1_ENTRY",
+              "returnResults": {
+                "id": "OPENING_UI_7",
+                "revision": 78,
+                "digest": "eb407d3f6370169a446ed0412607c5fca2c1d91651992e25c56177cd8cf910ed",
+                "colGained": 420,
+                "baseRecovery": [
+                  {
+                    "ownerId": "N_hero_7df29de89325a22d065420fea7d049fd",
+                    "before": {
+                      "hp": 512,
+                      "sp": 29
+                    },
+                    "after": {
+                      "hp": 713,
+                      "sp": 100
+                    }
+                  },
+                  {
+                    "ownerId": "N_individual_9089226ff7c665bed24a2aa7436607b5",
+                    "before": {
+                      "hp": 314,
+                      "sp": 16
+                    },
+                    "after": {
+                      "hp": 441,
+                      "sp": 100
+                    }
+                  },
+                  {
+                    "ownerId": "N_individual_19ed0dc7b18488e6d7517e70751eb099",
+                    "before": {
+                      "hp": 407,
+                      "sp": 100
+                    },
+                    "after": {
+                      "hp": 576,
+                      "sp": 100
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "route": "main",
+              "seed": 42,
+              "rulesetVersion": "NB-SUPPLY-CONTACT-1.1.0",
+              "checkpointDigest": "7b258a75c33f31bdb79107bb4732f509922cb4e45bd6c28a0a50e311a086d275",
+              "returned": true,
+              "redeployedSite": "D1_ENTRY",
+              "returnResults": {
+                "id": "OPENING_UI_7",
+                "revision": 65,
+                "digest": "8e92968559e9c3ab9cce3bf40302d8fefff8c0ac77823117b373ba4b83c3ec5b",
+                "colGained": 280,
+                "baseRecovery": [
+                  {
+                    "ownerId": "N_hero_4fc9dd0ca913993229c76910182fe173",
+                    "before": {
+                      "hp": 415,
+                      "sp": 13
+                    },
+                    "after": {
+                      "hp": 642,
+                      "sp": 100
+                    }
+                  },
+                  {
+                    "ownerId": "N_individual_23acada264c3325cc840c61909129b1f",
+                    "before": {
+                      "hp": 152,
+                      "sp": 16
+                    },
+                    "after": {
+                      "hp": 401,
+                      "sp": 100
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "preparation": {
+          "scope": "VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW",
+          "build": "c",
+          "tests": 4,
+          "startTime": "2026-11-23T07:30:27.265Z",
+          "durationMs": 160038,
+          "audit": {
+            "path": "run/preparation-audit.json.gz",
+            "sha256": "a61110ebcca8e6ff082757dee21826aea4c3723a04e97f85f3072f3836583292"
+          },
+          "playwright": {
+            "path": "run/preparation-chrome.json.gz",
+            "sha256": "195140647dab67be58cea752dbd4d748e121d4f1754d2d05ff4a85b6861744c3"
+          }
+        },
+        "results": {
+          "scope": "VISIBLE_BINDING_AND_BASE_RECOVERY_WITH_SEPARATE_EQUIPMENT_REPLAY",
+          "build": "c",
+          "tests": 7,
+          "startTime": "2026-11-23T07:30:27.274Z",
+          "durationMs": 108888,
+          "audit": {
+            "path": "run/results-audit.json.gz",
+            "sha256": "4151a6c1d5683322128ad658a416cc3f72557238acf36db58ae3443b90218289"
+          },
+          "playwright": {
+            "path": "run/results-chrome.json.gz",
+            "sha256": "28dcd1ab661106fb9c3754446ae414dac4b9e9c18f146eaff664dd53b168e923"
+          }
+        },
+        "battle-cycle": {
+          "scope": "VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE",
+          "build": "e",
+          "tests": 10,
+          "startTime": "2026-11-23T07:36:36.005Z",
+          "durationMs": 148343,
+          "audit": {
+            "path": "run/battle-cycle-audit.json.gz",
+            "sha256": "322178b16cc821a25fd5cfae522354660bae6cc2ac2d29258a4860934d649345"
+          },
+          "playwright": {
+            "path": "run/battle-cycle-chrome.json.gz",
+            "sha256": "65c834f0050fce4467a356804612f54b908f9ff5f8d6fd7d80348a7b0252c8de"
+          }
+        },
+        "world": {
+          "scope": "OPENING_WORLD_INDEXEDDB_PAUSE_AND_SUPPLY_CONTACT",
+          "build": "c",
+          "tests": 2,
+          "startTime": "2026-11-23T07:29:59.709Z",
+          "durationMs": 44474,
+          "audit": {
+            "path": "run/world-audit.json.gz",
+            "sha256": "d6425322b036abef71f9c161d1f279d19df6aef56eb22ef43109990de0a247d7"
+          },
+          "playwright": {
+            "path": "run/world-chrome.json.gz",
+            "sha256": "f5a3b4bc6fbc59dce965c28aa0080bd1b7d26aa74049e9ccde23ffff4612691c"
+          }
+        },
+        "recovery": {
+          "scope": "NORMAL_OFFLINE_FAILURE_CONFLICT_WITH_SEPARATE_CANONICAL_LARGE_OLD_AND_FORM_CASES",
+          "build": "e",
+          "tests": 7,
+          "startTime": "2026-11-23T07:36:03.427Z",
+          "durationMs": 103514,
+          "audit": {
+            "path": "run/recovery-audit.json.gz",
+            "sha256": "69880fdbbbac014d5acb9f1b7105690d127eff12c02570f92c1f7684545656b0"
+          },
+          "playwright": {
+            "path": "run/recovery-chrome.json.gz",
+            "sha256": "6603e3a314bc7fa5995f64e9ee002a1bf5e04751c5881bff9a0d7e9f3ca01e0f"
+          },
+          "restoreProof": {
+            "path": "run/recovery-confirmed-proof.json.gz",
+            "sha256": "376ef1ba26519a707b7816ce5ea0a5db419e5871735df5aea5b64313c2bf55d4"
+          }
+        },
+        "story-form": {
+          "scope": "NORMAL_CAMPAIGN_REPLAY_PREFIX_AND_VISIBLE_FORM_ACTIONS",
+          "build": "e",
+          "tests": 1,
+          "startTime": "2026-11-23T07:36:03.425Z",
+          "durationMs": 25481,
+          "audit": {
+            "path": "run/story-form-audit.json.gz",
+            "sha256": "ac2d8b85b589d8bc158f2f8c5d3dce14d524364b959a6d352004ad945aa0fca4"
+          },
+          "playwright": {
+            "path": "run/story-form-chrome.json.gz",
+            "sha256": "c92246dfa12b3800da7d0d5665759ce8df492b8b557bee8cb67dc2160afe032c"
+          }
+        }
+      }
+    },
+    "webkit": {
+      "build": "c",
+      "tests": 2,
+      "scenarios": [
+        "QuotaExceededError simulation",
+        "Archive and confirmed restore"
+      ],
+      "playwright": {
+        "path": "run/recovery-webkit.json.gz",
+        "sha256": "c3e863a97d32194233cbbd307a31d436add4f951c41d49612f4156ff9d415ec8"
+      }
+    }
+  },
+  "builds": {
+    "c": {
+      "scope": "Production build with explicit backup restoration. Used for suites outside the in-place write-conflict navigation path.",
+      "log": {
+        "path": "run/build-c.txt.gz",
+        "sha256": "d4a4505a29566b4f625944a1789f26e879fd147cbad78cac5c9fdd59178d52d5"
+      }
+    },
+    "e": {
+      "scope": "Production build retaining the map when reading after a write conflict. Reverified full campaign, save recovery, and command/form suites.",
+      "log": {
+        "path": "run/build-e.txt.gz",
+        "sha256": "a74c67b86dbbb10b0855bcdfa9ae5a927b84430d54348e157dcc6b37b2d2f124"
+      }
+    }
+  },
+  "commandTemplate": "node scripts/audit-necromance-display.mjs --suite SUITE --output dist/necromance-verification/UR13-FRESH-SUITE",
+  "nodeTests": {
+    "runtime": {
+      "tests": 46,
+      "log": {
+        "path": "run/runtime-tests.tap.gz",
+        "sha256": "92f8a23bdf604d7d724e30dd30852a668e4cf8920d3a2435a88d0e7f352712e1"
+      }
+    },
+    "verification": {
+      "tests": 23,
+      "log": {
+        "path": "run/verification-tests.tap.gz",
+        "sha256": "aa1d99b876230b79f1a6efff27d2cc4aa583d3f7644c358b455ea0ba08ab1476"
+      }
+    }
+  },
+  "earlierRuns": [
+    {
+      "run": "b",
+      "finding": "Initial opening and natural browser pass. Recovery test expected the previous explicit upgrade target."
+    },
+    {
+      "run": "c",
+      "finding": "Full campaign reached EX. An in-place conflict reload returned to the home view and was fixed."
+    },
+    {
+      "run": "d",
+      "finding": "Ten battle assertions passed. The aggregator had yet to recognize the guarded-contact evidence format."
+    }
+  ],
+  "notExecuted": [
+    "PHYSICAL_IPHONE_SAFARI",
+    "UNASSISTED_FIRST_TIME_PLAY",
+    "TACTICAL_QUALITY_SCORING",
+    "PHYSICAL_STORAGE_EXHAUSTION",
+    "PHYSICAL_30_AND_90_MINUTE_PLAY",
+    "PUBLIC_RELEASE"
+  ],
+  "gameGate": "NOT_READY"
+}

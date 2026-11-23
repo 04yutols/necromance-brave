@@ -1,5 +1,5 @@
 import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { getNecromanceOpeningProgress, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector } from '@necromance/core-runtime';
+import { getNecromanceOpeningProgress, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
@@ -39,7 +39,8 @@ let save: NecromanceSave | undefined;
 let tab: Tab = 'home';
 let notice = '';
 let busy = false;
-let entryState: 'loading' | 'starting' | 'ready' | 'recovery' | 'unsupported' = 'loading';
+let entryState: 'loading' | 'starting' | 'restoring' | 'ready' | 'recovery' | 'unsupported' = 'loading';
+let recoveryBackups: ReturnType<NecromanceSaveStore['backupCandidates']> = [];
 let resumed = false;
 let finishingHit = false;
 let automaticTurn: number | undefined;
@@ -194,20 +195,35 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
   `.trim();
 }
 
+function supportsOpening(save: NecromanceSave) {
+  return save.rules.rulesetVersion === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(save.rules.rulesetVersion);
+}
+
+function recoveryLocation(save: NecromanceSave) {
+  return save.campaign?.active ? projectNecromanceCampaign(save).label : getNecromanceOpeningProgress(save).location.label;
+}
+
 function renderEntry() {
   const content = {
     loading: ['保存を確認しています', 'この端末の冒険を探しています。'],
     starting: ['冒険を始めています', 'この端末に冒険を保存しています。'],
+    restoring: ['端末の保存を復元しています', '現在のデータを退避し、選んだバックアップに戻しています。'],
     ready: ['ネクロマンスブレイブ', '親友の魂とともに、魔族の勇者は魔界を下る。'],
     recovery: ['端末の保存を確認', notice],
     unsupported: ['この画面では開けない保存', notice],
   }[entryState];
-  const waiting = entryState === 'loading' || entryState === 'starting';
+  const waiting = entryState === 'loading' || entryState === 'starting' || entryState === 'restoring';
   const action = entryState === 'ready'
     ? '<button type="button" class="nc-entry-action" data-start>冒険を始める</button>'
     : entryState === 'recovery'
       ? '<button type="button" class="nc-entry-action" data-reload>保存を読み直す</button>'
       : '';
+  const backups = entryState === 'recovery' && recoveryBackups.length ? `
+    <section class="nc-entry-backups" aria-label="端末のバックアップ">
+      <h2>端末のバックアップ</h2>
+      ${recoveryBackups.map(({ index, save }) =>
+        `<button type="button" data-review-backup="${index}" aria-haspopup="dialog">${esc(recoveryLocation(save))} · 保存番号 ${save.revision}</button>`).join('')}
+    </section>` : '';
   return `
     <main class="nc-entry" aria-labelledby="nc-entry-heading">
       <div class="nc-entry-scene" aria-hidden="true">${scenerySvg('outpost')}</div>
@@ -215,6 +231,7 @@ function renderEntry() {
         <h1 id="nc-entry-heading" tabindex="-1">${esc(content[0])}</h1>
         <p${waiting ? ' role="status"' : ''}>${esc(content[1])}</p>
         ${action}
+        ${backups}
         ${waiting ? '' : '<a class="nc-entry-back" href="./">タイトル選択へ戻る</a>'}
       </div>
     </main>`;
@@ -321,13 +338,14 @@ function closeBattleControls() {
   battleControlOpener = '';
 }
 
-async function load(restoreFocus = false) {
+async function load(restoreFocus = false, backupIndex?: number) {
   if (busy) return;
   busy = true;
-  entryState = 'loading';
+  entryState = backupIndex === undefined ? 'loading' : 'restoring';
+  recoveryBackups = [];
   render(restoreFocus);
   try {
-    const loaded = await store.load();
+    const loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
     delete values.mapDestination;
     delete values.mapDestinationName;
     delete values.returnToMap;
@@ -336,31 +354,58 @@ async function load(restoreFocus = false) {
     battleChoices = {};
     battleControlOpener = '';
     save = loaded;
-    if (loaded && loaded.rules.rulesetVersion !== NECROMANCE_NARRATIVE_VERSION && !isNecromanceWorldVersion(loaded.rules.rulesetVersion)) {
+    if (loaded && !supportsOpening(loaded)) {
       entryState = 'unsupported';
       notice = 'この保存の実行版に対応する画面で開いてください。';
     } else {
       if (loaded) results.read(loaded);
       entryState = 'ready';
-      notice = '';
+      notice = backupIndex === undefined ? '' : 'バックアップから冒険を復元しました。';
       resumed = Boolean(battleActive());
       if (loaded?.presentation?.narrative?.cursor) {
         const entryId = loaded.presentation.narrative.cursor.entryId;
         tab = readerTab(loaded, entryId);
         values.questCategory = 'story';
         values.story = entryId;
-      } else if (loaded && !atDepartureHub(loaded)) tab = 'explore';
+      } else if (loaded && !atDepartureHub(loaded)) {
+        tab = 'explore';
+      } else if (backupIndex !== undefined) {
+        tab = 'home';
+      }
     }
-  } catch {
+  } catch (error) {
     save = undefined;
     entryState = 'recovery';
-    notice = '保存を読み込めませんでした。ブラウザーの保存設定を確認して読み直してください。';
+    if (backupIndex === undefined) {
+      recoveryBackups = store.backupCandidates().filter(candidate => supportsOpening(candidate.save));
+      notice = recoveryBackups.length ? '現在の保存を開けません。読み直すか、端末のバックアップを確認してください。' :
+        '保存を読み込めませんでした。ブラウザーの保存設定を確認して読み直してください。';
+    } else {
+      notice = diagnostic(error) === 'STORAGE_CONFLICT' ? '別のタブで進行が更新されました。保存を読み直してください。' :
+        'バックアップを復元できませんでした。端末の空き容量や保存設定を確認して、保存を読み直してください。';
+    }
   } finally {
     busy = false;
     render(restoreFocus);
     root.querySelector('[data-current-story-line]')?.scrollIntoView({ block: 'nearest' });
     scheduleAutomaticTurn();
   }
+}
+
+function reviewBackup(opener: HTMLButtonElement, index: number) {
+  const backup = recoveryBackups.find(candidate => candidate.index === index)?.save;
+  if (!backup) return;
+  const place = recoveryLocation(backup);
+  const vitals = backup.inventory.resourcesByOwner[backup.identity.protagonistId];
+  const inBattle = backup.combat && backup.combat.phase !== 'SETTLED';
+  openDetail(opener, 'バックアップを復元', `
+    <dl>
+      <div><dt>再開場所</dt><dd>${esc(place)}${inBattle ? '・戦闘の途中' : ''}</dd></div>
+      <div><dt>保存番号</dt><dd>${backup.revision}</dd></div>
+      <div><dt>主人公の状態</dt><dd>HP ${vitals.hp} / SP ${vitals.sp}</dd></div>
+    </dl>
+    <p>現在のデータを退避し、この時点に戻ります。それ以降の進行は引き継がれません。</p>
+    <button type="button" data-restore-backup="${index}">このバックアップに戻す</button>`);
 }
 
 async function commit(operation?: Operation) {
@@ -485,7 +530,9 @@ async function commit(operation?: Operation) {
     const mustReload = !operation || !code || ['STORAGE_CONFLICT', 'STORE_STOPPED', 'SUPPLY_SIMULATION_FAULT'].includes(code) ||
       operation.kind === 'ADVANCE' && code !== 'WORLD_HIDDEN_PAUSED';
     if (mustReload) entryState = 'recovery';
-    notice = code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
+    notice = error instanceof DOMException && error.name === 'QuotaExceededError' ?
+      '端末の保存容量が足りません。空き容量を確認してから、保存を読み直してください。' :
+      code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
   } finally {
     busy = false;
     root.removeAttribute('aria-busy');
@@ -683,7 +730,18 @@ root.addEventListener('click', event => {
   if (busy) return;
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
   if (!target || target.disabled || finishingHit) return;
-  if ('reload' in target.dataset && entryState === 'recovery') { void load(true); return; }
+  if (entryState === 'recovery') {
+    if (detailSheet) {
+      if (detailSheet.getElement().contains(target) && target.dataset.restoreBackup !== undefined) {
+        void load(true, Number(target.dataset.restoreBackup));
+      }
+    } else if (target.dataset.reviewBackup !== undefined) {
+      reviewBackup(target, Number(target.dataset.reviewBackup));
+    } else if ('reload' in target.dataset) {
+      void load(true);
+    }
+    return;
+  }
   if (entryState !== 'ready') return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;

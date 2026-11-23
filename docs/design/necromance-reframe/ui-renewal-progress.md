@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-23-ur13-start-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-23-ur14-start-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -21,25 +21,27 @@
 | UR-10 | 武具・鍛冶・死霊・成長の実装 | DONE | UR-08 |
 | UR-11 | 戦闘画面と演出の実装 | DONE | UR-08 |
 | UR-12 | 獲得・戦利品・帰還リザルトの実装 | DONE | UR-09, UR-10, UR-11 |
-| UR-13 | 全画面の接続と保存互換の回帰 | IN_PROGRESS | UR-12 |
-| UR-14 | 実機・初見・戦術と品質の評価 | NOT_STARTED | UR-13 |
+| UR-13 | 全画面の接続と保存互換の回帰 | DONE | UR-12 |
+| UR-14 | 実機・初見・戦術と品質の評価 | IN_PROGRESS | UR-13 |
 | UR-15 | 配布候補の整備と公開条件の判定 | NOT_STARTED | UR-14 |
 
 ## 現在の作業と次の行動
 
-**UR-13 全画面の接続と保存互換の回帰**
+**UR-14 実機・初見・戦術と品質の評価**
 
-新しい通常開始で出発から戦闘・戦利品・自動回復・帰還成果・準備・再出撃までつなぎ、旧全編回帰の古い画面期待を更新してから競合・容量・復元を検証する
+同じWi-Fiで現行ビルドをiPhone Safariへ配信して本人の一周を記録し、初見・戦術・長時間の評価を進める
 
 残件:
 
-- 16領域の全てに実装と検証の対応を記載する
-- 通常開始の一周と隔離条件を区別し、旧保存・競合・容量・破損を保全する
-- 既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す
-- 通常開始の旧全編ブラウザー回帰を現在の寄り道表示へ合わせ、全章とEXまで新しいビルドで再検証する
+- iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する
+- 専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する
+- 物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける
+- 実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする
 
 成果・作業記録:
 
+- [evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md](evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md)
+- [evidence/ui-renewal-2026-11-23/ur-14/owner-01/portal-transport.json](evidence/ui-renewal-2026-11-23/ur-14/owner-01/portal-transport.json)
 
 ## 判定の範囲
 

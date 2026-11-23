@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { sha256 } from '@necromance/cardinal-engine';
-import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import { NECROMANCE_OPENING_CYCLE_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
 type Input = { index: number; elapsedMs: number; section: string; kind: 'open' | 'click' | 'select' | 'reload'; control: string; value?: string };
@@ -156,6 +156,17 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
   test.setTimeout(180000);
   const size = { width: route.width, height: route.height };
   const context = await browser.newContext({ baseURL, viewport: size, recordVideo: { dir: info.outputPath('recording'), size } });
+  // Use the normal start flow with the same successful binding rolls on both routes.
+  await context.addInitScript(() => {
+    const getRandomValues = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = array => {
+      if (array instanceof Uint32Array && array.length === 1) {
+        array[0] = 42;
+        return array;
+      }
+      return getRandomValues(array);
+    };
+  });
   const page = await context.newPage();
   const video = page.video()!;
   const player = new VisiblePlayer(page);
@@ -176,11 +187,22 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);
     expect(initial.progression.necromancy.level).toBe(1);
     expect(initial.progression.formLearning).toBeNull();
+    await player.click(page.locator('[data-session-settings]'));
+    const settings = page.getByRole('dialog', { name: '中断・設定' });
+    await expect(settings).toBeVisible();
+    const paused = await durable(page);
+    expect(decodeNecromanceSave(paused).world?.manualPause).toBe(true);
+    await player.select('演出の動き', { label: 'なし' });
+    expect(await durable(page)).toBe(paused);
+    await player.click(settings.getByRole('button', { name: '冒険を再開' }));
+    await expect(settings).toHaveCount(0);
+    expect(decodeNecromanceSave(await durable(page)).world?.manualPause).toBe(false);
     await player.click(tab(page, '探索'));
     await player.explore('begin');
     await player.readStory();
@@ -193,6 +215,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(command(page, 'NRA_HERO_ATTACK'));
     await expect(phase(page)).toHaveAttribute('data-phase', 'WAITING_INPUT');
     await reload('戦闘途中', page.getByText('保存した行動順で再開。'));
+    await expect(page.locator('#nb-opening')).toHaveAttribute('data-session-motion-enabled', 'false');
     await player.fight();
     await player.click(page.locator('[data-route-choice$="_ACQUIRE"]'));
     await player.explore('D1_SAFE');
@@ -257,14 +280,32 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
 
     player.section = 'return';
     await player.explore('return');
-    await expect(button(page, '今回の成果・消耗を確認')).toBeVisible();
+    const returnedRaw = await durable(page);
+    const returned = decodeNecromanceSave(returnedRaw);
+    const journey = projectNecromanceResults(returned).journeys.at(-1)!;
+    expect(returned.expedition.siteId).toBe('B0');
+    expect(journey).toMatchObject({ status: 'RETURNED', openingComplete: true });
+    const heroId = returned.identity.protagonistId;
+    const heroRecovery = journey.baseRecovery?.find(entry => entry.ownerId === heroId);
+    expect(heroRecovery?.after).toEqual(returned.inventory.resourcesByOwner[heroId]);
+    await player.click(button(page, '今回の成果・消耗を確認'));
+    const result = page.getByRole('region', { name: '冒険リザルト' });
+    await expect(result.locator('[data-base-recovered]')).toBeVisible();
+    await expect(result.locator('[data-result-wallet]')).toContainText('収入 +' + journey.colGained + ' Col');
+    await player.click(result.locator('[data-journey-detail] > summary'));
+    for (const id of returned.ownership.ownedIds) {
+      await expect(result).toContainText(returned.actors.undeadById[id].name);
+    }
+    expect(await durable(page)).toBe(returnedRaw);
+    await page.screenshot({ path: info.outputPath('return-results.png') });
     await player.click(tab(page, '依頼'));
     await player.select('依頼のカテゴリ', { label: '見聞きした物語' });
     await player.click(run(page, 'open-story'));
     await reload('物語の途中', button(page, '一覧へ戻る'));
     await player.click(button(page, '一覧へ戻る'));
-    await player.recover();
-    await player.click(tab(page, '死霊'));
+    await player.click(tab(page, '拠点'));
+    await player.click(button(page, '今回の成果・消耗を確認'));
+    await player.click(result.locator('[data-result-go="formation"]'));
     await player.click(button(page, '出撃から外す').first());
     await player.click(button(page, '出撃に加える'));
 
@@ -286,6 +327,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     expect(battles.at(-1)!.outcome).toBe('VICTORY');
     expect(final.receipts.initial.purpose).toBeUndefined();
     expect(final.receipts.commands.every(command => command.producerId === 'OPENING_UI' && !command.operation.kind.startsWith('AUDIT_'))).toBe(true);
+    expect(final.receipts.commands.slice(returned.receipts.commands.length).some(command => command.operation.kind === 'RECOVER')).toBe(false);
     expect(errors).toEqual([]);
     const actions = final.receipts.commands.map(command => command.operation.kind);
     const repeats = [...new Set(actions)].map(kind => ({ kind, count: actions.filter(action => action === kind).length }));
@@ -300,7 +342,9 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       repeatedCommands: repeats, battles: battles.map(battle => ({ id: battle.definitionId, outcome: battle.outcome })),
       combatInputs: actions.filter(action => action.startsWith('ACT')).length,
       owned: final.ownership.ownedIds.length, deployed: final.ownership.deployedIds.length,
-      returned: true, redeployedSite: final.expedition.siteId, checkpointDigest: sha256(raw), errors,
+      returned: true, returnResults: { id: journey.id, revision: returned.revision, digest: sha256(returnedRaw),
+        colGained: journey.colGained, baseRecovery: journey.baseRecovery },
+      redeployedSite: final.expedition.siteId, checkpointDigest: sha256(raw), errors,
       notExecuted: ['First-time human play', 'Physical device', 'Story acquisition of form']
     };
     await writeFile(info.outputPath('checkpoint.json'), raw + '\n');

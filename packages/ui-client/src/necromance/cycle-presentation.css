@@ -149,6 +149,9 @@
   font-weight:700;
 }
 #nb-opening .nc-entry-action:hover { background:#e4c991; }
+#nb-opening .nc-entry-backups { display:grid; gap:8px; min-width:0; }
+#nb-opening .nc-entry-backups h2 { margin:0; color:#f0d8ab; font-size:1rem; }
+#nb-opening .nc-entry-backups button { min-height:44px; overflow-wrap:anywhere; }
 #nb-opening .nc-entry-back {
   display:grid;
   place-items:center;

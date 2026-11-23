@@ -1,0 +1,13 @@
+{
+  "scope": "AUTOMATED_PORTAL_TRANSPORT_NOT_PHYSICAL_IPHONE_OR_HUMAN_REVIEW",
+  "passed": true,
+  "tests": 1,
+  "inputDigest": "6ef38703db1a47a7b3fc8f5b00749318f301e7b69b755879730b9c9afb1ae985",
+  "filesVerified": 63,
+  "submissions": 2,
+  "emptyDatabaseNotCreated": true,
+  "normalGameStarted": true,
+  "sameOriginRequired": true,
+  "reportsOutsidePublicSite": true,
+  "errors": []
+}

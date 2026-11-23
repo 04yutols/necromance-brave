@@ -81,9 +81,11 @@ export class NecromanceSaveStore {
   async load() {
     if (this.busy) fail('STORE_BUSY');
     this.stopped = true;
+    this.record = undefined;
+    this.state = undefined;
     try {
       const record = await this.adapter.read();
-      this.record = record; this.state = undefined;
+      this.record = record;
       const state = record.current === null ? undefined : decodeNecromanceSave(record.current);
       if (state?.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
       this.state = state; this.stopped = false; this.stopReason = null;
@@ -114,6 +116,18 @@ export class NecromanceSaveStore {
     if (candidate.save !== this.state) await this.commit(candidate.save,
       command.operation.kind === 'UPGRADE_EXECUTION' && isNecromanceWorldVersion(command.operation.rulesetVersion) ? 'UPGRADE_WORLD_EXECUTION' : undefined);
     return candidate.result;
+  }
+  backupCandidates(): { index: number; save: NecromanceSave }[] {
+    const backups = this.record?.backups;
+    if (!Array.isArray(backups)) return [];
+    return backups.flatMap((raw, index) => {
+      try {
+        const save = decodeNecromanceSave(raw);
+        return save.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT' ? [] : [{ index, save }];
+      } catch {
+        return [];
+      }
+    });
   }
   async restoreBackup(index: number) {
     if (!this.record || !Number.isSafeInteger(index) || index < 0 || !this.record.backups[index]) fail('NO_BACKUP');

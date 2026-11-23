@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-23-ur13-start-1",
+  "revision": "2026-11-23-ur14-start-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1364,7 +1364,7 @@
     {
       "id": "UR-13",
       "title": "全画面の接続と保存互換の回帰",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-12"
       ],
@@ -1396,12 +1396,15 @@
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/necromance-reframe/ui-renewal/language-quality.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-12/rewards-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-12/rewards-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/recovery-decision-contract.md"
       ],
       "entryPoints": [
         "scripts/lib/necromance-verification.mjs",
         "packages/ui-client/tests/necromance-natural-play.spec.ts",
-        "packages/ui-client/tests/necromance-release-recovery.spec.ts"
+        "packages/ui-client/tests/necromance-release-recovery.spec.ts",
+        "packages/ui-client/tests/necromance-opening.spec.ts",
+        "packages/core-runtime/src/necromance/NecromanceSaveStore.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -1416,7 +1419,10 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "packages/core-runtime/src/necromance/NecromanceSaveStore.ts",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-13/",
+        "docs/specs/necromance_natural_play_review_spec.md"
       ],
       "deliverables": [
         "全画面の通常一周・中断・異常・設定",
@@ -1432,21 +1438,23 @@
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
         "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node scripts/sync-necromance-provenance.mjs --check"
+        "node scripts/sync-necromance-provenance.mjs --check",
+        "npm run build",
+        "node scripts/audit-necromance-display.mjs --suite opening --output dist/necromance-verification/ur13-opening-UNIQUE",
+        "node scripts/audit-necromance-display.mjs --suite natural --output dist/necromance-verification/ur13-natural-UNIQUE",
+        "node scripts/audit-necromance-display.mjs --suite recovery --output dist/necromance-verification/ur13-recovery-UNIQUE"
       ],
-      "evidence": [],
-      "remaining": [
-        "16領域の全てに実装と検証の対応を記載する",
-        "通常開始の一周と隔離条件を区別し、旧保存・競合・容量・破損を保全する",
-        "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す",
-        "通常開始の旧全編ブラウザー回帰を現在の寄り道表示へ合わせ、全章とEXまで新しいビルドで再検証する"
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-13/integration-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-13/integration-01/verification.json"
       ],
-      "nextAction": "新しい通常開始で出発から戦闘・戦利品・自動回復・帰還成果・準備・再出撃までつなぎ、旧全編回帰の古い画面期待を更新してから競合・容量・復元を検証する"
+      "remaining": [],
+      "nextAction": "通常一周、全13章、16領域の接続と保存回帰の証跡をUR-14の実機・初見・戦術評価に渡す"
     },
     {
       "id": "UR-14",
       "title": "実機・初見・戦術と品質の評価",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-13"
       ],
@@ -1478,7 +1486,8 @@
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/necromance-reframe/ui-renewal/language-quality.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-owner-01/owner-review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-owner-01/owner-review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-13/integration-01/review.md"
       ],
       "entryPoints": [
         "docs/specs/necromance_device_accessibility_spec.md",
@@ -1498,7 +1507,8 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/"
       ],
       "deliverables": [
         "新UIの品質評価表と人手・物理端末記録",
@@ -1517,14 +1527,17 @@
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
         "node scripts/sync-necromance-provenance.mjs --check"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-01/portal-transport.json"
+      ],
       "remaining": [
         "iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する",
         "専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する",
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "新しいUIを実際の利用条件と戦術で評価する"
+      "nextAction": "同じWi-Fiで現行ビルドをiPhone Safariへ配信して本人の一周を記録し、初見・戦術・長時間の評価を進める"
     },
     {
       "id": "UR-15",

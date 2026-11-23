@@ -176,8 +176,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await tab(page, 'explore').click();
   await move(page, 'D1_STREET');
   await inspect(page, 'SURVEY_STREET', 'NBO_SURVEY');
-  await expect(page.locator('[data-route-choice="D1_SIDE_SHELL"]')).toBeVisible();
-  await expect(screen(page, 'explore')).toContainText('寄り道');
+  const sidePath = page.locator('[data-field-marker="path"] [data-route-choice="D1_SIDE_SHELL"]');
+  await expect(sidePath).toBeVisible();
+  await expect(sidePath).toContainText('未踏');
+  await expect(sidePath).toHaveAttribute('data-choice-kind', '寄り道');
   await tab(page, 'quests').click();
   await expect(screen(page, 'quests')).toContainText('街道の奥の番獣');
   await capture(page, info, 'quests');

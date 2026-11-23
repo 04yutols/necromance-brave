@@ -18,7 +18,7 @@ const suites = {
   'cycle-presentation': {files:['necromance-cycle-presentation.spec.ts'],tests:6,scope:'VISIBLE_CYCLE_SCENERY_EXISTING_CHARACTERS_AND_STATIC_FALLBACK_NOT_HUMAN_REVIEW',timeout:420000},
   preparation: { files: ['necromance-preparation.spec.ts'], tests: 4, scope: 'VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW', timeout: 420000 },
   results: { files: ['necromance-results.spec.ts'], tests: 7, scope: 'VISIBLE_BINDING_AND_BASE_RECOVERY_WITH_SEPARATE_EQUIPMENT_REPLAY', timeout: 420000 },
-  'battle-cycle': { files: ['necromance-battle-cycle.spec.ts'], tests: 6, scope: 'VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE', timeout: 420000 },
+  'battle-cycle': { files: ['necromance-battle-cycle.spec.ts'], tests: 10, scope: 'VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE', timeout: 420000 },
   exploration: { files: ['necromance-exploration.spec.ts'], tests: 4, scope: 'VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE' },
   'cycle-input': { files: ['necromance-cycle-input.spec.ts'], tests: 6, scope: 'VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY' },
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
@@ -79,7 +79,8 @@ try {
     process.exit();
   }
   if (suite === 'soak' || suite === 'recovery' || suite === 'metrics' || suite === 'accessibility' || suite === 'cycle-presentation' || suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results' || suite === 'preparation') {
-    const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
+    const proofs = artifacts.filter(a => a.path.endsWith('/proof.json') ||
+      suite === 'battle-cycle' && a.path.endsWith('/guarded-contact.json'));
     const screens = artifacts.filter(a => suite === 'cycle-input' ? a.path.endsWith('/screen.png') : a.path.endsWith('.png'));
     const resultProofs = suite === 'results' ? await Promise.all(proofs.map(async proof =>
       JSON.parse(await readFile(resolve(directory, proof.path), 'utf8')))) : [];
@@ -192,7 +193,7 @@ try {
       timings: timings.map(entry => { if (!entry) return null; const { timing, ...summary } = entry; return summary; }), artifacts }));
     if (!complete) process.exitCode = 1;
   } else if (suite === 'natural') {
-    const { decodeNecromanceSave, createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave } =
+    const { decodeNecromanceSave, createNecromanceGame, applyNecromanceCommand, encodeNecromanceSave, projectNecromanceResults } =
       await import('../packages/core-runtime/dist/index.js');
     const summaries = [];
     for (const artifact of artifacts.filter(file => file.path.endsWith('/journey.json'))) {
@@ -204,9 +205,11 @@ try {
       const raw = (await read('checkpoint.json')).toString().trimEnd(), save = decodeNecromanceSave(raw);
       const reloadStates = new Map();
       let replay = createNecromanceGame(initial);
+      let returned;
       for (const command of commands) {
         replay = applyNecromanceCommand(replay, command).save;
         if (summary.reloads.some(checkpoint => checkpoint.revision === replay.revision)) reloadStates.set(replay.revision, replay);
+        if (summary.returnResults?.revision === replay.revision) returned = replay;
       }
       const reloadLabels = ['戦闘途中', '物語の途中', '再出撃後'];
       const reloadsMatch = summary.reloads.length === 3 && summary.reloads.every((checkpoint, i) => {
@@ -219,6 +222,13 @@ try {
       const sections = inputLog.map(input => input.section);
       const automaticAdvances = commands.filter(command => command.operation.kind === 'ADVANCE').length;
       const heroActions = commands.filter(command => command.operation.kind.startsWith('ACT')).length;
+      const returnJourney = returned && projectNecromanceResults(returned).journeys.at(-1);
+      const returnMatches = returnJourney?.status === 'RETURNED' && returnJourney.openingComplete &&
+        returned.expedition.siteId === 'B0' && sha(encodeNecromanceSave(returned)) === summary.returnResults.digest &&
+        returnJourney.id === summary.returnResults.id && returnJourney.colGained === summary.returnResults.colGained &&
+        returnJourney.baseRecovery?.length > 0 &&
+        JSON.stringify(returnJourney.baseRecovery) === JSON.stringify(summary.returnResults.baseRecovery) &&
+        !commands.slice(returned.receipts.commands.length).some(command => command.operation.kind === 'RECOVER');
       const normal = summary.scope === 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW' &&
         ['NB-NARRATIVE-1.0.0', 'NB-WORLD-1.0.0', 'NB-SUPPLY-CONTACT-1.0.0', 'NB-SUPPLY-CONTACT-1.1.0'].includes(summary.rulesetVersion) && summary.rulesetVersion === initial.rulesetVersion && initial.purpose === undefined && summary.seed === initial.seed &&
         summary.worldId === initial.worldId && save.progression.formLearning === null &&
@@ -226,7 +236,7 @@ try {
         raw === encodeNecromanceSave(replay) && sha(raw) === summary.checkpointDigest &&
         save.story?.results.NBO_RETURN && save.expedition.siteId === 'D1_ENTRY' && save.expedition.id &&
         summary.returned === true && summary.redeployedSite === 'D1_ENTRY' && summary.errors.length === 0 &&
-        reloadsMatch && inputLog.filter(input => input.kind === 'reload').map(input => input.control).join('/') === reloadLabels.join('/') &&
+        returnMatches && reloadsMatch && inputLog.filter(input => input.kind === 'reload').map(input => input.control).join('/') === reloadLabels.join('/') &&
         summary.commandCount === commands.length && summary.browserInputs === inputLog.filter(input => input.kind === 'click' || input.kind === 'select').length &&
         automaticAdvances > 0 && summary.automaticAdvances === automaticAdvances && summary.combatInputs === heroActions &&
         !inputLog.some(input => input.kind === 'click' && input.control === '次の行動へ') &&

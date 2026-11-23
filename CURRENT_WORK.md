@@ -59,6 +59,10 @@
 
 33. [戦利品画面・確率での死霊化・帰還時の自動回復](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-12/rewards-01/review.md)。
 
+34. [全16領域の接続・全編と保存復元の回帰](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-13/integration-01/review.md)。
+
+35. [現行ビルドのiPhone Safari試遊手順](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md)。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh
