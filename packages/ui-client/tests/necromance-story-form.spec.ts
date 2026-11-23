@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { campaignAwakeningRules, NecromanceRules, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { campaignAwakeningRules, NecromanceRules, NECROMANCE_CAMPAIGN_CYCLE_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, encodeNecromanceSave } from '@necromance/core-runtime';
 import type { Command, NewNecromanceGame } from '@necromance/core-runtime';
 import { battleCommandSelector, commit, evidence, raw, record, restoreRecord, select, tab } from './cycle-test-driver.js';
@@ -31,7 +31,7 @@ test('the main story awakens the form, which survives battle reload and can be d
   await tab(page, 'explore').click();
   expect(await raw(page)).toBe(current);
   const upgraded = await commit(page, '[data-run="campaign-update"]');
-  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_AWAKENING_VERSION);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_CYCLE_VERSION);
   expect(upgraded.campaign).toEqual(checkpoint.campaign);
   expect(upgraded.progression.formLearning).toBeNull();
   expect((await record(page)).archives).toContainEqual(expect.objectContaining({ reason: 'UPGRADE_WORLD_EXECUTION', raw: current }));

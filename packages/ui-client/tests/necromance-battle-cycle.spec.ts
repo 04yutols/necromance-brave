@@ -3,7 +3,7 @@ import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {NecromanceRules,canonicalJson,sha256} from '@necromance/cardinal-engine';
-import {decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
+import {actorStats,decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 async function stored(page:Page){
@@ -179,23 +179,24 @@ test('normal battle keeps explicit ally targeting and an optional order on the s
   await page.reload();await hero(page);expect(await stored(page)).toEqual(after);
   await proof(page,info,{operations:ops,ally,beforeRevision:before.revision,afterRevision:after.revision});
 });
-test('defeat offers actual recovery and a new attempt without granting rewards',async({page},info)=>{
+test('defeat returns to base with recovery and permits a new attempt without granting rewards',async({page},info)=>{
   await start(page);
   for(let i=0;i<20&&(await stored(page)).combat!.phase!=='SETTLED';i++){
     await dispatch(page,'[data-command="NRA_HERO_ATTACK"]');await expect.poll(async()=>(await stored(page)).combat!.phase).not.toBe('AUTO_PENDING');
   }
-  const down=await stored(page);expect(down.combat!.outcome).toBe('DEFEAT');expect(down.inventory.resourcesByOwner[down.identity.protagonistId].hp).toBe(0);
+  const down=await stored(page);expect(down.combat!.outcome).toBe('DEFEAT');
+  expect(down.expedition.siteId).toBe('B0');
+  expect(down.inventory.resourcesByOwner[down.identity.protagonistId].hp).toBe(actorStats(down, down.identity.protagonistId).maxHp);
+  expect(down.events.outbox.filter(event=>event.kind==='BASE_RECOVERED')).toHaveLength(1);
   await expect(page.getByRole('region',{name:'再挑戦の準備'})).toContainText('敗北後の立て直し');
   const revision=down.revision;await page.reload();expect((await stored(page)).revision).toBe(revision);
   await page.locator('[data-recovery-go="recovery"]').click();await expect(select(page,'準備のカテゴリ')).toHaveValue('recovery');
   expect((await stored(page)).revision).toBe(revision);
-  await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
-  const healed=await stored(page);expect(healed.inventory.resourcesByOwner[healed.identity.protagonistId].hp).toBeGreaterThan(0);
-  await expect(page.locator('.no-notice')).toContainText('HP +'+healed.inventory.resourcesByOwner[healed.identity.protagonistId].hp);
-  expect(healed.inventory.wallet).toEqual(down.inventory.wallet);expect(healed.ownership.opportunities).toEqual(down.ownership.opportunities);
+  expect(down.inventory.wallet.col).toBe(0);
+  expect(down.ownership.opportunities).toEqual([]);
   await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await hero(page);
   expect((await stored(page)).combat!.encounterId).not.toBe(down.combat!.encounterId);
-  await proof(page,info,{defeatedRevision:revision,healedRevision:healed.revision,noRewardGranted:true});
+  await proof(page,info,{defeatedRevision:revision,healedRevision:down.revision,noRewardGranted:true});
 });
 test('the portrait field keeps all three acquired undead visible with the live commands', async ({page}, info) => {
   test.setTimeout(150000);
@@ -399,7 +400,7 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
   await proof(page,info,{seed:before.identity.seed,rescue,order,executed,guardPrevented:resumed.combat!.control!.metrics.prevented,
     initialHp:before.inventory.resourcesByOwner[rescue].hp,rescuedHp:won.inventory.resourcesByOwner[rescue].hp,reservedRevision:reserved.revision,settledRevision:won.revision,errors});
 });
-test('retreat preserves the acquired individual and uses explicit return before recovery',async({page},info)=>{
+test('retreat preserves the acquired individual and recovers on arrival at base',async({page},info)=>{
   test.setTimeout(120000);await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
   await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
@@ -430,9 +431,9 @@ test('retreat preserves the acquired individual and uses explicit return before 
   await expect(page.getByRole('region',{name:'再挑戦の準備'})).toContainText('まだ遠征中');
   await page.screenshot({path:info.outputPath('retreated.png')});await page.reload();expect((await stored(page)).revision).toBe(retreated.revision);
   await dispatch(page,'[data-run="recovery-return"]');const returned=await stored(page);expect(returned.expedition.location).toBe('SAFE');
-  expect(returned.inventory.resourcesByOwner).toEqual(retreated.inventory.resourcesByOwner);
-  await page.locator('[data-recovery-go="recovery"]').click();await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
-  const recovered=await stored(page);expect(recovered.ownership.ownedIds).toEqual(fighting.ownership.ownedIds);
+  expect(returned.inventory.resourcesByOwner[returned.identity.protagonistId].hp).toBe(actorStats(returned,returned.identity.protagonistId).maxHp);
+  await page.locator('[data-recovery-go="recovery"]').click();
+  const recovered=await stored(page);expect(recovered).toEqual(returned);expect(recovered.ownership.ownedIds).toEqual(fighting.ownership.ownedIds);
   for(const id of fighting.ownership.ownedIds)expect(recovered.actors.undeadById[id].coreId).toBe(fighting.actors.undeadById[id].coreId);
   expect(recovered.inventory.resourcesByOwner[owned].hp).toBe(0);
   await dispatch(page,'[data-run="recovery-reconstruct-'+owned+'"]');const reconstructed=await stored(page);

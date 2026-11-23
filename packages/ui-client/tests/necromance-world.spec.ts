@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_SUPPLY_CONTACT_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_CYCLE_VERSION } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
@@ -31,7 +31,7 @@ test('normal opening saves the world clock and stops it while reading, hidden or
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await expect(clock(page)).toHaveText('0');
-  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_SUPPLY_CONTACT_VERSION);
+  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
   await worldPanel(page);
   await action(page, 'world-wait').click();
   await expect(clock(page)).toHaveText('3');
@@ -125,17 +125,20 @@ test('a field encounter changes the route and the return report unlocks a real p
   await expect(notice).toHaveCount(0);
   await route('NBO_ENCOUNTER_FIRST').click();
   const phase = page.locator('[data-phase]');
-  for (let i = 0; i < 20; i++) {
-    await expect.poll(async () => (await stored(page)).combat?.phase).toMatch(/WAITING_INPUT|SETTLED/);
-    const battleSave = await stored(page);
-    if (battleSave.combat?.phase === 'SETTLED') break;
-    await expect(notice).toHaveCount(0);
-    const input = chooseOpeningAuditInput(battleSave);
-    if (input.kind !== 'ACT_TACTICAL') throw new Error('主人公の手番が必要です。');
-    await page.locator(await battleCommandSelector(page,input.abilityId,input.targetId)).click();
-    await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(battleSave.revision);
-  }
-  await expect(phase).toHaveCount(0);
+  const finishWolf = async () => {
+    for (let i = 0; i < 20; i++) {
+      await expect.poll(async () => (await stored(page)).combat?.phase).toMatch(/WAITING_INPUT|SETTLED/);
+      const battleSave = await stored(page);
+      if (battleSave.combat?.phase === 'SETTLED') break;
+      await expect(notice).toHaveCount(0);
+      const input = chooseOpeningAuditInput(battleSave);
+      if (input.kind !== 'ACT_TACTICAL') throw new Error('主人公の手番が必要です。');
+      await page.locator(await battleCommandSelector(page,input.abilityId,input.targetId)).click();
+      await expect.poll(async () => (await stored(page)).revision).toBeGreaterThan(battleSave.revision);
+    }
+    await expect(phase).toHaveCount(0);
+  };
+  await finishWolf();
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;
   await route(body.opportunityId+'_ACQUIRE').click();
   await openSupply('field');
@@ -182,6 +185,10 @@ test('a field encounter changes the route and the return report unlocks a real p
   expect(await stored(page)).toEqual(bought);
   await screen(page, 'マップ').click();
   await move('D1_ENTRY');
+  await route('NBO_ENCOUNTER_WOLF_REVISIT').click();
+  await finishWolf();
+  const pending = (await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;
+  await route(pending.opportunityId+'_PASS').click();
   const beforeUse = await stored(page);
   await openSupply('field');
   await chooseSupply('use').click();

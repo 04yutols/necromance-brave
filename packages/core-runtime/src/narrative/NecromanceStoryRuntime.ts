@@ -27,7 +27,8 @@ export function captureNecromanceStory(s: NecromanceSave, commandId: string | nu
       if (!preparation) continue;
       source = b.encounterId;
     }
-    const first = s.ownership.opportunities.find(o => o.opportunityId === s.story!.firstOpportunityId)?.choice;
+    const firstBody = s.ownership.opportunities.find(o => o.opportunityId === s.story!.firstOpportunityId);
+    const first = firstBody?.bindingAttempt?.success === false ? null : firstBody?.choice;
     if (scene.condition === 'OWNED_ZERO' && s.ownership.ownedIds.length !== 0 || scene.condition === 'OWNED_POSITIVE' && s.ownership.ownedIds.length === 0
       || scene.condition.startsWith('FIRST_CHOICE_') && scene.condition !== 'FIRST_CHOICE_' + first) continue;
     const groupKey = source + ':' + scene.conditionGroup;

@@ -1,4 +1,4 @@
-import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningProgress, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -384,7 +384,7 @@ async function commit(operation?: Operation) {
       entryState = 'starting';
       render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
+      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
       entryState = 'ready';
       tSaved = performance.now();
       committed = true;
@@ -456,7 +456,9 @@ async function commit(operation?: Operation) {
         notice = operation.kind === 'WORLD_USE_MEDICINE' ? '主人公の傷を手当てしました。' : '主人公と離散していない死霊のHPとSPを回復しました。';
         if (restored.length) notice += ' 主人公 ' + restored.join(' / ');
       }
-      else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') notice = '拠点へ帰還しました。傷がある場合は準備で回復できます。';
+      else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') {
+        notice = hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点へ帰還しました。' : '拠点へ帰還しました。傷がある場合は準備で回復できます。';
+      }
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPlaySword(save);
         const battleResult=results.read(save).lastBattle;
@@ -469,8 +471,11 @@ async function commit(operation?: Operation) {
         }, abilityName);
       } else if (operation.kind === 'ACQUIRE') {
         const body=save.ownership.opportunities.find(o=>o.opportunityId===operation.opportunityId);
-        notice=operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
-          operation.choice==='MATERIAL'?'研究素材を採取しました。':'身体を見送りました。';
+        notice=body?.bindingAttempt?'':operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
+          operation.choice==='MATERIAL'?'研究素材を採取しました。':operation.choice==='PASS'?'身体を見送りました。':'';
+      }
+      if (save.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED')) {
+        notice = (notice ? notice + ' ' : '') + '拠点でHPとSPが回復しました。';
       }
       resumed = false;
       committed = true;

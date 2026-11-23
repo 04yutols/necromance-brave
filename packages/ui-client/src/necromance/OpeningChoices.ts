@@ -1,5 +1,5 @@
-import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, NECROMANCE_SUPPLY_CONTACT_VERSION,
-  campaignAwakeningVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
+import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
+  campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, getNecromanceOpeningProgress,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -114,7 +114,7 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
     return view.pendingAcquisitions.flatMap(pending => {
       const body = save.ownership.opportunities.find(item => item.opportunityId === pending.opportunityId)!;
       return pending.choices.map(value => {
-        const choice = value as keyof typeof labels;
+        const choice = value;
         return { id: pending.opportunityId + '_' + choice, title: labels[choice],
           description: NecromanceRules.species(body.speciesId).skeletonDefinition.nameJa + 'の身体。' + choiceNotes[choice],
           label: labels[choice], operation: { kind: 'ACQUIRE', opportunityId: pending.opportunityId, choice } };
@@ -133,10 +133,11 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       label: site.label + 'へ進む', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
   if (view.location.id !== 'B0') moves.sort((a, b) => Number(b.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(b.id)) - Number(a.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(a.id)));
   const context: Choice[] = [];
-  const targetVersion = campaignAwakeningVersionFor(save.rules.rulesetVersion);
+  const targetVersion = campaignCycleVersionFor(save.rules.rulesetVersion);
+
   if (view.location.id !== 'B0') context.push({id:'return',title:'拠点へ帰還',label:'拠点へ帰還する',
-    description:'確かめた帰路を使って戻ります。帰還だけではHPとSPは回復しません。',operation:{kind:'RETURN'}});
-  if (view.location.id === 'B0' && view.complete && save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION) {
+    description:hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点に着くとHP・SPが回復します。' : '確かめた帰路を使って戻ります。帰還後は準備から回復できます。',operation:{kind:'RETURN'}});
+  if (view.location.id === 'B0' && view.complete && isNecromanceSupplyContactVersion(save.rules.rulesetVersion)) {
     context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',
       description:'序盤の調査記録と個体を保ち、次の地域への経路を開きます。',operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:targetVersion}});
   } else if (save.campaign && projectNecromanceCampaign(save).canEnter) {

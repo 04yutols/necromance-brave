@@ -1,0 +1,21 @@
+{
+  "baselineCommit": "bc4cd30",
+  "profileInputDigest": "5fba45ed5fb1aba27688490d49167a374007dc227be0a9244c40929759d534c4",
+  "executionVersions": [
+    "NB-SUPPLY-CONTACT-1.1.0",
+    "NB-CAMPAIGN-ENTRY-1.13.0",
+    "NB-EQUIPMENT-1.2.0",
+    "NB-WORLD-FACTIONS-1.2.0"
+  ],
+  "buildSha256": {
+    "necromance-opening.html": "bc8c56cb5e09d9b349bd4a006d175c2d421daab3c45ca9678a0403795e804d48",
+    "sw.js": "cdd25677af83887069fbb605deeb34c957cde514499a3cc9d590c86f4616dd97",
+    "assets/necromanceOpening-CzH_c8gb.js": "e94194ff9dbb9e75bbe3d3120aee2fe50d95616641fd61d20242e8b6a88c7162",
+    "assets/necromanceOpening-CzhglY6S.css": "bc13a9637433346903ec566d49f982152339bb4b650dd129262ec8cb8edb3446",
+    "assets/cycle-presentation-B_XztMN2.css": "1368ed3759f67c596c0224dc35e6aa7d77697a6dc03f6f5183c43dc370bf0697",
+    "assets/cycle-presentation-ZOfcCCDs.js": "bd954bc46def17c09e700b1715ea295cdb0211a251005569f8434d1a85b8ac5a",
+    "assets/dist-DdVMY6jW.js": "108935d8e65cf54a5329a29a76feb6e73c18abf83b8812c57dbc998f1ab2d9d1"
+  },
+  "successSeed": 42,
+  "failureSeed": 1
+}

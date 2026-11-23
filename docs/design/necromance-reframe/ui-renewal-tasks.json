@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-23-ur12-start-1",
+  "revision": "2026-11-23-ur13-start-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1277,7 +1277,7 @@
     {
       "id": "UR-12",
       "title": "獲得・戦利品・帰還リザルトの実装",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-09",
         "UR-10",
@@ -1304,7 +1304,10 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/awakening-01/review.md"
       ],
       "entryPoints": [
-        "packages/ui-client/src/necromance/ResultsView.ts"
+        "packages/ui-client/src/necromance/ResultsView.ts",
+        "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts",
+        "packages/core-runtime/src/necromance/NecromanceRuntime.ts",
+        "packages/core-runtime/src/necromance/NecromanceResults.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -1319,7 +1322,19 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-12/",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/specs/necromance_verification_spec.md",
+        "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts",
+        "packages/cardinal-engine/src/story/NecromanceCampaignPackage.ts",
+        "packages/cardinal-engine/src/world/NecromanceWorldRules.ts",
+        "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts",
+        "packages/core-runtime/src/necromance/",
+        "packages/core-runtime/src/narrative/",
+        "packages/core-runtime/src/world/NecromanceWorldRuntime.ts",
+        "packages/core-runtime/src/__tests__/necromance-opening.test.ts"
       ],
       "deliverables": [
         "身体の扱いと戦闘・遠征成果",
@@ -1336,22 +1351,20 @@
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
         "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node scripts/sync-necromance-provenance.mjs --check"
+        "node scripts/sync-necromance-provenance.mjs --check",
+        "node scripts/verify-necromance.mjs --profile journey-rewards --output dist/necromance-verification/journey-rewards-UNIQUE"
       ],
-      "evidence": [],
-      "remaining": [
-        "個体化・素材・見送り、勝利/敗北/撤退を区別する",
-        "確定済みの成長・品・消耗だけを表示し、再送/再読込で再付与しない",
-        "遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる",
-        "試作で採用した拠点到着時の自動回復を正規保存と旧版再生に整合させ、帰還直後の資源表示を検証する",
-        "死霊化の成功と失敗を正規の確率判定で一度だけ確定し、戦利品・本文進行・旧版再生と整合する"
+      "evidence": [
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-12/rewards-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-12/rewards-01/verification.json"
       ],
-      "nextAction": "勝利後の身体の扱いと戦利品を同じ画面で読み、次の行動を選べる構成へ着手する。死霊化の確率結果と帰還時の自動回復を正規保存に接続する"
+      "remaining": [],
+      "nextAction": "UR-13で新しい通常開始から一周し、全画面・旧保存・中断復帰を回帰する。初期成功率の調整と実機評価はUR-14で扱う"
     },
     {
       "id": "UR-13",
       "title": "全画面の接続と保存互換の回帰",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-12"
       ],
@@ -1382,7 +1395,8 @@
         "docs/design/necromance-reframe/ui-renewal/screen-inventory.md",
         "docs/design/necromance-reframe/ui-renewal/decisions.md",
         "docs/specs/necromance_rules_authority_spec.md",
-        "docs/design/necromance-reframe/ui-renewal/language-quality.md"
+        "docs/design/necromance-reframe/ui-renewal/language-quality.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-12/rewards-01/review.md"
       ],
       "entryPoints": [
         "scripts/lib/necromance-verification.mjs",
@@ -1427,7 +1441,7 @@
         "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す",
         "通常開始の旧全編ブラウザー回帰を現在の寄り道表示へ合わせ、全章とEXまで新しいビルドで再検証する"
       ],
-      "nextAction": "通常の可視UIで一周し、全画面の状態を回帰する"
+      "nextAction": "新しい通常開始で出発から戦闘・戦利品・自動回復・帰還成果・準備・再出撃までつなぎ、旧全編回帰の古い画面期待を更新してから競合・容量・復元を検証する"
     },
     {
       "id": "UR-14",

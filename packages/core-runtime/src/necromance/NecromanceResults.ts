@@ -20,6 +20,7 @@ export interface NecromanceJourneyResult {
   from:string; location:string; highestDepth:number; startTick:number|null; endTick:number|null;
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
+  baseRecovery?: {ownerId:string; before:Resource; after:Resource}[];
   storyResults:{resultId:string; definitionId:string}[]; openingComplete:boolean;
   battles:NecromanceBattleResult[];
 }
@@ -101,6 +102,8 @@ export class NecromanceResultsProjector {
     journey.remnantsGained+=Math.max(0,remnants);journey.remnantsSpent+=Math.max(0,-remnants);
     if(command.operation.kind==='WORLD_USE_MEDICINE')journey.medicineUsed+=medicine(before)-medicine(after);
     if(command.operation.kind==='RECOVER')journey.recoveries++;
+    const baseRecovery=events.find(e=>e.kind==='BASE_RECOVERED');
+    if(baseRecovery)journey.baseRecovery=structuredClone(baseRecovery.payload.restored) as NonNullable<NecromanceJourneyResult['baseRecovery']>;
     journey.endRevision=after.revision;journey.endTick=after.world?.tick??null;journey.location=location(after);
     journey.highestDepth=Math.max(journey.highestDepth,after.expedition.depth);
     journey.openingComplete=Boolean(after.story?.results.NBO_RETURN);

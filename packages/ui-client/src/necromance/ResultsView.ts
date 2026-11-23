@@ -10,6 +10,7 @@ const states={IN_PROGRESS:'冒険中',RETURNED:'帰還',DEFEAT:'敗北・安全�
 const signed=(n:number)=>(n>=0?'+':'')+n;
 export const battleResultText=(b:NecromanceBattleResult)=>outcomes[b.outcome]+(b.outcome==='VICTORY'?' +'+b.col+' Col / 成長 +'+b.xp+' XP':' / 勝利報酬なし');
 const go=(id:string,label:string,itemId?:string)=>`<button type="button" data-result-go="${id}"${itemId?' data-result-item="'+esc(itemId)+'"':''}>${esc(label)}</button>`;
+export const bodyChoiceLabels = { ACQUIRE: '死霊にする', MATERIAL: '素材を採る', PASS: '見送る' } as const;
 const growth=(battles:NecromanceBattleResult[],save:NecromanceSave)=>{
   const rows=new Map<string,{name:string;before:{level:number;xp:number};after:{level:number;xp:number};xp:number;discarded:number}>();
   for(const b of battles)for(const g of b.grants){
@@ -23,7 +24,7 @@ function bodies(battles:NecromanceBattleResult[],save:NecromanceSave) {
   const list=battles.flatMap(b=>b.body?[b.body]:[]);
   return list.length?`<ul>${list.map(body=>{
     const unit=body.individualId?save.actors.undeadById[body.individualId]:undefined;
-    return `<li data-result-body="${esc(body.opportunityId)}">${esc(NecromanceRules.species(body.speciesId).skeletonDefinition.nameJa)}：${body.choice==='ACQUIRE'?
+    return `<li data-result-body="${esc(body.opportunityId)}">${esc(NecromanceRules.species(body.speciesId).skeletonDefinition.nameJa)}：${body.bindingAttempt?.success===false ? '死霊化できなかった' : body.choice==='ACQUIRE'?
       esc(unit?.name??'獲得した個体')+'を獲得済み。'+(unit?save.ownership.deployedIds.includes(unit.individualId)?'現在は配備中。':'現在は待機中。':'現在は所持していません。'):
       body.choice==='MATERIAL'?'素材採取済み':body.choice==='PASS'?'見送り済み':'身体の扱いが未選択'}
       ${unit?go('individual','この個体を確認',unit.individualId):''}</li>`;
@@ -39,10 +40,40 @@ function drops(battles:NecromanceBattleResult[],save:NecromanceSave) {
         ItemComparisonComponent.readOnly(current,d.item)+(owned?go('equipment','武具を確認',d.item.id):'<p>獲得時の記録です。再取得は行いません。</p>')}</details>`;
   }).join(''):'<p>新規武具はありません。</p>';
 }
+export function bindingResultView(b: NecromanceBattleResult, save: NecromanceSave) {
+  const attempt = b.body?.bindingAttempt;
+  if (!attempt || save.combat?.encounterId !== b.encounterId) return '';
+  const sameSite = save.campaign?.active ? save.campaign.depth === save.combat.depth :
+    save.story?.encounters[b.encounterId]?.siteId === save.expedition.siteId;
+  if (!sameSite) return '';
+  const name = b.body?.individualId ? save.actors.undeadById[b.body.individualId]?.name : undefined;
+  const receipt = !attempt.success ? '死霊化できませんでした。戦利品は受け取り済みです。' :
+    name ? name + 'を死霊として迎えました。安全点で配備できます。' : '';
+  return receipt ? `<p class="nc-binding-result" data-binding-result role="status">${esc(receipt)}</p>` : '';
+}
 export function battleResultView(b:NecromanceBattleResult,save:NecromanceSave) {
   return `<details class="nc-battle-result" data-battle-result="${esc(b.id)}"><summary>直前の戦闘：${esc(battleResultText(b))}</summary>
     ${growth([b],save)}<p>戦闘のSP支出 ${b.spSpent} / 解決行動 ${b.actions}回。</p>
-    ${bodies([b],save)}${drops([b],save)}<p>成果は確定・保存済みです。そのまま冒険を続けられます。</p></details>`;
+    ${bodies([b],save)}${drops([b],save)}${b.outcome === 'VICTORY' ? '<p>戦利品と成長は受け取り済みです。</p>' : ''}</details>`;
+}
+export function battleSettlementView(b: NecromanceBattleResult, save: NecromanceSave, actions: string, chanceBps?: number) {
+  const species = NecromanceRules.species(b.body!.speciesId).skeletonDefinition.nameJa;
+  const currentDrops = b.drops.filter(drop => !drop.autoDismantled);
+  const loot = currentDrops.map(drop => drop.item.name).join('、');
+  const chance = chanceBps === undefined ? '' :
+    `<p data-binding-chance="${chanceBps}">死霊化の成功率 ${chanceBps / 100}%。失敗すると身体は失われます。</p>`;
+  return `<section class="nc-battle-settlement" data-battle-settlement aria-label="戦利品と身体の扱い">
+    <header><h2>勝利</h2><p>${esc(species)}</p></header>
+    <section aria-label="獲得した戦利品">
+      <h3>戦利品</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
+      ${loot ? '<p class="nc-settlement-loot">' + esc(loot) + '</p>' : ''}
+      <details><summary>戦利品と成長の内訳</summary>${growth([b],save)}${drops([b],save)}</details>
+    </section>
+    <section aria-label="身体の扱い"><h3>身体の扱い <small>所持 ${save.ownership.ownedIds.length} / 12体</small></h3>
+      ${chance}${save.ownership.ownedIds.length >= 12 ? '<p>所持枠がいっぱいです。</p>' : ''}
+      <div class="nc-settlement-actions">${actions}</div>
+    </section>
+  </section>`;
 }
 export function journeyResultCard(j:NecromanceJourneyResult) {
   return `<section class="nc-result-card" aria-label="冒険の結果"><h2>${states[j.status]} / 冒険の記録</h2>
@@ -57,21 +88,26 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const achievements=[...new Set([...completedObjectives(save).filter(o=>definitions.has(o.id)).map(o=>o.title),
     ...projectNecromanceStory(save,'HISTORY').entries.filter(e=>resultIds.has(e.sourceResultId)).map(e=>e.title)])];
   return `<section class="nc-result-history" aria-label="冒険リザルト" data-journey-result="${esc(journey.id)}">
-    <h2>${states[journey.status]} / 冒険の成果</h2><p>${esc(journey.from)} → ${esc(journey.location)} / 到達深度 ${journey.highestDepth}</p>
+    <h2>${states[journey.status]} / 冒険の成果</h2><p>${esc(journey.from === journey.location ? journey.location : journey.from + ' → ' + journey.location)} / 到達深度 ${journey.highestDepth}</p>
     <p>今回の勝利 ${journey.battles.filter(b=>b.outcome==='VICTORY').length}戦${last?' / 最後の戦闘は'+outcomes[last.outcome]:''}。</p>
     <p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>
-    <h3>収入と支出</h3><p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
+    <p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
+    ${journey.baseRecovery?.length ? '<p data-base-recovered>拠点でHPとSPが回復しました。</p>' : ''}
+    <div class="no-controls nc-journey-next" aria-label="次の行動">${go('equipment','武具・鍛冶へ')}${go('formation','死霊の編成へ')}${go('explore','マップへ')}</div>
+    <details data-journey-detail><summary>戦利品・成長・消耗の内訳</summary>
     <p>研究素材 +${journey.remnantsGained} / 消費 ${journey.remnantsSpent}。</p>
     <h3>成長</h3>${growthRows}<h3>獲得した個体と身体</h3>${bodies(journey.battles,save)}
     <h3>獲得した武具</h3>${drops(journey.battles,save)}
     <h3>消耗と手当て</h3><p>戦闘のSP支出 ${journey.battles.reduce((n,b)=>n+b.spSpent,0)} / 携行薬 ${journey.medicineUsed}個使用 / 回復 ${journey.recoveries}回。</p>
     ${journey.startTick!==null&&journey.endTick!==null?'<p>世界時間の経過 '+(journey.endTick-journey.startTick)+' tick。</p>':''}
     <ul>${journey.resources.map(r=>`<li>${esc(r.name)}：${r.before?'出発時 HP '+r.before.hp+' / SP '+r.before.sp:'今回の新規個体'} → 終了時 HP ${r.after.hp}/${r.maxHp} / SP ${r.after.sp}/${r.maxSp}${r.dispersed?' / 離散':''}</li>`).join('')}</ul>
-    <p>数値は冒険終了時点（冒険中は現在まで）の記録です。街での回復後の資源とは区別します。</p>
+    ${journey.baseRecovery?.length ? '<details data-base-recovery><summary>拠点到着時の回復</summary><ul>' +
+      journey.baseRecovery.map(r=>'<li>'+esc(journey.resources.find(owner=>owner.ownerId===r.ownerId)?.name??'主人公')+
+        '　HP '+r.before.hp+' → '+r.after.hp+' / SP '+r.before.sp+' → '+r.after.sp+'</li>').join('')+'</ul></details>' :
+      '<p>数値は冒険終了時点（冒険中は現在まで）の記録です。</p>'}
     <details><summary>進行の詳細（${achievements.length}件）</summary>${achievements.length?'<ul>'+achievements.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':'<p>新しく確定した本人の調査・事件はありません。</p>'}</details>
     <p>現在の次の目的：${esc(save.campaign?.active?projectNecromanceCampaign(save).label+'で探索を続ける':objective(save))}</p>
-    <div class="no-controls">${go('recovery','回復・再構成へ')}${go('formation','死霊の編成へ')}${go('equipment','武具・鍛冶の準備へ')}${go('explore','続きの行き先を確認')}</div>
+    ${go('recovery','回復・再構成へ')}</details>
     <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.location)} / ${j.battles.length}戦</button>`).join('')}</details>
-    <p>閲覧で報酬は再付与されません。獲得物はすでに所持へ反映されています。</p>
   </section>`;
 }

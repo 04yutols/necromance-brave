@@ -17,7 +17,7 @@ const suites = {
   accessibility:{files:['necromance-device-accessibility.spec.ts'],tests:4,scope:'CHROME_SIMULATED_INSETS_LARGE_TEXT_KEYBOARD_AND_RESIZE_NOT_PHYSICAL_DEVICE',timeout:420000},
   'cycle-presentation': {files:['necromance-cycle-presentation.spec.ts'],tests:6,scope:'VISIBLE_CYCLE_SCENERY_EXISTING_CHARACTERS_AND_STATIC_FALLBACK_NOT_HUMAN_REVIEW',timeout:420000},
   preparation: { files: ['necromance-preparation.spec.ts'], tests: 4, scope: 'VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW', timeout: 420000 },
-  results: { files: ['necromance-results.spec.ts'], tests: 6, scope: 'VISIBLE_COMMITTED_RESULTS_WITH_SEPARATE_EQUIPMENT_REPLAY_NOT_FULL_CYCLE', timeout: 420000 },
+  results: { files: ['necromance-results.spec.ts'], tests: 7, scope: 'VISIBLE_BINDING_AND_BASE_RECOVERY_WITH_SEPARATE_EQUIPMENT_REPLAY', timeout: 420000 },
   'battle-cycle': { files: ['necromance-battle-cycle.spec.ts'], tests: 6, scope: 'VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE', timeout: 420000 },
   exploration: { files: ['necromance-exploration.spec.ts'], tests: 4, scope: 'VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE' },
   'cycle-input': { files: ['necromance-cycle-input.spec.ts'], tests: 6, scope: 'VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY' },
@@ -81,8 +81,12 @@ try {
   if (suite === 'soak' || suite === 'recovery' || suite === 'metrics' || suite === 'accessibility' || suite === 'cycle-presentation' || suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results' || suite === 'preparation') {
     const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
     const screens = artifacts.filter(a => suite === 'cycle-input' ? a.path.endsWith('/screen.png') : a.path.endsWith('.png'));
+    const resultProofs = suite === 'results' ? await Promise.all(proofs.map(async proof =>
+      JSON.parse(await readFile(resolve(directory, proof.path), 'utf8')))) : [];
     const complete = passed && proofs.length === settings.tests &&
-      (suite === 'cycle-input' ? screens.length === settings.tests : screens.length >= settings.tests);
+      (suite === 'cycle-input' ? screens.length === settings.tests : screens.length >= settings.tests) &&
+      (suite !== 'results' || (resultProofs.some(proof => proof.data.attempt?.success === false) &&
+        resultProofs.filter(proof => proof.data.journey?.status === 'RETURNED' && proof.data.journey.baseRecovery?.length).length === 2));
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length,
       statistics: report.stats, proofs, screens, artifacts }));
     if (!complete) process.exitCode = 1;
@@ -116,7 +120,7 @@ try {
     }
     const complete = passed && completeFrames && Boolean(checkpoint) && campaign?.depth === 9 &&
       campaignPacing?.chapters === 13 &&
-      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.12.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
+      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.13.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
       campaign.reloadedScene && campaign.contactResultId && campaign.huntVictories.join(',') === '2' && !campaign.pageErrors.length &&
       campaign.ridgeDepth === 20 && campaign.ridgeResultId && campaign.ridgeReloaded && campaign.cityTravelStops?.join(',') === '1,2,5,8,12,16' &&
       campaign.fortDepth === 33 && campaign.campDepth === 25 && campaign.traditionResultId && campaign.traditionReloaded &&
@@ -216,7 +220,7 @@ try {
       const automaticAdvances = commands.filter(command => command.operation.kind === 'ADVANCE').length;
       const heroActions = commands.filter(command => command.operation.kind.startsWith('ACT')).length;
       const normal = summary.scope === 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW' &&
-        ['NB-NARRATIVE-1.0.0', 'NB-WORLD-1.0.0', 'NB-SUPPLY-CONTACT-1.0.0'].includes(summary.rulesetVersion) && summary.rulesetVersion === initial.rulesetVersion && initial.purpose === undefined && summary.seed === initial.seed &&
+        ['NB-NARRATIVE-1.0.0', 'NB-WORLD-1.0.0', 'NB-SUPPLY-CONTACT-1.0.0', 'NB-SUPPLY-CONTACT-1.1.0'].includes(summary.rulesetVersion) && summary.rulesetVersion === initial.rulesetVersion && initial.purpose === undefined && summary.seed === initial.seed &&
         summary.worldId === initial.worldId && save.progression.formLearning === null &&
         commands.every(command => command.producerId === 'OPENING_UI' && !command.operation.kind.startsWith('AUDIT_')) &&
         raw === encodeNecromanceSave(replay) && sha(raw) === summary.checkpointDigest &&
@@ -250,7 +254,7 @@ try {
     const result = checkpoint ? JSON.parse(await readFile(resolve(directory, checkpoint.path), 'utf8')) : null;
     const contactCheckpoint = artifacts.find(artifact => artifact.path.endsWith('/supply-contact-browser.json'));
     const contact = contactCheckpoint ? JSON.parse(await readFile(resolve(directory, contactCheckpoint.path), 'utf8')) : null;
-    const complete = passed && result?.rulesetVersion === 'NB-SUPPLY-CONTACT-1.0.0' && result.tick === 6 &&
+    const complete = passed && result?.rulesetVersion === 'NB-SUPPLY-CONTACT-1.1.0' && result.tick === 6 &&
       result.preservedAfterReload && result.hiddenRejected && result.readingRejected && result.manualPausePersisted && result.errors.length === 0 &&
       contact?.rulesetVersion === result.rulesetVersion && contact.fieldObservation?.recovered && contact.returnObservation?.resultId &&
       contact.avoidedClaimAfterContact && !contact.duplicateNoticeAfterReload && contact.maxNoticesPerScreen === 1 &&

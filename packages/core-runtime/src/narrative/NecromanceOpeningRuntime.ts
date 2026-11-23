@@ -1,6 +1,7 @@
-import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, isNecromanceWorldVersion,
+  hasNecromanceCycleRewards, necromanceCycleRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
-import type { NecromanceSave, Command, Operation } from '../necromance/NecromanceState.js';
+import type { NecromanceSave, Command, Operation, Opportunity } from '../necromance/NecromanceState.js';
 import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
 import { fail } from '../necromance/NecromanceValidation.js';
 
@@ -139,9 +140,13 @@ export function getNecromanceOpeningProgress(s: NecromanceSave) {
   const moves = available ? R.snapshot().edges.filter(e => (e.a === location.id || e.b === location.id) && known(s, e.requiresFact)).map(e => R.site(e.a === location.id ? e.b : e.a)) : [];
   const investigations = available ? R.snapshot().investigations.filter(i => i.siteId === location.id && !s.story!.results[i.eventId] && R.event(i.eventId).requires.every(f => known(s, f))).map(i => ({ id: i.id, label: i.label })) : [];
   const encounters = available ? R.snapshot().encounters.filter(e => e.siteId === location.id && e.requires.every(f => known(s, f)) && (!e.once || !e.eventId || !s.story!.results[e.eventId])).map(e => ({ id: e.id, rank: e.rank })) : [];
+  const full = s.ownership.ownedIds.length >= 12;
+  const bindingChance = !full && hasNecromanceCycleRewards(s.rules.rulesetVersion) ? necromanceCycleRules.bindingChanceBps : null;
+  const choices: NonNullable<Opportunity['choice']>[] = full ? ['MATERIAL', 'PASS'] : ['ACQUIRE', 'MATERIAL', 'PASS'];
   return { scope: 'OPENING_RUNTIME_FACTS_NOT_NARRATIVE_PROJECTION', rulesetVersion: s.rules.rulesetVersion, location,
     complete: known(s, 'NBO_FIRST_LOOP_RETURNED'), narrativePackageAvailable: s.rules.rulesetVersion === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(s.rules.rulesetVersion), stateChanged: false,
     canBegin: available && location.id === 'B0' && !known(s, 'NBO_PURPOSE'),
-    moves, investigations, encounters, pendingAcquisitions: pending.map(o => ({ opportunityId: o.opportunityId, choices: s.ownership.ownedIds.length >= 12 ? ['MATERIAL', 'PASS'] : ['ACQUIRE', 'MATERIAL', 'PASS'] })),
+    moves, investigations, encounters, pendingAcquisitions: pending.map(o => ({ opportunityId: o.opportunityId, choices: [...choices],
+      ...(bindingChance === null ? {} : { bindingChanceBps: bindingChance }) })),
     knownResults: Object.values(s.story!.results).map(r => ({ eventId: r.definitionId, resultId: r.resultId, acknowledged: s.presentation!.acknowledgedResultIds.includes(r.resultId) })) };
 }

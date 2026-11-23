@@ -182,3 +182,7 @@ regional profileは生成392件、正規CTBと局地経路を使う336条件、�
 ## 主筋の魔神化と戦闘途中の再開（UR-11）
 
 `node scripts/verify-necromance.mjs --profile story-form --output dist/necromance-verification/story-form-UNIQUE` を使う。既存の通常操作列の最終digest、城門通過済み旧版の明示切替、著作18場面と因果、監査版の戦闘回帰を確認する。ブラウザーでは記録済みの通常操作を再生して深度78の保存を用意し、旧版の退避、決意、初回発現、深度80での起動費用・残り機会・IndexedDB再開・任意解除を現在の画面から操作する。前半の操作は保存の再生で検証し、今回のブラウザー観測は深度78から始める。 `story-form-learning` はこの検証を通った実行の `notExecuted` から外す。実機・初見・gameゲートは別に保持する。
+
+## 戦利品・死霊化・帰還（UR-12）
+
+`node scripts/verify-necromance.mjs --profile journey-rewards --output dist/necromance-verification/journey-rewards-UNIQUE` を使う。正規の成功・失敗、再送と改変拒否、旧版の確定成功と手動回復、初回の安全点、拠点到着時の回復、結果の再投影を検証する。ブラウザーでは通常開始から勝利後の戦利品と選択肢、身体の失敗と再読込、帰還成果と再出撃を操作する。武具のドロップと比較は記録済みの通常保存でも照合する。 `journey-reward-cycle` は該当ステップを通過した実行の `notExecuted` から外す。

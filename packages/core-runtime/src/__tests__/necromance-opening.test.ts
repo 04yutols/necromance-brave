@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NecromanceRules as F, NecromanceExecutionRules as R, canonicalJson } from '@necromance/cardinal-engine';
-import { createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION,
+  NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
+  projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
 const initial = { worldId: 'OPENING_TEST', seed: 42, rulesetVersion: NECROMANCE_OPENING_VERSION };
@@ -68,6 +70,100 @@ test('each first-body choice has one result and reaches the preparation point wi
     assert.equal(r.s.progression.highestSafeDepth, 1); assert.ok(r.s.story!.results.NBO_PREPARE);
     assert.deepEqual(decodeNecromanceSave(r.s), r.s);
   }
+});
+test('binding succeeds or fails once, preserving the reward, story route and combat seed', () => {
+  for (const [seed, wonBinding] of [[42, true], [1, false]] as const) {
+    const r = new Run();
+    r.s = createNecromanceGame({ ...initial, seed, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
+    r.begin(); r.fight('NBO_ENCOUNTER_FIRST');
+    const before = r.s, opportunityId = before.story!.firstOpportunityId!;
+    assert.equal(getNecromanceOpeningProgress(before).pendingAcquisitions[0].bindingChanceBps, 8000);
+    assert.equal(before.ownership.opportunities[0].bindingAttempt, undefined);
+    const command = r.send({ kind: 'ACQUIRE', opportunityId, choice: 'ACQUIRE' });
+    const body = r.s.ownership.opportunities[0];
+    assert.equal(body.bindingAttempt!.success, wonBinding);
+    assert.deepEqual(body.bindingAttempt, R.bodyBinding(seed, 1));
+    assert.equal(r.s.ownership.ownedIds.length, wonBinding ? 1 : 0);
+    assert.deepEqual(r.s.inventory.wallet, before.inventory.wallet);
+    assert.deepEqual(r.s.progression.rewards, before.progression.rewards);
+    assert.deepEqual(r.s.identity.prngStates, before.identity.prngStates);
+    assert.equal(projectNecromanceResults(r.s).lastBattle?.body?.bindingAttempt?.success, wonBinding);
+    assert.ok(r.s.story!.results.NBO_DECIDE);
+    assert.equal(projectNecromanceStory(r.s, 'HISTORY').entries.some(entry => entry.sceneId === 'NBO_TEXT_ACQUIRED'), wonBinding);
+    r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+    assert.equal(applyNecromanceCommand(r.s, command).save, r.s);
+    rejectsUnchanged(r, { kind: 'ACQUIRE', opportunityId, choice: 'MATERIAL' }, /OPPORTUNITY_CONSUMED/);
+    const forged = structuredClone(r.s);
+    forged.ownership.opportunities[0].bindingAttempt!.success = !wonBinding;
+    assert.throws(() => decodeNecromanceSave(forged), /SAVE_REPLAY_MISMATCH/);
+    r.move('D1_SAFE');
+    assert.ok(r.s.story!.results.NBO_PREPARE);
+  }
+});
+test('only a depleted arrival at B0 recovers automatically and old records keep their original result', () => {
+  for (const version of [NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION]) {
+    const r = new Run();
+    r.s = createNecromanceGame({ ...initial, seed: 1, rulesetVersion: version });
+    r.first('ACQUIRE');
+    assert.equal(r.s.ownership.ownedIds.length, version === NECROMANCE_SUPPLY_CONTACT_VERSION ? 1 : 0);
+    const hero = r.s.identity.protagonistId;
+    const before = r.s, maximum = actorStats(before, hero), tuning = NecromanceWorldRules.snapshot();
+    const c = r.send({ kind: 'RETURN' });
+    const recovered = r.s.events.outbox.filter(event => event.kind === 'BASE_RECOVERED');
+    if (version === NECROMANCE_OPENING_CYCLE_VERSION) {
+      assert.equal(recovered.length, 1);
+      assert.deepEqual(r.s.inventory.resourcesByOwner[hero], { hp: maximum.maxHp, sp: maximum.maxSp });
+      assert.equal(r.s.world!.tick, before.world!.tick + tuning.movementTicks + tuning.preparationTicks);
+      assert.ok(projectNecromanceResults(r.s).journeys.at(-1)?.baseRecovery?.length);
+      r.move('D1_ENTRY'); r.move('B0');
+      assert.equal(r.s.events.outbox.filter(event => event.kind === 'BASE_RECOVERED').length, 1);
+    } else {
+      assert.equal(recovered.length, 0);
+      assert.deepEqual(r.s.inventory.resourcesByOwner, before.inventory.resourcesByOwner);
+      assert.equal(r.s.world!.tick, before.world!.tick + tuning.movementTicks);
+    }
+    r.s = decodeNecromanceSave(r.s);
+    assert.equal(applyNecromanceCommand(r.s, c).save, r.s);
+  }
+});
+test('a full roster keeps the pending body and never rolls when taking the material', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
+  r.street('ACQUIRE');
+  for (let i = 0; i < 24; i++) {
+    r.move('D1_SAFE'); r.send({ kind: 'RECOVER' }); r.move('D1_ENTRY');
+    r.fight('NBO_ENCOUNTER_WOLF_REVISIT');
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    const body = r.s.ownership.opportunities.at(-1)!;
+    if (r.s.ownership.ownedIds.length === 12) {
+      const [pending] = getNecromanceOpeningProgress(r.s).pendingAcquisitions;
+      assert.deepEqual(pending.choices, ['MATERIAL', 'PASS']);
+      assert.equal(pending.bindingChanceBps, undefined);
+      rejectsUnchanged(r, { kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'ACQUIRE' }, /OWNERSHIP_FULL/);
+      r.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'MATERIAL' });
+      assert.equal(r.s.ownership.opportunities.at(-1)?.bindingAttempt, undefined);
+      assert.equal(r.s.inventory.wallet.researchRemnants, 1);
+      assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+      return;
+    }
+    r.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'ACQUIRE' });
+  }
+  assert.fail('Expected twelve owned bodies and a new unprocessed opportunity');
+});
+test('the opening base upgrade archives the old save and keeps already resolved acquisitions', async () => {
+  const r = new Run(), adapter = new MemoryNecromanceAdapter();
+  r.s = createNecromanceGame({ ...initial, seed: 1, rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION });
+  r.first('ACQUIRE'); r.send({ kind: 'RETURN' });
+  const original = encodeNecromanceSave(r.s);
+  const store = new NecromanceSaveStore(adapter);
+  await store.import(original);
+  await store.dispatch(r.command({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION }));
+  const upgraded = store.snapshot();
+  assert.deepEqual(upgraded.ownership, r.s.ownership);
+  assert.deepEqual(upgraded.inventory, r.s.inventory);
+  assert.deepEqual(upgraded.world, r.s.world);
+  assert.ok((await adapter.read()).archives.some(entry => entry.raw === original));
+  assert.deepEqual(decodeNecromanceSave(upgraded), upgraded);
 });
 test('pending body decisions and active CTB prevent movement, while acknowledgement cannot commit a result', () => {
   const r = new Run(); r.begin(); r.send({ kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_FIRST' });

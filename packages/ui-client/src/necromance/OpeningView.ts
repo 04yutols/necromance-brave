@@ -1,10 +1,10 @@
-import { CardinalFloorScaler, campaignAwakeningVersionFor, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
+import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   hasNecromanceEquipmentSystem, necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
-import {battleResultView,journeyResultCard,resultHistoryView} from './ResultsView.js';
+import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
 import {equipmentPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -209,14 +209,14 @@ function preparation(save: NecromanceSave, values: Selections, button: Button) {
   }
   if (category === 'world') {
     if (!save.world) return top + panel('<h2>世界時計への切り替え</h2><p>縁辺の拠点で切り替えると、この時点から補給隊が動き始めます。切り替え前の保存を保管します。</p>') +
-      controls(button('upgrade-world', '世界時計へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION }));
+      controls(button('upgrade-world', '世界時計へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION }));
     const view = projectNecromanceWorld(save), paused = save.world.manualPause;
     return top + panel('<h2>世界時間</h2>' + detail('現在', view.tick + ' tick' + (paused ? ' / 停止中' : '')) +
       (view.b0Stock === null ? '' : detail('拠点の回収物在庫', String(view.b0Stock))) +
       worldEntry(save, 'prep')) +
       controls(button('world-pause', paused ? '世界時間を再開' : '世界時間を停止', { kind: 'WORLD_SET_PAUSE', paused: !paused }),
         button('world-wait', worldWaitTicks + ' tick待つ', { kind: 'WORLD_WAIT', ticks: worldWaitTicks })) +
-      (!view.contact && save.expedition.siteId === 'B0' ? controls(button('upgrade-world', '補給隊の取引に対応する', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_SUPPLY_CONTACT_VERSION })) : '');
+      (!view.contact && save.expedition.siteId === 'B0' ? controls(button('upgrade-world', '補給隊の取引に対応する', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION })) : '');
   }
   if (category === 'recovery') {
     const dispersed=save.ownership.ownedIds.filter(id=>save.actors.undeadById[id].dispersedExpeditionId!==null);
@@ -436,7 +436,7 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
     campaign.canDescend ? button('campaign-descend', '深度 ' + destination + ' へ進む（' + moveTicks + ' tick）', { kind: 'CAMPAIGN_DESCEND' }) :
     campaign.canConfront ? button('campaign-confront', campaign.commanderEncounter ? '軍団長と剣を交える' : campaign.chapterId === 'CH12' ? '魔王に挑む' : campaign.chapterId === 'CH08' ? '先代団長と対峙する' : '変貌した騎士と戦う', { kind: 'CAMPAIGN_CONFRONT' }) :
     campaign.canContact ? button('campaign-contact', contactLabel, { kind: 'CAMPAIGN_CONTACT' }) : '';
-  const targetVersion = campaignAwakeningVersionFor(save.rules.rulesetVersion);
+  const targetVersion = campaignCycleVersionFor(save.rules.rulesetVersion);
   const upgrade = canUpgradeNecromanceCampaign(save.rules.rulesetVersion, targetVersion) && !pending ?
     controls(button('campaign-update', '物語の最新版へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: targetVersion })) : '';
   const fortDescription = campaign.commanderEncounter ? (campaign.commanderStopped ?
@@ -540,7 +540,7 @@ function departureSummary(save: NecromanceSave) {
     (save.ownership.deployedIds.length ? '<ul>'+save.ownership.deployedIds.map(id=>{const u=save.actors.undeadById[id],r=save.inventory.resourcesByOwner[id],st=actorStats(save,id);
       return '<li>'+esc(u.name)+' #'+esc(id.slice(-6))+' / Lv.'+u.growth.level+' / '+esc(policyNames[u.policy])+' / HP '+r.hp+'/'+st.maxHp+(u.dispersedExpeditionId!==null?' / 離散中':'')+'</li>';}).join('')+'</ul>' : '<p>主人公だけで出撃します。待機中の死霊は自動では加わりません。</p>')+
     (eq?'<details><summary>装着中の武具5点</summary><ul>'+NECROMANCE_EQUIPMENT_SLOTS.map(slot=>{const i=eq.items.find(i=>i.id===eq.equipped[slot])!;return '<li>'+esc(i.name)+' +'+i.plusLevel+'</li>';}).join('')+'</ul></details>':'')+
-    '<p>回復は準備から行えます。装着・強化・方針と調査の進捗を引き継ぎます。</p>'+controls('<button type="button" data-tab="roster">死霊を見直す</button>','<button type="button" data-tab="prep">回復・武具を見直す</button>')+'</section>');
+    '<p>'+(hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点への到着時にHP・SPが回復します。' : '回復は準備から行えます。')+'装着・強化・方針と調査の進捗を引き継ぎます。</p>'+controls('<button type="button" data-tab="roster">死霊を見直す</button>','<button type="button" data-tab="prep">回復・武具を見直す</button>')+'</section>');
 }
 
 function departureMap(save: NecromanceSave, values: Selections) {
@@ -695,9 +695,6 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     }
     case 'quests': {
       content = quests(save, values, button, results, story);
-      if(values.questCategory==='results'){
-        primaryAction={id:'primary-result-prep',label:'出撃準備を整える',tab:'prep'};
-      }
       break;
     }
     case 'explore': {
@@ -705,6 +702,20 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         const map = departureMap(save, values);
         content = map.html;
         primaryAction = map.primaryAction;
+        break;
+      }
+      const pendingBody = progress.pendingAcquisitions[0];
+      if (pendingBody && results.lastBattle?.body?.opportunityId === pendingBody.opportunityId) {
+        const blocked = save.world?.manualPause ? '世界時間を再開してから選べます。' : '';
+        const actions = pendingBody.choices.map(bodyChoice => {
+          const label = bodyChoiceLabels[bodyChoice];
+          const operation = { kind: 'ACQUIRE', opportunityId: pendingBody.opportunityId, choice: bodyChoice } as const;
+          if (campaign) return button('campaign-body-' + bodyChoice, label, operation, blocked);
+          const id = pendingBody.opportunityId + '_' + bodyChoice;
+          return '<button type="button" data-route-choice="' + esc(id) + '" data-choice-kind="身体の扱い"' +
+            (blocked ? ' disabled aria-description="' + esc(blocked) + '"' : '') + '>' + esc(label) + '</button>';
+        }).join('');
+        content = battleSettlementView(results.lastBattle, save, actions, pendingBody.bindingChanceBps);
         break;
       }
       content = exploration(save, values, button, results, localStory(story, siteId, button));
@@ -771,6 +782,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       const hero=save.identity.protagonistId, hp=save.inventory.resourcesByOwner[hero], max=actorStats(save,hero);
       content = away ? awayNotice : `<section class="nc-home" aria-label="拠点での準備">
         ${goal(save)}
+        ${save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION ? button('upgrade-cycle', '冒険の最新版へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION }) : ''}
         <div class="nc-home-actions"><button type="button" data-tab="explore" data-hub-action="descent">マップ</button>
           <button type="button" data-tab="prep" data-prep-category="equipment">武具・道具</button><button type="button" data-tab="roster">死霊の編成</button></div>
         ${worldEntry(save, 'hub')}
@@ -790,7 +802,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   const failed=save.combat?.phase==='SETTLED'&&['DEFEAT','RETREAT'].includes(save.combat.outcome??'');
   const recovery=failed&&['home','explore'].includes(tab)?`<section class="nc-recovery" aria-label="再挑戦の準備">
     <h2>${save.combat!.outcome==='DEFEAT'?'敗北後の立て直し':'撤退後の立て直し'}</h2>
-    <p>現在地：${esc(site)} / ${save.expedition.location==='SAFE'?'安全点':'遠征中'}。帰還・再読込だけでは回復しません。</p>
+    <p>現在地：${esc(site)} / ${save.expedition.location==='SAFE'?'安全点':'遠征中'}。${hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点に着くとHPとSPが回復します。' : '帰還・再読込だけでは回復しません。'}</p>
     <p>所持死霊 ${save.ownership.ownedIds.length}体 / ${save.inventory.wallet.col} Col。個体と育成は保存されています。</p>
     ${stats(save,save.identity.protagonistId)}
     <p>${save.expedition.location==='SAFE'?'回復・必要な再構成と準備を済ませ、探索から再挑戦できます。':'戦闘から退いただけで、まだ遠征中です。安全点への帰還を選んでください。'}</p>
@@ -802,7 +814,10 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   const reportCard=tab==='home'&&atDepartureHub(save)&&lastJourney?journeyResultCard(lastJourney):'';
   const equipmentScreen = tab === 'prep' && values.prepCategory === 'equipment' && Boolean(save.inventory.equipment);
   const growthScreen = tab === 'prep' && (values.prepCategory === 'growth' || values.prepCategory === 'link');
-  const compactStageTitle = equipmentScreen || growthScreen || tab === 'roster' || tab === 'explore' && progress.pendingAcquisitions.length;
+  const choosingBody = tab === 'explore' && progress.pendingAcquisitions.length > 0;
+  const compactStageTitle = equipmentScreen || growthScreen || tab === 'roster' || choosingBody;
+  const visibleNotice = choosingBody && notice.startsWith('勝利') ? '' : notice;
+  const bindingResult = tab === 'explore' && results.lastBattle ? bindingResultView(results.lastBattle, save) : '';
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
@@ -820,7 +835,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         ${tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
         <h1 tabindex="-1" class="nb-stage-title">${tab === 'roster' ? '死霊の編成' : equipmentScreen ? '武具と鍛冶' : growthScreen ? '成長' : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
       </header>
-      <div role="status" class="no-notice" ${notice ? '' : 'hidden'}>${esc(notice)}</div>
+      <div role="status" class="no-notice" ${visibleNotice ? '' : 'hidden'}>${esc(visibleNotice)}</div>
+      ${bindingResult}
       ${tab !== 'home' ? recovery : ''}
       ${content}
       ${tab === 'home' ? recovery : ''}

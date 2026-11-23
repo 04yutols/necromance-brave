@@ -1,0 +1,233 @@
+{
+  "scope": "UR12_JOURNEY_REWARDS",
+  "date": "2026-11-23",
+  "status": "DONE",
+  "profile": {
+    "report": "run/profile-report.json.gz",
+    "passed": true,
+    "steps": 13,
+    "tests": {
+      "opening-tests": {
+        "count": 18,
+        "log": "run/opening-tests.txt.gz"
+      },
+      "opening-world-tests": {
+        "count": 10,
+        "log": "run/opening-world-tests.txt.gz"
+      },
+      "results-tests": {
+        "count": 4,
+        "log": "run/results-tests.txt.gz"
+      },
+      "campaign-entry-tests": {
+        "count": 5,
+        "log": "run/campaign-entry-tests.txt.gz"
+      },
+      "execution-contract-tests": {
+        "count": 11,
+        "log": "run/execution-contract-tests.txt.gz"
+      },
+      "gate-tests": {
+        "count": 23,
+        "log": "run/gate-tests.txt.gz"
+      }
+    },
+    "gameGate": "NOT_READY"
+  },
+  "normalBrowser": {
+    "mode": "NORMAL_START_VISIBLE_ACTIONS",
+    "chromium": {
+      "report": "run/chromium-results-report.json.gz",
+      "startTime": "2026-11-23T05:23:06.489Z",
+      "duration": 82809.303,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "report": "run/webkit-results-report.json.gz",
+      "startTime": "2026-11-23T05:23:26.950Z",
+      "duration": 93906.74200000001,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "captures": {
+      "chromium": {
+        "320": {
+          "proof": "run/chromium-success-320-proof.json.gz",
+          "journeyId": "OPENING_UI_2",
+          "recovered": [
+            {
+              "ownerId": "N_hero_ed17cf7e851ec42c08f531c1e241b43c",
+              "before": {
+                "hp": 184,
+                "sp": 9
+              },
+              "after": {
+                "hp": 642,
+                "sp": 100
+              }
+            },
+            {
+              "ownerId": "N_individual_37df14a2825cc6bb925da62118b2a1ef",
+              "before": {
+                "hp": 321,
+                "sp": 100
+              },
+              "after": {
+                "hp": 401,
+                "sp": 100
+              }
+            }
+          ]
+        },
+        "390": {
+          "proof": "run/chromium-success-390-proof.json.gz",
+          "journeyId": "OPENING_UI_2",
+          "recovered": [
+            {
+              "ownerId": "N_hero_870036516d347a143b31da0f71a29581",
+              "before": {
+                "hp": 184,
+                "sp": 9
+              },
+              "after": {
+                "hp": 642,
+                "sp": 100
+              }
+            },
+            {
+              "ownerId": "N_individual_4b9a326b47d5b13a2105cedce977ba7b",
+              "before": {
+                "hp": 321,
+                "sp": 100
+              },
+              "after": {
+                "hp": 401,
+                "sp": 100
+              }
+            }
+          ]
+        },
+        "failure": {
+          "proof": "run/chromium-failure-proof.json.gz",
+          "attempt": {
+            "chanceBps": 8000,
+            "rollBps": 8086,
+            "success": false
+          },
+          "failedRevision": 12
+        }
+      },
+      "webkit": {
+        "320": {
+          "proof": "run/webkit-success-320-proof.json.gz",
+          "journeyId": "OPENING_UI_2",
+          "recovered": [
+            {
+              "ownerId": "N_hero_1027ee9dab2cf97489db25d8363c6eb2",
+              "before": {
+                "hp": 184,
+                "sp": 9
+              },
+              "after": {
+                "hp": 642,
+                "sp": 100
+              }
+            },
+            {
+              "ownerId": "N_individual_1f74432912000413b2e73ea9507ef62b",
+              "before": {
+                "hp": 321,
+                "sp": 100
+              },
+              "after": {
+                "hp": 401,
+                "sp": 100
+              }
+            }
+          ]
+        },
+        "390": {
+          "proof": "run/webkit-success-390-proof.json.gz",
+          "journeyId": "OPENING_UI_2",
+          "recovered": [
+            {
+              "ownerId": "N_hero_782e461092b5abaae809967833ade2ca",
+              "before": {
+                "hp": 184,
+                "sp": 9
+              },
+              "after": {
+                "hp": 642,
+                "sp": 100
+              }
+            },
+            {
+              "ownerId": "N_individual_9941eb589ff61456c5d62605b2145b7e",
+              "before": {
+                "hp": 321,
+                "sp": 100
+              },
+              "after": {
+                "hp": 401,
+                "sp": 100
+              }
+            }
+          ]
+        },
+        "failure": {
+          "proof": "run/webkit-failure-proof.json.gz",
+          "attempt": {
+            "chanceBps": 8000,
+            "rollBps": 8086,
+            "success": false
+          },
+          "failedRevision": 12
+        }
+      }
+    }
+  },
+  "relatedRegression": {
+    "chromiumBeforeReceiptPositionFix": {
+      "report": "run/chromium-regression-report.json.gz",
+      "startTime": "2026-11-23T05:19:14.839Z",
+      "duration": 92585.89099999999,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "preparation": {
+      "report": "run/chromium-preparation-report.json.gz",
+      "startTime": "2026-11-23T05:26:14.435Z",
+      "duration": 54034.469,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "proof": "run/chromium-preparation-proof.json.gz",
+      "sourceSha256": "99b1d8e840ca104d0f3accf2e0366a4d8334f43458fed171b15f03a0a7cb9797"
+    },
+    "legacyFullTrace": {
+      "chapters": 13,
+      "commands": 590,
+      "digest": "69d72f3b225d14a245ce3f517fa9d7fd1b0b2bb08c15c15c4b20a245d78ecfd3"
+    }
+  },
+  "earlierRuns": {
+    "initialResults": "run/initial-chromium-results-report.json.gz",
+    "beforeCheckingReceiptVisibility": "run/prior-profile-report.json.gz",
+    "preparationBeforeFullHpExpectation": "run/prior-preparation-full-hp-report.json.gz",
+    "preparationBeforeOpeningDetails": "run/prior-preparation-report.json.gz"
+  },
+  "notExecuted": [
+    "PHYSICAL_IPHONE_SAFARI",
+    "HUMAN_FIRST_TIME_REVIEW",
+    "ACQUISITION_BALANCE_TUNING",
+    "FRESH_FULL_CAMPAIGN_EX_BROWSER_ROUTE"
+  ]
+}

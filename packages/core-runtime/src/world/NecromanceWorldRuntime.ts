@@ -1,6 +1,6 @@
 import { campaignActionTicks } from '../narrative/NecromanceCampaignRuntime.js';
 import { isNecromanceCampaignVersion, hasNecromanceWorldFactions, necromanceFactionRules, NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
-import { NECROMANCE_SUPPLY_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceSupplyContactRules,
+import { NECROMANCE_SUPPLY_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion, necromanceSupplyContactRules,
   NecromanceOpeningRules, NecromanceSupplyRules,
   NecromanceWorldRules as Rules } from '@necromance/cardinal-engine';
 import { advanceNecromanceSupply, createNecromanceSupply, projectNecromanceSupplyAtB0 } from './NecromanceSupplyRuntime.js';
@@ -114,7 +114,7 @@ export function initializeNecromanceWorld(s: NecromanceSave) {
   s.schemaVersion = '1.3.0';
   s.world = { tick: 0, ctbCarry: 0, manualPause: false, observation: null, optional: null,
     supply: createNecromanceSupply({ worldId: s.worldId, seed: s.identity.seed, rulesVersion: NECROMANCE_SUPPLY_VERSION }) };
-  if (s.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION || isNecromanceCampaignVersion(s.rules.rulesetVersion)) initializeNecromanceSupplyContact(s);
+  if (isNecromanceSupplyContactVersion(s.rules.rulesetVersion) || isNecromanceCampaignVersion(s.rules.rulesetVersion)) initializeNecromanceSupplyContact(s);
   if (hasNecromanceWorldFactions(s.rules.rulesetVersion)) initializeNecromanceWorldFactions(s);
 }
 
@@ -291,7 +291,8 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
   const priorCtb = before.combat?.encounterId === newCombat?.encounterId ? before.combat?.count ?? 0 : 0;
   const nextCtb = newCombat?.count ?? 0;
   const converted = NecromanceSupplyRules.ctbElapsed(priorCtb, nextCtb, world.ctbCarry);
-  const elapsed = actionTicks(before, op) + converted.ticks;
+  const recoveredAtBase = s.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED');
+  const elapsed = actionTicks(before, op) + converted.ticks + (recoveredAtBase ? T.preparationTicks : 0);
   const battleAction = ['OPENING_ENCOUNTER', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
   if (elapsed || battleAction) {
     if (world.manualPause) fail('WORLD_MANUALLY_PAUSED');

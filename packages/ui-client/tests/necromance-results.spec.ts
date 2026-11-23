@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
-import {canonicalJson,sha256} from '@necromance/cardinal-engine';
+import {canonicalJson,sha256,NECROMANCE_OPENING_CYCLE_VERSION} from '@necromance/cardinal-engine';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,projectNecromanceResults} from '@necromance/core-runtime';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 const fixturePath='docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/equipment-loot-base.json';
@@ -16,9 +16,9 @@ async function click(page:Page,selector:string){const before=await stored(page);
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);return stored(page);}
 const route=async(page:Page,id:string)=>click(page,await routeCommitSelector(page,id));
 const category=(page:Page)=>page.getByRole('combobox',{name:'準備のカテゴリ',exact:true});
-async function start(page:Page,width=390,height=844){
-  await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};});
+async function start(page:Page,width=390,height=844,seed=42){
+  await page.setViewportSize({width,height});await page.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);
   await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();await page.locator('nav [data-tab="explore"]').click();
   await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');
 }
@@ -41,11 +41,19 @@ for(const [width,height] of [[320,568],[390,844]]){
   test(`normal opening results persist and lead to preparation at ${width}`,async({page},info)=>{
     test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);await finish(page);
     const won=await stored(page),battle=projectNecromanceResults(won).lastBattle!;
-    await expect(page.locator('.no-notice').first()).toContainText('+'+battle.col+' Col');
-    await expect(page.locator('[data-choice-kind="身体の扱い"]')).toHaveCount(3);
-    await expect(page.locator('.nb-frame-footer [data-primary-action]')).toBeDisabled();
+    expect(won.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
+    const settlement = page.locator('[data-battle-settlement]');
+    await expect(settlement).toContainText('+'+battle.col+' Col');
+    await expect(settlement).toContainText('成功率 80%');
+    const actions = settlement.getByRole('region', {name:'身体の扱い'}).getByRole('button');
+    await expect(actions).toHaveCount(3);
+    for (const action of await actions.all()) await expect(action).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('settlement.png')});
     const opportunity=won.ownership.opportunities.find(o=>o.choice===null)!;await route(page,opportunity.opportunityId+'_ACQUIRE');
     const acquired=await stored(page),id=acquired.ownership.ownedIds[0];
+    expect(acquired.ownership.opportunities[0].bindingAttempt?.success).toBe(true);
+    await expect(page.locator('[data-binding-result]')).toContainText('を死霊として迎えました');
+    await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
     await page.locator('[data-battle-result] summary').click();await expect(page.locator('[data-battle-result]')).toContainText('待機中');
     await page.locator('[data-result-go="individual"]').click();expect((await stored(page)).revision).toBe(acquired.revision);
     await expect(page.locator('[data-screen="roster"]')).toContainText(acquired.actors.undeadById[id].name);
@@ -60,15 +68,18 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.screenshot({path:info.outputPath('returned.png')});await openRecord(page);
     const report=page.getByRole('region',{name:'冒険リザルト'});await expect(report).toContainText('序盤の調査：達成済み');
     await expect(report.locator('[data-result-wallet]')).toContainText('収入 +'+journey.colGained+' Col');
-    await expect(report.getByRole('heading',{name:'収入と支出',exact:true})).toBeInViewport();
-    await expect(report.getByRole('heading',{name:'成長',exact:true})).toBeInViewport();
+    expect(journey.baseRecovery?.length).toBeGreaterThan(0);
+    await expect(report.locator('[data-base-recovered]')).toBeVisible();
+    for (const id of ['equipment','formation','explore']) await expect(report.locator(`[data-result-go="${id}"]`)).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('return-summary.png')});
+    await report.locator('[data-journey-detail] > summary').click();
+    await expect(report.getByRole('heading',{name:'成長',exact:true})).toBeVisible();
     await expect(report).toContainText('勇者 Lv.1 → '+base.progression.hero.level);await expect(report).toContainText(base.actors.undeadById[id].name);
     expect((await stored(page)).revision).toBe(base.revision);
     await page.screenshot({path:info.outputPath('result-details.png')});
-    await page.locator('[data-result-go="recovery"]').click();await expect(category(page)).toHaveValue('recovery');
-    await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');const healed=await stored(page);
-    expect(healed.inventory.wallet).toEqual(base.inventory.wallet);expect(projectNecromanceResults(healed)).toEqual(view);
-    await page.reload();await openRecord(page);expect((await stored(page)).revision).toBe(healed.revision);
+    const hero=base.identity.protagonistId;
+    expect(journey.resources.find(item=>item.ownerId===hero)?.after).toEqual(base.inventory.resourcesByOwner[hero]);
+    await page.reload();await openRecord(page);expect(await stored(page)).toEqual(base);
     await page.locator('[data-result-go="formation"]').click();await expect(page.locator('[data-screen="roster"]')).toBeVisible();
     await openRecord(page);await page.locator('[data-result-go="explore"]').click();await route(page,'D1_ENTRY');
     const next=projectNecromanceResults(await stored(page));expect(next.journeys).toHaveLength(view.journeys.length+1);expect(next.journeys.at(-1)!.colGained).toBe(0);
@@ -93,8 +104,37 @@ test('defeat records failure and no victory reward while keeping recovery access
   const j=projectNecromanceResults(down).journeys.at(-1)!;expect(j.status).toBe('DEFEAT');expect(j.colGained).toBe(0);expect(j.battles[0].grants).toEqual([]);
   await expect(page.getByRole('region',{name:'冒険リザルト'})).toContainText('最後の戦闘は敗北');
   await expect(page.getByRole('region',{name:'冒険リザルト'})).toContainText('成長の付与はありません');
+  await expect(page.locator('[data-base-recovered]')).toBeVisible();
+  await page.locator('[data-journey-detail] > summary').click();
   await page.locator('[data-result-go="recovery"]').click();await expect(category(page)).toHaveValue('recovery');
   expect((await stored(page)).revision).toBe(down.revision);await evidence(page,info,'VISIBLE_NEW_SAVE_DEFEAT_RESULTS',{journey:j});
+});
+test('a failed binding remains resolved after reload and still opens the preparation point', async ({page},info)=>{
+  await start(page,320,568,1);await finish(page);
+  const won=await stored(page), body=won.ownership.opportunities[0];
+  expect(won.combat!.outcome).toBe('VICTORY');
+  await expect(page.getByRole('region',{name:'戦利品と身体の扱い'})).toContainText('成功率 80%');
+  await page.reload();
+  expect(await stored(page)).toEqual(won);
+  await route(page,body.opportunityId+'_ACQUIRE');
+  const failed=await stored(page);
+  expect(failed.ownership.opportunities[0].bindingAttempt).toMatchObject({chanceBps:8000,success:false});
+  expect(failed.ownership.ownedIds).toEqual([]);
+  expect(failed.inventory.wallet).toEqual(won.inventory.wallet);
+  expect(failed.progression.rewards).toEqual(won.progression.rewards);
+  await expect(page.locator('[data-binding-result]')).toHaveText('死霊化できませんでした。戦利品は受け取り済みです。');
+  await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('binding-failed.png')});
+  await page.reload();
+  await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
+  expect(await stored(page)).toEqual(failed);
+  await expect(page.locator('[data-battle-settlement]')).toHaveCount(0);
+  await route(page,'D1_SAFE');
+  await expect(page.locator('[data-binding-result]')).toHaveCount(0);
+  const continued=await stored(page);
+  expect(continued.story!.results.NBO_PREPARE).toBeTruthy();
+  expect(continued.presentation!.narrative!.entries.some(entry=>entry.sceneId==='NBO_TEXT_ACQUIRED')).toBe(false);
+  await evidence(page,info,'VISIBLE_NEW_SAVE_FAILED_BINDING_RESUME',{attempt:failed.ownership.opportunities[0].bindingAttempt,failedRevision:failed.revision});
 });
 test('isolated equipment replay shows the committed drop and real comparison without field equipment actions',async({page},info)=>{
   const raw=await readFile(new URL('../../../'+fixturePath,import.meta.url),'utf8');const saved=decodeNecromanceSave(raw);
@@ -104,6 +144,7 @@ test('isolated equipment replay shows the committed drop and real comparison wit
       tx.objectStore('save').put({current,generation:1,backups:[],archives:[]},'current');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>reject(tx.error);};r.onerror=()=>reject(r.error);
   }),{database:NECROMANCE_DATABASE,current:canonicalJson(saved)});
   await page.reload();await openRecord(page);const projection=projectNecromanceResults(saved),drop=projection.lastBattle!.drops[0].item;
+  await page.locator('[data-journey-detail] > summary').click();
   const panel=page.locator('[data-result-drop="'+drop.id+'"]');await panel.locator('summary').click();
   await expect(panel).toContainText(drop.name);await expect(panel).toContainText('獲得済み');await expect(panel.getByRole('table')).toContainText(String(drop.stats.patk));
   await expect(panel.locator('[data-comp-action]')).toHaveCount(0);expect((await stored(page)).revision).toBe(saved.revision);

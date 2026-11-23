@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
-import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_AWAKENING_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
+import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
 import type {NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {decodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,NECROMANCE_DATABASE,projectNecromanceResults} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
@@ -68,12 +68,12 @@ async function enable(page:Page){
   await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');
   const before=await stored(page),old=await record(page);await expect(page.getByRole('region',{name:'武具と鍛冶の案内'})).toContainText('切替前の保存を保管');
   await click(page,'[data-run="enable-equipment"]');const after=await stored(page),saved=await record(page);
-  expect(after.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_AWAKENING_VERSION);expect(after.inventory.equipment!.items).toHaveLength(5);
+  expect(after.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_CYCLE_VERSION);expect(after.inventory.equipment!.items).toHaveLength(5);
   expect(after.progression.hero).toEqual(before.progression.hero);expect(after.progression.necromancy).toEqual(before.progression.necromancy);
   expect(after.ownership).toEqual(before.ownership);expect(after.actors).toEqual(before.actors);expect(after.story).toEqual(before.story);
   const archive=saved.archives.find(a=>a.raw===old.current)!;expect(archive).toBeTruthy();expect(archive.sha256).toBe(sha256(old.current));
   expect(canonicalJson(decodeNecromanceSave(archive.raw))).toBe(canonicalJson(before));
-  const command=after.receipts.commands.at(-1)!;expect(command.operation).toEqual({kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_AWAKENING_VERSION});
+  const command=after.receipts.commands.at(-1)!;expect(command.operation).toEqual({kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_CYCLE_VERSION});
   expect(canonicalJson(applyNecromanceCommand(before,command).save)).toBe(canonicalJson(after));
   await expect(page.locator('[data-run="enable-equipment"]')).toHaveCount(0);return {before,after,oldRaw:old.current};
 }
@@ -120,7 +120,9 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('nav [data-tab="explore"]').click();await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await finish(page);
     const won=await stored(page),drop=projectNecromanceResults(won).lastBattle!.drops[0].item;
     const body=won.ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_MATERIAL');await route(page,'return');
-    await page.locator('[data-result-open]').click();await page.locator('[data-result-drop="'+drop.id+'"] summary').click();
+    await page.locator('[data-result-open]').click();
+    await page.locator('[data-journey-detail] > summary').click();
+    await page.locator('[data-result-drop="'+drop.id+'"] summary').click();
     await page.locator('[data-result-go="equipment"][data-result-item="'+drop.id+'"]').click();
     await expect(item(page)).toHaveValue(drop.id);await expect(page.locator('[data-slot-switch="'+drop.slot+'"]')).toHaveAttribute('aria-pressed','true');
     await prep(page).selectOption('world');
@@ -272,7 +274,12 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect(upgraded.receipts.commands.at(-1)?.operation).toEqual({kind:'UPGRADE_ITEM',itemId:drop.id});
     expect(newItem).toEqual(next);
     expect(beforeUpgrade.inventory.wallet.col-upgraded.inventory.wallet.col).toBe(cost.col);expect(beforeUpgrade.inventory.wallet.researchRemnants-upgraded.inventory.wallet.researchRemnants).toBe(cost.remnants);
-    expect(upgraded.inventory.resourcesByOwner).toEqual(beforeUpgrade.inventory.resourcesByOwner);
+    const upgradeOwner = beforeUpgrade.identity.protagonistId;
+    const resources = structuredClone(beforeUpgrade.inventory.resourcesByOwner);
+    if (resources[upgradeOwner].hp === actorStats(beforeUpgrade,upgradeOwner).maxHp) {
+      resources[upgradeOwner].hp = actorStats(upgraded,upgradeOwner).maxHp;
+    }
+    expect(upgraded.inventory.resourcesByOwner).toEqual(resources);
     await expect(upgradeResult.locator('[data-forge-balance]')).toHaveText(forgeWallet(upgraded));
     await expect(upgradeResult.locator('.nc-forge-target')).toContainText(`+${drop.plusLevel} → +${next.plusLevel}`);
     await page.screenshot({path:info.outputPath('forge-upgrade-result.png')});

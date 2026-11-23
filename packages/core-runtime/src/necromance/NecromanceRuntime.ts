@@ -8,7 +8,10 @@ import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, be
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
-  canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+  canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage,
+  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
+  necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
 import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
@@ -133,6 +136,10 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command):
   if (hasOpeningRuntime(s)) observeOpeningOperation(s, command);
   if (s.campaign) observeCampaignOperation(s, command);
   if (s.regional) observeRegionalOperation(s, command);
+  if (hasNecromanceCycleRewards(s.rules.rulesetVersion) && atBase(s) && !atBase(state)) {
+    const restored = recoverParty(s);
+    if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
+  }
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
   s.revision++;
@@ -147,6 +154,17 @@ export function emitNecromanceEvent(s: NecromanceSave, c: Command, kind: string,
   s.events.outbox.push({ eventId: stableId('event', s.worldId, seq), seq, causeCommandId: c.commandId, kind, payload, encounterCount: s.combat?.count ?? null });
 }
 function safe(s: NecromanceSave) { if (s.expedition.location !== 'SAFE' || s.combat && s.combat.phase !== 'SETTLED') fail('SAFE_POINT_REQUIRED'); }
+const atBase = (s: NecromanceSave) => s.expedition.siteId === 'B0' && !s.campaign?.active;
+function recoverParty(s: NecromanceSave) {
+  const restored = [];
+  for (const ownerId of [s.identity.protagonistId, ...s.ownership.ownedIds.filter(id => s.actors.undeadById[id].dispersedExpeditionId === null)]) {
+    const { maxHp, maxSp } = actorStats(s, ownerId);
+    const before = s.inventory.resourcesByOwner[ownerId], after = { hp: maxHp, sp: maxSp };
+    if (before.hp !== after.hp || before.sp !== after.sp) restored.push({ ownerId, before, after });
+    s.inventory.resourcesByOwner[ownerId] = after;
+  }
+  return restored;
+}
 function noPending(s: NecromanceSave) { if (s.ownership.opportunities.some(o => o.choice === null)) fail('ACQUISITION_CHOICE_REQUIRED'); }
 function depart(s: NecromanceSave) {
   safe(s); noPending(s);
@@ -187,7 +205,8 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       }
       safe(s); noPending(s);
       if (isNecromanceCampaignVersion(op.rulesetVersion)) {
-        if (from !== NECROMANCE_SUPPLY_CONTACT_VERSION || s.expedition.siteId !== 'B0' || !s.story?.results.NBO_RETURN) fail('CAMPAIGN_OPENING_RETURN_REQUIRED');
+        if (!isNecromanceSupplyContactVersion(from) || s.expedition.siteId !== 'B0' || !s.story?.results.NBO_RETURN) fail('CAMPAIGN_OPENING_RETURN_REQUIRED');
+        if (hasNecromanceCycleRewards(from) && !hasNecromanceCycleRewards(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
         initializeNecromanceCampaign(s);
@@ -196,12 +215,15 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         break;
       }
       if (isNecromanceWorldVersion(op.rulesetVersion)) {
-        if (!(from === NECROMANCE_NARRATIVE_VERSION || from === NECROMANCE_WORLD_VERSION && op.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION)) fail('UNSUPPORTED_UPGRADE');
+        const cycleUpgrade = from === NECROMANCE_SUPPLY_CONTACT_VERSION && op.rulesetVersion === NECROMANCE_OPENING_CYCLE_VERSION;
+        if (!(cycleUpgrade || from === NECROMANCE_NARRATIVE_VERSION || from === NECROMANCE_WORLD_VERSION && isNecromanceSupplyContactVersion(op.rulesetVersion))) fail('UNSUPPORTED_UPGRADE');
         if (s.expedition.siteId !== 'B0') fail('WORLD_UPGRADE_REQUIRES_B0');
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
-        if (s.world) initializeNecromanceSupplyContact(s);
-        else initializeNecromanceWorld(s);
+        if (!cycleUpgrade) {
+          if (s.world) initializeNecromanceSupplyContact(s);
+          else initializeNecromanceWorld(s);
+        }
         break;
       }
       if (!(from === 'NB-ACQUISITION-1.0.0' && op.rulesetVersion === 'NB-CTB-1.0.0' || from === 'NB-CTB-1.0.0' && op.rulesetVersion === 'NB-FORM-1.0.0' || from === 'NB-FORM-1.0.0' && op.rulesetVersion === 'NB-AUDIT-1.0.0' || from === 'NB-OPENING-1.0.0' && op.rulesetVersion === 'NB-NARRATIVE-1.0.0')) fail('UNSUPPORTED_UPGRADE');
@@ -324,6 +346,11 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       member(op.choice, ['ACQUIRE', 'MATERIAL', 'PASS']);
       if (op.choice === 'ACQUIRE') {
         if (s.ownership.ownedIds.length >= 12) fail('OWNERSHIP_FULL');
+        if (hasNecromanceCycleRewards(s.rules.rulesetVersion)) {
+          o.bindingAttempt = Rules.bodyBinding(s.identity.seed, s.expedition.encounterSerial);
+        }
+      }
+      if (op.choice === 'ACQUIRE' && o.bindingAttempt?.success !== false) {
         const id = stableId('individual', s.worldId, o.opportunityId), coreId = stableId('core', s.worldId, o.opportunityId);
         const growth = { level: 1, xp: 0 };
         s.actors.undeadById[id] = { individualId: id, coreId, name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(parseInt(sha256(id).slice(0, 8), 16))),
@@ -349,9 +376,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       u.dispersedExpeditionId = null; const stats = actorStats(s, u.individualId); s.inventory.resourcesByOwner[u.individualId] = { hp: stats.maxHp, sp: stats.maxSp }; break;
     }
     case 'RECOVER': {
-      safe(s); for (const id of [hero, ...s.ownership.ownedIds.filter(id => s.actors.undeadById[id].dispersedExpeditionId === null)]) {
-        const stats = actorStats(s, id); s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
-      } break;
+      safe(s); recoverParty(s); break;
     }
     case 'CATCH_UP': {
       safe(s); const u = s.actors.undeadById[op.individualId]; if (!u) fail('NOT_OWNED');

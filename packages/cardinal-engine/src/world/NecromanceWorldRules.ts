@@ -1,4 +1,4 @@
-import { isNecromanceCampaignVersion, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
+import { isNecromanceCampaignVersion, hasNecromanceCampaignCycle, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { SyllableNameGenerator } from '../naming/SyllableNameGenerator.js';
@@ -7,8 +7,13 @@ export { NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '.
 
 export const NECROMANCE_WORLD_VERSION = 'NB-WORLD-1.0.0';
 export const NECROMANCE_SUPPLY_CONTACT_VERSION = 'NB-SUPPLY-CONTACT-1.0.0';
+export const NECROMANCE_OPENING_CYCLE_VERSION = 'NB-SUPPLY-CONTACT-1.1.0';
+export const isNecromanceSupplyContactVersion = (version: string) =>
+  version === NECROMANCE_SUPPLY_CONTACT_VERSION || version === NECROMANCE_OPENING_CYCLE_VERSION;
 export const isNecromanceWorldVersion = (version: string) =>
-  version === NECROMANCE_WORLD_VERSION || version === NECROMANCE_SUPPLY_CONTACT_VERSION || isNecromanceCampaignVersion(version);
+  version === NECROMANCE_WORLD_VERSION || isNecromanceSupplyContactVersion(version) || isNecromanceCampaignVersion(version);
+export const hasNecromanceCycleRewards = (version: string) =>
+  version === NECROMANCE_OPENING_CYCLE_VERSION || hasNecromanceCampaignCycle(version);
 
 export const necromanceSupplyContactRules = { purchaseTicks: 1, treatmentTicks: 2 } as const;
 

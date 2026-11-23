@@ -70,7 +70,11 @@ export interface Battle {
   control?: CombatControl;
   outcome: 'VICTORY' | 'DEFEAT' | 'RETREAT' | null; actionCount: number;
 }
-export interface Opportunity { opportunityId: string; bodyId: string; encounterId: string; victoryResultId: string; speciesId: string; choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' | null; individualId: string | null }
+export interface Opportunity {
+  opportunityId: string; bodyId: string; encounterId: string; victoryResultId: string; speciesId: string;
+  choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' | null; individualId: string | null;
+  bindingAttempt?: ReturnType<typeof NecromanceExecutionRules.bodyBinding>;
+}
 export interface GrowthReceipt { recipientId: string; track: string; before: NecromanceGrowth; after: NecromanceGrowth; cap: number; discardedXp: number }
 export interface DomainEvent { eventId: string; seq: number; causeCommandId: string; kind: string; payload: Record<string, unknown>; encounterCount: number | null }
 export interface OpeningResult {

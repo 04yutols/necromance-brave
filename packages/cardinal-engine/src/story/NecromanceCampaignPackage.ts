@@ -24,24 +24,40 @@ export const NECROMANCE_EQUIPMENT_VERSION = 'NB-EQUIPMENT-1.0.0';
 export const NECROMANCE_WORLD_FACTIONS_VERSION = 'NB-WORLD-FACTIONS-1.0.0';
 export const NECROMANCE_EQUIPMENT_AWAKENING_VERSION = 'NB-EQUIPMENT-1.1.0';
 export const NECROMANCE_FACTIONS_AWAKENING_VERSION = 'NB-WORLD-FACTIONS-1.1.0';
+export const NECROMANCE_CAMPAIGN_CYCLE_VERSION = 'NB-CAMPAIGN-ENTRY-1.13.0';
+export const NECROMANCE_EQUIPMENT_CYCLE_VERSION = 'NB-EQUIPMENT-1.2.0';
+export const NECROMANCE_FACTIONS_CYCLE_VERSION = 'NB-WORLD-FACTIONS-1.2.0';
 const awakeningBaseVersions: ReadonlyMap<string, string> = new Map([
   [NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION],
   [NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_VERSION],
   [NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_WORLD_FACTIONS_VERSION],
 ]);
-export const hasNecromanceStoryAwakening = (version: string) => awakeningBaseVersions.has(version);
+const cycleBaseVersions: ReadonlyMap<string, string> = new Map([
+  [NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION],
+  [NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION],
+  [NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION],
+]);
+export const hasNecromanceCampaignCycle = (version: string) => cycleBaseVersions.has(version);
+export const hasNecromanceStoryAwakening = (version: string) => awakeningBaseVersions.has(version) || hasNecromanceCampaignCycle(version);
 export const hasNecromanceCommanderStage = (version: string) =>
   version === NECROMANCE_CAMPAIGN_COMMANDER_VERSION || version === NECROMANCE_EQUIPMENT_VERSION ||
   version === NECROMANCE_WORLD_FACTIONS_VERSION || hasNecromanceStoryAwakening(version);
 export const hasNecromanceWorldFactions = (version: string) =>
-  version === NECROMANCE_WORLD_FACTIONS_VERSION || version === NECROMANCE_FACTIONS_AWAKENING_VERSION;
+  version === NECROMANCE_WORLD_FACTIONS_VERSION || version === NECROMANCE_FACTIONS_AWAKENING_VERSION ||
+  version === NECROMANCE_FACTIONS_CYCLE_VERSION;
 export const hasNecromanceEquipmentSystem = (version: string) =>
-  version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_EQUIPMENT_AWAKENING_VERSION || hasNecromanceWorldFactions(version);
+  version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_EQUIPMENT_AWAKENING_VERSION ||
+  version === NECROMANCE_EQUIPMENT_CYCLE_VERSION || hasNecromanceWorldFactions(version);
 
 export function campaignAwakeningVersionFor(version: string) {
   if (hasNecromanceWorldFactions(version)) return NECROMANCE_FACTIONS_AWAKENING_VERSION;
   if (hasNecromanceEquipmentSystem(version)) return NECROMANCE_EQUIPMENT_AWAKENING_VERSION;
   return NECROMANCE_CAMPAIGN_AWAKENING_VERSION;
+}
+export function campaignCycleVersionFor(version: string) {
+  if (hasNecromanceWorldFactions(version)) return NECROMANCE_FACTIONS_CYCLE_VERSION;
+  if (hasNecromanceEquipmentSystem(version)) return NECROMANCE_EQUIPMENT_CYCLE_VERSION;
+  return NECROMANCE_CAMPAIGN_CYCLE_VERSION;
 }
 export const campaignRouteRules = {
   stops: [
@@ -206,8 +222,10 @@ const travelByVersion = new Map(travelStages.map((stage, level) => {
   })] as const;
 }));
 for (const [version, base] of awakeningBaseVersions) travelByVersion.set(version, travelByVersion.get(base)!);
+for (const [version, base] of cycleBaseVersions) travelByVersion.set(version, travelByVersion.get(base)!);
 export const isNecromanceCampaignVersion = (version: string) => travelByVersion.has(version);
 export function supportsNecromanceCampaignStage(version: string, stage: string) {
+  if (hasNecromanceCampaignCycle(stage) && !hasNecromanceCampaignCycle(version)) return false;
   if (hasNecromanceStoryAwakening(stage) && !hasNecromanceStoryAwakening(version)) return false;
   const current = travelByVersion.get(version), required = travelByVersion.get(stage);
   return Boolean(current && required && current.level >= required.level);

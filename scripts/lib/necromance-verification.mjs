@@ -129,8 +129,10 @@ PROFILES['supply-contact'] = [...PROFILES['opening-world'].slice(0, -1), 'natura
 PROFILES.regional = [...common, 'regional-tests', 'regional-audit', 'execution-contract-tests', 'opening-world-tests', 'build-ui-display', 'opening-ui-tests', 'gate-tests'];
 PROFILES['campaign-entry'] = [...common, 'campaign-entry-tests', 'campaign-entry-audit', 'story-runtime-tests', 'execution-contract-tests', 'build-ui-display', 'opening-ui-tests', 'gate-tests'];
 PROFILES['story-form'] = [...common, 'campaign-entry-tests', 'form-tests', 'execution-contract-tests', 'build-ui-display', 'story-form-ui-tests', 'gate-tests'];
+PROFILES['journey-rewards'] = [...common, 'opening-tests', 'opening-world-tests', 'results-tests', 'campaign-entry-tests', 'execution-contract-tests', 'build-ui-display', 'results-ui-tests', 'gate-tests'];
 PROFILES.game = [];
 export const NOT_EXECUTED = [
+  { id: 'journey-reward-cycle', tasks: ['NB2-01', 'NB3-02'], status: 'NOT_EXECUTED', reason: 'Requires recorded binding success and failure, automatic base recovery, browser reload and continuation in the journey-rewards profile.' },
   { id: 'acquisition-save-runtime', tasks: ['NB2-01'], status: 'NOT_EXECUTED', reason: 'Implemented lifecycle requires its explicit runtime tests in this run.' },
   { id: 'combat-runtime', tasks: ['NB2-02'], status: 'NOT_EXECUTED', reason: 'Command combat is only verified by its explicit runtime profile.' },
   { id: 'story-form-learning', tasks: ['NB2-03', 'NB6-02'], status: 'NOT_EXECUTED', reason: 'Requires the normal campaign replay, canon checks, SP costs, IndexedDB resume and dismissal in the story-form profile.' },
@@ -423,6 +425,7 @@ export async function runVerification({ root, profile, output, executor = execut
     if (['opening', 'story'].includes(profile) && ['opening-tests', 'opening-progress'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-runtime');
     if (profile === 'story' && ['story-engine-tests', 'story-runtime-tests', 'story-export-tests', 'execution-contract-tests', 'story-reachability'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'playable-narrative');
     if (['opening-ui', 'tactical-ui', 'presentation-ui'].includes(profile) && report.steps.some(s => s.id === 'opening-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'opening-ui');
+    if (profile === 'journey-rewards' && ['opening-tests', 'results-ui-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'journey-reward-cycle');
     if (profile === 'story-form' && ['campaign-entry-tests', 'form-tests', 'story-form-ui-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'story-form-learning');
     if (profile === 'tactical-ui' && ['opening-ui-tests', 'tactical-ui-tests'].every(id => report.steps.some(s => s.id === id && s.status === 'PASSED'))) report.notExecuted = report.notExecuted.filter(c => c.id !== 'tactical-ui');
     if (profile === 'presentation-ui' && report.steps.some(s => s.id === 'presentation-ui-tests' && s.status === 'PASSED')) report.notExecuted = report.notExecuted.filter(c => c.id !== 'presentation-ui');

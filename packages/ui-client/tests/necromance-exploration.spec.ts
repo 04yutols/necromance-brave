@@ -56,10 +56,9 @@ for(const [width,height] of [[320,568],[390,844]]){
     await firstBattle(page);
     const pending=await stored(page),opportunity=pending.ownership.opportunities.find(o=>o.choice===null)!;
     await expect(page.locator('[data-choice-kind="身体の扱い"]')).toHaveCount(3);
-    await expect(page.locator('.nb-frame-footer [data-primary-action]')).toBeDisabled();
+    await expect(page.locator('.nb-frame-footer [data-primary-action]')).toHaveCount(0);
     for(const choice of await page.locator('[data-choice-kind="身体の扱い"]').all()) {
-      const box=await choice.boundingBox(),footer=await page.locator('.nb-frame-footer').boundingBox();
-      expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.y+box!.height).toBeLessThanOrEqual(footer!.y);
+      await expect(choice).toBeInViewport({ratio:1});
     }
     await screenshot(page,info,'body-choices');await route(page,opportunity.opportunityId+'_ACQUIRE');
     const next=page.locator('.nb-frame-footer [data-primary-action]');await expect(next).toHaveText('街道の退避場所へ進む');

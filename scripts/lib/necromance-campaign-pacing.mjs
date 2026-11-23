@@ -17,11 +17,11 @@ const counters = () => ({ commands: 0, playerCommands: 0, ticks: 0, movementTick
   forwardEdges: 0, repeatedForwardEdges: 0, ...Object.fromEntries(Object.keys(categories).map(group => [group, 0])) });
 
 export async function measureCampaignPacing(trace) {
-  const { canonicalJson, sha256, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceCampaignPackage,
+  const { canonicalJson, sha256, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, isNecromanceSupplyContactVersion, hasNecromanceStoryAwakening, NecromanceWorldRules, NecromanceCampaignPackage,
     NecromanceOpeningRules, campaignCastleGateRules, campaignThroneApproachRules, campaignEntryRules } =
     await import('../../packages/cardinal-engine/dist/index.js');
   const { applyNecromanceCommand, createNecromanceGame } = await import('../../packages/core-runtime/dist/index.js');
-  assert.equal(trace.initial.rulesetVersion, NECROMANCE_SUPPLY_CONTACT_VERSION);
+  assert.ok(isNecromanceSupplyContactVersion(trace.initial.rulesetVersion));
   assert.equal(trace.initial.purpose, undefined);
   const budget = NecromanceCampaignPackage.registered(NECROMANCE_CAMPAIGN_COMMANDER_VERSION).budget;
   const chapterAt = depth => budget.find(chapter => depth >= chapter.minDepth && depth <= chapter.maxDepth).chapterId;
@@ -56,7 +56,7 @@ export async function measureCampaignPacing(trace) {
       row.ticks += ticks;
       row.newFacts += facts;
       row.discoveries += discoveries;
-      if (group === 'travel') row.movementTicks += ticks;
+      if (group === 'travel') row.movementTicks += ticks - (events.some(event => event.kind === 'BASE_RECOVERED') ? NecromanceWorldRules.snapshot().preparationTicks : 0);
       if (isBattleOperation) row.battleTicks += ticks;
     }
 
@@ -122,8 +122,8 @@ export async function measureCampaignPacing(trace) {
     state = next;
   }
 
-  assert.ok([NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION].includes(state.rules.rulesetVersion));
-  if (state.rules.rulesetVersion === NECROMANCE_CAMPAIGN_AWAKENING_VERSION) {
+  assert.ok([NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION].includes(state.rules.rulesetVersion));
+  if (hasNecromanceStoryAwakening(state.rules.rulesetVersion)) {
     assert.equal(state.progression.formLearning?.scope, 'STORY_COOPERATION');
   }
   assert.equal(state.campaign.depth, 100);
