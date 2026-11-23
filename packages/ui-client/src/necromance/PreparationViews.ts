@@ -4,7 +4,7 @@ import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18
 import {actorStats,actorStats18} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
-import {unavailable,diagnostic} from './OpeningChoices.js';
+import {unavailable,diagnostic,individualNumber} from './OpeningChoices.js';
 import {selectField,selectedValue,policyNames,abilityName} from './TacticalBattle.js';
 import {SoulForgeComponent} from './components/SoulForgeComponent.js';
 import {RosterBinderComponent,rosterStateLabel} from './components/RosterBinderComponent.js';
@@ -149,7 +149,6 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
 }
 
 const signed = (value: number) => value > 0 ? '+' + value : String(value);
-const individualNumber = (save: NecromanceSave, id: string) => '#' + String(save.ownership.ownedIds.indexOf(id) + 1).padStart(2, '0');
 const equipmentActive = (save: NecromanceSave) => hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && Boolean(save.inventory.equipment);
 
 export function growthPreparation(save: NecromanceSave) {

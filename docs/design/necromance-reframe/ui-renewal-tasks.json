@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-22-ur11-portrait-1",
+  "revision": "2026-11-23-ur11-rescue-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1196,13 +1196,19 @@
         "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
         "docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/skill-tap-01/review.md",
-        "docs/specs/necromance_rules_authority_spec.md"
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/design/necromance-reframe/sources/33-world-and-overall-plot.md",
+        "docs/design/necromance-reframe/transformation-soul-cost-design.md",
+        "docs/specs/necromance_campaign_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/TacticalBattle.ts",
         "packages/ui-client/src/necromance/OpeningApp.ts",
         "packages/ui-client/src/necromance/BattlePlayback.ts",
-        "packages/ui-client/src/necromance/HeroSwordPlayback.ts"
+        "packages/ui-client/src/necromance/HeroSwordPlayback.ts",
+        "packages/core-runtime/src/necromance/NecromanceForm.ts",
+        "packages/core-runtime/src/narrative/NecromanceCampaignRuntime.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -1215,6 +1221,7 @@
         "docs/design/necromance-reframe/ui-renewal/",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/",
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
@@ -1247,14 +1254,14 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/feedback-01/verification.json",
         "docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/rescue-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/rescue-01/verification.json"
       ],
       "remaining": [
-        "配備3体の通常戦まで確認済み。通常進行の保存から救援戦を開き、新しい戦場で敵の対象・防護・結果を操作して確かめる",
-        "限定指示の上限と予約の再開を正規保存から本番UIで検証する",
-        "魔神化は監査モードだけが習得結果を発行する。FORM-01に沿う主筋での習得経路を整えた後、本番UIで起動・費用・解除・保存再開を検証する"
+        "魔神化は監査モードだけが習得結果を発行する。FORM-01に沿う主筋の初回発現事件と保存上の結果を採用し、本番UIで起動・費用・解除・保存再開を検証する"
       ],
-      "nextAction": "通常進行の救援戦と、限定指示の上限・予約の再開を本番UIで検証する。iPhone Safariで視線移動と操作感を評価する範囲をUR-14へ引き継ぐ。魔神化は主筋での習得経路の接続条件を確認する"
+      "nextAction": "第1部の原本とFORM-01から、魔神化の初回発現を置く主筋の事件を決める。事件結果・対応実行版・旧保存の再生を接続した後に、本番UIで習得から戦闘中の再開まで検証する"
     },
     {
       "id": "UR-12",

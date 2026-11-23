@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-22。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
+更新日: 2026-11-23。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
 
 ## 最新のロードマップと進捗の正本
 
@@ -52,6 +52,8 @@
 29. [本番戦闘の接触・防護・離散と戦場の資源表示](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md)。
 
 30. [リリース済み作品の縦画面比較](docs/design/necromance-reframe/ui-renewal/portrait-battle-study.md) / [構成を刷新した本番戦闘と検証](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md)。
+
+31. [通常進行の救援戦と、途中保存した指示の再開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/rescue-01/review.md)。
 
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 

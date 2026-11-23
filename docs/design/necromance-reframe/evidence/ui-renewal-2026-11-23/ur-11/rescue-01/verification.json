@@ -1,0 +1,186 @@
+{
+  "scope": "UR11_PRODUCTION_RESCUE_AND_SINGLE_ORDER_RESUME",
+  "taskStatus": "IN_PROGRESS",
+  "date": "2026-11-23",
+  "inputs": "inputs.json",
+  "normalBrowser": {
+    "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.11.0",
+    "site": "built necromance-opening.html served on loopback",
+    "encounterDepth": 12,
+    "nextDepth": 16,
+    "method": "New world with deterministic UUID and seed. Test suspends visibility after the saved command, then reloads from IndexedDB and restores visibility.",
+    "verified": [
+      "Rescue objective, evacuee HP, enemy target and guard selection share the live battle field",
+      "Evacuee receives neither a turn nor an order, and leaves no body opportunity on victory",
+      "At 320 CSS pixels, companion vitals and the main resource row stay clear of one another and Guard confirmation is reachable with the warning visible",
+      "Two same-name undead have matching distinct numbers on the arena and order recipient list, with both full numbers fitting in the narrow timeline",
+      "Changing the draft recipient leaves the save intact; the last choice is stored once with the hero action",
+      "Reload preserves the pending order and resources; restoring visibility executes it once in the chosen undead’s turn and spends SP once",
+      "The rescue victory stays settled on reload and the hunt continues to depth 16 without audit commands"
+    ],
+    "proofByBrowser": {
+      "chromium": {
+        "proof": "run/chromium-rescue-proof.json.gz",
+        "seed": 42,
+        "rescue": "N_rescue_0ed2239b1e891d138a77c5f6722a894f",
+        "order": {
+          "actorId": "N_individual_18cc85a203fe564a29401880e61c6807",
+          "abilityId": "NRA_PURSUIT",
+          "targetId": "N_enemy_0ed2239b1e891d138a77c5f6722a894f"
+        },
+        "executed": [
+          {
+            "eventId": "N_event_932931cf0546a21e5f86fe4f9d80364a",
+            "seq": 105,
+            "causeCommandId": "OPENING_UI_87",
+            "kind": "ACTION_RESOLVED",
+            "payload": {
+              "actorId": "N_individual_18cc85a203fe564a29401880e61c6807",
+              "targetId": "N_enemy_0ed2239b1e891d138a77c5f6722a894f",
+              "abilityId": "NRA_PURSUIT",
+              "opportunitySeq": 1,
+              "reason": "RESERVATION",
+              "fallbackReason": null,
+              "spCost": 12,
+              "damage": 151,
+              "effective": true
+            },
+            "encounterCount": 0
+          }
+        ],
+        "guardPrevented": 420,
+        "initialHp": 713,
+        "rescuedHp": 605,
+        "reservedRevision": 85,
+        "settledRevision": 98,
+        "errors": []
+      },
+      "webkit": {
+        "proof": "run/webkit-rescue-proof.json.gz",
+        "seed": 42,
+        "rescue": "N_rescue_0ed2239b1e891d138a77c5f6722a894f",
+        "order": {
+          "actorId": "N_individual_18cc85a203fe564a29401880e61c6807",
+          "abilityId": "NRA_PURSUIT",
+          "targetId": "N_enemy_0ed2239b1e891d138a77c5f6722a894f"
+        },
+        "executed": [
+          {
+            "eventId": "N_event_932931cf0546a21e5f86fe4f9d80364a",
+            "seq": 105,
+            "causeCommandId": "OPENING_UI_87",
+            "kind": "ACTION_RESOLVED",
+            "payload": {
+              "actorId": "N_individual_18cc85a203fe564a29401880e61c6807",
+              "targetId": "N_enemy_0ed2239b1e891d138a77c5f6722a894f",
+              "abilityId": "NRA_PURSUIT",
+              "opportunitySeq": 1,
+              "reason": "RESERVATION",
+              "fallbackReason": null,
+              "spCost": 12,
+              "damage": 151,
+              "effective": true
+            },
+            "encounterCount": 0
+          }
+        ],
+        "guardPrevented": 420,
+        "initialHp": 713,
+        "rescuedHp": 605,
+        "reservedRevision": 85,
+        "settledRevision": 98,
+        "errors": []
+      }
+    }
+  },
+  "reports": {
+    "chromium": {
+      "path": "run/chromium-report.json.gz",
+      "startTime": "2026-11-23T01:38:33.419Z",
+      "duration": 149454.595,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "path": "run/webkit-report.json.gz",
+      "startTime": "2026-11-23T01:38:33.108Z",
+      "duration": 58437.869,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "completedCaseCount": 18,
+  "priorRuns": [
+    {
+      "finding": "Primary resources overlapped companions at 320 CSS pixels with an ally target sheet open",
+      "reports": [
+        {
+          "path": "run/initial-fit-report.json.gz",
+          "startTime": "2026-11-23T01:28:11.118Z",
+          "duration": 39315.904,
+          "expected": 1,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      ]
+    },
+    {
+      "finding": "Scenario reached two named individuals with the same visible name",
+      "reports": [
+        {
+          "path": "run/before-individual-numbers-chromium-report.json.gz",
+          "startTime": "2026-11-23T01:30:30.734Z",
+          "duration": 149066.849,
+          "expected": 16,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        {
+          "path": "run/before-individual-numbers-webkit-report.json.gz",
+          "startTime": "2026-11-23T01:30:30.739Z",
+          "duration": 60011.049,
+          "expected": 2,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      ]
+    },
+    {
+      "finding": "The narrow timeline truncated both individual numbers after the common prefix",
+      "reports": [
+        {
+          "path": "run/before-compact-timeline-chromium-report.json.gz",
+          "startTime": "2026-11-23T01:35:17.990Z",
+          "duration": 148258.921,
+          "expected": 16,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        {
+          "path": "run/before-compact-timeline-webkit-report.json.gz",
+          "startTime": "2026-11-23T01:35:17.801Z",
+          "duration": 58313.826,
+          "expected": 2,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      ]
+    }
+  ],
+  "notExecuted": [
+    "NORMAL_STORY_FORM_LEARNING",
+    "NORMAL_STORY_FORM_ACTIVATION_RELEASE_AND_MID_BATTLE_RELOAD",
+    "PHYSICAL_IPHONE_SAFARI",
+    "HUMAN_FIRST_TIME_REVIEW"
+  ],
+  "qualityScore": null
+}

@@ -5,6 +5,8 @@ import { applyNecromanceCommand, getNecromanceOpeningProgress,
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 
 const producerId = 'OPENING_UI';
+export const individualNumber = (save: NecromanceSave, id: string) => '#' + String(save.ownership.ownedIds.indexOf(id) + 1).padStart(2, '0');
+
 export function openingCommand(save: NecromanceSave, operation: Operation) {
   const actionSeq = (save.receipts.byProducer[producerId]?.highWater ?? 0) + 1;
   return { producerId, actionSeq, commandId: producerId + '_' + actionSeq, expectedRevision: save.revision, operation };

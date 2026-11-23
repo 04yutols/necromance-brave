@@ -1,0 +1,28 @@
+{
+  "scope": "PRODUCTION_OPENING_UI_WITH_CONTROLLED_RELOAD",
+  "baseCommit": "4fd09c14f0f0e1925893e4a66630c1b0ab303553",
+  "rulesetVersion": "NB-CAMPAIGN-ENTRY-1.11.0",
+  "seed": 42,
+  "worldId": "e05376de-6e9d-4a02-9d0a-4326fbe5a914",
+  "buildFilesSha256": {
+    "necromance-opening.html": "b8a08598f017694005444efa16e5e1b26f947a6402a4c08fcfd20b3958146dba",
+    "sw.js": "ba967a013e617381656f5ee4dd40f767b20c997c71590217103137328c318c59",
+    "assets/necromanceOpening-CK59E13U.js": "216595d97ed17a4a7a868e9b8527cd577f16eac679490b094d0db2fcac73f146",
+    "assets/necromanceOpening-CzhglY6S.css": "bc13a9637433346903ec566d49f982152339bb4b650dd129262ec8cb8edb3446",
+    "assets/cycle-presentation-BRsa-jBo.js": "f5590987d4eacf087e3e1dfb281fc9f2d55bc1a053efb04c9db4d7d34f3bac53",
+    "assets/cycle-presentation-fdepuTrJ.css": "df6f3e66f32f405f3f3d9cbf171c51963bd0aa6bf72736b62d4c66916e264d0d",
+    "assets/BattleStage-BJVuRReP.js": "5a18da5a2d44d2a09414b7014292bc11d7d996c51a5e864512bef3b8198aeb17",
+    "assets/dist-Bshg8IO3.js": "abf1000f069fee558aa433d26d51aca80c412b6527d3f78c484a832684a222bd"
+  },
+  "uiSourceSha256": {
+    "packages/ui-client/src/necromance/OpeningChoices.ts": "129efed29e44c5b9dc3b87d1dc531fd3a39242451ee2c854b8c043dd6a6e9740",
+    "packages/ui-client/src/necromance/PreparationViews.ts": "2174c427a1de08944caa873f38e75877068bd64f3c711048d2718cceee4e0d9a",
+    "packages/ui-client/src/necromance/TacticalBattle.ts": "fa1af109f13e7580fcc2a37ef32b2befa4ad7678d9dc489e1375b9a6e3322e1b",
+    "packages/ui-client/src/necromance/BattleArtwork.ts": "844c9d1b4cf20854cfe1db2f5a07066fab8f8cab4995af5b769d052591566e94",
+    "packages/ui-client/src/necromance/OpeningApp.ts": "43c338df240c75993a77c7195651893fcaa16727286f369b44a25d58615a2501",
+    "packages/ui-client/src/necromance/cycle-presentation.css": "e30c5b71571a08a2060e6e3f5adcbbffa31eb4602d60687e328fca4573842c5a",
+    "packages/ui-client/tests/necromance-battle-cycle.spec.ts": "722ce338181e4573ac7564fa816d195bf19b19d2793da118462dfa7b1cebddab",
+    "packages/ui-client/tests/necromance-cycle-presentation.spec.ts": "81b1e7a8cacaed8a28a4fa9426001f16e19d87c39f43b370a902433647888a62",
+    "packages/ui-client/playwright.config.ts": "cbc9f439cb506193ad4e81ef084afe1f2c0128ce5f677a617fdb25b9c5c74e06"
+  }
+}

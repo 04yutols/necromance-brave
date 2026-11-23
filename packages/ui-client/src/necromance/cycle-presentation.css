@@ -603,6 +603,10 @@
   text-shadow:0 1px 2px #15121b;
 }
 #nb-opening [data-live-battle] .nb-unit[data-target="true"] figcaption { background:#773f42; }
+#nb-opening [data-live-battle] .nc-rescue-objective { color:#ffdf9f; font-weight:700; }
+#nb-opening [data-live-battle] [data-rescue-battle] .nb-tableau { padding-top:5.5rem; }
+#nb-opening [data-live-battle][data-intent-kind="NONE"] [data-rescue-battle] .nb-tableau { padding-top:4.5rem; }
+#nb-opening [data-live-battle] [data-art-role="RESCUE"][data-target="false"] figcaption { background:#493924; color:#ffdf9f; }
 #nb-opening [data-live-battle] button.nc-arena-target {
   position:absolute;
   inset:0;
@@ -706,6 +710,11 @@
 @media (max-width:359px) {
   #nb-opening [data-live-battle] .nb-order li b { max-width:2.8rem; }
   #nb-opening [data-live-battle] .nc-command-card span { font-size:.625rem; }
+  #nb-opening [data-live-battle] [data-primary-vitals] { font-size:.6875rem; }
+}
+@media (max-height:620px) {
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-art:has(.nc-arena-allies) .nb-tableau { padding-bottom:1rem; }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-arena-allies .nb-unit { grid-template-rows:36px auto 3px auto; }
 }
 @media (min-height:720px) {
   #nb-opening [data-live-battle] .nc-battle-art .nb-tableau:not(:has(.nc-arena-allies)) { padding-bottom:3.5rem; }

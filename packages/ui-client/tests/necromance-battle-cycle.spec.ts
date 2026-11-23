@@ -237,6 +237,168 @@ test('the portrait field keeps all three acquired undead visible with the live c
   expect(after.receipts.commands.slice(before.receipts.commands.length).filter(c => c.operation.kind.startsWith('ACT'))).toHaveLength(1);
   await proof(page,info,{deployedIds:before.ownership.deployedIds,beforeRevision:before.revision,afterRevision:after.revision});
 });
+test('normal city rescue protects the marked evacuee and resumes one saved order', async ({page}, info) => {
+  test.setTimeout(150000);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    crypto.randomUUID = () => 'e05376de-6e9d-4a02-9d0a-4326fbe5a914';
+    const nativeHidden = Object.getOwnPropertyDescriptor(Document.prototype, 'hidden')?.get;
+    Object.defineProperty(document, 'hidden', {get: () => sessionStorage.getItem('rescuePaused') === 'yes' || nativeHidden?.call(document) === true});
+    new MutationObserver(() => {
+      const revision = sessionStorage.getItem('rescuePauseRevision');
+      const live = document.querySelector<HTMLElement>('[data-live-battle][data-phase="AUTO_PENDING"]');
+      if (!revision || revision !== live?.dataset.revision) return;
+      sessionStorage.removeItem('rescuePauseRevision');
+      sessionStorage.setItem('rescuePaused', 'yes');
+      document.dispatchEvent(new Event('visibilitychange'));
+    }).observe(document, {childList:true, subtree:true});
+  });
+  await start(page,320,568);
+  const tab = (id: string) => page.locator(`nav [data-tab="${id}"]`);
+  const run = (id: string) => dispatch(page,`[data-run="${id}"]`);
+  const recover = async () => {
+    await tab('prep').click();
+    await select(page,'準備のカテゴリ').selectOption('recovery');
+    await dispatch(page,'[data-primary-action="primary-recover"]');
+    await tab('explore').click();
+  };
+  for (let i = 0; i < 2; i++) {
+    await win(page);
+    const body = (await stored(page)).ownership.opportunities.find(item => item.choice === null)!;
+    const acquired = await route(page,body.opportunityId+'_ACQUIRE');
+    await route(page,'D1_SAFE');
+    await tab('roster').click();
+    await dispatch(page,`[data-roster-action="add"][data-actor-id="${acquired.ownership.ownedIds.at(-1)}"]`);
+    if (i === 0) {
+      await tab('prep').click();
+      await select(page,'準備のカテゴリ').selectOption('training');
+      await run('train-hero');
+      await run('equip-hero');
+    }
+    await recover();
+    if (i === 0) {
+      await route(page,'D1_ENTRY');
+      await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');
+    }
+  }
+  await route(page,'D1_STREET');await route(page,'SURVEY_STREET');await route(page,'D1_GATE');await route(page,'NBO_ENCOUNTER_GUARDIAN');
+  await win(page);
+  for (const id of ['OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE','return']) await route(page,id);
+  await recover();
+  await route(page,'campaign-enable');await route(page,'campaign-enter');await run('campaign-descend');
+  for (const depth of [2,5,8]) {
+    expect((await stored(page)).campaign!.depth).toBe(depth);
+    await run('campaign-survey');await run('campaign-descend');
+  }
+  expect((await stored(page)).campaign!.depth).toBe(9);
+  await run('campaign-contact');
+  const atCity = await stored(page);
+  const [first, second] = atCity.ownership.deployedIds;
+  await tab('roster').click();
+  for (const id of [first,second]) {
+    await page.locator(`[data-roster-inspect="${id}"]`).click();
+    await page.getByText('種・個体育成・連結の内訳',{exact:true}).click();
+    await run('catch-up');
+    await page.locator('[data-roster-back]').click();
+  }
+  await recover();
+  await run('campaign-descend');
+  await expect(page.locator('[data-run="campaign-hunt"]')).toContainText('避難者を救援する');
+  await run('campaign-hunt');await hero(page);
+  const before = await stored(page), encounter = before.combat!;
+  expect(encounter.control!.objective).toBe('RESCUE');
+  const rescue = encounter.participants.find(actor => actor.role === 'RESCUE')!.id;
+  const enemy = encounter.participants.find(actor => actor.role === 'ENEMY')!.id;
+  const ally = page.locator(`[data-art-actor="${rescue}"]`);
+  const separatedRows = () => page.locator('[data-rescue-battle]').evaluate(arena => {
+    const alliesTop = arena.querySelector('.nc-arena-allies')!.getBoundingClientRect().top;
+    return Array.from(arena.querySelectorAll('[data-primary-vitals]')).every(vitals => vitals.getBoundingClientRect().bottom <= alliesTop);
+  });
+  await expect(page.locator('[data-rescue-objective]')).toBeInViewport({ratio:1});
+  await expect(ally.locator('[data-companion-vitals]')).toHaveText('HP '+before.inventory.resourcesByOwner[rescue].hp);
+  await expect(page.locator(`.nb-order [data-actor-id="${rescue}"]`)).toHaveCount(0);
+  expect(before.actors.undeadById[first].name).toBe(before.actors.undeadById[second].name);
+  await expect(page.locator(`[data-art-actor="${first}"] figcaption`)).toHaveText('#01 '+before.actors.undeadById[first].name);
+  await expect(page.locator(`[data-art-actor="${second}"] figcaption`)).toHaveText('#02 '+before.actors.undeadById[second].name);
+  for (const [id, number] of [[first,'#01'],[second,'#02']]) {
+    const badge = page.locator(`.nb-order [data-actor-id="${id}"] b`);
+    await expect(badge).toHaveText(number);
+    expect(await badge.evaluate(label => label.clientWidth >= label.scrollWidth)).toBe(true);
+  }
+  await panel(page,'directive').click();
+  await expect(select(page,'任意指示').locator(`option[value="${rescue}"]`)).toHaveCount(0);
+  await expect(select(page,'任意指示').locator(`option[value="${first}"]`)).toContainText('#01');
+  await expect(select(page,'任意指示').locator(`option[value="${second}"]`)).toContainText('#02');
+  await select(page,'任意指示').selectOption(first);
+  await select(page,'指示する技').selectOption('NRA_PURSUIT');
+  await expect(page.locator('[data-directive-draft]')).toContainText('#01 '+before.actors.undeadById[first].name);
+  await select(page,'任意指示').selectOption(second);
+  await select(page,'指示する技').selectOption('NRA_PURSUIT');
+  await expect(page.locator('[data-directive-draft]')).toContainText('#02 '+before.actors.undeadById[second].name);
+  expect(await stored(page)).toEqual(before);
+
+  await panel(page,'actions').click();
+  await page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]').click();
+  await ally.locator('button[data-arena-target]').click();
+  await expect(cmd(page,'NRA_HERO_GUARD')).toBeInViewport({ratio:1});
+  expect(await separatedRows()).toBe(true);
+  await page.screenshot({path:info.outputPath('rescue-target-320.png')});
+  await page.evaluate(revision => sessionStorage.setItem('rescuePauseRevision', String(revision)), before.revision+1);
+  await cmd(page,'NRA_HERO_GUARD').click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('rescuePaused'))).toBe('yes');
+  const reserved = await stored(page);
+  const receipt = reserved.receipts.commands.at(-1)!;
+  const order = {actorId:second, abilityId:'NRA_PURSUIT', targetId:enemy};
+  expect(reserved.revision).toBe(before.revision+1);
+  expect(reserved.combat!.control!.pendingDirective).toEqual({...order,sourceCommandId:receipt.commandId});
+  expect(receipt.operation).toMatchObject({kind:'ACT_FORM',abilityId:'NRA_HERO_GUARD',targetId:rescue,directive:order});
+  expect(reserved.inventory.resourcesByOwner[second].sp).toBe(before.inventory.resourcesByOwner[second].sp);
+  await page.reload();
+  await expect(page.getByText('保存した行動順で再開。')).toBeVisible();
+  await expect(page.locator('[data-confirmed-directive]')).toContainText('#02 '+before.actors.undeadById[second].name);
+  expect(await stored(page)).toEqual(reserved);
+  await page.evaluate(() => {
+    sessionStorage.removeItem('rescuePaused');
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await hero(page);
+  const resumed = await stored(page);
+  expect(resumed.combat!.control!.pendingDirective).toBeNull();
+  const executed = resumed.events.outbox.filter(event => event.seq >= reserved.events.nextSeq &&
+    event.kind === 'ACTION_RESOLVED' && event.payload.reason === 'RESERVATION');
+  expect(executed).toHaveLength(1);
+  expect(executed[0].payload).toMatchObject({...order,spCost:NecromanceRules.ability(order.abilityId).spCost});
+  expect(resumed.combat!.control!.metrics.prevented).toBeGreaterThan(0);
+  await expect(page.locator('[data-intent-target]')).toHaveAttribute('data-intent-target',rescue);
+  await expect(ally).toHaveAttribute('data-target','true');
+  await page.screenshot({path:info.outputPath('rescue-warning-320.png')});
+  await page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]').click();
+  await ally.locator('button[data-arena-target]').click();
+  await expect(cmd(page,'NRA_HERO_GUARD')).toBeInViewport({ratio:1});
+  expect(await separatedRows()).toBe(true);
+  await page.screenshot({path:info.outputPath('rescue-target-with-warning-320.png')});
+  await page.locator('[data-battle-close]').click();
+  expect(await stored(page)).toEqual(resumed);
+  await page.setViewportSize({width:390,height:844});
+  await expect(cmd(page,'NRA_BIND')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('rescue-warning-390.png')});
+
+  await win(page);
+  const won = await stored(page);
+  expect(won.inventory.resourcesByOwner[rescue].hp).toBeGreaterThan(0);
+  expect(won.ownership.opportunities).toEqual(before.ownership.opportunities);
+  expect(won.campaign!.huntVictories.filter(depth => depth === 12)).toEqual([12]);
+  await expect(page.getByText('避難者は退避しました。先へ進めます。',{exact:true})).toBeVisible();
+  await page.reload();
+  expect(await stored(page)).toEqual(won);
+  const continued = await run('campaign-descend');
+  expect(continued.campaign!.depth).toBe(16);
+  expect(continued.receipts.commands.every(command => command.producerId === 'OPENING_UI' && !command.operation.kind.startsWith('AUDIT_'))).toBe(true);
+  expect(errors).toEqual([]);
+  await proof(page,info,{seed:before.identity.seed,rescue,order,executed,guardPrevented:resumed.combat!.control!.metrics.prevented,
+    initialHp:before.inventory.resourcesByOwner[rescue].hp,rescuedHp:won.inventory.resourcesByOwner[rescue].hp,reservedRevision:reserved.revision,settledRevision:won.revision,errors});
+});
 test('retreat preserves the acquired individual and uses explicit return before recovery',async({page},info)=>{
   test.setTimeout(120000);await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');

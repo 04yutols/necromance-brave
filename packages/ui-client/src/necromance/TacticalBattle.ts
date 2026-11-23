@@ -5,6 +5,7 @@ import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable,
   hasOpeningRuntime, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork } from './BattleArtwork.js';
+import { individualNumber } from './OpeningChoices.js';
 import type { BattlePlayback } from './BattlePlayback.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { ActionDeckComponent } from './components/index.js';
@@ -66,8 +67,18 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const encounter = save.story?.encounters[battle.encounterId];
   const enemyLabel = battle.storyActor?.label ?? (encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN' ? '番獣' :
     Rules.species(battle.definition.speciesId).skeletonDefinition.nameJa);
-  const actorLabel = (actor: Participant) => actor.role === 'PROTAGONIST' ? '主人公' : actor.role === 'ENEMY' ? battle.storyActor?.label ?? '敵' :
-    actor.role === 'RESCUE' ? '救援対象' : save.actors.undeadById[actor.id].name;
+  const undeadNames = battle.participants.filter(actor => actor.role === 'UNDEAD').map(actor => save.actors.undeadById[actor.id].name);
+  const duplicateNames = new Set(undeadNames.filter((label, index) => undeadNames.indexOf(label) !== index));
+  const actorNumber = (actor: Participant) => actor.role === 'UNDEAD' && duplicateNames.has(save.actors.undeadById[actor.id].name)
+    ? individualNumber(save, actor.id) : '';
+  const actorLabel = (actor: Participant) => {
+    if (actor.role === 'PROTAGONIST') return '主人公';
+    if (actor.role === 'ENEMY') return battle.storyActor?.label ?? '敵';
+    if (actor.role === 'RESCUE') return '救援対象';
+    const label = save.actors.undeadById[actor.id].name;
+    const number = actorNumber(actor);
+    return number ? `${number} ${label}` : label;
+  };
   const name = (id: string) => {
     const actor = battle.participants.find(actor => actor.id === id);
     return actor ? actorLabel(actor) : '対象なし';
@@ -89,7 +100,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const pending = ctrl.pendingDirective;
   const order = [...alive].filter(actor => actor.role !== 'RESCUE').sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey);
   const orderHtml = order.map(actor => `<li data-next-at="${actor.nextAt}" data-active="${actor.id === battle.activeId}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${intent?.targetId === actor.id ? ' data-enemy-target="true"' : ''}${pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}>
-    <span>${actor.id === battle.activeId ? '次' : actor.nextAt}</span><b>${esc(actorLabel(actor))}</b></li>`).join('');
+    <span>${actor.id === battle.activeId ? '次' : actor.nextAt}</span><b title="${esc(actorLabel(actor))}">${esc(actorNumber(actor) || actorLabel(actor))}</b></li>`).join('');
   const vital = (actor: Participant) => {
     const current = save.inventory.resourcesByOwner[actor.id];
     const down = current.hp === 0 ? actor.role === 'UNDEAD' ? ' / 離散' : ' / 戦闘不能' : '';
@@ -284,8 +295,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     ${skillConfirm ? `<footer>${skillConfirm}</footer>` : ''}
     </section>` : directions + (!automatic ? allyTarget : '') + actionDeckHtml + (!automatic ? companionHtml : '')) + (automatic ? tabsHtml : '');
   const outcome = battle.phase === 'SETTLED' && battle.outcome ? { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' }[battle.outcome] : '';
+  const rescue = automatic && ctrl.objective === 'RESCUE';
   const decision = `<section class="nb-decision nc-battle-decision"${ready?' data-ready="true"':''}>
         <h2>${outcome ? `<span class="nc-battle-outcome" role="status" data-battle-outcome="${battle.outcome}">${outcome}</span>` : paused ? '世界時間は停止中' : ready ? '主人公の手番' : esc(name(battle.activeId??''))+'の行動'}</h2>
+        ${rescue && !outcome ? '<p class="nc-rescue-objective" data-rescue-objective>避難者を守り、魔物を退ける</p>' : ''}
         ${resumed?'<p class="nb-resume">保存した行動順で再開。</p>':''}${statusText?'<p>'+esc(statusText)+'</p>':''}
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
       </section>`;
@@ -296,7 +309,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const resources = `<section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}</section>`;
   const timeline = `<section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>`;
   const scene = openingScene(save);
-  const art = `<div class="nc-battle-art" data-scene-theme="${scene}">${scenerySvg(scene)}
+  const art = `<div class="nc-battle-art" data-scene-theme="${scene}"${rescue ? ' data-rescue-battle' : ''}>${scenerySvg(scene)}
       ${automatic ? `<div class="nc-arena-hud">${decision}${threat}</div>` : ''}
       ${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id),automatic)}${automatic ? cueMarkup : ''}</div>`;
   return {ready,commands,cueText,monarchBattle,controlsHtml,highlightedTarget,targetCandidates,sheetOpen,where,count:battle.count,
