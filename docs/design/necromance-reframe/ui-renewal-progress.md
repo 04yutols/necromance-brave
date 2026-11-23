@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-23-ur11-rescue-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-23-ur12-start-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -19,34 +19,28 @@
 | UR-08 | 新しい画面基盤と操作契約 | DONE | UR-07 |
 | UR-09 | 拠点・行き先・探索・物語の実装 | DONE | UR-08 |
 | UR-10 | 武具・鍛冶・死霊・成長の実装 | DONE | UR-08 |
-| UR-11 | 戦闘画面と演出の実装 | IN_PROGRESS | UR-08 |
-| UR-12 | 獲得・戦利品・帰還リザルトの実装 | NOT_STARTED | UR-09, UR-10, UR-11 |
+| UR-11 | 戦闘画面と演出の実装 | DONE | UR-08 |
+| UR-12 | 獲得・戦利品・帰還リザルトの実装 | IN_PROGRESS | UR-09, UR-10, UR-11 |
 | UR-13 | 全画面の接続と保存互換の回帰 | NOT_STARTED | UR-12 |
 | UR-14 | 実機・初見・戦術と品質の評価 | NOT_STARTED | UR-13 |
 | UR-15 | 配布候補の整備と公開条件の判定 | NOT_STARTED | UR-14 |
 
 ## 現在の作業と次の行動
 
-**UR-11 戦闘画面と演出の実装**
+**UR-12 獲得・戦利品・帰還リザルトの実装**
 
-第1部の原本とFORM-01から、魔神化の初回発現を置く主筋の事件を決める。事件結果・対応実行版・旧保存の再生を接続した後に、本番UIで習得から戦闘中の再開まで検証する
+勝利後の身体の扱いと戦利品を同じ画面で読み、次の行動を選べる構成へ着手する。死霊化の確率結果と帰還時の自動回復を正規保存に接続する
 
 残件:
 
-- 魔神化は監査モードだけが習得結果を発行する。FORM-01に沿う主筋の初回発現事件と保存上の結果を採用し、本番UIで起動・費用・解除・保存再開を検証する
+- 個体化・素材・見送り、勝利/敗北/撤退を区別する
+- 確定済みの成長・品・消耗だけを表示し、再送/再読込で再付与しない
+- 遠征成果から品/死霊の準備へ進み、前回の続きへ戻れる
+- 試作で採用した拠点到着時の自動回復を正規保存と旧版再生に整合させ、帰還直後の資源表示を検証する
+- 死霊化の成功と失敗を正規の確率判定で一度だけ確定し、戦利品・本文進行・旧版再生と整合する
 
 成果・作業記録:
 
-- [ui-renewal/battle-decision-contract.md](ui-renewal/battle-decision-contract.md)
-- [evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md](evidence/ui-renewal-2026-11-22/ur-11/controls-01/review.md)
-- [evidence/ui-renewal-2026-11-22/ur-11/controls-01/verification.json](evidence/ui-renewal-2026-11-22/ur-11/controls-01/verification.json)
-- [evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md](evidence/ui-renewal-2026-11-22/ur-11/feedback-01/review.md)
-- [evidence/ui-renewal-2026-11-22/ur-11/feedback-01/verification.json](evidence/ui-renewal-2026-11-22/ur-11/feedback-01/verification.json)
-- [ui-renewal/portrait-battle-study.md](ui-renewal/portrait-battle-study.md)
-- [evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md](evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md)
-- [evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json](evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json)
-- [evidence/ui-renewal-2026-11-23/ur-11/rescue-01/review.md](evidence/ui-renewal-2026-11-23/ur-11/rescue-01/review.md)
-- [evidence/ui-renewal-2026-11-23/ur-11/rescue-01/verification.json](evidence/ui-renewal-2026-11-23/ur-11/rescue-01/verification.json)
 
 ## 判定の範囲
 

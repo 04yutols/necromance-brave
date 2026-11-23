@@ -1,4 +1,4 @@
-import { CardinalFloorScaler, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
+import { CardinalFloorScaler, campaignAwakeningVersionFor, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignEntryRules, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   hasNecromanceEquipmentSystem, necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
@@ -431,12 +431,14 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
     (campaign.depth === campaignForestRules.traceDepth ? '住人の話を聞き、根の痕跡を調べる' : '先代団長の魂を解放する') : campaign.chapterId === 'CH07' ?
     (campaign.depth === campaignGatewayRules.reunionDepth ? '飛空艇の首領と話す' : '遠くの人影に目を向ける') : campaign.chapterId === 'CH06' ? '総長に取引の記録を届ける' : campaign.chapterId === 'CH05' ? '騎士にとどめを刺し、武具を調べる' : campaign.chapterId === 'CH04' ? '伝承の守り手に話を聞く' :
     campaign.chapterId === 'CH03' ? '若い騎士と追跡を続ける' : '地下拠点で話を聞く';
-  const travel = campaign.canSurvey ? button('campaign-survey', campaign.surveyLabel ?? '下り道を調べる', { kind: 'CAMPAIGN_SURVEY' }) :
+  const travel = campaign.canAwakenForm ? button('campaign-awaken-form', '親友と力を重ねる', { kind: 'CAMPAIGN_CONTACT' }) :
+    campaign.canSurvey ? button('campaign-survey', campaign.surveyLabel ?? '下り道を調べる', { kind: 'CAMPAIGN_SURVEY' }) :
     campaign.canDescend ? button('campaign-descend', '深度 ' + destination + ' へ進む（' + moveTicks + ' tick）', { kind: 'CAMPAIGN_DESCEND' }) :
     campaign.canConfront ? button('campaign-confront', campaign.commanderEncounter ? '軍団長と剣を交える' : campaign.chapterId === 'CH12' ? '魔王に挑む' : campaign.chapterId === 'CH08' ? '先代団長と対峙する' : '変貌した騎士と戦う', { kind: 'CAMPAIGN_CONFRONT' }) :
     campaign.canContact ? button('campaign-contact', contactLabel, { kind: 'CAMPAIGN_CONTACT' }) : '';
-  const upgrade = canUpgradeNecromanceCampaign(save.rules.rulesetVersion, NECROMANCE_CAMPAIGN_COMMANDER_VERSION) && !pending ?
-    controls(button('campaign-update', '物語の最新版へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_COMMANDER_VERSION })) : '';
+  const targetVersion = campaignAwakeningVersionFor(save.rules.rulesetVersion);
+  const upgrade = canUpgradeNecromanceCampaign(save.rules.rulesetVersion, targetVersion) && !pending ?
+    controls(button('campaign-update', '物語の最新版へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: targetVersion })) : '';
   const fortDescription = campaign.commanderEncounter ? (campaign.commanderStopped ?
     '軍団長が剣を下ろそうとしています。' : '軍団長が砦の通路を塞いでいます。構えを崩し、主人公の一撃を当てると対決を終えられます。') : campaign.depth === campaignFortRules.campDepth ? '安全点です。回復や編成を済ませてから砦へ向かえます。' :
     campaign.depth === campaignFortRules.blockadeDepth ? '砦の正面は封鎖されています。外壁沿いに水路と巡回路が見えます。' :
@@ -502,15 +504,19 @@ function campaignExploration(save: NecromanceSave, values: Selections, button: B
     NecromanceRules.heroStats(heroLevel, save.inventory.weapon.depth).atk + ' → ' + NecromanceRules.heroStats(heroLevel, refitDepth).atk) : '';
   const inlineStory = campaign.commanderEncounter && campaign.commanderObserved ||
     campaign.monarchObserved && (campaign.chapterId === 'CH12' || campaign.chapterId === 'EX');
-  const observedEntry = inlineStory ?
-    projectNecromanceStory(save, 'HISTORY').entries.filter(entry => entry.siteId === 'CAMPAIGN_D' + campaign.depth).at(-1) : undefined;
+  const localEntry = save.presentation?.narrative?.entries.filter(entry => entry.siteId === 'CAMPAIGN_D' + campaign.depth).at(-1);
+  const learning = save.progression.formLearning;
+  const showsAwakening = learning?.scope === 'STORY_COOPERATION' && localEntry?.sourceResultId === learning.sourceResultId;
+  const observedEntry = inlineStory || showsAwakening ?
+    projectNecromanceStory(save, 'HISTORY').entries.find(entry => entry.entryId === localEntry?.entryId) : undefined;
   const hunt = campaign.canHunt || blockadeCost != null && campaign.canSurvey ?
     button('campaign-hunt', battleLabel, { kind: 'CAMPAIGN_HUNT' }, campaign.canHunt ? undefined : '所持金が足りません。') : '';
   const landscape = pending ? '' : AbyssDescentComponent.landscape('CAMPAIGN_D' + campaign.depth, sceneryBanner(save),
     (travel ? AbyssDescentComponent.marker(campaign.canDescend ? 'path' : campaign.canConfront ? 'encounter' : 'inspect', travel) : '') +
     (hunt ? AbyssDescentComponent.marker('encounter', hunt) : ''));
   return '<section class="nc-campaign-exploration">' + landscape + worldEntry(save, 'field') + storyHtml + resultHtml + exploreProgressHud(save) + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + panel('<h2>深度 ' + campaign.depth + '</h2>' +
-    (observedEntry ? '<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') :
+    (observedEntry ? '<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') +
+      (showsAwakening ? '<p data-form-learned>魔神化を習得しました。戦闘で勇者と死霊術の力が働くと、発動できます。</p>' : '') :
       '<p>' + description + '</p>') +
     refitHint +
     (recoveryHint ? '<p>' + recoveryHint + '</p>' : '') +

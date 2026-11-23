@@ -17,7 +17,7 @@ const counters = () => ({ commands: 0, playerCommands: 0, ticks: 0, movementTick
   forwardEdges: 0, repeatedForwardEdges: 0, ...Object.fromEntries(Object.keys(categories).map(group => [group, 0])) });
 
 export async function measureCampaignPacing(trace) {
-  const { canonicalJson, sha256, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceCampaignPackage,
+  const { canonicalJson, sha256, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceCampaignPackage,
     NecromanceOpeningRules, campaignCastleGateRules, campaignThroneApproachRules, campaignEntryRules } =
     await import('../../packages/cardinal-engine/dist/index.js');
   const { applyNecromanceCommand, createNecromanceGame } = await import('../../packages/core-runtime/dist/index.js');
@@ -122,7 +122,10 @@ export async function measureCampaignPacing(trace) {
     state = next;
   }
 
-  assert.equal(state.rules.rulesetVersion, NECROMANCE_CAMPAIGN_COMMANDER_VERSION);
+  assert.ok([NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION].includes(state.rules.rulesetVersion));
+  if (state.rules.rulesetVersion === NECROMANCE_CAMPAIGN_AWAKENING_VERSION) {
+    assert.equal(state.progression.formLearning?.scope, 'STORY_COOPERATION');
+  }
   assert.equal(state.campaign.depth, 100);
   assert.ok(state.campaign.commanderDuelResultId && state.campaign.watcherResultId && state.presentation.narrative.cursor);
   assert.equal(sha256(canonicalJson(state)), trace.finalDigest);

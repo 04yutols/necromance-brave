@@ -2,7 +2,7 @@ import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NEC
   NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_FINALE_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION,
   campaignCityRules as City, campaignFortRules as Fort, campaignTempleRules as Temple, campaignBasinRules as Basin,
   campaignGatewayRules as Gateway, campaignForestRules as Forest, campaignCastleGateRules as CastleGate, campaignThroneApproachRules as Throne,
-  campaignFinaleRules as Finale, campaignCommanderRules as Commander,
+  campaignFinaleRules as Finale, campaignCommanderRules as Commander, campaignAwakeningRules as Awakening, hasNecromanceStoryAwakening,
   NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignRouteRules, campaignEntryRules as Rules, NecromanceCampaignPackage,
   necromanceCampaignTravel, supportsNecromanceCampaignStage,
   NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules,
@@ -110,9 +110,13 @@ function contactAt(s: NecromanceSave) {
   if (isFinaleDepth(s)) return Finale.scenes.find(scene => !s.campaign![scene.resultKey]) ?? null;
   return null;
 }
+const canAwakenForm = (s: NecromanceSave) => hasNecromanceStoryAwakening(s.rules.rulesetVersion) &&
+  s.campaign!.depth >= Awakening.depth && Boolean(s.campaign!.heroResolveResultId) && s.progression.formLearning === null;
+
 const canLeaveDepth = (s: NecromanceSave) => {
   const contact = contactAt(s);
   return s.campaign!.depth < travel(s).end && !needsSurvey(s) && (!contact || Boolean(s.campaign![contact.resultKey])) &&
+    (s.campaign!.depth !== Awakening.depth || !canAwakenForm(s)) &&
     (!requiredDefense(s) || s.campaign!.huntVictories.includes(s.campaign!.depth));
 };
 const needsSurvey = (s: NecromanceSave) => {
@@ -150,6 +154,11 @@ function idle(s: NecromanceSave) {
   if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE');
   if (s.ownership.opportunities.some(o => o.choice === null)) fail('ACQUISITION_CHOICE_REQUIRED');
   if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+}
+function recordCampaignScene(s: NecromanceSave, resultId: string, beatId: string) {
+  const groupKey = resultId + ':' + beatId;
+  s.presentation!.narrative!.entries.push({ entryId: stableId('story_entry', s.worldId, groupKey), sceneId: beatId,
+    groupKey, sourceResultId: resultId, observedAtRevision: s.revision + 1, siteId: 'CAMPAIGN_D' + s.campaign!.depth, bindings: {} });
 }
 function travelBlock(s: NecromanceSave) {
   if (s.inventory.resourcesByOwner[s.identity.protagonistId].hp <= 0) return 'RECOVERY_REQUIRED';
@@ -309,6 +318,18 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
       return true;
     }
     case 'CAMPAIGN_CONTACT': {
+      if (state.active && canAwakenForm(s)) {
+        const hero = s.identity.protagonistId;
+        const facts = s.knowledge!.factsByViewer[hero];
+        const causalResolveResultId = state.heroResolveResultId!;
+        if (Awakening.requiresFacts.some(id => facts[id]?.sourceResultId !== causalResolveResultId)) fail('CAMPAIGN_PASSAGE_UNCONFIRMED');
+        const sourceResultId = stableId('campaign_result', s.worldId, Awakening.beatId);
+        s.progression.formLearning = { sourceResultId, scope: Awakening.learningScope };
+        recordCampaignScene(s, sourceResultId, Awakening.beatId);
+        emit(s, c, 'STORY_FORM_LEARNED', { sourceResultId, scope: Awakening.learningScope, beatId: Awakening.beatId,
+          depth: state.depth, ownerId: hero, companionSoulId: s.identity.cohabitingSoulId, causalResolveResultId });
+        return true;
+      }
       const contact = contactAt(s);
       if (!state.active || !contact || state[contact.resultKey]) fail('CAMPAIGN_CONTACT_UNAVAILABLE');
       if (isKnightDepth(s) && !state.knightVictoryResultId) fail('CAMPAIGN_KNIGHT_VICTORY_REQUIRED');
@@ -333,9 +354,7 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
         s.inventory.equipment.lottery.unlockedDepth = Math.max(s.inventory.equipment.lottery.unlockedDepth, state.depth);
         s.inventory.equipment.lottery.cachedBaseUniqueRate = Math.min(necromanceEquipmentTuning.maxBaseUniqueRate, s.inventory.equipment.lottery.cachedBaseUniqueRate + necromanceEquipmentTuning.baseUniqueRatePerMilestone);
       }
-      const groupKey = resultId + ':' + scene.beatId;
-      s.presentation!.narrative!.entries.push({ entryId: stableId('story_entry', s.worldId, groupKey), sceneId: scene.beatId,
-        groupKey, sourceResultId: resultId, observedAtRevision: s.revision + 1, siteId: 'CAMPAIGN_D' + state.depth, bindings: {} });
+      recordCampaignScene(s, resultId, scene.beatId);
       emit(s, c, 'CAMPAIGN_CONTACT_RECORDED', { resultId, beatId: scene.beatId, ownerId: hero, depth: state.depth,
         ...(isKnightDepth(s) ? { causalVictoryResultId: state.knightVictoryResultId, origin: Temple.encounter.origin } : {}),
         ...(resultKey === 'commanderDuelResultId' ? { causalVictoryResultId: state.commanderVictoryResultId,
@@ -425,6 +444,7 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
   const inCity = state.depth >= Rules.reachableDepth && !inMountain;
   const ready = (!s.combat || s.combat.phase === 'SETTLED') && !s.ownership.opportunities.some(o => o.choice === null) &&
     !s.presentation?.narrative?.cursor && !s.world?.manualPause;
+  const awakeningAvailable = ready && state.active && canAwakenForm(s);
   const departureBlock = hasCity(s) && s.expedition.location === 'SAFE' ? travelBlock(s) : null;
   const blockade = !requiredDefense(s) && blockadeReturnDepth(s) !== null && canHuntHere(s) ? regional(s).work.habitat : null;
   const blockadeCost = blockade?.supplyCost ?? null;
@@ -442,10 +462,10 @@ export function projectNecromanceCampaign(s: NecromanceSave) {
     canSurvey: ready && state.active && needsSurvey(s),
     canDescend: ready && state.active && canLeaveDepth(s) && !departureBlock,
     canHunt: ready && state.active && canHuntHere(s) && (blockadeCost === null || s.inventory.wallet.col >= blockadeCost),
-    canContact: ready && state.active && Boolean(contact && !state[contact.resultKey]) &&
+    ...(hasNecromanceStoryAwakening(s.rules.rulesetVersion) ? { canAwakenForm: awakeningAvailable } : {}),
+    canContact: awakeningAvailable || (ready && state.active && Boolean(contact && !state[contact.resultKey]) &&
       (!isKnightDepth(s) || Boolean(state.knightVictoryResultId)) && (!isPredecessorDepth(s) || Boolean(state.predecessorVictoryResultId)) &&
-      (!isCommanderDepth(s) || Boolean(state.commanderVictoryResultId)) &&
-      (!inFinale || Boolean(state.monarchVictoryResultId)),
+      (!isCommanderDepth(s) || Boolean(state.commanderVictoryResultId)) && (!inFinale || Boolean(state.monarchVictoryResultId))),
     contactObserved: Boolean(state.contactResultId), stateChanged: false,
     ...(travel(s).groupedTravel ? { nextDepth: state.depth < travel(s).end ? nextDepth(s) : null, surveyLabel: stopAt(s)?.surveyLabel ?? null } : {}),
     ...(hasCity(s) ? { rescueEncounter: isRescueDepth(s), ridgeObserved: Boolean(state.ridgeResultId), departureBlock } : {}),

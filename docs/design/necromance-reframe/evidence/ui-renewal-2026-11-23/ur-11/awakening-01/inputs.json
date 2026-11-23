@@ -1,0 +1,15 @@
+{
+  "baselineCommit": "f71bf8e",
+  "profileInputDigest": "a2b07e760dfd83259a0a2b2d60ce5161561a751a7b192ccf42b2d4665a20deae",
+  "sources": {
+    "docs/specs/necromance_campaign_awakening_intent.json": "d025b72e29a0a3d4e491ff15ab110b409da4b1e94a9768267c963ee31fed114b",
+    "docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/pacing/run/opening-ui-tests/browser-artifacts/tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-command-trace.json": "12af65f5188efe939c905d02fa4a606ad4a41c9a34ee383635f7d718f0e9a840"
+  },
+  "canonicalCampaign": "run/campaign-package.json.gz",
+  "executionVersions": [
+    "NB-CAMPAIGN-ENTRY-1.12.0",
+    "NB-EQUIPMENT-1.1.0",
+    "NB-WORLD-FACTIONS-1.1.0"
+  ],
+  "saveSchema": "1.6.0"
+}

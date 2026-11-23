@@ -8,7 +8,7 @@ import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, be
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
-  canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+  canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceWorldVersion, necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
 import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
@@ -180,8 +180,8 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         noPending(s);
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
-        preservePassedCommanderRoute(s);
-        if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
+        if (!hasNecromanceStoryAwakening(op.rulesetVersion) || !hasNecromanceCommanderStage(from)) preservePassedCommanderRoute(s);
+        if (hasEquipmentSystem(s) && (!hasNecromanceStoryAwakening(op.rulesetVersion) || !s.inventory.equipment)) initializeNecromanceEquipment(s);
         if (hasNecromanceWorldFactions(op.rulesetVersion)) initializeNecromanceWorldFactions(s);
         break;
       }

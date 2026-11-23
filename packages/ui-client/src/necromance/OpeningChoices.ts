@@ -1,5 +1,5 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, NECROMANCE_SUPPLY_CONTACT_VERSION,
-  NECROMANCE_CAMPAIGN_COMMANDER_VERSION, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
+  campaignAwakeningVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, getNecromanceOpeningProgress,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -133,17 +133,18 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       label: site.label + 'へ進む', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
   if (view.location.id !== 'B0') moves.sort((a, b) => Number(b.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(b.id)) - Number(a.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(a.id)));
   const context: Choice[] = [];
+  const targetVersion = campaignAwakeningVersionFor(save.rules.rulesetVersion);
   if (view.location.id !== 'B0') context.push({id:'return',title:'拠点へ帰還',label:'拠点へ帰還する',
     description:'確かめた帰路を使って戻ります。帰還だけではHPとSPは回復しません。',operation:{kind:'RETURN'}});
   if (view.location.id === 'B0' && view.complete && save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION) {
     context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',
-      description:'序盤の調査記録と個体を保ち、次の地域への経路を開きます。',operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_CAMPAIGN_COMMANDER_VERSION}});
+      description:'序盤の調査記録と個体を保ち、次の地域への経路を開きます。',operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:targetVersion}});
   } else if (save.campaign && projectNecromanceCampaign(save).canEnter) {
     context.push({id:'campaign-enter',title:'前回の続きへ',label:'連絡路へ向かう',
       description:'接続済みの連絡路から冒険を再開します。',operation:{kind:'CAMPAIGN_ENTER'}});
-    if (canUpgradeNecromanceCampaign(save.rules.rulesetVersion,NECROMANCE_CAMPAIGN_COMMANDER_VERSION)) context.push({id:'campaign-update',
+    if (canUpgradeNecromanceCampaign(save.rules.rulesetVersion,targetVersion)) context.push({id:'campaign-update',
       title:'接続済みの物語を更新',label:'物語の最新版へ切り替える',description:'保存を保管して、対応する物語の経路へ更新します。',
-      operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_CAMPAIGN_COMMANDER_VERSION}});
+      operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:targetVersion}});
   }
   return [...investigations, ...encounters, ...moves, ...context];
 }

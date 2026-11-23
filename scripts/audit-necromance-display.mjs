@@ -23,6 +23,7 @@ const suites = {
   'cycle-input': { files: ['necromance-cycle-input.spec.ts'], tests: 6, scope: 'VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY' },
   legacy: { files: ['game.spec.ts', 'battle-language.spec.ts', 'world.spec.ts', '--grep-invert', 'authenticated HTTP sync'], tests: 49, scope: 'LEGACY_UI_COMPATIBILITY' },
   opening: { files: ['necromance-opening.spec.ts'], tests: 3, scope: 'NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB', timeout: 410000 },
+  'story-form': { files: ['necromance-story-form.spec.ts'], tests: 1, scope: 'NORMAL_CAMPAIGN_REPLAY_PREFIX_AND_VISIBLE_FORM_ACTIONS', timeout: 110000 },
   tactics: { files: ['necromance-tactics.spec.ts'], tests: 3, scope: 'REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM' },
   presentation: { files: ['necromance-presentation.spec.ts'], tests: 4, scope: 'COMMITTED_COMBAT_PRESENTATION_AND_MEDIA_CONTROLS' },
   late: { files: ['necromance-late-combat.spec.ts'], tests: 2, scope: 'LATE_COMBAT_DURABLE_TEMPO_AND_MONARCH_LAYOUT' },
@@ -66,6 +67,17 @@ try {
     const raw = await readFile(resolve(directory, path));
     artifacts.push({ path, sha256: sha(raw), bytes: raw.length });
   }
+  if (suite === 'story-form') {
+    const proofFile = artifacts.find(artifact => artifact.path.endsWith('/proof.json'));
+    const proof = proofFile ? JSON.parse(await readFile(resolve(directory, proofFile.path), 'utf8')) : null;
+    const complete = passed && proof?.scope === settings.scope && proof?.data?.learning?.scope === 'STORY_COOPERATION' &&
+      proof.data.reloadedIdentically && proof.data.recovery?.kind === 'RECOVERING' &&
+      ['form-learned-320.png', 'form-active-320.png'].every(name => artifacts.some(artifact => artifact.path.endsWith('/' + name)));
+    console.log(JSON.stringify({ scope: settings.scope, suite, passed: Boolean(complete), statistics: report.stats,
+      proof: proofFile, artifacts, notExecuted: ['Fresh interactive run through all preceding chapters', 'Physical devices'] }));
+    if (!complete) process.exitCode = 1;
+    process.exit();
+  }
   if (suite === 'soak' || suite === 'recovery' || suite === 'metrics' || suite === 'accessibility' || suite === 'cycle-presentation' || suite === 'cycle-input' || suite === 'exploration' || suite === 'battle-cycle' || suite === 'results' || suite === 'preparation') {
     const proofs = artifacts.filter(a => a.path.endsWith('/proof.json'));
     const screens = artifacts.filter(a => suite === 'cycle-input' ? a.path.endsWith('/screen.png') : a.path.endsWith('.png'));
@@ -104,7 +116,7 @@ try {
     }
     const complete = passed && completeFrames && Boolean(checkpoint) && campaign?.depth === 9 &&
       campaignPacing?.chapters === 13 &&
-      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.11.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
+      campaign.rulesetVersion === 'NB-CAMPAIGN-ENTRY-1.12.0' && campaign.travelStops?.join(',') === '1,2,5,8' &&
       campaign.reloadedScene && campaign.contactResultId && campaign.huntVictories.join(',') === '2' && !campaign.pageErrors.length &&
       campaign.ridgeDepth === 20 && campaign.ridgeResultId && campaign.ridgeReloaded && campaign.cityTravelStops?.join(',') === '1,2,5,8,12,16' &&
       campaign.fortDepth === 33 && campaign.campDepth === 25 && campaign.traditionResultId && campaign.traditionReloaded &&

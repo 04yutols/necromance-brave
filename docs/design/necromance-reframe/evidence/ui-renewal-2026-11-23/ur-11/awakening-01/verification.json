@@ -1,0 +1,120 @@
+{
+  "scope": "NORMAL_CAMPAIGN_REPLAY_PREFIX_AND_VISIBLE_FORM_ACTIONS",
+  "date": "2026-11-23",
+  "taskStatus": "DONE",
+  "profile": {
+    "passed": true,
+    "report": "run/profile-report.json.gz",
+    "steps": 11,
+    "tests": {
+      "campaign-entry-tests": {
+        "count": 5,
+        "log": "run/campaign-entry-tests.txt.gz"
+      },
+      "form-tests": {
+        "count": 14,
+        "log": "run/form-tests.txt.gz"
+      },
+      "execution-contract-tests": {
+        "count": 11,
+        "log": "run/execution-contract-tests.txt.gz"
+      },
+      "gate-tests": {
+        "count": 23,
+        "log": "run/gate-tests.txt.gz"
+      }
+    },
+    "gameGate": "NOT_READY"
+  },
+  "chromiumAndWebKit": {
+    "chromium": {
+      "report": "run/chromium-report.json.gz",
+      "proof": "run/chromium-proof.json.gz",
+      "startTime": "2026-11-23T02:58:28.060Z",
+      "duration": 25578.875,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "checkpointDigest": "e8ca1a364f93fbaf972a3c92bd87f40cdf708a9e873faab7e4795f8fa9975703",
+      "checkpointRevision": 280,
+      "learning": {
+        "scope": "STORY_COOPERATION",
+        "sourceResultId": "N_campaign_result_7dd74d989556b74048af14e8cadfd7ee"
+      },
+      "activationSp": 20,
+      "guardCost": 20,
+      "remainingOpportunities": 2,
+      "activeRevision": 303,
+      "recovery": {
+        "kind": "RECOVERING",
+        "remainingNormalActions": 2
+      },
+      "reloadedIdentically": true,
+      "pageErrors": []
+    },
+    "webkit": {
+      "report": "run/webkit-report.json.gz",
+      "proof": "run/webkit-proof.json.gz",
+      "startTime": "2026-11-23T02:58:24.386Z",
+      "duration": 26148.624,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "checkpointDigest": "e8ca1a364f93fbaf972a3c92bd87f40cdf708a9e873faab7e4795f8fa9975703",
+      "checkpointRevision": 280,
+      "learning": {
+        "scope": "STORY_COOPERATION",
+        "sourceResultId": "N_campaign_result_7dd74d989556b74048af14e8cadfd7ee"
+      },
+      "activationSp": 20,
+      "guardCost": 20,
+      "remainingOpportunities": 2,
+      "activeRevision": 303,
+      "recovery": {
+        "kind": "RECOVERING",
+        "remainingNormalActions": 2
+      },
+      "reloadedIdentically": true,
+      "pageErrors": []
+    }
+  },
+  "gameplayRegression": {
+    "report": "run/gameplay-regression-report.json.gz",
+    "equipmentProof": "run/gameplay-equipment-proof.json.gz",
+    "rescueProof": "run/gameplay-rescue-proof.json.gz",
+    "startTime": "2026-11-23T02:58:28.125Z",
+    "duration": 58689.848,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "method": "Replayed a preserved normal browser command history to depth 78, restored the resulting canonical save into the browser, then used the live UI to upgrade, learn, activate at depth 80, reload, and dismiss.",
+  "priorRuns": [
+    {
+      "scope": "First formal profile",
+      "finding": "The capability contract still expected the published count before new editions",
+      "report": "run/prior-profile-report.json.gz"
+    },
+    {
+      "scope": "Legacy full browser scenario",
+      "finding": "The test expected a retired early detour label before reaching the campaign",
+      "report": "run/prior-full-browser-report.json.gz"
+    },
+    {
+      "scope": "Form draft UX",
+      "finding": "Closing the form sheet discarded the activation choice; the final build adds an explicit proceed-to-action control",
+      "reports": [
+        "run/prior-chromium-form-draft.json.gz",
+        "run/prior-webkit-form-draft.json.gz"
+      ]
+    }
+  ],
+  "notExecuted": [
+    "FRESH_BROWSER_JOURNEY_THROUGH_ALL_CHAPTERS",
+    "PHYSICAL_IPHONE_SAFARI",
+    "HUMAN_FIRST_TIME_REVIEW"
+  ]
+}

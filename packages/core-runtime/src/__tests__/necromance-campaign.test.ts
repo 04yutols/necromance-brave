@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignCommanderRules, NecromanceCampaignPackage, sha256, canonicalJson } from '@necromance/cardinal-engine';
+import { NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_ROUTE_VERSION, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_WORLD_FACTIONS_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION, campaignAwakeningRules, campaignCommanderRules, canUpgradeNecromanceCampaign, NecromanceCampaignPackage, sha256, canonicalJson } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, decodeNecromanceSave, encodeNecromanceSave, createNecromanceGame, MemoryNecromanceAdapter, NecromanceSaveStore, projectNecromanceCampaign, projectNecromanceStory } from '../index.js';
 import type { Command, NecromanceSave, NewNecromanceGame, Operation } from '../index.js';
 
@@ -36,6 +36,64 @@ test('campaign bake retains the fixed canon, budgets and EX disclosure gates', (
   const wrongDuel = NecromanceCampaignPackage.source(NECROMANCE_CAMPAIGN_COMMANDER_VERSION);
   wrongDuel.scenes.find(scene => scene.beatId === duel.beatId)!.depth = 29;
   assert.throws(() => NecromanceCampaignPackage.compile(wrongDuel), /CAMPAIGN_CAUSAL_GATE/);
+  const awakened = NecromanceCampaignPackage.registered(NECROMANCE_CAMPAIGN_AWAKENING_VERSION);
+  const awakening = awakened.scenes.find(scene => scene.beatId === campaignAwakeningRules.beatId)!;
+  assert.equal(awakening.depth, 78);
+  assert.deepEqual(awakening.requiresFacts, ['NB_FACT_HERO_RESOLVE']);
+  assert.deepEqual(awakened.scenes.filter(scene => scene !== awakening), extended.scenes);
+  const wrongAwakening = NecromanceCampaignPackage.source(NECROMANCE_CAMPAIGN_AWAKENING_VERSION);
+  wrongAwakening.scenes.find(scene => scene.beatId === campaignAwakeningRules.beatId)!.depth++;
+  assert.throws(() => NecromanceCampaignPackage.compile(wrongAwakening), /CAMPAIGN_CAUSAL_GATE/);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION), false);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_VERSION), false);
+});
+
+test('the published campaign replay can upgrade past the gate and explicitly awaken once', () => {
+  const path = '../../../../docs/design/necromance-reframe/evidence/nb6-02-2026-11-08/pacing/run/opening-ui-tests/browser-artifacts/tests/necromance-opening-normal--f78be-sor-and-return-in-IndexedDB/campaign-command-trace.json';
+  const trace: { initial: NewNecromanceGame; commands: Command[]; finalDigest: string } = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+  let oldSave = createNecromanceGame(trace.initial);
+  let passedGate: NecromanceSave | undefined;
+  for (const command of trace.commands) {
+    oldSave = applyNecromanceCommand(oldSave, command).save;
+    if (oldSave.campaign?.depth === 82 && !passedGate) passedGate = oldSave;
+  }
+  assert.equal(sha256(canonicalJson(oldSave)), trace.finalDigest);
+  assert.equal(oldSave.progression.formLearning, null);
+  assert.ok(passedGate);
+  assert.deepEqual(decodeNecromanceSave(passedGate), passedGate);
+  const upgraded = send(passedGate, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_AWAKENING_VERSION });
+  assert.deepEqual(upgraded.campaign, passedGate.campaign);
+  assert.deepEqual(upgraded.ownership, passedGate.ownership);
+  assert.equal(upgraded.progression.formLearning, null);
+  assert.equal(projectNecromanceCampaign(upgraded).canAwakenForm, true);
+  const learned = send(upgraded, { kind: 'CAMPAIGN_CONTACT' });
+  assert.equal(learned.campaign!.depth, 82);
+  assert.equal(learned.progression.formLearning?.scope, 'STORY_COOPERATION');
+  const scene = projectNecromanceStory(learned, 'HISTORY').entries.at(-1)!;
+  assert.equal(scene.sceneId, campaignAwakeningRules.beatId);
+  assert.equal(scene.sourceResultId, learned.progression.formLearning?.sourceResultId);
+  assert.throws(() => send(learned, { kind: 'CAMPAIGN_CONTACT' }), /CAMPAIGN_CONTACT_UNAVAILABLE/);
+  const command = learned.receipts.commands.at(-1)!;
+  assert.deepEqual(applyNecromanceCommand(learned, command).save, learned);
+  assert.deepEqual(decodeNecromanceSave(learned), learned);
+  const afterEnablingEquipment = send(learned, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_AWAKENING_VERSION });
+  assert.equal(afterEnablingEquipment.inventory.equipment?.items.length, 5);
+  assert.deepEqual(afterEnablingEquipment.progression.formLearning, learned.progression.formLearning);
+  assert.deepEqual(decodeNecromanceSave(afterEnablingEquipment), afterEnablingEquipment);
+  for (const [oldVersion, newVersion] of [
+    [NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION],
+    [NECROMANCE_WORLD_FACTIONS_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION],
+  ]) {
+    const old = send(passedGate, { kind: 'UPGRADE_EXECUTION', rulesetVersion: oldVersion });
+    const next = send(old, { kind: 'UPGRADE_EXECUTION', rulesetVersion: newVersion });
+    assert.deepEqual(next.inventory, old.inventory);
+    assert.deepEqual(next.world, old.world);
+    assert.deepEqual(next.campaign, old.campaign);
+    assert.equal(next.progression.formLearning, null);
+    const awakened = send(next, { kind: 'CAMPAIGN_CONTACT' });
+    assert.deepEqual(awakened.progression.formLearning, learned.progression.formLearning);
+    assert.deepEqual(decodeNecromanceSave(awakened), awakened);
+  }
 });
 
 test('normal save moves one depth at a time and sees the city scene only after personal contact', () => {

@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
-import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
+import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_AWAKENING_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
 import type {NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {decodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,NECROMANCE_DATABASE,projectNecromanceResults} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
@@ -68,12 +68,12 @@ async function enable(page:Page){
   await page.locator('nav [data-tab="prep"]').click();await prep(page).selectOption('equipment');
   const before=await stored(page),old=await record(page);await expect(page.getByRole('region',{name:'武具と鍛冶の案内'})).toContainText('切替前の保存を保管');
   await click(page,'[data-run="enable-equipment"]');const after=await stored(page),saved=await record(page);
-  expect(after.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_VERSION);expect(after.inventory.equipment!.items).toHaveLength(5);
+  expect(after.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_AWAKENING_VERSION);expect(after.inventory.equipment!.items).toHaveLength(5);
   expect(after.progression.hero).toEqual(before.progression.hero);expect(after.progression.necromancy).toEqual(before.progression.necromancy);
   expect(after.ownership).toEqual(before.ownership);expect(after.actors).toEqual(before.actors);expect(after.story).toEqual(before.story);
   const archive=saved.archives.find(a=>a.raw===old.current)!;expect(archive).toBeTruthy();expect(archive.sha256).toBe(sha256(old.current));
   expect(canonicalJson(decodeNecromanceSave(archive.raw))).toBe(canonicalJson(before));
-  const command=after.receipts.commands.at(-1)!;expect(command.operation).toEqual({kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_VERSION});
+  const command=after.receipts.commands.at(-1)!;expect(command.operation).toEqual({kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_AWAKENING_VERSION});
   expect(canonicalJson(applyNecromanceCommand(before,command).save)).toBe(canonicalJson(after));
   await expect(page.locator('[data-run="enable-equipment"]')).toHaveCount(0);return {before,after,oldRaw:old.current};
 }

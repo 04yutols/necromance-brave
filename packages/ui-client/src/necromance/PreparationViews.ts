@@ -1,4 +1,4 @@
-import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_VERSION,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
+import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_AWAKENING_VERSION,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules,canUpgradeNecromanceCampaign,hasNecromanceEquipmentSystem} from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy,NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {actorStats,actorStats18} from '@necromance/core-runtime';
@@ -116,8 +116,8 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 
 export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button) {
   if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
-    const target={kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_VERSION} as const;
-    const supported=save.rules.rulesetVersion===NECROMANCE_SUPPLY_CONTACT_VERSION||canUpgradeNecromanceCampaign(save.rules.rulesetVersion,NECROMANCE_EQUIPMENT_VERSION);
+    const target={kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_AWAKENING_VERSION} as const;
+    const supported=save.rules.rulesetVersion===NECROMANCE_SUPPLY_CONTACT_VERSION||canUpgradeNecromanceCampaign(save.rules.rulesetVersion,NECROMANCE_EQUIPMENT_AWAKENING_VERSION);
     const reason=save.expedition.siteId!=='B0'||save.campaign?.active?'縁辺の拠点へ帰還してから切り替えられます。':!supported?'この保存からの切替は未対応です。':undefined;
     return `<section class="nc-forge" aria-label="武具と鍛冶の案内"><h2>武具と鍛冶</h2>
       <p>序盤の調査を終えて拠点へ帰還すると、武具を扱う方式へ切り替えられます。</p>

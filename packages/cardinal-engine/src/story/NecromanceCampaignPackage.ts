@@ -1,5 +1,6 @@
 import intent from '../generated/necromance/story/campaign-intent.json' with { type: 'json' };
 import commanderIntent from '../generated/necromance/story/campaign-commander-intent.json' with { type: 'json' };
+import awakeningIntent from '../generated/necromance/story/campaign-awakening-intent.json' with { type: 'json' };
 import { authoringCatalog, authoringText } from '../authoring/necromance/AuthoringCatalog.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { necromanceFail } from '../necromance/NecromanceRules.js';
@@ -18,13 +19,30 @@ export const NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION = 'NB-CAMPAIGN-ENTRY-1.8.0'
 export const NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION = 'NB-CAMPAIGN-ENTRY-1.9.0';
 export const NECROMANCE_CAMPAIGN_FINALE_VERSION = 'NB-CAMPAIGN-ENTRY-1.10.0';
 export const NECROMANCE_CAMPAIGN_COMMANDER_VERSION = 'NB-CAMPAIGN-ENTRY-1.11.0';
+export const NECROMANCE_CAMPAIGN_AWAKENING_VERSION = 'NB-CAMPAIGN-ENTRY-1.12.0';
 export const NECROMANCE_EQUIPMENT_VERSION = 'NB-EQUIPMENT-1.0.0';
 export const NECROMANCE_WORLD_FACTIONS_VERSION = 'NB-WORLD-FACTIONS-1.0.0';
+export const NECROMANCE_EQUIPMENT_AWAKENING_VERSION = 'NB-EQUIPMENT-1.1.0';
+export const NECROMANCE_FACTIONS_AWAKENING_VERSION = 'NB-WORLD-FACTIONS-1.1.0';
+const awakeningBaseVersions: ReadonlyMap<string, string> = new Map([
+  [NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION],
+  [NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_VERSION],
+  [NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_WORLD_FACTIONS_VERSION],
+]);
+export const hasNecromanceStoryAwakening = (version: string) => awakeningBaseVersions.has(version);
 export const hasNecromanceCommanderStage = (version: string) =>
-  version === NECROMANCE_CAMPAIGN_COMMANDER_VERSION || version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_WORLD_FACTIONS_VERSION;
+  version === NECROMANCE_CAMPAIGN_COMMANDER_VERSION || version === NECROMANCE_EQUIPMENT_VERSION ||
+  version === NECROMANCE_WORLD_FACTIONS_VERSION || hasNecromanceStoryAwakening(version);
+export const hasNecromanceWorldFactions = (version: string) =>
+  version === NECROMANCE_WORLD_FACTIONS_VERSION || version === NECROMANCE_FACTIONS_AWAKENING_VERSION;
 export const hasNecromanceEquipmentSystem = (version: string) =>
-  version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_WORLD_FACTIONS_VERSION;
-export const hasNecromanceWorldFactions = (version: string) => version === NECROMANCE_WORLD_FACTIONS_VERSION;
+  version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_EQUIPMENT_AWAKENING_VERSION || hasNecromanceWorldFactions(version);
+
+export function campaignAwakeningVersionFor(version: string) {
+  if (hasNecromanceWorldFactions(version)) return NECROMANCE_FACTIONS_AWAKENING_VERSION;
+  if (hasNecromanceEquipmentSystem(version)) return NECROMANCE_EQUIPMENT_AWAKENING_VERSION;
+  return NECROMANCE_CAMPAIGN_AWAKENING_VERSION;
+}
 export const campaignRouteRules = {
   stops: [
     { depth: 2, surveyLabel: '崩れた回廊の足場を確かめる' },
@@ -147,6 +165,9 @@ export const campaignFinaleRules = {
   ],
 } as const;
 
+export const campaignAwakeningRules = { depth: campaignCastleGateRules.resolveDepth, beatId: 'NB_BEAT_FORM_AWAKENED',
+  requiresFacts: ['NB_FACT_HERO_RESOLVE'], learningScope: 'STORY_COOPERATION' } as const;
+
 const travelStages = [
   { version: NECROMANCE_CAMPAIGN_VERSION, end: campaignEntryRules.reachableDepth, stops: [], waypoints: [], safeDepths: [campaignEntryRules.reachableDepth] },
   { version: NECROMANCE_CAMPAIGN_ROUTE_VERSION, end: campaignEntryRules.reachableDepth, stops: campaignRouteRules.stops, waypoints: [], safeDepths: [] },
@@ -184,8 +205,10 @@ const travelByVersion = new Map(travelStages.map((stage, level) => {
     safeDepths: Object.freeze(unlocked.flatMap<number>(entry => entry.safeDepths)),
   })] as const;
 }));
+for (const [version, base] of awakeningBaseVersions) travelByVersion.set(version, travelByVersion.get(base)!);
 export const isNecromanceCampaignVersion = (version: string) => travelByVersion.has(version);
 export function supportsNecromanceCampaignStage(version: string, stage: string) {
+  if (hasNecromanceStoryAwakening(stage) && !hasNecromanceStoryAwakening(version)) return false;
   const current = travelByVersion.get(version), required = travelByVersion.get(stage);
   return Boolean(current && required && current.level >= required.level);
 }
@@ -206,6 +229,11 @@ export class NecromanceCampaignPackage {
       const index = source.scenes.findIndex(scene => scene.beatId === campaignFortRules.traditionBeatId);
       source.scenes.splice(index, 0, structuredClone(commanderIntent.scene));
     }
+    if (rulesetVersion && hasNecromanceStoryAwakening(rulesetVersion)) {
+      source.version = awakeningIntent.version;
+      const index = source.scenes.findIndex(scene => scene.beatId === campaignCastleGateRules.resolveBeatId);
+      source.scenes.splice(index + 1, 0, structuredClone(awakeningIntent.scene));
+    }
     return source;
   }
 
@@ -214,8 +242,9 @@ export class NecromanceCampaignPackage {
       return reject('CAMPAIGN_SHAPE', 'Expected the versioned campaign intent');
     }
     const input = raw as typeof intent;
-    const hasCommander = input.version === commanderIntent.version;
-    if ((!hasCommander && input.version !== intent.version) || !Array.isArray(input.scenes) || input.scenes.length !== (hasCommander ? 17 : 16) ||
+    const hasAwakening = input.version === awakeningIntent.version;
+    const hasCommander = input.version === commanderIntent.version || hasAwakening;
+    if ((!hasCommander && input.version !== intent.version) || !Array.isArray(input.scenes) || input.scenes.length !== (hasAwakening ? 18 : hasCommander ? 17 : 16) ||
       !Array.isArray(input.chapterBudgetWeights) || input.chapterBudgetWeights.length !== 13 ||
       input.chapterBudgetWeights.some(n => !Number.isSafeInteger(n) || n < 1) || input.chapterBudgetWeights.reduce((sum, n) => sum + n, 0) !== 100) {
       return reject('CAMPAIGN_SHAPE', 'Require the registered scene count and a complete chapter budget');
@@ -227,6 +256,11 @@ export class NecromanceCampaignPackage {
       beats.splice(index, 0, { id: campaignCommanderRules.beatId, chapterId: 'CH04', requiredOwner: 'PROTAGONIST',
         requiresFacts: [...campaignCommanderRules.requiresFacts], grantsFacts: [], irreversible: 'NONE', meaning: 'NONLETHAL_COMMANDER_DUEL' });
     }
+    if (hasAwakening) {
+      const index = beats.findIndex(beat => beat.id === campaignCastleGateRules.resolveBeatId);
+      beats.splice(index + 1, 0, { id: campaignAwakeningRules.beatId, chapterId: 'CH09', requiredOwner: 'PROTAGONIST',
+        requiresFacts: [...campaignAwakeningRules.requiresFacts], grantsFacts: [], irreversible: 'NONE', meaning: 'STORY_COOPERATION_FORM_LEARNING' });
+    }
     const known = new Set(authoringCatalog.facts.filter(f => f.chapterId === 'CH01').map(f => f.id));
     const scenes = input.scenes.map((scene, index) => {
       const beat = beats[index];
@@ -234,6 +268,7 @@ export class NecromanceCampaignPackage {
       if (!scene || typeof scene !== 'object' || Object.keys(scene).sort().join(',') !== 'beatId,depth,text,title' ||
         scene.beatId !== beat.id || !Number.isSafeInteger(scene.depth) || scene.depth < chapter.minDepth || scene.depth > chapter.maxDepth ||
         (beat.id === campaignCommanderRules.beatId && scene.depth !== campaignCommanderRules.depth) ||
+        (beat.id === campaignAwakeningRules.beatId && scene.depth !== campaignAwakeningRules.depth) ||
         (index > 0 && scene.depth < input.scenes[index - 1].depth) || beat.requiresFacts.some(id => !known.has(id))) {
         return reject('CAMPAIGN_CAUSAL_GATE', 'Beat, chapter, depth and knowledge order must agree');
       }
@@ -267,7 +302,8 @@ export class NecromanceCampaignPackage {
   static bake(value: unknown) {
     if (!value || typeof value !== 'object' || !('source' in value)) return reject('CAMPAIGN_ARTIFACT', 'Expected a compiled campaign');
     const compiled = this.compile(value.source);
-    const registeredSource = this.source(compiled.version === commanderIntent.version ? NECROMANCE_CAMPAIGN_COMMANDER_VERSION : undefined);
+    const registeredSource = this.source(compiled.version === awakeningIntent.version ? NECROMANCE_CAMPAIGN_AWAKENING_VERSION :
+      compiled.version === commanderIntent.version ? NECROMANCE_CAMPAIGN_COMMANDER_VERSION : undefined);
     if (canonicalJson(value) !== canonicalJson(compiled) || canonicalJson(compiled.source) !== canonicalJson(registeredSource)) {
       return reject('CAMPAIGN_ARTIFACT', 'Only the exact reviewed campaign can be baked');
     }
@@ -276,7 +312,8 @@ export class NecromanceCampaignPackage {
   }
 
   static registered(rulesetVersion?: string) {
-    const version = rulesetVersion && hasNecromanceCommanderStage(rulesetVersion) ? commanderIntent.version : intent.version;
+    const version = rulesetVersion && hasNecromanceStoryAwakening(rulesetVersion) ? awakeningIntent.version :
+      rulesetVersion && hasNecromanceCommanderStage(rulesetVersion) ? commanderIntent.version : intent.version;
     if (!registered.has(version)) registered.set(version, this.bake(this.compile(this.source(rulesetVersion))));
     return structuredClone(registered.get(version)!);
   }

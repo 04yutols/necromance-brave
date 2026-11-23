@@ -55,6 +55,8 @@
 
 31. [通常進行の救援戦と、途中保存した指示の再開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/rescue-01/review.md)。
 
+32. [主筋での魔神化の習得、発動と保存再開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/awakening-01/review.md)。
+
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 
 ```sh

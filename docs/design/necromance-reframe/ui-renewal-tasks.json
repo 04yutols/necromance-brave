@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-23-ur11-rescue-1",
+  "revision": "2026-11-23-ur12-start-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1178,7 +1178,7 @@
     {
       "id": "UR-11",
       "title": "戦闘画面と演出の実装",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependsOn": [
         "UR-08"
       ],
@@ -1225,7 +1225,17 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/ui-client/",
         "scripts/",
-        "docs/design/necromance-reframe/ui-renewal-progress.md"
+        "docs/design/necromance-reframe/ui-renewal-progress.md",
+        "docs/specs/necromance_campaign_awakening_intent.json",
+        "docs/specs/necromance_campaign_spec.md",
+        "docs/specs/necromance_save_event_contract_spec.md",
+        "docs/specs/necromance_verification_spec.md",
+        "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts",
+        "packages/cardinal-engine/src/story/NecromanceCampaignPackage.ts",
+        "packages/core-runtime/src/narrative/",
+        "packages/core-runtime/src/necromance/",
+        "packages/core-runtime/src/__tests__/necromance-campaign.test.ts",
+        "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts"
       ],
       "deliverables": [
         "新戦場と判断・コマンド・限定指示",
@@ -1244,7 +1254,8 @@
         "node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs",
         "node docs/design/necromance-reframe/validate-game-cycle-plan.mjs",
         "node docs/design/necromance-reframe/validate-agent-plan.mjs",
-        "node scripts/sync-necromance-provenance.mjs --check"
+        "node scripts/sync-necromance-provenance.mjs --check",
+        "node scripts/verify-necromance.mjs --profile story-form --output dist/necromance-verification/story-form-UNIQUE"
       ],
       "evidence": [
         "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
@@ -1256,17 +1267,17 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-11/portrait-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/rescue-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/rescue-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/rescue-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/awakening-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/awakening-01/verification.json"
       ],
-      "remaining": [
-        "魔神化は監査モードだけが習得結果を発行する。FORM-01に沿う主筋の初回発現事件と保存上の結果を採用し、本番UIで起動・費用・解除・保存再開を検証する"
-      ],
-      "nextAction": "第1部の原本とFORM-01から、魔神化の初回発現を置く主筋の事件を決める。事件結果・対応実行版・旧保存の再生を接続した後に、本番UIで習得から戦闘中の再開まで検証する"
+      "remaining": [],
+      "nextAction": "UR-12へ進み、身体の扱い・戦果・帰還の結果を準備と次の出撃へつなぐ。戦闘の初見評価とiPhone Safari実機はUR-14で行う"
     },
     {
       "id": "UR-12",
       "title": "獲得・戦利品・帰還リザルトの実装",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "UR-09",
         "UR-10",
@@ -1288,7 +1299,9 @@
         "docs/specs/necromance_rules_authority_spec.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-20/ur-07/departure-01/review.md",
-        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md"
+        "docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md",
+        "docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-11/awakening-01/review.md"
       ],
       "entryPoints": [
         "packages/ui-client/src/necromance/ResultsView.ts"
@@ -1333,7 +1346,7 @@
         "試作で採用した拠点到着時の自動回復を正規保存と旧版再生に整合させ、帰還直後の資源表示を検証する",
         "死霊化の成功と失敗を正規の確率判定で一度だけ確定し、戦利品・本文進行・旧版再生と整合する"
       ],
-      "nextAction": "冒険の成果が準備と次の目的につながるようにする"
+      "nextAction": "勝利後の身体の扱いと戦利品を同じ画面で読み、次の行動を選べる構成へ着手する。死霊化の確率結果と帰還時の自動回復を正規保存に接続する"
     },
     {
       "id": "UR-13",
@@ -1411,7 +1424,8 @@
       "remaining": [
         "16領域の全てに実装と検証の対応を記載する",
         "通常開始の一周と隔離条件を区別し、旧保存・競合・容量・破損を保全する",
-        "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す"
+        "既存fixtureと旧版・原本・過去証跡を削除せずに回帰を通す",
+        "通常開始の旧全編ブラウザー回帰を現在の寄り道表示へ合わせ、全章とEXまで新しいビルドで再検証する"
       ],
       "nextAction": "通常の可視UIで一周し、全画面の状態を回帰する"
     },

@@ -1,0 +1,17 @@
+{
+  "profile": "PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_PORT=4264 node scripts/verify-necromance.mjs --profile story-form --output dist/necromance-verification/ur11-story-form-20261123-profile-v2",
+  "preview": "npm run preview -w @necromance/ui-client -- --port 4263 --strictPort",
+  "browser": [
+    "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4263 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-story-form-20261123-final/chromium/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-story-form-20261123-final/chromium/test-output necromance-story-form.spec.ts",
+    "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4263 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-story-form-20261123-final/webkit/report.json\" npm test -w @necromance/ui-client -- --browser=webkit --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-story-form-20261123-final/webkit/test-output necromance-story-form.spec.ts"
+  ],
+  "gameplayRegression": "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4263 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-story-form-20261123-gameplay/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=2 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-story-form-20261123-gameplay/test-output necromance-battle-cycle.spec.ts necromance-preparation.spec.ts --grep 'normal city rescue|normal full cycle keeps forged gear roster and connected continuation at 320'",
+  "previous": {
+    "fullJourney": "mkdir -p dist/necromance-verification/ur11-story-form-20261123-probe && NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4263 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-story-form-20261123-probe/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-story-form-20261123-probe/test-output necromance-opening.spec.ts --grep 'normal opening keeps'",
+    "formDraft": [
+      "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4263 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-story-form-20261123-b/chromium/report.json\" npm test -w @necromance/ui-client -- --browser=chromium --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-story-form-20261123-b/chromium/test-output necromance-story-form.spec.ts",
+      "NECROMANCE_TEST_BASE_URL=http://127.0.0.1:4263 PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_JSON_OUTPUT_FILE=\"$PWD/dist/necromance-verification/ur11-story-form-20261123-b/webkit/report.json\" npm test -w @necromance/ui-client -- --browser=webkit --workers=1 --reporter=list,json --trace=retain-on-failure --output ../../dist/necromance-verification/ur11-story-form-20261123-b/webkit/test-output necromance-story-form.spec.ts"
+    ],
+    "firstProfile": "PLAYWRIGHT_CHANNEL=chromium PLAYWRIGHT_PORT=4264 node scripts/verify-necromance.mjs --profile story-form --output dist/necromance-verification/ur11-story-form-20261123-profile"
+  }
+}

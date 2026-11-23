@@ -193,7 +193,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <p>勇者の技は主人公の行動。同居する親友と協力して、主人公自身が変容します。</p>
       ${ready && modeOptions.length > 1 ? '<div class="no-controls">' + selectField('battleForm', '行動に添える形態操作', modeOptions, mode) + '</div>' : ''}
       ${ready && binding && demon ? '<div class="no-controls">' + selectField('battleBinding', '魔神技での拘束の扱い', [['KEEP','拘束を維持'],['RELEASE','魔神の打撃で拘束を放出']], isRelease ? 'RELEASE' : 'KEEP') + '</div>' : ''}
-      ${mode !== 'NONE' ? '<p>行動画面で技を選ぶと確定します。</p>' : ''}`,
+      ${mode !== 'NONE' ? automatic ? '<button type="button" data-battle-panel="actions" data-form-choose-action>' +
+        (mode === 'ACTIVATE' ? '魔神化して使う技を選ぶ' : '解除して使う技を選ぶ') + '</button>' : '<p>行動画面で技を選ぶと確定します。</p>' : ''}`,
     more: ready ? '<button type="button" class="nc-retreat" data-command="retreat">戦闘から撤退する</button>' : '',
   };
   const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
@@ -277,8 +278,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const optionPanels = ['more','form','media'];
   const visibleTabs = automatic ? tabs.filter(([id]) => {
     if (id === 'actions') return field !== 'actions';
-    if (optionPanels.includes(field)) return optionPanels.includes(id);
     if (id === 'form') return form && form.kind !== 'UNLEARNED';
+    if (optionPanels.includes(field)) return optionPanels.includes(id);
     return id !== 'media';
   }) : tabs;
   const tabsHtml = `<div class="nt-tabs" role="group" aria-label="戦闘の表示">${visibleTabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}</button>`).join('')}</div>`;
@@ -296,8 +297,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     </section>` : directions + (!automatic ? allyTarget : '') + actionDeckHtml + (!automatic ? companionHtml : '')) + (automatic ? tabsHtml : '');
   const outcome = battle.phase === 'SETTLED' && battle.outcome ? { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' }[battle.outcome] : '';
   const rescue = automatic && ctrl.objective === 'RESCUE';
+  const formBadge = !outcome && (form?.kind === 'READY' ? '魔神化可能' :
+    form?.kind === 'ACTIVE' ? '魔神化中・残り' + form.remainingOpportunities + '手' : '');
   const decision = `<section class="nb-decision nc-battle-decision"${ready?' data-ready="true"':''}>
-        <h2>${outcome ? `<span class="nc-battle-outcome" role="status" data-battle-outcome="${battle.outcome}">${outcome}</span>` : paused ? '世界時間は停止中' : ready ? '主人公の手番' : esc(name(battle.activeId??''))+'の行動'}</h2>
+        <h2>${outcome ? `<span class="nc-battle-outcome" role="status" data-battle-outcome="${battle.outcome}">${outcome}</span>` : paused ? '世界時間は停止中' : ready ? '主人公の手番' : esc(name(battle.activeId??''))+'の行動'}${automatic && formBadge ? '<span class="nc-form-badge" data-form-badge>' + formBadge + '</span>' : ''}</h2>
         ${rescue && !outcome ? '<p class="nc-rescue-objective" data-rescue-objective>避難者を守り、魔物を退ける</p>' : ''}
         ${resumed?'<p class="nb-resume">保存した行動順で再開。</p>':''}${statusText?'<p>'+esc(statusText)+'</p>':''}
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}

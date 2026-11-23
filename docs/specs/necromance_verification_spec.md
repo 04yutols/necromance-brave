@@ -178,3 +178,7 @@ regional profileは生成392件、正規CTBと局地経路を使う336条件、�
 連続試験は`serve-necromance-review.mjs`で新しく固定コピーを作り、そのプライベートHTTPオリジンを`NECROMANCE_TEST_BASE_URL`へ明示して、`node scripts/audit-necromance-display.mjs --suite soak --output dist/necromance-verification/soak-UNIQUE`を使う。既定値は実時間30分。`NECROMANCE_SOAK_MS`で短縮した実行はハーネス確認とし、30分の証跡にしない。固定コピーは試験中の再ビルドによる入力変更を避け、ビルドmanifestとdigestを保存する。個体・報酬・コマンド・再読込・待機中の不変性とGC後のヒープ推移を記録する。画面に接続された要素数とCDPのキャッシュ等を含む全ノード数は別々に記録する。物理端末の発熱・OS中断・90分や初見人手の代わりにはしない。
 
 確認フォームの通信試験は`automated`モードの独立したlocalhostサーバーを使用し、所有者の実機レビューへ混入させない。人手のレビュー、初見の理解、HTTPSのオフライン、物理30/90分が未実証である限りGC-08をDONEやgameゲートの合格へ変更しない。
+
+## 主筋の魔神化と戦闘途中の再開（UR-11）
+
+`node scripts/verify-necromance.mjs --profile story-form --output dist/necromance-verification/story-form-UNIQUE` を使う。既存の通常操作列の最終digest、城門通過済み旧版の明示切替、著作18場面と因果、監査版の戦闘回帰を確認する。ブラウザーでは記録済みの通常操作を再生して深度78の保存を用意し、旧版の退避、決意、初回発現、深度80での起動費用・残り機会・IndexedDB再開・任意解除を現在の画面から操作する。前半の操作は保存の再生で検証し、今回のブラウザー観測は深度78から始める。 `story-form-learning` はこの検証を通った実行の `notExecuted` から外す。実機・初見・gameゲートは別に保持する。

@@ -715,6 +715,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(page.getByText(/二人は玉座まで進む覚悟を確かめた/)).toBeVisible();
   await run(page, 'close-story').click();
   await tab(page, 'explore').click();
+  await run(page, 'campaign-awaken-form').click();
   await run(page, 'campaign-descend').click();
   await expect(page.getByRole('heading', { name: '深度 80', exact: true })).toBeVisible();
   await expect(run(page, 'campaign-descend')).toHaveCount(0);

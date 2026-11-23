@@ -1,10 +1,10 @@
-import { NecromanceRules as F, NECROMANCE_FORM_LEARNING_AUDIT_SCENARIO, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { NecromanceRules as F, NECROMANCE_FORM_LEARNING_AUDIT_SCENARIO, isNecromanceWorldVersion, hasNecromanceStoryAwakening } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant } from './NecromanceState.js';
 import { fail, member } from './NecromanceValidation.js';
 import { stableId, emitNecromanceEvent as emit } from './NecromanceRuntime.js';
 export const hasFormRuntime = (s: NecromanceSave) => ['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', 'NB-NARRATIVE-1.0.0'].includes(s.rules.rulesetVersion) || isNecromanceWorldVersion(s.rules.rulesetVersion);
 export function learnFormForAudit(s: NecromanceSave, c: Command, scenarioId: string) {
-  if (!hasFormRuntime(s) || s.receipts.initial.purpose !== 'AUDIT') fail('AUDIT_SCOPE_REQUIRED');
+  if (!hasFormRuntime(s) || hasNecromanceStoryAwakening(s.rules.rulesetVersion) || s.receipts.initial.purpose !== 'AUDIT') fail('AUDIT_SCOPE_REQUIRED');
   if (scenarioId !== NECROMANCE_FORM_LEARNING_AUDIT_SCENARIO || s.progression.formLearning) fail('INVALID_LEARNING_RESULT');
   const sourceResultId = stableId('audit_cooperation', s.worldId);
   s.progression.formLearning = { sourceResultId, scope: 'AUDIT_NOT_STORY_PROGRESS' };

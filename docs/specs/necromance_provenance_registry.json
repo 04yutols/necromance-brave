@@ -307,6 +307,7 @@
     "docs/specs/necromance_authoring_pipeline_spec.md",
     "docs/specs/necromance_battle_presentation_spec.md",
     "docs/specs/necromance_campaign_commander_intent.json",
+    "docs/specs/necromance_campaign_awakening_intent.json",
     "docs/specs/necromance_campaign_intent.json",
     "docs/specs/necromance_campaign_spec.md",
     "docs/specs/necromance_device_accessibility_spec.md",
@@ -580,6 +581,7 @@
     "packages/ui-client/tests/necromance-cycle-input.spec.ts",
     "packages/ui-client/tests/necromance-exploration.spec.ts",
     "packages/ui-client/tests/necromance-battle-cycle.spec.ts",
+    "packages/ui-client/tests/necromance-story-form.spec.ts",
     "packages/ui-client/tsconfig.json",
     "packages/ui-client/vite.config.ts",
     "scripts/audit-necromance-authoring.mjs",
@@ -791,7 +793,8 @@
         "intent.json": "docs/specs/necromance_story_intent.json",
         "catalog.json": "docs/specs/necromance_authoring_catalog.json",
         "campaign-intent.json": "docs/specs/necromance_campaign_intent.json",
-        "campaign-commander-intent.json": "docs/specs/necromance_campaign_commander_intent.json"
+        "campaign-commander-intent.json": "docs/specs/necromance_campaign_commander_intent.json",
+        "campaign-awakening-intent.json": "docs/specs/necromance_campaign_awakening_intent.json"
       },
       "provenanceFile": "provenance.json"
     }
@@ -808,6 +811,7 @@
       "docs/specs/necromance_authoring_pipeline_spec.md",
       "docs/specs/necromance_battle_presentation_spec.md",
       "docs/specs/necromance_campaign_commander_intent.json",
+      "docs/specs/necromance_campaign_awakening_intent.json",
       "docs/specs/necromance_campaign_intent.json",
       "docs/specs/necromance_campaign_spec.md",
       "docs/specs/necromance_device_accessibility_spec.md",

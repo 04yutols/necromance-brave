@@ -604,6 +604,16 @@
 }
 #nb-opening [data-live-battle] .nb-unit[data-target="true"] figcaption { background:#773f42; }
 #nb-opening [data-live-battle] .nc-rescue-objective { color:#ffdf9f; font-weight:700; }
+#nb-opening [data-live-battle] .nc-form-badge {
+  display:inline-block;
+  margin-inline-start:.45rem;
+  padding:0 .35rem;
+  border:1px solid #b695c8;
+  border-radius:.25rem;
+  color:#f0def8;
+  background:#3d2b4c;
+  font-size:.6875rem;
+}
 #nb-opening [data-live-battle] [data-rescue-battle] .nb-tableau { padding-top:5.5rem; }
 #nb-opening [data-live-battle][data-intent-kind="NONE"] [data-rescue-battle] .nb-tableau { padding-top:4.5rem; }
 #nb-opening [data-live-battle] [data-art-role="RESCUE"][data-target="false"] figcaption { background:#493924; color:#ffdf9f; }
