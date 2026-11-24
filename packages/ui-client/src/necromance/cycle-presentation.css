@@ -49,27 +49,41 @@
 #nb-opening .nc-scenery-svg { display:block; width:100%; height:100%; }
 #nb-opening .nc-scenery-banner.is-compact { height:22px; opacity:.7; }
 #nb-opening .nc-home { display:flex; flex-direction:column; gap:12px; }
-#nb-opening .nc-home .nc-scenery-banner { height:clamp(110px,24dvh,205px); }
 #nb-opening .nc-home-hero { display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:12px; padding:10px; background:#1a2c30; border:1px solid var(--nc-line); border-radius:7px; }
-#nb-opening .nc-home-hero p { margin-top:4px; font-size:0.75rem; }
-#nb-opening .nc-home-hero .nc-home-vitals { font-size:0.8125rem; color:var(--nc-green); font-variant-numeric:tabular-nums; }
+#nb-opening .nc-home-hero p { margin-top:4px; font-size:.75rem; }
+#nb-opening .nc-home-hero .nc-home-vitals { font-size:.8125rem; color:var(--nc-green); font-variant-numeric:tabular-nums; }
+#nb-opening .nc-hub-journey { position:relative; display:grid; gap:6px; isolation:isolate; overflow:hidden; padding:8px; background:#1a2c30; border:1px solid var(--nc-line); border-radius:8px; }
+#nb-opening .nc-hub-journey .nc-scenery-banner { position:absolute; inset:0; height:100%; z-index:-2; border:0; }
+#nb-opening .nc-hub-journey::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#101b2050,#101b20e8 58%); }
+#nb-opening .nc-hub-party { display:grid; grid-template-columns:70px minmax(0,1fr); gap:10px; align-items:center; }
+#nb-opening .nc-hub-party .nc-hero-portrait { width:70px; height:92px; }
+#nb-opening .nc-hub-party p { margin:4px 0 0; }
+#nb-opening .nc-hub-party > div > p { color:var(--nc-green); font-variant-numeric:tabular-nums; }
+#nb-opening .nc-hub-journey [data-hub-action] { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:48px; padding:6px 12px; border-color:#edcf96; background:#d5b779; color:#172126; font-size:1rem; font-weight:700; }
+#nb-opening .nc-hub-journey [data-hub-action] span { font-size:.75em; }
 #nb-opening .nc-hero-portrait { position:relative; display:block; width:96px; height:128px; margin:0; }
 #nb-opening .nc-hero-portrait > svg, #nb-opening .nc-hero-portrait > canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
 #nb-opening .nc-hero-portrait > canvas { display:none; }
 #nb-opening .nc-hero-portrait[data-portrait-kind="pixel"] > canvas { display:block; }
 #nb-opening .nc-hero-portrait[data-portrait-kind="pixel"] > svg { visibility:hidden; }
-#nb-opening .nc-home-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-#nb-opening .nc-home-actions > button:first-child { grid-column:1/-1; min-height:48px; border-color:#c3a875; background:#d5b779; color:#172126; font-size:0.9375rem; }
-#nb-opening .nc-home-actions > button:not(:first-child) { display:grid; align-content:center; gap:2px; min-height:54px; padding:5px; white-space:normal; }
-#nb-opening .nc-home-actions small { color:var(--nc-green); }
-#nb-opening .nc-home .no-objective { border-color:#655a43; background:#282c28; padding:10px; box-shadow:none; }
+#nb-opening .nc-facility-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+#nb-opening .nc-facility-grid > button { display:grid; align-content:center; gap:2px; min-height:56px; padding:6px 10px; text-align:start; border-color:#54716f; background:#1b2e33; color:#f4e6c5; white-space:normal; overflow-wrap:anywhere; }
+#nb-opening .nc-facility-grid small { color:var(--nc-green); }
+#nb-opening .nc-facility-nav, #nb-opening .nc-facility-secondary { display:flex; flex-wrap:wrap; gap:6px; }
+#nb-opening .nc-facility-nav button, #nb-opening .nc-facility-secondary button { min-height:44px; padding:5px 10px; background:#1b2e33; white-space:normal; }
+#nb-opening main[data-prep-view] .nb-stage-header { justify-content:space-between; flex-wrap:wrap; padding-block:0; }
+#nb-opening .nc-home .no-objective { border:0; background:none; padding:0; box-shadow:none; }
 #nb-opening .nc-home .no-objective p { font-size:0.875rem; }
 #nb-opening .nc-home .no-objective small { display:block; margin-bottom:4px; }
+#nb-opening .nc-home .nc-result-card { padding:0; overflow:hidden; }
+#nb-opening .nc-home .nc-result-card button { display:grid; gap:2px; width:100%; min-height:54px; margin:0; padding:6px 10px; text-align:start; border:0; background:#1d302e; color:#f4e6c5; white-space:normal; }
+#nb-opening .nc-home .nc-result-card small { color:var(--nc-green); }
 #nb-opening .nc-story-notice { min-width:0; padding:8px; border:1px solid #55615c; border-radius:6px; background:#182a2c; }
 #nb-opening .nc-story-notice strong { display:block; color:var(--nc-gold); overflow-wrap:anywhere; }
 #nb-opening .nc-story-notice > div { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
 #nb-opening .nc-story-notice button { min-height:44px; padding:4px 10px; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-story-notice .no-action { width:auto; }
+#nb-opening .nc-home .nc-story-notice [data-run="local-story"] { background:#203437; color:#f1d9a5; border-color:#647873; }
 #nb-opening .nc-story-conversation { border:1px solid #526460; border-radius:8px; background:#14262a; min-width:0; overflow:hidden; }
 #nb-opening .nc-story-art { position:relative; min-height:clamp(104px,24dvh,188px); display:grid; place-items:end center; isolation:isolate; }
 #nb-opening .nc-story-art .nc-scenery-banner { position:absolute; inset:0; height:100%; border:0; z-index:-1; }
@@ -256,6 +270,7 @@
 #nb-opening .nc-gear-comparison [data-run="equip-item"] { min-height:44px; width:100%; background:#d5b779; color:#182126; font-weight:700; }
 #nb-opening .nc-forge [data-forge-disclosure] { padding:0 8px; border:1px solid var(--nc-line); border-radius:6px; min-width:0; overflow-wrap:anywhere; }
 #nb-opening .nc-forge-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+#nb-opening [data-forge-workbench] { display:grid; gap:8px; min-width:0; }
 #nb-opening .nc-forge-actions button, #nb-opening [data-forge-commit] { width:100%; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-forge-target small { display:block; color:var(--nc-green); }
 #nb-opening .nb-bottom-sheet:has(.nc-forge-sheet) .nb-sheet-header { gap:6px; padding-inline:10px; }

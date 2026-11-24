@@ -76,9 +76,10 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
   </section>`;
 }
 export function journeyResultCard(j:NecromanceJourneyResult) {
-  return `<section class="nc-result-card" aria-label="冒険の結果"><h2>${states[j.status]} / 冒険の記録</h2>
-    <p>到達深度 ${j.highestDepth} / 記録地点：${esc(j.location)}</p><p>勝利 ${j.battles.filter(b=>b.outcome==='VICTORY').length}戦 / 収入 +${j.colGained} Col・支出 ${j.colSpent} Col</p>
-    <button type="button" data-result-open="${esc(j.id)}">今回の成果・消耗を確認</button></section>`;
+  return `<section class="nc-result-card" aria-label="冒険の結果">
+    <button type="button" data-result-open="${esc(j.id)}" aria-label="今回の成果・消耗を確認">
+      <strong>${states[j.status]}の成果</strong><small>深度 ${j.highestDepth} · 収入 +${j.colGained} Col${j.baseRecovery?.length ? ' · HP・SP回復' : ''}</small>
+    </button></section>`;
 }
 export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,id?:string) {
   const journey=results.journeys.find(j=>j.id===id)??results.journeys.at(-1);
@@ -93,7 +94,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
     <p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>
     <p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
     ${journey.baseRecovery?.length ? '<p data-base-recovered>拠点でHPとSPが回復しました。</p>' : ''}
-    <div class="no-controls nc-journey-next" aria-label="次の行動">${go('equipment','武具・鍛冶へ')}${go('formation','死霊の編成へ')}${go('explore','マップへ')}</div>
+    <div class="no-controls nc-journey-next" aria-label="次の行動">${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${go('explore','マップへ')}</div>
     <details data-journey-detail><summary>戦利品・成長・消耗の内訳</summary>
     <p>研究素材 +${journey.remnantsGained} / 消費 ${journey.remnantsSpent}。</p>
     <h3>成長</h3>${growthRows}<h3>獲得した個体と身体</h3>${bodies(journey.battles,save)}

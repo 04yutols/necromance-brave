@@ -114,7 +114,7 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
   };
 }
 
-export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button) {
+export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button,workshop:boolean) {
   if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
     const target={kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_CYCLE_VERSION} as const;
     const supported=isNecromanceSupplyContactVersion(save.rules.rulesetVersion)||canUpgradeNecromanceCampaign(save.rules.rulesetVersion,NECROMANCE_EQUIPMENT_CYCLE_VERSION);
@@ -127,7 +127,7 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
       !supported ? 'この保存では、先に拠点で冒険の最新版に切り替えてください。' :
       '装備を使えるようにして、最初の武具5点を受け取れます。';
     return `<section class="nc-forge" aria-label="武具と鍛冶の案内">
-      <h2>装備・鍛冶</h2>
+      <h2>${workshop ? '鍛冶の解放' : '装備の解放'}</h2>
       <p>現在の武器は深度 ${save.inventory.weapon.depth}。主人公の攻撃 ${weapon.atk}。</p>
       <p>${status}</p>
       ${available ? `<details><summary>引き継ぐ内容を確認</summary>
@@ -141,9 +141,9 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
   const awaitingSelection = values.forgeItem === '';
   const items=eq.items.filter(item=>item.slot===slot);
   const hero=actorStats18(save,save.identity.protagonistId);
-  const detail=`<details data-forge-disclosure="forgeStats"${values.forgeStats === 'open' ? ' open' : ''}><summary>武具の18能力を比べる</summary>
-    ${statTable(current.stats,selected.stats)}</details>
-    <details data-forge-disclosure="forgeWorkbench"${values.forgeWorkbench === 'open' ? ' open' : ''}><summary>鍛冶で強化・分解する</summary>
+  const stats=`<details data-forge-disclosure="forgeStats"${values.forgeStats === 'open' ? ' open' : ''}><summary>武具の18能力を比べる</summary>
+    ${statTable(current.stats,selected.stats)}</details>`;
+  const detail=workshop ? `<section data-forge-workbench aria-label="武具の強化・分解">
     <p data-forge-wallet>所持 ${forgeWallet(save.inventory.wallet)}</p>
     ${awaitingSelection ? '<p>鍛冶に出す武具を選んでください。</p>' : `
       ${forgeTarget(selected)}
@@ -151,11 +151,13 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
         <button type="button" data-forge-action="UPGRADE_ITEM" data-forge-item="${esc(selected.id)}">強化を確認</button>
         <button type="button" data-forge-action="DISMANTLE_ITEM" data-forge-item="${esc(selected.id)}">分解を確認</button>
       </div>`}
-    <details><summary>主人公の現在の18能力</summary>${statTable(hero,hero)}<p>勇者成長は本人へ、死霊の種と個体育成への連結は一度だけ作用します。</p></details></details>`;
+    ${stats}</section>` : `${stats}
+    ${awaitingSelection ? '' : '<button type="button" data-tab="prep" data-prep-category="forge">この武具を鍛冶へ</button>'}
+    <details><summary>主人公の現在の18能力</summary>${statTable(hero,hero)}</details>`;
   return SoulForgeComponent.render({selectedSlot:slot,selectedId:awaitingSelection ? '' : selected.id,
     slots:NECROMANCE_EQUIPMENT_SLOTS.map(id=>({id,label:slotNames[id],name:eq.items.find(i=>i.id===eq.equipped[id])!.name})),
     items:items.map(i=>({id:i.id,name:i.name,plus:i.plusLevel,equipped:i.id===eq.equipped[slot]})),
-    comparisonHtml:equipmentComparison(current,selected,items.length,button),workbenchHtml:detail});
+    comparisonHtml:workshop ? '' : equipmentComparison(current,selected,items.length,button),workbenchHtml:detail});
 }
 
 const signed = (value: number) => value > 0 ? '+' + value : String(value);

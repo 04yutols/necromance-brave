@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { NECROMANCE_OPENING_CYCLE_VERSION } from '@necromance/cardinal-engine';
@@ -10,8 +10,8 @@ const clock = (page: Page) => page.locator('[data-world-tick]');
 const action = (page: Page, id: string) => page.locator(`[data-run="${id}"], [data-route-choice="${id}"]`);
 const screen = (page: Page, name: string) => page.getByRole('navigation', { name: '冒険の画面' }).getByRole('button', { name, exact: true });
 async function worldPanel(page: Page) {
-  await screen(page, '準備').click();
-  await page.getByRole('combobox', { name: '準備のカテゴリ' }).selectOption('world');
+  await screen(page, '施設').click();
+  await openFacility(page, 'world');
 }
 async function stored(page: Page) {
   return decodeNecromanceSave(await page.evaluate(name => new Promise<string>((resolve, reject) => {

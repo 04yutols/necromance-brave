@@ -5,7 +5,7 @@ import {sha256,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_OPENING_CYCLE_VERSIO
 import {decodeNecromanceSave,encodeNecromanceSave,applyNecromanceCommand,createNecromanceGame} from '@necromance/core-runtime';
 import type {Operation,NecromanceSave} from '@necromance/core-runtime';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
-import {start,first,raw,state,record,restoreRecord,category,commit,tab,select,run,route,evidence} from './cycle-test-driver.js';
+import {start,first,raw,state,record,restoreRecord,category,commit,tab,select,run,route,evidence, openFacility} from './cycle-test-driver.js';
 const sourcePath='docs/design/necromance-reframe/evidence/nb3-03-2026-11-05/save-story-return.json';
 const sourceRaw=readFileSync(new URL('../../../'+sourcePath,import.meta.url),'utf8');
 const isolated=(current:string)=>({current,generation:1,backups:[],archives:[]});
@@ -30,7 +30,7 @@ test('isolated twelve individuals five slots and at least 512 KiB canonical hist
  test.setTimeout(300000);const s=largeSave(),encoded=encodeNecromanceSave(s);await start(page);await restoreRecord(page,isolated(encoded));await page.reload();await expect(tab(page,'home')).toBeVisible();const before=await raw(page);await tab(page,'roster').click();const ids=[];
  for(let i=0;i<4;i++){ids.push(...await page.locator('[data-roster-card]').evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.rosterCard!)));if(i<3)await page.locator('[data-roster-page="next"]').click();}
  expect(ids).toEqual(s.ownership.ownedIds);expect(new Set(ids).size).toBe(12);await category(page,'equipment');for(const slot of NECROMANCE_EQUIPMENT_SLOTS){await page.locator('[data-slot-switch="'+slot+'"]').click();await expect(page.locator('[data-slot-switch="'+slot+'"]')).toHaveAttribute('aria-pressed','true');}
- await select(page,'準備のカテゴリ').selectOption('link');await expect(page.locator('[data-screen="prep"]')).toContainText('連結');for(const id of ['quests','explore','home']){await tab(page,id).click();await expect(page.locator('[data-screen="'+id+'"]')).toBeVisible();}
+ await openFacility(page, 'link');await expect(page.locator('[data-screen="prep"]')).toContainText('連結');for(const id of ['quests','explore','home']){await tab(page,id).click();await expect(page.locator('[data-screen="'+id+'"]')).toBeVisible();}
  expect(await raw(page)).toBe(before);await page.reload();expect(await raw(page)).toBe(encoded);await writeFile(info.outputPath('large-save.json'),encoded+'\n');await evidence(page,info,'ISOLATED_CANONICAL_RUNTIME_REPLAY_12_INDIVIDUALS_AND_512K_HISTORY_NOT_UNASSISTED_JOURNEY',{sourcePath,sourceSha256:sha256(sourceRaw),encodedBytes:Buffer.byteLength(encoded),revision:s.revision,ids,rulesetVersion:s.rules.rulesetVersion});
 });
 test('stale tab rejects a write and reload preserves the winning record',async({page,context},info)=>{

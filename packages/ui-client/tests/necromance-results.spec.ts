@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256,NECROMANCE_OPENING_CYCLE_VERSION} from '@necromance/cardinal-engine';
@@ -15,7 +15,6 @@ async function stored(page:Page){
 async function click(page:Page,selector:string){const before=await stored(page);await page.locator(selector).click();
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);return stored(page);}
 const route=async(page:Page,id:string)=>click(page,await routeCommitSelector(page,id));
-const category=(page:Page)=>page.getByRole('combobox',{name:'準備のカテゴリ',exact:true});
 async function start(page:Page,width=390,height=844,seed=42){
   await page.setViewportSize({width,height});await page.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);
@@ -58,13 +57,16 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('[data-result-go="individual"]').click();expect((await stored(page)).revision).toBe(acquired.revision);
     await expect(page.locator('[data-screen="roster"]')).toContainText(acquired.actors.undeadById[id].name);
     await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_SAFE');await page.locator('nav [data-tab="prep"]').click();
-    await category(page).selectOption('recovery');await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
-    await category(page).selectOption('training');await click(page,'[data-run="train-hero"]');await click(page,'[data-run="equip-hero"]');
+    await openFacility(page, 'recovery');await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
+    await openFacility(page, 'training');await click(page,'[data-run="train-hero"]');await click(page,'[data-run="equip-hero"]');
     await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_STREET');await route(page,'SURVEY_STREET');await route(page,'D1_GATE');await route(page,'NBO_ENCOUNTER_GUARDIAN');await finish(page);
     expect((await stored(page)).combat!.outcome).toBe('VICTORY');
     for(const investigation of ['OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'])await route(page,investigation);
     await route(page,'return');const base=await stored(page),view=projectNecromanceResults(base),journey=view.journeys.at(-1)!;
     expect(journey.battles).toHaveLength(2);expect(journey.status).toBe('RETURNED');expect(journey.openingComplete).toBe(true);
+    for (const control of await page.getByRole('button',{name:'今回の成果・消耗を確認',exact:true}).or(page.locator('.nc-home .nc-facility-grid > button')).all()) {
+      await expect(control).toBeInViewport({ratio:1});
+    }
     await page.screenshot({path:info.outputPath('returned.png')});await openRecord(page);
     const report=page.getByRole('region',{name:'冒険リザルト'});await expect(report).toContainText('序盤の調査：達成済み');
     await expect(report.locator('[data-result-wallet]')).toContainText('収入 +'+journey.colGained+' Col');
@@ -80,6 +82,11 @@ for(const [width,height] of [[320,568],[390,844]]){
     const hero=base.identity.protagonistId;
     expect(journey.resources.find(item=>item.ownerId===hero)?.after).toEqual(base.inventory.resourcesByOwner[hero]);
     await page.reload();await openRecord(page);expect(await stored(page)).toEqual(base);
+    await report.locator('[data-result-go="equipment"]').first().click();
+    await expect(facilityView(page)).toHaveAttribute('data-prep-view','equipment');
+    await page.getByRole('button',{name:'冒険の成果へ戻る',exact:true}).click();
+    await expect(report).toHaveAttribute('data-journey-result',journey.id);
+    expect(await stored(page)).toEqual(base);
     await page.locator('[data-result-go="formation"]').click();await expect(page.locator('[data-screen="roster"]')).toBeVisible();
     await openRecord(page);await page.locator('[data-result-go="explore"]').click();await route(page,'D1_ENTRY');
     const next=projectNecromanceResults(await stored(page));expect(next.journeys).toHaveLength(view.journeys.length+1);expect(next.journeys.at(-1)!.colGained).toBe(0);
@@ -106,7 +113,7 @@ test('defeat records failure and no victory reward while keeping recovery access
   await expect(page.getByRole('region',{name:'冒険リザルト'})).toContainText('成長の付与はありません');
   await expect(page.locator('[data-base-recovered]')).toBeVisible();
   await page.locator('[data-journey-detail] > summary').click();
-  await page.locator('[data-result-go="recovery"]').click();await expect(category(page)).toHaveValue('recovery');
+  await page.locator('[data-result-go="recovery"]').click();await expect(facilityView(page)).toHaveAttribute('data-prep-view', 'recovery');
   expect((await stored(page)).revision).toBe(down.revision);await evidence(page,info,'VISIBLE_NEW_SAVE_DEFEAT_RESULTS',{journey:j});
 });
 test('a failed binding remains resolved after reload and still opens the preparation point', async ({page},info)=>{
@@ -148,7 +155,7 @@ test('isolated equipment replay shows the committed drop and real comparison wit
   const panel=page.locator('[data-result-drop="'+drop.id+'"]');await panel.locator('summary').click();
   await expect(panel).toContainText(drop.name);await expect(panel).toContainText('獲得済み');await expect(panel.getByRole('table')).toContainText(String(drop.stats.patk));
   await expect(panel.locator('[data-comp-action]')).toHaveCount(0);expect((await stored(page)).revision).toBe(saved.revision);
-  await page.screenshot({path:info.outputPath('equipment-comparison.png')});await panel.locator('[data-result-go="equipment"]').click();await expect(category(page)).toHaveValue('equipment');
+  await page.screenshot({path:info.outputPath('equipment-comparison.png')});await panel.locator('[data-result-go="equipment"]').click();await expect(facilityView(page)).toHaveAttribute('data-prep-view', 'equipment');
   expect((await stored(page)).inventory.equipment).toEqual(saved.inventory.equipment);
   await evidence(page,info,'ISOLATED_EXISTING_NORMAL_RUNTIME_REPLAY_NOT_VISIBLE_ROUTE_TO_EQUIPMENT',{fixturePath,sha256:sha256(raw),dropId:drop.id});
 });

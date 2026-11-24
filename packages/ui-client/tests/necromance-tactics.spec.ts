@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import {routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { CardinalFloorScaler, NECROMANCE_SUPPLY_CONTACT_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, NECROMANCE_OPENING_CYCLE_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 
 const panels = ['actions', 'directive', 'status', 'form'] as const;
@@ -43,7 +43,7 @@ test('the form study displays costs, activation, dismissal and identical codec r
   const root = page.locator('#nb-opening');
   await expect(state(page)).toHaveAttribute('data-form', 'READY');
   await expect(state(page)).toHaveAttribute('data-phase', 'WAITING_INPUT');
-  await expect(page.locator('[data-intent]')).toContainText('発動');
+  await expect(page.locator('[data-intent]')).toHaveText(/強撃.*あと\s+0 CTB/);
   const readyDigest = await root.getAttribute('data-audit-digest');
   await panel(page, 'form').click();
   await expect(page.getByText(/発動可能。起動 20 SP/)).toBeVisible();
@@ -124,8 +124,8 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="prep"]').click();
   const before = await stored(page);
-  expect(before.rules.rulesetVersion).toBe(NECROMANCE_SUPPLY_CONTACT_VERSION);
-  await choice(page, '準備のカテゴリ').selectOption('loadout');
+  expect(before.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
+  await openFacility(page, 'loadout');
   await choice(page, '技の装着枠').selectOption('hero1');
   await choice(page, '比較する技').selectOption('NRA_HERO_BREAK');
   const equip = page.locator('[data-run="equip-slot"]');
@@ -133,7 +133,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await expect(equip).toHaveAttribute('aria-description', '未習得。技と訓練で学べます。');
   const comparison = NecromanceRules.calculateAbility('NRA_HERO_BREAK', before.progression, before.inventory.weapon.depth);
   await expect(page.getByText(new RegExp('攻撃基礎 ' + comparison.rawPower + ' / ' + comparison.spCost + ' SP'))).toBeVisible();
-  await choice(page, '準備のカテゴリ').selectOption('weapon');
+  await openFacility(page, 'weapon');
   await choice(page, '比較する武器深度').selectOption('2');
   await expect(page.getByText(new RegExp('武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(2) + ' / 本人攻撃 ' +
     NecromanceRules.heroStats(before.progression.hero.level, 2).atk))).toBeVisible();
@@ -142,8 +142,8 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await page.locator('[data-route-choice="begin"]').click();
   await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
   await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();
-  await panel(page, 'form').click();
-  await expect(page.getByText(/未習得。序盤では発動できません/)).toBeVisible();
+  await expect(page.locator('[data-live-battle]')).toBeVisible();
+  await expect(panel(page, 'form')).toHaveCount(0);
   await expect(choice(page, '行動に添える形態操作')).toHaveCount(0);
   expect((await stored(page)).progression.formLearning).toBeNull();
 });

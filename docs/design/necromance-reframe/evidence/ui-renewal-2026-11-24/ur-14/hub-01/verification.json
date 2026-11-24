@@ -1,0 +1,206 @@
+{
+  "scope": "UR14_HUB_JOURNEY_FOLLOWUP",
+  "date": "2026-11-24",
+  "reviewBasis": "OWNER_FOLLOWUP_IN_CHAT",
+  "baselineCommit": "3af3277",
+  "checks": {
+    "chrome": {
+      "tests": 53,
+      "suites": {
+        "opening": {
+          "tests": 3,
+          "runSeries": "d",
+          "startTime": "2026-11-24T01:11:52.231Z",
+          "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB",
+          "audit": {
+            "path": "run/opening-audit.json.gz",
+            "sha256": "cd243b926933991fc537698545368e6922fb7c3a588d42b3ed7d0828bab5e18b"
+          },
+          "report": {
+            "path": "run/opening-chrome.json.gz",
+            "sha256": "646986822115837152dea19cdedcb2776945777cbba06d5c319237dd2616381f"
+          },
+          "chaptersIncludingEx": 13,
+          "commands": 591,
+          "trace": {
+            "path": "run/campaign-command-trace.json.gz",
+            "sha256": "3bf37aa725e7f1dcd383d964d1cca3e40cef77aa051bd2e653b7fd4e684cb8f0"
+          }
+        },
+        "exploration": {
+          "tests": 5,
+          "runSeries": "d",
+          "startTime": "2026-11-24T01:11:52.226Z",
+          "scope": "VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE",
+          "audit": {
+            "path": "run/exploration-audit.json.gz",
+            "sha256": "644235c0947dd28c6db4955078f6b49d81815980ae67e5490e6a2a935f89cc2e"
+          },
+          "report": {
+            "path": "run/exploration-chrome.json.gz",
+            "sha256": "5b291440e44501f7e2bb5f79c26140321dd55f6106ac930fe0729c7cff21354f"
+          }
+        },
+        "preparation": {
+          "tests": 4,
+          "runSeries": "d",
+          "startTime": "2026-11-24T01:11:52.229Z",
+          "scope": "VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW",
+          "audit": {
+            "path": "run/preparation-audit.json.gz",
+            "sha256": "4672ad846ae48d86082c9e6750b71cc2448bfa565f1a8114a77c351c5cde3ab7"
+          },
+          "report": {
+            "path": "run/preparation-chrome.json.gz",
+            "sha256": "d9a030f143c0c6d453cb4749ce76506d119cb3a7335d6bb4011a1dfadbf6d5f9"
+          }
+        },
+        "accessibility": {
+          "tests": 4,
+          "runSeries": "d",
+          "startTime": "2026-11-24T01:11:52.228Z",
+          "scope": "CHROME_SIMULATED_INSETS_LARGE_TEXT_KEYBOARD_AND_RESIZE_NOT_PHYSICAL_DEVICE",
+          "audit": {
+            "path": "run/accessibility-audit.json.gz",
+            "sha256": "30b6d23c907ef9e75628fc912733d60de99ef385a7ff1bc5de3bcebf3a9541cc"
+          },
+          "report": {
+            "path": "run/accessibility-chrome.json.gz",
+            "sha256": "91e581fdf1955d3c43deba27c7c1283194817bd0daba0387d04700a1997a1a58"
+          }
+        },
+        "natural": {
+          "tests": 2,
+          "runSeries": "f",
+          "startTime": "2026-11-24T01:19:56.557Z",
+          "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW",
+          "audit": {
+            "path": "run/natural-audit.json.gz",
+            "sha256": "6c59ae0da8b979b8f741632fd40f3006d3f3aba6862693017ee3b57438d5fbcb"
+          },
+          "report": {
+            "path": "run/natural-chrome.json.gz",
+            "sha256": "6b6694cb231583a364e8ece1119620fd814329e7dd086ec85e8a66a42aaace8f"
+          }
+        },
+        "results": {
+          "tests": 7,
+          "runSeries": "f",
+          "startTime": "2026-11-24T01:19:56.551Z",
+          "scope": "VISIBLE_BINDING_AND_BASE_RECOVERY_WITH_SEPARATE_EQUIPMENT_REPLAY",
+          "audit": {
+            "path": "run/results-audit.json.gz",
+            "sha256": "add7e5dce48c2db7d397a290b8a56932ff1c6dc19a7cf556decc56f02cd9dcdf"
+          },
+          "report": {
+            "path": "run/results-chrome.json.gz",
+            "sha256": "8f550eb394fa25e6577ee80de84b744993a9caca8a6c7b613c8f37a78d390e83"
+          }
+        },
+        "cycle-input": {
+          "tests": 6,
+          "runSeries": "d",
+          "startTime": "2026-11-24T01:16:25.888Z",
+          "scope": "VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY",
+          "audit": {
+            "path": "run/cycle-input-audit.json.gz",
+            "sha256": "ccd4dc5df33f99bd4873916f289b986359656ffa171e876348314794c2162b5f"
+          },
+          "report": {
+            "path": "run/cycle-input-chrome.json.gz",
+            "sha256": "20ca658793edfae31639fed8d6fd790887929635407aa8a9d9b995b4310013ef"
+          }
+        },
+        "tactics": {
+          "tests": 3,
+          "runSeries": "e",
+          "startTime": "2026-11-24T01:18:46.062Z",
+          "scope": "REGISTERED_TACTICAL_UI_AND_ISOLATED_FORM",
+          "audit": {
+            "path": "run/tactics-audit.json.gz",
+            "sha256": "a1cd9718bf6483e4fe043f7c53a72a8ebb4d3cf870e0e2358cdf4b998803b69c"
+          },
+          "report": {
+            "path": "run/tactics-chrome.json.gz",
+            "sha256": "856a6cd67f101b87c408f6c3e350210af812d7f814f9267924792886c96a0321"
+          }
+        },
+        "world": {
+          "tests": 2,
+          "runSeries": "c",
+          "startTime": "2026-11-24T01:10:01.784Z",
+          "scope": "OPENING_WORLD_INDEXEDDB_PAUSE_AND_SUPPLY_CONTACT",
+          "audit": {
+            "path": "run/world-audit.json.gz",
+            "sha256": "c2e41835047c3d9d6bc40db02127549c96de6fa836d8a2c33cc576f38c374008"
+          },
+          "report": {
+            "path": "run/world-chrome.json.gz",
+            "sha256": "7edff169cad15ea702218860f6db6769d0a71481e25dd3da00708ed885261833"
+          }
+        },
+        "recovery": {
+          "tests": 7,
+          "runSeries": "c",
+          "startTime": "2026-11-24T01:14:26.617Z",
+          "scope": "NORMAL_OFFLINE_FAILURE_CONFLICT_WITH_SEPARATE_CANONICAL_LARGE_OLD_AND_FORM_CASES",
+          "audit": {
+            "path": "run/recovery-audit.json.gz",
+            "sha256": "eb6162ce7dc222dc34f45c85c5398c2c95db6fd6c1d6c4c3113f85ff4653e8cb"
+          },
+          "report": {
+            "path": "run/recovery-chrome.json.gz",
+            "sha256": "e77dd6fc7dadaf2b4d26bb0f8637017a0792746a3ba74027ad9cb15fa3b6f513"
+          }
+        },
+        "battle-cycle": {
+          "tests": 10,
+          "runSeries": "c",
+          "startTime": "2026-11-24T01:14:26.628Z",
+          "scope": "VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE",
+          "audit": {
+            "path": "run/battle-cycle-audit.json.gz",
+            "sha256": "dd80628dda356d450af59674be95838cc6dd60d53ae8217f63420473fb6b9eb7"
+          },
+          "report": {
+            "path": "run/battle-cycle-chrome.json.gz",
+            "sha256": "509420f87b56b2f84c866f9bc6bce7d744a5a298f01e540bc1ff70f6d1fd24a5"
+          }
+        }
+      }
+    },
+    "webkit": {
+      "tests": 1,
+      "viewport": {
+        "width": 402,
+        "height": 666
+      },
+      "report": {
+        "path": "run/webkit.json.gz",
+        "sha256": "0ffbaad83dd3ac264379201ffb6868ee461e9c0f999ad01f25f5f01f107df719"
+      }
+    },
+    "builds": {
+      "d": {
+        "path": "run/build.txt.gz",
+        "sha256": "dde80a97f9cbf733633a74bad8d3aeb8fd00b7e72ec578a1860bd41d04faa421"
+      },
+      "f": {
+        "path": "run/build-return-layout.txt.gz",
+        "sha256": "2c35e45a7552525988e22304381d767a2ec8f5193af9b19905273a55bf1d78fc"
+      }
+    }
+  },
+  "earlierRuns": [
+    "Facility fixtures still used the earlier preparation entry or predated the probabilistic encounter.",
+    "At 320px the facility heading and return control displaced part of the equipment comparison. The final build places both on one row when space allows."
+  ],
+  "notExecuted": [
+    "IPHONE_OWNER_RETEST_OF_HUB",
+    "UNASSISTED_FIRST_TIME_PLAY",
+    "TACTICAL_QUALITY_SCORING",
+    "PHYSICAL_30_AND_90_MINUTE_PLAY"
+  ],
+  "qualityScore": null,
+  "gameGate": "NOT_READY"
+}

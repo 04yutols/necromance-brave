@@ -349,6 +349,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
     delete values.mapDestination;
     delete values.mapDestinationName;
     delete values.returnToMap;
+    delete values.prepReturnToResult;
     storyReturn = undefined;
     playback.cues = [];
     battleChoices = {};
@@ -471,7 +472,7 @@ async function commit(operation?: Operation) {
       if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
       if(operation.kind==='UPGRADE_EXECUTION'&&hasNecromanceEquipmentSystem(operation.rulesetVersion)&&!before.inventory.equipment){
-        tab='prep';values.prepCategory='equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
+        tab='prep';values.prepCategory=values.prepCategory === 'forge' ? 'forge' : 'equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
       }
       else if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
@@ -793,6 +794,7 @@ root.addEventListener('click', event => {
     if (tab === 'explore' && (preparation === 'prep' || preparation === 'roster' || preparation === 'growth')) {
       tab = preparation === 'roster' ? 'roster' : 'prep';
       values.returnToMap = '1';
+      delete values.prepReturnToResult;
       if (tab === 'prep') values.prepCategory = preparation === 'growth' ? 'growth' : 'equipment';
       notice = '';
       render(true);
@@ -821,6 +823,9 @@ root.addEventListener('click', event => {
   }
   if(target.dataset.resultGo){
     const go=target.dataset.resultGo;
+    delete values.returnToMap;
+    delete values.prepReturnToResult;
+    if (go !== 'explore' && tab === 'quests' && values.questCategory === 'results') values.prepReturnToResult = '1';
     if(go==='explore')tab='explore';
     else if(go==='individual'||go==='formation'){
       tab='roster';values.rosterCategory='all';values.rosterPage='0';
@@ -833,6 +838,7 @@ root.addEventListener('click', event => {
     render(true);if(go==='individual')focusRosterDetail();return;
   }
   if (target.dataset.recoveryGo && !battleActive()) {
+    delete values.prepReturnToResult;
     tab='prep';values.prepCategory=target.dataset.recoveryGo;
     render(true);
     return;
@@ -868,8 +874,12 @@ root.addEventListener('click', event => {
     return;
   }
   if (target.dataset.tab && Object.hasOwn(tabs, target.dataset.tab)) {
+    const previousTab = tab;
     tab = target.dataset.tab as Tab;
-    if (tab === 'prep' && target.dataset.prepCategory) values.prepCategory = target.dataset.prepCategory;
+    if (tab === 'prep') {
+      values.prepCategory = target.dataset.prepCategory || 'directory';
+      if (previousTab !== 'prep') delete values.prepReturnToResult;
+    } else delete values.prepReturnToResult;
     if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
     if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
     notice = '';
@@ -993,7 +1003,7 @@ root.addEventListener('toggle', event => {
   const detail = event.target;
   if (!(detail instanceof HTMLDetailsElement) || !root.contains(detail)) return;
   const key = detail.dataset.forgeDisclosure;
-  if (key === 'forgeStats' || key === 'forgeWorkbench') values[key] = detail.open ? 'open' : 'closed';
+  if (key === 'forgeStats') values[key] = detail.open ? 'open' : 'closed';
 }, true);
 
 root.addEventListener('change', event => {

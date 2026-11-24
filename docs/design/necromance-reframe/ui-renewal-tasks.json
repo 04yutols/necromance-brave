@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-23-ur14-owner-navigation-1",
+  "revision": "2026-11-24-ur14-hub-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1479,6 +1479,7 @@
       "readFirst": [
         "AGENTS.md",
         "CURRENT_WORK.md",
+        "docs/design/necromance-reframe/ui-renewal/hub-journey.md",
         "docs/design/necromance-reframe/ui-renewal-roadmap.md",
         "docs/design/necromance-reframe/ui-renewal-tasks.json",
         "docs/design/necromance-reframe/ui-renewal/quality-rubric.md",
@@ -1496,7 +1497,9 @@
         ".agents/skills/cardinal-combat-balancer/SKILL.md",
         "packages/ui-client/src/necromance/OpeningView.ts",
         "packages/ui-client/tests/necromance-exploration.spec.ts",
-        "packages/ui-client/src/necromance/OpeningApp.ts"
+        "packages/ui-client/src/necromance/OpeningApp.ts",
+        "packages/ui-client/src/necromance/PreparationViews.ts",
+        "packages/ui-client/src/necromance/ResultsView.ts"
       ],
       "changeScope": [
         "CURRENT_WORK.md",
@@ -1512,7 +1515,8 @@
         "packages/ui-client/",
         "scripts/",
         "docs/design/necromance-reframe/ui-renewal-progress.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-24/ur-14/"
       ],
       "deliverables": [
         "新UIの品質評価表と人手・物理端末記録",
@@ -1536,16 +1540,18 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-01/portal-transport.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-24/ur-14/hub-01/review.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-24/ur-14/hub-01/verification.json"
       ],
       "remaining": [
-        "本人の初回試遊で出発・探索・装備に問題を観測。修正した版で同じ端末の導線と一周を確認する",
+        "拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する",
         "iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する",
         "専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する",
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "修正を反映した別の試遊URLで、拠点から装備を開き、マップから初戦まで迷わず進めるかをiPhone Safariで再確認する。初見・戦術・長時間の評価も続ける"
+      "nextAction": "拠点を起点に施設、出発、帰還成果と再出撃をつないだ版をiPhone Safariの一周で確認する。初見・戦術・長時間の評価も続ける"
     },
     {
       "id": "UR-15",

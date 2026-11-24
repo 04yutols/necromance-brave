@@ -75,8 +75,8 @@ class VisiblePlayer {
   }
   async recover() {
     const page = this.page;
-    await this.click(tab(page, '準備'));
-    await this.select('準備のカテゴリ', { label: '回復' });
+    await this.click(tab(page, '施設'));
+    await this.click(page.locator('main [data-prep-category="recovery"]'));
     await this.click(button(page, '回復する'));
     await this.click(tab(page,'死霊'));
     await this.select('一覧のカテゴリ',{value:'all'});
@@ -223,8 +223,8 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     player.section = 'preparation';
     await player.click(tab(page, '死霊'));
     await player.click(button(page, '出撃に加える'));
-    await player.click(tab(page, '準備'));
-    await player.select('準備のカテゴリ', { label: '技と訓練' });
+    await player.click(tab(page, '施設'));
+    await player.click(page.locator('main [data-prep-category="training"]'));
     await player.click(button(page, '勇者の技を学ぶ'));
     await player.click(button(page, '習得した技を装着'));
     await player.recover();

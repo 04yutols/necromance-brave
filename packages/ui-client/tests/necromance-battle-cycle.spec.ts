@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {NecromanceRules,canonicalJson,sha256} from '@necromance/cardinal-engine';
@@ -129,8 +129,8 @@ test('normal battle keeps explicit ally targeting and an optional order on the s
   await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
   await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
   await page.locator('nav [data-tab="prep"]').click();
-  await select(page,'準備のカテゴリ').selectOption('training');await dispatch(page,'[data-run="train-hero"]');await dispatch(page,'[data-run="equip-hero"]');
-  await select(page,'準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'training');await dispatch(page,'[data-run="train-hero"]');await dispatch(page,'[data-run="equip-hero"]');
+  await openFacility(page, 'recovery');
   await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
   await page.locator('nav [data-tab="explore"]').click();
   await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
@@ -193,7 +193,7 @@ test('defeat returns to base with recovery and permits a new attempt without gra
   expect(down.events.outbox.filter(event=>event.kind==='BASE_RECOVERED')).toHaveLength(1);
   await expect(page.getByRole('region',{name:'再挑戦の準備'})).toContainText('敗北後の立て直し');
   const revision=down.revision;await page.reload();expect((await stored(page)).revision).toBe(revision);
-  await page.locator('[data-recovery-go="recovery"]').click();await expect(select(page,'準備のカテゴリ')).toHaveValue('recovery');
+  await page.locator('[data-recovery-go="recovery"]').click();await expect(facilityView(page)).toHaveAttribute('data-prep-view', 'recovery');
   expect((await stored(page)).revision).toBe(revision);
   expect(down.inventory.wallet.col).toBe(0);
   expect(down.ownership.opportunities).toEqual([]);
@@ -213,7 +213,7 @@ test('the portrait field keeps all three acquired undead visible with the live c
     await page.locator('nav [data-tab="roster"]').click();
     await dispatch(page,`[data-roster-action="add"][data-actor-id="${id}"]`);
     await page.locator('nav [data-tab="prep"]').click();
-    await select(page,'準備のカテゴリ').selectOption('recovery');
+    await openFacility(page, 'recovery');
     await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
     await page.locator('nav [data-tab="explore"]').click();
     await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
@@ -263,7 +263,7 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
   const run = (id: string) => dispatch(page,`[data-run="${id}"]`);
   const recover = async () => {
     await tab('prep').click();
-    await select(page,'準備のカテゴリ').selectOption('recovery');
+    await openFacility(page, 'recovery');
     await dispatch(page,'[data-primary-action="primary-recover"]');
     await tab('explore').click();
   };
@@ -276,7 +276,7 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
     await dispatch(page,`[data-roster-action="add"][data-actor-id="${acquired.ownership.ownedIds.at(-1)}"]`);
     if (i === 0) {
       await tab('prep').click();
-      await select(page,'準備のカテゴリ').selectOption('training');
+      await openFacility(page, 'training');
       await run('train-hero');
       await run('equip-hero');
     }
@@ -407,7 +407,7 @@ test('retreat preserves the acquired individual and recovers on arrival at base'
   test.setTimeout(120000);await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
   await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
-  await page.locator('nav [data-tab="prep"]').click();await select(page,'準備のカテゴリ').selectOption('recovery');
+  await page.locator('nav [data-tab="prep"]').click();await openFacility(page, 'recovery');
   await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');await page.locator('nav [data-tab="explore"]').click();
   await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
   await dispatch(page,'[data-command="NRA_HERO_DEFEND"]');await hero(page);

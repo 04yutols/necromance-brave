@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -162,16 +162,17 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'policy').click();
   await expect.poll(async () => (await stored(page)).actors.undeadById[first].policy).toBe('GUARD');
   await tab(page, 'prep').click();
+  await openFacility(page, 'formation');
   await select(page, '変更する中核').selectOption('WARD');
   await run(page, 'core').click();
   await expect.poll(async () => (await stored(page)).progression.core).toBe('WARD');
   await capture(page, info, 'preparation');
-  await select(page, '準備のカテゴリ').selectOption('training');
+  await openFacility(page, 'training');
   await run(page, 'train-hero').click();
   await run(page, 'equip-hero').click();
   await expect.poll(async () => (await stored(page)).progression.training!.loadout.hero)
     .toEqual(['NRA_HERO_BREAK', 'NRA_HERO_GUARD']);
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await move(page, 'D1_STREET');
@@ -235,7 +236,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await page.locator(`[data-roster-action="remove"][data-actor-id="${first}"]`).click();
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([]);
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await move(page, 'D1_STREET');
@@ -262,11 +263,11 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(await stored(page)).toEqual(storyCheckpoint);
   await run(page, 'close-story').click();
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('training');
+  await openFacility(page, 'training');
   await select(page, '訓練の種類').selectOption('WEAPON');
   await run(page, 'train-hero').click();
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('loadout');
+  await openFacility(page, 'loadout');
   await select(page, '技の装着枠').selectOption('free');
   await select(page, '比較する技').selectOption('NRA_HERO_GUARD');
   await expect(run(page, 'equip-slot')).toBeDisabled();
@@ -297,7 +298,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await tab(page,'explore').click();
   await expect(run(page, 'campaign-enable')).toBeEnabled();
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   const beforeCampaign = await stored(page);
@@ -396,7 +397,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await run(page, 'campaign-descend').click();
@@ -487,7 +488,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     if (!state.ownership.deployedIds.includes(id)) await page.locator(`[data-roster-action="add"][data-actor-id="${id}"]`).click();
   }
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await run(page, 'campaign-descend').click();
@@ -635,7 +636,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await run(page, 'campaign-descend').click();
@@ -698,7 +699,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await run(page, 'campaign-descend').click();
@@ -769,7 +770,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await run(page, 'campaign-descend').click();
@@ -807,7 +808,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
   await tab(page, 'prep').click();
-  await select(page, '準備のカテゴリ').selectOption('recovery');
+  await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
   await run(page, 'campaign-descend').click();

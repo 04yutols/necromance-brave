@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-23。現在の優先作業は **全画面・ゲーム体験の刷新**。拠点・準備・探索・戦闘・成果・育成・再出撃の全体を、参考作品の比較と操作試作から設計する。
+更新日: 2026-11-24。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14の再試遊で出た指摘を受け、拠点を起点に装備・鍛冶・技・編成・出発・帰還成果をつなぎ直す。
 
 ## 最新のロードマップと進捗の正本
 
@@ -10,7 +10,7 @@
 4. [品質目標と100点の評価表](docs/design/necromance-reframe/ui-renewal/quality-rubric.md)
 5. [全画面・状態の台帳](docs/design/necromance-reframe/ui-renewal/screen-inventory.md)
 6. [参考作品の比較調査](docs/design/necromance-reframe/ui-renewal/reference-study.md) / [UR-07 ストーリー表示の10作品比較](docs/design/necromance-reframe/ui-renewal/story-presentation-study.md) / [出発前の準備の6作品比較](docs/design/necromance-reframe/ui-renewal/departure-preparation-study.md) / [現地探索の5作品比較](docs/design/necromance-reframe/ui-renewal/exploration-reference-study.md) / [スマホRPGの探索方式とプレイヤーの要望](docs/design/necromance-reframe/ui-renewal/mobile-exploration-study.md)
-7. [冒険一周の情報設計](docs/design/necromance-reframe/ui-renewal/interaction-architecture.md)と[状態別の戻り方](docs/design/necromance-reframe/ui-renewal/state-transitions.md)
+7. [拠点を起点にした現在の導線設計](docs/design/necromance-reframe/ui-renewal/hub-journey.md) / [冒険一周の情報設計](docs/design/necromance-reframe/ui-renewal/interaction-architecture.md) / [状態別の戻り方](docs/design/necromance-reframe/ui-renewal/state-transitions.md)
 8. [造形・演出の方向性](docs/design/necromance-reframe/ui-renewal/art-direction.md)、[本人/死霊の比較案](docs/design/necromance-reframe/ui-renewal/character-direction.md)、[5場面の比較画像](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-03/direction-01/direction-board-1440.png)
 9. [最新の線画と展開](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/ur-04/wireframes-02/review.md) / [配置・文字拡大の採否](docs/design/necromance-reframe/ui-renewal/wireframe-review.md)
 10. [完成見本の最新初稿・採否と残件](docs/design/necromance-reframe/ui-renewal/mockup-review.md) / [最新の開ける画面見本](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-15/ur-05/recovery-01/mockup-study.html) / [戦況・技・対象・限定指示の契約](docs/design/necromance-reframe/ui-renewal/battle-decision-contract.md) / [帰還から次の準備への契約](docs/design/necromance-reframe/ui-renewal/cycle-decision-contract.md) / [一周の体験点検](docs/design/necromance-reframe/ui-renewal/journey-review.md)
@@ -64,6 +64,8 @@
 35. [現行ビルドのiPhone Safari試遊手順](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-01/owner-review.md)。
 
 36. [iPhone Safariの本人記録と、出発・探索・装備の修正](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/review.md)。
+
+37. [拠点から各施設へ進み、帰還成果から再出撃する導線の検証](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-24/ur-14/hub-01/review.md)。
 
 工程の状態をこの入口へ重複記入しない。次の検査が現在タスク、次の行動、着手可能タスクを表示する。
 

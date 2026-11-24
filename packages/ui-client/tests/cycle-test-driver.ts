@@ -34,7 +34,20 @@ export async function battleCommandSelector(page: Page, id: string, targetId: st
   }
   return command;
 }
-export async function category(p:Page,id:string){await tab(p,'prep').click();await select(p,'準備のカテゴリ').selectOption(id);}
+export const facilityView = (page: Page) => page.locator('main[data-prep-view]');
+export async function openFacility(page: Page, id: string) {
+  const view = facilityView(page);
+  if (await view.getAttribute('data-prep-view') === id) return;
+  const link = view.locator(`[data-prep-category="${id}"]`);
+  if (id === 'loadout' && !await link.isVisible()) await openFacility(page, 'training');
+  if (!await link.isVisible()) {
+    await link.or(view.locator('[data-prep-category="directory"]')).first().click();
+    if (await view.getAttribute('data-prep-view') === id) return;
+  }
+  await link.click();
+  await expect(view).toHaveAttribute('data-prep-view', id);
+}
+export async function category(p:Page,id:string){await tab(p,'prep').click();await openFacility(p,id);}
 export async function recover(p:Page){await category(p,'recovery');return commit(p,'[data-run="recover"]');}
 export async function finish(p:Page){for(let i=0;i<100;i++){
  await expect.poll(async()=>(await state(p)).combat!.phase).not.toBe('AUTO_PENDING');const s=await state(p);

@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { battleCommandSelector, routeCommitSelector } from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
@@ -35,9 +35,9 @@ async function finish(page:Page){
 }
 async function prepare(page:Page){
   await page.locator('nav [data-tab="prep"]').click();
-  await page.getByRole('combobox',{name:'準備のカテゴリ',exact:true}).selectOption('recovery');
+  await openFacility(page, 'recovery');
   await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
-  await page.getByRole('combobox',{name:'準備のカテゴリ',exact:true}).selectOption('training');
+  await openFacility(page, 'training');
   await click(page,'[data-run="train-hero"]');await click(page,'[data-run="equip-hero"]');
   await page.locator('nav [data-tab="explore"]').click();
 }
@@ -47,7 +47,7 @@ test('the owner review viewport exposes equipment, the departure route and the f
   await page.setViewportSize({width:402,height:666});
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', {name:'冒険を始める',exact:true}).click();
-  const equipment = page.getByRole('button', {name:/^装備・鍛冶/});
+  const equipment = page.getByRole('button', {name:/^装備 初回/});
   await expect(equipment).toBeInViewport({ratio:1});
   const initial = await stored(page);
   await screenshot(page,info,'hub');
@@ -60,7 +60,15 @@ test('the owner review viewport exposes equipment, the departure route and the f
   expect(await stored(page)).toEqual(initial);
 
   await page.getByRole('navigation').getByRole('button',{name:'拠点',exact:true}).click();
-  await page.getByRole('button',{name:'マップから出発',exact:true}).click();
+  for (const [category, heading] of [['forge','鍛冶'], ['training','技の習得']]) {
+    const entry = page.locator(`.nc-facility-grid [data-prep-category="${category}"]`);
+    await expect(entry).toBeInViewport({ratio:1});
+    await entry.click();
+    await expect(page.getByRole('heading',{level:1,name:heading,exact:true})).toBeVisible();
+    await expect(page.getByRole('combobox',{name:'準備のカテゴリ'})).toHaveCount(0);
+    await page.getByRole('button',{name:'拠点へ戻る',exact:true}).last().click();
+  }
+  await page.getByRole('button',{name:/^冒険に出る/}).click();
   const begin = page.getByRole('button',{name:'王都への旅を始める',exact:true});
   await expect(begin).toBeInViewport({ratio:1});
   expect(await stored(page)).toEqual(initial);
