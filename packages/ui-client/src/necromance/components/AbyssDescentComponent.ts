@@ -22,10 +22,11 @@ export interface ExpeditionUnit {
 export interface AbyssDescentProps {
   siteId: string;
   location: string; depth: number | null; safe: boolean;
-  scenery: string; time: string;
+  scenery: string;
   party: ExpeditionUnit[];
   routes: RouteChoiceItem[];
-  knownEdges: {from: string; to: string}[];
+  knownMap: string;
+  observation: string;
   contextHtml: string;
   resultHtml?: string;
   storyHtml: string;
@@ -38,7 +39,7 @@ export class AbyssDescentComponent {
     return `<section class="nc-party" aria-label="部隊の現在資源">${party.map(u=>`<div data-expedition-actor="${esc(u.id)}">
       <strong>${esc(u.name)}</strong><small>${esc(u.detail)}</small>
       <span>HP ${u.hp}/${u.maxHp}</span><span>SP ${u.sp}/${u.maxSp}</span></div>`).join('')}
-      <section class="nc-resource-actions" aria-label="冒険中の準備"><button type="button" data-tab="prep">準備・回復を確認</button><button type="button" data-tab="roster">死霊の編成を確認</button></section></section>`;
+      <section class="nc-resource-actions" aria-label="冒険中の準備"><button type="button" data-tab="prep" data-prep-category="recovery">回復・再構成</button><button type="button" data-tab="roster">死霊の編成</button></section></section>`;
   }
   static landscape(siteId: string, scenery: string, markers: string) {
     return `<section class="nc-field-landscape" aria-label="現地の風景" data-field-site="${esc(siteId)}">
@@ -54,10 +55,12 @@ export class AbyssDescentComponent {
       const body = choice.kind === '身体の扱い';
       const action = `<button type="button" class="nc-choice${body ? ' nc-body-choice' : ''}" data-route-choice="${esc(choice.id)}"
         ${choice.recommended && choice.marker ? 'data-field-next' : ''}
+        aria-label="${esc(choice.label)}"
         data-choice-kind="${esc(choice.kind)}"${choice.reason ? ` disabled aria-description="${esc(choice.reason)}"` : ''}>
         ${choice.art ?? ''}
         <strong>${esc(choice.label)}</strong>
-        ${choice.marker ? (choice.discovery ? `<span>${esc(choice.discovery)}</span>` : '') : `<span>${esc(choice.description)}</span>`}
+        ${choice.discovery ? `<span>${esc(choice.discovery)}</span>` : ''}
+        ${choice.description ? `<span>${esc(choice.description)}</span>` : ''}
         <small>${esc(choice.reason || (choice.marker ? '' : choice.timeLabel))}</small></button>`;
       if (!choice.marker) return action;
       const detail = choice.marker === 'path' ?
@@ -68,22 +71,19 @@ export class AbyssDescentComponent {
     const bodyChoices = props.routes.filter(choice => choice.kind === '身体の扱い');
     const fieldActions = props.routes.filter(choice => !choice.marker && choice.kind !== '身体の扱い' && choice.kind !== '帰還');
     const returnAction = props.routes.find(choice => choice.kind === '帰還');
-    const map = props.knownEdges.length ? `<button type="button" class="nc-known-map" data-open-known-map aria-haspopup="dialog">マップ</button>
-      <template data-known-map>
-        <p>現在地　${esc(props.location)}</p>
-        <ul>${props.knownEdges.map(edge => `<li>${esc(edge.from)} <span aria-label="接続">―</span> ${esc(edge.to)}</li>`).join('')}</ul>
-      </template>` : '';
+    const map = props.knownMap ? `<button type="button" class="nc-known-map" data-open-known-map aria-haspopup="dialog">周辺マップ</button>
+      <template data-known-map>${props.knownMap}</template>` : '';
     const hero = props.party[0];
     const position = `深度 ${props.depth} / ${props.safe ? '安全点' : '遠征中'}`;
     return `<section class="nc-exploration" aria-label="冒険の状況">
       ${hasBodyChoice ? `<div class="nc-location"><span data-exploration-location>${esc(props.location)}</span><span>${position}</span></div>
         <section class="nc-choice-group" aria-label="身体の扱い"><h2>身体の扱い</h2><div class="nc-choice-list">${bodyChoices.map(renderChoice).join('')}</div></section>` :
         `<div class="nc-field-bar"><div><p>${position}</p><p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}</p></div>${map}</div>
+          ${props.observation ? `<p class="nc-field-context" data-field-observation>${esc(props.observation)}</p>` : ''}
           ${this.landscape(props.siteId, props.scenery, markers.map(renderChoice).join(''))}`}
-      ${returnAction ? `<div class="nc-field-return">${renderChoice(returnAction)}${props.worldHtml}</div>` : ''}
-      ${props.storyHtml}
       ${props.resultHtml??''}
-      <div class="nc-expedition-time">${esc(props.time)}。確定した行動と戦闘の経過で進みます。</div>
+      ${returnAction ? `<div class="nc-field-return">${renderChoice(returnAction)}${props.worldHtml}</div>` : props.worldHtml}
+      ${props.storyHtml}
       ${this.resources(props.party)}
       ${hasBodyChoice ? map : ''}
       ${fieldActions.length ? `<section class="nc-choice-group" aria-label="補給・報告"><h2>補給・報告</h2><div class="nc-choice-list">${fieldActions.map(renderChoice).join('')}</div></section>` : ''}

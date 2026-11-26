@@ -49,10 +49,11 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.mouse.move(title!.x+8,title!.y+8);await page.mouse.down();await page.waitForTimeout(750);await page.mouse.up();
     expect((await stored(page)).revision).toBe(before.revision);
     await route(page,'begin','Enter');await route(page,'D1_ENTRY','Space');
-    const returned=await route(page,'B0');
+    await expect(page.getByRole('button',{name:'拠点へ帰還する',exact:true})).toHaveCount(1);
+    const returned=await route(page,'return');
     expect(returned.expedition.siteId).toBe('B0');expect(returned.expedition.location).toBe('SAFE');
     expect(returned.combat).toBeNull();
-    expect(returned.receipts.commands.at(-1)!.operation).toEqual({kind:'OPENING_MOVE',destinationId:'B0'});
+    expect(returned.receipts.commands.at(-1)!.operation).toEqual({kind:'RETURN'});
     await proof(page,info,{blankAndHoldDidNotAdvance:true,keyboard:['Enter','Space']});
   });
   test(`battle primary consumes one hero action and resumes automatically at ${width}`,async({page},info)=>{

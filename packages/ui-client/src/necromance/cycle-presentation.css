@@ -104,24 +104,28 @@
 #nb-opening .nc-map-landscape { position:relative; isolation:isolate; overflow:hidden; border:1px solid #54605a; border-radius:8px; background:#17282b; }
 #nb-opening .nc-map-landscape .nc-scenery-banner { position:absolute; inset:0; height:100%; border:0; z-index:-2; }
 #nb-opening .nc-map-landscape::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#142125 8%,#101c20af 64%,#101c2050); }
-#nb-opening .nc-map-path { margin:0; padding:14px 12px 14px 24px; display:grid; gap:10px; list-style:none; }
-#nb-opening .nc-map-path li { position:relative; margin:0; padding:0 0 0 16px; }
-#nb-opening .nc-map-path li::before { content:''; position:absolute; left:-4px; top:50%; transform:translateY(-50%) rotate(45deg); width:7px; height:7px; border:1px solid #edcf96; background:#273c3c; }
-#nb-opening .nc-map-path li:has(+ li)::after { content:''; position:absolute; left:0; top:calc(50% + 6px); height:calc(50% + 29px); border-left:1px dashed #d5b779; }
-#nb-opening .nc-map-path .nc-map-here { display:grid; justify-items:start; gap:0; background:none; border:0; }
+#nb-opening .nc-map-path { margin:0; padding:10px; list-style:none; }
+#nb-opening .nc-map-path .nc-map-here { display:grid; gap:6px; background:none; border:0; }
+#nb-opening .nc-map-here > span { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; min-width:0; }
 #nb-opening .nc-map-here small:first-child { color:#e8cc99; }
-#nb-opening .nc-map-path button { display:grid; gap:2px; justify-items:start; width:auto; max-width:100%; min-height:44px; padding:5px 12px; font-size:.875rem; text-align:left; overflow-wrap:anywhere; background:#1a292c; border-color:#768074; }
+#nb-opening .nc-map-path ul { display:grid; gap:6px; list-style:none; border-inline-start:1px solid #928371; padding-inline-start:12px; margin:0 0 0 6px; }
+#nb-opening .nc-map-path ul li { position:relative; min-width:0; padding:0; margin:0; }
+#nb-opening .nc-map-path ul li::before { content:''; position:absolute; inset-inline-start:-12px; top:50%; width:12px; border-top:1px solid #928371; }
+#nb-opening .nc-map-path button { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; width:100%; min-height:44px; padding:5px 9px; font-size:.875rem; text-align:left; overflow-wrap:anywhere; background:#1a292c; border-color:#768074; }
+#nb-opening .nc-map-path button > span { width:100%; font-size:.75rem; color:#c4d7cd; }
 #nb-opening .nc-map-path button[aria-pressed="true"] { color:#fff1c6; background:#3a3429; border-color:#edcf96; }
 #nb-opening .nc-map-path button small { color:inherit; }
 #nb-opening .nc-map-selection { padding:8px 10px; border:1px solid var(--nc-line); border-radius:6px; background:#18292e; }
 #nb-opening .nc-map-selection h2 { color:#ffe2ab; }
 #nb-opening .nc-map-selection p { margin:0; overflow-wrap:anywhere; }
+#nb-opening .nc-map-selection .nc-map-preparation { margin-top:6px; }
 #nb-opening .nc-map-selection p[role="status"] { color:#f4be92; }
 #nb-opening .nc-map-selection summary { min-height:44px; align-content:center; }
 #nb-opening .nc-map-preparation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 #nb-opening .nc-map-preparation button, #nb-opening .nc-map-actions button { min-height:44px; padding:5px 8px; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-map-actions { display:grid; gap:6px; }
 #nb-opening .nc-map-actions p { margin:0; }
+#nb-opening .nc-map-actions > div { display:grid; gap:4px; }
 #nb-opening .nc-map-actions button:enabled { color:#182126; background:#d5b779; border-color:#edcf96; font-weight:700; }
 #nb-opening[data-opening-entry] {
   width:min(100%,480px);
@@ -336,6 +340,15 @@
 #nb-opening .nc-field-bar { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; justify-content:space-between; }
 #nb-opening .nc-field-bar p { margin:0; font-size:.75rem; line-height:1.4; color:var(--nc-green); }
 #nb-opening .nc-field-bar .nc-known-map { min-width:64px; text-align:center; }
+#nb-opening .nc-field-context { padding:4px 2px; margin:0; color:#e5dcc7; }
+#nb-opening .nc-field-context p { margin:2px 0; }
+#nb-opening .nc-nearby-map, #nb-opening .nc-nearby-map ul { list-style:none; margin:0; padding:0; min-width:0; }
+#nb-opening .nc-nearby-map ul { border-inline-start:1px solid #8d9880; padding-inline-start:8px; margin-inline-start:4px; }
+#nb-opening .nc-nearby-map ul > li > :first-child { position:relative; }
+#nb-opening .nc-nearby-map ul > li > :first-child::before { content:''; position:absolute; inset-inline-start:-8px; top:50%; width:8px; border-top:1px solid #8d9880; }
+#nb-opening .nc-nearby-map li > :first-child { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; padding:4px 6px; margin:2px 0; text-align:start; overflow-wrap:anywhere; }
+#nb-opening .nc-nearby-map button { min-height:44px; width:100%; }
+#nb-opening .nc-nearby-map [aria-current="location"] > div { background:#32362c; border-radius:4px; color:#ffe3a5; }
 #nb-opening .nc-field-landscape { position:relative; isolation:isolate; border:1px solid #64706f; border-radius:8px; overflow:hidden; background:#1f2b2c; }
 #nb-opening .nc-field-landscape .nc-scenery-banner { position:absolute; inset:0; z-index:-2; height:100%; border:0; }
 #nb-opening .nc-field-landscape::after { content:''; position:absolute; inset:35% 0 0; z-index:-1; background:linear-gradient(transparent,#101a1dd9); }
@@ -357,7 +370,7 @@
 #nb-opening .nc-field-enemy .art-metal { fill:#f6c2a1; }
 #nb-opening .nc-field-enemy .art-line, #nb-opening .nc-field-enemy .art-rib, #nb-opening .nc-field-enemy .art-light { fill:none; stroke:#2b2428; stroke-width:2; }
 #nb-opening .nc-field-return button.nc-choice { min-height:44px; padding:6px 10px; width:100%; }
-#nb-opening .nc-field-return button > span, #nb-opening .nc-field-return button:enabled > small { display:none; }
+#nb-opening .nc-field-return button:enabled > small:empty { display:none; }
 #nb-opening .nc-field-return:has(.nc-world-entry) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
 #nb-opening .nc-exploration .nc-resource-actions { flex-wrap:wrap; }
 #nb-opening .nc-exploration .nc-resource-actions button { flex:1 1 9em; min-width:0; white-space:normal; overflow-wrap:anywhere; }

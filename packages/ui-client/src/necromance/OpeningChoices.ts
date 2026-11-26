@@ -100,10 +100,10 @@ const routes: Record<string, string> = {
   B0: '出発した拠点。回復や編成の見直しができます。',
   D1_ENTRY: '王都へ続く入口。魔狼の縄張りです。',
   D1_SAFE: '街道の安全点。回復、編成、訓練ができます。',
-  D1_STREET: '崩落した街道。調査して先へ進みます。',
-  D1_SIDE_SHELL: '寄り道。殻の跡が残る横道を探ります。',
-  D1_SIDE_WISP: '寄り道。淡い灯の浮かぶ回廊を探ります。',
-  D1_GATE: '本筋。街道の奥で番獣に備えます。',
+  D1_STREET: '街道を塞ぐ瓦礫。その先に道が続いています。',
+  D1_SIDE_SHELL: '地面に硬い殻を引きずった跡。',
+  D1_SIDE_WISP: '奥で淡い灯が揺れています。',
+  D1_GATE: '石畳が王都の方へ延びています。',
 };
 const labels = { ACQUIRE: '死霊にする', MATERIAL: '素材を採る', PASS: '見送る' } as const;
 const choiceNotes = { ACQUIRE: '残滓から新しい個体を結びます。費用なし。', MATERIAL: '研究素材を採ります。個体は増えません。', PASS: '何も採らずに先へ進みます。' } as const;

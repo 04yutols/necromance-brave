@@ -710,21 +710,21 @@ function travelChoice(current: NecromanceSave, id: string) {
   return explorationChoices(current).find(item => item.id === id && item.operation.kind === 'OPENING_MOVE');
 }
 
-function openTravelDetail(current: NecromanceSave, opener: HTMLButtonElement, id: string) {
+function travelDetail(current: NecromanceSave, id: string) {
   const choice = travelChoice(current, id);
   if (!choice) return;
   const preview = explorationPreview(current, choice.operation);
   const currentLocation = getNecromanceOpeningProgress(current).location.label;
   const label = current.expedition.siteId === 'B0' ? '出発する' : 'ここへ進む';
   const elapsed = preview.ticks === null ? '' : preview.ticks === 0 ? '経過なし' : '+' + preview.ticks + ' tick';
-  openDetail(opener, choice.title, `
+  return { title: choice.title, html: `
     <dl>
       <div><dt>出発地点</dt><dd>${esc(currentLocation)}</dd></div>
       ${elapsed ? `<div><dt>世界時間</dt><dd>${elapsed}</dd></div>` : ''}
     </dl>
     <p>${esc(choice.description)}</p>
     ${preview.reason ? `<p>${esc(preview.reason)}</p>` :
-      `<button type="button" data-confirm-route="${esc(choice.id)}">${label}</button>`}`);
+      `<button type="button" data-confirm-route="${esc(choice.id)}">${label}</button>`}` };
 }
 
 root.addEventListener('click', event => {
@@ -758,6 +758,22 @@ root.addEventListener('click', event => {
     }
     if ('resumeSession' in target.dataset && save.world?.manualPause) {
       void resumeSession();
+      return;
+    }
+    if (tab === 'explore' && target.dataset.mapRoute) {
+      const route = travelDetail(save, target.dataset.mapRoute);
+      if (route) {
+        detailSheet.setContent(`<button type="button" data-nearby-map-back="${esc(target.dataset.mapRoute)}">周辺マップに戻る</button><h3 tabindex="-1" data-route-review>${esc(route.title)}</h3>${route.html}`);
+        detailSheet.getElement().querySelector<HTMLElement>('[data-route-review]')?.focus();
+      }
+      return;
+    }
+    if ('nearbyMapBack' in target.dataset) {
+      const map = root.querySelector<HTMLTemplateElement>('template[data-known-map]');
+      if (map) {
+        detailSheet.setContent(map.innerHTML);
+        detailSheet.getElement().querySelector<HTMLElement>(`[data-map-route="${CSS.escape(target.dataset.nearbyMapBack ?? '')}"]`)?.focus();
+      }
       return;
     }
     if (target.dataset.confirmRoute) {
@@ -811,10 +827,14 @@ root.addEventListener('click', event => {
     }
   }
   if (tab === 'explore' && !battleActive() && !save.campaign?.active) {
-    if (target.dataset.routeDetail) { openTravelDetail(save, target, target.dataset.routeDetail); return; }
+    if (target.dataset.routeDetail) {
+      const route = travelDetail(save, target.dataset.routeDetail);
+      if (route) openDetail(target, route.title, route.html);
+      return;
+    }
     if ('openKnownMap' in target.dataset) {
       const map = root.querySelector<HTMLTemplateElement>('template[data-known-map]');
-      if (map) openDetail(target, '確認済みの地図と帰路', map.innerHTML);
+      if (map) openDetail(target, '周辺マップ', map.innerHTML);
       return;
     }
   }

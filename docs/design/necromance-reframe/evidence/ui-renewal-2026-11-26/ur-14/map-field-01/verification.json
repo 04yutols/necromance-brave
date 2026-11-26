@@ -1,0 +1,210 @@
+{
+  "scope": "UR14_MAP_AND_FIELD_JOURNEY_FOLLOWUP",
+  "date": "2026-11-26",
+  "baselineCommit": "c7e1846",
+  "reviewBasis": "OWNER_MAP_AND_EXPLORATION_FOLLOWUP_IN_CHAT",
+  "checks": {
+    "chrome": {
+      "tests": 40,
+      "suites": {
+        "opening": {
+          "tests": 3,
+          "startTime": "2026-11-24T02:11:34.849Z",
+          "report": {
+            "path": "run/opening-chrome.json.gz",
+            "sha256": "0b372eea1d3b64c14274e1eefa2fb3066a2f2772e01c3b4363a46b3ec133b038"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261124-b-opening",
+          "scope": "NORMAL_OPENING_UI_AND_CHROME_INDEXEDDB",
+          "audit": {
+            "path": "run/opening-audit.json.gz",
+            "sha256": "d99f9eeb48a133def68ad96e3ac5311fba1a14845fc4ff1ebfc68b5094ca5b3f"
+          },
+          "chaptersIncludingEx": 13,
+          "committedCommands": 591,
+          "pacing": {
+            "path": "run/campaign-pacing.json.gz",
+            "sha256": "b4ade76dd295a2f7111067aa59cfe32609fe8b450bca6a046ac63d04f4bc4f51"
+          },
+          "trace": {
+            "path": "run/campaign-command-trace.json.gz",
+            "sha256": "5e3a7d209825cb104137d809cce806463534bfa14e460db5397ea2d4b934b16b"
+          }
+        },
+        "exploration": {
+          "tests": 5,
+          "startTime": "2026-11-24T02:11:34.894Z",
+          "report": {
+            "path": "run/exploration-chrome.json.gz",
+            "sha256": "95a66dd9f0f63c533a6eae6c2435289479d8ce5fada6ee8ca4fb30c45b7e446e"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261124-b-exploration",
+          "scope": "VISIBLE_OPENING_EXPLORATION_AND_CHOICES_NOT_FULL_CYCLE",
+          "audit": {
+            "path": "run/exploration-audit.json.gz",
+            "sha256": "6731e906c5dac3082c433a3ac0e42715f6d49680ea78575753ea2b30dabd330b"
+          }
+        },
+        "preparation": {
+          "tests": 4,
+          "startTime": "2026-11-24T02:11:34.861Z",
+          "report": {
+            "path": "run/preparation-chrome.json.gz",
+            "sha256": "d032a75f664563cc399f6c286241f801d0ecbfa226fd12a08e95d42ee436ec91"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261124-b-preparation",
+          "scope": "VISIBLE_FULL_PREPARATION_CYCLE_AND_CONNECTED_REDEPLOY_WITH_SEPARATE_CAPACITY_REPLAY_NOT_HUMAN_REVIEW",
+          "audit": {
+            "path": "run/preparation-audit.json.gz",
+            "sha256": "e56203df2d6263084c7dde28bc0a5b6dd9f3bb7e3877ff7443fb45a251984f41"
+          }
+        },
+        "natural": {
+          "tests": 2,
+          "startTime": "2026-11-24T02:11:34.875Z",
+          "report": {
+            "path": "run/natural-chrome.json.gz",
+            "sha256": "6a2762463e293bd6dc0d4afa120d256ec90ce24521be78e257f3a3348e6f6f24"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261124-b-natural",
+          "scope": "NORMAL_BROWSER_JOURNEY_NOT_HUMAN_REVIEW",
+          "audit": {
+            "path": "run/natural-audit.json.gz",
+            "sha256": "16e4ffe0f0f2a407479114424db25cf6fcacd8f8cf070655cb7f46dbe48fc63b"
+          }
+        },
+        "results": {
+          "tests": 7,
+          "startTime": "2026-11-24T02:11:34.844Z",
+          "report": {
+            "path": "run/results-chrome.json.gz",
+            "sha256": "76c91ecfbe5f7614264f2a01933a44ed062e0145045afb0036f6247f1abd539a"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261124-b-results",
+          "scope": "VISIBLE_BINDING_AND_BASE_RECOVERY_WITH_SEPARATE_EQUIPMENT_REPLAY",
+          "audit": {
+            "path": "run/results-audit.json.gz",
+            "sha256": "bac431870ec6d9b002c8b1311760e2bf2f51381d3d59ab3ae3986c6c03d2acd7"
+          }
+        },
+        "cycle-input": {
+          "tests": 6,
+          "startTime": "2026-11-24T02:11:34.827Z",
+          "report": {
+            "path": "run/cycle-input-chrome.json.gz",
+            "sha256": "93bf645074886779953c110b362f0f5966879070bc77085cfffbd066ebc9f398"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261124-b-cycle-input",
+          "scope": "VISIBLE_CYCLE_INPUT_RETURN_AND_RECOVERY_NOT_FULL_JOURNEY",
+          "audit": {
+            "path": "run/cycle-input-audit.json.gz",
+            "sha256": "24457ba761fac250c6d51c5ba2a9ad4e5c575c383eb69402c7d90a2c2140fea8"
+          }
+        },
+        "world": {
+          "tests": 2,
+          "startTime": "2026-11-26T13:41:00.062Z",
+          "report": {
+            "path": "run/world-chrome.json.gz",
+            "sha256": "6fa8a6de8b6dd099f608d90402b4f5e41ca99ab74d54235b4a355d6f6d7ca1d8"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261126-c-world",
+          "scope": "OPENING_WORLD_INDEXEDDB_PAUSE_AND_SUPPLY_CONTACT",
+          "audit": {
+            "path": "run/world-audit.json.gz",
+            "sha256": "70c640008ec9645a8d69f211be5d0e44cd087b06ca79368c51400ba91709f972"
+          }
+        },
+        "story-form": {
+          "tests": 1,
+          "startTime": "2026-11-26T13:41:00.060Z",
+          "report": {
+            "path": "run/story-form-chrome.json.gz",
+            "sha256": "7c54b833df76e3b04a4e42b0bd03b9ff8d5d480d42774310cc3f9f2b0dc08372"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261126-c-story-form",
+          "scope": "NORMAL_CAMPAIGN_REPLAY_PREFIX_AND_VISIBLE_FORM_ACTIONS",
+          "audit": {
+            "path": "run/story-form-audit.json.gz",
+            "sha256": "c3fde8d8f88491295615860526f64fb501246b5d71c0cc9dad1f1d9a4100aa20"
+          }
+        },
+        "battle-cycle": {
+          "tests": 10,
+          "startTime": "2026-11-26T13:41:00.065Z",
+          "report": {
+            "path": "run/battle-cycle-chrome.json.gz",
+            "sha256": "506b9b81b166a4ac4fcfc17a2732fd13232ef5d3b5352fb1895e54aee34a94d9"
+          },
+          "output": "dist/necromance-verification/ur14-map-field-20261126-c-battle-cycle",
+          "scope": "VISIBLE_BATTLE_DECISION_RECOVERY_AND_ISOLATED_AUDIT_NOT_FULL_CYCLE",
+          "audit": {
+            "path": "run/battle-cycle-audit.json.gz",
+            "sha256": "631a0c3aed84956625067b29ed4c46ff2f853536a073c3964e4a711461af3af5"
+          }
+        }
+      }
+    },
+    "webkit": {
+      "tests": 2,
+      "startTime": "2026-11-24T02:13:19.089Z",
+      "report": {
+        "path": "run/webkit.json.gz",
+        "sha256": "03434c9e3fd3f453550f358fde5583baada120f5777d0ee01e18b99cfe1b1073"
+      },
+      "output": "dist/necromance-verification/ur14-map-field-20261124-b-webkit",
+      "viewports": [
+        "402x666",
+        "320x568"
+      ],
+      "openingRouteSeed": 42,
+      "scope": "AUTOMATED_WEBKIT_VIEWPORTS_AND_NORMAL_OPENING_PROGRESSION"
+    },
+    "uiBuildBeforeBrowserRuns": {
+      "path": "run/ui-build.txt.gz",
+      "sha256": "440495a40700a43307c034812cdcc6686c8e34a88068cd98ef5d4bdbcaaf3b0f"
+    },
+    "fullBuild": {
+      "passed": true,
+      "command": "npm run build",
+      "output": "dist/necromance-verification/ur14-map-field-20261126-build",
+      "log": {
+        "path": "run/full-build.txt.gz",
+        "sha256": "a50a7022f49d4262a8046b42f6336435dede1298071c6167d42a091be7cd3699"
+      }
+    }
+  },
+  "screens": [
+    {
+      "path": "screens/campaign-progress.png",
+      "sha256": "586daf9d5b305c82d3c72434bafc83a9ab204f246c64df66637192301e5fee7b"
+    },
+    {
+      "path": "screens/map-and-alternatives.png",
+      "sha256": "db1c4de67681f9c05d8b610bbb45ce39f60b93c3a5bb3f1efd0ba394df9a24d3"
+    },
+    {
+      "path": "screens/map-selected.png",
+      "sha256": "d21eb12d90af70b945caadab5c4c5a83d2e653cd4dd7737211bb423d1b80dd6b"
+    },
+    {
+      "path": "screens/street-after-survey.png",
+      "sha256": "f1c9980195ff3ba186716651f301d7fb6d7e60de221909849b09465cbea62129"
+    },
+    {
+      "path": "screens/street-before-survey.png",
+      "sha256": "fe32202e323d310d90ad5ebca9d3efeba2b9e524a485c843e615371046f7d77a"
+    }
+  ],
+  "observations": [
+    "320x568 requires vertical scrolling to see the full street branch and return controls together."
+  ],
+  "notExecuted": [
+    "IPHONE_OWNER_RETEST_OF_MAP_AND_FIELD",
+    "UNASSISTED_FIRST_TIME_PLAY",
+    "TACTICAL_QUALITY_SCORING",
+    "PHYSICAL_30_AND_90_MINUTE_PLAY"
+  ],
+  "qualityScore": null,
+  "gameGate": "NOT_READY"
+}

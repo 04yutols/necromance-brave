@@ -106,7 +106,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await emptyWalletPanel.getByRole('button',{name:'閉じる'}).click();
     expect(await stored(page)).toEqual(migration.after);
     await page.screenshot({path:info.outputPath('five-slots.png')});
-    await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await expect(page.locator('.nb-frame-footer [data-primary-action]')).toHaveText('拠点へ帰還する');await page.locator('nav [data-tab="prep"]').click();await openFacility(page, 'forge');
+    await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await expect(page.getByRole('button',{name:'拠点へ帰還する',exact:true})).toHaveCount(1);await page.locator('nav [data-tab="prep"]').click();await openFacility(page, 'forge');
     const field=await stored(page);
     await forgeAction(page,'UPGRADE_ITEM').click();
     const fieldPanel=page.getByRole('dialog',{name:'武具を強化'});
@@ -414,7 +414,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('[data-primary-action="primary-back-to-map"]').click();
     await expect(destination).toBeFocused();
     await expect(destination).toHaveAttribute('aria-pressed','true');
-    const selectedMap=page.getByRole('region',{name:'選んだ行き先'});
+    const selectedMap=page.getByRole('region',{name:'再出撃の確認'});
     await expect(selectedMap.locator('[data-map-party]')).toContainText(formed.actors.undeadById[undeadId].name);
     await selectedMap.getByText('死霊の方針・HP・SP',{exact:true}).click();
     const mapMember=selectedMap.locator('[data-expedition-actor="'+undeadId+'"]');
