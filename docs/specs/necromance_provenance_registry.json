@@ -562,6 +562,8 @@
     "packages/ui-client/src/necromance/OpeningApp.ts",
     "packages/ui-client/src/necromance/OpeningChoices.ts",
     "packages/ui-client/src/necromance/OpeningView.ts",
+    "packages/ui-client/src/necromance/OpeningTerrainMap.ts",
+    "packages/ui-client/src/necromance/opening-terrain-map.css",
     "packages/ui-client/src/necromance/TacticalBattle.ts",
     "packages/ui-client/src/necromance/TacticalStudy.ts",
     "packages/ui-client/src/necromance/ZeroBaseArt.ts",

@@ -25,7 +25,7 @@ export interface AbyssDescentProps {
   scenery: string;
   party: ExpeditionUnit[];
   routes: RouteChoiceItem[];
-  knownMap: string;
+  knownMap: boolean;
   observation: string;
   contextHtml: string;
   resultHtml?: string;
@@ -71,8 +71,7 @@ export class AbyssDescentComponent {
     const bodyChoices = props.routes.filter(choice => choice.kind === '身体の扱い');
     const fieldActions = props.routes.filter(choice => !choice.marker && choice.kind !== '身体の扱い' && choice.kind !== '帰還');
     const returnAction = props.routes.find(choice => choice.kind === '帰還');
-    const map = props.knownMap ? `<button type="button" class="nc-known-map" data-open-known-map aria-haspopup="dialog">周辺マップ</button>
-      <template data-known-map>${props.knownMap}</template>` : '';
+    const map = props.knownMap ? '<button type="button" class="nc-known-map" data-open-known-map aria-haspopup="dialog">周辺マップ</button>' : '';
     const hero = props.party[0];
     const position = `深度 ${props.depth} / ${props.safe ? '安全点' : '遠征中'}`;
     return `<section class="nc-exploration" aria-label="冒険の状況">

@@ -1,0 +1,62 @@
+{
+  "scope": "OPENING_TERRAIN_MAP_BROWSER_AND_RUNTIME_REGRESSION",
+  "date": "2026-11-27",
+  "passed": true,
+  "build": "npm run build",
+  "provenance": "node scripts/sync-necromance-provenance.mjs --check",
+  "planChecks": [
+    "UI_RENEWAL",
+    "GAME_CYCLE_RECOVERY",
+    "AGENT_PLAN"
+  ],
+  "finalExplorationChromium": {
+    "startTime": "2026-11-27T02:48:40.571Z",
+    "duration": 64821.622,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalExplorationWebKit": {
+    "passed": 2,
+    "viewports": [
+      "320x568",
+      "390x844"
+    ]
+  },
+  "initialIntegrationChromium": {
+    "passed": 16,
+    "files": [
+      "necromance-exploration.spec.ts",
+      "necromance-preparation.spec.ts",
+      "necromance-opening.spec.ts",
+      "necromance-device-accessibility.spec.ts"
+    ]
+  },
+  "screens": [
+    {
+      "path": "screens/departure-402.png",
+      "sha256": "1d0ecb5c50a46ca80ccfc48a9c1c781a6fbef6feb7876d4f31562375ab75135b",
+      "bytes": 187448
+    },
+    {
+      "path": "screens/street-390.png",
+      "sha256": "39fd8125ec72975dbc57fb922bed1240e6e81e218eb51423a33547a485889721",
+      "bytes": 190479
+    },
+    {
+      "path": "screens/return-390.png",
+      "sha256": "822be597a3a667e8471db63775f1843a37d0f9bf15812710c0030095528b0fea",
+      "bytes": 210927
+    },
+    {
+      "path": "screens/street-320-text-200.png",
+      "sha256": "b34f94fd703a57401f205e1845a50ca749d944e455095557783ffa17c6b06695",
+      "bytes": 97268
+    }
+  ],
+  "notExecuted": [
+    "iPhone Safari physical device",
+    "unassisted first-time player review"
+  ]
+}

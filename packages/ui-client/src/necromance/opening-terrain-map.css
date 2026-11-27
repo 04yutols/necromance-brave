@@ -1,0 +1,134 @@
+#nb-opening .nc-departure-terrain,
+#nb-opening .nc-terrain-review {
+  --terrain-surface: #202d26;
+  --terrain-line: #637467;
+  --terrain-light: #f2ead5;
+  --terrain-muted: #cbd5c0;
+  --terrain-gold: #f0d095;
+  --terrain-green: #daf3d1;
+  display: grid;
+  min-width: 0;
+  color: var(--terrain-light);
+  background: var(--terrain-surface);
+  border: 1px solid var(--terrain-line);
+  border-radius: 8px;
+}
+#nb-opening .nc-departure-terrain { overflow: hidden; }
+#nb-opening dialog.nb-bottom-sheet:has(.nc-terrain-review) { max-height: min(90dvh, 720px); }
+#nb-opening .nc-terrain-heading {
+  padding: 7px 12px 9px;
+  background: linear-gradient(107deg,#1c2924,#303d33);
+}
+#nb-opening .nc-terrain-heading small { color: var(--terrain-gold); letter-spacing: .13em; }
+#nb-opening .nc-terrain-heading h2 {
+  margin: 0;
+  color: var(--terrain-light);
+  font: 650 1.35rem/1.3 "Hiragino Mincho ProN","Yu Mincho",serif;
+  letter-spacing: .05em;
+}
+#nb-opening .nc-terrain-board {
+  container: opening-terrain / inline-size;
+  position: relative;
+  --terrain-height: clamp(222px, 41dvh, 344px);
+  border-block: 1px solid var(--terrain-line);
+}
+#nb-opening .nc-terrain-art { position: relative; height: var(--terrain-height); overflow: hidden; background: #425749; }
+#nb-opening .nc-terrain-art svg { display: block; inline-size: 100%; block-size: 100%; pointer-events: none; }
+#nb-opening .nc-terrain-art span {
+  position: absolute;
+  color: #e7ead8;
+  font: 650 .6875rem/1.25 "Hiragino Mincho ProN","Yu Mincho",serif;
+  letter-spacing: .1em;
+  text-shadow: 0 1px 4px #0f1e16, 0 0 7px #15241c;
+  pointer-events: none;
+}
+#nb-opening .nc-terrain-road {
+  fill: none; stroke: #e4d7aa; stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 2 4; vector-effect: non-scaling-stroke;
+}
+#nb-opening .nc-terrain-road[data-road-state="visited"] { stroke: #c5d6bd; stroke-dasharray: none; }
+#nb-opening .nc-terrain-road[data-road-state="return"] { stroke: #d2edc9; stroke-width: 3; stroke-dasharray: 4 4; }
+#nb-opening .nc-terrain-road[data-road-state="selected"] { stroke: #ffdfa0; stroke-width: 3; stroke-dasharray: none; }
+#nb-opening .nc-terrain-pins {
+  position: absolute; inset: 0;
+  margin: 0; padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+#nb-opening .nc-terrain-pins li {
+  position: absolute;
+  inset: var(--nc-pin-y) auto auto var(--nc-pin-x);
+  width: min(30%, 104px);
+  transform: translate(-50%, -21px);
+  margin: 0;
+  padding: 0;
+}
+#nb-opening .nc-terrain-pin {
+  display: grid; justify-items: center; align-content: start; gap: 2px;
+  width: 100%; min-width: 44px; min-height: 56px; padding: 7px 2px 1px;
+  border: 0; border-radius: 5px; background: none; color: var(--terrain-light);
+  box-shadow: none; text-align: center; white-space: normal; line-height: 1.2;
+}
+#nb-opening button.nc-terrain-pin { pointer-events: auto; }
+#nb-opening button.nc-terrain-pin:focus-visible { outline: 2px solid #fff4cd; outline-offset: 0; background: none; }
+#nb-opening .nc-terrain-mark {
+  display: grid; place-items: center; width: 28px; height: 28px;
+  background: #1a2b24; border: 1px dashed #c1cdb8; border-radius: 50%; color: #e9e8ca;
+}
+#nb-opening button.nc-terrain-pin .nc-terrain-mark { border-style: solid; }
+#nb-opening .nc-terrain-mark::before {
+  content: ''; width: 9px; height: 9px;
+  border: 1.5px solid currentColor; transform: rotate(45deg);
+}
+#nb-opening [data-safe] .nc-terrain-mark::before { transform: none; }
+#nb-opening .nc-terrain-pin[aria-current="location"] .nc-terrain-mark {
+  border: 2px solid var(--terrain-green); color: var(--terrain-green); box-shadow: 0 0 0 3px #142b21ab;
+}
+#nb-opening .nc-terrain-pin[aria-current="location"] .nc-terrain-mark::before { background: currentColor; border-radius: 50%; transform: none; }
+#nb-opening .nc-terrain-pin strong {
+  max-width: 100%; padding: 2px 4px;
+  color: var(--terrain-light); background: #16251ff5;
+  border-radius: 3px; font-size: .75rem; overflow-wrap: anywhere;
+}
+#nb-opening .nc-terrain-pin[aria-current="location"] strong { color: var(--terrain-green); }
+#nb-opening .nc-terrain-pin[aria-pressed="true"] .nc-terrain-mark {
+  border-color: #fff4d3; background: var(--terrain-gold); color: #30281c; box-shadow: 0 0 0 4px #edcd9380;
+}
+#nb-opening .nc-terrain-pin[aria-pressed="true"] strong { color: #30261c; background: var(--terrain-gold); }
+#nb-opening .nc-terrain-position {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px;
+  min-height: 38px; padding: 3px 9px; background: #2b3a30;
+}
+#nb-opening .nc-terrain-position small { color: var(--terrain-green); }
+#nb-opening .nc-terrain-position p { margin: 0; font-weight: 650; }
+#nb-opening .nc-terrain-switch { display: flex; flex-wrap: wrap; justify-content: end; gap: 5px; padding: 4px 7px; }
+#nb-opening .nc-terrain-switch button,
+#nb-opening .nc-terrain-position button,
+#nb-opening .nc-terrain-detail button { min-height: 44px; min-width: 44px; white-space: normal; }
+#nb-opening .nc-terrain-switch button[aria-pressed="true"],
+#nb-opening .nc-terrain-position button[aria-pressed="true"] { color: #272015; background: var(--terrain-gold); border-color: var(--terrain-gold); }
+#nb-opening .nc-terrain-detail {
+  display: grid; gap: 4px;
+  border-block-start: 1px solid var(--terrain-line); padding: 7px 10px 9px;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-terrain-detail :is(h3,p,dl) { margin: 0; }
+#nb-opening .nc-terrain-detail h3 { font: 650 1.125rem/1.35 "Hiragino Mincho ProN","Yu Mincho",serif; }
+#nb-opening .nc-terrain-detail p, #nb-opening .nc-terrain-detail small { color: var(--terrain-muted); }
+#nb-opening .nc-terrain-detail [data-confirm-map-return],
+#nb-opening .nc-terrain-detail [data-terrain-survey] { color: #182126; background: var(--terrain-gold); font-weight: 700; }
+#nb-opening .nc-terrain-resume { margin: 0; }
+
+@container opening-terrain (max-width: 17rem) {
+  #nb-opening .nc-terrain-art { height: min(50vw, 220px); }
+  #nb-opening .nc-terrain-art span { display: none; }
+  #nb-opening .nc-terrain-pins {
+    position: static;
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr));
+    gap: 4px; padding: 4px 5px;
+  }
+  #nb-opening .nc-terrain-pins li { position: static; width: auto; transform: none; }
+  #nb-opening .nc-terrain-pin { min-height: 44px; align-content: center; border: 1px solid #718174; }
+  #nb-opening .nc-terrain-mark { display: none; }
+  #nb-opening .nc-terrain-pin[aria-pressed="true"] { border-color: var(--terrain-gold); }
+}

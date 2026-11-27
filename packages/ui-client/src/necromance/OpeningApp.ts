@@ -8,6 +8,7 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, explorationPreview, isDepartureDestination, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
+import { nearbyTerrainMap } from './OpeningTerrainMap.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel } from './WorldPanel.js';
 import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSize } from './PreparationViews.js';
@@ -22,6 +23,7 @@ import '../style.css';
 import './display.css';
 import './opening.css';
 import './cycle-presentation.css';
+import './opening-terrain-map.css';
 
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 if (root) root.classList.add('nb-zero-base-root');
@@ -727,6 +729,53 @@ function travelDetail(current: NecromanceSave, id: string) {
       `<button type="button" data-confirm-route="${esc(choice.id)}">${label}</button>`}` };
 }
 
+function handleNearbyMap(current: NecromanceSave, sheet: BottomSheetComponent, target: HTMLButtonElement) {
+  const dialog = sheet.getElement();
+  const map = target.closest<HTMLElement>('[data-nearby-terrain]');
+  if (!map) return false;
+  const scope = map.dataset.nearbyTerrain === 'street' ? 'street' : 'region';
+  const returning = map.querySelector('[data-terrain-return]')?.getAttribute('aria-pressed') === 'true';
+  if (target.dataset.mapRoute) {
+    const detail = travelDetail(current, target.dataset.mapRoute);
+    if (detail) {
+      sheet.setContent(nearbyTerrainMap(current, { scope, route: { id: target.dataset.mapRoute, ...detail } }));
+      dialog.querySelector<HTMLElement>('[data-route-review]')?.focus();
+    }
+    return true;
+  }
+  if (target.dataset.nearbyMapBack) {
+    sheet.setContent(nearbyTerrainMap(current, { scope }));
+    dialog.querySelector<HTMLElement>(`[data-map-route="${CSS.escape(target.dataset.nearbyMapBack)}"]`)?.focus();
+    return true;
+  }
+  const nextScope = target.dataset.terrainScopeChoice;
+  if (nextScope === 'region' || nextScope === 'street') {
+    sheet.setContent(nearbyTerrainMap(current, { scope: nextScope, returning }));
+    dialog.querySelector<HTMLElement>(`[data-terrain-scope-choice="${nextScope}"]`)?.focus();
+    return true;
+  }
+  if ('terrainReturn' in target.dataset) {
+    sheet.setContent(nearbyTerrainMap(current, { scope: returning ? scope : undefined, returning: !returning }));
+    dialog.querySelector<HTMLElement>('[data-terrain-return]')?.focus();
+    return true;
+  }
+  if ('confirmMapReturn' in target.dataset || 'terrainSurvey' in target.dataset) {
+    const survey = 'terrainSurvey' in target.dataset;
+    const choice = explorationChoices(current).find(item => item.id === (survey ? 'SURVEY_STREET' : 'return'));
+    if (choice) {
+      sheet.close(false);
+      detailSheet = undefined;
+      void commit(choice.operation).then(committed => {
+        if (!survey || !committed || !save || tab !== 'explore' || save.revision !== current.revision + 1) return;
+        const opener = root.querySelector<HTMLElement>('[data-open-known-map]');
+        if (opener) openDetail(opener, '周辺マップ', nearbyTerrainMap(save, { scope: 'street' }));
+      });
+    }
+    return true;
+  }
+  return false;
+}
+
 root.addEventListener('click', event => {
   if (busy) return;
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
@@ -760,22 +809,7 @@ root.addEventListener('click', event => {
       void resumeSession();
       return;
     }
-    if (tab === 'explore' && target.dataset.mapRoute) {
-      const route = travelDetail(save, target.dataset.mapRoute);
-      if (route) {
-        detailSheet.setContent(`<button type="button" data-nearby-map-back="${esc(target.dataset.mapRoute)}">周辺マップに戻る</button><h3 tabindex="-1" data-route-review>${esc(route.title)}</h3>${route.html}`);
-        detailSheet.getElement().querySelector<HTMLElement>('[data-route-review]')?.focus();
-      }
-      return;
-    }
-    if ('nearbyMapBack' in target.dataset) {
-      const map = root.querySelector<HTMLTemplateElement>('template[data-known-map]');
-      if (map) {
-        detailSheet.setContent(map.innerHTML);
-        detailSheet.getElement().querySelector<HTMLElement>(`[data-map-route="${CSS.escape(target.dataset.nearbyMapBack ?? '')}"]`)?.focus();
-      }
-      return;
-    }
+    if (tab === 'explore' && handleNearbyMap(save, detailSheet, target)) return;
     if (target.dataset.confirmRoute) {
       const choice = travelChoice(save, target.dataset.confirmRoute);
       if (choice) {
@@ -833,8 +867,8 @@ root.addEventListener('click', event => {
       return;
     }
     if ('openKnownMap' in target.dataset) {
-      const map = root.querySelector<HTMLTemplateElement>('template[data-known-map]');
-      if (map) openDetail(target, '周辺マップ', map.innerHTML);
+      const map = nearbyTerrainMap(save);
+      if (map) openDetail(target, '周辺マップ', map);
       return;
     }
   }

@@ -75,6 +75,7 @@ test('the owner review viewport exposes equipment, the departure route and the f
   await begin.click();
   const destination = page.getByRole('button',{name:/王都の入口/});
   await expect(destination).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('[data-terrain-road="B0:D1_ENTRY"]')).toHaveAttribute('data-road-state','selected');
   const depart = page.getByRole('button',{name:'出発する',exact:true});
   await expect(depart).toBeInViewport({ratio:1});
   const beforeDeparture = await stored(page);
@@ -145,21 +146,66 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(page.locator('[data-field-observation]')).toContainText('瓦礫が街道を塞いでいる');
     await expect(page.locator('[data-route-choice="D1_SIDE_SHELL"]')).toHaveCount(0);
     await screenshot(page,info,'street-before-survey');
-    await route(page,'SURVEY_STREET');const surveyed=await stored(page),view=getNecromanceOpeningProgress(surveyed);
+    const nearbyOpener = page.getByRole('region',{name:'冒険の状況'}).getByRole('button',{name:'周辺マップ',exact:true});
+    const nearby = page.getByRole('dialog',{name:'周辺マップ'});
+    await nearbyOpener.click();
+    const beforeSurvey = await stored(page);
+    await expect(nearby.locator('[data-nearby-terrain]')).toHaveAttribute('data-nearby-terrain','street');
+    await expect(nearby.locator('[data-nearby-site="D1_SIDE_SHELL"]')).toHaveCount(0);
+    await expect(nearby.locator('[data-terrain-road="D1_STREET:D1_SIDE_WISP"]')).toHaveCount(0);
+    expect(await stored(page)).toEqual(beforeSurvey);
+    if (width === 390) {
+      await click(page,'[data-terrain-survey]');
+      await expect(nearby.locator('[data-map-route="D1_SIDE_SHELL"]')).toBeVisible();
+      await screenshot(page,info,'terrain-after-survey');
+    }
+    await nearby.getByRole('button',{name:'閉じる',exact:true}).click();
+    if (width === 320) await route(page,'SURVEY_STREET');
+    let surveyed=await stored(page);
+    const view=getNecromanceOpeningProgress(surveyed);
+    expect(surveyed.revision).toBe(beforeSurvey.revision+1);
     await expect(page.locator('[data-field-observation]')).toContainText('殻を引きずった跡');
     expect(view.moves).toHaveLength(4);
     for(const m of view.moves)await expect(page.locator('[data-route-choice="'+m.id+'"]')).toHaveCount(1);
     await screenshot(page,info,'street-after-survey');
-    await page.getByRole('region',{name:'冒険の状況'}).getByRole('button',{name:'周辺マップ',exact:true}).click();
-    const nearby = page.getByRole('dialog',{name:'周辺マップ'});
+    await nearbyOpener.click();
     await expect(nearby.locator('[aria-current="location"]')).toHaveAttribute('data-nearby-site','D1_STREET');
     await expect(nearby.locator('[data-map-route="D1_SIDE_SHELL"]')).toContainText('未踏');
     await screenshot(page,info,'map-and-alternatives');
+    if (width === 320) {
+      await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+      const largeMap = nearby.locator('.nc-terrain-board');
+      await expect(largeMap.locator('.nc-terrain-pins')).toHaveCSS('position','static');
+      expect(await largeMap.evaluate(board => board.scrollWidth <= board.clientWidth)).toBe(true);
+      for (const route of await largeMap.locator('button').all()) {
+        const bounds = await route.boundingBox();
+        expect(bounds!.width).toBeGreaterThanOrEqual(44);
+        expect(bounds!.height).toBeGreaterThanOrEqual(44);
+      }
+      await nearby.locator('[data-map-route="D1_SIDE_SHELL"]').scrollIntoViewIfNeeded();
+      await screenshot(page,info,'terrain-text-200');
+      await page.evaluate(() => { document.documentElement.style.removeProperty('font-size'); });
+    }
     await nearby.locator('[data-map-route="D1_SIDE_SHELL"]').click();
     await expect(nearby.locator('[data-route-review]')).toContainText('殻の跡');
+    await expect(nearby.locator('[data-terrain-road="D1_STREET:D1_SIDE_SHELL"]')).toHaveAttribute('data-road-state','selected');
     expect(await stored(page)).toEqual(surveyed);
     await nearby.getByRole('button',{name:'周辺マップに戻る'}).click();
     await expect(nearby.locator('[data-map-route="D1_SIDE_SHELL"]')).toBeFocused();
+    if (width === 390) {
+      await nearby.getByRole('button',{name:'広域図'}).click();
+      await expect(nearby.locator('[data-terrain-road="B0:D1_ENTRY"]')).toBeVisible();
+      await nearby.getByRole('button',{name:'街道図'}).click();
+      expect(await stored(page)).toEqual(surveyed);
+      await nearby.locator('[data-map-route="D1_SIDE_SHELL"]').click();
+      await click(page,'[data-confirm-route="D1_SIDE_SHELL"]');
+      await nearbyOpener.click();
+      await expect(nearby.locator('[data-nearby-site="D1_SIDE_WISP"]')).toBeVisible();
+      await nearby.locator('[data-map-route="D1_STREET"]').click();
+      await click(page,'[data-confirm-route="D1_STREET"]');
+      surveyed=await stored(page);
+      await nearbyOpener.click();
+    }
     await nearby.locator('[data-map-route="D1_GATE"]').click();
     expect(await stored(page)).toEqual(surveyed);
     await click(page,'[data-confirm-route="D1_GATE"]');
@@ -171,7 +217,21 @@ for(const [width,height] of [[320,568],[390,844]]){
     await route(page,'NBO_ENCOUNTER_GUARDIAN');await finish(page);
     for(const id of ['OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'])await route(page,id);
     await expect(page.getByRole('button',{name:'拠点へ帰還する',exact:true})).toHaveCount(1);
-    await click(page,'[data-route-choice="return"]');await page.locator('nav [data-tab="explore"]').click();
+    if (width === 390) {
+      const beforeReturn = await stored(page);
+      await nearbyOpener.click();
+      await nearby.getByRole('button',{name:'拠点への帰路を見る'}).click();
+      await expect(nearby.locator('[data-terrain-road="D1_STREET:D1_GATE"]')).toHaveAttribute('data-road-state','return');
+      await nearby.getByRole('button',{name:'広域図'}).click();
+      await expect(nearby.locator('[data-terrain-road="B0:D1_ENTRY"]')).toHaveAttribute('data-road-state','return');
+      await expect(nearby.locator('[data-confirm-map-return]')).toBeInViewport({ratio:1});
+      await screenshot(page,info,'terrain-return');
+      expect(await stored(page)).toEqual(beforeReturn);
+      const returned = await click(page,'[data-confirm-map-return]');
+      expect(returned.revision).toBe(beforeReturn.revision + 1);
+      expect(returned.receipts.commands.at(-1)?.operation.kind).toBe('RETURN');
+    } else await click(page,'[data-route-choice="return"]');
+    await page.locator('nav [data-tab="explore"]').click();
     const base=await stored(page);expect(base.story!.results.NBO_RETURN).toBeTruthy();
     const world=projectNecromanceWorld(base);
     if(world.reportAvailable){

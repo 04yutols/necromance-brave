@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-26-ur14-map-field-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-27-ur14-terrain-map-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,12 +29,12 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-拠点を起点に、マップで出発、現地の調査と分岐、戦闘後の探索再開、帰還成果と再出撃までiPhone Safariで再確認する。初見・戦術・長時間の評価も続ける
+iPhone Safariで地形図から出発し、調査による分岐、寄り道と戦闘後の探索、帰路表示と帰還、再出撃までを確認する。初見・戦術・長時間の評価も続ける
 
 残件:
 
 - 拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する
-- マップと現地探索の修正版で、行き先と寄り道を選ぶ理由、調査で道が開いたこと、戦闘後に探索へ戻れることをiPhone Safariで再確認する
+- 地形図で行き先と寄り道を選ぶ理由が伝わるか、調査で分岐が現れたことに気づくか、戦闘後の探索再開と帰路が分かるかをiPhone Safariで再確認する
 - iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する
 - 専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する
 - 物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける
@@ -50,6 +50,7 @@
 - [evidence/ui-renewal-2026-11-24/ur-14/hub-01/verification.json](evidence/ui-renewal-2026-11-24/ur-14/hub-01/verification.json)
 - [evidence/ui-renewal-2026-11-26/ur-14/map-field-01/review.md](evidence/ui-renewal-2026-11-26/ur-14/map-field-01/review.md)
 - [evidence/ui-renewal-2026-11-26/ur-14/map-field-01/verification.json](evidence/ui-renewal-2026-11-26/ur-14/map-field-01/verification.json)
+- [evidence/ui-renewal-2026-11-27/ur-14/terrain-map-01/review.md](evidence/ui-renewal-2026-11-27/ur-14/terrain-map-01/review.md)
 
 ## 判定の範囲
 
