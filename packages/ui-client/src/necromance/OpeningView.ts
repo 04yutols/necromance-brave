@@ -6,7 +6,7 @@ import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, proje
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
-import { departureTerrainMap, openingTerrainAvailable } from './OpeningTerrainMap.js';
+import { departureTerrainMap, nearbyTerrainMap, openingTerrainAvailable, streetExploration, visitedStreetProgress } from './OpeningTerrainMap.js';
 import {equipmentPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
@@ -561,7 +561,9 @@ function departureMap(save: NecromanceSave, values: Selections) {
       save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
   }));
   const destination = pins.find(pin => pin.id === selected?.id);
-  const departureActions = choices.filter(choice => !isDepartureDestination(choice)).map(choice => {
+  const beginChoice = choices.find(choice => choice.id === 'begin');
+  const begin = beginChoice && { label: beginChoice.label, description: beginChoice.description, reason: unavailable(save, beginChoice.operation) };
+  const departureActions = choices.filter(choice => choice !== beginChoice && !isDepartureDestination(choice)).map(choice => {
     const reason = unavailable(save, choice.operation);
     return `<div><button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
       <p>${esc(reason || choice.description)}</p></div>`;
@@ -585,7 +587,8 @@ function departureMap(save: NecromanceSave, values: Selections) {
   const html = `<section class="nc-departure-map" aria-label="マップ">
     <div class="nc-departure-terrain">
       <div class="nc-terrain-heading"><small>魔界縁辺</small><h2>王都への道</h2></div>
-      ${departureTerrainMap(save, pins, selected?.id)}
+      ${streetExploration(save, true)}
+      ${departureTerrainMap(save, pins, selected?.id, begin)}
       <div class="nc-terrain-position nc-location"><span><small>現在地</small> <strong data-exploration-location>${esc(progress.location.label)}</strong></span>
         <small>拠点 / 安全点</small></div>
       ${destination ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
@@ -593,6 +596,7 @@ function departureMap(save: NecromanceSave, values: Selections) {
         <p${destination.id === 'campaign-enter' ? ' data-departure-destination' : ''}>${esc(routeDescription(destination.id))}</p>
       </section>` : ''}
     </div>
+    ${begin ? `<p>${esc(begin.reason || begin.description)}</p>` : ''}
     ${destinations.length > 1 && !selected && !selectionReason ? '<p>出発する地点を選んでください。</p>' : ''}
     ${destination?.id !== 'campaign-enter' && pins.some(pin => pin.id === 'campaign-enter') ?
       `<p class="nc-terrain-resume" data-departure-destination>${esc(routeDescription('campaign-enter'))}</p>` : ''}
@@ -613,12 +617,10 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     save.campaign.depth === save.combat.depth : save.story?.encounters[lastBattle.encounterId]?.siteId === save.expedition.siteId);
   const resultHtml = sameSite ? battleResultView(lastBattle, save) : '';
   if (save.campaign?.active) return campaignExploration(save, button, resultHtml, storyHtml);
-  const progress = getNecromanceOpeningProgress(save), choices = explorationChoices(save).filter(choice => choice.id !== 'B0');
-  if (progress.location.id === 'D1_STREET') {
-    // Match the direction of the four paths shown over the street.
-    const layout = ['D1_GATE', 'D1_SIDE_SHELL', 'D1_SIDE_WISP', 'D1_SAFE'];
-    choices.sort((a, b) => layout.indexOf(a.id) - layout.indexOf(b.id));
-  }
+  const progress = getNecromanceOpeningProgress(save);
+  const inlineMap = progress.location.id === 'D1_STREET';
+  const choices = explorationChoices(save).filter(choice => choice.id !== 'B0' &&
+    (!inlineMap || (choice.operation.kind !== 'OPENING_MOVE' && choice.id !== 'SURVEY_STREET')));
   const nextChoiceId = recommendedExplorationChoice(save, choices)?.id;
   const routes: RouteChoiceItem[] = choices.map(item => {
     const preview = explorationPreview(save, item.operation);
@@ -653,7 +655,10 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     (progress.location.safe?'<p class="nc-advice">ここは安全点です。準備で回復・編成できます。移動や再読込だけでは回復しません。</p>':'');
   return AbyssDescentComponent.render({siteId:progress.location.id,location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     scenery:sceneryBanner(save),observation,
-    party,routes,knownMap:openingTerrainAvailable(save, progress),contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
+    party,routes,knownMap:openingTerrainAvailable(save, progress),
+    terrain: inlineMap ? nearbyTerrainMap(save, { scope: 'street', inline: true }) : '',
+    terrainProgress: visitedStreetProgress(save, progress.location.id),
+    contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
 }
 
 export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save)) {

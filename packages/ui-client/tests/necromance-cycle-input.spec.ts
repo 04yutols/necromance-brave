@@ -25,9 +25,11 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
   const before=await stored(page),target=page.locator('[data-route-choice="'+id+'"]').first();
   await expect(target).toHaveJSProperty('tagName','BUTTON');
   const fromMap = await target.getAttribute('data-map-destination');
+  const fromStreet = await target.getAttribute('data-map-route');
   if(key){await target.focus();await page.keyboard.press(key);}else await target.click();
-  if (fromMap) {
-    const departure = page.getByRole('button', { name: '出発する', exact: true });
+  if (fromMap || fromStreet) {
+    const departure = fromMap ? page.getByRole('button', { name: '出発する', exact: true }) :
+      page.locator(`[data-confirm-route="${id}"]`);
     if (key) await departure.press(key);
     else await departure.click();
   }

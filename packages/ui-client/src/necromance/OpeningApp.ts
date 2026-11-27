@@ -712,61 +712,72 @@ function travelChoice(current: NecromanceSave, id: string) {
   return explorationChoices(current).find(item => item.id === id && item.operation.kind === 'OPENING_MOVE');
 }
 
-function travelDetail(current: NecromanceSave, id: string) {
+function travelDetail(current: NecromanceSave, id: string, inline = false) {
   const choice = travelChoice(current, id);
   if (!choice) return;
   const preview = explorationPreview(current, choice.operation);
   const currentLocation = getNecromanceOpeningProgress(current).location.label;
-  const label = current.expedition.siteId === 'B0' ? '出発する' : 'ここへ進む';
+  const label = inline ? choice.title + 'へ進む' : current.expedition.siteId === 'B0' ? '出発する' : 'ここへ進む';
   const elapsed = preview.ticks === null ? '' : preview.ticks === 0 ? '経過なし' : '+' + preview.ticks + ' tick';
   return { title: choice.title, html: `
-    <dl>
+    ${inline ? (elapsed ? `<p>世界時間 ${elapsed}</p>` : '') : `<dl>
       <div><dt>出発地点</dt><dd>${esc(currentLocation)}</dd></div>
       ${elapsed ? `<div><dt>世界時間</dt><dd>${elapsed}</dd></div>` : ''}
-    </dl>
+    </dl>`}
     <p>${esc(choice.description)}</p>
     ${preview.reason ? `<p>${esc(preview.reason)}</p>` :
       `<button type="button" data-confirm-route="${esc(choice.id)}">${label}</button>`}` };
 }
 
-function handleNearbyMap(current: NecromanceSave, sheet: BottomSheetComponent, target: HTMLButtonElement) {
-  const dialog = sheet.getElement();
+function handleNearbyMap(current: NecromanceSave, target: HTMLButtonElement, sheet?: BottomSheetComponent) {
   const map = target.closest<HTMLElement>('[data-nearby-terrain]');
   if (!map) return false;
+  const inline = !sheet;
+  const paint = (review: NonNullable<Parameters<typeof nearbyTerrainMap>[1]>, focus: string) => {
+    const html = nearbyTerrainMap(current, { ...review, inline });
+    if (sheet) {
+      sheet.setContent(html);
+      sheet.getElement().querySelector<HTMLElement>(focus)?.focus();
+    } else {
+      map.outerHTML = html;
+      root.querySelector<HTMLElement>('[data-field-terrain] ' + focus)?.focus();
+    }
+  };
   const scope = map.dataset.nearbyTerrain === 'street' ? 'street' : 'region';
   const returning = map.querySelector('[data-terrain-return]')?.getAttribute('aria-pressed') === 'true';
   if (target.dataset.mapRoute) {
-    const detail = travelDetail(current, target.dataset.mapRoute);
+    const detail = travelDetail(current, target.dataset.mapRoute, inline);
     if (detail) {
-      sheet.setContent(nearbyTerrainMap(current, { scope, route: { id: target.dataset.mapRoute, ...detail } }));
-      dialog.querySelector<HTMLElement>('[data-route-review]')?.focus();
+      paint({ scope, route: { id: target.dataset.mapRoute, ...detail } }, '[data-route-review]');
     }
     return true;
   }
   if (target.dataset.nearbyMapBack) {
-    sheet.setContent(nearbyTerrainMap(current, { scope }));
-    dialog.querySelector<HTMLElement>(`[data-map-route="${CSS.escape(target.dataset.nearbyMapBack)}"]`)?.focus();
+    paint({ scope }, `[data-map-route="${CSS.escape(target.dataset.nearbyMapBack)}"]`);
     return true;
   }
   const nextScope = target.dataset.terrainScopeChoice;
   if (nextScope === 'region' || nextScope === 'street') {
-    sheet.setContent(nearbyTerrainMap(current, { scope: nextScope, returning }));
-    dialog.querySelector<HTMLElement>(`[data-terrain-scope-choice="${nextScope}"]`)?.focus();
+    paint({ scope: nextScope, returning }, `[data-terrain-scope-choice="${nextScope}"]`);
     return true;
   }
   if ('terrainReturn' in target.dataset) {
-    sheet.setContent(nearbyTerrainMap(current, { scope: returning ? scope : undefined, returning: !returning }));
-    dialog.querySelector<HTMLElement>('[data-terrain-return]')?.focus();
+    paint({ scope: returning ? scope : undefined, returning: !returning }, '[data-terrain-return]');
+    return true;
+  }
+  if (inline && target.dataset.confirmRoute) {
+    const choice = travelChoice(current, target.dataset.confirmRoute);
+    if (choice) void commit(choice.operation);
     return true;
   }
   if ('confirmMapReturn' in target.dataset || 'terrainSurvey' in target.dataset) {
     const survey = 'terrainSurvey' in target.dataset;
     const choice = explorationChoices(current).find(item => item.id === (survey ? 'SURVEY_STREET' : 'return'));
     if (choice) {
-      sheet.close(false);
+      sheet?.close(false);
       detailSheet = undefined;
       void commit(choice.operation).then(committed => {
-        if (!survey || !committed || !save || tab !== 'explore' || save.revision !== current.revision + 1) return;
+        if (inline || !survey || !committed || !save || tab !== 'explore' || save.revision !== current.revision + 1) return;
         const opener = root.querySelector<HTMLElement>('[data-open-known-map]');
         if (opener) openDetail(opener, '周辺マップ', nearbyTerrainMap(save, { scope: 'street' }));
       });
@@ -809,7 +820,7 @@ root.addEventListener('click', event => {
       void resumeSession();
       return;
     }
-    if (tab === 'explore' && handleNearbyMap(save, detailSheet, target)) return;
+    if (tab === 'explore' && handleNearbyMap(save, target, detailSheet)) return;
     if (target.dataset.confirmRoute) {
       const choice = travelChoice(save, target.dataset.confirmRoute);
       if (choice) {
@@ -861,13 +872,14 @@ root.addEventListener('click', event => {
     }
   }
   if (tab === 'explore' && !battleActive() && !save.campaign?.active) {
+    if (handleNearbyMap(save, target)) return;
     if (target.dataset.routeDetail) {
       const route = travelDetail(save, target.dataset.routeDetail);
       if (route) openDetail(target, route.title, route.html);
       return;
     }
     if ('openKnownMap' in target.dataset) {
-      const map = nearbyTerrainMap(save);
+      const map = nearbyTerrainMap(save, { scope: target.dataset.openKnownMap === 'street' ? 'street' : undefined });
       if (map) openDetail(target, '周辺マップ', map);
       return;
     }

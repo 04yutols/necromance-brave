@@ -26,6 +26,8 @@ export interface AbyssDescentProps {
   party: ExpeditionUnit[];
   routes: RouteChoiceItem[];
   knownMap: boolean;
+  terrain: string;
+  terrainProgress: string;
   observation: string;
   contextHtml: string;
   resultHtml?: string;
@@ -79,7 +81,8 @@ export class AbyssDescentComponent {
         <section class="nc-choice-group" aria-label="身体の扱い"><h2>身体の扱い</h2><div class="nc-choice-list">${bodyChoices.map(renderChoice).join('')}</div></section>` :
         `<div class="nc-field-bar"><div><p>${position}</p><p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}</p></div>${map}</div>
           ${props.observation ? `<p class="nc-field-context" data-field-observation>${esc(props.observation)}</p>` : ''}
-          ${this.landscape(props.siteId, props.scenery, markers.map(renderChoice).join(''))}`}
+          ${props.terrain || this.landscape(props.siteId, props.scenery, markers.map(renderChoice).join(''))}
+          ${props.terrainProgress}`}
       ${props.resultHtml??''}
       ${returnAction ? `<div class="nc-field-return">${renderChoice(returnAction)}${props.worldHtml}</div>` : props.worldHtml}
       ${props.storyHtml}

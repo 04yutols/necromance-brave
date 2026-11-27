@@ -19,9 +19,15 @@ export const mapDeparture = '[data-primary-action="depart-map"]';
 export async function routeCommitSelector(page: Page, id: string) {
   const selector = `[data-route-choice="${id}"]`;
   const target = page.locator(selector);
-  if (!await target.getAttribute('data-map-destination')) return selector;
-  await target.click();
-  return mapDeparture;
+  if (await target.getAttribute('data-map-destination')) {
+    await target.click();
+    return mapDeparture;
+  }
+  if (await target.getAttribute('data-map-route')) {
+    await target.click();
+    return `[data-confirm-route="${id}"]`;
+  }
+  return selector;
 }
 export const route = async (page: Page, id: string) => commit(page, await routeCommitSelector(page, id));
 export async function battleCommandSelector(page: Page, id: string, targetId: string) {

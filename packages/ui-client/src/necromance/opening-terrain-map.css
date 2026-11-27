@@ -81,6 +81,11 @@
   border: 1.5px solid currentColor; transform: rotate(45deg);
 }
 #nb-opening [data-safe] .nc-terrain-mark::before { transform: none; }
+#nb-opening [data-terrain-visited]:not([aria-pressed="true"]) .nc-terrain-mark::before { background: currentColor; }
+#nb-opening .nc-terrain-pin:is([data-terrain-survey],[data-terrain-start]):enabled .nc-terrain-mark {
+  border-color: #fff4d3; background: #e6c289; color: #30281c; box-shadow: 0 0 0 3px #e4c18b6e;
+}
+#nb-opening .nc-terrain-pin:is([data-terrain-survey],[data-terrain-start]):enabled strong { color: #30281c; background: #e6c289; }
 #nb-opening .nc-terrain-pin[aria-current="location"] .nc-terrain-mark {
   border: 2px solid var(--terrain-green); color: var(--terrain-green); box-shadow: 0 0 0 3px #142b21ab;
 }
@@ -132,3 +137,21 @@
   #nb-opening .nc-terrain-mark { display: none; }
   #nb-opening .nc-terrain-pin[aria-pressed="true"] { border-color: var(--terrain-gold); }
 }
+
+#nb-opening .nc-terrain-progress {
+  display: grid; gap: 4px;
+  padding: 8px 10px; border: 1px solid #637467; border-radius: 7px;
+  background: #202d26; color: #f2ead5; overflow-wrap: anywhere;
+}
+#nb-opening :is(.nc-terrain-review,.nc-departure-terrain) .nc-terrain-progress { border: 0; border-radius: 0; }
+#nb-opening .nc-terrain-progress > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+#nb-opening .nc-terrain-progress b { color: #f0d095; }
+#nb-opening .nc-terrain-progress p,
+#nb-opening .nc-terrain-progress span { margin: 0; color: #cbd5c0; font-size: .75rem; }
+#nb-opening .nc-terrain-progress progress { width: 100%; height: .45rem; accent-color: #f0d095; }
+#nb-opening .nc-terrain-progress button { min-height: 44px; justify-self: start; }
+#nb-opening [data-field-terrain] .nc-terrain-board { --terrain-height: clamp(222px, 36dvh, 320px); }
+#nb-opening [data-field-terrain] [data-confirm-route] {
+  min-height: 44px; background: #f0d095; color: #182126; font-weight: 700;
+}
+#nb-opening .nc-terrain-hint { margin: 0; padding: 7px 10px 8px; color: #cbd5c0; font-size: .75rem; }

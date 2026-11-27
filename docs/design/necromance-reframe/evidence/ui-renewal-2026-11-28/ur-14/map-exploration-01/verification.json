@@ -1,0 +1,29 @@
+{
+  "scope": "OPENING_MAP_VISITS_AND_REDEPARTURE_BROWSER_REGRESSION",
+  "date": "2026-11-28",
+  "buildPassed": true,
+  "provenancePassed": true,
+  "finalChromiumExploration": {
+    "startTime": "2026-11-27T16:45:54.739Z",
+    "duration": 67753.961,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalWebKitExploration": {
+    "passed": 2,
+    "viewports": [
+      "320x568",
+      "390x844"
+    ]
+  },
+  "chromiumRelatedRegression": {
+    "passed": 8,
+    "suites": [
+      "cycle-input",
+      "natural-play"
+    ]
+  },
+  "physicalIPhone": "NOT_EXECUTED"
+}
