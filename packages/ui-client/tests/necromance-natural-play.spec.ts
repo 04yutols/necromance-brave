@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_BOARD_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_FLOW_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
@@ -61,11 +61,6 @@ class VisiblePlayer {
   async explore(value: string) {
     const regions = this.page.locator('[data-map-level="world"] [data-map-region]');
     if (await regions.count()) await this.click(value === 'campaign-enter' ? regions.last() : regions.first());
-    if (value === 'begin') {
-      await this.click(this.page.locator('[data-map-area-intro]'));
-      await this.click(this.page.locator('[data-primary-action="begin"]'));
-      return;
-    }
     const target = this.page.locator(`[data-route-choice="${value}"], [data-run="${value}"]`);
     const fromMap = await target.getAttribute('data-map-destination');
     await this.click(target);
@@ -195,7 +190,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
-    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BOARD_VERSION);
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_FLOW_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);
@@ -211,8 +206,6 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(settings.getByRole('button', { name: '冒険を再開' }));
     await expect(settings).toHaveCount(0);
     expect(decodeNecromanceSave(await durable(page)).world?.manualPause).toBe(false);
-    await player.click(tab(page, '探索'));
-    await player.explore('begin');
     await player.readStory();
 
     player.section = 'first-encounter';
@@ -293,12 +286,12 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       player.section='guardian';
       await player.explore('board-deepest');
     }
-    await player.explore('OBSERVE_REMAINS');
-    await player.explore('LOOK_AROUND');
-    await player.explore('CONFIRM_PASSAGE');
+    await expect(page.locator('[data-district-clues]')).toHaveText('崩落街道を突破');
+    await expect(button(page, /亡骸を調べる|周囲を見渡す|街道の先を確かめる/)).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath('guardian-clear.png') });
 
     player.section = 'return';
-    await player.explore('return');
+    await player.explore('board-exit');
     const returnedRaw = await durable(page);
     const returned = decodeNecromanceSave(returnedRaw);
     const journey = projectNecromanceResults(returned).journeys.at(-1)!;
@@ -307,8 +300,10 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     const heroId = returned.identity.protagonistId;
     const heroRecovery = journey.baseRecovery?.find(entry => entry.ownerId === heroId);
     expect(heroRecovery?.after).toEqual(returned.inventory.resourcesByOwner[heroId]);
-    await player.click(button(page, '今回の成果・消耗を確認'));
     const result = page.getByRole('region', { name: '冒険リザルト' });
+    await expect(result).toBeVisible();
+    await expect(result).toContainText('崩落街道を突破しました。');
+    await expect(button(page, '次のエリアを選ぶ')).toBeVisible();
     await expect(result.locator('[data-base-recovered]')).toBeVisible();
     await expect(result.locator('[data-result-wallet]')).toContainText('収入 +' + journey.colGained + ' Col');
     await player.click(result.locator('[data-journey-detail] > summary'));
@@ -317,6 +312,10 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     }
     expect(await durable(page)).toBe(returnedRaw);
     await page.screenshot({ path: info.outputPath('return-results.png') });
+    await player.click(button(page, '次のエリアを選ぶ'));
+    await expect(page.locator('[data-map-level="region"] [data-route-choice="campaign-enter"]')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'エリアに入る', exact: true })).toBeDisabled();
+    expect(await durable(page)).toBe(returnedRaw);
     await player.click(tab(page, '依頼'));
     await player.select('依頼のカテゴリ', { label: '見聞きした物語' });
     await player.click(run(page, 'open-story'));
@@ -369,6 +368,13 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await writeFile(info.outputPath('checkpoint.json'), raw + '\n');
     await writeFile(info.outputPath('commands.json'), JSON.stringify({ initial: final.receipts.initial, commands: final.receipts.commands }, null, 2) + '\n');
     await page.screenshot({ path: info.outputPath('redeployed.png') });
+    if (!route.branch) {
+      await player.explore('return');
+      await player.click(tab(page, '探索'));
+      await openNextArea(player);
+      await expect(page.locator('main[data-screen="explore"]')).toBeVisible();
+      expect(decodeNecromanceSave(await durable(page)).campaign?.active).toBe(true);
+    }
     await page.waitForTimeout(700);
   } finally {
     try{await writeFile(info.outputPath('last-save.json'),await durable(page));await page.screenshot({path:info.outputPath('last-frame.png')});}catch{}
@@ -379,3 +385,12 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
   }
   await writeFile(info.outputPath('journey.json'), JSON.stringify(summary, null, 2) + '\n');
 });
+
+async function openNextArea(player: VisiblePlayer) {
+  const { page } = player;
+  const regions = page.locator('[data-map-level="world"] [data-map-region]');
+  if (await regions.count()) await player.click(regions.last());
+  await expect(button(page, '幽霊都市への連絡路を開く')).toHaveCount(0);
+  await expect(page.locator('[data-route-choice="campaign-enter"]')).toBeVisible();
+  await player.explore('campaign-enter');
+}

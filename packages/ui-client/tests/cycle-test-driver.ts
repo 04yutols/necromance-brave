@@ -83,7 +83,13 @@ export async function finish(p:Page){for(let i=0;i<100;i++){
  if(s.combat!.phase==='SETTLED'){expect(s.combat!.outcome).toBe('VICTORY');await expect(p.locator('[data-screen="explore"]')).toBeVisible();return;}
  const op=chooseOpeningAuditInput(s);if(op.kind!=='ACT_TACTICAL')throw new Error('Expected a public-state hero decision');await commit(p,await battleCommandSelector(p,op.abilityId,op.targetId));
 }throw new Error('Battle did not settle within 100 hero opportunities');}
-export async function first(p:Page){await tab(p,'explore').click();for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await route(p,id);}
+export async function first(p:Page){
+  await tab(p,'explore').click();
+  await openMapRegion(p);
+  if (await p.locator('[data-map-area-intro]').count()) await route(p,'begin');
+  await route(p,'D1_ENTRY');
+  await route(p,'NBO_ENCOUNTER_FIRST');
+}
 export async function evidence(p:Page,info:TestInfo,scope:string,data:unknown){const saved=await raw(p);decodeNecromanceSave(saved);await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:JSON.parse(saved)},null,2)+'\n');await p.screenshot({path:info.outputPath('screen.png')});}
 /** Deliberate isolation/fault harness only; never use for a visible-start journey. */
 export async function restoreRecord(p:Page,value:StoredNecromance){await p.evaluate(({database,value})=>new Promise<void>((resolve,reject)=>{

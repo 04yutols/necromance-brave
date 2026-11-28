@@ -40,3 +40,10 @@ export const necromanceOpeningBoardRules = {
 } as const;
 
 export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = necromanceOpeningBoardRules.tiles;
+
+export const necromanceOpeningFlowRules = {
+  entryPurpose: 'NBO_BEGIN',
+  aftermath: ['NBO_REMNANT', 'NBO_BANDIT', 'NBO_PASSAGE'],
+  passagePrerequisite: 'NBO_GUARDIAN_DEFEATED',
+  victoryExit: 'exit',
+} as const;

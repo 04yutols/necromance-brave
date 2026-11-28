@@ -1,5 +1,5 @@
 import { NecromanceOpeningRules, NecromanceRegionalRules } from '@necromance/cardinal-engine';
-import { getNecromanceOpeningProgress } from '@necromance/core-runtime';
+import { getNecromanceOpeningProgress, hasNecromanceOpeningFlow } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { explorationChoices, openingAreaName } from './OpeningChoices.js';
@@ -89,7 +89,7 @@ export function departureTerrainMap(save: NecromanceSave, destinations: readonly
   }
   const edges: Edge[] = [];
   const entry = opening.edges.find(edge => edge.a === 'B0' && edge.b === 'D1_ENTRY');
-  if (showOpening && entry && save.story?.facts[entry.requiresFact] && pins.some(pin => pin.id === 'D1_ENTRY')) {
+  if (showOpening && entry && (hasNecromanceOpeningFlow(save) || save.story?.facts[entry.requiresFact]) && pins.some(pin => pin.id === 'D1_ENTRY')) {
     edges.push({ a: 'B0', b: 'D1_ENTRY' });
   }
   if (showOpening && pins.some(pin => pin.id === 'campaign-enter')) edges.push({ a: 'B0', b: 'campaign-enter' });

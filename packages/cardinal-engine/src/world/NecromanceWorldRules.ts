@@ -9,12 +9,15 @@ export const NECROMANCE_WORLD_VERSION = 'NB-WORLD-1.0.0';
 export const NECROMANCE_SUPPLY_CONTACT_VERSION = 'NB-SUPPLY-CONTACT-1.0.0';
 export const NECROMANCE_OPENING_CYCLE_VERSION = 'NB-SUPPLY-CONTACT-1.1.0';
 export const NECROMANCE_OPENING_BOARD_VERSION = 'NB-SUPPLY-CONTACT-1.2.0';
+export const NECROMANCE_OPENING_FLOW_VERSION = 'NB-SUPPLY-CONTACT-1.3.0';
+export const isNecromanceOpeningBoardVersion = (version: string) =>
+  version === NECROMANCE_OPENING_BOARD_VERSION || version === NECROMANCE_OPENING_FLOW_VERSION;
 export const isNecromanceSupplyContactVersion = (version: string) =>
-  version === NECROMANCE_SUPPLY_CONTACT_VERSION || version === NECROMANCE_OPENING_CYCLE_VERSION || version === NECROMANCE_OPENING_BOARD_VERSION;
+  version === NECROMANCE_SUPPLY_CONTACT_VERSION || version === NECROMANCE_OPENING_CYCLE_VERSION || isNecromanceOpeningBoardVersion(version);
 export const isNecromanceWorldVersion = (version: string) =>
   version === NECROMANCE_WORLD_VERSION || isNecromanceSupplyContactVersion(version) || isNecromanceCampaignVersion(version);
 export const hasNecromanceCycleRewards = (version: string) =>
-  version === NECROMANCE_OPENING_CYCLE_VERSION || version === NECROMANCE_OPENING_BOARD_VERSION || hasNecromanceCampaignCycle(version);
+  version === NECROMANCE_OPENING_CYCLE_VERSION || isNecromanceOpeningBoardVersion(version) || hasNecromanceCampaignCycle(version);
 
 export const necromanceSupplyContactRules = { purchaseTicks: 1, treatmentTicks: 2 } as const;
 

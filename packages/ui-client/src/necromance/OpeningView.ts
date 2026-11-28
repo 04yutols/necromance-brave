@@ -545,7 +545,7 @@ function campaignExploration(save: NecromanceSave, button: Button, resultHtml: s
 
 function openingAreaProgressView(save: NecromanceSave) {
   const board = getNecromanceOpeningBoard(save);
-  if (board) return `<p data-district-clues>${board.unlocked ? '最奥開通' : '最奥への手掛かり ' + board.clues.length + ' / ' + board.requiredClues}</p>`;
+  if (board) return `<p data-district-clues>${board.cleared ? '突破済み' : board.unlocked ? '最奥開通' : '最奥への手掛かり ' + board.clues.length + ' / ' + board.requiredClues}</p>`;
   const { done, total } = openingAreaProgress(save);
   return `<div class="nc-area-progress" data-area-progress>
     <span>エリア探索率</span><strong>${Math.round(100 * done / total)}%</strong>
@@ -565,12 +565,13 @@ function departureMap(save: NecromanceSave, values: Selections) {
         <small>拠点 / 安全点</small></div>
     </div>${worldEntry(save, 'map')}</section>`, primaryAction: undefined };
   const choices = explorationChoices(save);
+  const board = getNecromanceOpeningBoard(save);
   const continuation = save.campaign && campaignMapRegion(save.campaign.connectedThrough);
   const openingRegion = region.id === openingRegionId;
   const destinations = choices.filter(choice => isDepartureDestination(choice) &&
     (choice.id === 'campaign-enter' ? continuation?.id === region.id : openingRegion));
   const selected = values.mapDestination ? destinations.find(choice => choice.id === values.mapDestination) :
-    destinations.length === 1 ? destinations[0] : undefined;
+    destinations.length === 1 && !board?.unitedFlow ? destinations[0] : undefined;
   const beginChoice = openingRegion ? choices.find(choice => choice.id === 'begin') : undefined;
   const begin = beginChoice && { label: beginChoice.label, description: beginChoice.description, reason: unavailable(save, beginChoice.operation) };
   const introSelected = begin && values.mapDestination === 'D1_ENTRY';
@@ -581,13 +582,13 @@ function departureMap(save: NecromanceSave, values: Selections) {
   const equipment = save.inventory.equipment;
   const weapon = equipment?.items.find(item => item.id === equipment.equipped.WEAPON);
   const routeDescription = (id: string) => id === 'campaign-enter' && save.campaign ?
-    '連絡路の深度 ' + save.campaign.connectedThrough + ' から再開' :
-    progress.complete ? '王都の入口を再訪。街道や見つけた横道へ。' :
+    board?.unitedFlow && save.campaign.connectedThrough === 1 ? '崩落街道の先に開いた道。' : '連絡路の深度 ' + save.campaign.connectedThrough + ' から再開' :
+    board?.unitedFlow ? '王都の入口から崩落街道を探索する。' : progress.complete ? '王都の入口を再訪。街道や見つけた横道へ。' :
     save.story?.results.NBO_FIRST ? '街道の調査を続ける。' : '王都の入口から崩れた街道へ。';
 
   const pins = destinations.map(destination => ({
     id: destination.id, name: destination.id === 'D1_ENTRY' ? openingAreaName + ' · ' + destination.title : departureDestinationTitle(save, destination),
-    status: destination.id === 'campaign-enter' ? '確保済み' :
+    status: destination.id === 'campaign-enter' ? board?.unitedFlow && save.campaign?.connectedThrough === 1 ? '出発可能' : '確保済み' :
       save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
   }));
   const destination = pins.find(pin => pin.id === selected?.id);
@@ -654,7 +655,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   const choices = explorationChoices(save).filter(choice => choice.id !== 'B0');
   const board = getNecromanceOpeningBoard(save);
   if (board?.current && !progress.pendingAcquisitions.length) {
-    const events = choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
+    const events = board.unitedFlow ? [] : choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
     const returnChoice = choices.find(choice => choice.id === 'return');
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
       ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause))}
@@ -843,9 +844,10 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
     </section>`:'';
   const choosingBody = tab === 'explore' && progress.pendingAcquisitions.length > 0;
+  const showingJourney = board?.unitedFlow && tab === 'quests' && values.questCategory === 'results';
   const compactStageTitle = tab === 'roster' || choosingBody;
   const returnOnHome = tab === 'home' && atDepartureHub(save) && results.journeys.length > 0 && notice.startsWith('拠点へ帰還しました。');
-  const visibleNotice = returnOnHome || choosingBody && notice.startsWith('勝利') ? '' : notice;
+  const visibleNotice = returnOnHome || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
   const bindingResult = tab === 'explore' && results.lastBattle ? bindingResultView(results.lastBattle, save) : '';
 
   // primaryAction のコマンド登録
@@ -861,8 +863,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     primaryAction,
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
       <header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
-        ${tab === 'prep' || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
-        <h1 tabindex="-1" class="nb-stage-title">${tab === 'roster' ? '死霊の編成' : tab === 'prep' ? facilityTitles[facility] : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
+        ${tab === 'prep' || showingJourney || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
+        <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? '冒険の成果' : tab === 'roster' ? '死霊の編成' : tab === 'prep' ? facilityTitles[facility] : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
         ${tab === 'prep' ? facilityNavigation(facility) : ''}
       </header>
       <div role="status" class="no-notice" ${visibleNotice ? '' : 'hidden'}>${esc(visibleNotice)}</div>

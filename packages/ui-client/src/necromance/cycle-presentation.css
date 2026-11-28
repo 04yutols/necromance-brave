@@ -320,6 +320,8 @@
   gap:.3rem;
 }
 #nb-opening .nc-journey-next button { min-height:44px; padding-inline:.2rem; }
+#nb-opening .nc-journey-next:has([data-journey-continue]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#nb-opening .nc-journey-next [data-journey-continue] { grid-column:1/-1; background:#dcb876; color:#2c211a; font-weight:700; }
 #nb-opening .nc-choice-list { gap:8px; }
 #nb-opening button.nc-choice { border-radius:6px; background:#1a2c31; padding:10px; gap:5px; }
 #nb-opening .nc-choice strong { font-size:0.9375rem; }

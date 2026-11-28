@@ -905,14 +905,12 @@ test('a second tab reloads the durable save after a write conflict', async ({ co
   await other.goto('/necromance-opening.html');
   await tab(other, 'explore').click();
   await tab(page, 'explore').click();
-  await chooseRoute(page, 'begin');
-  await expect(page.locator('[data-route-choice="D1_ENTRY"]')).toBeVisible();
-  await chooseRoute(other, 'begin');
+  await chooseRoute(page, 'D1_ENTRY');
+  await expect(page.locator('[data-route-choice="board-wolf"]')).toBeVisible();
+  await chooseRoute(other, 'D1_ENTRY');
   await expect(other.getByText('別のタブで進行が更新されました。')).toBeVisible();
   await other.getByRole('button', { name: '保存を読み直す' }).click();
-  await expect(other.locator('[data-map-level="world"]')).toBeVisible();
-  await openMapRegion(other);
-  await expect(other.locator('[data-route-choice="D1_ENTRY"]')).toBeVisible();
+  await expect(other.locator('[data-route-choice="board-wolf"]')).toBeVisible();
   expect((await stored(other)).revision).toBe(1);
 });
 

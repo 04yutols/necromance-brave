@@ -1,0 +1,14 @@
+{
+  "scope": "DEPTH_ONE_AREA_DEPARTURE_CLEAR_RETURN_AND_CONTINUATION",
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.3.0",
+  "coreTests": { "passed": 290, "failed": 0 },
+  "executionApiTests": { "passed": 11, "failed": 0 },
+  "checked": [
+    "初回のエリア選択で出発目的と到着を同時に確定する",
+    "番獣との戦闘で勝ったときに物語の既存記録が付き、盤面の街道出口が開く",
+    "帰還結果で次の出発先を開き、既存の連絡路へ進む",
+    "従来の手動調査ルートを保存から再生し、前の盤面を進行状態ごと更新できる",
+    "撃破後に先に拠点へ帰っていた旧保存では、未観測の遭遇を捏造せず通路の開通を引き継ぐ"
+  ],
+  "pending": ["物理iPhone Safariでの再試遊"]
+}

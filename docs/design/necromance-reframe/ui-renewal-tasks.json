@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-28-ur14-depth-one-board-production-1",
+  "revision": "2026-11-28-ur14-depth-one-area-flow-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1522,6 +1522,7 @@
         "docs/specs/necromance_provenance_registry.json",
         "packages/cardinal-engine/src/",
         "packages/core-runtime/src/",
+        "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts",
         "packages/ui-client/",
         "scripts/",
         "docs/design/necromance-reframe/ui-renewal-progress.md",
@@ -1578,7 +1579,8 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-polish-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-keys-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-open-01/verification.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-production-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-production-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-area-flow-01/verification.json"
       ],
       "remaining": [
         "拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する",
@@ -1588,7 +1590,7 @@
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "通常版の崩落街道をiPhone Safariで再試遊し、現在地と進路の見やすさ、別の道を選ぶ理由、出撃をまたいで最奥へ届く手応えを確認する"
+      "nextAction": "通常版の崩落街道をiPhone Safariで再試遊し、エリアを選んで出発し、番獣戦と帰還成果を経て次のエリアを選ぶまでのつながりを確認する"
     },
     {
       "id": "UR-15",

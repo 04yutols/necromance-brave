@@ -198,7 +198,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         (mode === 'ACTIVATE' ? '魔神化して使う技を選ぶ' : '解除して使う技を選ぶ') + '</button>' : '<p>行動画面で技を選ぶと確定します。</p>' : ''}`,
     more: ready ? '<button type="button" class="nc-retreat" data-command="retreat">戦闘から撤退する</button>' : '',
   };
-  const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? getNecromanceOpeningProgress(save).location.label :
+  const board = getNecromanceOpeningBoard(save);
+  const boardLocation = board?.unitedFlow && board.tiles.find(tile => tile.id === board.current)?.label;
+  const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? boardLocation || getNecromanceOpeningProgress(save).location.label :
     ctrl.objective === 'RESCUE' ? '救援の検証戦' : '魔神化の検証戦';
   const skillId = selectedValue(skillIds.map(id => [id, abilityName(id)]), choice.battleSkill);
   let skillPanel = '';

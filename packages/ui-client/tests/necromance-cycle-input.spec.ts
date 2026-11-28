@@ -26,8 +26,7 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
   const activate = async (target: ReturnType<Page['locator']>) => key ? target.press(key) : target.click();
   const regions = page.locator('[data-map-level="world"] [data-map-region]');
   if (await regions.count()) await activate(regions.first());
-  if (id === 'begin') await activate(page.locator('[data-map-area-intro]'));
-  const target=page.locator(id === 'begin' ? '[data-primary-action="begin"]' : '[data-route-choice="'+id+'"]').first();
+  const target=page.locator('[data-route-choice="'+id+'"]').first();
   await expect(target).toHaveJSProperty('tagName','BUTTON');
   const fromMap = await target.getAttribute('data-map-destination');
   if(key){await target.focus();await page.keyboard.press(key);}else await target.click();
@@ -43,7 +42,7 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);
   return stored(page);
 }
-async function entry(page:Page){await route(page,'begin');return route(page,'D1_ENTRY');}
+async function entry(page:Page){return route(page,'D1_ENTRY');}
 async function proof(page:Page,info:TestInfo,data:unknown){
   const save=await stored(page);await page.screenshot({path:info.outputPath('screen.png')});
   await writeFile(info.outputPath('proof.json'),JSON.stringify({data,save},null,2)+'\n');
@@ -57,7 +56,9 @@ for(const [width,height] of [[320,568],[390,844]]){
     const title=await page.locator('.nb-stage-title').boundingBox();
     await page.mouse.move(title!.x+8,title!.y+8);await page.mouse.down();await page.waitForTimeout(750);await page.mouse.up();
     expect((await stored(page)).revision).toBe(before.revision);
-    await route(page,'begin','Enter');await route(page,'D1_ENTRY','Space');
+    await page.locator('[data-map-region]').first().press('Enter');
+    expect((await stored(page)).revision).toBe(before.revision);
+    await route(page,'D1_ENTRY','Space');
     await expect(page.getByRole('button',{name:'拠点へ帰還する',exact:true})).toHaveCount(1);
     const returned=await route(page,'return');
     expect(returned.expedition.siteId).toBe('B0');expect(returned.expedition.location).toBe('SAFE');

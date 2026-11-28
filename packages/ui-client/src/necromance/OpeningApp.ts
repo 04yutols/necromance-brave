@@ -1,5 +1,5 @@
-import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { getNecromanceOpeningProgress, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
+import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
@@ -8,7 +8,7 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, openingCommand, openingError, openingReturnStops, unavailable } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
-import { departureRegions, openingRegionId } from './OpeningTerrainMap.js';
+import { campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel } from './WorldPanel.js';
 import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSize } from './PreparationViews.js';
@@ -172,7 +172,8 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
   const inField = save && tab === 'explore' && !atDepartureHub(save);
-  const clock = !inField && !battleActive() && !finishingHit ? save?.world : undefined;
+  const openingResults = save && hasNecromanceOpeningFlow(save) && !save.campaign?.active && tab === 'quests' && values.questCategory === 'results';
+  const clock = !inField && !openingResults && !battleActive() && !finishingHit ? save?.world : undefined;
   const title = '<strong class="nb-zero-header-title">ネクロマンスブレイブ</strong>';
   const identity = clock ?
     `<button type="button" class="nc-clock-entry" data-open-world="clock" aria-haspopup="dialog" aria-label="世界時間 ${clock.tick} tick">
@@ -352,7 +353,11 @@ async function load(restoreFocus = false, backupIndex?: number) {
   recoveryBackups = [];
   render(restoreFocus);
   try {
-    const loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
+    let loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
+    if (loaded?.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION) {
+      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_FLOW_VERSION }));
+      loaded = store.snapshot();
+    }
     delete values.mapDestination;
     delete values.mapDestinationName;
     delete values.mapRegion;
@@ -432,13 +437,14 @@ async function commit(operation?: Operation) {
   let play = false;
   let closedStory = false;
   let reconstructedRoster = false;
+  let firstClearReturn = false;
   let committed = false;
   try {
     if (!operation && !save) {
       entryState = 'starting';
       render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_BOARD_VERSION });
+      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_FLOW_VERSION });
       entryState = 'ready';
       tSaved = performance.now();
       committed = true;
@@ -480,7 +486,12 @@ async function commit(operation?: Operation) {
       }
       const returned = operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
         operation.kind === 'OPENING_BOARD_STEP' && operation.tileId === 'exit';
-      if (returned) tab = 'home';
+      firstClearReturn = returned && hasNecromanceOpeningFlow(before) && !before.story?.results.NBO_RETURN && Boolean(save.story?.results.NBO_RETURN);
+      if (firstClearReturn) {
+        tab = 'quests';
+        values.questCategory = 'results';
+        values.journeyResult = results.read(save).journeys.at(-1)?.id ?? '';
+      } else if (returned) tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
       if(operation.kind==='UPGRADE_EXECUTION'&&hasNecromanceEquipmentSystem(operation.rulesetVersion)&&!before.inventory.equipment){
         tab='prep';values.prepCategory=values.prepCategory === 'forge' ? 'forge' : 'equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
@@ -550,6 +561,7 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
+    if (firstClearReturn) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();
     if (closedStory) {
       const selector = tab === 'quests' ? '[data-run="open-story"]' : '[data-run="local-story"]';
@@ -731,8 +743,10 @@ function travelDetail(current: NecromanceSave, id: string) {
   const choice = travelChoice(current, id);
   if (!choice) return;
   const reason = unavailable(current, choice.operation);
-  const currentLocation = current.campaign?.active ? projectNecromanceCampaign(current).label : getNecromanceOpeningProgress(current).location.label;
-  const stops = choice.operation.kind === 'RETURN' ? openingReturnStops(current) : [];
+  const board = getNecromanceOpeningBoard(current);
+  const boardLocation = board?.unitedFlow && board.tiles.find(tile => tile.id === board.current)?.label;
+  const currentLocation = current.campaign?.active ? projectNecromanceCampaign(current).label : boardLocation || getNecromanceOpeningProgress(current).location.label;
+  const stops = choice.operation.kind === 'RETURN' && !board?.unitedFlow ? openingReturnStops(current) : [];
   const label = choice.operation.kind === 'OPENING_MOVE' ? 'ここへ進む' : choice.label;
   return { title: choice.title, html: `
     <dl>
@@ -860,7 +874,14 @@ root.addEventListener('click', event => {
     delete values.returnToMap;
     delete values.prepReturnToResult;
     if (go !== 'explore' && tab === 'quests' && values.questCategory === 'results') values.prepReturnToResult = '1';
-    if(go==='explore')tab='explore';
+    if(go==='explore'){
+      tab='explore';
+      if ('journeyContinue' in target.dataset && save.campaign) {
+        values.mapRegion = campaignMapRegion(save.campaign.connectedThrough)?.id ?? openingRegionId;
+        delete values.mapDestination;
+        delete values.mapDestinationName;
+      }
+    }
     else if(go==='individual'||go==='formation'){
       tab='roster';values.rosterCategory='all';values.rosterPage='0';
       if(target.dataset.resultItem)selectRosterIndividual(save,target.dataset.resultItem,true);

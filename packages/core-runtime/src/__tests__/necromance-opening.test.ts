@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
   projectNecromanceResults, projectNecromanceStory,
@@ -45,9 +45,10 @@ class Run {
 }
 const rejectsUnchanged = (r: Run, operation: Operation, message: RegExp) => { const before = canonicalJson(r.s); assert.throws(() => r.send(operation), message); assert.equal(canonicalJson(r.s), before); };
 
-test('district entry starts the real encounter and two distinct clues unlock the same sortie through save replay', () => {
+for (const version of [NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION]) test(`district entry and guardian return replay under ${version}`, () => {
+  const unified = version === NECROMANCE_OPENING_FLOW_VERSION;
   const r = new Run();
-  r.s = createNecromanceGame({ ...initial, rulesetVersion: NECROMANCE_OPENING_BOARD_VERSION });
+  r.s = createNecromanceGame({ ...initial, rulesetVersion: version });
   const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
   const board = () => getNecromanceOpeningBoard(r.s)!;
   const wolf = () => {
@@ -63,7 +64,13 @@ test('district entry starts the real encounter and two distinct clues unlock the
     step('refuge');
     r.send({ kind: 'RECOVER' });
   };
-  r.begin();
+  if (unified) {
+    assert.equal(getNecromanceOpeningProgress(r.s).canBegin, false);
+    assert.equal(getNecromanceOpeningProgress(r.s).moves[0]?.id, 'D1_ENTRY');
+    r.move('D1_ENTRY');
+    assert.equal(r.s.story!.results.NBO_BEGIN.causeCommandId, r.s.story!.results.NBO_EDGE.causeCommandId);
+    assert.ok(projectNecromanceStory(r.s, 'HISTORY').entries.some(entry => entry.sceneId === 'NBO_TEXT_BEGIN_AFTER'));
+  } else r.begin();
   assert.deepEqual(board().next, ['wolf']);
   assert.equal(board().tiles.find(t => t.id === 'wolf')?.kind, 'UNKNOWN');
   rejectsUnchanged(r, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_FIRST' }, /OPENING_BOARD_REQUIRED/);
@@ -95,12 +102,32 @@ test('district entry starts the real encounter and two distinct clues unlock the
   assert.equal(r.s.story!.encounters[r.s.combat!.encounterId].definitionId, 'NBO_ENCOUNTER_GUARDIAN');
   r.finishBattle();
   assert.equal(r.s.combat!.outcome, 'VICTORY');
-  for (const id of ['OBSERVE_REMAINS', 'LOOK_AROUND', 'CONFIRM_PASSAGE']) r.investigate(id);
-  r.send({ kind: 'RETURN' });
+  if (unified) {
+    assert.equal(board().cleared, true);
+    assert.deepEqual(board().next, ['exit']);
+    assert.deepEqual(getNecromanceOpeningProgress(r.s).investigations, []);
+    assert.ok(projectNecromanceStory(r.s, 'HISTORY').entries.some(entry => entry.sceneId === 'NBO_TEXT_BANDIT'));
+    r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+    step('exit');
+  } else {
+    const afterVictory = r.s;
+    r.send({ kind: 'RETURN' });
+    assert.equal(getNecromanceOpeningProgress(r.s).complete, false);
+    r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_FLOW_VERSION });
+    assert.equal(getNecromanceOpeningProgress(r.s).complete, true);
+    assert.equal(Boolean(r.s.story!.results.NBO_BANDIT), false);
+    assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+    r.s = afterVictory;
+    for (const id of ['OBSERVE_REMAINS', 'LOOK_AROUND', 'CONFIRM_PASSAGE']) r.investigate(id);
+    r.send({ kind: 'RETURN' });
+    r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_CYCLE_VERSION });
+  }
   assert.ok(r.s.story!.results.NBO_RETURN);
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_CYCLE_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CYCLE_VERSION);
   assert.equal(board().unlocked, true);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+  r.send({ kind: 'CAMPAIGN_ENTER' });
+  assert.equal(r.s.campaign?.active, true);
 });
 
 test('opening uses a separate schema, one body, no initial undead, and a pure known-state reader', () => {

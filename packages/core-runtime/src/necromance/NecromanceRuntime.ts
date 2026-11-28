@@ -3,13 +3,13 @@ import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperatio
 import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, initializeNecromanceWorldFactions, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
-import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible } from '../narrative/NecromanceOpeningRuntime.js';
+import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
-  canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage,
-  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage,
+  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
   NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
   necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
@@ -140,6 +140,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command):
     const restored = recoverParty(s);
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
+  if (s.rules.rulesetVersion === NECROMANCE_OPENING_FLOW_VERSION && atBase(s) && s.story?.results.NBO_RETURN) {
+    connectCampaign(s, campaignCycleVersionFor(s.rules.rulesetVersion));
+  }
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
   s.revision++;
@@ -175,6 +178,12 @@ function depart(s: NecromanceSave) {
   s.expedition.location = 'FIELD';
   s.combat = null;
 }
+function connectCampaign(s: NecromanceSave, version: string) {
+  s.rules = Rules.binding(version);
+  initializeNecromanceCampaign(s);
+  if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
+  if (hasNecromanceWorldFactions(version)) initializeNecromanceWorldFactions(s);
+}
 function resolveOperation(s: NecromanceSave, c: Command) {
   const op = c.operation, hero = s.identity.protagonistId;
   if (resolveCampaignOperation(s, c, beginNecromanceEncounter)) return;
@@ -193,6 +202,13 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (op.rulesetVersion === NECROMANCE_OPENING_FLOW_VERSION &&
+        (from === NECROMANCE_OPENING_BOARD_VERSION || from === NECROMANCE_OPENING_CYCLE_VERSION)) {
+        if (from === NECROMANCE_OPENING_CYCLE_VERSION && !atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
+        s.rules = Rules.binding(op.rulesetVersion);
+        reconcileOpeningFlow(s, c);
+        break;
+      }
       if (canUpgradeNecromanceCampaign(from, op.rulesetVersion)) {
         if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE');
         noPending(s);
@@ -208,13 +224,11 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         if (!isNecromanceSupplyContactVersion(from) || s.expedition.siteId !== 'B0' || !s.story?.results.NBO_RETURN) fail('CAMPAIGN_OPENING_RETURN_REQUIRED');
         if (hasNecromanceCycleRewards(from) && !hasNecromanceCycleRewards(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
-        s.rules = Rules.binding(op.rulesetVersion);
-        initializeNecromanceCampaign(s);
-        if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
-        if (hasNecromanceWorldFactions(op.rulesetVersion)) initializeNecromanceWorldFactions(s);
+        connectCampaign(s, op.rulesetVersion);
         break;
       }
       if (isNecromanceWorldVersion(op.rulesetVersion)) {
+        if (op.rulesetVersion === NECROMANCE_OPENING_FLOW_VERSION) fail('UNSUPPORTED_UPGRADE');
         const cycleUpgrade = from === NECROMANCE_SUPPLY_CONTACT_VERSION && op.rulesetVersion === NECROMANCE_OPENING_CYCLE_VERSION;
         const boardUpgrade = from === NECROMANCE_OPENING_CYCLE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION;
         if (op.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION ? !boardUpgrade :

@@ -2,7 +2,7 @@ import {NecromanceRules} from '@necromance/cardinal-engine';
 import type {NecromanceBattleResult,NecromanceJourneyResult,NecromanceResults,NecromanceSave} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
 import {ItemComparisonComponent} from './components/ItemComparisonComponent.js';
-import {projectNecromanceStory,projectNecromanceCampaign} from '@necromance/core-runtime';
+import {hasNecromanceOpeningFlow,projectNecromanceStory,projectNecromanceCampaign} from '@necromance/core-runtime';
 import {completedObjectives,objective} from './OpeningChoices.js';
 
 const outcomes={VICTORY:'勝利',DEFEAT:'敗北',RETREAT:'撤退'};
@@ -88,19 +88,22 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const resultIds=new Set(journey.storyResults.map(r=>r.resultId)),definitions=new Set(journey.storyResults.map(r=>r.definitionId));
   const achievements=[...new Set([...completedObjectives(save).filter(o=>definitions.has(o.id)).map(o=>o.title),
     ...projectNecromanceStory(save,'HISTORY').entries.filter(e=>resultIds.has(e.sourceResultId)).map(e=>e.title)])];
+  const openingFlow = hasNecromanceOpeningFlow(save) && journey.highestDepth === 1;
+  const justCleared = openingFlow && definitions.has('NBO_RETURN');
   return `<section class="nc-result-history" aria-label="冒険リザルト" data-journey-result="${esc(journey.id)}">
     <h2>${states[journey.status]} / 冒険の成果</h2><p>${esc(journey.from === journey.location ? journey.location : journey.from + ' → ' + journey.location)} / 到達深度 ${journey.highestDepth}</p>
     <p>今回の勝利 ${journey.battles.filter(b=>b.outcome==='VICTORY').length}戦${last?' / 最後の戦闘は'+outcomes[last.outcome]:''}。</p>
-    <p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>
+    ${openingFlow ? (justCleared ? '<p data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>' : '') :
+      `<p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>`}
     <p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
     ${journey.baseRecovery?.length ? '<p data-base-recovered>拠点でHPとSPが回復しました。</p>' : ''}
-    <div class="no-controls nc-journey-next" aria-label="次の行動">${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${go('explore','マップへ')}</div>
+    <div class="no-controls nc-journey-next" aria-label="次の行動">${justCleared ? '<button type="button" data-result-go="explore" data-journey-continue>次のエリアを選ぶ</button>' : ''}${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${justCleared ? '' : go('explore','マップへ')}</div>
     <details data-journey-detail><summary>戦利品・成長・消耗の内訳</summary>
     <p>研究素材 +${journey.remnantsGained} / 消費 ${journey.remnantsSpent}。</p>
     <h3>成長</h3>${growthRows}<h3>獲得した個体と身体</h3>${bodies(journey.battles,save)}
     <h3>獲得した武具</h3>${drops(journey.battles,save)}
     <h3>消耗と手当て</h3><p>戦闘のSP支出 ${journey.battles.reduce((n,b)=>n+b.spSpent,0)} / 携行薬 ${journey.medicineUsed}個使用 / 回復 ${journey.recoveries}回。</p>
-    ${journey.startTick!==null&&journey.endTick!==null?'<p>世界時間の経過 '+(journey.endTick-journey.startTick)+' tick。</p>':''}
+    ${!openingFlow&&journey.startTick!==null&&journey.endTick!==null?'<p>世界時間の経過 '+(journey.endTick-journey.startTick)+' tick。</p>':''}
     <ul>${journey.resources.map(r=>`<li>${esc(r.name)}：${r.before?'出発時 HP '+r.before.hp+' / SP '+r.before.sp:'今回の新規個体'} → 終了時 HP ${r.after.hp}/${r.maxHp} / SP ${r.after.sp}/${r.maxSp}${r.dispersed?' / 離散':''}</li>`).join('')}</ul>
     ${journey.baseRecovery?.length ? '<details data-base-recovery><summary>拠点到着時の回復</summary><ul>' +
       journey.baseRecovery.map(r=>'<li>'+esc(journey.resources.find(owner=>owner.ownerId===r.ownerId)?.name??'主人公')+

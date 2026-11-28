@@ -1,7 +1,7 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
-  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION,
+  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_FLOW_VERSION,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceOpeningBoard, getNecromanceOpeningProgress,
+import { applyNecromanceCommand, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -127,14 +127,22 @@ const milestones = [
   ['NBO_PASSAGE', '街道の先を確かめる'],
   ['NBO_RETURN', '縁辺の拠点へ帰る'],
 ] as const;
-export const objective = (save: NecromanceSave) =>
-  (save.story?.results.NBO_PREPARE && !save.story.results.NBO_GUARDIAN && getNecromanceOpeningBoard(save)?.unlocked === false ?
+export function objective(save: NecromanceSave) {
+  const board = getNecromanceOpeningBoard(save);
+  if (board?.unitedFlow) {
+    if (save.story?.results.NBO_RETURN && save.expedition.siteId === 'B0') return 'マップから次のエリアを選ぶ。';
+    if (board.current === 'deepest' && board.cleared) return '街道出口から拠点へ帰還する。';
+    if (!save.story?.results.NBO_EDGE) return 'マップで崩落街道を選ぶ。';
+  }
+  return (save.story?.results.NBO_PREPARE && !save.story.results.NBO_GUARDIAN && board?.unlocked === false ?
     '別々の道で最奥への手掛かりを集める' : milestones.find(([id]) => !save.story!.results[id])?.[1]) ??
   (save.expedition.siteId !== 'B0' ? '序盤の調査は完了。帰還して次の地域への準備を整えられます。' :
     save.campaign ? '確保した連絡路の深度 ' + save.campaign.connectedThrough + ' から探索を再開する。' : '幽霊都市への連絡路を開く。');
+}
 export const completedObjectives = (save: NecromanceSave) =>
   [...milestones, ['NBO_SHELL', '殻の跡が続く横道を調べた'], ['NBO_WISP', '灯の浮かぶ回廊を調べた']]
-    .filter(([id]) => save.story!.results[id]).map(([id, title]) => ({ id, title }));
+    .filter(([id]) => save.story!.results[id] && (!hasNecromanceOpeningFlow(save) || !['NBO_REMNANT', 'NBO_BANDIT', 'NBO_PASSAGE'].includes(id)))
+    .map(([id, title]) => ({ id, title }));
 
 export interface Choice {
   id: string;
@@ -151,7 +159,8 @@ export const isDepartureDestination = (choice: Choice) =>
 
 export function departureDestinationTitle(save: NecromanceSave, choice: Choice) {
   return choice.operation.kind === 'CAMPAIGN_ENTER' && save.campaign ?
-    '連絡路 深度 ' + save.campaign.connectedThrough : choice.title;
+    hasNecromanceOpeningFlow(save) && save.campaign.connectedThrough === 1 ? '幽霊都市への連絡路' :
+      '連絡路 深度 ' + save.campaign.connectedThrough : choice.title;
 }
 const routes: Record<string, string> = {
   B0: '出発した拠点。回復や編成の見直しができます。',
@@ -203,7 +212,7 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
   if (view.location.id === 'B0' && save.rules.rulesetVersion === NECROMANCE_OPENING_CYCLE_VERSION) {
     context.push({ id: 'board-enable', title: '区画タイル探索', label: '探索盤面を更新する',
       description: '切替前の保存を保管し、深度1の探索を区画タイル方式へ更新します。',
-      operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_BOARD_VERSION } });
+      operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_FLOW_VERSION } });
   }
   if (view.location.id === 'B0' && view.complete && isNecromanceSupplyContactVersion(save.rules.rulesetVersion)) {
     context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',

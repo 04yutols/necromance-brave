@@ -31,7 +31,7 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
         <strong>${esc(tile.label)}</strong><small>${esc(hint)}</small></${tag}>`;
   }).join('');
   const current = board.current && byId.get(board.current);
-  const status = board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`;
+  const status = board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`;
   const message = board.clue ? `${board.clue}を発見` : board.next.length ? `進める区画 ${board.next.length}` : '';
   return `<section class="nc-district" aria-label="崩落街道の区画タイル">
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
@@ -42,7 +42,7 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
     </div>
     <div class="nc-district-event" aria-live="polite">
       ${board.observation ? `<p data-district-observation>${esc(board.observation)}${board.supplies ? 'から研究残滓を回収した。' : current && current.kind === 'SUPPLIES' ? 'は回収済み。' : ''}</p>` : ''}
-      ${paused ? '<p>冒険を再開すると進めます。</p>' : board.next.includes('deepest') ? '<p>最奥へ進むか、街道出口から帰還するかを選べます。</p>' : ''}
+      ${paused ? '<p>冒険を再開すると進めます。</p>' : board.current === 'deepest' && board.next.includes('exit') ? '<p>街道出口から帰還すると、次のエリアに出発できます。</p>' : board.next.includes('deepest') ? '<p>最奥へ進むか、街道出口から帰還するかを選べます。</p>' : ''}
     </div>
     <details class="nc-district-record"><summary>最奥への手掛かり ${board.clues.length}件</summary>
       ${board.clues.length ? `<ul>${board.clues.map(clue => `<li>${esc(clue)}</li>`).join('')}</ul>` : '<p>まだ手掛かりはありません。</p>'}

@@ -113,8 +113,11 @@ export class NecromanceSaveStore {
       }
       throw error;
     }
-    if (candidate.save !== this.state) await this.commit(candidate.save,
-      command.operation.kind === 'UPGRADE_EXECUTION' && isNecromanceWorldVersion(command.operation.rulesetVersion) ? 'UPGRADE_WORLD_EXECUTION' : undefined);
+    if (candidate.save !== this.state) {
+      const explicitWorldUpgrade = command.operation.kind === 'UPGRADE_EXECUTION' && isNecromanceWorldVersion(command.operation.rulesetVersion);
+      const campaignConnected = !this.state.campaign && Boolean(candidate.save.campaign);
+      await this.commit(candidate.save, explicitWorldUpgrade || campaignConnected ? 'UPGRADE_WORLD_EXECUTION' : undefined);
+    }
     return candidate.result;
   }
   backupCandidates(): { index: number; save: NecromanceSave }[] {
