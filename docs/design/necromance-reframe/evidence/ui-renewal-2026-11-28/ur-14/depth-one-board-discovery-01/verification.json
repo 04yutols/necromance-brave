@@ -1,0 +1,24 @@
+{
+  "scope": "DEPTH_ONE_DISTRICT_BOARD_FIRST_VISIT_DISCOVERY_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "dc36d932995432ea66dd098ad587f6fce5400d604a24e6872f02c3c2fd7fedda",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-board-discovery-20261128-01",
+  "variants": ["tiles", "paths"],
+  "browsers": {
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"]
+  },
+  "automatedVariantRuns": 8,
+  "checks": {
+    "noUnseenEventTypesInLabelsColorsOrAccessibleNames": "PASSED",
+    "eventTypeRevealedOnArrival": "PASSED",
+    "sameEventsRemainKnownOnRedeployment": "PASSED",
+    "unseenReplacementEventsConcealed": "PASSED",
+    "previouslySeenEventRecognizedWhenPlacementReturns": "PASSED",
+    "currentLocationLegalDestinationsAndMandatoryEncounters": "PASSED",
+    "victoryDefeatJournalAndIndependentVariantState": "PASSED",
+    "touchTargetsAndViewportFit": "PASSED",
+    "humanExplorationEvaluation": "PENDING",
+    "physicalIPhoneSafari": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}
