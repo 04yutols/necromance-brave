@@ -177,7 +177,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await tab(page, 'explore').click();
   await move(page, 'D1_STREET');
   await inspect(page, 'SURVEY_STREET', 'NBO_SURVEY');
-  const sidePath = page.locator('[data-field-terrain] [data-route-choice="D1_SIDE_SHELL"]');
+  const sidePath = page.locator('[data-field-site="D1_STREET"] [data-route-choice="D1_SIDE_SHELL"]');
   await expect(sidePath).toBeVisible();
   await expect(sidePath).toContainText('未踏');
   await expect(sidePath).toHaveAttribute('data-choice-kind', '寄り道');
@@ -296,11 +296,13 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'return').click();
   await page.setViewportSize({ width: 320, height: 568 });
   await tab(page,'explore').click();
+  await openMapRegion(page);
   await expect(run(page, 'campaign-enable')).toBeEnabled();
   await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
+  await openMapRegion(page);
   const beforeCampaign = await stored(page);
   await run(page, 'campaign-enable').click();
   await chooseRoute(page, 'campaign-enter');

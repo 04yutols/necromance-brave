@@ -32,10 +32,6 @@ export async function routeCommitSelector(page: Page, id: string) {
     await target.click();
     return mapDeparture;
   }
-  if (await target.getAttribute('data-map-route')) {
-    await target.click();
-    return `[data-confirm-route="${id}"]`;
-  }
   return selector;
 }
 export const route = async (page: Page, id: string) => commit(page, await routeCommitSelector(page, id));

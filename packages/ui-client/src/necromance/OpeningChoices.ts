@@ -2,9 +2,62 @@ import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecr
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, getNecromanceOpeningProgress,
   projectNecromanceCampaign } from '@necromance/core-runtime';
+import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 
 const producerId = 'OPENING_UI';
+const openingSites = NecromanceOpeningRules.snapshot();
+export const openingAreaName = '崩落街道';
+const areaMilestones = ['NBO_FIRST', 'NBO_SURVEY', 'NBO_SHELL', 'NBO_WISP', 'NBO_PASSAGE'] as const;
+const streetSurvey = NecromanceOpeningRules.investigation('SURVEY_STREET');
+const surveyFacts = new Set<string>(NecromanceOpeningRules.event(streetSurvey.eventId).grants);
+const streetSites = new Set<OpeningSiteId>([streetSurvey.siteId, ...openingSites.edges.flatMap(edge => {
+  if (!surveyFacts.has(edge.requiresFact)) return [];
+  if (edge.a === streetSurvey.siteId) return [edge.b];
+  if (edge.b === streetSurvey.siteId) return [edge.a];
+  return [];
+})]);
+
+export function openingAreaProgress(save: NecromanceSave) {
+  return { done: areaMilestones.filter(event => save.story?.results[event]).length, total: areaMilestones.length };
+}
+
+export function streetFootprint(save: NecromanceSave, site: OpeningSiteId) {
+  if (!save.story?.results[streetSurvey.eventId] || !streetSites.has(site)) return undefined;
+  const visited = new Set(save.expedition.visitedSiteIds);
+  return { done: [...streetSites].filter(id => visited.has(id)).length, total: streetSites.size };
+}
+
+export function openingArrival(save: NecromanceSave) {
+  const events = save.events.outbox;
+  for (let index = events.length - 1; index >= 0; index--) {
+    const event = events[index];
+    if (event.kind !== 'ROUTE_REACHED') continue;
+    if (event.payload.destinationId === save.expedition.siteId) {
+      return openingSites.sites.find(site => site.id === event.payload.from);
+    }
+    break;
+  }
+  return undefined;
+}
+
+export function openingReturnStops(save: NecromanceSave) {
+  const current = save.expedition.siteId;
+  if (!current || current === 'B0') return [];
+  const visited = new Set(save.expedition.visitedSiteIds);
+  const seen = new Set<OpeningSiteId>([current]);
+  const queue: { site: OpeningSiteId; stops: OpeningSiteId[] }[] = [{ site: current, stops: [] }];
+  for (const { site, stops } of queue) {
+    if (site === 'B0') return stops.map(id => NecromanceOpeningRules.site(id).label);
+    for (const edge of openingSites.edges) {
+      const next = edge.a === site ? edge.b : edge.b === site ? edge.a : null;
+      if (!next || !save.story?.facts[edge.requiresFact] || !visited.has(next) || seen.has(next)) continue;
+      seen.add(next);
+      queue.push({ site: next, stops: [...stops, next] });
+    }
+  }
+  return [];
+}
 export const individualNumber = (save: NecromanceSave, id: string) => '#' + String(save.ownership.ownedIds.indexOf(id) + 1).padStart(2, '0');
 
 export function openingCommand(save: NecromanceSave, operation: Operation) {

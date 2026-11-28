@@ -1,0 +1,40 @@
+{
+  "scope": "MAP_AREA_ENTRY_AND_OPENING_FIELD_ACTIONS",
+  "date": "2026-11-28",
+  "fullBuild": "PASS",
+  "sourceProvenance": "PASS",
+  "planValidation": [
+    "UR",
+    "GC",
+    "NB"
+  ],
+  "chromiumExploration": {
+    "startTime": "2026-11-28T05:32:30.885Z",
+    "duration": 72866.541,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkitExploration": {
+    "passed": 3,
+    "viewports": [
+      "320x568",
+      "390x844",
+      "402x666"
+    ]
+  },
+  "chromiumNaturalPlayInputAndAccessibility": {
+    "passed": 12
+  },
+  "chromiumCyclePresentation": {
+    "passed": 6
+  },
+  "chromiumOpeningAndCampaignRegression": {
+    "passed": 3,
+    "layoutFrames": 20,
+    "finaleDepth": 100,
+    "pacingChapters": 13
+  },
+  "physicalIPhone": "NOT_EXECUTED"
+}

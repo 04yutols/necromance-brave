@@ -325,17 +325,26 @@
 #nb-opening .nc-choice strong { font-size:0.9375rem; }
 #nb-opening .nc-field-bar { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; justify-content:space-between; }
 #nb-opening .nc-field-bar p { margin:0; font-size:.75rem; line-height:1.4; color:var(--nc-green); }
-#nb-opening .nc-field-bar .nc-known-map { min-width:64px; text-align:center; }
 #nb-opening .nc-field-context { padding:4px 2px; margin:0; color:#e5dcc7; }
 #nb-opening .nc-field-context p { margin:2px 0; }
-#nb-opening .nc-field-landscape { position:relative; isolation:isolate; border:1px solid #64706f; border-radius:8px; overflow:hidden; background:#1f2b2c; }
+#nb-opening .nc-area-scene { display:grid; gap:8px; min-width:0; }
+#nb-opening .nc-field-landscape {
+  position:relative; isolation:isolate; border:1px solid #665e5c; border-radius:7px;
+  overflow:hidden; background:#242630; height:clamp(92px,17dvh,152px);
+}
 #nb-opening .nc-field-landscape .nc-scenery-banner { position:absolute; inset:0; z-index:-2; height:100%; border:0; }
-#nb-opening .nc-field-landscape::after { content:''; position:absolute; inset:35% 0 0; z-index:-1; background:linear-gradient(transparent,#101a1dd9); }
-#nb-opening .nc-field-markers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:end; gap:10px; min-height:176px; padding:36px 8px 8px; }
-#nb-opening .nc-field-marker { min-width:0; display:grid; align-items:end; gap:4px; }
+#nb-opening .nc-field-landscape::after { content:''; position:absolute; inset:35% 0 0; z-index:-1; background:linear-gradient(transparent,#19192494); }
+#nb-opening .nc-field-trace { display:flex; flex-wrap:wrap; gap:3px 12px; }
+#nb-opening .nc-field-trace p { margin:0; font-size:.75rem; color:#e6ded3; }
+#nb-opening .nc-field-trace small { color:#bea992; }
+#nb-opening .nc-field-actions {
+  display:grid; gap:6px; min-width:0; padding:8px;
+  border:1px solid #655d5d; border-radius:7px; background:#23222a;
+}
+#nb-opening .nc-field-actions h2 { margin:0; color:#f2dfc4; }
+#nb-opening .nc-field-markers { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+#nb-opening .nc-field-marker { min-width:0; display:grid; align-items:stretch; gap:4px; }
 #nb-opening .nc-field-marker:has([data-route-detail]) { grid-template-columns:minmax(0,1fr) auto; }
-#nb-opening .nc-field-marker[data-landmark="D1_GATE"] { grid-column:1 / -1; width:65%; justify-self:center; }
-#nb-opening .nc-field-marker[data-landmark="D1_SAFE"]:last-child { grid-column:1 / -1; width:65%; justify-self:start; }
 #nb-opening .nc-field-marker button { min-height:44px; padding:5px 6px; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-field-marker button[data-route-choice], #nb-opening .nc-field-marker [data-run] { min-width:0; gap:1px; width:100%; background:#18293af5; color:#f3eee1; border-color:#939d9c; }
 #nb-opening .nc-field-marker button strong { font-size:.81rem; line-height:1.35; }
@@ -351,6 +360,9 @@
 #nb-opening .nc-field-return button.nc-choice { min-height:44px; padding:6px 10px; width:100%; }
 #nb-opening .nc-field-return button:enabled > small:empty { display:none; }
 #nb-opening .nc-field-return:has(.nc-world-entry) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+#nb-opening .nc-return-controls { display:grid; gap:4px; grid-template-columns:minmax(0,1fr) auto; }
+#nb-opening .nc-return-controls [data-route-detail] { min-width:44px; min-height:44px; padding-inline:.45rem; white-space:normal; }
+#nb-opening .nc-field-return:has(.nc-return-controls) { grid-template-columns:minmax(0,1fr); }
 #nb-opening .nc-exploration .nc-resource-actions { flex-wrap:wrap; }
 #nb-opening .nc-exploration .nc-resource-actions button { flex:1 1 9em; min-width:0; white-space:normal; overflow-wrap:anywhere; }
 #nb-opening .nc-exploration .nc-party span { white-space:normal; overflow-wrap:anywhere; }
@@ -789,3 +801,16 @@
   #nb-opening [data-live-battle] button.nc-command-card { min-height:62px; }
   #nb-opening [data-live-battle] .nt-tabs button { min-height:50px; }
 }
+
+#nb-opening .nc-area-address {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  margin: 0; padding: 2px 0; color: #d3e0d6;
+}
+#nb-opening .nc-area-address small { color: #f0d095; }
+#nb-opening .nc-area-progress {
+  display: grid; grid-template-columns: auto auto minmax(32px,1fr);
+  align-items: center; gap: 5px 7px; min-width: 0;
+  color: #ecdfbf; font-size: .75rem;
+}
+#nb-opening .nc-area-progress strong { color: #f0d095; }
+#nb-opening .nc-area-progress progress { width: 100%; height: .42rem; accent-color: #e9ca92; }

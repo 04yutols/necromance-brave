@@ -6,12 +6,12 @@ import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, proje
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
-import { campaignMapRegion, departureRegions, departureTerrainMap, nearbyTerrainMap, openingAreaName, openingAreaProgress,
-  openingRegionId, openingTerrainAvailable, visitedStreetProgress, worldTerrainMap } from './OpeningTerrainMap.js';
+import { campaignMapRegion, departureRegions, departureTerrainMap, openingRegionId, worldTerrainMap } from './OpeningTerrainMap.js';
 import {equipmentPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
-import { atDepartureHub, completedObjectives, departureDestinationTitle, explorationChoices, explorationKind, explorationPreview, isDepartureDestination, recommendedExplorationChoice, objective, unavailable } from './OpeningChoices.js';
+import { atDepartureHub, completedObjectives, departureDestinationTitle, explorationChoices, explorationKind, explorationPreview, isDepartureDestination,
+  openingAreaName, openingAreaProgress, openingArrival, recommendedExplorationChoice, objective, streetFootprint, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
 import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
@@ -523,12 +523,12 @@ function campaignExploration(save: NecromanceSave, button: Button, resultHtml: s
     ${observedEntry ? '' : '<p>' + esc(description) + '</p>'}
     ${hasAlternatives ? '<p>' + esc(choiceHint) + '</p>' : ''}${recoveryHint ? '<p>' + esc(recoveryHint) + '</p>' : ''}
     </div>`;
-  const landscape = pending ? '' : AbyssDescentComponent.landscape('CAMPAIGN_D' + campaign.depth, sceneryBanner(save),
+  const field = pending ? sceneContext : AbyssDescentComponent.field('CAMPAIGN_D' + campaign.depth, sceneryBanner(save),
     (travel ? AbyssDescentComponent.marker(campaign.canDescend ? 'path' : campaign.canConfront ? 'encounter' : 'inspect', travel) : '') +
-    (hunt ? AbyssDescentComponent.marker('encounter', hunt) : ''));
+    (hunt ? AbyssDescentComponent.marker('encounter', hunt) : ''), sceneContext);
   const region = campaignMapRegion(campaign.depth);
   const areaTitle = region ? `<p class="nc-area-address"><small>エリア探索</small><span>${esc(region.label)}</span></p>` : '';
-  return '<section class="nc-campaign-exploration" data-exploration-mode="area">' + areaTitle + sceneContext + landscape +
+  return '<section class="nc-campaign-exploration" data-exploration-mode="area">' + areaTitle + field +
     (observedEntry ? panel('<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') +
       (showsAwakening ? '<p data-form-learned>魔神化を習得しました。戦闘で勇者と死霊術の力が働くと、発動できます。</p>' : '')) :
       '') +
@@ -539,6 +539,14 @@ function campaignExploration(save: NecromanceSave, button: Button, resultHtml: s
     }))) : '<div class="nc-field-return">' +
       button('campaign-return', '拠点へ帰還する', { kind: 'CAMPAIGN_RETURN' }) + worldEntry(save, 'field') + '</div>') +
     storyHtml + resultHtml + AbyssDescentComponent.resources(expeditionParty(save)) + upgrade + '</section>';
+}
+
+function openingAreaProgressView(save: NecromanceSave) {
+  const { done, total } = openingAreaProgress(save);
+  return `<div class="nc-area-progress" data-area-progress>
+    <span>エリア探索率</span><strong>${Math.round(100 * done / total)}%</strong>
+    <progress max="${total}" value="${done}" aria-label="${openingAreaName}のエリア探索率"></progress>
+  </div>`;
 }
 
 function departureMap(save: NecromanceSave, values: Selections) {
@@ -611,9 +619,9 @@ function departureMap(save: NecromanceSave, values: Selections) {
       ${destination ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
         <small>${esc(destination.status)}</small><h3>${esc(destination.name)}</h3>
         <p${destination.id === 'campaign-enter' ? ' data-departure-destination' : ''}>${esc(routeDescription(destination.id))}</p>
-        ${destination.id === 'D1_ENTRY' ? openingAreaProgress(save) : ''}
+        ${destination.id === 'D1_ENTRY' ? openingAreaProgressView(save) : ''}
       </section>` : introSelected ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
-        <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgress(save)}
+        <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgressView(save)}
       </section>` : ''}
     </div>
     ${destinations.length > 1 && !selected && !selectionReason ? '<p>出発する地点を選んでください。</p>' : ''}
@@ -639,9 +647,8 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   const resultHtml = sameSite ? battleResultView(lastBattle, save) : '';
   if (save.campaign?.active) return campaignExploration(save, button, resultHtml, storyHtml);
   const progress = getNecromanceOpeningProgress(save);
-  const inlineMap = progress.location.id === 'D1_STREET';
-  const choices = explorationChoices(save).filter(choice => choice.id !== 'B0' &&
-    (!inlineMap || (choice.operation.kind !== 'OPENING_MOVE' && choice.id !== 'SURVEY_STREET')));
+  const choices = explorationChoices(save).filter(choice => choice.id !== 'B0');
+  const arrival = openingArrival(save);
   const nextChoiceId = recommendedExplorationChoice(save, choices)?.id;
   const routes: RouteChoiceItem[] = choices.map(item => {
     const preview = explorationPreview(save, item.operation);
@@ -654,7 +661,10 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     if (item.operation.kind === 'OPENING_MOVE') {
       route.marker = 'path';
       const visited = save.expedition.visitedSiteIds?.some(siteId => siteId === item.id);
-      route.discovery = (item.id === 'D1_SAFE' ? '安全点' : route.kind === '寄り道' ? '横道' : '道') + (visited ? ' · 訪問済み' : ' · 未踏');
+      route.backtrack = item.id === arrival?.id;
+      if (route.backtrack) route.label = item.title + 'へ戻る';
+      route.discovery = (route.backtrack ? '来た道' : item.id === 'D1_SAFE' ? '安全点' :
+        route.kind === '寄り道' ? '寄り道' : '道') + (visited ? ' · 訪問済み' : ' · 未踏');
     } else if (item.operation.kind === 'OPENING_INVESTIGATE') {
       route.marker = 'inspect';
       route.description = item.id === 'SURVEY_STREET' ? '瓦礫の先へ抜けられるか探る。' : '';
@@ -669,6 +679,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     return route;
   });
   const party = expeditionParty(save);
+  const footprint = streetFootprint(save, progress.location.id);
   const observation = progress.location.id === 'D1_STREET' ? (save.story?.results.NBO_SURVEY ?
     '瓦礫の先に石畳が続く。脇には殻を引きずった跡と、淡い灯が見える。' :
     '瓦礫が街道を塞いでいる。隙間から向こう側が見える。') : '';
@@ -676,10 +687,8 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     (progress.location.safe?'<p class="nc-advice">ここは安全点です。準備で回復・編成できます。移動や再読込だけでは回復しません。</p>':'');
   return AbyssDescentComponent.render({siteId:progress.location.id,location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     scenery:sceneryBanner(save),observation,
-    party,routes,knownMap:openingTerrainAvailable(save, progress),
-    area: { region: campaignMapRegion(progress.location.depth ?? 1)?.label ?? '', name: openingAreaName, progress: openingAreaProgress(save) },
-    terrain: inlineMap ? nearbyTerrainMap(save, { scope: 'street', inline: true }) : '',
-    terrainProgress: visitedStreetProgress(save, progress.location.id),
+    party,routes,arrival: arrival?.label,
+    area: { region: campaignMapRegion(progress.location.depth ?? 1)?.label ?? '', name: openingAreaName, progress: openingAreaProgressView(save), footprint },
     contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
 }
 

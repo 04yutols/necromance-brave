@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-28-ur14-area-layers-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-28-ur14-field-boundary-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,12 +29,12 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-iPhone Safariで地域選択、エリア選択、現地探索、戦闘と探索率、帰還からの再出撃を確認する。初見・戦術・長時間の評価も続ける
+iPhone Safariで地域・エリアの選択から現地探索へ移り、調査・戦闘・帰還と再出撃まで迷わず進めるか確認する。初見・戦術・長時間の評価も続ける
 
 残件:
 
 - 拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する
-- 魔界の地図で地域を選ぶ場面からエリアへ入るまで迷わず進み、現地の調査・戦闘と探索率の関係が伝わるかiPhone Safariで確認する
+- エリア入場でマップから現地探索に切り替わったことが伝わり、来た場所・現地の操作・帰路を迷わず見つけられるかiPhone Safariで確認する
 - iPhone Safariを優先し、初見理解・誤操作・待ち・読み順を実測する
 - 専門スキルと正規Runtimeを使い、通常到達と監査条件を区別して戦術と消耗を比較する
 - 物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける
@@ -53,6 +53,7 @@ iPhone Safariで地域選択、エリア選択、現地探索、戦闘と探索�
 - [evidence/ui-renewal-2026-11-27/ur-14/terrain-map-01/review.md](evidence/ui-renewal-2026-11-27/ur-14/terrain-map-01/review.md)
 - [evidence/ui-renewal-2026-11-28/ur-14/map-exploration-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/map-exploration-01/review.md)
 - [evidence/ui-renewal-2026-11-28/ur-14/area-layers-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/area-layers-01/review.md)
+- [evidence/ui-renewal-2026-11-28/ur-14/field-boundary-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/field-boundary-01/review.md)
 
 ## 判定の範囲
 

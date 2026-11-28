@@ -68,10 +68,8 @@ class VisiblePlayer {
     }
     const target = this.page.locator(`[data-route-choice="${value}"]`);
     const fromMap = await target.getAttribute('data-map-destination');
-    const fromStreet = await target.getAttribute('data-map-route');
     await this.click(target);
     if (fromMap) await this.click(this.page.getByRole('button', { name: 'エリアに入る', exact: true }));
-    else if (fromStreet) await this.click(this.page.locator(`[data-confirm-route="${value}"]`));
   }
   async readStory() {
     const page = this.page;
