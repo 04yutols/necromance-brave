@@ -3,6 +3,18 @@
   "rulesetVersion": "NB-SUPPLY-CONTACT-1.3.0",
   "coreTests": { "passed": 290, "failed": 0 },
   "executionApiTests": { "passed": 11, "failed": 0 },
+  "browserEvidence": {
+    "chromium": { "passed": 9, "output": "dist/necromance-verification/ur14-opening-flow-final-chromium-20261128" },
+    "webkit": { "passed": 5, "output": "dist/necromance-verification/ur14-opening-flow-webkit-20261128" },
+    "sessionRecovery": { "passed": 2, "output": "dist/necromance-verification/ur14-opening-flow-session-20261128" }
+  },
+  "ownerPreview": {
+    "ports": [4288, 4277, 4252],
+    "build": "2177b667",
+    "directNormalJourney": "dist/necromance-verification/ur14-opening-flow-live-direct-20261128",
+    "savedBoardMigration": "PASSED_ON_PORT_4288",
+    "titleEntry": "OPENING_LINK_VERIFIED_IN_CHROMIUM"
+  },
   "checked": [
     "初回のエリア選択で出発目的と到着を同時に確定する",
     "番獣との戦闘で勝ったときに物語の既存記録が付き、盤面の街道出口が開く",
