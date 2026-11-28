@@ -1,0 +1,26 @@
+{
+  "scope": "DEPTH_ONE_FIRST_AREA_SORTIE_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "f7914c8086b9549c556eea001de35700352e933193e6ff8f105a4b22a5f6eb47",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-sortie-20261128-01",
+  "variants": ["route", "haul"],
+  "browsers": {
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"]
+  },
+  "automatedVariantRuns": 8,
+  "checks": {
+    "mandatoryEntryEncounterAndLocation": "PASSED",
+    "routePowerChangesEncounterResolution": "PASSED",
+    "combinedPreparationsAffectBoss": "PASSED",
+    "recordedShortcutAvailableOnRepeat": "PASSED",
+    "changedReturnEncounterAndExtraction": "PASSED",
+    "deliberateFailureLosesOnlyUnsecuredFindings": "PASSED",
+    "alternateToolEnablesBossTactic": "PASSED",
+    "independentVariantStateAndNoRuntimeErrors": "PASSED",
+    "keyboardEntryAndTouchViewportFit": "PASSED",
+    "humanTrial": "PENDING",
+    "physicalDeviceTrial": "PENDING",
+    "fullAreaPlayTime": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}

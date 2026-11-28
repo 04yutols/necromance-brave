@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-28。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、[深度1の探索調査](docs/design/necromance-reframe/ui-renewal/depth-one-exploration-research.md)を踏まえ、[王都入口からの探索3案](docs/design/necromance-reframe/ui-renewal/depth-one-entry-options.md)を比較する。
+更新日: 2026-11-28。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、[崩落街道の出撃方式2案](docs/design/necromance-reframe/ui-renewal/depth-one-sortie-trials.md)を比較する。前回の移動方式3案は本人の指示で採用見送り。
 
 ## 最新のロードマップと進捗の正本
 

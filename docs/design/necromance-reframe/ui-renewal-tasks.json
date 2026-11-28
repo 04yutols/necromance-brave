@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-28-ur14-depth-one-entry-options-1",
+  "revision": "2026-11-28-ur14-depth-one-sortie-trials-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1563,7 +1563,9 @@
         "docs/design/necromance-reframe/ui-renewal/depth-one-exploration-research.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-ux-01/verification.json",
         "docs/design/necromance-reframe/ui-renewal/depth-one-entry-options.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-entry-options-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-entry-options-01/verification.json",
+        "docs/design/necromance-reframe/ui-renewal/depth-one-sortie-trials.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-sortie-trials-01/verification.json"
       ],
       "remaining": [
         "拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する",
@@ -1573,7 +1575,7 @@
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "深度1の王都入口の3案を本人の試遊で比較する。分岐での現在地と帰路、移動前の戦闘予測、再出発で選んだ目的を確認し、採用案で崩落街道の調査範囲を作り込む"
+      "nextAction": "前回の移動方式3案は本人の指示で採用見送り。崩落街道で進路と死霊術、回収と撤収の2案を比較し、出撃中の判断が変わる場面と、再出撃したくなる目的を本人試遊で確認する"
     },
     {
       "id": "UR-15",
