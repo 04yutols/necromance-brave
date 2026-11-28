@@ -1,0 +1,23 @@
+{
+  "scope": "DEPTH_ONE_TILE_CLUES_AND_DEEPEST_ROUTE_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "cd37e665417e09d5224cb55d3d38df7f76d5b6f61c037abc7827ec91ef40854c",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-tile-keys-20261128-01",
+  "browsers": {
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"]
+  },
+  "automatedRuns": 4,
+  "checks": {
+    "hiddenCluesAndDeepestTileBeforeDiscovery": "PASSED",
+    "firstClueOnArrivalAndRetainedAfterReturn": "PASSED",
+    "distinctSecondClueRevealsDeepestTileImmediately": "PASSED",
+    "sameRunBossChallengeWithoutMovementBudget": "PASSED",
+    "optionalSafeReturnAfterUnlockAndKnownClueDeduplication": "PASSED",
+    "thirdClueOpensDifferentBossApproach": "PASSED",
+    "unlockAndVictoryPersistAcrossDefeatAndRedeployment": "PASSED",
+    "keyboardEntryTouchTargetsAndViewportFit": "PASSED",
+    "unassistedHumanPlay": "PENDING",
+    "physicalIPhoneSafari": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}
