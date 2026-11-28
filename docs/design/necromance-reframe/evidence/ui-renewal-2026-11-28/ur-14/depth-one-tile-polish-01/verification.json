@@ -1,0 +1,24 @@
+{
+  "scope": "DEPTH_ONE_DISTRICT_TILE_POLISH_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "56f1b06b416ef3876910e1f8403e45866c8099bea1c31f6b5839ee763fa85f99",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-tile-polish-20261128-01",
+  "variant": "tiles",
+  "browsers": {
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"]
+  },
+  "automatedRuns": 4,
+  "checks": {
+    "currentReachableVisitedFutureAndBypassedTiles": "PASSED",
+    "reachableForkCueWithoutEventTypeLeak": "PASSED",
+    "immediateArrivalAndEventPanel": "PASSED",
+    "unknownAndPreviouslyConfirmedEventsOnReplay": "PASSED",
+    "bossClueAndCommandCosts": "PASSED",
+    "journalIdentifiesThisSortiesDiscoveries": "PASSED",
+    "victoryDefeatAndRedeployment": "PASSED",
+    "keyboardEntryTouchTargetsAndViewportFit": "PASSED",
+    "unassistedHumanPlay": "PENDING",
+    "physicalIPhoneSafari": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}

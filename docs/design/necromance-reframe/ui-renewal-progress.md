@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-28-ur14-depth-one-board-discovery-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-28-ur14-depth-one-tile-polish-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-崩落街道の盤面探索を、初進入までイベント種別を伏せる区画タイルと分岐ルート図で本人試遊する。現在地と次の候補の読みやすさ、未知の区画を踏む楽しさ、再出撃で確認済みの情報を使う判断を比較する
+本人が選んだ崩落街道の区画タイル試作で、現在地・進める区画・通った道が一目で分かるか、入場時の結果表示と次の分岐が判断につながるかを試遊する
 
 残件:
 
@@ -67,6 +67,7 @@
 - [ui-renewal/depth-one-district-board.md](ui-renewal/depth-one-district-board.md)
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-district-board-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-district-board-01/verification.json)
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-discovery-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-discovery-01/verification.json)
+- [evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-polish-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-polish-01/verification.json)
 
 ## 判定の範囲
 

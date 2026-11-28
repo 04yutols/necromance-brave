@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-28。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、本人と合意した「盤面で区画を選ぶと即イベントが起こる」[崩落街道の探索盤面2案](docs/design/necromance-reframe/ui-renewal/depth-one-district-board.md)を比較する。
+更新日: 2026-11-28。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、本人が選んだ[崩落街道の区画タイル方式](docs/design/necromance-reframe/ui-renewal/depth-one-district-board.md)を作り込む。
 
 ## 最新のロードマップと進捗の正本
 
