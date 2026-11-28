@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-28-ur14-depth-one-tile-keys-1",
+  "revision": "2026-11-28-ur14-depth-one-tile-open-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1570,7 +1570,8 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-district-board-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-discovery-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-polish-01/verification.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-keys-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-keys-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-open-01/verification.json"
       ],
       "remaining": [
         "拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する",
@@ -1580,7 +1581,7 @@
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "崩落街道の区画タイルで、別の進路を選んで手掛かりを二つ集め、行動回数上限なしで最奥の出現から帰還か挑戦を自然に選べるか本人試遊する"
+      "nextAction": "行動回数上限と余力ゲージを外した崩落街道で、別の進路を選んで手掛かりを二つ集め、最奥への挑戦か帰還を自然に選べるか本人試遊する"
     },
     {
       "id": "UR-15",

@@ -1,0 +1,21 @@
+{
+  "scope": "DEPTH_ONE_EXPLORATION_WITHOUT_ACTION_LIMIT_OR_ENERGY_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "1ce99cb3839b4007eca7776e7cc830c74b379f45ae45d5c2f984344d2e74ad2b",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-tile-open-20261128-01",
+  "browsers": {
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"]
+  },
+  "automatedRuns": 4,
+  "checks": {
+    "resourceGaugeCostsRecoveryAndMovementLimitRemoved": "PASSED",
+    "battleBranchesUseExplicitPrototypeOutcomes": "PASSED",
+    "cluePersistsAcrossReturnAndRevealsDeepestTile": "PASSED",
+    "sameRunBossAndOptionalReturnBothAvailable": "PASSED",
+    "thirdClueShowsBossAttackTell": "PASSED",
+    "victoryDefeatAndRedeploymentPreserveExplorationLog": "PASSED",
+    "touchTargetsAndViewportFit": "PASSED",
+    "physicalIPhoneSafari": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}
