@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-28-ur14-depth-one-tile-open-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-28-ur14-depth-one-tile-approved-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-行動回数上限と余力ゲージを外した崩落街道で、別の進路を選んで手掛かりを二つ集め、最奥への挑戦か帰還を自然に選べるか本人試遊する
+本人が了承した崩落街道の区画タイルと最奥開通を正規戦闘・保存へ接続する設計に引き継ぐ。行動回数上限と余力ゲージを設けず、再出撃で手掛かりと開通を保持する
 
 残件:
 
