@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-28-ur14-depth-one-tile-approved-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-28-ur14-depth-one-board-production-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-本人が了承した崩落街道の区画タイルと最奥開通を正規戦闘・保存へ接続する設計に引き継ぐ。行動回数上限と余力ゲージを設けず、再出撃で手掛かりと開通を保持する
+通常版の崩落街道をiPhone Safariで再試遊し、現在地と進路の見やすさ、別の道を選ぶ理由、出撃をまたいで最奥へ届く手応えを確認する
 
 残件:
 
@@ -70,6 +70,7 @@
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-polish-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-polish-01/verification.json)
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-keys-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-keys-01/verification.json)
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-open-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-tile-open-01/verification.json)
+- [evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-production-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-production-01/verification.json)
 
 ## 判定の範囲
 

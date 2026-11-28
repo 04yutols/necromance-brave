@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -15,7 +15,11 @@ class Run {
   move(destinationId: string) { return this.send({ kind: 'OPENING_MOVE', destinationId }); }
   investigate(investigationId: string) { return this.send({ kind: 'OPENING_INVESTIGATE', investigationId }); }
   fight(definitionId: string, attackOnly = false) {
-    this.send({ kind: 'OPENING_ENCOUNTER', definitionId }); let actions = 0;
+    this.send({ kind: 'OPENING_ENCOUNTER', definitionId });
+    this.finishBattle(attackOnly);
+  }
+  finishBattle(attackOnly = false) {
+    let actions = 0;
     while (this.s.combat!.phase !== 'SETTLED') {
       if (++actions > 300) throw new Error('TEST_BATTLE_NON_TERMINATION');
       const s = this.s, b = s.combat!, hero = s.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id, intent = b.control!.enemyIntent;
@@ -40,6 +44,64 @@ class Run {
   guardian() { this.street(); this.move('D1_GATE'); this.fight('NBO_ENCOUNTER_GUARDIAN'); assert.equal(this.s.combat!.outcome, 'VICTORY'); }
 }
 const rejectsUnchanged = (r: Run, operation: Operation, message: RegExp) => { const before = canonicalJson(r.s); assert.throws(() => r.send(operation), message); assert.equal(canonicalJson(r.s), before); };
+
+test('district entry starts the real encounter and two distinct clues unlock the same sortie through save replay', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, rulesetVersion: NECROMANCE_OPENING_BOARD_VERSION });
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const board = () => getNecromanceOpeningBoard(r.s)!;
+  const wolf = () => {
+    step('wolf');
+    assert.match(r.s.story!.encounters[r.s.combat!.encounterId].definitionId, /NBO_ENCOUNTER_(FIRST|WOLF_REVISIT)/);
+    rejectsUnchanged(r, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }, /COMBAT_ACTIVE/);
+    r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+    r.finishBattle();
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    const body = r.s.ownership.opportunities.find(op => op.choice === null)!;
+    rejectsUnchanged(r, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }, /ACQUISITION_CHOICE_REQUIRED/);
+    r.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'PASS' });
+    step('refuge');
+    r.send({ kind: 'RECOVER' });
+  };
+  r.begin();
+  assert.deepEqual(board().next, ['wolf']);
+  assert.equal(board().tiles.find(t => t.id === 'wolf')?.kind, 'UNKNOWN');
+  rejectsUnchanged(r, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_FIRST' }, /OPENING_BOARD_REQUIRED/);
+  wolf();
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  const tick = r.s.world!.tick;
+  step('canal'); assert.ok(board().observation);
+  assert.equal(r.s.world!.tick, tick);
+  assert.equal(board().tiles.some(t => t.id === 'deepest'), false);
+  assert.equal(board().clues.length, 1);
+  rejectsUnchanged(r, { kind: 'OPENING_BOARD_STEP', tileId: 'barracks' }, /ROUTE_NOT_CONNECTED/);
+  step('chapel');
+  rejectsUnchanged(r, { kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }, /ROUTE_NOT_CONNECTED/);
+  step('exit');
+  assert.equal(r.s.expedition.siteId, 'B0');
+  assert.equal(board().clues.length, 1);
+  r.move('D1_ENTRY'); wolf();
+  assert.equal(board().tiles.find(t => t.id === 'canal')?.kind, 'UNKNOWN');
+  const suppliesBefore = r.s.inventory.wallet.researchRemnants;
+  const award = step('barracks');
+  assert.equal(r.s.inventory.wallet.researchRemnants, suppliesBefore + 1);
+  assert.equal(applyNecromanceCommand(r.s, award).save, r.s);
+  assert.equal(board().unlocked, true);
+  r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  step('chapel');
+  assert.deepEqual(board().next, ['exit', 'deepest']);
+  step('deepest');
+  assert.equal(r.s.story!.encounters[r.s.combat!.encounterId].definitionId, 'NBO_ENCOUNTER_GUARDIAN');
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  for (const id of ['OBSERVE_REMAINS', 'LOOK_AROUND', 'CONFIRM_PASSAGE']) r.investigate(id);
+  r.send({ kind: 'RETURN' });
+  assert.ok(r.s.story!.results.NBO_RETURN);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_CYCLE_VERSION });
+  assert.equal(board().unlocked, true);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+});
 
 test('opening uses a separate schema, one body, no initial undead, and a pure known-state reader', () => {
   const r = new Run(), before = encodeNecromanceSave(r.s), view = getNecromanceOpeningProgress(r.s);

@@ -1,0 +1,42 @@
+import type { OpeningSiteId } from './NecromanceOpeningRules.js';
+
+export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
+  'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest';
+type EncounterId = 'NBO_ENCOUNTER_SHELL' | 'NBO_ENCOUNTER_WISP';
+type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
+  { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
+type Tile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly OpeningBoardTileId[];
+  clue?: string;
+  events?: readonly [BoardEvent, BoardEvent];
+};
+
+export const necromanceOpeningBoardRules = {
+  requiredClues: 2,
+  firstSupplyRemnants: 1,
+  tiles: {
+    entry: { label: '王都の入口', siteId: 'D1_ENTRY', row: 0, x: 50, next: ['wolf'] },
+    wolf: { label: '崩れた門', siteId: 'D1_ENTRY', row: 1, x: 50, next: ['refuge'] },
+    refuge: { label: '石垣の陰', siteId: 'D1_SAFE', row: 2, x: 50, next: ['barracks', 'canal', 'wagon'] },
+    barracks: { label: '兵舎跡', siteId: 'D1_SIDE_SHELL', row: 3, x: 18, next: ['bridge', 'chapel'], clue: '番所の通行札',
+      events: [{ kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SHELL' }, { kind: 'SUPPLIES', label: '兵舎の備品箱' }] },
+    canal: { label: '水路脇', siteId: 'D1_SIDE_WISP', row: 3, x: 50, next: ['chapel', 'cistern'], clue: '水門の開閉図',
+      events: [{ kind: 'TALK', label: '親友が水の流れを指し、奥の門へ続いていると伝えた。' }, { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_WISP' }] },
+    wagon: { label: '荷車置場', siteId: 'D1_STREET', row: 3, x: 82, next: ['cistern'], clue: '積荷の搬入路図',
+      events: [{ kind: 'SUPPLIES', label: '荷車の補給袋' }, { kind: 'RECORD', label: '荷車が通った道を記録した。' }] },
+    bridge: { label: '骨橋', siteId: 'D1_SIDE_SHELL', row: 4, x: 18, next: ['exit', 'deepest'],
+      events: [{ kind: 'RECORD', label: '橋の下で旧街道の標を見つけた。' }, { kind: 'RECORD', label: '橋の下で旧街道の標を見つけた。' }] },
+    chapel: { label: '礼拝堂跡', siteId: 'D1_STREET', row: 4, x: 50, next: ['exit', 'deepest'],
+      events: [{ kind: 'RECORD', label: '崩れた鐘に残っていた刻印を記録した。' }, { kind: 'RECORD', label: '崩れた鐘に残っていた刻印を記録した。' }] },
+    cistern: { label: '貯水槽', siteId: 'D1_STREET', row: 4, x: 82, next: ['exit', 'deepest'],
+      events: [{ kind: 'SUPPLIES', label: '点検棚の備品箱' }, { kind: 'SUPPLIES', label: '点検棚の備品箱' }] },
+    exit: { label: '街道出口', siteId: 'B0', row: 5, x: 31, next: [] },
+    deepest: { label: '最奥', siteId: 'D1_GATE', row: 5, x: 69, next: [] },
+  } satisfies Record<OpeningBoardTileId, Tile>,
+} as const;
+
+export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = necromanceOpeningBoardRules.tiles;

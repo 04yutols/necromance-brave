@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility, openMapRegion, facilityView} from './cycle-test-driver.js';
+import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
@@ -55,7 +55,7 @@ async function start(page:Page,width:number,height:number){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};
     crypto.randomUUID=()=> 'e840fcdf-b52b-4b50-b9e8-9ca5ea189ef4';});
-  await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();await page.locator('nav [data-tab="explore"]').click();
+  await startLegacyOpening(page, 42, 'e840fcdf-b52b-4b50-b9e8-9ca5ea189ef4');await page.locator('nav [data-tab="explore"]').click();
   await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await finish(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
   await page.locator('nav [data-tab="prep"]').click();await openFacility(page, 'recovery');await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');

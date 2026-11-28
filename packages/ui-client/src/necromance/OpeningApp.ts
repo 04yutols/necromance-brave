@@ -1,4 +1,4 @@
-import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningProgress, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -24,6 +24,7 @@ import './display.css';
 import './opening.css';
 import './cycle-presentation.css';
 import './opening-terrain-map.css';
+import './opening-district-board.css';
 
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 if (root) root.classList.add('nb-zero-base-root');
@@ -437,7 +438,7 @@ async function commit(operation?: Operation) {
       entryState = 'starting';
       render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
+      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_BOARD_VERSION });
       entryState = 'ready';
       tSaved = performance.now();
       committed = true;
@@ -473,11 +474,13 @@ async function commit(operation?: Operation) {
         playback.cues.every(cue => ['hit', 'guard', 'support', 'ineffective'].includes(cue.kind));
       if (!toggledPause) automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
       play = !toggledPause && playback.cues.length > 0 && !routineUndead;
-      if (operation.kind === 'OPENING_ENCOUNTER' || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) {
+      if (operation.kind === 'OPENING_ENCOUNTER' || !wasFighting && battleActive() || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) {
         battleChoices = {};
         battleControlOpener = '';
       }
-      if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') tab = 'home';
+      const returned = operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
+        operation.kind === 'OPENING_BOARD_STEP' && operation.tileId === 'exit';
+      if (returned) tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
       if(operation.kind==='UPGRADE_EXECUTION'&&hasNecromanceEquipmentSystem(operation.rulesetVersion)&&!before.inventory.equipment){
         tab='prep';values.prepCategory=values.prepCategory === 'forge' ? 'forge' : 'equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
@@ -510,7 +513,7 @@ async function commit(operation?: Operation) {
         notice = operation.kind === 'WORLD_USE_MEDICINE' ? '主人公の傷を手当てしました。' : '主人公と離散していない死霊のHPとSPを回復しました。';
         if (restored.length) notice += ' 主人公 ' + restored.join(' / ');
       }
-      else if (operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN') {
+      else if (returned) {
         notice = hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点へ帰還しました。' : '拠点へ帰還しました。傷がある場合は準備で回復できます。';
       }
       else if (wasFighting && !battleActive()) {

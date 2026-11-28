@@ -33,6 +33,7 @@ export type Operation =
   | { kind: 'STORY_SET_MODE'; mode: 'NORMAL' | 'FAST' }
   | { kind: 'OPENING_BEGIN' }
   | { kind: 'OPENING_MOVE'; destinationId: string }
+  | { kind: 'OPENING_BOARD_STEP'; tileId: string }
   | { kind: 'OPENING_ENCOUNTER'; definitionId: string }
   | { kind: 'OPENING_INVESTIGATE'; investigationId: string }
   | { kind: 'OPENING_ACKNOWLEDGE'; resultId: string }

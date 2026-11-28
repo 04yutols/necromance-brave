@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { routeCommitSelector } from './cycle-test-driver.js';
+import { startLegacyOpening,  routeCommitSelector } from './cycle-test-driver.js';
 import type {Page,TestInfo,Locator} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
@@ -12,7 +12,7 @@ async function stored(page:Page){return page.evaluate(database=>new Promise<stri
 }),NECROMANCE_DATABASE);}
 async function start(page:Page){
   await page.addInitScript(()=>{const original=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return original(a);};});
-  await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();
+  await startLegacyOpening(page);
 }
 async function enterBattle(page:Page){await page.locator('nav [data-tab="explore"]').click();
   for(const id of ['begin','D1_ENTRY','NBO_ENCOUNTER_FIRST'])await page.locator(await routeCommitSelector(page,id)).click();

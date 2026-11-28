@@ -1,7 +1,8 @@
 import {expect} from '@playwright/test';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
-import {decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
+import {createNecromanceGame,decodeNecromanceSave,encodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
+import {NECROMANCE_OPENING_CYCLE_VERSION} from '@necromance/cardinal-engine';
 import type {NecromanceSave,StoredNecromance} from '@necromance/core-runtime';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 export const tab=(p:Page,id:string)=>p.locator('nav [data-tab="'+id+'"]');
@@ -14,6 +15,17 @@ export const raw=async(p:Page)=>(await record(p)).current!;
 /** Fast UI polling. Codec replay is still required for every recorded checkpoint. */
 export const state=async(p:Page)=>JSON.parse(await raw(p)) as NecromanceSave;
 export async function start(p:Page,seed=42){await p.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);await p.goto('/necromance-opening.html');await p.locator('[data-start]').click();await expect(tab(p,'home')).toBeVisible();}
+export async function resumeLegacyOpening(p:Page,seed=42,worldId='LEGACY_OPENING_BROWSER') {
+  await expect(p.locator('[data-start]')).toBeVisible();
+  const current = encodeNecromanceSave(createNecromanceGame({worldId,seed,rulesetVersion:NECROMANCE_OPENING_CYCLE_VERSION}));
+  await restoreRecord(p,{current,generation:1,backups:[],archives:[]});
+  await p.reload();
+  await expect(tab(p,'home')).toBeVisible();
+}
+export async function startLegacyOpening(p:Page,seed=42,worldId='LEGACY_OPENING_BROWSER') {
+  await p.goto('/necromance-opening.html');
+  await resumeLegacyOpening(p,seed,worldId);
+}
 export async function commit(p:Page,selector:string){const before=await state(p);await p.locator(selector).click();await expect.poll(async()=>(await state(p)).revision).toBeGreaterThan(before.revision);return state(p);}
 export const mapDeparture = '[data-primary-action="depart-map"]';
 export async function openMapRegion(page: Page, continuation = false) {
@@ -30,7 +42,9 @@ export async function routeCommitSelector(page: Page, id: string) {
     await page.locator(`[data-route-detail="${id}"]`).click();
     return `[data-confirm-route="${id}"]`;
   }
-  const selector = `[data-route-choice="${id}"]`;
+  const boardAliases: Record<string,string> = { NBO_ENCOUNTER_FIRST:'board-wolf', NBO_ENCOUNTER_WOLF_REVISIT:'board-wolf', D1_SAFE:'board-refuge' };
+  const routeId = boardAliases[id] && await page.locator('[data-exploration-mode="district-board"]').count() ? boardAliases[id] : id;
+  const selector = `[data-route-choice="${routeId}"]`;
   const target = page.locator(selector);
   if (await target.getAttribute('data-map-destination')) {
     await target.click();

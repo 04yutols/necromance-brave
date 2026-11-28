@@ -2,7 +2,7 @@ import {openingScene,scenerySvg} from './OpeningScenery.js';
 import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
-  hasOpeningRuntime, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
+  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork } from './BattleArtwork.js';
 import { individualNumber } from './OpeningChoices.js';
@@ -65,6 +65,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const alive = battle.participants.filter(actor => save.inventory.resourcesByOwner[actor.id].hp > 0);
   const undead = alive.filter(actor => actor.role === 'UNDEAD');
   const encounter = save.story?.encounters[battle.encounterId];
+  const guardianHint = encounter?.definitionId === 'NBO_ENCOUNTER_GUARDIAN' && getNecromanceOpeningBoard(save)?.allClues;
   const enemyLabel = battle.storyActor?.label ?? (encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN' ? '番獣' :
     Rules.species(battle.definition.speciesId).skeletonDefinition.nameJa);
   const undeadNames = battle.participants.filter(actor => actor.role === 'UNDEAD').map(actor => save.actors.undeadById[actor.id].name);
@@ -306,6 +307,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
       </section>`;
   const threat = `<section class="nc-battle-threat" aria-label="予兆と対処">
+        ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣が強撃の構えを見せたら、防護や妨害を使える。</p>' : ''}
         <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${intent ? `<strong>${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong><span>あと ${Math.max(0,intent.resolveAt-battle.count)} CTB</span>` : '予兆なし'}</p>
         ${intent && ready ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : ''}${duelProgress}
       </section>`;

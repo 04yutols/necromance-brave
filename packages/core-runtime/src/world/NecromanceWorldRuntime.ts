@@ -293,7 +293,7 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
   const converted = NecromanceSupplyRules.ctbElapsed(priorCtb, nextCtb, world.ctbCarry);
   const recoveredAtBase = s.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED');
   const elapsed = actionTicks(before, op) + converted.ticks + (recoveredAtBase ? T.preparationTicks : 0);
-  const battleAction = ['OPENING_ENCOUNTER', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
+  const battleAction = ['OPENING_ENCOUNTER', 'OPENING_BOARD_STEP', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
   if (elapsed || battleAction) {
     if (world.manualPause) fail('WORLD_MANUALLY_PAUSED');
     if (before.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');

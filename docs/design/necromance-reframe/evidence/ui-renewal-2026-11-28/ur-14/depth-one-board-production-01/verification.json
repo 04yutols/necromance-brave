@@ -1,0 +1,28 @@
+{
+  "scope": "DEPTH_ONE_NORMAL_OPENING_DISTRICT_BOARD",
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.2.0",
+  "builds": ["cardinal-engine", "core-runtime", "cardinal-mcp", "ui-client"],
+  "coreTests": {
+    "command": "node --test packages/core-runtime/dist/__tests__/*.test.js",
+    "passed": 289,
+    "failed": 0
+  },
+  "browserTests": {
+    "chromium": {
+      "passed": 13,
+      "suites": ["opening-board", "natural-play", "device-accessibility", "exploration"]
+    },
+    "webkit": {
+      "passed": 2,
+      "suites": ["opening-board"],
+      "localEvidence": "dist/necromance-verification/ur14-depth-one-board-webkit-20261128"
+    }
+  },
+  "checked": [
+    "区画への進入で戦闘・会話・物資が決まり、未確認のイベント種別は進入前に伏せる",
+    "異なる手掛かり二つで同じ出撃の最奥が開き、帰還と再読込後も発見が残る",
+    "番獣戦、亡骸・通路の調査、拠点への帰還と次地域まで通常の進行が通る",
+    "拠点からの明示的な盤面更新で旧保存が保管され、新しい盤面で再開できる"
+  ],
+  "pending": ["物理iPhone Safariでの再試遊", "初見の分岐判断と複数出撃の体験評価"]
+}

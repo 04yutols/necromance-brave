@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
+import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
@@ -15,7 +15,7 @@ async function stored(page:Page){
 async function start(page:Page,width:number,height:number){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};});
-  await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();
+  await startLegacyOpening(page);
   await page.locator('nav [data-tab="explore"]').click();
 }
 async function click(page:Page,selector:string){
@@ -45,8 +45,7 @@ async function screenshot(page:Page,info:TestInfo,name:string){await page.screen
 
 test('the owner review viewport exposes equipment, the departure route and the first encounter', async ({page}, info) => {
   await page.setViewportSize({width:402,height:666});
-  await page.goto('/necromance-opening.html');
-  await page.getByRole('button', {name:'冒険を始める',exact:true}).click();
+  await startLegacyOpening(page);
   const equipment = page.getByRole('button', {name:/^装備 初回/});
   await expect(equipment).toBeInViewport({ratio:1});
   const initial = await stored(page);

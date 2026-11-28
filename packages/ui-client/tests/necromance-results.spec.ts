@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
+import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256,NECROMANCE_OPENING_CYCLE_VERSION} from '@necromance/cardinal-engine';
@@ -18,7 +18,7 @@ const route=async(page:Page,id:string)=>click(page,await routeCommitSelector(pag
 async function start(page:Page,width=390,height=844,seed=42){
   await page.setViewportSize({width,height});await page.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);
-  await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();await page.locator('nav [data-tab="explore"]').click();
+  await startLegacyOpening(page, seed);await page.locator('nav [data-tab="explore"]').click();
   await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');
 }
 async function finish(page:Page,attackOnly=false){

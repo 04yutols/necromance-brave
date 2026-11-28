@@ -1,7 +1,7 @@
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
-import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
+import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
@@ -16,6 +16,7 @@ import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
 import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
 import { worldEntry, worldWaitTicks } from './WorldPanel.js';
+import { openingDistrictBoard } from './components/OpeningDistrictBoard.js';
 import {
   AbyssDescentComponent,
 } from './components/index.js';
@@ -543,6 +544,8 @@ function campaignExploration(save: NecromanceSave, button: Button, resultHtml: s
 }
 
 function openingAreaProgressView(save: NecromanceSave) {
+  const board = getNecromanceOpeningBoard(save);
+  if (board) return `<p data-district-clues>${board.unlocked ? '最奥開通' : '最奥への手掛かり ' + board.clues.length + ' / ' + board.requiredClues}</p>`;
   const { done, total } = openingAreaProgress(save);
   return `<div class="nc-area-progress" data-area-progress>
     <span>エリア探索率</span><strong>${Math.round(100 * done / total)}%</strong>
@@ -649,6 +652,17 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   if (save.campaign?.active) return campaignExploration(save, button, resultHtml, storyHtml);
   const progress = getNecromanceOpeningProgress(save);
   const choices = explorationChoices(save).filter(choice => choice.id !== 'B0');
+  const board = getNecromanceOpeningBoard(save);
+  if (board?.current && !progress.pendingAcquisitions.length) {
+    const events = choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
+    const returnChoice = choices.find(choice => choice.id === 'return');
+    return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
+      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause))}
+      ${events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : ''}
+      ${returnChoice && !board.next.includes('exit') ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">${AbyssDescentComponent.returnButton('return')}</nav>` : ''}
+      ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(expeditionParty(save))}${worldEntry(save, 'field')}
+    </section>`;
+  }
   const arrival = openingArrival(save);
   const nextChoiceId = recommendedExplorationChoice(save, choices)?.id;
   const returnStop = openingReturnStops(save)[0];
@@ -709,7 +723,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   };
   const progress = getNecromanceOpeningProgress(save);
   const campaign = save.campaign?.active ? projectNecromanceCampaign(save) : undefined;
-  const site = campaign?.label ?? progress.location.label;
+  const board = getNecromanceOpeningBoard(save);
+  const site = campaign?.label ?? board?.tiles.find(tile => tile.status === 'current')?.label ?? progress.location.label;
   const siteId = campaign ? 'CAMPAIGN_D' + campaign.depth : progress.location.id;
   const story = projectNecromanceStory(save, 'HISTORY');
   const readEntry = story.entries.find(entry => entry.entryId === story.cursor?.entryId);

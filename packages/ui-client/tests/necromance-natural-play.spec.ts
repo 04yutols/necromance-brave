@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_CYCLE_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
@@ -66,10 +66,11 @@ class VisiblePlayer {
       await this.click(this.page.locator('[data-primary-action="begin"]'));
       return;
     }
-    const target = this.page.locator(`[data-route-choice="${value}"]`);
+    const target = this.page.locator(`[data-route-choice="${value}"], [data-run="${value}"]`);
     const fromMap = await target.getAttribute('data-map-destination');
     await this.click(target);
     if (fromMap) await this.click(this.page.getByRole('button', { name: 'エリアに入る', exact: true }));
+    if (value === 'return') await this.click(this.page.locator('[data-confirm-route="return"]'));
   }
   async readStory() {
     const page = this.page;
@@ -194,7 +195,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
-    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BOARD_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);
@@ -216,7 +217,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
 
     player.section = 'first-encounter';
     await player.explore('D1_ENTRY');
-    await player.explore('NBO_ENCOUNTER_FIRST');
+    await player.explore('board-wolf');
     await expect(phase(page)).toBeVisible();
     // Reload with at least one resolved action, not at the unopened encounter boundary.
     await player.click(command(page, 'NRA_HERO_ATTACK'));
@@ -225,7 +226,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await expect(page.locator('#nb-opening')).toHaveAttribute('data-session-motion-enabled', 'false');
     await player.fight();
     await player.click(page.locator('[data-route-choice$="_ACQUIRE"]'));
-    await player.explore('D1_SAFE');
+    await player.explore('board-refuge');
 
     player.section = 'preparation';
     await player.click(tab(page, '死霊'));
@@ -235,13 +236,10 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(button(page, '勇者の技を学ぶ'));
     await player.click(button(page, '習得した技を装着'));
     await player.recover();
-    await player.explore('D1_STREET');
-    await player.explore('SURVEY_STREET');
 
     if (route.branch) {
       player.section = 'detour';
-      await player.explore('D1_SIDE_SHELL');
-      await player.explore('NBO_ENCOUNTER_SHELL');
+      await player.explore('board-barracks');
       await player.click(battleTab(page, '指示'));
       await player.select('任意指示', { index: 1 });
       await player.select('指示する技', { value: 'NRA_UNDEAD_GUARD' });
@@ -250,21 +248,37 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       await player.click(command(page, 'NRA_HERO_ATTACK'));
       await player.fight();
       await player.click(page.locator('[data-route-choice$="_ACQUIRE"]'));
-      await player.explore('D1_STREET');
-      await player.explore('D1_SAFE');
+      await player.explore('board-chapel');
+      await player.explore('board-exit');
       await player.click(tab(page, '死霊'));
       await player.select('一覧のカテゴリ', { value: 'reserve' });
       await player.select('比較対象', { index: 1 });
       await expect(page.locator('.nc-prep-table')).toBeVisible();
       await player.click(button(page, '出撃に加える'));
       await player.recover();
-      await player.explore('D1_STREET');
+    } else {
+      await player.explore('board-canal');
+      await player.explore('board-chapel');
+      await player.explore('board-exit');
     }
 
+    const redeploy = async () => {
+      await player.click(tab(page, '探索'));
+      await player.explore('D1_ENTRY');
+      await player.explore('board-wolf');
+      await player.fight();
+      await player.click(page.locator('[data-route-choice$="_PASS"]'));
+      await player.explore('board-refuge');
+      await player.recover();
+    };
+    player.section = 'second-sortie';
+    await redeploy();
+    await player.explore(route.branch ? 'board-wagon' : 'board-barracks');
+    await expect(page.locator('.nc-district [data-district-clues]')).toHaveText('最奥開通');
+    await player.explore(route.branch ? 'board-cistern' : 'board-chapel');
     player.section = 'guardian';
     let guardianRecoveries=0;
-    await player.explore('D1_GATE');
-    await player.explore('NBO_ENCOUNTER_GUARDIAN');
+    await player.explore('board-deepest');
     const allies = page.locator('[data-art-role="UNDEAD"] [data-companion-vitals]');
     await expect(allies).toHaveCount(route.branch ? 2 : 1);
     for (const vital of await allies.all()) await expect(vital).toContainText(/HP \d+/);
@@ -272,14 +286,12 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       expect(++guardianRecoveries,'Normal random starts must recover within two visible preparation attempts').toBeLessThanOrEqual(2);
       player.section='guardian-recovery';
       await player.recover();
-      for(let repeat=0;repeat<2;repeat++){
-        await player.explore('D1_STREET');await player.explore('D1_SAFE');await player.explore('D1_ENTRY');
-        await player.explore('NBO_ENCOUNTER_WOLF_REVISIT');await player.fight();
-        await player.click(page.locator('[data-route-choice$="_MATERIAL"]'));
-        await player.explore('D1_SAFE');await player.recover();
-      }
-      await player.explore('D1_STREET');await player.explore('D1_GATE');
-      player.section='guardian';await player.explore('NBO_ENCOUNTER_GUARDIAN');
+      await player.explore('return');
+      await redeploy();
+      await player.explore('board-wagon');
+      await player.explore('board-cistern');
+      player.section='guardian';
+      await player.explore('board-deepest');
     }
     await player.explore('OBSERVE_REMAINS');
     await player.explore('LOOK_AROUND');
@@ -328,7 +340,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     expect(final.progression.formLearning).toBeNull();
     expect(final.ownership.ownedIds).toHaveLength(route.branch ? 2 : 1);
     expect(new Set(final.ownership.deployedIds)).toEqual(new Set(final.ownership.ownedIds));
-    expect(battles).toHaveLength((route.branch ? 3 : 2)+guardianRecoveries*3);
+    expect(battles).toHaveLength((route.branch ? 4 : 3)+guardianRecoveries*2);
     expect(battles.filter(battle=>battle.outcome==='DEFEAT')).toHaveLength(guardianRecoveries);
     expect(battles.every(battle=>battle.outcome==='VICTORY'||battle.definitionId==='NBO_ENCOUNTER_GUARDIAN'&&battle.outcome==='DEFEAT')).toBe(true);
     expect(battles.at(-1)!.outcome).toBe('VICTORY');
@@ -342,7 +354,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     summary = {
       scope: 'SCRIPTED_VISIBLE_INPUTS_NORMAL_START_NOT_HUMAN_REVIEW', route: route.id, viewport: size,
       seed: final.receipts.initial.seed, worldId: final.worldId, rulesetVersion: final.rules.rulesetVersion,
-      guardianRecoveries, preparationRevisits:guardianRecoveries*2, browserInputs, clickInputs: player.inputs.filter(input => input.kind === 'click').length,
+      guardianRecoveries, preparationRevisits:guardianRecoveries, browserInputs, clickInputs: player.inputs.filter(input => input.kind === 'click').length,
       selectInputs: player.inputs.filter(input => input.kind === 'select').length, reloads: checkpoints,
       elapsedMs: Math.round(performance.now() - player.started), commandCount: actions.length,
       automaticAdvances: actions.filter(action => action === 'ADVANCE').length,

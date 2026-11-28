@@ -1,11 +1,11 @@
 import {test,expect} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
-import {start,first,finish,route,raw,state,tab,category,commit,recover,evidence} from './cycle-test-driver.js';
+import {startLegacyOpening,first,finish,route,raw,state,tab,category,commit,recover,evidence} from './cycle-test-driver.js';
 type Sample={index:number;operationKind:string;inputAcceptedMs:number;saveCommittedMs:number;presentationStartedMs:number;controlRestoredMs:number;hadPlayback:boolean;revision:number};
 type Metrics={samples:Sample[];hiddenPauses:number;resumes:number;clear():void;summary():Record<string,number|null>};
 test.use({actionTimeout:15000});
 test('separated measured latencies and explicit interruption reloads preserve a normal visible journey',async({page},info)=>{
- test.setTimeout(180000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:390,height:844});await start(page);await first(page);await finish(page);
+ test.setTimeout(180000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:390,height:844});await startLegacyOpening(page);await first(page);await finish(page);
  let s=await state(page);await route(page,s.ownership.opportunities.find(o=>o.choice===null)!.opportunityId+'_ACQUIRE');await route(page,'return');await recover(page);
  const read=()=>page.evaluate(()=>{const m=(window as unknown as {__nbOpeningMetrics:Metrics}).__nbOpeningMetrics;return {summary:m.summary(),samples:m.samples,hidden:m.hiddenPauses,resumes:m.resumes};});
  await page.evaluate(()=>(window as unknown as {__nbOpeningMetrics:Metrics}).__nbOpeningMetrics.clear());

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
+import {startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_CYCLE_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
@@ -31,7 +31,7 @@ test('normal opening saves the world clock and stops it while reading, hidden or
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await expect(clock(page)).toHaveText('0');
-  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
+  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BOARD_VERSION);
   await worldPanel(page);
   await action(page, 'world-wait').click();
   await expect(clock(page)).toHaveText('3');
@@ -109,8 +109,7 @@ test('a field encounter changes the route and the return report unlocks a real p
     await page.locator(await routeCommitSelector(page, site)).click();
     await expect.poll(async () => (await stored(page)).expedition.siteId).toBe(site);
   };
-  await page.goto('/necromance-opening.html');
-  await page.getByRole('button', { name: '冒険を始める' }).click();
+  await startLegacyOpening(page, 101, '524c60e5-bd7c-489b-83cf-4c51ac2d6af0');
   await expect(notice).toHaveCount(0);
   await screen(page, 'マップ').click();
   await page.locator(await routeCommitSelector(page,'begin')).click();

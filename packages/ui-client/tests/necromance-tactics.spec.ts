@@ -3,7 +3,7 @@ import {routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { CardinalFloorScaler, NECROMANCE_OPENING_CYCLE_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, NECROMANCE_OPENING_BOARD_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 
 const panels = ['actions', 'directive', 'status', 'form'] as const;
@@ -124,7 +124,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="prep"]').click();
   const before = await stored(page);
-  expect(before.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
+  expect(before.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BOARD_VERSION);
   await openFacility(page, 'loadout');
   await choice(page, '技の装着枠').selectOption('hero1');
   await choice(page, '比較する技').selectOption('NRA_HERO_BREAK');
@@ -141,7 +141,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await page.locator('nav [data-tab="explore"]').click();
   await page.locator(await routeCommitSelector(page,'begin')).click();
   await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
-  await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();
+  await page.locator('[data-route-choice="board-wolf"]').click();
   await expect(page.locator('[data-live-battle]')).toBeVisible();
   await expect(panel(page, 'form')).toHaveCount(0);
   await expect(choice(page, '行動に添える形態操作')).toHaveCount(0);

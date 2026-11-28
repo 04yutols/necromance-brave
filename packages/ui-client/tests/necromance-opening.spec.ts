@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
+import { resumeLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -108,7 +108,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const entrance = page.getByRole('link', { name: '魔界の序盤を始める・再開する' });
   await expect(entrance).toBeVisible();
   await entrance.click();
-  await page.getByRole('button', { name: '冒険を始める' }).click();
+  await resumeLegacyOpening(page, 42, '524c60e5-bd7c-489b-83cf-4c51ac2d6af0');
   await expect(screen(page, 'home')).toBeVisible();
   await capture(page, info, 'home');
   await expect.poll(async () => (await stored(page)).ownership.ownedIds).toEqual([]);

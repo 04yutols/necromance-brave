@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {writeFile} from 'node:fs/promises';
-import {sha256,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_OPENING_CYCLE_VERSION,NECROMANCE_CAMPAIGN_COMMANDER_VERSION,NECROMANCE_WORLD_FACTIONS_VERSION,NECROMANCE_EQUIPMENT_SLOTS} from '@necromance/cardinal-engine';
+import {sha256,NECROMANCE_SUPPLY_CONTACT_VERSION,NECROMANCE_OPENING_BOARD_VERSION,NECROMANCE_CAMPAIGN_COMMANDER_VERSION,NECROMANCE_WORLD_FACTIONS_VERSION,NECROMANCE_EQUIPMENT_SLOTS} from '@necromance/cardinal-engine';
 import {decodeNecromanceSave,encodeNecromanceSave,applyNecromanceCommand,createNecromanceGame} from '@necromance/core-runtime';
 import type {Operation,NecromanceSave} from '@necromance/core-runtime';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
@@ -47,7 +47,7 @@ test('old execution upgrade archives the exact original and corrupt saves requir
   await commit(page, '[data-run="upgrade-world"]');
   const migrated = await record(page);
   const current = decodeNecromanceSave(migrated.current!);
-  expect(current.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
+  expect(current.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BOARD_VERSION);
   const archive = migrated.archives.at(-1)!;
   expect(archive).toMatchObject({ raw: sourceRaw, sha256: sha256(sourceRaw), reason: 'UPGRADE_WORLD_EXECUTION' });
 

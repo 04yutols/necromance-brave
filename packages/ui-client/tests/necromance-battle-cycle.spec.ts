@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
+import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {NecromanceRules,canonicalJson,sha256} from '@necromance/cardinal-engine';
@@ -22,7 +22,7 @@ async function hero(page:Page){await expect.poll(async()=>(await stored(page)).c
 async function start(page:Page,width=390,height=844){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};});
-  await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();
+  await startLegacyOpening(page);
   await page.locator('nav [data-tab="explore"]').click();await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await hero(page);
 }
 async function win(page:Page){

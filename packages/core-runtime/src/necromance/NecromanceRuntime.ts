@@ -9,7 +9,7 @@ import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, execu
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
   canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage,
-  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
   NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
   necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
@@ -108,7 +108,7 @@ function validateCommand(c: Command) {
     WORLD_CONTACT_SUPPLY: [], WORLD_BUY_MEDICINE: [], WORLD_USE_MEDICINE: [],
     WORLD_OBSERVE_FACTIONS: [], WORLD_UNDERTAKE_TRIAL: [],
     STORY_OPEN: ['entryId', 'pageIndex'], STORY_NEXT: [], STORY_CLOSE: [], STORY_SKIP: ['entryId'], STORY_SET_MODE: ['mode'],
-    OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
+    OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_BOARD_STEP: ['tileId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
     PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
     ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
     AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
@@ -216,11 +216,13 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       }
       if (isNecromanceWorldVersion(op.rulesetVersion)) {
         const cycleUpgrade = from === NECROMANCE_SUPPLY_CONTACT_VERSION && op.rulesetVersion === NECROMANCE_OPENING_CYCLE_VERSION;
-        if (!(cycleUpgrade || from === NECROMANCE_NARRATIVE_VERSION || from === NECROMANCE_WORLD_VERSION && isNecromanceSupplyContactVersion(op.rulesetVersion))) fail('UNSUPPORTED_UPGRADE');
+        const boardUpgrade = from === NECROMANCE_OPENING_CYCLE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION;
+        if (op.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION ? !boardUpgrade :
+          !(cycleUpgrade || from === NECROMANCE_NARRATIVE_VERSION || from === NECROMANCE_WORLD_VERSION && isNecromanceSupplyContactVersion(op.rulesetVersion))) fail('UNSUPPORTED_UPGRADE');
         if (s.expedition.siteId !== 'B0') fail('WORLD_UPGRADE_REQUIRES_B0');
         if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
         s.rules = Rules.binding(op.rulesetVersion);
-        if (!cycleUpgrade) {
+        if (!cycleUpgrade && !boardUpgrade) {
           if (s.world) initializeNecromanceSupplyContact(s);
           else initializeNecromanceWorld(s);
         }

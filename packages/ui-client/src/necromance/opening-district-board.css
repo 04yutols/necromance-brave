@@ -1,0 +1,59 @@
+#nb-opening .nc-district {
+  border: 1px solid #75634d;
+  border-radius: .65rem;
+  background: #22241e;
+  color: #f4e7cf;
+  overflow: hidden;
+}
+#nb-opening .nc-district-cover { position: relative; isolation: isolate; background: #2c241d; min-height: 76px; }
+#nb-opening .nc-district-cover > :first-child { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+#nb-opening .nc-district-cover > div:last-child {
+  padding: .45rem .75rem;
+  background: linear-gradient(90deg,#201b18f5,#201b1880);
+}
+#nb-opening .nc-district :is(h2,p) { margin: 0; }
+#nb-opening .nc-district-cover h2 { font-family: ui-serif, "Hiragino Mincho ProN", serif; font-size: 1.32rem; line-height: 1.2; }
+#nb-opening .nc-district-cover :is(small,p), #nb-opening .nc-district-status { font-size: .75rem; }
+#nb-opening .nc-district-status {
+  display: flex; justify-content: space-between; align-items: center; gap: .3rem .65rem; flex-wrap: wrap;
+  padding: .38rem .7rem; border-block: 1px solid #57503e; background: #303126;
+}
+#nb-opening .nc-district-status strong { color: #f5d294; }
+#nb-opening .nc-district-status span { color: #c6e2c9; }
+#nb-opening .nc-district-grid {
+  height: 290px; position: relative;
+  background: radial-gradient(circle at 1px 1px,#aaa28640 1px,transparent 1px) 8px 8px/19px 19px,
+    linear-gradient(150deg,#313026,#262a23 50%,#202920);
+}
+#nb-opening .nc-district-grid > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#nb-opening .nc-district-grid line { vector-effect: non-scaling-stroke; stroke: #a0936d; stroke-width: 1.4; opacity: .48; }
+#nb-opening .nc-district-grid line[data-path="bypassed"] { opacity: .15; }
+#nb-opening .nc-district-grid line[data-path="visited"] { stroke: #e1ad71; opacity: 1; stroke-width: 2.2; }
+#nb-opening .nc-district-grid line[data-path="open"] { stroke: #c0ddbd; opacity: 1; stroke-width: 2.2; }
+#nb-opening .nc-district-grid .nc-district-tile {
+  --edge: #766b56; --tile: #30312a; --hint: #d8cdb8;
+  position: absolute; top: var(--tile-y); left: var(--tile-x); transform: translate(-50%,-50%);
+  width: min(29%, 7.2rem); min-width: 44px; height: 44px; min-height: 44px;
+  padding: 3px 2px; border: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 2px; isolation: isolate; color: #f2e5cc; background: transparent; text-align: center; line-height: 1.1;
+}
+#nb-opening .nc-district-tile::before, #nb-opening .nc-district-tile::after {
+  content: ""; position: absolute; inset: 0 1px; z-index: -1; pointer-events: none;
+  clip-path: polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+  background: var(--edge);
+}
+#nb-opening .nc-district-tile::after { inset: 1px 2px 2px; background: var(--tile); }
+#nb-opening .nc-district-grid .nc-district-tile strong { font-size: .79rem; }
+#nb-opening .nc-district-grid .nc-district-tile small { font-size: .7rem; color: var(--hint); }
+#nb-opening .nc-district-grid .nc-district-tile[data-state="bypassed"] { --edge: #4f4c3e; --tile: #262923; --hint: #ada691; color: #bdb6a6; }
+#nb-opening .nc-district-grid .nc-district-tile[data-state="visited"] { --edge: #ad8b61; --tile: #403427; }
+#nb-opening .nc-district-grid .nc-district-tile[data-state="current"] { --edge: #ffdf9e; --tile: #543f29; --hint: #ffdf9e; }
+#nb-opening .nc-district-grid .nc-district-tile[data-state="current"]::after { inset: 2px 3px 3px; }
+#nb-opening .nc-district-grid button.nc-district-tile { --edge: #c5e3be; --tile: #385044; --hint: #d7e9cf; }
+#nb-opening .nc-district-grid button.nc-district-tile:hover:not(:disabled) { --tile: #4d6854; }
+#nb-opening .nc-district-grid button.nc-district-tile strong::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 1px .3em; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); }
+#nb-opening .nc-district-grid button.nc-district-tile:focus-visible { outline: 2px solid #ffe5b2; outline-offset: 1px; border-radius: .25rem; }
+#nb-opening .nc-district-grid [data-district-tile="deepest"][data-state="future"] { --edge: #dcb67e; --tile: #473825; }
+#nb-opening .nc-district-event:not(:empty), #nb-opening .nc-district-record { padding: .4rem .7rem; border-top: 1px solid #59513d; }
+#nb-opening .nc-district-record summary { min-height: 36px; display: list-item; align-content: center; color: #f5d294; cursor: pointer; }
+#nb-opening .nc-district-record ul { margin: .15rem 0 .5rem; }
