@@ -1,0 +1,27 @@
+{
+  "scope": "DEPTH_ONE_FIRST_AREA_ENTRY_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "ec093fad86fc1a2ffa755f0832b3e49e5d86bfd47968a02e6cb29b0cba98d711",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-entry-options-20261128-01",
+  "variants": ["scene", "map", "walk"],
+  "browsers": {
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"]
+  },
+  "automatedVariantRuns": 12,
+  "checks": {
+    "currentLocationAndPassageWarning": "PASSED",
+    "selectionAndMovementCommit": "PASSED",
+    "sceneryLabelsMatchDirections": "PASSED",
+    "blockingWolfAndBodyChoice": "PASSED",
+    "passableRouteAndPendingSurvey": "PASSED",
+    "hiddenCorridorAndShortcut": "PASSED",
+    "returnCancellationAndRecordedDiscoveries": "PASSED",
+    "changedEncountersAndGoalsOnBothDepartures": "PASSED",
+    "independentVariantState": "PASSED",
+    "touchTargetSizeAndViewportFit": "PASSED",
+    "unassistedHumanPlay": "PENDING",
+    "firstAreaCompletionTime": "PENDING",
+    "physicalIPhoneSafari": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}
