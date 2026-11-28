@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-28-ur14-field-boundary-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-28-ur14-field-terrain-review-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-iPhone Safariで地域・エリアの選択から現地探索へ移り、調査・戦闘・帰還と再出撃まで迷わず進めるか確認する。初見・戦術・長時間の評価も続ける
+iPhone Safariと初見の人手評価で崩落街道・王都の連絡路のラベル、調査後の発見、前進・戦闘・帰路を確かめ、採否を決めて本番に接続する。既存の地域・エリア選択から再出撃までの実機確認と戦術・長時間の評価も続ける
 
 残件:
 
@@ -54,6 +54,8 @@ iPhone Safariで地域・エリアの選択から現地探索へ移り、調査�
 - [evidence/ui-renewal-2026-11-28/ur-14/map-exploration-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/map-exploration-01/review.md)
 - [evidence/ui-renewal-2026-11-28/ur-14/area-layers-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/area-layers-01/review.md)
 - [evidence/ui-renewal-2026-11-28/ur-14/field-boundary-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/field-boundary-01/review.md)
+- [evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/review.md)
+- [evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/verification.json)
 
 ## 判定の範囲
 

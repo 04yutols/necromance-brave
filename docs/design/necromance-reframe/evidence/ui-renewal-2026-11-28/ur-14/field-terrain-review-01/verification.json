@@ -1,0 +1,20 @@
+{
+  "scope": "FIELD_LABEL_PROTOTYPE_TWO_TERRAINS",
+  "sourceFragmentSha256": "535d09a2078618589cee0f0048c1020248430fb0e5f7b76a8953c560be45ae76",
+  "renderedPreviewSha256": "a2d5ef51833c0619de2adaa401b2198f94bb844f3407924b032a40e0878f1135",
+  "localPreviewOutput": "dist/necromance-verification/ur14-field-terrain-20261128-01",
+  "checks": {
+    "fragment": "PASSED",
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"],
+    "streetSurveyDetourBattleReturn": "PASSED",
+    "corridorAdvanceViaSurveyOrBattle": "PASSED",
+    "corridorReachRelayAndReturn": "PASSED",
+    "separateAreaProgress": "PASSED",
+    "minimumTargetHeightAndViewportFit": "PASSED",
+    "localWifiPreviewHttp": 200,
+    "physicalIPhoneSafari": "PENDING",
+    "unassistedFirstTimePlay": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}
