@@ -1,0 +1,25 @@
+{
+  "scope": "DEPTH_ONE_FIRST_AREA_DISTRICT_BOARD_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "f713c1bb5e637366d32e72492576804ad4c8f96266a39b1d6d8e2e6636d1e507",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-district-board-20261128-01",
+  "variants": ["tiles", "paths"],
+  "browsers": {
+    "chromium": ["320x568", "390x844"],
+    "webkit": ["320x568", "390x844"]
+  },
+  "automatedVariantRuns": 8,
+  "checks": {
+    "locationAndAllowedDestinationEdges": "PASSED",
+    "mandatoryWolfAndBossOnEntry": "PASSED",
+    "combatConversationSupplyAndRestOnEntry": "PASSED",
+    "movementSuspendedDuringEvents": "PASSED",
+    "conversationClueChangesBossEncounter": "PASSED",
+    "bossClearSeparateFromDiscoveryJournal": "PASSED",
+    "repeatChangesTypesAndRetainsJournal": "PASSED",
+    "defeatAndIndependentVariantState": "PASSED",
+    "keyboardEntryTouchTargetsAndViewportFit": "PASSED",
+    "unassistedHumanPlay": "PENDING",
+    "physicalIPhoneSafari": "PENDING",
+    "productionRuntimeIntegration": "PENDING"
+  }
+}

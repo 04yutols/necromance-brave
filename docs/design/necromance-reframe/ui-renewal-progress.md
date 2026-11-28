@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-28-ur14-depth-one-sortie-trials-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-28-ur14-depth-one-district-board-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-前回の移動方式3案は本人の指示で採用見送り。崩落街道で進路と死霊術、回収と撤収の2案を比較し、出撃中の判断が変わる場面と、再出撃したくなる目的を本人試遊で確認する
+崩落街道の盤面探索で区画タイルと分岐ルート図を本人試遊で比較する。現在地、入れる区画、選択時に起こることを読み取れるかと、再出撃で違う経路を選びたいかを確認する
 
 残件:
 
@@ -64,6 +64,8 @@
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-entry-options-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-entry-options-01/verification.json)
 - [ui-renewal/depth-one-sortie-trials.md](ui-renewal/depth-one-sortie-trials.md)
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-sortie-trials-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-sortie-trials-01/verification.json)
+- [ui-renewal/depth-one-district-board.md](ui-renewal/depth-one-district-board.md)
+- [evidence/ui-renewal-2026-11-28/ur-14/depth-one-district-board-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-district-board-01/verification.json)
 
 ## 判定の範囲
 
