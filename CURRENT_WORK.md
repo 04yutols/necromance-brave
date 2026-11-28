@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-28。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、[マップから現地探索への切り替え](docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/field-boundary-01/review.md)をiPhone Safariで確認する。
+更新日: 2026-11-28。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、本人の指示に沿って[深度1の探索体験の再設計](docs/design/necromance-reframe/ui-renewal/depth-one-exploration.md)に集中する。
 
 ## 最新のロードマップと進捗の正本
 

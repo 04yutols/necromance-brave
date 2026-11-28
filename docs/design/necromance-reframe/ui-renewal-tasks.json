@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-28-ur14-field-label-production-1",
+  "revision": "2026-11-28-ur14-depth-one-exploration-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1558,7 +1558,9 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/field-boundary-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/verification.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/field-label-production-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/field-label-production-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/depth-one-exploration.md",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-ux-01/verification.json"
       ],
       "remaining": [
         "拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する",
@@ -1568,7 +1570,7 @@
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "風景ラベルを接続した本番ビルドをiPhone Safariと初見の人手で試し、崩落街道と王都の連絡路で調査・前進・戦闘・帰路が迷わず使えるかを記録する。地域・エリア選択から再出撃までの実機確認と戦術・長時間の評価も続ける"
+      "nextAction": "深度1の崩落街道に絞り、観察が近道と戦闘への接近を変える試作を人手で評価する。最短・片方の寄り道・両方の発見・途中帰還後の再出発を比べ、面白さと周回時の手間から採否を決める"
     },
     {
       "id": "UR-15",

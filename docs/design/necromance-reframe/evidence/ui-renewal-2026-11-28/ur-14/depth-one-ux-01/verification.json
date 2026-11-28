@@ -1,0 +1,27 @@
+{
+  "scope": "DEPTH_ONE_EXPLORATION_PROTOTYPE_ONLY",
+  "sourceFragmentSha256": "f7b26e5d002ad618556f758ceaab63f6c7570ee885396f0c5799855c3c24f628",
+  "localEvidence": "dist/necromance-verification/ur14-depth-one-ux-20261128-01",
+  "browsers": {
+    "chromium": [
+      "320x568",
+      "390x844"
+    ],
+    "webkit": [
+      "320x568",
+      "390x844"
+    ]
+  },
+  "checks": {
+    "directRouteAndPassage": "PASSED",
+    "shellTrailAndFlank": "PASSED",
+    "sluiceReturnAndNewDeparture": "PASSED",
+    "bothCluesAndDrainApproach": "PASSED",
+    "optionalCombatAndBodyChoices": "PASSED",
+    "cancelReturnAndJournal": "PASSED",
+    "minimumTargetHeightAndViewportFit": "PASSED",
+    "productionRuntimeIntegration": "PENDING",
+    "unassistedHumanPlay": "PENDING",
+    "physicalIPhoneSafari": "PENDING"
+  }
+}
