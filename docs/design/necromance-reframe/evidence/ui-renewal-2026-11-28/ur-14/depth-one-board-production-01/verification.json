@@ -12,11 +12,22 @@
       "passed": 13,
       "suites": ["opening-board", "natural-play", "device-accessibility", "exploration"]
     },
+    "chromiumRegression": {
+      "passed": 18,
+      "suites": ["cycle-input", "world", "tactics", "preparation", "opening"],
+      "localEvidence": "dist/necromance-verification/ur14-depth-one-board-regression-20261128"
+    },
     "webkit": {
       "passed": 2,
       "suites": ["opening-board"],
       "localEvidence": "dist/necromance-verification/ur14-depth-one-board-webkit-20261128"
     }
+  },
+  "ownerPreview": {
+    "ports": [4277, 4252],
+    "servedBuild": "5ab355b1",
+    "chromiumPassedOnPort4277": 2,
+    "localEvidence": "dist/necromance-verification/ur14-depth-one-board-live-active-20261128"
   },
   "checked": [
     "区画への進入で戦闘・会話・物資が決まり、未確認のイベント種別は進入前に伏せる",
