@@ -460,7 +460,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     const {lottery:beforeLottery,...beforeGear}=prepared.inventory.equipment!,{lottery:afterLottery,...afterGear}=continued.inventory.equipment!;expect(afterGear).toEqual(beforeGear);expect(afterLottery.unlockedDepth).toBeGreaterThan(beforeLottery.unlockedDepth);expect(continued.ownership).toEqual(prepared.ownership);
     expect(continued.actors.undeadById[undeadId]).toEqual(prepared.actors.undeadById[undeadId]);expect(continued.progression.rewards).toEqual(prepared.progression.rewards);
     await page.reload();expect(await stored(page)).toEqual(continued);await expect(page.getByRole('heading',{name:'深度 5',exact:true})).toBeVisible();
-    await click(page,'[data-run="campaign-return"]');await page.locator('[data-result-open]').click();await expect(page.locator('[data-screen="quests"]')).toContainText('帰還');
+    await route(page,'campaign-return');await page.locator('[data-result-open]').click();await expect(page.locator('[data-screen="quests"]')).toContainText('帰還');
     const returned=await stored(page),history=projectNecromanceResults(returned).journeys;expect(history.filter(j=>j.status==='RETURNED')).toHaveLength(finished.length+1);
     expect(history.slice(0,finished.length)).toEqual(finished);await page.locator('nav [data-tab="explore"]').click();
     await openMapRegion(page,true);

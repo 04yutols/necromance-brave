@@ -70,7 +70,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
       const stage = root.querySelector<HTMLElement>('[data-opening-stage]')!;
       const rect = root.getBoundingClientRect();
       const buttons = [...root.querySelectorAll('button,select')].map(el => el.getBoundingClientRect());
-      const navButtons = [...root.querySelectorAll('nav button')];
+      const navButtons = [...root.querySelectorAll('.nb-frame-footer nav button')];
       const navTargets = navButtons.filter(button => {
         const bounds = button.getBoundingClientRect();
         return button.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2));
@@ -247,7 +247,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await inspect(page, 'OBSERVE_REMAINS', 'NBO_REMNANT');
   await inspect(page, 'LOOK_AROUND', 'NBO_BANDIT');
   await inspect(page, 'CONFIRM_PASSAGE', 'NBO_PASSAGE');
-  await run(page, 'return').click();
+  await chooseRoute(page, 'return');
   await expect.poll(async () => (await stored(page)).expedition.siteId).toBe('B0');
 
   await tab(page, 'quests').click();
@@ -293,7 +293,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(save.receipts.commands.every(command => command.producerId === 'OPENING_UI')).toBe(true);
   expect(pageErrors).toEqual([]);
   await writeFile(info.outputPath('redeployed-checkpoint.json'), JSON.stringify(save, null, 2) + '\n');
-  await run(page, 'return').click();
+  await chooseRoute(page, 'return');
   await page.setViewportSize({ width: 320, height: 568 });
   await tab(page,'explore').click();
   await openMapRegion(page);

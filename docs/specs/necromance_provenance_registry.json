@@ -555,6 +555,7 @@
     "packages/ui-client/src/necromance/BattleArtwork.ts",
     "packages/ui-client/src/necromance/BattlePlayback.ts",
     "packages/ui-client/src/necromance/art/ash-gate.jpg",
+    "packages/ui-client/src/necromance/art/ruins-corridor.jpg",
     "packages/ui-client/src/necromance/DisplayBattle.ts",
     "packages/ui-client/src/necromance/DisplayFixtures.ts",
     "packages/ui-client/src/necromance/DisplayStudy.ts",

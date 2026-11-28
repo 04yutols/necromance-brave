@@ -99,9 +99,12 @@ test('the owner review viewport exposes equipment, the departure route and the f
   const field = page.getByRole('region',{name:'現地の行動'});
   await expect(page.locator('[data-exploration-mode="area"] [data-area-progress]')).toContainText('0%');
   await expect(page.locator('[data-map-level],.nc-terrain-board,[data-open-known-map]')).toHaveCount(0);
-  await expect(page.getByRole('region',{name:'現地の風景'}).getByRole('button')).toHaveCount(0);
+  const landscape = page.getByRole('region',{name:'現地の風景'});
+  await expect(landscape.getByRole('region',{name:'現地の行動'})).toBeVisible();
+  await expect(landscape.getByRole('button',{name:/と戦う$/})).toHaveCount(1);
+  await expect(page.locator('[data-world-tick]')).toHaveCount(0);
   await expect(page.getByRole('navigation').getByRole('button',{name:'探索',exact:true})).toHaveAttribute('aria-current','page');
-  const approach = field.getByRole('button',{name:/に近づく$/});
+  const approach = field.getByRole('button',{name:/と戦う$/});
   await expect(approach).toHaveAttribute('data-field-next','');
   await expect(approach).toBeInViewport({ratio:1});
   expect((await stored(page)).revision).toBe(beforeDeparture.revision + 1);
@@ -153,12 +156,14 @@ for(const [width,height] of [[320,568],[390,844]]){
       await supply.getByRole('button',{name:'閉じる',exact:true}).click();
     }
     const ticksBefore=(await stored(page)).world!.tick;
+    await page.getByText('経路の手掛かり',{exact:true}).click();
     await page.locator('[data-route-detail="D1_SAFE"]').click();
     const preview=await page.getByRole('dialog',{name:'街道の退避場所'}).innerText();
     await page.keyboard.press('Escape');
     await click(page,'[data-route-choice="D1_SAFE"]');const safe=await stored(page);
     expect(safe.expedition.siteId).toBe('D1_SAFE');expect(safe.combat?.phase).toBe('SETTLED');
-    expect(preview.replace(/\s+/g,' ')).toContain('世界時間 +'+(safe.world!.tick-ticksBefore)+' tick');
+    expect(preview).not.toContain('世界時間');
+    expect(safe.world!.tick-ticksBefore).toBe(NecromanceWorldRules.snapshot().movementTicks);
     await expect(page.locator('[data-battle-result]')).toHaveCount(0);
     await prepare(page);await click(page,'[data-route-choice="D1_STREET"]');
     expect((await stored(page)).expedition.siteId).toBe('D1_STREET');
@@ -180,17 +185,26 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(footprint).toContainText('1 / 4');
     await expect(page.locator('[data-field-observation]')).toContainText('殻を引きずった跡');
     expect(view.moves).toHaveLength(4);
-    for (const move of view.moves) await expect(field.locator('[data-route-choice="'+move.id+'"]')).toHaveCount(1);
+    for (const move of view.moves.filter(move => move.id !== 'D1_SAFE')) {
+      await expect(field.locator('[data-route-choice="'+move.id+'"]')).toBeInViewport({ratio:1});
+    }
+    const exits = page.getByRole('navigation',{name:'帰路'});
+    await expect(exits.locator('[data-route-choice="D1_SAFE"]')).toBeInViewport({ratio:1});
+    await expect(exits.locator('[data-route-detail="return"]')).toBeInViewport({ratio:1});
+    await expect(field).not.toContainText('tick');
     await expect(fieldMap).toHaveCount(0);
     await expect(field.locator('[data-route-choice="D1_SIDE_SHELL"]')).toContainText('未踏');
     await screenshot(page,info,'street-after-survey');
-    const pathDetail = field.locator('[data-route-detail="D1_SIDE_SHELL"]');
+    const pathDetails = page.getByText('経路の手掛かり',{exact:true});
+    await pathDetails.click();
+    const pathDetail = page.locator('[data-route-detail="D1_SIDE_SHELL"]');
     await pathDetail.click();
     const path = page.getByRole('dialog',{name:'殻の跡が続く横道',exact:true});
     await expect(path).toContainText('地面に硬い殻を引きずった跡');
     expect(await stored(page)).toEqual(surveyed);
     await path.getByRole('button',{name:'閉じる',exact:true}).click();
     await expect(pathDetail).toBeFocused();
+    await pathDetails.click();
     if (width === 320) {
       await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
       expect(await field.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
@@ -209,14 +223,17 @@ for(const [width,height] of [[320,568],[390,844]]){
       await expect(footprint).toContainText('2 / 4');
       await expect(page.locator('[data-area-progress]')).toContainText('40%');
       await expect(page.locator('[data-field-arrival]')).toContainText('崩落した街道');
-      await expect(field.getByRole('button',{name:'崩落した街道へ戻る',exact:true})).toContainText('来た道');
+      await expect(exits.getByRole('button',{name:'崩落した街道へ戻る',exact:true})).toContainText('来た道');
       await expect(fieldMap).toHaveCount(0);
       await screenshot(page,info,'detour-field');
       await page.reload();
       await expect(footprint).toContainText('2 / 4');
       await expect(page.locator('[data-field-arrival]')).toContainText('崩落した街道');
       expect(await stored(page)).toEqual(detour);
-      await route(page,'NBO_ENCOUNTER_SHELL');await finish(page);
+      const returnedWithoutBattle = await route(page,'D1_STREET');
+      expect(returnedWithoutBattle.combat?.encounterId).toBe(detour.combat?.encounterId);
+      await expect(field.getByRole('button',{name:'殻の跡をたどる',exact:true})).toBeVisible();
+      await route(page,'D1_SIDE_SHELL');await route(page,'NBO_ENCOUNTER_SHELL');await finish(page);
       const sideBody = (await stored(page)).ownership.opportunities.find(item => item.choice === null)!;
       await route(page,sideBody.opportunityId+'_PASS');
       await expect(page.locator('[data-area-progress]')).toContainText('60%');
@@ -239,10 +256,11 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(page.getByRole('button',{name:'拠点へ帰還する',exact:true})).toHaveCount(1);
     if (width === 390) {
       const beforeReturn = await stored(page);
-      await page.getByRole('button',{name:'帰路を確認',exact:true}).click();
+      await page.getByRole('button',{name:'拠点へ帰還する',exact:true}).click();
       const returnView = page.getByRole('dialog',{name:'拠点へ帰還',exact:true});
       await expect(returnView).toContainText('崩落した街道 → 街道の退避場所 → 王都の入口 → 魔界縁辺の拠点');
       await expect(returnView.locator('[data-confirm-route="return"]')).toBeInViewport({ratio:1});
+      await expect(returnView).not.toContainText('世界時間');
       await screenshot(page,info,'return-route');
       expect(await stored(page)).toEqual(beforeReturn);
       const returned = await click(page,'[data-confirm-route="return"]');
@@ -282,8 +300,24 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect((await stored(page)).campaign!.active).toBe(true);
     await expect(page.getByRole('region',{name:'現地の行動'}).locator('[data-run="campaign-descend"]')).toBeVisible();
     await expect(page.getByRole('region',{name:'部隊の現在資源'})).toBeVisible();
-    await click(page,'[data-run="campaign-descend"]');expect((await stored(page)).campaign!.depth).toBeGreaterThan(1);
-    await screenshot(page,info,'campaign-progress');expect(errors).toEqual([]);
+    await click(page,'[data-run="campaign-descend"]');expect((await stored(page)).campaign!.depth).toBe(2);
+    const corridor = page.getByRole('region',{name:'現地の風景'});
+    await expect(corridor.locator('[data-run="campaign-survey"]')).toBeInViewport({ratio:1});
+    await expect(corridor.locator('[data-run="campaign-hunt"]')).toBeInViewport({ratio:1});
+    await expect(corridor.locator('[data-run="campaign-descend"]')).toHaveCount(0);
+    await expect(page.locator('[data-world-tick]')).toHaveCount(0);
+    await screenshot(page,info,'campaign-progress');
+    await click(page,'[data-run="campaign-survey"]');
+    await expect(corridor.locator('[data-run="campaign-descend"]')).not.toContainText('tick');
+    await click(page,'[data-run="campaign-descend"]');
+    const atSignpost=await stored(page);expect(atSignpost.campaign!.depth).toBe(5);
+    await page.reload();
+    await expect(corridor.locator('[data-run="campaign-survey"]')).toContainText('分岐の道標');
+    expect(await stored(page)).toEqual(atSignpost);
+    const returned = await route(page,'campaign-return');
+    expect(returned.campaign!.active).toBe(false);
+    expect(returned.receipts.commands.at(-1)?.operation.kind).toBe('CAMPAIGN_RETURN');
+    expect(errors).toEqual([]);
     await writeFile(info.outputPath('proof.json'),JSON.stringify({scope:'VISIBLE_NORMAL_OPENING_AND_NEXT_REGION_NOT_FULL_CYCLE',seed:42,save:await stored(page)},null,2));
   });
 }

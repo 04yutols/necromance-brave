@@ -36,6 +36,10 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
     if (key) await departure.press(key);
     else await departure.click();
   }
+  if(id === 'return'){
+    expect(await stored(page)).toEqual(before);
+    await activate(page.locator('[data-confirm-route="return"]'));
+  }
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);
   return stored(page);
 }

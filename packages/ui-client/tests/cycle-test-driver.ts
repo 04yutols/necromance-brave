@@ -26,6 +26,10 @@ export async function routeCommitSelector(page: Page, id: string) {
     await page.locator('[data-map-area-intro]').click();
     return '[data-primary-action="begin"]';
   }
+  if (id === 'return' || id === 'campaign-return') {
+    await page.locator(`[data-route-detail="${id}"]`).click();
+    return `[data-confirm-route="${id}"]`;
+  }
   const selector = `[data-route-choice="${id}"]`;
   const target = page.locator(selector);
   if (await target.getAttribute('data-map-destination')) {

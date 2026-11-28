@@ -1,6 +1,7 @@
 import {uiEscape as esc} from '../../UIPrimitives.js';
 
 export type FieldMarker = 'path' | 'inspect' | 'encounter';
+type FieldPosition = 'ahead' | 'left' | 'right';
 
 export interface RouteChoiceItem {
   id: string;
@@ -8,11 +9,11 @@ export interface RouteChoiceItem {
   label: string;
   kind: string;
   description: string;
-  timeLabel: string;
   reason: string;
   recommended?: boolean;
   backtrack?: boolean;
   marker?: FieldMarker;
+  position?: FieldPosition;
   discovery?: string;
   art?: string;
 }
@@ -43,38 +44,42 @@ export class AbyssDescentComponent {
       <span>HP ${u.hp}/${u.maxHp}</span><span>SP ${u.sp}/${u.maxSp}</span></div>`).join('')}
       <section class="nc-resource-actions" aria-label="冒険中の準備"><button type="button" data-tab="prep" data-prep-category="recovery">回復・再構成</button><button type="button" data-tab="roster">死霊の編成</button></section></section>`;
   }
-  static field(siteId: string, scenery: string, actions: string, context = '') {
-    return `<section class="nc-area-scene" aria-label="現地" data-field-site="${esc(siteId)}">
-      <div class="nc-field-landscape" role="region" aria-label="現地の風景">${scenery}</div>
+  static field(siteId: string, scenery: string, actions: string, context = '', art?: 'street' | 'corridor') {
+    return `<section class="nc-area-scene" aria-label="現地" data-field-site="${esc(siteId)}"${art ? ` data-field-art="${art}"` : ''}>
+      <div class="nc-field-landscape" role="region" aria-label="現地の風景">
+        ${scenery}
+        ${actions ? `<div class="nc-field-markers" role="region" aria-label="現地の行動">${actions}</div>` : ''}
+      </div>
       ${context}
-      ${actions ? `<section class="nc-field-actions" aria-label="現地の行動"><h2>現地でできること</h2>
-        <div class="nc-field-markers">${actions}</div></section>` : ''}
     </section>`;
   }
-  static marker(kind: FieldMarker, action: string) {
-    return `<div class="nc-field-marker" data-field-marker="${kind}">${action}</div>`;
+  static marker(kind: FieldMarker, action: string, position: FieldPosition = 'ahead') {
+    return `<div class="nc-field-marker" data-field-marker="${kind}" data-field-position="${position}">${action}</div>`;
+  }
+  static returnButton(id: 'return' | 'campaign-return') {
+    return `<button type="button" data-route-detail="${id}" aria-haspopup="dialog"
+      ${id === 'return' ? 'data-route-choice="return"' : 'data-run="campaign-return"'}>拠点へ帰還する</button>`;
   }
   static render(props:AbyssDescentProps) {
     const hasBodyChoice = props.routes.some(choice => choice.kind === '身体の扱い');
     const renderChoice = (choice: RouteChoiceItem) => {
       const body = choice.kind === '身体の扱い';
-      const action = `<button type="button" class="nc-choice${body ? ' nc-body-choice' : ''}" data-route-choice="${esc(choice.id)}"
-        ${choice.recommended && choice.marker ? 'data-field-next' : ''}
+      const field = Boolean(choice.marker);
+      return `<button type="button" class="nc-choice${body ? ' nc-body-choice' : ''}" data-route-choice="${esc(choice.id)}"
+        ${choice.recommended && field && !choice.backtrack ? 'data-field-next' : ''}
         aria-label="${esc(choice.label)}"
         data-choice-kind="${esc(choice.kind)}"${choice.reason ? ` disabled aria-description="${esc(choice.reason)}"` : ''}>
         ${choice.art ?? ''}
         <strong>${esc(choice.label)}</strong>
         ${choice.discovery ? `<span>${esc(choice.discovery)}</span>` : ''}
-        ${choice.description ? `<span>${esc(choice.description)}</span>` : ''}
-        <small>${esc(choice.reason || choice.timeLabel)}</small></button>`;
-      if (!choice.marker) return action;
-      const detail = choice.marker === 'path' ?
-        `<button type="button" data-route-detail="${esc(choice.id)}" aria-haspopup="dialog" aria-label="${esc(choice.title)}への経路詳細">詳細</button>` : '';
-      return this.marker(choice.marker, action + detail);
+        ${choice.description && !field ? `<span>${esc(choice.description)}</span>` : ''}
+        ${choice.reason ? `<small>${esc(choice.reason)}</small>` : ''}</button>`;
     };
-    const markers = props.routes.filter(choice => choice.marker)
-      .sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)) ||
-        Number(Boolean(a.backtrack)) - Number(Boolean(b.backtrack)));
+    const markers = props.routes.filter(choice => choice.marker && !choice.backtrack)
+      .sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)));
+    const backtrack = props.routes.find(choice => choice.backtrack);
+    const pathDetails = markers.filter(choice => choice.marker === 'path').map(choice =>
+      `<button type="button" data-route-detail="${esc(choice.id)}" aria-haspopup="dialog">${esc(choice.title)}</button>`).join('');
     const bodyChoices = props.routes.filter(choice => choice.kind === '身体の扱い');
     const fieldActions = props.routes.filter(choice => !choice.marker && choice.kind !== '身体の扱い' && choice.kind !== '帰還');
     const returnAction = props.routes.find(choice => choice.kind === '帰還');
@@ -92,13 +97,17 @@ export class AbyssDescentComponent {
             ${props.arrival ? `<p data-field-arrival><small>来た場所</small> ${esc(props.arrival)}</p>` : ''}
             ${footprint ? `<p data-street-progress><small>街道の踏破</small> ${footprint.done} / ${footprint.total}</p>` : ''}
           </div>` : ''}
-          ${this.field(props.siteId, props.scenery, markers.map(renderChoice).join(''), context)}`}
+          ${this.field(props.siteId, props.scenery, markers.map(choice =>
+            this.marker(choice.marker!, renderChoice(choice), choice.position)).join(''), context, props.safe ? undefined : 'street')}`}
+      ${returnAction || backtrack ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">
+        ${backtrack ? renderChoice(backtrack) : ''}
+        ${returnAction ? this.returnButton('return') : ''}
+      </nav>` : ''}
       ${props.resultHtml??''}
-      ${returnAction ? `<div class="nc-field-return">
-        <div class="nc-return-controls">${renderChoice(returnAction)}<button type="button" data-route-detail="return" aria-haspopup="dialog">帰路を確認</button></div>
-        ${props.worldHtml}</div>` : props.worldHtml}
       ${props.storyHtml}
+      ${pathDetails ? `<details class="nc-field-details"><summary>経路の手掛かり</summary><div>${pathDetails}</div></details>` : ''}
       ${this.resources(props.party)}
+      ${props.worldHtml}
       ${fieldActions.length ? `<section class="nc-choice-group" aria-label="補給・報告"><h2>補給・報告</h2><div class="nc-choice-list">${fieldActions.map(renderChoice).join('')}</div></section>` : ''}
       ${props.contextHtml}
     </section>`;

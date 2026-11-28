@@ -5,7 +5,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
-import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, explorationPreview, isDepartureDestination, openingCommand, openingError, openingReturnStops } from './OpeningChoices.js';
+import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, openingCommand, openingError, openingReturnStops, unavailable } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { departureRegions, openingRegionId } from './OpeningTerrainMap.js';
@@ -170,15 +170,19 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
   </header><div data-opening-stage class="nb-zero-stage-container">${stage}</div><footer class="nb-frame-footer"></footer>`;
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
-  const tick = save?.world ? '<b data-world-tick>' + save.world.tick + '</b> tick' : '魔界の序盤';
-  const identity = `<strong class="nb-zero-header-title">ネクロマンスブレイブ</strong><span class="nb-zero-header-meta">${tick}</span>`;
+  const inField = save && tab === 'explore' && !atDepartureHub(save);
+  const clock = !inField && !battleActive() && !finishingHit ? save?.world : undefined;
+  const title = '<strong class="nb-zero-header-title">ネクロマンスブレイブ</strong>';
+  const identity = clock ?
+    `<button type="button" class="nc-clock-entry" data-open-world="clock" aria-haspopup="dialog" aria-label="世界時間 ${clock.tick} tick">
+      ${title}<span class="nb-zero-header-meta"><b data-world-tick>${clock.tick}</b> tick</span></button>` :
+    title + (!inField && !save?.world ? '<span class="nb-zero-header-meta">魔界の序盤</span>' : '');
 
   return `
-    <header class="nb-frame-header nb-zero-header">
+    <header class="nb-frame-header nb-zero-header${inField ? ' nb-field-header' : ''}">
       <div class="nb-zero-header-left">
         <span class="nb-header-gem"></span>
-        ${save?.world && !battleActive() && !finishingHit ?
-          `<button type="button" class="nc-clock-entry" data-open-world="clock" aria-haspopup="dialog" aria-label="世界時間 ${save.world.tick} tick">${identity}</button>` : identity}
+        ${identity}
       </div>
       <div class="nb-zero-header-right">
         <div class="nb-res-pill">
@@ -711,6 +715,11 @@ async function resumeSession() {
 }
 
 function travelChoice(current: NecromanceSave, id: string) {
+  if (current.campaign?.active) return id === 'campaign-return' ? {
+    id, title: '拠点へ帰還', label: '拠点へ帰還する',
+    description: hasNecromanceCycleRewards(current.rules.rulesetVersion) ? '拠点に着くとHP・SPが回復します。' : '来た道をたどって拠点に戻ります。',
+    operation: { kind: 'CAMPAIGN_RETURN' } as const
+  } : undefined;
   return explorationChoices(current).find(item => item.id === id &&
     (item.operation.kind === 'OPENING_MOVE' || item.operation.kind === 'RETURN'));
 }
@@ -718,20 +727,17 @@ function travelChoice(current: NecromanceSave, id: string) {
 function travelDetail(current: NecromanceSave, id: string) {
   const choice = travelChoice(current, id);
   if (!choice) return;
-  const preview = explorationPreview(current, choice.operation);
-  const currentLocation = getNecromanceOpeningProgress(current).location.label;
-  const returning = choice.operation.kind === 'RETURN';
-  const stops = returning ? openingReturnStops(current) : [];
-  const label = returning ? choice.label : 'ここへ進む';
-  const elapsed = preview.ticks === null ? '' : preview.ticks === 0 ? '経過なし' : '+' + preview.ticks + ' tick';
+  const reason = unavailable(current, choice.operation);
+  const currentLocation = current.campaign?.active ? projectNecromanceCampaign(current).label : getNecromanceOpeningProgress(current).location.label;
+  const stops = choice.operation.kind === 'RETURN' ? openingReturnStops(current) : [];
+  const label = choice.operation.kind === 'OPENING_MOVE' ? 'ここへ進む' : choice.label;
   return { title: choice.title, html: `
     <dl>
       <div><dt>出発地点</dt><dd>${esc(currentLocation)}</dd></div>
       ${stops.length ? `<div><dt>帰還経路</dt><dd>${stops.map(esc).join(' → ')}</dd></div>` : ''}
-      ${elapsed ? `<div><dt>世界時間</dt><dd>${elapsed}</dd></div>` : ''}
     </dl>
     <p>${esc(choice.description)}</p>
-    ${preview.reason ? `<p>${esc(preview.reason)}</p>` :
+    ${reason ? `<p>${esc(reason)}</p>` :
       `<button type="button" data-confirm-route="${esc(choice.id)}">${esc(label)}</button>`}` };
 }
 
@@ -838,13 +844,10 @@ root.addEventListener('click', event => {
       return;
     }
   }
-  if (tab === 'explore' && !battleActive() && !save.campaign?.active) {
-    if (target.dataset.routeDetail) {
-      const route = travelDetail(save, target.dataset.routeDetail);
-      if (route) openDetail(target, route.title, route.html);
-      return;
-    }
-
+  if (target.dataset.routeDetail && tab === 'explore' && !battleActive()) {
+    const route = travelDetail(save, target.dataset.routeDetail);
+    if (route) openDetail(target, route.title, route.html);
+    return;
   }
   if(target.dataset.resultOpen){
     tab='quests';values.questCategory='results';values.journeyResult=target.dataset.resultOpen;render(true);return;

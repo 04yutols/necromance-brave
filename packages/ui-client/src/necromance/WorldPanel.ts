@@ -17,7 +17,7 @@ export function worldEntry(save: NecromanceSave, source: 'hub' | 'field' | 'map'
   if (!save.world) return '';
   const newReport = source === 'hub' && projectNecromanceWorld(save).reportAvailable;
   return `<button type="button" class="nc-world-entry" data-open-world="${source}" aria-haspopup="dialog">
-    ${save.world.contact ? '補給隊・携行薬' : '補給隊・世界時間'}${newReport ? '<small data-supply-notice>補給隊の報告が届きました。</small>' : ''}</button>`;
+    ${save.world.contact ? '補給隊・携行薬' : source === 'field' ? '補給隊' : '補給隊・世界時間'}${newReport ? '<small data-supply-notice>補給隊の報告が届きました。</small>' : ''}</button>`;
 }
 
 interface WorldAction {
