@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-28-ur14-depth-one-exploration-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-28-ur14-depth-one-research-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-深度1の崩落街道に絞り、観察が近道と戦闘への接近を変える試作を人手で評価する。最短・片方の寄り道・両方の発見・途中帰還後の再出発を比べ、面白さと周回時の手間から採否を決める
+深度1に絞り、調査結果に沿って現地の区画地図、通路の接触条件、通路確保と調査進捗、二つの再出発条件を一つの試遊で比較できるよう設計し、初見の判断と周回の理由を評価する
 
 残件:
 
@@ -58,6 +58,7 @@
 - [evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/field-terrain-review-01/verification.json)
 - [evidence/ui-renewal-2026-11-28/ur-14/field-label-production-01/review.md](evidence/ui-renewal-2026-11-28/ur-14/field-label-production-01/review.md)
 - [ui-renewal/depth-one-exploration.md](ui-renewal/depth-one-exploration.md)
+- [ui-renewal/depth-one-exploration-research.md](ui-renewal/depth-one-exploration-research.md)
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-ux-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-ux-01/verification.json)
 
 ## 判定の範囲
