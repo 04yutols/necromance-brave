@@ -22,13 +22,18 @@ async function begin(page:Page,width:number,height:number){
   await page.locator('nav [data-tab="explore"]').click();
 }
 async function route(page:Page,id:string,key?:'Enter'|'Space'){
-  const before=await stored(page),target=page.locator('[data-route-choice="'+id+'"]').first();
+  const before=await stored(page);
+  const activate = async (target: ReturnType<Page['locator']>) => key ? target.press(key) : target.click();
+  const regions = page.locator('[data-map-level="world"] [data-map-region]');
+  if (await regions.count()) await activate(regions.first());
+  if (id === 'begin') await activate(page.locator('[data-map-area-intro]'));
+  const target=page.locator(id === 'begin' ? '[data-primary-action="begin"]' : '[data-route-choice="'+id+'"]').first();
   await expect(target).toHaveJSProperty('tagName','BUTTON');
   const fromMap = await target.getAttribute('data-map-destination');
   const fromStreet = await target.getAttribute('data-map-route');
   if(key){await target.focus();await page.keyboard.press(key);}else await target.click();
   if (fromMap || fromStreet) {
-    const departure = fromMap ? page.getByRole('button', { name: '出発する', exact: true }) :
+    const departure = fromMap ? page.getByRole('button', { name: 'エリアに入る', exact: true }) :
       page.locator(`[data-confirm-route="${id}"]`);
     if (key) await departure.press(key);
     else await departure.click();

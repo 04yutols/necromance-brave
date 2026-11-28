@@ -16,7 +16,16 @@ export const state=async(p:Page)=>JSON.parse(await raw(p)) as NecromanceSave;
 export async function start(p:Page,seed=42){await p.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);await p.goto('/necromance-opening.html');await p.locator('[data-start]').click();await expect(tab(p,'home')).toBeVisible();}
 export async function commit(p:Page,selector:string){const before=await state(p);await p.locator(selector).click();await expect.poll(async()=>(await state(p)).revision).toBeGreaterThan(before.revision);return state(p);}
 export const mapDeparture = '[data-primary-action="depart-map"]';
+export async function openMapRegion(page: Page, continuation = false) {
+  const regions = page.locator('[data-map-level="world"] [data-map-region]');
+  if (await regions.count()) await (continuation ? regions.last() : regions.first()).click();
+}
 export async function routeCommitSelector(page: Page, id: string) {
+  await openMapRegion(page, id === 'campaign-enter' || id === 'campaign-update');
+  if (id === 'begin') {
+    await page.locator('[data-map-area-intro]').click();
+    return '[data-primary-action="begin"]';
+  }
   const selector = `[data-route-choice="${id}"]`;
   const target = page.locator(selector);
   if (await target.getAttribute('data-map-destination')) {

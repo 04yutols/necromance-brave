@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility, openMapRegion, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
@@ -124,6 +124,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(item(page)).toHaveValue(drop.id);await expect(page.locator('[data-slot-switch="'+drop.slot+'"]')).toHaveAttribute('aria-pressed','true');
     await openFacility(page, 'world');
     await page.locator('nav [data-tab="explore"]').click();
+    await openMapRegion(page);
     const destination = page.locator('[data-map-destination="D1_ENTRY"]');
     await destination.click();
     await page.locator('[data-map-preparation="prep"]').click();
@@ -324,6 +325,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect((await record(page)).archives.some(a=>a.raw===migration.oldRaw)).toBe(true);expect(errors).toEqual([]);
     await page.locator('nav [data-tab="prep"]').click();await openFacility(page, 'equipment');expect(await page.locator('.nc-forge').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     await page.locator('nav [data-tab="explore"]').click();
+    await openMapRegion(page);
     await destination.click();
     const beforeFormation = await stored(page);
     await page.locator('[data-map-preparation="roster"]').click();
@@ -449,7 +451,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     },null,2)+'\n');
     await page.locator('nav [data-tab="prep"]').click();await openFacility(page, 'recovery');await click(page,'[data-run="recover"]');
     const prepared=await stored(page),finished=projectNecromanceResults(prepared).journeys.filter(j=>j.status==='RETURNED');
-    await page.locator('nav [data-tab="explore"]').click();const summary=page.getByRole('region',{name:'再出撃の確認'});
+    await page.locator('nav [data-tab="explore"]').click();await openMapRegion(page,true);const summary=page.getByRole('region',{name:'再出撃の確認'});
     await expect(summary).toContainText('出撃する死霊 1 / 3体');await expect(page.locator('[data-departure-destination]')).toHaveText('連絡路の深度 1 から再開');
     await summary.getByText('装着中の武具5点',{exact:true}).click();await expect(summary).toContainText(newItem.name+' +'+newItem.plusLevel);
     const summaryRevision=(await stored(page)).revision;await page.screenshot({path:info.outputPath('departure.png')});expect((await stored(page)).revision).toBe(summaryRevision);
@@ -461,6 +463,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await click(page,'[data-run="campaign-return"]');await page.locator('[data-result-open]').click();await expect(page.locator('[data-screen="quests"]')).toContainText('帰還');
     const returned=await stored(page),history=projectNecromanceResults(returned).journeys;expect(history.filter(j=>j.status==='RETURNED')).toHaveLength(finished.length+1);
     expect(history.slice(0,finished.length)).toEqual(finished);await page.locator('nav [data-tab="explore"]').click();
+    await openMapRegion(page,true);
     await expect(page.locator('[data-departure-destination]')).toHaveText('連絡路の深度 5 から再開');
     await route(page,'campaign-enter');const redeployed=await stored(page);expect(redeployed.campaign!.depth).toBe(5);expect(redeployed.inventory.equipment).toEqual(continued.inventory.equipment);
     expect(redeployed.ownership).toEqual(prepared.ownership);expect(redeployed.progression.rewards).toEqual(prepared.progression.rewards);

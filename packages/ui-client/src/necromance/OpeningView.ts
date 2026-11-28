@@ -6,7 +6,8 @@ import { actorStats, getNecromanceOpeningProgress, projectNecromanceStory, proje
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
-import { departureTerrainMap, nearbyTerrainMap, openingTerrainAvailable, streetExploration, visitedStreetProgress } from './OpeningTerrainMap.js';
+import { campaignMapRegion, departureRegions, departureTerrainMap, nearbyTerrainMap, openingAreaName, openingAreaProgress,
+  openingRegionId, openingTerrainAvailable, visitedStreetProgress, worldTerrainMap } from './OpeningTerrainMap.js';
 import {equipmentPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
@@ -525,7 +526,9 @@ function campaignExploration(save: NecromanceSave, button: Button, resultHtml: s
   const landscape = pending ? '' : AbyssDescentComponent.landscape('CAMPAIGN_D' + campaign.depth, sceneryBanner(save),
     (travel ? AbyssDescentComponent.marker(campaign.canDescend ? 'path' : campaign.canConfront ? 'encounter' : 'inspect', travel) : '') +
     (hunt ? AbyssDescentComponent.marker('encounter', hunt) : ''));
-  return '<section class="nc-campaign-exploration">' + sceneContext + landscape +
+  const region = campaignMapRegion(campaign.depth);
+  const areaTitle = region ? `<p class="nc-area-address"><small>エリア探索</small><span>${esc(region.label)}</span></p>` : '';
+  return '<section class="nc-campaign-exploration" data-exploration-mode="area">' + areaTitle + sceneContext + landscape +
     (observedEntry ? panel('<h3>' + esc(observedEntry.title) + '</h3>' + observedEntry.pages.map(page => '<p>' + esc(page.text) + '</p>').join('') +
       (showsAwakening ? '<p data-form-learned>魔神化を習得しました。戦闘で勇者と死霊術の力が働くと、発動できます。</p>' : '')) :
       '') +
@@ -540,11 +543,26 @@ function campaignExploration(save: NecromanceSave, button: Button, resultHtml: s
 
 function departureMap(save: NecromanceSave, values: Selections) {
   const progress = getNecromanceOpeningProgress(save);
+  const regions = departureRegions(save);
+  const region = regions.find(item => item.id === values.mapRegion);
+  if (!region) return { html: `<section class="nc-departure-map" aria-label="マップ" data-map-level="world">
+    <div class="nc-departure-terrain">
+      <div class="nc-terrain-heading"><small>地域を選ぶ</small><h2>魔界の地図</h2></div>
+      ${worldTerrainMap(regions)}
+      <div class="nc-terrain-position nc-location"><span><small>現在地</small> <strong data-exploration-location>${esc(progress.location.label)}</strong></span>
+        <small>拠点 / 安全点</small></div>
+    </div>${worldEntry(save, 'map')}</section>`, primaryAction: undefined };
   const choices = explorationChoices(save);
-  const destinations = choices.filter(isDepartureDestination);
+  const continuation = save.campaign && campaignMapRegion(save.campaign.connectedThrough);
+  const openingRegion = region.id === openingRegionId;
+  const destinations = choices.filter(choice => isDepartureDestination(choice) &&
+    (choice.id === 'campaign-enter' ? continuation?.id === region.id : openingRegion));
   const selected = values.mapDestination ? destinations.find(choice => choice.id === values.mapDestination) :
     destinations.length === 1 ? destinations[0] : undefined;
-  const selectionReason = selected ? unavailable(save, selected.operation) :
+  const beginChoice = openingRegion ? choices.find(choice => choice.id === 'begin') : undefined;
+  const begin = beginChoice && { label: beginChoice.label, description: beginChoice.description, reason: unavailable(save, beginChoice.operation) };
+  const introSelected = begin && values.mapDestination === 'D1_ENTRY';
+  const selectionReason = selected ? unavailable(save, selected.operation) : introSelected ? begin.reason :
     values.mapDestinationName ? 'この行き先へは今は出発できません。行き先を選び直してください。' : '';
   const world = save.world ? projectNecromanceWorld(save) : undefined;
   const [hero, ...party] = expeditionParty(save);
@@ -556,14 +574,13 @@ function departureMap(save: NecromanceSave, values: Selections) {
     save.story?.results.NBO_FIRST ? '街道の調査を続ける。' : '王都の入口から崩れた街道へ。';
 
   const pins = destinations.map(destination => ({
-    id: destination.id, name: departureDestinationTitle(save, destination),
+    id: destination.id, name: destination.id === 'D1_ENTRY' ? openingAreaName + ' · ' + destination.title : departureDestinationTitle(save, destination),
     status: destination.id === 'campaign-enter' ? '確保済み' :
       save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
   }));
   const destination = pins.find(pin => pin.id === selected?.id);
-  const beginChoice = choices.find(choice => choice.id === 'begin');
-  const begin = beginChoice && { label: beginChoice.label, description: beginChoice.description, reason: unavailable(save, beginChoice.operation) };
-  const departureActions = choices.filter(choice => choice !== beginChoice && !isDepartureDestination(choice)).map(choice => {
+  const departureActions = choices.filter(choice => choice.id !== 'begin' && !isDepartureDestination(choice) &&
+    (choice.id === 'campaign-update' ? continuation?.id === region.id : openingRegion)).map(choice => {
     const reason = unavailable(save, choice.operation);
     return `<div><button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
       <p>${esc(reason || choice.description)}</p></div>`;
@@ -584,19 +601,21 @@ function departureMap(save: NecromanceSave, values: Selections) {
       <button type="button" data-map-preparation="growth">成長</button>
     </div>
   </section>`;
-  const html = `<section class="nc-departure-map" aria-label="マップ">
+  const html = `<section class="nc-departure-map" aria-label="マップ" data-map-level="region">
     <div class="nc-departure-terrain">
-      <div class="nc-terrain-heading"><small>魔界縁辺</small><h2>王都への道</h2></div>
-      ${streetExploration(save, true)}
-      ${departureTerrainMap(save, pins, selected?.id, begin)}
+      <div class="nc-terrain-heading nc-region-heading"><div><small>エリアを選ぶ</small><h2>${esc(region.label)}</h2></div>
+        <button type="button" data-map-world>地域選択へ</button></div>
+      ${departureTerrainMap(save, pins, introSelected ? 'D1_ENTRY' : selected?.id, openingRegion, Boolean(begin))}
       <div class="nc-terrain-position nc-location"><span><small>現在地</small> <strong data-exploration-location>${esc(progress.location.label)}</strong></span>
         <small>拠点 / 安全点</small></div>
       ${destination ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
         <small>${esc(destination.status)}</small><h3>${esc(destination.name)}</h3>
         <p${destination.id === 'campaign-enter' ? ' data-departure-destination' : ''}>${esc(routeDescription(destination.id))}</p>
+        ${destination.id === 'D1_ENTRY' ? openingAreaProgress(save) : ''}
+      </section>` : introSelected ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
+        <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgress(save)}
       </section>` : ''}
     </div>
-    ${begin ? `<p>${esc(begin.reason || begin.description)}</p>` : ''}
     ${destinations.length > 1 && !selected && !selectionReason ? '<p>出発する地点を選んでください。</p>' : ''}
     ${destination?.id !== 'campaign-enter' && pins.some(pin => pin.id === 'campaign-enter') ?
       `<p class="nc-terrain-resume" data-departure-destination>${esc(routeDescription('campaign-enter'))}</p>` : ''}
@@ -604,9 +623,11 @@ function departureMap(save: NecromanceSave, values: Selections) {
     ${departureActions ? `<div class="nc-map-actions">${departureActions}</div>` : ''}
     ${partyAndGear}${worldEntry(save, 'map')}
     </section>`;
-  const primaryAction: PrimaryAction | undefined = selected && !selectionReason ?
-    { id: 'depart-map', label: '出発する', operation: selected.operation } :
-    destinations.length ? { id: 'depart-map', label: '出発する', disabled: true,
+  const primaryAction: PrimaryAction | undefined = introSelected && beginChoice ?
+    { id: 'begin', label: beginChoice.label, operation: beginChoice.operation, disabled: Boolean(selectionReason), reason: selectionReason } :
+    selected && !selectionReason ?
+    { id: 'depart-map', label: 'エリアに入る', operation: selected.operation } :
+    destinations.length ? { id: 'depart-map', label: 'エリアに入る', disabled: true,
       reason: selectionReason || 'マップで行き先を選んでください。' } : undefined;
   return { html, primaryAction };
 }
@@ -656,6 +677,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   return AbyssDescentComponent.render({siteId:progress.location.id,location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     scenery:sceneryBanner(save),observation,
     party,routes,knownMap:openingTerrainAvailable(save, progress),
+    area: { region: campaignMapRegion(progress.location.depth ?? 1)?.label ?? '', name: openingAreaName, progress: openingAreaProgress(save) },
     terrain: inlineMap ? nearbyTerrainMap(save, { scope: 'street', inline: true }) : '',
     terrainProgress: visitedStreetProgress(save, progress.location.id),
     contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});

@@ -33,7 +33,7 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   expect(header.titleHeight).toBeLessThan(20);expect(header.metaTop).toBeGreaterThanOrEqual(header.titleBottom-1);
   await page.screenshot({path:info.outputPath('home.png')});
   await page.locator('nav [data-tab="prep"]').click();await page.locator('nav [data-tab="home"]').click();expect(await stored(page)).toBe(home);
-  await page.locator('nav [data-tab="explore"]').click();await page.locator('[data-route-choice="begin"]').click();await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
+  await page.locator('nav [data-tab="explore"]').click();await page.locator(await routeCommitSelector(page,'begin')).click();await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
   await expect(page.locator('[data-scene-theme="ruins"]')).toBeVisible();await page.screenshot({path:info.outputPath('exploration.png')});
   await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');
   await expect(page.locator('[data-hero-sword-ready]')).toBeVisible();await expect(page.locator('[data-art-role="PROTAGONIST"]')).toHaveCount(1);await expect(page.locator('.nb-hero-sword')).toHaveCount(1);

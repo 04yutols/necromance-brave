@@ -59,11 +59,18 @@ class VisiblePlayer {
     this.record('reload', label);
   }
   async explore(value: string) {
+    const regions = this.page.locator('[data-map-level="world"] [data-map-region]');
+    if (await regions.count()) await this.click(value === 'campaign-enter' ? regions.last() : regions.first());
+    if (value === 'begin') {
+      await this.click(this.page.locator('[data-map-area-intro]'));
+      await this.click(this.page.locator('[data-primary-action="begin"]'));
+      return;
+    }
     const target = this.page.locator(`[data-route-choice="${value}"]`);
     const fromMap = await target.getAttribute('data-map-destination');
     const fromStreet = await target.getAttribute('data-map-route');
     await this.click(target);
-    if (fromMap) await this.click(this.page.getByRole('button', { name: '出発する', exact: true }));
+    if (fromMap) await this.click(this.page.getByRole('button', { name: 'エリアに入る', exact: true }));
     else if (fromStreet) await this.click(this.page.locator(`[data-confirm-route="${value}"]`));
   }
   async readStory() {

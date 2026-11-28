@@ -1,4 +1,4 @@
-import { NecromanceOpeningRules } from '@necromance/cardinal-engine';
+import { NecromanceOpeningRules, NecromanceRegionalRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningProgress } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
@@ -18,6 +18,57 @@ interface MapReview {
 }
 
 const opening = NecromanceOpeningRules.snapshot();
+const chapters = NecromanceRegionalRules.snapshot().chapters;
+const regionLabels: Readonly<Record<string, string>> = {
+  NR_FALLEN_CAPITAL: '陥没した王都', NR_GHOST_CITY: '幽霊都市', NR_FORGOTTEN_RIDGE: '忘却の山稜',
+  NR_WAR_FORT: '魔将の砦', NR_OLD_TEMPLE: '旧神の神殿', NR_WAILING_BASIN: '慟哭の堆積盆地',
+  NR_DEEP_GATEWAY: '直轄深域の関門', NR_CORRUPT_FOREST: '腐海の森', NR_CASTLE_GATE: '絶望の城門',
+  NR_CASTLE_LABS: '魔王城深部', NR_THRONE_APPROACH: '玉座への通路', NR_THRONE: '玉座の間',
+};
+const openingDepth = NecromanceOpeningRules.site('D1_ENTRY').depth!;
+export const openingRegionId = chapters.find(chapter => chapter.minDepth <= openingDepth && openingDepth <= chapter.maxDepth)!.regionId;
+export const openingAreaName = '崩落街道';
+
+export function campaignMapRegion(depth: number) {
+  const id = chapters.find(chapter => chapter.minDepth <= depth && depth <= chapter.maxDepth)?.regionId;
+  return id ? { id, label: regionLabels[id] ?? '確保済みの連絡路' } : undefined;
+}
+
+export function departureRegions(save: NecromanceSave) {
+  const first = { id: openingRegionId, label: regionLabels[openingRegionId] };
+  const campaign = save.campaign && explorationChoices(save).some(choice => choice.id === 'campaign-enter') ?
+    campaignMapRegion(save.campaign.connectedThrough) : undefined;
+  return campaign && campaign.id !== first.id ? [first, campaign] : [first];
+}
+
+const openingAreaMilestones = ['NBO_FIRST', 'NBO_SURVEY', 'NBO_SHELL', 'NBO_WISP', 'NBO_PASSAGE'] as const;
+
+export function openingAreaProgress(save: NecromanceSave) {
+  const count = openingAreaMilestones.filter(event => save.story?.results[event]).length;
+  const percent = Math.round(100 * count / openingAreaMilestones.length);
+  return `<div class="nc-area-progress" data-area-progress>
+    <span>エリア探索率</span><strong>${percent}%</strong>
+    <progress max="${openingAreaMilestones.length}" value="${count}" aria-label="${openingAreaName}のエリア探索率"></progress>
+  </div>`;
+}
+
+export function worldTerrainMap(regions: ReturnType<typeof departureRegions>) {
+  return `<div class="nc-terrain-board nc-world-map-board">
+    <div class="nc-terrain-art" aria-hidden="true"><svg viewBox="0 0 390 380" preserveAspectRatio="none">
+      <rect width="390" height="380" fill="#233945"/>
+      <path d="M0 47 84 20 163 39 229 14 315 32 390 78V333l-56 28-66-26-73 29-64-30-68 11-63-29Z" fill="#344f4d"/>
+      <path d="M0 105 64 68 133 73 176 53 244 76 316 57 390 92v150l-66 32-63-24-65 38-77-19-44 23L0 268Z" fill="#405e55"/>
+      <path d="m17 133 52-31 73 7 40-28 60 34 64-20 53 30v83l-69 38-54-29-51 38-64-24-53 25-51-25Z" fill="#537261"/>
+      <path d="M-5 65 77 39l83 20 69-26 74 18 91 45M-5 91l72-35 74 16 34-15 61 21 67-13 88 40M-5 294l64 25 73-16 64 37 71-34 58 28 64-25M-5 275l76 31 56-21 70 37 57-35 67 29 71-28" fill="none" stroke="#9cb2a1" stroke-opacity=".45"/>
+      <path d="M86 306 126 266 120 216 147 176 142 125 170 71M285 345l-19-58 21-33-8-46 34-51 24-56" fill="none" stroke="#adc1a9" stroke-width="3" stroke-opacity=".46"/>
+    </svg></div>
+    <ul class="nc-terrain-pins" aria-label="選べる地域">
+      ${regions.map((region, index) => `<li style="--nc-pin-x:${index ? 74 : regions.length > 1 ? 26 : 49}%;--nc-pin-y:${index ? 32 : 43}%">
+        <button type="button" class="nc-terrain-pin" data-map-region="${esc(region.id)}"><span class="nc-terrain-mark" aria-hidden="true"></span><strong>${esc(region.label)}</strong></button></li>`).join('')}
+      <li style="--nc-pin-x:33%;--nc-pin-y:80%"><div class="nc-terrain-pin" aria-current="location"><span class="nc-terrain-mark" aria-hidden="true"></span><strong>縁辺の拠点</strong></div></li>
+    </ul>
+  </div>`;
+}
 const shortLabels: Record<Site, string> = {
   B0: '縁辺の拠点', D1_ENTRY: '王都の入口', D1_SAFE: '準備点', D1_STREET: '崩落街道',
   D1_SIDE_SHELL: '殻の横道', D1_SIDE_WISP: '灯の回廊', D1_GATE: '街道の奥', 'campaign-enter': '連絡路', 'street-survey': '瓦礫を調べる',
@@ -50,18 +101,17 @@ const streetSites = [...new Set<OpeningSiteId>([streetSurvey.siteId, ...opening.
   return [];
 })])];
 
-export function streetExploration(save: NecromanceSave, overview = false) {
-  if (!save.story?.results[streetSurvey.eventId]) return overview ? '' :
-    '<div class="nc-terrain-progress" data-street-progress><strong>街道は調査前</strong><p>瓦礫を調べると、通れる道が分かります。</p></div>';
+function streetExploration(save: NecromanceSave) {
+  if (!save.story?.results[streetSurvey.eventId]) return `
+    <div class="nc-terrain-progress" data-street-progress><strong>街道は調査前</strong><p>瓦礫を調べると、通れる道が分かります。</p></div>`;
   const visited = new Set(save.expedition.visitedSiteIds);
   const remaining = streetSites.filter(site => !visited.has(site));
   const reached = streetSites.length - remaining.length;
   const percent = Math.round(100 * reached / streetSites.length);
   return `<div class="nc-terrain-progress" data-street-progress>
-    <div><strong>崩落街道の探索率 <b>${percent}%</b></strong><span>訪問 ${reached} / ${streetSites.length}</span></div>
+    <div><strong>街道の踏破 <b>${percent}%</b></strong><span>訪問 ${reached} / ${streetSites.length}</span></div>
     <progress max="${streetSites.length}" value="${reached}" aria-label="崩落街道で訪問した地点"></progress>
     <p>${remaining.length ? '未踏 · ' + remaining.map(site => shortLabels[site]).join('、') : '街道とすべての分岐先を訪問しました。'}</p>
-    ${overview ? '<button type="button" data-open-known-map="street" aria-haspopup="dialog">街道図を見る</button>' : ''}
   </div>`;
 }
 
@@ -131,24 +181,19 @@ function terrainBoard(scope: Scope, pins: readonly Pin[], edges: readonly Edge[]
 }
 
 export function departureTerrainMap(save: NecromanceSave, destinations: readonly { id: string; name: string; status: string }[],
-  selectedId?: string, begin?: { label: string; reason: string }) {
+  selectedId: string | undefined, showOpening: boolean, showIntro: boolean) {
   const progress = getNecromanceOpeningProgress(save);
-  const { visited, known, edges } = visibleOpeningMap(save, progress);
-  const pins: Pin[] = [{ id: 'B0', label: progress.location.label, status: '現在地 · 安全点', current: true, safe: true }];
-  if (begin) pins.push({ id: 'D1_ENTRY', label: begin.label, caption: '旅を始める', status: '旅の目的',
-    buttonAttributes: `data-route-choice="begin" data-terrain-start aria-label="${esc(begin.label)}"${begin.reason ?
-      ` disabled aria-description="${esc(begin.reason)}"` : ''}` });
+  const { visited, edges } = visibleOpeningMap(save, progress);
+  const pins: Pin[] = showOpening ? [{ id: 'B0', label: progress.location.label, status: '現在地 · 安全点', current: true, safe: true }] : [];
+  if (showIntro) pins.push({ id: 'D1_ENTRY', label: openingAreaName, caption: openingAreaName, status: 'エリア',
+    buttonAttributes: `data-map-area-intro aria-pressed="${selectedId === 'D1_ENTRY'}"` });
   for (const destination of destinations) {
     if (destination.id !== 'D1_ENTRY' && destination.id !== 'campaign-enter') continue;
-    pins.push({ id: destination.id, label: destination.name, status: destination.status,
+    pins.push({ id: destination.id, label: destination.name, caption: destination.id === 'D1_ENTRY' ? openingAreaName : undefined, status: destination.status,
       buttonAttributes: `data-map-destination="${destination.id}" data-route-choice="${destination.id}" aria-pressed="${selectedId === destination.id}"` });
   }
-  for (const site of opening.sites) {
-    if (!known.has(site.id) || pins.some(pin => pin.id === site.id)) continue;
-    pins.push({ id: site.id, label: site.label, status: visited.has(site.id) ? '訪問済み' : '未踏', safe: site.safe });
-  }
-  const mapEdges: Edge[] = [...edges];
-  if (destinations.some(destination => destination.id === 'campaign-enter')) mapEdges.push({ a: 'B0', b: 'campaign-enter' });
+  const mapEdges: Edge[] = edges.filter(edge => pins.some(pin => pin.id === edge.a) && pins.some(pin => pin.id === edge.b));
+  if (showOpening && destinations.some(destination => destination.id === 'campaign-enter')) mapEdges.push({ a: 'B0', b: 'campaign-enter' });
   const selected = mapEdges.find(edge => edge.b === selectedId && edge.a === 'B0');
   return terrainBoard('region', pins, mapEdges, visited, selected && edgeKey(selected));
 }
@@ -187,8 +232,8 @@ export function nearbyTerrainMap(save: NecromanceSave, review: MapReview = {}) {
     (edge.a === current && edge.b === route.id) || (edge.b === current && edge.a === route.id));
   return `<section class="nc-terrain-review" data-nearby-terrain="${scope}"${review.inline ? ' data-field-terrain data-field-site="D1_STREET"' : ''} aria-label="確認済みの経路">
     ${hasStreet && !review.inline ? `<div class="nc-terrain-switch" role="group" aria-label="地図の範囲">
-      <button type="button" data-terrain-scope-choice="region" aria-pressed="${scope === 'region'}">広域図</button>
-      <button type="button" data-terrain-scope-choice="street" aria-pressed="${scope === 'street'}">街道図</button>
+      <button type="button" data-terrain-scope-choice="region" aria-pressed="${scope === 'region'}">エリア全体</button>
+      <button type="button" data-terrain-scope-choice="street" aria-pressed="${scope === 'street'}">街道周辺</button>
     </div>` : ''}
     ${scope === 'street' ? streetExploration(save) : ''}
     ${terrainBoard(scope, pins, edges, visited, selected ? edgeKey(selected) : undefined, showingReturn ? trail.map(step => step.road) : [])}

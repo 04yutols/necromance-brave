@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
@@ -69,6 +69,17 @@ test('the owner review viewport exposes equipment, the departure route and the f
     await page.getByRole('button',{name:'拠点へ戻る',exact:true}).last().click();
   }
   await page.getByRole('button',{name:/^冒険に出る/}).click();
+  const worldMap = page.locator('[data-map-level="world"]');
+  await expect(worldMap.getByRole('button',{name:'陥没した王都'})).toBeInViewport({ratio:1});
+  await expect(worldMap.locator('[data-map-area-intro]')).toHaveCount(0);
+  await screenshot(page,info,'world-region-selection');
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-level="region"]')).toBeVisible();
+  await expect(page.locator('[data-primary-action="begin"]')).toHaveCount(0);
+  await page.getByRole('button',{name:'地域選択へ'}).click();
+  await expect(worldMap.getByRole('button',{name:'陥没した王都'})).toBeFocused();
+  await openMapRegion(page);
+  await page.locator('[data-map-area-intro]').click();
   const begin = page.getByRole('button',{name:'王都への旅を始める',exact:true});
   await expect(begin).toBeInViewport({ratio:1});
   expect(await stored(page)).toEqual(initial);
@@ -76,13 +87,15 @@ test('the owner review viewport exposes equipment, the departure route and the f
   const destination = page.getByRole('button',{name:/王都の入口/});
   await expect(destination).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('[data-terrain-road="B0:D1_ENTRY"]')).toHaveAttribute('data-road-state','selected');
-  const depart = page.getByRole('button',{name:'出発する',exact:true});
+  const depart = page.getByRole('button',{name:'エリアに入る',exact:true});
   await expect(depart).toBeInViewport({ratio:1});
   const beforeDeparture = await stored(page);
   expect(beforeDeparture.expedition.siteId).toBe('B0');
   await screenshot(page,info,'map-selected');
   await depart.click();
   const field = page.getByRole('region',{name:'現地の風景'});
+  await expect(page.locator('[data-exploration-mode="area"] [data-area-progress]')).toContainText('0%');
+  await expect(page.locator('[data-map-level]')).toHaveCount(0);
   const approach = field.getByRole('button',{name:/に近づく$/});
   await expect(approach).toHaveAttribute('data-field-next','');
   await expect(approach).toBeInViewport({ratio:1});
@@ -101,7 +114,7 @@ for(const [width,height] of [[320,568],[390,844]]){
   test(`visible opening map progresses to the next region at ${width}`,async({page},info)=>{
     test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
     await start(page,width,height);
-    await expect(page.locator('[data-route-choice]')).toHaveCount(1);
+    await expect(page.locator('[data-map-region]')).toHaveCount(1);
     await expect(page.locator('[data-exploration-location]')).toHaveText('魔界縁辺の拠点');
     await expect(page.locator('.nc-location')).toContainText('拠点 / 安全点');
     const map = page.getByRole('region', { name: 'マップ', exact: true });
@@ -115,6 +128,7 @@ for(const [width,height] of [[320,568],[390,844]]){
       await expect(choice).toBeInViewport({ratio:1});
     }
     await screenshot(page,info,'body-choices');await route(page,opportunity.opportunityId+'_ACQUIRE');
+    await expect(page.locator('[data-area-progress]')).toContainText('20%');
     const next=page.getByRole('button',{name:'街道の退避場所へ進む',exact:true});
     await expect(next).toHaveCount(1);await expect(next).toBeVisible();
     await expect(page.locator('[data-route-choice="NBO_ENCOUNTER_WOLF_REVISIT"]')).toHaveAttribute('data-choice-kind','任意の再戦');
@@ -167,7 +181,8 @@ for(const [width,height] of [[320,568],[390,844]]){
     let surveyed=await stored(page);
     const view=getNecromanceOpeningProgress(surveyed);
     expect(surveyed.revision).toBe(beforeSurvey.revision+1);
-    await expect(streetMap.locator('[data-street-progress]')).toContainText('探索率 25%');
+    await expect(page.locator('[data-area-progress]')).toContainText('40%');
+    await expect(streetMap.locator('[data-street-progress]')).toContainText('踏破 25%');
     await expect(page.locator('[data-field-observation]')).toContainText('殻を引きずった跡');
     expect(view.moves).toHaveLength(4);
     for(const m of view.moves)await expect(page.locator('[data-route-choice="'+m.id+'"]')).toHaveCount(1);
@@ -175,7 +190,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await streetMap.locator('[data-route-choice="D1_SIDE_SHELL"]').click();
     await expect(streetMap.locator('[data-route-review]')).toContainText('殻の跡');
     await expect(streetMap.locator('[data-terrain-road="D1_STREET:D1_SIDE_SHELL"]')).toHaveAttribute('data-road-state','selected');
-    await expect(streetMap.locator('[data-street-progress]')).toContainText('探索率 25%');
+    await expect(streetMap.locator('[data-street-progress]')).toContainText('踏破 25%');
     expect(await stored(page)).toEqual(surveyed);
     await screenshot(page,info,'street-pin-selected');
     await streetMap.getByRole('button',{name:'選択を解除する'}).click();
@@ -204,24 +219,29 @@ for(const [width,height] of [[320,568],[390,844]]){
     await nearby.getByRole('button',{name:'周辺マップに戻る'}).click();
     await expect(nearby.locator('[data-map-route="D1_SIDE_SHELL"]')).toBeFocused();
     if (width === 390) {
-      await nearby.getByRole('button',{name:'広域図'}).click();
+      await nearby.getByRole('button',{name:'エリア全体'}).click();
       await expect(nearby.locator('[data-terrain-road="B0:D1_ENTRY"]')).toBeVisible();
-      await nearby.getByRole('button',{name:'街道図'}).click();
+      await nearby.getByRole('button',{name:'街道周辺'}).click();
       expect(await stored(page)).toEqual(surveyed);
       await nearby.getByRole('button',{name:'閉じる',exact:true}).click();
       const detour = await route(page,'D1_SIDE_SHELL');
       expect(detour.revision).toBe(surveyed.revision + 1);
-      await expect(page.locator('[data-street-progress]')).toContainText('探索率 50%');
+      await expect(page.locator('[data-street-progress]')).toContainText('踏破 50%');
+      await expect(page.locator('[data-area-progress]')).toContainText('40%');
       await page.reload();
-      await expect(page.locator('[data-street-progress]')).toContainText('探索率 50%');
+      await expect(page.locator('[data-street-progress]')).toContainText('踏破 50%');
       expect(await stored(page)).toEqual(detour);
+      await route(page,'NBO_ENCOUNTER_SHELL');await finish(page);
+      const sideBody = (await stored(page)).ownership.opportunities.find(item => item.choice === null)!;
+      await route(page,sideBody.opportunityId+'_PASS');
+      await expect(page.locator('[data-area-progress]')).toContainText('60%');
       await nearbyOpener.click();
       await expect(nearby.locator('[data-nearby-site="D1_SIDE_WISP"]')).toBeVisible();
       await nearby.locator('[data-map-route="D1_STREET"]').click();
       await click(page,'[data-confirm-route="D1_STREET"]');
-      await expect(streetMap.locator('[data-street-progress]')).toContainText('探索率 50%');
+      await expect(streetMap.locator('[data-street-progress]')).toContainText('踏破 50%');
       await route(page,'D1_SIDE_WISP');
-      await expect(page.locator('[data-street-progress]')).toContainText('探索率 75%');
+      await expect(page.locator('[data-street-progress]')).toContainText('踏破 75%');
       await route(page,'D1_STREET');
       surveyed=await stored(page);
       await nearbyOpener.click();
@@ -232,7 +252,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     const arrived=await stored(page);
     expect(arrived.expedition.siteId).toBe('D1_GATE');
     expect(arrived.revision).toBe(surveyed.revision+1);
-    await expect(page.locator('[data-street-progress]')).toContainText(width === 390 ? '探索率 100%' : '探索率 50%');
+    await expect(page.locator('[data-street-progress]')).toContainText(width === 390 ? '踏破 100%' : '踏破 50%');
     await page.reload();expect((await stored(page)).revision).toBe(arrived.revision);
     await expect(page.locator('[data-field-site="D1_GATE"]')).toBeVisible();
     await route(page,'NBO_ENCOUNTER_GUARDIAN');await finish(page);
@@ -243,7 +263,7 @@ for(const [width,height] of [[320,568],[390,844]]){
       await nearbyOpener.click();
       await nearby.getByRole('button',{name:'拠点への帰路を見る'}).click();
       await expect(nearby.locator('[data-terrain-road="D1_STREET:D1_GATE"]')).toHaveAttribute('data-road-state','return');
-      await nearby.getByRole('button',{name:'広域図'}).click();
+      await nearby.getByRole('button',{name:'エリア全体'}).click();
       await expect(nearby.locator('[data-terrain-road="B0:D1_ENTRY"]')).toHaveAttribute('data-road-state','return');
       await expect(nearby.locator('[data-confirm-map-return]')).toBeInViewport({ratio:1});
       await screenshot(page,info,'terrain-return');
@@ -254,12 +274,12 @@ for(const [width,height] of [[320,568],[390,844]]){
     } else await click(page,'[data-route-choice="return"]');
     await page.locator('nav [data-tab="explore"]').click();
     const base=await stored(page);expect(base.story!.results.NBO_RETURN).toBeTruthy();
-    await expect(map.locator('[data-street-progress]')).toContainText(width === 390 ? '探索率 100%' : '探索率 50%');
-    await expect(map.locator('[data-street-progress] strong')).toBeInViewport({ratio:1});
-    await screenshot(page,info,'street-progress-at-base');
-    await map.getByRole('button',{name:'街道図を見る'}).click();
-    await expect(nearby.locator('[data-street-progress]')).toContainText(width === 390 ? '探索率 100%' : '探索率 50%');
-    await nearby.getByRole('button',{name:'閉じる',exact:true}).click();
+    await expect(map).toHaveAttribute('data-map-level','world');
+    await openMapRegion(page);
+    const rate = map.locator('[data-area-progress]');
+    await expect(rate).toContainText(width === 390 ? '80%' : '60%');
+    await rate.scrollIntoViewIfNeeded();
+    await screenshot(page,info,'area-progress-at-base');
     expect(await stored(page)).toEqual(base);
     const world=projectNecromanceWorld(base);
     if(world.reportAvailable){
@@ -275,6 +295,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     }
     await page.locator('nav [data-tab="roster"]').click();await click(page,'[data-roster-action="add"]');
     await page.locator('nav [data-tab="explore"]').click();
+    await openMapRegion(page);
     const formed=await stored(page),undeadId=formed.ownership.deployedIds[0];expect(undeadId).toBeTruthy();
     await map.locator('[data-map-destination="D1_ENTRY"]').click();
     await map.getByText('死霊の方針・HP・SP',{exact:true}).click();

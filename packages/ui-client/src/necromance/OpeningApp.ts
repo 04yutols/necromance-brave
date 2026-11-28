@@ -8,7 +8,7 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, explorationPreview, isDepartureDestination, openingCommand, openingError } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
-import { nearbyTerrainMap } from './OpeningTerrainMap.js';
+import { departureRegions, nearbyTerrainMap, openingRegionId } from './OpeningTerrainMap.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel } from './WorldPanel.js';
 import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSize } from './PreparationViews.js';
@@ -246,7 +246,7 @@ function render(preserveFocus = false) {
   const focused = document.activeElement;
   const rosterActionId = oldRoster && focused instanceof HTMLElement && focused.dataset.rosterAction ? focused.dataset.actorId : undefined;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'slotSwitch', 'rosterPage', 'rosterInspect'].find(key => focused.dataset[key]) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'mapRegion', 'slotSwitch', 'rosterPage', 'rosterInspect'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
@@ -350,6 +350,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
     const loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
     delete values.mapDestination;
     delete values.mapDestinationName;
+    delete values.mapRegion;
     delete values.returnToMap;
     delete values.prepReturnToResult;
     storyReturn = undefined;
@@ -456,6 +457,7 @@ async function commit(operation?: Operation) {
       if (!atDepartureHub(save)) {
         delete values.mapDestination;
         delete values.mapDestinationName;
+        delete values.mapRegion;
         delete values.returnToMap;
       }
       const toggledPause = operation.kind === 'WORLD_SET_PAUSE';
@@ -842,6 +844,26 @@ root.addEventListener('click', event => {
     return;
   }
   if (atDepartureHub(save) && !battleActive()) {
+    if (tab === 'explore' && (target.dataset.mapRegion || 'mapWorld' in target.dataset)) {
+      const previousRegion = values.mapRegion;
+      const region = departureRegions(save).find(item => item.id === target.dataset.mapRegion);
+      if (region) values.mapRegion = region.id;
+      else delete values.mapRegion;
+      delete values.mapDestination;
+      delete values.mapDestinationName;
+      render(true);
+      if ('mapWorld' in target.dataset && previousRegion) {
+        root.querySelector<HTMLElement>(`[data-map-region="${CSS.escape(previousRegion)}"]`)?.focus();
+      }
+      return;
+    }
+    if (tab === 'explore' && 'mapAreaIntro' in target.dataset && values.mapRegion === openingRegionId &&
+      explorationChoices(save).some(item => item.id === 'begin')) {
+      values.mapDestination = 'D1_ENTRY';
+      render(true);
+      root.querySelector<HTMLElement>('[data-primary-action="begin"]:enabled')?.focus();
+      return;
+    }
     if (target.dataset.mapDestination && tab === 'explore') {
       const destination = explorationChoices(save).find(choice => choice.id === target.dataset.mapDestination && isDepartureDestination(choice));
       if (destination) {

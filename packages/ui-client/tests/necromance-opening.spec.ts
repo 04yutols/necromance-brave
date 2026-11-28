@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
+import {battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -908,6 +908,8 @@ test('a second tab reloads the durable save after a write conflict', async ({ co
   await chooseRoute(other, 'begin');
   await expect(other.getByText('別のタブで進行が更新されました。')).toBeVisible();
   await other.getByRole('button', { name: '保存を読み直す' }).click();
+  await expect(other.locator('[data-map-level="world"]')).toBeVisible();
+  await openMapRegion(other);
   await expect(other.locator('[data-route-choice="D1_ENTRY"]')).toBeVisible();
   expect((await stored(other)).revision).toBe(1);
 });

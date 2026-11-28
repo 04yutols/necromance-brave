@@ -113,7 +113,7 @@ test('a field encounter changes the route and the return report unlocks a real p
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await expect(notice).toHaveCount(0);
   await screen(page, 'マップ').click();
-  await route('begin').click();
+  await page.locator(await routeCommitSelector(page,'begin')).click();
   // This fixed seed and two short waits align the field crossing with the crew's return.
   await worldPanel(page);
   await action(page, 'world-wait').click();

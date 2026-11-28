@@ -139,7 +139,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
     NecromanceRules.heroStats(before.progression.hero.level, 2).atk))).toBeVisible();
   expect(await stored(page)).toEqual(before);
   await page.locator('nav [data-tab="explore"]').click();
-  await page.locator('[data-route-choice="begin"]').click();
+  await page.locator(await routeCommitSelector(page,'begin')).click();
   await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
   await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();
   await expect(page.locator('[data-live-battle]')).toBeVisible();

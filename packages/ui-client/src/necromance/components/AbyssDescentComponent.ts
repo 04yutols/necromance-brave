@@ -26,6 +26,7 @@ export interface AbyssDescentProps {
   party: ExpeditionUnit[];
   routes: RouteChoiceItem[];
   knownMap: boolean;
+  area: { region: string; name: string; progress: string };
   terrain: string;
   terrainProgress: string;
   observation: string;
@@ -76,10 +77,12 @@ export class AbyssDescentComponent {
     const map = props.knownMap ? '<button type="button" class="nc-known-map" data-open-known-map aria-haspopup="dialog">周辺マップ</button>' : '';
     const hero = props.party[0];
     const position = `深度 ${props.depth} / ${props.safe ? '安全点' : '遠征中'}`;
-    return `<section class="nc-exploration" aria-label="冒険の状況">
+    return `<section class="nc-exploration" aria-label="冒険の状況" data-exploration-mode="area">
       ${hasBodyChoice ? `<div class="nc-location"><span data-exploration-location>${esc(props.location)}</span><span>${position}</span></div>
         <section class="nc-choice-group" aria-label="身体の扱い"><h2>身体の扱い</h2><div class="nc-choice-list">${bodyChoices.map(renderChoice).join('')}</div></section>` :
-        `<div class="nc-field-bar"><div><p>${position}</p><p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}</p></div>${map}</div>
+        `<p class="nc-area-address"><small>エリア探索</small><span>${esc(props.area.region)} / ${esc(props.area.name)}</span></p>
+          <div class="nc-field-bar"><div><p>${position}</p><p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}</p></div>${map}</div>
+          ${props.area.progress}
           ${props.observation ? `<p class="nc-field-context" data-field-observation>${esc(props.observation)}</p>` : ''}
           ${props.terrain || this.landscape(props.siteId, props.scenery, markers.map(renderChoice).join(''))}
           ${props.terrainProgress}`}
