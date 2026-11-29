@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  background: #171c1a;
+  color: #f7ead0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { color: inherit; font: inherit; }
+button:focus-visible, summary:focus-visible { outline: 2px solid #ffe5ac; outline-offset: 3px; }
+button:disabled { opacity: .49; }
+#depth-trial {
+  width: min(100%, 31rem);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 1.1rem clamp(1rem, 5vw, 1.65rem) 2.6rem;
+  background: #252921;
+}
+#depth-trial h1 { margin: .3rem 0 .35rem; font-size: clamp(1.65rem, 7vw, 2.5rem); line-height: 1.22; }
+#depth-trial h2 { margin: 0 0 .55rem; font-size: 1.09rem; }
+#depth-trial p { margin: 0 0 .7rem; line-height: 1.52; }
+#depth-trial header { margin-block: 1rem 1.2rem; }
+#depth-trial header p, #depth-trial .note { color: #d8c9aa; }
+.trial-label { color: #e8ce9b; font-size: .78rem; padding-block-end: .68rem; border-bottom: 1px solid #676449; }
+#depth-trial .eyebrow { margin: 0; font-size: .8rem; }
+#depth-trial button {
+  min-height: 44px;
+  border: 1px solid #877853;
+  border-radius: .3rem;
+  padding: .55rem .7rem;
+  background: #433d2c;
+  cursor: pointer;
+}
+#depth-trial button:disabled { cursor: default; }
+#depth-trial .back { padding-inline: 0; background: transparent; border: 0; text-align: left; color: #f2d091; }
+#depth-trial .back::before { content: '‹'; margin-inline-end: .42rem; font-size: 1.1em; }
+.depth-regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.depth-regions > *, .area-list li > * { background: #32362d; border: 1px solid #625f47; border-radius: .3rem; padding: .68rem .65rem; text-align: left; }
+.depth-regions small, .area-list small { display: block; color: #e3c995; margin-block-start: .2rem; font-size: .79rem; }
+.area-list { display: grid; gap: .37rem; padding: 0; margin: 0 0 .75rem; list-style: none; }
+.area-list li > * { display: flex; align-items: center; justify-content: space-between; gap: .45rem; width: 100%; }
+.area-list li > * > :last-child { flex-shrink: 0; font-size: .76rem; }
+.trial-choices { display: grid; gap: .75rem; }
+#depth-trial .trial-choices button { padding: .85rem; text-align: left; }
+.trial-choices span { display: block; margin-top: .4rem; color: #ecddbb; font-size: .87rem; line-height: 1.5; }
+.depth-summary, .sortie-actions { border-block-start: 1px solid #746344; margin-top: 1rem; padding-block: .85rem .35rem; }
+.condition-list { list-style: none; padding: 0; margin: .35rem 0 .75rem; }
+.condition-list li { display: flex; justify-content: space-between; gap: .5rem; padding-block: .33rem; }
+.board-wrap { padding: .65rem .4rem .4rem; border: 1px solid #746344; background: #22251e; border-radius: .32rem; }
+.board-status { display: flex; justify-content: space-between; gap: .5rem; padding: 0 .32rem .4rem; font-size: .78rem; color: #e6d6b6; }
+.board-status strong { color: #f8dda5; }
+.trial-board { position: relative; display: grid; grid-template: repeat(var(--rows), 70px) / repeat(3, minmax(0, 1fr)); }
+.trial-board svg { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+.trial-board line { stroke: #82765a; stroke-width: 1.35; }
+.trial-board line.walked { stroke: #e2c477; stroke-width: 2; }
+#depth-trial .trial-tile {
+  display: grid; place-content: center; justify-items: center; gap: .15rem;
+  z-index: 1; align-self: center; justify-self: center; width: calc(100% - .45rem); max-width: 7rem; min-height: 47px;
+  padding: .28rem .18rem; border-radius: .3rem; background: #303229; border: 1px solid #776e54; text-align: center;
+}
+#depth-trial button.trial-tile { color: #f4f1d1; background: #394739; border-color: #adc796; }
+#depth-trial .trial-tile[data-boss] { background: #462d26; border-color: #d48d74; box-shadow: 0 0 7px #d48d7466; }
+#depth-trial .trial-tile[aria-current="location"] { border: 2px solid #e7bd65; background: #4d4130; }
+.trial-tile strong { font-size: .78rem; }
+.trial-tile .question { font: 700 1.3rem/1 Georgia, serif; }
+.trial-tile small { font-size: .68rem; color: #eadeb9; }
+.battle h2 span { color: #f1cf91; white-space: nowrap; font-size: .9rem; }
+.battle details { margin-block: .5rem .75rem; }
+.battle summary { min-height: 34px; width: fit-content; color: #f4d996; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions + p { margin-top: .75rem !important; }
+.sortie-actions .supplies { font-size: .78rem; }
+.supplies strong { display: block; color: #f1d498; }

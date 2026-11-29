@@ -1,0 +1,23 @@
+{
+  "scope": "DEPTH_PROGRESSION_INTERACTION_TRIAL_AND_EXISTING_OPENING_REGRESSION",
+  "progression": {
+    "areaOrderingAndDuplicateWin": "PASS",
+    "regionOrdering": "PASS",
+    "questAndRegionClearsInEitherOrder": "PASS",
+    "nextDepthRequiresDepthBossVictory": "PASS"
+  },
+  "encounterPreview": {
+    "scalerDepth": 1,
+    "roadWarden": { "displayLevel": 1, "species": "NRS_SHELL", "maxHp": 1105, "atk": 182, "agi": 8 },
+    "gateWarden": { "displayLevel": 2, "species": "NRS_WISP", "maxHp": 1163, "atk": 204, "agi": 9 },
+    "battleOutcome": "PLAYER_SELECTED_FOR_TRIAL"
+  },
+  "chromium": {
+    "viewport": [320, 568],
+    "trialsPassed": 3,
+    "usualOpeningPassed": 1,
+    "output": "dist/necromance-verification/ur14-depth-progression-final-20261129"
+  },
+  "unchangedOpeningRulesDigest": "6fa9e752596c64e14161fab4bffc7afeaefb29e3fa9a80b9c1287d7f7b939586",
+  "pending": ["HUMAN_ROUTE_REVIEW", "NATURAL_ARRIVAL_CTB_BALANCE", "NORMAL_MAP_AND_SAVE_INTEGRATION"]
+}

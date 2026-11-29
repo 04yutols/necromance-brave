@@ -9,7 +9,6 @@ import { necromanceFormTuning } from './NecromanceFormRules.js';
 import { necromanceCombatTuning } from './NecromanceCombatRules.js';
 import { NECROMANCE_OPENING_VERSION, NecromanceOpeningRules } from './NecromanceOpeningRules.js';
 import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules, necromanceCanalRescueCombatRules, necromanceBarracksHuntRules, necromanceDistrictDiscoveryRules } from './NecromanceOpeningBoardRules.js';
-import type { OpeningEncounterTuning } from './NecromanceOpeningBoardRules.js';
 import { NECROMANCE_NARRATIVE_VERSION } from '../story/NecromanceStoryContract.js';
 import { NecromanceStoryPackage } from '../story/NecromanceStoryPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
@@ -106,7 +105,7 @@ export class NecromanceExecutionRules {
     const rollBps = new SeededPRNG(Number.parseInt(seedDigest.slice(0, 8), 16)).nextInt(0, 9999);
     return { chanceBps, rollBps, success: rollBps < chanceBps };
   }
-  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL', tuning?: OpeningEncounterTuning) {
+  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL', tuning?: { hpBps: number; attackBps: number }) {
     Scaler.assertFloor(depth);
     if (!['NORMAL', 'ELITE'].includes(rank)) throw new Error('UNKNOWN_RANK');
     const s = Foundation.species(speciesId).skeletonDefinition;

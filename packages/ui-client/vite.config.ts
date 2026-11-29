@@ -5,6 +5,7 @@ const git=(args:string[])=>{try{return execFileSync('git',args,{encoding:'utf8',
 export default defineConfig(({mode})=>({define:{__BUILD_COMMIT__:JSON.stringify(git(['rev-parse','HEAD'])),__BUILD_DIRTY__:JSON.stringify(git(['status','--porcelain','--','packages','scripts','package.json','package-lock.json','tsconfig.base.json','docs/specs'])!=='')},build: { rollupOptions: { input: {
   game: fileURLToPath(new URL('./index.html', import.meta.url)),
   necromanceOpening: fileURLToPath(new URL('./necromance-opening.html', import.meta.url)),
+  depthExplorationTrial: fileURLToPath(new URL('./depth-exploration-trial.html', import.meta.url)),
   bossRehearsal: fileURLToPath(new URL('./boss-rehearsal.html', import.meta.url)),
   progressionDevice: fileURLToPath(new URL('./progression-device.html', import.meta.url)),
   pixelLab: fileURLToPath(new URL('./pixel-lab.html', import.meta.url)),
