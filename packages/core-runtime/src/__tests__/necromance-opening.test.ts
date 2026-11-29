@@ -744,4 +744,11 @@ test('older opening saves without supply contact do not open old sluice until up
   assert.ok(r.s.story?.results.NBO_RETURN);
   assert.equal(getNecromanceOldSluiceStatus(r.s).available, false);
   rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: Sluice.id }, /OPENING_AREA_UNAVAILABLE/);
+  r.move('D1_ENTRY');
+  r.move('D1_SAFE');
+  r.move('D1_STREET');
+  r.move('D1_SIDE_WISP');
+  rejectsUnchanged(r, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_SLUICE_WISP' }, /OPENING_AREA_UNAVAILABLE/);
+  rejectsUnchanged(r, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_SLUICE_BOSS' }, /OPENING_AREA_UNAVAILABLE/);
+  assert.equal(getNecromanceOldSluiceStatus(r.s).cleared, false);
 });

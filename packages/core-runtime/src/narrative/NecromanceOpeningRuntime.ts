@@ -436,6 +436,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
       idle(s);
       if (hasOpeningBoard(s)) fail('OPENING_BOARD_REQUIRED');
       if (requestByEncounter.has(op.definitionId)) fail('OPENING_REQUEST_UNAVAILABLE');
+      if (Object.hasOwn(Sluice.encounters, op.definitionId)) fail('OPENING_AREA_UNAVAILABLE');
       startOpeningEncounter(s, c, beginEncounter, op.definitionId);
       return true;
     }
