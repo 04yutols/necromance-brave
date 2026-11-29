@@ -16,7 +16,9 @@
     "viewport": [320, 568],
     "trialsPassed": 3,
     "usualOpeningPassed": 1,
-    "output": "dist/necromance-verification/ur14-depth-progression-final-20261129"
+    "output": "dist/necromance-verification/ur14-depth-progression-final-20261129",
+    "directAreaEntryAndReentryPassed": 3,
+    "directAreaEntryOutput": "dist/necromance-verification/ur14-depth-direct-entry-20261129"
   },
   "unchangedOpeningRulesDigest": "6fa9e752596c64e14161fab4bffc7afeaefb29e3fa9a80b9c1287d7f7b939586",
   "pending": ["HUMAN_ROUTE_REVIEW", "NATURAL_ARRIVAL_CTB_BALANCE", "NORMAL_MAP_AND_SAVE_INTEGRATION"]

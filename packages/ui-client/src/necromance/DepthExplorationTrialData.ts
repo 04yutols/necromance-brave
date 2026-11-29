@@ -56,7 +56,7 @@ export const trialRoutes = {
     ],
   },
   routes: {
-    label: '二本の道で水門を開く', hint: '回復して戻れる水路と、敵を越えて物資を取る水路を調べる。', requiredClues: 2,
+    label: '手掛かりを集めて最奥を開く', hint: '同じ盤面の別々のタイルで手掛かりを見つける。', requiredClues: 2,
     tiles: [
       entry(['watermark', 'patrol']),
       { id: 'watermark', label: '水位標', row: 2, column: 1, next: ['alcove'], action: { kind: 'CLUE', label: '水位標の刻み' } },

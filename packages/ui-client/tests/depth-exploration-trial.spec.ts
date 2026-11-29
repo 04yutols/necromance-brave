@@ -10,9 +10,16 @@ async function depart(page: Page, variant: string) {
   await page.goto('/depth-exploration-trial.html');
   await expect(page.locator('[data-area="CAPITAL-2"]')).toContainText('未開通');
   await action(page, 'opening').click();
-  await action(page, 'choice').click();
-  await page.locator(`[data-variant="${variant}"]`).click();
-  await action(page, 'depart').click();
+  if (variant !== 'supplies') {
+    await page.getByText('試遊用の盤面を切り替える', { exact: true }).click();
+    await page.locator(`[data-variant="${variant}"]`).click();
+    await expect(page.locator(`[data-variant="${variant}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: '陥没した王都', exact: true })).toBeVisible();
+  }
+  await action(page, 'enter-area').click();
+  await expect(tile(page, 'entry')).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('button[data-tile]')).toHaveCount(2);
+  await expect(page.getByText('試遊用の盤面を切り替える', { exact: true })).toHaveCount(0);
 }
 
 test('the supply route preserves discovery, offers a stronger encounter, and opens the third area on victory', async ({ page }, info) => {
@@ -23,7 +30,8 @@ test('the supply route preserves discovery, offers a stronger encounter, and ope
   await tile(page, 'warehouse').click();
   await expect(page.getByRole('status')).toContainText('研究残滓を1個回収した');
   await tile(page, 'exit').click();
-  await action(page, 'depart').click();
+  await expect(page.getByRole('status')).toContainText('拠点に帰還した');
+  await action(page, 'enter-area').click();
   await expect(tile(page, 'warehouse')).toContainText('研究残滓');
   await expect(tile(page, 'patrol')).toHaveText('?');
   await tile(page, 'patrol').click();
@@ -38,22 +46,20 @@ test('the supply route preserves discovery, offers a stronger encounter, and ope
   await expect(page.getByText('HP 1163 · 攻撃 204 · 敏捷 9', { exact: true })).toBeVisible();
   await expect(page.getByText('崩落街道の番獣 Lv.1 · HP 1105 · 攻撃 182 · 敏捷 8', { exact: true })).toBeVisible();
   await action(page, 'win').click();
-  await action(page, 'choice').click();
-  await action(page, 'region').click();
   await expect(page.locator('[data-area="CAPITAL-3"]')).toContainText('開通');
   await expect(page.locator('[data-area="CAPITAL-4"]')).toContainText('中ボス');
   await expect(page.locator('[data-area="CAPITAL-7"]')).toContainText('地域ボス');
   expect(await page.locator('body').evaluate(node => node.scrollWidth)).toBe(320);
 });
 
-test('two separate routes are required to expose the hidden boss', async ({ page }, info) => {
+test('tile branches on the same board reveal the hidden boss across sorties', async ({ page }, info) => {
   await depart(page, 'routes');
   await expect(tile(page, 'boss')).toHaveCount(0);
   await tile(page, 'watermark').click();
   await tile(page, 'alcove').click();
   await expect(tile(page, 'alcove')).toContainText('回復');
   await tile(page, 'exit').click();
-  await action(page, 'depart').click();
+  await action(page, 'enter-area').click();
   await expect(page.locator('[data-clues]')).toContainText('1 / 2');
   await tile(page, 'patrol').click();
   await expect(page.getByRole('heading', { name: /水門の甲殻蟲 Lv.1/ })).toBeVisible();
@@ -65,8 +71,6 @@ test('two separate routes are required to expose the hidden boss', async ({ page
   await tile(page, 'cabinet').click();
   await tile(page, 'boss').click();
   await action(page, 'withdraw').click();
-  await action(page, 'choice').click();
-  await action(page, 'region').click();
   await expect(page.locator('[data-area="CAPITAL-3"]')).toContainText('未開通');
 });
 

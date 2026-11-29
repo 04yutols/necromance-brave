@@ -8,7 +8,7 @@ import './depth-exploration-trial.css';
 const root = document.querySelector<HTMLElement>('#depth-trial')!;
 const emptyProgress: DepthProgress = { clearedAreas: [], completedQuests: [], defeatedDepthBosses: [] };
 let progress = emptyProgress;
-type Screen = 'depth' | 'region' | 'choice' | 'board' | 'gate' | 'next-depth';
+type Screen = 'depth' | 'region' | 'board' | 'gate' | 'next-depth';
 let screen: Screen = 'region';
 let variant: TrialRouteId = 'supplies';
 
@@ -37,20 +37,23 @@ function depthMap() {
 
 function regionMap() {
   const region = verified().regions[0];
+  const state = run();
   return `<header><button class="back" data-action="depth">深度1の地図</button><h1>${region.label}</h1></header>
+    ${!state.active && state.report ? `<p role="status">${esc(state.report)}</p>` : ''}
     <ol class="area-list">${region.areas.map((area, index) => {
-      const status = area.complete ? '突破済み' : area.available ? ['突破済みとして進む', '進入可能'][index] ?? '開通・準備中' : '未開通';
+      const status = area.complete ? '突破済み' : area.available ? ['突破済みとして進む', state.active ? '探索を再開' : '入る'][index] ?? '開通・準備中' : '未開通';
       const content = `<span><strong>${esc(area.label)}</strong><small>${bossLabels[area.bossRole]}</small></span><span>${status}</span>`;
-      const action = index === 0 && !area.complete ? 'opening' : index === 1 && area.available ? 'choice' : '';
+      const action = index === 0 && !area.complete ? 'opening' : index === 1 && area.available ? 'enter-area' : '';
       return `<li data-area="${area.id}">${action ? `<button data-action="${action}">${content}</button>` : `<div>${content}</div>`}</li>`;
     }).join('')}</ol>
-    ${region.areas[0].complete ? '' : '<p class="note">崩落街道の突破後から試遊できます。</p>'}`;
+    ${region.areas[0].complete ? '' : '<p class="note">崩落街道の突破後から試遊できます。</p>'}
+    ${trialSettings()}`;
 }
 
-function routeChoice() {
-  return `<header><button class="back" data-action="region">陥没した王都</button><h1>旧水門跡</h1><p>敵 Lv.1〜2</p></header>
-    <div class="trial-choices">${Object.entries(trialRoutes).map(([id, option]) => `<button data-action="select" data-variant="${id}">
-      <strong>${option.label}</strong><span>${option.hint}</span></button>`).join('')}</div>`;
+function trialSettings() {
+  return `<details class="trial-settings"><summary>試遊用の盤面を切り替える</summary>
+    <div class="trial-choices">${Object.entries(trialRoutes).map(([id, option]) => `<button data-action="select" data-variant="${id}" aria-pressed="${id === variant}">
+      <strong>${option.label}</strong><span>${option.hint}</span></button>`).join('')}</div></details>`;
 }
 
 function tileType(tile: TrialTile) {
@@ -76,8 +79,8 @@ function board() {
     const walked = state.passed.has(`${tile.id}:${next}`);
     return `<line x1="${tile.column * 100 - 50}" y1="${tile.row * 70 - 35}" x2="${target.column * 100 - 50}" y2="${target.row * 70 - 35}"${walked ? ' class="walked"' : ''}/>`;
   })).join('');
-  return `<header><button class="back" data-action="choice">旧水門跡の試遊を選ぶ</button><h1>旧水門跡</h1>
-    <p>${route.label} · ${state.sorties ? `出撃 ${state.sorties}回目` : '出撃前'}</p></header>
+  return `<header><button class="back" data-action="region">陥没した王都</button><h1>旧水門跡</h1>
+    <p>出撃 ${state.sorties}回目</p></header>
     <section class="board-wrap" aria-label="区画タイル">
       <div class="board-status"><span>現在地 <strong>${esc(current?.label ?? '縁辺の拠点')}</strong></span>${route.requiredClues ? `<span data-clues>手掛かり ${state.clues.size} / ${route.requiredClues}</span>` : ''}</div>
       <div class="trial-board" style="--rows:${rows}"><svg aria-hidden="true" viewBox="0 0 300 ${rows * 70}" preserveAspectRatio="none">${lines}</svg>
@@ -95,7 +98,6 @@ function board() {
     ${state.battle ? battlePanel(state.battle.enemy) : `<section class="sortie-actions" aria-label="探索状況">
       <p role="status">${esc(state.report || '区画に入り、物資や手掛かりを探す。')}</p>
       <p class="supplies">持ち帰った物資と今回の回収分 <strong>研究残滓 ${state.remnants} · 携行薬 ${state.medicine}</strong></p>
-      ${state.active ? '' : '<button data-action="depart">出撃する</button>'}
     </section>`}`;
 }
 
@@ -133,7 +135,7 @@ function gate() {
 }
 
 function render() {
-  const content = { depth: depthMap, region: regionMap, choice: routeChoice, board, gate,
+  const content = { depth: depthMap, region: regionMap, board, gate,
     'next-depth': () => '<header><button class="back" data-action="depth">深度1の地図</button><h1>深度2</h1><p>深度1の番人を突破しました。</p></header><div class="depth-regions"><div>地域E</div><div>地域F</div><div>地域G</div><div>地域H</div></div>',
   }[screen]();
   root.innerHTML = `<aside class="trial-label">深度の構成と探索の試遊</aside>${content}`;
@@ -141,6 +143,7 @@ function render() {
 
 function endSortie(report: string) {
   Object.assign(run(), { active: false, current: '', battle: null, report });
+  moveScreen('region');
 }
 
 function enterTile(id: string) {
@@ -175,13 +178,15 @@ root.addEventListener('click', event => {
   switch (button.dataset.action) {
     case 'depth': moveScreen('depth'); break;
     case 'region': moveScreen('region'); break;
-    case 'choice': moveScreen('choice'); break;
     case 'gate': moveScreen('gate'); break;
     case 'opening': record({ kind: 'AREA_VICTORY', id: capitalAreaA }); break;
-    case 'select': variant = button.dataset.variant as TrialRouteId; moveScreen('board'); break;
-    case 'depart':
-      Object.assign(run(), { active: true, current: 'entry', passed: new Set(), battle: null, report: '入口に着いた。次の区画を選ぶ。' });
-      run().sorties++;
+    case 'select': variant = button.dataset.variant as TrialRouteId; break;
+    case 'enter-area':
+      if (!run().active) {
+        Object.assign(run(), { active: true, current: 'entry', passed: new Set(), battle: null, report: '入口に着いた。つながっているタイルを選ぶ。' });
+        run().sorties++;
+      }
+      moveScreen('board');
       break;
     case 'tile': enterTile(button.dataset.tile!); break;
     case 'win': {
@@ -210,7 +215,13 @@ root.addEventListener('click', event => {
     default: return;
   }
   render();
-  const target = root.querySelector<HTMLElement>('button[data-tile], button[data-action="win"], button[data-action="depart"]') ?? root.querySelector('h1');
+  if (button.dataset.action === 'select') {
+    const settings = root.querySelector<HTMLDetailsElement>('.trial-settings')!;
+    settings.open = true;
+    settings.querySelector<HTMLElement>('button[aria-pressed="true"]')?.focus({ preventScroll: true });
+    return;
+  }
+  const target = root.querySelector<HTMLElement>('button[data-tile], button[data-action="win"], button[data-action="enter-area"]') ?? root.querySelector('h1');
   if (target instanceof HTMLElement) {
     if (target.tagName === 'H1') target.tabIndex = -1;
     target.focus({ preventScroll: true });

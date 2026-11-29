@@ -41,8 +41,11 @@ button:disabled { opacity: .49; }
 .area-list { display: grid; gap: .37rem; padding: 0; margin: 0 0 .75rem; list-style: none; }
 .area-list li > * { display: flex; align-items: center; justify-content: space-between; gap: .45rem; width: 100%; }
 .area-list li > * > :last-child { flex-shrink: 0; font-size: .76rem; }
+.trial-settings { border-block-start: 1px solid #625f47; margin-top: 1.1rem; padding-top: .6rem; }
+.trial-settings summary { color: #d8c9aa; min-height: 44px; align-content: center; cursor: pointer; }
 .trial-choices { display: grid; gap: .75rem; }
 #depth-trial .trial-choices button { padding: .85rem; text-align: left; }
+#depth-trial .trial-choices button[aria-pressed="true"] { border-color: #e3c995; }
 .trial-choices span { display: block; margin-top: .4rem; color: #ecddbb; font-size: .87rem; line-height: 1.5; }
 .depth-summary, .sortie-actions { border-block-start: 1px solid #746344; margin-top: 1rem; padding-block: .85rem .35rem; }
 .condition-list { list-style: none; padding: 0; margin: .35rem 0 .75rem; }
