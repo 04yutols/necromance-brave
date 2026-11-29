@@ -64,4 +64,7 @@
 #nb-opening .nc-district-record ul { margin: .15rem 0 .5rem; }
 #nb-opening .nc-opening-request { border-color: #957749; }
 #nb-opening .nc-opening-request h2 { margin: .2rem 0; }
-#nb-opening .nc-opening-request [data-request-journal] { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+#nb-opening .nc-opening-request > p > small { display: block; color: var(--nc-green); }
+#nb-opening .nc-home [data-request-journal] { display: grid; gap: 2px; min-height: 56px; padding: 6px 10px; border-color: #957749; text-align: start; white-space: normal; }
+#nb-opening .nc-home [data-request-journal] > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+#nb-opening .nc-home [data-request-journal] > span > small { color: var(--nc-gold); }

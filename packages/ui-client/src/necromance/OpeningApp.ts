@@ -822,6 +822,22 @@ root.addEventListener('click', event => {
     return;
   }
   if (atDepartureHub(save) && !battleActive()) {
+    if (tab === 'quests' && 'requestMap' in target.dataset) {
+      const destination = explorationChoices(save).find(choice => choice.id === 'D1_ENTRY' && isDepartureDestination(choice));
+      tab = 'explore';
+      values.mapRegion = openingRegionId;
+      if (destination) {
+        values.mapDestination = destination.id;
+        values.mapDestinationName = departureDestinationTitle(save, destination);
+      } else {
+        delete values.mapDestination;
+        delete values.mapDestinationName;
+      }
+      notice = '';
+      render(true);
+      root.querySelector<HTMLElement>('[data-map-destination][aria-pressed="true"]')?.focus();
+      return;
+    }
     if (tab === 'explore' && (target.dataset.mapRegion || 'mapWorld' in target.dataset)) {
       const previousRegion = values.mapRegion;
       const region = departureRegions(save).find(item => item.id === target.dataset.mapRegion);

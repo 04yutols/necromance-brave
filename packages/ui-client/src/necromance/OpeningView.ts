@@ -306,18 +306,23 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     '<div class="no-footer">' + controls(nav('roster', '死霊を選ぶ')) + '</div>';
 }
 
+const canalRescueBrief = '崩落街道の水路に取り残された人がいる。';
+
 function openingRequestCard(save: NecromanceSave, button: Button) {
   const request = getNecromanceOpeningRequest(save);
   if (!request) return '';
   const available = request.status === 'AVAILABLE';
   const completed = request.status === 'COMPLETED';
   const status = available ? '受注可能' : completed ? '完了' : '受注済み';
-  const text = available ? '崩落街道の水路で人が取り残されたとの報告があった。' : completed ? '取り残されていた人を救助した。' :
-    `崩落街道の${request.approachLabel}から「${request.tileLabel}」へ向かう。`;
   return `<section class="no-panel nc-opening-request" data-opening-request="${request.status}" aria-label="${esc(request.title)}">
-    <small>${status}</small><h2 tabindex="-1">${esc(request.title)}</h2><p>${esc(text)}</p>
+    <small>${status}</small><h2 tabindex="-1">${esc(request.title)}</h2>
+    ${completed ? '<p>取り残されていた人を救助した。</p>' : `<p>${canalRescueBrief}</p>
+      ${detail('目的地', `${openingAreaName}の${request.approachLabel}から「${request.tileLabel}」へ向かう。`)}
+      ${detail('達成条件', '避難者を守り、魔物を退ける。')}`}
     ${available ? button('opening-request-accept', '受注する', { kind: 'OPENING_ACCEPT_REQUEST', requestId: request.id }) : ''}
-    ${request.status === 'ACCEPTED' ? '<button type="button" data-tab="explore">探索を開く</button>' : ''}
+    ${request.status === 'ACCEPTED' ? atDepartureHub(save)
+      ? '<button type="button" data-request-map>行き先をマップで見る</button>'
+      : '<button type="button" data-tab="explore">探索に戻る</button>' : ''}
   </section>`;
 }
 
@@ -610,6 +615,7 @@ function departureMap(save: NecromanceSave, values: Selections) {
       save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
   }));
   const destination = pins.find(pin => pin.id === selected?.id);
+  const request = destination?.id === 'D1_ENTRY' ? getNecromanceOpeningRequest(save) : undefined;
   const departureActions = choices.filter(choice => choice.id !== 'begin' && !isDepartureDestination(choice) &&
     (choice.id === 'campaign-update' ? continuation?.id === region.id : openingRegion)).map(choice => {
     const reason = unavailable(save, choice.operation);
@@ -643,7 +649,7 @@ function departureMap(save: NecromanceSave, values: Selections) {
         <small>${esc(destination.status)}</small><h3>${esc(destination.name)}</h3>
         <p${destination.id === 'campaign-enter' ? ' data-departure-destination' : ''}>${esc(routeDescription(destination.id))}</p>
         ${destination.id === 'D1_ENTRY' ? openingAreaProgressView(save) : ''}
-        ${destination.id === 'D1_ENTRY' && getNecromanceOpeningRequest(save)?.status === 'ACCEPTED' ? '<p>依頼「水路の救援」 · 水路脇に分岐が追加されます。</p>' : ''}
+        ${request?.status === 'ACCEPTED' ? `<p>依頼「${esc(request.title)}」 · 行き先 ${esc(request.tileLabel)}</p>` : ''}
       </section>` : introSelected ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
         <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgressView(save)}
       </section>` : ''}
@@ -833,18 +839,22 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
             ${progress.canBegin ? '<div class="no-objective">' + detail('現在の目的', '王都の入口を目指す') + '</div>' : goal(save)}
             <p>勇者 Lv.${save.progression.hero.level} · HP ${hp.hp}/${max.maxHp} · SP ${hp.sp}/${max.maxSp}</p>
           </div></div>
-          <button type="button" data-tab="explore" data-hub-action="descent">冒険に出る <span>マップ</span></button>
         </div>
+        <button type="button" data-tab="explore" data-hub-action="descent">冒険に出る <small>マップ</small></button>
+        ${request && request.status !== 'COMPLETED' ? `<button type="button" data-request-journal>
+          <span><strong>${esc(request.title)}</strong><small>${request.status === 'AVAILABLE' ? '新着依頼' : '受注済み'}</small></span>
+          <small>${canalRescueBrief}</small>
+        </button>` : ''}
+        <section class="nc-hub-preparation" aria-label="出撃の準備">
+          <h2>出撃の準備</h2>
+          <div class="nc-facility-grid">
+            ${facilityButton('equipment', '装備', equipmentStatus(save))}
+            ${facilityButton('forge', '鍛冶', save.inventory.equipment ? '強化・分解' : '解放条件を見る')}
+            ${facilityButton('training', '技', '習得・装着')}
+            <button type="button" data-tab="roster"><strong>死霊編成</strong><small>出撃 ${save.ownership.deployedIds.length}体</small></button>
+          </div>
+        </section>
         ${lastJourney ? journeyResultCard(lastJourney) : ''}
-        ${request && request.status !== 'COMPLETED' ? `<section class="no-panel nc-opening-request" aria-label="崩落街道の依頼">
-          <button type="button" data-request-journal><strong>${esc(request.title)}</strong><small>${request.status === 'AVAILABLE' ? '受注可能' : '受注済み'}</small></button>
-        </section>` : ''}
-        <div class="nc-facility-grid" aria-label="拠点の施設">
-          ${facilityButton('equipment', '装備', equipmentStatus(save))}
-          ${facilityButton('forge', '鍛冶', save.inventory.equipment ? '強化・分解' : '解放条件を見る')}
-          ${facilityButton('training', '技', '習得・装着')}
-          <button type="button" data-tab="roster"><strong>死霊編成</strong><small>出撃 ${save.ownership.deployedIds.length}体</small></button>
-        </div>
         ${save.rules.rulesetVersion === NECROMANCE_SUPPLY_CONTACT_VERSION ? button('upgrade-cycle', '冒険の最新版へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION }) : ''}
         ${localStory(story, siteId, button)}
         ${worldEntry(save, 'hub')}
