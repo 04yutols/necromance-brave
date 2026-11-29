@@ -85,6 +85,9 @@ async function exercise(client: Client) {
   const v1Board = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'STANDARD_AREA', board: necromanceOldSluiceBoardDefinitionV1 } });
   assert.equal(v1Board.isError, undefined);
   assert.equal((v1Board.structuredContent as Record<string, unknown>).valid, false);
+  const nullTileBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'STANDARD_AREA', board: { areaId: 'NULL_TILE', boardVersion: '1', tiles: [null] } } });
+  assert.equal(nullTileBoard.isError, undefined);
+  assert.equal((nullTileBoard.structuredContent as Record<string, unknown>).valid, false);
   const world = createNecromanceGame({ worldId: 'API_WORLD', seed: 42, rulesetVersion: NECROMANCE_WORLD_VERSION });
   const worldArgs = { apiVersion: '1.0.0', checkpoint: world };
   const worldProgress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: worldArgs });

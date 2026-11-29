@@ -24,6 +24,9 @@ export const NECROMANCE_STANDARD_AREA_BOARD_STANDARDS = {
   maxEarlyCollectionExplorationTiles: 5,
   maxConsecutiveQuietPassThrough: 1,
   requireMandatoryBattleBeforeBoss: true,
+  requireBossBattle: true,
+  minMaterialRoutes: 1,
+  minMedicineRoutes: 1,
   requireRevisitForFullExploration: true,
 } as const;
 
@@ -147,13 +150,12 @@ interface SortieState {
   readonly label: string;
   readonly unlockedClues: boolean;
   readonly activeRequestId: string | null;
-  readonly keys: ReadonlySet<string>;
 }
 
 const VALID_ROLES: ReadonlySet<string> = new Set(['ENTRY', 'EXPLORATION', 'EXIT', 'BOSS', 'REQUEST']);
 
 function hasRegisteredEncounter(definition: AreaBoardDefinition, encounterId: string): boolean {
-  if (definition.encounters && Object.hasOwn(definition.encounters, encounterId)) return true;
+  if (definition.encounters && typeof definition.encounters === 'object' && Object.hasOwn(definition.encounters, encounterId)) return true;
   try {
     openingEncounterDefinition(encounterId);
     return true;
@@ -168,13 +170,29 @@ function isQuietPassThrough(tile: AreaBoardTileDefinition): boolean {
   return !tile.event || tile.event.kind === 'QUIET';
 }
 
-function tileAllowedInState(tile: AreaBoardTileDefinition, state: SortieState): boolean {
+function tileAllowedInState(
+  tile: AreaBoardTileDefinition,
+  state: SortieState,
+  heldKeys: ReadonlySet<string>,
+  obtainableClueCount: number,
+): boolean {
   const cond = tile.unlockCondition;
   if (!cond || cond.kind === 'ALWAYS') return true;
-  if (cond.kind === 'CLUES') return state.unlockedClues;
+  if (cond.kind === 'CLUES') return state.unlockedClues && obtainableClueCount >= cond.count;
   if (cond.kind === 'REQUEST') return state.activeRequestId === cond.requestId;
-  if (cond.kind === 'KEY') return state.keys.has(cond.keyId);
+  if (cond.kind === 'KEY') return heldKeys.has(cond.keyId);
   return false;
+}
+
+function keySignature(keys: ReadonlySet<string>): string {
+  return keys.size === 0 ? '' : [...keys].sort().join(',');
+}
+
+function addTileKey(heldKeys: ReadonlySet<string>, tile: AreaBoardTileDefinition): ReadonlySet<string> {
+  if (!tile.grantsKey || heldKeys.has(tile.grantsKey)) return heldKeys;
+  const next = new Set(heldKeys);
+  next.add(tile.grantsKey);
+  return next;
 }
 
 function outcomeSignature(tile: AreaBoardTileDefinition): string {
@@ -227,16 +245,24 @@ export function validateNecromanceAreaBoard(
   if (!Array.isArray(def.tiles) || def.tiles.length === 0) {
     err('EMPTY_TILES', 'Area board definition requires a non-empty tiles array.');
   }
-  const tiles = Array.isArray(def.tiles) ? def.tiles : [];
+  const rawTiles = Array.isArray(def.tiles) ? def.tiles : [];
 
-  // 1. Tile ID uniqueness, coordinates, roles, encounter/reward references
+  // 1. Tile shape, ID uniqueness, coordinates, roles, encounter/reward references
   const byId = new Map<string, AreaBoardTileDefinition>();
+  const validTiles: AreaBoardTileDefinition[] = [];
   const duplicateIds = new Set<string>();
-  for (const tile of tiles) {
-    if (!tile || typeof tile !== 'object' || typeof tile.id !== 'string' || !tile.id) {
-      err('INVALID_TILE', 'Each tile must have a non-empty string id.');
+  for (let index = 0; index < rawTiles.length; index++) {
+    const candidate = rawTiles[index] as unknown;
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+      err('INVALID_TILE', `Tile at index ${index} must be a non-null object.`);
       continue;
     }
+    const tile = candidate as AreaBoardTileDefinition;
+    if (typeof tile.id !== 'string' || !tile.id) {
+      err('INVALID_TILE', `Tile at index ${index} must have a non-empty string id.`);
+      continue;
+    }
+    validTiles.push(tile);
     if (byId.has(tile.id)) {
       duplicateIds.add(tile.id);
     } else {
@@ -251,16 +277,23 @@ export function validateNecromanceAreaBoard(
     if (typeof tile.x !== 'number' || !Number.isFinite(tile.x) || tile.x < 0 || tile.x > 100) {
       err('INVALID_COORDINATES', `Tile ${tile.id} must have x within 0..100.`, [tile.id]);
     }
-    if (tile.event?.kind === 'BATTLE') {
-      if (!tile.event.encounterId || !hasRegisteredEncounter(def, tile.event.encounterId)) {
+    if (tile.event !== undefined && (!tile.event || typeof tile.event !== 'object' || Array.isArray(tile.event))) {
+      err('INVALID_TILE_EVENT', `Tile ${tile.id} has a malformed event object.`, [tile.id]);
+    } else if (tile.event?.kind === 'BATTLE') {
+      if (typeof tile.event.encounterId !== 'string' || !tile.event.encounterId || !hasRegisteredEncounter(def, tile.event.encounterId)) {
         err('INVALID_ENCOUNTER_REF', `Tile ${tile.id} references unknown encounter ${String(tile.event.encounterId)}.`, [tile.id]);
       }
-    }
-    if (tile.event?.kind === 'SUPPLIES') {
+    } else if (tile.event?.kind === 'SUPPLIES') {
       const ref = tile.event.rewardRef;
-      if (ref && (!['REMNANT', 'MEDICINE'].includes(ref.item) || !Number.isInteger(ref.quantity) || ref.quantity < 1)) {
-        err('INVALID_REWARD_REF', `Tile ${tile.id} has an invalid supply rewardRef.`, [tile.id]);
+      if (!ref || typeof ref !== 'object' || !['REMNANT', 'MEDICINE'].includes(ref.item) || !Number.isInteger(ref.quantity) || ref.quantity < 1) {
+        err('INVALID_REWARD_REF', `Tile ${tile.id} has a missing or invalid supply rewardRef.`, [tile.id]);
       }
+    }
+    if (tile.role === 'BOSS' && tile.event?.kind !== 'BATTLE') {
+      err('BOSS_MISSING_BATTLE', `BOSS tile ${tile.id} must define a BATTLE event.`, [tile.id]);
+    }
+    if (tile.unlockCondition !== undefined && (!tile.unlockCondition || typeof tile.unlockCondition !== 'object' || Array.isArray(tile.unlockCondition))) {
+      err('INVALID_UNLOCK_CONDITION', `Tile ${tile.id} has a malformed unlockCondition.`, [tile.id]);
     }
   }
   for (const dup of duplicateIds) {
@@ -268,11 +301,11 @@ export function validateNecromanceAreaBoard(
   }
 
   // 2. Role counts
-  const entryTiles = tiles.filter(t => t.role === 'ENTRY');
-  const exitTiles = tiles.filter(t => t.role === 'EXIT');
-  const bossTiles = tiles.filter(t => t.role === 'BOSS');
-  const requestTiles = tiles.filter(t => t.role === 'REQUEST');
-  const explorationTiles = tiles.filter(t => t.role === 'EXPLORATION');
+  const entryTiles = validTiles.filter(t => t.role === 'ENTRY');
+  const exitTiles = validTiles.filter(t => t.role === 'EXIT');
+  const bossTiles = validTiles.filter(t => t.role === 'BOSS');
+  const requestTiles = validTiles.filter(t => t.role === 'REQUEST');
+  const explorationTiles = validTiles.filter(t => t.role === 'EXPLORATION');
 
   if (entryTiles.length === 0) err('MISSING_ENTRY_TILE', 'Area board must define an ENTRY tile.');
   if (entryTiles.length > 1) err('MULTIPLE_ENTRY_TILES', 'Area board must define exactly one ENTRY tile.', entryTiles.map(t => t.id));
@@ -280,13 +313,15 @@ export function validateNecromanceAreaBoard(
   if (bossTiles.length === 0) err('MISSING_BOSS_TILE', 'Area board must define at least one BOSS tile.');
 
   // 3. Neighbor references & self-loops
-  for (const tile of tiles) {
+  for (const tile of validTiles) {
     if (!Array.isArray(tile.next)) {
       err('INVALID_NEIGHBORS', `Tile ${tile.id} must have a next array.`, [tile.id]);
       continue;
     }
     for (const neighborId of tile.next) {
-      if (neighborId === tile.id) {
+      if (typeof neighborId !== 'string' || !neighborId) {
+        err('UNDEFINED_NEIGHBOR', `Tile ${tile.id} contains a non-string neighbor reference.`, [tile.id]);
+      } else if (neighborId === tile.id) {
         err('SELF_LOOP', `Tile ${tile.id} connects to itself.`, [tile.id]);
       } else if (!byId.has(neighborId)) {
         err('UNDEFINED_NEIGHBOR', `Tile ${tile.id} references undefined neighbor ${neighborId}.`, [tile.id]);
@@ -302,7 +337,7 @@ export function validateNecromanceAreaBoard(
     const tile = byId.get(id);
     if (tile && Array.isArray(tile.next)) {
       for (const nxt of tile.next) {
-        if (!byId.has(nxt) || nxt === id) continue;
+        if (typeof nxt !== 'string' || !byId.has(nxt) || nxt === id) continue;
         const c = color.get(nxt) ?? 0;
         if (c === 1) {
           cycleFound = true;
@@ -314,60 +349,73 @@ export function validateNecromanceAreaBoard(
     }
     color.set(id, 2);
   };
-  for (const tile of tiles) {
-    if (tile?.id && (color.get(tile.id) ?? 0) === 0) dfsCycle(tile.id, [tile.id]);
+  for (const tile of validTiles) {
+    if ((color.get(tile.id) ?? 0) === 0) dfsCycle(tile.id, [tile.id]);
   }
 
-  // 5. Key & clue self-lock checks (progressive reachability from ENTRY)
+  // 5. Exact per-sortie reachability (respecting per-path heldKeys and single activeRequestId)
   const entry = entryTiles[0];
   const allRequestIds = new Set<string>();
   const allRequiredKeys = new Set<string>();
   let hasClueGate = false;
-  for (const tile of tiles) {
-    if (tile.unlockCondition?.kind === 'REQUEST') allRequestIds.add(tile.unlockCondition.requestId);
-    if (tile.unlockCondition?.kind === 'KEY') allRequiredKeys.add(tile.unlockCondition.keyId);
+  for (const tile of validTiles) {
+    if (tile.unlockCondition?.kind === 'REQUEST' && typeof tile.unlockCondition.requestId === 'string') {
+      allRequestIds.add(tile.unlockCondition.requestId);
+    }
+    if (tile.unlockCondition?.kind === 'KEY' && typeof tile.unlockCondition.keyId === 'string') {
+      allRequiredKeys.add(tile.unlockCondition.keyId);
+    }
     if (tile.unlockCondition?.kind === 'CLUES') hasClueGate = true;
   }
 
-  const obtainableKeys = new Set<string>();
+  const exploreReachableInState = (state: SortieState, clueCount: number) => {
+    const visitedNodes = new Map<string, { readonly tileId: string; readonly keys: ReadonlySet<string> }>();
+    if (!entry) return visitedNodes;
+    const startKeys = addTileKey(new Set<string>(), entry);
+    const startKey = `${entry.id}|${keySignature(startKeys)}`;
+    visitedNodes.set(startKey, { tileId: entry.id, keys: startKeys });
+    const queue = [{ tileId: entry.id, keys: startKeys }];
+    while (queue.length > 0) {
+      const { tileId, keys } = queue.shift()!;
+      const cur = byId.get(tileId);
+      if (!cur || !Array.isArray(cur.next)) continue;
+      if (cur.role === 'EXIT' || cur.role === 'BOSS') continue;
+      for (const nxtId of cur.next) {
+        if (typeof nxtId !== 'string') continue;
+        const nxt = byId.get(nxtId);
+        if (!nxt || !tileAllowedInState(nxt, state, keys, clueCount)) continue;
+        const nextKeys = addTileKey(keys, nxt);
+        const nodeKey = `${nxtId}|${keySignature(nextKeys)}`;
+        if (!visitedNodes.has(nodeKey)) {
+          visitedNodes.set(nodeKey, { tileId: nxtId, keys: nextKeys });
+          queue.push({ tileId: nxtId, keys: nextKeys });
+        }
+      }
+    }
+    return visitedNodes;
+  };
+
   const obtainableClues = new Set<string>();
+  const obtainableKeys = new Set<string>();
   const reachableAcrossAllValidStates = new Set<string>();
 
   if (entry && !cycleFound) {
-    // Fixpoint reachability: expand obtainable keys/clues only from tiles reachable WITHOUT those keys/clues yet.
-    const requiredClues = def.requiredClues ?? 0;
+    // Clues persist across sorties, while heldKeys and activeRequestId apply strictly within each sortie.
+    const candidateRequestStates: (string | null)[] = [null, ...allRequestIds];
     let changed = true;
     while (changed) {
       changed = false;
-      const queue = [entry.id];
-      const visited = new Set<string>([entry.id]);
-      while (queue.length > 0) {
-        const curId = queue.shift()!;
-        const cur = byId.get(curId);
-        if (!cur) continue;
-        reachableAcrossAllValidStates.add(curId);
-        if (cur.grantsKey && !obtainableKeys.has(cur.grantsKey)) {
-          obtainableKeys.add(cur.grantsKey);
-          changed = true;
-        }
-        if (cur.grantsClue && !obtainableClues.has(cur.grantsClue)) {
-          obtainableClues.add(cur.grantsClue);
-          changed = true;
-        }
-        for (const nxtId of cur.next ?? []) {
-          if (visited.has(nxtId)) continue;
-          const nxt = byId.get(nxtId);
-          if (!nxt) continue;
-          const cond = nxt.unlockCondition;
-          const allowed =
-            !cond ||
-            cond.kind === 'ALWAYS' ||
-            cond.kind === 'REQUEST' ||
-            (cond.kind === 'KEY' && obtainableKeys.has(cond.keyId)) ||
-            (cond.kind === 'CLUES' && obtainableClues.size >= cond.count);
-          if (allowed) {
-            visited.add(nxtId);
-            queue.push(nxtId);
+      const clueCount = obtainableClues.size;
+      for (const reqId of candidateRequestStates) {
+        const probeState: SortieState = { label: reqId ? `REQUEST:${reqId}` : 'BASE', unlockedClues: true, activeRequestId: reqId };
+        const nodes = exploreReachableInState(probeState, clueCount);
+        for (const { tileId, keys } of nodes.values()) {
+          reachableAcrossAllValidStates.add(tileId);
+          for (const k of keys) obtainableKeys.add(k);
+          const t = byId.get(tileId);
+          if (t?.grantsClue && !obtainableClues.has(t.grantsClue)) {
+            obtainableClues.add(t.grantsClue);
+            changed = true;
           }
         }
       }
@@ -375,16 +423,17 @@ export function validateNecromanceAreaBoard(
 
     for (const keyId of allRequiredKeys) {
       if (!obtainableKeys.has(keyId)) {
-        const lockedTiles = tiles.filter(t => t.unlockCondition?.kind === 'KEY' && t.unlockCondition.keyId === keyId).map(t => t.id);
+        const lockedTiles = validTiles.filter(t => t.unlockCondition?.kind === 'KEY' && t.unlockCondition.keyId === keyId).map(t => t.id);
         err('KEY_SELF_LOCK', `Key "${keyId}" cannot be obtained before passing tiles locked by "${keyId}".`, lockedTiles);
       }
     }
+    const requiredClues = def.requiredClues ?? 0;
     if (hasClueGate && requiredClues > 0 && obtainableClues.size < requiredClues) {
       err('CLUE_SELF_LOCK', `Only ${obtainableClues.size} clues are reachable before clue-gated tiles, but ${requiredClues} are required.`);
     }
 
-    // Isolated tiles (unreachable under any valid state)
-    const isolated = tiles.filter(t => !reachableAcrossAllValidStates.has(t.id)).map(t => t.id);
+    // Isolated tiles (unreachable under any valid single-sortie state)
+    const isolated = validTiles.filter(t => !reachableAcrossAllValidStates.has(t.id)).map(t => t.id);
     if (isolated.length > 0) {
       err('ISOLATED_TILE', `Isolated or unreachable tiles: ${isolated.join(', ')}.`, isolated);
     }
@@ -393,62 +442,70 @@ export function validateNecromanceAreaBoard(
   // 6. Build compatible single-sortie states (never merging mutually exclusive request states!)
   const sortieStates: SortieState[] = [];
   if (entry && !cycleFound) {
-    const baseState: SortieState = { label: 'BASE', unlockedClues: !hasClueGate, activeRequestId: null, keys: obtainableKeys };
-    sortieStates.push(baseState);
-    if (hasClueGate) {
-      const requiredClues = def.requiredClues ?? 0;
-      if (obtainableClues.size >= requiredClues) {
-        sortieStates.push({ label: 'CLUES_UNLOCKED', unlockedClues: true, activeRequestId: null, keys: obtainableKeys });
-      }
+    const requiredClues = def.requiredClues ?? 0;
+    sortieStates.push({ label: 'BASE', unlockedClues: !hasClueGate, activeRequestId: null });
+    if (hasClueGate && obtainableClues.size >= requiredClues) {
+      sortieStates.push({ label: 'CLUES_UNLOCKED', unlockedClues: true, activeRequestId: null });
     }
     for (const requestId of allRequestIds) {
       sortieStates.push({
         label: `REQUEST:${requestId}`,
-        unlockedClues: !hasClueGate || obtainableClues.size >= (def.requiredClues ?? 0),
+        unlockedClues: !hasClueGate || obtainableClues.size >= requiredClues,
         activeRequestId: requestId,
-        keys: obtainableKeys,
       });
     }
   }
 
-  // 7. Dead-end / exit reachability check per reachable tile
+  // 7. Exact per-sortie dead-end / exit reachability check (with exact heldKeys and activeRequestId!)
   const bossReturnsToExit = def.bossDefeatReturnsToExit !== false;
   if (entry && !cycleFound) {
-    const canReachExit = new Map<string, boolean>();
-    const checkExit = (id: string, visiting: Set<string>): boolean => {
-      if (canReachExit.has(id)) return canReachExit.get(id)!;
-      if (visiting.has(id)) return false;
-      const tile = byId.get(id);
-      if (!tile) return false;
-      if (tile.role === 'EXIT') { canReachExit.set(id, true); return true; }
-      if (tile.role === 'BOSS') { canReachExit.set(id, bossReturnsToExit); return bossReturnsToExit; }
-      visiting.add(id);
-      let ok = false;
-      for (const nxtId of tile.next ?? []) {
-        if (byId.has(nxtId) && reachableAcrossAllValidStates.has(nxtId) && checkExit(nxtId, visiting)) {
-          ok = true;
-          break;
+    const clueCount = obtainableClues.size;
+    const deadEndIds = new Set<string>();
+    for (const state of sortieStates) {
+      const reachableNodes = exploreReachableInState(state, clueCount);
+      const canExitMemo = new Map<string, boolean>();
+      const checkExitInState = (tileId: string, keys: ReadonlySet<string>, visiting: Set<string>): boolean => {
+        const nodeKey = `${tileId}|${keySignature(keys)}`;
+        if (canExitMemo.has(nodeKey)) return canExitMemo.get(nodeKey)!;
+        if (visiting.has(nodeKey)) return false;
+        const tile = byId.get(tileId);
+        if (!tile) return false;
+        if (tile.role === 'EXIT') { canExitMemo.set(nodeKey, true); return true; }
+        if (tile.role === 'BOSS') { canExitMemo.set(nodeKey, bossReturnsToExit); return bossReturnsToExit; }
+        visiting.add(nodeKey);
+        let ok = false;
+        if (Array.isArray(tile.next)) {
+          for (const nxtId of tile.next) {
+            if (typeof nxtId !== 'string') continue;
+            const nxt = byId.get(nxtId);
+            if (!nxt || !tileAllowedInState(nxt, state, keys, clueCount)) continue;
+            const nextKeys = addTileKey(keys, nxt);
+            if (checkExitInState(nxtId, nextKeys, visiting)) {
+              ok = true;
+              break;
+            }
+          }
+        }
+        visiting.delete(nodeKey);
+        canExitMemo.set(nodeKey, ok);
+        return ok;
+      };
+
+      for (const { tileId, keys } of reachableNodes.values()) {
+        const tile = byId.get(tileId);
+        if (!tile || tile.role === 'EXIT' || tile.role === 'BOSS') continue;
+        if (!checkExitInState(tileId, keys, new Set())) {
+          deadEndIds.add(tileId);
         }
       }
-      visiting.delete(id);
-      canReachExit.set(id, ok);
-      return ok;
-    };
-
-    const deadEnds: string[] = [];
-    for (const tile of tiles) {
-      if (!reachableAcrossAllValidStates.has(tile.id)) continue;
-      if (tile.role === 'EXIT' || tile.role === 'BOSS') continue;
-      if (!checkExit(tile.id, new Set())) {
-        deadEnds.push(tile.id);
-      }
     }
-    if (deadEnds.length > 0) {
-      err('DEAD_END_UNREACHABLE_EXIT', `Tiles cannot reach any EXIT (or BOSS): ${deadEnds.join(', ')}.`, deadEnds);
+    if (deadEndIds.size > 0) {
+      const deadEnds = [...deadEndIds];
+      err('DEAD_END_UNREACHABLE_EXIT', `Tiles cannot reach any EXIT (or BOSS) with the keys/request state available on that sortie: ${deadEnds.join(', ')}.`, deadEnds);
     }
   }
 
-  // 8. Enumerate single-sortie routes per compatible state
+  // 8. Enumerate single-sortie routes per compatible state (tracking exact per-path heldKeys)
   const earlyMaterialRoutes: AreaBoardRouteSummary[] = [];
   const medicineRoutes: AreaBoardRouteSummary[] = [];
   const bossRoutes: AreaBoardRouteSummary[] = [];
@@ -459,9 +516,22 @@ export function validateNecromanceAreaBoard(
   const seenRouteKeys = new Set<string>();
   const enumerateStateRoutes = (state: SortieState) => {
     if (!entry) return;
-    const walk = (tileId: string, path: string[], expCount: number, battles: number, rem: number, med: number, rec: boolean, talk: boolean, record: boolean) => {
+    const clueCount = obtainableClues.size;
+    const walk = (
+      tileId: string,
+      path: string[],
+      heldKeys: ReadonlySet<string>,
+      expCount: number,
+      battles: number,
+      rem: number,
+      med: number,
+      rec: boolean,
+      talk: boolean,
+      record: boolean,
+    ) => {
       const tile = byId.get(tileId);
       if (!tile) return;
+      const currentKeys = addTileKey(heldKeys, tile);
       const nextExp = expCount + (tile.role === 'EXPLORATION' ? 1 : 0);
       const nextBattles = battles + (tile.role === 'EXPLORATION' && tile.event?.kind === 'BATTLE' ? 1 : 0);
       const reward = tile.event?.kind === 'SUPPLIES' ? tile.event.rewardRef : undefined;
@@ -502,13 +572,15 @@ export function validateNecromanceAreaBoard(
         return;
       }
 
-      for (const nxtId of tile.next ?? []) {
+      if (!Array.isArray(tile.next)) return;
+      for (const nxtId of tile.next) {
+        if (typeof nxtId !== 'string') continue;
         const nxt = byId.get(nxtId);
-        if (!nxt || !tileAllowedInState(nxt, state) || path.includes(nxtId)) continue;
-        walk(nxtId, [...path, nxtId], nextExp, nextBattles, nextRem, nextMed, nextRec, nextTalk, nextRecord);
+        if (!nxt || !tileAllowedInState(nxt, state, currentKeys, clueCount) || path.includes(nxtId)) continue;
+        walk(nxtId, [...path, nxtId], currentKeys, nextExp, nextBattles, nextRem, nextMed, nextRec, nextTalk, nextRecord);
       }
     };
-    walk(entry.id, [entry.id], 0, 0, 0, 0, false, false, false);
+    walk(entry.id, [entry.id], new Set<string>(), 0, 0, 0, 0, false, false, false);
   };
 
   if (entry && !cycleFound) {
@@ -524,37 +596,46 @@ export function validateNecromanceAreaBoard(
   // 9. Distinct branch analysis (count forks whose outgoing branches lead to distinct outcome signature sets)
   let distinctBranchCount = 0;
   if (entry && !cycleFound && sortieStates.length > 0) {
-    // Use the richest non-request unlocked state for base branch evaluation
+    const clueCount = obtainableClues.size;
     const evalState = sortieStates.find(s => s.label === 'CLUES_UNLOCKED') ?? sortieStates[0];
+    const evalReachable = exploreReachableInState(evalState, clueCount);
     const subtreeOutcomes = new Map<string, Set<string>>();
-    const collectOutcomes = (id: string): Set<string> => {
-      if (subtreeOutcomes.has(id)) return subtreeOutcomes.get(id)!;
+    const collectOutcomes = (id: string, keys: ReadonlySet<string>): Set<string> => {
+      const memoKey = `${id}|${keySignature(keys)}`;
+      if (subtreeOutcomes.has(memoKey)) return subtreeOutcomes.get(memoKey)!;
       const tile = byId.get(id);
       const set = new Set<string>();
-      if (!tile || !tileAllowedInState(tile, evalState)) return set;
+      if (!tile || !tileAllowedInState(tile, evalState, keys, clueCount)) return set;
+      const nextKeys = addTileKey(keys, tile);
       set.add(outcomeSignature(tile));
-      if (tile.role !== 'EXIT' && tile.role !== 'BOSS') {
-        for (const nxtId of tile.next ?? []) {
-          for (const sig of collectOutcomes(nxtId)) set.add(sig);
+      if (tile.role !== 'EXIT' && tile.role !== 'BOSS' && Array.isArray(tile.next)) {
+        for (const nxtId of tile.next) {
+          if (typeof nxtId !== 'string') continue;
+          for (const sig of collectOutcomes(nxtId, nextKeys)) set.add(sig);
         }
       }
-      subtreeOutcomes.set(id, set);
+      subtreeOutcomes.set(memoKey, set);
       return set;
     };
 
-    for (const tile of tiles) {
-      if (!reachableAcrossAllValidStates.has(tile.id) || !tileAllowedInState(tile, evalState)) continue;
-      const activeNext = (tile.next ?? []).filter((id: string) => {
+    const countedForkTiles = new Set<string>();
+    for (const { tileId, keys } of evalReachable.values()) {
+      if (countedForkTiles.has(tileId)) continue;
+      const tile = byId.get(tileId);
+      if (!tile || !Array.isArray(tile.next)) continue;
+      const activeNext = tile.next.filter((id: string) => {
+        if (typeof id !== 'string') return false;
         const nxt = byId.get(id);
-        return nxt && tileAllowedInState(nxt, evalState);
+        return Boolean(nxt && tileAllowedInState(nxt, evalState, keys, clueCount));
       });
       if (activeNext.length < 2) continue;
       const branchSigs = new Set<string>();
       for (const nxtId of activeNext) {
-        const sig = [...collectOutcomes(nxtId)].sort().join('|');
+        const sig = [...collectOutcomes(nxtId, keys)].sort().join('|');
         branchSigs.add(sig);
       }
       if (branchSigs.size >= 2) {
+        countedForkTiles.add(tileId);
         distinctBranchCount++;
       }
     }
@@ -562,9 +643,10 @@ export function validateNecromanceAreaBoard(
 
   // 10. Consecutive quiet pass-throughs
   const consecutiveQuietPassThroughs: [string, string][] = [];
-  for (const tile of tiles) {
-    if (!isQuietPassThrough(tile)) continue;
-    for (const nxtId of tile.next ?? []) {
+  for (const tile of validTiles) {
+    if (!isQuietPassThrough(tile) || !Array.isArray(tile.next)) continue;
+    for (const nxtId of tile.next) {
+      if (typeof nxtId !== 'string') continue;
       const nxt = byId.get(nxtId);
       if (nxt && isQuietPassThrough(nxt)) {
         consecutiveQuietPassThroughs.push([tile.id, nxt.id]);
@@ -576,7 +658,7 @@ export function validateNecromanceAreaBoard(
   const minBattlesOnAnyBossPath = bossRoutes.length > 0
     ? Math.min(...bossRoutes.map(r => r.battleCount))
     : null;
-  const requiredBattleTileIds = new Set(tiles.filter(t => t.requiredBattle).map(t => t.id));
+  const requiredBattleTileIds = new Set(validTiles.filter(t => t.requiredBattle).map(t => t.id));
   const bossPathSkipsRequiredBattle = bossRoutes.some(route => {
     if (route.battleCount === 0) return true;
     if (requiredBattleTileIds.size > 0) {
@@ -632,6 +714,18 @@ export function validateNecromanceAreaBoard(
         'A route to BOSS bypasses mandatory combat before the boss.',
       );
     }
+    if (earlyMaterialRoutes.length < S.minMaterialRoutes) {
+      err(
+        'MISSING_MATERIAL_ROUTE',
+        `Area provides ${earlyMaterialRoutes.length} returnable material (REMNANT) routes, below standard minimum ${S.minMaterialRoutes}.`,
+      );
+    }
+    if (medicineRoutes.length < S.minMedicineRoutes) {
+      err(
+        'MISSING_MEDICINE_ROUTE',
+        `Area provides ${medicineRoutes.length} returnable medicine (MEDICINE) routes, below standard minimum ${S.minMedicineRoutes}.`,
+      );
+    }
     if (shortestBossExplorationTiles !== null && shortestBossExplorationTiles < S.minBossPathExplorationTiles) {
       err(
         'BOSS_PATH_TOO_SHORT',
@@ -648,6 +742,12 @@ export function validateNecromanceAreaBoard(
       err(
         'EARLY_COLLECTION_PATH_TOO_SHORT',
         `Shortest material collection path has ${shortestMaterialExplorationTiles} exploration tiles, below standard minimum ${S.minEarlyCollectionExplorationTiles}.`,
+      );
+    }
+    if (shortestMaterialExplorationTiles !== null && shortestMaterialExplorationTiles > S.maxEarlyCollectionExplorationTiles) {
+      err(
+        'EARLY_COLLECTION_PATH_TOO_LONG',
+        `Shortest material collection path has ${shortestMaterialExplorationTiles} exploration tiles, above standard maximum ${S.maxEarlyCollectionExplorationTiles}.`,
       );
     }
     if (maxExplorationTilesInSingleSortie < S.minMaxSortieExplorationTiles) {
@@ -672,8 +772,8 @@ export function validateNecromanceAreaBoard(
     areaId,
     boardVersion,
     counts: {
-      totalTiles: tiles.length,
-      baseTiles: tiles.length - requestTiles.length,
+      totalTiles: validTiles.length,
+      baseTiles: validTiles.length - requestTiles.length,
       explorationTiles: explorationTiles.length,
       entryTiles: entryTiles.length,
       exitTiles: exitTiles.length,

@@ -147,3 +147,70 @@ test('validator rejects structural errors: duplicate ID, undefined neighbor, iso
   assert.ok(r4.diagnostics.some(d => d.code === 'REQUIRED_BATTLE_BYPASSABLE'));
   assert.ok(r4.diagnostics.some(d => d.code === 'CONSECUTIVE_QUIET_PASS_THROUGH'));
 });
+
+test('validator rejects boss-only exit key trapping material branch, incompatible chained requests, stripped rewards, boss without battle, and null tiles without throwing', () => {
+  // 1. Exit requires a key only granted by BOSS: early material branch cannot reach EXIT on its sortie
+  const bossOnlyExitKey: AreaBoardDefinition = {
+    areaId: 'BAD_BOSS_KEY', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP',
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['mat', 'fight'] },
+      { id: 'mat', label: '資材庫', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 25, next: ['exit'], event: { kind: 'SUPPLIES', label: '資材', rewardRef: { item: 'REMNANT', quantity: 1 } } },
+      { id: 'fight', label: '水路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 75, next: ['boss'], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 2, x: 25, next: [], unlockCondition: { kind: 'KEY', keyId: 'BOSS_EXIT_KEY' } },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 2, x: 75, next: [], grantsKey: 'BOSS_EXIT_KEY', event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+    ],
+  };
+  const rKey = validateNecromanceAreaBoard(bossOnlyExitKey, 'LEGACY_COMPAT');
+  assert.equal(rKey.valid, false);
+  assert.equal(rKey.routes.earlyMaterialRoutes.length, 0);
+  assert.ok(rKey.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT' && d.tileIds?.includes('mat')));
+  assert.ok(rKey.diagnostics.some(d => d.code === 'ENTRY_CANNOT_REACH_EXIT'));
+
+  // 2. Mutually exclusive REQUEST conditions chained together (REQ_A -> REQ_B -> exit)
+  const chainedRequests: AreaBoardDefinition = {
+    areaId: 'BAD_REQ_CHAIN', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP',
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['req_a', 'main'] },
+      { id: 'req_a', label: '依頼A', role: 'REQUEST', siteId: 'D1_SIDE_WISP', row: 1, x: 20, next: ['req_b'], unlockCondition: { kind: 'REQUEST', requestId: 'REQ_A' }, event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'req_b', label: '依頼B', role: 'REQUEST', siteId: 'D1_SIDE_WISP', row: 2, x: 20, next: ['exit'], unlockCondition: { kind: 'REQUEST', requestId: 'REQ_B' }, event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'main', label: '本道', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 75, next: ['exit', 'boss'], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 3, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 3, x: 75, next: [], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+    ],
+  };
+  const rReq = validateNecromanceAreaBoard(chainedRequests, 'LEGACY_COMPAT');
+  assert.equal(rReq.valid, false);
+  assert.ok(rReq.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT' && d.tileIds?.includes('req_a')));
+  assert.ok(rReq.diagnostics.some(d => d.code === 'ISOLATED_TILE' && d.tileIds?.includes('req_b')));
+
+  // 3. Stripping all material/medicine rewards and removing boss battle from v2 fails STANDARD_AREA
+  const stripped = structuredClone(necromanceOldSluiceBoardDefinitionV2) as unknown as {
+    tiles: Array<{ id: string; role: string; event?: Record<string, unknown> }>;
+  };
+  for (const tile of stripped.tiles) {
+    if (tile.event?.kind === 'SUPPLIES') {
+      tile.event = { kind: 'RECORD', label: '記録のみ' };
+    }
+    if (tile.role === 'BOSS') {
+      delete tile.event;
+    }
+  }
+  const rStripped = validateNecromanceAreaBoard(stripped, 'STANDARD_AREA');
+  assert.equal(rStripped.valid, false);
+  assert.ok(rStripped.diagnostics.some(d => d.code === 'MISSING_MATERIAL_ROUTE'));
+  assert.ok(rStripped.diagnostics.some(d => d.code === 'MISSING_MEDICINE_ROUTE'));
+  assert.ok(rStripped.diagnostics.some(d => d.code === 'BOSS_MISSING_BATTLE'));
+
+  // 4. Malformed board containing null tile returns structured diagnostics instead of throwing
+  const withNullTile = {
+    areaId: 'BAD_NULL',
+    boardVersion: 'NB-AREA-BOARD-TEST-1',
+    label: 'Null Tile',
+    depth: 1,
+    entrySiteId: 'D1_SIDE_WISP',
+    tiles: [null, { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: [] }],
+  };
+  const rNull = validateNecromanceAreaBoard(withNullTile, 'STANDARD_AREA');
+  assert.equal(rNull.valid, false);
+  assert.ok(rNull.diagnostics.some(d => d.code === 'INVALID_TILE'));
+});
