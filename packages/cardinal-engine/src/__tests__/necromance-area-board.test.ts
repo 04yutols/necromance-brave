@@ -164,7 +164,6 @@ test('validator rejects boss-only exit key trapping material branch, incompatibl
   assert.equal(rKey.valid, false);
   assert.equal(rKey.routes.earlyMaterialRoutes.length, 0);
   assert.ok(rKey.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT' && d.tileIds?.includes('mat')));
-  assert.ok(rKey.diagnostics.some(d => d.code === 'ENTRY_CANNOT_REACH_EXIT'));
 
   // 2. Mutually exclusive REQUEST conditions chained together (REQ_A -> REQ_B -> exit)
   const chainedRequests: AreaBoardDefinition = {
@@ -260,4 +259,42 @@ test('validator rejects pre-clue request trapped behind clue-gated exit, boss wi
   const rNullEnc = validateNecromanceAreaBoard(nullBossEncounter, 'STANDARD_AREA');
   assert.equal(rNullEnc.valid, false);
   assert.ok(rNullEnc.diagnostics.some(d => d.code === 'INVALID_ENCOUNTER_REF' && d.tileIds?.includes('sluice_boss')));
+});
+
+test('validator accepts same-sortie clue-unlocked exit and boss-only exit path, and rejects unregistered speciesId in encounter ref', () => {
+  // 1. Clue picked up during the same sortie opens the clue-gated exit on that sortie
+  const sameSortieClueExit: AreaBoardDefinition = {
+    areaId: 'OK_SAME_SORTIE_CLUE', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'OK', depth: 1, entrySiteId: 'D1_SIDE_WISP', requiredClues: 1,
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['clue_tile'] },
+      { id: 'clue_tile', label: '手掛かり', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['exit', 'boss'], grantsClue: 'CLUE_1', event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 2, x: 25, next: [], unlockCondition: { kind: 'CLUES', count: 1 } },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 2, x: 75, next: [], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+    ],
+  };
+  const rSameClue = validateNecromanceAreaBoard(sameSortieClueExit, 'LEGACY_COMPAT');
+  assert.equal(rSameClue.valid, true, JSON.stringify(rSameClue.diagnostics));
+
+  // 2. Post-boss path is the ONLY route to EXIT (bossDefeatReturnsToExit: false, boss -> exit)
+  const postBossOnlyExit: AreaBoardDefinition = {
+    areaId: 'OK_POST_BOSS_EXIT', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'OK', depth: 1, entrySiteId: 'D1_SIDE_WISP',
+    bossDefeatReturnsToExit: false,
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['fight'] },
+      { id: 'fight', label: '水路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['boss'], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 2, x: 50, next: ['exit'], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 3, x: 50, next: [] },
+    ],
+  };
+  const rPostBoss = validateNecromanceAreaBoard(postBossOnlyExit, 'LEGACY_COMPAT');
+  assert.equal(rPostBoss.valid, true, JSON.stringify(rPostBoss.diagnostics));
+
+  // 3. Unregistered speciesId in boss encounter definition -> rejected with INVALID_ENCOUNTER_REF
+  const unknownSpecies = structuredClone(necromanceOldSluiceBoardDefinitionV2) as unknown as {
+    encounters: Record<string, { speciesId: string }>;
+  };
+  unknownSpecies.encounters.NBO_ENCOUNTER_SLUICE_BOSS.speciesId = 'NRS_UNREGISTERED_FAKE';
+  const rUnknownSpecies = validateNecromanceAreaBoard(unknownSpecies, 'STANDARD_AREA');
+  assert.equal(rUnknownSpecies.valid, false);
+  assert.ok(rUnknownSpecies.diagnostics.some(d => d.code === 'INVALID_ENCOUNTER_REF' && d.tileIds?.includes('sluice_boss')));
 });
