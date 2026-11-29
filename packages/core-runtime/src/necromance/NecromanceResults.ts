@@ -4,6 +4,7 @@ import {createNecromanceGame,applyNecromanceCommand,actorStats} from './Necroman
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
 import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
 import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
+import {getNecromanceOldSluiceStatus} from '../narrative/NecromanceOpeningRuntime.js';
 
 export interface NecromanceBattleResult {
   id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
@@ -31,6 +32,7 @@ export interface NecromanceResults {
   journeys:NecromanceJourneyResult[]; lastBattle:NecromanceBattleResult|null;
 }
 const location=(s:NecromanceSave)=>s.campaign?.active?projectNecromanceCampaign(s).label:
+  getNecromanceOldSluiceStatus(s).active?'旧水門跡':
   s.expedition.siteId?NecromanceOpeningRules.site(s.expedition.siteId).label:'深度 '+s.expedition.depth;
 const medicine=(s:NecromanceSave)=>s.world?projectNecromanceWorld(s).contact?.medicine??0:0;
 const atBase=(s:NecromanceSave)=>s.expedition.siteId==='B0'&&!s.campaign?.active;

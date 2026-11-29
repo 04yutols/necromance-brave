@@ -53,7 +53,7 @@
 #nb-opening .nc-district-grid button.nc-district-tile:hover:not(:disabled) { --tile: #4d6854; }
 #nb-opening .nc-district-grid button.nc-district-tile strong::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 1px .3em; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); }
 #nb-opening .nc-district-grid button.nc-district-tile:focus-visible { outline: 2px solid #ffe5b2; outline-offset: 1px; border-radius: .25rem; }
-#nb-opening .nc-district-grid [data-district-tile="deepest"][data-state="future"] { --edge: #dcb67e; --tile: #473825; }
+#nb-opening .nc-district-grid [data-district-special="boss"][data-state="future"] { --edge: #dcb67e; --tile: #473825; }
 #nb-opening .nc-district-grid .nc-district-tile[data-district-compact] { width: min(23%, 7.2rem); }
 #nb-opening .nc-district-grid[data-district-dense] .nc-district-tile[data-district-compact] { width: min(18%, 7.2rem); padding-inline: 0; }
 #nb-opening .nc-district-grid [data-district-compact] strong { font-size: .74rem; }

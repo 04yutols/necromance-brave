@@ -277,7 +277,7 @@ function returnDistance(s: NecromanceSave) {
 function actionTicks(before: NecromanceSave, op: Operation) {
   if (op.kind.startsWith('CAMPAIGN_')) return campaignActionTicks(before, op);
   switch (op.kind) {
-    case 'OPENING_MOVE': return T.movementTicks;
+    case 'OPENING_MOVE': case 'OPENING_ENTER_AREA': return T.movementTicks;
     case 'RETURN': return returnDistance(before) * T.movementTicks;
     case 'OPENING_INVESTIGATE': return T.investigationTicks;
     case 'ACQUIRE': return T.handlingTicks;
@@ -300,7 +300,7 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
   const converted = NecromanceSupplyRules.ctbElapsed(priorCtb, nextCtb, world.ctbCarry);
   const recoveredAtBase = s.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED');
   const elapsed = actionTicks(before, op) + converted.ticks + (recoveredAtBase ? T.preparationTicks : 0);
-  const battleAction = ['OPENING_ENCOUNTER', 'OPENING_BOARD_STEP', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
+  const battleAction = ['OPENING_ENCOUNTER', 'OPENING_ENTER_AREA', 'OPENING_BOARD_STEP', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
   if (elapsed || battleAction) {
     if (world.manualPause) fail('WORLD_MANUALLY_PAUSED');
     if (before.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');

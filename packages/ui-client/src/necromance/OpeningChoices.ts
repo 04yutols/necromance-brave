@@ -1,7 +1,7 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
-  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION,
+  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, necromanceOldSluiceAreaRules,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
+import { applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -78,6 +78,7 @@ const errors: Record<string, string> = {
   RETURN_ROUTE_UNKNOWN: '拠点へ続く帰還経路を確かめてください。',
   OPENING_REQUEST_REQUIRES_BASE: '拠点で依頼を受注できます。',
   OPENING_REQUEST_UNAVAILABLE: '今はこの依頼を受注できません。',
+  OPENING_AREA_UNAVAILABLE: 'このエリアにはまだ出発できません。',
   DUPLICATE_LOADOUT: '別の枠に装着されています。元の枠を先に空けてください。',
   WORLD_MANUALLY_PAUSED: '「中断中」から冒険を再開してください。',
   WORLD_READING_PAUSED: '読んでいる物語を閉じてください。',
@@ -157,7 +158,7 @@ export interface Choice {
 export const atDepartureHub = (save: NecromanceSave) => save.expedition.siteId === 'B0' && !save.campaign?.active;
 
 export const isDepartureDestination = (choice: Choice) =>
-  choice.operation.kind === 'OPENING_MOVE' || choice.operation.kind === 'CAMPAIGN_ENTER';
+  choice.operation.kind === 'OPENING_MOVE' || choice.operation.kind === 'OPENING_ENTER_AREA' || choice.operation.kind === 'CAMPAIGN_ENTER';
 
 export function departureDestinationTitle(save: NecromanceSave, choice: Choice) {
   return choice.operation.kind === 'CAMPAIGN_ENTER' && save.campaign ?
@@ -202,6 +203,15 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       label: site.label + 'へ進む', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
   if (view.location.id !== 'B0') moves.sort((a, b) => Number(b.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(b.id)) - Number(a.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(a.id)));
   const context: Choice[] = [];
+  if (view.location.id === 'B0' && getNecromanceOldSluiceStatus(save).available) {
+    context.push({
+      id: necromanceOldSluiceAreaRules.id,
+      title: necromanceOldSluiceAreaRules.label,
+      description: '崩落街道の先にある古い水門。手前で強化素材を回収するか、奥の怨霊とボスへ挑めます。',
+      label: necromanceOldSluiceAreaRules.label + 'へ入る',
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldSluiceAreaRules.id },
+    });
+  }
   const board = getNecromanceOpeningBoard(save);
   for (const tile of board?.tiles ?? []) if (tile.status === 'open') context.push({
     id: 'board-' + tile.id, title: tile.label, description: '', label: tile.label + 'へ進む',

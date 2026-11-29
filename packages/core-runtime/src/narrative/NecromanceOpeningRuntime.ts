@@ -1,8 +1,8 @@
-import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, isNecromanceWorldVersion,
+import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
   necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
-  necromanceCanalRescueCombatRules, necromanceDistrictDiscoveryRules as Discovery, openingBoardRequests, openingBoardTiles, openingEncounterDefinition } from '@necromance/cardinal-engine';
-import type { OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
+  necromanceCanalRescueCombatRules, necromanceDistrictDiscoveryRules as Discovery, necromanceOldSluiceAreaRules as Sluice, openingBoardRequests, openingBoardTiles, openingEncounterDefinition } from '@necromance/cardinal-engine';
+import type { OldSluiceTileId, OpeningAreaId, OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Operation, Opportunity } from '../necromance/NecromanceState.js';
 import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
 import { fail } from '../necromance/NecromanceValidation.js';
@@ -94,21 +94,31 @@ function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: Be
 const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =>
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
-const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version => version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION);
-const hasDistrictDiscovery = (s: NecromanceSave) => startedWith(s, version => version === NECROMANCE_OPENING_DISCOVERY_VERSION);
+const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version =>
+  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION);
+const hasDistrictDiscovery = (s: NecromanceSave) => startedWith(s, version =>
+  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION);
+const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) &&
+  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION) || known(s, Sluice.requiresFact));
 export const openingRescueCombatRules = (s: NecromanceSave, definitionId: string | undefined) =>
   definitionId === Rescue.encounter.id && (startedWith(s, version => version === NECROMANCE_OPENING_RESCUE_VERSION) || hasBarracksHunt(s))
     ? necromanceCanalRescueCombatRules : undefined;
-export const openingEncounterCombatRules = (s: NecromanceSave, definitionId: string | undefined) =>
-  definitionId === Hunt.encounter.id && hasBarracksHunt(s) ? Hunt.combat : openingRescueCombatRules(s, definitionId);
+export const openingEncounterCombatRules = (s: NecromanceSave, definitionId: string | undefined): OpeningEncounterTuning | undefined => {
+  if (definitionId && Object.hasOwn(Sluice.encounters, definitionId)) {
+    return Sluice.encounters[definitionId as keyof typeof Sluice.encounters].combat;
+  }
+  return definitionId === Hunt.encounter.id && hasBarracksHunt(s) ? Hunt.combat : openingRescueCombatRules(s, definitionId);
+};
 const hasOpeningBoard = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningBoardVersion);
 export const hasNecromanceOpeningFlow = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningFlowVersion);
 const tiles = Object.entries(openingBoardTiles) as [OpeningBoardTileId, typeof openingBoardTiles[OpeningBoardTileId]][];
+const sluiceTiles = Object.entries(Sluice.tiles) as [OldSluiceTileId, typeof Sluice.tiles[OldSluiceTileId]][];
 const totalClues = tiles.filter(([, tile]) => tile.clue).length;
 const requestBranches: readonly OpeningBoardTileId[] = ['bridge', Hunt.tileId, 'chapel', Rescue.tileId, 'cistern'];
 const requestByTile = new Map<OpeningBoardTileId, OpeningBoardRequest>(openingBoardRequests.map(request => [request.tileId, request]));
 const requestByEncounter = new Map<string, OpeningBoardRequest>(openingBoardRequests.map(request => [request.encounter.id, request]));
 function openingBoardHistory(s: NecromanceSave) {
+  let activeArea: OpeningAreaId | null = null;
   let sortie = 0, path: OpeningBoardTileId[] = [];
   let returned = false, visitedBarracks = false, returnedFromBarracks = false;
   let arrival: NecromanceSave['events']['outbox'][number] | undefined;
@@ -116,26 +126,48 @@ function openingBoardHistory(s: NecromanceSave) {
   const visited = new Set<OpeningBoardTileId>();
   const seen = new Set<string>();
   const accepted = new Set<string>(), completed = new Set<string>();
+  let sluiceSortie = 0, sluicePath: OldSluiceTileId[] = [], sluiceCleared = false;
+  let sluiceArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  const sluiceVisited = new Set<OldSluiceTileId>();
   for (const event of s.events.outbox) {
     if (event.kind === 'OPENING_BOARD_ENTERED') {
-      const id = event.payload.tileId as OpeningBoardTileId;
-      if (id === 'entry') { sortie++; path = []; }
-      path.push(id);
-      visited.add(id);
-      arrival = event;
-      if (id === Hunt.entryFrom) visitedBarracks = true;
-      if (openingBoardTiles[id].clue) clues.add(id);
-      seen.add(id + ':' + event.payload.observation);
+      const areaId = (event.payload.areaId as OpeningAreaId | undefined) ?? 'COLLAPSED_ROAD';
+      activeArea = areaId;
+      if (areaId === 'OLD_SLUICE') {
+        const id = event.payload.tileId as OldSluiceTileId;
+        if (id === Sluice.entryTileId) { sluiceSortie++; sluicePath = []; }
+        sluicePath.push(id);
+        sluiceVisited.add(id);
+        sluiceArrival = event;
+      } else {
+        const id = event.payload.tileId as OpeningBoardTileId;
+        if (id === 'entry') { sortie++; path = []; }
+        path.push(id);
+        visited.add(id);
+        arrival = event;
+        if (id === Hunt.entryFrom) visitedBarracks = true;
+        if (openingBoardTiles[id].clue) clues.add(id);
+        seen.add(id + ':' + event.payload.observation);
+      }
+    } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'OLD_SLUICE') {
+      sluiceCleared = true;
     } else if (event.kind === 'ROUTE_REACHED' && event.payload.destinationId === 'B0') {
       if (sortie > 0) returned = true;
       if (visitedBarracks) returnedFromBarracks = true;
       path = [];
+      sluicePath = [];
+      activeArea = null;
     } else if (event.kind === 'ROUTE_RETREATED') {
       path = [];
+      sluicePath = [];
+      activeArea = null;
     } else if (event.kind === 'OPENING_REQUEST_ACCEPTED') accepted.add(String(event.payload.requestId));
     else if (event.kind === 'OPENING_REQUEST_COMPLETED') completed.add(String(event.payload.requestId));
   }
-  return { sortie, path, clues, seen, visited, arrival, returned, returnedFromBarracks, accepted, completed };
+  return {
+    activeArea, sortie, path, clues, seen, visited, arrival, returned, returnedFromBarracks, accepted, completed,
+    sluice: { sortie: sluiceSortie, path: sluicePath, visited: sluiceVisited, arrival: sluiceArrival, cleared: sluiceCleared },
+  };
 }
 type OpeningBoardHistory = ReturnType<typeof openingBoardHistory>;
 export function getNecromanceOpeningRequests(s: NecromanceSave) {
@@ -174,10 +206,56 @@ const boardObservation = (id: OpeningBoardTileId, event: ReturnType<typeof board
 type OpeningBoardEventKind = NonNullable<ReturnType<typeof boardEvent>>['kind'] | 'ENTRY' | 'REFUGE' | 'EXIT' | 'RESCUE';
 const boardKind = (id: OpeningBoardTileId, event: ReturnType<typeof boardEvent>): OpeningBoardEventKind =>
   event?.kind ?? (id === Rescue.tileId ? 'RESCUE' : id === Hunt.tileId || id === 'deepest' || id === 'wolf' ? 'BATTLE' : id === 'refuge' ? 'REFUGE' : id === 'exit' ? 'EXIT' : 'ENTRY');
+const sluiceEvents: Partial<Record<OldSluiceTileId, OpeningDistrictEvent>> = Sluice.events;
+const sluiceSupplies: Partial<Record<OldSluiceTileId, typeof Sluice.supplies[keyof typeof Sluice.supplies]>> = Sluice.supplies;
+function sluiceBoardNext(id: OldSluiceTileId, bossDefeated: boolean): OldSluiceTileId[] {
+  if (id === Sluice.bossTileId && bossDefeated) return [Sluice.exitTileId];
+  return [...Sluice.tiles[id].next];
+}
+const sluiceKind = (id: OldSluiceTileId, event: OpeningDistrictEvent | undefined): OpeningBoardEventKind =>
+  event?.kind ?? (id === Sluice.entryTileId ? 'ENTRY' : id === Sluice.exitTileId ? 'EXIT' : 'BATTLE');
+
+export function getNecromanceOldSluiceStatus(s: NecromanceSave) {
+  if (!hasOpeningRuntime(s)) {
+    return { available: false, visited: false, cleared: false, active: false, exploredCount: 0, totalCount: sluiceTiles.length };
+  }
+  const history = openingBoardHistory(s);
+  return {
+    available: hasOldSluiceArea(s) && known(s, Sluice.requiresFact),
+    visited: history.sluice.sortie > 0,
+    cleared: history.sluice.cleared,
+    active: history.activeArea === 'OLD_SLUICE' && history.sluice.path.length > 0,
+    exploredCount: history.sluice.visited.size,
+    totalCount: sluiceTiles.length,
+  };
+}
+
+function enterOldSluiceTile(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, tileId: string, history: OpeningBoardHistory) {
+  if (!hasOldSluiceArea(s) || !Object.hasOwn(Sluice.tiles, tileId)) fail('OPENING_BOARD_TILE_UNAVAILABLE');
+  idle(s);
+  const current = history.sluice.path.at(-1), id = tileId as OldSluiceTileId;
+  const bossDefeated = current === Sluice.bossTileId && s.combat?.outcome === 'VICTORY';
+  if (!current || !sluiceBoardNext(current, bossDefeated).includes(id) || s.combat?.outcome === 'RETREAT') fail('ROUTE_NOT_CONNECTED');
+  const tile = Sluice.tiles[id], event = sluiceEvents[id], observation = event ? (event.kind === 'BATTLE' ? event.encounterId : event.label) : id;
+  emit(s, c, 'OPENING_BOARD_ENTERED', { areaId: 'OLD_SLUICE', tileId: id, observation, discoveredClue: false });
+  if (s.expedition.siteId !== tile.siteId) enter(s, c, tile.siteId);
+  if (event?.kind === 'BATTLE') {
+    startOpeningEncounter(s, c, beginEncounter, event.encounterId);
+  } else if (event?.kind === 'SUPPLIES') {
+    const reward = sluiceSupplies[id];
+    if (reward) {
+      if (reward.item === 'REMNANT') s.inventory.wallet.researchRemnants += reward.quantity;
+      emit(s, c, 'OPENING_BOARD_SUPPLY_FOUND', { tileId: id, quantity: reward.quantity, ownerId: s.identity.protagonistId, item: reward.item });
+    }
+  }
+}
+
 function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, tileId: string) {
+  const history = openingBoardHistory(s);
+  if (history.activeArea === 'OLD_SLUICE') { enterOldSluiceTile(s, c, beginEncounter, tileId, history); return; }
   if (!hasOpeningBoard(s) || !Object.hasOwn(openingBoardTiles, tileId)) fail('OPENING_BOARD_TILE_UNAVAILABLE');
   idle(s);
-  const history = openingBoardHistory(s), current = history.path.at(-1), id = tileId as OpeningBoardTileId;
+  const current = history.path.at(-1), id = tileId as OpeningBoardTileId;
   if (!current || !boardNext(history, current, canLeaveDeepest(s)).includes(id) || s.combat?.outcome === 'RETREAT') fail('ROUTE_NOT_CONNECTED');
   const persistent = hasDistrictDiscovery(s);
   const tile = openingBoardTiles[id], event = boardEvent(history, id, persistent), observation = boardObservation(id, event);
@@ -216,8 +294,45 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
 }
 
 export function getNecromanceOpeningBoard(s: NecromanceSave) {
-  if (s.campaign?.active || !hasOpeningBoard(s)) return undefined;
-  const history = openingBoardHistory(s), current = history.path.at(-1);
+  if (s.campaign?.active) return undefined;
+  const history = openingBoardHistory(s);
+  if (history.activeArea === 'OLD_SLUICE') {
+    const current = history.sluice.path.at(-1);
+    const blocked = s.combat && (s.combat.phase !== 'SETTLED' || s.combat.outcome === 'RETREAT') ||
+      s.ownership.opportunities.some(o => o.choice === null);
+    const bossDefeated = current === Sluice.bossTileId && s.combat?.outcome === 'VICTORY';
+    const next = current && !blocked ? sluiceBoardNext(current, bossDefeated) : [];
+    const remaining = new Set<OldSluiceTileId>(current ? [current] : []);
+    for (const id of remaining) for (const neighbor of sluiceBoardNext(id, bossDefeated)) remaining.add(neighbor);
+    const discovered = current ? sluiceEvents[current] : undefined;
+    const arrival = history.sluice.arrival;
+    const supply = discovered?.kind === 'SUPPLIES' ? s.events.outbox.find(e => e.causeCommandId === arrival?.causeCommandId && e.kind === 'OPENING_BOARD_SUPPLY_FOUND') : undefined;
+    return {
+      areaId: 'OLD_SLUICE' as OpeningAreaId, areaLabel: Sluice.label,
+      sortie: history.sluice.sortie, current: current as string | undefined, path: history.sluice.path as string[], next: next as string[],
+      unlocked: true, requiredClues: 0, unitedFlow: true, cleared: history.sluice.cleared,
+      allClues: false, clues: [] as string[],
+      clue: undefined as string | undefined,
+      observation: discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
+      supplies: Boolean(supply),
+      ...(supply ? { pickup: { item: supply.payload.item === 'MEDICINE' ? 'MEDICINE' : 'REMNANT', quantity: Number(supply.payload.quantity) } as const } : {}),
+      restoredHp: undefined as number | undefined,
+      tiles: sluiceTiles.map(([id, tile]) => {
+        const event = sluiceEvents[id];
+        const explored = history.sluice.visited.has(id);
+        const pickupItem = explored ? sluiceSupplies[id]?.item : undefined;
+        return {
+          id: id as string, label: tile.label, row: tile.row, x: tile.x, compact: false,
+          request: false, explored, ...(pickupItem ? { pickupItem } : {}),
+          next: sluiceBoardNext(id, bossDefeated) as string[], clueKnown: false,
+          status: id === current ? 'current' as const : next.includes(id) ? 'open' as const : history.sluice.path.includes(id) ? 'visited' as const : remaining.has(id) ? 'future' as const : 'bypassed' as const,
+          kind: explored || id === Sluice.entryTileId ? sluiceKind(id, event) : 'UNKNOWN' as const,
+        };
+      }),
+    };
+  }
+  if (!hasOpeningBoard(s)) return undefined;
+  const current = history.path.at(-1);
   const unlocked = boardUnlocked(history), requiredClues = necromanceOpeningBoardRules.requiredClues;
   const unitedFlow = hasNecromanceOpeningFlow(s), victoryExit = canLeaveDeepest(s);
   const blocked = s.campaign?.active || s.combat && (s.combat.phase !== 'SETTLED' || s.combat.outcome === 'RETREAT') ||
@@ -238,7 +353,8 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
   const visibleIds = new Set(visibleTiles.map(([id]) => id));
   const branches = requestBranches.filter(id => visibleIds.has(id));
   const request = current ? requestByTile.get(current) : undefined;
-  return { sortie: history.sortie, current, path: history.path, next, unlocked, requiredClues, unitedFlow, cleared: unitedFlow && known(s, 'NBO_GUARDIAN_DEFEATED'),
+  return { areaId: 'COLLAPSED_ROAD' as OpeningAreaId, areaLabel: '崩落街道',
+    sortie: history.sortie, current: current as string | undefined, path: history.path as string[], next: next as string[], unlocked, requiredClues, unitedFlow, cleared: unitedFlow && known(s, 'NBO_GUARDIAN_DEFEATED'),
     allClues: history.clues.size === totalClues, clues: [...history.clues].map(id => openingBoardTiles[id].clue!),
     clue, observation: request && history.completed.has(request.id) ? request.completionText :
       discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
@@ -279,6 +395,14 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
       requireFacts(s, [edge.requiresFact]);
       enter(s, c, destination.id);
       if (hasOpeningBoard(s)) emit(s, c, 'OPENING_BOARD_ENTERED', { tileId: 'entry', observation: 'entry', discoveredClue: false });
+      return true;
+    }
+    case 'OPENING_ENTER_AREA': {
+      idle(s);
+      if (op.areaId !== Sluice.id || !hasOldSluiceArea(s) || s.expedition.siteId !== 'B0' || s.campaign?.active) fail('OPENING_AREA_UNAVAILABLE');
+      requireFacts(s, [Sluice.requiresFact]);
+      enter(s, c, Sluice.entrySiteId);
+      emit(s, c, 'OPENING_BOARD_ENTERED', { areaId: Sluice.id, tileId: Sluice.entryTileId, observation: Sluice.entryTileId, discoveredClue: false });
       return true;
     }
     case 'OPENING_BOARD_STEP': enterBoardTile(s, c, beginEncounter, op.tileId); return true;
@@ -344,12 +468,16 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
     if (definition.eventId) commitIfAbsent(s, c, definition.eventId, [encounter.resultId]);
     if (definition.id === 'NBO_ENCOUNTER_GUARDIAN' && hasNecromanceOpeningFlow(s)) recordGuardianAftermath(s, c);
     if (definition.id === 'NBO_ENCOUNTER_FIRST') story.firstOpportunityId = encounter.opportunityId;
+    if (definition.id === 'NBO_ENCOUNTER_SLUICE_BOSS') {
+      emit(s, c, 'OPENING_AREA_CLEARED', { areaId: Sluice.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId });
+    }
     const request = requestByEncounter.get(definition.id);
     if (request) emit(s, c, 'OPENING_REQUEST_COMPLETED', {
       requestId: request.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId,
     });
   } else if (b.outcome === 'DEFEAT') {
-    s.expedition.siteId = s.expedition.registeredSafeSiteIds!.includes('D1_SAFE') ? 'D1_SAFE' : 'B0';
+    const inSluice = Object.hasOwn(Sluice.encounters, definition.id);
+    s.expedition.siteId = !inSluice && s.expedition.registeredSafeSiteIds!.includes('D1_SAFE') ? 'D1_SAFE' : 'B0';
     emit(s, c, 'ROUTE_RETREATED', { ownerId: s.identity.protagonistId, destinationId: s.expedition.siteId, causeResultId: encounter.resultId });
   }
 }

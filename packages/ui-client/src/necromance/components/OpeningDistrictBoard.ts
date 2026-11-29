@@ -7,11 +7,13 @@ const eventLabel = {
   EXIT: '帰還', TALK: '会話', RECORD: '調査', SUPPLIES: 'アイテム', RESCUE: '救援戦',
   RECOVERY: '回復', QUIET: '何もなし',
 };
-const y = (row: number) => 263 - row * 47;
 const itemLabel = { MEDICINE: '携行薬', REMNANT: '研究残滓' };
 
 export function openingDistrictBoard(board: Board, scenery: string, paused: boolean) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
+  const maxRow = Math.max(...board.tiles.map(tile => tile.row));
+  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : 263 - row * 47;
+  const isSluice = board.areaId === 'OLD_SLUICE';
   const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
     const next = byId.get(id)!;
@@ -25,10 +27,10 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
     const open = tile.status === 'open';
     const tag = open ? 'button' : 'div';
     const unknown = tile.kind === 'UNKNOWN';
-    const special = tile.request ? 'request' : tile.id === 'deepest' ? 'boss' : '';
+    const special = tile.request ? 'request' : tile.id === 'deepest' || tile.id === 'sluice_boss' ? 'boss' : '';
     const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue));
     const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
-    const kind = pickup || eventLabel[tile.kind];
+    const kind = pickup || (tile.id === 'sluice_boss' && tile.kind === 'BATTLE' ? 'ボス戦' : eventLabel[tile.kind]);
     const fork = open && tile.next.length > 1;
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
@@ -44,24 +46,31 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
         ? '<span class="nc-district-question" aria-hidden="true">?</span>' : `<strong>${esc(tile.label)}</strong><small>${esc(visibleHint)}</small>`}</${tag}>`;
   }).join('');
   const current = board.current && byId.get(board.current);
-  const status = board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`;
+  const status = isSluice
+    ? (board.cleared ? '旧水門跡を突破' : '手前で回収 · 奥へ挑戦')
+    : (board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`);
   const message = board.clue ? `${board.clue}を発見` : board.next.length ? `進める区画 ${board.next.length}` : '';
   const effect = board.pickup ? `${itemLabel[board.pickup.item]}を${board.pickup.quantity}個回収した。` :
     board.restoredHp !== undefined ? (board.restoredHp ? `HPが${board.restoredHp}回復した。` : 'HPは満タンです。') :
     current && current.kind === 'SUPPLIES' ? '回収済み。' : '';
-  return `<section class="nc-district" aria-label="崩落街道の区画タイル">
+  const guidance = paused ? '<p>冒険を再開すると進めます。</p>' :
+    isSluice ? (board.current === 'sluice_boss' && board.next.includes('sluice_exit') ? '<p>旧水門跡を突破しました。街道へ帰還から拠点へ戻れます。</p>' :
+      board.next.includes('sluice_boss') ? '<p>旧水門の最奥へ挑むか、街道へ帰還するかを選べます。</p>' : '') :
+    (board.current === 'deepest' && board.next.includes('exit') ? '<p>街道出口から帰還すると、次のエリアに出発できます。</p>' :
+      board.next.includes('deepest') ? '<p>最奥へ進むか、街道出口から帰還するかを選べます。</p>' : '');
+  return `<section class="nc-district" data-district-area="${esc(board.areaId)}" aria-label="${esc(board.areaLabel)}の区画タイル">
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
-      <h2>崩落街道</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
+      <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
     <div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>
     <div class="nc-district-grid"${denseBranches ? ' data-district-dense' : ''}>
       <svg viewBox="0 0 100 290" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
     </div>
     <div class="nc-district-event" aria-live="polite">
       ${board.observation ? `<p data-district-observation>${esc(board.observation)}${effect ? ` <strong>${esc(effect)}</strong>` : ''}</p>` : ''}
-      ${paused ? '<p>冒険を再開すると進めます。</p>' : board.current === 'deepest' && board.next.includes('exit') ? '<p>街道出口から帰還すると、次のエリアに出発できます。</p>' : board.next.includes('deepest') ? '<p>最奥へ進むか、街道出口から帰還するかを選べます。</p>' : ''}
+      ${guidance}
     </div>
-    <details class="nc-district-record"><summary>最奥への手掛かり ${board.clues.length}件</summary>
+    ${board.requiredClues > 0 ? `<details class="nc-district-record"><summary>最奥への手掛かり ${board.clues.length}件</summary>
       ${board.clues.length ? `<ul>${board.clues.map(clue => `<li>${esc(clue)}</li>`).join('')}</ul>` : '<p>まだ手掛かりはありません。</p>'}
-    </details>
+    </details>` : ''}
   </section>`;
 }

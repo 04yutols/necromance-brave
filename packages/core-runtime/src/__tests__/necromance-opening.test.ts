@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -595,5 +595,140 @@ test('naturally dispersed individual cannot reenter the same expedition and reco
   assert.equal(r.s.inventory.resourcesByOwner[id].hp, 0); r.send({ kind: 'RECONSTRUCT', individualId: id });
   assert.equal(r.s.actors.undeadById[id].coreId, coreId); assert.equal(r.s.actors.undeadById[id].dispersedExpeditionId, null);
   r.move('D1_STREET'); assert.notEqual(r.s.expedition.id, expeditionId);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+});
+
+test('old sluice area opens after collapsed road return, persists discovered tiles, connects supplies/battle/boss and replays', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, worldId: 'OLD_SLUICE_NEW', rulesetVersion: NECROMANCE_OPENING_SLUICE_VERSION });
+  assert.equal(getNecromanceOldSluiceStatus(r.s).available, false);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: Sluice.id }, /OPENING_AREA_UNAVAILABLE|STORY_PREREQUISITE_REQUIRED/);
+
+  // Clear collapsed road via two clues + guardian + return
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  r.move('D1_ENTRY'); step('wolf'); r.finishBattle(); clearBody('ACQUIRE');
+  step('refuge'); r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  if (r.s.ownership.ownedIds.length) r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  step('barracks'); r.finishBattle(); clearBody('MATERIAL');
+  step('bridge'); step('exit');
+  r.move('D1_ENTRY'); step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('wagon'); step('cistern'); step('deepest'); r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  step('exit');
+
+  // Old sluice is now available at B0
+  assert.equal(getNecromanceOldSluiceStatus(r.s).available, true);
+  assert.equal(getNecromanceOldSluiceStatus(r.s).visited, false);
+  assert.equal(getNecromanceOldSluiceStatus(r.s).cleared, false);
+
+  // Sortie 1: enter old sluice, harvest remnants at warehouse and return
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  const remnantsBefore = r.s.inventory.wallet.researchRemnants;
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  const entryBoard = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(entryBoard.areaId, 'OLD_SLUICE');
+  assert.equal(entryBoard.current, 'sluice_entry');
+  assert.deepEqual(entryBoard.next, ['sluice_warehouse', 'sluice_patrol']);
+  assert.equal(entryBoard.tiles.find(t => t.id === 'sluice_warehouse')?.kind, 'UNKNOWN');
+  assert.equal(entryBoard.tiles.find(t => t.id === 'sluice_patrol')?.kind, 'UNKNOWN');
+  assert.equal(entryBoard.tiles.find(t => t.id === 'sluice_boss')?.kind, 'UNKNOWN');
+
+  step('sluice_warehouse');
+  assert.equal(r.s.inventory.wallet.researchRemnants, remnantsBefore + 1);
+  assert.equal(getNecromanceOpeningBoard(r.s)?.pickup?.item, 'REMNANT');
+  step('sluice_exit');
+  assert.equal(r.s.expedition.siteId, 'B0');
+  assert.equal(getNecromanceOldSluiceStatus(r.s).visited, true);
+  assert.equal(getNecromanceOldSluiceStatus(r.s).cleared, false);
+
+  // Sortie 2: discovered tiles remain known; fight wisp -> pick up medicine -> defeat boss -> return
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  const revisitBoard = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(revisitBoard.sortie, 2);
+  assert.equal(revisitBoard.tiles.find(t => t.id === 'sluice_warehouse')?.kind, 'SUPPLIES');
+  assert.equal(revisitBoard.tiles.find(t => t.id === 'sluice_warehouse')?.pickupItem, 'REMNANT');
+  assert.equal(revisitBoard.tiles.find(t => t.id === 'sluice_exit')?.kind, 'EXIT');
+  assert.equal(revisitBoard.tiles.find(t => t.id === 'sluice_patrol')?.kind, 'UNKNOWN');
+
+  step('sluice_patrol');
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: R.encounter(1, 'NRS_WISP', 'NORMAL', Sluice.encounters.NBO_ENCOUNTER_SLUICE_WISP.combat).maxHp,
+      atk: R.encounter(1, 'NRS_WISP', 'NORMAL', Sluice.encounters.NBO_ENCOUNTER_SLUICE_WISP.combat).atk },
+  );
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  clearBody('MATERIAL');
+
+  const medBefore = projectNecromanceWorld(r.s).contact!.medicine;
+  step('sluice_cabinet');
+  assert.equal(projectNecromanceWorld(r.s).contact!.medicine, medBefore + 1);
+  if (projectNecromanceWorld(r.s).contact!.treatment > 0) r.send({ kind: 'WORLD_USE_MEDICINE' });
+
+  step('sluice_boss');
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: R.encounter(1, 'NRS_WISP', 'ELITE', Sluice.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat).maxHp,
+      atk: R.encounter(1, 'NRS_WISP', 'ELITE', Sluice.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat).atk },
+  );
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  assert.equal(getNecromanceOldSluiceStatus(r.s).cleared, true);
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['sluice_exit']);
+  step('sluice_exit');
+  assert.equal(r.s.expedition.siteId, 'B0');
+  assert.equal(getNecromanceOldSluiceStatus(r.s).cleared, true);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+});
+
+test('already cleared collapsed road save from 1.7.0 can enter old sluice while preserving requests and campaign', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, worldId: 'OLD_SLUICE_LEGACY', rulesetVersion: NECROMANCE_OPENING_DISCOVERY_VERSION });
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  r.move('D1_ENTRY'); step('wolf'); r.finishBattle(); clearBody('ACQUIRE');
+  step('refuge'); r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  if (r.s.ownership.ownedIds.length) r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  step('barracks'); r.finishBattle(); clearBody('MATERIAL');
+  step('bridge'); step('exit');
+  r.move('D1_ENTRY'); step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('wagon'); step('cistern'); step('deepest'); r.finishBattle();
+  step('exit');
+
+  // Legacy cleared save is already upgraded to campaign cycle version with requests available
+  assert.ok(r.s.campaign);
+  assert.equal(getNecromanceOpeningRequests(r.s).length, 2);
+  assert.equal(getNecromanceOldSluiceStatus(r.s).available, true);
+
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.areaId, 'OLD_SLUICE');
+  step('sluice_warehouse');
+  step('sluice_exit');
+  assert.equal(r.s.expedition.siteId, 'B0');
+
+  // Requests and campaign entry remain intact
+  assert.equal(getNecromanceOpeningRequests(r.s).length, 2);
+  r.send({ kind: 'CAMPAIGN_ENTER' });
+  assert.equal(r.s.campaign?.active, true);
+  r.send({ kind: 'CAMPAIGN_RETURN' });
+  assert.equal(r.s.expedition.siteId, 'B0');
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
 });

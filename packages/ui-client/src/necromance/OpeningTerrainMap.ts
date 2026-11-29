@@ -1,10 +1,10 @@
-import { NecromanceOpeningRules, NecromanceRegionalRules } from '@necromance/cardinal-engine';
-import { getNecromanceOpeningProgress, hasNecromanceOpeningFlow } from '@necromance/core-runtime';
+import { NecromanceOpeningRules, NecromanceRegionalRules, necromanceOldSluiceAreaRules } from '@necromance/cardinal-engine';
+import { getNecromanceOldSluiceStatus, getNecromanceOpeningProgress, hasNecromanceOpeningFlow } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { explorationChoices, openingAreaName } from './OpeningChoices.js';
 
-type Site = 'B0' | 'D1_ENTRY' | 'campaign-enter';
+type Site = 'B0' | 'D1_ENTRY' | 'OLD_SLUICE' | 'campaign-enter';
 type Edge = { a: Site; b: Site };
 type Pin = { id: Site; label: string; status: string; caption: string; buttonAttributes?: string };
 
@@ -48,9 +48,10 @@ export function worldTerrainMap(regions: ReturnType<typeof departureRegions>) {
     </ul>
   </div>`;
 }
-const coordinates = { B0: [25, 80], D1_ENTRY: [45, 59], 'campaign-enter': [18, 34] } as const;
+const coordinates = { B0: [25, 80], D1_ENTRY: [45, 59], OLD_SLUICE: [68, 36], 'campaign-enter': [18, 34] } as const;
 const roadGeometry: Readonly<Record<string, string>> = {
   'B0:D1_ENTRY': 'M98 306 110 286 127 279 132 261 154 252 157 238 176 225',
+  'D1_ENTRY:OLD_SLUICE': 'M176 225 196 206 218 190 236 168 252 152 265 138',
   'B0:campaign-enter': 'M98 306 120 279 100 258 111 232 116 194 97 174 101 158 70 130',
 };
 
@@ -79,12 +80,15 @@ export function departureTerrainMap(save: NecromanceSave, destinations: readonly
   selectedId: string | undefined, showOpening: boolean, showIntro: boolean) {
   const progress = getNecromanceOpeningProgress(save);
   const visited = new Set<string>(save.expedition.visitedSiteIds);
+  if (getNecromanceOldSluiceStatus(save).visited) visited.add('OLD_SLUICE');
   const pins: Pin[] = showOpening ? [{ id: 'B0', label: progress.location.label, status: '現在地 · 安全点', caption: '現在地' }] : [];
   if (showIntro) pins.push({ id: 'D1_ENTRY', label: openingAreaName, caption: openingAreaName, status: 'エリア',
     buttonAttributes: `data-map-area-intro aria-pressed="${selectedId === 'D1_ENTRY'}"` });
   for (const destination of destinations) {
-    if (destination.id !== 'D1_ENTRY' && destination.id !== 'campaign-enter') continue;
-    pins.push({ id: destination.id, label: destination.name, caption: destination.id === 'D1_ENTRY' ? openingAreaName : '連絡路', status: destination.status,
+    if (destination.id !== 'D1_ENTRY' && destination.id !== 'OLD_SLUICE' && destination.id !== 'campaign-enter') continue;
+    const caption = destination.id === 'D1_ENTRY' ? openingAreaName :
+      destination.id === 'OLD_SLUICE' ? necromanceOldSluiceAreaRules.label : '連絡路';
+    pins.push({ id: destination.id, label: destination.name, caption, status: destination.status,
       buttonAttributes: `data-map-destination="${destination.id}" data-route-choice="${destination.id}" aria-pressed="${selectedId === destination.id}"` });
   }
   const edges: Edge[] = [];
@@ -92,6 +96,7 @@ export function departureTerrainMap(save: NecromanceSave, destinations: readonly
   if (showOpening && entry && (hasNecromanceOpeningFlow(save) || save.story?.facts[entry.requiresFact]) && pins.some(pin => pin.id === 'D1_ENTRY')) {
     edges.push({ a: 'B0', b: 'D1_ENTRY' });
   }
+  if (showOpening && pins.some(pin => pin.id === 'OLD_SLUICE')) edges.push({ a: 'D1_ENTRY', b: 'OLD_SLUICE' });
   if (showOpening && pins.some(pin => pin.id === 'campaign-enter')) edges.push({ a: 'B0', b: 'campaign-enter' });
   return terrainBoard(pins, edges, visited, selectedId);
 }
