@@ -16,6 +16,12 @@
     "solo": { "victories": 16, "runs": 16 },
     "attemptRecruitment": { "victories": 16, "runs": 16, "recruitedOne": 14 }
   },
+  "defeatReplay": "RESCUE_TARGET_DEFEATED_ACCEPTED_AFTER_RETURN_AND_RELOAD_AVAILABLE_ON_REDEPLOY",
+  "ownerPreview": {
+    "ports": [4288, 4277, 4252],
+    "build": "2a33d91c",
+    "chromiumOnPort4288": { "passed": 1, "output": "dist/necromance-verification/ur14-waterway-rescue-live-20261129" }
+  },
   "checked": [
     "台帳に初帰還で依頼が現れる。拠点で受注した場合だけ水路脇に分岐が出る",
     "初訪問まではイベントの中身を伏せる。区画を踏むと救援対象ありの正規CTBが始まる",
