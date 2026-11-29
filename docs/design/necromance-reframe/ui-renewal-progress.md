@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-29-ur14-old-sluice-production-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-29-ur14-area-board-cardinal-handoff-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-実機で崩落街道から旧水門跡へ進み、素材や携行薬を目当てに再訪したくなるか、単独時にボスの予兆を読んで技を選べるかを確認する
+区画タイルの制作基準とカーディナル検証を設計し、制作スキルを作成して旧水門跡の探索量・進路・再訪を改善する。既存保存の再生と実機での判断を確認する
 
 残件:
 

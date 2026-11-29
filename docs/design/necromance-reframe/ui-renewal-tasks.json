@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-29-ur14-old-sluice-production-1",
+  "revision": "2026-11-29-ur14-area-board-cardinal-handoff-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1490,7 +1490,8 @@
         "docs/design/necromance-reframe/ui-renewal/language-quality.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-07/redeparture-owner-01/owner-review.md",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-13/integration-01/review.md",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/review.md"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-23/ur-14/owner-navigation-01/review.md",
+        "docs/design/necromance-reframe/ui-renewal/area-board-cardinal-handoff.md"
       ],
       "entryPoints": [
         "docs/specs/necromance_device_accessibility_spec.md",
@@ -1520,9 +1521,13 @@
         "docs/design/necromance-reframe/ui-renewal/",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-14/",
         "docs/specs/necromance_provenance_registry.json",
+        "docs/specs/necromance_rules_authority_spec.md",
+        "docs/specs/necromance_execution_api_spec.md",
+        ".agents/skills/cardinal-area-board/",
+        ".agents/skills/cardinal-floor-architect/SKILL.md",
         "packages/cardinal-engine/src/",
         "packages/core-runtime/src/",
-        "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts",
+        "packages/cardinal-mcp/src/",
         "packages/ui-client/",
         "scripts/",
         "docs/design/necromance-reframe/ui-renewal-progress.md",
@@ -1599,7 +1604,7 @@
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "実機で崩落街道から旧水門跡へ進み、素材や携行薬を目当てに再訪したくなるか、単独時にボスの予兆を読んで技を選べるかを確認する"
+      "nextAction": "区画タイルの制作基準とカーディナル検証を設計し、制作スキルを作成して旧水門跡の探索量・進路・再訪を改善する。既存保存の再生と実機での判断を確認する"
     },
     {
       "id": "UR-15",
