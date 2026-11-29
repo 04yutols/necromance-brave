@@ -2,7 +2,7 @@ import {openingScene,scenerySvg} from './OpeningScenery.js';
 import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
-  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
+  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork } from './BattleArtwork.js';
 import { individualNumber } from './OpeningChoices.js';
@@ -259,7 +259,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     ...Object.entries(policyChanges).map(([id,p])=>name(id)+'の方針を'+policyNames[p]+'へ変更'),
     mode==='ACTIVATE'?'魔神化を起動（起動 '+formTuning.activationSp+' SPを各技の表示費用に含む）':mode==='DISMISS'?'魔神化を解除':''].filter(Boolean).join('。');
   const interruptible = Boolean(intent && battle.count >= ctrl.interruptImmuneUntil);
-  const countermeasure = interruptible && equippedInterrupt && !abilityUnavailable(save,hero,equippedInterrupt,enemy.id) ?
+  const tunedRescue = ctrl.objective === 'RESCUE' && openingRescueCombatRules(save, save.story?.encounters[battle.encounterId]?.definitionId);
+  const countermeasure = tunedRescue && intent ?
+    !abilityUnavailable(save, hero, 'NRA_HERO_GUARD', intent.targetId) ? '強撃が来る直前に避難者を防護。' : '' :
+    interruptible && equippedInterrupt && !abilityUnavailable(save,hero,equippedInterrupt,enemy.id) ?
     abilityName(equippedInterrupt)+'で構えを崩せます。' : ctrl.interruptImmuneUntil > battle.count ? '中断耐性中・防護が有効' : '狙われた味方を防護';
   const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
     countermeasure + (intent.kind==='HEX' ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
@@ -311,7 +314,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const threat = `<section class="nc-battle-threat" aria-label="予兆と対処">
         ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣が強撃の構えを見せたら、防護や妨害を使える。</p>' : ''}
         <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${intent ? `<strong>${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong><span>あと ${Math.max(0,intent.resolveAt-battle.count)} CTB</span>` : '予兆なし'}</p>
-        ${intent && ready ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : ''}${duelProgress}
+        ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : ''}${duelProgress}
       </section>`;
   const resources = `<section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}</section>`;
   const timeline = `<section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>`;

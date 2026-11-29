@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-29-ur14-canal-rescue-comparison-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-29-ur14-canal-rescue-tuning-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-通常版をiPhone Safariで再試遊し、初帰還から救援と帰還までを確認する。水路の救援はHP 1.20倍と初撃予兆の候補を実機試遊で評価する
+通常開始をiPhone Safariで試遊し、初帰還から救援と帰還までを確認する。HP 1.20倍・攻撃力1.10倍の魔狼の初撃予兆を見て、防護を使う判断が自然にできるかを評価する
 
 残件:
 
@@ -74,6 +74,7 @@
 - [evidence/ui-renewal-2026-11-28/ur-14/depth-one-area-flow-01/verification.json](evidence/ui-renewal-2026-11-28/ur-14/depth-one-area-flow-01/verification.json)
 - [evidence/ui-renewal-2026-11-29/ur-14/waterway-rescue-01/verification.json](evidence/ui-renewal-2026-11-29/ur-14/waterway-rescue-01/verification.json)
 - [evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-comparison-01/verification.json](evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-comparison-01/verification.json)
+- [evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-tuning-01/verification.json](evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-tuning-01/verification.json)
 
 ## 判定の範囲
 

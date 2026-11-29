@@ -11,8 +11,9 @@ export const NECROMANCE_OPENING_CYCLE_VERSION = 'NB-SUPPLY-CONTACT-1.1.0';
 export const NECROMANCE_OPENING_BOARD_VERSION = 'NB-SUPPLY-CONTACT-1.2.0';
 export const NECROMANCE_OPENING_FLOW_VERSION = 'NB-SUPPLY-CONTACT-1.3.0';
 export const NECROMANCE_OPENING_REQUEST_VERSION = 'NB-SUPPLY-CONTACT-1.4.0';
+export const NECROMANCE_OPENING_RESCUE_VERSION = 'NB-SUPPLY-CONTACT-1.5.0';
 export const isNecromanceOpeningFlowVersion = (version: string) =>
-  version === NECROMANCE_OPENING_FLOW_VERSION || version === NECROMANCE_OPENING_REQUEST_VERSION;
+  version === NECROMANCE_OPENING_FLOW_VERSION || version === NECROMANCE_OPENING_REQUEST_VERSION || version === NECROMANCE_OPENING_RESCUE_VERSION;
 export const isNecromanceOpeningBoardVersion = (version: string) =>
   version === NECROMANCE_OPENING_BOARD_VERSION || isNecromanceOpeningFlowVersion(version);
 export const isNecromanceSupplyContactVersion = (version: string) =>

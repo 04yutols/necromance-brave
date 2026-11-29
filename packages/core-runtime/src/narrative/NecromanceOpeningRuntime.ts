@@ -1,6 +1,6 @@
-import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, isNecromanceWorldVersion,
+import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
-  necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Request, openingBoardTiles, openingEncounterDefinition } from '@necromance/cardinal-engine';
+  necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Request, necromanceCanalRescueCombatRules, openingBoardTiles, openingEncounterDefinition } from '@necromance/cardinal-engine';
 import type { OpeningBoardTileId, OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Operation, Opportunity } from '../necromance/NecromanceState.js';
 import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
@@ -72,7 +72,8 @@ function enter(s: NecromanceSave, c: Command, destinationId: OpeningSiteId) {
   }
   if (destinationId === 'B0' && known(s, 'NBO_PASSAGE_CONFIRMED')) commitIfAbsent(s, c, 'NBO_RETURN', [moveResultId]);
 }
-type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>) => void;
+type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>,
+  tuning?: typeof necromanceCanalRescueCombatRules) => void;
 function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, definitionId: string, allowGuardianRepeat = false) {
   const definition = openingEncounterDefinition(definitionId);
   if (definition.siteId !== s.expedition.siteId) fail('WRONG_STORY_LOCATION');
@@ -80,7 +81,7 @@ function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: Be
   const repeat = definition.once && !!definition.eventId && !!s.story!.results[definition.eventId];
   if (repeat && !allowGuardianRepeat) fail('STORY_ENCOUNTER_COMPLETE');
   beginEncounter(s, c, { kind: 'TACTICAL_ENCOUNTER', speciesId: definition.speciesId, rank: definition.rank,
-    objective: definition.objective, hazard: definition.hazard, enemyInitiative: false });
+    objective: definition.objective, hazard: definition.hazard, enemyInitiative: false }, openingRescueCombatRules(s, definitionId));
   const encounterId = s.combat!.encounterId;
   s.story!.activeEncounterId = encounterId;
   s.story!.encounters[encounterId] = { definitionId: definition.id, instanceId: encounterId,
@@ -91,6 +92,9 @@ function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: Be
 const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =>
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
+export const openingRescueCombatRules = (s: NecromanceSave, definitionId: string | undefined) =>
+  definitionId === Request.encounter.id && startedWith(s, version => version === NECROMANCE_OPENING_RESCUE_VERSION)
+    ? necromanceCanalRescueCombatRules : undefined;
 const hasOpeningBoard = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningBoardVersion);
 export const hasNecromanceOpeningFlow = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningFlowVersion);
 const tiles = Object.entries(openingBoardTiles) as [OpeningBoardTileId, typeof openingBoardTiles[OpeningBoardTileId]][];

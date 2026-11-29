@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
   projectNecromanceResults, projectNecromanceStory,
@@ -146,7 +146,7 @@ test('opening uses a separate schema, one body, no initial undead, and a pure kn
   assert.throws(() => createNecromanceGame({ ...initial, purpose: 'AUDIT' }), /INVALID_PURPOSE/);
 });
 
-for (const version of [NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION]) test(`the canal request is one-time and replayable under ${version}`, () => {
+for (const version of [NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION]) test(`the canal request is one-time and replayable under ${version}`, () => {
   const r = new Run();
   r.s = createNecromanceGame({ ...initial, rulesetVersion: version });
   const accept = { kind: 'OPENING_ACCEPT_REQUEST', requestId: Rescue.id } as const;
@@ -154,6 +154,8 @@ for (const version of [NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUE
   const board = () => getNecromanceOpeningBoard(r.s)!;
   const request = () => getNecromanceOpeningRequest(r.s);
   const finishNormalBattle = () => {
+    const { definition, depth } = r.s.combat!;
+    assert.deepEqual(definition, R.encounter(depth, definition.speciesId, definition.rank));
     r.finishBattle();
     assert.equal(r.s.combat?.outcome, 'VICTORY');
     const pending = r.s.ownership.opportunities.find(body => body.choice === null)!;
@@ -192,7 +194,22 @@ for (const version of [NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUE
   r.s = atCanal;
   step(Rescue.tileId);
   assert.equal(r.s.combat?.control?.objective, 'RESCUE');
-  assert.ok(r.s.combat?.participants.some(actor => actor.role === 'RESCUE'));
+  const combat = r.s.combat!;
+  const evacuee = combat.participants.find(actor => actor.role === 'RESCUE')!;
+  const enemy = combat.participants.find(actor => actor.role === 'ENEMY')!;
+  assert.ok(evacuee);
+  const normal = R.encounter(combat.depth, Rescue.encounter.speciesId, Rescue.encounter.rank);
+  if (version === NECROMANCE_OPENING_RESCUE_VERSION) {
+    assert.deepEqual(combat.definition, { ...normal, maxHp: Math.floor(normal.maxHp * 12 / 10), atk: Math.floor(normal.atk * 11 / 10) });
+    assert.equal(r.s.inventory.resourcesByOwner[enemy.id].hp, combat.definition.maxHp);
+    assert.equal(enemy.stats.atk, combat.definition.atk);
+    const beforeHit = r.s.inventory.resourcesByOwner[evacuee.id].hp;
+    r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+    r.send({ kind: 'ADVANCE' });
+    assert.equal(r.s.combat!.control!.enemyIntent?.kind, 'HEAVY');
+    assert.equal(r.s.combat!.control!.enemyIntent?.targetId, evacuee.id);
+    assert.equal(r.s.inventory.resourcesByOwner[evacuee.id].hp, beforeHit);
+  } else assert.deepEqual(combat.definition, normal);
   r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
   r.send({ kind: 'RETREAT' }); r.send({ kind: 'RETURN' });
   assert.equal(request()?.status, 'ACCEPTED');

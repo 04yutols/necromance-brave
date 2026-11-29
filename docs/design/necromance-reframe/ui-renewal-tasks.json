@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-29-ur14-canal-rescue-comparison-1",
+  "revision": "2026-11-29-ur14-canal-rescue-tuning-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1583,7 +1583,8 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-board-production-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-28/ur-14/depth-one-area-flow-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-29/ur-14/waterway-rescue-01/verification.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-comparison-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-comparison-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-tuning-01/verification.json"
       ],
       "remaining": [
         "拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する",
@@ -1593,7 +1594,7 @@
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "通常版をiPhone Safariで再試遊し、初帰還から救援と帰還までを確認する。水路の救援はHP 1.20倍と初撃予兆の候補を実機試遊で評価する"
+      "nextAction": "通常開始をiPhone Safariで試遊し、初帰還から救援と帰還までを確認する。HP 1.20倍・攻撃力1.10倍の魔狼の初撃予兆を見て、防護を使う判断が自然にできるかを評価する"
     },
     {
       "id": "UR-15",

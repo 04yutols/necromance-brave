@@ -8,18 +8,18 @@ import { necromanceAuditProfiles, necromanceAuditedCombatTuning } from './Necrom
 import { necromanceFormTuning } from './NecromanceFormRules.js';
 import { necromanceCombatTuning } from './NecromanceCombatRules.js';
 import { NECROMANCE_OPENING_VERSION, NecromanceOpeningRules } from './NecromanceOpeningRules.js';
-import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules } from './NecromanceOpeningBoardRules.js';
+import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules, necromanceCanalRescueCombatRules } from './NecromanceOpeningBoardRules.js';
 import { NECROMANCE_NARRATIVE_VERSION } from '../story/NecromanceStoryContract.js';
 import { NecromanceStoryPackage } from '../story/NecromanceStoryPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import foundationProvenance from '../generated/necromance/provenance.json' with { type: 'json' };
 
-import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
+import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
 import { NecromanceSupplyRules } from '../world/NecromanceSupplyRules.js';
 
 export const NECROMANCE_EXECUTION_VERSION = 'NB-AUDIT-1.0.0';
-export const NECROMANCE_LATEST_EXECUTION_VERSION = NECROMANCE_OPENING_REQUEST_VERSION;
+export const NECROMANCE_LATEST_EXECUTION_VERSION = NECROMANCE_OPENING_RESCUE_VERSION;
 // The existing default remains the version of the published NB2 combat audit.
 const publishedExecutionRegistry = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'], 'NB-AUDIT-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY', 'CONTROLLED_AUDIT_PROFILES'], 'NB-OPENING-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE'], 'NB-NARRATIVE-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION'], [NECROMANCE_WORLD_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD'], [NECROMANCE_SUPPLY_CONTACT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD', 'OPENING_SUPPLY_CONTACT'], [NECROMANCE_REGIONAL_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'REGIONAL_EXPEDITION_AUDIT_ONLY'], [NECROMANCE_CAMPAIGN_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY'], [NECROMANCE_CAMPAIGN_ROUTE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS'], [NECROMANCE_CAMPAIGN_CITY_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE'], [NECROMANCE_CAMPAIGN_FORT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT'], [NECROMANCE_CAMPAIGN_TEMPLE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE'], [NECROMANCE_CAMPAIGN_BASIN_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN'], [NECROMANCE_CAMPAIGN_GATEWAY_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY'], [NECROMANCE_CAMPAIGN_FOREST_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST'], [NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE'], [NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH'], [NECROMANCE_CAMPAIGN_FINALE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE'], [NECROMANCE_CAMPAIGN_COMMANDER_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE', 'CAMPAIGN_COMMANDER_DUEL'], [NECROMANCE_EQUIPMENT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE', 'CAMPAIGN_COMMANDER_DUEL', 'EQUIPMENT_5SLOT_18STATS'], [NECROMANCE_WORLD_FACTIONS_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE', 'CAMPAIGN_COMMANDER_DUEL', 'EQUIPMENT_5SLOT_18STATS', 'MULTI_FACTION_WORLD_AND_LARGE_SAVE'] } as const;
 const awakeningExecutionRegistry = {
@@ -29,12 +29,15 @@ const awakeningExecutionRegistry = {
   [NECROMANCE_FACTIONS_AWAKENING_VERSION]: [...publishedExecutionRegistry[NECROMANCE_WORLD_FACTIONS_VERSION], 'STORY_FORM_LEARNING'],
 } as const;
 const cycleCapabilities = ['PROBABILISTIC_BODY_BINDING', 'AUTOMATIC_BASE_RECOVERY'] as const;
+const openingRequestCapabilities = [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities,
+  'OPENING_DISTRICT_BOARD', 'OPENING_DISTRICT_FLOW', 'OPENING_DISTRICT_REQUESTS'] as const;
 export const NECROMANCE_EXECUTION_REGISTRY = {
   ...awakeningExecutionRegistry,
   [NECROMANCE_OPENING_CYCLE_VERSION]: [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities],
   [NECROMANCE_OPENING_BOARD_VERSION]: [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities, 'OPENING_DISTRICT_BOARD'],
   [NECROMANCE_OPENING_FLOW_VERSION]: [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities, 'OPENING_DISTRICT_BOARD', 'OPENING_DISTRICT_FLOW'],
-  [NECROMANCE_OPENING_REQUEST_VERSION]: [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities, 'OPENING_DISTRICT_BOARD', 'OPENING_DISTRICT_FLOW', 'OPENING_DISTRICT_REQUESTS'],
+  [NECROMANCE_OPENING_REQUEST_VERSION]: openingRequestCapabilities,
+  [NECROMANCE_OPENING_RESCUE_VERSION]: [...openingRequestCapabilities, 'OPENING_CANAL_RESCUE_TUNING'],
   [NECROMANCE_CAMPAIGN_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_CAMPAIGN_AWAKENING_VERSION], ...cycleCapabilities],
   [NECROMANCE_EQUIPMENT_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_EQUIPMENT_AWAKENING_VERSION], ...cycleCapabilities],
   [NECROMANCE_FACTIONS_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_FACTIONS_AWAKENING_VERSION], ...cycleCapabilities],
@@ -66,7 +69,8 @@ export class NecromanceExecutionRules {
         ...([NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { opening: NecromanceOpeningRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),
         ...(isNecromanceOpeningBoardVersion(version) ? { openingBoard: necromanceOpeningBoardRules } : {}),
         ...(isNecromanceOpeningFlowVersion(version) ? { openingFlow: necromanceOpeningFlowRules } : {}),
-        ...(version === NECROMANCE_OPENING_REQUEST_VERSION ? { openingRequests: necromanceOpeningRequestRules } : {}),
+        ...(version === NECROMANCE_OPENING_REQUEST_VERSION || version === NECROMANCE_OPENING_RESCUE_VERSION ? { openingRequests: necromanceOpeningRequestRules } : {}),
+        ...(version === NECROMANCE_OPENING_RESCUE_VERSION ? { canalRescueCombat: necromanceCanalRescueCombatRules } : {}),
         ...(version === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(version) ? { storyPackageDigest: NecromanceStoryPackage.registered().digest } : {}),
         ...(isNecromanceWorldVersion(version) ? { world: NecromanceWorldRules.snapshot(), supply: NecromanceSupplyRules.binding() } : {}),
         ...(version === NECROMANCE_REGIONAL_VERSION ? { regional: NecromanceRegionalRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),
@@ -95,12 +99,14 @@ export class NecromanceExecutionRules {
     const rollBps = new SeededPRNG(Number.parseInt(seedDigest.slice(0, 8), 16)).nextInt(0, 9999);
     return { chanceBps, rollBps, success: rollBps < chanceBps };
   }
-  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL') {
+  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL', tuning?: typeof necromanceCanalRescueCombatRules) {
     Scaler.assertFloor(depth);
     if (!['NORMAL', 'ELITE'].includes(rank)) throw new Error('UNKNOWN_RANK');
     const s = Foundation.species(speciesId).skeletonDefinition;
-    return { speciesId, rank, maxHp: Math.floor(Scaler.getEnemyBaseHp(depth) * s.hpMod * (rank === 'ELITE' ? 2.4 : 1)), maxSp: 100,
-      atk: Scaler.getEnemyAtk(depth, rank, s.atkMod), def: Scaler.getEnemyDef(depth, rank, s.defMod),
+    const maxHp = Math.floor(Scaler.getEnemyBaseHp(depth) * s.hpMod * (rank === 'ELITE' ? 2.4 : 1));
+    const atk = Scaler.getEnemyAtk(depth, rank, s.atkMod);
+    return { speciesId, rank, maxHp: tuning ? Math.floor(maxHp * tuning.hpBps / 10000) : maxHp, maxSp: 100,
+      atk: tuning ? Math.floor(atk * tuning.attackBps / 10000) : atk, def: Scaler.getEnemyDef(depth, rank, s.defMod),
       agi: Scaler.getEnemyAgi(depth, s.agiMod), dex: Scaler.getEnemyBaseStat(depth),
       xp: Progression.enemyXp(depth, rank), col: Scaler.getBaseCol(depth),
       weakPhysical: s.weakPhys, resistPhysical: s.resistPhys };

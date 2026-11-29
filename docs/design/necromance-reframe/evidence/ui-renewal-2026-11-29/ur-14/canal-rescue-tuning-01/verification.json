@@ -1,0 +1,166 @@
+{
+  "scope": "DEPTH_ONE_CANAL_RESCUE_ATTACK_TUNING",
+  "previousRulesetVersion": "NB-SUPPLY-CONTACT-1.4.0",
+  "previousRulesDigest": "c9f145edf37a5a54d59aa5033631eedd3293e9e5b6ea2de2d703f633237fd71a",
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.5.0",
+  "adopted": {
+    "enemyHpBps": 12000,
+    "enemyAttackBps": 11000,
+    "firstAttackWindup": true
+  },
+  "sample": {
+    "scope": "NORMAL_REACH_WITH_ISOLATED_PARAMETERS_NOT_HUMAN_PLAY",
+    "trials": 576,
+    "wins": 576,
+    "seedSelection": "Seeds 0–23 and 42. One recruited undead only when recruitment succeeded. ATTACK uses Break when available with SP >= 35, otherwise basic attacks. PROTECT uses the existing opening audit tactic. TIMED_GUARD uses learned guard when it remains active at impact.",
+    "withoutTraining": [
+      {
+        "trained": false,
+        "deployed": 0,
+        "hpBps": 12000,
+        "attackBps": 10000,
+        "openingWindup": true,
+        "strategy": "ATTACK",
+        "runs": 25,
+        "enemyHp": 435,
+        "enemyAttack": 155,
+        "wins": 25,
+        "withEvacueeDamage": 25,
+        "meanEvacueeDamage": 293.84,
+        "worstEvacueeHp": 329,
+        "meanHeroTurns": 4,
+        "meanEnemyTurns": 2,
+        "withResponseWindow": 25,
+        "withGuard": 0,
+        "withBind": 0,
+        "meanPrevented": 0,
+        "meanInterrupts": 0,
+        "meanSpSpent": 0
+      },
+      {
+        "trained": false,
+        "deployed": 0,
+        "hpBps": 12000,
+        "attackBps": 11000,
+        "openingWindup": true,
+        "strategy": "ATTACK",
+        "runs": 25,
+        "enemyHp": 435,
+        "enemyAttack": 170,
+        "wins": 25,
+        "withEvacueeDamage": 25,
+        "meanEvacueeDamage": 323.56,
+        "worstEvacueeHp": 298,
+        "meanHeroTurns": 4,
+        "meanEnemyTurns": 2,
+        "withResponseWindow": 25,
+        "withGuard": 0,
+        "withBind": 0,
+        "meanPrevented": 0,
+        "meanInterrupts": 0,
+        "meanSpSpent": 0
+      }
+    ],
+    "withTraining": [
+      {
+        "trained": true,
+        "deployed": 0,
+        "hpBps": 12000,
+        "attackBps": 10000,
+        "openingWindup": true,
+        "strategy": "ATTACK",
+        "runs": 25,
+        "enemyHp": 435,
+        "enemyAttack": 155,
+        "wins": 25,
+        "withEvacueeDamage": 25,
+        "meanEvacueeDamage": 297.64,
+        "worstEvacueeHp": 329,
+        "meanHeroTurns": 3.92,
+        "meanEnemyTurns": 2,
+        "withResponseWindow": 25,
+        "withGuard": 0,
+        "withBind": 0,
+        "meanPrevented": 0,
+        "meanInterrupts": 0,
+        "meanSpSpent": 28.8
+      },
+      {
+        "trained": true,
+        "deployed": 0,
+        "hpBps": 12000,
+        "attackBps": 11000,
+        "openingWindup": true,
+        "strategy": "ATTACK",
+        "runs": 25,
+        "enemyHp": 435,
+        "enemyAttack": 170,
+        "wins": 25,
+        "withEvacueeDamage": 25,
+        "meanEvacueeDamage": 327.64,
+        "worstEvacueeHp": 298,
+        "meanHeroTurns": 3.92,
+        "meanEnemyTurns": 2,
+        "withResponseWindow": 25,
+        "withGuard": 0,
+        "withBind": 0,
+        "meanPrevented": 0,
+        "meanInterrupts": 0,
+        "meanSpSpent": 28.8
+      },
+      {
+        "trained": true,
+        "deployed": 0,
+        "hpBps": 12000,
+        "attackBps": 11000,
+        "openingWindup": true,
+        "strategy": "TIMED_GUARD",
+        "runs": 25,
+        "enemyHp": 435,
+        "enemyAttack": 170,
+        "wins": 25,
+        "withEvacueeDamage": 25,
+        "meanEvacueeDamage": 1,
+        "worstEvacueeHp": 641,
+        "meanHeroTurns": 4.92,
+        "meanEnemyTurns": 2,
+        "withResponseWindow": 25,
+        "withGuard": 25,
+        "withBind": 0,
+        "meanPrevented": 323.36,
+        "meanInterrupts": 0,
+        "meanSpSpent": 25
+      }
+    ]
+  },
+  "localStudy": {
+    "output": "dist/necromance-verification/ur14-canal-rescue-attack-comparison-20261129",
+    "resultSha256": "1f0f45612f98dc6b3c82cbd78b4d94d6c8f7949fd218ab09fcc101ec9c4b63df"
+  },
+  "pending": [
+    "PHYSICAL_DEVICE_AND_HUMAN_PLAYTEST",
+    "HUNT_MULTIPLIER_COMPARISON"
+  ],
+  "versionedRuntime": {
+    "trials": 288,
+    "wins": 288,
+    "candidateGroupMetricsMatch": true,
+    "rulesDigest": "9722268fc3a4c816c4405888e0766c036eab98ae38976acee33d09e815ac44cf",
+    "output": "dist/necromance-verification/ur14-canal-rescue-tuning-runtime-20261129",
+    "resultSha256": "d5c5f78fa9936b30f98e06cdf7c39775f180ac9f23d033381094cf9f1622bb63"
+  },
+  "browserEvidence": {
+    "chromium": {
+      "passed": 4,
+      "output": "dist/necromance-verification/ur14-canal-rescue-tuning-chromium-20261129"
+    },
+    "webkit": {
+      "passed": 1,
+      "output": "dist/necromance-verification/ur14-canal-rescue-tuning-webkit-20261129"
+    }
+  },
+  "runtimeAndApiTests": {
+    "passed": 34,
+    "localhostSseRetriedWithNetworkPermission": true
+  }
+}

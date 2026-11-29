@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOpeningBoard, getNecromanceOpeningRequest } from '@necromance/core-runtime';
-import { category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
+import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
 test('normal opening uses the district board, enters combat and opens the deepest tile during the second sortie', async ({ page }, info) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_REQUEST_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_RESCUE_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -192,8 +192,13 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await page.screenshot({ path: info.outputPath('accepted-canal-route.png') });
   const entered = await route(page, 'board-sluice');
   expect(entered.combat?.control?.objective).toBe('RESCUE');
+  expect(entered.combat?.definition).toMatchObject({ maxHp: 435, atk: 170 });
   await expect(page.locator('[data-rescue-objective]')).toHaveText('避難者を守り、魔物を退ける');
   await expect(page.locator('[data-art-role="RESCUE"]')).toBeVisible();
+  const enemy = entered.combat!.participants.find(actor => actor.role === 'ENEMY')!;
+  await commit(page, await battleCommandSelector(page, 'NRA_HERO_ATTACK', enemy.id));
+  await expect(page.locator('[data-intent-target]')).toHaveText('救援対象');
+  await expect(page.locator('[data-intent-response]')).toHaveText('強撃が来る直前に避難者を防護。');
   await finish(page);
   await expect(board.locator('[aria-current="location"]')).toContainText('崩れた水門');
   await expect(board.locator('[data-district-observation]')).toContainText('救助した');

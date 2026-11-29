@@ -51,6 +51,8 @@ export const necromanceOpeningRequestRules = {
     origin: 'ECOLOGICAL_MONSTER', eventId: null, once: false, requires: ['NBO_STREET_SURVEYED'], objective: 'RESCUE', hazard: 'NONE' },
 } as const;
 
+export const necromanceCanalRescueCombatRules = { hpBps: 12000, attackBps: 11000, firstAttackWindup: true } as const;
+
 export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = {
   ...necromanceOpeningBoardRules.tiles, [necromanceOpeningRequestRules.tileId]: necromanceOpeningRequestRules.tile,
 };
