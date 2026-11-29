@@ -1,7 +1,8 @@
 import type { OpeningSiteId } from './NecromanceOpeningRules.js';
+import { NecromanceOpeningRules } from './NecromanceOpeningRules.js';
 
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
-  'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest';
+  'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice';
 type EncounterId = 'NBO_ENCOUNTER_SHELL' | 'NBO_ENCOUNTER_WISP';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
@@ -36,10 +37,28 @@ export const necromanceOpeningBoardRules = {
       events: [{ kind: 'SUPPLIES', label: '点検棚の備品箱' }, { kind: 'SUPPLIES', label: '点検棚の備品箱' }] },
     exit: { label: '街道出口', siteId: 'B0', row: 5, x: 31, next: [] },
     deepest: { label: '最奥', siteId: 'D1_GATE', row: 5, x: 69, next: [] },
-  } satisfies Record<OpeningBoardTileId, Tile>,
+  } satisfies Record<Exclude<OpeningBoardTileId, 'sluice'>, Tile>,
 } as const;
 
-export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = necromanceOpeningBoardRules.tiles;
+export const necromanceOpeningRequestRules = {
+  id: 'NBQ_CANAL_RESCUE_1',
+  title: '水路の救援',
+  entryFrom: 'canal',
+  tileId: 'sluice',
+  tile: { label: '崩れた水門', siteId: 'D1_SIDE_WISP', row: 4, x: 62.5, next: ['exit', 'deepest'] } satisfies Tile,
+  branchPositions: { bridge: 12.5, chapel: 37.5, sluice: 62.5, cistern: 87.5 },
+  encounter: { id: 'NBO_ENCOUNTER_CANAL_RESCUE', siteId: 'D1_SIDE_WISP', speciesId: 'NRS_WOLF', rank: 'NORMAL',
+    origin: 'ECOLOGICAL_MONSTER', eventId: null, once: false, requires: ['NBO_STREET_SURVEYED'], objective: 'RESCUE', hazard: 'NONE' },
+} as const;
+
+export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = {
+  ...necromanceOpeningBoardRules.tiles, [necromanceOpeningRequestRules.tileId]: necromanceOpeningRequestRules.tile,
+};
+
+export function openingEncounterDefinition(id: string) {
+  const request = necromanceOpeningRequestRules.encounter;
+  return id === request.id ? structuredClone(request) : NecromanceOpeningRules.encounter(id);
+}
 
 export const necromanceOpeningFlowRules = {
   entryPurpose: 'NBO_BEGIN',

@@ -1,6 +1,6 @@
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, isNecromanceWorldVersion,
-  hasNecromanceCycleRewards, necromanceCycleRules, NECROMANCE_OPENING_FLOW_VERSION, isNecromanceOpeningBoardVersion,
-  necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, openingBoardTiles } from '@necromance/cardinal-engine';
+  hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
+  necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Request, openingBoardTiles, openingEncounterDefinition } from '@necromance/cardinal-engine';
 import type { OpeningBoardTileId, OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Operation, Opportunity } from '../necromance/NecromanceState.js';
 import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
@@ -74,7 +74,7 @@ function enter(s: NecromanceSave, c: Command, destinationId: OpeningSiteId) {
 }
 type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>) => void;
 function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, definitionId: string, allowGuardianRepeat = false) {
-  const definition = R.encounter(definitionId);
+  const definition = openingEncounterDefinition(definitionId);
   if (definition.siteId !== s.expedition.siteId) fail('WRONG_STORY_LOCATION');
   requireFacts(s, definition.requires);
   const repeat = definition.once && !!definition.eventId && !!s.story!.results[definition.eventId];
@@ -92,11 +92,12 @@ const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
 const hasOpeningBoard = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningBoardVersion);
-export const hasNecromanceOpeningFlow = (s: NecromanceSave) => startedWith(s, version => version === NECROMANCE_OPENING_FLOW_VERSION);
+export const hasNecromanceOpeningFlow = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningFlowVersion);
 const tiles = Object.entries(openingBoardTiles) as [OpeningBoardTileId, typeof openingBoardTiles[OpeningBoardTileId]][];
 const totalClues = tiles.filter(([, tile]) => tile.clue).length;
 function openingBoardHistory(s: NecromanceSave) {
   let sortie = 0, path: OpeningBoardTileId[] = [];
+  let returned = false, requestAccepted = false, requestCompleted = false;
   let arrival: NecromanceSave['events']['outbox'][number] | undefined;
   const clues = new Set<OpeningBoardTileId>();
   const seen = new Set<string>();
@@ -108,24 +109,44 @@ function openingBoardHistory(s: NecromanceSave) {
       arrival = event;
       if (openingBoardTiles[id].clue) clues.add(id);
       seen.add(id + ':' + event.payload.observation);
-    } else if (event.kind === 'ROUTE_RETREATED' || event.kind === 'ROUTE_REACHED' && event.payload.destinationId === 'B0') {
+    } else if (event.kind === 'ROUTE_REACHED' && event.payload.destinationId === 'B0') {
+      if (sortie > 0) returned = true;
       path = [];
+    } else if (event.kind === 'ROUTE_RETREATED') {
+      path = [];
+    } else if (event.payload.requestId === Request.id) {
+      if (event.kind === 'OPENING_REQUEST_ACCEPTED') requestAccepted = true;
+      if (event.kind === 'OPENING_REQUEST_COMPLETED') requestCompleted = true;
     }
   }
-  return { sortie, path, clues, seen, arrival };
+  return { sortie, path, clues, seen, arrival, returned, requestAccepted, requestCompleted };
 }
 type OpeningBoardHistory = ReturnType<typeof openingBoardHistory>;
+export function getNecromanceOpeningRequest(s: NecromanceSave) {
+  if (!hasNecromanceOpeningFlow(s)) return undefined;
+  const history = openingBoardHistory(s);
+  if (!history.returned && !s.story?.results.NBO_RETURN) return undefined;
+  const status = history.requestCompleted ? 'COMPLETED' : history.requestAccepted ? 'ACCEPTED' : 'AVAILABLE';
+  return { id: Request.id, title: Request.title, tileLabel: Request.tile.label,
+    approachLabel: openingBoardTiles[Request.entryFrom].label, status } as const;
+}
 const boardUnlocked = (history: OpeningBoardHistory) => history.clues.size >= necromanceOpeningBoardRules.requiredClues;
-const boardNext = (history: OpeningBoardHistory, id: OpeningBoardTileId, victoryExit: boolean) => id === 'deepest' && victoryExit
-  ? [Flow.victoryExit] : openingBoardTiles[id].next.filter(next => next !== 'deepest' || boardUnlocked(history));
+const showRequestTile = (history: OpeningBoardHistory) => history.requestAccepted &&
+  (!history.requestCompleted || history.path.includes(Request.tileId));
+function boardNext(history: OpeningBoardHistory, id: OpeningBoardTileId, victoryExit: boolean): OpeningBoardTileId[] {
+  if (id === 'deepest' && victoryExit) return [Flow.victoryExit];
+  const next = openingBoardTiles[id].next.filter(tileId => tileId !== 'deepest' || boardUnlocked(history));
+  if (id === Request.entryFrom && showRequestTile(history)) next.push(Request.tileId);
+  return next;
+}
 const canLeaveDeepest = (s: NecromanceSave) => hasNecromanceOpeningFlow(s) && known(s, 'NBO_PASSAGE_CONFIRMED');
 const boardEvent = (history: OpeningBoardHistory, id: OpeningBoardTileId) =>
   openingBoardTiles[id].events?.[(history.sortie + 1) % 2];
 const boardObservation = (id: OpeningBoardTileId, event: ReturnType<typeof boardEvent>) =>
   event ? (event.kind === 'BATTLE' ? event.encounterId : event.label) : id;
-type OpeningBoardEventKind = NonNullable<ReturnType<typeof boardEvent>>['kind'] | 'ENTRY' | 'REFUGE' | 'EXIT';
+type OpeningBoardEventKind = NonNullable<ReturnType<typeof boardEvent>>['kind'] | 'ENTRY' | 'REFUGE' | 'EXIT' | 'RESCUE';
 const boardKind = (id: OpeningBoardTileId, event: ReturnType<typeof boardEvent>): OpeningBoardEventKind =>
-  event?.kind ?? (id === 'deepest' || id === 'wolf' ? 'BATTLE' : id === 'refuge' ? 'REFUGE' : id === 'exit' ? 'EXIT' : 'ENTRY');
+  event?.kind ?? (id === Request.tileId ? 'RESCUE' : id === 'deepest' || id === 'wolf' ? 'BATTLE' : id === 'refuge' ? 'REFUGE' : id === 'exit' ? 'EXIT' : 'ENTRY');
 function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, tileId: string) {
   if (!hasOpeningBoard(s) || !Object.hasOwn(openingBoardTiles, tileId)) fail('OPENING_BOARD_TILE_UNAVAILABLE');
   idle(s);
@@ -146,6 +167,8 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
   } else if (id === 'deepest') {
     if (!known(s, 'NBO_GUARDIAN_DEFEATED') || known(s, 'NBO_PASSAGE_CONFIRMED'))
       startOpeningEncounter(s, c, beginEncounter, 'NBO_ENCOUNTER_GUARDIAN', true);
+  } else if (id === Request.tileId) {
+    startOpeningEncounter(s, c, beginEncounter, Request.encounter.id);
   } else if (event?.kind === 'BATTLE') {
     startOpeningEncounter(s, c, beginEncounter, event.encounterId);
   } else if (event?.kind === 'SUPPLIES' && firstSeen) {
@@ -169,14 +192,18 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
   const arrival = history.arrival;
   const clue = current && arrival?.payload.discoveredClue ? openingBoardTiles[current].clue : undefined;
   const supplies = discovered?.kind === 'SUPPLIES' && s.events.outbox.some(e => e.causeCommandId === arrival?.causeCommandId && e.kind === 'OPENING_BOARD_SUPPLY_FOUND');
+  const requestTile = showRequestTile(history);
   return { sortie: history.sortie, current, path: history.path, next, unlocked, requiredClues, unitedFlow, cleared: unitedFlow && known(s, 'NBO_GUARDIAN_DEFEATED'),
     allClues: history.clues.size === totalClues, clues: [...history.clues].map(id => openingBoardTiles[id].clue!),
-    clue, observation: discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
+    clue, observation: current === Request.tileId && history.requestCompleted ? '水門に取り残されていた人を救助した。' :
+      discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
     supplies: Boolean(supplies),
-    tiles: tiles.filter(([id]) => id !== 'deepest' || unlocked).map(([id, tile]) => {
+    tiles: tiles.filter(([id]) => (id !== 'deepest' || unlocked) && (id !== Request.tileId || requestTile)).map(([id, tile]) => {
       const event = boardEvent(history, id);
       const seen = history.seen.has(id + ':' + boardObservation(id, event));
-      return { id, label: tile.label, row: tile.row, x: tile.x, next: boardNext(history, id, victoryExit), clueKnown: history.clues.has(id),
+      const position = requestTile ? (Request.branchPositions as Partial<Record<OpeningBoardTileId, number>>)[id] : undefined;
+      return { id, label: tile.label, row: tile.row, x: position ?? tile.x, compact: position !== undefined,
+        request: id === Request.tileId, next: boardNext(history, id, victoryExit), clueKnown: history.clues.has(id),
         status: id === current ? 'current' : next.includes(id) ? 'open' : history.path.includes(id) ? 'visited' : remaining.has(id) ? 'future' : 'bypassed',
         kind: seen || id === 'entry' || id === 'exit' ? boardKind(id, event) : 'UNKNOWN' as const };
     }) };
@@ -204,6 +231,16 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
       return true;
     }
     case 'OPENING_BOARD_STEP': enterBoardTile(s, c, beginEncounter, op.tileId); return true;
+    case 'OPENING_ACCEPT_REQUEST': {
+      idle(s);
+      if (s.expedition.siteId !== 'B0' || s.campaign?.active) fail('OPENING_REQUEST_REQUIRES_BASE');
+      if (s.world?.manualPause) fail('WORLD_MANUALLY_PAUSED');
+      if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+      const request = getNecromanceOpeningRequest(s);
+      if (request?.id !== op.requestId || request.status !== 'AVAILABLE') fail('OPENING_REQUEST_UNAVAILABLE');
+      emit(s, c, 'OPENING_REQUEST_ACCEPTED', { requestId: request.id, ownerId: s.identity.protagonistId });
+      return true;
+    }
     case 'RETURN': {
       idle(s); if (s.expedition.siteId === 'B0') fail('NOT_ON_EXPEDITION');
       const reachable = new Set<string>([s.expedition.siteId!]); let changed = true;
@@ -223,6 +260,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
     case 'OPENING_ENCOUNTER': {
       idle(s);
       if (hasOpeningBoard(s)) fail('OPENING_BOARD_REQUIRED');
+      if (op.definitionId === Request.encounter.id) fail('OPENING_REQUEST_UNAVAILABLE');
       startOpeningEncounter(s, c, beginEncounter, op.definitionId);
       return true;
     }
@@ -236,7 +274,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
 }
 export function openingBodyEligible(s: NecromanceSave) {
   const encounter = s.story!.encounters[s.combat!.encounterId]; if (!encounter) return fail('UNQUALIFIED_OPENING_ENCOUNTER');
-  return R.encounter(encounter.definitionId).origin === 'ECOLOGICAL_MONSTER';
+  return s.combat?.control?.objective !== 'RESCUE' && openingEncounterDefinition(encounter.definitionId).origin === 'ECOLOGICAL_MONSTER';
 }
 export function observeOpeningOperation(s: NecromanceSave, c: Command) {
   const story = s.story!;
@@ -246,7 +284,7 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
   }
   const b = s.combat;
   if (!story.activeEncounterId || !b || b.phase !== 'SETTLED') return;
-  const encounter = story.encounters[story.activeEncounterId], definition = R.encounter(encounter.definitionId);
+  const encounter = story.encounters[story.activeEncounterId], definition = openingEncounterDefinition(encounter.definitionId);
   if (b.encounterId !== story.activeEncounterId || !b.outcome) fail('OPENING_ENCOUNTER_MISMATCH');
   encounter.outcome = b.outcome; encounter.resultId = stableId(b.outcome === 'VICTORY' ? 'victory' : 'encounter_outcome', b.encounterId);
   encounter.opportunityId = s.ownership.opportunities.find(o => o.encounterId === b.encounterId)?.opportunityId ?? null;
@@ -255,6 +293,9 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
     if (definition.eventId) commitIfAbsent(s, c, definition.eventId, [encounter.resultId]);
     if (definition.id === 'NBO_ENCOUNTER_GUARDIAN' && hasNecromanceOpeningFlow(s)) recordGuardianAftermath(s, c);
     if (definition.id === 'NBO_ENCOUNTER_FIRST') story.firstOpportunityId = encounter.opportunityId;
+    if (definition.id === Request.encounter.id) emit(s, c, 'OPENING_REQUEST_COMPLETED', {
+      requestId: Request.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId,
+    });
   } else if (b.outcome === 'DEFEAT') {
     s.expedition.siteId = s.expedition.registeredSafeSiteIds!.includes('D1_SAFE') ? 'D1_SAFE' : 'B0';
     emit(s, c, 'ROUTE_RETREATED', { ownerId: s.identity.protagonistId, destinationId: s.expedition.siteId, causeResultId: encounter.resultId });

@@ -1,0 +1,27 @@
+{
+  "scope": "DEPTH_ONE_OPTIONAL_BOARD_REQUEST",
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.4.0",
+  "requestId": "NBQ_CANAL_RESCUE_1",
+  "coreTests": { "passed": 292, "failed": 0 },
+  "executionApiTests": { "passed": 11, "failed": 0 },
+  "browserEvidence": {
+    "chromium": { "passed": 12, "output": "dist/necromance-verification/ur14-waterway-rescue-chromium-20261129" },
+    "webkit": { "passed": 1, "output": "dist/necromance-verification/ur14-waterway-rescue-webkit-20261129" }
+  },
+  "combatSample": {
+    "scope": "SCRIPTED_NORMAL_REACH_NOT_HUMAN_PLAY",
+    "seedFrom": 0,
+    "seedThrough": 15,
+    "heroTraining": true,
+    "solo": { "victories": 16, "runs": 16 },
+    "attemptRecruitment": { "victories": 16, "runs": 16, "recruitedOne": 14 }
+  },
+  "checked": [
+    "台帳に初帰還で依頼が現れる。拠点で受注した場合だけ水路脇に分岐が出る",
+    "初訪問まではイベントの中身を伏せる。区画を踏むと救援対象ありの正規CTBが始まる",
+    "未到達帰還、戦闘からの撤退、再読込で受注が残る",
+    "救援成功は同じ出撃の帰還成果に一度だけ出る。次回出撃に救援区画を生成しない",
+    "手掛かり二つの最奥開通と旧セーブの再生を回帰する"
+  ],
+  "pending": ["物理iPhone Safariでの試遊", "初見で依頼が進路選択を変えるかの評価"]
+}

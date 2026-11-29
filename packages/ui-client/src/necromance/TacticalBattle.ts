@@ -1,5 +1,5 @@
 import {openingScene,scenerySvg} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, NecromanceOpeningRules, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
   hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
@@ -66,7 +66,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const undead = alive.filter(actor => actor.role === 'UNDEAD');
   const encounter = save.story?.encounters[battle.encounterId];
   const guardianHint = encounter?.definitionId === 'NBO_ENCOUNTER_GUARDIAN' && getNecromanceOpeningBoard(save)?.allClues;
-  const enemyLabel = battle.storyActor?.label ?? (encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN' ? '番獣' :
+  const enemyLabel = battle.storyActor?.label ?? (encounter && openingEncounterDefinition(encounter.definitionId).origin === 'UNKNOWN' ? '番獣' :
     Rules.species(battle.definition.speciesId).skeletonDefinition.nameJa);
   const undeadNames = battle.participants.filter(actor => actor.role === 'UNDEAD').map(actor => save.actors.undeadById[actor.id].name);
   const duplicateNames = new Set(undeadNames.filter((label, index) => undeadNames.indexOf(label) !== index));

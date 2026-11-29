@@ -1,5 +1,5 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
-  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_FLOW_VERSION,
+  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
@@ -76,6 +76,8 @@ const errors: Record<string, string> = {
   ACQUISITION_CHOICE_REQUIRED: '先に残された身体の扱いを選んでください。',
   INVALID_FORMATION: '出撃できる死霊は3体までです。',
   RETURN_ROUTE_UNKNOWN: '拠点へ続く帰還経路を確かめてください。',
+  OPENING_REQUEST_REQUIRES_BASE: '拠点で依頼を受注できます。',
+  OPENING_REQUEST_UNAVAILABLE: '今はこの依頼を受注できません。',
   DUPLICATE_LOADOUT: '別の枠に装着されています。元の枠を先に空けてください。',
   WORLD_MANUALLY_PAUSED: '「中断中」から冒険を再開してください。',
   WORLD_READING_PAUSED: '読んでいる物語を閉じてください。',
@@ -212,7 +214,7 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
   if (view.location.id === 'B0' && save.rules.rulesetVersion === NECROMANCE_OPENING_CYCLE_VERSION) {
     context.push({ id: 'board-enable', title: '区画タイル探索', label: '探索盤面を更新する',
       description: '切替前の保存を保管し、深度1の探索を区画タイル方式へ更新します。',
-      operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_FLOW_VERSION } });
+      operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION } });
   }
   if (view.location.id === 'B0' && view.complete && isNecromanceSupplyContactVersion(save.rules.rulesetVersion)) {
     context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',

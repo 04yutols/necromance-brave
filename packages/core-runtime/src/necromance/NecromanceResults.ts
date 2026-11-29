@@ -1,4 +1,4 @@
-import {NecromanceOpeningRules} from '@necromance/cardinal-engine';
+import {NecromanceOpeningRules,necromanceOpeningRequestRules} from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
 import {createNecromanceGame,applyNecromanceCommand,actorStats} from './NecromanceRuntime.js';
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
@@ -22,6 +22,7 @@ export interface NecromanceJourneyResult {
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
   baseRecovery?: {ownerId:string; before:Resource; after:Resource}[];
   storyResults:{resultId:string; definitionId:string}[]; openingComplete:boolean;
+  completedRequests?:string[];
   battles:NecromanceBattleResult[];
 }
 export interface NecromanceResults {
@@ -91,6 +92,9 @@ export class NecromanceResultsProjector {
     }
     if(journey?.status!=='IN_PROGRESS')return;
     if(battle)journey.battles.push(battle);
+    if (events.some(event => event.kind === 'OPENING_REQUEST_COMPLETED' && event.payload.requestId === necromanceOpeningRequestRules.id)) {
+      (journey.completedRequests ??= []).push(necromanceOpeningRequestRules.title);
+    }
     for(const b of journey.battles)if(b.body){
       const current=after.ownership.opportunities.find(o=>o.opportunityId===b.body!.opportunityId);
       if(current)b.body=structuredClone(current);

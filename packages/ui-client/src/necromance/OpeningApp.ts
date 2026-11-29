@@ -1,4 +1,4 @@
-import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -355,7 +355,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
   try {
     let loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
     if (loaded?.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION) {
-      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_FLOW_VERSION }));
+      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION }));
       loaded = store.snapshot();
     }
     delete values.mapDestination;
@@ -437,14 +437,14 @@ async function commit(operation?: Operation) {
   let play = false;
   let closedStory = false;
   let reconstructedRoster = false;
-  let firstClearReturn = false;
+  let showReturnResults = false;
   let committed = false;
   try {
     if (!operation && !save) {
       entryState = 'starting';
       render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_FLOW_VERSION });
+      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION });
       entryState = 'ready';
       tSaved = performance.now();
       committed = true;
@@ -486,11 +486,13 @@ async function commit(operation?: Operation) {
       }
       const returned = operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
         operation.kind === 'OPENING_BOARD_STEP' && operation.tileId === 'exit';
-      firstClearReturn = returned && hasNecromanceOpeningFlow(before) && !before.story?.results.NBO_RETURN && Boolean(save.story?.results.NBO_RETURN);
-      if (firstClearReturn) {
+      const firstClearReturn = returned && hasNecromanceOpeningFlow(before) && !before.story?.results.NBO_RETURN && Boolean(save.story?.results.NBO_RETURN);
+      const journey = returned ? results.read(save).journeys.at(-1) : undefined;
+      showReturnResults = firstClearReturn || Boolean(journey?.status === 'RETURNED' && journey.endRevision === save.revision && journey.completedRequests?.length);
+      if (showReturnResults) {
         tab = 'quests';
         values.questCategory = 'results';
-        values.journeyResult = results.read(save).journeys.at(-1)?.id ?? '';
+        values.journeyResult = journey?.id ?? '';
       } else if (returned) tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
       if(operation.kind==='UPGRADE_EXECUTION'&&hasNecromanceEquipmentSystem(operation.rulesetVersion)&&!before.inventory.equipment){
@@ -561,7 +563,7 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
-    if (firstClearReturn) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
+    if (showReturnResults) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();
     if (closedStory) {
       const selector = tab === 'quests' ? '[data-run="open-story"]' : '[data-run="local-story"]';
@@ -809,6 +811,14 @@ root.addEventListener('click', event => {
     values.questCategory = 'story';
     notice = '';
     render(true);
+    return;
+  }
+  if ('requestJournal' in target.dataset) {
+    tab = 'quests';
+    values.questCategory = 'goal';
+    notice = '';
+    render(true);
+    root.querySelector<HTMLElement>('[data-opening-request] h2')?.focus();
     return;
   }
   if (atDepartureHub(save) && !battleActive()) {

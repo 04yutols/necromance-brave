@@ -1,5 +1,5 @@
 import { NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION,
-  NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION,
+  NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION,
   NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_REGIONAL_GENERATOR, NECROMANCE_REGIONAL_VERSION } from '@necromance/cardinal-engine';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,9 +20,9 @@ const checkpoint = JSON.parse(readFileSync(new URL('../../../../docs/design/necr
 const auditArgs = { apiVersion: '1.0.0', rulesetVersion: NECROMANCE_EXECUTION_VERSION, seed: 42, mode: 'SMOKE' };
 test('explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift', () => {
   assert.equal(EXECUTION_TOOLS.length, 14); const capabilities = executionCapabilities(); assert.equal(capabilities.capabilities.gameGate, 'NOT_READY');
-  assert.equal(capabilities.published.length, 32);
+  assert.equal(capabilities.published.length, 33);
   assert.deepEqual(capabilities.published.filter(edition => edition.capabilities.some(capability => capability === 'OPENING_DISTRICT_BOARD'))
-    .map(edition => edition.binding.rulesetVersion), [NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION]);
+    .map(edition => edition.binding.rulesetVersion), [NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION]);
   assert.deepEqual(capabilities.published.filter(edition => edition.capabilities.some(capability => capability === 'STORY_FORM_LEARNING'))
     .map(edition => edition.binding.rulesetVersion), [NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION,
       NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION]);
@@ -77,7 +77,7 @@ async function exercise(client: Client) {
   const progressArgs = { apiVersion: '1.0.0', checkpoint: opening };
   const progress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: progressArgs });
   assert.equal(progress.isError, undefined); assert.deepEqual(progress.structuredContent, callExecutionTool('cardinal_get_necromance_opening_progress', progressArgs));
-  assert.equal(capabilities.structuredContent?.latestRulesetVersion, NECROMANCE_OPENING_FLOW_VERSION);
+  assert.equal(capabilities.structuredContent?.latestRulesetVersion, NECROMANCE_OPENING_REQUEST_VERSION);
   const world = createNecromanceGame({ worldId: 'API_WORLD', seed: 42, rulesetVersion: NECROMANCE_WORLD_VERSION });
   const worldArgs = { apiVersion: '1.0.0', checkpoint: world };
   const worldProgress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: worldArgs });

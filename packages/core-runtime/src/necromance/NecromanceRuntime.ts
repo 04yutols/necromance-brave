@@ -9,7 +9,7 @@ import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, execu
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage,
-  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
   NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
   necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
@@ -108,7 +108,7 @@ function validateCommand(c: Command) {
     WORLD_CONTACT_SUPPLY: [], WORLD_BUY_MEDICINE: [], WORLD_USE_MEDICINE: [],
     WORLD_OBSERVE_FACTIONS: [], WORLD_UNDERTAKE_TRIAL: [],
     STORY_OPEN: ['entryId', 'pageIndex'], STORY_NEXT: [], STORY_CLOSE: [], STORY_SKIP: ['entryId'], STORY_SET_MODE: ['mode'],
-    OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_BOARD_STEP: ['tileId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
+    OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_BOARD_STEP: ['tileId'], OPENING_ACCEPT_REQUEST: ['requestId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
     PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
     ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
     AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
@@ -140,7 +140,7 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command):
     const restored = recoverParty(s);
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
-  if (s.rules.rulesetVersion === NECROMANCE_OPENING_FLOW_VERSION && atBase(s) && s.story?.results.NBO_RETURN) {
+  if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
     connectCampaign(s, campaignCycleVersionFor(s.rules.rulesetVersion));
   }
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
@@ -202,7 +202,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
-      if (op.rulesetVersion === NECROMANCE_OPENING_FLOW_VERSION &&
+      if (isNecromanceOpeningFlowVersion(op.rulesetVersion) &&
         (from === NECROMANCE_OPENING_BOARD_VERSION || from === NECROMANCE_OPENING_CYCLE_VERSION)) {
         if (from === NECROMANCE_OPENING_CYCLE_VERSION && !atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
         s.rules = Rules.binding(op.rulesetVersion);
@@ -228,7 +228,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         break;
       }
       if (isNecromanceWorldVersion(op.rulesetVersion)) {
-        if (op.rulesetVersion === NECROMANCE_OPENING_FLOW_VERSION) fail('UNSUPPORTED_UPGRADE');
+        if (isNecromanceOpeningFlowVersion(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
         const cycleUpgrade = from === NECROMANCE_SUPPLY_CONTACT_VERSION && op.rulesetVersion === NECROMANCE_OPENING_CYCLE_VERSION;
         const boardUpgrade = from === NECROMANCE_OPENING_CYCLE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION;
         if (op.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION ? !boardUpgrade :

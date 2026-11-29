@@ -78,7 +78,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
 export function journeyResultCard(j:NecromanceJourneyResult) {
   return `<section class="nc-result-card" aria-label="冒険の結果">
     <button type="button" data-result-open="${esc(j.id)}" aria-label="今回の成果・消耗を確認">
-      <strong>${states[j.status]}の成果</strong><small>深度 ${j.highestDepth} · 収入 +${j.colGained} Col${j.baseRecovery?.length ? ' · HP・SP回復' : ''}</small>
+      <strong>${states[j.status]}の成果</strong><small>深度 ${j.highestDepth} · 収入 +${j.colGained} Col${j.completedRequests?.length ? ' · 依頼完了' : ''}${j.baseRecovery?.length ? ' · HP・SP回復' : ''}</small>
     </button></section>`;
 }
 export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,id?:string) {
@@ -95,6 +95,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
     <p>今回の勝利 ${journey.battles.filter(b=>b.outcome==='VICTORY').length}戦${last?' / 最後の戦闘は'+outcomes[last.outcome]:''}。</p>
     ${openingFlow ? (justCleared ? '<p data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>' : '') :
       `<p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>`}
+    ${journey.completedRequests?.map(title => `<p data-result-request>依頼完了「${esc(title)}」</p>`).join('') ?? ''}
     <p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
     ${journey.baseRecovery?.length ? '<p data-base-recovered>拠点でHPとSPが回復しました。</p>' : ''}
     <div class="no-controls nc-journey-next" aria-label="次の行動">${justCleared ? '<button type="button" data-result-go="explore" data-journey-continue>次のエリアを選ぶ</button>' : ''}${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${justCleared ? '' : go('explore','マップへ')}</div>

@@ -1,7 +1,7 @@
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
-import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
+import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequest, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
@@ -306,12 +306,30 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     '<div class="no-footer">' + controls(nav('roster', '死霊を選ぶ')) + '</div>';
 }
 
+function openingRequestCard(save: NecromanceSave, button: Button) {
+  const request = getNecromanceOpeningRequest(save);
+  if (!request) return '';
+  const available = request.status === 'AVAILABLE';
+  const completed = request.status === 'COMPLETED';
+  const status = available ? '受注可能' : completed ? '完了' : '受注済み';
+  const text = available ? '崩落街道の水路で人が取り残されたとの報告があった。' : completed ? '取り残されていた人を救助した。' :
+    `崩落街道の${request.approachLabel}から「${request.tileLabel}」へ向かう。`;
+  return `<section class="no-panel nc-opening-request" data-opening-request="${request.status}" aria-label="${esc(request.title)}">
+    <small>${status}</small><h2 tabindex="-1">${esc(request.title)}</h2><p>${esc(text)}</p>
+    ${available ? button('opening-request-accept', '受注する', { kind: 'OPENING_ACCEPT_REQUEST', requestId: request.id }) : ''}
+    ${request.status === 'ACCEPTED' ? '<button type="button" data-tab="explore">探索を開く</button>' : ''}
+  </section>`;
+}
+
 function quests(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults, story: ObservedStory) {
   const categories = [['goal', '現在の目的'], ['completed', '達成した依頼'], ['story', '見聞きした物語'],['results','冒険の記録']] as const;
   const category = selected(categories, values.questCategory);
   const top = controls(choice('questCategory', '依頼のカテゴリ', categories, category));
   if(category==='results')return top+resultHistoryView(save,results,values.journeyResult);
-  if (category === 'goal') return top + goal(save) + controls(nav('explore', '探索を開く'));
+  if (category === 'goal') {
+    const request = openingRequestCard(save, button);
+    return top + request + goal(save) + (getNecromanceOpeningRequest(save)?.status === 'ACCEPTED' ? '' : controls(nav('explore', '探索を開く')));
+  }
   if (category === 'completed') {
     const results = completedObjectives(save);
     if (!results.length) return top + panel('<p>達成した依頼はまだありません。</p>');
@@ -625,6 +643,7 @@ function departureMap(save: NecromanceSave, values: Selections) {
         <small>${esc(destination.status)}</small><h3>${esc(destination.name)}</h3>
         <p${destination.id === 'campaign-enter' ? ' data-departure-destination' : ''}>${esc(routeDescription(destination.id))}</p>
         ${destination.id === 'D1_ENTRY' ? openingAreaProgressView(save) : ''}
+        ${destination.id === 'D1_ENTRY' && getNecromanceOpeningRequest(save)?.status === 'ACCEPTED' ? '<p>依頼「水路の救援」 · 水路脇に分岐が追加されます。</p>' : ''}
       </section>` : introSelected ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
         <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgressView(save)}
       </section>` : ''}
@@ -806,6 +825,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + '<button type="button" data-tab="explore">冒険へ戻る</button>') : '';
       const hero=save.identity.protagonistId, hp=save.inventory.resourcesByOwner[hero], max=actorStats(save,hero);
       const lastJourney = results.journeys.at(-1);
+      const request = getNecromanceOpeningRequest(save);
       content = away ? awayNotice : `<section class="nc-home" aria-label="拠点での準備">
         <div class="nc-hub-journey">
           ${sceneryBanner(save)}
@@ -816,6 +836,9 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
           <button type="button" data-tab="explore" data-hub-action="descent">冒険に出る <span>マップ</span></button>
         </div>
         ${lastJourney ? journeyResultCard(lastJourney) : ''}
+        ${request && request.status !== 'COMPLETED' ? `<section class="no-panel nc-opening-request" aria-label="崩落街道の依頼">
+          <button type="button" data-request-journal><strong>${esc(request.title)}</strong><small>${request.status === 'AVAILABLE' ? '受注可能' : '受注済み'}</small></button>
+        </section>` : ''}
         <div class="nc-facility-grid" aria-label="拠点の施設">
           ${facilityButton('equipment', '装備', equipmentStatus(save))}
           ${facilityButton('forge', '鍛冶', save.inventory.equipment ? '強化・分解' : '解放条件を見る')}

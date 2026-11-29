@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_FLOW_VERSION } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOpeningBoard } from '@necromance/core-runtime';
-import { finish, openMapRegion, raw, record, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION } from '@necromance/cardinal-engine';
+import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOpeningBoard, getNecromanceOpeningRequest } from '@necromance/core-runtime';
+import { category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
 test('normal opening uses the district board, enters combat and opens the deepest tile during the second sortie', async ({ page }, info) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_FLOW_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_REQUEST_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -75,7 +75,7 @@ test('the older opening save retains its route until the explicit base update an
   const lastLegacy = await raw(page);
   await tab(page, 'explore').click();
   await route(page, 'board-enable');
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_FLOW_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_REQUEST_VERSION);
   expect((await record(page)).archives.some(entry => entry.raw === lastLegacy)).toBe(true);
   await route(page, 'D1_ENTRY');
   await expect(page.locator('[data-route-choice="board-wolf"]')).toBeVisible();
@@ -95,8 +95,76 @@ test('reloading the previous board migrates the same sortie and archives its ori
   await page.reload();
   await expect(page.locator('[data-route-choice="board-wolf"]')).toBeVisible();
   const migrated = decodeNecromanceSave(await raw(page));
-  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_FLOW_VERSION);
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_REQUEST_VERSION);
   expect(migrated.worldId).toBe(old.worldId);
   expect(getNecromanceOpeningBoard(migrated)?.path).toEqual(['entry']);
   expect((await record(page)).archives.some(entry => entry.raw === current)).toBe(true);
+});
+
+test('the accepted canal request adds a hidden encounter, then records the rescue on return', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await start(page);
+  const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
+  const sluice = board.locator('[data-district-tile="sluice"]');
+  const request = page.getByRole('region', { name: '水路の救援', exact: true });
+  const finishOrdinaryBattle = async () => {
+    await finish(page);
+    const pending = (await state(page)).ownership.opportunities.find(op => op.choice === null)!;
+    await route(page, pending.opportunityId + '_PASS');
+  };
+  const enterRefuge = async () => {
+    await tab(page, 'explore').click();
+    await route(page, 'D1_ENTRY');
+    await route(page, 'board-wolf');
+    await finishOrdinaryBattle();
+    await route(page, 'board-refuge');
+  };
+  await expect(page.locator('[data-request-journal]')).toHaveCount(0);
+  await enterRefuge();
+  await expect(sluice).toHaveCount(0);
+  await category(page, 'training');
+  await commit(page, '[data-run="train-hero"]');
+  await commit(page, '[data-run="equip-hero"]');
+  await tab(page, 'explore').click();
+  await route(page, 'board-wagon');
+  await route(page, 'board-cistern');
+  await route(page, 'board-exit');
+  await page.getByRole('button', { name: /水路の救援.*受注可能/ }).click();
+  await expect(request).toContainText('受注可能');
+  await commit(page, '[data-run="opening-request-accept"]');
+  await expect(request).toContainText('受注済み');
+  await expect(request).toContainText('崩れた水門');
+  await page.reload();
+  await expect(page.getByRole('button', { name: /水路の救援.*受注済み/ })).toBeVisible();
+  expect(getNecromanceOpeningRequest(decodeNecromanceSave(await raw(page)))?.status).toBe('ACCEPTED');
+
+  await enterRefuge();
+  await recover(page);
+  await tab(page, 'explore').click();
+  const canal = await route(page, 'board-canal');
+  if (canal.combat && canal.combat.phase !== 'SETTLED') await finishOrdinaryBattle();
+  await expect(sluice).toContainText('未確認');
+  await expect(sluice).toBeEnabled();
+  const fits = await board.locator('[data-district-compact]').evaluateAll(elements => {
+    const rectangles = elements.map(element => element.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+    return rectangles.length === 4 && rectangles.every((rectangle, index) => rectangle.width >= 44 &&
+      (index === 0 || rectangles[index - 1].right <= rectangle.left));
+  });
+  expect(fits).toBe(true);
+  await page.screenshot({ path: info.outputPath('accepted-canal-route.png') });
+  const entered = await route(page, 'board-sluice');
+  expect(entered.combat?.control?.objective).toBe('RESCUE');
+  await expect(page.locator('[data-rescue-objective]')).toHaveText('避難者を守り、魔物を退ける');
+  await expect(page.locator('[data-art-role="RESCUE"]')).toBeVisible();
+  await finish(page);
+  await expect(board.locator('[aria-current="location"]')).toContainText('崩れた水門');
+  await expect(board.locator('[data-district-observation]')).toContainText('救助した');
+  await route(page, 'board-exit');
+  await expect(page.getByRole('region', { name: '冒険リザルト' }).locator('[data-result-request]')).toHaveText('依頼完了「水路の救援」');
+  expect(getNecromanceOpeningRequest(decodeNecromanceSave(await raw(page)))?.status).toBe('COMPLETED');
+  await page.screenshot({ path: info.outputPath('rescue-results.png') });
+  await tab(page, 'explore').click();
+  await route(page, 'D1_ENTRY');
+  await expect(sluice).toHaveCount(0);
 });

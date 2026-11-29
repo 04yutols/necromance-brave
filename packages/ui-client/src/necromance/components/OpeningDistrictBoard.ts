@@ -4,7 +4,7 @@ import { uiEscape as esc } from '../../UIPrimitives.js';
 type Board = NonNullable<ReturnType<typeof getNecromanceOpeningBoard>>;
 const eventLabel = {
   UNKNOWN: '未確認', ENTRY: '入口', BATTLE: '戦闘', REFUGE: '安全点',
-  EXIT: '帰還', TALK: '会話', RECORD: '調査', SUPPLIES: '物資',
+  EXIT: '帰還', TALK: '会話', RECORD: '調査', SUPPLIES: '物資', RESCUE: '救援',
 };
 const y = (row: number) => 263 - row * 47;
 
@@ -23,11 +23,11 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
     const tag = open ? 'button' : 'div';
     const kind = eventLabel[tile.kind];
     const fork = open && tile.next.length > 1;
-    const hint = tile.status === 'current' ? '現在地 · ' + kind :
+    const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
     const action = open ? ` type="button" data-route-choice="board-${tile.id}" aria-label="${esc(tile.label)}、${esc(hint)}"${paused ? ' disabled' : ''}` : '';
     return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"
-        style="--tile-x:${tile.x}%;--tile-y:${y(tile.row)}px"${tile.status === 'current' ? ' aria-current="location"' : ''}${action}>
+        style="--tile-x:${tile.x}%;--tile-y:${y(tile.row)}px"${tile.request ? ' data-district-request' : ''}${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${action}>
         <strong>${esc(tile.label)}</strong><small>${esc(hint)}</small></${tag}>`;
   }).join('');
   const current = board.current && byId.get(board.current);

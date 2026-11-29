@@ -1,4 +1,4 @@
-import { campaignCommanderRules, NecromanceOpeningRules, necromanceSilhouette } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, openingEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -71,7 +71,7 @@ export function undeadArtworkSvg(speciesId: string, state: 'deployed' | 'reserve
 export function battleArtwork(save: NecromanceSave, name: (id: string) => string, stage = false) {
   const battle = save.combat!, control = battle.control;
   const encounter = save.story?.encounters[battle.encounterId];
-  const concealed = encounter && NecromanceOpeningRules.encounter(encounter.definitionId).origin === 'UNKNOWN';
+  const concealed = encounter && openingEncounterDefinition(encounter.definitionId).origin === 'UNKNOWN';
   const enemyId = concealed ? undefined : battle.definition.speciesId;
   const roleLabels = { PROTAGONIST: '主人公', UNDEAD: '死霊', ENEMY: '敵', RESCUE: '生者' };
   const order = [...battle.participants.filter(actor => actor.role !== 'ENEMY'), ...battle.participants.filter(actor => actor.role === 'ENEMY')];

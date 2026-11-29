@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -126,6 +126,12 @@ for (const version of [NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW
   assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CYCLE_VERSION);
   assert.equal(board().unlocked, true);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+  if (unified) {
+    assert.equal(getNecromanceOpeningRequest(r.s)?.status, 'AVAILABLE');
+    r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: Rescue.id });
+    assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CYCLE_VERSION);
+    assert.equal(getNecromanceOpeningRequest(decodeNecromanceSave(r.s))?.status, 'ACCEPTED');
+  }
   r.send({ kind: 'CAMPAIGN_ENTER' });
   assert.equal(r.s.campaign?.active, true);
 });
@@ -139,6 +145,73 @@ test('opening uses a separate schema, one body, no initial undead, and a pure kn
   assert.equal(encodeNecromanceSave(r.s), before); assert.equal(view.narrativePackageAvailable, false); assert.equal(r.s.progression.formLearning, null);
   assert.throws(() => createNecromanceGame({ ...initial, purpose: 'AUDIT' }), /INVALID_PURPOSE/);
 });
+
+for (const version of [NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION]) test(`the canal request is one-time and replayable under ${version}`, () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, rulesetVersion: version });
+  const accept = { kind: 'OPENING_ACCEPT_REQUEST', requestId: Rescue.id } as const;
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const board = () => getNecromanceOpeningBoard(r.s)!;
+  const request = () => getNecromanceOpeningRequest(r.s);
+  const finishNormalBattle = () => {
+    r.finishBattle();
+    assert.equal(r.s.combat?.outcome, 'VICTORY');
+    const pending = r.s.ownership.opportunities.find(body => body.choice === null)!;
+    r.send({ kind: 'ACQUIRE', opportunityId: pending.opportunityId, choice: 'PASS' });
+  };
+  const startSortie = () => {
+    r.move('D1_ENTRY'); step('wolf'); finishNormalBattle();
+    step('refuge'); r.send({ kind: 'RECOVER' });
+  };
+  const enterCanal = () => {
+    step('canal');
+    if (r.s.combat && r.s.combat.phase !== 'SETTLED') finishNormalBattle();
+  };
+  assert.equal(request(), undefined);
+  rejectsUnchanged(r, accept, /OPENING_REQUEST_UNAVAILABLE/);
+  startSortie();
+  assert.equal(board().tiles.some(tile => tile.request), false);
+  rejectsUnchanged(r, accept, /OPENING_REQUEST_REQUIRES_BASE/);
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  step('wagon'); step('cistern'); step('exit');
+  assert.equal(request()?.status, 'AVAILABLE');
+  assert.equal(board().tiles.some(tile => tile.request), false);
+  const accepted = r.send(accept);
+  assert.equal(applyNecromanceCommand(r.s, accepted).save, r.s);
+  rejectsUnchanged(r, accept, /OPENING_REQUEST_UNAVAILABLE/);
+  r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+
+  startSortie(); enterCanal();
+  assert.equal(board().tiles.find(tile => tile.id === Rescue.tileId)?.kind, 'UNKNOWN');
+  assert.ok(board().next.includes(Rescue.tileId));
+  const atCanal = r.s;
+  step('chapel'); step('exit');
+  assert.equal(request()?.status, 'ACCEPTED');
+
+  r.s = atCanal;
+  step(Rescue.tileId);
+  assert.equal(r.s.combat?.control?.objective, 'RESCUE');
+  assert.ok(r.s.combat?.participants.some(actor => actor.role === 'RESCUE'));
+  r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  r.send({ kind: 'RETREAT' }); r.send({ kind: 'RETURN' });
+  assert.equal(request()?.status, 'ACCEPTED');
+
+  startSortie(); enterCanal(); step(Rescue.tileId);
+  const clueCount = board().clues.length;
+  r.finishBattle();
+  assert.equal(r.s.combat?.outcome, 'VICTORY');
+  assert.equal(request()?.status, 'COMPLETED');
+  assert.equal(board().current, Rescue.tileId);
+  assert.equal(board().clues.length, clueCount);
+  assert.equal(r.s.ownership.opportunities.some(body => body.encounterId === r.s.combat?.encounterId), false);
+  step('exit');
+  assert.deepEqual(projectNecromanceResults(r.s).journeys.at(-1)?.completedRequests, [Rescue.title]);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+  startSortie();
+  assert.equal(board().tiles.some(tile => tile.request), false);
+  assert.equal(r.s.events.outbox.filter(event => event.kind === 'OPENING_REQUEST_COMPLETED').length, 1);
+});
 test('route gates and exact operations reject teleportation, unqualified encounters and forged story fields', () => {
   const r = new Run(); rejectsUnchanged(r, { kind: 'OPENING_MOVE', destinationId: 'D1_GATE' }, /ROUTE_NOT_CONNECTED/);
   rejectsUnchanged(r, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' }, /STORY_PREREQUISITE_REQUIRED/);
@@ -147,6 +220,9 @@ test('route gates and exact operations reject teleportation, unqualified encount
   rejectsUnchanged(r, { kind: 'OPENING_BEGIN', ownerId: 'CPU' } as any, /INVALID_SHAPE/);
   r.begin(); rejectsUnchanged(r, { kind: 'OPENING_MOVE', destinationId: 'D1_SAFE' }, /STORY_PREREQUISITE_REQUIRED/);
   rejectsUnchanged(r, { kind: 'OPENING_INVESTIGATE', investigationId: 'OBSERVE_REMAINS' }, /WRONG_STORY_LOCATION/);
+  const olderRoute = new Run();
+  olderRoute.street(); olderRoute.move('D1_SIDE_WISP');
+  rejectsUnchanged(olderRoute, { kind: 'OPENING_ENCOUNTER', definitionId: Rescue.encounter.id }, /OPENING_REQUEST_UNAVAILABLE/);
 });
 test('each first-body choice has one result and reaches the preparation point without requiring an individual', () => {
   for (const choice of ['ACQUIRE', 'MATERIAL', 'PASS'] as const) {
