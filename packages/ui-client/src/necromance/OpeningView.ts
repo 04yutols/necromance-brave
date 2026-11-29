@@ -757,7 +757,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   const campaign = save.campaign?.active ? projectNecromanceCampaign(save) : undefined;
   const board = getNecromanceOpeningBoard(save);
   const site = campaign?.label ?? board?.tiles.find(tile => tile.status === 'current')?.label ?? progress.location.label;
-  const siteId = campaign ? 'CAMPAIGN_D' + campaign.depth : progress.location.id;
+  const siteId = campaign ? 'CAMPAIGN_D' + campaign.depth : board?.areaId === 'OLD_SLUICE' ? 'OLD_SLUICE' : progress.location.id;
   const story = projectNecromanceStory(save, 'HISTORY');
   const readEntry = story.entries.find(entry => entry.entryId === story.cursor?.entryId);
   const atScene = readEntry?.siteId === siteId && tab === (atDepartureHub(save) ? 'home' : 'explore');

@@ -732,3 +732,16 @@ test('already cleared collapsed road save from 1.7.0 can enter old sluice while 
   assert.equal(r.s.expedition.siteId, 'B0');
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
 });
+
+test('older opening saves without supply contact do not open old sluice until upgraded to a medicine-capable version', () => {
+  const r = new Run();
+  r.guardian();
+  r.investigate('OBSERVE_REMAINS');
+  r.investigate('LOOK_AROUND');
+  r.investigate('CONFIRM_PASSAGE');
+  r.send({ kind: 'RETURN' });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_OPENING_VERSION);
+  assert.ok(r.s.story?.results.NBO_RETURN);
+  assert.equal(getNecromanceOldSluiceStatus(r.s).available, false);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: Sluice.id }, /OPENING_AREA_UNAVAILABLE/);
+});

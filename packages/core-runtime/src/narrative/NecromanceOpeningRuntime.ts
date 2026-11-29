@@ -98,7 +98,7 @@ const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version =>
   version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION);
 const hasDistrictDiscovery = (s: NecromanceSave) => startedWith(s, version =>
   version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION);
-const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) &&
+const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) &&
   (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION) || known(s, Sluice.requiresFact));
 export const openingRescueCombatRules = (s: NecromanceSave, definitionId: string | undefined) =>
   definitionId === Rescue.encounter.id && (startedWith(s, version => version === NECROMANCE_OPENING_RESCUE_VERSION) || hasBarracksHunt(s))

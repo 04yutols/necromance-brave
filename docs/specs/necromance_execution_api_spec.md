@@ -50,6 +50,8 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 
 `NB-SUPPLY-CONTACT-1.7.0` は実行レジストリの `OPENING_DISTRICT_DISCOVERY` に対応する。区画の入場履歴で開示を保持し、`OPENING_BOARD_STEP` の検証内で `OPENING_BOARD_SUPPLY_FOUND` または `OPENING_BOARD_TREATED` を記録する。携行薬の残数は購入数と探索で拾った数から使用数を引いて算出する。探索で拾った薬は補給隊の売り在庫を消費しない。1.5.0と1.6.0の保存は拠点で切り替えられる。
 
+`NB-SUPPLY-CONTACT-1.8.0` は実行レジストリの `OPENING_OLD_SLUICE_AREA` に対応する。`OPENING_ENTER_AREA` で旧水門跡の入口盤面へ入り、`OPENING_BOARD_STEP` で発見済み区画の保持、研究残滓・携行薬の回収、Lv.2怨霊・エリアボスとの正規CTB戦闘、突破記録（`OPENING_AREA_CLEARED`）と帰還を確定する。携行薬に対応しない旧実行版（`NB-OPENING-1.0.0`、`NB-NARRATIVE-1.0.0`、`NB-WORLD-1.0.0`）では開通せず、補給接触対応版への移行後に利用できる。1.5.0〜1.7.0の保存は拠点で切り替えられる。
+
 `NB-CAMPAIGN-ENTRY-1.5.0` は、深度50までの現在地・通行選択と、盆地の取引記録・事件を観測した状態を返す。対応範囲は `campaignBasin` で公開する。地域生成器で得た候補と、プレイヤーが実際に観測した固定事件は別に扱う。
 
 `NB-CAMPAIGN-ENTRY-1.6.0` は、深度60までの現在地・通行選択、盗賊団との再会と関門を越えた後の観測状態を返す。巡回路のランクと補給費は、該当する地点で戦闘を選べる段階に射影する。対応範囲は `campaignGateway` で公開する。

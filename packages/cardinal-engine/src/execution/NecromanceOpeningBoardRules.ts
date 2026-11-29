@@ -106,7 +106,7 @@ export const necromanceOldSluiceAreaRules = {
     sluice_patrol: { label: '排水路', siteId: 'D1_SIDE_WISP', row: 1, x: 75, next: ['sluice_cabinet'] },
     sluice_cabinet: { label: '水路沿いの棚', siteId: 'D1_SIDE_WISP', row: 2, x: 75, next: ['sluice_exit', 'sluice_boss'] },
     sluice_exit: { label: '街道へ帰還', siteId: 'B0', row: 3, x: 25, next: [] },
-    sluice_boss: { label: '旧水門の最奥', siteId: 'D1_GATE', row: 3, x: 75, next: [] },
+    sluice_boss: { label: '旧水門の最奥', siteId: 'D1_SIDE_WISP', row: 3, x: 75, next: [] },
   } satisfies Record<OldSluiceTileId, OldSluiceTile>,
   events: {
     sluice_warehouse: { kind: 'SUPPLIES', label: '用具置場で強化に使える残滓を見つけた。' },
@@ -128,7 +128,7 @@ export const necromanceOldSluiceAreaRules = {
     },
     NBO_ENCOUNTER_SLUICE_BOSS: {
       id: 'NBO_ENCOUNTER_SLUICE_BOSS', label: '水門の怨霊騎士', level: 2,
-      siteId: 'D1_GATE' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'ELITE' as const,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'ELITE' as const,
       origin: 'UNKNOWN' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
       combat: { hpBps: 12500, attackBps: 9400 },

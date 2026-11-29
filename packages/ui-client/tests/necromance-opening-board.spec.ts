@@ -463,6 +463,7 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await finish(page);
   await expect(sluiceBoard.locator('[data-district-clues]')).toHaveText('旧水門跡を突破');
   await expect(sluiceBoard.locator('[data-route-choice="board-sluice_exit"]')).toBeVisible();
+  await expect(page.locator('[data-run="local-story"]')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('old-sluice-cleared.png') });
   await route(page, 'board-sluice_exit');
   expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).cleared).toBe(true);
