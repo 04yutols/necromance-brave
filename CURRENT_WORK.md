@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-29。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、崩落街道の[区画の発見と再訪](docs/design/necromance-reframe/ui-renewal/depth-one-district-board.md#区画の発見と再訪)を通常版で実装し、[深度・地域・エリアの進行と旧水門跡の2案](docs/design/necromance-reframe/ui-renewal/depth-progression-design.md)を試遊にした。次は旧水門跡の進路を比較し、採用案で敵種と編成の相性・消耗を正規CTBで確認する。
+更新日: 2026-11-29。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、崩落街道に続く第2エリア[旧水門跡](docs/design/necromance-reframe/ui-renewal/depth-progression-design.md#旧水門跡の通常版への接続)を通常版に接続した。次は崩落街道を突破した編成のまま実機で遊び、素材と携行薬が再訪の理由になるか、単独時にボスの予兆から技を選べるかを確認する。
 
 ## 最新のロードマップと進捗の正本
 

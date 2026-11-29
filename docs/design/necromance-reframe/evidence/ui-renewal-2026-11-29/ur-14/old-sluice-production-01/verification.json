@@ -1,0 +1,19 @@
+{
+  "scope": "NORMAL_GAME_OLD_SLUICE_AREA_NOT_PHYSICAL_REVIEW_OR_DEPTH_GATE",
+  "implementationCommit": "6e2613c6",
+  "openingRulesetVersion": "NB-SUPPLY-CONTACT-1.8.0",
+  "selectedLayout": "SUPPLIES_OR_DEEPER_BATTLE",
+  "verification": {
+    "monorepoBuild": "PASS",
+    "runtime": { "passed": 43 },
+    "executionApi": { "passed": 11 },
+    "chromium": {
+      "passed": 2,
+      "output": "dist/necromance-verification/ur14-old-sluice-review-6e2613c6",
+      "covers": ["normal play through the boss and return", "arrival from a cleared 1.7.0 save"]
+    },
+    "oldBattleEntryRejection": "PASS_WITH_IDENTICAL_SAVE",
+    "existingSaveMedicineUseAndBossVictory": "PASS"
+  },
+  "pending": ["OWNER_MOBILE_PLAY", "REVISIT_AND_BOSS_TELEGRAPH_EVALUATION"]
+}
