@@ -21,7 +21,7 @@
 #nb-opening .nc-district-status strong { color: #f5d294; }
 #nb-opening .nc-district-status span { color: #c6e2c9; }
 #nb-opening .nc-district-grid {
-  height: 290px; position: relative;
+  height: var(--grid-height, 290px); position: relative;
   background: radial-gradient(circle at 1px 1px,#aaa28640 1px,transparent 1px) 8px 8px/19px 19px,
     linear-gradient(150deg,#313026,#262a23 50%,#202920);
 }

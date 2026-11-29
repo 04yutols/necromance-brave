@@ -5,7 +5,31 @@ export type OpeningAreaId = 'COLLAPSED_ROAD' | 'OLD_SLUICE';
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
   'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory';
 export type OldSluiceTileId = 'sluice_entry' | 'sluice_warehouse' | 'sluice_patrol' | 'sluice_cabinet' | 'sluice_exit' | 'sluice_boss';
-type EncounterId = 'NBO_ENCOUNTER_SHELL' | 'NBO_ENCOUNTER_WISP' | 'NBO_ENCOUNTER_SLUICE_WISP' | 'NBO_ENCOUNTER_SLUICE_BOSS';
+export type OldSluiceV2TileId =
+  | 'sluice_entry'
+  | 'sluice_approach_west'
+  | 'sluice_approach_east'
+  | 'sluice_warehouse'
+  | 'sluice_shell_nest'
+  | 'sluice_patrol'
+  | 'sluice_ditch'
+  | 'sluice_drain_walk'
+  | 'sluice_intake'
+  | 'sluice_valve_room'
+  | 'sluice_cabinet'
+  | 'sluice_sluicegate'
+  | 'sluice_exit'
+  | 'sluice_boss';
+export type OldSluiceAnyTileId = OldSluiceTileId | OldSluiceV2TileId;
+export const NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
+export const NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION = 'NB-AREA-BOARD-2.0.0' as const;
+export type OldSluiceBoardVersion = typeof NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
+type EncounterId =
+  | 'NBO_ENCOUNTER_SHELL'
+  | 'NBO_ENCOUNTER_WISP'
+  | 'NBO_ENCOUNTER_SLUICE_SHELL'
+  | 'NBO_ENCOUNTER_SLUICE_WISP'
+  | 'NBO_ENCOUNTER_SLUICE_BOSS';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
 type DistrictEvent = BoardEvent | { kind: 'RECOVERY' | 'QUIET'; label: string };
@@ -136,11 +160,87 @@ export const necromanceOldSluiceAreaRules = {
   },
 } as const;
 
+type OldSluiceV2Tile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly OldSluiceV2TileId[];
+  requiredBattle?: boolean;
+};
+
+export const necromanceOldSluiceAreaRulesV2 = {
+  id: 'OLD_SLUICE' as const,
+  boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
+  label: '旧水門跡',
+  entrySiteId: 'D1_SIDE_WISP' as OpeningSiteId,
+  entryTileId: 'sluice_entry' as OldSluiceV2TileId,
+  exitTileId: 'sluice_exit' as OldSluiceV2TileId,
+  bossTileId: 'sluice_boss' as OldSluiceV2TileId,
+  requiresFact: 'NBO_FIRST_LOOP_RETURNED',
+  tiles: {
+    sluice_entry: { label: '入口', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['sluice_approach_west', 'sluice_approach_east'] },
+    sluice_approach_west: { label: '資材搬入口', siteId: 'D1_SIDE_WISP', row: 1, x: 26, next: ['sluice_warehouse', 'sluice_shell_nest'] },
+    sluice_approach_east: { label: '導水路の入口', siteId: 'D1_SIDE_WISP', row: 1, x: 74, next: ['sluice_shell_nest', 'sluice_patrol'] },
+    sluice_warehouse: { label: '用具置場', siteId: 'D1_SIDE_WISP', row: 2, x: 18, next: ['sluice_ditch'] },
+    sluice_shell_nest: { label: '堰の溜まり', siteId: 'D1_SIDE_WISP', row: 2, x: 50, next: ['sluice_ditch', 'sluice_drain_walk'], requiredBattle: true },
+    sluice_patrol: { label: '排水路', siteId: 'D1_SIDE_WISP', row: 2, x: 82, next: ['sluice_drain_walk', 'sluice_intake'], requiredBattle: true },
+    sluice_ditch: { label: '乾いた側溝', siteId: 'D1_SIDE_WISP', row: 3, x: 18, next: ['sluice_valve_room'] },
+    sluice_drain_walk: { label: '水門管理廊', siteId: 'D1_SIDE_WISP', row: 3, x: 50, next: ['sluice_valve_room', 'sluice_cabinet'] },
+    sluice_intake: { label: '取水塔の跡', siteId: 'D1_SIDE_WISP', row: 3, x: 82, next: ['sluice_cabinet'] },
+    sluice_valve_room: { label: '止水弁室', siteId: 'D1_SIDE_WISP', row: 4, x: 25, next: ['sluice_exit'] },
+    sluice_cabinet: { label: '水路沿いの棚', siteId: 'D1_SIDE_WISP', row: 4, x: 75, next: ['sluice_exit', 'sluice_sluicegate'] },
+    sluice_sluicegate: { label: '大水門の制御室', siteId: 'D1_SIDE_WISP', row: 5, x: 75, next: ['sluice_exit', 'sluice_boss'] },
+    sluice_exit: { label: '街道へ帰還', siteId: 'B0', row: 6, x: 25, next: [] },
+    sluice_boss: { label: '旧水門の最奥', siteId: 'D1_SIDE_WISP', row: 6, x: 75, next: [] },
+  } satisfies Record<OldSluiceV2TileId, OldSluiceV2Tile>,
+  events: {
+    sluice_approach_west: { kind: 'RECORD', label: '水門の補修資材を運んだ荷車跡が残っている。' },
+    sluice_approach_east: { kind: 'TALK', label: '親友が低い水音に耳を澄ませ、奥に強い怨霊の気配があると告げた。' },
+    sluice_warehouse: { kind: 'SUPPLIES', label: '用具置場で強化に使える残滓を見つけた。' },
+    sluice_shell_nest: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_SHELL' },
+    sluice_patrol: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' },
+    sluice_ditch: { kind: 'TALK', label: '親友が崩れた壁の隙間を見つめ、街道側へ抜けられる道を確認した。' },
+    sluice_drain_walk: { kind: 'RECOVERY', label: '乾いた管理室で傷を手当てし、息を整えた。' },
+    sluice_intake: { kind: 'SUPPLIES', label: '取水塔の制御盤から強化に使える残滓を回収した。' },
+    sluice_valve_room: { kind: 'RECORD', label: '錆びた止水弁に王都の区画番号が刻まれていた。' },
+    sluice_cabinet: { kind: 'SUPPLIES', label: '水路沿いの棚に携行薬が残っていた。' },
+    sluice_sluicegate: { kind: 'RECORD', label: '大水門の鎖が断ち切られ、最奥の扉へ通じる道が開いている。' },
+    sluice_boss: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' },
+  } satisfies Partial<Record<OldSluiceV2TileId, DistrictEvent>>,
+  supplies: {
+    sluice_warehouse: { item: 'REMNANT', quantity: 1 },
+    sluice_intake: { item: 'REMNANT', quantity: 1 },
+    sluice_cabinet: { item: 'MEDICINE', quantity: 1 },
+  } as const,
+  encounters: {
+    NBO_ENCOUNTER_SLUICE_SHELL: {
+      id: 'NBO_ENCOUNTER_SLUICE_SHELL', label: '堰の甲殻蟲', level: 1,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10500, attackBps: 10000 },
+    },
+    ...necromanceOldSluiceAreaRules.encounters,
+  },
+} as const;
+
+export const isOldSluiceBoardVersion = (value: unknown): value is OldSluiceBoardVersion =>
+  value === NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION || value === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
+
+export function oldSluiceAreaRulesFor(boardVersion: OldSluiceBoardVersion) {
+  return boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION ? necromanceOldSluiceAreaRulesV2 : necromanceOldSluiceAreaRules;
+}
+
+export function isOldSluiceEncounterId(id: string): boolean {
+  return Object.hasOwn(necromanceOldSluiceAreaRulesV2.encounters, id);
+}
+
 export function openingEncounterDefinition(id: string) {
   const request = openingBoardRequests.find(request => request.encounter.id === id);
   if (request) return structuredClone(request.encounter);
-  if (Object.hasOwn(necromanceOldSluiceAreaRules.encounters, id)) {
-    return structuredClone(necromanceOldSluiceAreaRules.encounters[id as keyof typeof necromanceOldSluiceAreaRules.encounters]);
+  if (Object.hasOwn(necromanceOldSluiceAreaRulesV2.encounters, id)) {
+    return structuredClone(necromanceOldSluiceAreaRulesV2.encounters[id as keyof typeof necromanceOldSluiceAreaRulesV2.encounters]);
   }
   return NecromanceOpeningRules.encounter(id);
 }

@@ -44,6 +44,7 @@
         "packages/cardinal-engine/src/ecosystem/CardinalMonsterAndSoulGenerator.ts",
         "packages/cardinal-engine/src/ecosystem/CardinalReachableCombatRules.ts",
         "packages/cardinal-engine/src/ecosystem/CardinalSoulRules.ts",
+        "packages/cardinal-engine/src/execution/NecromanceAreaBoardRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceAuditRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceCombatRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceDepthProgression.ts",
@@ -264,6 +265,7 @@
       "root": ".agents/skills",
       "exclude": [],
       "files": [
+        ".agents/skills/cardinal-area-board/SKILL.md",
         ".agents/skills/cardinal-combat-balancer/SKILL.md",
         ".agents/skills/cardinal-combat-balancer/references/ctb_and_opcodes.md",
         ".agents/skills/cardinal-floor-architect/SKILL.md",
@@ -279,6 +281,7 @@
     }
   ],
   "documents": [
+    ".agents/skills/cardinal-area-board/SKILL.md",
     ".agents/skills/cardinal-combat-balancer/SKILL.md",
     ".agents/skills/cardinal-combat-balancer/references/ctb_and_opcodes.md",
     ".agents/skills/cardinal-floor-architect/SKILL.md",

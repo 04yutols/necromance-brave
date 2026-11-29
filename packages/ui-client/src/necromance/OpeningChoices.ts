@@ -1,5 +1,5 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
-  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, necromanceOldSluiceAreaRules,
+  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceOldSluiceAreaRules,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
@@ -79,6 +79,7 @@ const errors: Record<string, string> = {
   OPENING_REQUEST_REQUIRES_BASE: '拠点で依頼を受注できます。',
   OPENING_REQUEST_UNAVAILABLE: '今はこの依頼を受注できません。',
   OPENING_AREA_UNAVAILABLE: 'このエリアにはまだ出発できません。',
+  UNSUPPORTED_AREA_BOARD_VERSION: 'この盤面版には対応していません。',
   DUPLICATE_LOADOUT: '別の枠に装着されています。元の枠を先に空けてください。',
   WORLD_MANUALLY_PAUSED: '「中断中」から冒険を再開してください。',
   WORLD_READING_PAUSED: '読んでいる物語を閉じてください。',
@@ -209,7 +210,7 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       title: necromanceOldSluiceAreaRules.label,
       description: '崩落街道の先にある古い水門。手前で強化素材を回収するか、奥の怨霊とボスへ挑めます。',
       label: necromanceOldSluiceAreaRules.label + 'へ入る',
-      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldSluiceAreaRules.id },
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldSluiceAreaRules.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION },
     });
   }
   const board = getNecromanceOpeningBoard(save);

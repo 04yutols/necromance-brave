@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOldSluiceStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
@@ -7,7 +7,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_SLUICE_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_AREA_BOARD_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -250,7 +250,7 @@ for (const version of [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUN
   await page.reload();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const migrated = decodeNecromanceSave(await raw(page));
-  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_SLUICE_VERSION);
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_AREA_BOARD_VERSION);
   expect(migrated.worldId).toBe(initial.worldId);
   expect(migrated.receipts.commands.slice(0, returned.receipts.commands.length)).toEqual(returned.receipts.commands);
   expect((await record(page)).archives).toEqual([expect.objectContaining({ raw: baseRaw })]);
@@ -419,43 +419,76 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await expect(page.locator('.nc-terrain-detail')).toContainText('旧水門跡');
   await page.screenshot({ path: info.outputPath('region-map-old-sluice.png') });
 
-  // Enter Old Sluice directly into the tile board
+  // Enter Old Sluice v2 (14 tiles) directly into the tile board
   await commit(page, '[data-primary-action="depart-map"]');
   const sluiceBoard = page.getByRole('region', { name: '旧水門跡の区画タイル' });
+  await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(14);
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('入口');
-  await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toHaveText('?');
-  await expect(sluiceBoard.locator('[data-district-tile="sluice_patrol"]')).toHaveText('?');
+  await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_west"]')).toHaveText('?');
+  await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_east"]')).toHaveText('?');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveText('?');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveAttribute('data-district-special', 'boss');
 
-  // Sortie 1: harvest research remnant at warehouse and return
+  // Verify no tile overlap on mobile portrait viewport
+  const overlaps = await sluiceBoard.locator('.nc-district-tile').evaluateAll(nodes => {
+    const boxes = nodes.map(n => ({ id: n.getAttribute('data-district-tile'), r: n.getBoundingClientRect() }));
+    const hits: string[] = [];
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i].r, b = boxes[j].r;
+        if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+          hits.push(`${boxes[i].id}:${boxes[j].id}`);
+        }
+      }
+    }
+    return hits;
+  });
+  expect(overlaps).toEqual([]);
+
+  // Sortie 1: safe west material collection route (4 exploration tiles -> exit)
   const remnantsBefore = (await state(page)).inventory.wallet.researchRemnants;
+  await route(page, 'board-sluice_approach_west');
   await route(page, 'board-sluice_warehouse');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('用具置場');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('研究残滓');
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remnantsBefore + 1);
+  await route(page, 'board-sluice_ditch');
+  await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
 
-  // Sortie 2: discovered tiles persist; defeat Lv.2 wisp -> collect medicine -> defeat Lv.2 boss -> return
+  // Sortie 2: discovered tiles persist; Lv.2 wisp -> recovery -> medicine -> mid-sortie reload -> sluicegate -> boss -> return
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await route(page, 'OLD_SLUICE');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('用具置場');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('研究残滓');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_exit"]')).toContainText('街道へ帰還');
-  await expect(sluiceBoard.locator('[data-district-tile="sluice_patrol"]')).toHaveText('?');
+  await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_east"]')).toHaveText('?');
 
+  await route(page, 'board-sluice_approach_east');
   const patrolBattle = await route(page, 'board-sluice_patrol');
   expect(patrolBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'NORMAL', maxHp: 426, atk: 168 });
   await expect(page.locator('[data-live-battle]')).toContainText('水路の怨霊 Lv.2');
   await endBattle();
+
+  await route(page, 'board-sluice_drain_walk');
+  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('水門管理廊');
 
   const medBefore = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_cabinet');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('水路沿いの棚');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('携行薬');
   expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore + 1);
+
+  // Mid-sortie reload preserves exact position on 14-tile v2 board
+  await page.reload();
+  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('水路沿いの棚');
+  await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(14);
+
+  await route(page, 'board-sluice_sluicegate');
+  await expect(sluiceBoard.locator('[data-route-choice="board-sluice_exit"]')).toBeVisible();
+  await expect(sluiceBoard.locator('[data-route-choice="board-sluice_boss"]')).toBeVisible();
 
   const bossBattle = await route(page, 'board-sluice_boss');
   expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'ELITE', maxHp: 1163, atk: 204 });
@@ -469,54 +502,81 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).cleared).toBe(true);
 });
 
-test('already cleared collapsed road save from 1.7.0 can immediately depart to old sluice', async ({ page }) => {
+test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save transition cleanly to old sluice v2', async ({ page }) => {
   await page.goto('/necromance-opening.html');
   await expect(page.locator('[data-start]')).toBeVisible();
-  let legacy = createNecromanceGame({ worldId: 'OLD_SLUICE_LEGACY_UI', seed: 42, rulesetVersion: NECROMANCE_OPENING_DISCOVERY_VERSION });
-  let seq = 0;
-  const run = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
-    seq++;
-    legacy = applyNecromanceCommand(legacy, { producerId: 'LEGACY', actionSeq: seq, commandId: 'LEG_' + seq, expectedRevision: legacy.revision, operation }).save;
-  };
-  const win = () => {
-    while (legacy.combat && legacy.combat.phase !== 'SETTLED') {
-      const b = legacy.combat;
-      if (b.phase === 'AUTO_PENDING') run({ kind: 'ADVANCE' });
-      else {
-        const hero = legacy.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id;
-        const intent = b.control?.enemyIntent;
-        const abilityId = intent && b.count >= b.control!.interruptImmuneUntil && legacy.inventory.resourcesByOwner[hero].sp >= 18 ? 'NRA_BIND' :
-          intent?.targetId === hero && intent.resolveAt <= b.count + 20 ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK';
-        run({ kind: 'ACT', abilityId, targetId: abilityId === 'NRA_HERO_DEFEND' ? hero : enemy });
+  const clearCollapsed = (rulesetVersion: string, worldId: string) => {
+    let legacy = createNecromanceGame({ worldId, seed: 42, rulesetVersion });
+    let seq = 0;
+    const run = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
+      seq++;
+      legacy = applyNecromanceCommand(legacy, { producerId: 'LEGACY', actionSeq: seq, commandId: 'LEG_' + seq, expectedRevision: legacy.revision, operation }).save;
+    };
+    const win = () => {
+      while (legacy.combat && legacy.combat.phase !== 'SETTLED') {
+        const b = legacy.combat;
+        if (b.phase === 'AUTO_PENDING') run({ kind: 'ADVANCE' });
+        else {
+          const hero = legacy.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id;
+          const intent = b.control?.enemyIntent;
+          const abilityId = intent && b.count >= b.control!.interruptImmuneUntil && legacy.inventory.resourcesByOwner[hero].sp >= 18 ? 'NRA_BIND' :
+            intent?.targetId === hero && intent.resolveAt <= b.count + 20 ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK';
+          run({ kind: 'ACT', abilityId, targetId: abilityId === 'NRA_HERO_DEFEND' ? hero : enemy });
+        }
       }
-    }
-    const opp = legacy.ownership.opportunities.find(o => o.choice === null);
-    if (opp) run({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+      const opp = legacy.ownership.opportunities.find(o => o.choice === null);
+      if (opp) run({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+    };
+    run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win();
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win();
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }); win();
+    run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    return { get: () => legacy, run };
   };
-  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win();
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
-  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win();
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }); win();
-  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
 
-  await restoreRecord(page, { current: encodeNecromanceSave(legacy), generation: 1, backups: [], archives: [] });
+  // 1.7.0 cleared collapsed road save -> enters v2 14-tile board immediately
+  const s17 = clearCollapsed(NECROMANCE_OPENING_DISCOVERY_VERSION, 'OLD_SLUICE_LEGACY_17_UI');
+  await restoreRecord(page, { current: encodeNecromanceSave(s17.get()), generation: 1, backups: [], archives: [] });
   await page.reload();
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.locator('[data-map-destination="OLD_SLUICE"]')).toBeVisible();
   await route(page, 'OLD_SLUICE');
   const sluiceBoard = page.getByRole('region', { name: '旧水門跡の区画タイル' });
+  await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(14);
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('入口');
+  await route(page, 'board-sluice_approach_west');
   await route(page, 'board-sluice_warehouse');
+  await route(page, 'board-sluice_ditch');
+  await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
-  expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).visited).toBe(true);
+  expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
+
+  // 1.8.0 mid-sortie save on 6-tile v1 board -> finishes v1 sortie, then enters 14-tile v2 board at B0 keeping visited tiles
+  const s18 = clearCollapsed(NECROMANCE_OPENING_SLUICE_VERSION, 'OLD_SLUICE_LEGACY_18_MID_UI');
+  s18.run({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE' });
+  s18.run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_warehouse' });
+  await restoreRecord(page, { current: encodeNecromanceSave(s18.get()), generation: 2, backups: [], archives: [] });
+  await page.reload();
+  await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(6);
+  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('用具置場');
+  expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION);
+  await route(page, 'board-sluice_exit');
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'OLD_SLUICE');
+  await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(14);
+  await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('用具置場');
+  expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
 });

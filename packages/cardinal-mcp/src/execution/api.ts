@@ -1,4 +1,5 @@
-import { NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules, validateNecromanceAreaBoard, getAreaBoardContractSnapshot } from '@necromance/cardinal-engine';
+import type { AreaBoardValidationProfile } from '@necromance/cardinal-engine';
 import { projectNecromanceCampaign, projectNecromanceRegionalExpedition } from '@necromance/core-runtime';
 import { NecromanceExecutionRules, NECROMANCE_EXECUTION_REGISTRY, NECROMANCE_EXECUTION_VERSION, NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_VERSION, NecromanceOpeningRules, NecromanceContractError, sha256, canonicalJson } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, predictNecromanceAutonomy, validateNecromanceJson, getNecromanceOpeningProgress, projectNecromanceWorld } from '@necromance/core-runtime';
@@ -24,8 +25,9 @@ export const EXECUTION_TOOLS = [
   { name: 'cardinal_get_necromance_regional_progress', description: 'Replay a regional audit checkpoint and return the local route and package. Does not write a save.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'package', 'expedition', 'moves', 'stateChanged'], additionalProperties: true } },
   { name: 'cardinal_get_necromance_opening_progress', description: 'Replay a normal opening checkpoint and return only current legal actions and known result facts. No narrative package or writes.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'rulesetVersion', 'location', 'complete', 'stateChanged'], additionalProperties: true } },
   { name: 'cardinal_audit_necromance_opening', description: 'Execute normal starting commands, acquisition choices and 0-3 formations through the opening. FULL is 48 deterministic paths; no audit growth or story bake.', inputSchema: schema({ rulesetVersion: { type: 'string', const: NECROMANCE_OPENING_VERSION }, mode: { type: 'string', enum: ['FULL', 'SMOKE'] } }), outputSchema: { type: 'object' as const, required: ['scope', 'trials', 'completedTrials', 'errors', 'checks', 'passed'], additionalProperties: true } },
+  { name: 'cardinal_validate_necromance_area_board', description: 'Validate a versioned area tile board definition for graph integrity, route metrics, branching, mandatory battles and standard area baselines.', inputSchema: schema({ board: { type: 'object' }, profile: { type: 'string', enum: ['STANDARD_AREA', 'LEGACY_COMPAT'] } }), outputSchema: { type: 'object' as const, required: ['valid', 'profile', 'contractVersion', 'standardsVersion', 'areaId', 'boardVersion', 'counts', 'routes', 'distinctBranchCount', 'maxExplorationTilesInSingleSortie', 'mandatoryBattlesBeforeBoss', 'diagnostics'], additionalProperties: true } },
 ];
-export const EXECUTION_RESOURCE_URIS = ['cardinal://necromance-execution/v1/capabilities', 'cardinal://necromance-execution/v1/audit-contract', 'cardinal://necromance-execution/v1/opening-contract', 'cardinal://necromance-execution/v1/story-contract', 'cardinal://necromance-execution/v1/story-package'];
+export const EXECUTION_RESOURCE_URIS = ['cardinal://necromance-execution/v1/capabilities', 'cardinal://necromance-execution/v1/audit-contract', 'cardinal://necromance-execution/v1/opening-contract', 'cardinal://necromance-execution/v1/story-contract', 'cardinal://necromance-execution/v1/story-package', 'cardinal://necromance-execution/v1/area-board-contract'];
 export function executionFailure(code: string, message: string): never { throw new NecromanceContractError({ code, severity: 'ERROR', path: '$', ruleId: 'AUTH-02', relatedIds: [], message, repairHint: 'Use the explicit execution endpoint, matching API/runtime versions and an unmodified new-rules checkpoint.' }); }
 export function executionCapabilities() {
   return { apiVersion: '1.0.0', scope: 'HEADLESS_SUBSET_NOT_GAME_COMPLETION', rulesetVersion: NECROMANCE_EXECUTION_VERSION,
@@ -41,6 +43,7 @@ export function readExecutionResource(uri: string) {
   if (uri === EXECUTION_RESOURCE_URIS[2]) return NecromanceOpeningRules.snapshot();
   if (uri === EXECUTION_RESOURCE_URIS[3]) return necromanceStoryContract();
   if (uri === EXECUTION_RESOURCE_URIS[4]) return NecromanceStoryPackage.registered();
+  if (uri === EXECUTION_RESOURCE_URIS[5]) return getAreaBoardContractSnapshot();
   return executionFailure('UNKNOWN_EXECUTION_RESOURCE', 'Unknown versioned execution resource');
 }
 export function callExecutionTool(name: string, raw: unknown): Record<string, unknown> {
@@ -70,6 +73,10 @@ export function callExecutionTool(name: string, raw: unknown): Record<string, un
     return summarizeNecromanceCombatAudit(auditNecromanceCombat(args.seed as number, args.mode as 'FULL' | 'SMOKE'));
   }
   if (name === 'cardinal_generate_necromance_region') return NecromanceRegionalRules.generate({ generatorVersion: args.generatorVersion, depth: args.depth, seed: args.seed });
+  if (name === 'cardinal_validate_necromance_area_board') {
+    if (!['STANDARD_AREA', 'LEGACY_COMPAT'].includes(args.profile as string)) executionFailure('INVALID_ARGUMENTS', 'Invalid area board validation profile');
+    return validateNecromanceAreaBoard(args.board, args.profile as AreaBoardValidationProfile) as unknown as Record<string, unknown>;
+  }
   const state = decodeNecromanceSave(args.checkpoint);
   if (name === 'cardinal_get_necromance_campaign_progress') return projectNecromanceCampaign(state);
   if (name === 'cardinal_get_necromance_regional_progress') return projectNecromanceRegionalExpedition(state);

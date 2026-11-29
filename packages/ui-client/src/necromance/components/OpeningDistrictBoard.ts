@@ -12,7 +12,8 @@ const itemLabel = { MEDICINE: '携行薬', REMNANT: '研究残滓' };
 export function openingDistrictBoard(board: Board, scenery: string, paused: boolean) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : 263 - row * 47;
+  const gridHeight = maxRow <= 5 ? 290 : 356;
+  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : maxRow <= 5 ? 263 - row * 47 : 326 - row * 48;
   const isSluice = board.areaId === 'OLD_SLUICE';
   const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
@@ -62,8 +63,8 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
       <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
     <div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>
-    <div class="nc-district-grid"${denseBranches ? ' data-district-dense' : ''}>
-      <svg viewBox="0 0 100 290" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
+    <div class="nc-district-grid"${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
+      <svg viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
     </div>
     <div class="nc-district-event" aria-live="polite">
       ${board.observation ? `<p data-district-observation>${esc(board.observation)}${effect ? ` <strong>${esc(effect)}</strong>` : ''}</p>` : ''}

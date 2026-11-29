@@ -1,0 +1,149 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  NECROMANCE_AREA_BOARD_CONTRACT_VERSION,
+  NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
+  NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
+  NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
+  getAreaBoardContractSnapshot,
+  necromanceCollapsedRoadBoardDefinition,
+  necromanceOldSluiceBoardDefinitionV1,
+  necromanceOldSluiceBoardDefinitionV2,
+  validateNecromanceAreaBoard,
+} from '../index.js';
+import type { AreaBoardDefinition } from '../index.js';
+
+test('old sluice v2 passes STANDARD_AREA validation with expected tile counts, routes and branching', () => {
+  const report = validateNecromanceAreaBoard(necromanceOldSluiceBoardDefinitionV2, 'STANDARD_AREA');
+  assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
+  assert.equal(report.contractVersion, NECROMANCE_AREA_BOARD_CONTRACT_VERSION);
+  assert.equal(report.standardsVersion, NECROMANCE_STANDARD_AREA_BOARD_STANDARDS.version);
+  assert.equal(report.areaId, 'OLD_SLUICE');
+  assert.equal(report.boardVersion, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
+  assert.deepEqual(report.counts, {
+    totalTiles: 14,
+    baseTiles: 14,
+    explorationTiles: 11,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 0,
+  });
+  assert.ok(report.distinctBranchCount >= NECROMANCE_STANDARD_AREA_BOARD_STANDARDS.minDistinctBranches);
+  assert.equal(report.maxExplorationTilesInSingleSortie, 5);
+  assert.ok(report.maxExplorationTilesInSingleSortie < report.counts.explorationTiles);
+  assert.equal(report.mandatoryBattlesBeforeBoss.bypassable, false);
+  assert.equal(report.mandatoryBattlesBeforeBoss.minBattlesOnAnyBossPath, 1);
+  assert.equal(report.routes.shortestMaterialExplorationTiles, 4);
+  assert.equal(report.routes.shortestMedicineExplorationTiles, 4);
+  assert.equal(report.routes.shortestBossExplorationTiles, 5);
+  assert.equal(report.routes.longestBossExplorationTiles, 5);
+  assert.deepEqual(report.consecutiveQuietPassThroughs, []);
+});
+
+test('old sluice v1 6-tile board passes LEGACY_COMPAT replay check but reports exact shortfalls under STANDARD_AREA', () => {
+  const legacy = validateNecromanceAreaBoard(necromanceOldSluiceBoardDefinitionV1, 'LEGACY_COMPAT');
+  assert.equal(legacy.valid, true);
+  assert.equal(legacy.boardVersion, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION);
+  assert.deepEqual(legacy.counts, {
+    totalTiles: 6,
+    baseTiles: 6,
+    explorationTiles: 3,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 0,
+  });
+
+  const standard = validateNecromanceAreaBoard(necromanceOldSluiceBoardDefinitionV1, 'STANDARD_AREA');
+  assert.equal(standard.valid, false);
+  const codes = new Set(standard.diagnostics.map(d => d.code));
+  assert.ok(codes.has('EXPLORATION_TILES_TOO_FEW'));
+  assert.ok(codes.has('BOSS_PATH_TOO_SHORT'));
+  assert.ok(codes.has('EARLY_COLLECTION_PATH_TOO_SHORT'));
+  assert.ok(codes.has('MAX_SORTIE_EXPLORATION_TOO_SHORT'));
+});
+
+test('collapsed road separates base, exploration and request tile counts without merging incompatible request states', () => {
+  const report = validateNecromanceAreaBoard(necromanceCollapsedRoadBoardDefinition, 'LEGACY_COMPAT');
+  assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
+  assert.deepEqual(report.counts, {
+    totalTiles: 13,
+    baseTiles: 11,
+    explorationTiles: 8,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 2,
+  });
+  assert.equal(report.maxExplorationTilesInSingleSortie, 4);
+  const snapshot = getAreaBoardContractSnapshot();
+  assert.equal(snapshot.registeredBoards.length, 3);
+});
+
+test('validator rejects structural errors: duplicate ID, undefined neighbor, isolated tile, unreachable exit, key self-lock, bypassable battle and consecutive quiet tiles', () => {
+  // 1. Duplicate ID + undefined neighbor
+  const dupAndUndef: AreaBoardDefinition = {
+    areaId: 'BAD_1', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP',
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['a', 'ghost'] },
+      { id: 'a', label: 'A', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['exit', 'boss'] },
+      { id: 'a', label: 'A2', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['exit'] },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 2, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 2, x: 75, next: [] },
+    ],
+  };
+  const r1 = validateNecromanceAreaBoard(dupAndUndef, 'LEGACY_COMPAT');
+  assert.equal(r1.valid, false);
+  assert.ok(r1.diagnostics.some(d => d.code === 'DUPLICATE_TILE_ID'));
+  assert.ok(r1.diagnostics.some(d => d.code === 'UNDEFINED_NEIGHBOR'));
+
+  // 2. Isolated tile + dead-end branch that cannot reach exit
+  const isolatedAndDeadEnd: AreaBoardDefinition = {
+    areaId: 'BAD_2', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP',
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['branch_ok', 'branch_dead'] },
+      { id: 'branch_ok', label: '通路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 25, next: ['exit', 'boss'], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'branch_dead', label: '行き止まり', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 75, next: [], event: { kind: 'RECORD', label: '記録' } },
+      { id: 'orphan', label: '孤立区画', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 2, x: 50, next: ['exit'], event: { kind: 'RECORD', label: '記録' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 3, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 3, x: 75, next: [] },
+    ],
+  };
+  const r2 = validateNecromanceAreaBoard(isolatedAndDeadEnd, 'LEGACY_COMPAT');
+  assert.equal(r2.valid, false);
+  assert.ok(r2.diagnostics.some(d => d.code === 'ISOLATED_TILE'));
+  assert.ok(r2.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT'));
+
+  // 3. Key self-lock (key is behind the tile that requires that same key)
+  const keySelfLock: AreaBoardDefinition = {
+    areaId: 'BAD_3', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP',
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['locked_door', 'exit'] },
+      { id: 'locked_door', label: '施錠扉', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 75, next: ['key_room'], unlockCondition: { kind: 'KEY', keyId: 'GATE_KEY' } },
+      { id: 'key_room', label: '鍵の部屋', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 2, x: 75, next: ['boss'], grantsKey: 'GATE_KEY' },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 3, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 3, x: 75, next: [] },
+    ],
+  };
+  const r3 = validateNecromanceAreaBoard(keySelfLock, 'LEGACY_COMPAT');
+  assert.equal(r3.valid, false);
+  assert.ok(r3.diagnostics.some(d => d.code === 'KEY_SELF_LOCK'));
+  assert.ok(r3.diagnostics.some(d => d.code === 'ENTRY_CANNOT_REACH_BOSS'));
+
+  // 4. Bypassable required battle + consecutive quiet pass-throughs (mutated from v2)
+  const bypassable = structuredClone(necromanceOldSluiceBoardDefinitionV2) as unknown as {
+    tiles: Array<AreaBoardDefinition['tiles'][number] & { next: string[]; event?: AreaBoardDefinition['tiles'][number]['event'] }>;
+  };
+  // Connect sluice_valve_room (reached without battle via sluice_warehouse) directly to sluice_boss
+  bypassable.tiles.find(t => t.id === 'sluice_valve_room')!.next.push('sluice_boss');
+  // Make two consecutive tiles QUIET
+  bypassable.tiles.find(t => t.id === 'sluice_approach_west')!.event = { kind: 'QUIET', label: '静かな通路' };
+  bypassable.tiles.find(t => t.id === 'sluice_ditch')!.event = { kind: 'QUIET', label: '静かな側溝' };
+  bypassable.tiles.find(t => t.id === 'sluice_valve_room')!.event = { kind: 'QUIET', label: '静かな弁室' };
+  const r4 = validateNecromanceAreaBoard(bypassable, 'STANDARD_AREA');
+  assert.equal(r4.valid, false);
+  assert.equal(r4.mandatoryBattlesBeforeBoss.bypassable, true);
+  assert.ok(r4.diagnostics.some(d => d.code === 'REQUIRED_BATTLE_BYPASSABLE'));
+  assert.ok(r4.diagnostics.some(d => d.code === 'CONSECUTIVE_QUIET_PASS_THROUGH'));
+});
