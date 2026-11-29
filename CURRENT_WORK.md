@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-29。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、[初帰還の拠点](docs/design/necromance-reframe/ui-renewal/hub-journey.md#初帰還と依頼詳細)の依頼詳細を整理し、[水路の救援](docs/design/necromance-reframe/ui-renewal/depth-one-district-board.md#救援個体の強さの比較)の魔狼にHP 1.20倍・攻撃力1.10倍と初撃予兆を採用した。次は深度1の実機試遊で、依頼への気づき、マップ、戦闘中の防護の判断、帰還を確認する。
+更新日: 2026-11-29。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、[初帰還の拠点](docs/design/necromance-reframe/ui-renewal/hub-journey.md#初帰還と依頼詳細)から深度1の[救援と討伐](docs/design/necromance-reframe/ui-renewal/depth-one-district-board.md#兵舎跡の討伐)をそれぞれ受注できるようにした。次はスマホ実機で、二つの依頼の目的地と達成条件を読み分け、進路と戦い方を選べるか確認する。
 
 ## 最新のロードマップと進捗の正本
 

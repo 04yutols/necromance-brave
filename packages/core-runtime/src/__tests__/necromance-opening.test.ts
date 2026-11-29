@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -229,6 +229,69 @@ for (const version of [NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUE
   assert.equal(board().tiles.some(tile => tile.request), false);
   assert.equal(r.s.events.outbox.filter(event => event.kind === 'OPENING_REQUEST_COMPLETED').length, 1);
 });
+test('the barracks request upgrades a returned rescue save and resolves independently', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, rulesetVersion: NECROMANCE_OPENING_RESCUE_VERSION });
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const status = (id: string) => getNecromanceOpeningRequests(r.s).find(request => request.id === id)?.status;
+  const acceptHunt = { kind: 'OPENING_ACCEPT_REQUEST', requestId: Hunt.id } as const;
+  const upgrade = { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_HUNT_VERSION } as const;
+  const finishCombat = () => {
+    r.finishBattle();
+    assert.equal(r.s.combat?.outcome, 'VICTORY');
+    const pending = r.s.ownership.opportunities.find(body => body.choice === null);
+    if (pending) r.send({ kind: 'ACQUIRE', opportunityId: pending.opportunityId, choice: 'PASS' });
+  };
+  const enterBarracks = () => {
+    r.move('D1_ENTRY'); step('wolf'); finishCombat(); step('refuge'); r.send({ kind: 'RECOVER' });
+    step('barracks');
+    if (r.s.combat && r.s.combat.phase !== 'SETTLED') finishCombat();
+  };
+
+  enterBarracks();
+  rejectsUnchanged(r, upgrade, /WORLD_UPGRADE_REQUIRES_B0/);
+  rejectsUnchanged(r, acceptHunt, /OPENING_REQUEST_REQUIRES_BASE/);
+  step('bridge'); step('exit');
+  assert.equal(status(Rescue.id), 'AVAILABLE');
+  assert.equal(status(Hunt.id), undefined);
+  const old = encodeNecromanceSave(r.s);
+  assert.equal(encodeNecromanceSave(decodeNecromanceSave(old)), old);
+  r.send(upgrade);
+  assert.equal(status(Hunt.id), 'AVAILABLE');
+  assert.equal(status(Rescue.id), 'AVAILABLE');
+  assert.equal(getNecromanceOpeningBoard(r.s)?.tiles.some(tile => tile.id === Hunt.tileId), false);
+  const accepted = r.send(acceptHunt);
+  assert.equal(applyNecromanceCommand(r.s, accepted).save, r.s);
+  rejectsUnchanged(r, acceptHunt, /OPENING_REQUEST_UNAVAILABLE/);
+  assert.equal(status(Rescue.id), 'AVAILABLE');
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: Rescue.id });
+
+  enterBarracks();
+  const normal = R.encounter(1, Hunt.encounter.speciesId, Hunt.encounter.rank);
+  step(Hunt.tileId);
+  assert.deepEqual(r.s.combat?.definition, { ...normal, maxHp: Math.floor(normal.maxHp * 14 / 10), atk: Math.floor(normal.atk * 115 / 100) });
+  assert.equal(r.s.combat?.control?.objective, 'DEFEAT');
+  assert.equal(r.s.combat?.participants.some(actor => actor.role === 'RESCUE'), false);
+  const enemy = r.s.combat!.participants.find(actor => actor.role === 'ENEMY')!;
+  r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+  r.send({ kind: 'ADVANCE' });
+  assert.equal(r.s.combat?.control?.enemyIntent?.targetId, r.s.identity.protagonistId);
+  r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  r.send({ kind: 'RETREAT' }); r.send({ kind: 'RETURN' });
+  assert.equal(status(Hunt.id), 'ACCEPTED');
+  assert.equal(status(Rescue.id), 'ACCEPTED');
+
+  enterBarracks(); step(Hunt.tileId); finishCombat();
+  assert.equal(status(Hunt.id), 'COMPLETED');
+  assert.equal(status(Rescue.id), 'ACCEPTED');
+  assert.equal(getNecromanceOpeningBoard(r.s)?.observation, Hunt.completionText);
+  step('exit');
+  assert.deepEqual(projectNecromanceResults(r.s).journeys.at(-1)?.completedRequests, [Hunt.title]);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+  assert.equal(getNecromanceOpeningBoard(r.s)?.tiles.some(tile => tile.id === Hunt.tileId), false);
+  assert.equal(getNecromanceOpeningBoard(r.s)?.tiles.some(tile => tile.id === Rescue.tileId), true);
+});
+
 test('route gates and exact operations reject teleportation, unqualified encounters and forged story fields', () => {
   const r = new Run(); rejectsUnchanged(r, { kind: 'OPENING_MOVE', destinationId: 'D1_GATE' }, /ROUTE_NOT_CONNECTED/);
   rejectsUnchanged(r, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' }, /STORY_PREREQUISITE_REQUIRED/);

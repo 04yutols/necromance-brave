@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOpeningBoard, getNecromanceOpeningRequest } from '@necromance/core-runtime';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests } from '@necromance/core-runtime';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
 test('normal opening uses the district board, enters combat and opens the deepest tile during the second sortie', async ({ page }, info) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_RESCUE_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_HUNT_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -157,7 +157,7 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await expect(request.getByRole('button', { name: '受注する' })).toBeVisible();
   expect(await raw(page)).toBe(beforeRequest);
   await page.screenshot({ path: info.outputPath('rescue-details-before-acceptance.png') });
-  await commit(page, '[data-run="opening-request-accept"]');
+  await commit(page, '[data-run="opening-request-accept-NBQ_CANAL_RESCUE_1"]');
   await expect(request).toContainText('受注済み');
   await expect(request).toContainText('崩れた水門');
   const afterRequest = await raw(page);
@@ -210,4 +210,124 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await route(page, 'D1_ENTRY');
   await expect(tiles).toHaveCount(11);
   await expect(sluice).toHaveCount(0);
+});
+
+test('a rescue save switches to the hunt rules only on reload at base and archives the original', async ({ page }) => {
+  await page.goto('/necromance-opening.html');
+  await expect(page.locator('[data-start]')).toBeVisible();
+  const initial = createNecromanceGame({ worldId: 'RESCUE_HUNT_UPGRADE', seed: 42, rulesetVersion: NECROMANCE_OPENING_RESCUE_VERSION });
+  const command = { producerId: 'PLAYER', actionSeq: 1, commandId: 'OLD_ENTRY', expectedRevision: initial.revision,
+    operation: { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' } } as const;
+  const away = applyNecromanceCommand(initial, command).save;
+  const awayRaw = encodeNecromanceSave(away);
+  await restoreRecord(page, { current: awayRaw, generation: 3, backups: [], archives: [] });
+  await page.reload();
+  await expect(page.locator('[data-route-choice="board-wolf"]')).toBeVisible();
+  expect(await raw(page)).toBe(awayRaw);
+
+  const returned = applyNecromanceCommand(away, { producerId: 'PLAYER', actionSeq: 2, commandId: 'OLD_RETURN',
+    expectedRevision: away.revision, operation: { kind: 'RETURN' } }).save;
+  const baseRaw = encodeNecromanceSave(returned);
+  await restoreRecord(page, { current: baseRaw, generation: 4, backups: [], archives: [] });
+  await page.reload();
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
+  const migrated = decodeNecromanceSave(await raw(page));
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_HUNT_VERSION);
+  expect(migrated.worldId).toBe(initial.worldId);
+  expect(migrated.receipts.commands.slice(0, returned.receipts.commands.length)).toEqual(returned.receipts.commands);
+  expect((await record(page)).archives).toEqual([expect.objectContaining({ raw: baseRaw })]);
+});
+
+test('the barracks hunt and canal rescue can coexist and finish independently', async ({ page }, info) => {
+  test.setTimeout(150_000);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await start(page);
+  const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
+  const hunt = page.getByRole('region', { name: '兵舎跡の討伐', exact: true });
+  const rescue = page.getByRole('region', { name: '水路の救援', exact: true });
+  const buyHunt = page.getByRole('button', { name: /兵舎跡の討伐.*新着依頼/ });
+  const buyRescue = page.getByRole('button', { name: /水路の救援.*新着依頼/ });
+  const endBattle = async () => {
+    const { combat } = await state(page);
+    if (!combat || combat.phase === 'SETTLED') return;
+    await finish(page);
+    const body = (await state(page)).ownership.opportunities.find(op => op.choice === null);
+    if (body) await route(page, body.opportunityId + '_PASS');
+  };
+  const enterRefuge = async () => {
+    if (!await page.locator('[data-map-level="region"]').count()) await tab(page, 'explore').click();
+    await route(page, 'D1_ENTRY'); await route(page, 'board-wolf'); await endBattle();
+    await route(page, 'board-refuge');
+  };
+
+  await enterRefuge();
+  await category(page, 'training');
+  await commit(page, '[data-run="train-hero"]');
+  await commit(page, '[data-run="equip-hero"]');
+  await tab(page, 'explore').click();
+  await route(page, 'board-wagon'); await route(page, 'board-cistern'); await route(page, 'board-exit');
+  await expect(buyRescue).toBeVisible();
+  await expect(buyHunt).toHaveCount(0);
+
+  await enterRefuge();
+  await route(page, 'board-barracks'); await endBattle();
+  await expect(board.locator('[data-district-tile="armory"]')).toHaveCount(0);
+  expect(getNecromanceOpeningRequests(await state(page)).map(request => request.title)).toEqual(['水路の救援']);
+  await route(page, 'board-bridge'); await route(page, 'board-exit');
+  await expect(buyHunt).toBeInViewport({ ratio: 1 });
+  await expect(buyRescue).toBeInViewport({ ratio: 1 });
+  await page.screenshot({ path: info.outputPath('two-new-requests-320.png') });
+  const beforeDetails = await raw(page);
+  await buyHunt.click();
+  await expect(hunt.getByRole('heading')).toBeFocused();
+  await expect(hunt).toContainText('兵舎跡から「武器庫跡」へ向かう。');
+  await expect(hunt).toContainText('武器庫跡にいる魔物を倒す。');
+  expect(await raw(page)).toBe(beforeDetails);
+  await commit(page, `[data-run="opening-request-accept-${necromanceBarracksHuntRules.id}"]`);
+  await expect(hunt).toContainText('受注済み');
+  await expect(rescue).toContainText('受注可能');
+  await commit(page, '[data-run="opening-request-accept-NBQ_CANAL_RESCUE_1"]');
+  await hunt.getByRole('button', { name: '行き先をマップで見る' }).click();
+  const map = page.getByRole('region', { name: '選んだ行き先' });
+  await expect(map).toContainText('行き先 武器庫跡');
+  await expect(map).toContainText('行き先 崩れた水門');
+
+  await enterRefuge();
+  await expect(board.locator('[data-district-request]')).toHaveCount(2);
+  await expect(board.locator('[data-district-tile]')).toHaveCount(13);
+  await route(page, 'board-barracks'); await endBattle();
+  const dense = board.locator('[data-district-compact]');
+  const fits = await dense.evaluateAll(elements => {
+    const rectangles = elements.map(element => element.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+    return rectangles.length === 5 && rectangles.every((rect, index) => rect.width >= 44 && rect.height >= 44 &&
+      (index === 0 || rectangles[index - 1].right <= rect.left));
+  });
+  expect(fits).toBe(true);
+  await expect(board.getByRole('button', { name: /武器庫跡.*未確認/ })).toBeVisible();
+  await expect(board.locator('button[data-route-choice="board-sluice"]')).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('two-request-branches-320.png') });
+
+  const entered = await route(page, 'board-armory');
+  expect(entered.combat?.definition).toMatchObject({ speciesId: 'NRS_SHELL', maxHp: 644, atk: 155 });
+  expect(entered.combat?.control?.objective).toBe('DEFEAT');
+  const enemy = entered.combat!.participants.find(actor => actor.role === 'ENEMY')!;
+  await commit(page, await battleCommandSelector(page, 'NRA_HERO_ATTACK', enemy.id));
+  await expect(page.locator('[data-intent-target]')).toHaveText('主人公');
+  await expect(page.locator('[data-rescue-objective]')).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('hunt-windup-320.png') });
+  await endBattle();
+  await expect(board.locator('[data-district-observation]')).toContainText('魔物を討伐した');
+  await route(page, 'board-exit');
+  const result = page.getByRole('region', { name: '冒険リザルト' });
+  await expect(result.locator('[data-result-request]')).toHaveText('依頼完了「兵舎跡の討伐」');
+  await page.reload();
+  expect(getNecromanceOpeningRequests(decodeNecromanceSave(await raw(page))).map(request => request.status)).toEqual(['ACCEPTED', 'COMPLETED']);
+
+  await enterRefuge();
+  await expect(board.locator('[data-district-tile="armory"]')).toHaveCount(0);
+  await route(page, 'board-canal'); await endBattle();
+  await route(page, 'board-sluice'); await endBattle();
+  await route(page, 'board-exit');
+  await expect(result.locator('[data-result-request]')).toHaveText('依頼完了「水路の救援」');
+  expect(getNecromanceOpeningRequests(decodeNecromanceSave(await raw(page))).map(request => request.status)).toEqual(['COMPLETED', 'COMPLETED']);
 });

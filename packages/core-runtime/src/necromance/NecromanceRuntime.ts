@@ -9,10 +9,10 @@ import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, execu
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage,
-  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
   NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
   necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
-import type { NecromanceStats18, necromanceCanalRescueCombatRules } from '@necromance/cardinal-engine';
+import type { NecromanceStats18, OpeningEncounterTuning } from '@necromance/cardinal-engine';
 import type { NecromanceSave, NewNecromanceGame, Command, CommandResult, Operation, Participant, GrowthReceipt } from './NecromanceState.js';
 import { fail, exact, integer, identifier, member, strictJson, digest } from './NecromanceValidation.js';
 export const stableId = (domain: string, ...parts: (string | number)[]) => 'N_' + domain + '_' + sha256(canonicalJson(parts)).slice(0, 32);
@@ -202,6 +202,14 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (from === NECROMANCE_OPENING_RESCUE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_HUNT_VERSION) {
+        if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
+        if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE');
+        noPending(s);
+        if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+        s.rules = Rules.binding(op.rulesetVersion);
+        break;
+      }
       if (isNecromanceOpeningFlowVersion(op.rulesetVersion) &&
         (from === NECROMANCE_OPENING_BOARD_VERSION || from === NECROMANCE_OPENING_CYCLE_VERSION)) {
         if (from === NECROMANCE_OPENING_CYCLE_VERSION && !atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
@@ -409,8 +417,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     }
   }
 }
-function beginNecromanceEncounter(s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>,
-  tuning?: typeof necromanceCanalRescueCombatRules) {
+function beginNecromanceEncounter(s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>, tuning?: OpeningEncounterTuning) {
   const hero = s.identity.protagonistId;
   if (s.expedition.location !== 'FIELD' || s.combat && s.combat.phase !== 'SETTLED') fail('ENCOUNTER_UNAVAILABLE'); noPending(s);
   const definition = Rules.encounter(s.expedition.depth, op.speciesId, op.rank, tuning);

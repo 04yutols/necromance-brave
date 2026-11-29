@@ -4,7 +4,7 @@ import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory, hasEquipmentSystem, actorStats18 } from './NecromanceRuntime.js';
-import { openingRescueCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
+import { openingEncounterCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
 const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', 'NB-NARRATIVE-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(s.rules.rulesetVersion) || isNecromanceWorldVersion(s.rules.rulesetVersion);
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
 export const initialTraining = () => ({ learned: ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'], lessonResults: [] as string[], loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout });
@@ -248,7 +248,7 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
     const rng = new SeededPRNG(s.identity.prngStates.combat), rescue = b.participants.find(p => p.role === 'RESCUE');
     const targets = b.participants.filter(p => p.role !== 'ENEMY' && alive(s, p.id)).sort((a, z) => a.tieKey - z.tieKey);
     const target = rescue ?? targets[rng.nextInt(0, targets.length - 1)];
-    const openingWindup = actor.opportunitySeq === 1 && openingRescueCombatRules(s, s.story?.encounters[b.encounterId]?.definitionId)?.firstAttackWindup;
+    const openingWindup = actor.opportunitySeq === 1 && openingEncounterCombatRules(s, s.story?.encounters[b.encounterId]?.definitionId)?.firstAttackWindup;
     const heavy = openingWindup || b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0;
     const kind = ctrl.hazard !== 'NONE' && actor.opportunitySeq % 2 === 1 ? 'HEX' : 'HEAVY';
     s.identity.prngStates.combat = rng.getState();

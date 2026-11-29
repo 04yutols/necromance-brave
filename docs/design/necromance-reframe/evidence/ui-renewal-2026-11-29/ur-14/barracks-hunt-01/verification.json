@@ -1,0 +1,227 @@
+{
+  "scope": "DEPTH_ONE_BARRACKS_HUNT_AND_INDEPENDENT_REQUESTS",
+  "rulesetVersion": "NB-SUPPLY-CONTACT-1.6.0",
+  "rulesDigest": "58cc743ca4e7ee5a49f32db497fa3ca6c762e004bcb1fa9a7ade0454b927e724",
+  "basedOnCommit": "e95257e2d8b3150d1e48a98fe1d4133ab07452aa",
+  "previousRulesDigests": {
+    "NB-SUPPLY-CONTACT-1.4.0": "c9f145edf37a5a54d59aa5033631eedd3293e9e5b6ea2de2d703f633237fd71a",
+    "NB-SUPPLY-CONTACT-1.5.0": "9722268fc3a4c816c4405888e0766c036eab98ae38976acee33d09e815ac44cf"
+  },
+  "stats": {
+    "normal": {
+      "hp": 460,
+      "attack": 135
+    },
+    "quest": {
+      "hp": 644,
+      "attack": 155
+    }
+  },
+  "audit": {
+    "scope": "VERSIONED_BARRACKS_HUNT_FROM_NORMAL_START_NOT_HUMAN_PLAY",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      42
+    ],
+    "trials": 288,
+    "wins": 288,
+    "sameCheckpointGroups": 96,
+    "failedRecruitmentCases": [
+      {
+        "seed": 1,
+        "trained": false
+      },
+      {
+        "seed": 1,
+        "trained": true
+      },
+      {
+        "seed": 15,
+        "trained": false
+      },
+      {
+        "seed": 15,
+        "trained": true
+      }
+    ],
+    "output": "dist/necromance-verification/ur14-barracks-hunt-audit-20261129",
+    "resultSha256": "d1fcd1b5fccb198f24b34c0d42bee162822998680c647291a8bbe50ff8f0afd2",
+    "summaries": [
+      {
+        "key": "false/0/ATTACK",
+        "trials": 25,
+        "victories": 25,
+        "meanHeroDamageTaken": 297.2,
+        "minEndingHp": 331,
+        "meanHeroOpportunities": 6,
+        "meanPrevented": 0,
+        "meanSpSpent": 0
+      },
+      {
+        "key": "false/0/GUARD",
+        "trials": 25,
+        "victories": 25,
+        "meanHeroDamageTaken": 143.08,
+        "minEndingHp": 491,
+        "meanHeroOpportunities": 7,
+        "meanPrevented": 292.92,
+        "meanSpSpent": 0
+      },
+      {
+        "key": "false/0/INTERRUPT",
+        "trials": 25,
+        "victories": 25,
+        "meanHeroDamageTaken": 1,
+        "minEndingHp": 641,
+        "meanHeroOpportunities": 8,
+        "meanPrevented": 296.2,
+        "meanSpSpent": 12
+      },
+      {
+        "key": "false/1/ATTACK",
+        "trials": 23,
+        "victories": 23,
+        "meanHeroDamageTaken": 192.96,
+        "minEndingHp": 330,
+        "meanHeroOpportunities": 5,
+        "meanPrevented": 0,
+        "meanSpSpent": 48
+      },
+      {
+        "key": "false/1/GUARD",
+        "trials": 23,
+        "victories": 23,
+        "meanHeroDamageTaken": 0.65,
+        "minEndingHp": 641,
+        "meanHeroOpportunities": 5,
+        "meanPrevented": 189.91,
+        "meanSpSpent": 55.83
+      },
+      {
+        "key": "false/1/INTERRUPT",
+        "trials": 23,
+        "victories": 23,
+        "meanHeroDamageTaken": 0.48,
+        "minEndingHp": 641,
+        "meanHeroOpportunities": 5.48,
+        "meanPrevented": 142.7,
+        "meanSpSpent": 72
+      },
+      {
+        "key": "true/0/ATTACK",
+        "trials": 25,
+        "victories": 25,
+        "meanHeroDamageTaken": 293.84,
+        "minEndingHp": 329,
+        "meanHeroOpportunities": 4,
+        "meanPrevented": 0,
+        "meanSpSpent": 60
+      },
+      {
+        "key": "true/0/GUARD",
+        "trials": 25,
+        "victories": 25,
+        "meanHeroDamageTaken": 1,
+        "minEndingHp": 641,
+        "meanHeroOpportunities": 5,
+        "meanPrevented": 298.2,
+        "meanSpSpent": 60
+      },
+      {
+        "key": "true/0/INTERRUPT",
+        "trials": 25,
+        "victories": 25,
+        "meanHeroDamageTaken": 51.44,
+        "minEndingHp": 492,
+        "meanHeroOpportunities": 8.36,
+        "meanPrevented": 292.84,
+        "meanSpSpent": 89
+      },
+      {
+        "key": "true/1/ATTACK",
+        "trials": 23,
+        "victories": 23,
+        "meanHeroDamageTaken": 142.35,
+        "minEndingHp": 331,
+        "meanHeroOpportunities": 3,
+        "meanPrevented": 0,
+        "meanSpSpent": 84.65
+      },
+      {
+        "key": "true/1/GUARD",
+        "trials": 23,
+        "victories": 23,
+        "meanHeroDamageTaken": 0.48,
+        "minEndingHp": 641,
+        "meanHeroOpportunities": 4,
+        "meanPrevented": 296.04,
+        "meanSpSpent": 98.22
+      },
+      {
+        "key": "true/1/INTERRUPT",
+        "trials": 23,
+        "victories": 23,
+        "meanHeroDamageTaken": 0.65,
+        "minEndingHp": 641,
+        "meanHeroOpportunities": 6,
+        "meanPrevented": 295.22,
+        "meanSpSpent": 149
+      }
+    ]
+  },
+  "pending": [
+    "PHYSICAL_DEVICE_AND_HUMAN_PLAYTEST"
+  ],
+  "browserEvidence": {
+    "chromiumRegression": {
+      "passed": 5,
+      "output": "dist/necromance-verification/ur14-barracks-hunt-chromium-20261129"
+    },
+    "chromiumFinal": {
+      "passed": 2,
+      "output": "dist/necromance-verification/ur14-barracks-hunt-final-chromium-20261129"
+    },
+    "webkitFinal": {
+      "passed": 2,
+      "output": "dist/necromance-verification/ur14-barracks-hunt-final-webkit-20261129"
+    },
+    "viewport": [
+      320,
+      568
+    ],
+    "covered": [
+      "separate unlock and accept",
+      "five non-overlapping 44px hit areas",
+      "first attack windup",
+      "both completions and saved results",
+      "preserve active old sortie and archive on upgrade at base"
+    ]
+  },
+  "runtimeAndApiTests": {
+    "passed": 35,
+    "failed": 0
+  }
+}

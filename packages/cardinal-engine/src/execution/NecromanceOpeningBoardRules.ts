@@ -2,7 +2,7 @@ import type { OpeningSiteId } from './NecromanceOpeningRules.js';
 import { NecromanceOpeningRules } from './NecromanceOpeningRules.js';
 
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
-  'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice';
+  'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory';
 type EncounterId = 'NBO_ENCOUNTER_SHELL' | 'NBO_ENCOUNTER_WISP';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
@@ -37,7 +37,7 @@ export const necromanceOpeningBoardRules = {
       events: [{ kind: 'SUPPLIES', label: '点検棚の備品箱' }, { kind: 'SUPPLIES', label: '点検棚の備品箱' }] },
     exit: { label: '街道出口', siteId: 'B0', row: 5, x: 31, next: [] },
     deepest: { label: '最奥', siteId: 'D1_GATE', row: 5, x: 69, next: [] },
-  } satisfies Record<Exclude<OpeningBoardTileId, 'sluice'>, Tile>,
+  } satisfies Record<Exclude<OpeningBoardTileId, 'sluice' | 'armory'>, Tile>,
 } as const;
 
 export const necromanceOpeningRequestRules = {
@@ -53,13 +53,37 @@ export const necromanceOpeningRequestRules = {
 
 export const necromanceCanalRescueCombatRules = { hpBps: 12000, attackBps: 11000, firstAttackWindup: true } as const;
 
+export const necromanceBarracksHuntRules = {
+  id: 'NBQ_BARRACKS_HUNT_1',
+  title: '兵舎跡の討伐',
+  entryFrom: 'barracks',
+  tileId: 'armory',
+  tile: { label: '武器庫跡', siteId: 'D1_SIDE_SHELL', row: 4, x: 30, next: ['exit', 'deepest'] } satisfies Tile,
+  encounter: { id: 'NBO_ENCOUNTER_BARRACKS_HUNT', siteId: 'D1_SIDE_SHELL', speciesId: 'NRS_SHELL', rank: 'NORMAL',
+    origin: 'ECOLOGICAL_MONSTER', eventId: null, once: false, requires: ['NBO_STREET_SURVEYED'], objective: 'DEFEAT', hazard: 'NONE' },
+  combat: { hpBps: 14000, attackBps: 11500, firstAttackWindup: true },
+  brief: '兵舎跡の奥に、大きな甲殻の魔物が居座っている。',
+  objectiveText: '武器庫跡にいる魔物を倒す。',
+  completionText: '武器庫跡に居座っていた魔物を討伐した。',
+} as const;
+
+export const openingBoardRequests = [
+  { ...necromanceOpeningRequestRules, brief: '崩落街道の水路に取り残された人がいる。',
+    objectiveText: '避難者を守り、魔物を退ける。', completionText: '水門に取り残されていた人を救助した。' },
+  necromanceBarracksHuntRules,
+] as const;
+export type OpeningBoardRequest = typeof openingBoardRequests[number];
+export type OpeningEncounterTuning = typeof necromanceCanalRescueCombatRules | typeof necromanceBarracksHuntRules.combat;
+
 export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = {
-  ...necromanceOpeningBoardRules.tiles, [necromanceOpeningRequestRules.tileId]: necromanceOpeningRequestRules.tile,
+  ...necromanceOpeningBoardRules.tiles,
+  [necromanceOpeningRequestRules.tileId]: necromanceOpeningRequestRules.tile,
+  [necromanceBarracksHuntRules.tileId]: necromanceBarracksHuntRules.tile,
 };
 
 export function openingEncounterDefinition(id: string) {
-  const request = necromanceOpeningRequestRules.encounter;
-  return id === request.id ? structuredClone(request) : NecromanceOpeningRules.encounter(id);
+  const request = openingBoardRequests.find(request => request.encounter.id === id);
+  return request ? structuredClone(request.encounter) : NecromanceOpeningRules.encounter(id);
 }
 
 export const necromanceOpeningFlowRules = {
