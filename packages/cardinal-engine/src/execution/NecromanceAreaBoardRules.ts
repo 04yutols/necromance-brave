@@ -154,11 +154,28 @@ interface SortieState {
 
 const VALID_ROLES: ReadonlySet<string> = new Set(['ENTRY', 'EXPLORATION', 'EXIT', 'BOSS', 'REQUEST']);
 
+function isValidEncounterRef(ref: unknown, expectedId: string): boolean {
+  if (!ref || typeof ref !== 'object' || Array.isArray(ref)) return false;
+  const candidate = ref as Record<string, unknown>;
+  if (candidate.id !== expectedId) return false;
+  if (typeof candidate.speciesId !== 'string' || !candidate.speciesId) return false;
+  if (candidate.rank !== 'NORMAL' && candidate.rank !== 'ELITE') return false;
+  if (candidate.combat !== undefined) {
+    if (!candidate.combat || typeof candidate.combat !== 'object' || Array.isArray(candidate.combat)) return false;
+    const combat = candidate.combat as Record<string, unknown>;
+    if (typeof combat.hpBps !== 'number' || !Number.isFinite(combat.hpBps) || combat.hpBps <= 0) return false;
+    if (typeof combat.attackBps !== 'number' || !Number.isFinite(combat.attackBps) || combat.attackBps <= 0) return false;
+  }
+  return true;
+}
+
 function hasRegisteredEncounter(definition: AreaBoardDefinition, encounterId: string): boolean {
-  if (definition.encounters && typeof definition.encounters === 'object' && Object.hasOwn(definition.encounters, encounterId)) return true;
+  if (definition.encounters && typeof definition.encounters === 'object' && !Array.isArray(definition.encounters) && Object.hasOwn(definition.encounters, encounterId)) {
+    return isValidEncounterRef((definition.encounters as Record<string, unknown>)[encounterId], encounterId);
+  }
   try {
-    openingEncounterDefinition(encounterId);
-    return true;
+    const resolved = openingEncounterDefinition(encounterId);
+    return isValidEncounterRef(resolved, encounterId);
   } catch {
     return false;
   }
@@ -368,6 +385,7 @@ export function validateNecromanceAreaBoard(
     if (tile.unlockCondition?.kind === 'CLUES') hasClueGate = true;
   }
 
+  const bossReturnsToExit = def.bossDefeatReturnsToExit !== false;
   const exploreReachableInState = (state: SortieState, clueCount: number) => {
     const visitedNodes = new Map<string, { readonly tileId: string; readonly keys: ReadonlySet<string> }>();
     if (!entry) return visitedNodes;
@@ -379,7 +397,7 @@ export function validateNecromanceAreaBoard(
       const { tileId, keys } = queue.shift()!;
       const cur = byId.get(tileId);
       if (!cur || !Array.isArray(cur.next)) continue;
-      if (cur.role === 'EXIT' || cur.role === 'BOSS') continue;
+      if (cur.role === 'EXIT' || (cur.role === 'BOSS' && bossReturnsToExit)) continue;
       for (const nxtId of cur.next) {
         if (typeof nxtId !== 'string') continue;
         const nxt = byId.get(nxtId);
@@ -443,21 +461,24 @@ export function validateNecromanceAreaBoard(
   const sortieStates: SortieState[] = [];
   if (entry && !cycleFound) {
     const requiredClues = def.requiredClues ?? 0;
+    const canUnlockClues = hasClueGate && obtainableClues.size >= requiredClues;
     sortieStates.push({ label: 'BASE', unlockedClues: !hasClueGate, activeRequestId: null });
-    if (hasClueGate && obtainableClues.size >= requiredClues) {
+    if (canUnlockClues) {
       sortieStates.push({ label: 'CLUES_UNLOCKED', unlockedClues: true, activeRequestId: null });
     }
     for (const requestId of allRequestIds) {
-      sortieStates.push({
-        label: `REQUEST:${requestId}`,
-        unlockedClues: !hasClueGate || obtainableClues.size >= requiredClues,
-        activeRequestId: requestId,
-      });
+      if (hasClueGate) {
+        sortieStates.push({ label: `REQUEST:${requestId}:BASE`, unlockedClues: false, activeRequestId: requestId });
+        if (canUnlockClues) {
+          sortieStates.push({ label: `REQUEST:${requestId}:CLUES_UNLOCKED`, unlockedClues: true, activeRequestId: requestId });
+        }
+      } else {
+        sortieStates.push({ label: `REQUEST:${requestId}`, unlockedClues: true, activeRequestId: requestId });
+      }
     }
   }
 
-  // 7. Exact per-sortie dead-end / exit reachability check (with exact heldKeys and activeRequestId!)
-  const bossReturnsToExit = def.bossDefeatReturnsToExit !== false;
+  // 7. Exact per-sortie dead-end / exit reachability check (with exact heldKeys, clue state, and activeRequestId!)
   if (entry && !cycleFound) {
     const clueCount = obtainableClues.size;
     const deadEndIds = new Set<string>();
@@ -471,7 +492,7 @@ export function validateNecromanceAreaBoard(
         const tile = byId.get(tileId);
         if (!tile) return false;
         if (tile.role === 'EXIT') { canExitMemo.set(nodeKey, true); return true; }
-        if (tile.role === 'BOSS') { canExitMemo.set(nodeKey, bossReturnsToExit); return bossReturnsToExit; }
+        if (tile.role === 'BOSS' && bossReturnsToExit) { canExitMemo.set(nodeKey, true); return true; }
         visiting.add(nodeKey);
         let ok = false;
         if (Array.isArray(tile.next)) {
@@ -493,7 +514,7 @@ export function validateNecromanceAreaBoard(
 
       for (const { tileId, keys } of reachableNodes.values()) {
         const tile = byId.get(tileId);
-        if (!tile || tile.role === 'EXIT' || tile.role === 'BOSS') continue;
+        if (!tile || tile.role === 'EXIT' || (tile.role === 'BOSS' && bossReturnsToExit)) continue;
         if (!checkExitInState(tileId, keys, new Set())) {
           deadEndIds.add(tileId);
         }
@@ -501,7 +522,7 @@ export function validateNecromanceAreaBoard(
     }
     if (deadEndIds.size > 0) {
       const deadEnds = [...deadEndIds];
-      err('DEAD_END_UNREACHABLE_EXIT', `Tiles cannot reach any EXIT (or BOSS) with the keys/request state available on that sortie: ${deadEnds.join(', ')}.`, deadEnds);
+      err('DEAD_END_UNREACHABLE_EXIT', `Tiles cannot reach any EXIT (or BOSS) with the keys/clues/request state available on that sortie: ${deadEnds.join(', ')}.`, deadEnds);
     }
   }
 

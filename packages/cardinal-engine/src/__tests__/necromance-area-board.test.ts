@@ -214,3 +214,50 @@ test('validator rejects boss-only exit key trapping material branch, incompatibl
   assert.equal(rNull.valid, false);
   assert.ok(rNull.diagnostics.some(d => d.code === 'INVALID_TILE'));
 });
+
+test('validator rejects pre-clue request trapped behind clue-gated exit, boss without return when bossDefeatReturnsToExit is false, and null boss encounter definition', () => {
+  // 1. Request tile reachable before clues are unlocked, but its only exit requires clues
+  const requestBeforeClueExit: AreaBoardDefinition = {
+    areaId: 'BAD_REQ_CLUE_EXIT', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP', requiredClues: 1,
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['clue_tile', 'req_tile'] },
+      { id: 'clue_tile', label: '手掛かり', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 25, next: ['exit', 'boss'], grantsClue: 'CLUE_1', event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'req_tile', label: '依頼区画', role: 'REQUEST', siteId: 'D1_SIDE_WISP', row: 1, x: 75, next: ['clue_exit'], unlockCondition: { kind: 'REQUEST', requestId: 'REQ_1' }, event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'clue_exit', label: '手掛かり帰路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 2, x: 75, next: ['exit'], unlockCondition: { kind: 'CLUES', count: 1 }, event: { kind: 'RECORD', label: '記録' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 3, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 3, x: 75, next: [], unlockCondition: { kind: 'CLUES', count: 1 }, event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+    ],
+  };
+  const rReqClue = validateNecromanceAreaBoard(requestBeforeClueExit, 'LEGACY_COMPAT');
+  assert.equal(rReqClue.valid, false);
+  assert.ok(rReqClue.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT' && d.tileIds?.includes('req_tile')));
+
+  // 2. bossDefeatReturnsToExit: false and BOSS has no path to EXIT -> rejected; with explicit next: ['exit'] -> accepted
+  const bossNoReturn: AreaBoardDefinition = {
+    areaId: 'BAD_BOSS_NO_RETURN', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP',
+    bossDefeatReturnsToExit: false,
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['fight'] },
+      { id: 'fight', label: '水路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['exit', 'boss'], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 2, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 2, x: 75, next: [], event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+    ],
+  };
+  const rBossNoRet = validateNecromanceAreaBoard(bossNoReturn, 'LEGACY_COMPAT');
+  assert.equal(rBossNoRet.valid, false);
+  assert.ok(rBossNoRet.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT' && d.tileIds?.includes('boss')));
+
+  const bossExplicitReturn = structuredClone(bossNoReturn) as unknown as { tiles: Array<{ id: string; next: string[] }> };
+  bossExplicitReturn.tiles.find(t => t.id === 'boss')!.next.push('exit');
+  const rBossExplicit = validateNecromanceAreaBoard(bossExplicitReturn, 'LEGACY_COMPAT');
+  assert.equal(rBossExplicit.valid, true, JSON.stringify(rBossExplicit.diagnostics));
+
+  // 3. Boss encounter ID registered in encounters map with null definition -> rejected with INVALID_ENCOUNTER_REF
+  const nullBossEncounter = structuredClone(necromanceOldSluiceBoardDefinitionV2) as unknown as {
+    encounters: Record<string, unknown>;
+  };
+  nullBossEncounter.encounters.NBO_ENCOUNTER_SLUICE_BOSS = null;
+  const rNullEnc = validateNecromanceAreaBoard(nullBossEncounter, 'STANDARD_AREA');
+  assert.equal(rNullEnc.valid, false);
+  assert.ok(rNullEnc.diagnostics.some(d => d.code === 'INVALID_ENCOUNTER_REF' && d.tileIds?.includes('sluice_boss')));
+});
