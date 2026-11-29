@@ -1,4 +1,4 @@
-import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -357,10 +357,10 @@ async function load(restoreFocus = false, backupIndex?: number) {
     if (loaded?.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION) {
       await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION }));
       loaded = store.snapshot();
-    } else if (loaded?.rules.rulesetVersion === NECROMANCE_OPENING_RESCUE_VERSION && atDepartureHub(loaded) &&
+    } else if (loaded && [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION].includes(loaded.rules.rulesetVersion) && atDepartureHub(loaded) &&
       (!loaded.combat || loaded.combat.phase === 'SETTLED') && !loaded.world?.manualPause && !loaded.presentation?.narrative?.cursor &&
       !loaded.ownership.opportunities.some(opportunity => opportunity.choice === null)) {
-      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_HUNT_VERSION }));
+      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_DISCOVERY_VERSION }));
       loaded = store.snapshot();
     }
     delete values.mapDestination;
@@ -449,7 +449,7 @@ async function commit(operation?: Operation) {
       entryState = 'starting';
       render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_HUNT_VERSION });
+      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_DISCOVERY_VERSION });
       entryState = 'ready';
       tSaved = performance.now();
       committed = true;

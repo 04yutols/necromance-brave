@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-29-ur14-barracks-hunt-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-29-ur14-district-discovery-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-崩落街道で救援と討伐の行き先・達成条件を読み分けられるか、スマホ実機で両方を受注して進路と戦い方を選びたくなるかを確認する
+崩落街道をスマホ実機で再訪し、未開拓と既踏を見分け、前に見つけた回復地点や物資を目当てに違う道を選びたくなるかを確認する
 
 残件:
 
@@ -76,6 +76,7 @@
 - [evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-comparison-01/verification.json](evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-comparison-01/verification.json)
 - [evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-tuning-01/verification.json](evidence/ui-renewal-2026-11-29/ur-14/canal-rescue-tuning-01/verification.json)
 - [evidence/ui-renewal-2026-11-29/ur-14/barracks-hunt-01/verification.json](evidence/ui-renewal-2026-11-29/ur-14/barracks-hunt-01/verification.json)
+- [evidence/ui-renewal-2026-11-29/ur-14/district-discovery-01/verification.json](evidence/ui-renewal-2026-11-29/ur-14/district-discovery-01/verification.json)
 
 ## 判定の範囲
 

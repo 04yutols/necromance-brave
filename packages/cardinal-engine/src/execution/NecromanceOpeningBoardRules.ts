@@ -6,6 +6,7 @@ export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'can
 type EncounterId = 'NBO_ENCOUNTER_SHELL' | 'NBO_ENCOUNTER_WISP';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
+type DistrictEvent = BoardEvent | { kind: 'RECOVERY' | 'QUIET'; label: string };
 type Tile = {
   label: string;
   siteId: OpeningSiteId;
@@ -92,3 +93,19 @@ export const necromanceOpeningFlowRules = {
   passagePrerequisite: 'NBO_GUARDIAN_DEFEATED',
   victoryExit: 'exit',
 } as const;
+
+export const necromanceDistrictDiscoveryRules = {
+  events: {
+    barracks: necromanceOpeningBoardRules.tiles.barracks.events[0],
+    canal: necromanceOpeningBoardRules.tiles.canal.events[0],
+    wagon: necromanceOpeningBoardRules.tiles.wagon.events[0],
+    bridge: { kind: 'SUPPLIES', label: '橋脚の救急箱' },
+    chapel: { kind: 'RECOVERY', label: '礼拝堂跡で傷を手当てした。' },
+    cistern: { kind: 'QUIET', label: '静かな貯水槽を通り抜けた。' },
+  } satisfies Partial<Record<OpeningBoardTileId, DistrictEvent>>,
+  supplies: {
+    wagon: { item: 'REMNANT', quantity: 1 },
+    bridge: { item: 'MEDICINE', quantity: 1 },
+  },
+} as const;
+export type OpeningDistrictEvent = DistrictEvent;

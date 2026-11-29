@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -290,6 +290,71 @@ test('the barracks request upgrades a returned rescue save and resolves independ
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
   assert.equal(getNecromanceOpeningBoard(r.s)?.tiles.some(tile => tile.id === Hunt.tileId), false);
   assert.equal(getNecromanceOpeningBoard(r.s)?.tiles.some(tile => tile.id === Rescue.tileId), true);
+});
+
+test('charted districts are remembered, caches replenish on a new sortie and field medicine is usable', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, rulesetVersion: NECROMANCE_OPENING_DISCOVERY_VERSION });
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const tile = (id: string) => getNecromanceOpeningBoard(r.s)?.tiles.find(tile => tile.id === id);
+  const hp = () => r.s.inventory.resourcesByOwner[r.s.identity.protagonistId].hp;
+  const medicine = () => projectNecromanceWorld(r.s).contact?.medicine;
+  const finish = () => {
+    r.finishBattle();
+    assert.equal(r.s.combat?.outcome, 'VICTORY');
+    const body = r.s.ownership.opportunities.find(opportunity => opportunity.choice === null)!;
+    r.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'PASS' });
+  };
+  const startSortie = () => {
+    r.move('D1_ENTRY'); step('wolf'); finish(); step('refuge');
+  };
+  const pickUpRemnant = () => {
+    const before = r.s.inventory.wallet.researchRemnants;
+    const tick = r.s.world!.tick;
+    const command = step('wagon');
+    assert.equal(r.s.world!.tick, tick);
+    assert.equal(r.s.inventory.wallet.researchRemnants, before + 1);
+    assert.equal(applyNecromanceCommand(r.s, command).save, r.s);
+  };
+
+  startSortie();
+  assert.equal(tile('wagon')?.kind, 'UNKNOWN');
+  assert.equal(tile('exit')?.kind, 'UNKNOWN');
+  pickUpRemnant();
+  assert.equal(tile('wagon')?.kind, 'SUPPLIES');
+  step('cistern'); assert.equal(tile('cistern')?.kind, 'QUIET');
+  step('exit');
+  r.s = decodeNecromanceSave(encodeNecromanceSave(r.s));
+
+  startSortie();
+  assert.equal(tile('wagon')?.kind, 'SUPPLIES');
+  assert.equal(tile('wagon')?.explored, true);
+  assert.equal(tile('exit')?.kind, 'EXIT');
+  pickUpRemnant(); step('cistern'); step('exit');
+  assert.equal(projectNecromanceResults(r.s).journeys.at(-1)?.remnantsGained, 1);
+
+  startSortie(); step('canal');
+  const beforeChapel = hp();
+  step('chapel');
+  assert.ok(hp() > beforeChapel);
+  assert.equal(tile('chapel')?.kind, 'RECOVERY');
+  assert.equal(getNecromanceOpeningBoard(r.s)?.restoredHp, hp() - beforeChapel);
+  step('exit');
+
+  startSortie(); r.send({ kind: 'RECOVER' }); step('barracks'); finish();
+  assert.equal(medicine(), 0);
+  step('bridge');
+  assert.equal(medicine(), 1);
+  assert.equal(r.s.world?.contact?.purchased, 0);
+  const beforeTreatment = hp();
+  r.send({ kind: 'WORLD_USE_MEDICINE' });
+  assert.equal(medicine(), 0);
+  assert.ok(hp() > beforeTreatment);
+  step('exit');
+  const summary = projectNecromanceResults(r.s).journeys.at(-1);
+  assert.equal(summary?.medicineFound, 1);
+  assert.equal(summary?.medicineUsed, 1);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
 });
 
 test('route gates and exact operations reject teleportation, unqualified encounters and forged story fields', () => {

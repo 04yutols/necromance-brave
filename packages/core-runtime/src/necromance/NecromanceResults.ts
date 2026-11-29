@@ -21,6 +21,7 @@ export interface NecromanceJourneyResult {
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
   baseRecovery?: {ownerId:string; before:Resource; after:Resource}[];
+  medicineFound?:number;
   storyResults:{resultId:string; definitionId:string}[]; openingComplete:boolean;
   completedRequests?:string[];
   battles:NecromanceBattleResult[];
@@ -92,9 +93,13 @@ export class NecromanceResultsProjector {
     }
     if(journey?.status!=='IN_PROGRESS')return;
     if(battle)journey.battles.push(battle);
-    for (const event of events) if (event.kind === 'OPENING_REQUEST_COMPLETED') {
-      const request = openingBoardRequests.find(candidate => candidate.id === event.payload.requestId);
-      if (request) (journey.completedRequests ??= []).push(request.title);
+    for (const event of events) {
+      if (event.kind === 'OPENING_REQUEST_COMPLETED') {
+        const request = openingBoardRequests.find(candidate => candidate.id === event.payload.requestId);
+        if (request) (journey.completedRequests ??= []).push(request.title);
+      } else if (event.kind === 'OPENING_BOARD_SUPPLY_FOUND' && event.payload.item === 'MEDICINE') {
+        journey.medicineFound = (journey.medicineFound ?? 0) + Number(event.payload.quantity);
+      } else if (event.kind === 'OPENING_BOARD_TREATED' && Number(event.payload.restored) > 0) journey.recoveries++;
     }
     for(const b of journey.battles)if(b.body){
       const current=after.ownership.opportunities.find(o=>o.opportunityId===b.body!.opportunityId);

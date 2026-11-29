@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_HUNT_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_DISCOVERY_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
@@ -190,7 +190,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
-    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_HUNT_VERSION);
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_DISCOVERY_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);
@@ -267,6 +267,10 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     player.section = 'second-sortie';
     await redeploy();
     await player.explore(route.branch ? 'board-wagon' : 'board-barracks');
+    if (!route.branch) {
+      await player.fight();
+      await player.click(page.locator('[data-route-choice$="_PASS"]'));
+    }
     await expect(page.locator('.nc-district [data-district-clues]')).toHaveText('最奥開通');
     await player.explore(route.branch ? 'board-cistern' : 'board-chapel');
     player.section = 'guardian';
@@ -339,7 +343,8 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     expect(final.progression.formLearning).toBeNull();
     expect(final.ownership.ownedIds).toHaveLength(route.branch ? 2 : 1);
     expect(new Set(final.ownership.deployedIds)).toEqual(new Set(final.ownership.ownedIds));
-    expect(battles).toHaveLength((route.branch ? 4 : 3)+guardianRecoveries*2);
+    expect(battles).toHaveLength(4 + guardianRecoveries * 2);
+    expect(battles.filter(battle => battle.definitionId === 'NBO_ENCOUNTER_SHELL')).toHaveLength(1);
     expect(battles.filter(battle=>battle.outcome==='DEFEAT')).toHaveLength(guardianRecoveries);
     expect(battles.every(battle=>battle.outcome==='VICTORY'||battle.definitionId==='NBO_ENCOUNTER_GUARDIAN'&&battle.outcome==='DEFEAT')).toBe(true);
     expect(battles.at(-1)!.outcome).toBe('VICTORY');

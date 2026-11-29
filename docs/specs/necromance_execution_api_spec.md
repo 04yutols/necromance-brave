@@ -48,6 +48,8 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 
 `NB-SUPPLY-CONTACT-1.6.0` は実行レジストリの `OPENING_BARRACKS_HUNT` に対応する。既存の `OPENING_ACCEPT_REQUEST` と `OPENING_BOARD_STEP` を使い、受注と達成のイベントは依頼IDで区別する。保存schemaは1.4.0のまま。1.5.0の保存は拠点で `UPGRADE_EXECUTION` による切り替えを受け付け、保存ストアが切替前の原本を保管する。
 
+`NB-SUPPLY-CONTACT-1.7.0` は実行レジストリの `OPENING_DISTRICT_DISCOVERY` に対応する。区画の入場履歴で開示を保持し、`OPENING_BOARD_STEP` の検証内で `OPENING_BOARD_SUPPLY_FOUND` または `OPENING_BOARD_TREATED` を記録する。携行薬の残数は購入数と探索で拾った数から使用数を引いて算出する。探索で拾った薬は補給隊の売り在庫を消費しない。1.5.0と1.6.0の保存は拠点で切り替えられる。
+
 `NB-CAMPAIGN-ENTRY-1.5.0` は、深度50までの現在地・通行選択と、盆地の取引記録・事件を観測した状態を返す。対応範囲は `campaignBasin` で公開する。地域生成器で得た候補と、プレイヤーが実際に観測した固定事件は別に扱う。
 
 `NB-CAMPAIGN-ENTRY-1.6.0` は、深度60までの現在地・通行選択、盗賊団との再会と関門を越えた後の観測状態を返す。巡回路のランクと補給費は、該当する地点で戦闘を選べる段階に射影する。対応範囲は `campaignGateway` で公開する。

@@ -4,9 +4,11 @@ import { uiEscape as esc } from '../../UIPrimitives.js';
 type Board = NonNullable<ReturnType<typeof getNecromanceOpeningBoard>>;
 const eventLabel = {
   UNKNOWN: '未確認', ENTRY: '入口', BATTLE: '戦闘', REFUGE: '安全点',
-  EXIT: '帰還', TALK: '会話', RECORD: '調査', SUPPLIES: '物資', RESCUE: '救援',
+  EXIT: '帰還', TALK: '会話', RECORD: '調査', SUPPLIES: 'アイテム', RESCUE: '救援戦',
+  RECOVERY: '回復', QUIET: '何もなし',
 };
 const y = (row: number) => 263 - row * 47;
+const itemLabel = { MEDICINE: '携行薬', REMNANT: '研究残滓' };
 
 export function openingDistrictBoard(board: Board, scenery: string, paused: boolean) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
@@ -22,19 +24,31 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
   const tiles = board.tiles.map(tile => {
     const open = tile.status === 'open';
     const tag = open ? 'button' : 'div';
-    const kind = eventLabel[tile.kind];
+    const unknown = tile.kind === 'UNKNOWN';
+    const special = tile.request ? 'request' : tile.id === 'deepest' ? 'boss' : '';
+    const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue));
+    const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
+    const kind = pickup || eventLabel[tile.kind];
     const fork = open && tile.next.length > 1;
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
     const visibleHint = denseBranches && tile.compact && tile.status !== 'current' ? kind : hint;
-    const action = open ? ` type="button" data-route-choice="board-${tile.id}" aria-label="${esc(tile.label)}、${esc(hint)}"${paused ? ' disabled' : ''}` : '';
+    const unknownLabel = (tile.explored ? '再調査の区画' : '未開拓の区画') +
+      (special === 'request' ? '・依頼' : special === 'boss' ? '・最奥' : '') +
+      `、${tile.row + 1}段目の左から${board.tiles.filter(other => other.row === tile.row && other.x < tile.x).length + 1}番`;
+    const label = unknown ? unknownLabel : `${tile.label}、${pickup ? 'アイテム・' : ''}${hint}`;
+    const action = open ? ` type="button" data-route-choice="board-${tile.id}"${paused ? ' disabled' : ''}` : '';
+    const accessible = open ? ` aria-label="${esc(label)}"` : unknown ? ` role="img" aria-label="${esc(label)}"` : '';
     return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"
-        style="--tile-x:${tile.x}%;--tile-y:${y(tile.row)}px"${tile.request ? ' data-district-request' : ''}${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${action}>
-        <strong>${esc(tile.label)}</strong><small>${esc(visibleHint)}</small></${tag}>`;
+        style="--tile-x:${tile.x}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"${special ? ` data-district-special="${special}"` : ''}${pulse ? ' data-discovery-pulse' : ''}${tile.request ? ' data-district-request' : ''}${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${action}${accessible}>${unknown
+        ? '<span class="nc-district-question" aria-hidden="true">?</span>' : `<strong>${esc(tile.label)}</strong><small>${esc(visibleHint)}</small>`}</${tag}>`;
   }).join('');
   const current = board.current && byId.get(board.current);
   const status = board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`;
   const message = board.clue ? `${board.clue}を発見` : board.next.length ? `進める区画 ${board.next.length}` : '';
+  const effect = board.pickup ? `${itemLabel[board.pickup.item]}を${board.pickup.quantity}個回収した。` :
+    board.restoredHp !== undefined ? (board.restoredHp ? `HPが${board.restoredHp}回復した。` : 'HPは満タンです。') :
+    current && current.kind === 'SUPPLIES' ? '回収済み。' : '';
   return `<section class="nc-district" aria-label="崩落街道の区画タイル">
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
       <h2>崩落街道</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
@@ -43,7 +57,7 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
       <svg viewBox="0 0 100 290" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
     </div>
     <div class="nc-district-event" aria-live="polite">
-      ${board.observation ? `<p data-district-observation>${esc(board.observation)}${board.supplies ? 'から研究残滓を回収した。' : current && current.kind === 'SUPPLIES' ? 'は回収済み。' : ''}</p>` : ''}
+      ${board.observation ? `<p data-district-observation>${esc(board.observation)}${effect ? ` <strong>${esc(effect)}</strong>` : ''}</p>` : ''}
       ${paused ? '<p>冒険を再開すると進めます。</p>' : board.current === 'deepest' && board.next.includes('exit') ? '<p>街道出口から帰還すると、次のエリアに出発できます。</p>' : board.next.includes('deepest') ? '<p>最奥へ進むか、街道出口から帰還するかを選べます。</p>' : ''}
     </div>
     <details class="nc-district-record"><summary>最奥への手掛かり ${board.clues.length}件</summary>

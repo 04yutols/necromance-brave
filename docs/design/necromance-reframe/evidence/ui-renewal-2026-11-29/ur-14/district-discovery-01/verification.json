@@ -1,0 +1,53 @@
+{
+  "scope": "DEPTH_ONE_PERSISTENT_TILE_DISCOVERY_AND_RENEWABLE_SUPPLIES",
+  "version": "NB-SUPPLY-CONTACT-1.7.0",
+  "rulesDigest": "6fa9e752596c64e14161fab4bffc7afeaefb29e3fa9a80b9c1287d7f7b939586",
+  "oldDigests": {
+    "NB-SUPPLY-CONTACT-1.4.0": "c9f145edf37a5a54d59aa5033631eedd3293e9e5b6ea2de2d703f633237fd71a",
+    "NB-SUPPLY-CONTACT-1.5.0": "9722268fc3a4c816c4405888e0766c036eab98ae38976acee33d09e815ac44cf",
+    "NB-SUPPLY-CONTACT-1.6.0": "58cc743ca4e7ee5a49f32db497fa3ca6c762e004bcb1fa9a7ade0454b927e724"
+  },
+  "rewards": {
+    "wagon": {
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    "bridge": {
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  },
+  "runtime": {
+    "passed": 35,
+    "coverage": [
+      "remnants on separate sorties",
+      "replay and resending pickups",
+      "field medicine and ordinary use flow",
+      "healing tile",
+      "unchanged tick on supply tile"
+    ]
+  },
+  "executionApi": { "passed": 11 },
+  "browsers": {
+    "chromiumBoard": {
+      "passed": 7,
+      "output": "dist/necromance-verification/ur14-district-discovery-boards-final-20261129"
+    },
+    "webkitBothRequests": {
+      "passed": 1,
+      "output": "dist/necromance-verification/ur14-district-discovery-final-webkit-20261129"
+    },
+    "chromiumNaturalPlay": {
+      "passed": 2,
+      "main": "dist/necromance-verification/ur14-district-discovery-natural-main-20261129",
+      "detour": "dist/necromance-verification/ur14-district-discovery-natural-detour-20261129"
+    },
+    "viewport": [
+      320,
+      568
+    ]
+  },
+  "pending": [
+    "PHYSICAL_DEVICE_AND_HUMAN_REVISIT_REVIEW"
+  ]
+}

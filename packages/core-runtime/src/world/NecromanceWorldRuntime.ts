@@ -145,11 +145,18 @@ function medicineCounter(s: NecromanceSave) {
   return { price, stock: world.supply.market.medicines - world.contact!.purchased,
     available: Boolean(b0Report(s) && world.observation && freeToInteract(s)) };
 }
-function treatmentAmount(s: NecromanceSave) {
+export function fieldTreatmentAmount(s: NecromanceSave) {
   const hero = s.identity.protagonistId;
   const hp = s.inventory.resourcesByOwner[hero].hp, maxHp = actorStats(s, hero).maxHp;
   return s.expedition.location === 'FIELD' && freeToInteract(s) && hp > 0 ?
     Math.min(maxHp - hp, Math.floor(maxHp / NecromanceSupplyRules.snapshot().medicineHealDivisor)) : 0;
+}
+function availableMedicine(s: NecromanceSave) {
+  const contact = s.world?.contact;
+  if (!contact) return 0;
+  const collected = s.events.outbox.reduce((quantity, event) => event.kind === 'OPENING_BOARD_SUPPLY_FOUND' && event.payload.item === 'MEDICINE'
+    ? quantity + Number(event.payload.quantity) : quantity, 0);
+  return contact.purchased + collected - contact.used;
 }
 export function resolveNecromanceWorldOperation(s: NecromanceSave, c: Command) {
   const op = c.operation;
@@ -196,8 +203,8 @@ export function resolveNecromanceWorldOperation(s: NecromanceSave, c: Command) {
     }
     case 'WORLD_USE_MEDICINE': {
       const contact = s.world.contact;
-      if (!contact || contact.purchased <= contact.used) fail('SUPPLY_MEDICINE_REQUIRED');
-      const restored = treatmentAmount(s);
+      if (!contact || availableMedicine(s) <= 0) fail('SUPPLY_MEDICINE_REQUIRED');
+      const restored = fieldTreatmentAmount(s);
       if (!restored) fail('SUPPLY_TREATMENT_UNAVAILABLE');
       s.inventory.resourcesByOwner[s.identity.protagonistId].hp += restored;
       contact.used++;
@@ -481,7 +488,7 @@ export function projectNecromanceWorld(s: NecromanceSave) {
   const atB0 = s.expedition.siteId === 'B0' && !s.campaign?.active;
   const current = atB0 ? projectNecromanceSupplyAtB0(world.supply) : null;
   const logged = world.observation && projectNecromanceSupplyAtB0(world.supply).report;
-  const medicines = world.contact ? world.contact.purchased - world.contact.used : 0;
+  const medicines = availableMedicine(s);
   return {
     scope: 'OPENING_WORLD_PLAYER_VIEW', tick: world.tick, ctbCarry: world.ctbCarry,
     pauseReasons: [...(world.manualPause ? ['MANUAL'] : []), ...(s.presentation?.narrative?.cursor ? ['READING'] : []),
@@ -495,7 +502,7 @@ export function projectNecromanceWorld(s: NecromanceSave) {
       report: logged && logged.resultId === world.observation?.resultId ? { ...logged, ...world.observation } : null,
       medicine: medicines,
       shop: atB0 && world.observation && b0Report(s) ? medicineCounter(s) : null,
-      treatment: medicines > 0 ? treatmentAmount(s) : 0,
+      treatment: medicines > 0 ? fieldTreatmentAmount(s) : 0,
     } } : {}),
     ...(world.factions ? {
       factions: {

@@ -101,6 +101,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
     <div class="no-controls nc-journey-next" aria-label="次の行動">${justCleared ? '<button type="button" data-result-go="explore" data-journey-continue>次のエリアを選ぶ</button>' : ''}${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${justCleared ? '' : go('explore','マップへ')}</div>
     <details data-journey-detail><summary>戦利品・成長・消耗の内訳</summary>
     <p>研究素材 +${journey.remnantsGained} / 消費 ${journey.remnantsSpent}。</p>
+    ${journey.medicineFound ? `<p data-result-medicine-found>携行薬を${journey.medicineFound}個拾った。</p>` : ''}
     <h3>成長</h3>${growthRows}<h3>獲得した個体と身体</h3>${bodies(journey.battles,save)}
     <h3>獲得した武具</h3>${drops(journey.battles,save)}
     <h3>消耗と手当て</h3><p>戦闘のSP支出 ${journey.battles.reduce((n,b)=>n+b.spSpent,0)} / 携行薬 ${journey.medicineUsed}個使用 / 回復 ${journey.recoveries}回。</p>

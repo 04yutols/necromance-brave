@@ -62,6 +62,22 @@
 #nb-opening .nc-district-grid[data-district-dense] button[data-district-compact] strong::after { display: none; }
 #nb-opening .nc-district-grid button[data-district-request] strong::after { display: none; }
 #nb-opening .nc-district-grid [data-district-request][data-state="future"] { --edge: #c2b68e; --tile: #433b2a; }
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"] .nc-district-question { font: 700 1.35rem/1 Georgia, serif; }
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"][data-district-special="request"] {
+  --edge: #d9a95b; --tile: #433721; color: #ffe0a5; filter: drop-shadow(0 0 3px #d9a95b80);
+}
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"][data-district-special="boss"] {
+  --edge: #df926c; --tile: #4d2d28; color: #ffceb1; filter: drop-shadow(0 0 4px #d97d697c);
+}
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"][data-district-special][data-state="open"] { --edge: #ffdda2; }
+#nb-opening .nc-district-grid .nc-district-tile[data-discovery-pulse] { animation: nc-district-discovery 680ms ease-in-out 2; }
+@keyframes nc-district-discovery { 50% { filter: brightness(1.27) drop-shadow(0 0 7px #ffc983a0); } }
+@media (prefers-reduced-motion: reduce) {
+  #nb-opening .nc-district-grid .nc-district-tile[data-discovery-pulse] { animation: none; }
+}
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="BATTLE"] small { color: #edb99e; }
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="RECOVERY"] small { color: #abddc4; }
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="SUPPLIES"] small { color: #f4d392; }
 #nb-opening .nc-district-event:not(:empty), #nb-opening .nc-district-record { padding: .4rem .7rem; border-top: 1px solid #59513d; }
 #nb-opening .nc-district-record summary { min-height: 36px; display: list-item; align-content: center; color: #f5d294; cursor: pointer; }
 #nb-opening .nc-district-record ul { margin: .15rem 0 .5rem; }
