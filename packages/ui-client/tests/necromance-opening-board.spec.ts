@@ -16,6 +16,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   expect(departed.receipts.commands.map(command => command.operation.kind)).toEqual(['OPENING_MOVE']);
   const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
   await expect(board.locator('[aria-current="location"]')).toContainText('王都の入口');
+  await expect(board.locator('[data-district-tile]')).toHaveCount(10);
   await expect(board.getByRole('button', { name: /崩れた門、未確認/ })).toBeVisible();
   await expect(board.locator('[data-district-tile="deepest"]')).toHaveCount(0);
   const wolf = async () => {
@@ -30,6 +31,9 @@ test('normal opening uses the district board, enters combat and opens the deepes
   await expect(board.locator('[data-district-tile="canal"]')).toContainText('未確認');
   await route(page, 'board-canal');
   await expect(board.locator('[data-district-observation]')).toContainText('親友');
+  await expect(board.locator('button[data-route-choice]')).toHaveCount(2);
+  await expect(board.locator('[data-route-choice="board-chapel"]')).toBeEnabled();
+  await expect(board.locator('[data-route-choice="board-cistern"]')).toBeEnabled();
   await expect(board.locator('[data-district-clues]')).toHaveText('最奥への手掛かり 1 / 2');
   await route(page, 'board-chapel');
   await route(page, 'board-exit');
@@ -46,6 +50,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   await route(page, 'board-barracks');
   await expect(board.locator('[data-district-observation]')).toContainText('研究残滓');
   await expect(board.locator('[data-district-clues]')).toHaveText('最奥開通');
+  await expect(board.locator('[data-district-tile]')).toHaveCount(11);
   await expect(board.locator('[data-district-tile="deepest"]')).toContainText('未確認');
   await expect(board).not.toContainText(/余力|行動上限|エリア探索率/);
   await page.screenshot({ path: info.outputPath('clue-unlock.png') });
@@ -106,6 +111,7 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
   const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
+  const tiles = board.locator('[data-district-tile]');
   const sluice = board.locator('[data-district-tile="sluice"]');
   const request = page.getByRole('region', { name: '水路の救援', exact: true });
   const finishOrdinaryBattle = async () => {
@@ -113,15 +119,16 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
     const pending = (await state(page)).ownership.opportunities.find(op => op.choice === null)!;
     await route(page, pending.opportunityId + '_PASS');
   };
-  const enterRefuge = async () => {
+  const enterRefuge = async (expectedTileCount: number) => {
     await tab(page, 'explore').click();
     await route(page, 'D1_ENTRY');
+    await expect(tiles).toHaveCount(expectedTileCount);
     await route(page, 'board-wolf');
     await finishOrdinaryBattle();
     await route(page, 'board-refuge');
   };
   await expect(page.locator('[data-request-journal]')).toHaveCount(0);
-  await enterRefuge();
+  await enterRefuge(10);
   await expect(sluice).toHaveCount(0);
   await category(page, 'training');
   await commit(page, '[data-run="train-hero"]');
@@ -139,11 +146,16 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await expect(page.getByRole('button', { name: /水路の救援.*受注済み/ })).toBeVisible();
   expect(getNecromanceOpeningRequest(decodeNecromanceSave(await raw(page)))?.status).toBe('ACCEPTED');
 
-  await enterRefuge();
+  await enterRefuge(11);
+  await expect(sluice).toContainText('未確認');
   await recover(page);
   await tab(page, 'explore').click();
   const canal = await route(page, 'board-canal');
   if (canal.combat && canal.combat.phase !== 'SETTLED') await finishOrdinaryBattle();
+  await expect(tiles).toHaveCount(12);
+  await expect(board.locator('button[data-route-choice]')).toHaveCount(3);
+  await expect(board.locator('[data-route-choice="board-chapel"]')).toBeEnabled();
+  await expect(board.locator('[data-route-choice="board-cistern"]')).toBeEnabled();
   await expect(sluice).toContainText('未確認');
   await expect(sluice).toBeEnabled();
   const fits = await board.locator('[data-district-compact]').evaluateAll(elements => {
@@ -166,5 +178,6 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await page.screenshot({ path: info.outputPath('rescue-results.png') });
   await tab(page, 'explore').click();
   await route(page, 'D1_ENTRY');
+  await expect(tiles).toHaveCount(11);
   await expect(sluice).toHaveCount(0);
 });

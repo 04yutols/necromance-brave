@@ -17,6 +17,15 @@
     "attemptRecruitment": { "victories": 16, "runs": 16, "recruitedOne": 14 }
   },
   "defeatReplay": "RESCUE_TARGET_DEFEATED_ACCEPTED_AFTER_RETURN_AND_RELOAD_AVAILABLE_ON_REDEPLOY",
+  "tileCountRegression": {
+    "beforeDeepestUnlock": { "withoutRequest": 10, "withRequest": 11 },
+    "afterDeepestUnlock": { "withoutRequest": 11, "withRequest": 12 },
+    "canalDestinations": { "withoutRequest": 2, "withRequest": 3 },
+    "nextSortieAfterCompletionAndDeepestUnlock": 11,
+    "chromiumOnPort4288": { "passed": 2, "output": "dist/necromance-verification/ur14-waterway-tile-count-chromium-20261129" },
+    "webkitOnPort4288": { "passed": 1, "failed": 1, "failure": "GUARDIAN_ENTRY_SAVE_WAIT_TIMEOUT_AFTER_TILE_ASSERTIONS", "output": "dist/necromance-verification/ur14-waterway-tile-count-webkit-20261129" },
+    "webkitLocalRetry": { "passed": 2, "output": "dist/necromance-verification/ur14-waterway-tile-count-webkit-retry-20261129" }
+  },
   "ownerPreview": {
     "ports": [4288, 4277, 4252],
     "build": "2a33d91c",
