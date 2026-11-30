@@ -446,6 +446,7 @@ export function validateNecromanceAreaBoard(
     carryableClueSets.set(setSignature(emptyClues), emptyClues);
     const clueQueue: ReadonlySet<string>[] = [emptyClues];
     const maxClueStates = 64;
+    let clueStateSpaceTruncated = false;
     while (clueQueue.length > 0) {
       const baseClues = clueQueue.shift()!;
       for (const reqId of candidateRequestStates) {
@@ -465,13 +466,23 @@ export function validateNecromanceAreaBoard(
           );
           if (canReturnToBaseHere && hasClueGate) {
             const sig = setSignature(clues);
-            if (!carryableClueSets.has(sig) && carryableClueSets.size < maxClueStates) {
-              carryableClueSets.set(sig, clues);
-              clueQueue.push(clues);
+            if (!carryableClueSets.has(sig)) {
+              if (carryableClueSets.size < maxClueStates) {
+                carryableClueSets.set(sig, clues);
+                clueQueue.push(clues);
+              } else {
+                clueStateSpaceTruncated = true;
+              }
             }
           }
         }
       }
+    }
+    if (clueStateSpaceTruncated) {
+      err(
+        'CLUE_STATE_SPACE_TRUNCATED',
+        `Carryable clue state combinations exceeded the verification limit (${maxClueStates}); verification is incomplete and cannot pass.`,
+      );
     }
 
     for (const keyId of allRequiredKeys) {

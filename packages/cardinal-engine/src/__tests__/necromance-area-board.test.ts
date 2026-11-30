@@ -316,3 +316,24 @@ test('validator rejects intermediate carryable clue state trapping a revisit bra
   assert.equal(report.valid, false);
   assert.ok(report.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT' && d.tileIds?.includes('trap_branch')));
 });
+
+test('validator fails closed with CLUE_STATE_SPACE_TRUNCATED when carryable clue combinations exceed the verification limit', () => {
+  const clueIds = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
+  const manyCluesBoard: AreaBoardDefinition = {
+    areaId: 'BAD_MANY_CLUES', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Many Clues', depth: 1, entrySiteId: 'D1_SIDE_WISP', requiredClues: 4,
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: [...clueIds, 'trap4'] },
+      ...clueIds.map((id, i) => ({
+        id, label: `手掛かり${i + 1}`, role: 'EXPLORATION' as const, siteId: 'D1_SIDE_WISP', row: 1, x: (i + 1) * 12,
+        next: ['exit', 'boss'], grantsClue: `CLUE_${i + 1}`, event: { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' },
+      })),
+      { id: 'trap4', label: '4件で入れる袋小路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 96, next: ['exit5'], unlockCondition: { kind: 'CLUES', count: 4 }, event: { kind: 'RECORD', label: '記録' } },
+      { id: 'exit5', label: '5件必要な帰路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 2, x: 96, next: ['exit'], unlockCondition: { kind: 'CLUES', count: 5 }, event: { kind: 'RECORD', label: '記録' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 3, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 3, x: 75, next: [], unlockCondition: { kind: 'CLUES', count: 4 }, event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+    ],
+  };
+  const report = validateNecromanceAreaBoard(manyCluesBoard, 'LEGACY_COMPAT');
+  assert.equal(report.valid, false);
+  assert.ok(report.diagnostics.some(d => d.code === 'CLUE_STATE_SPACE_TRUNCATED'));
+});
