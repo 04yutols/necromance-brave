@@ -141,3 +141,40 @@ test('undead-targeted Bell Strike never recommends Hero self-defend mitigation, 
   }
   expect(sawUndeadTargetDuringImmunity).toBe(true);
 });
+
+test('current fixed-version save resumes with preset and immunity intact after page reload', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/bell-tower-midboss-trial.html?preset=geared-1');
+
+  await page.locator('button[data-command="NRA_BIND"]').click();
+  for (let i = 0; i < 4; i++) {
+    if (await page.locator('[data-intent-immune="true"]').count()) break;
+    await page.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+  }
+  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  const savedIntentText = (await page.locator('[data-intent]').textContent()) ?? '';
+  await page.locator('button[data-trial-save]').click();
+
+  await page.goto('/bell-tower-midboss-trial.html?preset=no-bind');
+  await expect(page.locator('button[data-trial-resume]')).toBeEnabled();
+  await page.locator('button[data-trial-resume]').click();
+  await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
+  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  await expect(page.locator('[data-intent]')).toHaveText(savedIntentText);
+});
+
+test('legacy 326ecb7 trial save disables resume button and shows guidance notice', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    const legacy326Payload = JSON.stringify(JSON.stringify({
+      schemaVersion: '1.2.0',
+      revision: 1,
+      receipts: { initial: { worldId: 'bell_trial_NB_EQUIPMENT_1_3_0', seed: 42, rulesetVersion: 'NB-EQUIPMENT-1.3.0' }, commands: [] },
+    }));
+    sessionStorage.setItem('nb-bell-midboss-trial-save-v1', legacy326Payload);
+  });
+
+  await page.goto('/bell-tower-midboss-trial.html?preset=geared-solo');
+  await expect(page.locator('button[data-trial-resume]')).toBeDisabled();
+  await expect(page.locator('.nb-trial-notice')).toHaveText('旧試作の保存です。同じ条件でやり直してください');
+});

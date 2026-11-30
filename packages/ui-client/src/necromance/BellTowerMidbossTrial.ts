@@ -365,6 +365,37 @@ root.addEventListener('change', event => {
   render(target);
 });
 
+const LEGACY_SAVE_NOTICE = '旧試作の保存です。同じ条件でやり直してください';
+
+type SnapshotInspection =
+  | { readonly kind: 'NONE' }
+  | { readonly kind: 'LEGACY' }
+  | { readonly kind: 'VALID'; readonly raw: string; readonly preset: PresetId; readonly save: NecromanceSave };
+
+function inspectStoredSnapshot(raw: string | null): SnapshotInspection {
+  if (!raw) return { kind: 'NONE' };
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      !Array.isArray(parsed) &&
+      'preset' in parsed &&
+      'save' in parsed &&
+      typeof (parsed as { preset?: unknown }).preset === 'string' &&
+      PRESETS.some(p => p.id === (parsed as { preset: string }).preset)
+    ) {
+      const decoded = decodeNecromanceSave((parsed as { save: unknown }).save);
+      if (decoded.receipts.initial.purpose === 'TRIAL') {
+        return { kind: 'VALID', raw, preset: (parsed as { preset: PresetId }).preset, save: decoded };
+      }
+    }
+    return { kind: 'LEGACY' };
+  } catch {
+    return { kind: 'LEGACY' };
+  }
+}
+
 root.addEventListener('click', event => {
   const target = event.target instanceof Element ? event.target.closest('button') : null;
   if (!target || target.disabled) return;
@@ -387,13 +418,16 @@ root.addEventListener('click', event => {
     notice = `途中保存しました（${save.combat?.count ?? 0} CTB）。`;
   } else if (target.hasAttribute('data-trial-resume')) {
     const raw = savedSnapshot ?? (() => { try { return sessionStorage.getItem(STORAGE_KEY); } catch { return null; } })();
-    if (!raw) { notice = '保存データがありません。'; render(target); return; }
-    const parsed = JSON.parse(raw) as { preset?: string; save?: unknown };
-    const encoded = parsed && typeof parsed === 'object' && 'save' in parsed && parsed.save !== undefined ? parsed.save : parsed;
-    save = decodeNecromanceSave(encoded);
-    if (parsed && typeof parsed === 'object' && typeof parsed.preset === 'string' && PRESETS.some(p => p.id === parsed.preset)) {
-      activePreset = parsed.preset as PresetId;
+    const inspected = inspectStoredSnapshot(raw);
+    if (inspected.kind === 'NONE') { notice = '保存データがありません。'; render(target); return; }
+    if (inspected.kind === 'LEGACY') {
+      savedSnapshot = null;
+      notice = LEGACY_SAVE_NOTICE;
+      render(target);
+      return;
     }
+    save = inspected.save;
+    activePreset = inspected.preset;
     choices = {};
     recentLog = [];
     playback.cues = [];
@@ -421,7 +455,14 @@ root.addEventListener('click', event => {
 });
 
 try {
-  savedSnapshot = sessionStorage.getItem(STORAGE_KEY);
+  const stored = sessionStorage.getItem(STORAGE_KEY);
+  const inspected = inspectStoredSnapshot(stored);
+  if (inspected.kind === 'VALID') {
+    savedSnapshot = inspected.raw;
+  } else if (inspected.kind === 'LEGACY') {
+    savedSnapshot = null;
+    notice = LEGACY_SAVE_NOTICE;
+  }
 } catch { /* ignore */ }
 
 render();
