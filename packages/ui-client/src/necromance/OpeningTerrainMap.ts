@@ -24,9 +24,10 @@ export function campaignMapRegion(depth: number) {
   return id ? { id, label: regionLabels[id] ?? '確保済みの連絡路' } : undefined;
 }
 
-export function departureRegions(save: NecromanceSave) {
+export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false) {
   const first = { id: openingRegionId, label: regionLabels[openingRegionId] };
-  const campaign = save.campaign && explorationChoices(save).some(choice => choice.id === 'campaign-enter') ?
+  if (!allowLegacyCampaign) return [first];
+  const campaign = save.campaign && explorationChoices(save, true).some(choice => choice.id === 'campaign-enter') ?
     campaignMapRegion(save.campaign.connectedThrough) : undefined;
   return campaign && campaign.id !== first.id ? [first, campaign] : [first];
 }

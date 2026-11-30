@@ -59,7 +59,7 @@ export const nav = (id: Tab, label: string, current = false) =>
 const panel = (content: string) => '<section class="no-panel">' + content + '</section>';
 const controls = (...content: string[]) => '<div class="no-controls">' + content.join('') + '</div>';
 const detail = (label: string, value: string) => `<p><small>${esc(label)}</small> ${esc(value)}</p>`;
-const goal = (save: NecromanceSave) => '<div class="no-objective">' + detail('現在の目的', objective(save)) + '</div>';
+const goal = (save: NecromanceSave, allowLegacyCampaign = false) => '<div class="no-objective">' + detail('現在の目的', objective(save, allowLegacyCampaign)) + '</div>';
 const equipmentStatus = (save: NecromanceSave) => save.inventory.equipment ? '装着・強化' :
   save.story?.results.NBO_RETURN ? '装備と解放条件を見る' : '初回の調査と帰還で解放';
 const noFee = '費用なし。安全点で確定できます。';
@@ -322,14 +322,14 @@ function openingRequestCard(save: NecromanceSave, button: Button, request: Retur
   </section>`;
 }
 
-function quests(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults, story: ObservedStory) {
+function quests(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults, story: ObservedStory, allowLegacyCampaign = false) {
   const categories = [['goal', '現在の目的'], ['completed', '達成した依頼'], ['story', '見聞きした物語'],['results','冒険の記録']] as const;
   const category = selected(categories, values.questCategory);
   const top = controls(choice('questCategory', '依頼のカテゴリ', categories, category));
-  if(category==='results')return top+resultHistoryView(save,results,values.journeyResult);
+  if(category==='results')return top+resultHistoryView(save,results,values.journeyResult,allowLegacyCampaign);
   if (category === 'goal') {
     const active = getNecromanceOpeningRequests(save).filter(request => request.status !== 'COMPLETED');
-    return top + active.map(request => openingRequestCard(save, button, request)).join('') + goal(save) +
+    return top + active.map(request => openingRequestCard(save, button, request)).join('') + goal(save, allowLegacyCampaign) +
       (active.some(request => request.status === 'ACCEPTED') ? '' : controls(nav('explore', '探索を開く')));
   }
   if (category === 'completed') {
@@ -450,9 +450,24 @@ function expeditionParty(save:NecromanceSave) {
   });
 }
 
-function campaignExploration(save: NecromanceSave, button: Button, resultHtml: string, storyHtml: string) {
+function campaignExploration(save: NecromanceSave, button: Button, resultHtml: string, storyHtml: string, allowLegacyCampaign = false) {
   const campaign = projectNecromanceCampaign(save);
   const pending = getNecromanceOpeningProgress(save).pendingAcquisitions[0];
+  if (!allowLegacyCampaign) {
+    const region = campaignMapRegion(campaign.depth);
+    const areaTitle = region ? `<p class="nc-area-address"><small>エリア探索</small><span>${esc(region.label)}</span></p>` : '';
+    const restrictionContext = `<div class="nc-field-context" data-trial-depth-restriction><h2>深度 ${campaign.depth}</h2>
+      <p>この試遊版では深度1のエリアのみ出撃できます。旧連絡路の探索と深度2以降への移動は制限されています。</p>
+      <p>進行と所持品を保ったまま拠点へ帰還できます。</p></div>`;
+    const field = pending ? restrictionContext : AbyssDescentComponent.field('CAMPAIGN_D' + campaign.depth, sceneryBanner(save), '', restrictionContext, campaign.chapterId === 'CH01' ? 'corridor' : undefined);
+    return '<section class="nc-campaign-exploration" data-exploration-mode="area">' + areaTitle + field +
+      (pending ? panel('<p>残った身体の扱いを決めてください。</p>' + controls(...pending.choices.map(choice => {
+        const label = choice === 'ACQUIRE' ? '死霊にする' : choice === 'MATERIAL' ? '素材を採る' : '見送る';
+        return button('campaign-body-' + choice, label, { kind: 'ACQUIRE', opportunityId: pending.opportunityId, choice: choice as 'ACQUIRE' | 'MATERIAL' | 'PASS' });
+      }))) : '<nav class="nc-field-return nc-return-controls" aria-label="帰路">' +
+        AbyssDescentComponent.returnButton('campaign-return') + '</nav>') +
+      storyHtml + resultHtml + AbyssDescentComponent.resources(expeditionParty(save)) + worldEntry(save, 'field') + '</section>';
+  }
   const destination = campaign.nextDepth ?? campaign.depth + 1;
   const finaleContactLabel = campaign.resistanceObserved ? '天の亀裂を見上げる' :
     campaign.peaceObserved ? '親友の声を聞く' : campaign.monarchObserved ? '玉座の間を見渡す' : '魔王の最期を見届ける';
@@ -576,9 +591,9 @@ function openingAreaProgressView(save: NecromanceSave) {
   </div>`;
 }
 
-function departureMap(save: NecromanceSave, values: Selections) {
+function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampaign = false) {
   const progress = getNecromanceOpeningProgress(save);
-  const regions = departureRegions(save);
+  const regions = departureRegions(save, allowLegacyCampaign);
   const region = regions.find(item => item.id === values.mapRegion);
   if (!region) return { html: `<section class="nc-departure-map" aria-label="マップ" data-map-level="world">
     <div class="nc-departure-terrain">
@@ -587,18 +602,18 @@ function departureMap(save: NecromanceSave, values: Selections) {
       <div class="nc-terrain-position nc-location"><span><small>現在地</small> <strong data-exploration-location>${esc(progress.location.label)}</strong></span>
         <small>拠点 / 安全点</small></div>
     </div>${worldEntry(save, 'map')}</section>`, primaryAction: undefined };
-  const choices = explorationChoices(save);
+  const choices = explorationChoices(save, allowLegacyCampaign);
   const board = getNecromanceOpeningBoard(save);
-  const continuation = save.campaign && campaignMapRegion(save.campaign.connectedThrough);
+  const continuation = allowLegacyCampaign && save.campaign ? campaignMapRegion(save.campaign.connectedThrough) : undefined;
   const openingRegion = region.id === openingRegionId;
   const destinations = choices.filter(choice => isDepartureDestination(choice) &&
     (choice.id === 'campaign-enter' ? continuation?.id === region.id : openingRegion));
   const selected = values.mapDestination ? destinations.find(choice => choice.id === values.mapDestination) :
     destinations.length === 1 && !board?.unitedFlow ? destinations[0] : undefined;
   const beginChoice = openingRegion ? choices.find(choice => choice.id === 'begin') : undefined;
-  const begin = beginChoice && { label: beginChoice.label, description: beginChoice.description, reason: unavailable(save, beginChoice.operation) };
+  const begin = beginChoice && { label: beginChoice.label, description: beginChoice.description, reason: unavailable(save, beginChoice.operation, allowLegacyCampaign) };
   const introSelected = begin && values.mapDestination === 'D1_ENTRY';
-  const selectionReason = selected ? unavailable(save, selected.operation) : introSelected ? begin.reason :
+  const selectionReason = selected ? unavailable(save, selected.operation, allowLegacyCampaign) : introSelected ? begin.reason :
     values.mapDestinationName ? 'この行き先へは今は出発できません。行き先を選び直してください。' : '';
   const world = save.world ? projectNecromanceWorld(save) : undefined;
   const oldSluice = getNecromanceOldSluiceStatus(save);
@@ -623,7 +638,7 @@ function departureMap(save: NecromanceSave, values: Selections) {
   const requests = destination?.id === 'D1_ENTRY' ? getNecromanceOpeningRequests(save).filter(request => request.status === 'ACCEPTED') : [];
   const departureActions = choices.filter(choice => choice.id !== 'begin' && !isDepartureDestination(choice) &&
     (choice.id === 'campaign-update' ? continuation?.id === region.id : openingRegion)).map(choice => {
-    const reason = unavailable(save, choice.operation);
+    const reason = unavailable(save, choice.operation, allowLegacyCampaign);
     return `<div><button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
       <p>${esc(reason || choice.description)}</p></div>`;
   }).join('');
@@ -676,14 +691,14 @@ function departureMap(save: NecromanceSave, values: Selections) {
   return { html, primaryAction };
 }
 
-function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string) {
+function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false) {
   const lastBattle = results.lastBattle;
   const sameSite = lastBattle && save.combat?.encounterId === lastBattle.encounterId && (save.campaign?.active ?
     save.campaign.depth === save.combat.depth : save.story?.encounters[lastBattle.encounterId]?.siteId === save.expedition.siteId);
   const resultHtml = sameSite ? battleResultView(lastBattle, save) : '';
-  if (save.campaign?.active) return campaignExploration(save, button, resultHtml, storyHtml);
+  if (save.campaign?.active) return campaignExploration(save, button, resultHtml, storyHtml, allowLegacyCampaign);
   const progress = getNecromanceOpeningProgress(save);
-  const choices = explorationChoices(save).filter(choice => choice.id !== 'B0');
+  const choices = explorationChoices(save, allowLegacyCampaign).filter(choice => choice.id !== 'B0');
   const board = getNecromanceOpeningBoard(save);
   if (board?.current && !progress.pendingAcquisitions.length) {
     const events = board.unitedFlow ? [] : choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
@@ -699,7 +714,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   const nextChoiceId = recommendedExplorationChoice(save, choices)?.id;
   const returnStop = openingReturnStops(save)[0];
   const routes: RouteChoiceItem[] = choices.map(item => {
-    const reason = unavailable(save, item.operation);
+    const reason = unavailable(save, item.operation, allowLegacyCampaign);
     const route: RouteChoiceItem = {
       id: item.id, title: item.title, label: item.label, kind: explorationKind(save, item), description: item.description,
       reason,
@@ -747,9 +762,9 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
 }
 
-export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save)) {
+export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save), allowLegacyCampaign = false) {
   const commands = new Map<string, Operation>();
-  const button: Button = (id, label, operation, reason = unavailable(save, operation)) => {
+  const button: Button = (id, label, operation, reason = unavailable(save, operation, allowLegacyCampaign)) => {
     if (!reason) commands.set(id, operation);
     return `<div class="no-action"><button type="button" data-run="${id}" ${reason ? 'disabled aria-description="' + esc(reason) + '"' : ''}>${esc(label)}</button>${reason ? '<small>' + esc(reason) + '</small>' : ''}</div>`;
   };
@@ -802,12 +817,12 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'quests': {
-      content = quests(save, values, button, results, story);
+      content = quests(save, values, button, results, story, allowLegacyCampaign);
       break;
     }
     case 'explore': {
       if (atDepartureHub(save)) {
-        const map = departureMap(save, values);
+        const map = departureMap(save, values, allowLegacyCampaign);
         content = map.html;
         primaryAction = map.primaryAction;
         break;
@@ -826,13 +841,16 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         content = battleSettlementView(results.lastBattle, save, actions, pendingBody.bindingChanceBps);
         break;
       }
-      content = exploration(save, button, results, localStory(story, siteId, button));
+      content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign);
+      if (!allowLegacyCampaign && save.campaign?.active && !pendingBody) {
+        primaryAction = { id: 'primary-return-home', label: '拠点へ帰還する', operation: { kind: 'CAMPAIGN_RETURN' } };
+      }
       break;
     }
     case 'home': {
       const away = !atDepartureHub(save);
       const returnAction: Operation = save.campaign?.active ? { kind: 'CAMPAIGN_RETURN' } : { kind: 'RETURN' };
-      const returnReason = away ? unavailable(save, returnAction) : '';
+      const returnReason = away ? unavailable(save, returnAction, allowLegacyCampaign) : '';
       const awayNotice = away ? panel('<h2>現在は遠征中です</h2><p>拠点の表示を開いています。帰還はまだ確定していません。</p>' +
         (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + '<button type="button" data-tab="explore">冒険へ戻る</button>') : '';
       const hero=save.identity.protagonistId, hp=save.inventory.resourcesByOwner[hero], max=actorStats(save,hero);
@@ -842,7 +860,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         <div class="nc-hub-journey">
           ${sceneryBanner(save)}
           <div class="nc-hub-party">${openingHeroPortrait(save)}<div>
-            ${progress.canBegin ? '<div class="no-objective">' + detail('現在の目的', '王都の入口を目指す') + '</div>' : goal(save)}
+            ${progress.canBegin ? '<div class="no-objective">' + detail('現在の目的', '王都の入口を目指す') + '</div>' : goal(save, allowLegacyCampaign)}
             <p>勇者 Lv.${save.progression.hero.level} · HP ${hp.hp}/${max.maxHp} · SP ${hp.sp}/${max.maxSp}</p>
           </div></div>
         </div>
@@ -883,7 +901,11 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
     </section>`:'';
   const choosingBody = tab === 'explore' && progress.pendingAcquisitions.length > 0;
-  const showingJourney = tab === 'quests' && values.questCategory === 'results' && results.journeys.length > 0;
+  const activeJourney = tab === 'quests' && values.questCategory === 'results'
+    ? (results.journeys.find(j => j.id === values.journeyResult) ?? results.journeys.at(-1))
+    : undefined;
+  const showingJourney = Boolean(activeJourney);
+  const showingInProgressJourney = activeJourney?.status === 'IN_PROGRESS';
   const compactStageTitle = tab === 'roster' || choosingBody;
   const returnOnHome = tab === 'home' && atDepartureHub(save) && results.journeys.length > 0 && notice.startsWith('拠点へ帰還しました。');
   const visibleNotice = returnOnHome || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
@@ -891,7 +913,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
-    const reason = unavailable(save, primaryAction.operation);
+    const reason = unavailable(save, primaryAction.operation, allowLegacyCampaign);
     if (reason) { primaryAction.disabled = true; primaryAction.reason = reason; }
     else commands.set(primaryAction.id, primaryAction.operation);
   }
@@ -903,7 +925,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
       <header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'prep' || showingJourney || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
-        <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? '帰還精算' : tab === 'roster' ? '死霊の編成' : tab === 'prep' ? facilityTitles[facility] : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
+        <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? (showingInProgressJourney ? '冒険の記録' : '帰還精算') : tab === 'roster' ? '死霊の編成' : tab === 'prep' ? facilityTitles[facility] : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
         ${tab === 'prep' ? facilityNavigation(facility) : ''}
       </header>
       <div role="status" class="no-notice" ${visibleNotice ? '' : 'hidden'}>${esc(visibleNotice)}</div>

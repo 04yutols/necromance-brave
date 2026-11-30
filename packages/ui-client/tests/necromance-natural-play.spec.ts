@@ -317,7 +317,8 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     expect(await durable(page)).toBe(returnedRaw);
     await page.screenshot({ path: info.outputPath('return-results.png') });
     await player.click(button(page, '次のエリアを選ぶ'));
-    await expect(page.locator('[data-map-level="region"] [data-route-choice="campaign-enter"]')).toBeVisible();
+    await expect(page.locator('[data-map-level="region"] [data-map-destination="OLD_SLUICE"]')).toBeVisible();
+    await expect(page.locator('[data-map-level="region"] [data-route-choice="campaign-enter"]')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'エリアに入る', exact: true })).toBeDisabled();
     expect(await durable(page)).toBe(returnedRaw);
     await player.click(tab(page, '依頼'));
@@ -326,7 +327,9 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await reload('物語の途中', button(page, '一覧へ戻る'));
     await player.click(button(page, '一覧へ戻る'));
     await player.click(tab(page, '拠点'));
+    await expect(page.locator('main[data-screen="home"]')).toBeVisible({ timeout: 30000 });
     await player.click(button(page, '今回の成果・消耗を確認'));
+    await player.click(result.locator('[data-journey-detail] > summary'));
     await player.click(result.locator('[data-result-go="formation"]'));
     await player.click(button(page, '出撃から外す').first());
     await player.click(button(page, '出撃に加える'));
@@ -377,8 +380,8 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       await player.explore('return');
       await player.click(tab(page, '探索'));
       await openNextArea(player);
-      await expect(page.locator('main[data-screen="explore"]')).toBeVisible();
-      expect(decodeNecromanceSave(await durable(page)).campaign?.active).toBe(true);
+      await expect(page.getByRole('region', { name: '旧水門跡の区画タイル' })).toBeVisible();
+      expect(decodeNecromanceSave(await durable(page)).campaign?.active).toBe(false);
     }
     await page.waitForTimeout(700);
   } finally {
@@ -394,8 +397,9 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
 async function openNextArea(player: VisiblePlayer) {
   const { page } = player;
   const regions = page.locator('[data-map-level="world"] [data-map-region]');
-  if (await regions.count()) await player.click(regions.last());
+  if (await regions.count()) await player.click(regions.first());
   await expect(button(page, '幽霊都市への連絡路を開く')).toHaveCount(0);
-  await expect(page.locator('[data-route-choice="campaign-enter"]')).toBeVisible();
-  await player.explore('campaign-enter');
+  await expect(page.locator('[data-route-choice="campaign-enter"]')).toHaveCount(0);
+  await expect(page.locator('[data-map-destination="OLD_SLUICE"]')).toBeVisible();
+  await player.explore('OLD_SLUICE');
 }

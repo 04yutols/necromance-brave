@@ -5,7 +5,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
-import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, openingCommand, openingError, openingReturnStops, unavailable } from './OpeningChoices.js';
+import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { nav, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
@@ -25,6 +25,24 @@ import './opening.css';
 import './cycle-presentation.css';
 import './opening-terrain-map.css';
 import './opening-district-board.css';
+
+function readLegacyCampaignFlag(): boolean {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('legacyCampaign') === '1') {
+      sessionStorage.setItem(legacyCampaignStorageKey, '1');
+      return true;
+    }
+    if (params.get('legacyCampaign') === '0') {
+      sessionStorage.removeItem(legacyCampaignStorageKey);
+      return false;
+    }
+    return sessionStorage.getItem(legacyCampaignStorageKey) === '1';
+  } catch {
+    return false;
+  }
+}
+const allowLegacyCampaign = readLegacyCampaignFlag();
 
 const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
 if (root) root.classList.add('nb-zero-base-root');
@@ -275,7 +293,7 @@ function render(preserveFocus = false) {
     playback.attachSword(root, current);
   } else {
     delete root.dataset.openingEntry;
-    const view = openingView(current, tab, values, notice,results.read(current));
+    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign);
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -368,6 +386,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
     delete values.mapRegion;
     delete values.returnToMap;
     delete values.prepReturnToResult;
+    delete values.journeyResult;
     storyReturn = undefined;
     playback.cues = [];
     battleChoices = {};
@@ -428,7 +447,13 @@ function reviewBackup(opener: HTMLButtonElement, index: number) {
 }
 
 async function commit(operation?: Operation) {
-  if (busy || entryState !== 'ready') return;
+  if (busy || entryState !== 'ready') return false;
+  const restricted = trialRestrictionReason(operation, allowLegacyCampaign);
+  if (restricted) {
+    notice = restricted;
+    render(true);
+    return false;
+  }
   const t0 = performance.now();
   busy = true;
   root.setAttribute('aria-busy', 'true');
@@ -470,6 +495,9 @@ async function commit(operation?: Operation) {
         rememberReader(save);
       }
       results.observe(before,save);
+      if (atDepartureHub(before) && !atDepartureHub(save)) {
+        delete values.journeyResult;
+      }
       if (!atDepartureHub(save)) {
         delete values.mapDestination;
         delete values.mapDestinationName;
@@ -493,7 +521,7 @@ async function commit(operation?: Operation) {
       const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === save.revision);
       const returned = returnedToBase || operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
         operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit');
-      showReturnResults = returnedToBase;
+      showReturnResults = returnedToBase && operation.kind !== 'CAMPAIGN_RETURN';
       if (showReturnResults) {
         tab = 'quests';
         values.questCategory = 'results';
@@ -739,17 +767,19 @@ async function resumeSession() {
 function travelChoice(current: NecromanceSave, id: string) {
   if (current.campaign?.active) return id === 'campaign-return' ? {
     id, title: '拠点へ帰還', label: '拠点へ帰還する',
-    description: hasNecromanceCycleRewards(current.rules.rulesetVersion) ? '拠点に着くとHP・SPが回復します。' : '来た道をたどって拠点に戻ります。',
+    description: !allowLegacyCampaign
+      ? '進行と所持品を保ったまま拠点に戻ります。' + (hasNecromanceCycleRewards(current.rules.rulesetVersion) ? '拠点に着くとHP・SPが回復します。' : '')
+      : hasNecromanceCycleRewards(current.rules.rulesetVersion) ? '拠点に着くとHP・SPが回復します。' : '来た道をたどって拠点に戻ります。',
     operation: { kind: 'CAMPAIGN_RETURN' } as const
   } : undefined;
-  return explorationChoices(current).find(item => item.id === id &&
+  return explorationChoices(current, allowLegacyCampaign).find(item => item.id === id &&
     (item.operation.kind === 'OPENING_MOVE' || item.operation.kind === 'RETURN'));
 }
 
 function travelDetail(current: NecromanceSave, id: string) {
   const choice = travelChoice(current, id);
   if (!choice) return;
-  const reason = unavailable(current, choice.operation);
+  const reason = unavailable(current, choice.operation, allowLegacyCampaign);
   const board = getNecromanceOpeningBoard(current);
   const boardLocation = board?.unitedFlow && board.tiles.find(tile => tile.id === board.current)?.label;
   const currentLocation = current.campaign?.active ? projectNecromanceCampaign(current).label : boardLocation || getNecromanceOpeningProgress(current).location.label;
@@ -828,7 +858,7 @@ root.addEventListener('click', event => {
   }
   if (atDepartureHub(save) && !battleActive()) {
     if (tab === 'quests' && 'requestMap' in target.dataset) {
-      const destination = explorationChoices(save).find(choice => choice.id === 'D1_ENTRY' && isDepartureDestination(choice));
+      const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === 'D1_ENTRY' && isDepartureDestination(choice));
       tab = 'explore';
       values.mapRegion = openingRegionId;
       if (destination) {
@@ -845,7 +875,7 @@ root.addEventListener('click', event => {
     }
     if (tab === 'explore' && (target.dataset.mapRegion || 'mapWorld' in target.dataset)) {
       const previousRegion = values.mapRegion;
-      const region = departureRegions(save).find(item => item.id === target.dataset.mapRegion);
+      const region = departureRegions(save, allowLegacyCampaign).find(item => item.id === target.dataset.mapRegion);
       if (region) values.mapRegion = region.id;
       else delete values.mapRegion;
       delete values.mapDestination;
@@ -857,14 +887,14 @@ root.addEventListener('click', event => {
       return;
     }
     if (tab === 'explore' && 'mapAreaIntro' in target.dataset && values.mapRegion === openingRegionId &&
-      explorationChoices(save).some(item => item.id === 'begin')) {
+      explorationChoices(save, allowLegacyCampaign).some(item => item.id === 'begin')) {
       values.mapDestination = 'D1_ENTRY';
       render(true);
       root.querySelector<HTMLElement>('[data-primary-action="begin"]:enabled')?.focus();
       return;
     }
     if (target.dataset.mapDestination && tab === 'explore') {
-      const destination = explorationChoices(save).find(choice => choice.id === target.dataset.mapDestination && isDepartureDestination(choice));
+      const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === target.dataset.mapDestination && isDepartureDestination(choice));
       if (destination) {
         values.mapDestination = destination.id;
         values.mapDestinationName = departureDestinationTitle(save, destination);
@@ -909,8 +939,10 @@ root.addEventListener('click', event => {
       tab = 'home';
     } else if(go==='explore'){
       tab='explore';
-      if ('journeyContinue' in target.dataset && save.campaign) {
-        values.mapRegion = campaignMapRegion(save.campaign.connectedThrough)?.id ?? openingRegionId;
+      if ('journeyContinue' in target.dataset) {
+        values.mapRegion = allowLegacyCampaign && save.campaign
+          ? (campaignMapRegion(save.campaign.connectedThrough)?.id ?? openingRegionId)
+          : openingRegionId;
         delete values.mapDestination;
         delete values.mapDestinationName;
       }
@@ -957,7 +989,7 @@ root.addEventListener('click', event => {
     return;
   }
   if (target.dataset.routeChoice && tab === 'explore' && !battleActive() && !save.campaign?.active) {
-    const choice = explorationChoices(save).find(item => item.id === target.dataset.routeChoice);
+    const choice = explorationChoices(save, allowLegacyCampaign).find(item => item.id === target.dataset.routeChoice);
     if (choice) void commit(choice.operation);
     return;
   }

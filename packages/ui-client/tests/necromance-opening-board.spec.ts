@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOldSluiceStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
+import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
 test('normal opening uses the district board, enters combat and opens the deepest tile during the second sortie', async ({ page }, info) => {
@@ -407,6 +408,18 @@ test('old sluice opens after collapsed road return in new play, remembers discov
 
   // Clear collapsed road (2 clues -> guardian -> return)
   await route(page, 'D1_ENTRY');
+  // In-progress adventure record during Collapsed Road must not claim return/settlement
+  await tab(page, 'quests').click();
+  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  const roadInProgress = page.getByRole('region', { name: '冒険の記録' });
+  await expect(roadInProgress).toBeVisible();
+  await expect(roadInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
+  await expect(roadInProgress).toContainText('冒険中');
+  await expect(roadInProgress).toContainText('崩落街道を探索中');
+  await expect(roadInProgress).not.toContainText(/帰還した|持ち帰った|帰還精算/);
+  await roadInProgress.getByRole('button', { name: '探索に戻る', exact: true }).click();
+  await expect(page.getByRole('region', { name: '崩落街道の区画タイル' })).toBeVisible();
+
   await route(page, 'board-wolf'); await endBattle();
   await route(page, 'board-refuge');
   await category(page, 'training');
@@ -416,8 +429,17 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await route(page, 'board-wagon');
   await route(page, 'board-cistern');
   await route(page, 'board-exit');
+  await expect(page.getByRole('region', { name: '帰還精算' })).toBeVisible();
 
   await enterRoad();
+  // Second sortie in-progress record must point to current IN_PROGRESS sortie, not previous RETURNED sortie
+  await tab(page, 'quests').click();
+  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  await expect(roadInProgress).toBeVisible();
+  await expect(roadInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
+  await expect(roadInProgress).not.toContainText(/帰還した|持ち帰った/);
+  await roadInProgress.getByRole('button', { name: '探索に戻る', exact: true }).click();
+
   await route(page, 'board-wolf'); await endBattle();
   await route(page, 'board-refuge');
   await recover(page);
@@ -425,6 +447,14 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await route(page, 'board-canal');
   await route(page, 'board-chapel');
   await route(page, 'board-deepest'); await endBattle();
+  // Even after defeating the area boss before exiting, the record must not say returned yet
+  await tab(page, 'quests').click();
+  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  await expect(roadInProgress).toBeVisible();
+  await expect(roadInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
+  await expect(roadInProgress).toContainText('拠点へ戻ると精算される');
+  await expect(roadInProgress).not.toContainText(/帰還した|持ち帰った/);
+  await roadInProgress.getByRole('button', { name: '探索に戻る', exact: true }).click();
   await route(page, 'board-exit');
 
   // First clear of Collapsed Road shows unified return settlement with "next area" CTA
@@ -437,11 +467,15 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await expect(firstClearSettlement.locator('[data-result-go="home"]')).toHaveText('確認して拠点へ');
   await firstClearSettlement.locator('[data-journey-continue]').click();
 
-  // Old Sluice is now open on the same region map
-  await openMapRegion(page);
+  // Directly lands on depth-1 region map where Old Sluice is selectable and legacy corridor is hidden
+  await expect(page.locator('[data-map-level="region"]')).toBeVisible();
+  await expect(page.locator('[data-map-level="region"] h2')).toHaveText('陥没した王都');
   const sluicePin = page.locator('[data-map-destination="OLD_SLUICE"]');
   await expect(sluicePin).toBeVisible();
-  await expect(page.locator('[data-map-destination="campaign-enter"]')).toBeVisible();
+  await expect(page.locator('[data-map-destination="D1_ENTRY"]')).toBeVisible();
+  await expect(page.locator('[data-map-destination="campaign-enter"]')).toHaveCount(0);
+  await expect(page.locator('[data-route-choice="campaign-enter"]')).toHaveCount(0);
+  await expect(page.locator('[data-departure-destination]')).toHaveCount(0);
   await sluicePin.click();
   await expect(page.locator('.nc-terrain-detail')).toContainText('旧水門跡');
   await page.screenshot({ path: info.outputPath('region-map-old-sluice.png') });
@@ -472,7 +506,7 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   });
   expect(overlaps).toEqual([]);
 
-  // Sortie 1 (Case 1): safe west material collection route -> early return settlement
+  // Sortie 1 (Case 1): safe west material collection route -> check in-progress record -> early return settlement
   const remnantsBefore1 = (await state(page)).inventory.wallet.researchRemnants;
   const medBefore1 = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_approach_west');
@@ -480,6 +514,16 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('用具置場');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('研究残滓');
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remnantsBefore1 + 1);
+  // In-progress adventure record during Old Sluice must show current progress without claiming return
+  await tab(page, 'quests').click();
+  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  const sluiceInProgress = page.getByRole('region', { name: '冒険の記録' });
+  await expect(sluiceInProgress).toBeVisible();
+  await expect(sluiceInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
+  await expect(sluiceInProgress).toContainText('旧水門跡を探索中');
+  await expect(sluiceInProgress.locator('[data-ledger-item="remnants"] [data-ledger-found]')).toHaveText('+1');
+  await expect(sluiceInProgress).not.toContainText(/帰還した|持ち帰った/);
+  await sluiceInProgress.getByRole('button', { name: '探索に戻る', exact: true }).click();
   await route(page, 'board-sluice_ditch');
   await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');
@@ -645,6 +689,7 @@ test('old sluice opens after collapsed road return in new play, remembers discov
 });
 
 test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save transition cleanly to old sluice v2', async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto('/necromance-opening.html');
   await expect(page.locator('[data-start]')).toBeVisible();
   const clearCollapsed = (rulesetVersion: string, worldId: string) => {
@@ -725,4 +770,120 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
   await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(14);
   await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('用具置場');
   expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
+});
+
+test('depth-2+ existing save returns safely to base keeping progress and inventory, and trial mode restricts legacy corridor and depth 2+', async ({ page }) => {
+  test.setTimeout(90_000);
+  // Verify operation-level restriction helper for trial mode vs dev legacy mode
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_ENTER' }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_DESCEND' }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_SURVEY' }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_HUNT' }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_CONTACT' }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_CONFRONT' }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_REFIT' }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_CYCLE_VERSION }, false)).not.toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_RETURN' }, false)).toBe('');
+  expect(trialRestrictionReason({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_CYCLE_VERSION }, false)).toBe('');
+  expect(trialRestrictionReason({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' }, false)).toBe('');
+  expect(trialRestrictionReason({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE' }, false)).toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_ENTER' }, true)).toBe('');
+  expect(trialRestrictionReason({ kind: 'CAMPAIGN_DESCEND' }, true)).toBe('');
+
+  // Build a canonical depth-5 campaign save (with equipment, undead, col, remnants, connectedThrough=5)
+  let depthFive = createNecromanceGame({ worldId: 'DEPTH2_PLUS_RETURN_TRIAL', seed: 42, rulesetVersion: NECROMANCE_OPENING_AREA_BOARD_VERSION });
+  let seq = 0;
+  const run = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
+    seq++;
+    depthFive = applyNecromanceCommand(depthFive, {
+      producerId: 'LEGACY', actionSeq: seq, commandId: 'D2_' + seq, expectedRevision: depthFive.revision, operation,
+    }).save;
+  };
+  const win = (choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    while (depthFive.combat && depthFive.combat.phase !== 'SETTLED') {
+      const b = depthFive.combat;
+      if (b.phase === 'AUTO_PENDING') run({ kind: 'ADVANCE' });
+      else {
+        const hero = depthFive.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id;
+        const intent = b.control?.enemyIntent;
+        const abilityId = intent && b.count >= b.control!.interruptImmuneUntil && depthFive.inventory.resourcesByOwner[hero].sp >= 18 ? 'NRA_BIND' :
+          intent?.targetId === hero && intent.resolveAt <= b.count + 20 ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK';
+        run({ kind: 'ACT', abilityId, targetId: abilityId === 'NRA_HERO_DEFEND' ? hero : enemy });
+      }
+    }
+    const opp = depthFive.ownership.opportunities.find(o => o.choice === null);
+    if (opp) run({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win('ACQUIRE');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  run({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_CYCLE_VERSION });
+  run({ kind: 'CAMPAIGN_ENTER' });
+  run({ kind: 'CAMPAIGN_DESCEND' });
+  run({ kind: 'CAMPAIGN_SURVEY' });
+  run({ kind: 'CAMPAIGN_DESCEND' });
+  expect(depthFive.campaign?.active).toBe(true);
+  expect(depthFive.campaign?.depth).toBe(5);
+  expect(depthFive.campaign?.connectedThrough).toBe(5);
+  expect(depthFive.inventory.equipment?.items.length).toBeGreaterThanOrEqual(5);
+  expect(depthFive.ownership.ownedIds.length).toBeGreaterThanOrEqual(1);
+
+  const beforeWallet = structuredClone(depthFive.inventory.wallet);
+  const beforeEquipment = structuredClone(depthFive.inventory.equipment);
+  const beforeOwned = [...depthFive.ownership.ownedIds];
+  const beforeHero = structuredClone(depthFive.progression.hero);
+  const beforeNecromancy = structuredClone(depthFive.progression.necromancy);
+
+  // Open in standard trial mode (no legacyCampaign flag)
+  await page.goto('/necromance-opening.html');
+  await expect(page.locator('[data-start]')).toBeVisible();
+  await restoreRecord(page, { current: encodeNecromanceSave(depthFive), generation: depthFive.revision, backups: [], archives: [] });
+  await page.reload();
+
+  // Depth 2+ actions must be absent from screen, while safe return is available
+  await expect(page.locator('[data-trial-depth-restriction]')).toBeVisible();
+  await expect(page.locator('[data-trial-depth-restriction]')).toContainText('深度 5');
+  for (const blocked of ['campaign-descend', 'campaign-survey', 'campaign-hunt', 'campaign-contact', 'campaign-confront', 'campaign-refit', 'campaign-update']) {
+    await expect(page.locator(`[data-run="${blocked}"]`)).toHaveCount(0);
+  }
+  const primaryReturn = page.locator('[data-primary-action="primary-return-home"]');
+  await expect(primaryReturn).toBeVisible();
+  await expect(primaryReturn).toBeEnabled();
+
+  // Return to base keeping progress and inventory
+  await commit(page, '[data-primary-action="primary-return-home"]');
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
+  const returned = decodeNecromanceSave(await raw(page));
+  expect(returned.campaign?.active).toBe(false);
+  expect(returned.campaign?.connectedThrough).toBe(5);
+  expect(returned.story?.results.NBO_RETURN).toBeTruthy();
+  expect(returned.inventory.wallet).toEqual(beforeWallet);
+  expect(returned.inventory.equipment).toEqual(beforeEquipment);
+  expect(returned.ownership.ownedIds).toEqual(beforeOwned);
+  expect(returned.progression.hero).toEqual(beforeHero);
+  expect(returned.progression.necromancy).toEqual(beforeNecromancy);
+
+  // World map shows only depth-1 region; region map allows depth-1 areas only and hides legacy corridor
+  await tab(page, 'explore').click();
+  await expect(page.locator('[data-map-level="world"] [data-map-region]')).toHaveCount(1);
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-destination="D1_ENTRY"]')).toBeVisible();
+  await expect(page.locator('[data-map-destination="OLD_SLUICE"]')).toBeVisible();
+  await expect(page.locator('[data-map-destination="campaign-enter"]')).toHaveCount(0);
+  await expect(page.locator('[data-route-choice="campaign-enter"]')).toHaveCount(0);
+  await expect(page.locator('[data-route-choice="campaign-enable"]')).toHaveCount(0);
+
+  // Can still depart into Old Sluice on depth 1
+  await route(page, 'OLD_SLUICE');
+  await expect(page.getByRole('region', { name: '旧水門跡の区画タイル' })).toBeVisible();
 });

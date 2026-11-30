@@ -270,6 +270,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     const base=await stored(page);expect(base.story!.results.NBO_RETURN).toBeTruthy();
     await expect(map).toHaveAttribute('data-map-level','world');
     await openMapRegion(page);
+    await map.locator('[data-map-destination="D1_ENTRY"]').click();
     const rate = map.locator('[data-area-progress]');
     await expect(rate).toContainText(width === 390 ? '80%' : '60%');
     await rate.scrollIntoViewIfNeeded();

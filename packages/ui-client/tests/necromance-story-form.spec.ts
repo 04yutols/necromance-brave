@@ -25,7 +25,7 @@ test('the main story awakens the form, which survives battle reload and can be d
   expect(checkpoint.receipts.initial.purpose).toBeUndefined();
   expect(checkpoint.receipts.commands.every(command => command.producerId === 'OPENING_UI')).toBe(true);
   const current = encodeNecromanceSave(checkpoint);
-  await page.goto('/necromance-opening.html');
+  await page.goto('/necromance-opening.html?legacyCampaign=1');
   await restoreRecord(page, { current, generation: checkpoint.revision, backups: [], archives: [] });
   await page.reload();
   await tab(page, 'explore').click();

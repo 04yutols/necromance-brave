@@ -1,10 +1,34 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceOldSluiceAreaRules,
+  NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
+
+export const legacyCampaignStorageKey = 'necromance-dev-legacy-campaign';
+
+export function trialRestrictionReason(operation: Operation | undefined, allowLegacyCampaign = false): string {
+  if (allowLegacyCampaign || !operation) return '';
+  if (operation.kind === 'CAMPAIGN_ENTER') {
+    return 'この試遊版では深度1のエリアのみ出撃できます。旧連絡路への出発・再開は制限されています。';
+  }
+  if (operation.kind === 'CAMPAIGN_DESCEND') {
+    return 'この試遊版では深度2以降への移動は制限されています。進行と所持品を保ったまま拠点へ帰還できます。';
+  }
+  if (operation.kind === 'CAMPAIGN_SURVEY' || operation.kind === 'CAMPAIGN_HUNT' ||
+      operation.kind === 'CAMPAIGN_CONTACT' || operation.kind === 'CAMPAIGN_CONFRONT' ||
+      operation.kind === 'CAMPAIGN_REFIT') {
+    return 'この試遊版では旧連絡路の探索は制限されています。進行と所持品を保ったまま拠点へ帰還できます。';
+  }
+  if (operation.kind === 'UPGRADE_EXECUTION' &&
+      isNecromanceCampaignVersion(operation.rulesetVersion) &&
+      operation.rulesetVersion !== NECROMANCE_EQUIPMENT_CYCLE_VERSION) {
+    return 'この試遊版では旧連絡路への切り替えは制限されています。';
+  }
+  return '';
+}
 
 const producerId = 'OPENING_UI';
 const openingSites = NecromanceOpeningRules.snapshot();
@@ -109,7 +133,9 @@ const errors: Record<string, string> = {
 export const diagnostic = (error: unknown) => (error as { diagnostic?: { code?: string } })?.diagnostic?.code ?? '';
 export const openingError = (error: unknown) => errors[diagnostic(error)] ?? '操作を確定できませんでした。状態を確認してください。';
 
-export function unavailable(save: NecromanceSave, operation: Operation) {
+export function unavailable(save: NecromanceSave, operation: Operation, allowLegacyCampaign = false) {
+  const restricted = trialRestrictionReason(operation, allowLegacyCampaign);
+  if (restricted) return restricted;
   try {
     applyNecromanceCommand(save, openingCommand(save, operation));
     return '';
@@ -131,7 +157,7 @@ const milestones = [
   ['NBO_PASSAGE', '街道の先を確かめる'],
   ['NBO_RETURN', '縁辺の拠点へ帰る'],
 ] as const;
-export function objective(save: NecromanceSave) {
+export function objective(save: NecromanceSave, allowLegacyCampaign = false) {
   const board = getNecromanceOpeningBoard(save);
   if (board?.unitedFlow) {
     if (save.story?.results.NBO_RETURN && save.expedition.siteId === 'B0') return 'マップから次のエリアを選ぶ。';
@@ -141,6 +167,7 @@ export function objective(save: NecromanceSave) {
   return (save.story?.results.NBO_PREPARE && !save.story.results.NBO_GUARDIAN && board?.unlocked === false ?
     '別々の道で最奥への手掛かりを集める' : milestones.find(([id]) => !save.story!.results[id])?.[1]) ??
   (save.expedition.siteId !== 'B0' ? '序盤の調査は完了。帰還して次の地域への準備を整えられます。' :
+    !allowLegacyCampaign ? (getNecromanceOldSluiceStatus(save).available ? 'マップから深度1のエリアを選ぶ。' : 'マップから崩落街道を選ぶ。') :
     save.campaign ? '確保した連絡路の深度 ' + save.campaign.connectedThrough + ' から探索を再開する。' : '幽霊都市への連絡路を開く。');
 }
 export const completedObjectives = (save: NecromanceSave) =>
@@ -178,7 +205,7 @@ const routes: Record<string, string> = {
 const labels = { ACQUIRE: '死霊にする', MATERIAL: '素材を採る', PASS: '見送る' } as const;
 const choiceNotes = { ACQUIRE: '残滓から新しい個体を結びます。費用なし。', MATERIAL: '研究素材を採ります。個体は増えません。', PASS: '何も採らずに先へ進みます。' } as const;
 
-export function explorationChoices(save: NecromanceSave): Choice[] {
+export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = false): Choice[] {
   const view = getNecromanceOpeningProgress(save);
   if (view.pendingAcquisitions.length) {
     return view.pendingAcquisitions.flatMap(pending => {
@@ -227,15 +254,17 @@ export function explorationChoices(save: NecromanceSave): Choice[] {
       description: '切替前の保存を保管し、深度1の探索を区画タイル方式へ更新します。',
       operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION } });
   }
-  if (view.location.id === 'B0' && view.complete && isNecromanceSupplyContactVersion(save.rules.rulesetVersion)) {
-    context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',
-      description:'序盤の調査記録と個体を保ち、次の地域への経路を開きます。',operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:targetVersion}});
-  } else if (save.campaign && projectNecromanceCampaign(save).canEnter) {
-    context.push({id:'campaign-enter',title:'前回の続きへ',label:'連絡路へ向かう',
-      description:'接続済みの連絡路から冒険を再開します。',operation:{kind:'CAMPAIGN_ENTER'}});
-    if (canUpgradeNecromanceCampaign(save.rules.rulesetVersion,targetVersion)) context.push({id:'campaign-update',
-      title:'接続済みの物語を更新',label:'物語の最新版へ切り替える',description:'保存を保管して、対応する物語の経路へ更新します。',
-      operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:targetVersion}});
+  if (allowLegacyCampaign) {
+    if (view.location.id === 'B0' && view.complete && isNecromanceSupplyContactVersion(save.rules.rulesetVersion)) {
+      context.push({id:'campaign-enable',title:'幽霊都市への連絡路',label:'幽霊都市への連絡路を開く',
+        description:'序盤の調査記録と個体を保ち、次の地域への経路を開きます。',operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:targetVersion}});
+    } else if (save.campaign && projectNecromanceCampaign(save).canEnter) {
+      context.push({id:'campaign-enter',title:'前回の続きへ',label:'連絡路へ向かう',
+        description:'接続済みの連絡路から冒険を再開します。',operation:{kind:'CAMPAIGN_ENTER'}});
+      if (canUpgradeNecromanceCampaign(save.rules.rulesetVersion,targetVersion)) context.push({id:'campaign-update',
+        title:'接続済みの物語を更新',label:'物語の最新版へ切り替える',description:'保存を保管して、対応する物語の経路へ更新します。',
+        operation:{kind:'UPGRADE_EXECUTION',rulesetVersion:targetVersion}});
+    }
   }
   return [...investigations, ...encounters, ...moves, ...context];
 }

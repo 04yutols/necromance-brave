@@ -19,11 +19,12 @@ export async function resumeLegacyOpening(p:Page,seed=42,worldId='LEGACY_OPENING
   await expect(p.locator('[data-start]')).toBeVisible();
   const current = encodeNecromanceSave(createNecromanceGame({worldId,seed,rulesetVersion:NECROMANCE_OPENING_CYCLE_VERSION}));
   await restoreRecord(p,{current,generation:1,backups:[],archives:[]});
+  await p.evaluate(() => sessionStorage.setItem('necromance-dev-legacy-campaign', '1'));
   await p.reload();
   await expect(tab(p,'home')).toBeVisible();
 }
 export async function startLegacyOpening(p:Page,seed=42,worldId='LEGACY_OPENING_BROWSER') {
-  await p.goto('/necromance-opening.html');
+  await p.goto('/necromance-opening.html?legacyCampaign=1');
   await resumeLegacyOpening(p,seed,worldId);
 }
 export async function commit(p:Page,selector:string){const before=await state(p);await p.locator(selector).click();await expect.poll(async()=>(await state(p)).revision).toBeGreaterThan(before.revision);return state(p);}

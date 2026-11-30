@@ -87,7 +87,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(page.locator('[data-prep-category="link"]')).toHaveCount(0);
     expect(await stored(page)).toEqual(legacyGrowth);
     await page.locator('nav [data-tab="home"]').click();
-    await page.locator('[data-result-open]').click();await page.locator('[data-result-go="equipment"]').click();
+    await page.locator('[data-result-open]').click();await page.locator('[data-journey-detail] > summary').click();await page.locator('[data-result-go="equipment"]').click();
     const migration=await enable(page),revision=migration.after.revision;await writeFile(info.outputPath('archived-pre-equipment.json'),migration.oldRaw);
     for(const slot of NECROMANCE_EQUIPMENT_SLOTS){await page.locator('[data-slot-switch="'+slot+'"]').click();await expect(page.locator('[data-slot-switch="'+slot+'"]')).toHaveAttribute('aria-pressed','true');expect((await stored(page)).revision).toBe(revision);}
     await page.locator('[data-slot-switch="WEAPON"]').click();
@@ -117,7 +117,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('nav [data-tab="explore"]').click();await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await finish(page);
     const won=await stored(page),drop=projectNecromanceResults(won).lastBattle!.drops[0].item;
     const body=won.ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_MATERIAL');await route(page,'return');
-    await page.locator('[data-result-open]').click();
+    if (await page.locator('[data-result-open]').first().isVisible()) await page.locator('[data-result-open]').first().click();
     await page.locator('[data-journey-detail] > summary').click();
     await page.locator('[data-result-drop="'+drop.id+'"] summary').click();
     await page.locator('[data-result-go="equipment"][data-result-item="'+drop.id+'"]').click();
