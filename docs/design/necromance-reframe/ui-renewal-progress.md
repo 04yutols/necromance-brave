@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-30-ur14-depth-one-trial-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-30-ur14-third-area-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-深度1の実機試遊で旧水門跡の素材回収と携行薬・ボス攻略を比べ、帰還精算を見た後の再出撃の目的と進路を確認する。結果を区画タイルの制作基準と第3エリアの設計に反映する
+第3エリアの採用案Bを深度1の通常プレイにつなぐ。初戦後の三つの進路、旧水門跡からの開放、帰還精算と既存保存を確認し、実機で再出撃の目的と進路の判断を評価する
 
 残件:
 
