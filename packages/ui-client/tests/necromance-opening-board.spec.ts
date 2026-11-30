@@ -648,6 +648,17 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await page.locator('[data-world-choice="use"]').click();
   await commit(page, '[data-world-commit="use"]');
   await page.getByRole('button', { name: '閉じる' }).click();
+  // Mid-sortie record after using brought medicine must show net -1 and stock 1->0
+  await tab(page, 'quests').click();
+  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  const usedMedInProgress = page.getByRole('region', { name: '冒険の記録' });
+  await expect(usedMedInProgress).toBeVisible();
+  await expect(usedMedInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
+  await expect(usedMedInProgress.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('0');
+  await expect(usedMedInProgress.locator('[data-ledger-item="medicine"] [data-ledger-used]')).toHaveText('1');
+  await expect(usedMedInProgress.locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('-1');
+  await expect(usedMedInProgress.locator('[data-ledger-item="medicine"] [data-ledger-stock]')).toHaveText('1→0');
+  await usedMedInProgress.getByRole('button', { name: '探索に戻る', exact: true }).click();
   await route(page, 'board-sluice_ditch');
   await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');

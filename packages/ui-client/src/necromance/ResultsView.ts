@@ -103,10 +103,10 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const wins=journey.battles.filter(b=>b.outcome==='VICTORY').length;
   const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.location);
   const bossDefeated=Boolean(journey.areaCleared||journey.bossDefeated);
-  const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remCarried=Math.max(0,remFound-remUsed);
+  const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remNet=remFound-remUsed,remCarried=Math.max(0,remNet);
   const remBoard=journey.remnantsFromBoard??0,remBattle=journey.remnantsFromBattle??Math.max(0,remFound-remBoard);
-  const medFound=journey.medicineFound??0,medUsed=journey.medicineUsed,medCarried=Math.max(0,medFound-medUsed);
-  const colFound=journey.colGained,colUsed=journey.colSpent,colCarried=Math.max(0,colFound-colUsed);
+  const medFound=journey.medicineFound??0,medUsed=journey.medicineUsed,medNet=medFound-medUsed,medCarried=Math.max(0,medNet);
+  const colFound=journey.colGained,colUsed=journey.colSpent,colNet=colFound-colUsed,colCarried=Math.max(0,colNet);
   const colBoard=journey.colFromBoard??0,colBattle=journey.colFromBattle??Math.max(0,colFound-colBoard);
   const remBefore=journey.inventory?.remnants.before??Math.max(0,save.inventory.wallet.researchRemnants-(remFound-remUsed));
   const remAfter=journey.inventory?.remnants.after??save.inventory.wallet.researchRemnants;
@@ -138,9 +138,9 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
                 :`${areaLabel}から帰還した。`;
   const heading=inProgress?'冒険の記録':'帰還精算';
   const rows=[
-    {id:'remnants' as const,name:'研究残滓',usage:'拠点の鍛冶で武具を強化する素材',found:remFound,used:remUsed,carried:remCarried,before:remBefore,after:remAfter,board:remBoard,battle:remBattle},
-    {id:'medicine' as const,name:'携行薬',usage:'探索中に主人公のHPを手当てする道具',found:medFound,used:medUsed,carried:medCarried,before:medBefore,after:medAfter,board:medFound,battle:0},
-    {id:'col' as const,name:'Col',usage:'補給隊での購入や鍛冶の費用',found:colFound,used:colUsed,carried:colCarried,before:colBefore,after:colAfter,board:colBoard,battle:colBattle},
+    {id:'remnants' as const,name:'研究残滓',usage:'拠点の鍛冶で武具を強化する素材',found:remFound,used:remUsed,carried:remCarried,net:remNet,before:remBefore,after:remAfter,board:remBoard,battle:remBattle},
+    {id:'medicine' as const,name:'携行薬',usage:'探索中に主人公のHPを手当てする道具',found:medFound,used:medUsed,carried:medCarried,net:medNet,before:medBefore,after:medAfter,board:medFound,battle:0},
+    {id:'col' as const,name:'Col',usage:'補給隊での購入や鍛冶の費用',found:colFound,used:colUsed,carried:colCarried,net:colNet,before:colBefore,after:colAfter,board:colBoard,battle:colBattle},
   ];
   const originsHtml=(r:typeof rows[number])=>{
     const tags=[
@@ -178,7 +178,9 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
           </tr>
         </thead>
         <tbody>
-          ${rows.map(r=>`<tr data-ledger-item="${r.id}" class="${r.carried>0?'is-carried':r.used>0?'is-used':'is-zero'}">
+          ${rows.map(r=>{
+            const delta=inProgress?r.net:r.carried;
+            return `<tr data-ledger-item="${r.id}" class="${delta>0?'is-carried':r.used>0?'is-used':'is-zero'}">
             <th scope="row">
               <span class="nc-ledger-name">${ledgerIconSvg(r.id)}<span>${esc(r.name)}</span></span>
               ${originsHtml(r)}
@@ -186,9 +188,10 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
             </th>
             <td data-ledger-found>${ledgerFound(r.found)}</td>
             <td data-ledger-used class="${r.used>0?'is-used-num':''}">${ledgerUsed(r.used)}</td>
-            <td data-ledger-carried class="is-carried-col${r.carried>0?' is-gain':''}"><strong>${ledgerCarried(r.carried)}</strong></td>
+            <td data-ledger-carried class="is-carried-col${delta>0?' is-gain':delta<0?' is-used-num':''}"><strong>${ledgerCarried(delta)}</strong></td>
             <td data-ledger-stock>${r.before}→<strong>${r.after}</strong></td>
-          </tr>`).join('')}
+          </tr>`;
+          }).join('')}
         </tbody>
       </table>
     </section>

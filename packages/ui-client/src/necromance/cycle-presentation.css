@@ -967,6 +967,9 @@
 #nb-opening .nc-settlement-ledger td.is-carried-col.is-gain strong {
   color: #f2d79c;
 }
+#nb-opening .nc-settlement-ledger td.is-carried-col.is-used-num strong {
+  color: #e6ab84;
+}
 #nb-opening .nc-settlement-ledger td.is-used-num {
   color: #e6ab84;
   font-weight: 600;
