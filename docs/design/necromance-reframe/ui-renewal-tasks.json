@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-11-30-ur14-third-area-1",
+  "revision": "2026-11-30-ur14-midboss-study-1",
   "scope": "WHOLE_GAME_UI_RENEWAL_NOT_GAME_RULESET_OR_RELEASE_GATE",
   "entry": "CURRENT_WORK.md",
   "roadmap": "docs/design/necromance-reframe/ui-renewal-roadmap.md",
@@ -1598,7 +1598,8 @@
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-29/ur-14/depth-progression-trial-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-29/ur-14/old-sluice-production-01/verification.json",
         "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-30/ur-14/area-board-production-01/verification.json",
-        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-30/ur-14/depth-one-trial-01/verification.json"
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-30/ur-14/depth-one-trial-01/verification.json",
+        "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-30/ur-14/guardhouse-production-01/verification.json"
       ],
       "remaining": [
         "拠点から装備・鍛冶・技・編成へ直接入り、冒険→帰還成果→育成→再出撃まで迷わずつながるかをiPhone Safariで再試遊する",
@@ -1608,7 +1609,7 @@
         "物理端末・PC/WebKit・模擬/隔離・30/90分・未実証を分け、点数へ根拠を付ける",
         "実装版を無助言の初見と実機で一周し、必要情報の読みやすさ、操作前の予想と結果の一致、技の誤発動、準備を変える理由、再出撃の見つけやすさを記録する。序章・マップ・探索・戦闘・成果・育成・再出撃を対象とする"
       ],
-      "nextAction": "第3エリアの採用案Bを深度1の通常プレイにつなぐ。初戦後の三つの進路、旧水門跡からの開放、帰還精算と既存保存を確認し、実機で再出撃の目的と進路の判断を評価する"
+      "nextAction": "第4エリアの中ボス候補から対処と予兆を決め、採用後は自然到達の編成で正規CTBの戦術と消耗を比較する。第3エリアでは初戦後の進路選びを実機で評価する"
     },
     {
       "id": "UR-15",
