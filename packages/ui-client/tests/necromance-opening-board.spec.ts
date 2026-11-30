@@ -1157,3 +1157,85 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION);
 });
 
+test('legacy mid-sortie save right after defeating old sluice boss opens area 3 in the same session after return settlement without reload', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/necromance-opening.html');
+  await expect(page.locator('[data-start]')).toBeVisible();
+
+  let legacy = createNecromanceGame({ worldId: 'GUARDHOUSE_MID_SORTIE_LEGACY', seed: 42, rulesetVersion: NECROMANCE_OPENING_AREA_BOARD_VERSION });
+  let seq = 0;
+  const run = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
+    seq++;
+    legacy = applyNecromanceCommand(legacy, { producerId: 'LEGMID', actionSeq: seq, commandId: 'LM_' + seq, expectedRevision: legacy.revision, operation }).save;
+  };
+  const win = (choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    while (legacy.combat && legacy.combat.phase !== 'SETTLED') {
+      const b = legacy.combat;
+      if (b.phase === 'AUTO_PENDING') run({ kind: 'ADVANCE' });
+      else {
+        const hero = legacy.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id;
+        const intent = b.control?.enemyIntent;
+        const abilityId = intent && b.count >= b.control!.interruptImmuneUntil && legacy.inventory.resourcesByOwner[hero].sp >= 18 ? 'NRA_BIND' :
+          intent?.targetId === hero && intent.resolveAt <= b.count + 20 ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK';
+        run({ kind: 'ACT', abilityId, targetId: abilityId === 'NRA_HERO_DEFEND' ? hero : enemy });
+      }
+    }
+    const opp = legacy.ownership.opportunities.find(o => o.choice === null);
+    if (opp) run({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win('ACQUIRE');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  run({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_sluicegate' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' }); win('MATERIAL');
+
+  // Still standing on sluice_boss right after boss victory, on legacy 1.13.0
+  expect(legacy.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_CYCLE_VERSION);
+  expect(getNecromanceOpeningBoard(legacy)?.current).toBe('sluice_boss');
+  expect(getNecromanceOldTownGuardhouseStatus(legacy).available).toBe(false);
+
+  await restoreRecord(page, { current: encodeNecromanceSave(legacy), generation: legacy.revision, backups: [], archives: [] });
+  await page.reload();
+
+  // Mid-sortie load stays on 1.13.0 on the Old Sluice board
+  const sluiceBoard = page.getByRole('region', { name: '旧水門跡の区画タイル' });
+  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('旧水門の最奥');
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_CYCLE_VERSION);
+
+  // Return to base via sluice_exit -> Return Settlement appears AND save upgrades to 1.14.0 in the same session
+  await route(page, 'board-sluice_exit');
+  const settlement = page.locator('[data-return-settlement="OLD_SLUICE"]');
+  await expect(settlement).toBeVisible();
+  await expect(settlement).toContainText('エリア突破');
+  const afterReturn = await state(page);
+  expect(afterReturn.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
+  expect(getNecromanceOldTownGuardhouseStatus(afterReturn).available).toBe(true);
+  expect((await record(page)).archives.length).toBeGreaterThanOrEqual(1);
+
+  // Close settlement and open region map WITHOUT reloading -> Area 3 is immediately visible and enterable
+  await settlement.locator('[data-result-go="home"]').click();
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]')).toBeVisible();
+  await route(page, 'OLD_TOWN_GUARDHOUSE');
+  await expect(page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' })).toBeVisible();
+});
+
+

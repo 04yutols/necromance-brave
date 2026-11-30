@@ -364,6 +364,21 @@ function closeBattleControls() {
   battleControlOpener = '';
 }
 
+function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined {
+  if (!atDepartureHub(candidate)) return undefined;
+  if (candidate.combat && candidate.combat.phase !== 'SETTLED') return undefined;
+  if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
+  if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
+  const version = candidate.rules.rulesetVersion;
+  if ([NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION].includes(version)) {
+    return NECROMANCE_OPENING_GUARDHOUSE_VERSION;
+  }
+  if ([NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION].includes(version)) {
+    return campaignGuardhouseVersionFor(version);
+  }
+  return undefined;
+}
+
 async function load(restoreFocus = false, backupIndex?: number) {
   if (busy) return;
   busy = true;
@@ -375,16 +390,12 @@ async function load(restoreFocus = false, backupIndex?: number) {
     if (loaded?.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION) {
       await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION }));
       loaded = store.snapshot();
-    } else if (loaded && [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION].includes(loaded.rules.rulesetVersion) && atDepartureHub(loaded) &&
-      (!loaded.combat || loaded.combat.phase === 'SETTLED') && !loaded.world?.manualPause && !loaded.presentation?.narrative?.cursor &&
-      !loaded.ownership.opportunities.some(opportunity => opportunity.choice === null)) {
-      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION }));
-      loaded = store.snapshot();
-    } else if (loaded && [NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION].includes(loaded.rules.rulesetVersion) && atDepartureHub(loaded) &&
-      (!loaded.combat || loaded.combat.phase === 'SETTLED') && !loaded.world?.manualPause && !loaded.presentation?.narrative?.cursor &&
-      !loaded.ownership.opportunities.some(opportunity => opportunity.choice === null)) {
-      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: campaignGuardhouseVersionFor(loaded.rules.rulesetVersion) }));
-      loaded = store.snapshot();
+    } else if (loaded) {
+      const targetVersion = autoUpgradeTargetAtBase(loaded);
+      if (targetVersion) {
+        await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: targetVersion }));
+        loaded = store.snapshot();
+      }
     }
     delete values.mapDestination;
     delete values.mapDestinationName;
@@ -525,7 +536,16 @@ async function commit(operation?: Operation) {
       const journey = results.read(save).journeys.at(-1);
       const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === save.revision);
       const returned = returnedToBase || operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
-        operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit');
+        operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit' || operation.tileId === 'guardhouse_exit');
+      if (operation.kind !== 'UPGRADE_EXECUTION') {
+        const upgradeTarget = autoUpgradeTargetAtBase(save);
+        if (upgradeTarget) {
+          const beforeUpgrade = save;
+          await store.dispatch(openingCommand(save, { kind: 'UPGRADE_EXECUTION', rulesetVersion: upgradeTarget }));
+          save = store.snapshot();
+          results.observe(beforeUpgrade, save);
+        }
+      }
       showReturnResults = returnedToBase && operation.kind !== 'CAMPAIGN_RETURN';
       if (showReturnResults) {
         tab = 'quests';
