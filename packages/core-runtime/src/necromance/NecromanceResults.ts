@@ -4,7 +4,7 @@ import {createNecromanceGame,applyNecromanceCommand,actorStats} from './Necroman
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
 import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
 import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
-import {getNecromanceOldSluiceStatus} from '../narrative/NecromanceOpeningRuntime.js';
+import {getNecromanceOldSluiceStatus,hasNecromanceOpeningFlow} from '../narrative/NecromanceOpeningRuntime.js';
 
 export interface NecromanceBattleResult {
   id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
@@ -24,9 +24,9 @@ export interface NecromanceJourneyResult {
   /** The departure's existing command ID identifies this derived view, not a new reward. */
   id:string; startRevision:number; endRevision:number; status:'IN_PROGRESS'|'RETURNED'|'DEFEAT';
   from:string; location:string; highestDepth:number; startTick:number|null; endTick:number|null;
-  areaId?:'OLD_SLUICE'; areaCleared?:boolean; areaFirstClear?:boolean;
+  areaId?:string; areaLabel?:string; bossDefeated?:boolean; areaCleared?:boolean; areaFirstClear?:boolean;
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
-  remnantsFromBoard?:number; remnantsFromBattle?:number; colFromBattle?:number;
+  remnantsFromBoard?:number; remnantsFromBattle?:number; colFromBoard?:number; colFromBattle?:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
   inventory?:NecromanceJourneyInventory;
   baseRecovery?: {ownerId:string; before:Resource; after:Resource}[];
@@ -42,6 +42,11 @@ export interface NecromanceResults {
 const location=(s:NecromanceSave)=>s.campaign?.active?projectNecromanceCampaign(s).label:
   getNecromanceOldSluiceStatus(s).active?'旧水門跡':
   s.expedition.siteId?NecromanceOpeningRules.site(s.expedition.siteId).label:'深度 '+s.expedition.depth;
+const areaInfo=(s:NecromanceSave):{id:string;label:string}=>
+  s.campaign?.active?{id:'CAMPAIGN_D'+s.campaign.depth,label:projectNecromanceCampaign(s).label}:
+  getNecromanceOldSluiceStatus(s).active?{id:'OLD_SLUICE',label:'旧水門跡'}:
+  hasNecromanceOpeningFlow(s)&&s.expedition.siteId!=='B0'?{id:'COLLAPSED_ROAD',label:'崩落街道'}:
+  {id:s.expedition.siteId??'DEPTH_'+s.expedition.depth,label:location(s)};
 const medicine=(s:NecromanceSave)=>s.world?projectNecromanceWorld(s).contact?.medicine??0:0;
 const atBase=(s:NecromanceSave)=>s.expedition.siteId==='B0'&&!s.campaign?.active;
 
@@ -80,10 +85,11 @@ export class NecromanceResultsProjector {
     const departing=command.operation.kind==='CAMPAIGN_ENTER'||
       before.expedition.location==='SAFE'&&after.expedition.location==='FIELD';
     if(departing&&journey?.status!=='IN_PROGRESS'){
+      const area=areaInfo(after);
       journey={id:command.commandId,startRevision:before.revision,endRevision:after.revision,status:'IN_PROGRESS',
         from:location(before),location:location(after),highestDepth:after.expedition.depth,
         startTick:before.world?.tick??null,endTick:after.world?.tick??null,
-        ...(getNecromanceOldSluiceStatus(after).active?{areaId:'OLD_SLUICE' as const}:{}),
+        areaId:area.id,areaLabel:area.label,
         colGained:0,colSpent:0,remnantsGained:0,remnantsSpent:0,medicineUsed:0,recoveries:0,
         resources:[],
         inventory:{
@@ -109,22 +115,36 @@ export class NecromanceResultsProjector {
       this.data.lastBattle=battle;
     }
     if(journey?.status!=='IN_PROGRESS')return;
-    if(battle)journey.battles.push(battle);
-    let boardRemnants = 0;
+    if(battle){
+      journey.battles.push(battle);
+      if(battle.outcome==='VICTORY'&&after.combat?.definition.rank==='ELITE')journey.bossDefeated=true;
+    }
+    let boardRemnants = 0, boardCol = 0;
     for (const event of events) {
       if (event.kind === 'OPENING_REQUEST_COMPLETED') {
         const request = openingBoardRequests.find(candidate => candidate.id === event.payload.requestId);
         if (request) (journey.completedRequests ??= []).push(request.title);
-      } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'OLD_SLUICE') {
+      } else if (event.kind === 'OPENING_AREA_CLEARED') {
         journey.areaCleared = true;
-        if (!getNecromanceOldSluiceStatus(before).cleared) journey.areaFirstClear = true;
+        journey.bossDefeated = true;
+        const clearedAreaId = typeof event.payload.areaId === 'string' ? event.payload.areaId : undefined;
+        if (clearedAreaId) journey.areaId = clearedAreaId;
+        if (!before.events.outbox.some(e => e.kind === 'OPENING_AREA_CLEARED' && e.payload.areaId === event.payload.areaId)) {
+          journey.areaFirstClear = true;
+        }
       } else if (event.kind === 'OPENING_BOARD_SUPPLY_FOUND') {
         if (event.payload.item === 'MEDICINE') {
           journey.medicineFound = (journey.medicineFound ?? 0) + Number(event.payload.quantity);
+        } else if (event.payload.item === 'COL') {
+          boardCol += Number(event.payload.quantity);
         } else if (event.payload.item === 'REMNANT' || event.payload.item === undefined) {
           boardRemnants += Number(event.payload.quantity);
         }
       } else if (event.kind === 'OPENING_BOARD_TREATED' && Number(event.payload.restored) > 0) journey.recoveries++;
+    }
+    if (!before.story?.results.NBO_RETURN && Boolean(after.story?.results.NBO_RETURN)) {
+      journey.areaCleared = true;
+      journey.areaFirstClear = true;
     }
     for(const b of journey.battles)if(b.body){
       const current=after.ownership.opportunities.find(o=>o.opportunityId===b.body!.opportunityId);
@@ -138,10 +158,16 @@ export class NecromanceResultsProjector {
     if(boardRemnants>0)journey.remnantsFromBoard=(journey.remnantsFromBoard??0)+boardRemnants;
     const battleRemnants=Math.max(0,Math.max(0,remnants)-boardRemnants);
     if(battleRemnants>0)journey.remnantsFromBattle=(journey.remnantsFromBattle??0)+battleRemnants;
-    if(col>0&&(battle||command.operation.kind==='ACQUIRE'))journey.colFromBattle=(journey.colFromBattle??0)+col;
+    if(boardCol>0)journey.colFromBoard=(journey.colFromBoard??0)+boardCol;
+    const battleCol=Math.max(0,Math.max(0,col)-boardCol);
+    if(battleCol>0&&(battle||command.operation.kind==='ACQUIRE'))journey.colFromBattle=(journey.colFromBattle??0)+battleCol;
     if(command.operation.kind==='WORLD_USE_MEDICINE')journey.medicineUsed+=medicine(before)-medicine(after);
     if(command.operation.kind==='RECOVER')journey.recoveries++;
-    if(getNecromanceOldSluiceStatus(after).active)journey.areaId='OLD_SLUICE';
+    if(!atBase(after)){
+      const area=areaInfo(after);
+      journey.areaId=area.id;
+      journey.areaLabel=area.label;
+    }
     if(journey.inventory){
       journey.inventory.col.after=after.inventory.wallet.col;
       journey.inventory.remnants.after=after.inventory.wallet.researchRemnants;

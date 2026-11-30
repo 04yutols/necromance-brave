@@ -892,6 +892,17 @@
   font-size: .82rem;
   color: #c5d0cc;
 }
+#nb-opening .nc-settlement-opening,
+#nb-opening .nc-settlement-request {
+  margin: 2px 0 0;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border-left: 3px solid #d5b779;
+  background: #24302d;
+  color: #f3e2bc;
+  font-size: .78rem;
+  font-weight: 600;
+}
 #nb-opening .nc-settlement-box {
   padding: 10px 10px 8px;
   border-radius: 7px;
@@ -1017,11 +1028,31 @@
 #nb-opening .nc-ledger-icon-col { color: #e2c58a; }
 #nb-opening .nc-settlement-confirm-wrap {
   margin-top: 2px;
+  display: grid;
+  gap: 6px;
 }
 #nb-opening .nc-settlement-confirm {
   width: 100%;
   min-height: 46px;
   font-weight: 700;
+}
+#nb-opening .nc-settlement-secondary {
+  width: 100%;
+  min-height: 44px;
+  background: #1b2e33;
+  border: 1px solid #597278;
+  color: var(--nc-paper);
+  font-weight: 600;
+}
+#nb-opening .nc-settlement-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+#nb-opening .nc-settlement-detail-links button {
+  min-height: 44px;
+  padding: 5px 10px;
 }
 #nb-opening .nc-settlement-detail {
   border: 1px solid var(--nc-line);

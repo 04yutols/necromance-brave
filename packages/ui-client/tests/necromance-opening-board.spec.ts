@@ -44,6 +44,10 @@ test('normal opening uses the district board, enters combat and opens the deepes
   await route(page, 'board-chapel');
   await expect(board.locator('[data-district-tile="chapel"]')).toContainText('回復');
   await route(page, 'board-exit');
+  const roadSettlement = page.getByRole('region', { name: '帰還精算' });
+  await expect(roadSettlement).toBeVisible();
+  await expect(roadSettlement.locator('[data-result-area]')).toContainText('崩落街道');
+  await roadSettlement.locator('[data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const beforeReload = await raw(page);
   await page.reload();
@@ -154,6 +158,15 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await route(page, 'board-wagon');
   await route(page, 'board-cistern');
   await route(page, 'board-exit');
+  const firstRoadSettlement = page.getByRole('region', { name: '帰還精算' });
+  await expect(firstRoadSettlement).toBeVisible();
+  await expect(firstRoadSettlement.locator('[data-result-area]')).toContainText('崩落街道');
+  await expect(firstRoadSettlement.locator('[data-ledger-item="remnants"] [data-ledger-source="board"]')).toHaveText('区画 +1');
+  await expect(firstRoadSettlement.locator('[data-ledger-item="col"] [data-ledger-source="battle"]')).toContainText('戦闘 +');
+  const roadNameHeights = await firstRoadSettlement.locator('.nc-ledger-name').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().height));
+  for (const h of roadNameHeights) expect(h).toBeLessThanOrEqual(24);
+  await page.screenshot({ path: info.outputPath('collapsed-road-settlement-320.png') });
+  await firstRoadSettlement.locator('[data-result-go="home"]').click();
   const home = page.locator('main[data-screen="home"]');
   const offer = home.getByRole('button', { name: /水路の救援.*新着依頼/ });
   await expect(offer).toContainText('崩落街道の水路に取り残された人がいる。');
@@ -221,7 +234,7 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await expect(board.locator('[aria-current="location"]')).toContainText('崩れた水門');
   await expect(board.locator('[data-district-observation]')).toContainText('救助した');
   await route(page, 'board-exit');
-  await expect(page.getByRole('region', { name: '冒険リザルト' }).locator('[data-result-request]')).toHaveText('依頼完了「水路の救援」');
+  await expect(page.getByRole('region', { name: '帰還精算' }).locator('[data-result-request]')).toHaveText('依頼完了「水路の救援」');
   expect(getNecromanceOpeningRequest(decodeNecromanceSave(await raw(page)))?.status).toBe('COMPLETED');
   await page.screenshot({ path: info.outputPath('rescue-results.png') });
   await tab(page, 'explore').click();
@@ -290,6 +303,8 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await route(page, 'board-cistern');
   await expect(board.locator('[aria-current="location"]')).toContainText('何もなし');
   await route(page, 'board-exit');
+  await expect(page.getByRole('region', { name: '帰還精算' })).toBeVisible();
+  await page.getByRole('region', { name: '帰還精算' }).locator('[data-result-go="home"]').click();
   await expect(buyRescue).toBeVisible();
   await expect(buyHunt).toHaveCount(0);
 
@@ -303,6 +318,9 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   expect(projectNecromanceWorld(medicine).contact?.medicine).toBe(1);
   await expect(board.locator('[data-district-observation]')).toContainText('携行薬を1個回収');
   await route(page, 'board-exit');
+  await expect(page.getByRole('region', { name: '帰還精算' })).toBeVisible();
+  await expect(page.getByRole('region', { name: '帰還精算' }).locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('+1');
+  await page.getByRole('region', { name: '帰還精算' }).locator('[data-result-go="home"]').click();
   await expect(buyHunt).toBeInViewport({ ratio: 1 });
   await expect(buyRescue).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: info.outputPath('two-new-requests-320.png') });
@@ -351,7 +369,7 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await endBattle();
   await expect(board.locator('[data-district-observation]')).toContainText('魔物を討伐した');
   await route(page, 'board-exit');
-  const result = page.getByRole('region', { name: '冒険リザルト' });
+  const result = page.getByRole('region', { name: '帰還精算' });
   await expect(result.locator('[data-result-request]')).toHaveText('依頼完了「兵舎跡の討伐」');
   await page.reload();
   expect(getNecromanceOpeningRequests(decodeNecromanceSave(await raw(page))).map(request => request.status)).toEqual(['ACCEPTED', 'COMPLETED']);
@@ -409,8 +427,17 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await route(page, 'board-deepest'); await endBattle();
   await route(page, 'board-exit');
 
+  // First clear of Collapsed Road shows unified return settlement with "next area" CTA
+  const firstClearSettlement = page.getByRole('region', { name: '帰還精算' });
+  await expect(firstClearSettlement).toBeVisible();
+  await expect(firstClearSettlement).toContainText('エリア突破');
+  await expect(firstClearSettlement.locator('[data-result-area]')).toContainText('崩落街道');
+  await expect(firstClearSettlement.locator('[data-result-opening]')).toContainText('崩落街道を突破しました。');
+  await expect(firstClearSettlement.locator('[data-journey-continue]')).toHaveText('次のエリアを選ぶ');
+  await expect(firstClearSettlement.locator('[data-result-go="home"]')).toHaveText('確認して拠点へ');
+  await firstClearSettlement.locator('[data-journey-continue]').click();
+
   // Old Sluice is now open on the same region map
-  await tab(page, 'explore').click();
   await openMapRegion(page);
   const sluicePin = page.locator('[data-map-destination="OLD_SLUICE"]');
   await expect(sluicePin).toBeVisible();
@@ -457,7 +484,7 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');
 
-  const settlement = page.locator('[data-return-settlement="old-sluice"]');
+  const settlement = page.locator('[data-return-settlement="OLD_SLUICE"]');
   await expect(settlement).toBeVisible();
   await expect(settlement).toContainText('帰還精算');
   await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-found]')).toHaveText('+1');
@@ -612,7 +639,7 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await route(page, 'board-sluice_exit');
   await expect(settlement).toBeVisible();
   await expect(settlement).toContainText('ボス撃破');
-  await expect(settlement).toContainText('水門の怨霊騎士を撃破');
+  await expect(settlement).toContainText('旧水門跡のボスを撃破');
   await settlement.locator('[data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
 });
@@ -674,8 +701,8 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
   await route(page, 'board-sluice_ditch');
   await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');
-  await expect(page.locator('[data-return-settlement="old-sluice"]')).toBeVisible();
-  await page.locator('[data-return-settlement="old-sluice"] [data-result-go="home"]').click();
+  await expect(page.locator('[data-return-settlement="OLD_SLUICE"]')).toBeVisible();
+  await page.locator('[data-return-settlement="OLD_SLUICE"] [data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
 
@@ -689,8 +716,8 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('用具置場');
   expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION);
   await route(page, 'board-sluice_exit');
-  await expect(page.locator('[data-return-settlement="old-sluice"]')).toBeVisible();
-  await page.locator('[data-return-settlement="old-sluice"] [data-result-go="home"]').click();
+  await expect(page.locator('[data-return-settlement="OLD_SLUICE"]')).toBeVisible();
+  await page.locator('[data-return-settlement="OLD_SLUICE"] [data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   await tab(page, 'explore').click();
   await openMapRegion(page);

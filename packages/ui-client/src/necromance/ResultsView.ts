@@ -89,32 +89,46 @@ export function journeyResultCard(j:NecromanceJourneyResult) {
       <strong>${states[j.status]}の成果</strong><small>深度 ${j.highestDepth} · 収入 +${j.colGained} Col${j.completedRequests?.length ? ' · 依頼完了' : ''}${j.baseRecovery?.length ? ' · HP・SP回復' : ''}</small>
     </button></section>`;
 }
-function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,journey:NecromanceJourneyResult) {
+export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,id?:string) {
+  const journey=results.journeys.find(j=>j.id===id)??results.journeys.at(-1);
+  if(!journey)return '<section class="nc-result-history"><h2>冒険の記録</h2><p>出発後の成果と消耗をここに記録します。</p></section>';
   const growthRows=growth(journey.battles,save),last=journey.battles.at(-1);
+  const resultIds=new Set(journey.storyResults.map(r=>r.resultId)),definitions=new Set(journey.storyResults.map(r=>r.definitionId));
+  const achievements=[...new Set([...completedObjectives(save).filter(o=>definitions.has(o.id)).map(o=>o.title),
+    ...projectNecromanceStory(save,'HISTORY').entries.filter(e=>resultIds.has(e.sourceResultId)).map(e=>e.title)])];
+  const openingFlow = hasNecromanceOpeningFlow(save) && journey.highestDepth === 1;
+  const justClearedOpening = openingFlow && definitions.has('NBO_RETURN');
   const wins=journey.battles.filter(b=>b.outcome==='VICTORY').length;
+  const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.location);
+  const bossDefeated=Boolean(journey.areaCleared||journey.bossDefeated);
   const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remCarried=Math.max(0,remFound-remUsed);
   const remBoard=journey.remnantsFromBoard??0,remBattle=journey.remnantsFromBattle??Math.max(0,remFound-remBoard);
   const medFound=journey.medicineFound??0,medUsed=journey.medicineUsed,medCarried=Math.max(0,medFound-medUsed);
   const colFound=journey.colGained,colUsed=journey.colSpent,colCarried=Math.max(0,colFound-colUsed);
-  const colBattle=journey.colFromBattle??colFound,colBoard=Math.max(0,colFound-colBattle);
+  const colBoard=journey.colFromBoard??0,colBattle=journey.colFromBattle??Math.max(0,colFound-colBoard);
   const remBefore=journey.inventory?.remnants.before??Math.max(0,save.inventory.wallet.researchRemnants-(remFound-remUsed));
   const remAfter=journey.inventory?.remnants.after??save.inventory.wallet.researchRemnants;
   const medBefore=journey.inventory?.medicine.before??0;
   const medAfter=journey.inventory?.medicine.after??Math.max(0,medBefore+medFound-medUsed);
   const colBefore=journey.inventory?.col.before??Math.max(0,save.inventory.wallet.col-(colFound-colUsed));
   const colAfter=journey.inventory?.col.after??save.inventory.wallet.col;
-  const statusBadge=journey.areaCleared?(journey.areaFirstClear?'エリア突破':'ボス撃破'):wins===0&&journey.status==='RETURNED'?'早帰り':states[journey.status];
-  const headline=journey.areaCleared
-    ?(remCarried>0||medCarried>0||colCarried>0?'水門の怨霊騎士を撃破し、物資を持ち帰った。':'水門の怨霊騎士を撃破して帰還した。')
-    :medUsed>0&&medCarried===0
-      ?`${remCarried>0?`研究残滓を${remCarried}個持ち帰り、`:''}${medFound>0?'携行薬は現地で使い切った。':'持参した携行薬を現地で使って帰還した。'}`
-      :remCarried>0&&medCarried>0
-        ?'研究残滓と携行薬を持ち帰った。'
-        :remCarried>0&&wins===0
-          ?`研究残滓を${remCarried}個拾って早めに帰還した。`
-          :medCarried>0
-            ?`携行薬を${medCarried}個持ち帰った。`
-            :'旧水門跡から帰還した。';
+  const statusBadge=journey.status==='DEFEAT'?states.DEFEAT:
+    journey.areaFirstClear||justClearedOpening?'エリア突破':
+    bossDefeated?'ボス撃破':
+    wins===0&&journey.status==='RETURNED'?'早帰り':states[journey.status];
+  const headline=journey.status==='DEFEAT'
+    ?`${areaLabel}から安全点へ退避した。`
+    :bossDefeated
+      ?(remCarried>0||medCarried>0||colCarried>0?`${areaLabel}のボスを撃破し、物資を持ち帰った。`:`${areaLabel}のボスを撃破して帰還した。`)
+      :medUsed>0&&medCarried===0
+        ?`${remCarried>0?`研究残滓を${remCarried}個持ち帰り、`:''}${medFound>0?'携行薬は現地で使い切った。':'持参した携行薬を現地で使って帰還した。'}`
+        :remCarried>0&&medCarried>0
+          ?'研究残滓と携行薬を持ち帰った。'
+          :remCarried>0&&wins===0
+            ?`研究残滓を${remCarried}個拾って早めに帰還した。`
+            :medCarried>0
+              ?`携行薬を${medCarried}個持ち帰った。`
+              :`${areaLabel}から帰還した。`;
   const rows=[
     {id:'remnants' as const,name:'研究残滓',usage:'拠点の鍛冶で武具を強化する素材',found:remFound,used:remUsed,carried:remCarried,before:remBefore,after:remAfter,board:remBoard,battle:remBattle},
     {id:'medicine' as const,name:'携行薬',usage:'探索中に主人公のHPを手当てする道具',found:medFound,used:medUsed,carried:medCarried,before:medBefore,after:medAfter,board:medFound,battle:0},
@@ -127,14 +141,16 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
     ].filter(Boolean);
     return tags.length?`<div class="nc-ledger-origins">${tags.join('')}</div>`:'';
   };
-  return `<section class="nc-result-history nc-sluice-settlement" aria-label="帰還精算" data-journey-result="${esc(journey.id)}" data-return-settlement="old-sluice">
+  return `<section class="nc-result-history nc-sluice-settlement" aria-label="帰還精算" data-journey-result="${esc(journey.id)}" data-return-settlement="${esc(journey.areaId??'area')}">
     <header class="nc-settlement-head">
       <div class="nc-settlement-badges">
-        <span class="nc-settlement-badge${journey.areaCleared?' is-clear':''}">${esc(statusBadge)}</span>
-        <span class="nc-settlement-badge is-muted">旧水門跡 · ${wins}戦勝利</span>
+        <span class="nc-settlement-badge${bossDefeated||justClearedOpening?' is-clear':''}">${esc(statusBadge)}</span>
+        <span class="nc-settlement-badge is-muted" data-result-area>${esc(areaLabel)} · ${wins}戦勝利</span>
       </div>
       <h2>帰還精算</h2>
       <p class="nc-settlement-lead">${esc(headline)}</p>
+      ${justClearedOpening?'<p class="nc-settlement-opening" data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>':''}
+      ${journey.completedRequests?.map(title=>`<p class="nc-settlement-request" data-result-request>依頼完了「${esc(title)}」</p>`).join('')??''}
     </header>
     <section class="nc-settlement-box" aria-label="物資の収支">
       <h3>入手と持ち帰りの内訳</h3>
@@ -164,7 +180,7 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
       </table>
     </section>
     <div class="no-controls nc-settlement-confirm-wrap">
-      <button type="button" class="nb-primary-btn nc-settlement-confirm" data-result-go="home">確認して拠点へ</button>
+      ${justClearedOpening?'<button type="button" class="nb-primary-btn nc-settlement-confirm" data-result-go="explore" data-journey-continue>次のエリアを選ぶ</button><button type="button" class="nc-settlement-secondary" data-result-go="home">確認して拠点へ</button>':'<button type="button" class="nb-primary-btn nc-settlement-confirm" data-result-go="home">確認して拠点へ</button>'}
     </div>
     <details data-journey-detail class="nc-settlement-detail"><summary>戦果・成長・拠点での回復</summary>
       <div class="nc-settlement-usage-detail">
@@ -172,6 +188,8 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
         <ul>${rows.map(r=>`<li><strong>${esc(r.name)}</strong>：${esc(r.usage)}</li>`).join('')}</ul>
       </div>
       <p>今回の勝利 ${wins}戦${last?' / 最後の戦闘は'+outcomes[last.outcome]:''}。</p>
+      ${!openingFlow?`<p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>`:''}
+      <p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
       ${journey.baseRecovery?.length?'<p data-base-recovered>拠点でHPとSPが回復しました。</p>':''}
       ${journey.baseRecovery?.length?'<ul>'+journey.baseRecovery.map(r=>'<li>'+esc(journey.resources.find(owner=>owner.ownerId===r.ownerId)?.name??'主人公')+
         '　HP '+r.before.hp+' → '+r.after.hp+' / SP '+r.before.sp+' → '+r.after.sp+'</li>').join('')+'</ul>':''}
@@ -179,45 +197,12 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
       <h3>獲得した個体と身体</h3>${bodies(journey.battles,save)}
       <h3>獲得した武具</h3>${drops(journey.battles,save)}
       <h3>消耗と手当て</h3><p>戦闘のSP支出 ${journey.battles.reduce((n,b)=>n+b.spSpent,0)} / 携行薬 ${journey.medicineUsed}個使用 / 回復 ${journey.recoveries}回。</p>
+      ${!openingFlow&&journey.startTick!==null&&journey.endTick!==null?'<p>世界時間の経過 '+(journey.endTick-journey.startTick)+' tick。</p>':''}
       <ul>${journey.resources.map(r=>`<li>${esc(r.name)}：${r.before?'出発時 HP '+r.before.hp+' / SP '+r.before.sp:'今回の新規個体'} → 終了時 HP ${r.after.hp}/${r.maxHp} / SP ${r.after.sp}/${r.maxSp}${r.dispersed?' / 離散':''}</li>`).join('')}</ul>
+      <details><summary>進行の詳細（${achievements.length}件）</summary>${achievements.length?'<ul>'+achievements.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':'<p>新しく確定した本人の調査・事件はありません。</p>'}</details>
+      <p>現在の次の目的：${esc(save.campaign?.active?projectNecromanceCampaign(save).label+'で探索を続ける':objective(save))}</p>
+      <div class="nc-settlement-detail-links">${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${go('explore','マップへ')}${go('recovery','回復・再構成へ')}</div>
     </details>
-    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaId==='OLD_SLUICE'?'旧水門跡':j.location)} / ${j.battles.length}戦</button>`).join('')}</details>
-  </section>`;
-}
-export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,id?:string) {
-  const journey=results.journeys.find(j=>j.id===id)??results.journeys.at(-1);
-  if(!journey)return '<section class="nc-result-history"><h2>冒険の記録</h2><p>出発後の成果と消耗をここに記録します。</p></section>';
-  if(journey.areaId==='OLD_SLUICE')return oldSluiceSettlementView(save,results,journey);
-  const growthRows=growth(journey.battles,save),last=journey.battles.at(-1);
-  const resultIds=new Set(journey.storyResults.map(r=>r.resultId)),definitions=new Set(journey.storyResults.map(r=>r.definitionId));
-  const achievements=[...new Set([...completedObjectives(save).filter(o=>definitions.has(o.id)).map(o=>o.title),
-    ...projectNecromanceStory(save,'HISTORY').entries.filter(e=>resultIds.has(e.sourceResultId)).map(e=>e.title)])];
-  const openingFlow = hasNecromanceOpeningFlow(save) && journey.highestDepth === 1;
-  const justCleared = openingFlow && definitions.has('NBO_RETURN');
-  return `<section class="nc-result-history" aria-label="冒険リザルト" data-journey-result="${esc(journey.id)}">
-    <h2>${states[journey.status]} / 冒険の成果</h2><p>${esc(journey.from === journey.location ? journey.location : journey.from + ' → ' + journey.location)} / 到達深度 ${journey.highestDepth}</p>
-    <p>今回の勝利 ${journey.battles.filter(b=>b.outcome==='VICTORY').length}戦${last?' / 最後の戦闘は'+outcomes[last.outcome]:''}。</p>
-    ${openingFlow ? (justCleared ? '<p data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>' : '') :
-      `<p data-result-opening>序盤の調査：${journey.openingComplete?'達成済み':'未達。続きの調査が残っています。'}</p>`}
-    ${journey.completedRequests?.map(title => `<p data-result-request>依頼完了「${esc(title)}」</p>`).join('') ?? ''}
-    <p data-result-wallet>収入 +${journey.colGained} Col / 支出 ${journey.colSpent} Col / 収支 ${signed(journey.colGained-journey.colSpent)} Col</p>
-    ${journey.baseRecovery?.length ? '<p data-base-recovered>拠点でHPとSPが回復しました。</p>' : ''}
-    <div class="no-controls nc-journey-next" aria-label="次の行動">${justCleared ? '<button type="button" data-result-go="explore" data-journey-continue>次のエリアを選ぶ</button>' : ''}${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${justCleared ? '' : go('explore','マップへ')}</div>
-    <details data-journey-detail><summary>戦利品・成長・消耗の内訳</summary>
-    <p>研究素材 +${journey.remnantsGained} / 消費 ${journey.remnantsSpent}。</p>
-    ${journey.medicineFound ? `<p data-result-medicine-found>携行薬を${journey.medicineFound}個拾った。</p>` : ''}
-    <h3>成長</h3>${growthRows}<h3>獲得した個体と身体</h3>${bodies(journey.battles,save)}
-    <h3>獲得した武具</h3>${drops(journey.battles,save)}
-    <h3>消耗と手当て</h3><p>戦闘のSP支出 ${journey.battles.reduce((n,b)=>n+b.spSpent,0)} / 携行薬 ${journey.medicineUsed}個使用 / 回復 ${journey.recoveries}回。</p>
-    ${!openingFlow&&journey.startTick!==null&&journey.endTick!==null?'<p>世界時間の経過 '+(journey.endTick-journey.startTick)+' tick。</p>':''}
-    <ul>${journey.resources.map(r=>`<li>${esc(r.name)}：${r.before?'出発時 HP '+r.before.hp+' / SP '+r.before.sp:'今回の新規個体'} → 終了時 HP ${r.after.hp}/${r.maxHp} / SP ${r.after.sp}/${r.maxSp}${r.dispersed?' / 離散':''}</li>`).join('')}</ul>
-    ${journey.baseRecovery?.length ? '<details data-base-recovery><summary>拠点到着時の回復</summary><ul>' +
-      journey.baseRecovery.map(r=>'<li>'+esc(journey.resources.find(owner=>owner.ownerId===r.ownerId)?.name??'主人公')+
-        '　HP '+r.before.hp+' → '+r.after.hp+' / SP '+r.before.sp+' → '+r.after.sp+'</li>').join('')+'</ul></details>' :
-      '<p>数値は冒険終了時点（冒険中は現在まで）の記録です。</p>'}
-    <details><summary>進行の詳細（${achievements.length}件）</summary>${achievements.length?'<ul>'+achievements.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':'<p>新しく確定した本人の調査・事件はありません。</p>'}</details>
-    <p>現在の次の目的：${esc(save.campaign?.active?projectNecromanceCampaign(save).label+'で探索を続ける':objective(save))}</p>
-    ${go('recovery','回復・再構成へ')}</details>
-    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.location)} / ${j.battles.length}戦</button>`).join('')}</details>
+    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
   </section>`;
 }

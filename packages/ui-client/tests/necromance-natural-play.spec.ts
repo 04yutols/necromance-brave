@@ -304,13 +304,13 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     const heroId = returned.identity.protagonistId;
     const heroRecovery = journey.baseRecovery?.find(entry => entry.ownerId === heroId);
     expect(heroRecovery?.after).toEqual(returned.inventory.resourcesByOwner[heroId]);
-    const result = page.getByRole('region', { name: '冒険リザルト' });
+    const result = page.getByRole('region', { name: '帰還精算' });
     await expect(result).toBeVisible();
     await expect(result).toContainText('崩落街道を突破しました。');
     await expect(button(page, '次のエリアを選ぶ')).toBeVisible();
+    await player.click(result.locator('[data-journey-detail] > summary'));
     await expect(result.locator('[data-base-recovered]')).toBeVisible();
     await expect(result.locator('[data-result-wallet]')).toContainText('収入 +' + journey.colGained + ' Col');
-    await player.click(result.locator('[data-journey-detail] > summary'));
     for (const id of returned.ownership.ownedIds) {
       await expect(result).toContainText(returned.actors.undeadById[id].name);
     }

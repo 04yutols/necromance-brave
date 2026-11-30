@@ -883,9 +883,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
     </section>`:'';
   const choosingBody = tab === 'explore' && progress.pendingAcquisitions.length > 0;
-  const showingJourney = board?.unitedFlow && tab === 'quests' && values.questCategory === 'results';
-  const activeJourney = showingJourney ? (results.journeys.find(j => j.id === values.journeyResult) ?? results.journeys.at(-1)) : undefined;
-  const showingOldSluiceSettlement = Boolean(activeJourney?.areaId === 'OLD_SLUICE');
+  const showingJourney = tab === 'quests' && values.questCategory === 'results' && results.journeys.length > 0;
   const compactStageTitle = tab === 'roster' || choosingBody;
   const returnOnHome = tab === 'home' && atDepartureHub(save) && results.journeys.length > 0 && notice.startsWith('拠点へ帰還しました。');
   const visibleNotice = returnOnHome || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
@@ -905,7 +903,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
       <header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'prep' || showingJourney || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
-        <h1 tabindex="-1" class="nb-stage-title">${showingOldSluiceSettlement ? '帰還精算' : showingJourney ? '冒険の成果' : tab === 'roster' ? '死霊の編成' : tab === 'prep' ? facilityTitles[facility] : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
+        <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? '帰還精算' : tab === 'roster' ? '死霊の編成' : tab === 'prep' ? facilityTitles[facility] : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
         ${tab === 'prep' ? facilityNavigation(facility) : ''}
       </header>
       <div role="status" class="no-notice" ${visibleNotice ? '' : 'hidden'}>${esc(visibleNotice)}</div>
