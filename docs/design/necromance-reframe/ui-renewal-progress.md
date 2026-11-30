@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-11-30-ur14-midboss-study-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-11-30-ur14-midboss-adopted-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-第4エリアの中ボス候補から対処と予兆を決め、採用後は自然到達の編成で正規CTBの戦術と消耗を比較する。第3エリアでは初戦後の進路選びを実機で評価する
+第4エリアの採用案Aを正規CTBで試作し、同じ予兆に対する拘束と防御の成立、中断耐性中の次の判断を自然到達の編成で確認する。第3エリアでは初戦後の進路選びを実機で評価する
 
 残件:
 
