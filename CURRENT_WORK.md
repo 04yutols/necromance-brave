@@ -1,6 +1,6 @@
 # 最新の開発着手入口
 
-更新日: 2026-11-29。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、崩落街道に続く第2エリア[旧水門跡](docs/design/necromance-reframe/ui-renewal/depth-progression-design.md#旧水門跡の通常版への接続)を通常版に接続した。ユーザー試遊の指摘を受け、次は[区画タイルの制作基準・カーディナル検証・制作スキルを整え、旧水門跡に適用する](docs/design/necromance-reframe/ui-renewal/area-board-cardinal-handoff.md)。
+更新日: 2026-11-30。現在の優先作業は **全画面・ゲーム体験の刷新**。UR-14では、区画タイルの制作基準・カーディナル検証・制作スキルを整え、崩落街道に続く第2エリア[旧水門跡](docs/design/necromance-reframe/ui-renewal/depth-progression-design.md#旧水門跡の通常版への接続)を14マスに拡張した。次の実機試遊では、素材回収と携行薬・ボス攻略で進路や帰還の判断が変わるかを確認し、第3エリアの設計へ反映する。
 
 ## 最新のロードマップと進捗の正本
 
