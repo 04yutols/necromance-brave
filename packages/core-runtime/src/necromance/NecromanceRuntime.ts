@@ -9,7 +9,7 @@ import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, execu
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION,
-  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  hasNecromanceCycleRewards, hasNecromanceGuardhouseVersion, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
   NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
   necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18, OpeningEncounterTuning } from '@necromance/cardinal-engine';
@@ -54,7 +54,9 @@ export function initializeNecromanceEquipment(s: NecromanceSave) {
 export function createNecromanceGame(input: NewNecromanceGame): NecromanceSave {
   strictJson(input); if (!input || typeof input !== 'object' || Array.isArray(input)) fail('INVALID_SHAPE');
   exact(input, ['worldId', 'seed', 'rulesetVersion', ...(Object.hasOwn(input, 'purpose') ? ['purpose'] : [])]);
-  if (Object.hasOwn(input, 'purpose') && (input.purpose !== 'AUDIT' || !['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(input.rulesetVersion))) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
+  const validAuditPurpose = input.purpose === 'AUDIT' && ['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(input.rulesetVersion);
+  const validTrialPurpose = input.purpose === 'TRIAL' && hasNecromanceGuardhouseVersion(input.rulesetVersion);
+  if (Object.hasOwn(input, 'purpose') && !validAuditPurpose && !validTrialPurpose) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
   if (input.rulesetVersion === NECROMANCE_REGIONAL_VERSION && input.purpose !== 'AUDIT') fail('REGIONAL_AUDIT_REQUIRED');
   const rules = Rules.binding(input.rulesetVersion), protagonistId = stableId('hero', input.worldId);
   const stats = Foundation.heroStats(1, 1);

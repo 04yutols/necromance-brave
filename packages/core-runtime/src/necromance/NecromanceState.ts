@@ -6,7 +6,7 @@ import type { NecromanceCore, NecromanceGrowth, NecromancePolicy, NecromanceOrig
   NecromanceEquipmentItem, NecromanceEquippedLoadout, NecromanceUniqueLotteryState, NecromanceLinkAllocation, NecromanceStats18 } from '@necromance/cardinal-engine';
 import { NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
-export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' }
+export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
   | { kind: 'EQUIP_ITEM'; itemId: string }

@@ -635,6 +635,8 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
     case 'OPENING_ENCOUNTER': {
       idle(s);
       if (isBellTowerMidbossEncounterId(op.definitionId)) {
+        if (s.receipts.initial.purpose !== 'TRIAL') fail('TRIAL_SCOPE_REQUIRED');
+        if (!openingBoardHistory(s).guardhouse.cleared) fail('TRIAL_PREREQUISITE_REQUIRED');
         startOpeningEncounter(s, c, beginEncounter, op.definitionId);
         return true;
       }

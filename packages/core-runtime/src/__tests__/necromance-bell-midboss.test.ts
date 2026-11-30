@@ -8,6 +8,8 @@ import {
   necromanceBellTowerMidbossRules,
 } from '@necromance/cardinal-engine';
 import {
+  MemoryNecromanceAdapter,
+  NecromanceSaveStore,
   applyNecromanceCommand,
   createNecromanceGame,
   decodeNecromanceSave,
@@ -88,11 +90,12 @@ function reconstructDispersed(save: NecromanceSave): NecromanceSave {
   return s;
 }
 
-function buildArea3ClearBase(rulesetVersion: string) {
+function buildArea3ClearBase(rulesetVersion: string, purpose: 'TRIAL' | undefined = 'TRIAL') {
   let s = createNecromanceGame({
     seed: 42,
     worldId: `test_bell_${rulesetVersion.replace(/[^A-Za-z0-9_-]/g, '_')}`,
     rulesetVersion,
+    ...(purpose ? { purpose } : {}),
   });
 
   // Clear Area 1 (Collapsed Road)
@@ -318,4 +321,75 @@ test('Bell Tower mid-boss: 1 to 3 undead parties, no-bind loadout, and wounded/l
   assert.ok(NecromanceExecutionRules.binding(NECROMANCE_OPENING_GUARDHOUSE_VERSION).rulesDigest.length > 0);
   assert.ok(NecromanceExecutionRules.binding(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION).rulesDigest.length > 0);
   assert.ok(NecromanceExecutionRules.binding(NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION).rulesDigest.length > 0);
+});
+
+function clearArea1(save: NecromanceSave): NecromanceSave {
+  let s = cmd(save, { kind: 'OPENING_BEGIN' });
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = finishBattle(cmd(s, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_FIRST' }));
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_SAFE' });
+  s = cmd(s, { kind: 'RECOVER' });
+  if (s.ownership.ownedIds.length > 0) {
+    s = cmd(s, { kind: 'PREPARE', deployedIds: s.ownership.ownedIds.slice(0, 3), core: s.progression.core });
+  }
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_STREET' });
+  s = cmd(s, { kind: 'OPENING_INVESTIGATE', investigationId: 'SURVEY_STREET' });
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_SIDE_SHELL' });
+  s = finishBattle(cmd(s, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_SHELL' }));
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_STREET' });
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_SIDE_WISP' });
+  s = finishBattle(cmd(s, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_WISP' }));
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_STREET' });
+  s = cmd(s, { kind: 'OPENING_MOVE', destinationId: 'D1_GATE' });
+  s = finishBattle(cmd(s, { kind: 'OPENING_ENCOUNTER', definitionId: 'NBO_ENCOUNTER_GUARDIAN' }));
+  s = cmd(s, { kind: 'OPENING_INVESTIGATE', investigationId: 'OBSERVE_REMAINS' });
+  s = cmd(s, { kind: 'OPENING_INVESTIGATE', investigationId: 'LOOK_AROUND' });
+  s = cmd(s, { kind: 'OPENING_INVESTIGATE', investigationId: 'CONFIRM_PASSAGE' });
+  return reconstructDispersed(cmd(s, { kind: 'RETURN' }));
+}
+
+test('Bell Tower mid-boss is isolated from normal play, pre-guardhouse progression, and normal save store', async () => {
+  // 1. Normal play after Area 1 return cannot start Bell Tower mid-boss
+  const normal = clearArea1(createNecromanceGame({
+    seed: 42,
+    worldId: 'normal_isolation_check',
+    rulesetVersion: NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION,
+  }));
+
+  assert.throws(
+    () => cmd(normal, { kind: 'OPENING_ENCOUNTER', definitionId: necromanceBellTowerMidbossRules.encounter.id }),
+    /TRIAL_SCOPE_REQUIRED/,
+  );
+
+  // 2. Normal play inside Old Sluice also cannot start Bell Tower mid-boss
+  const normalInSluice = cmd(normal, { kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE', boardVersion: 'NB-AREA-BOARD-2.0.0' });
+  assert.throws(
+    () => cmd(normalInSluice, { kind: 'OPENING_ENCOUNTER', definitionId: necromanceBellTowerMidbossRules.encounter.id }),
+    /TRIAL_SCOPE_REQUIRED/,
+  );
+
+  // 3. Even a TRIAL save cannot start Bell Tower mid-boss right after Area 1 return or inside Old Sluice before clearing Area 3
+  const trialEarly = clearArea1(createNecromanceGame({
+    seed: 42,
+    worldId: 'trial_early_isolation_check',
+    rulesetVersion: NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,
+    purpose: 'TRIAL',
+  }));
+
+  assert.throws(
+    () => cmd(trialEarly, { kind: 'OPENING_ENCOUNTER', definitionId: necromanceBellTowerMidbossRules.encounter.id }),
+    /TRIAL_PREREQUISITE_REQUIRED/,
+  );
+  const trialInSluice = cmd(trialEarly, { kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE', boardVersion: 'NB-AREA-BOARD-2.0.0' });
+  assert.throws(
+    () => cmd(trialInSluice, { kind: 'OPENING_ENCOUNTER', definitionId: necromanceBellTowerMidbossRules.encounter.id }),
+    /TRIAL_PREREQUISITE_REQUIRED/,
+  );
+
+  // 4. Normal save store rejects TRIAL saves
+  const store = new NecromanceSaveStore(new MemoryNecromanceAdapter());
+  await assert.rejects(
+    () => store.import(encodeNecromanceSave(trialEarly)),
+    /TRIAL_NOT_NORMAL_SAVE/,
+  );
 });

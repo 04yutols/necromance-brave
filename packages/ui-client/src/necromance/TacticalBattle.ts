@@ -269,13 +269,36 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const interruptible = Boolean(intent && !interruptImmune);
   const tunedRescue = ctrl.objective === 'RESCUE' && openingRescueCombatRules(save, save.story?.encounters[battle.encounterId]?.definitionId);
   const interruptUnavailable = equippedInterrupt ? abilityUnavailable(save, hero, equippedInterrupt, enemy.id) : 'NOT_EQUIPPED';
+  const targetActor = intent ? battle.participants.find(actor => actor.id === intent.targetId) : undefined;
+  const heroDefendWait = NecromanceExecutionRules.wait(Rules.ability('NRA_HERO_DEFEND').nextWait, protagonist.stats.agi);
+  const heroDefendCovers = Boolean(intent && intent.targetId === hero && battle.count + heroDefendWait > intent.resolveAt);
+  const allyGuardId = intent && intent.targetId !== hero
+    ? skillIds.find(id => {
+        const a = Rules.ability(id);
+        return a.effect === 'GUARD' && (a.target === 'ALLY' || a.target === 'DEPLOYED_UNDEAD') &&
+          !abilityUnavailable(save, hero, id, intent.targetId, true, demon) &&
+          battle.count + NecromanceExecutionRules.wait(a.nextWait, protagonist.stats.agi) > intent.resolveAt;
+      })
+    : undefined;
+  const targetCanSelfGuard = Boolean(
+    intent && targetActor && targetActor.role === 'UNDEAD' &&
+    (targetActor.nextAt < intent.resolveAt || (targetActor.nextAt === intent.resolveAt && targetActor.tieKey < enemy.tieKey)) &&
+    targetActor.nextAt + NecromanceExecutionRules.wait(Rules.ability('NRA_UNDEAD_GUARD').nextWait, targetActor.stats.agi) > intent.resolveAt
+  );
+  const bellDefenseHint = !intent ? '' :
+    intent.targetId === hero
+      ? (heroDefendCovers ? '身構え（0 SP）で軽減' : '発動直前の手番で身構えが有効')
+      : allyGuardId ? `${abilityName(allyGuardId)}で${name(intent.targetId)}を防護`
+      : targetCanSelfGuard ? `${name(intent.targetId)}へ「指示」で防御を予約可能`
+      : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
   const countermeasure = tunedRescue && intent ?
     !abilityUnavailable(save, hero, 'NRA_HERO_GUARD', intent.targetId) ? '強撃が来る直前に避難者を防護。' : '' :
     interruptible && equippedInterrupt && !interruptUnavailable ?
     abilityName(equippedInterrupt)+'で構えを崩せます。' :
-    interruptImmune ? `中断耐性中（あと ${ctrl.interruptImmuneUntil - battle.count} CTB）・${intentLabel ? '身構えで軽減' : '防護が有効'}` :
-    intentLabel ? `拘束不可（${reasons[interruptUnavailable ?? ''] ?? '未装着'}）・身構え（0 SP）で軽減` : '狙われた味方を防護';
+    interruptImmune ? `中断耐性中（あと ${ctrl.interruptImmuneUntil - battle.count} CTB）・${intentLabel ? bellDefenseHint : '防護が有効'}` :
+    intentLabel ? `拘束不可（${reasons[interruptUnavailable ?? ''] ?? '未装着'}）・${bellDefenseHint}` : '狙われた味方を防護';
   const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
+    intentLabel ? countermeasure + (interruptible && equippedInterrupt && !interruptUnavailable ? ' ' + bellDefenseHint + '。' : '') :
     countermeasure + (intent.kind==='HEX' ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
   const mainCards = automatic ? ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'].map(id => deckCards.find(card => card.id === id)!)
     .concat(deckCards.filter(card => card.id !== 'NRA_HERO_ATTACK' && card.id !== 'NRA_HERO_DEFEND')) : deckCards;

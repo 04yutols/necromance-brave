@@ -95,3 +95,49 @@ test('320px: readable layout and wounded/low-SP preset falls back to Defend', as
   await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
   await expect(page.locator('[data-trial-prevented]')).not.toHaveText('累計防護軽減: 0');
 });
+
+test('undead-targeted Bell Strike never recommends Hero self-defend mitigation, and resume restores preset selection & reset target', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  // Finding 3: save under geared-1 (1 undead), switch to no-bind, resume -> select & reset return to geared-1
+  await page.goto('/bell-tower-midboss-trial.html?preset=geared-1');
+  await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
+  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeEnabled();
+  await page.locator('button[data-trial-save]').click();
+
+  await page.locator('[data-trial-preset-select]').selectOption('no-bind');
+  await expect(page.locator('[data-trial-preset-select]')).toHaveValue('no-bind');
+  await expect(page.locator('button[data-command="NRA_BIND"]')).toHaveCount(0);
+
+  await page.locator('button[data-trial-resume]').click();
+  await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
+  await expect(page.locator('#nb-opening')).toHaveAttribute('data-trial-preset', 'geared-1');
+  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeEnabled();
+
+  await page.locator('button[data-trial-reset]').click();
+  await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
+  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeEnabled();
+
+  // Finding 2: with 2 undead, bind 1st Bell Strike -> when 2nd Bell Strike targets an undead ally during immunity,
+  // guidance must NOT claim Hero self-defend mitigates it.
+  await page.locator('[data-trial-preset-select]').selectOption('geared-2');
+  await page.locator('button[data-command="NRA_BIND"]').click();
+  let sawUndeadTargetDuringImmunity = false;
+  for (let i = 0; i < 6; i++) {
+    const immuneCount = await page.locator('[data-intent-immune="true"]').count();
+    if (immuneCount > 0) {
+      const targetName = (await page.locator('[data-intent-target]').textContent()) ?? '';
+      if (targetName && targetName !== '主人公') {
+        sawUndeadTargetDuringImmunity = true;
+        const responseText = (await page.locator('[data-intent-response]').textContent()) ?? '';
+        expect(responseText).not.toContain('身構え（0 SP）で軽減');
+        expect(responseText).not.toContain('身構えで軽減');
+        expect(responseText).toMatch(/防御を予約可能|防護は間に合わない（身構えは主人公専用）|を防護/);
+        break;
+      }
+      break;
+    }
+    await page.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+  }
+  expect(sawUndeadTargetDuringImmunity).toBe(true);
+});

@@ -118,6 +118,7 @@ function buildGuardhouseClearedSaves(rulesetVersion: string) {
     seed: 42,
     worldId: `bell_trial_${rulesetVersion.replace(/[^A-Za-z0-9_-]/g, '_')}`,
     rulesetVersion,
+    purpose: 'TRIAL',
   });
 
   // 1. Clear Area 1 (Collapsed Road) naturally and acquire up to 3 undead.
@@ -381,14 +382,20 @@ root.addEventListener('click', event => {
     playback.cues = [];
     resumed = false;
   } else if (target.hasAttribute('data-trial-save')) {
-    savedSnapshot = JSON.stringify(encodeNecromanceSave(save));
+    savedSnapshot = JSON.stringify({ preset: activePreset, save: encodeNecromanceSave(save) });
     try { sessionStorage.setItem(STORAGE_KEY, savedSnapshot); } catch { /* ignore storage quota */ }
     notice = `途中保存しました（${save.combat?.count ?? 0} CTB）。`;
   } else if (target.hasAttribute('data-trial-resume')) {
     const raw = savedSnapshot ?? (() => { try { return sessionStorage.getItem(STORAGE_KEY); } catch { return null; } })();
     if (!raw) { notice = '保存データがありません。'; render(target); return; }
-    save = decodeNecromanceSave(JSON.parse(raw));
+    const parsed = JSON.parse(raw) as { preset?: string; save?: unknown };
+    const encoded = parsed && typeof parsed === 'object' && 'save' in parsed && parsed.save !== undefined ? parsed.save : parsed;
+    save = decodeNecromanceSave(encoded);
+    if (parsed && typeof parsed === 'object' && typeof parsed.preset === 'string' && PRESETS.some(p => p.id === parsed.preset)) {
+      activePreset = parsed.preset as PresetId;
+    }
     choices = {};
+    recentLog = [];
     playback.cues = [];
     resumed = true;
     notice = `保存した状態から再開しました（${save.combat?.count ?? 0} CTB）。`;
