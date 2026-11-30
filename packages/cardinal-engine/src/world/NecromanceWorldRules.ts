@@ -1,4 +1,4 @@
-import { isNecromanceCampaignVersion, hasNecromanceCampaignCycle, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
+import { isNecromanceCampaignVersion, hasNecromanceCampaignCycle, hasNecromanceGuardhouseCampaign, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { SyllableNameGenerator } from '../naming/SyllableNameGenerator.js';
@@ -17,6 +17,8 @@ export const NECROMANCE_OPENING_DISCOVERY_VERSION = 'NB-SUPPLY-CONTACT-1.7.0';
 export const NECROMANCE_OPENING_SLUICE_VERSION = 'NB-SUPPLY-CONTACT-1.8.0';
 export const NECROMANCE_OPENING_AREA_BOARD_VERSION = 'NB-SUPPLY-CONTACT-1.9.0';
 export const NECROMANCE_OPENING_GUARDHOUSE_VERSION = 'NB-SUPPLY-CONTACT-1.10.0';
+export const hasNecromanceGuardhouseVersion = (version: string) =>
+  version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || hasNecromanceGuardhouseCampaign(version);
 export const isNecromanceOpeningFlowVersion = (version: string) =>
   version === NECROMANCE_OPENING_FLOW_VERSION || version === NECROMANCE_OPENING_REQUEST_VERSION ||
   version === NECROMANCE_OPENING_RESCUE_VERSION || version === NECROMANCE_OPENING_HUNT_VERSION ||

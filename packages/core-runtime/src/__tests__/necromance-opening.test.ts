@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
@@ -1085,14 +1085,20 @@ test('existing 1.9.0 saves (at base and with old sluice already cleared) upgrade
   assert.equal(s19Base.s.rules.rulesetVersion, NECROMANCE_OPENING_GUARDHOUSE_VERSION);
   assert.deepEqual(decodeNecromanceSave(s19Base.s), s19Base.s);
 
-  // Case B: 1.9.0 save with Old Sluice already cleared (campaign-connected) opens Guardhouse directly at B0
+  // Case B: 1.9.0 save with Old Sluice already cleared stays on 1.13.0 (rejecting Guardhouse) until explicitly upgraded to 1.14.0
   const s19 = new Run();
   s19.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_MIGRATE_19', rulesetVersion: NECROMANCE_OPENING_AREA_BOARD_VERSION });
   clearCollapsedRoad(s19);
   clearOldSluiceV2(s19);
+  assert.equal(s19.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CYCLE_VERSION);
   assert.equal(getNecromanceOldSluiceStatus(s19.s).cleared, true);
-  assert.equal(getNecromanceOldTownGuardhouseStatus(s19.s).available, true);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(s19.s).available, false);
+  rejectsUnchanged(s19, { kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id }, /OPENING_AREA_UNAVAILABLE/);
 
+  s19.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION });
+  assert.equal(s19.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
+  assert.notEqual(s19.s.rules.rulesDigest, R.binding(NECROMANCE_CAMPAIGN_CYCLE_VERSION).rulesDigest);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(s19.s).available, true);
   s19.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
   assert.equal(getNecromanceOpeningBoard(s19.s)?.areaId, 'OLD_TOWN_GUARDHOUSE');
   assert.equal(getNecromanceOpeningBoard(s19.s)?.tiles.length, 13);

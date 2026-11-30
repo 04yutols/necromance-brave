@@ -1,4 +1,4 @@
-import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION, NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_FINALE_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, campaignAwakeningRules, hasNecromanceStoryAwakening, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceCommanderStage, hasNecromanceEquipmentSystem, hasNecromanceWorldFactions, campaignCommanderRules, campaignFinaleRules, campaignThroneApproachRules, campaignCastleGateRules, campaignForestRules, campaignBasinRules, campaignGatewayRules, necromanceCampaignTravel, supportsNecromanceCampaignStage, campaignCityRules, campaignFortRules, campaignTempleRules, NECROMANCE_CAMPAIGN_ROUTE_VERSION, isNecromanceCampaignVersion, campaignEntryRules, campaignRouteRules, NecromanceCampaignPackage } from '../story/NecromanceCampaignPackage.js';
+import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION, NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_FINALE_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, campaignAwakeningRules, hasNecromanceStoryAwakening, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceCommanderStage, hasNecromanceEquipmentSystem, hasNecromanceWorldFactions, campaignCommanderRules, campaignFinaleRules, campaignThroneApproachRules, campaignCastleGateRules, campaignForestRules, campaignBasinRules, campaignGatewayRules, necromanceCampaignTravel, supportsNecromanceCampaignStage, campaignCityRules, campaignFortRules, campaignTempleRules, NECROMANCE_CAMPAIGN_ROUTE_VERSION, isNecromanceCampaignVersion, campaignEntryRules, campaignRouteRules, NecromanceCampaignPackage } from '../story/NecromanceCampaignPackage.js';
 import { NecromanceEquipmentRules } from './NecromanceEquipmentRules.js';
 import { NECROMANCE_REGIONAL_VERSION, NecromanceRegionalRules } from './NecromanceRegionalRules.js';
 import { CardinalFloorScaler as Scaler } from '../scaling/CardinalFloorScaler.js';
@@ -16,7 +16,7 @@ import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import foundationProvenance from '../generated/necromance/provenance.json' with { type: 'json' };
 
-import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
+import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, hasNecromanceGuardhouseVersion, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
 import { NecromanceSupplyRules } from '../world/NecromanceSupplyRules.js';
 
 export const NECROMANCE_EXECUTION_VERSION = 'NB-AUDIT-1.0.0';
@@ -30,6 +30,7 @@ const awakeningExecutionRegistry = {
   [NECROMANCE_FACTIONS_AWAKENING_VERSION]: [...publishedExecutionRegistry[NECROMANCE_WORLD_FACTIONS_VERSION], 'STORY_FORM_LEARNING'],
 } as const;
 const cycleCapabilities = ['PROBABILISTIC_BODY_BINDING', 'AUTOMATIC_BASE_RECOVERY'] as const;
+const guardhouseCapabilities = ['OPENING_OLD_SLUICE_AREA', 'OPENING_AREA_BOARD_V2', 'OPENING_OLD_TOWN_GUARDHOUSE_AREA'] as const;
 const openingRequestCapabilities = [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities,
   'OPENING_DISTRICT_BOARD', 'OPENING_DISTRICT_FLOW', 'OPENING_DISTRICT_REQUESTS'] as const;
 const openingRescueCapabilities = [...openingRequestCapabilities, 'OPENING_CANAL_RESCUE_TUNING'] as const;
@@ -46,10 +47,13 @@ export const NECROMANCE_EXECUTION_REGISTRY = {
   [NECROMANCE_OPENING_DISCOVERY_VERSION]: openingDiscoveryCapabilities,
   [NECROMANCE_OPENING_SLUICE_VERSION]: [...openingDiscoveryCapabilities, 'OPENING_OLD_SLUICE_AREA'],
   [NECROMANCE_OPENING_AREA_BOARD_VERSION]: [...openingDiscoveryCapabilities, 'OPENING_OLD_SLUICE_AREA', 'OPENING_AREA_BOARD_V2'],
-  [NECROMANCE_OPENING_GUARDHOUSE_VERSION]: [...openingDiscoveryCapabilities, 'OPENING_OLD_SLUICE_AREA', 'OPENING_AREA_BOARD_V2', 'OPENING_OLD_TOWN_GUARDHOUSE_AREA'],
+  [NECROMANCE_OPENING_GUARDHOUSE_VERSION]: [...openingDiscoveryCapabilities, ...guardhouseCapabilities],
   [NECROMANCE_CAMPAIGN_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_CAMPAIGN_AWAKENING_VERSION], ...cycleCapabilities],
   [NECROMANCE_EQUIPMENT_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_EQUIPMENT_AWAKENING_VERSION], ...cycleCapabilities],
   [NECROMANCE_FACTIONS_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_FACTIONS_AWAKENING_VERSION], ...cycleCapabilities],
+  [NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_CAMPAIGN_AWAKENING_VERSION], ...cycleCapabilities, ...guardhouseCapabilities],
+  [NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_EQUIPMENT_AWAKENING_VERSION], ...cycleCapabilities, ...guardhouseCapabilities],
+  [NECROMANCE_FACTIONS_GUARDHOUSE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_FACTIONS_AWAKENING_VERSION], ...cycleCapabilities, ...guardhouseCapabilities],
 } as const;
 
 export const necromanceCycleRules = {
@@ -84,7 +88,7 @@ export class NecromanceExecutionRules {
         ...([NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION].includes(version) ? { districtDiscovery: necromanceDistrictDiscoveryRules } : {}),
         ...(version === NECROMANCE_OPENING_SLUICE_VERSION ? { oldSluiceArea: necromanceOldSluiceAreaRules } : {}),
         ...(version === NECROMANCE_OPENING_AREA_BOARD_VERSION ? { oldSluiceArea: necromanceOldSluiceAreaRulesV2, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
-        ...(version === NECROMANCE_OPENING_GUARDHOUSE_VERSION ? { oldSluiceArea: necromanceOldSluiceAreaRulesV2, oldTownGuardhouseArea: necromanceOldTownGuardhouseAreaRules, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
+        ...(hasNecromanceGuardhouseVersion(version) ? { oldSluiceArea: necromanceOldSluiceAreaRulesV2, oldTownGuardhouseArea: necromanceOldTownGuardhouseAreaRules, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
         ...(version === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(version) ? { storyPackageDigest: NecromanceStoryPackage.registered().digest } : {}),
         ...(isNecromanceWorldVersion(version) ? { world: NecromanceWorldRules.snapshot(), supply: NecromanceSupplyRules.binding() } : {}),
         ...(version === NECROMANCE_REGIONAL_VERSION ? { regional: NecromanceRegionalRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),

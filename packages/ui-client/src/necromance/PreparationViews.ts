@@ -1,4 +1,4 @@
-import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_CYCLE_VERSION,isNecromanceSupplyContactVersion,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
+import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,hasNecromanceGuardhouseVersion,isNecromanceSupplyContactVersion,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules,canUpgradeNecromanceCampaign,hasNecromanceEquipmentSystem} from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy,NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {actorStats,actorStats18} from '@necromance/core-runtime';
@@ -116,8 +116,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 
 export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button,workshop:boolean) {
   if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
-    const target={kind:'UPGRADE_EXECUTION',rulesetVersion:NECROMANCE_EQUIPMENT_CYCLE_VERSION} as const;
-    const supported=isNecromanceSupplyContactVersion(save.rules.rulesetVersion)||canUpgradeNecromanceCampaign(save.rules.rulesetVersion,NECROMANCE_EQUIPMENT_CYCLE_VERSION);
+    const equipmentVersion = hasNecromanceGuardhouseVersion(save.rules.rulesetVersion) ? NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION : NECROMANCE_EQUIPMENT_CYCLE_VERSION;
+    const target={kind:'UPGRADE_EXECUTION',rulesetVersion:equipmentVersion} as const;
+    const supported=isNecromanceSupplyContactVersion(save.rules.rulesetVersion)||canUpgradeNecromanceCampaign(save.rules.rulesetVersion,equipmentVersion);
     const atBase = save.expedition.siteId === 'B0' && !save.campaign?.active;
     const firstReturn = Boolean(save.story?.results.NBO_RETURN);
     const weapon = actorStats(save, save.identity.protagonistId);

@@ -78,7 +78,66 @@
 #nb-opening .nc-district-grid .nc-district-tile[data-event-kind="BATTLE"] small { color: #edb99e; }
 #nb-opening .nc-district-grid .nc-district-tile[data-event-kind="RECOVERY"] small { color: #abddc4; }
 #nb-opening .nc-district-grid .nc-district-tile[data-event-kind="SUPPLIES"] small { color: #f4d392; }
+#nb-opening .nc-district-vitals {
+  padding: .34rem .7rem;
+  border-top: 1px solid #59513d;
+  background: #272b23;
+  display: grid;
+  gap: .22rem;
+  font-size: .75rem;
+}
+#nb-opening .nc-district-vitals-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .5rem;
+}
+#nb-opening .nc-district-vitals-label { color: #c8beaa; font-size: .72rem; }
+#nb-opening .nc-district-vitals-hero strong[data-hp-tone="high"] { color: #b7e3b9; }
+#nb-opening .nc-district-vitals-hero strong[data-hp-tone="mid"] { color: #f5d294; }
+#nb-opening .nc-district-vitals-hero strong[data-hp-tone="low"] { color: #f49f8b; }
+#nb-opening .nc-district-hp-bar {
+  flex: 1 1 56px;
+  min-width: 48px;
+  max-width: 110px;
+  height: 7px;
+  border-radius: 999px;
+  background: #171a16;
+  border: 1px solid #534c3b;
+  overflow: hidden;
+}
+#nb-opening .nc-district-hp-bar > span { display: block; height: 100%; background: #74b887; }
+#nb-opening .nc-district-hp-bar > span[data-hp-tone="mid"] { background: #ddb061; }
+#nb-opening .nc-district-hp-bar > span[data-hp-tone="low"] { background: #d96d5c; }
+#nb-opening .nc-district-vitals-hero small { color: #cbbda3; font-size: .72rem; }
+#nb-opening .nc-district-vitals-allies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .6rem;
+  color: #cbbda3;
+  font-size: .71rem;
+}
 #nb-opening .nc-district-event:not(:empty), #nb-opening .nc-district-record { padding: .4rem .7rem; border-top: 1px solid #59513d; }
+#nb-opening .nc-district-branch-signs {
+  list-style: none;
+  margin: .32rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .22rem;
+  font-size: .76rem;
+  line-height: 1.3;
+}
+#nb-opening .nc-district-branch-signs li {
+  display: grid;
+  grid-template-columns: 2.3rem 1fr;
+  gap: .35rem;
+  align-items: baseline;
+}
+#nb-opening .nc-district-branch-signs strong {
+  color: #f5d294;
+  font-size: .73rem;
+}
+#nb-opening .nc-district-branch-signs span { color: #e6dac3; }
 #nb-opening .nc-district-record summary { min-height: 36px; display: list-item; align-content: center; color: #f5d294; cursor: pointer; }
 #nb-opening .nc-district-record ul { margin: .15rem 0 .5rem; }
 #nb-opening .nc-opening-request { border-color: #957749; }

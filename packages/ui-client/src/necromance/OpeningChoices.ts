@@ -1,7 +1,7 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceOldSluiceAreaRules,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, necromanceOldTownGuardhouseAreaRules,
-  NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion,
+  NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion, hasNecromanceGuardhouseCampaign,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
@@ -25,7 +25,8 @@ export function trialRestrictionReason(operation: Operation | undefined, allowLe
   }
   if (operation.kind === 'UPGRADE_EXECUTION' &&
       isNecromanceCampaignVersion(operation.rulesetVersion) &&
-      operation.rulesetVersion !== NECROMANCE_EQUIPMENT_CYCLE_VERSION) {
+      operation.rulesetVersion !== NECROMANCE_EQUIPMENT_CYCLE_VERSION &&
+      !hasNecromanceGuardhouseCampaign(operation.rulesetVersion)) {
     return 'この試遊版では旧連絡路への切り替えは制限されています。';
   }
   return '';

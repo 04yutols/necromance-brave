@@ -708,11 +708,13 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   if (board?.current && !progress.pendingAcquisitions.length) {
     const events = board.unitedFlow ? [] : choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
     const returnChoice = choices.find(choice => choice.id === 'return');
+    const party = expeditionParty(save);
+    const medicine = save.world ? projectNecromanceWorld(save).contact?.medicine : undefined;
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
-      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause))}
+      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine)}
       ${events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : ''}
       ${returnChoice && !board.next.includes('exit') && !board.next.includes('sluice_exit') && !board.next.includes('guardhouse_exit') ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">${AbyssDescentComponent.returnButton('return')}</nav>` : ''}
-      ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(expeditionParty(save))}${worldEntry(save, 'field')}
+      ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(party)}${worldEntry(save, 'field')}
     </section>`;
   }
   const arrival = openingArrival(save);

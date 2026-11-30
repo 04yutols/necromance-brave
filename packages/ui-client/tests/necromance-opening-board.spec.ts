@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
@@ -969,6 +969,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
 
   const ghBoard = page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' });
   await expect(ghBoard).toBeVisible();
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
   await expect(ghBoard.locator('.nc-district-tile')).toHaveCount(13);
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('入口');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_tracks"]')).toHaveText('?');
@@ -985,9 +986,16 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
 
   await route(page, 'board-guardhouse_courtyard');
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('中庭');
-  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_loading_bay"]')).toBeVisible();
-  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_stone_bench"]')).toBeVisible();
-  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_narrow_alley"]')).toBeVisible();
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_loading_bay"]')).toHaveText('?');
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_stone_bench"]')).toHaveText('?');
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_narrow_alley"]')).toHaveText('?');
+  await expect(ghBoard.locator('[data-district-vitals]')).toBeVisible();
+  await expect(ghBoard.locator('[data-district-hero-hp]')).toBeVisible();
+  await expect(ghBoard.locator('[data-branch-signs] li')).toHaveCount(3);
+  const vitalsBox = await ghBoard.locator('[data-district-vitals]').boundingBox();
+  const signsBox = await ghBoard.locator('[data-branch-signs]').boundingBox();
+  expect(vitalsBox && vitalsBox.y + vitalsBox.height).toBeLessThanOrEqual(780);
+  expect(signsBox && signsBox.y + signsBox.height).toBeLessThanOrEqual(780);
   await page.screenshot({ path: info.outputPath('guardhouse-board-courtyard-390.png') });
 
   await route(page, 'board-guardhouse_loading_bay');
@@ -1133,9 +1141,12 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' }); win19('MATERIAL');
   run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
 
+  expect(s19.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_CYCLE_VERSION);
+  expect(getNecromanceOldTownGuardhouseStatus(s19).available).toBe(false);
   await restoreRecord(page, { current: encodeNecromanceSave(s19), generation: s19.revision, backups: [], archives: [] });
   await page.reload();
   const upgraded = await state(page);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
   expect(getNecromanceOldSluiceStatus(upgraded).cleared).toBe(true);
   expect(getNecromanceOldTownGuardhouseStatus(upgraded).available).toBe(true);
   await tab(page, 'explore').click();

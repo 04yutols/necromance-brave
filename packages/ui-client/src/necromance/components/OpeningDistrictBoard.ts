@@ -9,11 +9,31 @@ const eventLabel = {
 };
 const itemLabel = { MEDICINE: '携行薬', REMNANT: '研究残滓' };
 
-export function openingDistrictBoard(board: Board, scenery: string, paused: boolean) {
+export interface DistrictBoardVital {
+  name: string;
+  hp: number;
+  maxHp: number;
+  sp: number;
+  maxSp: number;
+}
+
+const courtyardBranchSigns = [
+  { direction: '左', hint: '荷の匂いと下り坂の風。物資を拾って戻れそうだ。' },
+  { direction: '中央', hint: '静かな腰掛けと薬箱の気配。一息ついて奥を見据えられる。' },
+  { direction: '右', hint: '濃い怨気と施錠扉。もう一戦の先に見返りがありそうだ。' },
+] as const;
+
+export function openingDistrictBoard(
+  board: Board,
+  scenery: string,
+  paused: boolean,
+  party?: readonly DistrictBoardVital[],
+  medicine?: number,
+) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const gridHeight = maxRow <= 5 ? 290 : maxRow === 6 ? 356 : 64 + maxRow * 48;
-  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : maxRow <= 5 ? 263 - row * 47 : (gridHeight - 30) - row * 48;
+  const gridHeight = maxRow <= 5 ? 290 : maxRow === 6 ? 356 : 54 + maxRow * 46;
+  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : maxRow <= 5 ? 263 - row * 47 : maxRow === 6 ? 326 - row * 48 : (gridHeight - 26) - row * 46;
   const isSluice = board.areaId === 'OLD_SLUICE';
   const isGuardhouse = board.areaId === 'OLD_TOWN_GUARDHOUSE';
   const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
@@ -64,6 +84,22 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
       board.next.includes('sluice_boss') ? '<p>旧水門の最奥へ挑むか、街道へ帰還するかを選べます。</p>' : '') :
     (board.current === 'deepest' && board.next.includes('exit') ? '<p>街道出口から帰還すると、次のエリアに出発できます。</p>' :
       board.next.includes('deepest') ? '<p>最奥へ進むか、街道出口から帰還するかを選べます。</p>' : '');
+  const hero = party?.[0];
+  const allies = party?.slice(1) ?? [];
+  const heroPct = hero && hero.maxHp > 0 ? Math.max(0, Math.min(100, Math.round((hero.hp / hero.maxHp) * 100))) : 100;
+  const heroTone = heroPct <= 40 ? 'low' : heroPct <= 75 ? 'mid' : 'high';
+  const vitalsHtml = hero ? `<div class="nc-district-vitals" data-district-vitals aria-label="現在の消耗">
+    <div class="nc-district-vitals-hero">
+      <span class="nc-district-vitals-label">現在HP</span>
+      <strong data-district-hero-hp="${hero.hp}/${hero.maxHp}" data-hp-tone="${heroTone}">${hero.hp} / ${hero.maxHp}</strong>
+      <span class="nc-district-hp-bar" aria-hidden="true"><span data-hp-tone="${heroTone}" style="width:${heroPct}%"></span></span>
+      <small>SP ${hero.sp}/${hero.maxSp}${medicine !== undefined ? ` · 薬 ${medicine}` : ''}</small>
+    </div>
+    ${allies.length ? `<div class="nc-district-vitals-allies">${allies.map(unit => `<span>${esc(unit.name)} ${unit.hp}/${unit.maxHp}</span>`).join('')}</div>` : ''}
+  </div>` : '';
+  const branchSignsHtml = isGuardhouse && board.current === 'guardhouse_courtyard' ? `<ul class="nc-district-branch-signs" data-branch-signs aria-label="各方向の気配">
+    ${courtyardBranchSigns.map(sign => `<li><strong>${sign.direction}</strong><span>${sign.hint}</span></li>`).join('')}
+  </ul>` : '';
   return `<section class="nc-district" data-district-area="${esc(board.areaId)}" aria-label="${esc(board.areaLabel)}の区画タイル">
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
       <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
@@ -71,8 +107,10 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
     <div class="nc-district-grid"${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
       <svg viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
     </div>
+    ${vitalsHtml}
     <div class="nc-district-event" aria-live="polite">
       ${board.observation ? `<p data-district-observation>${esc(board.observation)}${effect ? ` <strong>${esc(effect)}</strong>` : ''}</p>` : ''}
+      ${branchSignsHtml}
       ${guidance}
     </div>
     ${board.requiredClues > 0 ? `<details class="nc-district-record"><summary>最奥への手掛かり ${board.clues.length}件</summary>
