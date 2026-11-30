@@ -298,3 +298,21 @@ test('validator accepts same-sortie clue-unlocked exit and boss-only exit path, 
   assert.equal(rUnknownSpecies.valid, false);
   assert.ok(rUnknownSpecies.diagnostics.some(d => d.code === 'INVALID_ENCOUNTER_REF' && d.tileIds?.includes('sluice_boss')));
 });
+
+test('validator rejects intermediate carryable clue state trapping a revisit branch (enterable at 1 clue, exit requires 2 clues)', () => {
+  const partialClueTrap: AreaBoardDefinition = {
+    areaId: 'BAD_PARTIAL_CLUE_TRAP', boardVersion: 'NB-AREA-BOARD-TEST-1', label: 'Bad', depth: 1, entrySiteId: 'D1_SIDE_WISP', requiredClues: 2,
+    tiles: [
+      { id: 'entry', label: '入口', role: 'ENTRY', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['clue_a', 'clue_b', 'trap_branch'] },
+      { id: 'clue_a', label: '手掛かりA', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 18, next: ['exit', 'boss'], grantsClue: 'CLUE_1', event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'clue_b', label: '手掛かりB', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['exit', 'boss'], grantsClue: 'CLUE_2', event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' } },
+      { id: 'trap_branch', label: '1件で入れる袋小路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 1, x: 82, next: ['exit_need_2'], unlockCondition: { kind: 'CLUES', count: 1 }, event: { kind: 'RECORD', label: '記録' } },
+      { id: 'exit_need_2', label: '2件必要な帰路', role: 'EXPLORATION', siteId: 'D1_SIDE_WISP', row: 2, x: 82, next: ['exit'], unlockCondition: { kind: 'CLUES', count: 2 }, event: { kind: 'RECORD', label: '記録' } },
+      { id: 'exit', label: '帰還', role: 'EXIT', siteId: 'B0', row: 3, x: 25, next: [] },
+      { id: 'boss', label: '最奥', role: 'BOSS', siteId: 'D1_SIDE_WISP', row: 3, x: 75, next: [], unlockCondition: { kind: 'CLUES', count: 2 }, event: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS' } },
+    ],
+  };
+  const report = validateNecromanceAreaBoard(partialClueTrap, 'LEGACY_COMPAT');
+  assert.equal(report.valid, false);
+  assert.ok(report.diagnostics.some(d => d.code === 'DEAD_END_UNREACHABLE_EXIT' && d.tileIds?.includes('trap_branch')));
+});
