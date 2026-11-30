@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOldSluiceStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
@@ -8,7 +8,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_AREA_BOARD_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDHOUSE_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -264,7 +264,7 @@ for (const version of [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUN
   await page.reload();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const migrated = decodeNecromanceSave(await raw(page));
-  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_AREA_BOARD_VERSION);
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDHOUSE_VERSION);
   expect(migrated.worldId).toBe(initial.worldId);
   expect(migrated.receipts.commands.slice(0, returned.receipts.commands.length)).toEqual(returned.receipts.commands);
   expect((await record(page)).archives).toEqual([expect.objectContaining({ raw: baseRaw })]);
@@ -798,6 +798,7 @@ test('depth-2+ existing save returns safely to base keeping progress and invento
   expect(trialRestrictionReason({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_CYCLE_VERSION }, false)).toBe('');
   expect(trialRestrictionReason({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' }, false)).toBe('');
   expect(trialRestrictionReason({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE' }, false)).toBe('');
+  expect(trialRestrictionReason({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_TOWN_GUARDHOUSE' }, false)).toBe('');
   expect(trialRestrictionReason({ kind: 'CAMPAIGN_ENTER' }, true)).toBe('');
   expect(trialRestrictionReason({ kind: 'CAMPAIGN_DESCEND' }, true)).toBe('');
 
@@ -898,3 +899,250 @@ test('depth-2+ existing save returns safely to base keeping progress and invento
   await route(page, 'OLD_SLUICE');
   await expect(page.getByRole('region', { name: '旧水門跡の区画タイル' })).toBeVisible();
 });
+
+test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.0 cleared save), runs all 3 branches, boss battle and return settlement at 390px and 320px', async ({ page }, info) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await start(page);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+
+  const endBattle = async (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' = 'MATERIAL') => {
+    await finish(page);
+    const body = (await state(page)).ownership.opportunities.find(op => op.choice === null);
+    if (body) await route(page, body.opportunityId + '_' + choice);
+  };
+
+  // Clear Collapsed Road (2 sorties) -> Old Sluice opens, Guardhouse still locked
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]')).toHaveCount(0);
+  await route(page, 'D1_ENTRY');
+  await route(page, 'board-wolf');
+  await endBattle('ACQUIRE');
+  await route(page, 'board-refuge');
+  await route(page, 'board-wagon');
+  await route(page, 'board-cistern');
+  await route(page, 'board-exit');
+  await page.locator('[data-return-settlement="COLLAPSED_ROAD"] [data-result-go="home"]').click();
+
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'D1_ENTRY');
+  await route(page, 'board-wolf');
+  await endBattle('MATERIAL');
+  await route(page, 'board-refuge');
+  await recover(page);
+  await tab(page, 'explore').click();
+  await route(page, 'board-canal');
+  await route(page, 'board-chapel');
+  await route(page, 'board-deepest');
+  await finish(page);
+  await route(page, 'board-exit');
+  await page.locator('[data-return-settlement="COLLAPSED_ROAD"] [data-result-go="home"]').click();
+
+  // Clear Old Sluice boss & return to base -> Guardhouse unlocks on region map
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-destination="OLD_SLUICE"]')).toBeVisible();
+  await expect(page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]')).toHaveCount(0);
+  await route(page, 'OLD_SLUICE');
+  await route(page, 'board-sluice_approach_east');
+  await route(page, 'board-sluice_patrol');
+  await endBattle('MATERIAL');
+  await route(page, 'board-sluice_drain_walk');
+  await route(page, 'board-sluice_cabinet');
+  await route(page, 'board-sluice_sluicegate');
+  await route(page, 'board-sluice_boss');
+  await finish(page);
+  await route(page, 'board-sluice_exit');
+  await page.locator('[data-return-settlement="OLD_SLUICE"] [data-result-go="home"]').click();
+
+  // Verify Guardhouse appears on Depth-1 region map
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]')).toBeVisible();
+  await expect(page.locator('[data-map-destination="campaign-enter"]')).toHaveCount(0);
+  await page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]').click();
+  await expect(page.locator('.nc-terrain-detail')).toContainText('旧市街の番所（仮）');
+  await page.screenshot({ path: info.outputPath('guardhouse-region-map-390.png') });
+  await commit(page, '[data-primary-action="depart-map"]');
+
+  const ghBoard = page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' });
+  await expect(ghBoard).toBeVisible();
+  await expect(ghBoard.locator('.nc-district-tile')).toHaveCount(13);
+  await expect(ghBoard.locator('[aria-current="location"]')).toContainText('入口');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_tracks"]')).toHaveText('?');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_boss"]')).toHaveText('?');
+
+  // Sortie 1 (Left branch): entry -> tracks -> watchpost (wolf battle) -> courtyard (3-way fork) -> loading_bay (+1 remnant) -> return_slope -> exit
+  const remBefore1 = (await state(page)).inventory.wallet.researchRemnants;
+  await route(page, 'board-guardhouse_tracks');
+  await expect(ghBoard.locator('[aria-current="location"]')).toContainText('足跡');
+  const wolfBattle = await route(page, 'board-guardhouse_watchpost');
+  expect(wolfBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WOLF', rank: 'NORMAL', maxHp: 490, atk: 173 });
+  await expect(page.locator('[data-live-battle]')).toContainText('見張り場の狼獣 Lv.2');
+  await endBattle('MATERIAL');
+
+  await route(page, 'board-guardhouse_courtyard');
+  await expect(ghBoard.locator('[aria-current="location"]')).toContainText('中庭');
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_loading_bay"]')).toBeVisible();
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_stone_bench"]')).toBeVisible();
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_narrow_alley"]')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('guardhouse-board-courtyard-390.png') });
+
+  await route(page, 'board-guardhouse_loading_bay');
+  await expect(ghBoard.locator('[aria-current="location"]')).toContainText('荷捌き場');
+  await expect(ghBoard.locator('[aria-current="location"]')).toContainText('研究残滓');
+  await route(page, 'board-guardhouse_return_slope');
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_exit"]')).toBeVisible();
+  await route(page, 'board-guardhouse_exit');
+
+  const settlement = page.locator('[data-return-settlement="OLD_TOWN_GUARDHOUSE"]');
+  await expect(settlement).toBeVisible();
+  await expect(settlement.locator('[data-result-area]')).toContainText('旧市街の番所（仮）');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="board"]')).toHaveText('区画 +1');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="battle"]')).toHaveText('戦闘 +1');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-stock]')).toHaveText(`${remBefore1}→${remBefore1 + 2}`);
+  await settlement.locator('[data-result-go="home"]').click();
+
+  // Sortie 2 (Center branch): watchpost -> courtyard -> stone_bench (recovery) -> aid_box (+1 medicine) -> front -> exit
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'OLD_TOWN_GUARDHOUSE');
+  // Revisit preserves discovered tile labels and types
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_loading_bay"]')).toContainText('荷捌き場');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_loading_bay"]')).toContainText('研究残滓');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_stone_bench"]')).toHaveText('?');
+  const medBefore2 = projectNecromanceWorld(await state(page)).contact!.medicine;
+  await route(page, 'board-guardhouse_tracks');
+  await route(page, 'board-guardhouse_watchpost');
+  await endBattle('PASS');
+  await route(page, 'board-guardhouse_courtyard');
+  await route(page, 'board-guardhouse_stone_bench');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_stone_bench"]')).toContainText('回復');
+  await route(page, 'board-guardhouse_aid_box');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_aid_box"]')).toContainText('携行薬');
+  expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore2 + 1);
+  await route(page, 'board-guardhouse_front');
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_exit"]')).toBeVisible();
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_boss"]')).toBeVisible();
+  await route(page, 'board-guardhouse_exit');
+  await expect(settlement).toBeVisible();
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('+1');
+  await settlement.locator('[data-result-go="home"]').click();
+
+  // Sortie 3 (Right branch + Boss + 390px & 320px screenshots): watchpost -> courtyard -> narrow_alley (wisp) -> locked_store (+2 remnants) -> front -> boss -> exit
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'OLD_TOWN_GUARDHOUSE');
+  await route(page, 'board-guardhouse_tracks');
+  await route(page, 'board-guardhouse_watchpost');
+  await endBattle('MATERIAL');
+  await route(page, 'board-guardhouse_courtyard');
+  const wispBattle = await route(page, 'board-guardhouse_narrow_alley');
+  expect(wispBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'NORMAL', maxHp: 496, atk: 181 });
+  await expect(page.locator('[data-live-battle]')).toContainText('番所通路の怨霊 Lv.3');
+  await endBattle('MATERIAL');
+  await route(page, 'board-guardhouse_locked_store');
+  await expect(ghBoard.locator('[data-district-observation]')).toContainText('研究残滓を2個回収した');
+  await route(page, 'board-guardhouse_front');
+
+  // Use medicine before boss if wounded
+  if (projectNecromanceWorld(await state(page)).contact!.treatment > 0) {
+    await page.locator('[data-open-world="field"]').click();
+    await page.locator('[data-world-choice="use"]').click();
+    await commit(page, '[data-world-commit="use"]');
+    await page.getByRole('button', { name: '閉じる' }).click();
+  }
+
+  // Capture 320px board view before boss
+  await page.setViewportSize({ width: 320, height: 568 });
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_boss"]')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('guardhouse-board-320.png') });
+
+  // Fight Boss at 390px
+  await page.setViewportSize({ width: 390, height: 844 });
+  const bossBattle = await route(page, 'board-guardhouse_boss');
+  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SHELL', rank: 'ELITE', maxHp: 1303, atk: 209 });
+  await expect(page.locator('[data-live-battle]')).toContainText('番所の重殻蟲 Lv.3');
+  await finish(page);
+  await expect(ghBoard.locator('[data-district-clues]')).toHaveText('旧市街の番所（仮）を突破');
+  await expect(ghBoard.locator('[data-route-choice="board-guardhouse_exit"]')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('guardhouse-board-cleared-390.png') });
+  await route(page, 'board-guardhouse_exit');
+
+  // Return settlement at 390px
+  await expect(settlement).toBeVisible();
+  await expect(settlement).toContainText('エリア突破');
+  await expect(settlement.locator('[data-result-area]')).toContainText('旧市街の番所（仮） · 3戦勝利');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="board"]')).toHaveText('区画 +2');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="battle"]')).toHaveText('戦闘 +2');
+  await page.screenshot({ path: info.outputPath('guardhouse-settlement-390.png') });
+
+  // Return settlement at 320px
+  await page.setViewportSize({ width: 320, height: 568 });
+  const nameHeights = await settlement.locator('.nc-ledger-name').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().height));
+  for (const h of nameHeights) expect(h).toBeLessThanOrEqual(24);
+  await expect(settlement.locator('.nc-ledger-usage').first()).toBeHidden();
+  await page.screenshot({ path: info.outputPath('guardhouse-settlement-320.png') });
+  await settlement.locator('[data-result-go="home"]').click();
+  expect(getNecromanceOldTownGuardhouseStatus(decodeNecromanceSave(await raw(page))).cleared).toBe(true);
+
+  // Verify existing 1.9.0 save with Old Sluice already cleared auto-upgrades to 1.10.0 and opens Guardhouse
+  await page.setViewportSize({ width: 390, height: 844 });
+  let s19 = createNecromanceGame({ worldId: 'GUARDHOUSE_19_MIGRATE_UI', seed: 42, rulesetVersion: NECROMANCE_OPENING_AREA_BOARD_VERSION });
+  let seq = 0;
+  const run19 = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
+    seq++;
+    s19 = applyNecromanceCommand(s19, { producerId: 'LEGACY19', actionSeq: seq, commandId: 'L19_' + seq, expectedRevision: s19.revision, operation }).save;
+  };
+  const win19 = (choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    while (s19.combat && s19.combat.phase !== 'SETTLED') {
+      const b = s19.combat;
+      if (b.phase === 'AUTO_PENDING') run19({ kind: 'ADVANCE' });
+      else {
+        const hero = s19.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id;
+        const intent = b.control?.enemyIntent;
+        const abilityId = intent && b.count >= b.control!.interruptImmuneUntil && s19.inventory.resourcesByOwner[hero].sp >= 18 ? 'NRA_BIND' :
+          intent?.targetId === hero && intent.resolveAt <= b.count + 20 ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK';
+        run19({ kind: 'ACT', abilityId, targetId: abilityId === 'NRA_HERO_DEFEND' ? hero : enemy });
+      }
+    }
+    const opp = s19.ownership.opportunities.find(o => o.choice === null);
+    if (opp) run19({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  run19({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win19('ACQUIRE');
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run19({ kind: 'RECOVER' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  run19({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win19('MATERIAL');
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run19({ kind: 'RECOVER' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }); win19('MATERIAL');
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  run19({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' }); win19('MATERIAL');
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_sluicegate' });
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' }); win19('MATERIAL');
+  run19({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+
+  await restoreRecord(page, { current: encodeNecromanceSave(s19), generation: s19.revision, backups: [], archives: [] });
+  await page.reload();
+  const upgraded = await state(page);
+  expect(getNecromanceOldSluiceStatus(upgraded).cleared).toBe(true);
+  expect(getNecromanceOldTownGuardhouseStatus(upgraded).available).toBe(true);
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]')).toBeVisible();
+  await route(page, 'OLD_TOWN_GUARDHOUSE');
+  await expect(ghBoard).toBeVisible();
+  expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION);
+});
+

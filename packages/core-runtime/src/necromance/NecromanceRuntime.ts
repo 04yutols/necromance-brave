@@ -9,7 +9,7 @@ import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, execu
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage,
-  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
   NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
   necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18, OpeningEncounterTuning } from '@necromance/cardinal-engine';
@@ -208,13 +208,15 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      const guardhouseUpgrade = op.rulesetVersion === NECROMANCE_OPENING_GUARDHOUSE_VERSION &&
+        [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION].includes(from);
       const areaBoardUpgrade = op.rulesetVersion === NECROMANCE_OPENING_AREA_BOARD_VERSION &&
         [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION].includes(from);
       const sluiceUpgrade = op.rulesetVersion === NECROMANCE_OPENING_SLUICE_VERSION &&
         [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION].includes(from);
       const discoveryUpgrade = op.rulesetVersion === NECROMANCE_OPENING_DISCOVERY_VERSION &&
         [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION].includes(from);
-      if (areaBoardUpgrade || sluiceUpgrade || discoveryUpgrade || from === NECROMANCE_OPENING_RESCUE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_HUNT_VERSION) {
+      if (guardhouseUpgrade || areaBoardUpgrade || sluiceUpgrade || discoveryUpgrade || from === NECROMANCE_OPENING_RESCUE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_HUNT_VERSION) {
         if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
         if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE');
         noPending(s);

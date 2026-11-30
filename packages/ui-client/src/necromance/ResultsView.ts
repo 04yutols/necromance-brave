@@ -101,7 +101,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const openingFlow = hasNecromanceOpeningFlow(save) && journey.highestDepth === 1;
   const justClearedOpening = !inProgress && openingFlow && definitions.has('NBO_RETURN');
   const wins=journey.battles.filter(b=>b.outcome==='VICTORY').length;
-  const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.location);
+  const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':journey.location);
   const bossDefeated=Boolean(journey.areaCleared||journey.bossDefeated);
   const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remNet=remFound-remUsed,remCarried=Math.max(0,remNet);
   const remBoard=journey.remnantsFromBoard??0,remBattle=journey.remnantsFromBattle??Math.max(0,remFound-remBoard);
@@ -219,6 +219,6 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <p>現在の次の目的：${esc(save.campaign?.active?(!allowLegacyCampaign?'拠点へ帰還して深度1のエリアを選ぶ':projectNecromanceCampaign(save).label+'で探索を続ける'):objective(save,allowLegacyCampaign))}</p>
       <div class="nc-settlement-detail-links">${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${go('explore',atHub?'マップへ':'探索へ')}${go('recovery','回復・再構成へ')}</div>
     </details>
-    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
+    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
   </section>`;
 }

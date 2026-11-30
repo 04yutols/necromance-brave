@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -911,3 +911,191 @@ test('existing 1.7.0 and 1.8.0 saves (unvisited, mid-sortie v1, and cleared v1) 
   assert.equal(getNecromanceOpeningRequests(s18Cleared.s).length, 2);
   assert.deepEqual(decodeNecromanceSave(s18Cleared.s), s18Cleared.s);
 });
+
+function clearOldSluiceV2(r: Run) {
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' });
+  r.finishBattle();
+  clearBody('MATERIAL');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_sluicegate' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' });
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, false);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+}
+
+test('old town guardhouse opens after old sluice boss return, supports all 3 post-battle branches, stronger depth-1 Cardinal enemies, boss clear, settlement projection and replay', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_NEW', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, false);
+  clearCollapsedRoad(r);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, false);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id }, /OPENING_AREA_UNAVAILABLE/);
+
+  clearOldSluiceV2(r);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, true);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).visited, false);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).cleared, false);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).boardVersion, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).totalCount, 13);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id, boardVersion: 'NB-AREA-BOARD-99.0.0' }, /UNSUPPORTED_AREA_BOARD_VERSION/);
+
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const reconstructDeployed = () => {
+    for (const id of r.s.ownership.deployedIds) {
+      if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+  };
+
+  // Verify Guardhouse enemies are strictly stronger than Old Sluice counterparts using Depth-1 Cardinal calculation + versioned tuning
+  const sluiceShellStat = R.encounter(1, 'NRS_SHELL', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_SHELL.combat);
+  const sluiceWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_WISP.combat);
+  const sluiceBossStat = R.encounter(1, 'NRS_WISP', 'ELITE', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat);
+  const ghWolfStat = R.encounter(1, 'NRS_WOLF', 'NORMAL', Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WOLF.combat);
+  const ghWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WISP.combat);
+  const ghBossStat = R.encounter(1, 'NRS_SHELL', 'ELITE', Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS.combat);
+  assert.ok(ghWolfStat.maxHp > sluiceShellStat.maxHp && ghWolfStat.atk > sluiceWispStat.atk);
+  assert.ok(ghWispStat.maxHp > sluiceWispStat.maxHp && ghWispStat.atk > sluiceWispStat.atk);
+  assert.ok(ghBossStat.maxHp > sluiceBossStat.maxHp && ghBossStat.atk > sluiceBossStat.atk);
+
+  // Sortie 1 (Left branch): entry -> tracks -> watchpost (wolf battle) -> courtyard (3-way fork) -> loading_bay (+1 remnant) -> return_slope -> exit
+  const remBefore1 = r.s.inventory.wallet.researchRemnants;
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  const entryBoard = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(entryBoard.areaId, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(entryBoard.areaLabel, '旧市街の番所（仮）');
+  assert.equal(entryBoard.tiles.length, 13);
+  assert.deepEqual(entryBoard.next, ['guardhouse_tracks']);
+  assert.equal(entryBoard.tiles.find(t => t.id === 'guardhouse_tracks')?.kind, 'UNKNOWN');
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['guardhouse_watchpost']);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: ghWolfStat.maxHp, atk: ghWolfStat.atk },
+  );
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  clearBody('MATERIAL');
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, [
+    'guardhouse_loading_bay',
+    'guardhouse_stone_bench',
+    'guardhouse_narrow_alley',
+  ]);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_loading_bay' });
+  assert.equal(r.s.inventory.wallet.researchRemnants, remBefore1 + 2); // +1 from wolf body material, +1 from loading bay
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_return_slope' });
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['guardhouse_exit']);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+  assert.equal(r.s.expedition.siteId, 'B0');
+  const leftJourney = projectNecromanceResults(r.s).journeys.at(-1)!;
+  assert.equal(leftJourney.areaId, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(leftJourney.areaLabel, '旧市街の番所（仮）');
+  assert.equal(leftJourney.remnantsFromBoard, 1);
+  assert.equal(leftJourney.remnantsFromBattle, 1);
+  assert.equal(leftJourney.bossDefeated, undefined);
+
+  // Sortie 2 (Center branch): watchpost -> courtyard -> stone_bench (recovery) -> aid_box (+1 medicine) -> front (exit or boss) -> exit
+  reconstructDeployed();
+  const medBefore2 = projectNecromanceWorld(r.s).contact!.medicine;
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  const revisitBoard = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(revisitBoard.tiles.find(t => t.id === 'guardhouse_loading_bay')?.kind, 'SUPPLIES');
+  assert.equal(revisitBoard.tiles.find(t => t.id === 'guardhouse_stone_bench')?.kind, 'UNKNOWN');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+  r.finishBattle();
+  clearBody('PASS');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_stone_bench' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.tiles.find(t => t.id === 'guardhouse_stone_bench')?.kind, 'RECOVERY');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_aid_box' });
+  assert.equal(projectNecromanceWorld(r.s).contact!.medicine, medBefore2 + 1);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['guardhouse_exit', 'guardhouse_boss']);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+  const centerJourney = projectNecromanceResults(r.s).journeys.at(-1)!;
+  assert.equal(centerJourney.areaId, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(centerJourney.medicineFound, 1);
+  assert.equal(centerJourney.bossDefeated, undefined);
+
+  // Sortie 3 (Right branch + Boss): watchpost -> courtyard -> narrow_alley (wisp battle) -> locked_store (+2 remnants) -> front -> boss -> exit
+  reconstructDeployed();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+  r.finishBattle();
+  clearBody('MATERIAL');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_narrow_alley' });
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: ghWispStat.maxHp, atk: ghWispStat.atk },
+  );
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  clearBody('MATERIAL');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_locked_store' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.pickup?.quantity, 2);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+  if (projectNecromanceWorld(r.s).contact!.treatment > 0) r.send({ kind: 'WORLD_USE_MEDICINE' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_boss' });
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: ghBossStat.maxHp, atk: ghBossStat.atk },
+  );
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).cleared, true);
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['guardhouse_exit']);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+
+  const bossJourney = projectNecromanceResults(r.s).journeys.at(-1)!;
+  assert.equal(bossJourney.areaId, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(bossJourney.areaLabel, '旧市街の番所（仮）');
+  assert.equal(bossJourney.remnantsFromBoard, 2);
+  assert.equal(bossJourney.remnantsFromBattle, 2);
+  assert.equal(bossJourney.bossDefeated, true);
+  assert.equal(bossJourney.areaFirstClear, true);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+});
+
+test('existing 1.9.0 saves (at base and with old sluice already cleared) upgrade/replay cleanly and open old town guardhouse', () => {
+  // Case A: 1.9.0 save at B0 upgrades cleanly to 1.10.0
+  const s19Base = new Run();
+  s19Base.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_UPGRADE_19', rulesetVersion: NECROMANCE_OPENING_AREA_BOARD_VERSION });
+  s19Base.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  assert.equal(s19Base.s.rules.rulesetVersion, NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+  assert.deepEqual(decodeNecromanceSave(s19Base.s), s19Base.s);
+
+  // Case B: 1.9.0 save with Old Sluice already cleared (campaign-connected) opens Guardhouse directly at B0
+  const s19 = new Run();
+  s19.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_MIGRATE_19', rulesetVersion: NECROMANCE_OPENING_AREA_BOARD_VERSION });
+  clearCollapsedRoad(s19);
+  clearOldSluiceV2(s19);
+  assert.equal(getNecromanceOldSluiceStatus(s19.s).cleared, true);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(s19.s).available, true);
+
+  s19.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  assert.equal(getNecromanceOpeningBoard(s19.s)?.areaId, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(getNecromanceOpeningBoard(s19.s)?.tiles.length, 13);
+  assert.deepEqual(decodeNecromanceSave(s19.s), s19.s);
+});
+

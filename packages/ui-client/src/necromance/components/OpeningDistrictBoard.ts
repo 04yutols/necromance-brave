@@ -12,9 +12,10 @@ const itemLabel = { MEDICINE: '携行薬', REMNANT: '研究残滓' };
 export function openingDistrictBoard(board: Board, scenery: string, paused: boolean) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const gridHeight = maxRow <= 5 ? 290 : 356;
-  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : maxRow <= 5 ? 263 - row * 47 : 326 - row * 48;
+  const gridHeight = maxRow <= 5 ? 290 : maxRow === 6 ? 356 : 64 + maxRow * 48;
+  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : maxRow <= 5 ? 263 - row * 47 : (gridHeight - 30) - row * 48;
   const isSluice = board.areaId === 'OLD_SLUICE';
+  const isGuardhouse = board.areaId === 'OLD_TOWN_GUARDHOUSE';
   const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
     const next = byId.get(id)!;
@@ -28,10 +29,10 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
     const open = tile.status === 'open';
     const tag = open ? 'button' : 'div';
     const unknown = tile.kind === 'UNKNOWN';
-    const special = tile.request ? 'request' : tile.id === 'deepest' || tile.id === 'sluice_boss' ? 'boss' : '';
+    const special = tile.request ? 'request' : tile.id === 'deepest' || tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss' ? 'boss' : '';
     const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue));
     const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
-    const kind = pickup || (tile.id === 'sluice_boss' && tile.kind === 'BATTLE' ? 'ボス戦' : eventLabel[tile.kind]);
+    const kind = pickup || ((tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss') && tile.kind === 'BATTLE' ? 'ボス戦' : eventLabel[tile.kind]);
     const fork = open && tile.next.length > 1;
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
@@ -47,14 +48,18 @@ export function openingDistrictBoard(board: Board, scenery: string, paused: bool
         ? '<span class="nc-district-question" aria-hidden="true">?</span>' : `<strong>${esc(tile.label)}</strong><small>${esc(visibleHint)}</small>`}</${tag}>`;
   }).join('');
   const current = board.current && byId.get(board.current);
-  const status = isSluice
-    ? (board.cleared ? '旧水門跡を突破' : '手前で回収 · 奥へ挑戦')
-    : (board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`);
+  const status = isGuardhouse
+    ? (board.cleared ? '旧市街の番所（仮）を突破' : '戦ったあとで進路を選ぶ')
+    : isSluice
+      ? (board.cleared ? '旧水門跡を突破' : '手前で回収 · 奥へ挑戦')
+      : (board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`);
   const message = board.clue ? `${board.clue}を発見` : board.next.length ? `進める区画 ${board.next.length}` : '';
   const effect = board.pickup ? `${itemLabel[board.pickup.item]}を${board.pickup.quantity}個回収した。` :
     board.restoredHp !== undefined ? (board.restoredHp ? `HPが${board.restoredHp}回復した。` : 'HPは満タンです。') :
     current && current.kind === 'SUPPLIES' ? '回収済み。' : '';
   const guidance = paused ? '<p>冒険を再開すると進めます。</p>' :
+    isGuardhouse ? (board.current === 'guardhouse_boss' && board.next.includes('guardhouse_exit') ? '<p>旧市街の番所（仮）を突破しました。帰還口から拠点へ戻れます。</p>' :
+      board.next.includes('guardhouse_boss') ? '<p>番所の最奥へ挑むか、帰還口から拠点へ戻るかを選べます。</p>' : '') :
     isSluice ? (board.current === 'sluice_boss' && board.next.includes('sluice_exit') ? '<p>旧水門跡を突破しました。街道へ帰還から拠点へ戻れます。</p>' :
       board.next.includes('sluice_boss') ? '<p>旧水門の最奥へ挑むか、街道へ帰還するかを選べます。</p>' : '') :
     (board.current === 'deepest' && board.next.includes('exit') ? '<p>街道出口から帰還すると、次のエリアに出発できます。</p>' :

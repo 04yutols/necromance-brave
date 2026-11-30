@@ -16,11 +16,12 @@ export const NECROMANCE_OPENING_HUNT_VERSION = 'NB-SUPPLY-CONTACT-1.6.0';
 export const NECROMANCE_OPENING_DISCOVERY_VERSION = 'NB-SUPPLY-CONTACT-1.7.0';
 export const NECROMANCE_OPENING_SLUICE_VERSION = 'NB-SUPPLY-CONTACT-1.8.0';
 export const NECROMANCE_OPENING_AREA_BOARD_VERSION = 'NB-SUPPLY-CONTACT-1.9.0';
+export const NECROMANCE_OPENING_GUARDHOUSE_VERSION = 'NB-SUPPLY-CONTACT-1.10.0';
 export const isNecromanceOpeningFlowVersion = (version: string) =>
   version === NECROMANCE_OPENING_FLOW_VERSION || version === NECROMANCE_OPENING_REQUEST_VERSION ||
   version === NECROMANCE_OPENING_RESCUE_VERSION || version === NECROMANCE_OPENING_HUNT_VERSION ||
   version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION ||
-  version === NECROMANCE_OPENING_AREA_BOARD_VERSION;
+  version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION;
 export const isNecromanceOpeningBoardVersion = (version: string) =>
   version === NECROMANCE_OPENING_BOARD_VERSION || isNecromanceOpeningFlowVersion(version);
 export const isNecromanceSupplyContactVersion = (version: string) =>

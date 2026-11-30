@@ -4,11 +4,13 @@ import {
   NECROMANCE_AREA_BOARD_CONTRACT_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
   getAreaBoardContractSnapshot,
   necromanceCollapsedRoadBoardDefinition,
   necromanceOldSluiceBoardDefinitionV1,
   necromanceOldSluiceBoardDefinitionV2,
+  necromanceOldTownGuardhouseBoardDefinition,
   validateNecromanceAreaBoard,
 } from '../index.js';
 import type { AreaBoardDefinition } from '../index.js';
@@ -38,6 +40,34 @@ test('old sluice v2 passes STANDARD_AREA validation with expected tile counts, r
   assert.equal(report.routes.shortestMedicineExplorationTiles, 4);
   assert.equal(report.routes.shortestBossExplorationTiles, 5);
   assert.equal(report.routes.longestBossExplorationTiles, 5);
+  assert.deepEqual(report.consecutiveQuietPassThroughs, []);
+});
+
+test('old town guardhouse passes STANDARD_AREA validation with 13 tiles, 10 exploration tiles, mandatory watchpost battle and 3 post-battle branches', () => {
+  const report = validateNecromanceAreaBoard(necromanceOldTownGuardhouseBoardDefinition, 'STANDARD_AREA');
+  assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
+  assert.equal(report.contractVersion, NECROMANCE_AREA_BOARD_CONTRACT_VERSION);
+  assert.equal(report.standardsVersion, NECROMANCE_STANDARD_AREA_BOARD_STANDARDS.version);
+  assert.equal(report.areaId, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(report.boardVersion, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION);
+  assert.deepEqual(report.counts, {
+    totalTiles: 13,
+    baseTiles: 13,
+    explorationTiles: 10,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 0,
+  });
+  assert.ok(report.distinctBranchCount >= NECROMANCE_STANDARD_AREA_BOARD_STANDARDS.minDistinctBranches);
+  assert.equal(report.maxExplorationTilesInSingleSortie, 6);
+  assert.ok(report.maxExplorationTilesInSingleSortie < report.counts.explorationTiles);
+  assert.equal(report.mandatoryBattlesBeforeBoss.bypassable, false);
+  assert.equal(report.mandatoryBattlesBeforeBoss.minBattlesOnAnyBossPath, 1);
+  assert.equal(report.routes.shortestMaterialExplorationTiles, 5);
+  assert.equal(report.routes.shortestMedicineExplorationTiles, 6);
+  assert.equal(report.routes.shortestBossExplorationTiles, 6);
+  assert.equal(report.routes.longestBossExplorationTiles, 6);
   assert.deepEqual(report.consecutiveQuietPassThroughs, []);
 });
 
@@ -78,7 +108,7 @@ test('collapsed road separates base, exploration and request tile counts without
   });
   assert.equal(report.maxExplorationTilesInSingleSortie, 4);
   const snapshot = getAreaBoardContractSnapshot();
-  assert.equal(snapshot.registeredBoards.length, 3);
+  assert.equal(snapshot.registeredBoards.length, 4);
 });
 
 test('validator rejects structural errors: duplicate ID, undefined neighbor, isolated tile, unreachable exit, key self-lock, bypassable battle and consecutive quiet tiles', () => {

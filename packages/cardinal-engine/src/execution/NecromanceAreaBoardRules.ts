@@ -2,9 +2,11 @@ import { NecromanceRules } from '../necromance/NecromanceRules.js';
 import {
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   necromanceDistrictDiscoveryRules,
   necromanceOldSluiceAreaRules,
   necromanceOldSluiceAreaRulesV2,
+  necromanceOldTownGuardhouseAreaRules,
   necromanceOpeningBoardRules,
   openingBoardRequests,
   openingEncounterDefinition,
@@ -1019,11 +1021,45 @@ export const necromanceOldSluiceBoardDefinitionV2: AreaBoardDefinition = {
   encounters: necromanceOldSluiceAreaRulesV2.encounters,
 };
 
+export const necromanceOldTownGuardhouseBoardDefinition: AreaBoardDefinition = {
+  areaId: necromanceOldTownGuardhouseAreaRules.id,
+  boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
+  label: necromanceOldTownGuardhouseAreaRules.label,
+  depth: 1,
+  entrySiteId: necromanceOldTownGuardhouseAreaRules.entrySiteId,
+  requiresFact: necromanceOldTownGuardhouseAreaRules.requiresFact,
+  requiredClues: 0,
+  bossDefeatReturnsToExit: true,
+  tiles: Object.entries(necromanceOldTownGuardhouseAreaRules.tiles).map(([id, tile]) => {
+    const role: AreaBoardTileRole =
+      id === necromanceOldTownGuardhouseAreaRules.entryTileId ? 'ENTRY' :
+      id === necromanceOldTownGuardhouseAreaRules.exitTileId ? 'EXIT' :
+      id === necromanceOldTownGuardhouseAreaRules.bossTileId ? 'BOSS' : 'EXPLORATION';
+    const event = toAreaBoardEvent(
+      (necromanceOldTownGuardhouseAreaRules.events as Partial<Record<string, OpeningDistrictEvent>>)[id],
+      (necromanceOldTownGuardhouseAreaRules.supplies as Partial<Record<string, AreaBoardSupplyRewardRef>>)[id],
+    );
+    return {
+      id,
+      label: tile.label,
+      role,
+      siteId: tile.siteId,
+      row: tile.row,
+      x: tile.x,
+      next: [...tile.next],
+      ...('requiredBattle' in tile && tile.requiredBattle ? { requiredBattle: true } : {}),
+      ...(event ? { event } : {}),
+    } satisfies AreaBoardTileDefinition;
+  }),
+  encounters: necromanceOldTownGuardhouseAreaRules.encounters,
+};
+
 export function getRegisteredAreaBoardDefinitions(): readonly AreaBoardDefinition[] {
   return structuredClone([
     necromanceCollapsedRoadBoardDefinition,
     necromanceOldSluiceBoardDefinitionV1,
     necromanceOldSluiceBoardDefinitionV2,
+    necromanceOldTownGuardhouseBoardDefinition,
   ]);
 }
 
@@ -1035,6 +1071,7 @@ export function getAreaBoardContractSnapshot() {
       necromanceCollapsedRoadBoardDefinition,
       necromanceOldSluiceBoardDefinitionV1,
       necromanceOldSluiceBoardDefinitionV2,
+      necromanceOldTownGuardhouseBoardDefinition,
     ],
   });
 }

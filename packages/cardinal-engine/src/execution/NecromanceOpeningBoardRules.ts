@@ -1,7 +1,7 @@
 import type { OpeningSiteId } from './NecromanceOpeningRules.js';
 import { NecromanceOpeningRules } from './NecromanceOpeningRules.js';
 
-export type OpeningAreaId = 'COLLAPSED_ROAD' | 'OLD_SLUICE';
+export type OpeningAreaId = 'COLLAPSED_ROAD' | 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE';
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
   'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory';
 export type OldSluiceTileId = 'sluice_entry' | 'sluice_warehouse' | 'sluice_patrol' | 'sluice_cabinet' | 'sluice_exit' | 'sluice_boss';
@@ -21,15 +21,34 @@ export type OldSluiceV2TileId =
   | 'sluice_exit'
   | 'sluice_boss';
 export type OldSluiceAnyTileId = OldSluiceTileId | OldSluiceV2TileId;
+export type OldTownGuardhouseTileId =
+  | 'guardhouse_entry'
+  | 'guardhouse_tracks'
+  | 'guardhouse_watchpost'
+  | 'guardhouse_courtyard'
+  | 'guardhouse_loading_bay'
+  | 'guardhouse_stone_bench'
+  | 'guardhouse_narrow_alley'
+  | 'guardhouse_return_slope'
+  | 'guardhouse_aid_box'
+  | 'guardhouse_locked_store'
+  | 'guardhouse_front'
+  | 'guardhouse_exit'
+  | 'guardhouse_boss';
 export const NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export const NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION = 'NB-AREA-BOARD-2.0.0' as const;
 export type OldSluiceBoardVersion = typeof NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
+export const NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
+export type OldTownGuardhouseBoardVersion = typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
 type EncounterId =
   | 'NBO_ENCOUNTER_SHELL'
   | 'NBO_ENCOUNTER_WISP'
   | 'NBO_ENCOUNTER_SLUICE_SHELL'
   | 'NBO_ENCOUNTER_SLUICE_WISP'
-  | 'NBO_ENCOUNTER_SLUICE_BOSS';
+  | 'NBO_ENCOUNTER_SLUICE_BOSS'
+  | 'NBO_ENCOUNTER_GUARDHOUSE_WOLF'
+  | 'NBO_ENCOUNTER_GUARDHOUSE_WISP'
+  | 'NBO_ENCOUNTER_GUARDHOUSE_BOSS';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
 type DistrictEvent = BoardEvent | { kind: 'RECOVERY' | 'QUIET'; label: string };
@@ -225,6 +244,83 @@ export const necromanceOldSluiceAreaRulesV2 = {
   },
 } as const;
 
+type OldTownGuardhouseTile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly OldTownGuardhouseTileId[];
+  requiredBattle?: boolean;
+};
+
+export const necromanceOldTownGuardhouseAreaRules = {
+  id: 'OLD_TOWN_GUARDHOUSE' as const,
+  boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
+  label: '旧市街の番所（仮）',
+  entrySiteId: 'D1_SIDE_SHELL' as OpeningSiteId,
+  entryTileId: 'guardhouse_entry' as OldTownGuardhouseTileId,
+  exitTileId: 'guardhouse_exit' as OldTownGuardhouseTileId,
+  bossTileId: 'guardhouse_boss' as OldTownGuardhouseTileId,
+  requiresFact: 'NBO_FIRST_LOOP_RETURNED',
+  requiresClearedAreaId: 'OLD_SLUICE' as const,
+  tiles: {
+    guardhouse_entry: { label: '入口', siteId: 'D1_SIDE_SHELL', row: 0, x: 50, next: ['guardhouse_tracks'] },
+    guardhouse_tracks: { label: '足跡', siteId: 'D1_SIDE_SHELL', row: 1, x: 50, next: ['guardhouse_watchpost'] },
+    guardhouse_watchpost: { label: '見張り場', siteId: 'D1_SIDE_SHELL', row: 2, x: 50, next: ['guardhouse_courtyard'], requiredBattle: true },
+    guardhouse_courtyard: { label: '中庭', siteId: 'D1_SIDE_SHELL', row: 3, x: 50, next: ['guardhouse_loading_bay', 'guardhouse_stone_bench', 'guardhouse_narrow_alley'] },
+    guardhouse_loading_bay: { label: '荷捌き場', siteId: 'D1_SIDE_SHELL', row: 4, x: 18, next: ['guardhouse_return_slope'] },
+    guardhouse_stone_bench: { label: '石の腰掛け', siteId: 'D1_SIDE_SHELL', row: 4, x: 50, next: ['guardhouse_aid_box'] },
+    guardhouse_narrow_alley: { label: '狭い通路', siteId: 'D1_SIDE_SHELL', row: 4, x: 82, next: ['guardhouse_locked_store'] },
+    guardhouse_return_slope: { label: '帰り坂', siteId: 'D1_SIDE_SHELL', row: 5, x: 18, next: ['guardhouse_exit'] },
+    guardhouse_aid_box: { label: '手当箱', siteId: 'D1_SIDE_SHELL', row: 5, x: 50, next: ['guardhouse_front'] },
+    guardhouse_locked_store: { label: '施錠庫', siteId: 'D1_SIDE_SHELL', row: 5, x: 82, next: ['guardhouse_front'] },
+    guardhouse_front: { label: '番所の前', siteId: 'D1_SIDE_SHELL', row: 6, x: 66, next: ['guardhouse_exit', 'guardhouse_boss'] },
+    guardhouse_exit: { label: '帰還口', siteId: 'B0', row: 7, x: 25, next: [] },
+    guardhouse_boss: { label: '番所の最奥', siteId: 'D1_SIDE_SHELL', row: 7, x: 75, next: [] },
+  } satisfies Record<OldTownGuardhouseTileId, OldTownGuardhouseTile>,
+  events: {
+    guardhouse_tracks: { kind: 'RECORD', label: '石畳に新しい獣の足跡と、番所の巡回札が残っている。' },
+    guardhouse_watchpost: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_GUARDHOUSE_WOLF' },
+    guardhouse_courtyard: { kind: 'TALK', label: '親友が中庭の三つの道を見渡し、傷の具合に合わせて進路を選ぼうと促した。' },
+    guardhouse_loading_bay: { kind: 'SUPPLIES', label: '荷捌き場の木箱から強化に使える残滓を見つけた。' },
+    guardhouse_stone_bench: { kind: 'RECOVERY', label: '石の腰掛けで息を整え、傷を手当てした。' },
+    guardhouse_narrow_alley: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_GUARDHOUSE_WISP' },
+    guardhouse_return_slope: { kind: 'RECORD', label: '旧市街の外れへ下る帰り坂の道標を確かめた。' },
+    guardhouse_aid_box: { kind: 'SUPPLIES', label: '番所の控え棚にあった手当箱から携行薬を回収した。' },
+    guardhouse_locked_store: { kind: 'SUPPLIES', label: '施錠庫の棚から強化に使える残滓をまとめて回収した。' },
+    guardhouse_front: { kind: 'RECORD', label: '重い鉄扉の先に甲殻の響きが聞こえる。挑むか、引き返すかを選べる。' },
+    guardhouse_boss: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_GUARDHOUSE_BOSS' },
+  } satisfies Partial<Record<OldTownGuardhouseTileId, DistrictEvent>>,
+  supplies: {
+    guardhouse_loading_bay: { item: 'REMNANT', quantity: 1 },
+    guardhouse_aid_box: { item: 'MEDICINE', quantity: 1 },
+    guardhouse_locked_store: { item: 'REMNANT', quantity: 2 },
+  } as const,
+  encounters: {
+    NBO_ENCOUNTER_GUARDHOUSE_WOLF: {
+      id: 'NBO_ENCOUNTER_GUARDHOUSE_WOLF', label: '見張り場の狼獣', level: 2,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_WOLF', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 13500, attackBps: 11200 },
+    },
+    NBO_ENCOUNTER_GUARDHOUSE_WISP: {
+      id: 'NBO_ENCOUNTER_GUARDHOUSE_WISP', label: '番所通路の怨霊', level: 3,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 12800, attackBps: 11200 },
+    },
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: {
+      id: 'NBO_ENCOUNTER_GUARDHOUSE_BOSS', label: '番所の重殻蟲', level: 3,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'ELITE' as const,
+      origin: 'UNKNOWN' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 11800, attackBps: 11500 },
+    },
+  },
+} as const;
+
 export const isOldSluiceBoardVersion = (value: unknown): value is OldSluiceBoardVersion =>
   value === NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION || value === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
 
@@ -232,8 +328,19 @@ export function oldSluiceAreaRulesFor(boardVersion: OldSluiceBoardVersion) {
   return boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION ? necromanceOldSluiceAreaRulesV2 : necromanceOldSluiceAreaRules;
 }
 
+export const isOldTownGuardhouseBoardVersion = (value: unknown): value is OldTownGuardhouseBoardVersion =>
+  value === NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
+
+export function oldTownGuardhouseAreaRulesFor(_boardVersion: OldTownGuardhouseBoardVersion) {
+  return necromanceOldTownGuardhouseAreaRules;
+}
+
 export function isOldSluiceEncounterId(id: string): boolean {
   return Object.hasOwn(necromanceOldSluiceAreaRulesV2.encounters, id);
+}
+
+export function isOldTownGuardhouseEncounterId(id: string): boolean {
+  return Object.hasOwn(necromanceOldTownGuardhouseAreaRules.encounters, id);
 }
 
 export function openingEncounterDefinition(id: string) {
@@ -241,6 +348,9 @@ export function openingEncounterDefinition(id: string) {
   if (request) return structuredClone(request.encounter);
   if (Object.hasOwn(necromanceOldSluiceAreaRulesV2.encounters, id)) {
     return structuredClone(necromanceOldSluiceAreaRulesV2.encounters[id as keyof typeof necromanceOldSluiceAreaRulesV2.encounters]);
+  }
+  if (Object.hasOwn(necromanceOldTownGuardhouseAreaRules.encounters, id)) {
+    return structuredClone(necromanceOldTownGuardhouseAreaRules.encounters[id as keyof typeof necromanceOldTownGuardhouseAreaRules.encounters]);
   }
   return NecromanceOpeningRules.encounter(id);
 }
