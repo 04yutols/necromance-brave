@@ -1,5 +1,5 @@
 import { campaignFinaleRules, campaignThroneApproachRules, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
+import { getNecromanceOldSluiceStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
@@ -492,8 +492,9 @@ async function commit(operation?: Operation) {
       const returned = operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
         operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit');
       const firstClearReturn = returned && hasNecromanceOpeningFlow(before) && !before.story?.results.NBO_RETURN && Boolean(save.story?.results.NBO_RETURN);
+      const oldSluiceReturn = returned && getNecromanceOldSluiceStatus(before).active && !getNecromanceOldSluiceStatus(save).active;
       const journey = returned ? results.read(save).journeys.at(-1) : undefined;
-      showReturnResults = firstClearReturn || Boolean(journey?.status === 'RETURNED' && journey.endRevision === save.revision && journey.completedRequests?.length);
+      showReturnResults = firstClearReturn || oldSluiceReturn || Boolean(journey?.status === 'RETURNED' && journey.endRevision === save.revision && journey.completedRequests?.length);
       if (showReturnResults) {
         tab = 'quests';
         values.questCategory = 'results';
@@ -904,8 +905,10 @@ root.addEventListener('click', event => {
     const go=target.dataset.resultGo;
     delete values.returnToMap;
     delete values.prepReturnToResult;
-    if (go !== 'explore' && tab === 'quests' && values.questCategory === 'results') values.prepReturnToResult = '1';
-    if(go==='explore'){
+    if (go !== 'explore' && go !== 'home' && tab === 'quests' && values.questCategory === 'results') values.prepReturnToResult = '1';
+    if (go === 'home') {
+      tab = 'home';
+    } else if(go==='explore'){
       tab='explore';
       if ('journeyContinue' in target.dataset && save.campaign) {
         values.mapRegion = campaignMapRegion(save.campaign.connectedThrough)?.id ?? openingRegionId;

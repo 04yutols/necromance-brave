@@ -15,12 +15,19 @@ export interface NecromanceBattleResult {
 export interface NecromanceResultResource {
   ownerId:string; name:string; before:Resource|null; after:Resource; maxHp:number; maxSp:number; dispersed:boolean;
 }
+export interface NecromanceJourneyInventory {
+  col:{before:number;after:number};
+  remnants:{before:number;after:number};
+  medicine:{before:number;after:number};
+}
 export interface NecromanceJourneyResult {
   /** The departure's existing command ID identifies this derived view, not a new reward. */
   id:string; startRevision:number; endRevision:number; status:'IN_PROGRESS'|'RETURNED'|'DEFEAT';
   from:string; location:string; highestDepth:number; startTick:number|null; endTick:number|null;
+  areaId?:'OLD_SLUICE'; areaCleared?:boolean;
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
+  inventory?:NecromanceJourneyInventory;
   baseRecovery?: {ownerId:string; before:Resource; after:Resource}[];
   medicineFound?:number;
   storyResults:{resultId:string; definitionId:string}[]; openingComplete:boolean;
@@ -75,8 +82,15 @@ export class NecromanceResultsProjector {
       journey={id:command.commandId,startRevision:before.revision,endRevision:after.revision,status:'IN_PROGRESS',
         from:location(before),location:location(after),highestDepth:after.expedition.depth,
         startTick:before.world?.tick??null,endTick:after.world?.tick??null,
+        ...(getNecromanceOldSluiceStatus(after).active?{areaId:'OLD_SLUICE' as const}:{}),
         colGained:0,colSpent:0,remnantsGained:0,remnantsSpent:0,medicineUsed:0,recoveries:0,
-        resources:[],storyResults:[],openingComplete:Boolean(after.story?.results.NBO_RETURN),battles:[]};
+        resources:[],
+        inventory:{
+          col:{before:before.inventory.wallet.col,after:after.inventory.wallet.col},
+          remnants:{before:before.inventory.wallet.researchRemnants,after:after.inventory.wallet.researchRemnants},
+          medicine:{before:medicine(before),after:medicine(after)},
+        },
+        storyResults:[],openingComplete:Boolean(after.story?.results.NBO_RETURN),battles:[]};
       this.startingResources=structuredClone(before.inventory.resourcesByOwner);this.data.journeys.push(journey);
     }
     const settled=events.find(e=>e.kind==='COMBAT_SETTLED');
@@ -114,6 +128,13 @@ export class NecromanceResultsProjector {
     journey.remnantsGained+=Math.max(0,remnants);journey.remnantsSpent+=Math.max(0,-remnants);
     if(command.operation.kind==='WORLD_USE_MEDICINE')journey.medicineUsed+=medicine(before)-medicine(after);
     if(command.operation.kind==='RECOVER')journey.recoveries++;
+    if(getNecromanceOldSluiceStatus(after).active)journey.areaId='OLD_SLUICE';
+    if(journey.areaId==='OLD_SLUICE'&&(!getNecromanceOldSluiceStatus(before).cleared&&getNecromanceOldSluiceStatus(after).cleared||battle?.outcome==='VICTORY'&&battle.encounterId.startsWith('NBO_ENCOUNTER_SLUICE_BOSS')))journey.areaCleared=true;
+    if(journey.inventory){
+      journey.inventory.col.after=after.inventory.wallet.col;
+      journey.inventory.remnants.after=after.inventory.wallet.researchRemnants;
+      journey.inventory.medicine.after=medicine(after);
+    }
     const baseRecovery=events.find(e=>e.kind==='BASE_RECOVERED');
     if(baseRecovery)journey.baseRecovery=structuredClone(baseRecovery.payload.restored) as NonNullable<NecromanceJourneyResult['baseRecovery']>;
     journey.endRevision=after.revision;journey.endTick=after.world?.tick??null;journey.location=location(after);

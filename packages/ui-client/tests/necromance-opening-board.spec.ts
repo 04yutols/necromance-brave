@@ -445,19 +445,34 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   });
   expect(overlaps).toEqual([]);
 
-  // Sortie 1: safe west material collection route (4 exploration tiles -> exit)
-  const remnantsBefore = (await state(page)).inventory.wallet.researchRemnants;
+  // Sortie 1 (Case 1): safe west material collection route -> early return settlement
+  const remnantsBefore1 = (await state(page)).inventory.wallet.researchRemnants;
+  const medBefore1 = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_approach_west');
   await route(page, 'board-sluice_warehouse');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('用具置場');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('研究残滓');
-  expect((await state(page)).inventory.wallet.researchRemnants).toBe(remnantsBefore + 1);
+  expect((await state(page)).inventory.wallet.researchRemnants).toBe(remnantsBefore1 + 1);
   await route(page, 'board-sluice_ditch');
   await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');
+
+  const settlement = page.locator('[data-return-settlement="old-sluice"]');
+  await expect(settlement).toBeVisible();
+  await expect(settlement).toContainText('帰還精算');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-found]')).toHaveText('+1');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-used]')).toHaveText('0');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-carried]')).toHaveText('+1');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-stock]')).toHaveText(`${remnantsBefore1}→${remnantsBefore1 + 1}`);
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('0');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('0');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-stock]')).toHaveText(`${medBefore1}→${medBefore1}`);
+  await expect(settlement.locator('[data-journey-detail]')).not.toHaveAttribute('open', '');
+  await page.screenshot({ path: info.outputPath('old-sluice-settlement-early-remnant.png') });
+  await settlement.locator('[data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
 
-  // Sortie 2: discovered tiles persist; Lv.2 wisp -> recovery -> medicine -> mid-sortie reload -> sluicegate -> boss -> return
+  // Sortie 2 (Case 3): pick up medicine and use it in the field -> return settlement shows +1 / 1 / 0
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await route(page, 'OLD_SLUICE');
@@ -466,20 +481,50 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await expect(sluiceBoard.locator('[data-district-tile="sluice_exit"]')).toContainText('街道へ帰還');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_east"]')).toHaveText('?');
 
+  const medBefore2 = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_approach_east');
   const patrolBattle = await route(page, 'board-sluice_patrol');
   expect(patrolBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'NORMAL', maxHp: 426, atk: 168 });
   await expect(page.locator('[data-live-battle]')).toContainText('水路の怨霊 Lv.2');
   await endBattle();
 
-  await route(page, 'board-sluice_drain_walk');
-  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('水門管理廊');
+  await route(page, 'board-sluice_intake');
+  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('取水塔の跡');
 
-  const medBefore = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_cabinet');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('水路沿いの棚');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('携行薬');
-  expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore + 1);
+  expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore2 + 1);
+
+  // Use the picked-up medicine in the field via the supply/medicine panel (wounded from patrol, bypassed recovery)
+  await page.locator('[data-open-world="field"]').click();
+  await page.locator('[data-world-choice="use"]').click();
+  await commit(page, '[data-world-commit="use"]');
+  await page.getByRole('button', { name: '閉じる' }).click();
+  expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore2);
+
+  await route(page, 'board-sluice_sluicegate');
+  await route(page, 'board-sluice_exit');
+  await expect(settlement).toBeVisible();
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('+1');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-used]')).toHaveText('1');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('0');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-stock]')).toHaveText(`${medBefore2}→${medBefore2}`);
+  await page.screenshot({ path: info.outputPath('old-sluice-settlement-medicine-used.png') });
+  await settlement.locator('[data-result-go="home"]').click();
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
+
+  // Sortie 3 (Case 2): keep medicine + mid-sortie reload + defeat boss -> return settlement
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'OLD_SLUICE');
+  const medBefore3 = projectNecromanceWorld(await state(page)).contact!.medicine;
+  await route(page, 'board-sluice_approach_east');
+  await route(page, 'board-sluice_patrol');
+  await endBattle();
+  await route(page, 'board-sluice_drain_walk');
+  await route(page, 'board-sluice_cabinet');
+  expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore3 + 1);
 
   // Mid-sortie reload preserves exact position on 14-tile v2 board
   await page.reload();
@@ -500,6 +545,19 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await page.screenshot({ path: info.outputPath('old-sluice-cleared.png') });
   await route(page, 'board-sluice_exit');
   expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).cleared).toBe(true);
+
+  await expect(settlement).toBeVisible();
+  await expect(settlement).toContainText('エリア突破');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('+1');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-used]')).toHaveText('0');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('+1');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-stock]')).toHaveText(`${medBefore3}→${medBefore3 + 1}`);
+  await page.screenshot({ path: info.outputPath('old-sluice-settlement-boss.png') });
+  await settlement.locator('[data-journey-detail] > summary').click();
+  await expect(settlement.locator('[data-journey-detail]')).toContainText('成長');
+  await expect(settlement.locator('[data-base-recovered]')).toBeVisible();
+  await settlement.locator('[data-result-go="home"]').click();
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
 });
 
 test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save transition cleanly to old sluice v2', async ({ page }) => {
@@ -559,6 +617,8 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
   await route(page, 'board-sluice_ditch');
   await route(page, 'board-sluice_valve_room');
   await route(page, 'board-sluice_exit');
+  await expect(page.locator('[data-return-settlement="old-sluice"]')).toBeVisible();
+  await page.locator('[data-return-settlement="old-sluice"] [data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
 
@@ -572,6 +632,8 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('用具置場');
   expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION);
   await route(page, 'board-sluice_exit');
+  await expect(page.locator('[data-return-settlement="old-sluice"]')).toBeVisible();
+  await page.locator('[data-return-settlement="old-sluice"] [data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   await tab(page, 'explore').click();
   await openMapRegion(page);
