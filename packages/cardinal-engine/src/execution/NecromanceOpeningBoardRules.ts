@@ -119,7 +119,15 @@ export const openingBoardRequests = [
   necromanceBarracksHuntRules,
 ] as const;
 export type OpeningBoardRequest = typeof openingBoardRequests[number];
-export type OpeningEncounterTuning = { readonly hpBps: number; readonly attackBps: number; readonly firstAttackWindup?: boolean };
+export type OpeningEncounterTuning = {
+  readonly hpBps: number;
+  readonly attackBps: number;
+  readonly firstAttackWindup?: boolean;
+  readonly windupCounts?: number;
+  readonly firstIntentTarget?: 'PROTAGONIST';
+  readonly actionPattern?: readonly ('HEAVY' | 'ATTACK')[];
+  readonly intentLabel?: string;
+};
 
 export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = {
   ...necromanceOpeningBoardRules.tiles,
@@ -343,6 +351,41 @@ export function isOldTownGuardhouseEncounterId(id: string): boolean {
   return Object.hasOwn(necromanceOldTownGuardhouseAreaRules.encounters, id);
 }
 
+export const NECROMANCE_BELL_TOWER_MIDBOSS_VERSION = 'NB-TRIAL-BELL-MIDBOSS-1.0.0' as const;
+
+export const necromanceBellTowerMidbossRules = {
+  version: NECROMANCE_BELL_TOWER_MIDBOSS_VERSION,
+  areaLabel: '鐘楼跡（仮）',
+  encounter: {
+    id: 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS',
+    label: '鐘守の怨霊（仮）',
+    level: 4,
+    siteId: 'D1_SIDE_WISP' as OpeningSiteId,
+    speciesId: 'NRS_WISP',
+    rank: 'ELITE' as const,
+    origin: 'UNKNOWN' as const,
+    eventId: null,
+    once: false,
+    requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[],
+    objective: 'DEFEAT' as const,
+    hazard: 'NONE' as const,
+    enemyInitiative: true,
+    combat: {
+      hpBps: 16000,
+      attackBps: 11000,
+      firstAttackWindup: true,
+      windupCounts: 14,
+      firstIntentTarget: 'PROTAGONIST' as const,
+      actionPattern: ['HEAVY', 'HEAVY', 'ATTACK'] as const,
+      intentLabel: '鐘撃',
+    } satisfies OpeningEncounterTuning,
+  },
+} as const;
+
+export function isBellTowerMidbossEncounterId(id: string): boolean {
+  return id === necromanceBellTowerMidbossRules.encounter.id;
+}
+
 export function openingEncounterDefinition(id: string) {
   const request = openingBoardRequests.find(request => request.encounter.id === id);
   if (request) return structuredClone(request.encounter);
@@ -351,6 +394,9 @@ export function openingEncounterDefinition(id: string) {
   }
   if (Object.hasOwn(necromanceOldTownGuardhouseAreaRules.encounters, id)) {
     return structuredClone(necromanceOldTownGuardhouseAreaRules.encounters[id as keyof typeof necromanceOldTownGuardhouseAreaRules.encounters]);
+  }
+  if (isBellTowerMidbossEncounterId(id)) {
+    return structuredClone(necromanceBellTowerMidbossRules.encounter);
   }
   return NecromanceOpeningRules.encounter(id);
 }

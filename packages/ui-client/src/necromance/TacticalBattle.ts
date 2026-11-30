@@ -1,8 +1,8 @@
 import {openingScene,scenerySvg} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
-  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
+  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork } from './BattleArtwork.js';
 import { individualNumber } from './OpeningChoices.js';
@@ -67,6 +67,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const encounter = save.story?.encounters[battle.encounterId];
   const guardianHint = encounter?.definitionId === 'NBO_ENCOUNTER_GUARDIAN' && getNecromanceOpeningBoard(save)?.allClues;
   const encounterDef = encounter ? openingEncounterDefinition(encounter.definitionId) : undefined;
+  const encounterTuning = openingEncounterCombatRules(save, encounter?.definitionId);
+  const intentLabel = encounterTuning?.intentLabel;
   const customEnemy = encounterDef && 'label' in encounterDef
     ? `${encounterDef.label}${'level' in encounterDef ? ` Lv.${encounterDef.level}` : ''}`
     : undefined;
@@ -173,7 +175,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const allyTarget = ready && canChooseAllies ? '<div class="no-controls">' +
     selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : '';
 
-  const cueText = playback.cues.map(cue => playback.description(cue, name, abilityName));
+  const cueText = playback.cues.map(cue => playback.description(cue, name, abilityName, intentLabel));
   const cueMarkup = playback.cues.length ? `<p class="nt-cue" role="status">${playback.cues.map((cue, index) =>
     `<span data-cue-kind="${cue.kind}" data-cue-id="${esc(cue.eventId)}">${esc(cueText[index])}</span>`).join('')}</p>` : '';
   const preference = (key: 'motion' | 'sound' | 'haptics', label: string) =>
@@ -204,7 +206,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   };
   const board = getNecromanceOpeningBoard(save);
   const boardLocation = board?.unitedFlow && board.tiles.find(tile => tile.id === board.current)?.label;
-  const where = save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? boardLocation || getNecromanceOpeningProgress(save).location.label :
+  const where = encounter && isBellTowerMidbossEncounterId(encounter.definitionId) ? necromanceBellTowerMidbossRules.areaLabel :
+    save.campaign?.active ? projectNecromanceCampaign(save).label : hasOpeningRuntime(save) ? boardLocation || getNecromanceOpeningProgress(save).location.label :
     ctrl.objective === 'RESCUE' ? '救援の検証戦' : '魔神化の検証戦';
   const skillId = selectedValue(skillIds.map(id => [id, abilityName(id)]), choice.battleSkill);
   let skillPanel = '';
@@ -262,12 +265,16 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     name(directive.actorId)+'・'+abilityName(directive.abilityId)+' → '+name(directive.targetId)+'（'+Rules.ability(directive.abilityId).spCost+' SPは死霊が実行時に支払う）'+(pending?' / 前の予約を置換':'') : '',
     ...Object.entries(policyChanges).map(([id,p])=>name(id)+'の方針を'+policyNames[p]+'へ変更'),
     mode==='ACTIVATE'?'魔神化を起動（起動 '+formTuning.activationSp+' SPを各技の表示費用に含む）':mode==='DISMISS'?'魔神化を解除':''].filter(Boolean).join('。');
-  const interruptible = Boolean(intent && battle.count >= ctrl.interruptImmuneUntil);
+  const interruptImmune = ctrl.interruptImmuneUntil > battle.count;
+  const interruptible = Boolean(intent && !interruptImmune);
   const tunedRescue = ctrl.objective === 'RESCUE' && openingRescueCombatRules(save, save.story?.encounters[battle.encounterId]?.definitionId);
+  const interruptUnavailable = equippedInterrupt ? abilityUnavailable(save, hero, equippedInterrupt, enemy.id) : 'NOT_EQUIPPED';
   const countermeasure = tunedRescue && intent ?
     !abilityUnavailable(save, hero, 'NRA_HERO_GUARD', intent.targetId) ? '強撃が来る直前に避難者を防護。' : '' :
-    interruptible && equippedInterrupt && !abilityUnavailable(save,hero,equippedInterrupt,enemy.id) ?
-    abilityName(equippedInterrupt)+'で構えを崩せます。' : ctrl.interruptImmuneUntil > battle.count ? '中断耐性中・防護が有効' : '狙われた味方を防護';
+    interruptible && equippedInterrupt && !interruptUnavailable ?
+    abilityName(equippedInterrupt)+'で構えを崩せます。' :
+    interruptImmune ? `中断耐性中（あと ${ctrl.interruptImmuneUntil - battle.count} CTB）・${intentLabel ? '身構えで軽減' : '防護が有効'}` :
+    intentLabel ? `拘束不可（${reasons[interruptUnavailable ?? ''] ?? '未装着'}）・身構え（0 SP）で軽減` : '狙われた味方を防護';
   const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
     countermeasure + (intent.kind==='HEX' ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
   const mainCards = automatic ? ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'].map(id => deckCards.find(card => card.id === id)!)
@@ -315,9 +322,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         ${resumed?'<p class="nb-resume">保存した行動順で再開。</p>':''}${statusText?'<p>'+esc(statusText)+'</p>':''}
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
       </section>`;
+  const threatTitle = intent ? (intent.kind === 'HEAVY' ? (intentLabel ?? '強撃') : commanderDuel ? '崩しの一撃' : '呪詛') : '';
   const threat = `<section class="nc-battle-threat" aria-label="予兆と対処">
         ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣が強撃の構えを見せたら、防護や妨害を使える。</p>' : ''}
-        <p data-intent data-intent-kind="${intent?.kind??'NONE'}">${intent ? `<strong>${intent.kind==='HEAVY'?'強撃':commanderDuel?'崩しの一撃':'呪詛'} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong><span>あと ${Math.max(0,intent.resolveAt-battle.count)} CTB</span>` : '予兆なし'}</p>
+        <p data-intent data-intent-kind="${intent?.kind??'NONE'}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>${intent ? `<strong>${esc(threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong><span>あと ${Math.max(0,intent.resolveAt-battle.count)} CTB</span>${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}` : '予兆なし'}</p>
         ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : ''}${duelProgress}
       </section>`;
   const resources = `<section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}</section>`;

@@ -13,17 +13,20 @@ function committedBattleCues(before: NecromanceSave, after: NecromanceSave, resu
 const enemySkills: Record<string, string> = { ENEMY_ATTACK: '敵の攻撃', HEAVY: '強撃', HEX: '呪詛' };
 const cueLabels = { guard: '防護を展開', support: '支援を付与', bind: '拘束が有効', interrupt: '妨害が有効', status: '状態が作用',
   tell: '構え', form: '魔神化', contribution: '準備の印が成立', ineffective: '効果なし', skip: '行動不能', hit: '被害' };
-function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string) {
+function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string, intentLabel?: string) {
   const source = cue.actorId ? actor(cue.actorId) : '';
   const target = cue.targetId ? actor(cue.targetId) : '';
-  if (cue.kind === 'hit') return `${source} → ${target}　被害 ${cue.damage}`;
-  if (cue.kind === 'tell') return `${cue.detail === 'HEX' ? '呪詛' : '強撃'}の構え → ${target}`;
+  if (cue.kind === 'hit') {
+    const label = cue.abilityId === 'HEAVY' && intentLabel ? `（${intentLabel}）` : '';
+    return `${source}${label} → ${target}　被害 ${cue.damage}`;
+  }
+  if (cue.kind === 'tell') return `${cue.detail === 'HEX' ? '呪詛' : intentLabel ?? '強撃'}の構え → ${target}`;
   if (cue.detail === 'COMMANDER_INTERVENTION') return '軍団長が割って入り、先代団長の攻撃を遅らせました。';
   if (cue.kind === 'form') return cue.detail === 'ACTIVE' ? '主人公が魔神化' : '主人公が魔神化を終了';
   if (cue.kind === 'contribution') return (cue.detail === 'HERO' ? '勇者' : '死霊術') + 'の準備の印が成立';
   if (cue.kind === 'status') return cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';
   if (cue.kind === 'skip') return source + '　行動不能';
-  const skill = cue.abilityId ? enemySkills[cue.abilityId] ?? ability(cue.abilityId) : source;
+  const skill = cue.abilityId ? (cue.abilityId === 'HEAVY' && intentLabel ? intentLabel : enemySkills[cue.abilityId]) ?? ability(cue.abilityId) : source;
   return skill + '　' + cueLabels[cue.kind] + (target && target !== source ? ' → ' + target : '');
 }
 
@@ -64,9 +67,9 @@ export class BattlePlayback {
     if (prevented > 0) this.mitigation = { eventId: hits[0].eventId, amount: prevented };
   }
 
-  description(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string) {
+  description(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string, intentLabel?: string) {
     const prevented = this.preventedAt(cue);
-    return describeBattleCue(cue, actor, ability) + (prevented ? ` / 防護で ${prevented} 軽減` : '');
+    return describeBattleCue(cue, actor, ability, intentLabel) + (prevented ? ` / 防護で ${prevented} 軽減` : '');
   }
 
   private preventedAt(cue: NecromanceCue) {

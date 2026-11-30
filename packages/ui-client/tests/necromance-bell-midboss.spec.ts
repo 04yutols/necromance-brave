@@ -1,0 +1,97 @@
+import { expect, test } from '@playwright/test';
+
+const SCREENSHOT_DIR = process.env.BELL_MIDBOSS_SCREENSHOT_DIR;
+
+async function assertNoHorizontalOverflow(page: import('@playwright/test').Page) {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+}
+
+test('390px: Bell Tower mid-boss telegraph, defend mitigation, reset, bind -> interrupt immunity -> save/resume -> defend', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/bell-tower-midboss-trial.html?preset=geared-solo');
+
+  const intent = page.locator('[data-intent]');
+  await expect(intent).toBeVisible();
+  await expect(intent).toContainText('鐘撃');
+  await expect(page.locator('[data-intent-target]')).toHaveText('主人公');
+  await expect(intent).toContainText(/あと\s+2 CTB/);
+  await expect(page.locator('.nb-order')).toBeVisible();
+  await expect(page.locator('button[data-command="NRA_HERO_DEFEND"]')).toBeVisible();
+  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeVisible();
+  await expect(page.locator('button[data-command="NRA_HERO_ATTACK"]')).toBeVisible();
+  await assertNoHorizontalOverflow(page);
+
+  if (SCREENSHOT_DIR) {
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/bell-midboss-initial-390.png`, fullPage: true });
+  }
+
+  // 1. Defend 1st Bell Strike and confirm prevented damage is visible
+  await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
+  await expect(page.locator('[data-trial-prevented]')).not.toHaveText('累計防護軽減: 0');
+  await expect(page.locator('[data-trial-log]')).toContainText(/防護で \d+ 軽減/);
+
+  if (SCREENSHOT_DIR) {
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/bell-midboss-defended-390.png`, fullPage: true });
+  }
+
+  // 2. Reset to identical start and Bind 1st Bell Strike -> 2nd Bell Strike arrives during interrupt immunity
+  await page.locator('button[data-trial-reset]').click();
+  await expect(page.locator('[data-trial-prevented]')).toHaveText('累計防護軽減: 0');
+  await expect(intent).toContainText('鐘撃');
+
+  await page.locator('button[data-command="NRA_BIND"]').click();
+  await expect(page.locator('[data-trial-interrupts]')).toHaveText('妨害: 1回');
+
+  // Advance with basic attacks if Hero acts once before 2nd Bell Strike is prepared
+  for (let i = 0; i < 4; i++) {
+    if (await page.locator('[data-intent-immune="true"]').count()) break;
+    await page.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+  }
+
+  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  await expect(intent).toContainText('鐘撃');
+  await expect(intent).toContainText('中断耐性中');
+  await assertNoHorizontalOverflow(page);
+
+  if (SCREENSHOT_DIR) {
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/bell-midboss-immune-390.png`, fullPage: true });
+  }
+
+  // 3. Mid-battle save & resume preserves telegraph, turn, and interrupt immunity
+  const immuneIntentText = (await intent.textContent()) ?? '';
+  await page.locator('button[data-trial-save]').click();
+  await page.locator('button[data-trial-reset]').click();
+  await expect(page.locator('[data-intent-immune="true"]')).toHaveCount(0);
+
+  await page.locator('button[data-trial-resume]').click();
+  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  await expect(intent).toHaveText(immuneIntentText);
+
+  // 4. Defend against 2nd Bell Strike while immune
+  await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
+  await expect(page.locator('[data-trial-prevented]')).not.toHaveText('累計防護軽減: 0');
+});
+
+test('320px: readable layout and wounded/low-SP preset falls back to Defend', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/bell-tower-midboss-trial.html?preset=geared-1');
+
+  await expect(page.locator('[data-intent]')).toContainText('鐘撃');
+  await expect(page.locator('[data-intent-target]')).toHaveText('主人公');
+  await expect(page.locator('.nb-order')).toBeVisible();
+  await expect(page.locator('button[data-command="NRA_HERO_DEFEND"]')).toBeVisible();
+  await assertNoHorizontalOverflow(page);
+
+  if (SCREENSHOT_DIR) {
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/bell-midboss-initial-320.png`, fullPage: true });
+  }
+
+  // Switch to wounded / low-SP preset
+  await page.locator('[data-trial-preset-select]').selectOption('wounded-lowsp');
+  await expect(page.locator('[data-intent]')).toContainText('鐘撃');
+  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeDisabled();
+  await expect(page.locator('button[data-command="NRA_HERO_DEFEND"]')).toBeEnabled();
+  await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
+  await expect(page.locator('[data-trial-prevented]')).not.toHaveText('累計防護軽減: 0');
+});

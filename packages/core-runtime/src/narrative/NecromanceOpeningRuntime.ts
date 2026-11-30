@@ -3,6 +3,7 @@ import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NAR
   necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
   necromanceCanalRescueCombatRules, necromanceDistrictDiscoveryRules as Discovery, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2,
   necromanceOldTownGuardhouseAreaRules as Guardhouse,
+  necromanceBellTowerMidbossRules as BellTowerMidboss, isBellTowerMidbossEncounterId,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, isOldSluiceBoardVersion, oldSluiceAreaRulesFor, isOldSluiceEncounterId,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, isOldTownGuardhouseBoardVersion, oldTownGuardhouseAreaRulesFor, isOldTownGuardhouseEncounterId,
   openingBoardRequests, openingBoardTiles, openingEncounterDefinition } from '@necromance/cardinal-engine';
@@ -82,12 +83,15 @@ type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { k
   tuning?: OpeningEncounterTuning) => void;
 function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, definitionId: string, allowGuardianRepeat = false) {
   const definition = openingEncounterDefinition(definitionId);
-  if (definition.siteId !== s.expedition.siteId) fail('WRONG_STORY_LOCATION');
+  const bellTrial = isBellTowerMidbossEncounterId(definitionId);
+  if (!bellTrial && definition.siteId !== s.expedition.siteId) fail('WRONG_STORY_LOCATION');
   requireFacts(s, definition.requires);
+  if (bellTrial && s.expedition.location === 'SAFE') enter(s, c, definition.siteId);
   const repeat = definition.once && !!definition.eventId && !!s.story!.results[definition.eventId];
   if (repeat && !allowGuardianRepeat) fail('STORY_ENCOUNTER_COMPLETE');
+  const enemyInitiative = 'enemyInitiative' in definition && Boolean(definition.enemyInitiative);
   beginEncounter(s, c, { kind: 'TACTICAL_ENCOUNTER', speciesId: definition.speciesId, rank: definition.rank,
-    objective: definition.objective, hazard: definition.hazard, enemyInitiative: false }, openingEncounterCombatRules(s, definitionId));
+    objective: definition.objective, hazard: definition.hazard, enemyInitiative }, openingEncounterCombatRules(s, definitionId));
   const encounterId = s.combat!.encounterId;
   s.story!.activeEncounterId = encounterId;
   s.story!.encounters[encounterId] = { definitionId: definition.id, instanceId: encounterId,
@@ -118,6 +122,9 @@ export const openingEncounterCombatRules = (s: NecromanceSave, definitionId: str
   }
   if (definitionId && isOldTownGuardhouseEncounterId(definitionId)) {
     return Guardhouse.encounters[definitionId as keyof typeof Guardhouse.encounters].combat;
+  }
+  if (definitionId && isBellTowerMidbossEncounterId(definitionId)) {
+    return BellTowerMidboss.encounter.combat;
   }
   return definitionId === Hunt.encounter.id && hasBarracksHunt(s) ? Hunt.combat : openingRescueCombatRules(s, definitionId);
 };
@@ -627,6 +634,10 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
     }
     case 'OPENING_ENCOUNTER': {
       idle(s);
+      if (isBellTowerMidbossEncounterId(op.definitionId)) {
+        startOpeningEncounter(s, c, beginEncounter, op.definitionId);
+        return true;
+      }
       if (hasOpeningBoard(s)) fail('OPENING_BOARD_REQUIRED');
       if (requestByEncounter.has(op.definitionId)) fail('OPENING_REQUEST_UNAVAILABLE');
       if (isOldSluiceEncounterId(op.definitionId) || isOldTownGuardhouseEncounterId(op.definitionId)) fail('OPENING_AREA_UNAVAILABLE');
@@ -673,7 +684,7 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
       requestId: request.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId,
     });
   } else if (b.outcome === 'DEFEAT') {
-    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id);
+    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id) || isBellTowerMidbossEncounterId(definition.id);
     s.expedition.siteId = !inStandardArea && s.expedition.registeredSafeSiteIds!.includes('D1_SAFE') ? 'D1_SAFE' : 'B0';
     emit(s, c, 'ROUTE_RETREATED', { ownerId: s.identity.protagonistId, destinationId: s.expedition.siteId, causeResultId: encounter.resultId });
   }
