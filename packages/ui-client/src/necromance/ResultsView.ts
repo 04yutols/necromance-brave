@@ -92,20 +92,22 @@ export function journeyResultCard(j:NecromanceJourneyResult) {
 function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,journey:NecromanceJourneyResult) {
   const growthRows=growth(journey.battles,save),last=journey.battles.at(-1);
   const wins=journey.battles.filter(b=>b.outcome==='VICTORY').length;
-  const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remCarried=remFound-remUsed;
-  const medFound=journey.medicineFound??0,medUsed=journey.medicineUsed,medCarried=medFound-medUsed;
-  const colFound=journey.colGained,colUsed=journey.colSpent,colCarried=colFound-colUsed;
-  const remBefore=journey.inventory?.remnants.before??Math.max(0,save.inventory.wallet.researchRemnants-remCarried);
+  const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remCarried=Math.max(0,remFound-remUsed);
+  const remBoard=journey.remnantsFromBoard??0,remBattle=journey.remnantsFromBattle??Math.max(0,remFound-remBoard);
+  const medFound=journey.medicineFound??0,medUsed=journey.medicineUsed,medCarried=Math.max(0,medFound-medUsed);
+  const colFound=journey.colGained,colUsed=journey.colSpent,colCarried=Math.max(0,colFound-colUsed);
+  const colBattle=journey.colFromBattle??colFound,colBoard=Math.max(0,colFound-colBattle);
+  const remBefore=journey.inventory?.remnants.before??Math.max(0,save.inventory.wallet.researchRemnants-(remFound-remUsed));
   const remAfter=journey.inventory?.remnants.after??save.inventory.wallet.researchRemnants;
   const medBefore=journey.inventory?.medicine.before??0;
-  const medAfter=journey.inventory?.medicine.after??Math.max(0,medBefore+medCarried);
-  const colBefore=journey.inventory?.col.before??Math.max(0,save.inventory.wallet.col-colCarried);
+  const medAfter=journey.inventory?.medicine.after??Math.max(0,medBefore+medFound-medUsed);
+  const colBefore=journey.inventory?.col.before??Math.max(0,save.inventory.wallet.col-(colFound-colUsed));
   const colAfter=journey.inventory?.col.after??save.inventory.wallet.col;
-  const statusBadge=journey.areaCleared?'エリア突破':wins===0&&journey.status==='RETURNED'?'早帰り':states[journey.status];
+  const statusBadge=journey.areaCleared?(journey.areaFirstClear?'エリア突破':'ボス撃破'):wins===0&&journey.status==='RETURNED'?'早帰り':states[journey.status];
   const headline=journey.areaCleared
-    ?'水門の怨霊騎士を撃破し、物資を持ち帰った。'
-    :medFound>0&&medUsed>0&&medCarried<=0
-      ?`${remCarried>0?`研究残滓を${remCarried}個持ち帰り、`:''}携行薬は現地で使い切った。`
+    ?(remCarried>0||medCarried>0||colCarried>0?'水門の怨霊騎士を撃破し、物資を持ち帰った。':'水門の怨霊騎士を撃破して帰還した。')
+    :medUsed>0&&medCarried===0
+      ?`${remCarried>0?`研究残滓を${remCarried}個持ち帰り、`:''}${medFound>0?'携行薬は現地で使い切った。':'持参した携行薬を現地で使って帰還した。'}`
       :remCarried>0&&medCarried>0
         ?'研究残滓と携行薬を持ち帰った。'
         :remCarried>0&&wins===0
@@ -114,10 +116,17 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
             ?`携行薬を${medCarried}個持ち帰った。`
             :'旧水門跡から帰還した。';
   const rows=[
-    {id:'remnants' as const,name:'研究残滓',usage:'拠点の鍛冶で武具を強化する素材',found:remFound,used:remUsed,carried:remCarried,before:remBefore,after:remAfter},
-    {id:'medicine' as const,name:'携行薬',usage:'探索中に主人公のHPを手当てする道具',found:medFound,used:medUsed,carried:medCarried,before:medBefore,after:medAfter},
-    {id:'col' as const,name:'Col',usage:'補給隊での購入や鍛冶の費用',found:colFound,used:colUsed,carried:colCarried,before:colBefore,after:colAfter},
+    {id:'remnants' as const,name:'研究残滓',usage:'拠点の鍛冶で武具を強化する素材',found:remFound,used:remUsed,carried:remCarried,before:remBefore,after:remAfter,board:remBoard,battle:remBattle},
+    {id:'medicine' as const,name:'携行薬',usage:'探索中に主人公のHPを手当てする道具',found:medFound,used:medUsed,carried:medCarried,before:medBefore,after:medAfter,board:medFound,battle:0},
+    {id:'col' as const,name:'Col',usage:'補給隊での購入や鍛冶の費用',found:colFound,used:colUsed,carried:colCarried,before:colBefore,after:colAfter,board:colBoard,battle:colBattle},
   ];
+  const originsHtml=(r:typeof rows[number])=>{
+    const tags=[
+      r.board>0?`<span class="nc-origin-tag is-board" data-ledger-source="board">区画 +${r.board}</span>`:'',
+      r.battle>0?`<span class="nc-origin-tag is-battle" data-ledger-source="battle">戦闘 +${r.battle}</span>`:'',
+    ].filter(Boolean);
+    return tags.length?`<div class="nc-ledger-origins">${tags.join('')}</div>`:'';
+  };
   return `<section class="nc-result-history nc-sluice-settlement" aria-label="帰還精算" data-journey-result="${esc(journey.id)}" data-return-settlement="old-sluice">
     <header class="nc-settlement-head">
       <div class="nc-settlement-badges">
@@ -128,12 +137,12 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
       <p class="nc-settlement-lead">${esc(headline)}</p>
     </header>
     <section class="nc-settlement-box" aria-label="物資の収支">
-      <h3>取得と持ち帰りの内訳</h3>
+      <h3>入手と持ち帰りの内訳</h3>
       <table class="nc-settlement-ledger">
         <thead>
           <tr>
             <th scope="col">品目</th>
-            <th scope="col">拾った</th>
+            <th scope="col">入手</th>
             <th scope="col">使った</th>
             <th scope="col" class="is-carried-col">持ち帰り</th>
             <th scope="col">所持数</th>
@@ -143,6 +152,7 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
           ${rows.map(r=>`<tr data-ledger-item="${r.id}" class="${r.carried>0?'is-carried':r.used>0?'is-used':'is-zero'}">
             <th scope="row">
               <span class="nc-ledger-name">${ledgerIconSvg(r.id)}<span>${esc(r.name)}</span></span>
+              ${originsHtml(r)}
               <small class="nc-ledger-usage">${esc(r.usage)}</small>
             </th>
             <td data-ledger-found>${ledgerFound(r.found)}</td>
@@ -157,6 +167,10 @@ function oldSluiceSettlementView(save:NecromanceSave,results:NecromanceResults,j
       <button type="button" class="nb-primary-btn nc-settlement-confirm" data-result-go="home">確認して拠点へ</button>
     </div>
     <details data-journey-detail class="nc-settlement-detail"><summary>戦果・成長・拠点での回復</summary>
+      <div class="nc-settlement-usage-detail">
+        <h3>品目の用途</h3>
+        <ul>${rows.map(r=>`<li><strong>${esc(r.name)}</strong>：${esc(r.usage)}</li>`).join('')}</ul>
+      </div>
       <p>今回の勝利 ${wins}戦${last?' / 最後の戦闘は'+outcomes[last.outcome]:''}。</p>
       ${journey.baseRecovery?.length?'<p data-base-recovered>拠点でHPとSPが回復しました。</p>':''}
       ${journey.baseRecovery?.length?'<ul>'+journey.baseRecovery.map(r=>'<li>'+esc(journey.resources.find(owner=>owner.ownerId===r.ownerId)?.name??'主人公')+

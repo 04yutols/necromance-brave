@@ -966,14 +966,46 @@
   gap: 5px;
   font-weight: 700;
   color: var(--nc-paper);
+  white-space: nowrap;
+}
+#nb-opening .nc-ledger-origins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 4px;
+  margin-top: 3px;
+}
+#nb-opening .nc-origin-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: .64rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid #496066;
+  background: #142429;
+  color: #c5dad3;
+}
+#nb-opening .nc-origin-tag.is-board {
+  border-color: #4f7e73;
+  background: #18302c;
+  color: #b9e3d3;
+}
+#nb-opening .nc-origin-tag.is-battle {
+  border-color: #7d6847;
+  background: #2b251a;
+  color: #efd4a0;
 }
 #nb-opening .nc-ledger-usage {
   display: block;
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: .68rem;
   font-weight: 400;
   color: #b7c2be;
   line-height: 1.35;
+}
+#nb-opening .nc-settlement-usage-detail {
+  display: none;
 }
 #nb-opening .nc-ledger-icon {
   width: 16px;
@@ -1004,4 +1036,42 @@
   color: #efd59f;
   font-size: .82rem;
   cursor: pointer;
+}
+@media (max-width: 379px) {
+  #nb-opening .nc-settlement-box {
+    padding: 8px 6px 6px;
+  }
+  #nb-opening .nc-settlement-ledger {
+    font-size: .72rem;
+  }
+  #nb-opening .nc-settlement-ledger th,
+  #nb-opening .nc-settlement-ledger td {
+    padding: 6px 2px;
+  }
+  #nb-opening .nc-settlement-ledger thead th {
+    font-size: .65rem;
+  }
+  #nb-opening .nc-settlement-ledger .is-carried-col {
+    padding-inline: 4px;
+  }
+  #nb-opening .nc-settlement-ledger td.is-carried-col strong {
+    font-size: .76rem;
+  }
+  #nb-opening .nc-ledger-name {
+    gap: 3px;
+  }
+  #nb-opening .nc-ledger-icon {
+    width: 12px;
+    height: 12px;
+  }
+  #nb-opening .nc-origin-tag {
+    font-size: .6rem;
+    padding: 1px 4px;
+  }
+  #nb-opening .nc-ledger-usage {
+    display: none;
+  }
+  #nb-opening .nc-settlement-usage-detail {
+    display: block;
+  }
 }

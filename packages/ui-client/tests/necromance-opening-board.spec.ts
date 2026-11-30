@@ -464,6 +464,8 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-used]')).toHaveText('0');
   await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-carried]')).toHaveText('+1');
   await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-stock]')).toHaveText(`${remnantsBefore1}→${remnantsBefore1 + 1}`);
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="board"]')).toHaveText('区画 +1');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="battle"]')).toHaveCount(0);
   await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('0');
   await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('0');
   await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-stock]')).toHaveText(`${medBefore1}→${medBefore1}`);
@@ -506,10 +508,13 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await route(page, 'board-sluice_sluicegate');
   await route(page, 'board-sluice_exit');
   await expect(settlement).toBeVisible();
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="board"]')).toHaveText('区画 +1');
+  await expect(settlement.locator('[data-ledger-item="remnants"] [data-ledger-source="battle"]')).toHaveText('戦闘 +1');
   await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('+1');
   await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-used]')).toHaveText('1');
   await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('0');
   await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-stock]')).toHaveText(`${medBefore2}→${medBefore2}`);
+  await expect(settlement.locator('[data-ledger-item="col"] [data-ledger-source="battle"]')).toContainText('戦闘 +');
   await page.screenshot({ path: info.outputPath('old-sluice-settlement-medicine-used.png') });
   await settlement.locator('[data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
@@ -556,6 +561,58 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await settlement.locator('[data-journey-detail] > summary').click();
   await expect(settlement.locator('[data-journey-detail]')).toContainText('成長');
   await expect(settlement.locator('[data-base-recovered]')).toBeVisible();
+  await settlement.locator('[data-result-go="home"]').click();
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
+
+  // Sortie 4 (Case 4 + 320px layout): bring existing medicine, use it without finding new medicine -> 0 / 1 / 0 / 1->0, plus 320px readable layout
+  await page.setViewportSize({ width: 320, height: 568 });
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'OLD_SLUICE');
+  expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(1);
+  await route(page, 'board-sluice_approach_west');
+  await route(page, 'board-sluice_shell_nest');
+  await endBattle();
+  await page.locator('[data-open-world="field"]').click();
+  await page.locator('[data-world-choice="use"]').click();
+  await commit(page, '[data-world-commit="use"]');
+  await page.getByRole('button', { name: '閉じる' }).click();
+  await route(page, 'board-sluice_ditch');
+  await route(page, 'board-sluice_valve_room');
+  await route(page, 'board-sluice_exit');
+
+  await expect(settlement).toBeVisible();
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-found]')).toHaveText('0');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-used]')).toHaveText('1');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('0');
+  await expect(settlement.locator('[data-ledger-item="medicine"] [data-ledger-stock]')).toHaveText('1→0');
+  // At 320px: item names stay single-line (no 1-char vertical wrapping), inline usage is hidden and moved inside details
+  const nameHeights = await settlement.locator('.nc-ledger-name').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().height));
+  for (const h of nameHeights) expect(h).toBeLessThanOrEqual(24);
+  await expect(settlement.locator('.nc-ledger-usage').first()).toBeHidden();
+  await page.screenshot({ path: info.outputPath('old-sluice-settlement-existing-medicine-320.png') });
+  await settlement.locator('[data-journey-detail] > summary').click();
+  await expect(settlement.locator('.nc-settlement-usage-detail')).toBeVisible();
+  await settlement.locator('[data-result-go="home"]').click();
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
+
+  // Sortie 5: second boss clear emits OPENING_AREA_CLEARED and shows boss defeat on settlement
+  await page.setViewportSize({ width: 390, height: 844 });
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'OLD_SLUICE');
+  await route(page, 'board-sluice_approach_east');
+  await route(page, 'board-sluice_patrol');
+  await endBattle();
+  await route(page, 'board-sluice_drain_walk');
+  await route(page, 'board-sluice_cabinet');
+  await route(page, 'board-sluice_sluicegate');
+  await route(page, 'board-sluice_boss');
+  await finish(page);
+  await route(page, 'board-sluice_exit');
+  await expect(settlement).toBeVisible();
+  await expect(settlement).toContainText('ボス撃破');
+  await expect(settlement).toContainText('水門の怨霊騎士を撃破');
   await settlement.locator('[data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
 });
