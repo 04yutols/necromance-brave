@@ -1,0 +1,107 @@
+{
+  "targetBandsPhase": "B",
+  "workers": 4,
+  "trainingSeeds": [
+    42,
+    43,
+    44,
+    48,
+    50,
+    52,
+    53,
+    55
+  ],
+  "holdoutSeeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131
+  ],
+  "enemyMultipliersBps": [
+    10000,
+    11000,
+    12000,
+    13000,
+    14000,
+    15000,
+    16000
+  ],
+  "dPatterns": [
+    [
+      "HEAVY",
+      "HEAVY",
+      "ATTACK"
+    ],
+    [
+      "HEAVY"
+    ],
+    [
+      "HEAVY",
+      "HEAVY",
+      "HEAVY",
+      "ATTACK"
+    ]
+  ],
+  "dWindupCounts": [
+    10,
+    14,
+    18
+  ],
+  "breakPotencyBps": [
+    15000,
+    18000,
+    22000,
+    26000
+  ],
+  "breakWait": [
+    12,
+    15,
+    18
+  ],
+  "breakSpCost": [
+    10,
+    15,
+    20
+  ],
+  "commonStepBps": [
+    600,
+    900,
+    1200,
+    1500
+  ],
+  "dSamplesPerHp": 2,
+  "breakSamples": 6,
+  "combinations": 8,
+  "refinementParents": 2,
+  "finalistsPerTarget": 2,
+  "fineMultiplierBps": 250,
+  "sharedPenalty": 0.25
+}

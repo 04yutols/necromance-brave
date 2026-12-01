@@ -1,10 +1,11 @@
+import type { OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { canonicalJson } from '@necromance/cardinal-engine';
 import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
 import type { NecromanceSave } from './NecromanceState.js';
 import { strictJson, exact, fail } from './NecromanceValidation.js';
 
 /** Full deterministic replay validates both the shape and the meaning of every saved field. */
-export function decodeNecromanceSave(raw: unknown): NecromanceSave {
+function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: NecromanceSave[]) {
   let value: unknown = raw;
   if (typeof raw === 'string') {
     if (new TextEncoder().encode(raw).length > 33554432) fail('SAVE_TOO_LARGE');
@@ -18,9 +19,32 @@ export function decodeNecromanceSave(raw: unknown): NecromanceSave {
   const candidate = value as unknown as NecromanceSave;
   exact(candidate.receipts, ['initial', 'commands', 'byProducer']);
   if (!Array.isArray(candidate.receipts.commands)) fail('INVALID_HISTORY');
-  let replay = createNecromanceGame(candidate.receipts.initial);
-  for (const c of candidate.receipts.commands) replay = applyNecromanceCommand(replay, c).save;
+  const commands = candidate.receipts.commands;
+  const prefix = prefixes?.find(save => save.receipts.commands.length <= commands.length &&
+    canonicalJson(save.receipts.initial) === canonicalJson(candidate.receipts.initial) &&
+    canonicalJson(save.receipts.commands) === canonicalJson(commands.slice(0, save.receipts.commands.length)));
+  let replay = prefix ?? createNecromanceGame(candidate.receipts.initial);
+  for (let i = replay.receipts.commands.length; i < commands.length; i++) {
+    replay = applyNecromanceCommand(replay, commands[i], context).save;
+  }
   if (canonicalJson(replay) !== json) fail('SAVE_REPLAY_MISMATCH');
-  return replay;
+  return { replay, json };
 }
-export function encodeNecromanceSave(save: NecromanceSave) { return strictJson(decodeNecromanceSave(save)); }
+
+export function decodeNecromanceSave(raw: unknown, context?: OpeningBalanceCandidate): NecromanceSave {
+  return decode(raw, context).replay;
+}
+
+/** Retain only independently verified checkpoint prefixes for one candidate and seed. */
+export function createOpeningBalanceSaveVerifier(context?: OpeningBalanceCandidate) {
+  const prefixes: NecromanceSave[] = [];
+  return (save: NecromanceSave, retainPrefix: boolean) => {
+    const { replay, json } = decode(save, context, prefixes);
+    if (retainPrefix) {
+      prefixes.push(replay);
+      prefixes.sort((a, b) => b.revision - a.revision);
+    }
+    return json;
+  };
+}
+export function encodeNecromanceSave(save: NecromanceSave, context?: OpeningBalanceCandidate) { return strictJson(decodeNecromanceSave(save, context)); }

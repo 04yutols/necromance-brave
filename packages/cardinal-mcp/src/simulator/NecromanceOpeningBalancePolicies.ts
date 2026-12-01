@@ -1,6 +1,6 @@
 import { executionTuning, hasNecromanceEquipmentSystem, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
 import { abilityUnavailable, actorStats18, resolveNecromanceHitDamage } from '@necromance/core-runtime';
-import type { NecromanceSave, Operation } from '@necromance/core-runtime';
+import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 
 export const openingBalancePolicies = ['spam', 'skill', 'reactive'] as const;
 export type OpeningBalancePolicy = typeof openingBalancePolicies[number];
@@ -34,7 +34,7 @@ function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean) {
     : Math.min(minimum, resolveNecromanceHitDamage(power, defense, firstNoncritical, critical));
 }
 
-export function openingBalancePolicy(policy: OpeningBalancePolicy) {
+export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: OpeningBalanceCandidate) {
   let respondedTo: string | undefined;
   return (s: NecromanceSave): Operation => {
     const battle = s.combat!;
@@ -43,7 +43,7 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy) {
     const enemy = battle.participants.find(p => p.role === 'ENEMY' && s.inventory.resourcesByOwner[p.id].hp > 0)!;
     const attack = 'NRA_HERO_ATTACK';
     const act = (abilityId: string, targetId = enemy.id): Operation => ({ kind: 'ACT', abilityId, targetId });
-    const legal = (abilityId: string, targetId = enemy.id) => !abilityUnavailable(s, hero.id, abilityId, targetId);
+    const legal = (abilityId: string, targetId = enemy.id) => !abilityUnavailable(s, hero.id, abilityId, targetId, true, false, candidate);
     if (policy === 'spam') return act(attack);
 
     const intent = control.enemyIntent;

@@ -7,7 +7,7 @@ import {
 import {
   applyNecromanceCommand, createNecromanceGame, getNecromanceOpeningBoard, projectNecromanceWorld,
 } from '@necromance/core-runtime';
-import type { NecromanceSave, Operation } from '@necromance/core-runtime';
+import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import { openingBalancePolicy, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
 
 export const openingBalanceDigest = (value: unknown) => sha256(canonicalJson(value));
@@ -17,17 +17,17 @@ export const openingBalanceTargets = {
   D: { encounter: 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS', version: NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, area: 'BELL_TOWER_RUINS', boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION },
 } as const;
 type Target = keyof typeof openingBalanceTargets;
-type Gear = 'current-ui' | 'zero' | 'standard';
+export type Gear = 'current-ui' | 'zero' | 'standard';
 
 export class OpeningBalanceRun {
-  constructor(public save: NecromanceSave) {}
+  constructor(public save: NecromanceSave, readonly candidate?: OpeningBalanceCandidate) {}
 
   send(operation: Operation) {
     const seq = (this.save.receipts.byProducer.PLAYER?.highWater ?? 0) + 1;
     this.save = applyNecromanceCommand(this.save, {
       producerId: 'PLAYER', commandId: 'OPENING_BALANCE_' + seq, actionSeq: seq,
       expectedRevision: this.save.revision, operation,
-    }).save;
+    }, this.candidate).save;
   }
 
   step(...tiles: string[]) {
@@ -38,12 +38,16 @@ export class OpeningBalanceRun {
     this.send({ kind: 'OPENING_ENTER_AREA', areaId });
   }
 
-  fight(policy: OpeningBalancePolicy) {
-    const choose = openingBalancePolicy(policy);
+  fight(policy: OpeningBalancePolicy, observe?: (before: NecromanceSave, after: NecromanceSave, operation: Operation) => void,
+    chooseOverride?: (save: NecromanceSave) => Operation) {
+    const choose = chooseOverride ?? openingBalancePolicy(policy, this.candidate);
     for (let count = 0; count < 300; count++) {
       const battle = this.save.combat!;
       if (battle.phase === 'SETTLED') return battle.outcome;
-      this.send(battle.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } : choose(this.save));
+      const before = this.save;
+      const operation: Operation = battle.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } : choose(before);
+      this.send(operation);
+      observe?.(before, this.save, operation);
     }
     return this.save.combat!.outcome ?? 'ABORT';
   }
@@ -69,7 +73,7 @@ export class OpeningBalanceRun {
   }
 }
 
-function clearCollapsedRoad(run: OpeningBalanceRun) {
+export function prepareCollapsedRoad(run: OpeningBalanceRun, atRefuge?: () => void) {
   const enter = () => run.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
   enter();
   run.step('wolf');
@@ -78,9 +82,15 @@ function clearCollapsedRoad(run: OpeningBalanceRun) {
   run.send({ kind: 'TRAIN', lessonId: 'HERO' });
   run.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
   run.prepare();
+  atRefuge?.();
   run.step('barracks');
+}
+
+export function reachGuardian(run: OpeningBalanceRun, atFirstReturn?: () => void) {
+  const enter = () => run.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
   run.clear('ACQUIRE');
   run.step('bridge', 'exit');
+  atFirstReturn?.();
   run.prepare();
   enter();
   run.step('wolf');
@@ -90,28 +100,31 @@ function clearCollapsedRoad(run: OpeningBalanceRun) {
   run.step('wagon', 'cistern', 'deepest');
 }
 
-function clearOldSluiceV2(run: OpeningBalanceRun) {
+export function clearOldSluiceV2(run: OpeningBalanceRun, atApproach?: () => void) {
   run.enter('OLD_SLUICE');
-  run.step('sluice_approach_east', 'sluice_patrol');
+  run.step('sluice_approach_east');
+  atApproach?.();
+  run.step('sluice_patrol');
   run.clear('ACQUIRE');
   run.step('sluice_drain_walk', 'sluice_cabinet', 'sluice_sluicegate');
   run.medicine();
-  run.step('sluice_boss');
 }
 
-function clearGuardhouse(run: OpeningBalanceRun) {
+export function clearGuardhouse(run: OpeningBalanceRun, atCourtyard?: () => void) {
   run.prepare();
   run.enter('OLD_TOWN_GUARDHOUSE');
   run.step('guardhouse_tracks', 'guardhouse_watchpost');
   run.clear();
-  run.step('guardhouse_courtyard', 'guardhouse_stone_bench', 'guardhouse_aid_box', 'guardhouse_front');
+  run.step('guardhouse_courtyard');
+  atCourtyard?.();
+  run.step('guardhouse_stone_bench', 'guardhouse_aid_box', 'guardhouse_front');
   run.medicine();
   run.step('guardhouse_boss');
   run.clear();
   run.step('guardhouse_exit');
 }
 
-function reachBellTower(run: OpeningBalanceRun) {
+export function reachBellTower(run: OpeningBalanceRun) {
   const gate = () => {
     run.prepare();
     run.enter('BELL_TOWER_RUINS');
@@ -125,10 +138,9 @@ function reachBellTower(run: OpeningBalanceRun) {
   run.clear();
   run.step('c_back_ossuary', 'c_top_front');
   run.medicine();
-  run.step('c_boss');
 }
 
-function upgrade(run: OpeningBalanceRun, slot: 'WEAPON' | 'BODY', planned: number) {
+export function upgrade(run: OpeningBalanceRun, slot: 'WEAPON' | 'BODY', planned: number) {
   const equipment = run.save.inventory.equipment!;
   const item = equipment.items.find(i => i.id === equipment.equipped[slot])!;
   const cost = NecromanceEquipmentRules.upgradeCost(item);
@@ -141,13 +153,45 @@ function upgrade(run: OpeningBalanceRun, slot: 'WEAPON' | 'BODY', planned: numbe
   return { slot, planned, wallet, cost, bought: true };
 }
 
-export function reachOpeningBalanceCheckpoints(seed: number) {
+type Purchase = ReturnType<typeof upgrade>;
+type RoutePrefix = { save: NecromanceSave; purchases: Purchase[] };
+
+export class OpeningBalanceRouteCache {
+  private readonly prefixes = new Map<string, RoutePrefix>();
+
+  use(key: string, produce: () => RoutePrefix): RoutePrefix {
+    const cached = this.prefixes.get(key);
+    if (cached) {
+      this.prefixes.delete(key);
+      this.prefixes.set(key, cached);
+      return cached;
+    }
+    const prefix = produce();
+    this.prefixes.set(key, prefix);
+    if (this.prefixes.size > 224) this.prefixes.delete(this.prefixes.keys().next().value!);
+    return prefix;
+  }
+}
+
+export function reachOpeningBalanceCheckpoints(seed: number, candidate?: OpeningBalanceCandidate,
+  cache?: OpeningBalanceRouteCache, targets: readonly Target[] = ['A', 'B', 'D']) {
   const run = new OpeningBalanceRun(createNecromanceGame({
     seed, worldId: 'OPENING_BALANCE_' + seed, rulesetVersion: openingBalanceTargets.A.version,
-  }));
+  }), candidate);
   const checkpoints = new Map<string, { save: NecromanceSave; board: ReturnType<typeof getNecromanceOpeningBoard> }>();
   const failures = new Map<string, { reason: string; save: NecromanceSave }>();
   const purchases = new Map<Gear, ReturnType<typeof upgrade>[]>();
+  const diff = candidate?.diff;
+  function prefix(driver: OpeningBalanceRun, stage: string, parameters: unknown, fn: () => void, spending?: Purchase[]) {
+    if (!cache) { fn(); return; }
+    const key = canonicalJson([seed, stage, parameters ?? null]);
+    const snapshot = cache.use(key, () => {
+      fn();
+      return { save: driver.save, purchases: spending?.slice() ?? [] };
+    });
+    driver.save = snapshot.save;
+    if (spending) spending.splice(0, spending.length, ...snapshot.purchases);
+  }
   function checkpoint(driver: OpeningBalanceRun, target: Target, gear: Gear) {
     const { save } = driver, battle = save.combat!;
     const observed = save.story?.encounters[battle.encounterId]?.definitionId;
@@ -167,30 +211,90 @@ export function reachOpeningBalanceCheckpoints(seed: number) {
     }
   }
   capture(run, ['A/current-ui', 'B/zero', 'D/zero', 'B/standard', 'D/standard'], () => {
-    clearCollapsedRoad(run);
-    checkpoint(run, 'A', 'current-ui');
-    run.clear();
-    run.step('exit');
-    if (run.save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION) throw new Error('Unexpected first return version: ' + run.save.rules.rulesetVersion);
-    run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: openingBalanceTargets.B.version });
+    prefix(run, 'before-break', null, () => prepareCollapsedRoad(run));
+    prefix(run, 'guardian', diff?.break, () => reachGuardian(run));
+    if (targets.includes('A')) checkpoint(run, 'A', 'current-ui');
+    if (!targets.includes('B') && !targets.includes('D')) return;
+    prefix(run, 'first-return', diff?.break, () => {
+      run.clear();
+      run.step('exit');
+      if (run.save.rules.rulesetVersion !== NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION) throw new Error('Unexpected first return version: ' + run.save.rules.rulesetVersion);
+      run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: openingBalanceTargets.B.version });
+    });
     const base = run.save;
     for (const gear of ['zero', 'standard'] as const) {
-      const branch = new OpeningBalanceRun(base);
-      const spending: ReturnType<typeof upgrade>[] = [];
+      const branch = new OpeningBalanceRun(base, candidate);
+      const spending: Purchase[] = [];
       purchases.set(gear, spending);
+      const beforeB = { break: diff?.break, commonStepBps: gear === 'standard' ? diff?.commonStepBps : undefined };
+      const beforeD = { ...beforeB, B: diff?.B };
       capture(branch, ['B/' + gear, 'D/' + gear], () => {
-        branch.prepare();
-        if (gear === 'standard') spending.push(upgrade(branch, 'WEAPON', 1), upgrade(branch, 'BODY', 1));
-        clearOldSluiceV2(branch);
-        checkpoint(branch, 'B', gear);
-        branch.clear();
-        branch.step('sluice_exit');
-        clearGuardhouse(branch);
-        if (gear === 'standard') spending.push(upgrade(branch, 'WEAPON', 2));
-        reachBellTower(branch);
+        prefix(branch, 'before-purchase/' + gear, diff?.break, () => branch.prepare());
+        prefix(branch, 'before-B/' + gear, beforeB, () => {
+          if (gear === 'standard') spending.push(upgrade(branch, 'WEAPON', 1), upgrade(branch, 'BODY', 1));
+          clearOldSluiceV2(branch);
+        }, spending);
+        prefix(branch, 'B/' + gear, beforeD, () => branch.step('sluice_boss'), spending);
+        if (targets.includes('B')) checkpoint(branch, 'B', gear);
+        if (!targets.includes('D')) return;
+        prefix(branch, 'before-D/' + gear, beforeD, () => {
+          branch.clear();
+          branch.step('sluice_exit');
+          clearGuardhouse(branch);
+          if (gear === 'standard') spending.push(upgrade(branch, 'WEAPON', 2));
+          reachBellTower(branch);
+        }, spending);
+        branch.step('c_boss');
         checkpoint(branch, 'D', gear);
       });
     }
   });
   return { checkpoints, failures, purchases };
+}
+
+type HpSource = 'directAttack' | 'telegraph' | 'status' | 'medicine' | 'recoveryTile' |
+  'baseRecovery' | 'recover' | 'equipmentAdjustment' | 'unattributed';
+type HpChange = { source: HpSource; delta: number; eventSeq?: number; ctb?: number; detail?: string };
+
+export function measureOpeningHp(before: NecromanceSave, after: NecromanceSave, operation: Operation,
+  events = after.events.outbox.slice(before.events.outbox.length)) {
+  const hero = before.identity.protagonistId;
+  const hpBefore = before.inventory.resourcesByOwner[hero].hp;
+  const hpAfter = after.inventory.resourcesByOwner[hero].hp;
+  const changes: HpChange[] = [];
+  const issues: string[] = [];
+  let hp = hpBefore;
+  for (const event of events) {
+    const p = event.payload;
+    const add = (source: HpSource, delta: number, detail?: string) => {
+      hp += delta;
+      if (delta) changes.push({ source, delta, eventSeq: event.seq, ctb: event.encounterCount ?? undefined, detail });
+    };
+    if (event.kind === 'ACTION_RESOLVED' && p.targetId === hero && typeof p.damage === 'number') {
+      add(p.abilityId === 'HEAVY' || p.abilityId === 'HEX' ? 'telegraph' : 'directAttack', -p.damage, String(p.abilityId));
+    } else if (event.kind === 'STATUS_RESOLVED') {
+      const status = before.combat?.control?.statuses.find(s => s.id === p.statusId) ??
+        after.combat?.control?.statuses.find(s => s.id === p.statusId);
+      if (!status && p.kind !== 'STUN') issues.push('Missing status state for event ' + event.seq);
+      if (status?.targetId === hero && status.kind !== 'STUN') add('status', -Math.min(hp, status.power), status.kind);
+    } else if (p.ownerId === hero && typeof p.restored === 'number') {
+      if (event.kind === 'WORLD_MEDICINE_USED') add('medicine', p.restored);
+      if (event.kind === 'OPENING_BOARD_TREATED') add('recoveryTile', p.restored, String(p.tileId));
+    } else if (event.kind === 'BASE_RECOVERED') {
+      const restored = (p.restored as { ownerId: string; before: { hp: number }; after: { hp: number } }[])
+        .find(row => row.ownerId === hero);
+      if (restored) add('baseRecovery', restored.after.hp - restored.before.hp);
+    }
+  }
+  if (hp !== hpAfter) {
+    let source: HpSource = 'unattributed';
+    if (operation.kind === 'RECOVER' && hpAfter > hp) source = 'recover';
+    if ((operation.kind === 'UPGRADE_EXECUTION' && before.rules.rulesetVersion !== after.rules.rulesetVersion &&
+        after.inventory.equipment) || events.some(e => e.payload.ownerId === hero &&
+          (e.kind === 'EQUIPMENT_UPGRADED' || e.kind === 'EQUIPMENT_EQUIPPED'))) source = 'equipmentAdjustment';
+    if (source === 'unattributed') issues.push('HP delta without source evidence');
+    changes.push({ source, delta: hpAfter - hp });
+  }
+  const command = after.receipts.commands.at(-1)!;
+  return { commandId: command.commandId, operation: operation.kind, hpBefore, hpAfter, changes, issues };
 }

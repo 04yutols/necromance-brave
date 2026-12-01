@@ -1,3 +1,4 @@
+import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalanceCandidateFor } from './NecromanceOpeningBalanceCandidate.js';
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
   chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
@@ -56,11 +57,11 @@ export function beginTacticalEncounter(s: NecromanceSave, options?: Extract<Oper
   if (options?.enemyInitiative) for (const p of b.participants) if (p.role !== 'ENEMY' && p.role !== 'RESCUE') p.nextAt = R.wait(F.ability(p.role === 'PROTAGONIST' ? 'NRA_HERO_ATTACK' : 'NRA_UNDEAD_ATTACK').nextWait, p.stats.agi);
 }
 function alive(s: NecromanceSave, id: string) { return (s.inventory.resourcesByOwner[id]?.hp ?? 0) > 0; }
-export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId: string, targetId: string, checkCost = true, formOverride = false): string | null {
+export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId: string, targetId: string, checkCost = true, formOverride = false, candidate = openingBalanceCandidateFor(s)): string | null {
   const b = s.combat!, p = b.participants.find(p => p.id === actorId), target = b.participants.find(p => p.id === targetId);
   if (!p || !alive(s, actorId) || p.role === 'RESCUE' || p.role === 'ENEMY') return 'INELIGIBLE_USER';
   R.assertAbilityForVersion(s.rules.rulesetVersion, abilityId);
-  const a = F.ability(abilityId);
+  const a = { ...F.ability(abilityId), ...openingBalanceBreakOverride(abilityId, candidate) };
   if (p.role === 'PROTAGONIST') {
     if (a.user !== 'PROTAGONIST') return 'INELIGIBLE_USER';
     const tr = s.progression.training!;
@@ -149,7 +150,9 @@ function expireDirective(s: NecromanceSave, c: Command, reason: string) {
 function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abilityId: string, targetId: string, reason: string, fallbackReason: string | null, strikeBinding = 'KEEP') {
   const b = s.combat!, ctrl = b.control!, target = b.participants.find(p => p.id === targetId)!;
   const u = s.actors.undeadById[actor.id];
-  const a = F.calculateAbility(abilityId, s.progression, s.inventory.weapon.depth, u ? { speciesId: u.origin.speciesId, level: u.growth.level } : undefined);
+  const rules = openingBalanceAbilityRules(abilityId, openingBalanceCandidateFor(s));
+  const a = rules.calculateAbility(abilityId, s.progression, s.inventory.weapon.depth,
+    u ? { speciesId: u.origin.speciesId, level: u.growth.level } : undefined);
   registerFormSource(s, c, actor, abilityId);
   const oneUseSupport = ctrl.effects.find(e => e.kind === 'SUPPORT' && e.consumable && e.targetId === actor.id);
   const speciesAction = u && abilityId === F.species(u.origin.speciesId).abilityId;

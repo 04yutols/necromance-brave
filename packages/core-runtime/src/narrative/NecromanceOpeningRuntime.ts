@@ -1,3 +1,4 @@
+import { openingBalanceCandidateFor } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
   necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
@@ -129,7 +130,7 @@ const defaultBellTowerRuinsBoardVersion = (_s: NecromanceSave): BellTowerRuinsBo
 export const openingRescueCombatRules = (s: NecromanceSave, definitionId: string | undefined) =>
   definitionId === Rescue.encounter.id && (startedWith(s, version => version === NECROMANCE_OPENING_RESCUE_VERSION) || hasBarracksHunt(s))
     ? necromanceCanalRescueCombatRules : undefined;
-export const openingEncounterCombatRules = (s: NecromanceSave, definitionId: string | undefined): OpeningEncounterTuning | undefined => {
+const baselineOpeningEncounterCombatRules = (s: NecromanceSave, definitionId: string | undefined): OpeningEncounterTuning | undefined => {
   if (definitionId && isOldSluiceEncounterId(definitionId)) {
     if (isLegacyPreMonsterVarietySave(s) && Object.hasOwn(LegacySluiceV2.encounters, definitionId)) {
       return LegacySluiceV2.encounters[definitionId as keyof typeof LegacySluiceV2.encounters].combat;
@@ -153,6 +154,13 @@ export const openingEncounterCombatRules = (s: NecromanceSave, definitionId: str
   }
   return definitionId === Hunt.encounter.id && hasBarracksHunt(s) ? Hunt.combat : openingRescueCombatRules(s, definitionId);
 };
+export function openingEncounterCombatRules(s: NecromanceSave, definitionId: string | undefined): OpeningEncounterTuning | undefined {
+  const baseline = baselineOpeningEncounterCombatRules(s, definitionId);
+  const diff = openingBalanceCandidateFor(s)?.diff;
+  const patch = definitionId === 'NBO_ENCOUNTER_SLUICE_BOSS' ? diff?.B :
+    definitionId === 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS' ? diff?.D : undefined;
+  return baseline && patch ? { ...baseline, ...patch } : baseline;
+}
 const hasOpeningBoard = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningBoardVersion);
 export const hasNecromanceOpeningFlow = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningFlowVersion);
 const tiles = Object.entries(openingBoardTiles) as [OpeningBoardTileId, typeof openingBoardTiles[OpeningBoardTileId]][];

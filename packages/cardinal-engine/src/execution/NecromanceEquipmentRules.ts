@@ -166,13 +166,13 @@ export class NecromanceEquipmentRules {
     return Math.floor(70 * Math.pow(1.075, depth - 1) + 10 * depth);
   }
 
-  static scaleWithRarityAndPlus(base: number, rarity: WeaponRarity, plusLevel: number): number {
+  static scaleWithRarityAndPlus(base: number, rarity: WeaponRarity, plusLevel: number, commonStepBps?: number): number {
     const rule = RARITY_RULES[rarity];
     if (!rule || !Number.isInteger(plusLevel) || plusLevel < 0 || plusLevel > rule.maxPlus) {
       necromanceFail('INVALID_EQUIPMENT_UPGRADE', 'plusLevel', 'EQUIP-01', 'Invalid rarity or plus level');
     }
     const itemBase = Math.floor(base * rule.multBps / 10000);
-    return Math.floor(itemBase * (10000 + plusLevel * rule.stepBps) / 10000);
+    return Math.floor(itemBase * (10000 + plusLevel * (rarity === 'COMMON' ? commonStepBps ?? rule.stepBps : rule.stepBps)) / 10000);
   }
 
   static buildItem(params: {
@@ -182,14 +182,14 @@ export class NecromanceEquipmentRules {
     rarity: WeaponRarity;
     depth: number;
     plusLevel?: number;
-  }): NecromanceEquipmentItem {
+  }, commonStepBps?: number): NecromanceEquipmentItem {
     const { id, slot, archetype, rarity, depth, plusLevel = 0 } = params;
     if (!NECROMANCE_EQUIPMENT_SLOTS.includes(slot)) necromanceFail('INVALID_EQUIPMENT_SLOT', 'slot', 'EQUIP-01', 'Unknown equipment slot');
     if (!NECROMANCE_EQUIPMENT_ARCHETYPES.includes(archetype)) necromanceFail('INVALID_EQUIPMENT_ARCHETYPE', 'archetype', 'EQUIP-01', 'Unknown equipment archetype');
     Scaler.assertFloor(depth);
     const meta = ARCHETYPE_META[archetype];
     const w = (key: NecromanceStatKey18) => meta.weights[key] ?? 10000;
-    const scale = (base: number, key: NecromanceStatKey18) => this.scaleWithRarityAndPlus(scaleBps(base, w(key)), rarity, plusLevel);
+    const scale = (base: number, key: NecromanceStatKey18) => this.scaleWithRarityAndPlus(scaleBps(base, w(key)), rarity, plusLevel, commonStepBps);
 
     const wAtk = Scaler.getWeaponBaseAtk(depth);
     const aHp = this.armorTotalBaseHp(depth);

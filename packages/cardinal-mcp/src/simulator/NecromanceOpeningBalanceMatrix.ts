@@ -1,0 +1,338 @@
+import {
+  NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_OPENING_HUNT_VERSION,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
+  necromanceOpeningRequestRules, necromanceBarracksHuntRules, NecromanceRules,
+} from '@necromance/cardinal-engine';
+import { actorStats, createNecromanceGame, getNecromanceOpeningBoard, fieldTreatmentAmount, projectNecromanceWorld } from '@necromance/core-runtime';
+import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
+import {
+  OpeningBalanceRun, prepareCollapsedRoad, reachGuardian, clearOldSluiceV2, clearGuardhouse,
+  reachBellTower, openingBalanceTargets, upgrade, measureOpeningHp, type Gear,
+} from './NecromanceOpeningBalanceRoutes.js';
+import type { OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
+
+export const openingAreas = ['A', 'B', 'C', 'D'] as const;
+export type Area = typeof openingAreas[number];
+const districts = {
+  A: { areaId: openingBalanceTargets.A.area, boardVersion: openingBalanceTargets.A.boardVersion },
+  B: { areaId: openingBalanceTargets.B.area, boardVersion: openingBalanceTargets.B.boardVersion },
+  C: { areaId: 'OLD_TOWN_GUARDHOUSE', boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION },
+  D: { areaId: openingBalanceTargets.D.area, boardVersion: openingBalanceTargets.D.boardVersion },
+};
+const row = (area: Area, tile: string, definitionId: string, encounterClass: 'road' | 'boss' | 'request' = 'road', routeId = 'baseline') => ({
+  area, ...districts[area], tile, definitionId, encounterClass, routeId, checkpointId: definitionId, targetId: definitionId,
+  prerequisites: area === 'A' ? [] : [openingAreas[openingAreas.indexOf(area) - 1]],
+  gear: area === 'A' ? ['current-ui'] as const : ['current-ui', 'zero', 'standard'] as const,
+});
+export const openingBattleMatrix = [
+  row('A', 'wolf', 'NBO_ENCOUNTER_FIRST'),
+  row('A', 'barracks', 'NBO_ENCOUNTER_SHELL'),
+  row('A', 'wolf', 'NBO_ENCOUNTER_WOLF_REVISIT'),
+  row('A', 'deepest', openingBalanceTargets.A.encounter, 'boss'),
+  row('A', 'sluice', necromanceOpeningRequestRules.encounter.id, 'request', 'canal-rescue'),
+  row('A', 'armory', necromanceBarracksHuntRules.encounter.id, 'request', 'barracks-hunt'),
+  row('B', 'sluice_shell_nest', 'NBO_ENCOUNTER_SLUICE_SHELL', 'road', 'shell-branch'),
+  row('B', 'sluice_patrol', 'NBO_ENCOUNTER_SLUICE_SLIME'),
+  row('B', 'sluice_boss', openingBalanceTargets.B.encounter, 'boss'),
+  row('C', 'guardhouse_watchpost', 'NBO_ENCOUNTER_GUARDHOUSE_WOLF'),
+  row('C', 'guardhouse_narrow_alley', 'NBO_ENCOUNTER_GUARDHOUSE_WISP', 'road', 'alley-branch'),
+  row('C', 'guardhouse_boss', 'NBO_ENCOUNTER_GUARDHOUSE_BOSS', 'boss'),
+  row('D', 'c_front_gate', 'ENC_BELL_SHELL'),
+  row('D', 'c_back_plaque2', 'ENC_BELL_WISP'),
+  row('D', 'c_boss', openingBalanceTargets.D.encounter, 'boss'),
+];
+export const openingCompatibility = [{
+  ...row('B', 'sluice_patrol', 'NBO_ENCOUNTER_SLUICE_WISP', 'road', 'legacy-sluice'),
+  rulesetVersion: NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION,
+  gear: ['current-ui'],
+  availability: 'Legacy definition; unreachable on the current board',
+}, {
+  ...row('A', 'canal', 'NBO_ENCOUNTER_WISP', 'road', 'canal-revisit'),
+  rulesetVersion: NECROMANCE_OPENING_HUNT_VERSION,
+  availability: 'Legacy definition; unreachable on the current board (TALK)',
+}];
+
+export const expectedOpeningGrowth = {
+  A: { level: 1, xp: 0, individuals: {} },
+  B: { level: 5, xp: 250, individuals: { NRS_WOLF: 5, NRS_SHELL: 4 } },
+  C: { level: 6, xp: 500, individuals: { NRS_WOLF: 6, NRS_SHELL: 6, NRS_SLIME: 3 } },
+  D: { level: 7, xp: 650, individuals: { NRS_WOLF: 7, NRS_SHELL: 7, NRS_SLIME: 5 } },
+};
+
+type XpAward = { rewardId: string; xp: number; depth: number };
+export function openingGrowth(save: NecromanceSave, awards: readonly XpAward[] = []) {
+  const { hero, necromancy, rewards, highestSafeDepth } = save.progression;
+  const recipients = new Map<string, { level: number; xp: number }>();
+  const issues: string[] = [];
+  for (const { rewardId, xp, depth } of awards) {
+    const { grants, preAcquisitionOwnedIds } = rewards[rewardId];
+    const expected = [['HERO', save.identity.protagonistId], ['NECROMANCY', save.identity.protagonistId],
+      ...preAcquisitionOwnedIds.map(id => ['INDIVIDUAL', id])];
+    if (grants.length !== expected.length) issues.push(rewardId + '/count');
+    for (const [index, grant] of grants.entries()) {
+      const key = grant.track + '/' + grant.recipientId;
+      const before = recipients.get(key) ?? { level: 1, xp: 0 };
+      const rule = NecromanceRules.grantGrowth(before, xp, depth);
+      if (expected[index]?.join('/') !== key || before.level !== grant.before.level || before.xp !== grant.before.xp ||
+          rule.growth.level !== grant.after.level || rule.growth.xp !== grant.after.xp ||
+          rule.discardedXp !== grant.discardedXp || rule.cap !== grant.cap) issues.push(rewardId + '/' + key);
+      recipients.set(key, rule.growth);
+    }
+  }
+  const individuals = save.ownership.ownedIds.map(id => save.actors.undeadById[id]);
+  for (const [key, observed] of [[`HERO/${save.identity.protagonistId}`, hero],
+    [`NECROMANCY/${save.identity.protagonistId}`, necromancy],
+    ...individuals.map(u => [`INDIVIDUAL/${u.individualId}`, u.growth] as const)] as const) {
+    const expected = recipients.get(key) ?? { level: 1, xp: 0 };
+    if (observed.level !== expected.level || observed.xp !== expected.xp) issues.push(key);
+  }
+  if (Object.keys(rewards).length !== awards.length) issues.push('Missing reward evidence');
+  return {
+    hero, necromancy, highestSafeDepth, individuals, deployed: save.ownership.deployedIds,
+    resources: save.inventory.resourcesByOwner, awards: [...awards], allocationIssues: issues,
+    discardedXp: Object.values(rewards).reduce((sum, r) => sum + r.grants.reduce((n, grant) => n + grant.discardedXp, 0), 0),
+  };
+}
+
+class MatrixRun extends OpeningBalanceRun {
+  area: Area = 'A';
+  gear: Gear = 'current-ui';
+  private sortie: { maxHp: number; maxSp: number; hp: number; sp: number } | undefined;
+  readonly sorties: NonNullable<MatrixRun['sortie']>[] = [];
+  readonly heroHp: (ReturnType<typeof measureOpeningHp> & { expeditionId: string | null; maxHp: number | null })[] = [];
+  readonly medicineOpportunities: { commandId: string; treatment: number; stock: number }[] = [];
+  enterGrowth: ReturnType<typeof openingGrowth> | undefined;
+  purchases: ReturnType<typeof upgrade>[] = [];
+  awards: XpAward[] = [];
+
+  constructor(save: NecromanceSave, candidate: OpeningBalanceCandidate | undefined, readonly policy: OpeningBalancePolicy,
+    readonly onBattle?: (run: MatrixRun, id: string) => void, readonly instrument = false) {
+    super(save, candidate);
+  }
+
+  override send(operation: Operation) {
+    const departing = operation.kind === 'OPENING_ENTER_AREA' || operation.kind === 'OPENING_MOVE';
+    const before = this.save;
+    const priorSortie = this.sortie;
+    super.send(operation);
+    const events = this.save.events.outbox.slice(before.events.outbox.length);
+    for (const event of events) {
+      if (event.kind === 'GROWTH_GRANTED') this.awards.push({
+        rewardId: String(event.payload.rewardId), xp: this.save.combat!.definition.xp, depth: this.save.progression.highestSafeDepth,
+      });
+    }
+    if (departing) {
+      this.enterGrowth ??= openingGrowth(this.save, this.awards);
+      const { maxHp, maxSp } = actorStats(this.save, this.save.identity.protagonistId);
+      this.sortie = { maxHp, maxSp, hp: 0, sp: 0 };
+      this.sorties.push(this.sortie);
+    }
+    if (this.instrument) {
+      const hp = measureOpeningHp(before, this.save, operation, events);
+      const expeditionId = before.expedition.id;
+      if (hp.changes.length || hp.issues.length) {
+        this.heroHp.push({ ...hp, expeditionId, maxHp: expeditionId ? priorSortie?.maxHp ?? null : null });
+      }
+      if (before.world?.contact && fieldTreatmentAmount(before) > 0) {
+        const contact = projectNecromanceWorld(before).contact;
+        if (contact && contact.medicine > 0 && contact.treatment > 0) {
+          this.medicineOpportunities.push({ commandId: hp.commandId, treatment: contact.treatment, stock: contact.medicine });
+        }
+      }
+    }
+    if (operation.kind === 'OPENING_BOARD_STEP' && this.save.combat?.phase !== undefined &&
+        this.save.combat.phase !== 'SETTLED' && this.save.combat.actionCount === 0) {
+      const battle = this.save.combat;
+      const id = this.save.story!.encounters[battle.encounterId].definitionId;
+      this.onBattle?.(this, id);
+    }
+  }
+
+  override fight(_policy: OpeningBalancePolicy) {
+    const id = this.save.identity.protagonistId;
+    return super.fight(this.policy, (before, after) => {
+      if (!this.sortie) return;
+      const prior = before.inventory.resourcesByOwner[id], next = after.inventory.resourcesByOwner[id];
+      this.sortie.hp += Math.max(0, prior.hp - next.hp);
+      for (const event of after.events.outbox.slice(before.events.outbox.length)) {
+        if (event.kind === 'ACTION_RESOLVED' && event.payload.actorId === id) {
+          this.sortie.sp += Number(event.payload.spCost ?? 0);
+        }
+      }
+    });
+  }
+}
+
+function start(seed: number, candidate?: OpeningBalanceCandidate) {
+  return new MatrixRun(createNecromanceGame({
+    seed, worldId: 'OPENING_BALANCE_' + seed, rulesetVersion: openingBalanceTargets.A.version,
+  }), candidate, 'reactive');
+}
+
+type Capture = { save: NecromanceSave; purchases: MatrixRun['purchases'] };
+export function reachOpeningBattleMatrix(seed: number, candidate?: OpeningBalanceCandidate) {
+  const checkpoints = new Map<string, Capture>();
+  const failures = new Map<string, { save: NecromanceSave; reason: string }>();
+  const entries = new Map<string, ReturnType<typeof openingGrowth>>();
+  const key = (id: string, gear: Gear) => id + '/' + gear;
+  function capture(run: MatrixRun, id: string) {
+    const spec = openingBattleMatrix.find(spec => spec.definitionId === id);
+    const board = getNecromanceOpeningBoard(run.save);
+    const version = spec?.area === 'A' ? openingBalanceTargets.A.version
+      : run.gear === 'current-ui' ? NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION : openingBalanceTargets.B.version;
+    if (!spec || spec.area !== run.area || board?.areaId !== spec.areaId ||
+        board.boardVersion !== spec.boardVersion || board.current !== spec.tile || run.save.rules.rulesetVersion !== version) {
+      throw new Error('Unexpected matrix checkpoint ' + id);
+    }
+    const checkpoint = key(id, run.gear);
+    if (!checkpoints.has(checkpoint)) checkpoints.set(checkpoint, { save: run.save, purchases: [...run.purchases] });
+  }
+  function fork(parent: MatrixRun, gear = parent.gear, targetId?: string) {
+    const run = new MatrixRun(parent.save, candidate, 'reactive', (run, id) => {
+      if (targetId === undefined || id === targetId) capture(run, id);
+    });
+    run.area = parent.area;
+    run.gear = gear;
+    run.purchases = [...parent.purchases];
+    run.awards = [...parent.awards];
+    return run;
+  }
+  function attempt(run: MatrixRun, ids: string[], fn: () => void) {
+    try { fn(); }
+    catch (error) {
+      for (const id of ids) {
+        const checkpoint = key(id, run.gear);
+        if (!checkpoints.has(checkpoint)) failures.set(checkpoint, { save: run.save, reason: String(error) });
+      }
+    }
+  }
+  const ids = (area: Area) => openingBattleMatrix.filter(spec => spec.area === area).map(spec => spec.definitionId);
+  const base = fork(start(seed, candidate));
+  attempt(base, ids('A'), () => {
+    prepareCollapsedRoad(base);
+    reachGuardian(base, () => {
+      for (const request of [necromanceOpeningRequestRules, necromanceBarracksHuntRules]) {
+        const branch = fork(base, base.gear, request.encounter.id);
+        attempt(branch, [request.encounter.id], () => {
+          branch.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: request.id });
+          branch.prepare();
+          branch.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+          branch.step('wolf');
+          branch.clear();
+          branch.step('refuge');
+          branch.send({ kind: 'RECOVER' });
+          branch.step(request === necromanceBarracksHuntRules ? 'barracks' : 'canal');
+          if (branch.save.combat && branch.save.combat.phase !== 'SETTLED') branch.clear();
+          branch.step(request.tileId);
+        });
+      }
+    });
+    base.clear();
+    base.step('exit');
+  });
+  if (base.enterGrowth) entries.set('A/current-ui', base.enterGrowth);
+  for (const gear of ['current-ui', 'zero', 'standard'] as const) {
+    const run = fork(base, gear);
+    attempt(run, openingAreas.slice(1).flatMap(ids), () => {
+      if (gear !== 'current-ui') run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: openingBalanceTargets.B.version });
+      run.prepare();
+      if (gear === 'standard') run.purchases.push(upgrade(run, 'WEAPON', 1), upgrade(run, 'BODY', 1));
+      run.area = 'B';
+      run.enterGrowth = undefined;
+    run.heroHp.length = 0;
+    run.medicineOpportunities.length = 0;
+      clearOldSluiceV2(run, () => {
+        const branch = fork(run);
+        attempt(branch, ['NBO_ENCOUNTER_SLUICE_SHELL'], () => branch.step('sluice_shell_nest'));
+      });
+      entries.set('B/' + gear, run.enterGrowth!);
+      run.step('sluice_boss');
+      run.clear();
+      run.step('sluice_exit');
+      run.area = 'C';
+      run.enterGrowth = undefined;
+    run.heroHp.length = 0;
+    run.medicineOpportunities.length = 0;
+      clearGuardhouse(run, () => {
+        const branch = fork(run);
+        attempt(branch, ['NBO_ENCOUNTER_GUARDHOUSE_WISP'], () => branch.step('guardhouse_narrow_alley'));
+      });
+      entries.set('C/' + gear, run.enterGrowth!);
+      if (gear === 'standard') run.purchases.push(upgrade(run, 'WEAPON', 2));
+      run.area = 'D';
+      run.enterGrowth = undefined;
+    run.heroHp.length = 0;
+    run.medicineOpportunities.length = 0;
+      reachBellTower(run);
+      entries.set('D/' + gear, run.enterGrowth!);
+      run.step('c_boss');
+    });
+    if (run.enterGrowth) entries.set(run.area + '/' + gear, run.enterGrowth);
+  }
+  return { checkpoints, failures, entries };
+}
+
+export function runOpeningSegments(seed: number, policy: OpeningBalancePolicy, gear: Gear, candidate?: OpeningBalanceCandidate) {
+  const run = new MatrixRun(start(seed, candidate).save, candidate, policy, undefined, true);
+  const results = [];
+  for (const area of openingAreas) {
+    run.sorties.length = 0;
+    run.enterGrowth = undefined;
+    run.heroHp.length = 0;
+    run.medicineOpportunities.length = 0;
+    const firstEvent = run.save.events.nextSeq;
+    let outcome = 'VICTORY', reason: string | undefined;
+    try {
+      if (area === 'A') {
+        prepareCollapsedRoad(run);
+        reachGuardian(run);
+        run.clear();
+        run.step('exit');
+      } else if (area === 'B') {
+        if (gear !== 'current-ui') run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: openingBalanceTargets.B.version });
+        run.prepare();
+        if (gear === 'standard') run.purchases.push(upgrade(run, 'WEAPON', 1), upgrade(run, 'BODY', 1));
+        clearOldSluiceV2(run);
+        run.step('sluice_boss');
+        run.clear();
+        run.step('sluice_exit');
+      } else if (area === 'C') {
+        clearGuardhouse(run);
+      } else {
+        if (gear === 'standard') run.purchases.push(upgrade(run, 'WEAPON', 2));
+        reachBellTower(run);
+        run.step('c_boss');
+        run.clear();
+        run.step('c_exit');
+      }
+    } catch (error) {
+      reason = String(error);
+      outcome = /^Error: Route battle ended with (DEFEAT|RETREAT|ABORT) at /.exec(reason)?.[1] ?? 'ERROR';
+    }
+    const medicine = run.save.events.outbox.filter(e => e.seq >= firstEvent && e.kind === 'WORLD_MEDICINE_USED');
+    const hpLossContributionBySource: Record<string, number> = {};
+    for (const row of run.heroHp) {
+      if (row.maxHp === null) continue;
+      for (const change of row.changes) {
+        if (change.delta < 0 && change.source !== 'equipmentAdjustment') {
+          hpLossContributionBySource[change.source] = (hpLossContributionBySource[change.source] ?? 0) - change.delta / row.maxHp;
+        }
+      }
+    }
+    const spContribution = run.sorties.reduce((sum, s) => sum + s.sp / s.maxSp, 0);
+    results.push({
+      seed, policy, gear, area, outcome, reason, started: run.sorties.length > 0, entry: run.enterGrowth as ReturnType<typeof openingGrowth> | undefined,
+      sorties: [...run.sorties], attrition: run.sorties.reduce((sum, s) => sum + s.hp / s.maxHp + s.sp / s.maxSp, 0),
+      medicine: medicine.length, restored: medicine.reduce((sum, e) => sum + Number(e.payload.restored), 0),
+      purchases: [...run.purchases],
+      instrumentation: {
+        heroHp: [...run.heroHp], hpLossContributionBySource,
+        spContribution,
+        measuredAttrition: Object.values(hpLossContributionBySource).reduce((sum, contribution) => sum + contribution, spContribution),
+        medicineOpportunities: [...run.medicineOpportunities], medicineUses: medicine.length,
+      },
+    });
+    if (outcome !== 'VICTORY') break;
+  }
+  return results;
+}

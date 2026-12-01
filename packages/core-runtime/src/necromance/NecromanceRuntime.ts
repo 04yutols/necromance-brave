@@ -1,3 +1,4 @@
+import { withOpeningBalanceCommand, openingBalanceCandidateFor, type OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
 import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperation } from './NecromanceRegionalRuntime.js';
 import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, initializeNecromanceWorldFactions, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
@@ -127,7 +128,7 @@ function validateCommand(c: Command) {
   }
   for (const [k, v] of Object.entries(c.operation)) if (k.endsWith('Id')) identifier(v);
 }
-export function applyNecromanceCommand(state: NecromanceSave, command: Command): { save: NecromanceSave; result: CommandResult } {
+export function applyNecromanceCommand(state: NecromanceSave, command: Command, candidate?: OpeningBalanceCandidate): { save: NecromanceSave; result: CommandResult } {
   validateCommand(command);
   const prior = state.receipts.byProducer[command.producerId];
   const inputDigest = digest(command), existing = prior?.entries[String(command.actionSeq)];
@@ -140,7 +141,8 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command):
   if (state.receipts.commands.some(c => c.commandId === command.commandId)) fail('ID_CONFLICT');
   if (command.expectedRevision !== state.revision) fail('REVISION_CONFLICT');
   const s = structuredClone(state), firstEvent = s.events.nextSeq;
-  resolveOperation(s, command);
+  if (candidate) withOpeningBalanceCommand(s, candidate, () => resolveOperation(s, command));
+  else resolveOperation(s, command);
   if (hasOpeningRuntime(s)) observeOpeningOperation(s, command);
   if (s.campaign) observeCampaignOperation(s, command);
   if (s.regional) observeRegionalOperation(s, command);
@@ -317,7 +319,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       s.inventory.wallet.researchRemnants -= cost.remnants;
       const upgraded = NecromanceEquipmentRules.buildItem({
         id: item.id, slot: item.slot, archetype: item.archetype, rarity: item.rarity, depth: item.depth, plusLevel: cost.nextPlusLevel,
-      });
+      }, openingBalanceCandidateFor(s)?.diff.commonStepBps);
       eq.items[idx] = upgraded;
       if (wasFullHp) heroRes.hp = actorStats(s, hero).maxHp;
       emitNecromanceEvent(s, c, 'EQUIPMENT_UPGRADED', { ownerId: hero, itemId: upgraded.id, slot: upgraded.slot, plusLevel: upgraded.plusLevel, colSpent: cost.col, remnantsSpent: cost.remnants });
