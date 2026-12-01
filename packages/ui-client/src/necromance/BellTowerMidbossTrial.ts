@@ -394,12 +394,35 @@ type SnapshotInspection =
   | { readonly kind: 'INVALID'; readonly reason: InvalidSnapshotReason }
   | { readonly kind: 'VALID'; readonly raw: string; readonly preset: PresetId; readonly save: NecromanceSave };
 
+const LEGACY_326_PRODUCER_ID = 'OPENING_UI';
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function hasExactKeys(obj: Record<string, unknown>, expectedSortedKeys: readonly string[]): boolean {
+  const keys = Object.keys(obj);
+  if (keys.length !== expectedSortedKeys.length) return false;
+  keys.sort();
+  return expectedSortedKeys.every((key, index) => keys[index] === key);
+}
+
+/**
+ * 旧試作（git commit 326ecb7）が sessionStorage へ書き出していた保存形式かを厳密に判定する。
+ *
+ * 326ecb7 時点の実装根拠:
+ * - 保存時は `JSON.stringify(encodeNecromanceSave(save))`（canonicalJson の二重JSON文字列）で保存。
+ * - 初期生成は `createNecromanceGame({ seed: 42, worldId: trialWorldIdFor(rulesetVersion), rulesetVersion })`
+ *   で `purpose` 未指定、`rulesetVersion` は試作 PRESETS の 2 種（いずれも schemaVersion 1.6.0）のみ。
+ * - 操作はすべて `openingCommand`（producerId: 'OPENING_UI'）経由で実行され、
+ *   Area 1〜3 クリア後に `OPENING_ENCOUNTER`（鐘守の怨霊）を必ず含む。
+ * - 現行 TRIAL 保存とのセーブ内容上の差異は `receipts.initial.purpose`（旧は欠如、現行は 'TRIAL'）のみ。
+ *   そのため `purpose: 'TRIAL'` を補った候補が `decodeNecromanceSave` の完全決定論リプレイ
+ *   （全トップレベルキー exact 検証・全コマンド再実行・canonicalJson 完全一致・番所クリア前提）を
+ *   通過することをもって、破損・偽造データではなく 326ecb7 実保存であることを一意に確認する。
+ */
 function isLegacy326Snapshot(parsed: unknown): boolean {
-  if (typeof parsed !== 'string') return false;
+  if (typeof parsed !== 'string' || parsed.length === 0) return false;
   let inner: unknown;
   try {
     inner = JSON.parse(parsed);
@@ -407,10 +430,18 @@ function isLegacy326Snapshot(parsed: unknown): boolean {
     return false;
   }
   if (!isPlainObject(inner)) return false;
+  try {
+    if (canonicalJson(inner) !== parsed) return false;
+  } catch {
+    return false;
+  }
   if (inner.kind !== 'NECROMANCE' || inner.schemaVersion !== '1.6.0') return false;
-  if (typeof inner.revision !== 'number' || !Number.isInteger(inner.revision) || inner.revision < 0) return false;
+  if (typeof inner.revision !== 'number' || !Number.isSafeInteger(inner.revision) || inner.revision <= 0) return false;
   if (typeof inner.worldId !== 'string') return false;
-  if (!isPlainObject(inner.receipts) || !isPlainObject(inner.receipts.initial) || !Array.isArray(inner.receipts.commands)) {
+  if (!isPlainObject(inner.receipts) || !hasExactKeys(inner.receipts, ['byProducer', 'commands', 'initial'])) {
+    return false;
+  }
+  if (!isPlainObject(inner.receipts.initial) || !hasExactKeys(inner.receipts.initial, ['rulesetVersion', 'seed', 'worldId'])) {
     return false;
   }
   const initial = inner.receipts.initial;
@@ -418,18 +449,46 @@ function isLegacy326Snapshot(parsed: unknown): boolean {
   const expectedWorldId = trialWorldIdFor(initial.rulesetVersion);
   if (initial.worldId !== expectedWorldId || inner.worldId !== expectedWorldId) return false;
   if (initial.seed !== 42) return false;
-  if (Object.hasOwn(initial, 'purpose')) return false;
-  return inner.receipts.commands.some(
-    cmd =>
-      isPlainObject(cmd) &&
-      isPlainObject(cmd.operation) &&
+  if (!isPlainObject(inner.receipts.byProducer) || !hasExactKeys(inner.receipts.byProducer, [LEGACY_326_PRODUCER_ID])) {
+    return false;
+  }
+  if (!Array.isArray(inner.receipts.commands) || inner.receipts.commands.length !== inner.revision) {
+    return false;
+  }
+  let hasBellEncounter = false;
+  for (const cmd of inner.receipts.commands) {
+    if (!isPlainObject(cmd) || cmd.producerId !== LEGACY_326_PRODUCER_ID || !isPlainObject(cmd.operation)) {
+      return false;
+    }
+    if (
       cmd.operation.kind === 'OPENING_ENCOUNTER' &&
-      cmd.operation.definitionId === necromanceBellTowerMidbossRules.encounter.id,
-  );
+      cmd.operation.definitionId === necromanceBellTowerMidbossRules.encounter.id
+    ) {
+      hasBellEncounter = true;
+    }
+  }
+  if (!hasBellEncounter) return false;
+
+  try {
+    const candidate = structuredClone(inner);
+    (candidate.receipts as Record<string, unknown>).initial = {
+      worldId: initial.worldId,
+      seed: initial.seed,
+      rulesetVersion: initial.rulesetVersion,
+      purpose: 'TRIAL',
+    };
+    decodeNecromanceSave(candidate);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function inspectStoredSnapshot(raw: string | null): SnapshotInspection {
-  if (!raw) return { kind: 'NONE' };
+  // 空文字列 ("") は未保存 (null) と同様に「保存なし (NONE)」として扱う。
+  // ブラウザ環境や手動クリアで空文字列が残った場合に破損扱いとせず、
+  // 再開ボタン無効・エラー案内なしの初期状態へ統一する意図。
+  if (raw === null || raw === '') return { kind: 'NONE' };
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);

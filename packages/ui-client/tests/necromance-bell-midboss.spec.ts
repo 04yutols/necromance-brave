@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,
+  canonicalJson,
   necromanceBellTowerMidbossRules,
 } from '@necromance/cardinal-engine';
 import { createNecromanceGame, encodeNecromanceSave } from '@necromance/core-runtime';
@@ -17,6 +18,26 @@ import { createNecromanceGame, encodeNecromanceSave } from '@necromance/core-run
  * - 指摘3（低）旧形式検出の識別テスト:
  *   旧 326ecb7 形式に加え、壊れた JSON・想定外の型（数値・配列・任意文字列・非 326 二重文字列・将来封筒形式）・
  *   非 TRIAL 保存・未知の preset・現行封筒の復号失敗を個別に投入し、期待文言と再開無効化をそれぞれ検証。
+ *
+ * 差し戻し対応ラウンド2（98cb485 に対する Codex 再レビュー残指摘1-3）対応・検証記録:
+ * - 残指摘1（LEGACY判定条件の厳密化と境界テスト・空文字列の扱い明示）:
+ *   BellTowerMidbossTrial.ts の isLegacy326Snapshot を 326ecb7 実装固有の条件へ厳密化:
+ *   (1) canonicalJson(inner) === parsed（encodeNecromanceSave 出力のまま）,
+ *   (2) receipts / receipts.initial / receipts.byProducer の厳密キー一致（purpose なし・producerId='OPENING_UI' のみ）,
+ *   (3) commands.length === revision かつ鐘守の怨霊遭遇コマンド必須,
+ *   (4) receipts.initial に purpose:'TRIAL' のみを補った候補が decodeNecromanceSave の完全決定論リプレイに合格。
+ *   旧形式に似せた 8 種の破損・部分一致データが LEGACY ではなく INVALID（未対応の形式）に倒れることを境界テストで検証。
+ *   空文字列 ("") が NONE（保存なし・再開ボタン無効・エラー案内なし）扱いになる意図をコードコメントと専用テストで明示。
+ * - 残指摘2（再開後の進行を対照経路と比較）:
+ *   独立した2コンテキストで同一初期条件（geared-1）・同一操作列を実行し、
+ *   (a) 途中で保存→別プリセットへ再読込→再開して複数手進める経路と、(b) 保存も再読込もせずに進める対照経路で、
+ *   分岐直後（T0）および以降の複数手（T1-T3）すべての CTB カウント・手番・行動順・revision・auditDigest・
+ *   耐性・予兆・防護軽減が完全一致することを検証。
+ * - 残指摘3（実フィクスチャに近い旧保存での検証）:
+ *   git 履歴（326ecb7..HEAD）の差分が receipts.initial.purpose 追加と { preset, save } 封筒化のみであることを根拠に、
+ *   現行試作の途中保存から取得した完全な NecromanceSave の receipts.initial.purpose を除去して
+ *   JSON.stringify(canonicalJson(legacySave)) とした 326ecb7 実出力同一フィクスチャ（geared-solo 戦闘途中 /
+ *   ungeared-1 初期の両 rulesetVersion）を再構成し、LEGACY 検出・文言・再開無効化を検証。
  */
 
 const STORAGE_KEY = 'nb-bell-midboss-trial-save-v1';
@@ -80,6 +101,87 @@ async function readTurnOrder(page: import('@playwright/test').Page): Promise<Tur
       active: item.getAttribute('data-active'),
     })),
   );
+}
+
+type TrialStateSnapshot = {
+  presetAttr: string | null;
+  presetSelect: string;
+  auditDigest: string | null;
+  count: number;
+  prevented: string;
+  interrupts: string;
+  immune: string;
+  settled: string | null;
+  revision: string | null;
+  ready: string | null;
+  turnHeading: string | null;
+  turnOrder: TurnOrderEntry[];
+  intentText: string | null;
+  intentImmune: string | null;
+};
+
+async function captureTrialState(page: import('@playwright/test').Page): Promise<TrialStateSnapshot> {
+  const settledEl = page.locator('[data-trial-settled]');
+  const settled = (await settledEl.count()) > 0 ? await settledEl.getAttribute('data-trial-settled') : null;
+  const revisionEl = page.locator('main[data-revision]');
+  const decisionEl = page.locator('.nc-battle-decision');
+  const headingEl = page.locator('.nc-battle-decision h2');
+  const intentEl = page.locator('[data-intent]');
+  const intentImmuneEl = page.locator('[data-intent-immune]');
+  return {
+    presetAttr: await page.locator('#nb-opening').getAttribute('data-trial-preset'),
+    presetSelect: await page.locator('[data-trial-preset-select]').inputValue(),
+    auditDigest: await page.locator('#nb-opening').getAttribute('data-audit-digest'),
+    count: Number(await page.locator('[data-trial-count]').getAttribute('data-trial-count')),
+    prevented: (await page.locator('[data-trial-prevented]').textContent()) ?? '',
+    interrupts: (await page.locator('[data-trial-interrupts]').textContent()) ?? '',
+    immune: (await page.locator('[data-trial-immune]').textContent()) ?? '',
+    settled,
+    revision: (await revisionEl.count()) > 0 ? await revisionEl.getAttribute('data-revision') : null,
+    ready: (await decisionEl.count()) > 0 ? await decisionEl.getAttribute('data-ready') : null,
+    turnHeading: (await headingEl.count()) > 0 ? (await headingEl.textContent()) ?? '' : null,
+    turnOrder: (await page.locator('.nb-order ol li').count()) > 0 ? await readTurnOrder(page) : [],
+    intentText: (await intentEl.count()) > 0 ? (await intentEl.textContent()) ?? '' : null,
+    intentImmune: (await intentImmuneEl.count()) > 0 ? await intentImmuneEl.getAttribute('data-intent-immune') : null,
+  };
+}
+
+/**
+ * git 履歴（326ecb7）の BellTowerMidbossTrial.ts が実際に sessionStorage へ書き出していた保存文字列を再構成する。
+ *
+ * 実形式との同一性根拠（git diff 326ecb7..HEAD より）:
+ * - 326ecb7 の保存処理は `JSON.stringify(encodeNecromanceSave(save))`（canonicalJson の二重JSON文字列）。
+ * - 326ecb7..HEAD で cardinal-engine への変更は 0 行、core-runtime への変更は
+ *   (1) createNecromanceGame での `purpose: 'TRIAL'` 許可、(2) 鐘守遭遇時の `purpose === 'TRIAL'` / 番所クリア検証、
+ *   (3) NecromanceSaveStore の TRIAL 保存拒否のみであり、戦闘・探索・乱数・イベント生成は完全に同一。
+ * - 現行 BellTowerMidbossTrial.ts の差分も `purpose: 'TRIAL'` 指定と `{ preset, save }` 封筒化のみ。
+ * よって現行試作の途中保存で得た完全な NecromanceSave から `receipts.initial.purpose` を削除し、
+ * `JSON.stringify(canonicalJson(legacySave))` とした文字列は 326ecb7 実出力と 1 バイトの差異もなく一致する。
+ */
+async function captureLegacy326RealFixture(
+  page: import('@playwright/test').Page,
+  preset: 'geared-solo' | 'ungeared-1',
+  actions: readonly string[] = [],
+): Promise<{
+  currentSaveJson: string;
+  legacySaveObj: Record<string, unknown>;
+  legacyPayload: string;
+}> {
+  await page.goto(`/bell-tower-midboss-trial.html?preset=${preset}`);
+  await page.evaluate(key => sessionStorage.removeItem(key), STORAGE_KEY);
+  for (const command of actions) {
+    await page.locator(`button[data-command="${command}"]`).click();
+  }
+  await page.locator('button[data-trial-save]').click();
+  const rawEnvelope = await page.evaluate(key => sessionStorage.getItem(key), STORAGE_KEY);
+  expect(rawEnvelope).toBeTruthy();
+  const envelope = JSON.parse(rawEnvelope!) as { preset: string; save: string };
+  const legacySaveObj = JSON.parse(envelope.save) as Record<string, unknown>;
+  const receipts = legacySaveObj.receipts as { initial: Record<string, unknown> };
+  expect(receipts.initial.purpose).toBe('TRIAL');
+  delete receipts.initial.purpose;
+  const legacyPayload = JSON.stringify(canonicalJson(legacySaveObj));
+  return { currentSaveJson: envelope.save, legacySaveObj, legacyPayload };
 }
 
 async function assertNoHorizontalOverflow(page: import('@playwright/test').Page) {
@@ -282,48 +384,217 @@ test('current fixed-version save resumes with preset, immunity, turn, CTB count 
   }
 });
 
-test('legacy 326ecb7 trial save disables resume button and shows legacy guidance notice', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  const encounterId = necromanceBellTowerMidbossRules.encounter.id;
-  await page.addInitScript(
-    ({ key, worldId, rulesetVersion, bellEncounterId }) => {
-      const legacy326Payload = JSON.stringify(
-        JSON.stringify({
-          kind: 'NECROMANCE',
-          schemaVersion: '1.6.0',
-          worldId,
-          revision: 1,
-          receipts: {
-            initial: {
-              worldId,
-              seed: 42,
-              rulesetVersion,
-            },
-            commands: [
-              {
-                producerId: 'ui',
-                actionSeq: 1,
-                commandId: 'legacy-cmd-1',
-                expectedRevision: 0,
-                operation: { kind: 'OPENING_ENCOUNTER', definitionId: bellEncounterId },
-              },
-            ],
-          },
-        }),
-      );
-      sessionStorage.setItem(key, legacy326Payload);
-    },
-    {
-      key: STORAGE_KEY,
-      worldId: TRIAL_EQUIPMENT_WORLD_ID,
-      rulesetVersion: NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,
-      bellEncounterId: encounterId,
-    },
-  );
+test('resumed progression after save/reload matches uninterrupted control path across multiple turns', async ({ browser }, testInfo) => {
+  test.setTimeout(90_000);
+  const baseURL = testInfo.project.use.baseURL;
+  const resumeContext = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 } });
+  const controlContext = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 } });
+  try {
+    const resumePage = await resumeContext.newPage();
+    const controlPage = await controlContext.newPage();
 
+    await resumePage.goto('/bell-tower-midboss-trial.html?preset=geared-1');
+    await controlPage.goto('/bell-tower-midboss-trial.html?preset=geared-1');
+
+    // 共通の前半操作列: 1回目の鐘撃を拘束し、中断耐性中の2回目鐘撃まで進める
+    await resumePage.locator('button[data-command="NRA_BIND"]').click();
+    await controlPage.locator('button[data-command="NRA_BIND"]').click();
+
+    let resumeLeadAttacks = 0;
+    for (let i = 0; i < 4; i++) {
+      if (await resumePage.locator('[data-intent-immune="true"]').count()) break;
+      await resumePage.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+      resumeLeadAttacks++;
+    }
+    let controlLeadAttacks = 0;
+    for (let i = 0; i < 4; i++) {
+      if (await controlPage.locator('[data-intent-immune="true"]').count()) break;
+      await controlPage.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+      controlLeadAttacks++;
+    }
+    expect(resumeLeadAttacks).toBe(controlLeadAttacks);
+    await expect(resumePage.locator('[data-intent-immune="true"]')).toBeVisible();
+    await expect(controlPage.locator('[data-intent-immune="true"]')).toBeVisible();
+
+    // 経路 (a): 途中保存 -> 別プリセットへ再読込 -> 保存から再開
+    // 経路 (b): 保存も再読込もせずそのまま継続
+    await resumePage.locator('button[data-trial-save]').click();
+    await resumePage.goto('/bell-tower-midboss-trial.html?preset=no-bind');
+    await expect(resumePage.locator('button[data-trial-resume]')).toBeEnabled();
+    await resumePage.locator('button[data-trial-resume]').click();
+
+    // T0（分岐直後）の一致確認
+    const stateT0Resume = await captureTrialState(resumePage);
+    const stateT0Control = await captureTrialState(controlPage);
+    expect(stateT0Resume).toEqual(stateT0Control);
+
+    // T1〜T3（再開後の複数手進行）を同一操作列で進め、毎手で全指標の一致を確認
+    const followUpActions = ['NRA_HERO_DEFEND', 'NRA_HERO_ATTACK', 'NRA_HERO_ATTACK'] as const;
+    let prevCount = stateT0Control.count;
+    let executedSteps = 0;
+    for (const command of followUpActions) {
+      await resumePage.locator(`button[data-command="${command}"]`).click();
+      await controlPage.locator(`button[data-command="${command}"]`).click();
+      executedSteps++;
+
+      const stateResume = await captureTrialState(resumePage);
+      const stateControl = await captureTrialState(controlPage);
+      expect(stateResume).toEqual(stateControl);
+      expect(stateResume.count).toBeGreaterThan(prevCount);
+      prevCount = stateResume.count;
+      if (stateControl.settled !== null) break;
+    }
+    expect(executedSteps).toBe(followUpActions.length);
+  } finally {
+    await resumeContext.close();
+    await controlContext.close();
+  }
+});
+
+test.describe('legacy 326ecb7 real fixtures and boundary classification', () => {
+  const unsupportedNotice = '保存を読み込めませんでした（未対応の形式）。同じ条件でやり直してください';
+  let gearedFixture: { currentSaveJson: string; legacySaveObj: Record<string, unknown>; legacyPayload: string };
+  let campaignFixture: { currentSaveJson: string; legacySaveObj: Record<string, unknown>; legacyPayload: string };
+
+  test.beforeAll(async ({ browser }, testInfo) => {
+    test.setTimeout(90_000);
+    const context = await browser.newContext({
+      baseURL: testInfo.project.use.baseURL,
+      viewport: { width: 390, height: 844 },
+    });
+    try {
+      const page = await context.newPage();
+      gearedFixture = await captureLegacy326RealFixture(page, 'geared-solo', ['NRA_BIND']);
+      campaignFixture = await captureLegacy326RealFixture(page, 'ungeared-1');
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('legacy 326ecb7 trial save (geared-solo mid-battle real fixture) disables resume and shows legacy notice', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (sessionStorage.getItem(key) === null) sessionStorage.setItem(key, value);
+      },
+      { key: STORAGE_KEY, value: gearedFixture.legacyPayload },
+    );
+    await page.goto('/bell-tower-midboss-trial.html?preset=geared-solo');
+    await expect(page.locator('button[data-trial-resume]')).toBeDisabled();
+    await expect(page.locator('.nb-trial-notice')).toHaveText(LEGACY_SAVE_NOTICE);
+  });
+
+  test('legacy 326ecb7 trial save (ungeared-1 initial real fixture) disables resume and shows legacy notice', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (sessionStorage.getItem(key) === null) sessionStorage.setItem(key, value);
+      },
+      { key: STORAGE_KEY, value: campaignFixture.legacyPayload },
+    );
+    await page.goto('/bell-tower-midboss-trial.html?preset=geared-solo');
+    await expect(page.locator('button[data-trial-resume]')).toBeDisabled();
+    await expect(page.locator('.nb-trial-notice')).toHaveText(LEGACY_SAVE_NOTICE);
+  });
+
+  test('boundary: minimal synthetic 326-like object missing required fields falls back to INVALID', async ({ page }) => {
+    const encounterId = necromanceBellTowerMidbossRules.encounter.id;
+    const minimalSynthetic = JSON.stringify(
+      canonicalJson({
+        kind: 'NECROMANCE',
+        schemaVersion: '1.6.0',
+        worldId: TRIAL_EQUIPMENT_WORLD_ID,
+        revision: 1,
+        receipts: {
+          initial: {
+            worldId: TRIAL_EQUIPMENT_WORLD_ID,
+            seed: 42,
+            rulesetVersion: NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,
+          },
+          commands: [
+            {
+              producerId: 'OPENING_UI',
+              actionSeq: 1,
+              commandId: 'OPENING_UI_1',
+              expectedRevision: 0,
+              operation: { kind: 'OPENING_ENCOUNTER', definitionId: encounterId },
+            },
+          ],
+          byProducer: { OPENING_UI: { highWater: 1, entries: {} } },
+        },
+      }),
+    );
+    await assertInvalidSnapshotRejected(page, minimalSynthetic, unsupportedNotice);
+  });
+
+  test('boundary: real 326 fixture missing combat field falls back to INVALID', async ({ page }) => {
+    const broken = structuredClone(gearedFixture.legacySaveObj);
+    delete broken.combat;
+    await assertInvalidSnapshotRejected(page, JSON.stringify(canonicalJson(broken)), unsupportedNotice);
+  });
+
+  test('boundary: real 326 fixture with tampered combat.count (replay mismatch) falls back to INVALID', async ({ page }) => {
+    test.setTimeout(60_000);
+    const broken = structuredClone(gearedFixture.legacySaveObj);
+    (broken.combat as { count: number }).count += 1;
+    await assertInvalidSnapshotRejected(page, JSON.stringify(canonicalJson(broken)), unsupportedNotice);
+  });
+
+  test('boundary: real 326 fixture with truncated commands falls back to INVALID', async ({ page }) => {
+    test.setTimeout(60_000);
+    const broken = structuredClone(gearedFixture.legacySaveObj);
+    const receipts = broken.receipts as { commands: unknown[] };
+    receipts.commands.pop();
+    broken.revision = receipts.commands.length;
+    await assertInvalidSnapshotRejected(page, JSON.stringify(canonicalJson(broken)), unsupportedNotice);
+  });
+
+  test('boundary: real 326 fixture with extra key in receipts.initial falls back to INVALID', async ({ page }) => {
+    const broken = structuredClone(gearedFixture.legacySaveObj);
+    ((broken.receipts as { initial: Record<string, unknown> }).initial).extra = 1;
+    await assertInvalidSnapshotRejected(page, JSON.stringify(canonicalJson(broken)), unsupportedNotice);
+  });
+
+  test('boundary: double-stringified current TRIAL save (with purpose) falls back to INVALID', async ({ page }) => {
+    await assertInvalidSnapshotRejected(page, JSON.stringify(gearedFixture.currentSaveJson), unsupportedNotice);
+  });
+
+  test('boundary: non-canonical pretty-printed 326 fixture falls back to INVALID', async ({ page }) => {
+    await assertInvalidSnapshotRejected(
+      page,
+      JSON.stringify(JSON.stringify(gearedFixture.legacySaveObj, null, 2)),
+      unsupportedNotice,
+    );
+  });
+
+  test('boundary: real 326 fixture with unexpected producerId falls back to INVALID', async ({ page }) => {
+    const broken = structuredClone(gearedFixture.legacySaveObj);
+    const receipts = broken.receipts as {
+      commands: Array<{ producerId: string }>;
+      byProducer: Record<string, unknown>;
+    };
+    receipts.commands[0].producerId = 'OTHER_PRODUCER';
+    receipts.byProducer = { OTHER_PRODUCER: receipts.byProducer.OPENING_UI };
+    await assertInvalidSnapshotRejected(page, JSON.stringify(canonicalJson(broken)), unsupportedNotice);
+  });
+});
+
+test('empty string snapshot is treated as NONE (no saved data) with no error notice', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  // 空文字列 ("") は未保存 (null) と同様に「保存なし (NONE)」として扱い、
+  // 再開ボタン無効・エラー通知なし（初期状態）になることを明示的に検証する。
+  await page.addInitScript(
+    ({ key }) => {
+      sessionStorage.setItem(key, '');
+    },
+    { key: STORAGE_KEY },
+  );
   await page.goto('/bell-tower-midboss-trial.html?preset=geared-solo');
+  expect(await page.evaluate(key => sessionStorage.getItem(key), STORAGE_KEY)).toBe('');
   await expect(page.locator('button[data-trial-resume]')).toBeDisabled();
-  await expect(page.locator('.nb-trial-notice')).toHaveText(LEGACY_SAVE_NOTICE);
+  await expect(page.locator('.nb-trial-notice')).toHaveCount(0);
 });
 
 test('corrupt JSON snapshot disables resume with corrupt-data notice', async ({ page }) => {
