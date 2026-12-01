@@ -16,4 +16,5 @@ export default defineConfig(({mode})=>({define:{__BUILD_COMMIT__:JSON.stringify(
   loadoutQualityLab: fileURLToPath(new URL('./loadout-quality-lab.html', import.meta.url)),
   necromanceDisplay: fileURLToPath(new URL('./necromance-display.html', import.meta.url)),
   necromanceTactics: fileURLToPath(new URL('./necromance-tactics.html', import.meta.url)),
+  bellTowerMidbossTrial: fileURLToPath(new URL('./bell-tower-midboss-trial.html', import.meta.url)),
 } } } }));

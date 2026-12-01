@@ -247,14 +247,20 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
   if (!ctrl.enemyIntent) {
     const rng = new SeededPRNG(s.identity.prngStates.combat), rescue = b.participants.find(p => p.role === 'RESCUE');
     const targets = b.participants.filter(p => p.role !== 'ENEMY' && alive(s, p.id)).sort((a, z) => a.tieKey - z.tieKey);
-    const target = rescue ?? targets[rng.nextInt(0, targets.length - 1)];
-    const openingWindup = actor.opportunitySeq === 1 && openingEncounterCombatRules(s, s.story?.encounters[b.encounterId]?.definitionId)?.firstAttackWindup;
-    const heavy = openingWindup || b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0;
+    const tuning = openingEncounterCombatRules(s, s.story?.encounters[b.encounterId]?.definitionId);
+    const firstHero = actor.opportunitySeq === 1 && tuning?.firstIntentTarget === 'PROTAGONIST'
+      ? targets.find(p => p.role === 'PROTAGONIST') : undefined;
+    const target = rescue ?? firstHero ?? targets[rng.nextInt(0, targets.length - 1)];
+    const openingWindup = actor.opportunitySeq === 1 && tuning?.firstAttackWindup;
+    const patternAction = tuning?.actionPattern?.length
+      ? tuning.actionPattern[(actor.opportunitySeq - 1) % tuning.actionPattern.length] : undefined;
+    const heavy = patternAction ? patternAction === 'HEAVY' : (openingWindup || b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0);
     const kind = ctrl.hazard !== 'NONE' && actor.opportunitySeq % 2 === 1 ? 'HEX' : 'HEAVY';
     s.identity.prngStates.combat = rng.getState();
     if (heavy || kind === 'HEX') {
       const commanderIntervenes = b.storyActor?.commanderIntervened === false;
-      const resolveAt = b.count + C.windupCounts + (commanderIntervenes ? C.bindDelay : 0);
+      const windup = tuning?.windupCounts ?? C.windupCounts;
+      const resolveAt = b.count + windup + (commanderIntervenes ? C.bindDelay : 0);
       ctrl.enemyIntent = { kind, targetId: target.id, resolveAt }; actor.nextAt = resolveAt;
       emit(s, c, 'ENEMY_PREPARED', { actorId: actor.id, ...ctrl.enemyIntent });
       if (commanderIntervenes) {
