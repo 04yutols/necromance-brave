@@ -1,0 +1,74 @@
+import { executionTuning, hasNecromanceEquipmentSystem, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
+import { abilityUnavailable, actorStats18, resolveNecromanceHitDamage } from '@necromance/core-runtime';
+import type { NecromanceSave, Operation } from '@necromance/core-runtime';
+
+export const openingBalancePolicies = ['spam', 'skill', 'reactive'] as const;
+export type OpeningBalancePolicy = typeof openingBalancePolicies[number];
+
+// DisplayBattle shows the enemy's HP, species name and location/depth. The
+// species ID backs that name. Published encounter rules give the same defense
+// for NORMAL and ELITE at this depth, independent of encounter HP/ATK tuning.
+// Using the larger value also remains conservative if rank defense diverges.
+function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean) {
+  const battle = s.combat!;
+  const { rulesetVersion } = s.rules;
+  const { speciesId } = battle.definition;
+  const defense = Math.max(...(['NORMAL', 'ELITE'] as const)
+    .map(rank => R.encounter(battle.depth, speciesId, rank, undefined, rulesetVersion).def));
+
+  // Reconstruct the hero's offense and critical stats from their own equipment,
+  // growth and link allocation (preparation UI), plus the basic ability rules.
+  // Ignore any hidden positive support. These encounters have no enemy guard
+  // action, and friendly guard skills cannot target enemies (NecromanceCombat).
+  // The basic action uses KEEP, so binding release does not modify its power.
+  const basic = F.calculateAbility('NRA_HERO_ATTACK', s.progression, s.inventory.weapon.depth);
+  const stats = hasNecromanceEquipmentSystem(rulesetVersion) ? actorStats18(s, s.identity.protagonistId) : undefined;
+  const power = stats ? Math.floor(stats.patk * basic.potencyBps / 10000) : basic.rawPower;
+  const { damageMinBps, damageMaxBps } = executionTuning;
+  const critical = evaluateCritical ? stats : undefined;
+  const minimum = resolveNecromanceHitDamage(power, defense, damageMinBps, critical);
+  if (!critical || critical.critRateBps <= 0) return minimum;
+  // Damage is monotone within each branch. Also test the first noncritical roll.
+  const firstNoncritical = damageMinBps + Math.ceil(critical.critRateBps / 10);
+  return firstNoncritical > damageMaxBps ? minimum
+    : Math.min(minimum, resolveNecromanceHitDamage(power, defense, firstNoncritical, critical));
+}
+
+export function openingBalancePolicy(policy: OpeningBalancePolicy) {
+  let respondedTo: string | undefined;
+  return (s: NecromanceSave): Operation => {
+    const battle = s.combat!;
+    const control = battle.control!;
+    const hero = battle.participants.find(p => p.id === s.identity.protagonistId)!;
+    const enemy = battle.participants.find(p => p.role === 'ENEMY' && s.inventory.resourcesByOwner[p.id].hp > 0)!;
+    const attack = 'NRA_HERO_ATTACK';
+    const act = (abilityId: string, targetId = enemy.id): Operation => ({ kind: 'ACT', abilityId, targetId });
+    const legal = (abilityId: string, targetId = enemy.id) => !abilityUnavailable(s, hero.id, abilityId, targetId);
+    if (policy === 'spam') return act(attack);
+
+    const intent = control.enemyIntent;
+    if (policy === 'reactive' && intent && intent.resolveAt >= battle.count) {
+      const key = JSON.stringify(intent);
+      if (key !== respondedTo) {
+        if (battle.count >= control.interruptImmuneUntil && legal('NRA_BIND')) {
+          respondedTo = key;
+          return act('NRA_BIND');
+        }
+        const defense = intent.targetId === hero.id ? 'NRA_HERO_DEFEND' : 'NRA_HERO_GUARD';
+        const nextHeroAt = battle.count + R.wait(F.ability(defense).nextWait, hero.stats.agi);
+        const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
+        if ((!hasNecromanceEquipmentSystem(s.rules.rulesetVersion) || coversIntent) &&
+            !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(defense, intent.targetId)) {
+          respondedTo = key;
+          return act(defense, intent.targetId);
+        }
+      }
+    }
+    if (!legal('NRA_HERO_BREAK')) return act(attack);
+
+    // Keep the reactive control (also used on the route) on its original
+    // noncritical estimate so that only the skill-policy intervention changes.
+    const minimumHit = basicAttackEstimate(s, policy === 'skill');
+    return act(s.inventory.resourcesByOwner[enemy.id].hp <= minimumHit ? attack : 'NRA_HERO_BREAK');
+  };
+}
