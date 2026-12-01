@@ -408,18 +408,19 @@ function hasExactKeys(obj: Record<string, unknown>, expectedSortedKeys: readonly
 }
 
 /**
- * 旧試作（git commit 326ecb7）が sessionStorage へ書き出していた保存形式かを厳密に判定する。
+ * 旧試作（git commit 326ecb7）が sessionStorage へ書き出していた保存形式と整合するかを判定する。
  *
- * 326ecb7 時点の実装根拠:
+ * 326ecb7 時点の実装仕様:
  * - 保存時は `JSON.stringify(encodeNecromanceSave(save))`（canonicalJson の二重JSON文字列）で保存。
  * - 初期生成は `createNecromanceGame({ seed: 42, worldId: trialWorldIdFor(rulesetVersion), rulesetVersion })`
  *   で `purpose` 未指定、`rulesetVersion` は試作 PRESETS の 2 種（いずれも schemaVersion 1.6.0）のみ。
  * - 操作はすべて `openingCommand`（producerId: 'OPENING_UI'）経由で実行され、
  *   Area 1〜3 クリア後に `OPENING_ENCOUNTER`（鐘守の怨霊）を必ず含む。
- * - 現行 TRIAL 保存とのセーブ内容上の差異は `receipts.initial.purpose`（旧は欠如、現行は 'TRIAL'）のみ。
- *   そのため `purpose: 'TRIAL'` を補った候補が `decodeNecromanceSave` の完全決定論リプレイ
- *   （全トップレベルキー exact 検証・全コマンド再実行・canonicalJson 完全一致・番所クリア前提）を
- *   通過することをもって、破損・偽造データではなく 326ecb7 実保存であることを一意に確認する。
+ * - 現行 TRIAL 保存とのセーブ内容上の構造差は `receipts.initial.purpose`（旧は欠如、現行は 'TRIAL'）のみ。
+ *   そのため `purpose: 'TRIAL'` を補った候補が `decodeNecromanceSave` の決定論リプレイ
+ *   （全トップレベルキー検証・全コマンド再実行・canonicalJson 一致・番所クリア前提）を
+ *   通過することをもって、破損や不整合なデータではなく旧試作 326ecb7 形式と整合する保存データであることを確認する
+ *   （生成元を暗号学的に証明するものではなく、旧形式の仕様とリプレイ整合性を満たすかどうかの判定にとどまる）。
  */
 function isLegacy326Snapshot(parsed: unknown): boolean {
   if (typeof parsed !== 'string' || parsed.length === 0) return false;
