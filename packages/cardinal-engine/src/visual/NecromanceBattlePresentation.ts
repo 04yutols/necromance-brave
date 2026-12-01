@@ -3,7 +3,7 @@ import { NecromanceRules } from '../necromance/NecromanceRules.js';
 export const NECROMANCE_BATTLE_PRESENTATION_VERSION = 'nb-opening-presentation-1.0.0';
 
 type Role = 'PROTAGONIST' | 'UNDEAD' | 'ENEMY' | 'RESCUE';
-export type NecromanceSilhouette = 'hero' | 'demon' | 'wolf' | 'shell' | 'wisp' | 'guardian' | 'living' | 'unknown';
+export type NecromanceSilhouette = 'hero' | 'demon' | 'wolf' | 'shell' | 'wisp' | 'slime' | 'skeleton' | 'armor' | 'guardian' | 'living' | 'unknown';
 
 export function necromanceSilhouette(role: Role, speciesId: string | undefined, transformed = false): NecromanceSilhouette {
   if (role === 'PROTAGONIST') return transformed ? 'demon' : 'hero';
@@ -13,6 +13,9 @@ export function necromanceSilhouette(role: Role, speciesId: string | undefined, 
     case 'SKEL_WOLF': return 'wolf';
     case 'SKEL_INSECT': return 'shell';
     case 'SKEL_WRAITH': return 'wisp';
+    case 'SKEL_SLIME': return 'slime';
+    case 'SKEL_SKELETON': return 'skeleton';
+    case 'SKEL_ARMOR': return 'armor';
     default: return 'unknown';
   }
 }

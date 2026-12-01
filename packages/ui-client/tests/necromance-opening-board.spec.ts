@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
@@ -8,7 +8,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -264,7 +264,7 @@ for (const version of [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUN
   await page.reload();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const migrated = decodeNecromanceSave(await raw(page));
-  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
   expect(migrated.worldId).toBe(initial.worldId);
   expect(migrated.receipts.commands.slice(0, returned.receipts.commands.length)).toEqual(returned.receipts.commands);
   expect((await record(page)).archives).toEqual([expect.objectContaining({ raw: baseRaw })]);
@@ -557,8 +557,8 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   const medBefore2 = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_approach_east');
   const patrolBattle = await route(page, 'board-sluice_patrol');
-  expect(patrolBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'NORMAL', maxHp: 426, atk: 168 });
-  await expect(page.locator('[data-live-battle]')).toContainText('水路の怨霊 Lv.2');
+  expect(patrolBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SLIME', rank: 'NORMAL', maxHp: 575, atk: 116 });
+  await expect(page.locator('[data-live-battle]')).toContainText('水路の粘体 Lv.2');
   await endBattle();
 
   await route(page, 'board-sluice_intake');
@@ -612,7 +612,7 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await expect(sluiceBoard.locator('[data-route-choice="board-sluice_boss"]')).toBeVisible();
 
   const bossBattle = await route(page, 'board-sluice_boss');
-  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'ELITE', maxHp: 1163, atk: 204 });
+  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'ELITE', maxHp: 1163, atk: 244 });
   await expect(page.locator('[data-live-battle]')).toContainText('水門の怨霊騎士 Lv.2');
   await finish(page);
   await expect(sluiceBoard.locator('[data-district-clues]')).toHaveText('旧水門跡を突破');
@@ -904,7 +904,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
 
   const endBattle = async (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' = 'MATERIAL') => {
     await finish(page);
@@ -969,7 +969,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
 
   const ghBoard = page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' });
   await expect(ghBoard).toBeVisible();
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   await expect(ghBoard.locator('.nc-district-tile')).toHaveCount(13);
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('入口');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_tracks"]')).toHaveText('?');
@@ -980,7 +980,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   await route(page, 'board-guardhouse_tracks');
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('足跡');
   const wolfBattle = await route(page, 'board-guardhouse_watchpost');
-  expect(wolfBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WOLF', rank: 'NORMAL', maxHp: 490, atk: 173 });
+  expect(wolfBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WOLF', rank: 'NORMAL', maxHp: 442, atk: 173 });
   await expect(page.locator('[data-live-battle]')).toContainText('見張り場の狼獣 Lv.2');
   await endBattle('MATERIAL');
 
@@ -1047,9 +1047,9 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   await route(page, 'board-guardhouse_watchpost');
   await endBattle('MATERIAL');
   await route(page, 'board-guardhouse_courtyard');
-  const wispBattle = await route(page, 'board-guardhouse_narrow_alley');
-  expect(wispBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'NORMAL', maxHp: 496, atk: 181 });
-  await expect(page.locator('[data-live-battle]')).toContainText('番所通路の怨霊 Lv.3');
+  const skeletonBattle = await route(page, 'board-guardhouse_narrow_alley');
+  expect(skeletonBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SKELETON', rank: 'NORMAL', maxHp: 514, atk: 184 });
+  await expect(page.locator('[data-live-battle]')).toContainText('番所通路の骸骨剣士 Lv.3');
   await endBattle('MATERIAL');
   await route(page, 'board-guardhouse_locked_store');
   await expect(ghBoard.locator('[data-district-observation]')).toContainText('研究残滓を2個回収した');
@@ -1071,7 +1071,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   // Fight Boss at 390px
   await page.setViewportSize({ width: 390, height: 844 });
   const bossBattle = await route(page, 'board-guardhouse_boss');
-  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SHELL', rank: 'ELITE', maxHp: 1303, atk: 209 });
+  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SHELL', rank: 'ELITE', maxHp: 1480, atk: 209 });
   await expect(page.locator('[data-live-battle]')).toContainText('番所の重殻蟲 Lv.3');
   await finish(page);
   await expect(ghBoard.locator('[data-district-clues]')).toHaveText('旧市街の番所（仮）を突破');
@@ -1147,7 +1147,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   await page.reload();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const upgraded = await state(page);
-  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   expect(getNecromanceOldSluiceStatus(upgraded).cleared).toBe(true);
   expect(getNecromanceOldTownGuardhouseStatus(upgraded).available).toBe(true);
   await tab(page, 'explore').click();
@@ -1225,7 +1225,7 @@ test('legacy mid-sortie save right after defeating old sluice boss opens area 3 
   await expect(settlement).toBeVisible();
   await expect(settlement).toContainText('エリア突破');
   const afterReturn = await state(page);
-  expect(afterReturn.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect(afterReturn.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   expect(getNecromanceOldTownGuardhouseStatus(afterReturn).available).toBe(true);
   expect((await record(page)).archives.length).toBeGreaterThanOrEqual(1);
 
@@ -1324,7 +1324,7 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   const ghSettlement = page.locator('[data-return-settlement="OLD_TOWN_GUARDHOUSE"]');
   await expect(ghSettlement).toBeVisible();
   const upgraded = await state(page);
-  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   expect(getNecromanceBellTowerRuinsStatus(upgraded).available).toBe(true);
   await ghSettlement.locator('[data-result-go="home"]').click();
 
@@ -1442,7 +1442,9 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   await route(page, 'board-c_aidbox');
   await route(page, 'board-c_mid_plaza');
   await route(page, 'board-c_back_entrance');
-  await route(page, 'board-c_back_plaque2');
+  const backArmorBattle = await route(page, 'board-c_back_plaque2');
+  expect(backArmorBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_ARMOR', rank: 'NORMAL', maxHp: 844, atk: 201 });
+  await expect(page.locator('[data-live-battle]')).toContainText('回廊の重装鎧 Lv.3');
   await finish(page);
   await clearBody('MATERIAL');
   await expect(bellBoard.locator('[data-district-clues]')).toContainText('頂上開放 · 銘板 3 / 3');

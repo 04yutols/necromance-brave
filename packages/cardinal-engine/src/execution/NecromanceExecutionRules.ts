@@ -1,4 +1,4 @@
-import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION, NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_FINALE_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, campaignAwakeningRules, hasNecromanceStoryAwakening, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceCommanderStage, hasNecromanceEquipmentSystem, hasNecromanceWorldFactions, campaignCommanderRules, campaignFinaleRules, campaignThroneApproachRules, campaignCastleGateRules, campaignForestRules, campaignBasinRules, campaignGatewayRules, necromanceCampaignTravel, supportsNecromanceCampaignStage, campaignCityRules, campaignFortRules, campaignTempleRules, NECROMANCE_CAMPAIGN_ROUTE_VERSION, isNecromanceCampaignVersion, campaignEntryRules, campaignRouteRules, NecromanceCampaignPackage } from '../story/NecromanceCampaignPackage.js';
+import { NECROMANCE_CAMPAIGN_VERSION, NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NECROMANCE_CAMPAIGN_TEMPLE_VERSION, NECROMANCE_CAMPAIGN_BASIN_VERSION, NECROMANCE_CAMPAIGN_GATEWAY_VERSION, NECROMANCE_CAMPAIGN_FOREST_VERSION, NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION, NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION, NECROMANCE_CAMPAIGN_FINALE_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION, campaignAwakeningRules, hasNecromanceStoryAwakening, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceCommanderStage, hasNecromanceEquipmentSystem, hasNecromanceWorldFactions, campaignCommanderRules, campaignFinaleRules, campaignThroneApproachRules, campaignCastleGateRules, campaignForestRules, campaignBasinRules, campaignGatewayRules, necromanceCampaignTravel, supportsNecromanceCampaignStage, campaignCityRules, campaignFortRules, campaignTempleRules, NECROMANCE_CAMPAIGN_ROUTE_VERSION, isNecromanceCampaignVersion, campaignEntryRules, campaignRouteRules, NecromanceCampaignPackage } from '../story/NecromanceCampaignPackage.js';
 import { NecromanceEquipmentRules } from './NecromanceEquipmentRules.js';
 import { NECROMANCE_REGIONAL_VERSION, NecromanceRegionalRules } from './NecromanceRegionalRules.js';
 import { CardinalFloorScaler as Scaler } from '../scaling/CardinalFloorScaler.js';
@@ -8,7 +8,7 @@ import { necromanceAuditProfiles, necromanceAuditedCombatTuning } from './Necrom
 import { necromanceFormTuning } from './NecromanceFormRules.js';
 import { necromanceCombatTuning } from './NecromanceCombatRules.js';
 import { NECROMANCE_OPENING_VERSION, NecromanceOpeningRules } from './NecromanceOpeningRules.js';
-import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules, necromanceCanalRescueCombatRules, necromanceBarracksHuntRules, necromanceDistrictDiscoveryRules, necromanceOldSluiceAreaRules, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules } from './NecromanceOpeningBoardRules.js';
+import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules, necromanceCanalRescueCombatRules, necromanceBarracksHuntRules, necromanceDistrictDiscoveryRules, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, legacyOldSluiceAreaRules, legacyOldSluiceAreaRulesV2, legacyOldTownGuardhouseAreaRules, legacyBellTowerRuinsAreaRules } from './NecromanceOpeningBoardRules.js';
 import { NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } from './NecromanceAreaBoardRules.js';
 import { NECROMANCE_NARRATIVE_VERSION } from '../story/NecromanceStoryContract.js';
 import { NecromanceStoryPackage } from '../story/NecromanceStoryPackage.js';
@@ -16,11 +16,11 @@ import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import foundationProvenance from '../generated/necromance/provenance.json' with { type: 'json' };
 
-import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
+import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
 import { NecromanceSupplyRules } from '../world/NecromanceSupplyRules.js';
 
 export const NECROMANCE_EXECUTION_VERSION = 'NB-AUDIT-1.0.0';
-export const NECROMANCE_LATEST_EXECUTION_VERSION = NECROMANCE_OPENING_BELL_TOWER_VERSION;
+export const NECROMANCE_LATEST_EXECUTION_VERSION = NECROMANCE_OPENING_MONSTER_VARIETY_VERSION;
 // The existing default remains the version of the published NB2 combat audit.
 const publishedExecutionRegistry = { 'NB-ACQUISITION-1.0.0': ['LIFECYCLE', 'BASIC_ENCOUNTER'], 'NB-CTB-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB'], 'NB-FORM-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY'], 'NB-AUDIT-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'FORM_RUNTIME_AUDIT_LEARNING_ONLY', 'CONTROLLED_AUDIT_PROFILES'], 'NB-OPENING-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE'], 'NB-NARRATIVE-1.0.0': ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION'], [NECROMANCE_WORLD_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD'], [NECROMANCE_SUPPLY_CONTACT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'UNLEARNED_FORM_RUNTIME', 'OPENING_ROUTE_RESULTS_KNOWLEDGE', 'REGISTERED_STORY_PACKAGE_AND_PRESENTATION', 'SHARED_OPENING_WORLD', 'OPENING_SUPPLY_CONTACT'], [NECROMANCE_REGIONAL_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'REGIONAL_EXPEDITION_AUDIT_ONLY'], [NECROMANCE_CAMPAIGN_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY'], [NECROMANCE_CAMPAIGN_ROUTE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS'], [NECROMANCE_CAMPAIGN_CITY_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE'], [NECROMANCE_CAMPAIGN_FORT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT'], [NECROMANCE_CAMPAIGN_TEMPLE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE'], [NECROMANCE_CAMPAIGN_BASIN_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN'], [NECROMANCE_CAMPAIGN_GATEWAY_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY'], [NECROMANCE_CAMPAIGN_FOREST_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST'], [NECROMANCE_CAMPAIGN_CASTLE_GATE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE'], [NECROMANCE_CAMPAIGN_THRONE_APPROACH_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH'], [NECROMANCE_CAMPAIGN_FINALE_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE'], [NECROMANCE_CAMPAIGN_COMMANDER_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE', 'CAMPAIGN_COMMANDER_DUEL'], [NECROMANCE_EQUIPMENT_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE', 'CAMPAIGN_COMMANDER_DUEL', 'EQUIPMENT_5SLOT_18STATS'], [NECROMANCE_WORLD_FACTIONS_VERSION]: ['LIFECYCLE', 'TACTICAL_CTB', 'SHARED_OPENING_WORLD', 'CAMPAIGN_CH02_ENTRY', 'CAMPAIGN_TRAVEL_STOPS', 'CAMPAIGN_CITY_AND_RIDGE', 'CAMPAIGN_FORT', 'CAMPAIGN_TEMPLE', 'CAMPAIGN_BASIN', 'CAMPAIGN_GATEWAY', 'CAMPAIGN_FOREST', 'CAMPAIGN_CASTLE_GATE', 'CAMPAIGN_THRONE_APPROACH', 'CAMPAIGN_FINALE', 'CAMPAIGN_COMMANDER_DUEL', 'EQUIPMENT_5SLOT_18STATS', 'MULTI_FACTION_WORLD_AND_LARGE_SAVE'] } as const;
 const awakeningExecutionRegistry = {
@@ -32,6 +32,7 @@ const awakeningExecutionRegistry = {
 const cycleCapabilities = ['PROBABILISTIC_BODY_BINDING', 'AUTOMATIC_BASE_RECOVERY'] as const;
 const guardhouseCapabilities = ['OPENING_OLD_SLUICE_AREA', 'OPENING_AREA_BOARD_V2', 'OPENING_OLD_TOWN_GUARDHOUSE_AREA'] as const;
 const bellTowerCapabilities = [...guardhouseCapabilities, 'OPENING_BELL_TOWER_RUINS_AREA'] as const;
+const monsterVarietyCapabilities = [...bellTowerCapabilities, 'MONSTER_VARIETY_PHASE1'] as const;
 const openingRequestCapabilities = [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities,
   'OPENING_DISTRICT_BOARD', 'OPENING_DISTRICT_FLOW', 'OPENING_DISTRICT_REQUESTS'] as const;
 const openingRescueCapabilities = [...openingRequestCapabilities, 'OPENING_CANAL_RESCUE_TUNING'] as const;
@@ -50,6 +51,7 @@ export const NECROMANCE_EXECUTION_REGISTRY = {
   [NECROMANCE_OPENING_AREA_BOARD_VERSION]: [...openingDiscoveryCapabilities, 'OPENING_OLD_SLUICE_AREA', 'OPENING_AREA_BOARD_V2'],
   [NECROMANCE_OPENING_GUARDHOUSE_VERSION]: [...openingDiscoveryCapabilities, ...guardhouseCapabilities],
   [NECROMANCE_OPENING_BELL_TOWER_VERSION]: [...openingDiscoveryCapabilities, ...bellTowerCapabilities],
+  [NECROMANCE_OPENING_MONSTER_VARIETY_VERSION]: [...openingDiscoveryCapabilities, ...monsterVarietyCapabilities],
   [NECROMANCE_CAMPAIGN_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_CAMPAIGN_AWAKENING_VERSION], ...cycleCapabilities],
   [NECROMANCE_EQUIPMENT_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_EQUIPMENT_AWAKENING_VERSION], ...cycleCapabilities],
   [NECROMANCE_FACTIONS_CYCLE_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_FACTIONS_AWAKENING_VERSION], ...cycleCapabilities],
@@ -59,6 +61,9 @@ export const NECROMANCE_EXECUTION_REGISTRY = {
   [NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_CAMPAIGN_AWAKENING_VERSION], ...cycleCapabilities, ...bellTowerCapabilities],
   [NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_EQUIPMENT_AWAKENING_VERSION], ...cycleCapabilities, ...bellTowerCapabilities],
   [NECROMANCE_FACTIONS_BELL_TOWER_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_FACTIONS_AWAKENING_VERSION], ...cycleCapabilities, ...bellTowerCapabilities],
+  [NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_CAMPAIGN_AWAKENING_VERSION], ...cycleCapabilities, ...monsterVarietyCapabilities],
+  [NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_EQUIPMENT_AWAKENING_VERSION], ...cycleCapabilities, ...monsterVarietyCapabilities],
+  [NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_FACTIONS_AWAKENING_VERSION], ...cycleCapabilities, ...monsterVarietyCapabilities],
 } as const;
 
 export const necromanceCycleRules = {
@@ -71,6 +76,21 @@ export const executionTuning = {
   damageMinBps: 9500, damageMaxBps: 10500, basicSpRecovery: 6,
   materialPerBody: 1, catchUpLevelsPerDepth: 2, safeRecovery: 'EXPLICIT_ONLY',
 } as const;
+const LEGACY_FOUNDATION_V1_DIGEST = 'dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc';
+const LEGACY_FOUNDATION_V1_SPECIES_IDS = new Set(['NRS_WOLF', 'NRS_SHELL', 'NRS_WISP']);
+const MONSTER_VARIETY_PHASE1_ABILITY_IDS = new Set(['NRA_ADHERE', 'NRA_BONE_STRIKE', 'NRA_AEGIS']);
+const hasMonsterVarietyPhase1 = (version: string) =>
+  hasNecromanceMonsterVarietyVersion(version);
+const foundationSnapshotForVersion = (version: string) => {
+  const full = Foundation.snapshot();
+  if (hasMonsterVarietyPhase1(version)) return full;
+  return {
+    ...full,
+    species: full.species.filter(s => LEGACY_FOUNDATION_V1_SPECIES_IDS.has(s.id)),
+    abilities: full.abilities.filter(a => !MONSTER_VARIETY_PHASE1_ABILITY_IDS.has(a.id)),
+  };
+};
+
 export class NecromanceExecutionRules {
   static binding(version = NECROMANCE_EXECUTION_VERSION): {
     family: string; rulesetVersion: string; foundationVersion: string; foundationDigest: string;
@@ -78,23 +98,29 @@ export class NecromanceExecutionRules {
   } {
     if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
     return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
-      foundationDigest: foundationProvenance.digest, scalingVersion: Scaler.version,
+      foundationDigest: hasMonsterVarietyPhase1(version) ? foundationProvenance.digest : LEGACY_FOUNDATION_V1_DIGEST, scalingVersion: Scaler.version,
       abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: hasNecromanceWorldFactions(version) ? version.replace('FACTIONS-', 'FACTIONS-EVENT-') : hasNecromanceEquipmentSystem(version) ? version.replace('EQUIPMENT-', 'EQUIPMENT-EVENT-') : isNecromanceCampaignVersion(version) ? version.replace('ENTRY-', 'ENTRY-EVENT-') : version === NECROMANCE_REGIONAL_VERSION ? 'NB-REGIONAL-AUDIT-EVENT-1.0.0' : isNecromanceSupplyContactVersion(version) ? version.replace('CONTACT-', 'CONTACT-EVENT-') : version === NECROMANCE_WORLD_VERSION ? 'NB-WORLD-EVENT-1.0.0' : version === NECROMANCE_NARRATIVE_VERSION ? 'NB-NARRATIVE-EVENT-1.0.0' : version === NECROMANCE_OPENING_VERSION ? 'NB-OPENING-EVENT-1.0.0' : 'NB-HEADLESS-EVENT-1.0.0',
-      rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: Foundation.snapshot(),
+      rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: foundationSnapshotForVersion(version),
         ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }),
         ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { formTuning: necromanceFormTuning } : {}),
         ...(version === 'NB-AUDIT-1.0.0' ? { auditProfiles: necromanceAuditProfiles, auditedCombat: necromanceAuditedCombatTuning } : {}),
         ...([NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { opening: NecromanceOpeningRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),
         ...(isNecromanceOpeningBoardVersion(version) ? { openingBoard: necromanceOpeningBoardRules } : {}),
         ...(isNecromanceOpeningFlowVersion(version) ? { openingFlow: necromanceOpeningFlowRules } : {}),
-        ...([NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION].includes(version) ? { openingRequests: necromanceOpeningRequestRules } : {}),
-        ...([NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION].includes(version) ? { canalRescueCombat: necromanceCanalRescueCombatRules } : {}),
-        ...([NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION].includes(version) ? { barracksHunt: necromanceBarracksHuntRules } : {}),
-        ...([NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION].includes(version) ? { districtDiscovery: necromanceDistrictDiscoveryRules } : {}),
-        ...(version === NECROMANCE_OPENING_SLUICE_VERSION ? { oldSluiceArea: necromanceOldSluiceAreaRules } : {}),
-        ...(version === NECROMANCE_OPENING_AREA_BOARD_VERSION ? { oldSluiceArea: necromanceOldSluiceAreaRulesV2, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
-        ...(hasNecromanceGuardhouseVersion(version) ? { oldSluiceArea: necromanceOldSluiceAreaRulesV2, oldTownGuardhouseArea: necromanceOldTownGuardhouseAreaRules, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
-        ...(hasNecromanceBellTowerVersion(version) ? { bellTowerRuinsArea: necromanceBellTowerRuinsAreaRules } : {}),
+        ...([NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION].includes(version) ? { openingRequests: necromanceOpeningRequestRules } : {}),
+        ...([NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION].includes(version) ? { canalRescueCombat: necromanceCanalRescueCombatRules } : {}),
+        ...([NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION].includes(version) ? { barracksHunt: necromanceBarracksHuntRules } : {}),
+        ...([NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION].includes(version) ? { districtDiscovery: necromanceDistrictDiscoveryRules } : {}),
+        ...(version === NECROMANCE_OPENING_SLUICE_VERSION ? { oldSluiceArea: legacyOldSluiceAreaRules } : {}),
+        ...(version === NECROMANCE_OPENING_AREA_BOARD_VERSION ? { oldSluiceArea: legacyOldSluiceAreaRulesV2, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
+        ...(hasNecromanceGuardhouseVersion(version) ? {
+          oldSluiceArea: hasMonsterVarietyPhase1(version) ? necromanceOldSluiceAreaRulesV2 : legacyOldSluiceAreaRulesV2,
+          oldTownGuardhouseArea: hasMonsterVarietyPhase1(version) ? necromanceOldTownGuardhouseAreaRules : legacyOldTownGuardhouseAreaRules,
+          areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
+        } : {}),
+        ...(hasNecromanceBellTowerVersion(version) ? {
+          bellTowerRuinsArea: hasMonsterVarietyPhase1(version) ? necromanceBellTowerRuinsAreaRules : legacyBellTowerRuinsAreaRules,
+        } : {}),
         ...(version === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(version) ? { storyPackageDigest: NecromanceStoryPackage.registered().digest } : {}),
         ...(isNecromanceWorldVersion(version) ? { world: NecromanceWorldRules.snapshot(), supply: NecromanceSupplyRules.binding() } : {}),
         ...(version === NECROMANCE_REGIONAL_VERSION ? { regional: NecromanceRegionalRules.snapshot(), auditedCombat: necromanceAuditedCombatTuning } : {}),
@@ -123,9 +149,32 @@ export class NecromanceExecutionRules {
     const rollBps = new SeededPRNG(Number.parseInt(seedDigest.slice(0, 8), 16)).nextInt(0, 9999);
     return { chanceBps, rollBps, success: rollBps < chanceBps };
   }
-  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL', tuning?: { hpBps: number; attackBps: number }) {
+  static availableSpeciesIds(version: string): string[] {
+    if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) {
+      necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
+    }
+    return foundationSnapshotForVersion(version).species.map(s => s.id);
+  }
+  static availableAbilityIds(version: string): string[] {
+    if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) {
+      necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
+    }
+    return foundationSnapshotForVersion(version).abilities.map(a => a.id);
+  }
+  static assertSpeciesForVersion(version: string, speciesId: string): void {
+    if (!this.availableSpeciesIds(version).includes(speciesId)) {
+      necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species is not available in this execution version');
+    }
+  }
+  static assertAbilityForVersion(version: string, abilityId: string): void {
+    if (!this.availableAbilityIds(version).includes(abilityId)) {
+      necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Ability is not available in this execution version');
+    }
+  }
+  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL', tuning?: { hpBps: number; attackBps: number }, rulesetVersion?: string) {
     Scaler.assertFloor(depth);
     if (!['NORMAL', 'ELITE'].includes(rank)) throw new Error('UNKNOWN_RANK');
+    if (rulesetVersion !== undefined) this.assertSpeciesForVersion(rulesetVersion, speciesId);
     const s = Foundation.species(speciesId).skeletonDefinition;
     const maxHp = Math.floor(Scaler.getEnemyBaseHp(depth) * s.hpMod * (rank === 'ELITE' ? 2.4 : 1));
     const atk = Scaler.getEnemyAtk(depth, rank, s.atkMod);

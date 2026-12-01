@@ -128,10 +128,10 @@ test('artifact verification regenerates everything, refusing rehashed edits, sta
   assert.equal(A.validate({ ...baked, extra: undefined }).diagnostics[0].code, 'NON_JSON_DATA');
 });
 
-test('adopted eighteen ability labels preserve canonical IDs and sources without granting learning', () => {
-  assert.equal(P.entries.length, 18); assert.equal(P.grantsLearning, false);
+test('adopted twenty-one ability labels preserve canonical IDs and sources without granting learning', () => {
+  assert.equal(P.entries.length, 21); assert.equal(P.grantsLearning, false);
   const all = fixture(); all.abilityIds = P.entries.map(p => p.abilityId);
-  const pack = A.bake(A.compile(all)); assert.equal(pack.definition.abilities.length, 18);
+  const pack = A.bake(A.compile(all)); assert.equal(pack.definition.abilities.length, 21);
   assert.deepEqual(pack.definition.foundation.protagonist.learnedAbilityIds, ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND']);
   assert.equal(pack.definition.foundation.protagonist.form.kind, 'UNLEARNED');
   fails(() => A.compile(mutate(v => { v.abilityIds = ['NBD_RESONANCE_BREAK']; })), 'UNKNOWN_ABILITY');

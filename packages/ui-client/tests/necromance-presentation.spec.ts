@@ -37,7 +37,7 @@ test('registered cues keep one recorded damage value and suppress invented effec
   expect(cues.map(cue => cue.kind)).toEqual(['ineffective', 'guard', 'hit', 'form']);
   expect(cues.map(cue => cue.damage)).toEqual([undefined, undefined, 37, undefined]);
   expect(input).toEqual(copy);
-  expect(['NRS_WOLF','NRS_SHELL','NRS_WISP'].map(id => necromanceSilhouette('UNDEAD', id))).toEqual(['wolf','shell','wisp']);
+  expect(['NRS_WOLF','NRS_SHELL','NRS_WISP','NRS_SLIME','NRS_SKELETON','NRS_ARMOR'].map(id => necromanceSilhouette('UNDEAD', id))).toEqual(['wolf','shell','wisp','slime','skeleton','armor']);
   expect(necromanceSilhouette('ENEMY', undefined)).toBe('guardian');
 });
 

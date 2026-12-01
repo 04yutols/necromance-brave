@@ -11,11 +11,11 @@ export interface AutonomyView {
 }
 export function chooseNecromanceAutonomy(v: AutonomyView) {
   if (v.sp >= v.abilityCost) {
-    if (v.policy === 'GUARD' && v.speciesAbility === 'NRA_CARAPACE' && v.intentTargetId && !v.targetAlreadyGuarded)
+    if (v.policy === 'GUARD' && ['NRA_CARAPACE', 'NRA_AEGIS'].includes(v.speciesAbility) && v.intentTargetId && !v.targetAlreadyGuarded)
       return { abilityId: v.speciesAbility, targetId: v.intentTargetId, reason: 'PROTECT_VISIBLE_INTENT', fallbackReason: null };
-    if (v.policy === 'DISRUPT' && v.speciesAbility === 'NRA_DISRUPT' && v.interruptible)
+    if (v.policy === 'DISRUPT' && ['NRA_DISRUPT', 'NRA_ADHERE'].includes(v.speciesAbility) && v.interruptible)
       return { abilityId: v.speciesAbility, targetId: v.enemyId, reason: 'INTERRUPT_VISIBLE_PREPARATION', fallbackReason: null };
-    if (v.policy === 'ASSAULT' && v.speciesAbility === 'NRA_PURSUIT')
+    if (v.policy === 'ASSAULT' && ['NRA_PURSUIT', 'NRA_BONE_STRIKE'].includes(v.speciesAbility))
       return { abilityId: v.speciesAbility, targetId: v.enemyId, reason: 'SPECIES_PURSUIT', fallbackReason: null };
   }
   return { abilityId: 'NRA_UNDEAD_ATTACK', targetId: v.enemyId, reason: 'LEGAL_BASIC_ATTACK',

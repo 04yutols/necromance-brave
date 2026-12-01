@@ -222,7 +222,10 @@
                         "enum": [
                           "NRS_WOLF",
                           "NRS_SHELL",
-                          "NRS_WISP"
+                          "NRS_WISP",
+                          "NRS_SLIME",
+                          "NRS_SKELETON",
+                          "NRS_ARMOR"
                         ]
                       },
                       "encounterId": {
@@ -292,7 +295,7 @@
             "pattern": "^[A-Za-z0-9_-]{1,96}$"
           },
           "minItems": 1,
-          "maxItems": 18,
+          "maxItems": 21,
           "uniqueItems": true
         },
         "externalFacts": {
@@ -1020,7 +1023,10 @@
                               "enum": [
                                 "NRS_WOLF",
                                 "NRS_SHELL",
-                                "NRS_WISP"
+                                "NRS_WISP",
+                                "NRS_SLIME",
+                                "NRS_SKELETON",
+                                "NRS_ARMOR"
                               ]
                             },
                             "encounterId": {
@@ -1090,7 +1096,7 @@
                   "pattern": "^[A-Za-z0-9_-]{1,96}$"
                 },
                 "minItems": 1,
-                "maxItems": 18,
+                "maxItems": 21,
                 "uniqueItems": true
               },
               "externalFacts": {
@@ -1735,7 +1741,10 @@
                               "enum": [
                                 "NRS_WOLF",
                                 "NRS_SHELL",
-                                "NRS_WISP"
+                                "NRS_WISP",
+                                "NRS_SLIME",
+                                "NRS_SKELETON",
+                                "NRS_ARMOR"
                               ]
                             },
                             "encounterId": {
@@ -1805,7 +1814,7 @@
                   "pattern": "^[A-Za-z0-9_-]{1,96}$"
                 },
                 "minItems": 1,
-                "maxItems": 18,
+                "maxItems": 21,
                 "uniqueItems": true
               },
               "externalFacts": {
@@ -2560,7 +2569,10 @@
                                   "enum": [
                                     "NRS_WOLF",
                                     "NRS_SHELL",
-                                    "NRS_WISP"
+                                    "NRS_WISP",
+                                    "NRS_SLIME",
+                                    "NRS_SKELETON",
+                                    "NRS_ARMOR"
                                   ]
                                 },
                                 "encounterId": {
@@ -2630,7 +2642,7 @@
                       "pattern": "^[A-Za-z0-9_-]{1,96}$"
                     },
                     "minItems": 1,
-                    "maxItems": 18,
+                    "maxItems": 21,
                     "uniqueItems": true
                   },
                   "externalFacts": {
@@ -3310,7 +3322,10 @@
                               "enum": [
                                 "NRS_WOLF",
                                 "NRS_SHELL",
-                                "NRS_WISP"
+                                "NRS_WISP",
+                                "NRS_SLIME",
+                                "NRS_SKELETON",
+                                "NRS_ARMOR"
                               ]
                             },
                             "encounterId": {
@@ -3380,7 +3395,7 @@
                   "pattern": "^[A-Za-z0-9_-]{1,96}$"
                 },
                 "minItems": 1,
-                "maxItems": 18,
+                "maxItems": 21,
                 "uniqueItems": true
               },
               "externalFacts": {
@@ -4091,7 +4106,10 @@
                                   "enum": [
                                     "NRS_WOLF",
                                     "NRS_SHELL",
-                                    "NRS_WISP"
+                                    "NRS_WISP",
+                                    "NRS_SLIME",
+                                    "NRS_SKELETON",
+                                    "NRS_ARMOR"
                                   ]
                                 },
                                 "encounterId": {
@@ -4161,7 +4179,7 @@
                       "pattern": "^[A-Za-z0-9_-]{1,96}$"
                     },
                     "minItems": 1,
-                    "maxItems": 18,
+                    "maxItems": 21,
                     "uniqueItems": true
                   },
                   "externalFacts": {

@@ -90,6 +90,6 @@ test('SDK SSE uses the same authoring output schemas and ability presentation re
     const baked = await client.callTool({ name: 'cardinal_bake_necromance_authoring', arguments: { ...base, compiled: compiled.structuredContent } });
     assert.deepEqual(baked.structuredContent, A.bake(A.compile(input())));
     const resource = await client.readResource({ uri: 'cardinal://necromance-authoring/v1/ability-presentation' });
-    assert.ok('text' in resource.contents[0]); assert.equal(JSON.parse(resource.contents[0].text).data.entries.length, 18);
+    assert.ok('text' in resource.contents[0]); assert.equal(JSON.parse(resource.contents[0].text).data.entries.length, 21);
   } finally { await client.close(); http.closeAllConnections(); await new Promise<void>((resolve, reject) => http.close(error => error ? reject(error) : resolve())); }
 });

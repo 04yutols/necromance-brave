@@ -106,3 +106,34 @@ Aは既存の拘束・防御・中断耐性と予兆欄を使って、同じ中�
 1. 版付き盤面 `NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION`（`NB-AREA-BOARD-1.0.0`）を登録し、`validateNecromanceAreaBoard`（`STANDARD_AREA`）の合格を確認した（総タイル17、探索14、分岐3、単一出撃最大探索8、素材回収最短4、ボス経路8、必須戦闘の迂回不可）。 [区画タイルの制作スキル](../../../../.agents/skills/cardinal-area-board/SKILL.md)
 2. 頂上の戦闘は既存の `NBO_ENCOUNTER_BELL_TOWER_MIDBOSS`（Lv.4、`hpBps: 16000`、`attackBps: 11000`、先手・鐘撃予兆）を正規CTBで開始する。撃破時は `OPENING_AREA_CLEARED`（`BELL_TOWER_RUINS`）を記録して帰還口へ進め、共通の帰還精算と次エリア開放条件となる帰還後クリア状態へつなぐ。道中の甲殻蟲・怨霊と補給量は案Cの仮置き値（Lv.3、`hpBps: 12800`、`attackBps: 11200`）のまま接続し、エリア間の強さ勾配調整は別課題で扱う。
 3. 既存の番所対応保存（`NB-SUPPLY-CONTACT-1.10.0` / `NB-CAMPAIGN-ENTRY-1.14.0` 等の突破済み・探索途中保存）は `decodeNecromanceSave` で完全再生でき、拠点帰還後に鐘楼跡対応版（`NB-SUPPLY-CONTACT-1.11.0` / `NB-CAMPAIGN-ENTRY-1.15.0` 等）へ切り替わって地域マップに鐘楼跡が開く。320px幅・390px幅での盤面と精算表示を確認した。
+4. 帰還口タイル `c_exit` の `siteId` は、設計JSONの `D1_SIDE_WISP` ではなく、他エリアの帰還口と共通の `B0` を採用している（共通帰還処理に乗せるための変換規則）。
+
+## モンスター多様化 第1弾（新種3種・配置・bps是正）
+
+既存の3種（`NRS_WOLF` / `NRS_SHELL` / `NRS_WISP`）に加え、生成マスタに定義済みの骨格から3種を新たに適格種として登録し、エリア2〜4の道中へ配置した。すべての数値は深度1のカーディナル遭遇計算を起点とし、遭遇ごとの `hpBps` / `attackBps` でエリア間の勾配と逆転・同値を是正する。
+
+### 新種3種と固有技
+
+成長配分は既存種と同じ合計7に揃えた。新種はいずれも敵・死霊（編成・自律・指示）の双方で共通の規則に従い、既存のピクセル描画パーツ（`SLIME` / `SKELETON` / `ARMOR`）とシルエットへ接続する。
+
+| 種ID | 骨格 | 成長配分 STR/VIT/AGI/DEX | 固有技ID（表示名） | 効果・消費・待機・倍率 |
+| --- | --- | --- | --- | --- |
+| `NRS_SLIME` | `SKEL_SLIME` | 1 / 4 / 1 / 1 | `NRA_ADHERE`（粘着） | `BIND` / 14 SP / 18 / 10000 bps / 敵単体 |
+| `NRS_SKELETON` | `SKEL_SKELETON` | 3 / 2 / 1 / 1 | `NRA_BONE_STRIKE`（骨剣の強打） | `DAMAGE` / 14 SP / 18 / 14000 bps / 敵単体 |
+| `NRS_ARMOR` | `SKEL_ARMOR` | 2 / 4 / 0 / 1 | `NRA_AEGIS`（重装の庇護） | `GUARD` / 16 SP / 20 / 8000 bps / 味方単体 |
+
+### 配置と bps 是正
+
+エリアが進むにつれて基礎の補正帯が段階的に上がり、同エリア内でも道中より最奥・ボス側が上回るように是正した。旧版保存の再生互換を保つため、旧水門跡 V1 盤面および既存遭遇 `NBO_ENCOUNTER_SLUICE_WISP` の定義は変更せず、V2 の排水路タイル（`sluice_patrol`）の参照だけを新遭遇へ差し替えている。エリア3・4の差し替えでは既存の遭遇IDを維持した。
+
+| エリア | 遭遇ID（表示名） | 種ID / ランク / Lv | 補正（`hpBps` / `attackBps`） | 狙い・是正内容 |
+| --- | --- | --- | --- | --- |
+| 2 旧水門跡（V2） | `NBO_ENCOUNTER_SLUICE_SLIME`（水路の粘体） | `NRS_SLIME` / NORMAL / 2 | 10800 / 10200 | V2 排水路へ新種を配置（V1 の `NBO_ENCOUNTER_SLUICE_WISP` は互換維持） |
+| 2 旧水門跡（V1/V2共通） | `NBO_ENCOUNTER_SLUICE_BOSS`（水門の怨霊騎士） | `NRS_WISP` / ELITE / 2 | 12500 / 11200 | `attackBps` を 9400 → 11200 へ引き上げ、道中との攻撃補正逆転を解消 |
+| 3 旧市街の番所 | `NBO_ENCOUNTER_GUARDHOUSE_WOLF`（見張り場の狼獣） | `NRS_WOLF` / NORMAL / 2 | 12200 / 11200 | `hpBps` を 13500 → 12200 へ下げ、ボスとの HP 補正逆転を解消 |
+| 3 旧市街の番所 | `NBO_ENCOUNTER_GUARDHOUSE_WISP`（番所通路の骸骨剣士） | `NRS_SKELETON` / NORMAL / 3 | 11800 / 11400 | 種を `NRS_SKELETON` へ変更し、エリア3の11000〜12200帯に調整 |
+| 3 旧市街の番所 | `NBO_ENCOUNTER_GUARDHOUSE_BOSS`（番所の重殻蟲） | `NRS_SHELL` / ELITE / 3 | 13400 / 11500 | `hpBps` を 11800 → 13400 へ引き上げ、道中より高い耐久を確保 |
+| 4 鐘楼跡 | `ENC_BELL_SHELL`（鐘門の甲殻蟲） | `NRS_SHELL` / NORMAL / 3 | 12600 / 11600 | 仮置き同値（12800 / 11200）を解消し、エリア4の12600〜13400帯へ配置 |
+| 4 鐘楼跡 | `ENC_BELL_WISP`（回廊の重装鎧） | `NRS_ARMOR` / NORMAL / 3 | 13400 / 12000 | 種を `NRS_ARMOR` へ変更し、鍵解錠先の強敵として表門より一段高く設定 |
+
+中ボス `NBO_ENCOUNTER_BELL_TOWER_MIDBOSS`（鐘守の怨霊（仮））は本弾では変更せず、第2弾での専用種化と合わせて扱う。

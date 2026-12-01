@@ -320,6 +320,15 @@ export class HeroSwordPlayback {
         } else if (shape === 'wisp') {
           assetName = 'WRAITH';
           tone = 'ASH';
+        } else if (shape === 'slime') {
+          assetName = 'SLIME';
+          tone = 'MOSS';
+        } else if (shape === 'skeleton') {
+          assetName = 'SKELETON';
+          tone = 'BONE';
+        } else if (shape === 'armor') {
+          assetName = 'ARMOR';
+          tone = 'STEEL';
         } else {
           assetName = 'WOLF';
           tone = 'BONE';
@@ -357,6 +366,15 @@ export class HeroSwordPlayback {
         } else if (shape === 'wisp') {
           assetName = 'WRAITH';
           tone = 'ASH';
+        } else if (shape === 'slime') {
+          assetName = 'SLIME';
+          tone = 'MOSS';
+        } else if (shape === 'skeleton') {
+          assetName = 'SKELETON';
+          tone = 'BONE';
+        } else if (shape === 'armor') {
+          assetName = 'ARMOR';
+          tone = 'IRON';
         } else {
           assetName = 'WOLF';
           tone = 'IRON';

@@ -1,4 +1,4 @@
-import { NecromanceRules as F, NECROMANCE_FORM_LEARNING_AUDIT_SCENARIO, isNecromanceWorldVersion, hasNecromanceStoryAwakening } from '@necromance/cardinal-engine';
+import { NecromanceRules as F, NecromanceExecutionRules as R, NECROMANCE_FORM_LEARNING_AUDIT_SCENARIO, isNecromanceWorldVersion, hasNecromanceStoryAwakening } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant } from './NecromanceState.js';
 import { fail, member } from './NecromanceValidation.js';
 import { stableId, emitNecromanceEvent as emit } from './NecromanceRuntime.js';
@@ -32,6 +32,7 @@ export function formActionUnavailable(s: NecromanceSave, mode: 'NONE' | 'ACTIVAT
   if (mode === 'NONE') return null;
   const form = s.combat?.control?.form;
   if (!form) return 'FORM_RUNTIME_REQUIRED';
+  R.assertAbilityForVersion(s.rules.rulesetVersion, abilityId);
   if (mode === 'DISMISS') return form.state.kind !== 'ACTIVE' || F.ability(abilityId).source === 'DEMON_FORM' ? 'INVALID_DISMISSAL' : null;
   if (form.state.kind !== 'READY') return 'FORM_NOT_READY';
   const cost = F.snapshot().tuning.form.activationSp + F.ability(abilityId).spCost;

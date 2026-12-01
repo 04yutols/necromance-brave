@@ -35,7 +35,7 @@ check('separate-authoring-resources-have-current-source-content', () => {
   for (const [index, key] of ['manifest', 'catalog', 'abilities', 'bindings'].entries()) {
     const r = readCardinalResource(M.resources[index].uri); assert.deepEqual(r.data, resources[key]); assert.equal(r.gameRuntimeAvailable, false); assert.equal(r.stage, 'IMPLEMENTED_AUTHORING_ONLY');
   }
-  assert.equal(P.entries.length, 18); assert.equal(P.grantsLearning, false); return M.resources;
+  assert.equal(P.entries.length, 21); assert.equal(P.grantsLearning, false); return M.resources;
 });
 const cases = [];
 for (const chapter of C.chapters) for (const depth of [...new Set([chapter.minDepth, chapter.maxDepth])]) for (const seed of [42, 1729]) for (const deployed of [0, 1, 2, 3]) {
