@@ -208,24 +208,27 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
   emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective });
   endOpportunity(s, c, actor, a.nextWait);
 }
+/** Resolve a physical or magical hit after ability and resistance modifiers. */
+export function resolveNecromanceHitDamage(power: number, defense: number, roll: number, critical?: { critRateBps: number; critMultBps: number }) {
+  if (critical && (roll - T.damageMinBps) * 10 < critical.critRateBps) {
+    power = Math.floor(power * critical.critMultBps / 10000);
+    defense = Math.floor(defense * 0.75);
+  }
+  return R.damage(power, defense, roll);
+}
+
 function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number, ignoreDefense = false, damageKind: 'PHYSICAL' | 'MAGIC' | 'HEAVY' | 'HEX' = 'PHYSICAL') {
   const b = s.combat!, ctrl = b.control!, rng = new SeededPRNG(s.identity.prngStates.combat);
   const roll = rng.nextInt(T.damageMinBps, T.damageMaxBps); s.identity.prngStates.combat = rng.getState();
   let raw: number;
   if (hasEquipmentSystem(s) && actor.stats18 && target.stats18) {
-    let def = ignoreDefense ? 0 : (damageKind === 'MAGIC' || damageKind === 'HEX' ? target.stats18.mdef : target.stats18.pdef);
+    const def = ignoreDefense ? 0 : (damageKind === 'MAGIC' || damageKind === 'HEX' ? target.stats18.mdef : target.stats18.pdef);
     if (damageKind === 'HEAVY') {
       power = Math.floor(power * (10000 - target.stats18.heavyResBps) / 10000);
     } else if (damageKind === 'HEX') {
       power = Math.floor(power * (10000 - Math.floor(target.stats18.ailmentResBps / 2)) / 10000);
     }
-    if (actor.role !== 'ENEMY') {
-      if ((roll - T.damageMinBps) * 10 < actor.stats18.critRateBps) {
-        power = Math.floor(power * actor.stats18.critMultBps / 10000);
-        def = Math.floor(def * 0.75);
-      }
-    }
-    raw = R.damage(power, def, roll);
+    raw = resolveNecromanceHitDamage(power, def, roll, actor.role === 'ENEMY' ? undefined : actor.stats18);
   } else {
     raw = R.damage(power, ignoreDefense ? 0 : target.stats.def, roll);
   }

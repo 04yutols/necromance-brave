@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run check:notices && npm run build -w @necromance/cardinal-engine && npm run build -w @necromance/core-runtime && npm run build -w @necromance/sync-server && npm run build -w @necromance/cardinal-mcp && npm run check:manifests && npm run build -w @necromance/ui-client",
+    "build": "npm run check:notices && npm run build -w @necromance/cardinal-engine && npm run build -w @necromance/core-runtime && npm run build -w @necromance/sync-server && npm run build -w @necromance/cardinal-mcp && npm run check:manifests && npm run build -w @necromance/ui-client && node scripts/audit-necromance-opening-balance.mjs --record-build",
     "test": "npm run test --workspaces --if-present && node --test scripts/__tests__/*.test.mjs",
     "mcp:start": "node packages/cardinal-mcp/dist/index.js",
     "dev:ui": "npm --workspace=@necromance/ui-client run dev",
@@ -107,6 +107,7 @@
     "mcp:necromance-execution": "node packages/cardinal-mcp/dist/execution/index.js",
     "audit:necromance-combat": "node scripts/audit-necromance-combat.mjs",
     "verify:necromance:opening": "node scripts/verify-necromance.mjs --profile opening",
+    "verify:necromance:opening-balance": "node scripts/audit-necromance-opening-balance.mjs",
     "audit:necromance:opening": "node scripts/audit-necromance-opening.mjs",
     "verify:necromance:story": "node scripts/verify-necromance.mjs --profile story",
     "bake:necromance-story": "node scripts/bake-necromance-story.mjs",
