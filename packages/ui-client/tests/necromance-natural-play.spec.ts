@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_BELL_TOWER_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
@@ -190,7 +190,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
-    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);

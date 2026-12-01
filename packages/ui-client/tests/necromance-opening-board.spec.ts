@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
@@ -8,7 +8,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -264,7 +264,7 @@ for (const version of [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUN
   await page.reload();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const migrated = decodeNecromanceSave(await raw(page));
-  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
   expect(migrated.worldId).toBe(initial.worldId);
   expect(migrated.receipts.commands.slice(0, returned.receipts.commands.length)).toEqual(returned.receipts.commands);
   expect((await record(page)).archives).toEqual([expect.objectContaining({ raw: baseRaw })]);
@@ -904,7 +904,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
 
   const endBattle = async (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' = 'MATERIAL') => {
     await finish(page);
@@ -969,7 +969,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
 
   const ghBoard = page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' });
   await expect(ghBoard).toBeVisible();
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   await expect(ghBoard.locator('.nc-district-tile')).toHaveCount(13);
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('入口');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_tracks"]')).toHaveText('?');
@@ -1147,7 +1147,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   await page.reload();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const upgraded = await state(page);
-  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   expect(getNecromanceOldSluiceStatus(upgraded).cleared).toBe(true);
   expect(getNecromanceOldTownGuardhouseStatus(upgraded).available).toBe(true);
   await tab(page, 'explore').click();
@@ -1225,7 +1225,7 @@ test('legacy mid-sortie save right after defeating old sluice boss opens area 3 
   await expect(settlement).toBeVisible();
   await expect(settlement).toContainText('エリア突破');
   const afterReturn = await state(page);
-  expect(afterReturn.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect(afterReturn.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   expect(getNecromanceOldTownGuardhouseStatus(afterReturn).available).toBe(true);
   expect((await record(page)).archives.length).toBeGreaterThanOrEqual(1);
 
@@ -1324,7 +1324,7 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   const ghSettlement = page.locator('[data-return-settlement="OLD_TOWN_GUARDHOUSE"]');
   await expect(ghSettlement).toBeVisible();
   const upgraded = await state(page);
-  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   expect(getNecromanceBellTowerRuinsStatus(upgraded).available).toBe(true);
   await ghSettlement.locator('[data-result-go="home"]').click();
 

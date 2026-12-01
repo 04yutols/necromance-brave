@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss,
+  legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
@@ -677,8 +678,8 @@ test('old sluice area opens after collapsed road return, persists discovered til
   step('sluice_boss');
   assert.deepEqual(
     { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
-    { maxHp: R.encounter(1, 'NRS_WISP', 'ELITE', Sluice.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat).maxHp,
-      atk: R.encounter(1, 'NRS_WISP', 'ELITE', Sluice.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat).atk },
+    { maxHp: R.encounter(1, 'NRS_WISP', 'ELITE', LegacySluice.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat).maxHp,
+      atk: R.encounter(1, 'NRS_WISP', 'ELITE', LegacySluice.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat).atk },
   );
   r.finishBattle();
   assert.equal(r.s.combat!.outcome, 'VICTORY');
@@ -937,7 +938,7 @@ function clearOldSluiceV2(r: Run) {
 
 test('old town guardhouse opens after old sluice boss return, supports all 3 post-battle branches, stronger depth-1 Cardinal enemies, boss clear, settlement projection and replay', () => {
   const r = new Run();
-  r.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_NEW', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  r.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_NEW', rulesetVersion: NECROMANCE_OPENING_MONSTER_VARIETY_VERSION });
   assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, false);
   clearCollapsedRoad(r);
   assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, false);
@@ -1136,9 +1137,9 @@ function clearGuardhouse(r: Run) {
 
 test('bell tower ruins opens after guardhouse return, enforces key-locked back entrance and 3-plaque midboss unlock across 2 sorties, connects normal CTB midboss and settlement', () => {
   const r = new Run();
-  r.s = createNecromanceGame({ ...initial, worldId: 'BELL_TOWER_FLOW', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  r.s = createNecromanceGame({ ...initial, worldId: 'BELL_TOWER_FLOW', rulesetVersion: NECROMANCE_OPENING_MONSTER_VARIETY_VERSION });
   clearCollapsedRoad(r);
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
   assert.equal(getNecromanceBellTowerRuinsStatus(r.s).available, false);
   rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: BellTower.id }, /OPENING_AREA_UNAVAILABLE/);
 
@@ -1434,7 +1435,7 @@ test('monster variety phase 1 new species spawn as enemies, can be acquired and 
 
   // Also verify Old Sluice V2 spawns NRS_SLIME on sluice_patrol while V1 keeps NRS_WISP
   const v2Run = new Run();
-  v2Run.s = createNecromanceGame({ ...initial, worldId: 'SLUICE_V2_SLIME_CHECK', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  v2Run.s = createNecromanceGame({ ...initial, worldId: 'SLUICE_V2_SLIME_CHECK', rulesetVersion: NECROMANCE_OPENING_MONSTER_VARIETY_VERSION });
   clearCollapsedRoad(v2Run);
   v2Run.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
   v2Run.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
@@ -1445,5 +1446,133 @@ test('monster variety phase 1 new species spawn as enemies, can be acquired and 
   assert.equal(Sluice.encounters.NBO_ENCOUNTER_SLUICE_WISP.speciesId, 'NRS_WISP');
   assert.equal(Sluice.events.sluice_patrol.encounterId, 'NBO_ENCOUNTER_SLUICE_WISP');
   assert.deepEqual(decodeNecromanceSave(v2Run.s), v2Run.s);
+});
+
+test('all pre-monster-variety execution eras (1.8.0 sluice, 1.9.0 area board, 1.10.0 guardhouse, 1.11.0 bell tower) freeze legacy encounters and upgrade cleanly to 1.12.0/1.16.0', () => {
+  const clearBody = (r: Run, choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' = 'MATERIAL') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const legacySluiceBossStat = R.encounter(1, 'NRS_WISP', 'ELITE', LegacySluice.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat);
+  const legacySluiceWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', LegacySluiceV2.encounters.NBO_ENCOUNTER_SLUICE_WISP.combat);
+  const legacyGhWolfStat = R.encounter(1, 'NRS_WOLF', 'NORMAL', LegacyGuardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WOLF.combat);
+  const legacyGhWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', LegacyGuardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WISP.combat);
+  const legacyGhBossStat = R.encounter(1, 'NRS_SHELL', 'ELITE', LegacyGuardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS.combat);
+  const legacyBellShellStat = R.encounter(1, 'NRS_SHELL', 'NORMAL', LegacyBellTower.encounters.ENC_BELL_SHELL.combat);
+  const legacyBellWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', LegacyBellTower.encounters.ENC_BELL_WISP.combat);
+  const newBellArmorStat = R.encounter(1, 'NRS_ARMOR', 'NORMAL', BellTower.encounters.ENC_BELL_WISP.combat);
+
+  // 1. Sluice V1 era (1.8.0): sluice_boss keeps attackBps 9400 (atk 204, not 244)
+  const s18 = new Run();
+  s18.s = createNecromanceGame({ ...initial, worldId: 'LEGACY_FREEZE_18', rulesetVersion: NECROMANCE_OPENING_SLUICE_VERSION });
+  clearCollapsedRoad(s18);
+  s18.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  s18.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' });
+  assert.equal(s18.s.combat!.definition.speciesId, 'NRS_WISP');
+  assert.deepEqual({ maxHp: s18.s.combat!.definition.maxHp, atk: s18.s.combat!.definition.atk }, { maxHp: legacySluiceWispStat.maxHp, atk: legacySluiceWispStat.atk });
+  s18.finishBattle(); clearBody(s18);
+  s18.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+  s18.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' });
+  assert.deepEqual({ maxHp: s18.s.combat!.definition.maxHp, atk: s18.s.combat!.definition.atk }, { maxHp: legacySluiceBossStat.maxHp, atk: legacySluiceBossStat.atk });
+  s18.finishBattle();
+  s18.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+  assert.deepEqual(decodeNecromanceSave(s18.s), s18.s);
+
+  // 2. Area Board V2 era (1.9.0): sluice_patrol keeps NRS_WISP (not NRS_SLIME) and boss keeps attackBps 9400
+  const s19 = new Run();
+  s19.s = createNecromanceGame({ ...initial, worldId: 'LEGACY_FREEZE_19', rulesetVersion: NECROMANCE_OPENING_AREA_BOARD_VERSION });
+  clearCollapsedRoad(s19);
+  s19.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  s19.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+  s19.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' });
+  assert.equal(s19.s.combat!.definition.speciesId, 'NRS_WISP');
+  assert.deepEqual({ maxHp: s19.s.combat!.definition.maxHp, atk: s19.s.combat!.definition.atk }, { maxHp: legacySluiceWispStat.maxHp, atk: legacySluiceWispStat.atk });
+  s19.finishBattle(); clearBody(s19);
+  s19.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+  s19.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+  s19.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_sluicegate' });
+  s19.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' });
+  assert.deepEqual({ maxHp: s19.s.combat!.definition.maxHp, atk: s19.s.combat!.definition.atk }, { maxHp: legacySluiceBossStat.maxHp, atk: legacySluiceBossStat.atk });
+  s19.finishBattle();
+  s19.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+  assert.deepEqual(decodeNecromanceSave(s19.s), s19.s);
+
+  // 3. Guardhouse era (1.10.0 / 1.14.0): guardhouse_watchpost 13500, narrow_alley NRS_WISP 12800/11200, boss 11800
+  const s110 = new Run();
+  s110.s = createNecromanceGame({ ...initial, worldId: 'LEGACY_FREEZE_110', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  clearCollapsedRoad(s110);
+  clearOldSluiceV2(s110);
+  s110.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+  assert.deepEqual({ maxHp: s110.s.combat!.definition.maxHp, atk: s110.s.combat!.definition.atk }, { maxHp: legacyGhWolfStat.maxHp, atk: legacyGhWolfStat.atk });
+  s110.finishBattle(); clearBody(s110);
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_narrow_alley' });
+  assert.equal(s110.s.combat!.definition.speciesId, 'NRS_WISP');
+  assert.deepEqual({ maxHp: s110.s.combat!.definition.maxHp, atk: s110.s.combat!.definition.atk }, { maxHp: legacyGhWispStat.maxHp, atk: legacyGhWispStat.atk });
+  s110.finishBattle(); clearBody(s110);
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_locked_store' });
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+  if (projectNecromanceWorld(s110.s).contact!.treatment > 0) s110.send({ kind: 'WORLD_USE_MEDICINE' });
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_boss' });
+  assert.deepEqual({ maxHp: s110.s.combat!.definition.maxHp, atk: s110.s.combat!.definition.atk }, { maxHp: legacyGhBossStat.maxHp, atk: legacyGhBossStat.atk });
+  s110.finishBattle();
+  s110.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+  assert.deepEqual(decodeNecromanceSave(s110.s), s110.s);
+
+  // 4. Bell Tower era (1.11.0 / 1.15.0): freezes legacy foundationDigest, ENC_BELL_SHELL 12800/11200, ENC_BELL_WISP NRS_WISP 12800/11200, then upgrades to 1.16.0 cleanly
+  const s111Base = new Run();
+  s111Base.s = createNecromanceGame({ ...initial, worldId: 'LEGACY_UPGRADE_111', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  assert.equal(s111Base.s.rules.foundationDigest, 'dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc');
+  s111Base.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_MONSTER_VARIETY_VERSION });
+  assert.equal(s111Base.s.rules.rulesetVersion, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
+  assert.notEqual(s111Base.s.rules.foundationDigest, 'dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc');
+  assert.deepEqual(decodeNecromanceSave(s111Base.s), s111Base.s);
+
+  const s111 = new Run();
+  s111.s = createNecromanceGame({ ...initial, worldId: 'LEGACY_FREEZE_111', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  clearCollapsedRoad(s111);
+  assert.equal(s111.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  assert.equal(s111.s.rules.foundationDigest, 'dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc');
+  clearOldSluiceV2(s111);
+  clearGuardhouse(s111);
+  for (const id of s111.s.ownership.deployedIds) {
+    if (s111.s.actors.undeadById[id].dispersedExpeditionId !== null) s111.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  s111.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+  assert.deepEqual({ maxHp: s111.s.combat!.definition.maxHp, atk: s111.s.combat!.definition.atk }, { maxHp: legacyBellShellStat.maxHp, atk: legacyBellShellStat.atk });
+  s111.finishBattle(); clearBody(s111);
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_aidbox' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_mid_plaza' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_entrance' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_plaque2' });
+  assert.equal(s111.s.combat!.definition.speciesId, 'NRS_WISP');
+  assert.deepEqual({ maxHp: s111.s.combat!.definition.maxHp, atk: s111.s.combat!.definition.atk }, { maxHp: legacyBellWispStat.maxHp, atk: legacyBellWispStat.atk });
+  s111.finishBattle(); clearBody(s111);
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_ossuary' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_top_front' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_exit' });
+  assert.deepEqual(decodeNecromanceSave(s111.s), s111.s);
+
+  // Upgrade at B0 from 1.15.0 -> 1.16.0 switches Bell Tower back corridor to NRS_ARMOR while keeping full replay valid
+  s111.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION });
+  assert.equal(s111.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
+  for (const id of s111.s.ownership.deployedIds) {
+    if (s111.s.actors.undeadById[id].dispersedExpeditionId !== null) s111.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  s111.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+  s111.finishBattle(); clearBody(s111);
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_aidbox' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_mid_plaza' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_entrance' });
+  s111.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_plaque2' });
+  assert.equal(s111.s.combat!.definition.speciesId, 'NRS_ARMOR');
+  assert.deepEqual({ maxHp: s111.s.combat!.definition.maxHp, atk: s111.s.combat!.definition.atk }, { maxHp: newBellArmorStat.maxHp, atk: newBellArmorStat.atk });
+  assert.deepEqual(decodeNecromanceSave(s111.s), s111.s);
 });
 

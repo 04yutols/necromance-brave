@@ -1,5 +1,5 @@
 import {openingScene,scenerySvg} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, openingEncounterDefinitionForLegacy, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
   hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
@@ -66,7 +66,11 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const undead = alive.filter(actor => actor.role === 'UNDEAD');
   const encounter = save.story?.encounters[battle.encounterId];
   const guardianHint = encounter?.definitionId === 'NBO_ENCOUNTER_GUARDIAN' && getNecromanceOpeningBoard(save)?.allClues;
-  const encounterDef = encounter ? openingEncounterDefinition(encounter.definitionId) : undefined;
+  const encounterDef = encounter
+    ? (hasNecromanceMonsterVarietyVersion(save.rules.rulesetVersion)
+      ? openingEncounterDefinition(encounter.definitionId)
+      : openingEncounterDefinitionForLegacy(encounter.definitionId))
+    : undefined;
   const encounterTuning = openingEncounterCombatRules(save, encounter?.definitionId);
   const intentLabel = encounterTuning?.intentLabel;
   const customEnemy = encounterDef && 'label' in encounterDef

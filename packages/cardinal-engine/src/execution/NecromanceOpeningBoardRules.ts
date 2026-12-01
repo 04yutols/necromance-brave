@@ -524,14 +524,9 @@ export function isBellTowerRuinsEncounterId(id: string): boolean {
   return Object.hasOwn(necromanceBellTowerRuinsAreaRules.encounters, id);
 }
 
-export const legacyGuardhouseOldSluiceAreaRulesV2 = {
-  ...necromanceOldSluiceAreaRulesV2,
-  events: {
-    ...necromanceOldSluiceAreaRulesV2.events,
-    sluice_patrol: { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' as const },
-  },
+export const legacyOldSluiceAreaRules = {
+  ...necromanceOldSluiceAreaRules,
   encounters: {
-    NBO_ENCOUNTER_SLUICE_SHELL: necromanceOldSluiceAreaRulesV2.encounters.NBO_ENCOUNTER_SLUICE_SHELL,
     NBO_ENCOUNTER_SLUICE_WISP: necromanceOldSluiceAreaRules.encounters.NBO_ENCOUNTER_SLUICE_WISP,
     NBO_ENCOUNTER_SLUICE_BOSS: {
       ...necromanceOldSluiceAreaRules.encounters.NBO_ENCOUNTER_SLUICE_BOSS,
@@ -540,7 +535,19 @@ export const legacyGuardhouseOldSluiceAreaRulesV2 = {
   },
 } as const;
 
-export const legacyGuardhouseOldTownGuardhouseAreaRules = {
+export const legacyOldSluiceAreaRulesV2 = {
+  ...necromanceOldSluiceAreaRulesV2,
+  events: {
+    ...necromanceOldSluiceAreaRulesV2.events,
+    sluice_patrol: { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' as const },
+  },
+  encounters: {
+    NBO_ENCOUNTER_SLUICE_SHELL: necromanceOldSluiceAreaRulesV2.encounters.NBO_ENCOUNTER_SLUICE_SHELL,
+    ...legacyOldSluiceAreaRules.encounters,
+  },
+} as const;
+
+export const legacyOldTownGuardhouseAreaRules = {
   ...necromanceOldTownGuardhouseAreaRules,
   encounters: {
     NBO_ENCOUNTER_GUARDHOUSE_WOLF: {
@@ -560,15 +567,40 @@ export const legacyGuardhouseOldTownGuardhouseAreaRules = {
   },
 } as const;
 
-export function openingEncounterDefinitionForLegacyGuardhouse(id: string) {
-  if (Object.hasOwn(legacyGuardhouseOldSluiceAreaRulesV2.encounters, id)) {
-    return structuredClone(legacyGuardhouseOldSluiceAreaRulesV2.encounters[id as keyof typeof legacyGuardhouseOldSluiceAreaRulesV2.encounters]);
+export const legacyBellTowerRuinsAreaRules = {
+  ...necromanceBellTowerRuinsAreaRules,
+  encounters: {
+    ENC_BELL_SHELL: {
+      ...necromanceBellTowerRuinsAreaRules.encounters.ENC_BELL_SHELL,
+      combat: { hpBps: 12800, attackBps: 11200 },
+    },
+    ENC_BELL_WISP: {
+      ...necromanceBellTowerRuinsAreaRules.encounters.ENC_BELL_WISP,
+      label: '回廊の怨霊',
+      speciesId: 'NRS_WISP',
+      combat: { hpBps: 12800, attackBps: 11200 },
+    },
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: necromanceBellTowerMidbossRules.encounter,
+  },
+} as const;
+
+export const legacyGuardhouseOldSluiceAreaRulesV2 = legacyOldSluiceAreaRulesV2;
+export const legacyGuardhouseOldTownGuardhouseAreaRules = legacyOldTownGuardhouseAreaRules;
+
+export function openingEncounterDefinitionForLegacy(id: string) {
+  if (Object.hasOwn(legacyOldSluiceAreaRulesV2.encounters, id)) {
+    return structuredClone(legacyOldSluiceAreaRulesV2.encounters[id as keyof typeof legacyOldSluiceAreaRulesV2.encounters]);
   }
-  if (Object.hasOwn(legacyGuardhouseOldTownGuardhouseAreaRules.encounters, id)) {
-    return structuredClone(legacyGuardhouseOldTownGuardhouseAreaRules.encounters[id as keyof typeof legacyGuardhouseOldTownGuardhouseAreaRules.encounters]);
+  if (Object.hasOwn(legacyOldTownGuardhouseAreaRules.encounters, id)) {
+    return structuredClone(legacyOldTownGuardhouseAreaRules.encounters[id as keyof typeof legacyOldTownGuardhouseAreaRules.encounters]);
+  }
+  if (Object.hasOwn(legacyBellTowerRuinsAreaRules.encounters, id)) {
+    return structuredClone(legacyBellTowerRuinsAreaRules.encounters[id as keyof typeof legacyBellTowerRuinsAreaRules.encounters]);
   }
   return openingEncounterDefinition(id);
 }
+
+export const openingEncounterDefinitionForLegacyGuardhouse = openingEncounterDefinitionForLegacy;
 
 export function openingEncounterDefinition(id: string) {
   const request = openingBoardRequests.find(request => request.encounter.id === id);

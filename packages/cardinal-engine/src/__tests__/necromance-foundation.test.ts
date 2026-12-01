@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NecromanceFoundation as F, NecromanceRules as R, parseNecromanceFoundationIntent, CardinalFloorScaler as S, CardinalMonsterAndSoulGenerator as OldGenerator, canonicalJson, sha256, SyllableNameGenerator, config, chooseNecromanceAutonomy, necromanceSilhouette } from '../index.js';
+import { NecromanceFoundation as F, NecromanceRules as R, NecromanceExecutionRules, NECROMANCE_EXECUTION_REGISTRY, NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION, parseNecromanceFoundationIntent, CardinalFloorScaler as S, CardinalMonsterAndSoulGenerator as OldGenerator, canonicalJson, sha256, SyllableNameGenerator, config, chooseNecromanceAutonomy, necromanceSilhouette } from '../index.js';
 import type { NecromanceFoundationIntent, NecromanceUndeadIntent } from '../index.js';
 
 function individual(id: string, speciesId = 'NRS_WOLF'): NecromanceUndeadIntent {
@@ -242,4 +242,74 @@ test('monster variety phase 1 registers slime, skeleton and armor with total gro
   assert.equal(chooseNecromanceAutonomy({ actorId: 'U_SLIME', speciesAbility: 'NRA_ADHERE', policy: 'DISRUPT', sp: 14, abilityCost: 14, enemyId: 'E', intentTargetId: 'P', interruptible: true, targetAlreadyGuarded: false }).abilityId, 'NRA_ADHERE');
   assert.equal(chooseNecromanceAutonomy({ actorId: 'U_SKEL', speciesAbility: 'NRA_BONE_STRIKE', policy: 'ASSAULT', sp: 14, abilityCost: 14, enemyId: 'E', intentTargetId: null, interruptible: false, targetAlreadyGuarded: false }).abilityId, 'NRA_BONE_STRIKE');
   assert.equal(chooseNecromanceAutonomy({ actorId: 'U_ARMOR', speciesAbility: 'NRA_AEGIS', policy: 'GUARD', sp: 16, abilityCost: 16, enemyId: 'E', intentTargetId: 'P', interruptible: false, targetAlreadyGuarded: false }).abilityId, 'NRA_AEGIS');
+});
+
+test('all pre-monster-variety execution versions preserve exact 8f92743 foundationDigest and rulesDigest while new editions advance cleanly', () => {
+  const legacyFoundationDigest = 'dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc';
+  const baselineRulesDigests: Record<string, string> = {
+    'NB-ACQUISITION-1.0.0': '264006ba4396af50c716e83122b6cf60b4d6c28b22383192679d475f6f49541f',
+    'NB-CTB-1.0.0': '9786aeb3c2f65ae739737e9aa7326763e939cc11dd23cdb4bdac2b2b4acd7810',
+    'NB-FORM-1.0.0': '6a45dff010c961ae24c92302440e5689ac1c7658b4245413381313e6bcb71b82',
+    'NB-AUDIT-1.0.0': 'd957f918d706aeaecf42c109f1d44f994e2b059c08ea44d958e7af850ae109f9',
+    'NB-OPENING-1.0.0': '4776a2076757c0b86628345c01707956d27385ee7272797549361244a8c2aaee',
+    'NB-NARRATIVE-1.0.0': 'd4871cb23ddcc2d17ae3f46ad809256babe7fed9ce00e3056aa18a657fc74e9b',
+    'NB-WORLD-1.0.0': '29ffcfb61411c03092323d65184eb381157b6e00f9bb3f4901dff9097a6f5604',
+    'NB-SUPPLY-CONTACT-1.0.0': 'a6aee5e68698a2403c6aa1a28302b517e3897880c4f6dce1b0717a0e91db16e9',
+    'NB-REGIONAL-AUDIT-1.0.0': '111a164eddfc921c0cd7b8014ebcf90db52541803f4eb507f91c8614520d8431',
+    'NB-CAMPAIGN-ENTRY-1.0.0': '0cd4cf393d4a8040a20f032b4bf880f17f416c0418e7c5fe873cf521d0a25999',
+    'NB-CAMPAIGN-ENTRY-1.1.0': '501220f8a64086abdd5823d95e6f845ab6f5f3fd92eca246096a92268c48e24d',
+    'NB-CAMPAIGN-ENTRY-1.2.0': 'f966f2075508926770ec13cad9ad5e8030a5d20767df0093b1c5e4a1b8757163',
+    'NB-CAMPAIGN-ENTRY-1.3.0': '1c0402544f3eb6de5ab50fb7ce506157d8157009ba4a2d06435c4a00b0301ed4',
+    'NB-CAMPAIGN-ENTRY-1.4.0': 'd4be8e4ddf2990075eaae5bfc3790d25334e4fd0944b29e10851475b11cc9db0',
+    'NB-CAMPAIGN-ENTRY-1.5.0': '04b60e9cea9af3e64077f6748ee4329343b587e5d048a9ae26ae04f7a9a3a539',
+    'NB-CAMPAIGN-ENTRY-1.6.0': 'eb57425e71c5b890cb2480342b94916afb540f8670b34aaabb25bb93c0308973',
+    'NB-CAMPAIGN-ENTRY-1.7.0': 'cef182691aee1c220e5eb56626cb366f5945302be5e04d7f18122da2fcb8baae',
+    'NB-CAMPAIGN-ENTRY-1.8.0': 'aaedb0ebb92ab84f7993627f5a8ff1dedf4f28381e53b9db6f704dbd6f696d20',
+    'NB-CAMPAIGN-ENTRY-1.9.0': '57ae3fa4fe57ad1a05ffc771c93b81a74fb66e4d8c60fa0fb15033aadea44b3d',
+    'NB-CAMPAIGN-ENTRY-1.10.0': 'b9119cbef6aa14ee184b2e4205bfb349ee8ad9bfa7f3fc9b08196497eee6a09f',
+    'NB-CAMPAIGN-ENTRY-1.11.0': '310a6154b21950e8f1a59939067cf397685db06289c84e728f6307200fbed926',
+    'NB-EQUIPMENT-1.0.0': '1dc4e7da2b0f5e66de2f48a934cd337ed087a5f4d4d5b828cd04137611603c82',
+    'NB-WORLD-FACTIONS-1.0.0': '66ff995a993f92841587177eb1017548e24319e9403fc00e701e96caa4eb94c9',
+    'NB-CAMPAIGN-ENTRY-1.12.0': '4cacdd2e1f0beac65e4c9a4d0e6699f76414884e0d64c8d42a5a66950677ad66',
+    'NB-EQUIPMENT-1.1.0': '1eedb744c4869f3f8f57971dfc260072934c1f82fdf053d2909290626bf7c735',
+    'NB-WORLD-FACTIONS-1.1.0': 'bf97ea5247cf4cfa1a411cf312eb46e7835870f8138790cdc518d65a73c03630',
+    'NB-SUPPLY-CONTACT-1.1.0': '605ca2b6d4a72d424ca8918931195dd085958f165a2bf3f278c6da3e4c9188d9',
+    'NB-SUPPLY-CONTACT-1.2.0': '2cdb4079f6e7c3b779ebd4c61337c5e5e623dc51027742890e376192c31ac2b7',
+    'NB-SUPPLY-CONTACT-1.3.0': '353c4e1bdf7c9a14ec296d831a29ac909296fdd1c40ab82659860169807451f9',
+    'NB-SUPPLY-CONTACT-1.4.0': 'c9f145edf37a5a54d59aa5033631eedd3293e9e5b6ea2de2d703f633237fd71a',
+    'NB-SUPPLY-CONTACT-1.5.0': '9722268fc3a4c816c4405888e0766c036eab98ae38976acee33d09e815ac44cf',
+    'NB-SUPPLY-CONTACT-1.6.0': '58cc743ca4e7ee5a49f32db497fa3ca6c762e004bcb1fa9a7ade0454b927e724',
+    'NB-SUPPLY-CONTACT-1.7.0': '6fa9e752596c64e14161fab4bffc7afeaefb29e3fa9a80b9c1287d7f7b939586',
+    'NB-SUPPLY-CONTACT-1.8.0': 'c99b85fbcd17a5515737dc6dd4cd45cdddef0a3518cd04db00dd7f9eb89639fe',
+    'NB-SUPPLY-CONTACT-1.9.0': 'f34fe780e38b3a1dfaa31840b9b1855a36d402058987ec54aa19d63f66bdeb83',
+    'NB-SUPPLY-CONTACT-1.10.0': 'c771082f2cda40a24899ccfafda3e281bff39af400678980a49ed22ea9595f73',
+    'NB-SUPPLY-CONTACT-1.11.0': '007a7b4b58e994e3a635ca29686808ca88193ad6be6fe4c8d858511ac46b9aa4',
+    'NB-CAMPAIGN-ENTRY-1.13.0': '37e9d3e41d75a22728a6c934c57a4b4fef9de97aa1ffa73e07759b963da4d046',
+    'NB-EQUIPMENT-1.2.0': '156b4b1a2b023821033a85099cdb9ac29384423afc49fc8811c9755ab2737bcb',
+    'NB-WORLD-FACTIONS-1.2.0': '822b5b6c213af83a2460c190078d8f13d34481ec9def1734d94adfb89f06b3da',
+    'NB-CAMPAIGN-ENTRY-1.14.0': '017d664b28f16cda642fa3e07b29defa3f6f869d55f1a062c3125cae1fadeb67',
+    'NB-EQUIPMENT-1.3.0': '7ab49edb5686084075272ec96d56cf70b557ced38d0bbff5a8892146d4719c67',
+    'NB-WORLD-FACTIONS-1.3.0': 'a8e1c65ca5737818598aaf0c6d2cd07dee5648a4406e63cc6314a0259f291981',
+    'NB-CAMPAIGN-ENTRY-1.15.0': '9b6d914095a83e7229c4008c9e0cf6a02426780f571292268ab5f09b44b92d3e',
+    'NB-EQUIPMENT-1.4.0': '465586bb8f4c302a68e4a49c64428027d2ada1f8a79945dfa5675d085c87f798',
+    'NB-WORLD-FACTIONS-1.4.0': '6e6f3822598b5ba98be53425eae1095f7909c50892de3fe70bc2993f885b8e12',
+  };
+  for (const [version, expectedRulesDigest] of Object.entries(baselineRulesDigests)) {
+    const binding = NecromanceExecutionRules.binding(version);
+    assert.equal(binding.foundationDigest, legacyFoundationDigest, `${version} foundationDigest`);
+    assert.equal(binding.rulesDigest, expectedRulesDigest, `${version} rulesDigest`);
+  }
+  const newVersions = [
+    NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
+    NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
+    NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
+    NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
+  ];
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
+  assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).length, Object.keys(baselineRulesDigests).length + newVersions.length);
+  for (const version of newVersions) {
+    const binding = NecromanceExecutionRules.binding(version);
+    assert.notEqual(binding.foundationDigest, legacyFoundationDigest, `${version} should use updated foundationDigest`);
+    assert.match(binding.rulesDigest, /^[a-f0-9]{64}$/);
+  }
 });

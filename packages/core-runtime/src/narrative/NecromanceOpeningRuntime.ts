@@ -1,16 +1,18 @@
-import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
+import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
   necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
   necromanceCanalRescueCombatRules, necromanceDistrictDiscoveryRules as Discovery, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2,
   necromanceOldTownGuardhouseAreaRules as Guardhouse,
-  legacyGuardhouseOldSluiceAreaRulesV2 as LegacySluiceV2,
-  legacyGuardhouseOldTownGuardhouseAreaRules as LegacyGuardhouse,
+  legacyOldSluiceAreaRules as LegacySluice,
+  legacyOldSluiceAreaRulesV2 as LegacySluiceV2,
+  legacyOldTownGuardhouseAreaRules as LegacyGuardhouse,
+  legacyBellTowerRuinsAreaRules as LegacyBellTower,
   necromanceBellTowerRuinsAreaRules as BellTower,
   necromanceBellTowerMidbossRules as BellTowerMidboss, isBellTowerMidbossEncounterId,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, isOldSluiceBoardVersion, oldSluiceAreaRulesFor, isOldSluiceEncounterId,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, isOldTownGuardhouseBoardVersion, oldTownGuardhouseAreaRulesFor, isOldTownGuardhouseEncounterId,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, isBellTowerRuinsBoardVersion, bellTowerRuinsAreaRulesFor, isBellTowerRuinsEncounterId,
-  openingBoardRequests, openingBoardTiles, openingEncounterDefinition, openingEncounterDefinitionForLegacyGuardhouse } from '@necromance/cardinal-engine';
+  openingBoardRequests, openingBoardTiles, openingEncounterDefinition, openingEncounterDefinitionForLegacy } from '@necromance/cardinal-engine';
 import type { BellTowerRuinsBoardVersion, BellTowerRuinsTileId, OldSluiceAnyTileId, OldSluiceBoardVersion, OldTownGuardhouseBoardVersion, OldTownGuardhouseTileId, OpeningAreaId, OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Operation, Opportunity } from '../necromance/NecromanceState.js';
 import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
@@ -85,11 +87,11 @@ function enter(s: NecromanceSave, c: Command, destinationId: OpeningSiteId) {
 }
 type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>,
   tuning?: OpeningEncounterTuning) => void;
-const isLegacyGuardhouseSave = (s: NecromanceSave) =>
-  hasNecromanceGuardhouseVersion(s.rules.rulesetVersion) && !hasNecromanceBellTowerVersion(s.rules.rulesetVersion);
+const isLegacyPreMonsterVarietySave = (s: NecromanceSave) =>
+  !hasNecromanceMonsterVarietyVersion(s.rules.rulesetVersion);
 function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, definitionId: string, allowGuardianRepeat = false) {
-  const definition = isLegacyGuardhouseSave(s)
-    ? openingEncounterDefinitionForLegacyGuardhouse(definitionId)
+  const definition = isLegacyPreMonsterVarietySave(s)
+    ? openingEncounterDefinitionForLegacy(definitionId)
     : openingEncounterDefinition(definitionId);
   const bellTrial = isBellTowerMidbossEncounterId(definitionId);
   if (!bellTrial && definition.siteId !== s.expedition.siteId) fail('WRONG_STORY_LOCATION');
@@ -111,15 +113,15 @@ const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
 const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
 const hasDistrictDiscovery = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
 const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) &&
-  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION) || known(s, Sluice.requiresFact));
+  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION) || known(s, Sluice.requiresFact));
 const hasOldTownGuardhouseArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceGuardhouseVersion(s.rules.rulesetVersion);
 const hasBellTowerRuinsArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceBellTowerVersion(s.rules.rulesetVersion);
 const defaultOldSluiceBoardVersion = (s: NecromanceSave): OldSluiceBoardVersion =>
-  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
+  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
 const defaultOldTownGuardhouseBoardVersion = (_s: NecromanceSave): OldTownGuardhouseBoardVersion =>
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
 const defaultBellTowerRuinsBoardVersion = (_s: NecromanceSave): BellTowerRuinsBoardVersion =>
@@ -129,18 +131,21 @@ export const openingRescueCombatRules = (s: NecromanceSave, definitionId: string
     ? necromanceCanalRescueCombatRules : undefined;
 export const openingEncounterCombatRules = (s: NecromanceSave, definitionId: string | undefined): OpeningEncounterTuning | undefined => {
   if (definitionId && isOldSluiceEncounterId(definitionId)) {
-    if (isLegacyGuardhouseSave(s) && Object.hasOwn(LegacySluiceV2.encounters, definitionId)) {
+    if (isLegacyPreMonsterVarietySave(s) && Object.hasOwn(LegacySluiceV2.encounters, definitionId)) {
       return LegacySluiceV2.encounters[definitionId as keyof typeof LegacySluiceV2.encounters].combat;
     }
     return SluiceV2.encounters[definitionId as keyof typeof SluiceV2.encounters].combat;
   }
   if (definitionId && isOldTownGuardhouseEncounterId(definitionId)) {
-    if (isLegacyGuardhouseSave(s) && Object.hasOwn(LegacyGuardhouse.encounters, definitionId)) {
+    if (isLegacyPreMonsterVarietySave(s) && Object.hasOwn(LegacyGuardhouse.encounters, definitionId)) {
       return LegacyGuardhouse.encounters[definitionId as keyof typeof LegacyGuardhouse.encounters].combat;
     }
     return Guardhouse.encounters[definitionId as keyof typeof Guardhouse.encounters].combat;
   }
   if (definitionId && isBellTowerRuinsEncounterId(definitionId)) {
+    if (isLegacyPreMonsterVarietySave(s) && Object.hasOwn(LegacyBellTower.encounters, definitionId)) {
+      return LegacyBellTower.encounters[definitionId as keyof typeof LegacyBellTower.encounters].combat;
+    }
     return BellTower.encounters[definitionId as keyof typeof BellTower.encounters].combat;
   }
   if (definitionId && isBellTowerMidbossEncounterId(definitionId)) {
@@ -347,9 +352,9 @@ type StandardAreaRules = {
   events: StandardAreaEventMap;
   supplies: StandardAreaSupplyMap;
 };
-function sluiceRules(boardVersion: OldSluiceBoardVersion, legacyGuardhouse = false): StandardAreaRules {
-  const rules = legacyGuardhouse && boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION
-    ? LegacySluiceV2
+function sluiceRules(boardVersion: OldSluiceBoardVersion, legacyPreVariety = false): StandardAreaRules {
+  const rules = legacyPreVariety
+    ? (boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION ? LegacySluiceV2 : LegacySluice)
     : oldSluiceAreaRulesFor(boardVersion);
   return {
     id: rules.id,
@@ -363,8 +368,8 @@ function sluiceRules(boardVersion: OldSluiceBoardVersion, legacyGuardhouse = fal
     supplies: rules.supplies as StandardAreaSupplyMap,
   };
 }
-function guardhouseRules(boardVersion: OldTownGuardhouseBoardVersion): StandardAreaRules {
-  const rules = oldTownGuardhouseAreaRulesFor(boardVersion);
+function guardhouseRules(boardVersion: OldTownGuardhouseBoardVersion, legacyPreVariety = false): StandardAreaRules {
+  const rules = legacyPreVariety ? LegacyGuardhouse : oldTownGuardhouseAreaRulesFor(boardVersion);
   return {
     id: rules.id,
     label: rules.label,
@@ -377,8 +382,8 @@ function guardhouseRules(boardVersion: OldTownGuardhouseBoardVersion): StandardA
     supplies: rules.supplies as StandardAreaSupplyMap,
   };
 }
-function bellTowerRules(boardVersion: BellTowerRuinsBoardVersion): StandardAreaRules {
-  const rules = bellTowerRuinsAreaRulesFor(boardVersion);
+function bellTowerRules(boardVersion: BellTowerRuinsBoardVersion, legacyPreVariety = false): StandardAreaRules {
+  const rules = legacyPreVariety ? LegacyBellTower : bellTowerRuinsAreaRulesFor(boardVersion);
   return {
     id: rules.id,
     label: rules.label,
@@ -425,7 +430,7 @@ export function getNecromanceOldSluiceStatus(s: NecromanceSave) {
   const history = openingBoardHistory(s);
   const active = history.activeArea === 'OLD_SLUICE' && history.sluice.path.length > 0;
   const boardVersion = active ? history.sluice.boardVersion : (history.sluice.sortie > 0 ? history.sluice.boardVersion : defaultOldSluiceBoardVersion(s));
-  const rules = sluiceRules(boardVersion, isLegacyGuardhouseSave(s));
+  const rules = sluiceRules(boardVersion, isLegacyPreMonsterVarietySave(s));
   const tileIds = Object.keys(rules.tiles);
   const exploredCount = tileIds.filter(id => history.sluice.visited.has(id as OldSluiceAnyTileId)).length;
   return {
@@ -446,7 +451,7 @@ export function getNecromanceOldTownGuardhouseStatus(s: NecromanceSave) {
   const history = openingBoardHistory(s);
   const active = history.activeArea === 'OLD_TOWN_GUARDHOUSE' && history.guardhouse.path.length > 0;
   const boardVersion = active ? history.guardhouse.boardVersion : (history.guardhouse.sortie > 0 ? history.guardhouse.boardVersion : defaultOldTownGuardhouseBoardVersion(s));
-  const rules = guardhouseRules(boardVersion);
+  const rules = guardhouseRules(boardVersion, isLegacyPreMonsterVarietySave(s));
   const tileIds = Object.keys(rules.tiles);
   const exploredCount = tileIds.filter(id => history.guardhouse.visited.has(id as OldTownGuardhouseTileId)).length;
   return {
@@ -472,7 +477,7 @@ export function getNecromanceBellTowerRuinsStatus(s: NecromanceSave) {
   const history = openingBoardHistory(s);
   const active = history.activeArea === 'BELL_TOWER_RUINS' && history.bellTower.path.length > 0;
   const boardVersion = active ? history.bellTower.boardVersion : (history.bellTower.sortie > 0 ? history.bellTower.boardVersion : defaultBellTowerRuinsBoardVersion(s));
-  const rules = bellTowerRules(boardVersion);
+  const rules = bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s));
   const tileIds = Object.keys(rules.tiles);
   const exploredCount = tileIds.filter(id => history.bellTower.visited.has(id as BellTowerRuinsTileId)).length;
   return {
@@ -546,7 +551,7 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     const boardVersion = history.sluice.boardVersion;
     enterStandardAreaTile(
       s, c, beginEncounter, tileId,
-      sluiceRules(boardVersion, isLegacyGuardhouseSave(s)), boardVersion, history.sluice.path,
+      sluiceRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.sluice.path,
       history.sluice.keys, history.sluice.clues,
       hasOldSluiceArea(s), boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
     );
@@ -556,7 +561,7 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     const boardVersion = history.guardhouse.boardVersion;
     enterStandardAreaTile(
       s, c, beginEncounter, tileId,
-      guardhouseRules(boardVersion), boardVersion, history.guardhouse.path,
+      guardhouseRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.guardhouse.path,
       history.guardhouse.keys, history.guardhouse.clues,
       hasOldTownGuardhouseArea(s), false,
     );
@@ -566,7 +571,7 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     const boardVersion = history.bellTower.boardVersion;
     enterStandardAreaTile(
       s, c, beginEncounter, tileId,
-      bellTowerRules(boardVersion), boardVersion, history.bellTower.path,
+      bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.bellTower.path,
       history.bellTower.keys, history.bellTower.clues,
       hasBellTowerRuinsArea(s), false,
     );
@@ -685,15 +690,15 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
   const history = openingBoardHistory(s);
   if (history.activeArea === 'OLD_SLUICE') {
     const boardVersion = history.sluice.boardVersion;
-    return projectStandardAreaBoard(s, sluiceRules(boardVersion, isLegacyGuardhouseSave(s)), boardVersion, history.sluice);
+    return projectStandardAreaBoard(s, sluiceRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.sluice);
   }
   if (history.activeArea === 'OLD_TOWN_GUARDHOUSE') {
     const boardVersion = history.guardhouse.boardVersion;
-    return projectStandardAreaBoard(s, guardhouseRules(boardVersion), boardVersion, history.guardhouse);
+    return projectStandardAreaBoard(s, guardhouseRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.guardhouse);
   }
   if (history.activeArea === 'BELL_TOWER_RUINS') {
     const boardVersion = history.bellTower.boardVersion;
-    return projectStandardAreaBoard(s, bellTowerRules(boardVersion), boardVersion, history.bellTower);
+    return projectStandardAreaBoard(s, bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.bellTower);
   }
   if (!hasOpeningBoard(s)) return undefined;
   const current = history.path.at(-1);
@@ -771,7 +776,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
           ? (isOldSluiceBoardVersion(op.boardVersion) ? op.boardVersion : fail('UNSUPPORTED_AREA_BOARD_VERSION'))
           : defaultOldSluiceBoardVersion(s);
         requireFacts(s, [Sluice.requiresFact]);
-        const rules = sluiceRules(boardVersion, isLegacyGuardhouseSave(s));
+        const rules = sluiceRules(boardVersion, isLegacyPreMonsterVarietySave(s));
         enter(s, c, rules.entrySiteId);
         emit(s, c, 'OPENING_BOARD_ENTERED', {
           areaId: rules.id,
@@ -789,7 +794,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
           ? (isOldTownGuardhouseBoardVersion(op.boardVersion) ? op.boardVersion : fail('UNSUPPORTED_AREA_BOARD_VERSION'))
           : defaultOldTownGuardhouseBoardVersion(s);
         requireFacts(s, [Guardhouse.requiresFact]);
-        const rules = guardhouseRules(boardVersion);
+        const rules = guardhouseRules(boardVersion, isLegacyPreMonsterVarietySave(s));
         enter(s, c, rules.entrySiteId);
         emit(s, c, 'OPENING_BOARD_ENTERED', {
           areaId: rules.id,
@@ -807,7 +812,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
           ? (isBellTowerRuinsBoardVersion(op.boardVersion) ? op.boardVersion : fail('UNSUPPORTED_AREA_BOARD_VERSION'))
           : defaultBellTowerRuinsBoardVersion(s);
         requireFacts(s, [BellTower.requiresFact]);
-        const rules = bellTowerRules(boardVersion);
+        const rules = bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s));
         enter(s, c, rules.entrySiteId);
         emit(s, c, 'OPENING_BOARD_ENTERED', {
           areaId: rules.id,
@@ -871,7 +876,10 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
 }
 export function openingBodyEligible(s: NecromanceSave) {
   const encounter = s.story!.encounters[s.combat!.encounterId]; if (!encounter) return fail('UNQUALIFIED_OPENING_ENCOUNTER');
-  return s.combat?.control?.objective !== 'RESCUE' && openingEncounterDefinition(encounter.definitionId).origin === 'ECOLOGICAL_MONSTER';
+  const definition = isLegacyPreMonsterVarietySave(s)
+    ? openingEncounterDefinitionForLegacy(encounter.definitionId)
+    : openingEncounterDefinition(encounter.definitionId);
+  return s.combat?.control?.objective !== 'RESCUE' && definition.origin === 'ECOLOGICAL_MONSTER';
 }
 export function observeOpeningOperation(s: NecromanceSave, c: Command) {
   const story = s.story!;
@@ -881,7 +889,10 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
   }
   const b = s.combat;
   if (!story.activeEncounterId || !b || b.phase !== 'SETTLED') return;
-  const encounter = story.encounters[story.activeEncounterId], definition = openingEncounterDefinition(encounter.definitionId);
+  const encounter = story.encounters[story.activeEncounterId];
+  const definition = isLegacyPreMonsterVarietySave(s)
+    ? openingEncounterDefinitionForLegacy(encounter.definitionId)
+    : openingEncounterDefinition(encounter.definitionId);
   if (b.encounterId !== story.activeEncounterId || !b.outcome) fail('OPENING_ENCOUNTER_MISMATCH');
   encounter.outcome = b.outcome; encounter.resultId = stableId(b.outcome === 'VICTORY' ? 'victory' : 'encounter_outcome', b.encounterId);
   encounter.opportunityId = s.ownership.opportunities.find(o => o.encounterId === b.encounterId)?.opportunityId ?? null;
