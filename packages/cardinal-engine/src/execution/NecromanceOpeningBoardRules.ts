@@ -1,7 +1,7 @@
 import type { OpeningSiteId } from './NecromanceOpeningRules.js';
 import { NecromanceOpeningRules } from './NecromanceOpeningRules.js';
 
-export type OpeningAreaId = 'COLLAPSED_ROAD' | 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE';
+export type OpeningAreaId = 'COLLAPSED_ROAD' | 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS';
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
   'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory';
 export type OldSluiceTileId = 'sluice_entry' | 'sluice_warehouse' | 'sluice_patrol' | 'sluice_cabinet' | 'sluice_exit' | 'sluice_boss';
@@ -35,11 +35,31 @@ export type OldTownGuardhouseTileId =
   | 'guardhouse_front'
   | 'guardhouse_exit'
   | 'guardhouse_boss';
+export type BellTowerRuinsTileId =
+  | 'c_entry'
+  | 'c_approach'
+  | 'c_front_gate'
+  | 'c_plaque1'
+  | 'c_aidbox'
+  | 'c_shed'
+  | 'c_slope'
+  | 'c_mid_plaza'
+  | 'c_front_landing'
+  | 'c_plaque3'
+  | 'c_front_store'
+  | 'c_back_entrance'
+  | 'c_back_plaque2'
+  | 'c_back_ossuary'
+  | 'c_top_front'
+  | 'c_exit'
+  | 'c_boss';
 export const NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export const NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION = 'NB-AREA-BOARD-2.0.0' as const;
 export type OldSluiceBoardVersion = typeof NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
 export const NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export type OldTownGuardhouseBoardVersion = typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
+export const NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
+export type BellTowerRuinsBoardVersion = typeof NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
 type EncounterId =
   | 'NBO_ENCOUNTER_SHELL'
   | 'NBO_ENCOUNTER_WISP'
@@ -48,7 +68,10 @@ type EncounterId =
   | 'NBO_ENCOUNTER_SLUICE_BOSS'
   | 'NBO_ENCOUNTER_GUARDHOUSE_WOLF'
   | 'NBO_ENCOUNTER_GUARDHOUSE_WISP'
-  | 'NBO_ENCOUNTER_GUARDHOUSE_BOSS';
+  | 'NBO_ENCOUNTER_GUARDHOUSE_BOSS'
+  | 'ENC_BELL_SHELL'
+  | 'ENC_BELL_WISP'
+  | 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
 type DistrictEvent = BoardEvent | { kind: 'RECOVERY' | 'QUIET'; label: string };
@@ -386,6 +409,113 @@ export function isBellTowerMidbossEncounterId(id: string): boolean {
   return id === necromanceBellTowerMidbossRules.encounter.id;
 }
 
+type BellTowerRuinsUnlockCondition =
+  | { readonly kind: 'KEY'; readonly keyId: string }
+  | { readonly kind: 'CLUES'; readonly count: number };
+
+type BellTowerRuinsTile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly BellTowerRuinsTileId[];
+  requiredBattle?: boolean;
+  grantsKey?: string;
+  grantsClue?: string;
+  unlockCondition?: BellTowerRuinsUnlockCondition;
+};
+
+export const necromanceBellTowerRuinsAreaRules = {
+  id: 'BELL_TOWER_RUINS' as const,
+  boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
+  label: '鐘楼跡（仮）',
+  entrySiteId: 'D1_SIDE_WISP' as OpeningSiteId,
+  entryTileId: 'c_entry' as BellTowerRuinsTileId,
+  exitTileId: 'c_exit' as BellTowerRuinsTileId,
+  bossTileId: 'c_boss' as BellTowerRuinsTileId,
+  requiresFact: 'NBO_FIRST_LOOP_RETURNED',
+  requiresClearedAreaId: 'OLD_TOWN_GUARDHOUSE' as const,
+  requiredClues: 3,
+  clueLabels: {
+    BELL_PLAQUE_1: '鐘の銘板・一',
+    BELL_PLAQUE_2: '鐘の銘板・二',
+    BELL_PLAQUE_3: '鐘の銘板・三',
+  } as const,
+  keyLabels: {
+    BELL_BACK_KEY: '裏口の鍵',
+  } as const,
+  tiles: {
+    c_entry: { label: '入口', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['c_approach'] },
+    c_approach: { label: '参道', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['c_front_gate'] },
+    c_front_gate: { label: '表門の甲殻蟲', siteId: 'D1_SIDE_WISP', row: 2, x: 50, next: ['c_plaque1', 'c_aidbox', 'c_shed'], requiredBattle: true, grantsKey: 'BELL_BACK_KEY' },
+    c_plaque1: { label: '鐘の銘板・一', siteId: 'D1_SIDE_WISP', row: 3, x: 25, next: ['c_mid_plaza'], grantsClue: 'BELL_PLAQUE_1' },
+    c_aidbox: { label: '手当箱', siteId: 'D1_SIDE_WISP', row: 3, x: 55, next: ['c_mid_plaza'] },
+    c_shed: { label: '麓の小屋', siteId: 'D1_SIDE_WISP', row: 3, x: 85, next: ['c_slope'] },
+    c_slope: { label: '帰り坂', siteId: 'D1_SIDE_WISP', row: 4, x: 90, next: ['c_exit'] },
+    c_mid_plaza: { label: '中層の広場', siteId: 'D1_SIDE_WISP', row: 4, x: 50, next: ['c_front_landing', 'c_back_entrance'] },
+    c_front_landing: { label: '表の踊り場', siteId: 'D1_SIDE_WISP', row: 5, x: 18, next: ['c_plaque3'] },
+    c_plaque3: { label: '鐘の銘板・三', siteId: 'D1_SIDE_WISP', row: 6, x: 18, next: ['c_front_store'], grantsClue: 'BELL_PLAQUE_3' },
+    c_front_store: { label: '表の物置', siteId: 'D1_SIDE_WISP', row: 7, x: 18, next: ['c_top_front'] },
+    c_back_entrance: { label: '裏口', siteId: 'D1_SIDE_WISP', row: 5, x: 82, next: ['c_back_plaque2'], unlockCondition: { kind: 'KEY', keyId: 'BELL_BACK_KEY' } },
+    c_back_plaque2: { label: '銘板を守る怨霊', siteId: 'D1_SIDE_WISP', row: 6, x: 82, next: ['c_back_ossuary'], grantsClue: 'BELL_PLAQUE_2' },
+    c_back_ossuary: { label: '裏の納骨堂', siteId: 'D1_SIDE_WISP', row: 8, x: 82, next: ['c_top_front'] },
+    c_top_front: { label: '最上階の前', siteId: 'D1_SIDE_WISP', row: 9, x: 50, next: ['c_exit', 'c_boss'] },
+    c_exit: { label: '帰還口', siteId: 'B0', row: 10, x: 25, next: [] },
+    c_boss: { label: '鐘楼の頂上', siteId: 'D1_SIDE_WISP', row: 10, x: 75, next: [], unlockCondition: { kind: 'CLUES', count: 3 } },
+  } satisfies Record<BellTowerRuinsTileId, BellTowerRuinsTile>,
+  events: {
+    c_approach: { kind: 'TALK', label: '親友が崩れた鐘楼を見上げ、表と裏の道を辿れば頂上の気配に迫れると告げた。' },
+    c_front_gate: { kind: 'BATTLE', encounterId: 'ENC_BELL_SHELL' },
+    c_plaque1: { kind: 'RECORD', label: '表門脇に掲げられた第一の銘板を読み取った。' },
+    c_aidbox: { kind: 'SUPPLIES', label: '参道脇の控え棚にあった手当箱から携行薬を回収した。' },
+    c_shed: { kind: 'SUPPLIES', label: '麓の物置小屋から強化に使える残滓を見つけた。' },
+    c_slope: { kind: 'RECORD', label: '鐘楼の麓から拠点側へ下る帰り坂の道標を確かめた。' },
+    c_mid_plaza: { kind: 'RECORD', label: '中層の広場から表の階段と裏口の扉が見渡せる。' },
+    c_front_landing: { kind: 'RECOVERY', label: '風の抜ける表の踊り場で息を整え、傷を手当てした。' },
+    c_plaque3: { kind: 'RECORD', label: '表階段の壁に嵌め込まれた第三の銘板を読み取った。' },
+    c_front_store: { kind: 'SUPPLIES', label: '表の物置の棚から強化に使える残滓を回収した。' },
+    c_back_entrance: { kind: 'QUIET', label: '表門で得た鍵で裏口の錠を外し、暗い裏階段へ足を踏み入れた。' },
+    c_back_plaque2: { kind: 'BATTLE', encounterId: 'ENC_BELL_WISP' },
+    c_back_ossuary: { kind: 'SUPPLIES', label: '裏の納骨堂の石棚から強化に使える残滓をまとめて回収した。' },
+    c_top_front: { kind: 'RECORD', label: '最上階の扉に三つの銘板を刻む窪みがある。頂上から重い鐘の気配が伝わる。' },
+    c_boss: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS' },
+  } satisfies Partial<Record<BellTowerRuinsTileId, DistrictEvent>>,
+  supplies: {
+    c_aidbox: { item: 'MEDICINE', quantity: 1 },
+    c_shed: { item: 'REMNANT', quantity: 1 },
+    c_front_store: { item: 'REMNANT', quantity: 1 },
+    c_back_ossuary: { item: 'REMNANT', quantity: 2 },
+  } as const,
+  encounters: {
+    ENC_BELL_SHELL: {
+      id: 'ENC_BELL_SHELL', label: '鐘門の甲殻蟲', level: 3,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 12800, attackBps: 11200 },
+    },
+    ENC_BELL_WISP: {
+      id: 'ENC_BELL_WISP', label: '回廊の怨霊', level: 3,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 12800, attackBps: 11200 },
+    },
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: necromanceBellTowerMidbossRules.encounter,
+  },
+} as const;
+
+export const isBellTowerRuinsBoardVersion = (value: unknown): value is BellTowerRuinsBoardVersion =>
+  value === NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
+
+export function bellTowerRuinsAreaRulesFor(_boardVersion: BellTowerRuinsBoardVersion) {
+  return necromanceBellTowerRuinsAreaRules;
+}
+
+export function isBellTowerRuinsEncounterId(id: string): boolean {
+  return Object.hasOwn(necromanceBellTowerRuinsAreaRules.encounters, id);
+}
+
 export function openingEncounterDefinition(id: string) {
   const request = openingBoardRequests.find(request => request.encounter.id === id);
   if (request) return structuredClone(request.encounter);
@@ -394,6 +524,9 @@ export function openingEncounterDefinition(id: string) {
   }
   if (Object.hasOwn(necromanceOldTownGuardhouseAreaRules.encounters, id)) {
     return structuredClone(necromanceOldTownGuardhouseAreaRules.encounters[id as keyof typeof necromanceOldTownGuardhouseAreaRules.encounters]);
+  }
+  if (Object.hasOwn(necromanceBellTowerRuinsAreaRules.encounters, id)) {
+    return structuredClone(necromanceBellTowerRuinsAreaRules.encounters[id as keyof typeof necromanceBellTowerRuinsAreaRules.encounters]);
   }
   if (isBellTowerMidbossEncounterId(id)) {
     return structuredClone(necromanceBellTowerMidbossRules.encounter);

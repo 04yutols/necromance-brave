@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   NECROMANCE_AREA_BOARD_CONTRACT_VERSION,
+  NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
   getAreaBoardContractSnapshot,
+  necromanceBellTowerRuinsBoardDefinition,
   necromanceCollapsedRoadBoardDefinition,
   necromanceOldSluiceBoardDefinitionV1,
   necromanceOldSluiceBoardDefinitionV2,
@@ -71,6 +73,33 @@ test('old town guardhouse passes STANDARD_AREA validation with 13 tiles, 10 expl
   assert.deepEqual(report.consecutiveQuietPassThroughs, []);
 });
 
+test('bell tower ruins plan C passes STANDARD_AREA validation with 17 tiles, 14 exploration tiles, key-locked back route and 3-plaque midboss trigger', () => {
+  const report = validateNecromanceAreaBoard(necromanceBellTowerRuinsBoardDefinition, 'STANDARD_AREA');
+  assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
+  assert.equal(report.contractVersion, NECROMANCE_AREA_BOARD_CONTRACT_VERSION);
+  assert.equal(report.standardsVersion, NECROMANCE_STANDARD_AREA_BOARD_STANDARDS.version);
+  assert.equal(report.areaId, 'BELL_TOWER_RUINS');
+  assert.equal(report.boardVersion, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION);
+  assert.deepEqual(report.counts, {
+    totalTiles: 17,
+    baseTiles: 17,
+    explorationTiles: 14,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 0,
+  });
+  assert.equal(report.distinctBranchCount, 3);
+  assert.equal(report.maxExplorationTilesInSingleSortie, 8);
+  assert.ok(report.maxExplorationTilesInSingleSortie < report.counts.explorationTiles);
+  assert.equal(report.mandatoryBattlesBeforeBoss.bypassable, false);
+  assert.ok((report.mandatoryBattlesBeforeBoss.minBattlesOnAnyBossPath ?? 0) >= 1);
+  assert.equal(report.routes.shortestMaterialExplorationTiles, 4);
+  assert.equal(report.routes.shortestBossExplorationTiles, 8);
+  assert.equal(report.routes.longestBossExplorationTiles, 8);
+  assert.deepEqual(report.consecutiveQuietPassThroughs, []);
+});
+
 test('old sluice v1 6-tile board passes LEGACY_COMPAT replay check but reports exact shortfalls under STANDARD_AREA', () => {
   const legacy = validateNecromanceAreaBoard(necromanceOldSluiceBoardDefinitionV1, 'LEGACY_COMPAT');
   assert.equal(legacy.valid, true);
@@ -108,7 +137,7 @@ test('collapsed road separates base, exploration and request tile counts without
   });
   assert.equal(report.maxExplorationTilesInSingleSortie, 4);
   const snapshot = getAreaBoardContractSnapshot();
-  assert.equal(snapshot.registeredBoards.length, 4);
+  assert.equal(snapshot.registeredBoards.length, 5);
 });
 
 test('validator rejects structural errors: duplicate ID, undefined neighbor, isolated tile, unreachable exit, key self-lock, bypassable battle and consecutive quiet tiles', () => {

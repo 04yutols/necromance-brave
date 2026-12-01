@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -1103,5 +1103,278 @@ test('existing 1.9.0 saves (at base and with old sluice already cleared) upgrade
   assert.equal(getNecromanceOpeningBoard(s19.s)?.areaId, 'OLD_TOWN_GUARDHOUSE');
   assert.equal(getNecromanceOpeningBoard(s19.s)?.tiles.length, 13);
   assert.deepEqual(decodeNecromanceSave(s19.s), s19.s);
+});
+
+function clearGuardhouse(r: Run) {
+  const clearBody = () => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: r.s.ownership.ownedIds.length < 3 ? 'ACQUIRE' : 'MATERIAL' });
+  };
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+  r.finishBattle();
+  clearBody();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_stone_bench' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_aid_box' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+  if (projectNecromanceWorld(r.s).contact!.treatment > 0) r.send({ kind: 'WORLD_USE_MEDICINE' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_boss' });
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).cleared, true);
+  // Before returning from Guardhouse, Bell Tower Ruins is NOT yet available
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).available, false);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+  assert.equal(r.s.expedition.siteId, 'B0');
+}
+
+test('bell tower ruins opens after guardhouse return, enforces key-locked back entrance and 3-plaque midboss unlock across 2 sorties, connects normal CTB midboss and settlement', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, worldId: 'BELL_TOWER_FLOW', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  clearCollapsedRoad(r);
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).available, false);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: BellTower.id }, /OPENING_AREA_UNAVAILABLE/);
+
+  clearOldSluiceV2(r);
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).available, false);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: BellTower.id }, /OPENING_AREA_UNAVAILABLE/);
+
+  clearGuardhouse(r);
+  const statusAfterGh = getNecromanceBellTowerRuinsStatus(r.s);
+  assert.equal(statusAfterGh.available, true);
+  assert.equal(statusAfterGh.visited, false);
+  assert.equal(statusAfterGh.cleared, false);
+  assert.equal(statusAfterGh.boardVersion, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION);
+  assert.equal(statusAfterGh.totalCount, 17);
+  assert.equal(statusAfterGh.cluesCount, 0);
+  assert.equal(statusAfterGh.requiredClues, 3);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: BellTower.id, boardVersion: 'NB-AREA-BOARD-99.0.0' }, /UNSUPPORTED_AREA_BOARD_VERSION/);
+  rejectsUnchanged(r, { kind: 'OPENING_ENCOUNTER', definitionId: 'ENC_BELL_SHELL' }, /OPENING_BOARD_REQUIRED|OPENING_AREA_UNAVAILABLE/);
+  rejectsUnchanged(r, { kind: 'OPENING_ENCOUNTER', definitionId: 'ENC_BELL_WISP' }, /OPENING_BOARD_REQUIRED|OPENING_AREA_UNAVAILABLE/);
+
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const reconstructDeployed = () => {
+    for (const id of r.s.ownership.deployedIds) {
+      if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    const undeployed = r.s.ownership.ownedIds.filter(id => r.s.actors.undeadById[id].dispersedExpeditionId === null);
+    if (undeployed.length > r.s.ownership.deployedIds.length) {
+      r.send({ kind: 'PREPARE', deployedIds: undeployed.slice(0, 3), core: r.s.progression.core });
+    }
+  };
+
+  const bellShellStat = R.encounter(1, 'NRS_SHELL', 'NORMAL', BellTower.encounters.ENC_BELL_SHELL.combat);
+  const bellWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', BellTower.encounters.ENC_BELL_WISP.combat);
+  const bellMidbossStat = R.encounter(1, 'NRS_WISP', 'ELITE', BellTowerMidboss.encounter.combat);
+
+  // Sortie 1 (Early material collection + test retreat does NOT grant key):
+  // First verify retreating from c_front_gate does not grant BELL_BACK_KEY
+  reconstructDeployed();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+  const entryEvent = r.s.events.outbox.at(-1)!;
+  assert.equal(entryEvent.kind, 'OPENING_BOARD_ENTERED');
+  assert.equal(entryEvent.payload.areaId, 'BELL_TOWER_RUINS');
+  assert.equal(entryEvent.payload.boardVersion, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION);
+  const entryBoard = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(entryBoard.areaId, 'BELL_TOWER_RUINS');
+  assert.equal(entryBoard.tiles.length, 17);
+  assert.equal(entryBoard.requiredClues, 3);
+  assert.equal(entryBoard.unlocked, false);
+  assert.deepEqual(entryBoard.keys, []);
+  assert.equal(entryBoard.tiles.find(t => t.id === 'c_back_entrance')?.locked, true);
+  assert.equal(entryBoard.tiles.find(t => t.id === 'c_boss')?.locked, true);
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: bellShellStat.maxHp, atk: bellShellStat.atk },
+  );
+  const advanceToHero = () => {
+    while (r.s.combat!.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+  };
+  advanceToHero();
+  r.send({ kind: 'RETREAT' });
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.keys, []);
+  r.send({ kind: 'RETURN' });
+
+  // Sortie 2 (Front route: plaques 1 and 3 -> c_top_front has c_boss locked at 2/3 -> exit)
+  reconstructDeployed();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  clearBody('MATERIAL');
+  const afterGate = getNecromanceOpeningBoard(r.s)!;
+  assert.deepEqual(afterGate.keys, ['BELL_BACK_KEY']);
+  assert.equal(afterGate.keyFound, '裏口の鍵');
+  assert.equal(afterGate.tiles.find(t => t.id === 'c_back_entrance')?.locked, false);
+  assert.deepEqual(afterGate.next, ['c_plaque1', 'c_aidbox', 'c_shed']);
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_plaque1' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.clues.length, 1);
+  assert.equal(getNecromanceOpeningBoard(r.s)?.clue, '鐘の銘板・一');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_mid_plaza' });
+  // Back entrance is unlocked because BELL_BACK_KEY was obtained at c_front_gate
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['c_front_landing', 'c_back_entrance']);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_landing' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_plaque3' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.clues.length, 2);
+  assert.equal(getNecromanceOpeningBoard(r.s)?.clue, '鐘の銘板・三');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_store' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.pickup?.quantity, 1);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_top_front' });
+  const topLocked = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(topLocked.unlocked, false);
+  assert.equal(topLocked.clues.length, 2);
+  assert.deepEqual(topLocked.next, ['c_exit']);
+  assert.equal(topLocked.tiles.find(t => t.id === 'c_boss')?.locked, true);
+  rejectsUnchanged(r, { kind: 'OPENING_BOARD_STEP', tileId: 'c_boss' }, /ROUTE_NOT_CONNECTED/);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_exit' });
+  assert.equal(r.s.expedition.siteId, 'B0');
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).cluesCount, 2);
+
+  // Sortie 3 (Back route: verify retreating from c_back_plaque2 does NOT grant plaque 2)
+  reconstructDeployed();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.keys, []);
+  assert.equal(getNecromanceOpeningBoard(r.s)?.clues.length, 2);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+  r.finishBattle();
+  clearBody('PASS');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_aidbox' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_mid_plaza' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_entrance' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_plaque2' });
+  advanceToHero();
+  r.send({ kind: 'RETREAT' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.clues.length, 2);
+  assert.equal(getNecromanceOpeningBoard(r.s)?.unlocked, false);
+  r.send({ kind: 'RETURN' });
+
+  // Sortie 4 (Back route: win c_back_plaque2 -> 3/3 plaques unlock c_boss -> defeat NBO_ENCOUNTER_BELL_TOWER_MIDBOSS -> c_exit -> settlement)
+  reconstructDeployed();
+  const medBefore = projectNecromanceWorld(r.s).contact!.medicine;
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+  r.finishBattle();
+  clearBody('MATERIAL');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_aidbox' });
+  assert.equal(projectNecromanceWorld(r.s).contact!.medicine, medBefore + 1);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_mid_plaza' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_entrance' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_plaque2' });
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: bellWispStat.maxHp, atk: bellWispStat.atk },
+  );
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  clearBody('MATERIAL');
+  const afterPlaque2 = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(afterPlaque2.clues.length, 3);
+  assert.equal(afterPlaque2.clue, '鐘の銘板・二');
+  assert.equal(afterPlaque2.unlocked, true);
+  assert.equal(afterPlaque2.allClues, true);
+  assert.equal(afterPlaque2.tiles.find(t => t.id === 'c_boss')?.locked, false);
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_ossuary' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.pickup?.quantity, 2);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_top_front' });
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['c_exit', 'c_boss']);
+  if (projectNecromanceWorld(r.s).contact!.treatment > 0) r.send({ kind: 'WORLD_USE_MEDICINE' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_boss' });
+  assert.equal(r.s.story!.encounters[r.s.combat!.encounterId].definitionId, BellTowerMidboss.encounter.id);
+  assert.deepEqual(
+    { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
+    { maxHp: bellMidbossStat.maxHp, atk: bellMidbossStat.atk },
+  );
+  r.finishBattle();
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).cleared, true);
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).returnedAfterClear, false);
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['c_exit']);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_exit' });
+  assert.equal(r.s.expedition.siteId, 'B0');
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).cleared, true);
+  assert.equal(getNecromanceBellTowerRuinsStatus(r.s).returnedAfterClear, true);
+
+  const bossJourney = projectNecromanceResults(r.s).journeys.at(-1)!;
+  assert.equal(bossJourney.areaId, 'BELL_TOWER_RUINS');
+  assert.equal(bossJourney.areaLabel, '鐘楼跡（仮）');
+  assert.equal(bossJourney.remnantsFromBoard, 2);
+  assert.equal(bossJourney.medicineFound, 1);
+  assert.equal(bossJourney.bossDefeated, true);
+  assert.equal(bossJourney.areaCleared, true);
+  assert.equal(bossJourney.areaFirstClear, true);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+});
+
+test('existing 1.10.0 / 1.14.0 guardhouse saves (at base, cleared, and mid-sortie) replay cleanly and open bell tower ruins after upgrade', () => {
+  // Case A: 1.10.0 save at B0 upgrades cleanly to 1.11.0
+  const s110Base = new Run();
+  s110Base.s = createNecromanceGame({ ...initial, worldId: 'BELL_UPGRADE_110', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  s110Base.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  assert.equal(s110Base.s.rules.rulesetVersion, NECROMANCE_OPENING_BELL_TOWER_VERSION);
+  assert.deepEqual(decodeNecromanceSave(s110Base.s), s110Base.s);
+
+  // Case B: 1.10.0 save with Guardhouse already cleared stays on 1.14.0 until upgraded to 1.15.0, then enters Bell Tower Ruins
+  const s110 = new Run();
+  s110.s = createNecromanceGame({ ...initial, worldId: 'BELL_MIGRATE_110', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  clearCollapsedRoad(s110);
+  clearOldSluiceV2(s110);
+  clearGuardhouse(s110);
+  assert.equal(s110.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
+  assert.equal(getNecromanceOldTownGuardhouseStatus(s110.s).cleared, true);
+  assert.equal(getNecromanceBellTowerRuinsStatus(s110.s).available, false);
+  rejectsUnchanged(s110, { kind: 'OPENING_ENTER_AREA', areaId: BellTower.id }, /OPENING_AREA_UNAVAILABLE/);
+
+  s110.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION });
+  assert.equal(s110.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  assert.notEqual(s110.s.rules.rulesDigest, R.binding(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION).rulesDigest);
+  assert.equal(getNecromanceBellTowerRuinsStatus(s110.s).available, true);
+  for (const id of s110.s.ownership.deployedIds) {
+    if (s110.s.actors.undeadById[id].dispersedExpeditionId !== null) s110.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  s110.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+  assert.equal(getNecromanceOpeningBoard(s110.s)?.areaId, 'BELL_TOWER_RUINS');
+  assert.equal(getNecromanceOpeningBoard(s110.s)?.tiles.length, 17);
+  assert.deepEqual(decodeNecromanceSave(s110.s), s110.s);
+
+  // Case C: 1.14.0 save mid-sortie inside Guardhouse (boss defeated, not yet returned) replays, exits, upgrades to 1.15.0, and unlocks Bell Tower Ruins
+  const sMid = new Run();
+  sMid.s = createNecromanceGame({ ...initial, worldId: 'BELL_MIGRATE_MID', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  clearCollapsedRoad(sMid);
+  clearOldSluiceV2(sMid);
+  sMid.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+  sMid.finishBattle();
+  const opp = sMid.s.ownership.opportunities.find(o => o.choice === null);
+  if (opp) sMid.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_stone_bench' });
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_aid_box' });
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+  if (projectNecromanceWorld(sMid.s).contact!.treatment > 0) sMid.send({ kind: 'WORLD_USE_MEDICINE' });
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_boss' });
+  sMid.finishBattle();
+  assert.deepEqual(decodeNecromanceSave(sMid.s), sMid.s);
+  sMid.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+  sMid.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION });
+  assert.equal(getNecromanceBellTowerRuinsStatus(sMid.s).available, true);
+  assert.deepEqual(decodeNecromanceSave(sMid.s), sMid.s);
 });
 

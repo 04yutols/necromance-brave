@@ -4,7 +4,7 @@ import {createNecromanceGame,applyNecromanceCommand,actorStats} from './Necroman
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
 import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
 import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
-import {getNecromanceOldSluiceStatus,getNecromanceOldTownGuardhouseStatus,hasNecromanceOpeningFlow} from '../narrative/NecromanceOpeningRuntime.js';
+import {getNecromanceBellTowerRuinsStatus,getNecromanceOldSluiceStatus,getNecromanceOldTownGuardhouseStatus,hasNecromanceOpeningFlow} from '../narrative/NecromanceOpeningRuntime.js';
 
 export interface NecromanceBattleResult {
   id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
@@ -42,11 +42,13 @@ export interface NecromanceResults {
 const location=(s:NecromanceSave)=>s.campaign?.active?projectNecromanceCampaign(s).label:
   getNecromanceOldSluiceStatus(s).active?'旧水門跡':
   getNecromanceOldTownGuardhouseStatus(s).active?'旧市街の番所（仮）':
+  getNecromanceBellTowerRuinsStatus(s).active?'鐘楼跡（仮）':
   s.expedition.siteId?NecromanceOpeningRules.site(s.expedition.siteId).label:'深度 '+s.expedition.depth;
 const areaInfo=(s:NecromanceSave):{id:string;label:string}=>
   s.campaign?.active?{id:'CAMPAIGN_D'+s.campaign.depth,label:projectNecromanceCampaign(s).label}:
   getNecromanceOldSluiceStatus(s).active?{id:'OLD_SLUICE',label:'旧水門跡'}:
   getNecromanceOldTownGuardhouseStatus(s).active?{id:'OLD_TOWN_GUARDHOUSE',label:'旧市街の番所（仮）'}:
+  getNecromanceBellTowerRuinsStatus(s).active?{id:'BELL_TOWER_RUINS',label:'鐘楼跡（仮）'}:
   hasNecromanceOpeningFlow(s)&&s.expedition.siteId!=='B0'?{id:'COLLAPSED_ROAD',label:'崩落街道'}:
   {id:s.expedition.siteId??'DEPTH_'+s.expedition.depth,label:location(s)};
 const medicine=(s:NecromanceSave)=>s.world?projectNecromanceWorld(s).contact?.medicine??0:0;

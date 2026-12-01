@@ -1,7 +1,7 @@
 import { NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION,
-  NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION,
-  NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_REGIONAL_GENERATOR, NECROMANCE_REGIONAL_VERSION,
-  necromanceOldSluiceBoardDefinitionV1, necromanceOldSluiceBoardDefinitionV2, necromanceOldTownGuardhouseBoardDefinition } from '@necromance/cardinal-engine';
+  NECROMANCE_FACTIONS_AWAKENING_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION,
+  NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, NECROMANCE_REGIONAL_GENERATOR, NECROMANCE_REGIONAL_VERSION,
+  necromanceBellTowerRuinsBoardDefinition, necromanceOldSluiceBoardDefinitionV1, necromanceOldSluiceBoardDefinitionV2, necromanceOldTownGuardhouseBoardDefinition } from '@necromance/cardinal-engine';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -22,15 +22,19 @@ const auditArgs = { apiVersion: '1.0.0', rulesetVersion: NECROMANCE_EXECUTION_VE
 test('explicit execution declarations and resources preserve older checkpoints and reject producer/shape/version drift', () => {
   assert.equal(EXECUTION_TOOLS.length, 15); const capabilities = executionCapabilities(); assert.equal(capabilities.capabilities.gameGate, 'NOT_READY');
   assert.equal(capabilities.capabilities.openingOldTownGuardhouseArea, true);
-  assert.equal(capabilities.published.length, 42);
+  assert.equal(capabilities.capabilities.openingBellTowerRuinsArea, true);
+  assert.equal(capabilities.published.length, 46);
   assert.deepEqual(capabilities.published.filter(edition => edition.capabilities.some(capability => capability === 'OPENING_DISTRICT_BOARD'))
-    .map(edition => edition.binding.rulesetVersion), [NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION]);
+    .map(edition => edition.binding.rulesetVersion), [NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION]);
   assert.deepEqual(capabilities.published.filter(edition => edition.capabilities.some(capability => capability === 'OPENING_OLD_TOWN_GUARDHOUSE_AREA'))
-    .map(edition => edition.binding.rulesetVersion), [NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION]);
+    .map(edition => edition.binding.rulesetVersion), [NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION]);
+  assert.deepEqual(capabilities.published.filter(edition => edition.capabilities.some(capability => capability === 'OPENING_BELL_TOWER_RUINS_AREA'))
+    .map(edition => edition.binding.rulesetVersion), [NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION]);
   assert.deepEqual(capabilities.published.filter(edition => edition.capabilities.some(capability => capability === 'STORY_FORM_LEARNING'))
     .map(edition => edition.binding.rulesetVersion), [NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_FACTIONS_AWAKENING_VERSION,
       NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION,
-      NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION]);
+      NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION,
+      NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION]);
   capabilities.published[0].capabilities.length = 0; assert.ok(executionCapabilities().published[0].capabilities.length > 0); for (const uri of EXECUTION_RESOURCE_URIS) assert.ok(readExecutionResource(uri));
   const result = callExecutionTool('cardinal_replay_necromance_checkpoint', { apiVersion: '1.0.0', checkpoint }); assert.equal(result.valid, true);
   for (const value of [{ ...auditArgs, apiVersion: '99' }, { ...auditArgs, trials: 1000 }, { ...auditArgs, rulesetVersion: '1.7.0' }, { ...auditArgs, seed: '42' }, { ...auditArgs, mode: 'LEGACY' }]) assert.throws(() => callExecutionTool('cardinal_audit_necromance_combat', value));
@@ -82,13 +86,16 @@ async function exercise(client: Client) {
   const progressArgs = { apiVersion: '1.0.0', checkpoint: opening };
   const progress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: progressArgs });
   assert.equal(progress.isError, undefined); assert.deepEqual(progress.structuredContent, callExecutionTool('cardinal_get_necromance_opening_progress', progressArgs));
-  assert.equal(capabilities.structuredContent?.latestRulesetVersion, NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+  assert.equal(capabilities.structuredContent?.latestRulesetVersion, NECROMANCE_OPENING_BELL_TOWER_VERSION);
   const v2Board = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'STANDARD_AREA', board: necromanceOldSluiceBoardDefinitionV2 } });
   assert.equal(v2Board.isError, undefined);
   assert.equal((v2Board.structuredContent as Record<string, unknown>).valid, true);
   const guardhouseBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'STANDARD_AREA', board: necromanceOldTownGuardhouseBoardDefinition } });
   assert.equal(guardhouseBoard.isError, undefined);
   assert.equal((guardhouseBoard.structuredContent as Record<string, unknown>).valid, true);
+  const bellTowerBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'STANDARD_AREA', board: necromanceBellTowerRuinsBoardDefinition } });
+  assert.equal(bellTowerBoard.isError, undefined);
+  assert.equal((bellTowerBoard.structuredContent as Record<string, unknown>).valid, true);
   const v1Board = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'STANDARD_AREA', board: necromanceOldSluiceBoardDefinitionV1 } });
   assert.equal(v1Board.isError, undefined);
   assert.equal((v1Board.structuredContent as Record<string, unknown>).valid, false);

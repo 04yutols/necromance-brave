@@ -1,13 +1,15 @@
-import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
+import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
   necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
   necromanceCanalRescueCombatRules, necromanceDistrictDiscoveryRules as Discovery, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2,
   necromanceOldTownGuardhouseAreaRules as Guardhouse,
+  necromanceBellTowerRuinsAreaRules as BellTower,
   necromanceBellTowerMidbossRules as BellTowerMidboss, isBellTowerMidbossEncounterId,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, isOldSluiceBoardVersion, oldSluiceAreaRulesFor, isOldSluiceEncounterId,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, isOldTownGuardhouseBoardVersion, oldTownGuardhouseAreaRulesFor, isOldTownGuardhouseEncounterId,
+  NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, isBellTowerRuinsBoardVersion, bellTowerRuinsAreaRulesFor, isBellTowerRuinsEncounterId,
   openingBoardRequests, openingBoardTiles, openingEncounterDefinition } from '@necromance/cardinal-engine';
-import type { OldSluiceAnyTileId, OldSluiceBoardVersion, OldTownGuardhouseBoardVersion, OldTownGuardhouseTileId, OpeningAreaId, OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
+import type { BellTowerRuinsBoardVersion, BellTowerRuinsTileId, OldSluiceAnyTileId, OldSluiceBoardVersion, OldTownGuardhouseBoardVersion, OldTownGuardhouseTileId, OpeningAreaId, OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Operation, Opportunity } from '../necromance/NecromanceState.js';
 import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
 import { fail } from '../necromance/NecromanceValidation.js';
@@ -103,16 +105,19 @@ const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
 const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION);
 const hasDistrictDiscovery = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION);
 const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) &&
-  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION) || known(s, Sluice.requiresFact));
+  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION) || known(s, Sluice.requiresFact));
 const hasOldTownGuardhouseArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceGuardhouseVersion(s.rules.rulesetVersion);
+const hasBellTowerRuinsArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceBellTowerVersion(s.rules.rulesetVersion);
 const defaultOldSluiceBoardVersion = (s: NecromanceSave): OldSluiceBoardVersion =>
-  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
+  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
 const defaultOldTownGuardhouseBoardVersion = (_s: NecromanceSave): OldTownGuardhouseBoardVersion =>
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
+const defaultBellTowerRuinsBoardVersion = (_s: NecromanceSave): BellTowerRuinsBoardVersion =>
+  NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
 export const openingRescueCombatRules = (s: NecromanceSave, definitionId: string | undefined) =>
   definitionId === Rescue.encounter.id && (startedWith(s, version => version === NECROMANCE_OPENING_RESCUE_VERSION) || hasBarracksHunt(s))
     ? necromanceCanalRescueCombatRules : undefined;
@@ -122,6 +127,9 @@ export const openingEncounterCombatRules = (s: NecromanceSave, definitionId: str
   }
   if (definitionId && isOldTownGuardhouseEncounterId(definitionId)) {
     return Guardhouse.encounters[definitionId as keyof typeof Guardhouse.encounters].combat;
+  }
+  if (definitionId && isBellTowerRuinsEncounterId(definitionId)) {
+    return BellTower.encounters[definitionId as keyof typeof BellTower.encounters].combat;
   }
   if (definitionId && isBellTowerMidbossEncounterId(definitionId)) {
     return BellTowerMidboss.encounter.combat;
@@ -152,6 +160,14 @@ function openingBoardHistory(s: NecromanceSave) {
   let guardhouseBoardVersion: OldTownGuardhouseBoardVersion = NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
   let guardhouseArrival: NecromanceSave['events']['outbox'][number] | undefined;
   const guardhouseVisited = new Set<OldTownGuardhouseTileId>();
+  let bellTowerSortie = 0, bellTowerPath: BellTowerRuinsTileId[] = [], bellTowerCleared = false, bellTowerReturnedAfterClear = false;
+  let bellTowerBoardVersion: BellTowerRuinsBoardVersion = NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
+  let bellTowerArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  let bellTowerLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  let bellTowerLastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  const bellTowerVisited = new Set<BellTowerRuinsTileId>();
+  const bellTowerClues = new Set<string>();
+  const bellTowerKeys = new Set<string>();
   for (const event of s.events.outbox) {
     if (event.kind === 'OPENING_BOARD_ENTERED') {
       const areaId = (event.payload.areaId as OpeningAreaId | undefined) ?? 'COLLAPSED_ROAD';
@@ -180,6 +196,23 @@ function openingBoardHistory(s: NecromanceSave) {
         guardhousePath.push(id);
         guardhouseVisited.add(id);
         guardhouseArrival = event;
+      } else if (areaId === 'BELL_TOWER_RUINS') {
+        const id = event.payload.tileId as BellTowerRuinsTileId;
+        if (id === BellTower.entryTileId) {
+          bellTowerSortie++;
+          bellTowerPath = [];
+          bellTowerKeys.clear();
+          bellTowerBoardVersion = isBellTowerRuinsBoardVersion(event.payload.boardVersion)
+            ? event.payload.boardVersion
+            : NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
+        }
+        bellTowerPath.push(id);
+        bellTowerVisited.add(id);
+        bellTowerArrival = event;
+        if (typeof event.payload.clueId === 'string') {
+          bellTowerClues.add(event.payload.clueId);
+          if (event.payload.discoveredClue) bellTowerLastClueEvent = event;
+        }
       } else {
         const id = event.payload.tileId as OpeningBoardTileId;
         if (id === 'entry') { sortie++; path = []; }
@@ -190,31 +223,49 @@ function openingBoardHistory(s: NecromanceSave) {
         if (openingBoardTiles[id].clue) clues.add(id);
         seen.add(id + ':' + event.payload.observation);
       }
+    } else if (event.kind === 'OPENING_BOARD_CLUE_FOUND' && event.payload.areaId === 'BELL_TOWER_RUINS') {
+      if (typeof event.payload.clueId === 'string') {
+        bellTowerClues.add(event.payload.clueId);
+        bellTowerLastClueEvent = event;
+      }
+    } else if (event.kind === 'OPENING_BOARD_KEY_FOUND' && event.payload.areaId === 'BELL_TOWER_RUINS') {
+      if (typeof event.payload.keyId === 'string') {
+        bellTowerKeys.add(event.payload.keyId);
+        bellTowerLastKeyEvent = event;
+      }
     } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'OLD_SLUICE') {
       sluiceCleared = true;
     } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'OLD_TOWN_GUARDHOUSE') {
       guardhouseCleared = true;
+    } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'BELL_TOWER_RUINS') {
+      bellTowerCleared = true;
     } else if (event.kind === 'ROUTE_REACHED' && event.payload.destinationId === 'B0') {
       if (sortie > 0) returned = true;
       if (visitedBarracks) returnedFromBarracks = true;
       if (sluiceCleared) sluiceReturnedAfterClear = true;
       if (guardhouseCleared) guardhouseReturnedAfterClear = true;
+      if (bellTowerCleared) bellTowerReturnedAfterClear = true;
       path = [];
       sluicePath = [];
       guardhousePath = [];
+      bellTowerPath = [];
+      bellTowerKeys.clear();
       activeArea = null;
     } else if (event.kind === 'ROUTE_RETREATED') {
       path = [];
       sluicePath = [];
       guardhousePath = [];
+      bellTowerPath = [];
+      bellTowerKeys.clear();
       activeArea = null;
     } else if (event.kind === 'OPENING_REQUEST_ACCEPTED') accepted.add(String(event.payload.requestId));
     else if (event.kind === 'OPENING_REQUEST_COMPLETED') completed.add(String(event.payload.requestId));
   }
   return {
     activeArea, sortie, path, clues, seen, visited, arrival, returned, returnedFromBarracks, accepted, completed,
-    sluice: { sortie: sluiceSortie, boardVersion: sluiceBoardVersion, path: sluicePath, visited: sluiceVisited, arrival: sluiceArrival, cleared: sluiceCleared, returnedAfterClear: sluiceReturnedAfterClear },
-    guardhouse: { sortie: guardhouseSortie, boardVersion: guardhouseBoardVersion, path: guardhousePath, visited: guardhouseVisited, arrival: guardhouseArrival, cleared: guardhouseCleared, returnedAfterClear: guardhouseReturnedAfterClear },
+    sluice: { sortie: sluiceSortie, boardVersion: sluiceBoardVersion, path: sluicePath, visited: sluiceVisited, arrival: sluiceArrival, cleared: sluiceCleared, returnedAfterClear: sluiceReturnedAfterClear, clues: new Set<string>(), keys: new Set<string>(), lastClueEvent: undefined, lastKeyEvent: undefined },
+    guardhouse: { sortie: guardhouseSortie, boardVersion: guardhouseBoardVersion, path: guardhousePath, visited: guardhouseVisited, arrival: guardhouseArrival, cleared: guardhouseCleared, returnedAfterClear: guardhouseReturnedAfterClear, clues: new Set<string>(), keys: new Set<string>(), lastClueEvent: undefined, lastKeyEvent: undefined },
+    bellTower: { sortie: bellTowerSortie, boardVersion: bellTowerBoardVersion, path: bellTowerPath, visited: bellTowerVisited, arrival: bellTowerArrival, cleared: bellTowerCleared, returnedAfterClear: bellTowerReturnedAfterClear, clues: bellTowerClues, keys: bellTowerKeys, lastClueEvent: bellTowerLastClueEvent, lastKeyEvent: bellTowerLastKeyEvent },
   };
 }
 type OpeningBoardHistory = ReturnType<typeof openingBoardHistory>;
@@ -254,16 +305,32 @@ const boardObservation = (id: OpeningBoardTileId, event: ReturnType<typeof board
 type OpeningBoardEventKind = NonNullable<ReturnType<typeof boardEvent>>['kind'] | 'ENTRY' | 'REFUGE' | 'EXIT' | 'RESCUE';
 const boardKind = (id: OpeningBoardTileId, event: ReturnType<typeof boardEvent>): OpeningBoardEventKind =>
   event?.kind ?? (id === Rescue.tileId ? 'RESCUE' : id === Hunt.tileId || id === 'deepest' || id === 'wolf' ? 'BATTLE' : id === 'refuge' ? 'REFUGE' : id === 'exit' ? 'EXIT' : 'ENTRY');
-type StandardAreaTileMap = Readonly<Record<string, { label: string; siteId: OpeningSiteId; row: number; x: number; next: readonly string[] }>>;
+type StandardAreaTileUnlock =
+  | { readonly kind: 'KEY'; readonly keyId: string }
+  | { readonly kind: 'CLUES'; readonly count: number };
+type StandardAreaTile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly string[];
+  grantsClue?: string;
+  grantsKey?: string;
+  unlockCondition?: StandardAreaTileUnlock;
+};
+type StandardAreaTileMap = Readonly<Record<string, StandardAreaTile>>;
 type StandardAreaEventMap = Partial<Record<string, OpeningDistrictEvent>>;
 type StandardAreaSupplyMap = Partial<Record<string, { readonly item: 'REMNANT' | 'MEDICINE'; readonly quantity: number }>>;
 type StandardAreaRules = {
-  id: 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE';
+  id: 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS';
   label: string;
   entrySiteId: OpeningSiteId;
   entryTileId: string;
   exitTileId: string;
   bossTileId: string;
+  requiredClues?: number;
+  clueLabels?: Readonly<Record<string, string>>;
+  keyLabels?: Readonly<Record<string, string>>;
   tiles: StandardAreaTileMap;
   events: StandardAreaEventMap;
   supplies: StandardAreaSupplyMap;
@@ -296,9 +363,43 @@ function guardhouseRules(boardVersion: OldTownGuardhouseBoardVersion): StandardA
     supplies: rules.supplies as StandardAreaSupplyMap,
   };
 }
-function standardAreaBoardNext(rules: StandardAreaRules, id: string, bossDefeated: boolean): string[] {
+function bellTowerRules(boardVersion: BellTowerRuinsBoardVersion): StandardAreaRules {
+  const rules = bellTowerRuinsAreaRulesFor(boardVersion);
+  return {
+    id: rules.id,
+    label: rules.label,
+    entrySiteId: rules.entrySiteId,
+    entryTileId: rules.entryTileId,
+    exitTileId: rules.exitTileId,
+    bossTileId: rules.bossTileId,
+    requiredClues: rules.requiredClues,
+    clueLabels: rules.clueLabels,
+    keyLabels: rules.keyLabels,
+    tiles: rules.tiles as StandardAreaTileMap,
+    events: rules.events as StandardAreaEventMap,
+    supplies: rules.supplies as StandardAreaSupplyMap,
+  };
+}
+function isStandardTileUnlocked(
+  tile: StandardAreaTile | undefined,
+  heldKeys: ReadonlySet<string>,
+  heldClues: ReadonlySet<string>,
+): boolean {
+  const cond = tile?.unlockCondition;
+  if (!cond) return true;
+  if (cond.kind === 'KEY') return heldKeys.has(cond.keyId);
+  if (cond.kind === 'CLUES') return heldClues.size >= cond.count;
+  return true;
+}
+function standardAreaBoardNext(
+  rules: StandardAreaRules,
+  id: string,
+  bossDefeated: boolean,
+  heldKeys: ReadonlySet<string>,
+  heldClues: ReadonlySet<string>,
+): string[] {
   if (id === rules.bossTileId && bossDefeated) return [rules.exitTileId];
-  return [...(rules.tiles[id]?.next ?? [])];
+  return (rules.tiles[id]?.next ?? []).filter(nextId => isStandardTileUnlocked(rules.tiles[nextId], heldKeys, heldClues));
 }
 const standardAreaKind = (rules: StandardAreaRules, id: string, event: OpeningDistrictEvent | undefined): OpeningBoardEventKind =>
   event?.kind ?? (id === rules.entryTileId ? 'ENTRY' : id === rules.exitTileId ? 'EXIT' : 'BATTLE');
@@ -345,6 +446,35 @@ export function getNecromanceOldTownGuardhouseStatus(s: NecromanceSave) {
   };
 }
 
+export function getNecromanceBellTowerRuinsStatus(s: NecromanceSave) {
+  if (!hasOpeningRuntime(s)) {
+    return {
+      available: false, visited: false, cleared: false, returnedAfterClear: false, active: false,
+      boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION as BellTowerRuinsBoardVersion,
+      exploredCount: 0, totalCount: Object.keys(BellTower.tiles).length,
+      cluesCount: 0, requiredClues: BellTower.requiredClues,
+    };
+  }
+  const history = openingBoardHistory(s);
+  const active = history.activeArea === 'BELL_TOWER_RUINS' && history.bellTower.path.length > 0;
+  const boardVersion = active ? history.bellTower.boardVersion : (history.bellTower.sortie > 0 ? history.bellTower.boardVersion : defaultBellTowerRuinsBoardVersion(s));
+  const rules = bellTowerRules(boardVersion);
+  const tileIds = Object.keys(rules.tiles);
+  const exploredCount = tileIds.filter(id => history.bellTower.visited.has(id as BellTowerRuinsTileId)).length;
+  return {
+    available: hasBellTowerRuinsArea(s) && known(s, BellTower.requiresFact) && history.guardhouse.returnedAfterClear,
+    visited: history.bellTower.sortie > 0,
+    cleared: history.bellTower.cleared,
+    returnedAfterClear: history.bellTower.returnedAfterClear,
+    active,
+    boardVersion,
+    exploredCount,
+    totalCount: tileIds.length,
+    cluesCount: history.bellTower.clues.size,
+    requiredClues: rules.requiredClues ?? 0,
+  };
+}
+
 function enterStandardAreaTile(
   s: NecromanceSave,
   c: Command,
@@ -353,6 +483,8 @@ function enterStandardAreaTile(
   rules: StandardAreaRules,
   boardVersion: string,
   path: readonly string[],
+  heldKeys: ReadonlySet<string>,
+  heldClues: ReadonlySet<string>,
   available: boolean,
   omitBoardVersionInPayload: boolean,
 ) {
@@ -360,29 +492,37 @@ function enterStandardAreaTile(
   idle(s);
   const current = path.at(-1), id = tileId;
   const bossDefeated = current === rules.bossTileId && s.combat?.outcome === 'VICTORY';
-  if (!current || !standardAreaBoardNext(rules, current, bossDefeated).includes(id) || s.combat?.outcome === 'RETREAT') fail('ROUTE_NOT_CONNECTED');
+  if (!current || !standardAreaBoardNext(rules, current, bossDefeated, heldKeys, heldClues).includes(id) || s.combat?.outcome === 'RETREAT') fail('ROUTE_NOT_CONNECTED');
   const tile = rules.tiles[id], event = rules.events[id], observation = event ? (event.kind === 'BATTLE' ? event.encounterId : event.label) : id;
+  const nonBattleClueId = event?.kind !== 'BATTLE' ? tile.grantsClue : undefined;
+  const discoveredClue = Boolean(nonBattleClueId && !heldClues.has(nonBattleClueId));
   emit(s, c, 'OPENING_BOARD_ENTERED', {
     areaId: rules.id,
     ...(!omitBoardVersionInPayload ? { boardVersion } : {}),
     tileId: id,
     observation,
-    discoveredClue: false,
+    discoveredClue,
+    ...(nonBattleClueId ? { clueId: nonBattleClueId } : {}),
   });
   if (s.expedition.siteId !== tile.siteId) enter(s, c, tile.siteId);
   if (event?.kind === 'BATTLE') {
     startOpeningEncounter(s, c, beginEncounter, event.encounterId);
-  } else if (event?.kind === 'SUPPLIES') {
-    const reward = rules.supplies[id];
-    if (reward) {
-      if (reward.item === 'REMNANT') s.inventory.wallet.researchRemnants += reward.quantity;
-      emit(s, c, 'OPENING_BOARD_SUPPLY_FOUND', { tileId: id, quantity: reward.quantity, ownerId: s.identity.protagonistId, item: reward.item });
+  } else {
+    if (tile.grantsKey && !heldKeys.has(tile.grantsKey)) {
+      emit(s, c, 'OPENING_BOARD_KEY_FOUND', { areaId: rules.id, tileId: id, keyId: tile.grantsKey, ownerId: s.identity.protagonistId });
     }
-  } else if (event?.kind === 'RECOVERY') {
-    const restored = fieldTreatmentAmount(s);
-    const ownerId = s.identity.protagonistId;
-    s.inventory.resourcesByOwner[ownerId].hp += restored;
-    emit(s, c, 'OPENING_BOARD_TREATED', { tileId: id, restored, ownerId });
+    if (event?.kind === 'SUPPLIES') {
+      const reward = rules.supplies[id];
+      if (reward) {
+        if (reward.item === 'REMNANT') s.inventory.wallet.researchRemnants += reward.quantity;
+        emit(s, c, 'OPENING_BOARD_SUPPLY_FOUND', { tileId: id, quantity: reward.quantity, ownerId: s.identity.protagonistId, item: reward.item });
+      }
+    } else if (event?.kind === 'RECOVERY') {
+      const restored = fieldTreatmentAmount(s);
+      const ownerId = s.identity.protagonistId;
+      s.inventory.resourcesByOwner[ownerId].hp += restored;
+      emit(s, c, 'OPENING_BOARD_TREATED', { tileId: id, restored, ownerId });
+    }
   }
 }
 
@@ -393,6 +533,7 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     enterStandardAreaTile(
       s, c, beginEncounter, tileId,
       sluiceRules(boardVersion), boardVersion, history.sluice.path,
+      history.sluice.keys, history.sluice.clues,
       hasOldSluiceArea(s), boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
     );
     return;
@@ -402,7 +543,18 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     enterStandardAreaTile(
       s, c, beginEncounter, tileId,
       guardhouseRules(boardVersion), boardVersion, history.guardhouse.path,
+      history.guardhouse.keys, history.guardhouse.clues,
       hasOldTownGuardhouseArea(s), false,
+    );
+    return;
+  }
+  if (history.activeArea === 'BELL_TOWER_RUINS') {
+    const boardVersion = history.bellTower.boardVersion;
+    enterStandardAreaTile(
+      s, c, beginEncounter, tileId,
+      bellTowerRules(boardVersion), boardVersion, history.bellTower.path,
+      history.bellTower.keys, history.bellTower.clues,
+      hasBellTowerRuinsArea(s), false,
     );
     return;
   }
@@ -450,25 +602,49 @@ function projectStandardAreaBoard(
   s: NecromanceSave,
   rules: StandardAreaRules,
   boardVersion: string,
-  areaHistory: { sortie: number; path: readonly string[]; visited: ReadonlySet<string>; arrival: NecromanceSave['events']['outbox'][number] | undefined; cleared: boolean },
+  areaHistory: {
+    sortie: number;
+    path: readonly string[];
+    visited: ReadonlySet<string>;
+    arrival: NecromanceSave['events']['outbox'][number] | undefined;
+    cleared: boolean;
+    clues: ReadonlySet<string>;
+    keys: ReadonlySet<string>;
+    lastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
+    lastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  },
 ) {
   const current = areaHistory.path.at(-1);
   const blocked = s.combat && (s.combat.phase !== 'SETTLED' || s.combat.outcome === 'RETREAT') ||
     s.ownership.opportunities.some(o => o.choice === null);
   const bossDefeated = current === rules.bossTileId && s.combat?.outcome === 'VICTORY';
-  const next = current && !blocked ? standardAreaBoardNext(rules, current, bossDefeated) : [];
+  const heldKeys = areaHistory.keys;
+  const heldClues = areaHistory.clues;
+  const next = current && !blocked ? standardAreaBoardNext(rules, current, bossDefeated, heldKeys, heldClues) : [];
   const remaining = new Set<string>(current ? [current] : []);
-  for (const id of remaining) for (const neighbor of standardAreaBoardNext(rules, id, bossDefeated)) remaining.add(neighbor);
+  for (const id of remaining) for (const neighbor of standardAreaBoardNext(rules, id, bossDefeated, heldKeys, heldClues)) remaining.add(neighbor);
   const discovered = current ? rules.events[current] : undefined;
   const arrival = areaHistory.arrival;
   const supply = discovered?.kind === 'SUPPLIES' ? s.events.outbox.find(e => e.causeCommandId === arrival?.causeCommandId && e.kind === 'OPENING_BOARD_SUPPLY_FOUND') : undefined;
   const treatment = discovered?.kind === 'RECOVERY' ? s.events.outbox.find(e => e.causeCommandId === arrival?.causeCommandId && e.kind === 'OPENING_BOARD_TREATED') : undefined;
+  const requiredClues = rules.requiredClues ?? 0;
+  const unlocked = requiredClues === 0 || heldClues.size >= requiredClues;
+  const clues = [...heldClues].map(id => rules.clueLabels?.[id] ?? id);
+  const keys = [...heldKeys];
+  const recentClueId = current && arrival && areaHistory.lastClueEvent && areaHistory.lastClueEvent.seq >= arrival.seq && areaHistory.lastClueEvent.payload.tileId === current
+    ? String(areaHistory.lastClueEvent.payload.clueId)
+    : undefined;
+  const clue = recentClueId ? (rules.clueLabels?.[recentClueId] ?? recentClueId) : undefined;
+  const recentKeyId = current && arrival && areaHistory.lastKeyEvent && areaHistory.lastKeyEvent.seq >= arrival.seq && areaHistory.lastKeyEvent.payload.tileId === current
+    ? String(areaHistory.lastKeyEvent.payload.keyId)
+    : undefined;
+  const keyFound = recentKeyId ? (rules.keyLabels?.[recentKeyId] ?? recentKeyId) : undefined;
   return {
     areaId: rules.id as OpeningAreaId, areaLabel: rules.label, boardVersion,
     sortie: areaHistory.sortie, current: current as string | undefined, path: [...areaHistory.path], next: next as string[],
-    unlocked: true, requiredClues: 0, unitedFlow: true, cleared: areaHistory.cleared,
-    allClues: false, clues: [] as string[],
-    clue: undefined as string | undefined,
+    unlocked, requiredClues, unitedFlow: true, cleared: areaHistory.cleared,
+    allClues: requiredClues > 0 && heldClues.size >= requiredClues, clues, keys,
+    clue, keyFound,
     observation: discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
     supplies: Boolean(supply),
     ...(supply ? { pickup: { item: supply.payload.item === 'MEDICINE' ? 'MEDICINE' : 'REMNANT', quantity: Number(supply.payload.quantity) } as const } : {}),
@@ -477,10 +653,12 @@ function projectStandardAreaBoard(
       const event = rules.events[id];
       const explored = areaHistory.visited.has(id);
       const pickupItem = explored ? rules.supplies[id]?.item : undefined;
+      const locked = !isStandardTileUnlocked(tile, heldKeys, heldClues);
+      const tileNext = id === rules.bossTileId && bossDefeated ? [rules.exitTileId] : [...tile.next];
       return {
         id, label: tile.label, row: tile.row, x: tile.x, compact: false,
-        request: false, explored, ...(pickupItem ? { pickupItem } : {}),
-        next: standardAreaBoardNext(rules, id, bossDefeated), clueKnown: false,
+        request: false, explored, locked, ...(pickupItem ? { pickupItem } : {}),
+        next: tileNext, clueKnown: Boolean(tile.grantsClue && heldClues.has(tile.grantsClue)),
         status: id === current ? 'current' as const : next.includes(id) ? 'open' as const : areaHistory.path.includes(id) ? 'visited' as const : remaining.has(id) ? 'future' as const : 'bypassed' as const,
         kind: explored || id === rules.entryTileId ? standardAreaKind(rules, id, event) : 'UNKNOWN' as const,
       };
@@ -498,6 +676,10 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
   if (history.activeArea === 'OLD_TOWN_GUARDHOUSE') {
     const boardVersion = history.guardhouse.boardVersion;
     return projectStandardAreaBoard(s, guardhouseRules(boardVersion), boardVersion, history.guardhouse);
+  }
+  if (history.activeArea === 'BELL_TOWER_RUINS') {
+    const boardVersion = history.bellTower.boardVersion;
+    return projectStandardAreaBoard(s, bellTowerRules(boardVersion), boardVersion, history.bellTower);
   }
   if (!hasOpeningBoard(s)) return undefined;
   const current = history.path.at(-1);
@@ -524,7 +706,8 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
   return { areaId: 'COLLAPSED_ROAD' as OpeningAreaId, areaLabel: '崩落街道', boardVersion: 'NB-AREA-BOARD-1.0.0',
     sortie: history.sortie, current: current as string | undefined, path: history.path as string[], next: next as string[], unlocked, requiredClues, unitedFlow, cleared: unitedFlow && known(s, 'NBO_GUARDIAN_DEFEATED'),
     allClues: history.clues.size === totalClues, clues: [...history.clues].map(id => openingBoardTiles[id].clue!),
-    clue, observation: request && history.completed.has(request.id) ? request.completionText :
+    keys: [] as string[], clue, keyFound: undefined as string | undefined,
+    observation: request && history.completed.has(request.id) ? request.completionText :
       discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
     supplies: Boolean(supply),
     ...(supply ? { pickup: { item: supply.payload.item === 'MEDICINE' ? 'MEDICINE' : 'REMNANT', quantity: Number(supply.payload.quantity) } as const } : {}),
@@ -537,7 +720,7 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
       const branch = branches.indexOf(id);
       const position = branches.length > 3 && branch >= 0 ? (branch + .5) * 100 / branches.length : undefined;
       return { id, label: tile.label, row: tile.row, x: position ?? tile.x, compact: position !== undefined,
-        request: requestByTile.has(id), explored, ...(pickupItem ? { pickupItem } : {}),
+        request: requestByTile.has(id), explored, locked: false, ...(pickupItem ? { pickupItem } : {}),
         next: boardNext(history, id, victoryExit), clueKnown: history.clues.has(id),
         status: id === current ? 'current' : next.includes(id) ? 'open' : history.path.includes(id) ? 'visited' : remaining.has(id) ? 'future' : 'bypassed',
         kind: seen || id === 'entry' || !persistent && id === 'exit' ? boardKind(id, event) : 'UNKNOWN' as const };
@@ -603,6 +786,24 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
         });
         return true;
       }
+      if (op.areaId === BellTower.id) {
+        const history = openingBoardHistory(s);
+        if (!hasBellTowerRuinsArea(s) || !history.guardhouse.returnedAfterClear) fail('OPENING_AREA_UNAVAILABLE');
+        const boardVersion = op.boardVersion !== undefined
+          ? (isBellTowerRuinsBoardVersion(op.boardVersion) ? op.boardVersion : fail('UNSUPPORTED_AREA_BOARD_VERSION'))
+          : defaultBellTowerRuinsBoardVersion(s);
+        requireFacts(s, [BellTower.requiresFact]);
+        const rules = bellTowerRules(boardVersion);
+        enter(s, c, rules.entrySiteId);
+        emit(s, c, 'OPENING_BOARD_ENTERED', {
+          areaId: rules.id,
+          boardVersion,
+          tileId: rules.entryTileId,
+          observation: rules.entryTileId,
+          discoveredClue: false,
+        });
+        return true;
+      }
       fail('OPENING_AREA_UNAVAILABLE');
     }
     case 'OPENING_BOARD_STEP': enterBoardTile(s, c, beginEncounter, op.tileId); return true;
@@ -642,7 +843,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
       }
       if (hasOpeningBoard(s)) fail('OPENING_BOARD_REQUIRED');
       if (requestByEncounter.has(op.definitionId)) fail('OPENING_REQUEST_UNAVAILABLE');
-      if (isOldSluiceEncounterId(op.definitionId) || isOldTownGuardhouseEncounterId(op.definitionId)) fail('OPENING_AREA_UNAVAILABLE');
+      if (isOldSluiceEncounterId(op.definitionId) || isOldTownGuardhouseEncounterId(op.definitionId) || isBellTowerRuinsEncounterId(op.definitionId)) fail('OPENING_AREA_UNAVAILABLE');
       startOpeningEncounter(s, c, beginEncounter, op.definitionId);
       return true;
     }
@@ -681,12 +882,38 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
     if (definition.id === 'NBO_ENCOUNTER_GUARDHOUSE_BOSS') {
       emit(s, c, 'OPENING_AREA_CLEARED', { areaId: Guardhouse.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId });
     }
+    const boardHistory = openingBoardHistory(s);
+    if (boardHistory.activeArea === BellTower.id) {
+      const currentTileId = boardHistory.bellTower.path.at(-1);
+      const currentTile = currentTileId ? BellTower.tiles[currentTileId] : undefined;
+      if (currentTile && 'grantsKey' in currentTile && currentTile.grantsKey && !boardHistory.bellTower.keys.has(currentTile.grantsKey)) {
+        emit(s, c, 'OPENING_BOARD_KEY_FOUND', {
+          areaId: BellTower.id,
+          tileId: currentTileId,
+          keyId: currentTile.grantsKey,
+          causeResultId: encounter.resultId,
+          ownerId: s.identity.protagonistId,
+        });
+      }
+      if (currentTile && 'grantsClue' in currentTile && currentTile.grantsClue && !boardHistory.bellTower.clues.has(currentTile.grantsClue)) {
+        emit(s, c, 'OPENING_BOARD_CLUE_FOUND', {
+          areaId: BellTower.id,
+          tileId: currentTileId,
+          clueId: currentTile.grantsClue,
+          causeResultId: encounter.resultId,
+          ownerId: s.identity.protagonistId,
+        });
+      }
+      if (definition.id === BellTowerMidboss.encounter.id) {
+        emit(s, c, 'OPENING_AREA_CLEARED', { areaId: BellTower.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId });
+      }
+    }
     const request = requestByEncounter.get(definition.id);
     if (request) emit(s, c, 'OPENING_REQUEST_COMPLETED', {
       requestId: request.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId,
     });
   } else if (b.outcome === 'DEFEAT') {
-    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id) || isBellTowerMidbossEncounterId(definition.id);
+    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id) || isBellTowerRuinsEncounterId(definition.id) || isBellTowerMidbossEncounterId(definition.id);
     s.expedition.siteId = !inStandardArea && s.expedition.registeredSafeSiteIds!.includes('D1_SAFE') ? 'D1_SAFE' : 'B0';
     emit(s, c, 'ROUTE_RETREATED', { ownerId: s.identity.protagonistId, destinationId: s.expedition.siteId, causeResultId: encounter.resultId });
   }

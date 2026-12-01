@@ -1,4 +1,4 @@
-import { campaignFinaleRules, campaignThroneApproachRules, campaignGuardhouseVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
+import { campaignFinaleRules, campaignThroneApproachRules, campaignBellTowerVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -370,11 +370,11 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
-  if ([NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION].includes(version)) {
-    return NECROMANCE_OPENING_GUARDHOUSE_VERSION;
+  if ([NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION].includes(version)) {
+    return NECROMANCE_OPENING_BELL_TOWER_VERSION;
   }
-  if ([NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION].includes(version)) {
-    return campaignGuardhouseVersionFor(version);
+  if ([NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION].includes(version)) {
+    return campaignBellTowerVersionFor(version);
   }
   return undefined;
 }
@@ -490,7 +490,7 @@ async function commit(operation?: Operation) {
       entryState = 'starting';
       render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+      save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
       entryState = 'ready';
       tSaved = performance.now();
       committed = true;
@@ -536,7 +536,7 @@ async function commit(operation?: Operation) {
       const journey = results.read(save).journeys.at(-1);
       const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === save.revision);
       const returned = returnedToBase || operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
-        operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit' || operation.tileId === 'guardhouse_exit');
+        operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit' || operation.tileId === 'guardhouse_exit' || operation.tileId === 'c_exit');
       if (operation.kind !== 'UPGRADE_EXECUTION') {
         const upgradeTarget = autoUpgradeTargetAtBase(save);
         if (upgradeTarget) {

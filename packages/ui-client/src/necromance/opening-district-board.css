@@ -28,6 +28,7 @@
 #nb-opening .nc-district-grid > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #nb-opening .nc-district-grid line { vector-effect: non-scaling-stroke; stroke: #a0936d; stroke-width: 1.4; opacity: .48; }
 #nb-opening .nc-district-grid line[data-path="bypassed"] { opacity: .15; }
+#nb-opening .nc-district-grid line[data-path="locked"] { stroke: #9d8b78; stroke-dasharray: 2.5 2.5; opacity: .35; }
 #nb-opening .nc-district-grid line[data-path="visited"] { stroke: #e1ad71; opacity: 1; stroke-width: 2.2; }
 #nb-opening .nc-district-grid line[data-path="open"] { stroke: #c0ddbd; opacity: 1; stroke-width: 2.2; }
 #nb-opening .nc-district-grid .nc-district-tile {
@@ -43,8 +44,9 @@
   background: var(--edge);
 }
 #nb-opening .nc-district-tile::after { inset: 1px 2px 2px; background: var(--tile); }
-#nb-opening .nc-district-grid .nc-district-tile strong { font-size: .79rem; }
-#nb-opening .nc-district-grid .nc-district-tile small { font-size: .7rem; color: var(--hint); }
+#nb-opening .nc-district-grid .nc-district-tile strong { font-size: clamp(.65rem, 2.2vw, .79rem); white-space: nowrap; }
+#nb-opening .nc-district-grid .nc-district-tile small { font-size: clamp(.6rem, 1.9vw, .7rem); color: var(--hint); white-space: nowrap; }
+#nb-opening .nc-district-grid .nc-district-tile[data-district-locked="true"] { opacity: .68; }
 #nb-opening .nc-district-grid .nc-district-tile[data-state="bypassed"] { --edge: #4f4c3e; --tile: #262923; --hint: #ada691; color: #bdb6a6; }
 #nb-opening .nc-district-grid .nc-district-tile[data-state="visited"] { --edge: #ad8b61; --tile: #403427; }
 #nb-opening .nc-district-grid .nc-district-tile[data-state="current"] { --edge: #ffdf9e; --tile: #543f29; --hint: #ffdf9e; }

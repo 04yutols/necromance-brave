@@ -8,8 +8,8 @@ import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, be
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
-  campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION,
-  hasNecromanceCycleRewards, hasNecromanceGuardhouseVersion, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
+  campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION,
+  hasNecromanceCycleRewards, hasNecromanceGuardhouseVersion, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
   NECROMANCE_NARRATIVE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion,
   necromanceAuditProfiles, SeededPRNG, SyllableNameGenerator, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import type { NecromanceStats18, OpeningEncounterTuning } from '@necromance/cardinal-engine';
@@ -149,9 +149,11 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command):
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_GUARDHOUSE_VERSION
-      ? NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION
-      : campaignCycleVersionFor(s.rules.rulesetVersion));
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_BELL_TOWER_VERSION
+      ? NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_GUARDHOUSE_VERSION
+        ? NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION
+        : campaignCycleVersionFor(s.rules.rulesetVersion));
   }
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
@@ -212,6 +214,8 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      const bellTowerUpgrade = op.rulesetVersion === NECROMANCE_OPENING_BELL_TOWER_VERSION &&
+        [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION].includes(from);
       const guardhouseUpgrade = op.rulesetVersion === NECROMANCE_OPENING_GUARDHOUSE_VERSION &&
         [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION].includes(from);
       const areaBoardUpgrade = op.rulesetVersion === NECROMANCE_OPENING_AREA_BOARD_VERSION &&
@@ -220,7 +224,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION].includes(from);
       const discoveryUpgrade = op.rulesetVersion === NECROMANCE_OPENING_DISCOVERY_VERSION &&
         [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION].includes(from);
-      if (guardhouseUpgrade || areaBoardUpgrade || sluiceUpgrade || discoveryUpgrade || from === NECROMANCE_OPENING_RESCUE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_HUNT_VERSION) {
+      if (bellTowerUpgrade || guardhouseUpgrade || areaBoardUpgrade || sluiceUpgrade || discoveryUpgrade || from === NECROMANCE_OPENING_RESCUE_VERSION && op.rulesetVersion === NECROMANCE_OPENING_HUNT_VERSION) {
         if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
         if (s.combat && s.combat.phase !== 'SETTLED') fail('COMBAT_ACTIVE');
         noPending(s);

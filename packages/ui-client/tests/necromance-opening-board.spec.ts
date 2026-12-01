@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
+import { NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
@@ -8,7 +8,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -264,7 +264,7 @@ for (const version of [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUN
   await page.reload();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const migrated = decodeNecromanceSave(await raw(page));
-  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
   expect(migrated.worldId).toBe(initial.worldId);
   expect(migrated.receipts.commands.slice(0, returned.receipts.commands.length)).toEqual(returned.receipts.commands);
   expect((await record(page)).archives).toEqual([expect.objectContaining({ raw: baseRaw })]);
@@ -904,7 +904,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDHOUSE_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BELL_TOWER_VERSION);
 
   const endBattle = async (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' = 'MATERIAL') => {
     await finish(page);
@@ -969,7 +969,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
 
   const ghBoard = page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' });
   await expect(ghBoard).toBeVisible();
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
   await expect(ghBoard.locator('.nc-district-tile')).toHaveCount(13);
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('入口');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_tracks"]')).toHaveText('?');
@@ -1145,8 +1145,9 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   expect(getNecromanceOldTownGuardhouseStatus(s19).available).toBe(false);
   await restoreRecord(page, { current: encodeNecromanceSave(s19), generation: s19.revision, backups: [], archives: [] });
   await page.reload();
+  await expect(page.locator('main[data-screen="home"]')).toBeVisible();
   const upgraded = await state(page);
-  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
   expect(getNecromanceOldSluiceStatus(upgraded).cleared).toBe(true);
   expect(getNecromanceOldTownGuardhouseStatus(upgraded).available).toBe(true);
   await tab(page, 'explore').click();
@@ -1224,7 +1225,7 @@ test('legacy mid-sortie save right after defeating old sluice boss opens area 3 
   await expect(settlement).toBeVisible();
   await expect(settlement).toContainText('エリア突破');
   const afterReturn = await state(page);
-  expect(afterReturn.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
+  expect(afterReturn.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
   expect(getNecromanceOldTownGuardhouseStatus(afterReturn).available).toBe(true);
   expect((await record(page)).archives.length).toBeGreaterThanOrEqual(1);
 
@@ -1236,6 +1237,242 @@ test('legacy mid-sortie save right after defeating old sluice boss opens area 3 
   await expect(page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]')).toBeVisible();
   await route(page, 'OLD_TOWN_GUARDHOUSE');
   await expect(page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' })).toBeVisible();
+});
+
+test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaques across 2 sorties, unlocks back entrance with key, runs midboss CTB and fits 320px/390px without overlap', async ({ page }, info) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/necromance-opening.html');
+  await expect(page.locator('[data-start]')).toBeVisible();
+
+  // Build a legacy 1.10.0 / 1.14.0 Guardhouse save standing on guardhouse_boss right after defeating Area 3 boss
+  let legacy = createNecromanceGame({ worldId: 'BELL_TOWER_UI_E2E', seed: 42, rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  let seq = 0;
+  const run = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
+    seq++;
+    legacy = applyNecromanceCommand(legacy, { producerId: 'BELLUI', actionSeq: seq, commandId: 'BU_' + seq, expectedRevision: legacy.revision, operation }).save;
+  };
+  const win = (choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    while (legacy.combat && legacy.combat.phase !== 'SETTLED') {
+      const b = legacy.combat;
+      if (b.phase === 'AUTO_PENDING') run({ kind: 'ADVANCE' });
+      else {
+        const hero = legacy.identity.protagonistId, enemy = b.participants.find(p => p.role === 'ENEMY')!.id;
+        const intent = b.control?.enemyIntent;
+        const abilityId = intent && b.count >= b.control!.interruptImmuneUntil && legacy.inventory.resourcesByOwner[hero].sp >= 18 ? 'NRA_BIND' :
+          intent?.targetId === hero && intent.resolveAt <= b.count + 20 ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK';
+        run({ kind: 'ACT', abilityId, targetId: abilityId === 'NRA_HERO_DEFEND' ? hero : enemy });
+      }
+    }
+    const opp = legacy.ownership.opportunities.find(o => o.choice === null);
+    if (opp) run({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  // Clear Area 1 -> Area 2 -> Area 3 boss (staying on guardhouse_boss)
+  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win('ACQUIRE');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+  if (legacy.ownership.ownedIds.length > 0) {
+    run({ kind: 'PREPARE', deployedIds: legacy.ownership.ownedIds.slice(0, 3), core: legacy.progression.core });
+  }
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  run({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' }); win('ACQUIRE');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); run({ kind: 'RECOVER' });
+  run({ kind: 'PREPARE', deployedIds: legacy.ownership.ownedIds.slice(0, 3), core: legacy.progression.core });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  const reconstructLegacy = () => {
+    for (const id of legacy.ownership.deployedIds) {
+      if (legacy.actors.undeadById[id].dispersedExpeditionId !== null) run({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    const availableUndead = legacy.ownership.ownedIds.filter(id => legacy.actors.undeadById[id].dispersedExpeditionId === null);
+    if (availableUndead.length > legacy.ownership.deployedIds.length) {
+      run({ kind: 'PREPARE', deployedIds: availableUndead.slice(0, 3), core: legacy.progression.core });
+    }
+  };
+  reconstructLegacy();
+  run({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' }); win('ACQUIRE');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_sluicegate' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+  reconstructLegacy();
+  run({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_TOWN_GUARDHOUSE' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' }); win('MATERIAL');
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_stone_bench' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_aid_box' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+  if (projectNecromanceWorld(legacy).contact!.treatment > 0) run({ kind: 'WORLD_USE_MEDICINE' });
+  run({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_boss' }); win('MATERIAL');
+
+  expect(legacy.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION);
+  expect(getNecromanceBellTowerRuinsStatus(legacy).available).toBe(false);
+
+  // Restore legacy Guardhouse mid-sortie save -> return via guardhouse_exit -> auto-upgrade to 1.15.0 -> Bell Tower opens in same session
+  await restoreRecord(page, { current: encodeNecromanceSave(legacy), generation: legacy.revision, backups: [], archives: [] });
+  await page.reload();
+  await route(page, 'board-guardhouse_exit');
+  const ghSettlement = page.locator('[data-return-settlement="OLD_TOWN_GUARDHOUSE"]');
+  await expect(ghSettlement).toBeVisible();
+  const upgraded = await state(page);
+  expect(upgraded.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION);
+  expect(getNecromanceBellTowerRuinsStatus(upgraded).available).toBe(true);
+  await ghSettlement.locator('[data-result-go="home"]').click();
+
+  // Reconstruct any dispersed undead before entering Area 4
+  const afterGh = await state(page);
+  for (const id of afterGh.ownership.deployedIds) {
+    if (afterGh.actors.undeadById[id].dispersedExpeditionId !== null) {
+      await tab(page, 'roster').click();
+      await page.locator('[data-run="reconstruct"]').click();
+    }
+  }
+
+  const clearBody = async (choice: 'MATERIAL' | 'PASS' = 'MATERIAL') => {
+    const opp = (await state(page)).ownership.opportunities.find(o => o.choice === null);
+    if (opp) await route(page, `${opp.opportunityId}_${choice}`);
+  };
+  const checkBoardBounds = async (boardLocator: ReturnType<typeof page.getByRole>) => {
+    const metrics = await boardLocator.locator('.nc-district-grid').evaluate(grid => {
+      const gridRect = grid.getBoundingClientRect();
+      const tiles = [...grid.querySelectorAll<HTMLElement>('[data-district-tile]')].map(el => {
+        const r = el.getBoundingClientRect();
+        return {
+          id: el.dataset.districtTile!,
+          left: r.left - gridRect.left,
+          right: r.right - gridRect.left,
+          top: r.top - gridRect.top,
+          bottom: r.bottom - gridRect.top,
+          width: gridRect.width,
+          height: gridRect.height,
+        };
+      });
+      const overlaps: string[] = [];
+      for (let i = 0; i < tiles.length; i++) {
+        for (let j = i + 1; j < tiles.length; j++) {
+          const a = tiles[i], b = tiles[j];
+          if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+            overlaps.push(`${a.id}:${b.id}`);
+          }
+        }
+      }
+      return {
+        gridWidth: gridRect.width,
+        gridHeight: gridRect.height,
+        overflows: tiles.filter(t => t.left < -1 || t.right > t.width + 1 || t.top < -1 || t.bottom > t.height + 1).map(t => t.id),
+        overlaps,
+      };
+    });
+    expect(metrics.overflows).toEqual([]);
+    expect(metrics.overlaps).toEqual([]);
+  };
+
+  // Enter Area 4 from the region map
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await expect(page.locator('[data-map-destination="BELL_TOWER_RUINS"]')).toBeVisible();
+  await route(page, 'BELL_TOWER_RUINS');
+  const bellBoard = page.getByRole('region', { name: '鐘楼跡（仮）の区画タイル' });
+  await expect(bellBoard).toBeVisible();
+  await expect(bellBoard.locator('[data-district-tile]')).toHaveCount(17);
+  await expect(bellBoard.locator('[data-district-clues]')).toContainText('鐘の銘板 0 / 3（残り 3）');
+  expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION);
+
+  // Sortie 1 (Front route): c_approach -> c_front_gate (key!) -> c_plaque1 (1/3) -> c_mid_plaza -> c_front_landing -> c_plaque3 (2/3) -> c_front_store -> c_top_front (boss locked at 2/3) -> c_exit
+  await route(page, 'board-c_approach');
+  await route(page, 'board-c_front_gate');
+  await finish(page);
+  await clearBody('MATERIAL');
+  await expect(bellBoard.locator('[data-bell-key-status]')).toContainText('裏口の鍵');
+  await route(page, 'board-c_plaque1');
+  await expect(bellBoard.locator('[data-district-clues]')).toContainText('鐘の銘板 1 / 3（残り 2）');
+  await route(page, 'board-c_mid_plaza');
+  await expect(bellBoard.locator('[data-branch-signs]')).toBeVisible();
+  await expect(bellBoard.locator('[data-route-choice="board-c_front_landing"]')).toBeVisible();
+  await expect(bellBoard.locator('[data-route-choice="board-c_back_entrance"]')).toBeVisible();
+  await route(page, 'board-c_front_landing');
+  await route(page, 'board-c_plaque3');
+  await expect(bellBoard.locator('[data-district-clues]')).toContainText('鐘の銘板 2 / 3（残り 1）');
+  await route(page, 'board-c_front_store');
+  await route(page, 'board-c_top_front');
+  await expect(bellBoard.locator('[data-bell-plaque-status]')).toContainText('2 / 3');
+  await expect(bellBoard.locator('[data-bell-plaque-status]')).toContainText('残り 1');
+  await expect(bellBoard.locator('[data-route-choice="board-c_boss"]')).toHaveCount(0);
+  await expect(bellBoard.locator('[data-district-tile="c_boss"]')).toHaveAttribute('data-district-locked', 'true');
+  await expect(bellBoard.locator('[data-route-choice="board-c_exit"]')).toBeVisible();
+
+  // Verify board layout at 390px and 320px (zero overflow, zero tile overlap)
+  await checkBoardBounds(bellBoard);
+  await page.screenshot({ path: info.outputPath('bell-tower-board-locked-390.png') });
+  await page.setViewportSize({ width: 320, height: 568 });
+  await checkBoardBounds(bellBoard);
+  await page.screenshot({ path: info.outputPath('bell-tower-board-locked-320.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await route(page, 'board-c_exit');
+  const sortie1Settlement = page.locator('[data-return-settlement="BELL_TOWER_RUINS"]');
+  await expect(sortie1Settlement).toBeVisible();
+  await sortie1Settlement.locator('[data-result-go="home"]').click();
+
+  // Sortie 2 (Back route + Midboss): c_approach -> c_front_gate (key) -> c_aidbox -> c_mid_plaza -> c_back_entrance -> c_back_plaque2 (3/3!) -> c_back_ossuary -> c_top_front (boss open!) -> c_boss -> c_exit
+  const beforeSortie2 = await state(page);
+  for (const id of beforeSortie2.ownership.deployedIds) {
+    if (beforeSortie2.actors.undeadById[id].dispersedExpeditionId !== null) {
+      await tab(page, 'roster').click();
+      await page.locator('[data-run="reconstruct"]').click();
+    }
+  }
+  await tab(page, 'explore').click();
+  await openMapRegion(page);
+  await route(page, 'BELL_TOWER_RUINS');
+  await expect(bellBoard.locator('[data-district-clues]')).toContainText('鐘の銘板 2 / 3（残り 1）');
+  await route(page, 'board-c_approach');
+  await route(page, 'board-c_front_gate');
+  await finish(page);
+  await clearBody('MATERIAL');
+  await route(page, 'board-c_aidbox');
+  await route(page, 'board-c_mid_plaza');
+  await route(page, 'board-c_back_entrance');
+  await route(page, 'board-c_back_plaque2');
+  await finish(page);
+  await clearBody('MATERIAL');
+  await expect(bellBoard.locator('[data-district-clues]')).toContainText('頂上開放 · 銘板 3 / 3');
+  await route(page, 'board-c_back_ossuary');
+  await route(page, 'board-c_top_front');
+  await expect(bellBoard.locator('[data-bell-plaque-status]')).toContainText('3枚そろい');
+  await expect(bellBoard.locator('[data-route-choice="board-c_boss"]')).toBeVisible();
+  await expect(bellBoard.locator('[data-route-choice="board-c_exit"]')).toBeVisible();
+
+  // Midboss battle in normal CTB
+  const bossBattle = await route(page, 'board-c_boss');
+  expect(bossBattle.combat?.definition.rank).toBe('ELITE');
+  await finish(page);
+  await expect(bellBoard.locator('[data-route-choice="board-c_exit"]')).toBeVisible();
+  await route(page, 'board-c_exit');
+
+  // Return settlement at 390px and 320px
+  const bossSettlement = page.locator('[data-return-settlement="BELL_TOWER_RUINS"]');
+  await expect(bossSettlement).toBeVisible();
+  await expect(bossSettlement).toContainText('エリア突破');
+  await expect(bossSettlement.locator('[data-result-area]')).toContainText('鐘楼跡（仮） · 3戦勝利');
+  await expect(bossSettlement.locator('[data-ledger-item="remnants"] [data-ledger-source="board"]')).toHaveText('区画 +2');
+  await page.screenshot({ path: info.outputPath('bell-tower-settlement-390.png') });
+  await page.setViewportSize({ width: 320, height: 568 });
+  await expect(bossSettlement.locator('.nc-ledger-usage').first()).toBeHidden();
+  await page.screenshot({ path: info.outputPath('bell-tower-settlement-320.png') });
+  await bossSettlement.locator('[data-result-go="home"]').click();
+  const finalSave = decodeNecromanceSave(await raw(page));
+  expect(getNecromanceBellTowerRuinsStatus(finalSave).cleared).toBe(true);
+  expect(getNecromanceBellTowerRuinsStatus(finalSave).returnedAfterClear).toBe(true);
 });
 
 

@@ -1,9 +1,10 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceOldSluiceAreaRules,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, necromanceOldTownGuardhouseAreaRules,
+  NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, necromanceBellTowerRuinsAreaRules,
   NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion, hasNecromanceGuardhouseCampaign,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
+import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -249,6 +250,15 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       description: '旧水門跡の先にある旧市街の番所。見張り場の戦闘後、消耗に合わせて三つの進路を選べます。',
       label: necromanceOldTownGuardhouseAreaRules.label + 'へ入る',
       operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldTownGuardhouseAreaRules.id, boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION },
+    });
+  }
+  if (view.location.id === 'B0' && getNecromanceBellTowerRuinsStatus(save).available) {
+    context.push({
+      id: necromanceBellTowerRuinsAreaRules.id,
+      title: necromanceBellTowerRuinsAreaRules.label,
+      description: '旧市街の番所の先にある鐘楼跡。表と裏の経路で鐘の銘板を3枚集めると、頂上の中ボスへ挑めます。',
+      label: necromanceBellTowerRuinsAreaRules.label + 'へ入る',
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceBellTowerRuinsAreaRules.id, boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION },
     });
   }
   const board = getNecromanceOpeningBoard(save);
