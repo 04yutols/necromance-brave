@@ -54,7 +54,9 @@ capabilities の最新実行版を `NB-SUPPLY-CONTACT-1.0.0` とし、`openingSu
 
 `NB-SUPPLY-CONTACT-1.9.0` は `OPENING_AREA_BOARD_V2` を公開する。出撃イベントに記録した盤面版で旧水門跡の探索途中を再生し、拠点からの新しい出撃で拡張盤面を使う。`cardinal_validate_necromance_area_board` は `apiVersion: "1.0.0"`、`board`、`profile` を受け取り、有効性・課題・区画数・経路指標を返す。`STANDARD_AREA` は新規制作基準、`LEGACY_COMPAT` は旧盤面の互換検証に用いる。帰還で持ち帰れる手掛かり集合が64件を超えた場合は `CLUE_STATE_SPACE_TRUNCATED` を返し、`valid` は `false` になる。定義と基準は `cardinal://necromance-execution/v1/area-board-contract` で参照できる。
 
-最新の序盤実行版 `NB-SUPPLY-CONTACT-1.10.0` と、`NB-CAMPAIGN-ENTRY-1.14.0`、`NB-EQUIPMENT-1.3.0`、`NB-WORLD-FACTIONS-1.3.0` は `OPENING_OLD_TOWN_GUARDHOUSE_AREA` を公開する。旧水門跡の突破と拠点帰還を経て、`OPENING_ENTER_AREA` の `OLD_TOWN_GUARDHOUSE` と `OPENING_BOARD_STEP` で第3エリアへ入場・進行する。道中戦・最奥戦・帰還は既存の盤面とCTBのコマンドを使う。旧版の探索途中は同じ実行版で継続し、対応する新しい版への移行は拠点で行う。
+`NB-SUPPLY-CONTACT-1.10.0` と、`NB-CAMPAIGN-ENTRY-1.14.0`、`NB-EQUIPMENT-1.3.0`、`NB-WORLD-FACTIONS-1.3.0` は `OPENING_OLD_TOWN_GUARDHOUSE_AREA` を公開する。旧水門跡の突破と拠点帰還を経て、`OPENING_ENTER_AREA` の `OLD_TOWN_GUARDHOUSE` と `OPENING_BOARD_STEP` で第3エリアへ入場・進行する。道中戦・最奥戦・帰還は既存の盤面とCTBのコマンドを使う。旧版の探索途中は同じ実行版で継続し、対応する新しい版への移行は拠点で行う。
+
+最新の序盤実行版 `NB-SUPPLY-CONTACT-1.11.0` と、`NB-CAMPAIGN-ENTRY-1.15.0`、`NB-EQUIPMENT-1.4.0`、`NB-WORLD-FACTIONS-1.4.0` は `OPENING_BELL_TOWER_RUINS_AREA` を公開する。第3エリアを突破・帰還した後、`OPENING_ENTER_AREA` の `BELL_TOWER_RUINS` と `OPENING_BOARD_STEP` で第4エリアへ入場・進行する。戦闘勝利に伴う鍵と銘板の取得は `OPENING_BOARD_KEY_FOUND` と `OPENING_BOARD_CLUE_FOUND`、中ボス撃破は `OPENING_AREA_CLEARED` で記録する。
 
 `NB-CAMPAIGN-ENTRY-1.5.0` は、深度50までの現在地・通行選択と、盆地の取引記録・事件を観測した状態を返す。対応範囲は `campaignBasin` で公開する。地域生成器で得た候補と、プレイヤーが実際に観測した固定事件は別に扱う。
 

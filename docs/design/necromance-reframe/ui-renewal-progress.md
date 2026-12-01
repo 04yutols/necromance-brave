@@ -2,7 +2,7 @@
 
 状態の正本は[UR JSON](ui-renewal-tasks.json)。手編集せず、JSON更新後に `node docs/design/necromance-reframe/validate-ui-renewal-plan.mjs --write-progress` で更新する。
 
-計画版: `2026-12-01-ur14-midboss-trial-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
+計画版: `2026-12-01-ur14-bell-tower-board-1`。品質点: 未採点。目標100点。gameゲート: NOT_READY。
 
 [最新ロードマップ](ui-renewal-roadmap.md) / [着手入口](../../../CURRENT_WORK.md)
 
@@ -29,7 +29,7 @@
 
 **UR-14 実機・初見・戦術と品質の評価**
 
-取り込み済みの第4エリア中ボス独立試作を実機で遊び、同じ予兆に対する拘束と防御の使い分けを確かめる。その結果から鐘楼跡の区画盤面を比較する。第3エリアでは初戦後の進路選びを実機で評価する
+通常プレイで第3エリア突破後に鐘楼跡へ進み、表と裏への再出撃、道中の消耗、鐘撃への対処、帰還精算を実機で確認する
 
 残件:
 
