@@ -937,7 +937,7 @@ function clearOldSluiceV2(r: Run) {
 
 test('old town guardhouse opens after old sluice boss return, supports all 3 post-battle branches, stronger depth-1 Cardinal enemies, boss clear, settlement projection and replay', () => {
   const r = new Run();
-  r.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_NEW', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  r.s = createNecromanceGame({ ...initial, worldId: 'GUARDHOUSE_NEW', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
   assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, false);
   clearCollapsedRoad(r);
   assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, false);
@@ -961,16 +961,16 @@ test('old town guardhouse opens after old sluice boss return, supports all 3 pos
     }
   };
 
-  // Verify Guardhouse enemies are strictly stronger than Old Sluice counterparts using Depth-1 Cardinal calculation + versioned tuning
+  // Verify Guardhouse enemies use Depth-1 Cardinal calculation + corrected versioned bps bands
   const sluiceShellStat = R.encounter(1, 'NRS_SHELL', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_SHELL.combat);
-  const sluiceWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_WISP.combat);
+  const sluiceSlimeStat = R.encounter(1, 'NRS_SLIME', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_SLIME.combat);
   const sluiceBossStat = R.encounter(1, 'NRS_WISP', 'ELITE', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_BOSS.combat);
   const ghWolfStat = R.encounter(1, 'NRS_WOLF', 'NORMAL', Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WOLF.combat);
-  const ghWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WISP.combat);
+  const ghSkeletonStat = R.encounter(1, 'NRS_SKELETON', 'NORMAL', Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WISP.combat);
   const ghBossStat = R.encounter(1, 'NRS_SHELL', 'ELITE', Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS.combat);
-  assert.ok(ghWolfStat.maxHp > sluiceShellStat.maxHp && ghWolfStat.atk > sluiceWispStat.atk);
-  assert.ok(ghWispStat.maxHp > sluiceWispStat.maxHp && ghWispStat.atk > sluiceWispStat.atk);
-  assert.ok(ghBossStat.maxHp > sluiceBossStat.maxHp && ghBossStat.atk > sluiceBossStat.atk);
+  assert.ok(ghWolfStat.atk > sluiceShellStat.atk && ghWolfStat.atk > sluiceSlimeStat.atk);
+  assert.ok(ghSkeletonStat.atk > ghWolfStat.atk && ghSkeletonStat.maxHp > ghWolfStat.maxHp);
+  assert.ok(ghBossStat.maxHp > sluiceBossStat.maxHp && Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS.combat.hpBps > Guardhouse.encounters.NBO_ENCOUNTER_GUARDHOUSE_WOLF.combat.hpBps);
 
   // Sortie 1 (Left branch): entry -> tracks -> watchpost (wolf battle) -> courtyard (3-way fork) -> loading_bay (+1 remnant) -> return_slope -> exit
   const remBefore1 = r.s.inventory.wallet.researchRemnants;
@@ -1045,9 +1045,10 @@ test('old town guardhouse opens after old sluice boss return, supports all 3 pos
   clearBody('MATERIAL');
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_narrow_alley' });
+  assert.equal(r.s.combat!.definition.speciesId, 'NRS_SKELETON');
   assert.deepEqual(
     { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
-    { maxHp: ghWispStat.maxHp, atk: ghWispStat.atk },
+    { maxHp: ghSkeletonStat.maxHp, atk: ghSkeletonStat.atk },
   );
   r.finishBattle();
   assert.equal(r.s.combat!.outcome, 'VICTORY');
@@ -1173,7 +1174,7 @@ test('bell tower ruins opens after guardhouse return, enforces key-locked back e
   };
 
   const bellShellStat = R.encounter(1, 'NRS_SHELL', 'NORMAL', BellTower.encounters.ENC_BELL_SHELL.combat);
-  const bellWispStat = R.encounter(1, 'NRS_WISP', 'NORMAL', BellTower.encounters.ENC_BELL_WISP.combat);
+  const bellArmorStat = R.encounter(1, 'NRS_ARMOR', 'NORMAL', BellTower.encounters.ENC_BELL_WISP.combat);
   const bellMidbossStat = R.encounter(1, 'NRS_WISP', 'ELITE', BellTowerMidboss.encounter.combat);
 
   // Sortie 1 (Early material collection + test retreat does NOT grant key):
@@ -1276,9 +1277,10 @@ test('bell tower ruins opens after guardhouse return, enforces key-locked back e
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_mid_plaza' });
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_entrance' });
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_plaque2' });
+  assert.equal(r.s.combat!.definition.speciesId, 'NRS_ARMOR');
   assert.deepEqual(
     { maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk },
-    { maxHp: bellWispStat.maxHp, atk: bellWispStat.atk },
+    { maxHp: bellArmorStat.maxHp, atk: bellArmorStat.atk },
   );
   r.finishBattle();
   assert.equal(r.s.combat!.outcome, 'VICTORY');
@@ -1376,5 +1378,72 @@ test('existing 1.10.0 / 1.14.0 guardhouse saves (at base, cleared, and mid-sorti
   sMid.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION });
   assert.equal(getNecromanceBellTowerRuinsStatus(sMid.s).available, true);
   assert.deepEqual(decodeNecromanceSave(sMid.s), sMid.s);
+});
+
+test('monster variety phase 1 new species spawn as enemies, can be acquired and deployed, and execute their unique abilities in CTB', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ worldId: 'MONSTER_VARIETY_P1_CTB', seed: 77, rulesetVersion: 'NB-CTB-1.0.0' });
+  const acquired: Record<string, string> = {};
+  for (const speciesId of ['NRS_SLIME', 'NRS_SKELETON', 'NRS_ARMOR'] as const) {
+    r.send({ kind: 'RECOVER' });
+    r.send({ kind: 'DEPART' });
+    r.send({ kind: 'TACTICAL_ENCOUNTER', speciesId, rank: 'NORMAL', objective: 'DEFEAT', hazard: 'NONE', enemyInitiative: false });
+    assert.equal(r.s.combat!.definition.speciesId, speciesId);
+    r.finishBattle();
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null)!;
+    assert.equal(opp.speciesId, speciesId);
+    r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'ACQUIRE' });
+    acquired[speciesId] = r.s.ownership.ownedIds.at(-1)!;
+    r.send({ kind: 'RETURN' });
+  }
+  const deployed = [acquired.NRS_SLIME, acquired.NRS_SKELETON, acquired.NRS_ARMOR];
+  r.send({ kind: 'PREPARE', deployedIds: deployed, core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'DEPART' });
+  r.send({ kind: 'TACTICAL_ENCOUNTER', speciesId: 'NRS_ARMOR', rank: 'ELITE', objective: 'DEFEAT', hazard: 'NONE', enemyInitiative: false });
+  const enemyId = r.s.combat!.participants.find(p => p.role === 'ENEMY')!.id;
+  const heroId = r.s.identity.protagonistId;
+
+  // Test directives for each of the 3 new species abilities: NRA_ADHERE (BIND), NRA_BONE_STRIKE (DAMAGE), NRA_AEGIS (GUARD)
+  const cases: readonly { actorId: string; abilityId: string; targetId: string }[] = [
+    { actorId: acquired.NRS_SLIME, abilityId: 'NRA_ADHERE', targetId: enemyId },
+    { actorId: acquired.NRS_SKELETON, abilityId: 'NRA_BONE_STRIKE', targetId: enemyId },
+    { actorId: acquired.NRS_ARMOR, abilityId: 'NRA_AEGIS', targetId: heroId },
+  ];
+  const phase = () => r.s.combat!.phase;
+  for (const directive of cases) {
+    while (phase() === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+    if (phase() === 'SETTLED') break;
+    const seqBefore = r.s.events.nextSeq;
+    r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_DEFEND', targetId: heroId, directive, policyChanges: {} });
+    let resolved = false;
+    for (let step = 0; step < 20 && phase() !== 'SETTLED'; step++) {
+      if (phase() === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+      else r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_DEFEND', targetId: heroId, directive: null, policyChanges: {} });
+      const ev = r.s.events.outbox.find(e => e.seq >= seqBefore && e.kind === 'ACTION_RESOLVED' && e.payload.actorId === directive.actorId && e.payload.abilityId === directive.abilityId);
+      if (ev) {
+        assert.equal(ev.payload.effective, true, directive.abilityId);
+        resolved = true;
+        break;
+      }
+    }
+    assert.equal(resolved, true, `Expected ${directive.abilityId} to resolve effectively`);
+  }
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+
+  // Also verify Old Sluice V2 spawns NRS_SLIME on sluice_patrol while V1 keeps NRS_WISP
+  const v2Run = new Run();
+  v2Run.s = createNecromanceGame({ ...initial, worldId: 'SLUICE_V2_SLIME_CHECK', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  clearCollapsedRoad(v2Run);
+  v2Run.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  v2Run.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+  v2Run.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' });
+  assert.equal(v2Run.s.combat!.definition.speciesId, 'NRS_SLIME');
+  const slimeStat = R.encounter(1, 'NRS_SLIME', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_SLIME.combat);
+  assert.deepEqual({ maxHp: v2Run.s.combat!.definition.maxHp, atk: v2Run.s.combat!.definition.atk }, { maxHp: slimeStat.maxHp, atk: slimeStat.atk });
+  assert.equal(Sluice.encounters.NBO_ENCOUNTER_SLUICE_WISP.speciesId, 'NRS_WISP');
+  assert.equal(Sluice.events.sluice_patrol.encounterId, 'NBO_ENCOUNTER_SLUICE_WISP');
+  assert.deepEqual(decodeNecromanceSave(v2Run.s), v2Run.s);
 });
 

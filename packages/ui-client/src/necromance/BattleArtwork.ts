@@ -41,6 +41,19 @@ export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-pred
   wisp: `<path class="art-cloth" d="M34 7L23 20l-2 9-10 18 11-2-2 11 12-9 2 13 8-15 7 8-3-17-1-16z"/>
     <path class="art-metal" d="M26 20l8-7 7 9-2 14-7 3-7-7z"/><path class="art-light" d="M28 24l4 2 6-2"/>
     <path class="art-line" d="M23 28L13 35m30-5 13 7"/><path class="art-rib" d="M14 58l8-4m18 10 7-5m5-3 6-6"/>`,
+  slime: `<path class="art-cloth" d="M11 54q1-17 11-26 13-11 26-2 11 8 13 28-10 5-25 5-15 0-25-5z"/>
+    <path class="art-metal" d="M20 47q4-11 14-14 11-2 17 11-8 5-16 5-9 0-15-2z"/>
+    <path class="art-rib" d="M24 34q4-5 10-4m9 8q4 3 5 8"/><path class="art-light" d="M28 42h4m9-1h4"/>`,
+  skeleton: `<path class="art-cloth" d="M28 22l-8 10-4 24 12-4 7 6 11-5-4-22-7-9z"/>
+    <path class="art-metal" d="M27 11l8-6 8 6-2 11-6 4-7-4zM25 27h20l-3 15H28zM28 45l-5 16h6l6-12 5 12h6l-5-16z"/>
+    <path class="art-rib" d="M27 31h16m-15 5h14m-13 5h12"/>
+    <path class="art-blade" d="M47 45l8-7 9-24 1 11-9 18-6 5z"/>
+    <path class="art-light" d="M30 16h3m5 0h3"/>`,
+  armor: `<path class="art-cloth" d="M21 20l-9 9-4 28 16-4 11 6 12-5 11 2-5-27-10-9z"/>
+    <path class="art-metal" d="M25 11l10-6 10 6-2 13-8 4-8-4zM19 25l16 4 16-4 4 18-20 9-20-9zM24 46l-6 16h11l6-12 6 12h11l-6-16z"/>
+    <path class="art-metal" d="M16 27l-8 6 2 14 9-5zm38 0 8 6-2 14-9-5z"/>
+    <path class="art-blade" d="M52 46l6-5 8-22 2 10-8 17-5 4z"/>
+    <path class="art-light" d="M29 16l6 2 6-2"/>`,
   guardian: `<path class="art-cloth" d="M6 55l11-19 6-3 10-10 16 3 10 11 6 19-9-3-8-11-8 12H21l-6 5z"/>
     <path class="art-metal" d="M15 39l10-13 11-6 11 6 9 15-14 5-7-7-10 7zM46 30l8-11 5 7-3 11z"/>
     <path class="art-line" d="M23 43l-7 15h-6m20-12-5 14h-6m31-15 6 13h7"/>

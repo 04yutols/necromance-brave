@@ -557,8 +557,8 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   const medBefore2 = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_approach_east');
   const patrolBattle = await route(page, 'board-sluice_patrol');
-  expect(patrolBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'NORMAL', maxHp: 426, atk: 168 });
-  await expect(page.locator('[data-live-battle]')).toContainText('水路の怨霊 Lv.2');
+  expect(patrolBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SLIME', rank: 'NORMAL', maxHp: 575, atk: 116 });
+  await expect(page.locator('[data-live-battle]')).toContainText('水路の粘体 Lv.2');
   await endBattle();
 
   await route(page, 'board-sluice_intake');
@@ -612,7 +612,7 @@ test('old sluice opens after collapsed road return in new play, remembers discov
   await expect(sluiceBoard.locator('[data-route-choice="board-sluice_boss"]')).toBeVisible();
 
   const bossBattle = await route(page, 'board-sluice_boss');
-  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'ELITE', maxHp: 1163, atk: 204 });
+  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'ELITE', maxHp: 1163, atk: 244 });
   await expect(page.locator('[data-live-battle]')).toContainText('水門の怨霊騎士 Lv.2');
   await finish(page);
   await expect(sluiceBoard.locator('[data-district-clues]')).toHaveText('旧水門跡を突破');
@@ -980,7 +980,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   await route(page, 'board-guardhouse_tracks');
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('足跡');
   const wolfBattle = await route(page, 'board-guardhouse_watchpost');
-  expect(wolfBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WOLF', rank: 'NORMAL', maxHp: 490, atk: 173 });
+  expect(wolfBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WOLF', rank: 'NORMAL', maxHp: 442, atk: 173 });
   await expect(page.locator('[data-live-battle]')).toContainText('見張り場の狼獣 Lv.2');
   await endBattle('MATERIAL');
 
@@ -1047,9 +1047,9 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   await route(page, 'board-guardhouse_watchpost');
   await endBattle('MATERIAL');
   await route(page, 'board-guardhouse_courtyard');
-  const wispBattle = await route(page, 'board-guardhouse_narrow_alley');
-  expect(wispBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'NORMAL', maxHp: 496, atk: 181 });
-  await expect(page.locator('[data-live-battle]')).toContainText('番所通路の怨霊 Lv.3');
+  const skeletonBattle = await route(page, 'board-guardhouse_narrow_alley');
+  expect(skeletonBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SKELETON', rank: 'NORMAL', maxHp: 514, atk: 184 });
+  await expect(page.locator('[data-live-battle]')).toContainText('番所通路の骸骨剣士 Lv.3');
   await endBattle('MATERIAL');
   await route(page, 'board-guardhouse_locked_store');
   await expect(ghBoard.locator('[data-district-observation]')).toContainText('研究残滓を2個回収した');
@@ -1071,7 +1071,7 @@ test('area 3 old town guardhouse opens after old sluice clear (new play and 1.9.
   // Fight Boss at 390px
   await page.setViewportSize({ width: 390, height: 844 });
   const bossBattle = await route(page, 'board-guardhouse_boss');
-  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SHELL', rank: 'ELITE', maxHp: 1303, atk: 209 });
+  expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SHELL', rank: 'ELITE', maxHp: 1480, atk: 209 });
   await expect(page.locator('[data-live-battle]')).toContainText('番所の重殻蟲 Lv.3');
   await finish(page);
   await expect(ghBoard.locator('[data-district-clues]')).toHaveText('旧市街の番所（仮）を突破');
@@ -1442,7 +1442,9 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   await route(page, 'board-c_aidbox');
   await route(page, 'board-c_mid_plaza');
   await route(page, 'board-c_back_entrance');
-  await route(page, 'board-c_back_plaque2');
+  const backArmorBattle = await route(page, 'board-c_back_plaque2');
+  expect(backArmorBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_ARMOR', rank: 'NORMAL', maxHp: 844, atk: 201 });
+  await expect(page.locator('[data-live-battle]')).toContainText('回廊の重装鎧 Lv.3');
   await finish(page);
   await clearBody('MATERIAL');
   await expect(bellBoard.locator('[data-district-clues]')).toContainText('頂上開放 · 銘板 3 / 3');

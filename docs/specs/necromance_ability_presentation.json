@@ -65,6 +65,24 @@
       "description": "浮遊霊型の死霊が敵一体の行動を妨げる。"
     },
     {
+      "abilityId": "NRA_ADHERE",
+      "source": "UNDEAD",
+      "name": "粘着",
+      "description": "粘体型の死霊が敵一体に絡みつき、動きを拘束する。"
+    },
+    {
+      "abilityId": "NRA_BONE_STRIKE",
+      "source": "UNDEAD",
+      "name": "骨剣の強打",
+      "description": "骸骨剣士の死霊が骨剣を振るい、敵一体を強く打つ。"
+    },
+    {
+      "abilityId": "NRA_AEGIS",
+      "source": "UNDEAD",
+      "name": "重装の庇護",
+      "description": "重装鎧の死霊が身を盾とし、味方一体を護る。"
+    },
+    {
       "abilityId": "NRA_BIND",
       "source": "NECROMANCY",
       "name": "縛魂の楔",

@@ -8,7 +8,7 @@ import { necromanceAuditProfiles, necromanceAuditedCombatTuning } from './Necrom
 import { necromanceFormTuning } from './NecromanceFormRules.js';
 import { necromanceCombatTuning } from './NecromanceCombatRules.js';
 import { NECROMANCE_OPENING_VERSION, NecromanceOpeningRules } from './NecromanceOpeningRules.js';
-import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules, necromanceCanalRescueCombatRules, necromanceBarracksHuntRules, necromanceDistrictDiscoveryRules, necromanceOldSluiceAreaRules, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules } from './NecromanceOpeningBoardRules.js';
+import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules, necromanceCanalRescueCombatRules, necromanceBarracksHuntRules, necromanceDistrictDiscoveryRules, necromanceOldSluiceAreaRules, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, legacyGuardhouseOldSluiceAreaRulesV2, legacyGuardhouseOldTownGuardhouseAreaRules } from './NecromanceOpeningBoardRules.js';
 import { NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } from './NecromanceAreaBoardRules.js';
 import { NECROMANCE_NARRATIVE_VERSION } from '../story/NecromanceStoryContract.js';
 import { NecromanceStoryPackage } from '../story/NecromanceStoryPackage.js';
@@ -71,6 +71,23 @@ export const executionTuning = {
   damageMinBps: 9500, damageMaxBps: 10500, basicSpRecovery: 6,
   materialPerBody: 1, catchUpLevelsPerDepth: 2, safeRecovery: 'EXPLICIT_ONLY',
 } as const;
+const LEGACY_FOUNDATION_V1_DIGEST = 'dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc';
+const LEGACY_FOUNDATION_V1_SPECIES_IDS = new Set(['NRS_WOLF', 'NRS_SHELL', 'NRS_WISP']);
+const MONSTER_VARIETY_PHASE1_ABILITY_IDS = new Set(['NRA_ADHERE', 'NRA_BONE_STRIKE', 'NRA_AEGIS']);
+const isLegacyGuardhouseVersion = (version: string) =>
+  hasNecromanceGuardhouseVersion(version) && !hasNecromanceBellTowerVersion(version);
+const hasMonsterVarietyPhase1 = (version: string) =>
+  hasNecromanceBellTowerVersion(version);
+const foundationSnapshotForVersion = (version: string) => {
+  const full = Foundation.snapshot();
+  if (hasMonsterVarietyPhase1(version)) return full;
+  return {
+    ...full,
+    species: full.species.filter(s => LEGACY_FOUNDATION_V1_SPECIES_IDS.has(s.id)),
+    abilities: full.abilities.filter(a => !MONSTER_VARIETY_PHASE1_ABILITY_IDS.has(a.id)),
+  };
+};
+
 export class NecromanceExecutionRules {
   static binding(version = NECROMANCE_EXECUTION_VERSION): {
     family: string; rulesetVersion: string; foundationVersion: string; foundationDigest: string;
@@ -78,9 +95,9 @@ export class NecromanceExecutionRules {
   } {
     if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
     return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
-      foundationDigest: foundationProvenance.digest, scalingVersion: Scaler.version,
+      foundationDigest: hasMonsterVarietyPhase1(version) ? foundationProvenance.digest : LEGACY_FOUNDATION_V1_DIGEST, scalingVersion: Scaler.version,
       abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: hasNecromanceWorldFactions(version) ? version.replace('FACTIONS-', 'FACTIONS-EVENT-') : hasNecromanceEquipmentSystem(version) ? version.replace('EQUIPMENT-', 'EQUIPMENT-EVENT-') : isNecromanceCampaignVersion(version) ? version.replace('ENTRY-', 'ENTRY-EVENT-') : version === NECROMANCE_REGIONAL_VERSION ? 'NB-REGIONAL-AUDIT-EVENT-1.0.0' : isNecromanceSupplyContactVersion(version) ? version.replace('CONTACT-', 'CONTACT-EVENT-') : version === NECROMANCE_WORLD_VERSION ? 'NB-WORLD-EVENT-1.0.0' : version === NECROMANCE_NARRATIVE_VERSION ? 'NB-NARRATIVE-EVENT-1.0.0' : version === NECROMANCE_OPENING_VERSION ? 'NB-OPENING-EVENT-1.0.0' : 'NB-HEADLESS-EVENT-1.0.0',
-      rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: Foundation.snapshot(),
+      rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: foundationSnapshotForVersion(version),
         ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }),
         ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { formTuning: necromanceFormTuning } : {}),
         ...(version === 'NB-AUDIT-1.0.0' ? { auditProfiles: necromanceAuditProfiles, auditedCombat: necromanceAuditedCombatTuning } : {}),
@@ -93,7 +110,11 @@ export class NecromanceExecutionRules {
         ...([NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION].includes(version) ? { districtDiscovery: necromanceDistrictDiscoveryRules } : {}),
         ...(version === NECROMANCE_OPENING_SLUICE_VERSION ? { oldSluiceArea: necromanceOldSluiceAreaRules } : {}),
         ...(version === NECROMANCE_OPENING_AREA_BOARD_VERSION ? { oldSluiceArea: necromanceOldSluiceAreaRulesV2, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
-        ...(hasNecromanceGuardhouseVersion(version) ? { oldSluiceArea: necromanceOldSluiceAreaRulesV2, oldTownGuardhouseArea: necromanceOldTownGuardhouseAreaRules, areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS } : {}),
+        ...(hasNecromanceGuardhouseVersion(version) ? {
+          oldSluiceArea: isLegacyGuardhouseVersion(version) ? legacyGuardhouseOldSluiceAreaRulesV2 : necromanceOldSluiceAreaRulesV2,
+          oldTownGuardhouseArea: isLegacyGuardhouseVersion(version) ? legacyGuardhouseOldTownGuardhouseAreaRules : necromanceOldTownGuardhouseAreaRules,
+          areaBoardStandards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
+        } : {}),
         ...(hasNecromanceBellTowerVersion(version) ? { bellTowerRuinsArea: necromanceBellTowerRuinsAreaRules } : {}),
         ...(version === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(version) ? { storyPackageDigest: NecromanceStoryPackage.registered().digest } : {}),
         ...(isNecromanceWorldVersion(version) ? { world: NecromanceWorldRules.snapshot(), supply: NecromanceSupplyRules.binding() } : {}),

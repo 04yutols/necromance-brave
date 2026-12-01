@@ -20,6 +20,9 @@ const species = [
   { id: 'NRS_WOLF', skeleton: 'SKEL_WOLF', gains: { STR: 3, VIT: 1, AGI: 2, DEX: 1 }, abilityId: 'NRA_PURSUIT' },
   { id: 'NRS_SHELL', skeleton: 'SKEL_INSECT', gains: { STR: 2, VIT: 3, AGI: 1, DEX: 1 }, abilityId: 'NRA_CARAPACE' },
   { id: 'NRS_WISP', skeleton: 'SKEL_WRAITH', gains: { STR: 1, VIT: 2, AGI: 1, DEX: 3 }, abilityId: 'NRA_DISRUPT' },
+  { id: 'NRS_SLIME', skeleton: 'SKEL_SLIME', gains: { STR: 1, VIT: 4, AGI: 1, DEX: 1 }, abilityId: 'NRA_ADHERE' },
+  { id: 'NRS_SKELETON', skeleton: 'SKEL_SKELETON', gains: { STR: 3, VIT: 2, AGI: 1, DEX: 1 }, abilityId: 'NRA_BONE_STRIKE' },
+  { id: 'NRS_ARMOR', skeleton: 'SKEL_ARMOR', gains: { STR: 2, VIT: 4, AGI: 0, DEX: 1 }, abilityId: 'NRA_AEGIS' },
 ] as const;
 const action = (id: string, source: NecromanceAbility['source'], effect: NecromanceAbility['effect'], spCost: number, nextWait: number, potencyBps: number,
   target: NecromanceAbility['target'] = 'ENEMY', requiredCore: NecromanceCore | null = null): NecromanceAbility => ({
@@ -39,6 +42,9 @@ const abilities: NecromanceAbility[] = [
   action('NRA_PURSUIT', 'UNDEAD', 'DAMAGE', 12, 16, 12500),
   action('NRA_CARAPACE', 'UNDEAD', 'GUARD', 12, 18, 6500, 'ALLY'),
   action('NRA_DISRUPT', 'UNDEAD', 'INTERRUPT', 12, 18, 10000),
+  action('NRA_ADHERE', 'UNDEAD', 'BIND', 14, 18, 10000),
+  action('NRA_BONE_STRIKE', 'UNDEAD', 'DAMAGE', 14, 18, 14000),
+  action('NRA_AEGIS', 'UNDEAD', 'GUARD', 16, 20, 8000, 'ALLY'),
   action('NRA_BIND', 'NECROMANCY', 'BIND', 12, 16, 10000),
   action('NRA_DOMINION', 'NECROMANCY', 'SUPPORT', 12, 16, 12000, 'DEPLOYED_UNDEAD', 'DOMINION'),
   action('NRA_BINDING', 'NECROMANCY', 'BIND', 15, 18, 12500, 'ENEMY', 'BINDING'),

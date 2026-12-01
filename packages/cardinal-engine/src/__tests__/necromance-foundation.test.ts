@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NecromanceFoundation as F, NecromanceRules as R, parseNecromanceFoundationIntent, CardinalFloorScaler as S, CardinalMonsterAndSoulGenerator as OldGenerator, canonicalJson, sha256, SyllableNameGenerator, config } from '../index.js';
+import { NecromanceFoundation as F, NecromanceRules as R, parseNecromanceFoundationIntent, CardinalFloorScaler as S, CardinalMonsterAndSoulGenerator as OldGenerator, canonicalJson, sha256, SyllableNameGenerator, config, chooseNecromanceAutonomy, necromanceSilhouette } from '../index.js';
 import type { NecromanceFoundationIntent, NecromanceUndeadIntent } from '../index.js';
 
 function individual(id: string, speciesId = 'NRS_WOLF'): NecromanceUndeadIntent {
@@ -185,4 +185,61 @@ test('returned provenance is detached from the internal source registry', () => 
   p.provenance.files['packages/cardinal-engine/src/necromance/NecromanceTypes.ts'] = 'tampered';
   assert.deepEqual(F.generate(intent()), expected);
   assert.equal(F.validate(p).valid, false);
+});
+
+test('monster variety phase 1 registers slime, skeleton and armor with total growth 7, valid stats, abilities and autonomy', () => {
+  assert.deepEqual(R.validate(), { passed: true, species: 6, abilities: 21 });
+  const snap = R.snapshot();
+  for (const s of snap.species) {
+    assert.equal(s.gains.STR + s.gains.VIT + s.gains.AGI + s.gains.DEX, 7, s.id);
+  }
+  assert.deepEqual(R.species('NRS_SLIME').gains, { STR: 1, VIT: 4, AGI: 1, DEX: 1 });
+  assert.deepEqual(R.species('NRS_SKELETON').gains, { STR: 3, VIT: 2, AGI: 1, DEX: 1 });
+  assert.deepEqual(R.species('NRS_ARMOR').gains, { STR: 2, VIT: 4, AGI: 0, DEX: 1 });
+
+  assert.deepEqual(
+    { effect: R.ability('NRA_ADHERE').effect, spCost: R.ability('NRA_ADHERE').spCost, nextWait: R.ability('NRA_ADHERE').nextWait, potencyBps: R.ability('NRA_ADHERE').potencyBps, target: R.ability('NRA_ADHERE').target, source: R.ability('NRA_ADHERE').source },
+    { effect: 'BIND', spCost: 14, nextWait: 18, potencyBps: 10000, target: 'ENEMY', source: 'UNDEAD' },
+  );
+  assert.deepEqual(
+    { effect: R.ability('NRA_BONE_STRIKE').effect, spCost: R.ability('NRA_BONE_STRIKE').spCost, nextWait: R.ability('NRA_BONE_STRIKE').nextWait, potencyBps: R.ability('NRA_BONE_STRIKE').potencyBps, target: R.ability('NRA_BONE_STRIKE').target, source: R.ability('NRA_BONE_STRIKE').source },
+    { effect: 'DAMAGE', spCost: 14, nextWait: 18, potencyBps: 14000, target: 'ENEMY', source: 'UNDEAD' },
+  );
+  assert.deepEqual(
+    { effect: R.ability('NRA_AEGIS').effect, spCost: R.ability('NRA_AEGIS').spCost, nextWait: R.ability('NRA_AEGIS').nextWait, potencyBps: R.ability('NRA_AEGIS').potencyBps, target: R.ability('NRA_AEGIS').target, source: R.ability('NRA_AEGIS').source },
+    { effect: 'GUARD', spCost: 16, nextWait: 20, potencyBps: 8000, target: 'ALLY', source: 'UNDEAD' },
+  );
+
+  const g = { hero: { level: 3, xp: 0 }, necromancy: { level: 3, xp: 0 } };
+  for (const [speciesId, abilityId, basisStat, silhouette] of [
+    ['NRS_SLIME', 'NRA_ADHERE', 'dex', 'slime'],
+    ['NRS_SKELETON', 'NRA_BONE_STRIKE', 'atk', 'skeleton'],
+    ['NRS_ARMOR', 'NRA_AEGIS', 'def', 'armor'],
+  ] as const) {
+    assert.equal(necromanceSilhouette('ENEMY', speciesId), silhouette);
+    assert.equal(necromanceSilhouette('UNDEAD', speciesId), silhouette);
+    const calc = R.calculateAbility(abilityId, g, 1, { speciesId, level: 5 });
+    assert.equal(calc.resourceOwner, 'UNDEAD');
+    assert.equal(calc.basisStat, basisStat);
+    assert.ok(calc.rawPower > 0);
+    for (const own of [1, 10, 500, 1000]) {
+      const s = R.undeadStats(speciesId, own, 10);
+      assert.ok(s.effective.agi >= 1 && s.effective.maxHp > 0 && s.effective.atk > 0 && s.effective.def > 0);
+    }
+  }
+  assert.throws(() => R.calculateAbility('NRA_AEGIS', g, 1, { speciesId: 'NRS_SLIME', level: 5 }), /INELIGIBLE_ABILITY/);
+
+  const varietyIntent: NecromanceFoundationIntent = {
+    ...intent(0),
+    undead: [individual('U_SLIME', 'NRS_SLIME'), individual('U_SKEL', 'NRS_SKELETON'), individual('U_ARMOR', 'NRS_ARMOR')],
+    deployedIds: ['U_SLIME', 'U_SKEL', 'U_ARMOR'],
+  };
+  const pack = F.generate(varietyIntent);
+  assert.equal(F.validate(pack).valid, true);
+  assert.deepEqual(pack.actors, ['PROTAGONIST', 'U_SLIME', 'U_SKEL', 'U_ARMOR']);
+  assert.equal(pack.sourceSpecies.length, 6);
+
+  assert.equal(chooseNecromanceAutonomy({ actorId: 'U_SLIME', speciesAbility: 'NRA_ADHERE', policy: 'DISRUPT', sp: 14, abilityCost: 14, enemyId: 'E', intentTargetId: 'P', interruptible: true, targetAlreadyGuarded: false }).abilityId, 'NRA_ADHERE');
+  assert.equal(chooseNecromanceAutonomy({ actorId: 'U_SKEL', speciesAbility: 'NRA_BONE_STRIKE', policy: 'ASSAULT', sp: 14, abilityCost: 14, enemyId: 'E', intentTargetId: null, interruptible: false, targetAlreadyGuarded: false }).abilityId, 'NRA_BONE_STRIKE');
+  assert.equal(chooseNecromanceAutonomy({ actorId: 'U_ARMOR', speciesAbility: 'NRA_AEGIS', policy: 'GUARD', sp: 16, abilityCost: 16, enemyId: 'E', intentTargetId: 'P', interruptible: false, targetAlreadyGuarded: false }).abilityId, 'NRA_AEGIS');
 });

@@ -74,7 +74,7 @@ export function parseNecromanceAuthoringIntent(value: unknown): NecromanceAuthor
   if (!events.length || !narrative.length) necromanceFail('AUTHORING_LIMIT', '$', 'AUTH-02', 'At least one event and narrative entry required');
   return { authoringVersion: NECROMANCE_AUTHORING_VERSION, id: authoringId(v.id, '$.id'), seed: number(v.seed, 0, 0xffffffff, '$.seed'),
     location: { chapterId: authoringId(location.chapterId, '$.location.chapterId'), regionId: authoringId(location.regionId, '$.location.regionId'), depth: location.depth === null ? null : number(location.depth, 1, 100, '$.location.depth') },
-    foundation: parseNecromanceFoundationIntent(v.foundation), abilityIds: authoringIds(v.abilityIds, 18, '$.abilityIds'), externalFacts: authoringIds(v.externalFacts, 64, '$.externalFacts'), events, factions, terms, narrative };
+    foundation: parseNecromanceFoundationIntent(v.foundation), abilityIds: authoringIds(v.abilityIds, 21, '$.abilityIds'), externalFacts: authoringIds(v.externalFacts, 64, '$.externalFacts'), events, factions, terms, narrative };
 }
 export function parseNecromanceNarrativeView(value: unknown): NecromanceNarrativeView {
   authoringJson(value);

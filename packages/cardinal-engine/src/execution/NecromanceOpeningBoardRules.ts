@@ -64,6 +64,7 @@ type EncounterId =
   | 'NBO_ENCOUNTER_SHELL'
   | 'NBO_ENCOUNTER_WISP'
   | 'NBO_ENCOUNTER_SLUICE_SHELL'
+  | 'NBO_ENCOUNTER_SLUICE_SLIME'
   | 'NBO_ENCOUNTER_SLUICE_WISP'
   | 'NBO_ENCOUNTER_SLUICE_BOSS'
   | 'NBO_ENCOUNTER_GUARDHOUSE_WOLF'
@@ -205,7 +206,7 @@ export const necromanceOldSluiceAreaRules = {
       siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'ELITE' as const,
       origin: 'UNKNOWN' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
-      combat: { hpBps: 12500, attackBps: 9400 },
+      combat: { hpBps: 12500, attackBps: 11200 },
     },
   },
 } as const;
@@ -249,7 +250,7 @@ export const necromanceOldSluiceAreaRulesV2 = {
     sluice_approach_east: { kind: 'TALK', label: '親友が低い水音に耳を澄ませ、奥に強い怨霊の気配があると告げた。' },
     sluice_warehouse: { kind: 'SUPPLIES', label: '用具置場で強化に使える残滓を見つけた。' },
     sluice_shell_nest: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_SHELL' },
-    sluice_patrol: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' },
+    sluice_patrol: { kind: 'BATTLE', encounterId: 'NBO_ENCOUNTER_SLUICE_SLIME' },
     sluice_ditch: { kind: 'TALK', label: '親友が崩れた壁の隙間を見つめ、街道側へ抜けられる道を確認した。' },
     sluice_drain_walk: { kind: 'RECOVERY', label: '乾いた管理室で傷を手当てし、息を整えた。' },
     sluice_intake: { kind: 'SUPPLIES', label: '取水塔の制御盤から強化に使える残滓を回収した。' },
@@ -270,6 +271,13 @@ export const necromanceOldSluiceAreaRulesV2 = {
       origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
       combat: { hpBps: 10500, attackBps: 10000 },
+    },
+    NBO_ENCOUNTER_SLUICE_SLIME: {
+      id: 'NBO_ENCOUNTER_SLUICE_SLIME', label: '水路の粘体', level: 2,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_SLIME', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10800, attackBps: 10200 },
     },
     ...necromanceOldSluiceAreaRules.encounters,
   },
@@ -333,21 +341,21 @@ export const necromanceOldTownGuardhouseAreaRules = {
       siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_WOLF', rank: 'NORMAL' as const,
       origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
-      combat: { hpBps: 13500, attackBps: 11200 },
+      combat: { hpBps: 12200, attackBps: 11200 },
     },
     NBO_ENCOUNTER_GUARDHOUSE_WISP: {
-      id: 'NBO_ENCOUNTER_GUARDHOUSE_WISP', label: '番所通路の怨霊', level: 3,
-      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'NORMAL' as const,
+      id: 'NBO_ENCOUNTER_GUARDHOUSE_WISP', label: '番所通路の骸骨剣士', level: 3,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_SKELETON', rank: 'NORMAL' as const,
       origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
-      combat: { hpBps: 12800, attackBps: 11200 },
+      combat: { hpBps: 11800, attackBps: 11400 },
     },
     NBO_ENCOUNTER_GUARDHOUSE_BOSS: {
       id: 'NBO_ENCOUNTER_GUARDHOUSE_BOSS', label: '番所の重殻蟲', level: 3,
       siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'ELITE' as const,
       origin: 'UNKNOWN' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
-      combat: { hpBps: 11800, attackBps: 11500 },
+      combat: { hpBps: 13400, attackBps: 11500 },
     },
   },
 } as const;
@@ -492,14 +500,14 @@ export const necromanceBellTowerRuinsAreaRules = {
       siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'NORMAL' as const,
       origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
-      combat: { hpBps: 12800, attackBps: 11200 },
+      combat: { hpBps: 12600, attackBps: 11600 },
     },
     ENC_BELL_WISP: {
-      id: 'ENC_BELL_WISP', label: '回廊の怨霊', level: 3,
-      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'NORMAL' as const,
+      id: 'ENC_BELL_WISP', label: '回廊の重装鎧', level: 3,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_ARMOR', rank: 'NORMAL' as const,
       origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
       requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
-      combat: { hpBps: 12800, attackBps: 11200 },
+      combat: { hpBps: 13400, attackBps: 12000 },
     },
     NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: necromanceBellTowerMidbossRules.encounter,
   },
@@ -514,6 +522,52 @@ export function bellTowerRuinsAreaRulesFor(_boardVersion: BellTowerRuinsBoardVer
 
 export function isBellTowerRuinsEncounterId(id: string): boolean {
   return Object.hasOwn(necromanceBellTowerRuinsAreaRules.encounters, id);
+}
+
+export const legacyGuardhouseOldSluiceAreaRulesV2 = {
+  ...necromanceOldSluiceAreaRulesV2,
+  events: {
+    ...necromanceOldSluiceAreaRulesV2.events,
+    sluice_patrol: { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_SLUICE_WISP' as const },
+  },
+  encounters: {
+    NBO_ENCOUNTER_SLUICE_SHELL: necromanceOldSluiceAreaRulesV2.encounters.NBO_ENCOUNTER_SLUICE_SHELL,
+    NBO_ENCOUNTER_SLUICE_WISP: necromanceOldSluiceAreaRules.encounters.NBO_ENCOUNTER_SLUICE_WISP,
+    NBO_ENCOUNTER_SLUICE_BOSS: {
+      ...necromanceOldSluiceAreaRules.encounters.NBO_ENCOUNTER_SLUICE_BOSS,
+      combat: { hpBps: 12500, attackBps: 9400 },
+    },
+  },
+} as const;
+
+export const legacyGuardhouseOldTownGuardhouseAreaRules = {
+  ...necromanceOldTownGuardhouseAreaRules,
+  encounters: {
+    NBO_ENCOUNTER_GUARDHOUSE_WOLF: {
+      ...necromanceOldTownGuardhouseAreaRules.encounters.NBO_ENCOUNTER_GUARDHOUSE_WOLF,
+      combat: { hpBps: 13500, attackBps: 11200 },
+    },
+    NBO_ENCOUNTER_GUARDHOUSE_WISP: {
+      ...necromanceOldTownGuardhouseAreaRules.encounters.NBO_ENCOUNTER_GUARDHOUSE_WISP,
+      label: '番所通路の怨霊',
+      speciesId: 'NRS_WISP',
+      combat: { hpBps: 12800, attackBps: 11200 },
+    },
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: {
+      ...necromanceOldTownGuardhouseAreaRules.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS,
+      combat: { hpBps: 11800, attackBps: 11500 },
+    },
+  },
+} as const;
+
+export function openingEncounterDefinitionForLegacyGuardhouse(id: string) {
+  if (Object.hasOwn(legacyGuardhouseOldSluiceAreaRulesV2.encounters, id)) {
+    return structuredClone(legacyGuardhouseOldSluiceAreaRulesV2.encounters[id as keyof typeof legacyGuardhouseOldSluiceAreaRulesV2.encounters]);
+  }
+  if (Object.hasOwn(legacyGuardhouseOldTownGuardhouseAreaRules.encounters, id)) {
+    return structuredClone(legacyGuardhouseOldTownGuardhouseAreaRules.encounters[id as keyof typeof legacyGuardhouseOldTownGuardhouseAreaRules.encounters]);
+  }
+  return openingEncounterDefinition(id);
 }
 
 export function openingEncounterDefinition(id: string) {
