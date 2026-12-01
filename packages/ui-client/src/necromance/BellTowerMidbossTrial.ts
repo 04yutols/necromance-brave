@@ -59,6 +59,11 @@ type LogEntry = {
 };
 
 const STORAGE_KEY = 'nb-bell-midboss-trial-save-v1';
+const TRIAL_RULESET_VERSIONS = new Set<string>(PRESETS.map(p => p.rulesetVersion));
+
+function trialWorldIdFor(rulesetVersion: string): string {
+  return `bell_trial_${rulesetVersion.replace(/[^A-Za-z0-9_-]/g, '_')}`;
+}
 
 function step(save: NecromanceSave, op: Operation): NecromanceSave {
   return applyNecromanceCommand(save, openingCommand(save, op)).save;
@@ -116,7 +121,7 @@ function buildGuardhouseClearedSaves(rulesetVersion: string) {
 
   let s = createNecromanceGame({
     seed: 42,
-    worldId: `bell_trial_${rulesetVersion.replace(/[^A-Za-z0-9_-]/g, '_')}`,
+    worldId: trialWorldIdFor(rulesetVersion),
     rulesetVersion,
     purpose: 'TRIAL',
   });
@@ -291,6 +296,7 @@ function render(focus?: HTMLElement) {
 
   const logHtml = `<section class="nb-trial-log" aria-label="解決結果と防護軽減" data-trial-log>
     <div class="nb-trial-metrics">
+      <span data-trial-count="${battle?.count ?? 0}">現在: ${battle?.count ?? 0} CTB</span>
       <span data-trial-prevented>累計防護軽減: ${preventedTotal}</span>
       <span data-trial-interrupts>妨害: ${ctrl?.metrics.interrupts ?? 0}回</span>
       <span data-trial-immune>${ctrl && battle && ctrl.interruptImmuneUntil > battle.count ? `中断耐性: ${ctrl.interruptImmuneUntil} CTBまで` : '中断耐性: なし'}</span>
@@ -367,33 +373,96 @@ root.addEventListener('change', event => {
 
 const LEGACY_SAVE_NOTICE = '旧試作の保存です。同じ条件でやり直してください';
 
+type InvalidSnapshotReason =
+  | 'CORRUPT_JSON'
+  | 'UNEXPECTED_TYPE'
+  | 'UNKNOWN_PRESET'
+  | 'NON_TRIAL_PURPOSE'
+  | 'DECODE_FAILED';
+
+const INVALID_SAVE_NOTICES: Readonly<Record<InvalidSnapshotReason, string>> = {
+  CORRUPT_JSON: '保存を読み込めませんでした（データ破損）。同じ条件でやり直してください',
+  UNEXPECTED_TYPE: '保存を読み込めませんでした（未対応の形式）。同じ条件でやり直してください',
+  UNKNOWN_PRESET: '保存を読み込めませんでした（未対応のプリセット）。同じ条件でやり直してください',
+  NON_TRIAL_PURPOSE: '保存を読み込めませんでした（試作専用以外の保存）。同じ条件でやり直してください',
+  DECODE_FAILED: '保存を読み込めませんでした（復号失敗）。同じ条件でやり直してください',
+};
+
 type SnapshotInspection =
   | { readonly kind: 'NONE' }
   | { readonly kind: 'LEGACY' }
+  | { readonly kind: 'INVALID'; readonly reason: InvalidSnapshotReason }
   | { readonly kind: 'VALID'; readonly raw: string; readonly preset: PresetId; readonly save: NecromanceSave };
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isLegacy326Snapshot(parsed: unknown): boolean {
+  if (typeof parsed !== 'string') return false;
+  let inner: unknown;
+  try {
+    inner = JSON.parse(parsed);
+  } catch {
+    return false;
+  }
+  if (!isPlainObject(inner)) return false;
+  if (inner.kind !== 'NECROMANCE' || inner.schemaVersion !== '1.6.0') return false;
+  if (typeof inner.revision !== 'number' || !Number.isInteger(inner.revision) || inner.revision < 0) return false;
+  if (typeof inner.worldId !== 'string') return false;
+  if (!isPlainObject(inner.receipts) || !isPlainObject(inner.receipts.initial) || !Array.isArray(inner.receipts.commands)) {
+    return false;
+  }
+  const initial = inner.receipts.initial;
+  if (typeof initial.rulesetVersion !== 'string' || !TRIAL_RULESET_VERSIONS.has(initial.rulesetVersion)) return false;
+  const expectedWorldId = trialWorldIdFor(initial.rulesetVersion);
+  if (initial.worldId !== expectedWorldId || inner.worldId !== expectedWorldId) return false;
+  if (initial.seed !== 42) return false;
+  if (Object.hasOwn(initial, 'purpose')) return false;
+  return inner.receipts.commands.some(
+    cmd =>
+      isPlainObject(cmd) &&
+      isPlainObject(cmd.operation) &&
+      cmd.operation.kind === 'OPENING_ENCOUNTER' &&
+      cmd.operation.definitionId === necromanceBellTowerMidbossRules.encounter.id,
+  );
+}
 
 function inspectStoredSnapshot(raw: string | null): SnapshotInspection {
   if (!raw) return { kind: 'NONE' };
+  let parsed: unknown;
   try {
-    const parsed = JSON.parse(raw) as unknown;
-    if (
-      parsed &&
-      typeof parsed === 'object' &&
-      !Array.isArray(parsed) &&
-      'preset' in parsed &&
-      'save' in parsed &&
-      typeof (parsed as { preset?: unknown }).preset === 'string' &&
-      PRESETS.some(p => p.id === (parsed as { preset: string }).preset)
-    ) {
-      const decoded = decodeNecromanceSave((parsed as { save: unknown }).save);
-      if (decoded.receipts.initial.purpose === 'TRIAL') {
-        return { kind: 'VALID', raw, preset: (parsed as { preset: PresetId }).preset, save: decoded };
-      }
-    }
-    return { kind: 'LEGACY' };
+    parsed = JSON.parse(raw);
   } catch {
+    return { kind: 'INVALID', reason: 'CORRUPT_JSON' };
+  }
+  if (isLegacy326Snapshot(parsed)) {
     return { kind: 'LEGACY' };
   }
+  if (!isPlainObject(parsed)) {
+    return { kind: 'INVALID', reason: 'UNEXPECTED_TYPE' };
+  }
+  const keys = Object.keys(parsed);
+  if (keys.length !== 2 || !Object.hasOwn(parsed, 'preset') || !Object.hasOwn(parsed, 'save')) {
+    return { kind: 'INVALID', reason: 'UNEXPECTED_TYPE' };
+  }
+  if (typeof parsed.preset !== 'string' || typeof parsed.save !== 'string') {
+    return { kind: 'INVALID', reason: 'UNEXPECTED_TYPE' };
+  }
+  const preset = PRESETS.find(p => p.id === parsed.preset)?.id;
+  if (!preset) {
+    return { kind: 'INVALID', reason: 'UNKNOWN_PRESET' };
+  }
+  let decoded: NecromanceSave;
+  try {
+    decoded = decodeNecromanceSave(parsed.save);
+  } catch {
+    return { kind: 'INVALID', reason: 'DECODE_FAILED' };
+  }
+  if (decoded.receipts.initial.purpose !== 'TRIAL') {
+    return { kind: 'INVALID', reason: 'NON_TRIAL_PURPOSE' };
+  }
+  return { kind: 'VALID', raw, preset, save: decoded };
 }
 
 root.addEventListener('click', event => {
@@ -423,6 +492,12 @@ root.addEventListener('click', event => {
     if (inspected.kind === 'LEGACY') {
       savedSnapshot = null;
       notice = LEGACY_SAVE_NOTICE;
+      render(target);
+      return;
+    }
+    if (inspected.kind === 'INVALID') {
+      savedSnapshot = null;
+      notice = INVALID_SAVE_NOTICES[inspected.reason];
       render(target);
       return;
     }
@@ -462,6 +537,9 @@ try {
   } else if (inspected.kind === 'LEGACY') {
     savedSnapshot = null;
     notice = LEGACY_SAVE_NOTICE;
+  } else if (inspected.kind === 'INVALID') {
+    savedSnapshot = null;
+    notice = INVALID_SAVE_NOTICES[inspected.reason];
   }
 } catch { /* ignore */ }
 
