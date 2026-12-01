@@ -125,3 +125,92 @@ test('explicit safe-point upgrade preserves an acquired individual, growth and d
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
   assert.throws(() => r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-ACQUISITION-1.0.0' }), /UNSUPPORTED_UPGRADE/);
 });
+test('legacy execution versions reject phase-1 monster variety species and abilities without mutating saves', () => {
+  const newSpecies = ['NRS_SLIME', 'NRS_SKELETON', 'NRS_ARMOR'] as const;
+  const legacySpecies = ['NRS_WOLF', 'NRS_SHELL', 'NRS_WISP'] as const;
+  const newAbilities = ['NRA_ADHERE', 'NRA_BONE_STRIKE', 'NRA_AEGIS'] as const;
+
+  for (const version of ['NB-ACQUISITION-1.0.0', 'NB-CTB-1.0.0', 'NB-FORM-1.0.0', 'NB-AUDIT-1.0.0'] as const) {
+    const r = new TacticalRun(42, version);
+    r.send({ kind: 'DEPART' });
+    const before = encodeNecromanceSave(r.s);
+    for (const speciesId of newSpecies) {
+      assert.throws(() => r.send({ kind: 'ENCOUNTER', speciesId, rank: 'NORMAL' }), /UNKNOWN_SPECIES/, `${version}:ENCOUNTER:${speciesId}`);
+      assert.equal(r.s.combat, null);
+      assert.equal(encodeNecromanceSave(r.s), before);
+      if (version !== 'NB-ACQUISITION-1.0.0') {
+        assert.throws(
+          () => r.send({ kind: 'TACTICAL_ENCOUNTER', speciesId, rank: 'NORMAL', objective: 'DEFEAT', hazard: 'NONE', enemyInitiative: false }),
+          /UNKNOWN_SPECIES/,
+          `${version}:TACTICAL_ENCOUNTER:${speciesId}`,
+        );
+        assert.equal(r.s.combat, null);
+        assert.equal(encodeNecromanceSave(r.s), before);
+      }
+    }
+    // Legacy species remain accepted on the exact same save
+    if (version === 'NB-AUDIT-1.0.0') {
+      const forged = structuredClone(r.s);
+      forged.receipts.commands.push(r.command({ kind: 'ENCOUNTER', speciesId: 'NRS_SLIME', rank: 'NORMAL' }));
+      assert.throws(() => decodeNecromanceSave(forged), /UNKNOWN_SPECIES/, 'decodeNecromanceSave rejects forged legacy NRS_SLIME command');
+    }
+    for (const speciesId of legacySpecies) {
+      const check = new TacticalRun(42, version);
+      check.send({ kind: 'DEPART' });
+      check.send({ kind: 'ENCOUNTER', speciesId, rank: 'NORMAL' });
+      assert.equal(check.s.combat!.definition.speciesId, speciesId);
+      assert.deepEqual(decodeNecromanceSave(check.s), check.s);
+    }
+  }
+
+  // Ability entry points on NB-AUDIT-1.0.0 (PREPARE_TACTICS, ACT, ACT_TACTICAL, ACT_FORM hero & directive) reject phase-1 abilities
+  const audit = new TacticalRun(42, 'NB-AUDIT-1.0.0');
+  audit.obtain('NRS_WOLF');
+  const wolfId = audit.s.ownership.ownedIds[0];
+  audit.send({ kind: 'PREPARE', deployedIds: [wolfId], core: 'DOMINION' });
+  const beforeSafe = encodeNecromanceSave(audit.s);
+  for (const abilityId of newAbilities) {
+    assert.throws(
+      () => audit.send({ kind: 'PREPARE_TACTICS', loadout: { hero: [], necromancy: 'NRA_BIND', free: abilityId }, policies: {} }),
+      /UNKNOWN_ABILITY/,
+      `PREPARE_TACTICS:${abilityId}`,
+    );
+    assert.equal(encodeNecromanceSave(audit.s), beforeSafe);
+  }
+  audit.send({ kind: 'RECOVER' });
+  audit.send({ kind: 'DEPART' });
+  audit.send({ kind: 'TACTICAL_ENCOUNTER', speciesId: 'NRS_SHELL', rank: 'ELITE', objective: 'DEFEAT', hazard: 'NONE', enemyInitiative: false });
+  audit.autoToHero();
+  const beforeCombat = encodeNecromanceSave(audit.s);
+  const enemyId = audit.enemy();
+  const heroId = audit.s.identity.protagonistId;
+  for (const abilityId of newAbilities) {
+    const targetId = abilityId === 'NRA_AEGIS' ? heroId : enemyId;
+    assert.throws(() => audit.send({ kind: 'ACT', abilityId, targetId }), /UNKNOWN_ABILITY/, `ACT:${abilityId}`);
+    assert.equal(encodeNecromanceSave(audit.s), beforeCombat);
+    assert.throws(
+      () => audit.send({ kind: 'ACT_TACTICAL', abilityId, targetId, directive: null, policyChanges: {} }),
+      /UNKNOWN_ABILITY/,
+      `ACT_TACTICAL:hero:${abilityId}`,
+    );
+    assert.equal(encodeNecromanceSave(audit.s), beforeCombat);
+    assert.throws(
+      () => audit.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemyId, directive: { actorId: wolfId, abilityId, targetId }, policyChanges: {} }),
+      /UNKNOWN_ABILITY/,
+      `ACT_TACTICAL:directive:${abilityId}`,
+    );
+    assert.equal(encodeNecromanceSave(audit.s), beforeCombat);
+    assert.throws(
+      () => audit.send({ kind: 'ACT_FORM', abilityId, targetId, mode: 'NONE', strikeBinding: 'KEEP', directive: null, policyChanges: {} }),
+      /UNKNOWN_ABILITY/,
+      `ACT_FORM:hero:${abilityId}`,
+    );
+    assert.equal(encodeNecromanceSave(audit.s), beforeCombat);
+    assert.throws(
+      () => audit.send({ kind: 'ACT_FORM', abilityId: 'NRA_HERO_ATTACK', targetId: enemyId, mode: 'NONE', strikeBinding: 'KEEP', directive: { actorId: wolfId, abilityId, targetId }, policyChanges: {} }),
+      /UNKNOWN_ABILITY/,
+      `ACT_FORM:directive:${abilityId}`,
+    );
+    assert.equal(encodeNecromanceSave(audit.s), beforeCombat);
+  }
+});

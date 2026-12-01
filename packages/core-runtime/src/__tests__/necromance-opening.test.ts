@@ -1381,36 +1381,102 @@ test('existing 1.10.0 / 1.14.0 guardhouse saves (at base, cleared, and mid-sorti
   assert.deepEqual(decodeNecromanceSave(sMid.s), sMid.s);
 });
 
-test('monster variety phase 1 new species spawn as enemies, can be acquired and deployed, and execute their unique abilities in CTB', () => {
+test('monster variety phase 1 new species spawn as enemies, can be acquired and deployed, and execute their unique abilities in CTB on new execution versions', () => {
   const r = new Run();
-  r.s = createNecromanceGame({ worldId: 'MONSTER_VARIETY_P1_CTB', seed: 77, rulesetVersion: 'NB-CTB-1.0.0' });
-  const acquired: Record<string, string> = {};
-  for (const speciesId of ['NRS_SLIME', 'NRS_SKELETON', 'NRS_ARMOR'] as const) {
-    r.send({ kind: 'RECOVER' });
-    r.send({ kind: 'DEPART' });
-    r.send({ kind: 'TACTICAL_ENCOUNTER', speciesId, rank: 'NORMAL', objective: 'DEFEAT', hazard: 'NONE', enemyInitiative: false });
-    assert.equal(r.s.combat!.definition.speciesId, speciesId);
+  r.s = createNecromanceGame({ ...initial, worldId: 'MONSTER_VARIETY_P1_CTB', seed: 77, rulesetVersion: NECROMANCE_OPENING_MONSTER_VARIETY_VERSION });
+  clearCollapsedRoad(r);
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION);
+
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const reconstructDeployed = () => {
+    for (const id of r.s.ownership.deployedIds) {
+      if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+  };
+  const ownedBySpecies = (speciesId: string) =>
+    r.s.ownership.ownedIds.find(id => r.s.actors.undeadById[id].origin.speciesId === speciesId);
+
+  // 1. Old Sluice V2 -> NRS_SLIME
+  clearOldSluiceV2(r);
+  for (let attempt = 0; attempt < 12 && !ownedBySpecies('NRS_SLIME'); attempt++) {
+    reconstructDeployed();
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' });
+    assert.equal(r.s.combat!.definition.speciesId, 'NRS_SLIME');
+    const slimeStat = R.encounter(1, 'NRS_SLIME', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_SLIME.combat);
+    assert.deepEqual({ maxHp: r.s.combat!.definition.maxHp, atk: r.s.combat!.definition.atk }, { maxHp: slimeStat.maxHp, atk: slimeStat.atk });
     r.finishBattle();
     assert.equal(r.s.combat!.outcome, 'VICTORY');
-    const opp = r.s.ownership.opportunities.find(o => o.choice === null)!;
-    assert.equal(opp.speciesId, speciesId);
-    r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'ACQUIRE' });
-    acquired[speciesId] = r.s.ownership.ownedIds.at(-1)!;
-    r.send({ kind: 'RETURN' });
+    clearBody('ACQUIRE');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
   }
-  const deployed = [acquired.NRS_SLIME, acquired.NRS_SKELETON, acquired.NRS_ARMOR];
-  r.send({ kind: 'PREPARE', deployedIds: deployed, core: 'DOMINION' });
-  r.send({ kind: 'RECOVER' });
-  r.send({ kind: 'DEPART' });
-  r.send({ kind: 'TACTICAL_ENCOUNTER', speciesId: 'NRS_ARMOR', rank: 'ELITE', objective: 'DEFEAT', hazard: 'NONE', enemyInitiative: false });
+  const slimeId = ownedBySpecies('NRS_SLIME');
+  assert.ok(slimeId, 'Expected to acquire NRS_SLIME in new execution version');
+
+  // 2. Old Town Guardhouse -> NRS_SKELETON
+  clearGuardhouse(r);
+  for (let attempt = 0; attempt < 12 && !ownedBySpecies('NRS_SKELETON'); attempt++) {
+    reconstructDeployed();
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+    r.finishBattle();
+    clearBody('MATERIAL');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_narrow_alley' });
+    assert.equal(r.s.combat!.definition.speciesId, 'NRS_SKELETON');
+    r.finishBattle();
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    clearBody('ACQUIRE');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_locked_store' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+  }
+  const skeletonId = ownedBySpecies('NRS_SKELETON');
+  assert.ok(skeletonId, 'Expected to acquire NRS_SKELETON in new execution version');
+
+  // 3. Bell Tower Ruins -> NRS_ARMOR (unlock back corridor via key on front gate)
+  for (let attempt = 0; attempt < 12 && !ownedBySpecies('NRS_ARMOR'); attempt++) {
+    reconstructDeployed();
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+    r.finishBattle();
+    clearBody('MATERIAL');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_aidbox' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_mid_plaza' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_entrance' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_plaque2' });
+    assert.equal(r.s.combat!.definition.speciesId, 'NRS_ARMOR');
+    r.finishBattle();
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    clearBody('ACQUIRE');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_back_ossuary' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_top_front' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_exit' });
+  }
+  const armorId = ownedBySpecies('NRS_ARMOR');
+  assert.ok(armorId, 'Expected to acquire NRS_ARMOR in new execution version');
+
+  // 4. Deploy all 3 new species and verify NRA_ADHERE (BIND), NRA_BONE_STRIKE (DAMAGE), NRA_AEGIS (GUARD) in CTB
+  reconstructDeployed();
+  r.send({ kind: 'PREPARE', deployedIds: [slimeId, skeletonId, armorId], core: 'DOMINION' });
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
   const enemyId = r.s.combat!.participants.find(p => p.role === 'ENEMY')!.id;
   const heroId = r.s.identity.protagonistId;
 
-  // Test directives for each of the 3 new species abilities: NRA_ADHERE (BIND), NRA_BONE_STRIKE (DAMAGE), NRA_AEGIS (GUARD)
   const cases: readonly { actorId: string; abilityId: string; targetId: string }[] = [
-    { actorId: acquired.NRS_SLIME, abilityId: 'NRA_ADHERE', targetId: enemyId },
-    { actorId: acquired.NRS_SKELETON, abilityId: 'NRA_BONE_STRIKE', targetId: enemyId },
-    { actorId: acquired.NRS_ARMOR, abilityId: 'NRA_AEGIS', targetId: heroId },
+    { actorId: slimeId, abilityId: 'NRA_ADHERE', targetId: enemyId },
+    { actorId: skeletonId, abilityId: 'NRA_BONE_STRIKE', targetId: enemyId },
+    { actorId: armorId, abilityId: 'NRA_AEGIS', targetId: slimeId },
   ];
   const phase = () => r.s.combat!.phase;
   for (const directive of cases) {
@@ -1432,20 +1498,8 @@ test('monster variety phase 1 new species spawn as enemies, can be acquired and 
     assert.equal(resolved, true, `Expected ${directive.abilityId} to resolve effectively`);
   }
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
-
-  // Also verify Old Sluice V2 spawns NRS_SLIME on sluice_patrol while V1 keeps NRS_WISP
-  const v2Run = new Run();
-  v2Run.s = createNecromanceGame({ ...initial, worldId: 'SLUICE_V2_SLIME_CHECK', rulesetVersion: NECROMANCE_OPENING_MONSTER_VARIETY_VERSION });
-  clearCollapsedRoad(v2Run);
-  v2Run.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
-  v2Run.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
-  v2Run.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' });
-  assert.equal(v2Run.s.combat!.definition.speciesId, 'NRS_SLIME');
-  const slimeStat = R.encounter(1, 'NRS_SLIME', 'NORMAL', SluiceV2.encounters.NBO_ENCOUNTER_SLUICE_SLIME.combat);
-  assert.deepEqual({ maxHp: v2Run.s.combat!.definition.maxHp, atk: v2Run.s.combat!.definition.atk }, { maxHp: slimeStat.maxHp, atk: slimeStat.atk });
   assert.equal(Sluice.encounters.NBO_ENCOUNTER_SLUICE_WISP.speciesId, 'NRS_WISP');
   assert.equal(Sluice.events.sluice_patrol.encounterId, 'NBO_ENCOUNTER_SLUICE_WISP');
-  assert.deepEqual(decodeNecromanceSave(v2Run.s), v2Run.s);
 });
 
 test('all pre-monster-variety execution eras (1.8.0 sluice, 1.9.0 area board, 1.10.0 guardhouse, 1.11.0 bell tower) freeze legacy encounters and upgrade cleanly to 1.12.0/1.16.0', () => {

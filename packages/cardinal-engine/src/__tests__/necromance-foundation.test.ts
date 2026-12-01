@@ -313,3 +313,39 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     assert.match(binding.rulesDigest, /^[a-f0-9]{64}$/);
   }
 });
+
+test('version-gated species and ability validation aligns with foundationSnapshotForVersion across all execution versions', () => {
+  const legacySpecies = ['NRS_WOLF', 'NRS_SHELL', 'NRS_WISP'];
+  const newSpecies = ['NRS_SLIME', 'NRS_SKELETON', 'NRS_ARMOR'];
+  const newAbilities = ['NRA_ADHERE', 'NRA_BONE_STRIKE', 'NRA_AEGIS'];
+  const newVersions = new Set<string>([
+    NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
+    NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
+    NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
+    NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
+  ]);
+  for (const version of Object.keys(NECROMANCE_EXECUTION_REGISTRY)) {
+    if (newVersions.has(version)) {
+      assert.deepEqual(NecromanceExecutionRules.availableSpeciesIds(version), [...legacySpecies, ...newSpecies], version);
+      for (const speciesId of [...legacySpecies, ...newSpecies]) {
+        const enc = NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version);
+        assert.equal(enc.speciesId, speciesId, `${version}:${speciesId}`);
+      }
+      for (const abilityId of newAbilities) {
+        assert.doesNotThrow(() => NecromanceExecutionRules.assertAbilityForVersion(version, abilityId), `${version}:${abilityId}`);
+      }
+    } else {
+      assert.deepEqual(NecromanceExecutionRules.availableSpeciesIds(version), legacySpecies, version);
+      for (const speciesId of legacySpecies) {
+        const enc = NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version);
+        assert.equal(enc.speciesId, speciesId, `${version}:${speciesId}`);
+      }
+      for (const speciesId of newSpecies) {
+        assert.throws(() => NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version), /UNKNOWN_SPECIES/, `${version}:${speciesId}`);
+      }
+      for (const abilityId of newAbilities) {
+        assert.throws(() => NecromanceExecutionRules.assertAbilityForVersion(version, abilityId), /UNKNOWN_ABILITY/, `${version}:${abilityId}`);
+      }
+    }
+  }
+});

@@ -446,7 +446,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
 function beginNecromanceEncounter(s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>, tuning?: OpeningEncounterTuning) {
   const hero = s.identity.protagonistId;
   if (s.expedition.location !== 'FIELD' || s.combat && s.combat.phase !== 'SETTLED') fail('ENCOUNTER_UNAVAILABLE'); noPending(s);
-  const definition = Rules.encounter(s.expedition.depth, op.speciesId, op.rank, tuning);
+  const definition = Rules.encounter(s.expedition.depth, op.speciesId, op.rank, tuning, s.rules.rulesetVersion);
   const encounterId = stableId('encounter', s.worldId, ++s.expedition.encounterSerial), enemyId = stableId('enemy', encounterId);
   const ids = [hero, ...s.ownership.deployedIds.filter(id => s.actors.undeadById[id].dispersedExpeditionId === null)];
   const equipActive = hasEquipmentSystem(s);

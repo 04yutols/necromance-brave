@@ -149,9 +149,32 @@ export class NecromanceExecutionRules {
     const rollBps = new SeededPRNG(Number.parseInt(seedDigest.slice(0, 8), 16)).nextInt(0, 9999);
     return { chanceBps, rollBps, success: rollBps < chanceBps };
   }
-  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL', tuning?: { hpBps: number; attackBps: number }) {
+  static availableSpeciesIds(version: string): string[] {
+    if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) {
+      necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
+    }
+    return foundationSnapshotForVersion(version).species.map(s => s.id);
+  }
+  static availableAbilityIds(version: string): string[] {
+    if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) {
+      necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
+    }
+    return foundationSnapshotForVersion(version).abilities.map(a => a.id);
+  }
+  static assertSpeciesForVersion(version: string, speciesId: string): void {
+    if (!this.availableSpeciesIds(version).includes(speciesId)) {
+      necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species is not available in this execution version');
+    }
+  }
+  static assertAbilityForVersion(version: string, abilityId: string): void {
+    if (!this.availableAbilityIds(version).includes(abilityId)) {
+      necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Ability is not available in this execution version');
+    }
+  }
+  static encounter(depth: number, speciesId: string, rank: 'NORMAL' | 'ELITE' = 'NORMAL', tuning?: { hpBps: number; attackBps: number }, rulesetVersion?: string) {
     Scaler.assertFloor(depth);
     if (!['NORMAL', 'ELITE'].includes(rank)) throw new Error('UNKNOWN_RANK');
+    if (rulesetVersion !== undefined) this.assertSpeciesForVersion(rulesetVersion, speciesId);
     const s = Foundation.species(speciesId).skeletonDefinition;
     const maxHp = Math.floor(Scaler.getEnemyBaseHp(depth) * s.hpMod * (rank === 'ELITE' ? 2.4 : 1));
     const atk = Scaler.getEnemyAtk(depth, rank, s.atkMod);

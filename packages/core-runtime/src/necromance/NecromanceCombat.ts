@@ -22,7 +22,7 @@ export function prepareTactics(s: NecromanceSave, loadout: Loadout, policies: Re
   if (!Array.isArray(loadout.hero) || loadout.hero.length > 2) fail('INVALID_LOADOUT');
   const ids = [...loadout.hero, ...[loadout.necromancy, loadout.free].filter((id): id is string => id !== null)];
   if (new Set(ids).size !== ids.length) fail('DUPLICATE_LOADOUT');
-  for (const id of ids) { if (!s.progression.training!.learned.includes(id)) fail('NOT_LEARNED'); const a = F.ability(id);
+  for (const id of ids) { R.assertAbilityForVersion(s.rules.rulesetVersion, id); if (!s.progression.training!.learned.includes(id)) fail('NOT_LEARNED'); const a = F.ability(id);
     if (a.user !== 'PROTAGONIST' || a.requiredForm !== 'ANY' || a.requiredCore && a.requiredCore !== s.progression.core) fail('INELIGIBLE_LOADOUT'); }
   if (loadout.hero.some(id => F.ability(id).source !== 'HERO') || loadout.necromancy && F.ability(loadout.necromancy).source !== 'NECROMANCY' || loadout.free && !['WEAPON', 'HERO', 'NECROMANCY', 'RESONANCE'].includes(F.ability(loadout.free).source)) fail('INVALID_SLOT_SOURCE');
   s.progression.training!.loadout = structuredClone(loadout);
@@ -59,6 +59,7 @@ function alive(s: NecromanceSave, id: string) { return (s.inventory.resourcesByO
 export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId: string, targetId: string, checkCost = true, formOverride = false): string | null {
   const b = s.combat!, p = b.participants.find(p => p.id === actorId), target = b.participants.find(p => p.id === targetId);
   if (!p || !alive(s, actorId) || p.role === 'RESCUE' || p.role === 'ENEMY') return 'INELIGIBLE_USER';
+  R.assertAbilityForVersion(s.rules.rulesetVersion, abilityId);
   const a = F.ability(abilityId);
   if (p.role === 'PROTAGONIST') {
     if (a.user !== 'PROTAGONIST') return 'INELIGIBLE_USER';
