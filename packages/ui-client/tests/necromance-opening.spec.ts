@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { resumeLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
+import { resumeLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion, record, restoreRecord } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { canonicalJson, sha256 } from '@necromance/cardinal-engine';
-import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import { canonicalJson, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
@@ -896,6 +896,46 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
     monarchBodyOpportunities: monarchStopped.ownership.opportunities.length - beforeMonarch.ownership.opportunities.length
   }, null, 2) + '\n');
 });
+
+for (const [version, settings] of [
+  [NECROMANCE_OPENING_CYCLE_VERSION, true],
+  [NECROMANCE_OPENING_VERSION, false],
+] as const) {
+  test(`reset removes the saved record and starts a balanced opening from ${version}`, async ({ page }) => {
+    const start = page.getByRole('button', { name: '冒険を始める', exact: true });
+    const reset = page.getByRole('button', { name: 'セーブを消して最初から始める', exact: true });
+    await page.goto('/necromance-opening.html');
+    await expect(start).toBeVisible();
+    await expect(reset).toHaveCount(0);
+    const worldId = 'OPENING_SAVE_TO_RESET';
+    const current = encodeNecromanceSave(createNecromanceGame({ worldId, seed: 42, rulesetVersion: version }));
+    await restoreRecord(page, { current, generation: 2, backups: [current], archives: [] });
+    await page.reload();
+    if (settings) {
+      await page.locator('[data-session-settings]').click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+    } else {
+      await expect(page.getByRole('heading', { name: 'この画面では開けない保存' })).toBeVisible();
+    }
+    const before = await record(page);
+    expect(decodeNecromanceSave(before.current!).rules.rulesetVersion).toBe(version);
+    page.once('dialog', dialog => dialog.dismiss());
+    await reset.click();
+    expect(await record(page)).toEqual(before);
+
+    page.once('dialog', dialog => dialog.accept());
+    await reset.click();
+    await expect(start).toBeVisible();
+    expect(await record(page)).toBeUndefined();
+    await expect(reset).toHaveCount(0);
+    await start.click();
+    await expect(screen(page, 'home')).toBeVisible();
+    const fresh = await stored(page);
+    expect(fresh.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BALANCED_VERSION);
+    expect(fresh.worldId).not.toBe(worldId);
+    expect(fresh.revision).toBe(0);
+  });
+}
 
 test('a second tab reloads the durable save after a write conflict', async ({ context, page }) => {
   await page.goto('/necromance-opening.html');
