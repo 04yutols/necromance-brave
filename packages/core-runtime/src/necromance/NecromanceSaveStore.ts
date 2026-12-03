@@ -5,16 +5,17 @@ import { decodeNecromanceSave } from './NecromanceSaveCodec.js';
 import { digest, fail, strictJson } from './NecromanceValidation.js';
 export const NECROMANCE_DATABASE = 'necromance-brave-necromance-v1';
 export interface StoredNecromance { current: string | null; generation: number; backups: string[]; archives: { reason: string; raw: string; sha256: string; generation: number; backups: string[] }[] }
+const emptyRecord = (): StoredNecromance => ({ current: null, generation: 0, backups: [], archives: [] });
 export interface NecromanceSaveAdapter {
   read(): Promise<StoredNecromance>;
-  compareAndSwap(expected: StoredNecromance, next: StoredNecromance): Promise<void>;
+  compareAndSwap(expected: StoredNecromance, next: StoredNecromance | null): Promise<void>;
 }
 export class MemoryNecromanceAdapter implements NecromanceSaveAdapter {
-  constructor(public backend: { record: StoredNecromance } = { record: { current: null, generation: 0, backups: [], archives: [] } }) {}
+  constructor(public backend: { record: StoredNecromance } = { record: emptyRecord() }) {}
   async read() { return structuredClone(this.backend.record); }
-  async compareAndSwap(expected: StoredNecromance, next: StoredNecromance) {
+  async compareAndSwap(expected: StoredNecromance, next: StoredNecromance | null) {
     if (digest(expected) !== digest(this.backend.record)) fail('STORAGE_CONFLICT');
-    this.backend.record = structuredClone(next);
+    this.backend.record = next === null ? emptyRecord() : structuredClone(next);
   }
 }
 
@@ -45,18 +46,22 @@ export class IndexedDbNecromanceAdapter implements NecromanceSaveAdapter {
     const db = await this.database();
     try { return await new Promise((resolve, reject) => {
       const tx = db.transaction('save', 'readonly'), request = tx.objectStore('save').get('current');
-      tx.oncomplete = () => resolve(request.result ?? { current: null, generation: 0, backups: [], archives: [] });
+      tx.oncomplete = () => resolve(request.result ?? emptyRecord());
       tx.onabort = () => reject(tx.error); tx.onerror = () => reject(tx.error);
     }); } finally { db.close(); }
   }
-  async compareAndSwap(expected: StoredNecromance, next: StoredNecromance) {
+  async compareAndSwap(expected: StoredNecromance, next: StoredNecromance | null) {
     const db = await this.database();
     try { await new Promise<void>((resolve, reject) => {
       const tx = db.transaction('save', 'readwrite'), store = tx.objectStore('save'), request = store.get('current');
       let failure: unknown;
       request.onsuccess = () => {
-        const current = request.result ?? { current: null, generation: 0, backups: [], archives: [] };
-        try { if (!equalStoredJson(current, expected)) fail('STORAGE_CONFLICT'); store.put(next, 'current'); }
+        const current = request.result ?? emptyRecord();
+        try {
+          if (!equalStoredJson(current, expected)) fail('STORAGE_CONFLICT');
+          if (next === null) store.delete('current');
+          else store.put(next, 'current');
+        }
         catch (e) { failure = e; tx.abort(); }
       };
       tx.oncomplete = () => resolve(); tx.onabort = () => reject(failure ?? new Error(tx.error?.message ?? 'STORAGE_ABORTED'));
@@ -78,8 +83,25 @@ export class NecromanceSaveStore {
     if (purpose === 'AUDIT' && !(adapter instanceof MemoryNecromanceAdapter)) fail('AUDIT_MEMORY_ONLY');
   }
   snapshot() { if (!this.state) fail('NO_SAVE'); return structuredClone(this.state); }
+  hasStoredSave() { return this.record != null && this.record.current !== null; }
+  async deleteSave() {
+    if (this.busy) fail('STORE_BUSY');
+    const previous = this.record;
+    if (!previous || previous.current === null) fail('NO_SAVE');
+    this.busy = true;
+    try {
+      await this.adapter.compareAndSwap(previous, null);
+      this.record = emptyRecord();
+      this.state = undefined;
+      this.stopped = false;
+      this.stopReason = null;
+    } finally {
+      this.busy = false;
+    }
+  }
   async load() {
     if (this.busy) fail('STORE_BUSY');
+    this.busy = true;
     this.stopped = true;
     this.record = undefined;
     this.state = undefined;
@@ -94,6 +116,8 @@ export class NecromanceSaveStore {
     } catch (error) {
       this.stopReason = 'SAVE_FAILED';
       throw error;
+    } finally {
+      this.busy = false;
     }
   }
   async start(input: NewNecromanceGame) {

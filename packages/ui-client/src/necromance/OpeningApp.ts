@@ -63,6 +63,7 @@ let notice = '';
 let busy = false;
 let entryState: 'loading' | 'starting' | 'restoring' | 'ready' | 'recovery' | 'unsupported' = 'loading';
 let recoveryBackups: ReturnType<NecromanceSaveStore['backupCandidates']> = [];
+const resetSaveButton = '<button type="button" data-reset-save aria-haspopup="dialog">セーブを消して最初から始める</button>';
 let resumed = false;
 let finishingHit = false;
 let automaticTurn: number | undefined;
@@ -259,6 +260,7 @@ function renderEntry() {
         <p${waiting ? ' role="status"' : ''}>${esc(content[1])}</p>
         ${action}
         ${backups}
+        ${!waiting && store.hasStoredSave() ? resetSaveButton : ''}
         ${waiting ? '' : '<a class="nc-entry-back" href="./">タイトル選択へ戻る</a>'}
       </div>
     </main>`;
@@ -781,7 +783,25 @@ async function openSessionSettings() {
         <option value="off"${playback.motion ? '' : ' selected'}>なし</option>
       </select>
     </label>
-    ${paused ? '<button type="button" data-resume-session autofocus>冒険を再開</button>' : ''}`, !paused);
+    ${paused ? '<button type="button" data-resume-session autofocus>冒険を再開</button>' : ''}
+    ${resetSaveButton}`, !paused);
+}
+
+async function resetSave() {
+  if (!store.hasStoredSave() ||
+    !window.confirm('この端末の冒険とバックアップを削除します。削除したセーブは元に戻せません。削除しますか？')) return;
+  busy = true;
+  window.clearTimeout(automaticTurn);
+  try {
+    await store.deleteSave();
+    window.location.reload();
+  } catch (error) {
+    busy = false;
+    entryState = 'recovery';
+    notice = diagnostic(error) === 'STORAGE_CONFLICT' ? '別のタブで進行が更新されました。保存を読み直してください。' :
+      'セーブを削除できませんでした。保存設定を確認してください。';
+    render(true);
+  }
 }
 
 async function resumeSession() {
@@ -825,6 +845,10 @@ root.addEventListener('click', event => {
   if (busy) return;
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
   if (!target || target.disabled || finishingHit) return;
+  if ('resetSave' in target.dataset && (!detailSheet || detailSheet.getElement().contains(target))) {
+    void resetSave();
+    return;
+  }
   if (entryState === 'recovery') {
     if (detailSheet) {
       if (detailSheet.getElement().contains(target) && target.dataset.restoreBackup !== undefined) {
