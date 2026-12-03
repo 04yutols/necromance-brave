@@ -1,4 +1,4 @@
-import { hasNecromanceGuardianGateCampaign, hasNecromanceBalancedCampaign, hasNecromanceCampaignGrowth, isNecromanceCampaignVersion, hasNecromanceCampaignCycle, hasNecromanceGuardhouseCampaign, hasNecromanceBellTowerCampaign, hasNecromanceMonsterVarietyCampaign, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
+import { hasNecromanceRegionEfCampaign, hasNecromanceGuardianGateCampaign, hasNecromanceBalancedCampaign, hasNecromanceCampaignGrowth, isNecromanceCampaignVersion, hasNecromanceCampaignCycle, hasNecromanceGuardhouseCampaign, hasNecromanceBellTowerCampaign, hasNecromanceMonsterVarietyCampaign, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { SyllableNameGenerator } from '../naming/SyllableNameGenerator.js';
@@ -22,10 +22,13 @@ export const NECROMANCE_OPENING_MONSTER_VARIETY_VERSION = 'NB-SUPPLY-CONTACT-1.1
 export const NECROMANCE_OPENING_GROWTH_VERSION = 'NB-SUPPLY-CONTACT-1.13.0';
 export const NECROMANCE_OPENING_BALANCED_VERSION = 'NB-SUPPLY-CONTACT-1.14.0';
 export const NECROMANCE_OPENING_GUARDIAN_GATE_VERSION = 'NB-SUPPLY-CONTACT-1.15.0';
+export const NECROMANCE_OPENING_REGION_EF_VERSION = 'NB-SUPPLY-CONTACT-1.16.0';
 export const isNecromanceBalancedOpeningVersion = (version: string) =>
-  version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION;
+  version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION || version === NECROMANCE_OPENING_REGION_EF_VERSION;
+export const hasNecromanceRegionEf = (version: string) =>
+  version === NECROMANCE_OPENING_REGION_EF_VERSION || hasNecromanceRegionEfCampaign(version);
 export const hasNecromanceGuardianGate = (version: string) =>
-  version === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION || hasNecromanceGuardianGateCampaign(version);
+  version === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION || version === NECROMANCE_OPENING_REGION_EF_VERSION || hasNecromanceGuardianGateCampaign(version);
 export const hasNecromanceOpeningBalance = (version: string) =>
   isNecromanceBalancedOpeningVersion(version) || hasNecromanceBalancedCampaign(version);
 export const hasNecromanceOpeningGrowth = (version: string) =>

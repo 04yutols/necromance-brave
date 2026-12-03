@@ -1,5 +1,5 @@
 import { NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules } from '@necromance/cardinal-engine';
-import { hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward } from '@necromance/cardinal-engine';
+import { hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward } from '@necromance/cardinal-engine';
 import { openingBalanceCandidateFor, type OpeningBalanceCandidate } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
@@ -11,12 +11,16 @@ import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NAR
   legacyOldTownGuardhouseAreaRules as LegacyGuardhouse,
   legacyBellTowerRuinsAreaRules as LegacyBellTower,
   necromanceBellTowerRuinsAreaRules as BellTower,
+  necromanceCollapsedBarracksAreaRules as CollapsedBarracks,
+  necromanceInnerOssuaryAreaRules as InnerOssuary,
   necromanceBellTowerMidbossRules as BellTowerMidboss, isBellTowerMidbossEncounterId,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, isOldSluiceBoardVersion, oldSluiceAreaRulesFor, isOldSluiceEncounterId,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, isOldTownGuardhouseBoardVersion, oldTownGuardhouseAreaRulesFor, isOldTownGuardhouseEncounterId,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, isBellTowerRuinsBoardVersion, bellTowerRuinsAreaRulesFor, isBellTowerRuinsEncounterId,
+  NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, isCollapsedBarracksBoardVersion, collapsedBarracksAreaRulesFor, isCollapsedBarracksEncounterId,
+  NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, isInnerOssuaryBoardVersion, innerOssuaryAreaRulesFor, isInnerOssuaryEncounterId,
   openingBoardRequests, openingBoardTiles, openingEncounterDefinition, openingEncounterDefinitionForLegacy } from '@necromance/cardinal-engine';
-import type { BellTowerRuinsBoardVersion, BellTowerRuinsTileId, OldSluiceAnyTileId, OldSluiceBoardVersion, OldTownGuardhouseBoardVersion, OldTownGuardhouseTileId, OpeningAreaId, OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
+import type { BellTowerRuinsBoardVersion, BellTowerRuinsTileId, CollapsedBarracksBoardVersion, CollapsedBarracksTileId, InnerOssuaryBoardVersion, InnerOssuaryTileId, OldSluiceAnyTileId, OldSluiceBoardVersion, OldTownGuardhouseBoardVersion, OldTownGuardhouseTileId, OpeningAreaId, OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Operation, Opportunity } from '../necromance/NecromanceState.js';
 import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
 import { fail } from '../necromance/NecromanceValidation.js';
@@ -128,12 +132,18 @@ const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(
   (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || isNecromanceBalancedOpeningVersion(version))) || known(s, Sluice.requiresFact));
 const hasOldTownGuardhouseArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceGuardhouseVersion(s.rules.rulesetVersion);
 const hasBellTowerRuinsArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceBellTowerVersion(s.rules.rulesetVersion);
+const hasCollapsedBarracksArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceRegionEf(s.rules.rulesetVersion);
+const hasInnerOssuaryArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceRegionEf(s.rules.rulesetVersion);
 const defaultOldSluiceBoardVersion = (s: NecromanceSave): OldSluiceBoardVersion =>
   startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || isNecromanceBalancedOpeningVersion(version))) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
 const defaultOldTownGuardhouseBoardVersion = (_s: NecromanceSave): OldTownGuardhouseBoardVersion =>
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
 const defaultBellTowerRuinsBoardVersion = (_s: NecromanceSave): BellTowerRuinsBoardVersion =>
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
+const defaultCollapsedBarracksBoardVersion = (_s: NecromanceSave): CollapsedBarracksBoardVersion =>
+  NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
+const defaultInnerOssuaryBoardVersion = (_s: NecromanceSave): InnerOssuaryBoardVersion =>
+  NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION;
 export const openingRescueCombatRules = (s: NecromanceSave, definitionId: string | undefined) =>
   definitionId === Rescue.encounter.id && (startedWith(s, version => version === NECROMANCE_OPENING_RESCUE_VERSION) || hasBarracksHunt(s))
     ? necromanceCanalRescueCombatRules : undefined;
@@ -156,6 +166,12 @@ const baselineOpeningEncounterCombatRules = (s: NecromanceSave, definitionId: st
     }
     return BellTower.encounters[definitionId as keyof typeof BellTower.encounters].combat;
   }
+  if (definitionId && isCollapsedBarracksEncounterId(definitionId)) {
+    return CollapsedBarracks.encounters[definitionId as keyof typeof CollapsedBarracks.encounters].combat;
+  }
+  if (definitionId && isInnerOssuaryEncounterId(definitionId)) {
+    return InnerOssuary.encounters[definitionId as keyof typeof InnerOssuary.encounters].combat;
+  }
   if (definitionId && isBellTowerMidbossEncounterId(definitionId)) {
     return BellTowerMidboss.encounter.combat;
   }
@@ -165,9 +181,16 @@ export function openingEncounterCombatRules(s: NecromanceSave, definitionId: str
   const baseline = baselineOpeningEncounterCombatRules(s, definitionId);
   const diff = openingBalanceCandidateFor(s)?.diff;
   const adopted = definitionId && hasNecromanceOpeningBalance(s.rules.rulesetVersion);
-  const finalHpBps = adopted ? openingBalanceDefinition.bossHpBps[definitionId] : undefined;
-  if (finalHpBps !== undefined) return {
-    hpBps: 10000, attackBps: 10000, ...baseline, finalHpBps,
+  const isRegionEf = hasNecromanceRegionEf(s.rules.rulesetVersion);
+  const balanceDef = isRegionEf ? openingBalanceRegionEfDefinition : openingBalanceDefinition;
+  const finalHpBps = adopted ? balanceDef.bossHpBps[definitionId] : undefined;
+  const finalAttackBps = adopted && isRegionEf ? openingBalanceRegionEfDefinition.bossAttackBps[definitionId] : undefined;
+  const finalDefBps = adopted && isRegionEf ? openingBalanceRegionEfDefinition.bossDefBps[definitionId] : undefined;
+  if (finalHpBps !== undefined || finalAttackBps !== undefined || finalDefBps !== undefined) return {
+    hpBps: 10000, attackBps: 10000, ...baseline,
+    ...(finalHpBps !== undefined ? { finalHpBps } : {}),
+    ...(finalAttackBps !== undefined ? { finalAttackBps } : {}),
+    ...(finalDefBps !== undefined ? { finalDefBps } : {}),
   };
   const scale = definitionId && (adopted ? openingBalanceDefinition.encounters[definitionId] : diff?.encounterScales?.[definitionId]);
   if (scale) return {
@@ -224,6 +247,18 @@ function openingBoardHistory(s: NecromanceSave) {
   const bellTowerVisited = new Set<BellTowerRuinsTileId>();
   const bellTowerClues = new Set<string>();
   const bellTowerKeys = new Set<string>();
+  let barracksSortie = 0, barracksPath: CollapsedBarracksTileId[] = [], barracksCleared = false, barracksReturnedAfterClear = false;
+  let barracksBoardVersion: CollapsedBarracksBoardVersion = NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
+  let barracksArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  let barracksLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  const barracksVisited = new Set<CollapsedBarracksTileId>();
+  const barracksClues = new Set<string>();
+  let ossuarySortie = 0, ossuaryPath: InnerOssuaryTileId[] = [], ossuaryCleared = false, ossuaryReturnedAfterClear = false;
+  let ossuaryBoardVersion: InnerOssuaryBoardVersion = NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION;
+  let ossuaryArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  let ossuaryLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  const ossuaryVisited = new Set<InnerOssuaryTileId>();
+  const ossuaryClues = new Set<string>();
   for (const event of s.events.outbox) {
     if (event.kind === 'OPENING_BOARD_ENTERED') {
       const areaId = (event.payload.areaId as OpeningAreaId | undefined) ?? 'COLLAPSED_ROAD';
@@ -269,6 +304,38 @@ function openingBoardHistory(s: NecromanceSave) {
           bellTowerClues.add(event.payload.clueId);
           if (event.payload.discoveredClue) bellTowerLastClueEvent = event;
         }
+      } else if (areaId === 'COLLAPSED_BARRACKS') {
+        const id = event.payload.tileId as CollapsedBarracksTileId;
+        if (id === CollapsedBarracks.entryTileId) {
+          barracksSortie++;
+          barracksPath = [];
+          barracksBoardVersion = isCollapsedBarracksBoardVersion(event.payload.boardVersion)
+            ? event.payload.boardVersion
+            : NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
+        }
+        barracksPath.push(id);
+        barracksVisited.add(id);
+        barracksArrival = event;
+        if (typeof event.payload.clueId === 'string') {
+          barracksClues.add(event.payload.clueId);
+          if (event.payload.discoveredClue) barracksLastClueEvent = event;
+        }
+      } else if (areaId === 'INNER_OSSUARY') {
+        const id = event.payload.tileId as InnerOssuaryTileId;
+        if (id === InnerOssuary.entryTileId) {
+          ossuarySortie++;
+          ossuaryPath = [];
+          ossuaryBoardVersion = isInnerOssuaryBoardVersion(event.payload.boardVersion)
+            ? event.payload.boardVersion
+            : NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION;
+        }
+        ossuaryPath.push(id);
+        ossuaryVisited.add(id);
+        ossuaryArrival = event;
+        if (typeof event.payload.clueId === 'string') {
+          ossuaryClues.add(event.payload.clueId);
+          if (event.payload.discoveredClue) ossuaryLastClueEvent = event;
+        }
       } else {
         const id = event.payload.tileId as OpeningBoardTileId;
         if (id === 'entry') { sortie++; path = []; }
@@ -284,6 +351,16 @@ function openingBoardHistory(s: NecromanceSave) {
         bellTowerClues.add(event.payload.clueId);
         bellTowerLastClueEvent = event;
       }
+    } else if (event.kind === 'OPENING_BOARD_CLUE_FOUND' && event.payload.areaId === 'COLLAPSED_BARRACKS') {
+      if (typeof event.payload.clueId === 'string') {
+        barracksClues.add(event.payload.clueId);
+        barracksLastClueEvent = event;
+      }
+    } else if (event.kind === 'OPENING_BOARD_CLUE_FOUND' && event.payload.areaId === 'INNER_OSSUARY') {
+      if (typeof event.payload.clueId === 'string') {
+        ossuaryClues.add(event.payload.clueId);
+        ossuaryLastClueEvent = event;
+      }
     } else if (event.kind === 'OPENING_BOARD_KEY_FOUND' && event.payload.areaId === 'BELL_TOWER_RUINS') {
       if (typeof event.payload.keyId === 'string') {
         bellTowerKeys.add(event.payload.keyId);
@@ -295,16 +372,24 @@ function openingBoardHistory(s: NecromanceSave) {
       guardhouseCleared = true;
     } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'BELL_TOWER_RUINS') {
       bellTowerCleared = true;
+    } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'COLLAPSED_BARRACKS') {
+      barracksCleared = true;
+    } else if (event.kind === 'OPENING_AREA_CLEARED' && event.payload.areaId === 'INNER_OSSUARY') {
+      ossuaryCleared = true;
     } else if (event.kind === 'ROUTE_REACHED' && event.payload.destinationId === 'B0') {
       if (sortie > 0) returned = true;
       if (visitedBarracks) returnedFromBarracks = true;
       if (sluiceCleared) sluiceReturnedAfterClear = true;
       if (guardhouseCleared) guardhouseReturnedAfterClear = true;
       if (bellTowerCleared) bellTowerReturnedAfterClear = true;
+      if (barracksCleared) barracksReturnedAfterClear = true;
+      if (ossuaryCleared) ossuaryReturnedAfterClear = true;
       path = [];
       sluicePath = [];
       guardhousePath = [];
       bellTowerPath = [];
+      barracksPath = [];
+      ossuaryPath = [];
       bellTowerKeys.clear();
       activeArea = null;
     } else if (event.kind === 'ROUTE_RETREATED') {
@@ -312,6 +397,8 @@ function openingBoardHistory(s: NecromanceSave) {
       sluicePath = [];
       guardhousePath = [];
       bellTowerPath = [];
+      barracksPath = [];
+      ossuaryPath = [];
       bellTowerKeys.clear();
       activeArea = null;
     } else if (event.kind === 'OPENING_REQUEST_ACCEPTED') accepted.add(String(event.payload.requestId));
@@ -322,6 +409,8 @@ function openingBoardHistory(s: NecromanceSave) {
     sluice: { sortie: sluiceSortie, boardVersion: sluiceBoardVersion, path: sluicePath, visited: sluiceVisited, arrival: sluiceArrival, cleared: sluiceCleared, returnedAfterClear: sluiceReturnedAfterClear, clues: new Set<string>(), keys: new Set<string>(), lastClueEvent: undefined, lastKeyEvent: undefined },
     guardhouse: { sortie: guardhouseSortie, boardVersion: guardhouseBoardVersion, path: guardhousePath, visited: guardhouseVisited, arrival: guardhouseArrival, cleared: guardhouseCleared, returnedAfterClear: guardhouseReturnedAfterClear, clues: new Set<string>(), keys: new Set<string>(), lastClueEvent: undefined, lastKeyEvent: undefined },
     bellTower: { sortie: bellTowerSortie, boardVersion: bellTowerBoardVersion, path: bellTowerPath, visited: bellTowerVisited, arrival: bellTowerArrival, cleared: bellTowerCleared, returnedAfterClear: bellTowerReturnedAfterClear, clues: bellTowerClues, keys: bellTowerKeys, lastClueEvent: bellTowerLastClueEvent, lastKeyEvent: bellTowerLastKeyEvent },
+    collapsedBarracks: { sortie: barracksSortie, boardVersion: barracksBoardVersion, path: barracksPath, visited: barracksVisited, arrival: barracksArrival, cleared: barracksCleared, returnedAfterClear: barracksReturnedAfterClear, clues: barracksClues, keys: new Set<string>(), lastClueEvent: barracksLastClueEvent, lastKeyEvent: undefined },
+    innerOssuary: { sortie: ossuarySortie, boardVersion: ossuaryBoardVersion, path: ossuaryPath, visited: ossuaryVisited, arrival: ossuaryArrival, cleared: ossuaryCleared, returnedAfterClear: ossuaryReturnedAfterClear, clues: ossuaryClues, keys: new Set<string>(), lastClueEvent: ossuaryLastClueEvent, lastKeyEvent: undefined },
   };
 }
 type OpeningBoardHistory = ReturnType<typeof openingBoardHistory>;
@@ -388,7 +477,7 @@ type StandardAreaTileMap = Readonly<Record<string, StandardAreaTile>>;
 type StandardAreaEventMap = Partial<Record<string, OpeningDistrictEvent>>;
 type StandardAreaSupplyMap = Partial<Record<string, { readonly item: 'REMNANT' | 'MEDICINE'; readonly quantity: number }>>;
 type StandardAreaRules = {
-  id: 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS';
+  id: 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS' | 'COLLAPSED_BARRACKS' | 'INNER_OSSUARY';
   label: string;
   entrySiteId: OpeningSiteId;
   entryTileId: string;
@@ -443,6 +532,38 @@ function bellTowerRules(boardVersion: BellTowerRuinsBoardVersion, legacyPreVarie
     requiredClues: rules.requiredClues,
     clueLabels: rules.clueLabels,
     keyLabels: rules.keyLabels,
+    tiles: rules.tiles as StandardAreaTileMap,
+    events: rules.events as StandardAreaEventMap,
+    supplies: rules.supplies as StandardAreaSupplyMap,
+  };
+}
+function collapsedBarracksRules(boardVersion: CollapsedBarracksBoardVersion): StandardAreaRules {
+  const rules = collapsedBarracksAreaRulesFor(boardVersion);
+  return {
+    id: rules.id,
+    label: rules.label,
+    entrySiteId: rules.entrySiteId,
+    entryTileId: rules.entryTileId,
+    exitTileId: rules.exitTileId,
+    bossTileId: rules.bossTileId,
+    requiredClues: rules.requiredClues,
+    clueLabels: rules.clueLabels,
+    tiles: rules.tiles as StandardAreaTileMap,
+    events: rules.events as StandardAreaEventMap,
+    supplies: rules.supplies as StandardAreaSupplyMap,
+  };
+}
+function innerOssuaryRules(boardVersion: InnerOssuaryBoardVersion): StandardAreaRules {
+  const rules = innerOssuaryAreaRulesFor(boardVersion);
+  return {
+    id: rules.id,
+    label: rules.label,
+    entrySiteId: rules.entrySiteId,
+    entryTileId: rules.entryTileId,
+    exitTileId: rules.exitTileId,
+    bossTileId: rules.bossTileId,
+    requiredClues: rules.requiredClues,
+    clueLabels: rules.clueLabels,
     tiles: rules.tiles as StandardAreaTileMap,
     events: rules.events as StandardAreaEventMap,
     supplies: rules.supplies as StandardAreaSupplyMap,
@@ -543,6 +664,64 @@ export function getNecromanceBellTowerRuinsStatus(s: NecromanceSave) {
   };
 }
 
+export function getNecromanceCollapsedBarracksStatus(s: NecromanceSave) {
+  if (!hasOpeningRuntime(s)) {
+    return {
+      available: false, visited: false, cleared: false, returnedAfterClear: false, active: false,
+      boardVersion: NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION as CollapsedBarracksBoardVersion,
+      exploredCount: 0, totalCount: Object.keys(CollapsedBarracks.tiles).length,
+      cluesCount: 0, requiredClues: CollapsedBarracks.requiredClues,
+    };
+  }
+  const history = openingBoardHistory(s);
+  const active = history.activeArea === 'COLLAPSED_BARRACKS' && history.collapsedBarracks.path.length > 0;
+  const boardVersion = active ? history.collapsedBarracks.boardVersion : (history.collapsedBarracks.sortie > 0 ? history.collapsedBarracks.boardVersion : defaultCollapsedBarracksBoardVersion(s));
+  const rules = collapsedBarracksRules(boardVersion);
+  const tileIds = Object.keys(rules.tiles);
+  const exploredCount = tileIds.filter(id => history.collapsedBarracks.visited.has(id as CollapsedBarracksTileId)).length;
+  return {
+    available: hasCollapsedBarracksArea(s) && known(s, CollapsedBarracks.requiresFact) && history.bellTower.returnedAfterClear,
+    visited: history.collapsedBarracks.sortie > 0,
+    cleared: history.collapsedBarracks.cleared,
+    returnedAfterClear: history.collapsedBarracks.returnedAfterClear,
+    active,
+    boardVersion,
+    exploredCount,
+    totalCount: tileIds.length,
+    cluesCount: history.collapsedBarracks.clues.size,
+    requiredClues: rules.requiredClues ?? 0,
+  };
+}
+
+export function getNecromanceInnerOssuaryStatus(s: NecromanceSave) {
+  if (!hasOpeningRuntime(s)) {
+    return {
+      available: false, visited: false, cleared: false, returnedAfterClear: false, active: false,
+      boardVersion: NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION as InnerOssuaryBoardVersion,
+      exploredCount: 0, totalCount: Object.keys(InnerOssuary.tiles).length,
+      cluesCount: 0, requiredClues: InnerOssuary.requiredClues,
+    };
+  }
+  const history = openingBoardHistory(s);
+  const active = history.activeArea === 'INNER_OSSUARY' && history.innerOssuary.path.length > 0;
+  const boardVersion = active ? history.innerOssuary.boardVersion : (history.innerOssuary.sortie > 0 ? history.innerOssuary.boardVersion : defaultInnerOssuaryBoardVersion(s));
+  const rules = innerOssuaryRules(boardVersion);
+  const tileIds = Object.keys(rules.tiles);
+  const exploredCount = tileIds.filter(id => history.innerOssuary.visited.has(id as InnerOssuaryTileId)).length;
+  return {
+    available: hasInnerOssuaryArea(s) && known(s, InnerOssuary.requiresFact) && history.collapsedBarracks.returnedAfterClear,
+    visited: history.innerOssuary.sortie > 0,
+    cleared: history.innerOssuary.cleared,
+    returnedAfterClear: history.innerOssuary.returnedAfterClear,
+    active,
+    boardVersion,
+    exploredCount,
+    totalCount: tileIds.length,
+    cluesCount: history.innerOssuary.clues.size,
+    requiredClues: rules.requiredClues ?? 0,
+  };
+}
+
 function enterStandardAreaTile(
   s: NecromanceSave,
   c: Command,
@@ -623,6 +802,26 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
       bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.bellTower.path,
       history.bellTower.keys, history.bellTower.clues,
       hasBellTowerRuinsArea(s), false,
+    );
+    return;
+  }
+  if (history.activeArea === 'COLLAPSED_BARRACKS') {
+    const boardVersion = history.collapsedBarracks.boardVersion;
+    enterStandardAreaTile(
+      s, c, beginEncounter, tileId,
+      collapsedBarracksRules(boardVersion), boardVersion, history.collapsedBarracks.path,
+      history.collapsedBarracks.keys, history.collapsedBarracks.clues,
+      hasCollapsedBarracksArea(s), false,
+    );
+    return;
+  }
+  if (history.activeArea === 'INNER_OSSUARY') {
+    const boardVersion = history.innerOssuary.boardVersion;
+    enterStandardAreaTile(
+      s, c, beginEncounter, tileId,
+      innerOssuaryRules(boardVersion), boardVersion, history.innerOssuary.path,
+      history.innerOssuary.keys, history.innerOssuary.clues,
+      hasInnerOssuaryArea(s), false,
     );
     return;
   }
@@ -750,6 +949,14 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
     const boardVersion = history.bellTower.boardVersion;
     return projectStandardAreaBoard(s, bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.bellTower);
   }
+  if (history.activeArea === 'COLLAPSED_BARRACKS') {
+    const boardVersion = history.collapsedBarracks.boardVersion;
+    return projectStandardAreaBoard(s, collapsedBarracksRules(boardVersion), boardVersion, history.collapsedBarracks);
+  }
+  if (history.activeArea === 'INNER_OSSUARY') {
+    const boardVersion = history.innerOssuary.boardVersion;
+    return projectStandardAreaBoard(s, innerOssuaryRules(boardVersion), boardVersion, history.innerOssuary);
+  }
   if (!hasOpeningBoard(s)) return undefined;
   const current = history.path.at(-1);
   const { unlocked, requiredClues, growthGate } = guardianGate(s, history, candidate);
@@ -874,6 +1081,42 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
         });
         return true;
       }
+      if (op.areaId === CollapsedBarracks.id) {
+        const history = openingBoardHistory(s);
+        if (!hasCollapsedBarracksArea(s) || !history.bellTower.returnedAfterClear) fail('OPENING_AREA_UNAVAILABLE');
+        const boardVersion = op.boardVersion !== undefined
+          ? (isCollapsedBarracksBoardVersion(op.boardVersion) ? op.boardVersion : fail('UNSUPPORTED_AREA_BOARD_VERSION'))
+          : defaultCollapsedBarracksBoardVersion(s);
+        requireFacts(s, [CollapsedBarracks.requiresFact]);
+        const rules = collapsedBarracksRules(boardVersion);
+        enter(s, c, rules.entrySiteId);
+        emit(s, c, 'OPENING_BOARD_ENTERED', {
+          areaId: rules.id,
+          boardVersion,
+          tileId: rules.entryTileId,
+          observation: rules.entryTileId,
+          discoveredClue: false,
+        });
+        return true;
+      }
+      if (op.areaId === InnerOssuary.id) {
+        const history = openingBoardHistory(s);
+        if (!hasInnerOssuaryArea(s) || !history.collapsedBarracks.returnedAfterClear) fail('OPENING_AREA_UNAVAILABLE');
+        const boardVersion = op.boardVersion !== undefined
+          ? (isInnerOssuaryBoardVersion(op.boardVersion) ? op.boardVersion : fail('UNSUPPORTED_AREA_BOARD_VERSION'))
+          : defaultInnerOssuaryBoardVersion(s);
+        requireFacts(s, [InnerOssuary.requiresFact]);
+        const rules = innerOssuaryRules(boardVersion);
+        enter(s, c, rules.entrySiteId);
+        emit(s, c, 'OPENING_BOARD_ENTERED', {
+          areaId: rules.id,
+          boardVersion,
+          tileId: rules.entryTileId,
+          observation: rules.entryTileId,
+          discoveredClue: false,
+        });
+        return true;
+      }
       fail('OPENING_AREA_UNAVAILABLE');
     }
     case 'OPENING_BOARD_STEP': enterBoardTile(s, c, beginEncounter, op.tileId); return true;
@@ -913,7 +1156,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
       }
       if (hasOpeningBoard(s)) fail('OPENING_BOARD_REQUIRED');
       if (requestByEncounter.has(op.definitionId)) fail('OPENING_REQUEST_UNAVAILABLE');
-      if (isOldSluiceEncounterId(op.definitionId) || isOldTownGuardhouseEncounterId(op.definitionId) || isBellTowerRuinsEncounterId(op.definitionId)) fail('OPENING_AREA_UNAVAILABLE');
+      if (isOldSluiceEncounterId(op.definitionId) || isOldTownGuardhouseEncounterId(op.definitionId) || isBellTowerRuinsEncounterId(op.definitionId) || isCollapsedBarracksEncounterId(op.definitionId) || isInnerOssuaryEncounterId(op.definitionId)) fail('OPENING_AREA_UNAVAILABLE');
       startOpeningEncounter(s, c, beginEncounter, op.definitionId);
       return true;
     }
@@ -984,12 +1227,18 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
         emit(s, c, 'OPENING_AREA_CLEARED', { areaId: BellTower.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId });
       }
     }
+    if (definition.id === CollapsedBarracks.encounters.ENC_BARRACKS_BOSS.id) {
+      emit(s, c, 'OPENING_AREA_CLEARED', { areaId: CollapsedBarracks.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId });
+    }
+    if (definition.id === InnerOssuary.encounters.ENC_OSSUARY_BOSS.id) {
+      emit(s, c, 'OPENING_AREA_CLEARED', { areaId: InnerOssuary.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId });
+    }
     const request = requestByEncounter.get(definition.id);
     if (request) emit(s, c, 'OPENING_REQUEST_COMPLETED', {
       requestId: request.id, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId,
     });
   } else if (b.outcome === 'DEFEAT') {
-    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id) || isBellTowerRuinsEncounterId(definition.id) || isBellTowerMidbossEncounterId(definition.id);
+    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id) || isBellTowerRuinsEncounterId(definition.id) || isCollapsedBarracksEncounterId(definition.id) || isInnerOssuaryEncounterId(definition.id) || isBellTowerMidbossEncounterId(definition.id);
     s.expedition.siteId = !inStandardArea && s.expedition.registeredSafeSiteIds!.includes('D1_SAFE') ? 'D1_SAFE' : 'B0';
     emit(s, c, 'ROUTE_RETREATED', { ownerId: s.identity.protagonistId, destinationId: s.expedition.siteId, causeResultId: encounter.resultId });
   }

@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
 import { withOpeningBalanceCommand, openingBalanceCandidateFor, openingShopStarter, openingShopLadderBaseScale, openingShopCappedRebuildCost as comparisonRebuildCost, openingBalanceAbilityRules, type OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
 import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperation } from './NecromanceRegionalRuntime.js';
@@ -188,7 +188,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION
+      ? NECROMANCE_CAMPAIGN_REGION_EF_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION
       ? NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
       ? NECROMANCE_CAMPAIGN_BALANCED_VERSION
@@ -261,6 +263,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (hasNecromanceRegionEf(from) !== hasNecromanceRegionEf(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceGuardianGate(from) !== hasNecromanceGuardianGate(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceOpeningBalance(from) !== hasNecromanceOpeningBalance(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceOpeningGrowth(from) !== hasNecromanceOpeningGrowth(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');

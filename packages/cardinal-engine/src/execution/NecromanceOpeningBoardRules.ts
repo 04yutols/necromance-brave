@@ -1,7 +1,13 @@
 import type { OpeningSiteId } from './NecromanceOpeningRules.js';
 import { NecromanceOpeningRules } from './NecromanceOpeningRules.js';
 
-export type OpeningAreaId = 'COLLAPSED_ROAD' | 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS';
+export type OpeningAreaId =
+  | 'COLLAPSED_ROAD'
+  | 'OLD_SLUICE'
+  | 'OLD_TOWN_GUARDHOUSE'
+  | 'BELL_TOWER_RUINS'
+  | 'COLLAPSED_BARRACKS'
+  | 'INNER_OSSUARY';
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
   'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory';
 export type OldSluiceTileId = 'sluice_entry' | 'sluice_warehouse' | 'sluice_patrol' | 'sluice_cabinet' | 'sluice_exit' | 'sluice_boss';
@@ -53,6 +59,37 @@ export type BellTowerRuinsTileId =
   | 'c_top_front'
   | 'c_exit'
   | 'c_boss';
+export type CollapsedBarracksTileId =
+  | 'barracks_entry'
+  | 'barracks_survey'
+  | 'barracks_side'
+  | 'barracks_material'
+  | 'barracks_fight'
+  | 'barracks_trace'
+  | 'barracks_med'
+  | 'barracks_rest'
+  | 'barracks_rear'
+  | 'barracks_direct'
+  | 'barracks_banner'
+  | 'barracks_gate'
+  | 'barracks_boss'
+  | 'barracks_exit';
+export type InnerOssuaryTileId =
+  | 'ossuary_entry'
+  | 'ossuary_survey'
+  | 'ossuary_side'
+  | 'ossuary_material'
+  | 'ossuary_fight'
+  | 'ossuary_trace'
+  | 'ossuary_med'
+  | 'ossuary_rest'
+  | 'ossuary_rear'
+  | 'ossuary_direct'
+  | 'ossuary_ward'
+  | 'ossuary_banner'
+  | 'ossuary_gate'
+  | 'ossuary_boss'
+  | 'ossuary_exit';
 export const NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export const NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION = 'NB-AREA-BOARD-2.0.0' as const;
 export type OldSluiceBoardVersion = typeof NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
@@ -60,6 +97,10 @@ export const NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.
 export type OldTownGuardhouseBoardVersion = typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
 export const NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export type BellTowerRuinsBoardVersion = typeof NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
+export const NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
+export type CollapsedBarracksBoardVersion = typeof NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
+export const NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
+export type InnerOssuaryBoardVersion = typeof NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION;
 type EncounterId =
   | 'NBO_ENCOUNTER_SHELL'
   | 'NBO_ENCOUNTER_WISP'
@@ -72,7 +113,16 @@ type EncounterId =
   | 'NBO_ENCOUNTER_GUARDHOUSE_BOSS'
   | 'ENC_BELL_SHELL'
   | 'ENC_BELL_WISP'
-  | 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS';
+  | 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS'
+  | 'ENC_BARRACKS_WOLF'
+  | 'ENC_BARRACKS_REAR_SKELETON'
+  | 'ENC_BARRACKS_DIRECT_SKELETON'
+  | 'ENC_BARRACKS_BOSS'
+  | 'ENC_OSSUARY_WISP'
+  | 'ENC_OSSUARY_REAR_SHELL'
+  | 'ENC_OSSUARY_DIRECT_SHELL'
+  | 'ENC_OSSUARY_WARD_WISP'
+  | 'ENC_OSSUARY_BOSS';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
 type DistrictEvent = BoardEvent | { kind: 'RECOVERY' | 'QUIET'; label: string };
@@ -147,6 +197,8 @@ export type OpeningEncounterTuning = {
   readonly hpBps: number;
   readonly attackBps: number;
   readonly finalHpBps?: number;
+  readonly finalAttackBps?: number;
+  readonly finalDefBps?: number;
   readonly firstAttackWindup?: boolean;
   readonly windupCounts?: number;
   readonly firstIntentTarget?: 'PROTAGONIST';
@@ -525,6 +577,221 @@ export function isBellTowerRuinsEncounterId(id: string): boolean {
   return Object.hasOwn(necromanceBellTowerRuinsAreaRules.encounters, id);
 }
 
+type CollapsedBarracksTile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly CollapsedBarracksTileId[];
+  requiredBattle?: boolean;
+  grantsClue?: string;
+  unlockCondition?: BellTowerRuinsUnlockCondition;
+};
+
+export const necromanceCollapsedBarracksAreaRules = {
+  id: 'COLLAPSED_BARRACKS' as const,
+  boardVersion: NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+  label: '崩れた兵舎',
+  entrySiteId: 'D1_SIDE_SHELL' as OpeningSiteId,
+  entryTileId: 'barracks_entry' as CollapsedBarracksTileId,
+  exitTileId: 'barracks_exit' as CollapsedBarracksTileId,
+  bossTileId: 'barracks_boss' as CollapsedBarracksTileId,
+  requiresFact: 'NBO_FIRST_LOOP_RETURNED',
+  requiresClearedAreaId: 'BELL_TOWER_RUINS' as const,
+  requiredClues: 2,
+  clueLabels: {
+    BARRACKS_DUTY_ROSTER: '警備当番表',
+    BARRACKS_CAPTAIN_POST: '隊長詰所の印',
+  } as const,
+  tiles: {
+    barracks_entry: { label: '入口', siteId: 'D1_SIDE_SHELL', row: 0, x: 50, next: ['barracks_survey'] },
+    barracks_survey: { label: '兵舎の配置図', siteId: 'D1_SIDE_SHELL', row: 1, x: 50, next: ['barracks_side', 'barracks_fight'] },
+    barracks_side: { label: '崩れた営倉', siteId: 'D1_SIDE_SHELL', row: 2, x: 20, next: ['barracks_material'] },
+    barracks_material: { label: '武具棚', siteId: 'D1_SIDE_SHELL', row: 3, x: 20, next: ['barracks_exit'] },
+    barracks_fight: { label: '犬舎の魔狼', siteId: 'D1_SIDE_SHELL', row: 2, x: 65, next: ['barracks_trace'], requiredBattle: true },
+    barracks_trace: { label: '警備当番表', siteId: 'D1_SIDE_SHELL', row: 3, x: 65, next: ['barracks_med', 'barracks_direct'], grantsClue: 'BARRACKS_DUTY_ROSTER' },
+    barracks_med: { label: '衛生兵の箱', siteId: 'D1_SIDE_SHELL', row: 4, x: 30, next: ['barracks_rest', 'barracks_exit'] },
+    barracks_rest: { label: '裏手の退避所', siteId: 'D1_SIDE_SHELL', row: 5, x: 30, next: ['barracks_rear'] },
+    barracks_rear: { label: '裏口の骸骨兵', siteId: 'D1_SIDE_SHELL', row: 6, x: 30, next: ['barracks_gate'] },
+    barracks_direct: { label: '練兵場の骸骨兵', siteId: 'D1_SIDE_SHELL', row: 4, x: 80, next: ['barracks_banner'] },
+    barracks_banner: { label: '軍旗の跡', siteId: 'D1_SIDE_SHELL', row: 6, x: 80, next: ['barracks_gate'] },
+    barracks_gate: { label: '隊長詰所前', siteId: 'D1_SIDE_SHELL', row: 7, x: 50, next: ['barracks_boss', 'barracks_exit'], grantsClue: 'BARRACKS_CAPTAIN_POST' },
+    barracks_boss: { label: '兵舎の骸骨隊長', siteId: 'D1_SIDE_SHELL', row: 8, x: 50, next: ['barracks_exit'], unlockCondition: { kind: 'CLUES', count: 2 } },
+    barracks_exit: { label: '帰還口', siteId: 'B0', row: 9, x: 50, next: [] },
+  } satisfies Record<CollapsedBarracksTileId, CollapsedBarracksTile>,
+  events: {
+    barracks_survey: { kind: 'RECORD', label: '兵舎の配置図から営倉の棚と犬舎の位置を確かめた。' },
+    barracks_side: { kind: 'QUIET', label: '崩れた営倉は静まり返っている。' },
+    barracks_material: { kind: 'SUPPLIES', label: '武具棚から強化に使える残滓を見つけた。' },
+    barracks_fight: { kind: 'BATTLE', encounterId: 'ENC_BARRACKS_WOLF' },
+    barracks_trace: { kind: 'RECORD', label: '警備当番表から詰所へ続く見回り経路を読み取った。' },
+    barracks_med: { kind: 'SUPPLIES', label: '衛生兵の箱から携行薬を回収した。' },
+    barracks_rest: { kind: 'RECOVERY', label: '裏手の退避所で息を整え、傷を手当てした。' },
+    barracks_rear: { kind: 'BATTLE', encounterId: 'ENC_BARRACKS_REAR_SKELETON' },
+    barracks_direct: { kind: 'BATTLE', encounterId: 'ENC_BARRACKS_DIRECT_SKELETON' },
+    barracks_banner: { kind: 'RECORD', label: '裂けた軍旗の跡に隊列の配置が刻まれている。' },
+    barracks_gate: { kind: 'RECORD', label: '隊長詰所前の扉に部隊の印が残る。奥に強い骸骨の気配がある。' },
+    barracks_boss: { kind: 'BATTLE', encounterId: 'ENC_BARRACKS_BOSS' },
+  } satisfies Partial<Record<CollapsedBarracksTileId, DistrictEvent>>,
+  supplies: {
+    barracks_material: { item: 'REMNANT', quantity: 1 },
+    barracks_med: { item: 'MEDICINE', quantity: 1 },
+  } as const,
+  encounters: {
+    ENC_BARRACKS_WOLF: {
+      id: 'ENC_BARRACKS_WOLF', label: '犬舎の魔狼', level: 4,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_WOLF', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10000, attackBps: 10000 },
+    },
+    ENC_BARRACKS_REAR_SKELETON: {
+      id: 'ENC_BARRACKS_REAR_SKELETON', label: '裏口の骸骨兵', level: 4,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_SKELETON', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10000, attackBps: 10000 },
+    },
+    ENC_BARRACKS_DIRECT_SKELETON: {
+      id: 'ENC_BARRACKS_DIRECT_SKELETON', label: '練兵場の骸骨兵', level: 4,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_SKELETON', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10000, attackBps: 10000 },
+    },
+    ENC_BARRACKS_BOSS: {
+      id: 'ENC_BARRACKS_BOSS', label: '兵舎の骸骨隊長', level: 5,
+      siteId: 'D1_SIDE_SHELL' as OpeningSiteId, speciesId: 'NRS_SKELETON', rank: 'ELITE' as const,
+      origin: 'UNKNOWN' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 15000, attackBps: 12100 },
+    },
+  },
+} as const;
+
+export const isCollapsedBarracksBoardVersion = (value: unknown): value is CollapsedBarracksBoardVersion =>
+  value === NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
+
+export function collapsedBarracksAreaRulesFor(_boardVersion: CollapsedBarracksBoardVersion) {
+  return necromanceCollapsedBarracksAreaRules;
+}
+
+export function isCollapsedBarracksEncounterId(id: string): boolean {
+  return Object.hasOwn(necromanceCollapsedBarracksAreaRules.encounters, id);
+}
+
+type InnerOssuaryTile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly InnerOssuaryTileId[];
+  requiredBattle?: boolean;
+  grantsClue?: string;
+  unlockCondition?: BellTowerRuinsUnlockCondition;
+};
+
+export const necromanceInnerOssuaryAreaRules = {
+  id: 'INNER_OSSUARY' as const,
+  boardVersion: NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
+  label: '王都内郭の納骨路',
+  entrySiteId: 'D1_SIDE_WISP' as OpeningSiteId,
+  entryTileId: 'ossuary_entry' as InnerOssuaryTileId,
+  exitTileId: 'ossuary_exit' as InnerOssuaryTileId,
+  bossTileId: 'ossuary_boss' as InnerOssuaryTileId,
+  requiresFact: 'NBO_FIRST_LOOP_RETURNED',
+  requiresClearedAreaId: 'COLLAPSED_BARRACKS' as const,
+  requiredClues: 2,
+  clueLabels: {
+    OSSUARY_INSCRIPTION: '送り路の刻印',
+    OSSUARY_GATE_SEAL: '閉じた納骨門の印',
+  } as const,
+  tiles: {
+    ossuary_entry: { label: '入口', siteId: 'D1_SIDE_WISP', row: 0, x: 50, next: ['ossuary_survey'] },
+    ossuary_survey: { label: '納骨路の案内板', siteId: 'D1_SIDE_WISP', row: 1, x: 50, next: ['ossuary_side', 'ossuary_fight'] },
+    ossuary_side: { label: '石棺の脇道', siteId: 'D1_SIDE_WISP', row: 2, x: 20, next: ['ossuary_material'] },
+    ossuary_material: { label: '副葬具棚', siteId: 'D1_SIDE_WISP', row: 3, x: 20, next: ['ossuary_exit'] },
+    ossuary_fight: { label: '灯列の怨霊', siteId: 'D1_SIDE_WISP', row: 2, x: 65, next: ['ossuary_trace'], requiredBattle: true },
+    ossuary_trace: { label: '送り路の刻印', siteId: 'D1_SIDE_WISP', row: 3, x: 65, next: ['ossuary_med', 'ossuary_direct'], grantsClue: 'OSSUARY_INSCRIPTION' },
+    ossuary_med: { label: '備蓄の薬箱', siteId: 'D1_SIDE_WISP', row: 4, x: 30, next: ['ossuary_rest', 'ossuary_exit'] },
+    ossuary_rest: { label: '巡礼者の休息所', siteId: 'D1_SIDE_WISP', row: 5, x: 30, next: ['ossuary_rear'] },
+    ossuary_rear: { label: '補給路の甲殻蟲', siteId: 'D1_SIDE_WISP', row: 6, x: 30, next: ['ossuary_gate'] },
+    ossuary_direct: { label: '正面の甲殻蟲', siteId: 'D1_SIDE_WISP', row: 4, x: 80, next: ['ossuary_ward'] },
+    ossuary_ward: { label: '壁龕の怨霊', siteId: 'D1_SIDE_WISP', row: 5, x: 80, next: ['ossuary_banner'] },
+    ossuary_banner: { label: '内郭の墓標', siteId: 'D1_SIDE_WISP', row: 6, x: 80, next: ['ossuary_gate'] },
+    ossuary_gate: { label: '閉じた納骨門', siteId: 'D1_SIDE_WISP', row: 7, x: 50, next: ['ossuary_boss', 'ossuary_exit'], grantsClue: 'OSSUARY_GATE_SEAL' },
+    ossuary_boss: { label: '納骨路の重殻蟲', siteId: 'D1_SIDE_WISP', row: 8, x: 50, next: ['ossuary_exit'], unlockCondition: { kind: 'CLUES', count: 2 } },
+    ossuary_exit: { label: '帰還口', siteId: 'B0', row: 9, x: 50, next: [] },
+  } satisfies Record<InnerOssuaryTileId, InnerOssuaryTile>,
+  events: {
+    ossuary_survey: { kind: 'RECORD', label: '納骨路の案内板に石棺の脇道と灯列の位置が刻まれている。' },
+    ossuary_side: { kind: 'QUIET', label: '石棺の脇道はひっそりと静まり返っている。' },
+    ossuary_material: { kind: 'SUPPLIES', label: '副葬具棚から強化に使える残滓を見つけた。' },
+    ossuary_fight: { kind: 'BATTLE', encounterId: 'ENC_OSSUARY_WISP' },
+    ossuary_trace: { kind: 'RECORD', label: '送り路の刻印から納骨門へ至る道筋を読み取った。' },
+    ossuary_med: { kind: 'SUPPLIES', label: '備蓄の薬箱から携行薬を回収した。' },
+    ossuary_rest: { kind: 'RECOVERY', label: '巡礼者の休息所で息を整え、傷を手当てした。' },
+    ossuary_rear: { kind: 'BATTLE', encounterId: 'ENC_OSSUARY_REAR_SHELL' },
+    ossuary_direct: { kind: 'BATTLE', encounterId: 'ENC_OSSUARY_DIRECT_SHELL' },
+    ossuary_ward: { kind: 'BATTLE', encounterId: 'ENC_OSSUARY_WARD_WISP' },
+    ossuary_banner: { kind: 'RECORD', label: '内郭の墓標に旧王都の守護記録が残されている。' },
+    ossuary_gate: { kind: 'RECORD', label: '閉じた納骨門の印を確かめた。奥から重い甲殻の気配が伝わる。' },
+    ossuary_boss: { kind: 'BATTLE', encounterId: 'ENC_OSSUARY_BOSS' },
+  } satisfies Partial<Record<InnerOssuaryTileId, DistrictEvent>>,
+  supplies: {
+    ossuary_material: { item: 'REMNANT', quantity: 1 },
+    ossuary_med: { item: 'MEDICINE', quantity: 1 },
+  } as const,
+  encounters: {
+    ENC_OSSUARY_WISP: {
+      id: 'ENC_OSSUARY_WISP', label: '灯列の怨霊', level: 5,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10000, attackBps: 10000 },
+    },
+    ENC_OSSUARY_REAR_SHELL: {
+      id: 'ENC_OSSUARY_REAR_SHELL', label: '補給路の甲殻蟲', level: 5,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10000, attackBps: 10000 },
+    },
+    ENC_OSSUARY_DIRECT_SHELL: {
+      id: 'ENC_OSSUARY_DIRECT_SHELL', label: '正面の甲殻蟲', level: 5,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10000, attackBps: 10000 },
+    },
+    ENC_OSSUARY_WARD_WISP: {
+      id: 'ENC_OSSUARY_WARD_WISP', label: '壁龕の怨霊', level: 5,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_WISP', rank: 'NORMAL' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 10000, attackBps: 10000 },
+    },
+    ENC_OSSUARY_BOSS: {
+      id: 'ENC_OSSUARY_BOSS', label: '納骨路の重殻蟲', level: 6,
+      siteId: 'D1_SIDE_WISP' as OpeningSiteId, speciesId: 'NRS_SHELL', rank: 'ELITE' as const,
+      origin: 'UNKNOWN' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 15500, attackBps: 12500 },
+    },
+  },
+} as const;
+
+export const isInnerOssuaryBoardVersion = (value: unknown): value is InnerOssuaryBoardVersion =>
+  value === NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION;
+
+export function innerOssuaryAreaRulesFor(_boardVersion: InnerOssuaryBoardVersion) {
+  return necromanceInnerOssuaryAreaRules;
+}
+
+export function isInnerOssuaryEncounterId(id: string): boolean {
+  return Object.hasOwn(necromanceInnerOssuaryAreaRules.encounters, id);
+}
+
 export const legacyOldSluiceAreaRules = {
   ...necromanceOldSluiceAreaRules,
   encounters: {
@@ -614,6 +881,12 @@ export function openingEncounterDefinition(id: string) {
   }
   if (Object.hasOwn(necromanceBellTowerRuinsAreaRules.encounters, id)) {
     return structuredClone(necromanceBellTowerRuinsAreaRules.encounters[id as keyof typeof necromanceBellTowerRuinsAreaRules.encounters]);
+  }
+  if (Object.hasOwn(necromanceCollapsedBarracksAreaRules.encounters, id)) {
+    return structuredClone(necromanceCollapsedBarracksAreaRules.encounters[id as keyof typeof necromanceCollapsedBarracksAreaRules.encounters]);
+  }
+  if (Object.hasOwn(necromanceInnerOssuaryAreaRules.encounters, id)) {
+    return structuredClone(necromanceInnerOssuaryAreaRules.encounters[id as keyof typeof necromanceInnerOssuaryAreaRules.encounters]);
   }
   if (isBellTowerMidbossEncounterId(id)) {
     return structuredClone(necromanceBellTowerMidbossRules.encounter);

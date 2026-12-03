@@ -79,6 +79,52 @@ export const openingGrowthDefinition = {
   areas,
 } as const;
 
+const regionEfAreas = {
+  ...areas,
+  COLLAPSED_BARRACKS: {
+    routeId: 'P0_COLLAPSED_BARRACKS', entryLevel: 7, targetLevel: 8, budget: 700,
+    rewards: {
+      ENC_BARRACKS_WOLF: route(75),
+      ENC_BARRACKS_REAR_SKELETON: route(55),
+      ENC_BARRACKS_DIRECT_SKELETON: route(55),
+      ENC_BARRACKS_BOSS: boss(105, 80),
+    },
+    runs: [
+      ['ENC_BARRACKS_WOLF'],
+      ['ENC_BARRACKS_WOLF', 'ENC_BARRACKS_REAR_SKELETON'],
+      ['ENC_BARRACKS_WOLF', 'ENC_BARRACKS_DIRECT_SKELETON'],
+      ['ENC_BARRACKS_WOLF', 'ENC_BARRACKS_REAR_SKELETON'],
+      ['ENC_BARRACKS_WOLF', 'ENC_BARRACKS_REAR_SKELETON', 'ENC_BARRACKS_BOSS'],
+    ],
+  },
+  INNER_OSSUARY: {
+    routeId: 'P0_INNER_OSSUARY', entryLevel: 8, targetLevel: 9, budget: 800,
+    rewards: {
+      ENC_OSSUARY_WISP: route(70),
+      ENC_OSSUARY_REAR_SHELL: route(65),
+      ENC_OSSUARY_DIRECT_SHELL: route(65),
+      ENC_OSSUARY_WARD_WISP: route(70),
+      ENC_OSSUARY_BOSS: boss(120, 90),
+    },
+    runs: [
+      ['ENC_OSSUARY_WISP'],
+      ['ENC_OSSUARY_WISP', 'ENC_OSSUARY_REAR_SHELL'],
+      ['ENC_OSSUARY_WISP', 'ENC_OSSUARY_DIRECT_SHELL', 'ENC_OSSUARY_WARD_WISP'],
+      ['ENC_OSSUARY_WISP', 'ENC_OSSUARY_REAR_SHELL'],
+      ['ENC_OSSUARY_WISP', 'ENC_OSSUARY_REAR_SHELL', 'ENC_OSSUARY_BOSS'],
+    ],
+  },
+} satisfies Record<string, Partial<GrowthDefaults> & {
+  routeId: string; entryLevel: number; targetLevel: number | null; budget: number | null;
+  rewards: Record<string, Reward>; runs: string[][];
+}>;
+
+export const openingGrowthRegionEfDefinition = {
+  requiredXp: { version: Progression.version, xpPerLevel: Progression.rules.xpPerLevel, maxLevel: Progression.rules.maxLevel },
+  depth, regions,
+  areas: regionEfAreas,
+} as const;
+
 export const openingBalanceDefinition = {
   version: 'NB-OPENING-BALANCE-1.0.0',
   deployment: { depth: 1, maxUndead: 1 },
@@ -118,13 +164,32 @@ export const openingBalanceGuardianGateDefinition = {
   },
 } as const;
 
+export const openingBalanceRegionEfDefinition = {
+  ...openingBalanceGuardianGateDefinition,
+  version: 'NB-OPENING-BALANCE-1.2.0',
+  bossHpBps: {
+    ...openingBalanceGuardianGateDefinition.bossHpBps,
+    ENC_BARRACKS_BOSS: 43000,
+    ENC_OSSUARY_BOSS: 40000,
+  } as Readonly<Record<string, number>>,
+  bossAttackBps: {
+    ENC_BARRACKS_BOSS: 14500,
+    ENC_OSSUARY_BOSS: 15500,
+  } as Readonly<Record<string, number>>,
+  bossDefBps: {
+    ENC_BARRACKS_BOSS: 55000,
+    ENC_OSSUARY_BOSS: 85000,
+  } as Readonly<Record<string, number>>,
+} as const;
+
 type Area = keyof typeof areas;
-export function resolveOpeningGrowth(area: Area) {
-  return { ...openingGrowthDefinition.depth[1], ...openingGrowthDefinition.regions.OPENING, ...areas[area] };
+type GrowthArea = keyof typeof regionEfAreas;
+export function resolveOpeningGrowth(area: GrowthArea) {
+  return { ...openingGrowthRegionEfDefinition.depth[1], ...openingGrowthRegionEfDefinition.regions.OPENING, ...regionEfAreas[area] };
 }
 
 export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: boolean) {
-  for (const area of Object.keys(areas) as Area[]) {
+  for (const area of Object.keys(regionEfAreas) as GrowthArea[]) {
     const rewards: Record<string, Reward> = resolveOpeningGrowth(area).rewards;
     if (!Object.hasOwn(rewards, encounterId)) continue;
     const reward = rewards[encounterId];
@@ -133,12 +198,14 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
   throw new RangeError('Unknown opening growth encounter: ' + encounterId);
 }
 
-export function verifyOpeningGrowthBudgets() {
+export function verifyOpeningGrowthBudgets(
+  definition: typeof openingGrowthDefinition | typeof openingGrowthRegionEfDefinition = openingGrowthDefinition,
+) {
   const encounterAreas = new Set<string>();
   const routeIds = new Set<string>();
   const requests = new Set<string>();
-  return (Object.keys(areas) as Area[]).map(area => {
-    const config = resolveOpeningGrowth(area);
+  return (Object.keys(definition.areas) as GrowthArea[]).map(area => {
+    const config = { ...definition.depth[1], ...definition.regions.OPENING, ...regionEfAreas[area] };
     if (routeIds.has(config.routeId) || config.runs.length !== config.targetRuns) throw new Error('Invalid opening growth route: ' + area);
     routeIds.add(config.routeId);
     const rewards: Record<string, Reward> = config.rewards;

@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, openingGrowthRegionEfDefinition, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, NecromanceEquipmentRules, resolveOpeningGrowth, verifyOpeningGrowthBudgets } from '@necromance/cardinal-engine';
 import {
@@ -356,15 +356,55 @@ export const openingGrowthBossMatrix = openingBattleMatrix.filter(spec => spec.e
   gear: ['zero', 'budget-max'] as const,
 }));
 
+export type GrowthRouteArea = Area | 'E' | 'F';
+type GrowthBossSpec = {
+  area: GrowthRouteArea;
+  areaId: string;
+  boardVersion: string;
+  tile: string;
+  definitionId: string;
+  encounterClass: 'boss';
+  routeId: string;
+  gear: readonly ['zero', 'budget-max'];
+};
+export const regionEfGrowthBossMatrix: readonly GrowthBossSpec[] = [
+  ...openingGrowthBossMatrix as unknown as GrowthBossSpec[],
+  {
+    area: 'E',
+    areaId: 'COLLAPSED_BARRACKS',
+    boardVersion: NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+    tile: 'barracks_boss',
+    definitionId: 'ENC_BARRACKS_BOSS',
+    encounterClass: 'boss',
+    routeId: resolveOpeningGrowth('COLLAPSED_BARRACKS').routeId,
+    gear: ['zero', 'budget-max'],
+  },
+  {
+    area: 'F',
+    areaId: 'INNER_OSSUARY',
+    boardVersion: NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
+    tile: 'ossuary_boss',
+    definitionId: 'ENC_OSSUARY_BOSS',
+    encounterClass: 'boss',
+    routeId: resolveOpeningGrowth('INNER_OSSUARY').routeId,
+    gear: ['zero', 'budget-max'],
+  },
+];
+
 type GrowthGear = typeof openingGrowthBossMatrix[number]['gear'][number];
 
-export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (save: NecromanceSave, area: Area, before: NecromanceSave) => void, candidate?: OpeningBalanceCandidate, singleUndead = false,
+export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (save: NecromanceSave, area: GrowthRouteArea, before: NecromanceSave) => void, candidate?: OpeningBalanceCandidate, singleUndead = false,
   verifyEnd?: (save: NecromanceSave) => boolean, soloFinalD = false, stopAfterA = false,
-  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION | typeof NECROMANCE_OPENING_GUARDIAN_GATE_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
-  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION
+  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION | typeof NECROMANCE_OPENING_GUARDIAN_GATE_VERSION | typeof NECROMANCE_OPENING_REGION_EF_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
+  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION
+    ? NECROMANCE_EQUIPMENT_REGION_EF_VERSION
+    : rulesetVersion === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION
     ? NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION
     : rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
     ? NECROMANCE_EQUIPMENT_BALANCED_VERSION : NECROMANCE_EQUIPMENT_GROWTH_VERSION;
+  const isRegionEf = rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION;
+  const bossMatrix: readonly GrowthBossSpec[] = isRegionEf ? regionEfGrowthBossMatrix : (openingGrowthBossMatrix as unknown as GrowthBossSpec[]);
+  const activeBudgets = isRegionEf ? regionEfGrowthBudgets : growthBudgets;
   const run = new MatrixRun(createNecromanceGame({
     seed, worldId: 'OPENING_GROWTH_' + seed, rulesetVersion,
   }, candidate), candidate, 'reactive', observeRoadBattle && ((run, id) => observeRoadBattle(run.save, id)), true, singleUndead);
@@ -374,8 +414,8 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
   const rarityRules = NecromanceEquipmentRules.snapshot().rarityRules;
   type Wallet = NecromanceSave['inventory']['wallet'];
   type Purchase = ReturnType<typeof NecromanceEquipmentRules.upgradeCost> & { slot: NecromanceEquipmentItem['slot'] };
-  const purchases: (Purchase & { area: Area; round: number; wallet: Wallet })[] = [];
-  const budgetDiagnostics: { area: Area; affordableAtBoss: Purchase[]; walletBefore: Wallet; walletAfter: Wallet }[] = [];
+  const purchases: (Purchase & { area: GrowthRouteArea; round: number; wallet: Wallet })[] = [];
+  const budgetDiagnostics: { area: GrowthRouteArea; affordableAtBoss: Purchase[]; walletBefore: Wallet; walletAfter: Wallet }[] = [];
   const nextUpgrade = (items: readonly NecromanceEquipmentItem[], wallet: Wallet, simulatedUpgrades?: ReadonlySet<string>) =>
     items.flatMap(item => {
       const cost = item.plusLevel < rarityRules[item.rarity].maxPlus
@@ -383,7 +423,7 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
         : simulatedUpgrades?.has(item.id) ? undefined : openingShopCappedRebuildCost(run.save, item, candidate);
       return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
     }).sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
-  let failure: { area: Area; round: number; reason: string; encounter?: string } | undefined;
+  let failure: { area: GrowthRouteArea; round: number; reason: string; encounter?: string } | undefined;
 
   const road = () => {
     run.prepare();
@@ -393,7 +433,7 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
     run.step('refuge');
     run.send({ kind: 'RECOVER' });
   };
-  const fightBoss = (spec: typeof openingGrowthBossMatrix[number]) => {
+  const fightBoss = (spec: GrowthBossSpec) => {
     const before = run.save;
     run.step(spec.tile);
     const save = run.save;
@@ -426,16 +466,16 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
     run.clear();
   };
 
-  for (const spec of openingGrowthBossMatrix) {
+  for (const spec of bossMatrix) {
     const { area } = spec;
     const config = resolveOpeningGrowth(spec.areaId as Parameters<typeof resolveOpeningGrowth>[0]);
-    run.area = area;
+    if (area === 'A' || area === 'B' || area === 'C' || area === 'D') run.area = area;
     entries.push({ area, ...run.save.progression.hero });
     for (let round = 1; round <= config.targetRuns; round++) {
       const before = run.save;
       const final = round === config.targetRuns;
       try {
-        if (round === 1 && (before.progression.hero.level !== config.entryLevel || before.progression.hero.xp !== 0)) {
+        if (round === 1 && (before.progression.hero.level !== config.entryLevel || ((area === 'A' || area === 'B' || area === 'C' || area === 'D') && before.progression.hero.xp !== 0))) {
           throw new Error('Unexpected growth entry level: ' + area);
         }
         if (area === 'B' && round === 1) run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: equipmentVersion });
@@ -492,7 +532,7 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
           run.step('guardhouse_front');
           if (final) { run.medicine(); fightBoss(spec); }
           run.step('guardhouse_exit');
-        } else {
+        } else if (area === 'D') {
           run.prepare(soloFinalD && final);
           run.enter('BELL_TOWER_RUINS');
           run.step('c_approach', 'c_front_gate');
@@ -505,6 +545,46 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
             fightBoss(spec);
           } else run.step('c_plaque1', 'c_mid_plaza', 'c_front_landing', 'c_plaque3', 'c_front_store', 'c_top_front');
           run.step('c_exit');
+        } else if (area === 'E') {
+          run.prepare();
+          run.enter('COLLAPSED_BARRACKS');
+          run.step('barracks_survey', 'barracks_fight');
+          run.clear();
+          run.step('barracks_trace');
+          if (round === 1) {
+            run.step('barracks_med', 'barracks_exit');
+          } else if (round === 3) {
+            run.step('barracks_direct');
+            run.clear();
+            run.step('barracks_banner', 'barracks_gate', 'barracks_exit');
+          } else {
+            run.step('barracks_med', 'barracks_rest', 'barracks_rear');
+            run.clear();
+            run.step('barracks_gate');
+            if (final) { run.medicine(); fightBoss(spec); }
+            run.step('barracks_exit');
+          }
+        } else {
+          run.prepare();
+          run.enter('INNER_OSSUARY');
+          run.step('ossuary_survey', 'ossuary_fight');
+          run.clear();
+          run.step('ossuary_trace');
+          if (round === 1) {
+            run.step('ossuary_med', 'ossuary_exit');
+          } else if (round === 3) {
+            run.step('ossuary_direct');
+            run.clear();
+            run.step('ossuary_ward');
+            run.clear();
+            run.step('ossuary_banner', 'ossuary_gate', 'ossuary_exit');
+          } else {
+            run.step('ossuary_med', 'ossuary_rest', 'ossuary_rear');
+            run.clear();
+            run.step('ossuary_gate');
+            if (final) { run.medicine(); fightBoss(spec); }
+            run.step('ossuary_exit');
+          }
         }
         const victories = Object.entries(run.save.story!.encounters).filter(([id, encounter]) =>
           !before.story!.encounters[id] && encounter.outcome === 'VICTORY').map(([, encounter]) => encounter.definitionId);
@@ -521,7 +601,7 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
       const events = run.save.events.outbox.slice(before.events.outbox.length);
       const awards = run.awards.filter(award => !before.progression.rewards[award.rewardId]);
       const xp = awards.reduce((sum, award) => sum + award.xp, 0);
-      if (!failure && xp !== growthBudgets.find(row => row.area === spec.areaId)!.runs[round - 1]) {
+      if (!failure && xp !== activeBudgets.find(row => row.area === spec.areaId)!.runs[round - 1]) {
         failure = { area, round, reason: 'Received XP differs from growth budget: ' + xp };
       }
       rounds.push({
@@ -540,3 +620,4 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
 }
 
 const growthBudgets = verifyOpeningGrowthBudgets();
+const regionEfGrowthBudgets = verifyOpeningGrowthBudgets(openingGrowthRegionEfDefinition);

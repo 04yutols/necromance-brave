@@ -2,9 +2,11 @@ import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecr
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceOldSluiceAreaRules,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, necromanceOldTownGuardhouseAreaRules,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, necromanceBellTowerRuinsAreaRules,
+  NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, necromanceCollapsedBarracksAreaRules,
+  NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, necromanceInnerOssuaryAreaRules,
   NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion, hasNecromanceGuardhouseCampaign,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
+import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -262,6 +264,24 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       description: '旧市街の番所の先にある鐘楼跡。表と裏の経路で鐘の銘板を3枚集めると、頂上の中ボスへ挑めます。',
       label: necromanceBellTowerRuinsAreaRules.label + 'へ入る',
       operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceBellTowerRuinsAreaRules.id, boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION },
+    });
+  }
+  if (view.location.id === 'B0' && getNecromanceCollapsedBarracksStatus(save).available) {
+    context.push({
+      id: necromanceCollapsedBarracksAreaRules.id,
+      title: necromanceCollapsedBarracksAreaRules.label,
+      description: '鐘楼跡の先にある崩れた兵舎。警備当番表と詰所前の手掛かりをそろえると、骸骨隊長へ挑めます。',
+      label: necromanceCollapsedBarracksAreaRules.label + 'へ入る',
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceCollapsedBarracksAreaRules.id, boardVersion: NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION },
+    });
+  }
+  if (view.location.id === 'B0' && getNecromanceInnerOssuaryStatus(save).available) {
+    context.push({
+      id: necromanceInnerOssuaryAreaRules.id,
+      title: necromanceInnerOssuaryAreaRules.label,
+      description: '崩れた兵舎の先にある王都内郭の納骨路。送り路の刻印と納骨門の手掛かりをそろえると、重殻蟲へ挑めます。',
+      label: necromanceInnerOssuaryAreaRules.label + 'へ入る',
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceInnerOssuaryAreaRules.id, boardVersion: NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION },
     });
   }
   const board = getNecromanceOpeningBoard(save);

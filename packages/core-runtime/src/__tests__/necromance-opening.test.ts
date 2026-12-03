@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss,
+import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, openingBalanceRegionEfDefinition,
   legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -1628,5 +1628,59 @@ test('all pre-monster-variety execution eras (1.8.0 sluice, 1.9.0 area board, 1.
   assert.equal(s111.s.combat!.definition.speciesId, 'NRS_ARMOR');
   assert.deepEqual({ maxHp: s111.s.combat!.definition.maxHp, atk: s111.s.combat!.definition.atk }, { maxHp: newBellArmorStat.maxHp, atk: newBellArmorStat.atk });
   assert.deepEqual(decodeNecromanceSave(s111.s), s111.s);
+});
+
+test('Region EF (1.16.0/1.20.0/1.9.0) enforces D->E->F progression gates, 3-lever boss stats, and rejects cross-lineage migration from 1.15.0', () => {
+  // 1. Legacy 1.15.0 does not auto-migrate and cannot enter E/F or upgrade across lineage to 1.16.0
+  const legacy = new Run();
+  legacy.s = createNecromanceGame({ ...initial, worldId: 'LEGACY_115_EF_GUARD', rulesetVersion: NECROMANCE_OPENING_GUARDIAN_GATE_VERSION });
+  assert.equal(getNecromanceCollapsedBarracksStatus(legacy.s).available, false);
+  assert.equal(getNecromanceInnerOssuaryStatus(legacy.s).available, false);
+  rejectsUnchanged(legacy, { kind: 'OPENING_ENTER_AREA', areaId: Barracks.id }, /OPENING_AREA_UNAVAILABLE/);
+  rejectsUnchanged(legacy, { kind: 'OPENING_ENTER_AREA', areaId: Ossuary.id }, /OPENING_AREA_UNAVAILABLE/);
+  rejectsUnchanged(legacy, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REGION_EF_VERSION }, /UNSUPPORTED_UPGRADE/);
+  assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
+
+  // 2. Verify E & F boss 3-lever formulas via NecromanceExecutionRules (depth 1) match finalized balance values
+  const eBoss = R.encounter(
+    1,
+    Barracks.encounters.ENC_BARRACKS_BOSS.speciesId,
+    Barracks.encounters.ENC_BARRACKS_BOSS.rank,
+    {
+      ...Barracks.encounters.ENC_BARRACKS_BOSS.combat,
+      finalHpBps: openingBalanceRegionEfDefinition.bossHpBps.ENC_BARRACKS_BOSS,
+      finalAttackBps: openingBalanceRegionEfDefinition.bossAttackBps.ENC_BARRACKS_BOSS,
+      finalDefBps: openingBalanceRegionEfDefinition.bossDefBps.ENC_BARRACKS_BOSS,
+    },
+    NECROMANCE_OPENING_REGION_EF_VERSION,
+  );
+  assert.deepEqual({ maxHp: eBoss.maxHp, atk: eBoss.atk, def: eBoss.def }, { maxHp: 6751, atk: 381, def: 77 });
+  const fBoss = R.encounter(
+    1,
+    Ossuary.encounters.ENC_OSSUARY_BOSS.speciesId,
+    Ossuary.encounters.ENC_OSSUARY_BOSS.rank,
+    {
+      ...Ossuary.encounters.ENC_OSSUARY_BOSS.combat,
+      finalHpBps: openingBalanceRegionEfDefinition.bossHpBps.ENC_OSSUARY_BOSS,
+      finalAttackBps: openingBalanceRegionEfDefinition.bossAttackBps.ENC_OSSUARY_BOSS,
+      finalDefBps: openingBalanceRegionEfDefinition.bossDefBps.ENC_OSSUARY_BOSS,
+    },
+    NECROMANCE_OPENING_REGION_EF_VERSION,
+  );
+  assert.deepEqual({ maxHp: fBoss.maxHp, atk: fBoss.atk, def: fBoss.def }, { maxHp: 6848, atk: 352, def: 153 });
+
+  // 3. New 1.16.0 save starts with E/F locked and upgrades cleanly within lineage (1.16.0 -> 1.20.0 -> 1.9.0)
+  const fresh = new Run();
+  fresh.s = createNecromanceGame({ ...initial, worldId: 'REGION_EF_STATUS', rulesetVersion: NECROMANCE_OPENING_REGION_EF_VERSION });
+  assert.equal(getNecromanceCollapsedBarracksStatus(fresh.s).boardVersion, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION);
+  assert.equal(getNecromanceCollapsedBarracksStatus(fresh.s).available, false);
+  assert.equal(getNecromanceInnerOssuaryStatus(fresh.s).boardVersion, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION);
+  assert.equal(getNecromanceInnerOssuaryStatus(fresh.s).available, false);
+  rejectsUnchanged(fresh, { kind: 'OPENING_ENTER_AREA', areaId: Barracks.id }, /OPENING_AREA_UNAVAILABLE/);
+  rejectsUnchanged(fresh, { kind: 'OPENING_ENTER_AREA', areaId: Ossuary.id }, /OPENING_AREA_UNAVAILABLE/);
+  assert.equal(R.binding(NECROMANCE_OPENING_REGION_EF_VERSION).rulesetVersion, 'NB-SUPPLY-CONTACT-1.16.0');
+  assert.equal(R.binding(NECROMANCE_CAMPAIGN_REGION_EF_VERSION).rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.20.0');
+  assert.equal(R.binding(NECROMANCE_EQUIPMENT_REGION_EF_VERSION).rulesetVersion, 'NB-EQUIPMENT-1.9.0');
+  assert.deepEqual(decodeNecromanceSave(fresh.s), fresh.s);
 });
 

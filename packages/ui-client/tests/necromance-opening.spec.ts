@@ -3,7 +3,7 @@ import { resumeLegacyOpening, battleCommandSelector, routeCommitSelector, openFa
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { canonicalJson, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { canonicalJson, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
@@ -931,7 +931,7 @@ for (const [version, settings] of [
     await start.click();
     await expect(screen(page, 'home')).toBeVisible();
     const fresh = await stored(page);
-    expect(fresh.rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDIAN_GATE_VERSION);
+    expect(fresh.rules.rulesetVersion).toBe(NECROMANCE_OPENING_REGION_EF_VERSION);
     expect(fresh.worldId).not.toBe(worldId);
     expect(fresh.revision).toBe(0);
   });
