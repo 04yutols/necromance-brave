@@ -82,6 +82,7 @@ export function openingDistrictBoard(
         ? '<span class="nc-district-question" aria-hidden="true">?</span>' : `<strong>${esc(tile.label)}</strong><small>${esc(visibleHint)}</small>`}</${tag}>`;
   }).join('');
   const current = board.current && byId.get(board.current);
+  const growthGate = 'growthGate' in board ? board.growthGate : undefined;
   const status = isBellTower
     ? (board.cleared ? '鐘楼跡（仮）を突破' : board.unlocked ? `頂上開放 · 銘板 ${board.clues.length} / ${board.requiredClues}` : `鐘の銘板 ${board.clues.length} / ${board.requiredClues}（残り ${remainingClues}）`)
     : isGuardhouse
@@ -89,6 +90,13 @@ export function openingDistrictBoard(
       : isSluice
         ? (board.cleared ? '旧水門跡を突破' : '手前で回収 · 奥へ挑戦')
         : (board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`);
+  let gateGuidance = '';
+  if (growthGate && !board.unlocked) {
+    const remainingXp = growthGate.requiredXp - growthGate.cumulativeXp;
+    const clueStatus = remainingClues ? `残り ${remainingClues} 件` : '達成';
+    const xpStatus = remainingXp > 0 ? `残り ${remainingXp} XP` : '達成';
+    gateGuidance = `<p data-guardian-gate-status>最奥へ進むには、手掛かりをすべて集め、勇者の累積XPを${growthGate.requiredXp}まで上げる必要があります。手掛かり ${clueStatus} · 勇者の累積XP ${growthGate.cumulativeXp} / ${growthGate.requiredXp}（${xpStatus}）</p>`;
+  }
   const message = board.clue
     ? (isBellTower ? `${board.clue}を発見（${board.clues.length} / ${board.requiredClues}）` : `${board.clue}を発見`)
     : board.keyFound
@@ -150,7 +158,7 @@ export function openingDistrictBoard(
     <div class="nc-district-event" aria-live="polite">
       ${board.observation ? `<p data-district-observation>${esc(board.observation)}${effect ? ` <strong>${esc(effect)}</strong>` : ''}</p>` : ''}
       ${branchSignsHtml}
-      ${guidance}
+      ${gateGuidance}${guidance}
     </div>
     ${board.requiredClues > 0 ? `<details class="nc-district-record"><summary>${clueRecordTitle}</summary>
       ${board.clues.length ? `<ul>${board.clues.map(clue => `<li>${esc(clue)}</li>`).join('')}</ul>` : `<p>${clueEmptyText}</p>`}

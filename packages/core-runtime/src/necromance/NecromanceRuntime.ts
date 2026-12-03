@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
 import { withOpeningBalanceCommand, openingBalanceCandidateFor, openingShopStarter, openingShopLadderBaseScale, openingShopCappedRebuildCost as comparisonRebuildCost, openingBalanceAbilityRules, type OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
 import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperation } from './NecromanceRegionalRuntime.js';
@@ -90,7 +90,9 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
   const validAuditPurpose = input.purpose === 'AUDIT' && ['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(input.rulesetVersion);
   const validTrialPurpose = input.purpose === 'TRIAL' && hasNecromanceGuardhouseVersion(input.rulesetVersion);
   if (Object.hasOwn(input, 'purpose') && !validAuditPurpose && !validTrialPurpose) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
-  if (candidate && hasNecromanceOpeningBalance(input.rulesetVersion)) throw new Error('Opening balance candidate baseline version mismatch');
+  if (candidate && (candidate.diff.guardianGate
+    ? input.rulesetVersion !== NECROMANCE_OPENING_BALANCED_VERSION
+    : hasNecromanceOpeningBalance(input.rulesetVersion))) throw new Error('Opening balance candidate baseline version mismatch');
   if (input.rulesetVersion === NECROMANCE_REGIONAL_VERSION && input.purpose !== 'AUDIT') fail('REGIONAL_AUDIT_REQUIRED');
   const rules = Rules.binding(input.rulesetVersion), protagonistId = stableId('hero', input.worldId);
   const stats = Foundation.heroStats(1, 1);
@@ -186,7 +188,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION
+      ? NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
       ? NECROMANCE_CAMPAIGN_BALANCED_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_GROWTH_VERSION
       ? NECROMANCE_CAMPAIGN_GROWTH_VERSION
@@ -257,6 +261,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (hasNecromanceGuardianGate(from) !== hasNecromanceGuardianGate(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceOpeningBalance(from) !== hasNecromanceOpeningBalance(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceOpeningGrowth(from) !== hasNecromanceOpeningGrowth(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       const monsterVarietyUpgrade = op.rulesetVersion === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION &&

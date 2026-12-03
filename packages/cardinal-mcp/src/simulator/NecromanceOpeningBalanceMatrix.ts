@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, NecromanceEquipmentRules, resolveOpeningGrowth, verifyOpeningGrowthBudgets } from '@necromance/cardinal-engine';
 import {
@@ -360,8 +360,10 @@ type GrowthGear = typeof openingGrowthBossMatrix[number]['gear'][number];
 
 export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (save: NecromanceSave, area: Area, before: NecromanceSave) => void, candidate?: OpeningBalanceCandidate, singleUndead = false,
   verifyEnd?: (save: NecromanceSave) => boolean, soloFinalD = false, stopAfterA = false,
-  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
-  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
+  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION | typeof NECROMANCE_OPENING_GUARDIAN_GATE_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
+  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION
+    ? NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION
+    : rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
     ? NECROMANCE_EQUIPMENT_BALANCED_VERSION : NECROMANCE_EQUIPMENT_GROWTH_VERSION;
   const run = new MatrixRun(createNecromanceGame({
     seed, worldId: 'OPENING_GROWTH_' + seed, rulesetVersion,
@@ -395,7 +397,7 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
     const before = run.save;
     run.step(spec.tile);
     const save = run.save;
-    const board = getNecromanceOpeningBoard(save);
+    const board = getNecromanceOpeningBoard(save, candidate);
     if (board?.areaId !== spec.areaId || board.current !== spec.tile || !save.combat ||
         save.story?.encounters[save.combat.encounterId]?.definitionId !== spec.definitionId ||
         save.combat.phase === 'SETTLED' || save.combat.actionCount !== 0 ||

@@ -167,8 +167,11 @@ export function objective(save: NecromanceSave, allowLegacyCampaign = false) {
     if (board.current === 'deepest' && board.cleared) return '街道出口から拠点へ帰還する。';
     if (!save.story?.results.NBO_EDGE) return 'マップで崩落街道を選ぶ。';
   }
-  return (save.story?.results.NBO_PREPARE && !save.story.results.NBO_GUARDIAN && board?.unlocked === false ?
-    '別々の道で最奥への手掛かりを集める' : milestones.find(([id]) => !save.story!.results[id])?.[1]) ??
+  if (save.story?.results.NBO_PREPARE && !save.story.results.NBO_GUARDIAN && board?.unlocked === false) {
+    if ('growthGate' in board && board.growthGate && board.allClues) return '戦闘で勇者の累積XPを上げ、最奥への道を開く。';
+    return '別々の道で最奥への手掛かりを集める';
+  }
+  return milestones.find(([id]) => !save.story!.results[id])?.[1] ??
   (save.expedition.siteId !== 'B0' ? '序盤の調査は完了。帰還して次の地域への準備を整えられます。' :
     !allowLegacyCampaign ? (getNecromanceOldSluiceStatus(save).available ? 'マップから深度1のエリアを選ぶ。' : 'マップから崩落街道を選ぶ。') :
     save.campaign ? '確保した連絡路の深度 ' + save.campaign.connectedThrough + ' から探索を再開する。' : '幽霊都市への連絡路を開く。');
