@@ -146,6 +146,7 @@ export type OpeningBoardRequest = typeof openingBoardRequests[number];
 export type OpeningEncounterTuning = {
   readonly hpBps: number;
   readonly attackBps: number;
+  readonly finalHpBps?: number;
   readonly firstAttackWindup?: boolean;
   readonly windupCounts?: number;
   readonly firstIntentTarget?: 'PROTAGONIST';

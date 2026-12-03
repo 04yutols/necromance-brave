@@ -1,4 +1,4 @@
-import { isNecromanceCampaignVersion, hasNecromanceCampaignCycle, hasNecromanceGuardhouseCampaign, hasNecromanceBellTowerCampaign, hasNecromanceMonsterVarietyCampaign, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
+import { hasNecromanceBalancedCampaign, hasNecromanceCampaignGrowth, isNecromanceCampaignVersion, hasNecromanceCampaignCycle, hasNecromanceGuardhouseCampaign, hasNecromanceBellTowerCampaign, hasNecromanceMonsterVarietyCampaign, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { SyllableNameGenerator } from '../naming/SyllableNameGenerator.js';
@@ -19,18 +19,24 @@ export const NECROMANCE_OPENING_AREA_BOARD_VERSION = 'NB-SUPPLY-CONTACT-1.9.0';
 export const NECROMANCE_OPENING_GUARDHOUSE_VERSION = 'NB-SUPPLY-CONTACT-1.10.0';
 export const NECROMANCE_OPENING_BELL_TOWER_VERSION = 'NB-SUPPLY-CONTACT-1.11.0';
 export const NECROMANCE_OPENING_MONSTER_VARIETY_VERSION = 'NB-SUPPLY-CONTACT-1.12.0';
+export const NECROMANCE_OPENING_GROWTH_VERSION = 'NB-SUPPLY-CONTACT-1.13.0';
+export const NECROMANCE_OPENING_BALANCED_VERSION = 'NB-SUPPLY-CONTACT-1.14.0';
+export const hasNecromanceOpeningBalance = (version: string) =>
+  version === NECROMANCE_OPENING_BALANCED_VERSION || hasNecromanceBalancedCampaign(version);
+export const hasNecromanceOpeningGrowth = (version: string) =>
+  version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || hasNecromanceCampaignGrowth(version);
 export const hasNecromanceMonsterVarietyVersion = (version: string) =>
-  version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || hasNecromanceMonsterVarietyCampaign(version);
+  version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || hasNecromanceMonsterVarietyCampaign(version);
 export const hasNecromanceBellTowerVersion = (version: string) =>
-  version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || hasNecromanceBellTowerCampaign(version);
+  version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || hasNecromanceBellTowerCampaign(version);
 export const hasNecromanceGuardhouseVersion = (version: string) =>
-  version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || hasNecromanceGuardhouseCampaign(version);
+  version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || hasNecromanceGuardhouseCampaign(version);
 export const isNecromanceOpeningFlowVersion = (version: string) =>
   version === NECROMANCE_OPENING_FLOW_VERSION || version === NECROMANCE_OPENING_REQUEST_VERSION ||
   version === NECROMANCE_OPENING_RESCUE_VERSION || version === NECROMANCE_OPENING_HUNT_VERSION ||
   version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION ||
   version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION ||
-  version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION;
+  version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION;
 export const isNecromanceOpeningBoardVersion = (version: string) =>
   version === NECROMANCE_OPENING_BOARD_VERSION || isNecromanceOpeningFlowVersion(version);
 export const isNecromanceSupplyContactVersion = (version: string) =>

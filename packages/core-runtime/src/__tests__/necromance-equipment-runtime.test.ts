@@ -1,7 +1,9 @@
+import { withOpeningBalanceCommand } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  NECROMANCE_EQUIPMENT_VERSION,
+  NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, OPENING_GROWTH_COMPARISON_VERSION, NECROMANCE_OPENING_GROWTH_VERSION,
+  resolveOpeningGrowthComparison, openingEncounterDefinition,
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_CAMPAIGN_COMMANDER_VERSION,
   campaignFortRules,
@@ -16,14 +18,14 @@ import {
   createNecromanceGame,
   applyNecromanceCommand,
   actorStats,
-  actorStats18,
-  hasEquipmentSystem,
+  actorStats18, openingEncounterCombatRules, OpeningBalanceCandidate,
+  hasEquipmentSystem, decodeNecromanceSave, necromanceDeploymentLimit,
   predictNecromanceAutonomy,
   abilityUnavailable,
 } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
 
-function send(s: NecromanceSave, operation: Operation): NecromanceSave {
+function send(s: NecromanceSave, operation: Operation, candidate?: OpeningBalanceCandidate): NecromanceSave {
   const actionSeq = (s.receipts.byProducer.EQUIP_TEST?.highWater ?? 0) + 1;
   const command: Command = {
     producerId: 'EQUIP_TEST',
@@ -32,7 +34,7 @@ function send(s: NecromanceSave, operation: Operation): NecromanceSave {
     commandId: 'EQUIP_CMD_' + actionSeq,
     operation,
   };
-  return applyNecromanceCommand(s, command).save;
+  return applyNecromanceCommand(s, command, candidate).save;
 }
 
 test('upgrading campaign save to NB-EQUIPMENT-1.0.0 initializes 5-slot equipment, link points and 18-stats', () => {
@@ -341,4 +343,166 @@ test('Monarch combat at depth 100 under NB-EQUIPMENT-1.0.0 survives HEAVY strike
   assert.ok(breakResult.turns > 0);
   assert.ok(guardResult.turns > 0);
   assert.ok(autonomyResult.turns > 0);
+});
+
+test('P1 compresses only level increments and separates individual and link attack', () => {
+  const growth = { hero: { level: 7, xp: 0 }, necromancy: { level: 7, xp: 0 } };
+  const equipment = NecromanceEquipmentRules.starterSet('P1_TEST').items;
+  const version = OPENING_GROWTH_COMPARISON_VERSION;
+  const full = NecromanceEquipmentRules.heroStats18(growth, equipment);
+  const lv1 = NecromanceEquipmentRules.heroStats18({ ...growth, hero: { level: 1, xp: 0 } }, equipment);
+  const hp = NecromanceEquipmentRules.heroStats18(growth, equipment, undefined, { version, heroHp: true });
+  const patk = NecromanceEquipmentRules.heroStats18(growth, equipment, undefined, { version, heroPatk: true });
+  assert.deepEqual(hp, { ...full, maxHp: lv1.maxHp + Math.floor((full.maxHp - lv1.maxHp) * .75) });
+  assert.deepEqual(patk, { ...full, patk: lv1.patk + Math.floor((full.patk - lv1.patk) * .75) });
+  const allocation = { hpPoints: 0, atkPoints: NecromanceEquipmentRules.availableLinkPoints(7), defPoints: 0 };
+  const linked = NecromanceEquipmentRules.heroStats18(growth, equipment, allocation);
+  const link = NecromanceEquipmentRules.heroStats18(growth, equipment, allocation, { version, linkAtk: true });
+  const gearLink = equipment.reduce((sum, item) => sum + item.stats.linkAtkBps, 0);
+  assert.deepEqual(link, { ...linked, linkAtkBps: gearLink + Math.floor((linked.linkAtkBps - gearLink) * .75) });
+  const fullUndead = NecromanceEquipmentRules.undeadStats18('NRS_WOLF', 7, 7, linked);
+  const base = NecromanceEquipmentRules.undeadStats18('NRS_WOLF', 1, 7, linked).base;
+  const individual = NecromanceEquipmentRules.undeadStats18('NRS_WOLF', 7, 7, linked, { version, undeadPatk: true });
+  const compressed = base.atk + Math.floor((fullUndead.base.atk - base.atk) * .75);
+  assert.equal(individual.stats18.patk, Math.floor(compressed * (10000 + linked.linkAtkBps) / 10000));
+  assert.equal(individual.stats18.matk, fullUndead.stats18.matk);
+  assert.deepEqual(individual.linkBps, fullUndead.linkBps);
+});
+
+test('P1 encounter curves are strictly monotonic after Cardinal rounding, with a bounded bell bonus', () => {
+  const version = OPENING_GROWTH_COMPARISON_VERSION;
+  const save = createNecromanceGame({ rulesetVersion: NECROMANCE_OPENING_GROWTH_VERSION, worldId: 'P1_CURVE', seed: 42 });
+  const areas = ['COLLAPSED_ROAD', 'OLD_SLUICE', 'OLD_TOWN_GUARDHOUSE', 'BELL_TOWER_RUINS'] as const;
+  const stats = (id: string) => {
+    const encounter = openingEncounterDefinition(id);
+    return NecromanceExecutionRules.encounter(1, encounter.speciesId, encounter.rank, openingEncounterCombatRules(save, id), save.rules.rulesetVersion);
+  };
+  const first = stats('NBO_ENCOUNTER_FIRST');
+  const slots = areas.map(area => resolveOpeningGrowthComparison(area).slots);
+  const baseline = slots.map(ids => ids.map(stats));
+  for (const curve of ['anchored', 'floor'] as const) {
+    for (const bellBonus of [undefined, true] as const) {
+      const candidate = new OpeningBalanceCandidate({ growth: { version, curve, ...(bellBonus && { bellBonus }) } });
+      withOpeningBalanceCommand(save, candidate, () => {
+        assert.deepEqual(stats('NBO_ENCOUNTER_FIRST'), first);
+        for (const [index, ids] of slots.entries()) {
+          for (const [slot, id] of ids.entries()) {
+            const actual = stats(id), before = baseline[index][slot];
+            assert.deepEqual({ ...actual, maxHp: before.maxHp, atk: before.atk }, before);
+            if (index > 0) {
+              const prior = stats(slots[index - 1][slot]);
+              assert.ok(actual.maxHp > prior.maxHp);
+              assert.ok(actual.atk > prior.atk);
+            }
+            if (curve === 'floor') {
+              assert.ok(actual.maxHp >= before.maxHp);
+              assert.ok(actual.atk >= before.atk);
+            }
+          }
+        }
+      });
+    }
+    const bell = () => stats(slots[3][2]);
+    let without = bell();
+    let withBonus = bell();
+    withOpeningBalanceCommand(save, new OpeningBalanceCandidate({ growth: { version, curve } }), () => { without = bell(); });
+    withOpeningBalanceCommand(save, new OpeningBalanceCandidate({ growth: { version, curve, bellBonus: true } }), () => { withBonus = bell(); });
+    assert.equal(withBonus.maxHp, Math.floor(without.maxHp * 10300 / 10000));
+    assert.equal(withBonus.atk, Math.floor(without.atk * 10300 / 10000));
+  }
+});
+
+test('shop ladder rebuilds starter gear only after its boss victory and leaves loot coefficients alone', () => {
+  const growth = { version: OPENING_GROWTH_COMPARISON_VERSION } as const;
+  const ladder = { shopScaleBps: 8500 } as const;
+  assert.throws(() => new OpeningBalanceCandidate({ growth, shopLadder: ladder }), /Invalid shop ladder/);
+  assert.throws(() => new OpeningBalanceCandidate({
+    growth, shopEquipmentComparison: true, shopLadder: { ...ladder, commonStepBps: 500 } as typeof ladder,
+  }), /Invalid shop ladder/);
+  const candidate = new OpeningBalanceCandidate({ growth, shopEquipmentComparison: true, shopLadder: ladder });
+  const otherUnlocks = { WEAPON: 'B', BODY: 'A', HEAD: 'B', ARM: 'B', ACCESSORY: 'C' } as const;
+  const delayedWeapon = new OpeningBalanceCandidate({
+    growth, shopEquipmentComparison: true, shopLadder: { ...ladder, unlockAfter: otherUnlocks },
+  });
+  assert.notEqual(delayedWeapon.id, candidate.id);
+  let save = createNecromanceGame({
+    rulesetVersion: NECROMANCE_OPENING_GROWTH_VERSION, worldId: 'SHOP_LADDER', seed: 42,
+  }, candidate);
+  save.expedition.siteId = 'B0';
+  save.story!.results.NBO_RETURN = {
+    resultId: 'NBO_RETURN', definitionId: 'NBO_RETURN', instanceId: 'RETURN_FIXTURE',
+    scope: 'PERSONAL_STORY', ownerId: save.identity.protagonistId, occurrence: 1,
+    participants: [save.identity.protagonistId], causeCommandId: 'RETURN_FIXTURE', causalResultIds: [],
+  };
+  save = send(save, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_GROWTH_VERSION }, candidate);
+  const firstEquipment = save.inventory.equipment!;
+  const loot = NecromanceEquipmentRules.buildItem({
+    id: 'SHOP_LADDER_LOOT', slot: 'BODY', archetype: 'AEGIS', rarity: 'RARE', depth: 1,
+  });
+  firstEquipment.items.push(loot);
+  save.inventory.wallet.col = 100000;
+  save.inventory.wallet.researchRemnants = 1000;
+
+  const record = (definitionId: string, outcome: 'VICTORY' | 'DEFEAT') => {
+    save.story!.encounters[definitionId] = {
+      definitionId, outcome, instanceId: definitionId, scope: 'PERSONAL_STORY',
+      ownerId: save.identity.protagonistId, occurrence: 1, siteId: 'D1_GATE', resultId: null, opportunityId: null,
+    };
+  };
+  const upgradeSlots = (unlocked: readonly string[]) => {
+    for (const original of firstEquipment.items.filter(item => item.id !== loot.id)) {
+      const current = save.inventory.equipment!.items.find(item => item.id === original.id)!;
+      const worn = !unlocked.includes(current.slot);
+      save = send(save, { kind: 'UPGRADE_ITEM', itemId: current.id }, candidate);
+      const expected = NecromanceEquipmentRules.buildItem({
+        ...current, plusLevel: Math.min(current.plusLevel + 1, maxPlus), baseScaleBps: worn ? 1250 : ladder.shopScaleBps, worn,
+      }, undefined, true);
+      assert.deepEqual(save.inventory.equipment!.items.find(item => item.id === current.id), expected);
+    }
+  };
+  const maxPlus = NecromanceEquipmentRules.snapshot().rarityRules.COMMON.maxPlus;
+  record('NBO_ENCOUNTER_GUARDIAN', 'DEFEAT');
+  upgradeSlots([]);
+  record('NBO_ENCOUNTER_GUARDIAN', 'VICTORY');
+  const weapon = { kind: 'UPGRADE_ITEM', itemId: firstEquipment.equipped.WEAPON } as const;
+  const delayed = send(save, weapon, delayedWeapon).inventory.equipment!.items.find(item => item.id === weapon.itemId)!;
+  assert.match(delayed.name, /^型落ち・/);
+  upgradeSlots(['WEAPON', 'BODY']);
+  record('NBO_ENCOUNTER_SLUICE_BOSS', 'VICTORY');
+  upgradeSlots(['WEAPON', 'BODY', 'HEAD', 'ARM']);
+  const accessory = { kind: 'UPGRADE_ITEM', itemId: firstEquipment.equipped.ACCESSORY } as const;
+  for (let plus = 3; plus < maxPlus; plus++) save = send(save, accessory, candidate);
+  assert.throws(() => send(save, accessory, candidate), /EQUIPMENT_MAX_PLUS/);
+  record('NBO_ENCOUNTER_GUARDHOUSE_BOSS', 'VICTORY');
+  const wallet = { ...save.inventory.wallet };
+  const capped = save.inventory.equipment!.items.find(i => i.id === accessory.itemId)!;
+  const rebuild = NecromanceEquipmentRules.upgradeCost({ ...capped, plusLevel: maxPlus - 1 });
+  const otherCosts = save.inventory.equipment!.items
+    .filter(i => i.id !== loot.id && i.id !== accessory.itemId).map(i => NecromanceEquipmentRules.upgradeCost(i));
+  upgradeSlots(NECROMANCE_EQUIPMENT_SLOTS);
+  assert.equal(save.inventory.wallet.col, wallet.col - rebuild.col - otherCosts.reduce((sum, cost) => sum + cost.col, 0));
+  assert.throws(() => send(save, accessory, candidate), /EQUIPMENT_MAX_PLUS/);
+  save = send(save, { kind: 'UPGRADE_ITEM', itemId: loot.id }, candidate);
+  assert.deepEqual(save.inventory.equipment!.items.find(item => item.id === loot.id),
+    NecromanceEquipmentRules.buildItem({ ...loot, plusLevel: 1 }));
+});
+
+test('balanced opening starts with worn gear and enforces the deployment cap independently of ownership', () => {
+  const input = { worldId: 'BALANCED_OPENING', seed: 132 };
+  const balanced = createNecromanceGame({ ...input, rulesetVersion: NECROMANCE_OPENING_BALANCED_VERSION });
+  const growth = createNecromanceGame({ ...input, rulesetVersion: NECROMANCE_OPENING_GROWTH_VERSION });
+  assert.equal(growth.inventory.equipment, undefined);
+  const benchmark = NecromanceEquipmentRules.starterSet(input.worldId, 1, true);
+  assert.deepEqual(balanced.inventory.equipment?.items.map(({ equipmentClass, ...item }) => {
+    assert.equal(equipmentClass, 'WORN');
+    return item;
+  }), benchmark.items);
+  assert.equal(necromanceDeploymentLimit(balanced), 1);
+  assert.equal(necromanceDeploymentLimit(growth), 3);
+  const two = { kind: 'PREPARE', deployedIds: ['FIRST', 'SECOND'], core: 'DOMINION' } as const;
+  const prepare: Operation = { ...two, deployedIds: [...two.deployedIds] };
+  assert.throws(() => send(balanced, prepare), /INVALID_FORMATION/);
+  assert.throws(() => send(growth, prepare), /NOT_OWNED/);
+  assert.throws(() => send(growth, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_BALANCED_VERSION }), /UNSUPPORTED_UPGRADE/);
+  assert.deepEqual(decodeNecromanceSave(balanced), balanced);
 });

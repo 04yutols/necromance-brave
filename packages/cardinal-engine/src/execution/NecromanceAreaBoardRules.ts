@@ -93,7 +93,17 @@ export interface AreaBoardDefinition {
   readonly encounters?: Readonly<Record<string, AreaBoardEncounterRef>>;
 }
 
-export type AreaBoardValidationProfile = 'STANDARD_AREA' | 'LEGACY_COMPAT';
+// Provisional authoring ranges from the tile definition proposal, sections 4.2–4.4.
+export const NECROMANCE_BOSS_AREA_BOARD_STANDARDS = {
+  MIDBOSS_AREA: { minTotalTiles: 15, maxTotalTiles: 20, minExplorationTiles: 10, maxExplorationTiles: 14 },
+  REGION_BOSS_AREA: { minTotalTiles: 12, maxTotalTiles: 16, minExplorationTiles: 8, maxExplorationTiles: 12 },
+  DEPTH_BOSS_AREA: { minTotalTiles: 10, maxTotalTiles: 14, minExplorationTiles: 6, maxExplorationTiles: 10 },
+} as const;
+
+export type AreaBoardValidationProfile = 'STANDARD_AREA' | 'LEGACY_COMPAT' | keyof typeof NECROMANCE_BOSS_AREA_BOARD_STANDARDS;
+export const NECROMANCE_AREA_BOARD_VALIDATION_PROFILES: readonly AreaBoardValidationProfile[] = [
+  'STANDARD_AREA', 'LEGACY_COMPAT', 'MIDBOSS_AREA', 'REGION_BOSS_AREA', 'DEPTH_BOSS_AREA',
+];
 
 export interface AreaBoardValidationDiagnostic {
   readonly code: string;
@@ -859,6 +869,25 @@ export function validateNecromanceAreaBoard(
     }
   }
 
+  if (profile !== 'STANDARD_AREA' && profile !== 'LEGACY_COMPAT') {
+    const limits = NECROMANCE_BOSS_AREA_BOARD_STANDARDS[profile];
+    for (const [kind, count, min, max] of [
+      ['TOTAL', validTiles.length, limits.minTotalTiles, limits.maxTotalTiles],
+      ['EXPLORATION', explorationTiles.length, limits.minExplorationTiles, limits.maxExplorationTiles],
+    ] as const) {
+      if (count < min) err(`${kind}_TILES_TOO_FEW`, `${profile} requires at least ${min} ${kind.toLowerCase()} tiles; found ${count}.`);
+      if (count > max) err(`${kind}_TILES_TOO_MANY`, `${profile} allows at most ${max} ${kind.toLowerCase()} tiles; found ${count}.`);
+    }
+    for (const boss of bossTiles) {
+      const condition = boss.unlockCondition;
+      const hasClueGate = condition?.kind === 'CLUES' && Number.isSafeInteger(condition.count) && condition.count > 0;
+      const hasKeyGate = condition?.kind === 'KEY' && typeof condition.keyId === 'string' && condition.keyId.trim().length > 0;
+      if (!hasClueGate && !hasKeyGate) {
+        err('INVALID_BOSS_UNLOCK', 'The boss must use a positive CLUES threshold or an existing KEY gate.', [boss.id]);
+      }
+    }
+  }
+
   return {
     valid: diagnostics.every(d => d.severity !== 'ERROR'),
     profile,
@@ -1106,6 +1135,7 @@ export function getAreaBoardContractSnapshot() {
   return structuredClone({
     contractVersion: NECROMANCE_AREA_BOARD_CONTRACT_VERSION,
     standards: NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
+    bossProfileStandards: NECROMANCE_BOSS_AREA_BOARD_STANDARDS,
     registeredBoards: [
       necromanceCollapsedRoadBoardDefinition,
       necromanceOldSluiceBoardDefinitionV1,

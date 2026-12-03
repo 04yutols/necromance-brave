@@ -1,5 +1,5 @@
-import { executionTuning, hasNecromanceEquipmentSystem, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
-import { abilityUnavailable, actorStats18, resolveNecromanceHitDamage } from '@necromance/core-runtime';
+import { executionTuning, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
+import { abilityUnavailable, actorStats18, hasEquipmentStats, resolveNecromanceHitDamage } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 
 export const openingBalancePolicies = ['spam', 'skill', 'reactive'] as const;
@@ -9,7 +9,7 @@ export type OpeningBalancePolicy = typeof openingBalancePolicies[number];
 // species ID backs that name. Published encounter rules give the same defense
 // for NORMAL and ELITE at this depth, independent of encounter HP/ATK tuning.
 // Using the larger value also remains conservative if rank defense diverges.
-function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean) {
+function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean, candidate?: OpeningBalanceCandidate) {
   const battle = s.combat!;
   const { rulesetVersion } = s.rules;
   const { speciesId } = battle.definition;
@@ -22,7 +22,8 @@ function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean) {
   // action, and friendly guard skills cannot target enemies (NecromanceCombat).
   // The basic action uses KEEP, so binding release does not modify its power.
   const basic = F.calculateAbility('NRA_HERO_ATTACK', s.progression, s.inventory.weapon.depth);
-  const stats = hasNecromanceEquipmentSystem(rulesetVersion) ? actorStats18(s, s.identity.protagonistId) : undefined;
+  const stats = (hasEquipmentStats(s, candidate))
+    ? actorStats18(s, s.identity.protagonistId, candidate) : undefined;
   const power = stats ? Math.floor(stats.patk * basic.potencyBps / 10000) : basic.rawPower;
   const { damageMinBps, damageMaxBps } = executionTuning;
   const critical = evaluateCritical ? stats : undefined;
@@ -57,7 +58,7 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
         const defense = intent.targetId === hero.id ? 'NRA_HERO_DEFEND' : 'NRA_HERO_GUARD';
         const nextHeroAt = battle.count + R.wait(F.ability(defense).nextWait, hero.stats.agi);
         const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
-        if ((!hasNecromanceEquipmentSystem(s.rules.rulesetVersion) || coversIntent) &&
+        if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
             !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(defense, intent.targetId)) {
           respondedTo = key;
           return act(defense, intent.targetId);
@@ -68,7 +69,7 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
 
     // Keep the reactive control (also used on the route) on its original
     // noncritical estimate so that only the skill-policy intervention changes.
-    const minimumHit = basicAttackEstimate(s, policy === 'skill');
+    const minimumHit = basicAttackEstimate(s, policy === 'skill', candidate);
     return act(s.inventory.resourcesByOwner[enemy.id].hp <= minimumHit ? attack : 'NRA_HERO_BREAK');
   };
 }

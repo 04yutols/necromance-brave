@@ -1,12 +1,13 @@
+import { auditOpeningGrowthSeed } from '../simulator/NecromanceOpeningBalanceFullAudit.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { NecromanceEquipmentRules } from '@necromance/cardinal-engine';
+import { NecromanceEquipmentRules, OPENING_GROWTH_COMPARISON_VERSION } from '@necromance/cardinal-engine';
 import { OpeningBalanceCandidate, openingBalanceBaseline } from '@necromance/core-runtime';
 import { auditOpeningBalance, evaluateOpeningBalanceBattle, openingBalanceGates, type OpeningBalanceTrial } from '../simulator/NecromanceOpeningBalanceAuditor.js';
 import { OpeningBalanceRouteCache, openingBalanceDigest, reachOpeningBalanceCheckpoints } from '../simulator/NecromanceOpeningBalanceRoutes.js';
-import { inspectEncounterSegments, isProvisionalPairShortage, optimizeOpeningBalance, reserveCombinationSlots, validateOpeningBalanceOptimizerConfig } from '../simulator/NecromanceOpeningBalanceOptimizer.js';
+import { inspectEncounterSegments, isProvisionalPairShortage, optimizeOpeningBalance, reserveCombinationSlots, summarizeOpeningGrowthComparison, validateOpeningBalanceOptimizerConfig } from '../simulator/NecromanceOpeningBalanceOptimizer.js';
 
 const config = JSON.parse(readFileSync(new URL('../../../../docs/design/necromance-reframe/opening-balance-optimizer.json', import.meta.url), 'utf8'));
 const sha = (data: string) => createHash('sha256').update(data).digest('hex');
@@ -163,4 +164,16 @@ test('a seed with an unaffordable baseline purchase still evaluates the forge an
   const purchase = summary.diagnostics.preparation[0].purchases.at(2);
   assert.equal(purchase?.reason, 'UNAFFORDABLE');
   assert.ok(trials.some(trial => trial.cell === 'D/standard' && trial.policy === 'skill' && trial.metrics?.breaks));
+});
+
+test('growth search treats guardian budget-max as inapplicable while running both legal routes', () => {
+  const candidate = new OpeningBalanceCandidate({ growth: { version: OPENING_GROWTH_COMPARISON_VERSION } });
+  const evidence = auditOpeningGrowthSeed(42, candidate);
+  const summary = summarizeOpeningGrowthComparison([evidence]);
+  assert.equal(evidence.routes.length, 2);
+  assert.equal(evidence.routes[1].purchases.filter(purchase => purchase.area === 'A').length, 0);
+  assert.equal(evidence.trials.filter(row => row.area === 'A').length, 3);
+  const guardian = summary.cells.filter(row => row.area === 'A');
+  assert.ok(guardian.filter(row => row.gear === 'zero').every(row => row.n === 1 && row.band?.[0] === .55));
+  assert.ok(guardian.filter(row => row.gear === 'budget-max').every(row => row.n === 0 && row.band === null && row.gap === null));
 });

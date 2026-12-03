@@ -1,3 +1,5 @@
+import { necromanceDeploymentLimit, necromanceEquipmentUpgrade } from '@necromance/core-runtime';
+import { hasNecromanceOpeningBalance, NECROMANCE_EQUIPMENT_BALANCED_VERSION, hasNecromanceOpeningGrowth, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '@necromance/cardinal-engine';
 import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION,NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,hasNecromanceMonsterVarietyVersion,hasNecromanceBellTowerVersion,hasNecromanceGuardhouseVersion,isNecromanceSupplyContactVersion,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules,canUpgradeNecromanceCampaign,hasNecromanceEquipmentSystem} from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy,NecromanceLinkAllocation} from '@necromance/cardinal-engine';
@@ -59,8 +61,10 @@ function equipmentComparison(current: NecromanceEquipmentItem, candidate: Necrom
 
 const forgeResource = (col: number, remnants: number) => `${col} Col / 研究残滓 ${remnants}`;
 const forgeWallet = ({ col, researchRemnants }: NecromanceSave['inventory']['wallet']) => forgeResource(col, researchRemnants);
+const isShopRebuild = (item: NecromanceEquipmentItem, next?: NecromanceEquipmentItem) =>
+  item.equipmentClass === 'WORN' && next?.equipmentClass === 'SHOP';
 const forgeTarget = (item: NecromanceEquipmentItem, next?: NecromanceEquipmentItem) =>
-  `<p class="nc-forge-target"><strong>${esc(item.name)}</strong> +${item.plusLevel}${next ? ` → +${next.plusLevel}` : ''}
+  `<p class="nc-forge-target"><strong>${esc(item.name)}</strong> +${item.plusLevel}${next ? ` → ${isShopRebuild(item, next) ? esc(next.name) + ' ' : ''}+${next.plusLevel}` : ''}
     <small>${slotNames[item.slot]} · ${equipmentRarity[item.rarity]}</small></p>`;
 
 export function forgeConfirmation(save: NecromanceSave, operation: ForgeOperation) {
@@ -70,11 +74,13 @@ export function forgeConfirmation(save: NecromanceSave, operation: ForgeOperatio
   const wallet = forgeWallet(save.inventory.wallet);
   const upgrade = operation.kind === 'UPGRADE_ITEM';
   let contentHtml: string;
+  let rebuild = false;
   if (upgrade) {
-    let cost: ReturnType<typeof Equipment.upgradeCost> | undefined;
-    try { cost = Equipment.upgradeCost(item); }
+    let upgrade: ReturnType<typeof necromanceEquipmentUpgrade> | undefined;
+    try { upgrade = necromanceEquipmentUpgrade(save, item); }
     catch (error) { if (diagnostic(error) !== 'EQUIPMENT_MAX_PLUS') throw error; }
-    const next = cost && Equipment.buildItem({ ...item, plusLevel: cost.nextPlusLevel });
+    const cost = upgrade?.cost, next = upgrade?.upgraded;
+    rebuild = isShopRebuild(item, next);
     contentHtml = forgeTarget(item, next) + (cost && next ? `
       <dl><div><dt>必要な費用</dt><dd data-forge-cost>${forgeResource(cost.col, cost.remnants)}</dd></div>
         <div><dt>現在の所持</dt><dd data-forge-balance>${wallet}</dd></div></dl>
@@ -87,11 +93,11 @@ export function forgeConfirmation(save: NecromanceSave, operation: ForgeOperatio
         <div><dt>現在の所持</dt><dd data-forge-balance>${wallet}</dd></div></dl>`;
   }
   return {
-    title: upgrade ? '武具を強化' : '武具を分解',
+    title: rebuild ? '店売りの武具へ作り直す' : upgrade ? '武具を強化' : '武具を分解',
     contentHtml: `<div class="nc-forge-sheet">${contentHtml}</div>`,
     footerHtml: `<div class="nc-forge-confirm">${reason ? `<p id="nc-forge-blocked">${esc(reason)}</p>` : ''}
       <button type="button" data-forge-commit="${operation.kind}" ${reason ? 'disabled aria-describedby="nc-forge-blocked"' : ''}>
-        ${upgrade ? '強化する' : '分解する'}</button>
+        ${rebuild ? '作り直す' : upgrade ? '強化する' : '分解する'}</button>
       <p role="status" data-sheet-busy hidden>保存しています…</p></div>`,
   };
 }
@@ -103,7 +109,7 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
   const previous = before.inventory.wallet, now = after.inventory.wallet;
   const change = forgeResource(Math.abs(now.col - previous.col), Math.abs(now.researchRemnants - previous.researchRemnants));
   return {
-    title: updated ? '強化しました' : '分解しました',
+    title: isShopRebuild(item, updated) ? '店売りの武具へ作り直しました' : updated ? '強化しました' : '分解しました',
     contentHtml: `<div class="nc-forge-sheet" data-forge-result>
       ${forgeTarget(item, updated)}
       ${updated ? equipmentDeltas(item, updated, ['強化前', '強化後']) :
@@ -116,7 +122,11 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 
 export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button,workshop:boolean) {
   if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
-    const equipmentVersion = hasNecromanceMonsterVarietyVersion(save.rules.rulesetVersion)
+    const equipmentVersion = hasNecromanceOpeningBalance(save.rules.rulesetVersion)
+      ? NECROMANCE_EQUIPMENT_BALANCED_VERSION
+      : hasNecromanceOpeningGrowth(save.rules.rulesetVersion)
+      ? NECROMANCE_EQUIPMENT_GROWTH_VERSION
+      : hasNecromanceMonsterVarietyVersion(save.rules.rulesetVersion)
       ? NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION
       : hasNecromanceBellTowerVersion(save.rules.rulesetVersion)
         ? NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION
@@ -132,7 +142,7 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
     const status = !firstReturn ? '王都の調査を終えて拠点に帰ると、装備の変更と鍛冶が使えるようになります。' :
       !atBase ? '縁辺の拠点へ帰還すると、装備の変更と鍛冶を始められます。' :
       !supported ? 'この保存では、先に拠点で冒険の最新版に切り替えてください。' :
-      '装備を使えるようにして、最初の武具5点を受け取れます。';
+      save.inventory.equipment ? '手持ちの武具を使って、装備の変更と鍛冶を始められます。' : '装備を使えるようにして、最初の武具5点を受け取れます。';
     return `<section class="nc-forge" aria-label="武具と鍛冶の案内">
       <h2>${workshop ? '鍛冶の解放' : '装備の解放'}</h2>
       <p>現在の武器は深度 ${save.inventory.weapon.depth}。主人公の攻撃 ${weapon.atk}。</p>
@@ -273,7 +283,7 @@ export function rosterFormationOperation(save: NecromanceSave, id: string): Oper
 }
 
 export function rosterPreparation(save: NecromanceSave, values: Values, button: Button) {
-  const limits = NecromanceRules.snapshot().tuning.party;
+  const limits = { ...NecromanceRules.snapshot().tuning.party, deployed: necromanceDeploymentLimit(save) };
   const { ownedIds, deployedIds } = save.ownership;
   const unitById = save.actors.undeadById;
   const states = Object.fromEntries(ownedIds.map(id => [id, unitById[id].dispersedExpeditionId !== null ?

@@ -396,3 +396,65 @@ test('validator fails closed with CLUE_STATE_SPACE_TRUNCATED when carryable clue
   assert.equal(report.valid, false);
   assert.ok(report.diagnostics.some(d => d.code === 'CLUE_STATE_SPACE_TRUNCATED'));
 });
+
+test('bell tower ruins passes MIDBOSS_AREA with 17 total and 14 exploration tiles', () => {
+  const report = validateNecromanceAreaBoard(necromanceBellTowerRuinsBoardDefinition, 'MIDBOSS_AREA');
+  assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
+  assert.equal(report.counts.totalTiles, 17);
+  assert.equal(report.counts.explorationTiles, 14);
+});
+
+function bossProfileBoard(total: number, exploration: number): AreaBoardDefinition {
+  const source = necromanceBellTowerRuinsBoardDefinition;
+  const battle = source.tiles.find(tile => tile.role === 'BOSS')!.event!;
+  const base = { siteId: source.entrySiteId, x: 50, row: 0 };
+  const exits = Array.from({ length: total - exploration - 2 }, (_, index) => `exit-${index}`);
+  return {
+    ...source,
+    requiredClues: 1,
+    tiles: [
+      { ...base, id: 'entry', label: 'Entry', role: 'ENTRY', next: ['explore-0', ...exits] },
+      ...Array.from({ length: exploration }, (_, index) => ({
+        ...base, id: `explore-${index}`, label: 'Explore', role: 'EXPLORATION' as const,
+        next: [index === exploration - 1 ? 'boss' : `explore-${index + 1}`, exits[0]],
+        ...(index === 0 ? { grantsClue: 'clue' } : {}),
+        event: { kind: 'RECORD' as const, label: 'Record' },
+      })),
+      { ...base, id: 'boss', label: 'Boss', role: 'BOSS', next: [],
+        event: battle, unlockCondition: { kind: 'CLUES', count: 1 } },
+      ...exits.map(id => ({ ...base, id, label: 'Exit', role: 'EXIT' as const, next: [] })),
+    ],
+  };
+}
+
+for (const [profile, minTotal, maxTotal, minExplore, maxExplore] of [
+  ['MIDBOSS_AREA', 15, 20, 10, 14],
+  ['REGION_BOSS_AREA', 12, 16, 8, 12],
+  ['DEPTH_BOSS_AREA', 10, 14, 6, 10],
+] as const) {
+  test(`${profile} validates both inclusive bounds and rejects each independent overflow or underflow`, () => {
+    for (const [total, exploration, diagnostics] of [
+      [minTotal, minExplore, []],
+      [maxTotal, maxExplore, []],
+      [minTotal - 1, minExplore, ['TOTAL_TILES_TOO_FEW']],
+      [maxTotal + 1, maxExplore, ['TOTAL_TILES_TOO_MANY']],
+      [minTotal, minExplore - 1, ['EXPLORATION_TILES_TOO_FEW']],
+      [maxTotal, maxExplore + 1, ['EXPLORATION_TILES_TOO_MANY']],
+    ] as const) {
+      const report = validateNecromanceAreaBoard(bossProfileBoard(total, exploration), profile);
+      assert.deepEqual(report.diagnostics.map(diagnostic => diagnostic.code), diagnostics);
+      assert.equal(report.valid, diagnostics.length === 0);
+    }
+  });
+
+  test(`${profile} requires a meaningful boss gate`, () => {
+    const board = bossProfileBoard(minTotal, minExplore);
+    const report = validateNecromanceAreaBoard({
+      ...board,
+      tiles: board.tiles.map(tile => tile.role === 'BOSS'
+        ? { ...tile, unlockCondition: { kind: 'ALWAYS' } }
+        : tile),
+    }, profile);
+    assert.ok(report.diagnostics.some(diagnostic => diagnostic.code === 'INVALID_BOSS_UNLOCK'));
+  });
+}

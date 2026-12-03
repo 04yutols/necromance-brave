@@ -1,0 +1,264 @@
+{
+  "profile": "STANDARD_AREA",
+  "board": {
+    "areaId": "OVERNIGHT_E",
+    "boardVersion": "NB-DEV-EFG-1.0.0",
+    "label": "崩れた兵舎",
+    "depth": 1,
+    "entrySiteId": "AUDIT_E_ENTRY",
+    "requiresFact": "PROPOSAL_D_CLEARED_AND_RETURNED",
+    "requiredClues": 2,
+    "bossDefeatReturnsToExit": true,
+    "tiles": [
+      {
+        "id": "entry",
+        "label": "入口",
+        "role": "ENTRY",
+        "siteId": "AUDIT_E_ENTRY",
+        "row": 0,
+        "x": 50,
+        "next": [
+          "survey"
+        ]
+      },
+      {
+        "id": "survey",
+        "label": "兵舎の配置図",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_SURVEY",
+        "row": 1,
+        "x": 50,
+        "next": [
+          "side",
+          "fight"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "兵舎の配置図"
+        }
+      },
+      {
+        "id": "side",
+        "label": "崩れた営倉",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_SIDE",
+        "row": 2,
+        "x": 20,
+        "next": [
+          "material"
+        ],
+        "event": {
+          "kind": "QUIET",
+          "label": "崩れた営倉"
+        }
+      },
+      {
+        "id": "material",
+        "label": "武具棚",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_MATERIAL",
+        "row": 3,
+        "x": 20,
+        "next": [
+          "exit"
+        ],
+        "event": {
+          "kind": "SUPPLIES",
+          "label": "武具棚",
+          "rewardRef": {
+            "item": "REMNANT",
+            "quantity": 1
+          }
+        }
+      },
+      {
+        "id": "fight",
+        "label": "犬舎の魔狼",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_FIGHT",
+        "row": 2,
+        "x": 65,
+        "next": [
+          "trace"
+        ],
+        "requiredBattle": true,
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_E_FIGHT"
+        }
+      },
+      {
+        "id": "trace",
+        "label": "警備当番表",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_TRACE",
+        "row": 3,
+        "x": 65,
+        "next": [
+          "med",
+          "direct"
+        ],
+        "grantsClue": "E_TRACE",
+        "event": {
+          "kind": "RECORD",
+          "label": "警備当番表"
+        }
+      },
+      {
+        "id": "med",
+        "label": "衛生兵の箱",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_MED",
+        "row": 4,
+        "x": 30,
+        "next": [
+          "rest",
+          "exit"
+        ],
+        "event": {
+          "kind": "SUPPLIES",
+          "label": "衛生兵の箱",
+          "rewardRef": {
+            "item": "MEDICINE",
+            "quantity": 1
+          }
+        }
+      },
+      {
+        "id": "rest",
+        "label": "裏手の退避所",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_REST",
+        "row": 5,
+        "x": 30,
+        "next": [
+          "rear"
+        ],
+        "event": {
+          "kind": "RECOVERY",
+          "label": "裏手の退避所"
+        }
+      },
+      {
+        "id": "rear",
+        "label": "裏口の骸骨兵",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_REAR",
+        "row": 6,
+        "x": 30,
+        "next": [
+          "gate"
+        ],
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_E_REAR"
+        }
+      },
+      {
+        "id": "direct",
+        "label": "練兵場の骸骨兵",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_DIRECT",
+        "row": 4,
+        "x": 80,
+        "next": [
+          "banner"
+        ],
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_E_DIRECT"
+        }
+      },
+      {
+        "id": "banner",
+        "label": "軍旗の跡",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_BANNER",
+        "row": 6,
+        "x": 80,
+        "next": [
+          "gate"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "軍旗の跡"
+        }
+      },
+      {
+        "id": "gate",
+        "label": "隊長詰所前",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_E_GATE",
+        "row": 7,
+        "x": 50,
+        "next": [
+          "boss",
+          "exit"
+        ],
+        "grantsClue": "E_GATE",
+        "event": {
+          "kind": "RECORD",
+          "label": "隊長詰所前"
+        }
+      },
+      {
+        "id": "boss",
+        "label": "兵舎の骸骨隊長",
+        "role": "BOSS",
+        "siteId": "AUDIT_E_BOSS",
+        "row": 8,
+        "x": 50,
+        "next": [
+          "exit"
+        ],
+        "unlockCondition": {
+          "kind": "CLUES",
+          "count": 2
+        },
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_E_BOSS"
+        }
+      },
+      {
+        "id": "exit",
+        "label": "帰還口",
+        "role": "EXIT",
+        "siteId": "AUDIT_E_EXIT",
+        "row": 9,
+        "x": 50,
+        "next": []
+      }
+    ],
+    "encounters": {
+      "AUDIT_E_FIGHT": {
+        "id": "AUDIT_E_FIGHT",
+        "speciesId": "NRS_WOLF",
+        "rank": "NORMAL",
+        "label": "犬舎の魔狼"
+      },
+      "AUDIT_E_REAR": {
+        "id": "AUDIT_E_REAR",
+        "speciesId": "NRS_SKELETON",
+        "rank": "NORMAL",
+        "label": "裏口の骸骨兵"
+      },
+      "AUDIT_E_DIRECT": {
+        "id": "AUDIT_E_DIRECT",
+        "speciesId": "NRS_SKELETON",
+        "rank": "NORMAL",
+        "label": "練兵場の骸骨兵"
+      },
+      "AUDIT_E_BOSS": {
+        "id": "AUDIT_E_BOSS",
+        "speciesId": "NRS_SKELETON",
+        "rank": "ELITE",
+        "label": "兵舎の骸骨隊長",
+        "combat": {
+          "hpBps": 15000,
+          "attackBps": 12100
+        }
+      }
+    }
+  }
+}

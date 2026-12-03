@@ -1,0 +1,285 @@
+{
+  "profile": "STANDARD_AREA",
+  "board": {
+    "areaId": "OVERNIGHT_F",
+    "boardVersion": "NB-DEV-EFG-1.0.0",
+    "label": "王都内郭の納骨路",
+    "depth": 1,
+    "entrySiteId": "AUDIT_F_ENTRY",
+    "requiresFact": "PROPOSAL_E_CLEARED_AND_RETURNED",
+    "requiredClues": 2,
+    "bossDefeatReturnsToExit": true,
+    "tiles": [
+      {
+        "id": "entry",
+        "label": "入口",
+        "role": "ENTRY",
+        "siteId": "AUDIT_F_ENTRY",
+        "row": 0,
+        "x": 50,
+        "next": [
+          "survey"
+        ]
+      },
+      {
+        "id": "survey",
+        "label": "納骨路の案内板",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_SURVEY",
+        "row": 1,
+        "x": 50,
+        "next": [
+          "side",
+          "fight"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "納骨路の案内板"
+        }
+      },
+      {
+        "id": "side",
+        "label": "石棺の脇道",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_SIDE",
+        "row": 2,
+        "x": 20,
+        "next": [
+          "material"
+        ],
+        "event": {
+          "kind": "QUIET",
+          "label": "石棺の脇道"
+        }
+      },
+      {
+        "id": "material",
+        "label": "副葬具棚",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_MATERIAL",
+        "row": 3,
+        "x": 20,
+        "next": [
+          "exit"
+        ],
+        "event": {
+          "kind": "SUPPLIES",
+          "label": "副葬具棚",
+          "rewardRef": {
+            "item": "REMNANT",
+            "quantity": 1
+          }
+        }
+      },
+      {
+        "id": "fight",
+        "label": "灯列の怨霊",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_FIGHT",
+        "row": 2,
+        "x": 65,
+        "next": [
+          "trace"
+        ],
+        "requiredBattle": true,
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_F_FIGHT"
+        }
+      },
+      {
+        "id": "trace",
+        "label": "送り路の刻印",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_TRACE",
+        "row": 3,
+        "x": 65,
+        "next": [
+          "med",
+          "direct"
+        ],
+        "grantsClue": "F_TRACE",
+        "event": {
+          "kind": "RECORD",
+          "label": "送り路の刻印"
+        }
+      },
+      {
+        "id": "med",
+        "label": "備蓄の薬箱",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_MED",
+        "row": 4,
+        "x": 30,
+        "next": [
+          "rest",
+          "exit"
+        ],
+        "event": {
+          "kind": "SUPPLIES",
+          "label": "備蓄の薬箱",
+          "rewardRef": {
+            "item": "MEDICINE",
+            "quantity": 1
+          }
+        }
+      },
+      {
+        "id": "rest",
+        "label": "巡礼者の休息所",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_REST",
+        "row": 5,
+        "x": 30,
+        "next": [
+          "rear"
+        ],
+        "event": {
+          "kind": "RECOVERY",
+          "label": "巡礼者の休息所"
+        }
+      },
+      {
+        "id": "rear",
+        "label": "補給路の甲殻蟲",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_REAR",
+        "row": 6,
+        "x": 30,
+        "next": [
+          "gate"
+        ],
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_F_REAR"
+        }
+      },
+      {
+        "id": "direct",
+        "label": "正面の甲殻蟲",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_DIRECT",
+        "row": 4,
+        "x": 80,
+        "next": [
+          "ward"
+        ],
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_F_DIRECT"
+        }
+      },
+      {
+        "id": "ward",
+        "label": "壁龕の怨霊",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_WARD",
+        "row": 5,
+        "x": 80,
+        "next": [
+          "banner"
+        ],
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_F_WARD"
+        }
+      },
+      {
+        "id": "banner",
+        "label": "内郭の墓標",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_BANNER",
+        "row": 6,
+        "x": 80,
+        "next": [
+          "gate"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "内郭の墓標"
+        }
+      },
+      {
+        "id": "gate",
+        "label": "閉じた納骨門",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_F_GATE",
+        "row": 7,
+        "x": 50,
+        "next": [
+          "boss",
+          "exit"
+        ],
+        "grantsClue": "F_GATE",
+        "event": {
+          "kind": "RECORD",
+          "label": "閉じた納骨門"
+        }
+      },
+      {
+        "id": "boss",
+        "label": "納骨路の重殻蟲",
+        "role": "BOSS",
+        "siteId": "AUDIT_F_BOSS",
+        "row": 8,
+        "x": 50,
+        "next": [
+          "exit"
+        ],
+        "unlockCondition": {
+          "kind": "CLUES",
+          "count": 2
+        },
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_F_BOSS"
+        }
+      },
+      {
+        "id": "exit",
+        "label": "帰還口",
+        "role": "EXIT",
+        "siteId": "AUDIT_F_EXIT",
+        "row": 9,
+        "x": 50,
+        "next": []
+      }
+    ],
+    "encounters": {
+      "AUDIT_F_FIGHT": {
+        "id": "AUDIT_F_FIGHT",
+        "speciesId": "NRS_WISP",
+        "rank": "NORMAL",
+        "label": "灯列の怨霊"
+      },
+      "AUDIT_F_REAR": {
+        "id": "AUDIT_F_REAR",
+        "speciesId": "NRS_SHELL",
+        "rank": "NORMAL",
+        "label": "補給路の甲殻蟲"
+      },
+      "AUDIT_F_DIRECT": {
+        "id": "AUDIT_F_DIRECT",
+        "speciesId": "NRS_SHELL",
+        "rank": "NORMAL",
+        "label": "正面の甲殻蟲"
+      },
+      "AUDIT_F_WARD": {
+        "id": "AUDIT_F_WARD",
+        "speciesId": "NRS_WISP",
+        "rank": "NORMAL",
+        "label": "壁龕の怨霊"
+      },
+      "AUDIT_F_BOSS": {
+        "id": "AUDIT_F_BOSS",
+        "speciesId": "NRS_SHELL",
+        "rank": "ELITE",
+        "label": "納骨路の重殻蟲",
+        "combat": {
+          "hpBps": 15500,
+          "attackBps": 12500
+        }
+      }
+    }
+  }
+}

@@ -20,7 +20,7 @@ type Target = keyof typeof openingBalanceTargets;
 export type Gear = 'current-ui' | 'zero' | 'standard';
 
 export class OpeningBalanceRun {
-  constructor(public save: NecromanceSave, readonly candidate?: OpeningBalanceCandidate) {}
+  constructor(public save: NecromanceSave, readonly candidate?: OpeningBalanceCandidate, readonly singleUndead = false) {}
 
   send(operation: Operation) {
     const seq = (this.save.receipts.byProducer.PLAYER?.highWater ?? 0) + 1;
@@ -59,16 +59,16 @@ export class OpeningBalanceRun {
     if (body) this.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice });
   }
 
-  prepare() {
+  prepare(withoutUndead = false) {
     for (const id of this.save.ownership.ownedIds) {
       if (this.save.actors.undeadById[id].dispersedExpeditionId !== null) this.send({ kind: 'RECONSTRUCT', individualId: id });
     }
-    this.send({ kind: 'PREPARE', deployedIds: this.save.ownership.ownedIds.slice(0, 3), core: 'DOMINION' });
+    this.send({ kind: 'PREPARE', deployedIds: withoutUndead ? [] : this.save.ownership.ownedIds.slice(0, this.singleUndead ? 1 : 3), core: 'DOMINION' });
     this.send({ kind: 'RECOVER' });
   }
 
   medicine() {
-    const contact = projectNecromanceWorld(this.save).contact;
+    const contact = projectNecromanceWorld(this.save, this.candidate).contact;
     if (contact && contact.treatment > 0 && contact.medicine > 0) this.send({ kind: 'WORLD_USE_MEDICINE' });
   }
 }

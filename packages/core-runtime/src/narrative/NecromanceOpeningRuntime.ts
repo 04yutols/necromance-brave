@@ -1,3 +1,5 @@
+import { NecromanceExecutionRules, openingGrowthEnemyTarget } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward } from '@necromance/cardinal-engine';
 import { openingBalanceCandidateFor } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
@@ -87,7 +89,7 @@ function enter(s: NecromanceSave, c: Command, destinationId: OpeningSiteId) {
   if (destinationId === 'B0' && known(s, 'NBO_PASSAGE_CONFIRMED')) commitIfAbsent(s, c, 'NBO_RETURN', [moveResultId]);
 }
 type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { kind: 'ENCOUNTER' | 'TACTICAL_ENCOUNTER' }>,
-  tuning?: OpeningEncounterTuning) => void;
+  tuning?: OpeningEncounterTuning, rewardXp?: number) => void;
 const isLegacyPreMonsterVarietySave = (s: NecromanceSave) =>
   !hasNecromanceMonsterVarietyVersion(s.rules.rulesetVersion);
 function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, definitionId: string, allowGuardianRepeat = false) {
@@ -101,8 +103,13 @@ function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: Be
   const repeat = definition.once && !!definition.eventId && !!s.story!.results[definition.eventId];
   if (repeat && !allowGuardianRepeat) fail('STORY_ENCOUNTER_COMPLETE');
   const enemyInitiative = 'enemyInitiative' in definition && Boolean(definition.enemyInitiative);
+  const rewardXp = hasNecromanceOpeningGrowth(s.rules.rulesetVersion)
+    ? resolveOpeningGrowthReward(definitionId, Object.values(s.story!.encounters).some(
+      encounter => encounter.definitionId === definitionId && encounter.outcome === 'VICTORY',
+    ))
+    : undefined;
   beginEncounter(s, c, { kind: 'TACTICAL_ENCOUNTER', speciesId: definition.speciesId, rank: definition.rank,
-    objective: definition.objective, hazard: definition.hazard, enemyInitiative }, openingEncounterCombatRules(s, definitionId));
+    objective: definition.objective, hazard: definition.hazard, enemyInitiative }, openingEncounterCombatRules(s, definitionId), rewardXp);
   const encounterId = s.combat!.encounterId;
   s.story!.activeEncounterId = encounterId;
   s.story!.encounters[encounterId] = { definitionId: definition.id, instanceId: encounterId,
@@ -114,15 +121,15 @@ const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
 const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
+  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION));
 const hasDistrictDiscovery = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
+  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION));
 const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) &&
-  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION) || known(s, Sluice.requiresFact));
+  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION)) || known(s, Sluice.requiresFact));
 const hasOldTownGuardhouseArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceGuardhouseVersion(s.rules.rulesetVersion);
 const hasBellTowerRuinsArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceBellTowerVersion(s.rules.rulesetVersion);
 const defaultOldSluiceBoardVersion = (s: NecromanceSave): OldSluiceBoardVersion =>
-  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
+  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION)) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
 const defaultOldTownGuardhouseBoardVersion = (_s: NecromanceSave): OldTownGuardhouseBoardVersion =>
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
 const defaultBellTowerRuinsBoardVersion = (_s: NecromanceSave): BellTowerRuinsBoardVersion =>
@@ -157,6 +164,30 @@ const baselineOpeningEncounterCombatRules = (s: NecromanceSave, definitionId: st
 export function openingEncounterCombatRules(s: NecromanceSave, definitionId: string | undefined): OpeningEncounterTuning | undefined {
   const baseline = baselineOpeningEncounterCombatRules(s, definitionId);
   const diff = openingBalanceCandidateFor(s)?.diff;
+  const adopted = definitionId && hasNecromanceOpeningBalance(s.rules.rulesetVersion);
+  const finalHpBps = adopted ? openingBalanceDefinition.bossHpBps[definitionId] : undefined;
+  if (finalHpBps !== undefined) return {
+    hpBps: 10000, attackBps: 10000, ...baseline, finalHpBps,
+  };
+  const scale = definitionId && (adopted ? openingBalanceDefinition.encounters[definitionId] : diff?.encounterScales?.[definitionId]);
+  if (scale) return {
+    ...baseline,
+    hpBps: Math.round((baseline?.hpBps ?? 10000) * scale.hpBps / 10000),
+    attackBps: Math.round((baseline?.attackBps ?? 10000) * scale.attackBps / 10000),
+  };
+  if (definitionId && diff?.growth && (diff.growth.curve || diff.growth.bossHpScaleBps)) {
+    const scaled = (id: string, tuned: boolean) => {
+      const definition = openingEncounterDefinition(id);
+      return NecromanceExecutionRules.encounter(1, definition.speciesId, definition.rank,
+        tuned ? baselineOpeningEncounterCombatRules(s, id) : undefined, s.rules.rulesetVersion);
+    };
+    const target = openingGrowthEnemyTarget(definitionId, diff.growth, id => scaled(id, true));
+    if (target) {
+      const base = scaled(definitionId, false);
+      return { ...baseline, hpBps: Math.ceil(target.maxHp * 10000 / base.maxHp),
+        attackBps: diff.growth.curve ? Math.ceil(target.atk * 10000 / base.atk) : baseline?.attackBps ?? 10000 };
+    }
+  }
   const patch = definitionId === 'NBO_ENCOUNTER_SLUICE_BOSS' ? diff?.B :
     definitionId === 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS' ? diff?.D : undefined;
   return baseline && patch ? { ...baseline, ...patch } : baseline;

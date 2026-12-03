@@ -1,0 +1,234 @@
+import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
+import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
+import { openingBoardRequests, openingEncounterDefinition } from './NecromanceOpeningBoardRules.js';
+
+type GrowthDefaults = {
+  targetRuns: number;
+  enemyCurve: { kind: 'EXISTING_ENCOUNTER'; scalerVersion: string };
+};
+type Reward = { kind: 'ROUTE' | 'BOSS' | 'REQUEST'; first: number; repeat: number; requestId?: string };
+const route = (first: number, repeat = first): Reward => ({ kind: 'ROUTE', first, repeat });
+const boss = (first: number, repeat: number): Reward => ({ kind: 'BOSS', first, repeat });
+const request = (requestId: string, xp: number): Reward => ({ kind: 'REQUEST', first: xp, repeat: 0, requestId });
+
+const areas = {
+  COLLAPSED_ROAD: {
+    routeId: 'P0_COLLAPSED_ROAD', entryLevel: 1, targetLevel: 5, budget: 1000,
+    rewards: {
+      NBO_ENCOUNTER_FIRST: route(100, 0),
+      NBO_ENCOUNTER_SHELL: route(40),
+      NBO_ENCOUNTER_WOLF_REVISIT: route(140),
+      NBO_ENCOUNTER_WISP: route(40),
+      NBO_ENCOUNTER_GUARDIAN: boss(180, 140),
+      NBO_ENCOUNTER_CANAL_RESCUE: request('NBQ_CANAL_RESCUE_1', 40),
+      NBO_ENCOUNTER_BARRACKS_HUNT: request('NBQ_BARRACKS_HUNT_1', 40),
+    },
+    runs: [
+      ['NBO_ENCOUNTER_FIRST', 'NBO_ENCOUNTER_SHELL'],
+      ['NBO_ENCOUNTER_WOLF_REVISIT'],
+      ['NBO_ENCOUNTER_WOLF_REVISIT', 'NBO_ENCOUNTER_CANAL_RESCUE'],
+      ['NBO_ENCOUNTER_WOLF_REVISIT', 'NBO_ENCOUNTER_SHELL', 'NBO_ENCOUNTER_BARRACKS_HUNT'],
+      ['NBO_ENCOUNTER_WOLF_REVISIT', 'NBO_ENCOUNTER_GUARDIAN'],
+    ],
+  },
+  OLD_SLUICE: {
+    routeId: 'P0_OLD_SLUICE', entryLevel: 5, targetLevel: 6, budget: 500,
+    rewards: {
+      NBO_ENCOUNTER_SLUICE_WISP: route(55),
+      NBO_ENCOUNTER_SLUICE_SHELL: route(90),
+      NBO_ENCOUNTER_SLUICE_SLIME: route(55, 90),
+      NBO_ENCOUNTER_SLUICE_BOSS: boss(85, 55),
+    },
+    runs: Array.from({ length: 5 }, (_, index) => index === 4
+      ? ['NBO_ENCOUNTER_SLUICE_SLIME', 'NBO_ENCOUNTER_SLUICE_BOSS'] : ['NBO_ENCOUNTER_SLUICE_SLIME']),
+  },
+  OLD_TOWN_GUARDHOUSE: {
+    routeId: 'P0_OLD_TOWN_GUARDHOUSE', entryLevel: 6, targetLevel: 7, budget: 600,
+    rewards: {
+      NBO_ENCOUNTER_GUARDHOUSE_WOLF: route(70),
+      NBO_ENCOUNTER_GUARDHOUSE_WISP: route(40),
+      NBO_ENCOUNTER_GUARDHOUSE_BOSS: boss(90, 70),
+    },
+    runs: [
+      ['NBO_ENCOUNTER_GUARDHOUSE_WOLF'],
+      ...Array.from({ length: 3 }, () => ['NBO_ENCOUNTER_GUARDHOUSE_WOLF', 'NBO_ENCOUNTER_GUARDHOUSE_WISP']),
+      ['NBO_ENCOUNTER_GUARDHOUSE_WOLF', 'NBO_ENCOUNTER_GUARDHOUSE_WISP', 'NBO_ENCOUNTER_GUARDHOUSE_BOSS'],
+    ],
+  },
+  BELL_TOWER_RUINS: {
+    routeId: 'P0_BELL_TOWER_RUINS', entryLevel: 7, targetLevel: null, budget: null,
+    rewards: { ENC_BELL_SHELL: route(70), ENC_BELL_WISP: route(40), NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: boss(90, 70) },
+    runs: [
+      ['ENC_BELL_SHELL'], ['ENC_BELL_SHELL'], ['ENC_BELL_SHELL'], ['ENC_BELL_SHELL'],
+      ['ENC_BELL_SHELL', 'ENC_BELL_WISP', 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS'],
+    ],
+  },
+} satisfies Record<string, Partial<GrowthDefaults> & {
+  routeId: string; entryLevel: number; targetLevel: number | null; budget: number | null;
+  rewards: Record<string, Reward>; runs: string[][];
+}>;
+
+const depth: Record<1, GrowthDefaults> = {
+  1: { targetRuns: 5, enemyCurve: { kind: 'EXISTING_ENCOUNTER', scalerVersion: CardinalFloorScaler.version } },
+};
+const regions: Record<'OPENING', Partial<GrowthDefaults>> = { OPENING: {} };
+
+export const openingGrowthDefinition = {
+  requiredXp: { version: Progression.version, xpPerLevel: Progression.rules.xpPerLevel, maxLevel: Progression.rules.maxLevel },
+  depth, regions,
+  areas,
+} as const;
+
+export const openingBalanceDefinition = {
+  version: 'NB-OPENING-BALANCE-1.0.0',
+  deployment: { depth: 1, maxUndead: 1 },
+  equipment: {
+    wornBaseBps: 1250,
+    shopBaseBps: 10000,
+    plusStepBps: 300,
+    rareEpicBps: 10500,
+    unlockAfter: {
+      WEAPON: 'NBO_ENCOUNTER_GUARDIAN',
+      BODY: 'NBO_ENCOUNTER_GUARDIAN',
+      HEAD: 'NBO_ENCOUNTER_SLUICE_BOSS',
+      ARM: 'NBO_ENCOUNTER_SLUICE_BOSS',
+      ACCESSORY: 'NBO_ENCOUNTER_GUARDHOUSE_BOSS',
+    },
+  },
+  encounters: {
+    NBO_ENCOUNTER_FIRST: { hpBps: 6000, attackBps: 6000 },
+    NBO_ENCOUNTER_SHELL: { hpBps: 7000, attackBps: 7000 },
+    NBO_ENCOUNTER_WOLF_REVISIT: { hpBps: 7000, attackBps: 7000 },
+    NBO_ENCOUNTER_CANAL_RESCUE: { hpBps: 7000, attackBps: 7000 },
+    NBO_ENCOUNTER_GUARDIAN: { hpBps: 10000, attackBps: 10000 },
+  } as Readonly<Record<string, { readonly hpBps: number; readonly attackBps: number }>>,
+  bossHpBps: {
+    NBO_ENCOUNTER_SLUICE_BOSS: 27250,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 65000,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 54500,
+  } as Readonly<Record<string, number>>,
+} as const;
+
+type Area = keyof typeof areas;
+export function resolveOpeningGrowth(area: Area) {
+  return { ...openingGrowthDefinition.depth[1], ...openingGrowthDefinition.regions.OPENING, ...areas[area] };
+}
+
+export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: boolean) {
+  for (const area of Object.keys(areas) as Area[]) {
+    const rewards: Record<string, Reward> = resolveOpeningGrowth(area).rewards;
+    if (!Object.hasOwn(rewards, encounterId)) continue;
+    const reward = rewards[encounterId];
+    return previouslyWon ? reward.repeat : reward.first;
+  }
+  throw new RangeError('Unknown opening growth encounter: ' + encounterId);
+}
+
+export function verifyOpeningGrowthBudgets() {
+  const encounterAreas = new Set<string>();
+  const routeIds = new Set<string>();
+  const requests = new Set<string>();
+  return (Object.keys(areas) as Area[]).map(area => {
+    const config = resolveOpeningGrowth(area);
+    if (routeIds.has(config.routeId) || config.runs.length !== config.targetRuns) throw new Error('Invalid opening growth route: ' + area);
+    routeIds.add(config.routeId);
+    const rewards: Record<string, Reward> = config.rewards;
+    for (const [id, reward] of Object.entries(rewards)) {
+      openingEncounterDefinition(id);
+      const request = openingBoardRequests.find(request => request.encounter.id === id);
+      if (request?.id !== reward.requestId || (reward.kind === 'REQUEST') !== Boolean(request) ||
+          [reward.first, reward.repeat].some(xp => !Number.isSafeInteger(xp) || xp < 0) ||
+          (reward.kind === 'REQUEST' && reward.repeat !== 0)) {
+        throw new Error('Invalid opening growth reward: ' + id);
+      }
+      if (encounterAreas.has(id) || reward.requestId && requests.has(reward.requestId)) throw new Error('Duplicate opening growth reward: ' + id);
+      encounterAreas.add(id);
+      if (reward.requestId) requests.add(reward.requestId);
+    }
+    const won = new Set<string>();
+    const runs = config.runs.map((run, index) => run.reduce((sum, id) => {
+      const reward = rewards[id];
+      if (!reward || (reward.kind === 'REQUEST' && won.has(id)) ||
+          (reward.kind === 'BOSS' && (index !== config.targetRuns - 1 || id !== run.at(-1)))) {
+        throw new Error('Invalid opening growth encounter sequence: ' + id);
+      }
+      const xp = resolveOpeningGrowthReward(id, won.has(id));
+      won.add(id);
+      return sum + xp;
+    }, 0));
+    const entrance = Progression.cumulativeXp(config.entryLevel);
+    const total = runs.reduce((sum, xp) => sum + xp, 0);
+    const beforeLast = entrance + total - runs.at(-1)!;
+    const last = entrance + total;
+    const next = Progression.cumulativeXp((config.targetLevel ?? config.entryLevel) + 1);
+    if (config.targetLevel !== null) {
+      const target = Progression.cumulativeXp(config.targetLevel);
+      if (total !== config.budget || !(beforeLast < target && target <= last && last < next)) {
+        throw new Error('Invalid opening growth budget: ' + area);
+      }
+    } else if (last >= next) throw new Error('Bell tower growth exceeds entry level');
+    return { area, routeId: config.routeId, runs, entrance, beforeLast, last };
+  });
+}
+
+export const OPENING_GROWTH_COMPARISON_VERSION = 'NB-OPENING-GROWTH-COMPARISON-1.0.0';
+export type OpeningGrowthComparison = Readonly<{
+  version: typeof OPENING_GROWTH_COMPARISON_VERSION;
+  heroHp?: boolean;
+  heroHpIncrementBps?: 5000 | 2500;
+  bossHpScaleBps?: number;
+  heroPatk?: boolean;
+  undeadPatk?: boolean;
+  linkAtk?: boolean;
+  curve?: 'anchored' | 'floor';
+  bellBonus?: boolean;
+}>;
+
+const comparisonDepth = {
+  incrementBps: 7500, linkAtkBps: 7500,
+  steps: [[11200, 10800], [11200, 10800], [11000, 11000]],
+  bonusBps: 10000,
+};
+const comparisonRegion: Partial<typeof comparisonDepth> = {};
+const comparisonAreas = {
+  COLLAPSED_ROAD: { slots: ['NBO_ENCOUNTER_WOLF_REVISIT', 'NBO_ENCOUNTER_SHELL', 'NBO_ENCOUNTER_GUARDIAN'] },
+  OLD_SLUICE: { slots: ['NBO_ENCOUNTER_SLUICE_SHELL', 'NBO_ENCOUNTER_SLUICE_SLIME', 'NBO_ENCOUNTER_SLUICE_BOSS'] },
+  OLD_TOWN_GUARDHOUSE: { slots: ['NBO_ENCOUNTER_GUARDHOUSE_WOLF', 'NBO_ENCOUNTER_GUARDHOUSE_WISP', 'NBO_ENCOUNTER_GUARDHOUSE_BOSS'] },
+  BELL_TOWER_RUINS: { slots: ['ENC_BELL_SHELL', 'ENC_BELL_WISP', 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS'], bonusBps: 10300 },
+} satisfies Record<Area, Partial<typeof comparisonDepth> & { slots: string[] }>;
+
+export function resolveOpeningGrowthComparison(area: Area) {
+  return { ...comparisonDepth, ...comparisonRegion, ...comparisonAreas[area] };
+}
+
+export function openingGrowthIncrement(base: number, current: number, incrementBps = comparisonDepth.incrementBps) {
+  return base + Math.floor((current - base) * incrementBps / 10000);
+}
+
+export function openingGrowthAttackLink(linkBps: number) {
+  return Math.floor(linkBps * comparisonDepth.linkAtkBps / 10000);
+}
+
+export function openingGrowthEnemyTarget(id: string, candidate: OpeningGrowthComparison,
+  current: (encounterId: string) => { maxHp: number; atk: number }) {
+  const configs = (Object.keys(comparisonAreas) as Area[]).map(resolveOpeningGrowthComparison);
+  const index = configs.findIndex(config => config.slots.includes(id));
+  if (index < 0) return undefined;
+  const slot = configs[index].slots.indexOf(id);
+  if (!candidate.curve) {
+    if (slot !== 2 || candidate.bossHpScaleBps === undefined) return undefined;
+    const baseline = current(id);
+    return { ...baseline, maxHp: Math.round(baseline.maxHp * candidate.bossHpScaleBps / 10000) };
+  }
+  let target = current(configs[0].slots[slot]);
+  for (const config of configs.slice(1, index + 1)) {
+    const [hpStep, attackStep] = config.steps[slot];
+    const minimum = candidate.curve === 'floor' ? current(config.slots[slot]) : { maxHp: 0, atk: 0 };
+    target = {
+      maxHp: Math.max(minimum.maxHp, target.maxHp * hpStep / 10000),
+      atk: Math.max(minimum.atk, target.atk * attackStep / 10000),
+    };
+  }
+  const bonus = candidate.bellBonus && slot === 2 ? configs[index].bonusBps : 10000;
+  return { maxHp: Math.floor(Math.round(target.maxHp) * bonus / 10000), atk: Math.floor(Math.round(target.atk) * bonus / 10000) };
+}

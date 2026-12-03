@@ -12,7 +12,7 @@ import {
   auditOpeningMatrixSeed, summarizeOpeningMatrix, summarizeOpeningSegment, validateOpeningAuditSeeds,
 } from '../simulator/NecromanceOpeningBalanceFullAudit.js';
 import {
-  expectedOpeningGrowth, openingBattleMatrix, openingCompatibility, reachOpeningBattleMatrix,
+  expectedOpeningGrowth, openingBattleMatrix, openingCompatibility, reachOpeningBattleMatrix, runOpeningGrowthRoute,
 } from '../simulator/NecromanceOpeningBalanceMatrix.js';
 
 const fixture = (name: string) => JSON.parse(readFileSync(new URL(
@@ -329,4 +329,22 @@ test('a protagonist turn skipped under active intent is recorded outside respons
   assert.deepEqual(blocked.legalOperations, []);
   assert.equal(blocked.responded, false);
   assert.equal(blocked.addressed, false);
+});
+
+test('P0 takes five legal rounds per district and reconciles the canonical XP receipts', () => {
+  const checkpoints: { area: string; level: number; xp: number; fightXp: number }[] = [];
+  const result = runOpeningGrowthRoute(42, 'zero', (save, area) => checkpoints.push({
+    area, ...save.progression.hero, fightXp: save.combat!.definition.xp,
+  }));
+  assert.equal(result.failure, undefined);
+  assert.deepEqual(result.entries, [
+    { area: 'A', level: 1, xp: 0 }, { area: 'B', level: 5, xp: 0 },
+    { area: 'C', level: 6, xp: 0 }, { area: 'D', level: 7, xp: 0 },
+  ]);
+  assert.deepEqual(checkpoints, [
+    { area: 'A', level: 4, xp: 220, fightXp: 180 }, { area: 'B', level: 5, xp: 415, fightXp: 85 },
+    { area: 'C', level: 6, xp: 510, fightXp: 90 }, { area: 'D', level: 7, xp: 390, fightXp: 90 },
+  ]);
+  assert.equal(result.rounds.length, 20);
+  assert.equal(result.rounds.flatMap(round => round.events).filter(event => event.kind === 'OPENING_REQUEST_COMPLETED').length, 2);
 });

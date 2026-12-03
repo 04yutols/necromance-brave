@@ -1,7 +1,7 @@
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
-import { actorStats, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
+import { necromanceDeploymentLimit, actorStats, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
@@ -91,7 +91,7 @@ function comparison(save: NecromanceSave, ids: [string, string]) {
 
 function rosterHud(save: NecromanceSave) {
   const deployed = save.ownership.deployedIds;
-  const slots = [0, 1, 2].map(slotIndex => {
+  const slots = Array.from({length: necromanceDeploymentLimit(save)}, (_, slotIndex) => {
     const actorId = deployed[slotIndex];
     if (actorId && save.actors.undeadById[actorId]) {
       const actor = save.actors.undeadById[actorId];
@@ -109,7 +109,7 @@ function rosterHud(save: NecromanceSave) {
       <span class="nb-hud-slot-empty-label">未出撃</span>
     </div>`;
   }).join('');
-  return `<div class="nb-roster-hud" aria-label="出撃3スロット配置">${slots}</div>`;
+  return `<div class="nb-roster-hud" aria-label="出撃${necromanceDeploymentLimit(save)}スロット配置">${slots}</div>`;
 }
 
 function undeadPortrait(save: NecromanceSave, actorId: string, state: 'deployed' | 'reserve' | 'dispersed') {
@@ -298,7 +298,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     const required = id && NecromanceRules.ability(id).requiredCore;
     return required && required !== core;
   });
-  return panel('<h2>出撃する死霊</h2>' + detail('編成', save.ownership.deployedIds.length + ' / ' + 3) +
+  return panel('<h2>出撃する死霊</h2>' + detail('編成', save.ownership.deployedIds.length + ' / ' + necromanceDeploymentLimit(save)) +
     `<p>${esc(save.ownership.deployedIds.map(id => save.actors.undeadById[id].name).join(' / ') || '主人公のみ')}</p>`) +
     panel('<h2>死霊術の中核</h2>' + detail('現在', coreNames[current]) + detail('条件', noFee) +
       controls(choice('core', '変更する中核', Object.entries(coreNames), core),
@@ -375,7 +375,7 @@ function quickRosterDock(save: NecromanceSave, selectedSlot?: string): string {
     <span class="nb-quick-sub">Lv.${heroLevel}</span>
   </div>`;
 
-  const slots = [0, 1, 2].map(slotIdx => {
+  const slots = Array.from({length: necromanceDeploymentLimit(save)}, (_, slotIdx) => {
     const slotNum = slotIdx + 1;
     const actorId = deployed[slotIdx];
     const isSelected = selectedSlot === String(slotNum);
@@ -652,7 +652,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   }).join('');
   const partyAndGear = `<section class="nc-map-selection" aria-label="再出撃の確認" data-departure-summary>
     <p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}${world?.contact ? ' · 携行薬 ' + world.contact.medicine + '個' : ''}</p>
-    <p data-map-party>${party.length ? '出撃する死霊 ' + party.length + ' / 3体 · ' + party.map(unit => esc(unit.name)).join('、') : '主人公のみで出撃'}</p>
+    <p data-map-party>${party.length ? '出撃する死霊 ' + party.length + ' / ' + necromanceDeploymentLimit(save) + '体 · ' + party.map(unit => esc(unit.name)).join('、') : '主人公のみで出撃'}</p>
     ${weapon ? `<p data-map-weapon>主武器 ${esc(weapon.name)} +${weapon.plusLevel}</p>` : ''}
     ${party.length ? `<details><summary>死霊の方針・HP・SP</summary><ul>${party.map(unit =>
       `<li data-expedition-actor="${esc(unit.id)}">${esc(unit.name)} · ${esc(unit.detail)} · HP ${unit.hp}/${unit.maxHp} · SP ${unit.sp}/${unit.maxSp}</li>`).join('')}</ul></details>` : ''}

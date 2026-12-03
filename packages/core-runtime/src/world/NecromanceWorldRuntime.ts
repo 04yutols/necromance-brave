@@ -1,3 +1,4 @@
+import { openingBalanceCandidateFor } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { campaignActionTicks } from '../narrative/NecromanceCampaignRuntime.js';
 import { isNecromanceCampaignVersion, hasNecromanceWorldFactions, necromanceFactionRules, NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules } from '@necromance/cardinal-engine';
 import { NECROMANCE_SUPPLY_VERSION, isNecromanceSupplyContactVersion, isNecromanceWorldVersion, necromanceSupplyContactRules,
@@ -145,9 +146,9 @@ function medicineCounter(s: NecromanceSave) {
   return { price, stock: world.supply.market.medicines - world.contact!.purchased,
     available: Boolean(b0Report(s) && world.observation && freeToInteract(s)) };
 }
-export function fieldTreatmentAmount(s: NecromanceSave) {
+export function fieldTreatmentAmount(s: NecromanceSave, candidate = openingBalanceCandidateFor(s)) {
   const hero = s.identity.protagonistId;
-  const hp = s.inventory.resourcesByOwner[hero].hp, maxHp = actorStats(s, hero).maxHp;
+  const hp = s.inventory.resourcesByOwner[hero].hp, maxHp = actorStats(s, hero, candidate).maxHp;
   return s.expedition.location === 'FIELD' && freeToInteract(s) && hp > 0 ?
     Math.min(maxHp - hp, Math.floor(maxHp / NecromanceSupplyRules.snapshot().medicineHealDivisor)) : 0;
 }
@@ -482,7 +483,7 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
   }
 }
 
-export function projectNecromanceWorld(s: NecromanceSave) {
+export function projectNecromanceWorld(s: NecromanceSave, candidate = openingBalanceCandidateFor(s)) {
   const world = s.world;
   if (!world) fail('WORLD_RUNTIME_REQUIRED');
   const atB0 = s.expedition.siteId === 'B0' && !s.campaign?.active;
@@ -502,7 +503,7 @@ export function projectNecromanceWorld(s: NecromanceSave) {
       report: logged && logged.resultId === world.observation?.resultId ? { ...logged, ...world.observation } : null,
       medicine: medicines,
       shop: atB0 && world.observation && b0Report(s) ? medicineCounter(s) : null,
-      treatment: medicines > 0 ? fieldTreatmentAmount(s) : 0,
+      treatment: medicines > 0 ? fieldTreatmentAmount(s, candidate) : 0,
     } } : {}),
     ...(world.factions ? {
       factions: {

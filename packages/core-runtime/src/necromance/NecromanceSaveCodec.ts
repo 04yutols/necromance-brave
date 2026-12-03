@@ -5,7 +5,7 @@ import type { NecromanceSave } from './NecromanceState.js';
 import { strictJson, exact, fail } from './NecromanceValidation.js';
 
 /** Full deterministic replay validates both the shape and the meaning of every saved field. */
-function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: NecromanceSave[]) {
+function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: NecromanceSave[], fromCommand = 0, priorContext?: OpeningBalanceCandidate) {
   let value: unknown = raw;
   if (typeof raw === 'string') {
     if (new TextEncoder().encode(raw).length > 33554432) fail('SAVE_TOO_LARGE');
@@ -23,9 +23,9 @@ function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: Necr
   const prefix = prefixes?.find(save => save.receipts.commands.length <= commands.length &&
     canonicalJson(save.receipts.initial) === canonicalJson(candidate.receipts.initial) &&
     canonicalJson(save.receipts.commands) === canonicalJson(commands.slice(0, save.receipts.commands.length)));
-  let replay = prefix ?? createNecromanceGame(candidate.receipts.initial);
+  let replay = prefix ?? createNecromanceGame(candidate.receipts.initial, priorContext ?? context);
   for (let i = replay.receipts.commands.length; i < commands.length; i++) {
-    replay = applyNecromanceCommand(replay, commands[i], context).save;
+    replay = applyNecromanceCommand(replay, commands[i], i < fromCommand ? priorContext : context).save;
   }
   if (canonicalJson(replay) !== json) fail('SAVE_REPLAY_MISMATCH');
   return { replay, json };
@@ -38,7 +38,7 @@ export function decodeNecromanceSave(raw: unknown, context?: OpeningBalanceCandi
 /** Retain only independently verified checkpoint prefixes for one candidate and seed. */
 export function createOpeningBalanceSaveVerifier(context?: OpeningBalanceCandidate) {
   const prefixes: NecromanceSave[] = [];
-  return (save: NecromanceSave, retainPrefix: boolean) => {
+  const retained = (save: NecromanceSave, retainPrefix: boolean) => {
     const { replay, json } = decode(save, context, prefixes);
     if (retainPrefix) {
       prefixes.push(replay);
@@ -46,5 +46,16 @@ export function createOpeningBalanceSaveVerifier(context?: OpeningBalanceCandida
     }
     return json;
   };
+  return Object.assign(retained, {
+    branch(candidate: OpeningBalanceCandidate, fromCommand: number) {
+      // A verified prefix from before the encounter can be shared across HP variants.
+      const prior = prefixes.filter(save => save.receipts.commands.length <= fromCommand);
+      return (save: NecromanceSave, retainPrefix: boolean) => {
+        const { replay, json } = decode(save, candidate, prior, fromCommand, context);
+        if (retainPrefix) prior.unshift(replay);
+        return json;
+      };
+    },
+  });
 }
 export function encodeNecromanceSave(save: NecromanceSave, context?: OpeningBalanceCandidate) { return strictJson(decodeNecromanceSave(save, context)); }
