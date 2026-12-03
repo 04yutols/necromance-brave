@@ -2,6 +2,7 @@ import {
   OPENING_GROWTH_COMPARISON_VERSION, openingGrowthIncrement, openingGrowthAttackLink, hasNecromanceOpeningGrowth,
   NECROMANCE_OPENING_GROWTH_VERSION, canonicalJson, sha256, MASTER_PROVENANCE, NecromanceEquipmentRules, NecromanceRules, NecromanceExecutionRules,
   NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
+  NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance,
   NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, necromanceOldSluiceAreaRulesV2, necromanceBellTowerMidbossRules,
 } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentItem, NecromanceEquipmentSlot, OpeningEncounterTuning, OpeningGrowthComparison } from '@necromance/cardinal-engine';
@@ -26,6 +27,7 @@ export type OpeningBalanceDiff = Readonly<{
   shopLadder?: Readonly<{ shopScaleBps: 10000 | 8500 | 7000 | 5500; unlockAfter?: ShopUnlocks }>;
   encounterScales?: Readonly<Record<string, Readonly<{ hpBps: number; attackBps: number }>>>;
   growth?: OpeningGrowthComparison;
+  guardianGate?: 'ALL_CLUES_AND_GROWTH_BUDGET';
 }>;
 
 const openingEncounterScaleIds: readonly string[] = [
@@ -75,7 +77,11 @@ export class OpeningBalanceCandidate {
   constructor(diff: OpeningBalanceDiff) {
     if (!diff || typeof diff !== 'object' || Array.isArray(diff)) throw new Error('Invalid candidate diff');
     for (const key of Object.keys(diff)) {
-      if (!['B', 'D', 'break', 'commonStepBps', 'growth', 'shopEquipmentComparison', 'shopLadder', 'encounterScales'].includes(key)) throw new Error('Unsupported candidate group: ' + key);
+      if (!['B', 'D', 'break', 'commonStepBps', 'growth', 'shopEquipmentComparison', 'shopLadder', 'encounterScales', 'guardianGate'].includes(key)) throw new Error('Unsupported candidate group: ' + key);
+    }
+    if (Object.hasOwn(diff, 'guardianGate') &&
+        (diff.guardianGate !== 'ALL_CLUES_AND_GROWTH_BUDGET' || Object.keys(diff).length !== 1)) {
+      throw new Error('Invalid guardian gate comparison');
     }
     const stepDiff = diff.commonStepBps === undefined ? undefined :
       normalize({ commonStepBps: diff.commonStepBps }, openingBalanceBaseline, ['commonStepBps']);
@@ -134,11 +140,14 @@ export class OpeningBalanceCandidate {
         ...(unlockAfter && canonicalJson(unlockAfter) !== canonicalJson(defaultShopUnlocks) &&
           { unlockAfter: Object.freeze({ ...unlockAfter }) }),
       }) }),
+      ...(diff.guardianGate && { guardianGate: diff.guardianGate }),
       ...(growth && { growth: Object.freeze({ ...growth }) }),
       ...(B && { B }), ...(D && { D }), ...(heroBreak && { break: heroBreak }),
       ...(step !== undefined && step !== openingBalanceBaseline.commonStepBps && { commonStepBps: step }),
     });
-    this.id = sha256(canonicalJson({ baseline: growth ? NecromanceExecutionRules.binding(NECROMANCE_OPENING_GROWTH_VERSION) : openingBalanceBaseline, diff: this.diff }));
+    const baseline = diff.guardianGate ? NecromanceExecutionRules.binding(NECROMANCE_OPENING_BALANCED_VERSION) :
+      growth ? NecromanceExecutionRules.binding(NECROMANCE_OPENING_GROWTH_VERSION) : openingBalanceBaseline;
+    this.id = sha256(canonicalJson({ baseline, diff: this.diff }));
     Object.freeze(this);
   }
 }
@@ -148,7 +157,9 @@ const commandCandidates = new WeakMap<NecromanceSave, OpeningBalanceCandidate>()
 export const openingBalanceCandidateFor = (save: NecromanceSave) => commandCandidates.get(save);
 export function withOpeningBalanceCommand(save: NecromanceSave, candidate: OpeningBalanceCandidate, execute: () => void) {
   const versions: readonly string[] = [openingBalanceBaseline.initialVersion, openingBalanceBaseline.returnVersion, openingBalanceBaseline.equipmentVersion];
-  const compatible = candidate.diff.growth
+  const compatible = candidate.diff.guardianGate
+    ? save.receipts.initial.rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION && hasNecromanceOpeningBalance(save.rules.rulesetVersion)
+    : candidate.diff.growth
     ? save.receipts.initial.rulesetVersion === NECROMANCE_OPENING_GROWTH_VERSION && hasNecromanceOpeningGrowth(save.rules.rulesetVersion)
     : save.receipts.initial.rulesetVersion === openingBalanceBaseline.initialVersion && versions.includes(save.rules.rulesetVersion);
   if (!compatible) {

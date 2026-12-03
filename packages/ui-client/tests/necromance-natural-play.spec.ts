@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_BALANCED_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
@@ -156,7 +156,7 @@ const runs = [
 ] as const;
 
 for (const route of runs) test(`normal opening journey ${route.id}`, async ({ browser, baseURL }, info) => {
-  test.setTimeout(180000);
+  test.setTimeout(300000);
   const size = { width: route.width, height: route.height };
   const context = await browser.newContext({ baseURL, viewport: size, recordVideo: { dir: info.outputPath('recording'), size } });
   // Use the normal start flow with the same successful binding rolls on both routes.
@@ -190,7 +190,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
-    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BALANCED_VERSION);
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDIAN_GATE_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);
@@ -272,8 +272,18 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       await player.fight();
       await player.click(page.locator('[data-route-choice$="_PASS"]'));
     }
-    await expect(page.locator('.nc-district [data-district-clues]')).toHaveText('最奥開通');
+    await expect(page.locator('[data-guardian-gate-status]')).toContainText('手掛かり 残り 1 件');
     await player.explore(route.branch ? 'board-cistern' : 'board-chapel');
+    let growthSorties = 0;
+    while (await page.locator('[data-guardian-gate-status]').count()) {
+      expect(++growthSorties).toBeLessThanOrEqual(4);
+      await player.explore('board-exit');
+      await redeploy();
+      const collectCanalClue = route.branch && growthSorties === 1;
+      await player.explore(collectCanalClue ? 'board-canal' : 'board-wagon');
+      await player.explore('board-cistern');
+    }
+    await expect(page.locator('.nc-district [data-district-clues]')).toHaveText('最奥開通');
     player.section = 'guardian';
     let guardianRecoveries=0;
     await player.explore('board-deepest');
@@ -347,7 +357,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     expect(final.progression.formLearning).toBeNull();
     expect(final.ownership.ownedIds).toHaveLength(route.branch ? 2 : 1);
     expect(new Set(final.ownership.deployedIds)).toEqual(new Set(final.ownership.ownedIds));
-    expect(battles).toHaveLength(4 + guardianRecoveries * 2);
+    expect(battles).toHaveLength(4 + growthSorties + guardianRecoveries * 2);
     expect(battles.filter(battle => battle.definitionId === 'NBO_ENCOUNTER_SHELL')).toHaveLength(1);
     expect(battles.filter(battle=>battle.outcome==='DEFEAT')).toHaveLength(guardianRecoveries);
     expect(battles.every(battle=>battle.outcome==='VICTORY'||battle.definitionId==='NBO_ENCOUNTER_GUARDIAN'&&battle.outcome==='DEFEAT')).toBe(true);

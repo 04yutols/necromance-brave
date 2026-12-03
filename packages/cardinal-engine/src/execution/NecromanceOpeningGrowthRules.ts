@@ -1,6 +1,6 @@
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
-import { openingBoardRequests, openingEncounterDefinition } from './NecromanceOpeningBoardRules.js';
+import { openingBoardTiles, openingBoardRequests, openingEncounterDefinition } from './NecromanceOpeningBoardRules.js';
 
 type GrowthDefaults = {
   targetRuns: number;
@@ -107,6 +107,15 @@ export const openingBalanceDefinition = {
     NBO_ENCOUNTER_GUARDHOUSE_BOSS: 65000,
     NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 54500,
   } as Readonly<Record<string, number>>,
+} as const;
+
+export const openingBalanceGuardianGateDefinition = {
+  ...openingBalanceDefinition,
+  version: 'NB-OPENING-BALANCE-1.1.0',
+  guardianGate: {
+    requiredClues: Object.values(openingBoardTiles).filter(tile => tile.clue).length,
+    requiredXp: areas.COLLAPSED_ROAD.budget - areas.COLLAPSED_ROAD.rewards.NBO_ENCOUNTER_GUARDIAN.first,
+  },
 } as const;
 
 type Area = keyof typeof areas;

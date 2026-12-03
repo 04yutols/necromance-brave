@@ -1,6 +1,6 @@
-import { NecromanceExecutionRules, openingGrowthEnemyTarget } from '@necromance/cardinal-engine';
-import { NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward } from '@necromance/cardinal-engine';
-import { openingBalanceCandidateFor } from '../necromance/NecromanceOpeningBalanceCandidate.js';
+import { NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules } from '@necromance/cardinal-engine';
+import { hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward } from '@necromance/cardinal-engine';
+import { openingBalanceCandidateFor, type OpeningBalanceCandidate } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
   necromanceOpeningBoardRules, necromanceOpeningFlowRules as Flow, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt,
@@ -121,15 +121,15 @@ const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
 const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION));
+  version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || isNecromanceBalancedOpeningVersion(version)));
 const hasDistrictDiscovery = (s: NecromanceSave) => startedWith(s, version =>
-  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION));
+  version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || isNecromanceBalancedOpeningVersion(version)));
 const hasOldSluiceArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) &&
-  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION)) || known(s, Sluice.requiresFact));
+  (startedWith(s, version => version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || isNecromanceBalancedOpeningVersion(version))) || known(s, Sluice.requiresFact));
 const hasOldTownGuardhouseArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceGuardhouseVersion(s.rules.rulesetVersion);
 const hasBellTowerRuinsArea = (s: NecromanceSave) => hasOpeningRuntime(s) && Boolean(s.world?.contact) && hasNecromanceBellTowerVersion(s.rules.rulesetVersion);
 const defaultOldSluiceBoardVersion = (s: NecromanceSave): OldSluiceBoardVersion =>
-  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || version === NECROMANCE_OPENING_BALANCED_VERSION)) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
+  startedWith(s, version => version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || isNecromanceBalancedOpeningVersion(version))) ? NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION : NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
 const defaultOldTownGuardhouseBoardVersion = (_s: NecromanceSave): OldTownGuardhouseBoardVersion =>
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
 const defaultBellTowerRuinsBoardVersion = (_s: NecromanceSave): BellTowerRuinsBoardVersion =>
@@ -342,12 +342,22 @@ export function getNecromanceOpeningRequest(s: NecromanceSave) {
   const { title, tileLabel, approachLabel, status } = rescue;
   return { id: Rescue.id, title, tileLabel, approachLabel, status } as const;
 }
-const boardUnlocked = (history: OpeningBoardHistory) => history.clues.size >= necromanceOpeningBoardRules.requiredClues;
+function guardianGate(s: NecromanceSave, history: OpeningBoardHistory, candidate?: OpeningBalanceCandidate) {
+  const comparison = candidate?.diff.guardianGate && s.receipts.initial.rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION;
+  const adopted = hasNecromanceGuardianGate(s.rules.rulesetVersion);
+  const definition = adopted || comparison ? openingBalanceGuardianGateDefinition.guardianGate : undefined;
+  const requiredClues = definition?.requiredClues ?? necromanceOpeningBoardRules.requiredClues;
+  const { level, xp } = s.progression.hero;
+  const cumulativeXp = CardinalProgressionRules.cumulativeXp(level) + xp;
+  const unlocked = history.clues.size >= requiredClues && (!definition || cumulativeXp >= definition.requiredXp);
+  const growthGate = adopted && definition ? { cumulativeXp, requiredXp: definition.requiredXp } : undefined;
+  return { requiredClues, unlocked, growthGate };
+}
 const showRequestTile = (history: OpeningBoardHistory, request: OpeningBoardRequest) => history.accepted.has(request.id) &&
   (!history.completed.has(request.id) || history.path.includes(request.tileId));
-function boardNext(history: OpeningBoardHistory, id: OpeningBoardTileId, victoryExit: boolean): OpeningBoardTileId[] {
+function boardNext(history: OpeningBoardHistory, id: OpeningBoardTileId, victoryExit: boolean, unlocked: boolean): OpeningBoardTileId[] {
   if (id === 'deepest' && victoryExit) return [Flow.victoryExit];
-  const next = openingBoardTiles[id].next.filter(tileId => tileId !== 'deepest' || boardUnlocked(history));
+  const next = openingBoardTiles[id].next.filter(tileId => tileId !== 'deepest' || unlocked);
   for (const request of openingBoardRequests) if (id === request.entryFrom && showRequestTile(history, request)) next.push(request.tileId);
   return next;
 }
@@ -619,7 +629,8 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
   if (!hasOpeningBoard(s) || !Object.hasOwn(openingBoardTiles, tileId)) fail('OPENING_BOARD_TILE_UNAVAILABLE');
   idle(s);
   const current = history.path.at(-1), id = tileId as OpeningBoardTileId;
-  if (!current || !boardNext(history, current, canLeaveDeepest(s)).includes(id) || s.combat?.outcome === 'RETREAT') fail('ROUTE_NOT_CONNECTED');
+  const { unlocked } = guardianGate(s, history, openingBalanceCandidateFor(s));
+  if (!current || !boardNext(history, current, canLeaveDeepest(s), unlocked).includes(id) || s.combat?.outcome === 'RETREAT') fail('ROUTE_NOT_CONNECTED');
   const persistent = hasDistrictDiscovery(s);
   const tile = openingBoardTiles[id], event = boardEvent(history, id, persistent), observation = boardObservation(id, event);
   const request = requestByTile.get(id);
@@ -724,7 +735,7 @@ function projectStandardAreaBoard(
   };
 }
 
-export function getNecromanceOpeningBoard(s: NecromanceSave) {
+export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: OpeningBalanceCandidate) {
   if (s.campaign?.active) return undefined;
   const history = openingBoardHistory(s);
   if (history.activeArea === 'OLD_SLUICE') {
@@ -741,13 +752,13 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
   }
   if (!hasOpeningBoard(s)) return undefined;
   const current = history.path.at(-1);
-  const unlocked = boardUnlocked(history), requiredClues = necromanceOpeningBoardRules.requiredClues;
+  const { unlocked, requiredClues, growthGate } = guardianGate(s, history, candidate);
   const unitedFlow = hasNecromanceOpeningFlow(s), victoryExit = canLeaveDeepest(s);
   const blocked = s.campaign?.active || s.combat && (s.combat.phase !== 'SETTLED' || s.combat.outcome === 'RETREAT') ||
     s.ownership.opportunities.some(o => o.choice === null);
-  const next = current && !blocked ? boardNext(history, current, victoryExit) : [];
+  const next = current && !blocked ? boardNext(history, current, victoryExit, unlocked) : [];
   const remaining = new Set(current ? [current] : []);
-  for (const id of remaining) for (const neighbor of boardNext(history, id, victoryExit)) remaining.add(neighbor);
+  for (const id of remaining) for (const neighbor of boardNext(history, id, victoryExit, unlocked)) remaining.add(neighbor);
   const persistent = hasDistrictDiscovery(s);
   const discovered = current ? boardEvent(history, current, persistent) : undefined;
   const arrival = history.arrival;
@@ -763,6 +774,7 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
   const request = current ? requestByTile.get(current) : undefined;
   return { areaId: 'COLLAPSED_ROAD' as OpeningAreaId, areaLabel: '崩落街道', boardVersion: 'NB-AREA-BOARD-1.0.0',
     sortie: history.sortie, current: current as string | undefined, path: history.path as string[], next: next as string[], unlocked, requiredClues, unitedFlow, cleared: unitedFlow && known(s, 'NBO_GUARDIAN_DEFEATED'),
+    ...(growthGate ? { growthGate } : {}),
     allClues: history.clues.size === totalClues, clues: [...history.clues].map(id => openingBoardTiles[id].clue!),
     keys: [] as string[], clue, keyFound: undefined as string | undefined,
     observation: request && history.completed.has(request.id) ? request.completionText :
@@ -779,7 +791,7 @@ export function getNecromanceOpeningBoard(s: NecromanceSave) {
       const position = branches.length > 3 && branch >= 0 ? (branch + .5) * 100 / branches.length : undefined;
       return { id, label: tile.label, row: tile.row, x: position ?? tile.x, compact: position !== undefined,
         request: requestByTile.has(id), explored, locked: false, ...(pickupItem ? { pickupItem } : {}),
-        next: boardNext(history, id, victoryExit), clueKnown: history.clues.has(id),
+        next: boardNext(history, id, victoryExit, unlocked), clueKnown: history.clues.has(id),
         status: id === current ? 'current' : next.includes(id) ? 'open' : history.path.includes(id) ? 'visited' : remaining.has(id) ? 'future' : 'bypassed',
         kind: seen || id === 'entry' || !persistent && id === 'exit' ? boardKind(id, event) : 'UNKNOWN' as const };
     }) };

@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
-test('normal opening uses the district board, enters combat and opens the deepest tile during the second sortie', async ({ page }, info) => {
+test('normal opening uses the district board and shows both conditions for the deepest tile', async ({ page }, info) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
-  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_BALANCED_VERSION);
+  expect((await state(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_GUARDIAN_GATE_VERSION);
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
@@ -41,7 +41,7 @@ test('normal opening uses the district board, enters combat and opens the deepes
   await expect(board.locator('button[data-route-choice]')).toHaveCount(2);
   await expect(board.locator('[data-route-choice="board-chapel"]')).toBeEnabled();
   await expect(board.locator('[data-route-choice="board-cistern"]')).toBeEnabled();
-  await expect(board.locator('[data-district-clues]')).toHaveText('最奥への手掛かり 1 / 2');
+  await expect(board.locator('[data-district-clues]')).toHaveText('最奥への手掛かり 1 / 3');
   await route(page, 'board-chapel');
   await expect(board.locator('[data-district-tile="chapel"]')).toContainText('回復');
   await route(page, 'board-exit');
@@ -69,21 +69,18 @@ test('normal opening uses the district board, enters combat and opens the deepes
   const body = (await state(page)).ownership.opportunities.find(op => op.choice === null)!;
   await route(page, body.opportunityId + '_PASS');
   await expect(board.locator('[data-district-tile="barracks"]')).toContainText('戦闘');
-  await expect(board.locator('[data-district-clues]')).toHaveText('最奥開通');
-  await expect(board.locator('[data-district-tile]')).toHaveCount(11);
-  const deepest = board.locator('[data-district-tile="deepest"]');
-  await expect(deepest).toHaveText('?');
-  await expect(deepest).toHaveAttribute('data-district-special', 'boss');
+  await expect(board.locator('[data-district-clues]')).toHaveText('最奥への手掛かり 2 / 3');
+  await expect(board.locator('[data-guardian-gate-status]')).toContainText('手掛かり 残り 1 件');
+  await expect(board.locator('[data-guardian-gate-status]')).toContainText('勇者の累積XP 280 / 820（残り 540 XP）');
+  await expect(board.locator('[data-district-tile="deepest"]')).toHaveCount(0);
   await expect(board).not.toContainText(/余力|行動上限|エリア探索率/);
-  await page.screenshot({ path: info.outputPath('clue-unlock.png') });
   await page.reload();
   await expect(board.locator('[aria-current="location"]')).toContainText('兵舎跡');
-  await expect(board.locator('[data-district-clues]')).toHaveText('最奥開通');
   await route(page, 'board-chapel');
   await expect(board.locator('[data-route-choice="board-exit"]')).toBeVisible();
-  const guardian = await route(page, 'board-deepest');
-  expect(guardian.story?.encounters[guardian.combat!.encounterId]?.definitionId).toBe('NBO_ENCOUNTER_GUARDIAN');
-  await expect(page.locator('[data-live-battle]')).toBeVisible();
+  await expect(board.locator('[data-route-choice="board-deepest"]')).toHaveCount(0);
+  await expect(board.locator('[data-guardian-gate-status]')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('guardian-gate-locked.png') });
 });
 
 test('the older opening save retains its route until the explicit base update and is archived during conversion', async ({ page }) => {
