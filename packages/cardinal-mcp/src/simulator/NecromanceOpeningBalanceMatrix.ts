@@ -1,9 +1,12 @@
+import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
+import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, NecromanceEquipmentRules, resolveOpeningGrowth, verifyOpeningGrowthBudgets } from '@necromance/cardinal-engine';
 import {
   NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_OPENING_HUNT_VERSION,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   necromanceOpeningRequestRules, necromanceBarracksHuntRules, NecromanceRules,
 } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, getNecromanceOpeningBoard, fieldTreatmentAmount, projectNecromanceWorld } from '@necromance/core-runtime';
+import { actorStats, createNecromanceGame, getNecromanceOpeningBoard, fieldTreatmentAmount, openingShopCappedRebuildCost, projectNecromanceWorld } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import {
   OpeningBalanceRun, prepareCollapsedRoad, reachGuardian, clearOldSluiceV2, clearGuardhouse,
@@ -106,15 +109,26 @@ class MatrixRun extends OpeningBalanceRun {
   awards: XpAward[] = [];
 
   constructor(save: NecromanceSave, candidate: OpeningBalanceCandidate | undefined, readonly policy: OpeningBalancePolicy,
-    readonly onBattle?: (run: MatrixRun, id: string) => void, readonly instrument = false) {
-    super(save, candidate);
+    readonly onBattle?: (run: MatrixRun, id: string) => void, readonly instrument = false, singleUndead = false) {
+    super(save, candidate, singleUndead);
   }
+
+  readonly battleDeployments: { encounterId: string; owned: number; undead: { id: string; speciesId: string; level: number }[] }[] = [];
 
   override send(operation: Operation) {
     const departing = operation.kind === 'OPENING_ENTER_AREA' || operation.kind === 'OPENING_MOVE';
     const before = this.save;
     const priorSortie = this.sortie;
     super.send(operation);
+    const combat = this.save.combat;
+    if (this.singleUndead && combat && combat.encounterId !== before.combat?.encounterId) {
+      const undead = combat.participants.filter(actor => actor.role === 'UNDEAD').map(({ id }) => {
+        const individual = this.save.actors.undeadById[id];
+        return { id, speciesId: individual.origin.speciesId, level: individual.growth.level };
+      });
+      if (undead.length > 1) throw new Error('Growth battle exceeded the one-undead limit');
+      this.battleDeployments.push({ encounterId: combat.encounterId, owned: this.save.ownership.ownedIds.length, undead });
+    }
     const events = this.save.events.outbox.slice(before.events.outbox.length);
     for (const event of events) {
       if (event.kind === 'GROWTH_GRANTED') this.awards.push({
@@ -123,7 +137,7 @@ class MatrixRun extends OpeningBalanceRun {
     }
     if (departing) {
       this.enterGrowth ??= openingGrowth(this.save, this.awards);
-      const { maxHp, maxSp } = actorStats(this.save, this.save.identity.protagonistId);
+      const { maxHp, maxSp } = actorStats(this.save, this.save.identity.protagonistId, this.candidate);
       this.sortie = { maxHp, maxSp, hp: 0, sp: 0 };
       this.sorties.push(this.sortie);
     }
@@ -133,8 +147,8 @@ class MatrixRun extends OpeningBalanceRun {
       if (hp.changes.length || hp.issues.length) {
         this.heroHp.push({ ...hp, expeditionId, maxHp: expeditionId ? priorSortie?.maxHp ?? null : null });
       }
-      if (before.world?.contact && fieldTreatmentAmount(before) > 0) {
-        const contact = projectNecromanceWorld(before).contact;
+      if (before.world?.contact && fieldTreatmentAmount(before, this.candidate) > 0) {
+        const contact = projectNecromanceWorld(before, this.candidate).contact;
         if (contact && contact.medicine > 0 && contact.treatment > 0) {
           this.medicineOpportunities.push({ commandId: hp.commandId, treatment: contact.treatment, stock: contact.medicine });
         }
@@ -336,3 +350,191 @@ export function runOpeningSegments(seed: number, policy: OpeningBalancePolicy, g
   }
   return results;
 }
+
+export const openingGrowthBossMatrix = openingBattleMatrix.filter(spec => spec.encounterClass === 'boss').map(spec => ({
+  ...spec, routeId: resolveOpeningGrowth(spec.areaId as Parameters<typeof resolveOpeningGrowth>[0]).routeId,
+  gear: ['zero', 'budget-max'] as const,
+}));
+
+type GrowthGear = typeof openingGrowthBossMatrix[number]['gear'][number];
+
+export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (save: NecromanceSave, area: Area, before: NecromanceSave) => void, candidate?: OpeningBalanceCandidate, singleUndead = false,
+  verifyEnd?: (save: NecromanceSave) => boolean, soloFinalD = false, stopAfterA = false,
+  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
+  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
+    ? NECROMANCE_EQUIPMENT_BALANCED_VERSION : NECROMANCE_EQUIPMENT_GROWTH_VERSION;
+  const run = new MatrixRun(createNecromanceGame({
+    seed, worldId: 'OPENING_GROWTH_' + seed, rulesetVersion,
+  }, candidate), candidate, 'reactive', observeRoadBattle && ((run, id) => observeRoadBattle(run.save, id)), true, singleUndead);
+  const rounds = [];
+  const entries = [];
+  const input = run.save.receipts.initial;
+  const rarityRules = NecromanceEquipmentRules.snapshot().rarityRules;
+  type Wallet = NecromanceSave['inventory']['wallet'];
+  type Purchase = ReturnType<typeof NecromanceEquipmentRules.upgradeCost> & { slot: NecromanceEquipmentItem['slot'] };
+  const purchases: (Purchase & { area: Area; round: number; wallet: Wallet })[] = [];
+  const budgetDiagnostics: { area: Area; affordableAtBoss: Purchase[]; walletBefore: Wallet; walletAfter: Wallet }[] = [];
+  const nextUpgrade = (items: readonly NecromanceEquipmentItem[], wallet: Wallet, simulatedUpgrades?: ReadonlySet<string>) =>
+    items.flatMap(item => {
+      const cost = item.plusLevel < rarityRules[item.rarity].maxPlus
+        ? NecromanceEquipmentRules.upgradeCost(item)
+        : simulatedUpgrades?.has(item.id) ? undefined : openingShopCappedRebuildCost(run.save, item, candidate);
+      return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
+    }).sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+  let failure: { area: Area; round: number; reason: string; encounter?: string } | undefined;
+
+  const road = () => {
+    run.prepare();
+    run.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    run.step('wolf');
+    run.clear();
+    run.step('refuge');
+    run.send({ kind: 'RECOVER' });
+  };
+  const fightBoss = (spec: typeof openingGrowthBossMatrix[number]) => {
+    const before = run.save;
+    run.step(spec.tile);
+    const save = run.save;
+    const board = getNecromanceOpeningBoard(save);
+    if (board?.areaId !== spec.areaId || board.current !== spec.tile || !save.combat ||
+        save.story?.encounters[save.combat.encounterId]?.definitionId !== spec.definitionId ||
+        save.combat.phase === 'SETTLED' || save.combat.actionCount !== 0 ||
+        save.rules.rulesetVersion !== (spec.area === 'A' ? rulesetVersion : equipmentVersion) ||
+        (save.inventory.equipment?.items.some(item => item.plusLevel > 0) ?? false) && gear === 'zero') {
+      throw new Error('Invalid growth boss checkpoint: ' + spec.definitionId);
+    }
+    if (candidate && gear === 'budget-max') {
+      const wallet = { ...save.inventory.wallet };
+      const equipment = save.inventory.equipment;
+      const items = equipment ? Object.values(equipment.equipped).map(id =>
+        ({ ...equipment.items.find(item => item.id === id)! })) : [];
+      const additional = [];
+      const simulatedUpgrades = new Set<string>();
+      for (let next = nextUpgrade(items, wallet, simulatedUpgrades); next; next = nextUpgrade(items, wallet, simulatedUpgrades)) {
+        const { item, cost } = next;
+        wallet.col -= cost.col;
+        wallet.researchRemnants -= cost.remnants;
+        simulatedUpgrades.add(item.id);
+        item.plusLevel = cost.nextPlusLevel;
+        additional.push({ slot: item.slot, ...cost });
+      }
+      budgetDiagnostics.push({ area: spec.area, affordableAtBoss: additional, walletBefore: save.inventory.wallet, walletAfter: wallet });
+    }
+    onBoss(save, spec.area, before);
+    run.clear();
+  };
+
+  for (const spec of openingGrowthBossMatrix) {
+    const { area } = spec;
+    const config = resolveOpeningGrowth(spec.areaId as Parameters<typeof resolveOpeningGrowth>[0]);
+    run.area = area;
+    entries.push({ area, ...run.save.progression.hero });
+    for (let round = 1; round <= config.targetRuns; round++) {
+      const before = run.save;
+      const final = round === config.targetRuns;
+      try {
+        if (round === 1 && (before.progression.hero.level !== config.entryLevel || before.progression.hero.xp !== 0)) {
+          throw new Error('Unexpected growth entry level: ' + area);
+        }
+        if (area === 'B' && round === 1) run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: equipmentVersion });
+        if (area !== 'A' && final && gear === 'budget-max') {
+          // Keep the starting items equipped. Buy the next cheapest upgrade
+          // across all equipped slots until none is affordable, including a
+          // newly unlocked starter still worn at the upgrade cap.
+          while (run.save.inventory.equipment) {
+            const equipment = run.save.inventory.equipment;
+            const wallet = run.save.inventory.wallet;
+            const next = nextUpgrade(Object.values(equipment.equipped).map(id => equipment.items.find(item => item.id === id)!), wallet);
+            if (!next) break;
+            run.send({ kind: 'UPGRADE_ITEM', itemId: next.item.id });
+            purchases.push({ area, round, slot: next.item.slot, ...next.cost, wallet });
+          }
+        }
+        if (area === 'A') {
+          if (round === 1) {
+            prepareCollapsedRoad(run);
+            run.clear('ACQUIRE');
+            run.step('bridge', 'exit');
+          } else {
+            const request = round === 3 ? necromanceOpeningRequestRules : round === 4 ? necromanceBarracksHuntRules : undefined;
+            if (request) run.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: request.id });
+            road();
+            if (request) {
+              run.step(request.entryFrom);
+              if (request === necromanceBarracksHuntRules) run.clear();
+              run.step(request.tileId);
+              run.clear();
+              run.step('exit');
+            } else {
+              run.step('wagon', 'cistern');
+              if (final) { fightBoss(spec); }
+              run.step('exit');
+            }
+          }
+        } else if (area === 'B') {
+          run.prepare();
+          run.enter('OLD_SLUICE');
+          run.step('sluice_approach_east', 'sluice_patrol');
+          run.clear(round === 1 ? 'ACQUIRE' : 'MATERIAL');
+          run.step('sluice_drain_walk', 'sluice_cabinet', 'sluice_sluicegate');
+          if (final) { run.medicine(); fightBoss(spec); }
+          run.step('sluice_exit');
+        } else if (area === 'C') {
+          run.prepare();
+          run.enter('OLD_TOWN_GUARDHOUSE');
+          run.step('guardhouse_tracks', 'guardhouse_watchpost');
+          run.clear();
+          run.step('guardhouse_courtyard');
+          if (round === 1) run.step('guardhouse_stone_bench', 'guardhouse_aid_box');
+          else { run.step('guardhouse_narrow_alley'); run.clear(); run.step('guardhouse_locked_store'); }
+          run.step('guardhouse_front');
+          if (final) { run.medicine(); fightBoss(spec); }
+          run.step('guardhouse_exit');
+        } else {
+          run.prepare(soloFinalD && final);
+          run.enter('BELL_TOWER_RUINS');
+          run.step('c_approach', 'c_front_gate');
+          run.clear();
+          if (final) {
+            run.step('c_aidbox', 'c_mid_plaza', 'c_back_entrance', 'c_back_plaque2');
+            run.clear();
+            run.step('c_back_ossuary', 'c_top_front');
+            run.medicine();
+            fightBoss(spec);
+          } else run.step('c_plaque1', 'c_mid_plaza', 'c_front_landing', 'c_plaque3', 'c_front_store', 'c_top_front');
+          run.step('c_exit');
+        }
+        const victories = Object.entries(run.save.story!.encounters).filter(([id, encounter]) =>
+          !before.story!.encounters[id] && encounter.outcome === 'VICTORY').map(([, encounter]) => encounter.definitionId);
+        if (JSON.stringify(victories) !== JSON.stringify(config.runs[round - 1])) {
+          throw new Error('Growth route encounters differ: ' + victories.join(', '));
+        }
+      } catch (error) {
+        const reason = String(error);
+        const id = run.save.combat?.encounterId;
+        failure = { area, round, reason, ...(candidate?.diff.encounterScales && id && {
+          encounter: run.save.story?.encounters[id]?.definitionId,
+        }) };
+      }
+      const events = run.save.events.outbox.slice(before.events.outbox.length);
+      const awards = run.awards.filter(award => !before.progression.rewards[award.rewardId]);
+      const xp = awards.reduce((sum, award) => sum + award.xp, 0);
+      if (!failure && xp !== growthBudgets.find(row => row.area === spec.areaId)!.runs[round - 1]) {
+        failure = { area, round, reason: 'Received XP differs from growth budget: ' + xp };
+      }
+      rounds.push({
+        area, round, hero: run.save.progression.hero, xp, awards, walletBefore: before.inventory.wallet, walletAfter: run.save.inventory.wallet,
+        owned: run.save.ownership.ownedIds.length, deployed: run.save.ownership.deployedIds.length,
+        commands: run.save.receipts.commands.slice(before.receipts.commands.length),
+        events: events.filter(event => /REQUEST|ACQUISITION|UPGRADE|EQUIPMENT|SUPPLY/.test(event.kind)),
+        hp: run.heroHp.splice(0), medicine: run.medicineOpportunities.splice(0),
+      });
+      if (failure) break;
+    }
+    if (failure || stopAfterA) break;
+  }
+  return { seed, gear, input, entries, rounds, purchases, failure, ...(candidate && { budgetDiagnostics }),
+    ...(singleUndead && { battleDeployments: run.battleDeployments, endReplay: verifyEnd?.(run.save) }) };
+}
+
+const growthBudgets = verifyOpeningGrowthBudgets();

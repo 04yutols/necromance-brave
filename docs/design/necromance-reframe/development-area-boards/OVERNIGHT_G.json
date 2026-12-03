@@ -1,0 +1,207 @@
+{
+  "profile": "REGION_BOSS_AREA",
+  "board": {
+    "areaId": "OVERNIGHT_G",
+    "boardVersion": "NB-DEV-EFG-1.0.0",
+    "label": "執行の間",
+    "depth": 1,
+    "entrySiteId": "AUDIT_G_ENTRY",
+    "requiresFact": "PROPOSAL_F_CLEARED_AND_RETURNED",
+    "requiredClues": 0,
+    "bossDefeatReturnsToExit": true,
+    "tiles": [
+      {
+        "id": "entry",
+        "label": "入口",
+        "role": "ENTRY",
+        "siteId": "AUDIT_G_ENTRY",
+        "row": 0,
+        "x": 50,
+        "next": [
+          "survey"
+        ]
+      },
+      {
+        "id": "survey",
+        "label": "執行殿を望む門",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_SURVEY",
+        "row": 1,
+        "x": 50,
+        "next": [
+          "hearing",
+          "gallery"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "執行殿を望む門"
+        }
+      },
+      {
+        "id": "hearing",
+        "label": "開廷の碑",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_HEARING",
+        "row": 2,
+        "x": 65,
+        "next": [
+          "seal"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "開廷の碑"
+        }
+      },
+      {
+        "id": "seal",
+        "label": "封印台",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_SEAL",
+        "row": 3,
+        "x": 65,
+        "next": [
+          "stairs"
+        ],
+        "grantsKey": "G_SEAL",
+        "event": {
+          "kind": "RECORD",
+          "label": "封印台"
+        }
+      },
+      {
+        "id": "stairs",
+        "label": "執行殿への石段",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_STAIRS",
+        "row": 4,
+        "x": 65,
+        "next": [
+          "threshold",
+          "exit"
+        ],
+        "event": {
+          "kind": "QUIET",
+          "label": "執行殿への石段"
+        }
+      },
+      {
+        "id": "threshold",
+        "label": "執行の間の前室",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_THRESHOLD",
+        "row": 5,
+        "x": 65,
+        "next": [
+          "boss",
+          "exit"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "執行の間の前室"
+        }
+      },
+      {
+        "id": "gallery",
+        "label": "記録回廊",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_GALLERY",
+        "row": 2,
+        "x": 25,
+        "next": [
+          "archive",
+          "stock"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "記録回廊"
+        }
+      },
+      {
+        "id": "archive",
+        "label": "旧い裁決の記録",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_ARCHIVE",
+        "row": 3,
+        "x": 10,
+        "next": [
+          "seal"
+        ],
+        "event": {
+          "kind": "RECORD",
+          "label": "旧い裁決の記録"
+        }
+      },
+      {
+        "id": "stock",
+        "label": "門衛の薬箱",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_STOCK",
+        "row": 3,
+        "x": 35,
+        "next": [
+          "rest",
+          "exit"
+        ],
+        "event": {
+          "kind": "SUPPLIES",
+          "label": "門衛の薬箱",
+          "rewardRef": {
+            "item": "MEDICINE",
+            "quantity": 1
+          }
+        }
+      },
+      {
+        "id": "rest",
+        "label": "石壁の休息所",
+        "role": "EXPLORATION",
+        "siteId": "AUDIT_G_REST",
+        "row": 4,
+        "x": 35,
+        "next": [
+          "seal"
+        ],
+        "event": {
+          "kind": "RECOVERY",
+          "label": "石壁の休息所"
+        }
+      },
+      {
+        "id": "boss",
+        "label": "深淵執行者の検証用遭遇枠",
+        "role": "BOSS",
+        "siteId": "AUDIT_G_BOSS",
+        "row": 6,
+        "x": 65,
+        "next": [
+          "exit"
+        ],
+        "unlockCondition": {
+          "kind": "KEY",
+          "keyId": "G_SEAL"
+        },
+        "event": {
+          "kind": "BATTLE",
+          "encounterId": "AUDIT_G_BOSS"
+        }
+      },
+      {
+        "id": "exit",
+        "label": "帰還口",
+        "role": "EXIT",
+        "siteId": "AUDIT_G_EXIT",
+        "row": 9,
+        "x": 50,
+        "next": []
+      }
+    ],
+    "encounters": {
+      "AUDIT_G_BOSS": {
+        "id": "AUDIT_G_BOSS",
+        "speciesId": "NRS_WISP",
+        "rank": "ELITE",
+        "label": "深淵執行者の検証用遭遇枠"
+      }
+    }
+  }
+}

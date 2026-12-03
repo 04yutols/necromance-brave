@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BALANCED_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
@@ -190,7 +190,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
-    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_BALANCED_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);
@@ -247,7 +247,8 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
       await player.select('一覧のカテゴリ', { value: 'reserve' });
       await player.select('比較対象', { index: 1 });
       await expect(page.locator('.nc-prep-table')).toBeVisible();
-      await player.click(button(page, '出撃に加える'));
+      await expect(button(page, '出撃に加える')).toBeDisabled();
+      expect(decodeNecromanceSave(await durable(page)).ownership.ownedIds).toHaveLength(2);
       await player.recover();
     } else {
       await player.explore('board-canal');
@@ -277,7 +278,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     let guardianRecoveries=0;
     await player.explore('board-deepest');
     const allies = page.locator('[data-art-role="UNDEAD"] [data-companion-vitals]');
-    await expect(allies).toHaveCount(route.branch ? 2 : 1);
+    await expect(allies).toHaveCount(1);
     for (const vital of await allies.all()) await expect(vital).toContainText(/HP \d+/);
     while(await player.fight(true)==='DEFEAT'){
       expect(++guardianRecoveries,'Normal random starts must recover within two visible preparation attempts').toBeLessThanOrEqual(2);

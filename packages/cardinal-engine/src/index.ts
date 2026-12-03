@@ -110,6 +110,7 @@ export * from './execution/NecromanceFormRules.js';
 export * from './execution/NecromanceAuditRules.js';
 export * from './execution/NecromanceOpeningRules.js';
 export * from './execution/NecromanceOpeningBoardRules.js';
+export * from './execution/NecromanceOpeningGrowthRules.js';
 export * from './execution/NecromanceAreaBoardRules.js';
 export * from './story/NecromanceStoryContract.js';
 export * from './story/NecromanceStoryPackage.js';

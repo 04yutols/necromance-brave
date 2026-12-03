@@ -1,5 +1,7 @@
+import type { OpeningGrowthComparison } from '@necromance/cardinal-engine';
+import type { auditOpeningGrowthSeed } from './NecromanceOpeningBalanceFullAudit.js';
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
-import { canonicalJson, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { canonicalJson, NecromanceExecutionRules, OPENING_GROWTH_COMPARISON_VERSION } from '@necromance/cardinal-engine';
 import { OpeningBalanceCandidate, openingBalanceBaseline as baseline, type OpeningBalanceDiff } from '@necromance/core-runtime';
 import { auditOpeningBalance, openingBalanceGates, openingBalanceSeeds, openingBalanceWinRateInterval, type OpeningBalanceTrial } from './NecromanceOpeningBalanceAuditor.js';
 import { OpeningBalanceRouteCache, reachOpeningBalanceCheckpoints } from './NecromanceOpeningBalanceRoutes.js';
@@ -96,9 +98,9 @@ if (!isMainThread && parentPort) {
   });
 }
 
-function sendWork(worker: Worker, work: Work) {
-  return new Promise<Fragment>((resolve, reject) => {
-    function onMessage(result: { fragment?: Fragment; error?: string }) {
+function sendWork<T = Fragment>(worker: Worker, work: Work | { seed: number; growth: true; optimizer: true; diff: OpeningBalanceDiff }) {
+  return new Promise<T>((resolve, reject) => {
+    function onMessage(result: { fragment?: T; error?: string }) {
       worker.off('error', onError);
       worker.off('exit', onExit);
       if (result.fragment) resolve(result.fragment); else reject(new Error(result.error));
@@ -423,5 +425,110 @@ export async function optimizeOpeningBalance(raw: unknown, emit: (stage: string,
       ranked, anyPass: ranked.full.some(row => row.integrity && !row.regressions.length && !row.unmet.length) };
   } finally {
     await Promise.all(workers.map(worker => worker.terminate()));
+  }
+}
+
+type GrowthEvidence = ReturnType<typeof auditOpeningGrowthSeed>;
+const growthBands = {
+  A: { zero: [.55, .65], 'budget-max': null },
+  B: { zero: [.45, .55], 'budget-max': [.65, .75] },
+  C: { zero: [.45, .55], 'budget-max': [.65, .75] },
+  D: { zero: [.40, .50], 'budget-max': [.60, .70] },
+} as const;
+
+export function summarizeOpeningGrowthComparison(evidence: readonly GrowthEvidence[]) {
+  const trials = evidence.flatMap(row => row.trials);
+  type Trial = typeof trials[number];
+  const settled = (rows: Trial[]) => rows.filter(
+    (row): row is Extract<Trial, { metrics: unknown }> => 'metrics' in row && row.outcome !== null &&
+      ['VICTORY', 'DEFEAT', 'RETREAT'].includes(row.outcome),
+  );
+  const count = (rows: typeof trials) => {
+    const n = rows.length, wins = rows.filter(row => row.outcome === 'VICTORY').length;
+    return { n, wins, rate: n ? wins / n : null, interval: openingBalanceWinRateInterval(wins, n) };
+  };
+  const cells = (Object.keys(growthBands) as (keyof typeof growthBands)[]).flatMap(area =>
+    (['zero', 'budget-max'] as const).flatMap(gear => {
+      const band = growthBands[area][gear];
+      return ['skill', 'spam', 'reactive'].map(policy => {
+        const rows = trials.filter(row => row.area === area && row.gear === gear && row.policy === policy);
+        const decisions = settled(rows);
+        const result = count(decisions);
+        const gap = result.rate === null || !band ? null : result.rate - Math.min(band[1], Math.max(band[0], result.rate));
+        const strata = [0, 1, 2, 3].map(deployed => {
+          const group = decisions.filter(row => row.deployed === deployed);
+          const undead = group.reduce((sum, row) => sum + (row.metrics?.undeadDamageDealt ?? 0), 0);
+          const hero = group.reduce((sum, row) => sum + (row.metrics?.heroDamageDealt ?? 0), 0);
+          return { deployed, ...count(group), undead, hero, share: hero + undead ? undead / (hero + undead) : null };
+        });
+        const responses = decisions.flatMap(row => row.instrumentation?.responseTurns ?? []);
+        return { area, gear, policy, band, gap, ...result, strata,
+          reached: rows.filter(row => row.outcome !== 'UNREACHED').length,
+          legalResponseTurns: responses.filter(turn => turn.legalOperations.length).length,
+          chosenResponses: responses.filter(turn => turn.responded).length,
+          replayErrors: decisions.filter(row => !row.startReplay || !row.endReplay).length };
+      });
+    }));
+  const applicable = cells.filter(cell => cell.band !== null);
+  const skill = applicable.filter(cell => cell.policy === 'skill');
+  const spamAboveSkill = skill.filter(cell =>
+    (applicable.find(other => other.area === cell.area && other.gear === cell.gear && other.policy === 'spam')?.rate ?? 0)
+      > (cell.rate ?? 0)).map(({ area, gear }) => ({ area, gear }));
+  const failures = evidence.flatMap(row => row.routes.flatMap(route => route.failure ? [{ seed: row.seed, gear: route.gear, ...route.failure }] : []));
+  const score = [applicable.reduce((sum, cell) => sum + evidence.length - cell.n + cell.replayErrors, 0),
+    failures.length, spamAboveSkill.length, skill.reduce((sum, cell) => sum + Math.abs(cell.gap ?? 1), 0)] as const;
+  const pass = score.every(value => value === 0);
+  return { cells, spamAboveSkill, failures, score, pass };
+}
+
+export async function optimizeOpeningGrowthComparison(trainingSeeds: readonly number[], holdoutSeeds: readonly number[],
+  workers: number, emit: (stage: string, evidence: unknown) => void) {
+  if (trainingSeeds.length !== 8 || holdoutSeeds.length !== 32 ||
+      new Set([...trainingSeeds, ...holdoutSeeds]).size !== 40 ||
+      !Number.isInteger(workers) || workers < 1 || workers > 4) throw new Error('Invalid growth search cohorts or workers');
+  type Axes = Omit<OpeningGrowthComparison, 'version'>;
+  const allCompression = { heroHp: true, heroPatk: true, undeadPatk: true, linkAtk: true } as const;
+  const candidates = {
+    p0: {}, hp: { heroHp: true }, patk: { heroPatk: true }, hero: { heroHp: true, heroPatk: true },
+    individual: { undeadPatk: true }, link: { linkAtk: true }, compression: allCompression,
+    anchored: { curve: 'anchored' }, floor: { curve: 'floor' },
+    'anchored-bell': { curve: 'anchored', bellBonus: true }, 'floor-bell': { curve: 'floor', bellBonus: true },
+    'compression-anchored': { ...allCompression, curve: 'anchored' },
+    'compression-floor': { ...allCompression, curve: 'floor' },
+    'compression-floor-bell': { ...allCompression, curve: 'floor', bellBonus: true },
+  } as const satisfies Record<string, Axes>;
+  type Name = keyof typeof candidates;
+  const pool = Array.from({ length: workers }, () => new Worker(new URL('./NecromanceOpeningBalanceFullAudit.js', import.meta.url)));
+  const run = async (cohort: string, seeds: readonly number[], names: readonly Name[]) => {
+    const results = [];
+    for (const name of names) {
+      const candidate = new OpeningBalanceCandidate({ growth: { version: OPENING_GROWTH_COMPARISON_VERSION, ...candidates[name] } });
+      const evidence = await Promise.all(seeds.map((seed, index) => ({ seed, index })).reduce(
+        (queues, job) => { queues[job.index % workers].push(job.seed); return queues; },
+        pool.map(() => [] as number[]),
+      ).map(async (queue, index) => {
+        const rows = [];
+        for (const seed of queue) rows.push(await sendWork<GrowthEvidence>(pool[index],
+          { seed, growth: true, optimizer: true, diff: candidate.diff }));
+        return rows;
+      })).then(groups => groups.flat().sort((a, b) => seeds.indexOf(a.seed) - seeds.indexOf(b.seed)));
+      const result = { name, id: candidate.id, diff: candidate.diff, ...summarizeOpeningGrowthComparison(evidence) };
+      emit(cohort + '/' + name, { ...result, evidence });
+      results.push(result);
+    }
+    return results.sort((a, b) => {
+      for (const [i, score] of a.score.entries()) if (score !== b.score[i]) return score - b.score[i];
+      return a.name.localeCompare(b.name);
+    });
+  };
+  try {
+    const training = await run('training', trainingSeeds, Object.keys(candidates) as Name[]);
+    emit('training', training);
+    const reserved = [training.find(row => !row.pass)?.name, 'anchored-bell', 'compression-floor-bell', 'p0'] as const;
+    const finalists = [...new Set([...training.slice(0, 3).map(row => row.name), ...reserved.flatMap(name => name ? [name] : [])])];
+    const holdout = await run('holdout', holdoutSeeds, finalists);
+    return { trainingSeeds, holdoutSeeds, finalists, training, holdout };
+  } finally {
+    await Promise.all(pool.map(worker => worker.terminate()));
   }
 }

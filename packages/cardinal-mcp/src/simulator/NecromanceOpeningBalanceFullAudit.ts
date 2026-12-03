@@ -1,7 +1,9 @@
+import type { NecromanceSave } from '@necromance/core-runtime';
+import { runOpeningGrowthRoute, openingGrowthBossMatrix, type Area } from './NecromanceOpeningBalanceMatrix.js';
 import { isMainThread, parentPort } from 'node:worker_threads';
 import { performance } from 'node:perf_hooks';
-import { sha256 } from '@necromance/cardinal-engine';
-import { createOpeningBalanceSaveVerifier, OpeningBalanceCandidate } from '@necromance/core-runtime';
+import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { createNecromanceGame, applyNecromanceCommand, createOpeningBalanceSaveVerifier, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import type { OpeningBalanceDiff } from '@necromance/core-runtime';
 import {
   evaluateOpeningBalanceBattle, openingBalanceDistribution, openingBalanceSeeds, openingBalanceWinRateInterval,
@@ -10,7 +12,7 @@ import {
   expectedOpeningGrowth, openingAreas, openingBattleMatrix, reachOpeningBattleMatrix, runOpeningSegments,
 } from './NecromanceOpeningBalanceMatrix.js';
 import { openingBalancePolicies } from './NecromanceOpeningBalancePolicies.js';
-import { openingBalanceDigest } from './NecromanceOpeningBalanceRoutes.js';
+import { OpeningBalanceRun, openingBalanceDigest } from './NecromanceOpeningBalanceRoutes.js';
 
 const settled = new Set(['VICTORY', 'DEFEAT', 'RETREAT']);
 const upstreamLoss = /^Error: Route battle ended with (DEFEAT|RETREAT) at /;
@@ -286,8 +288,152 @@ export function summarizeOpeningMatrix(fragments: readonly Evidence[], requested
     passed: checks.every(c => c.status === 'PASS' || c.status === 'NOT_APPLICABLE') };
 }
 
-if (!isMainThread) {
-  parentPort!.on('message', (work: { seed: number; diff?: OpeningBalanceDiff }) => {
-    parentPort!.postMessage(auditOpeningMatrixSeed(work.seed, work.diff === undefined ? undefined : new OpeningBalanceCandidate(work.diff)));
+type GrowthRouteEvidence = ReturnType<typeof prepareGrowthRoutes>;
+const growthRouteCache = new Map<string, GrowthRouteEvidence>();
+const verifiedPrefixes = new WeakSet<NecromanceSave>();
+
+type GrowthAuditEdition = typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION;
+
+function prepareGrowthRoutes(seed: number, candidate: OpeningBalanceCandidate | undefined, singleUndead: boolean,
+  soloFinalD: boolean, stopAfterA: boolean, measureRoad: boolean, rulesetVersion: GrowthAuditEdition) {
+  const verify = createOpeningBalanceSaveVerifier(candidate);
+  const zeroOnly = stopAfterA || (soloFinalD && candidate?.diff.encounterScales !== undefined);
+  const gears = zeroOnly ? ['zero'] as const : ['zero', 'budget-max'] as const;
+  const routes = gears.map(gear => {
+    const starts = new Map<Area, { save: NecromanceSave; before: NecromanceSave }>();
+    const roadBattles: (Omit<ReturnType<typeof evaluateOpeningBalanceBattle>, 'end' | 'feel'> & { id: string })[] = [];
+    const observeRoadBattle = measureRoad ? (save: NecromanceSave, id: string) => {
+      if (id === 'NBO_ENCOUNTER_GUARDIAN') return;
+      const { outcome, error, metrics, instrumentation } = evaluateOpeningBalanceBattle(save, 'reactive', candidate, false, true);
+      roadBattles.push({ id, outcome, error, metrics, instrumentation });
+    } : undefined;
+    const onBoss = (save: NecromanceSave, area: Area, before: NecromanceSave) => {
+      starts.set(area, { save, before });
+      if (candidate?.diff.encounterScales && singleUndead && !stopAfterA) {
+        // Reuse verified prefixes for the route end and the boss branches.
+        verify(before, true);
+        verifiedPrefixes.add(before);
+      }
+    };
+    const route = runOpeningGrowthRoute(seed, gear, onBoss, candidate,
+      singleUndead, singleUndead ? save => sha256(verify(save, true)) === openingBalanceDigest(save) : undefined,
+      soloFinalD && gear === 'zero', stopAfterA, observeRoadBattle, rulesetVersion);
+    return { gear, starts, route: { ...route, ...(measureRoad && { roadBattles }) } };
   });
+  return { verify, routes };
+}
+
+function auditOpeningFirstWolf(seed: number, candidate: OpeningBalanceCandidate) {
+  const run = new OpeningBalanceRun(createNecromanceGame({
+    seed, worldId: 'OPENING_GROWTH_' + seed, rulesetVersion: NECROMANCE_OPENING_GROWTH_VERSION,
+  }, candidate), candidate, true);
+  run.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  run.step('wolf');
+  const start = run.save;
+  const verify = createOpeningBalanceSaveVerifier(candidate);
+  const startDigest = openingBalanceDigest(start);
+  const startReplay = sha256(verify(start, true)) === startDigest;
+  const trials = openingBalancePolicies.map(policy => {
+    const { end, outcome, error, metrics, instrumentation } = evaluateOpeningBalanceBattle(start, policy, candidate, false, true);
+    const endDigest = openingBalanceDigest(end);
+    return { policy, outcome, error, metrics, instrumentation, startReplay, endDigest,
+      endReplay: sha256(verify(end, false)) === endDigest,
+      branch: end.receipts.commands.slice(start.receipts.commands.length) };
+  });
+  return { seed, initial: start.receipts.initial, route: start.receipts.commands, startDigest, trials };
+}
+
+if (!isMainThread) {
+  parentPort!.on('message', (work: { seed: number; diff?: OpeningBalanceDiff; growth?: true; optimizer?: true; selectedCells?: string[]; singleUndead?: true; soloFinalD?: true; firstWolf?: true; stopAfterA?: true; rulesetVersion?: GrowthAuditEdition }) => {
+    try {
+      const candidate = work.diff === undefined ? undefined : new OpeningBalanceCandidate(work.diff);
+      const result = work.firstWolf ? auditOpeningFirstWolf(work.seed, candidate!) : work.growth ? auditOpeningGrowthSeed(work.seed, candidate, work.selectedCells, work.selectedCells !== undefined, work.singleUndead, work.soloFinalD, work.stopAfterA, work.rulesetVersion) : auditOpeningMatrixSeed(work.seed, candidate);
+      parentPort!.postMessage(work.optimizer ? { fragment: result } : result);
+    } catch (error) {
+      if (!work.optimizer) throw error;
+      parentPort!.postMessage({ error: String(error) });
+    }
+  });
+}
+
+export function auditOpeningGrowthSeed(seed: number, candidate?: OpeningBalanceCandidate, selectedCells?: readonly string[], cacheRoutes = false, singleUndead = false, soloFinalD = false, stopAfterA = false,
+  rulesetVersion: GrowthAuditEdition = NECROMANCE_OPENING_GROWTH_VERSION) {
+  const adopted = rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION;
+  if (adopted && candidate) throw new Error('Opening balance comparisons require the historical growth edition');
+  const checkDeployment = adopted || singleUndead;
+  const growth = candidate?.diff.growth;
+  const scaled = growth?.bossHpScaleBps !== undefined;
+  const routeCandidate = scaled ? (() => {
+    const { bossHpScaleBps, ...routeGrowth } = growth;
+    return new OpeningBalanceCandidate({ ...candidate!.diff, growth: routeGrowth });
+  })() : candidate;
+  const measureRoad = stopAfterA && selectedCells?.length === 0;
+  const cacheKey = rulesetVersion + '/' + seed + '/' + routeCandidate?.id + '/' + checkDeployment + '/' + soloFinalD + '/' + stopAfterA + '/' + measureRoad;
+  let prepared = cacheRoutes ? growthRouteCache.get(cacheKey) : undefined;
+  if (!prepared) {
+    prepared = prepareGrowthRoutes(seed, routeCandidate, checkDeployment, soloFinalD, stopAfterA, measureRoad, rulesetVersion);
+    if (cacheRoutes) {
+      if (growthRouteCache.size >= 12) growthRouteCache.delete(growthRouteCache.keys().next().value!);
+      growthRouteCache.set(cacheKey, prepared);
+    }
+  }
+  const trials = [];
+  const paired = new Map<Area, string>();
+  for (const { gear, starts, route } of prepared.routes) {
+    for (const spec of openingGrowthBossMatrix) {
+      if (selectedCells && !selectedCells.includes(spec.area + '/' + gear)) continue;
+      if (candidate && spec.area === 'A' && gear === 'budget-max') continue;
+      const checkpoint = starts.get(spec.area);
+      if (!checkpoint) {
+        for (const policy of openingBalancePolicies) trials.push({
+          area: spec.area, gear, policy, outcome: 'UNREACHED', reason: route.failure?.reason ?? 'Missing checkpoint',
+        });
+        continue;
+      }
+      const entry = checkpoint.save.receipts.commands.at(-1)!;
+      const save = scaled ? applyNecromanceCommand(checkpoint.before, entry, candidate).save : checkpoint.save;
+      if (scaled && !verifiedPrefixes.has(checkpoint.before)) {
+        prepared.verify(checkpoint.before, true);
+        verifiedPrefixes.add(checkpoint.before);
+      }
+      const verify = scaled && candidate ? prepared.verify.branch(candidate, checkpoint.before.receipts.commands.length) : prepared.verify;
+      const startDigest = openingBalanceDigest(save);
+      const startReplay = sha256(verify(save, true)) === startDigest;
+      const equipped = save.inventory.equipment ? Object.values(save.inventory.equipment.equipped)
+        .map(id => save.inventory.equipment!.items.find(item => item.id === id)!) : [];
+      const controls = openingBalanceDigest({
+        weapon: save.inventory.weapon, equipment: equipped.map(item => item.id),
+        party: save.combat!.participants.filter(participant => participant.role === 'UNDEAD').map(participant => participant.id),
+        growth: save.progression.hero, loadout: save.progression.training?.loadout, link: save.progression.linkAllocation,
+      });
+      if (gear === 'zero') paired.set(spec.area, controls);
+      const matchedControls = gear === 'zero' ? null : paired.has(spec.area) ? paired.get(spec.area) === controls : null;
+      const owned = save.ownership.ownedIds.length;
+      const deployed = save.combat!.participants.filter(participant => participant.role === 'UNDEAD').length;
+      for (const policy of openingBalancePolicies) {
+        const { end, outcome, error, metrics, instrumentation } = evaluateOpeningBalanceBattle(save, policy, candidate, false, true);
+        const endDigest = openingBalanceDigest(end);
+        const endReplay = sha256(verify(end, false)) === endDigest;
+        trials.push({
+          area: spec.area, gear, policy, outcome, error, metrics, instrumentation, startDigest, endDigest, startReplay, endReplay,
+          hero: save.progression.hero, owned, deployed, matchedControls, checkpointRevision: save.revision,
+          resources: save.combat!.participants.filter(participant => participant.role !== 'ENEMY').map(participant => ({
+            id: participant.id, ...save.inventory.resourcesByOwner[participant.id], maxHp: participant.stats.maxHp, maxSp: participant.stats.maxSp,
+          })),
+          wallet: save.inventory.wallet,
+          ...((candidate || adopted) && { timing: save.combat!.participants.map(({ role, stats, nextAt }) => ({ role, agi: stats.agi, nextAt })),
+            enemy: save.combat!.definition }),
+          ...((candidate?.diff.shopLadder || adopted) && {
+            shopCheckpoint: {
+              equipment: equipped,
+              hero: save.combat!.participants.find(participant => participant.role === 'PROTAGONIST')!.stats,
+            },
+          }),
+          equipped: equipped.map(({ id, slot, plusLevel }) => ({ id, slot, plusLevel })),
+          branch: end.receipts.commands.slice(save.receipts.commands.length),
+        });
+      }
+    }
+  }
+  return { seed, trials, routes: prepared.routes.map(({ route }) => route) };
 }

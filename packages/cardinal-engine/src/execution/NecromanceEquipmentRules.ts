@@ -1,3 +1,5 @@
+import { openingBalanceDefinition } from './NecromanceOpeningGrowthRules.js';
+import { openingGrowthIncrement, openingGrowthAttackLink, type OpeningGrowthComparison } from './NecromanceOpeningGrowthRules.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { NecromanceRules as Foundation, necromanceFail, necromanceInteger } from '../necromance/NecromanceRules.js';
 import type { NecromanceGrowth } from '../necromance/NecromanceTypes.js';
@@ -46,6 +48,7 @@ export interface NecromanceEquipmentItem {
   name: string;
   signaturePassive: 'COUNTER_BREAKER' | 'GALE_CHAIN' | 'TECTONIC_CRUSH' | 'SOUL_AEGIS' | 'ABYSS_WARD' | null;
   stats: NecromanceStats18;
+  equipmentClass?: 'WORN' | 'SHOP';
 }
 
 export type NecromanceEquippedLoadout = Record<NecromanceEquipmentSlot, string>;
@@ -166,13 +169,17 @@ export class NecromanceEquipmentRules {
     return Math.floor(70 * Math.pow(1.075, depth - 1) + 10 * depth);
   }
 
-  static scaleWithRarityAndPlus(base: number, rarity: WeaponRarity, plusLevel: number, commonStepBps?: number): number {
+  static scaleWithRarityAndPlus(base: number, rarity: WeaponRarity, plusLevel: number, commonStepBps?: number, shopComparison = false, equipmentClass?: NecromanceEquipmentItem['equipmentClass']): number {
     const rule = RARITY_RULES[rarity];
     if (!rule || !Number.isInteger(plusLevel) || plusLevel < 0 || plusLevel > rule.maxPlus) {
       necromanceFail('INVALID_EQUIPMENT_UPGRADE', 'plusLevel', 'EQUIP-01', 'Invalid rarity or plus level');
     }
-    const itemBase = Math.floor(base * rule.multBps / 10000);
-    return Math.floor(itemBase * (10000 + plusLevel * (rarity === 'COMMON' ? commonStepBps ?? rule.stepBps : rule.stepBps)) / 10000);
+    const { rareEpicBps, plusStepBps } = openingBalanceDefinition.equipment;
+    const multBps = (equipmentClass || shopComparison) && (rarity === 'RARE' || rarity === 'EPIC') ? rareEpicBps : rule.multBps;
+    const stepBps = equipmentClass || shopComparison && (rarity === 'COMMON' || rarity === 'MAGIC') ? plusStepBps :
+      rarity === 'COMMON' ? commonStepBps ?? rule.stepBps : rule.stepBps;
+    const itemBase = Math.floor(base * multBps / 10000);
+    return Math.floor(itemBase * (10000 + plusLevel * stepBps) / 10000);
   }
 
   static buildItem(params: {
@@ -182,14 +189,20 @@ export class NecromanceEquipmentRules {
     rarity: WeaponRarity;
     depth: number;
     plusLevel?: number;
-  }, commonStepBps?: number): NecromanceEquipmentItem {
-    const { id, slot, archetype, rarity, depth, plusLevel = 0 } = params;
+    baseScaleBps?: number;
+    worn?: boolean;
+    equipmentClass?: NecromanceEquipmentItem['equipmentClass'];
+  }, commonStepBps?: number, shopComparison = false): NecromanceEquipmentItem {
+    const { id, slot, archetype, rarity, depth, plusLevel = 0, equipmentClass } = params;
+    const { wornBaseBps, shopBaseBps } = openingBalanceDefinition.equipment;
+    const baseScaleBps = equipmentClass === 'WORN' ? wornBaseBps : equipmentClass === 'SHOP' ? shopBaseBps : params.baseScaleBps ?? 10000;
+    const worn = equipmentClass === 'WORN' || params.worn;
     if (!NECROMANCE_EQUIPMENT_SLOTS.includes(slot)) necromanceFail('INVALID_EQUIPMENT_SLOT', 'slot', 'EQUIP-01', 'Unknown equipment slot');
     if (!NECROMANCE_EQUIPMENT_ARCHETYPES.includes(archetype)) necromanceFail('INVALID_EQUIPMENT_ARCHETYPE', 'archetype', 'EQUIP-01', 'Unknown equipment archetype');
     Scaler.assertFloor(depth);
     const meta = ARCHETYPE_META[archetype];
     const w = (key: NecromanceStatKey18) => meta.weights[key] ?? 10000;
-    const scale = (base: number, key: NecromanceStatKey18) => this.scaleWithRarityAndPlus(scaleBps(base, w(key)), rarity, plusLevel, commonStepBps);
+    const scale = (base: number, key: NecromanceStatKey18) => this.scaleWithRarityAndPlus(scaleBps(scaleBps(base, w(key)), baseScaleBps), rarity, plusLevel, commonStepBps, shopComparison, equipmentClass);
 
     const wAtk = Scaler.getWeaponBaseAtk(depth);
     const aHp = this.armorTotalBaseHp(depth);
@@ -230,7 +243,7 @@ export class NecromanceEquipmentRules {
     } else if (slot === 'ACCESSORY') {
       stats.mdef = scale(Math.floor(aDef * 0.15), 'mdef');
       stats.maxSp = scale(10 + tier * 4, 'maxSp');
-      stats.spRegen = Math.max(1, scale(2 + Math.floor(tier / 2), 'spRegen'));
+      stats.spRegen = Math.max(scaleBps(1, baseScaleBps), scale(2 + Math.floor(tier / 2), 'spRegen'));
       stats.matk = scale(Math.floor(wAtk * 0.18), 'matk');
       stats.ailmentResBps = Math.min(3500, scale(600 + tier * 140, 'ailmentResBps'));
       stats.linkHpBps = scale(Math.floor(wAtk * 3), 'linkHpBps');
@@ -239,7 +252,7 @@ export class NecromanceEquipmentRules {
     }
 
     const rarityPrefix = rarity === 'FLOOR_UNIQUE' ? `第${depth}層秘宝・` : rarity === 'RARE' || rarity === 'EPIC' ? '精錬・' : '';
-    const name = `${rarityPrefix}${meta.label}の${SLOT_LABELS[slot]}`;
+    const name = `${worn ? '型落ち・' : ''}${rarityPrefix}${meta.label}の${SLOT_LABELS[slot]}`;
     return {
       id,
       slot,
@@ -250,10 +263,11 @@ export class NecromanceEquipmentRules {
       name,
       signaturePassive: rarity === 'FLOOR_UNIQUE' ? meta.signature : null,
       stats,
+      ...(equipmentClass && { equipmentClass }),
     };
   }
 
-  static starterSet(worldId: string, depth = 1): { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout } {
+  static starterSet(worldId: string, depth = 1, wornComparison = false, equipmentClass?: NecromanceEquipmentItem['equipmentClass']): { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout } {
     const items = NECROMANCE_EQUIPMENT_SLOTS.map(slot =>
       this.buildItem({
         id: `N_equip_${sha256(canonicalJson([worldId, 'STARTER', slot, depth])).slice(0, 24)}`,
@@ -262,8 +276,15 @@ export class NecromanceEquipmentRules {
         rarity: 'COMMON',
         depth,
         plusLevel: 0,
+        equipmentClass,
       })
     );
+    if (wornComparison) {
+      for (const item of items) {
+        item.name = '型落ち・' + item.name;
+        for (const key of NECROMANCE_STAT_KEYS_18) item.stats[key] = scaleBps(item.stats[key], 1250);
+      }
+    }
     const equipped = Object.fromEntries(items.map(item => [item.slot, item.id])) as NecromanceEquippedLoadout;
     return { items, equipped };
   }
@@ -299,7 +320,8 @@ export class NecromanceEquipmentRules {
   static heroStats18(
     growth: { hero: NecromanceGrowth; necromancy: NecromanceGrowth },
     equippedItems: NecromanceEquipmentItem[],
-    linkAllocation?: NecromanceLinkAllocation
+    linkAllocation?: NecromanceLinkAllocation,
+    comparison?: OpeningGrowthComparison
   ): NecromanceStats18 {
     Foundation.assertGrowth(growth.hero, 'growth.hero');
     Foundation.assertGrowth(growth.necromancy, 'growth.necromancy');
@@ -310,13 +332,14 @@ export class NecromanceEquipmentRules {
     const weaponDepth = equippedItems.find(i => i.slot === 'WEAPON')?.depth ?? 1;
     const base6 = Foundation.heroStats(growth.hero.level, weaponDepth);
     const baseWithoutWeaponAtk = base6.atk - Scaler.getWeaponBaseAtk(weaponDepth);
+    const lv1 = comparison ? Foundation.heroStats(1, weaponDepth) : base6;
     const necroBase = Foundation.heroStats(growth.necromancy.level, 1);
 
     const total = emptyStats18();
-    total.maxHp = base6.maxHp;
+    total.maxHp = (comparison?.heroHp || comparison?.heroHpIncrementBps) ? openingGrowthIncrement(lv1.maxHp, base6.maxHp, comparison.heroHpIncrementBps) : base6.maxHp;
     total.maxSp = base6.maxSp + (growth.necromancy.level - 1) * 2;
     total.spRegen = 6;
-    total.patk = baseWithoutWeaponAtk;
+    total.patk = comparison?.heroPatk ? openingGrowthIncrement(lv1.atk, base6.atk) - Scaler.getWeaponBaseAtk(weaponDepth) : baseWithoutWeaponAtk;
     total.matk = necroBase.atk - Scaler.getWeaponBaseAtk(1) + growth.necromancy.level * 4;
     total.critRateBps = necromanceEquipmentTuning.baseCritRateBps + Math.min(1500, growth.hero.level * 15);
     total.critMultBps = necromanceEquipmentTuning.baseCritMultBps;
@@ -330,6 +353,7 @@ export class NecromanceEquipmentRules {
     total.heavyResBps = 0;
     total.linkHpBps = alloc.hpPoints * necromanceEquipmentTuning.linkPointBps.hp;
     total.linkAtkBps = alloc.atkPoints * necromanceEquipmentTuning.linkPointBps.atk;
+    if (comparison?.linkAtk) total.linkAtkBps = openingGrowthAttackLink(total.linkAtkBps);
     total.linkDefBps = alloc.defPoints * necromanceEquipmentTuning.linkPointBps.def;
 
     for (const item of equippedItems) {
@@ -347,11 +371,15 @@ export class NecromanceEquipmentRules {
     speciesId: string,
     individualLevel: number,
     necromancyLevel: number,
-    heroStats: NecromanceStats18
+    heroStats: NecromanceStats18,
+    comparison?: OpeningGrowthComparison
   ) {
     const legacy = Foundation.undeadStats(speciesId, individualLevel, necromancyLevel);
     const effectiveMaxHp = Math.floor(legacy.base.maxHp * (10000 + heroStats.linkHpBps) / 10000);
-    const effectiveAtk = Math.floor(legacy.base.atk * (10000 + heroStats.linkAtkBps) / 10000);
+    const baseAtk = comparison?.undeadPatk
+      ? openingGrowthIncrement(Foundation.undeadStats(speciesId, 1, necromancyLevel).base.atk, legacy.base.atk)
+      : legacy.base.atk;
+    const effectiveAtk = Math.floor(baseAtk * (10000 + heroStats.linkAtkBps) / 10000);
     const effectiveDef = Math.floor(legacy.base.def * (10000 + heroStats.linkDefBps) / 10000);
     const stats18: NecromanceStats18 = {
       ...emptyStats18(),
@@ -359,7 +387,7 @@ export class NecromanceEquipmentRules {
       maxSp: legacy.effective.maxSp,
       spRegen: 6,
       patk: effectiveAtk,
-      matk: effectiveAtk,
+      matk: Math.floor(legacy.base.atk * (10000 + heroStats.linkAtkBps) / 10000),
       critRateBps: 500,
       critMultBps: 15000,
       pdef: effectiveDef,
@@ -372,7 +400,7 @@ export class NecromanceEquipmentRules {
       heavyResBps: Math.min(necromanceEquipmentTuning.maxHeavyResBps, heroStats.heavyResBps),
     };
     return {
-      base: legacy.base,
+      base: { ...legacy.base, atk: baseAtk },
       linkBps: { maxHp: heroStats.linkHpBps, maxSp: 0, atk: heroStats.linkAtkBps, def: heroStats.linkDefBps, agi: 0, dex: 0 },
       effective: { maxHp: effectiveMaxHp, maxSp: legacy.effective.maxSp, atk: effectiveAtk, def: effectiveDef, agi: legacy.effective.agi, dex: legacy.effective.dex },
       stats18,

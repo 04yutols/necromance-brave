@@ -1,3 +1,5 @@
+import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '../index.js';
+import { canUpgradeNecromanceCampaign, resolveOpeningGrowthReward, verifyOpeningGrowthBudgets, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NecromanceFoundation as F, NecromanceRules as R, NecromanceExecutionRules, NECROMANCE_EXECUTION_REGISTRY, NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION, parseNecromanceFoundationIntent, CardinalFloorScaler as S, CardinalMonsterAndSoulGenerator as OldGenerator, canonicalJson, sha256, SyllableNameGenerator, config, chooseNecromanceAutonomy, necromanceSilhouette } from '../index.js';
@@ -300,12 +302,14 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     assert.equal(binding.rulesDigest, expectedRulesDigest, `${version} rulesDigest`);
   }
   const newVersions = [
+    NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
     NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
+    NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION,
   ];
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BALANCED_VERSION);
   assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).length, Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {
     const binding = NecromanceExecutionRules.binding(version);
@@ -319,6 +323,10 @@ test('version-gated species and ability validation aligns with foundationSnapsho
   const newSpecies = ['NRS_SLIME', 'NRS_SKELETON', 'NRS_ARMOR'];
   const newAbilities = ['NRA_ADHERE', 'NRA_BONE_STRIKE', 'NRA_AEGIS'];
   const newVersions = new Set<string>([
+    NECROMANCE_OPENING_GROWTH_VERSION,
+    NECROMANCE_CAMPAIGN_GROWTH_VERSION,
+    NECROMANCE_EQUIPMENT_GROWTH_VERSION,
+    NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
@@ -348,4 +356,19 @@ test('version-gated species and ability validation aligns with foundationSnapsho
       }
     }
   }
+});
+
+test('P0 binds a separate edition and reconciles the published growth budgets', () => {
+  const versions = [NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION];
+  assert.equal(new Set(versions.map(version => NecromanceExecutionRules.binding(version).rulesDigest)).size, 3);
+  assert.equal(canUpgradeNecromanceCampaign(versions[1], versions[2]), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, versions[2]), false);
+  assert.equal(canUpgradeNecromanceCampaign(versions[2], NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION), false);
+  assert.equal(resolveOpeningGrowthReward('NBO_ENCOUNTER_GUARDIAN', false), 180);
+  assert.equal(resolveOpeningGrowthReward('NBO_ENCOUNTER_GUARDIAN', true), 140);
+  assert.equal(resolveOpeningGrowthReward('NBO_ENCOUNTER_CANAL_RESCUE', false), 40);
+  assert.equal(resolveOpeningGrowthReward('NBO_ENCOUNTER_CANAL_RESCUE', true), 0);
+  assert.throws(() => resolveOpeningGrowthReward('UNKNOWN', false), /Unknown opening growth encounter/);
+  assert.deepEqual(verifyOpeningGrowthBudgets().map(({ beforeLast, last }) => [beforeLast, last]),
+    [[680, 1000], [1325, 1500], [1900, 2100], [2380, 2580]]);
 });

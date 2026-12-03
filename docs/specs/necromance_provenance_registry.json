@@ -52,6 +52,7 @@
         "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceFormRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceOpeningBoardRules.ts",
+        "packages/cardinal-engine/src/execution/NecromanceOpeningGrowthRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceRegionalRules.ts",
         "packages/cardinal-engine/src/experience/QuestExperienceAnalyzer.ts",
@@ -625,6 +626,8 @@
     "scripts/audit-necromance-legacy-ledger.mjs",
     "scripts/audit-necromance-mcp.mjs",
     "scripts/audit-necromance-opening-balance.mjs",
+    "scripts/create-necromance-area.mjs",
+    "scripts/audit-necromance-opening-growth.mjs",
     "scripts/audit-necromance-opening-matrix.mjs",
     "docs/design/necromance-reframe/opening-balance-audit-seeds.json",
     "scripts/optimize-necromance-opening-balance.mjs",
@@ -740,7 +743,10 @@
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/map-01/run/map-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/field-01/run/field-check.cjs",
     "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-21/ur-09/story-01/run/story-check.cjs",
-    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/run/world-check.cjs"
+    "docs/design/necromance-reframe/evidence/ui-renewal-2026-11-22/ur-09/world-01/run/world-check.cjs",
+    "docs/design/necromance-reframe/development-area-boards/OVERNIGHT_E.json",
+    "docs/design/necromance-reframe/development-area-boards/OVERNIGHT_F.json",
+    "docs/design/necromance-reframe/development-area-boards/OVERNIGHT_G.json"
   ],
   "originals": [
     {

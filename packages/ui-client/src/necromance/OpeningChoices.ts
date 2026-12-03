@@ -101,7 +101,7 @@ const errors: Record<string, string> = {
   RECOVERY_REQUIRED: '出発する前に主人公を回復してください。',
   GROWTH_REQUIRED: '勇者と死霊術の両方が Lv.' + necromanceCombatTuning.learnedMinimumLevel + ' に達すると学べます。',
   ACQUISITION_CHOICE_REQUIRED: '先に残された身体の扱いを選んでください。',
-  INVALID_FORMATION: '出撃できる死霊は3体までです。',
+  INVALID_FORMATION: '出撃枠の上限を超えています。',
   RETURN_ROUTE_UNKNOWN: '拠点へ続く帰還経路を確かめてください。',
   OPENING_REQUEST_REQUIRES_BASE: '拠点で依頼を受注できます。',
   OPENING_REQUEST_UNAVAILABLE: '今はこの依頼を受注できません。',

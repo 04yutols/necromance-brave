@@ -36,6 +36,14 @@ export const NECROMANCE_FACTIONS_BELL_TOWER_VERSION = 'NB-WORLD-FACTIONS-1.4.0';
 export const NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION = 'NB-CAMPAIGN-ENTRY-1.16.0';
 export const NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION = 'NB-EQUIPMENT-1.5.0';
 export const NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION = 'NB-WORLD-FACTIONS-1.5.0';
+export const NECROMANCE_CAMPAIGN_GROWTH_VERSION = 'NB-CAMPAIGN-ENTRY-1.17.0';
+export const NECROMANCE_CAMPAIGN_BALANCED_VERSION = 'NB-CAMPAIGN-ENTRY-1.18.0';
+export const NECROMANCE_EQUIPMENT_GROWTH_VERSION = 'NB-EQUIPMENT-1.6.0';
+export const NECROMANCE_EQUIPMENT_BALANCED_VERSION = 'NB-EQUIPMENT-1.7.0';
+export const hasNecromanceBalancedCampaign = (version: string) =>
+  version === NECROMANCE_CAMPAIGN_BALANCED_VERSION || version === NECROMANCE_EQUIPMENT_BALANCED_VERSION;
+export const hasNecromanceCampaignGrowth = (version: string) =>
+  version === NECROMANCE_CAMPAIGN_GROWTH_VERSION || version === NECROMANCE_EQUIPMENT_GROWTH_VERSION || hasNecromanceBalancedCampaign(version);
 const awakeningBaseVersions: ReadonlyMap<string, string> = new Map([
   [NECROMANCE_CAMPAIGN_AWAKENING_VERSION, NECROMANCE_CAMPAIGN_COMMANDER_VERSION],
   [NECROMANCE_EQUIPMENT_AWAKENING_VERSION, NECROMANCE_EQUIPMENT_VERSION],
@@ -58,7 +66,11 @@ const bellTowerBaseVersions: ReadonlyMap<string, string> = new Map([
 ]);
 const monsterVarietyBaseVersions: ReadonlyMap<string, string> = new Map([
   [NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION],
+  [NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION],
+  [NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION],
   [NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION],
+  [NECROMANCE_EQUIPMENT_GROWTH_VERSION, NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION],
+  [NECROMANCE_EQUIPMENT_BALANCED_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION],
   [NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION],
 ]);
 export const hasNecromanceMonsterVarietyCampaign = (version: string) => monsterVarietyBaseVersions.has(version);
@@ -74,7 +86,7 @@ export const hasNecromanceWorldFactions = (version: string) =>
   version === NECROMANCE_FACTIONS_CYCLE_VERSION || version === NECROMANCE_FACTIONS_GUARDHOUSE_VERSION ||
   version === NECROMANCE_FACTIONS_BELL_TOWER_VERSION || version === NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION;
 export const hasNecromanceEquipmentSystem = (version: string) =>
-  version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_EQUIPMENT_AWAKENING_VERSION ||
+  version === NECROMANCE_EQUIPMENT_BALANCED_VERSION || version === NECROMANCE_EQUIPMENT_GROWTH_VERSION || version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_EQUIPMENT_AWAKENING_VERSION ||
   version === NECROMANCE_EQUIPMENT_CYCLE_VERSION || version === NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION ||
   version === NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION || version === NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION || hasNecromanceWorldFactions(version);
 
@@ -287,6 +299,12 @@ export function supportsNecromanceCampaignStage(version: string, stage: string) 
   return Boolean(current && required && current.level >= required.level);
 }
 export function canUpgradeNecromanceCampaign(from: string, to: string) {
+  if (hasNecromanceBalancedCampaign(from) || hasNecromanceBalancedCampaign(to)) {
+    return from === NECROMANCE_CAMPAIGN_BALANCED_VERSION && to === NECROMANCE_EQUIPMENT_BALANCED_VERSION;
+  }
+  if (hasNecromanceCampaignGrowth(from) || hasNecromanceCampaignGrowth(to)) {
+    return from === NECROMANCE_CAMPAIGN_GROWTH_VERSION && to === NECROMANCE_EQUIPMENT_GROWTH_VERSION;
+  }
   return from !== to && supportsNecromanceCampaignStage(to, from);
 }
 export function necromanceCampaignTravel(version: string) {
