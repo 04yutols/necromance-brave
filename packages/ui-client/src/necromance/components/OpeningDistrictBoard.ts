@@ -42,7 +42,9 @@ export function openingDistrictBoard(
   const isSluice = board.areaId === 'OLD_SLUICE';
   const isGuardhouse = board.areaId === 'OLD_TOWN_GUARDHOUSE';
   const isBellTower = board.areaId === 'BELL_TOWER_RUINS';
-  const tileX = (x: number) => isBellTower ? Math.max(15, Math.min(85, x)) : x;
+  const isBarracks = board.areaId === 'COLLAPSED_BARRACKS';
+  const isOssuary = board.areaId === 'INNER_OSSUARY';
+  const tileX = (x: number) => (isBellTower || isBarracks || isOssuary) ? Math.max(15, Math.min(85, x)) : x;
   const remainingClues = Math.max(0, board.requiredClues - board.clues.length);
   const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
@@ -58,17 +60,19 @@ export function openingDistrictBoard(
     const open = tile.status === 'open';
     const tag = open ? 'button' : 'div';
     const unknown = tile.kind === 'UNKNOWN';
-    const special = tile.request ? 'request' : tile.id === 'deepest' || tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss' || tile.id === 'c_boss' ? 'boss' : '';
+    const special = tile.request ? 'request' : tile.id === 'deepest' || tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss' || tile.id === 'c_boss' || tile.id === 'barracks_boss' || tile.id === 'ossuary_boss' ? 'boss' : '';
     const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue) && board.unlocked);
     const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
     const kind = pickup || (tile.id === 'c_boss' && tile.kind === 'BATTLE' ? '中ボス戦' :
-      (tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss') && tile.kind === 'BATTLE' ? 'ボス戦' : eventLabel[tile.kind]);
+      (tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss' || tile.id === 'barracks_boss' || tile.id === 'ossuary_boss') && tile.kind === 'BATTLE' ? 'ボス戦' : eventLabel[tile.kind]);
     const fork = open && tile.next.length > 1;
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
     const visibleHint = denseBranches && tile.compact && tile.status !== 'current' ? kind : hint;
     const lockNote = tile.locked
-      ? (tile.id === 'c_boss' ? `・未開放（鐘の銘板 ${board.clues.length} / ${board.requiredClues}、残り${remainingClues}枚）` : '・施錠中（裏口の鍵が必要）')
+      ? (tile.id === 'c_boss' ? `・未開放（鐘の銘板 ${board.clues.length} / ${board.requiredClues}、残り${remainingClues}枚）`
+        : (tile.id === 'barracks_boss' || tile.id === 'ossuary_boss') ? `・未開放（手掛かり ${board.clues.length} / ${board.requiredClues}、残り${remainingClues}件）`
+        : '・施錠中（裏口の鍵が必要）')
       : '';
     const unknownLabel = (tile.explored ? '再調査の区画' : '未開拓の区画') +
       (special === 'request' ? '・依頼' : special === 'boss' ? '・最奥' : '') +
@@ -83,7 +87,11 @@ export function openingDistrictBoard(
   }).join('');
   const current = board.current && byId.get(board.current);
   const growthGate = 'growthGate' in board ? board.growthGate : undefined;
-  const status = isBellTower
+  const status = isOssuary
+    ? (board.cleared ? '王都内郭の納骨路を突破' : board.unlocked ? `最奥開放 · 手掛かり ${board.clues.length} / ${board.requiredClues}` : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}（残り ${remainingClues}）`)
+    : isBarracks
+      ? (board.cleared ? '崩れた兵舎を突破' : board.unlocked ? `最奥開放 · 手掛かり ${board.clues.length} / ${board.requiredClues}` : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}（残り ${remainingClues}）`)
+      : isBellTower
     ? (board.cleared ? '鐘楼跡（仮）を突破' : board.unlocked ? `頂上開放 · 銘板 ${board.clues.length} / ${board.requiredClues}` : `鐘の銘板 ${board.clues.length} / ${board.requiredClues}（残り ${remainingClues}）`)
     : isGuardhouse
       ? (board.cleared ? '旧市街の番所（仮）を突破' : '戦ったあとで進路を選ぶ')
@@ -106,6 +114,20 @@ export function openingDistrictBoard(
     board.restoredHp !== undefined ? (board.restoredHp ? `HPが${board.restoredHp}回復した。` : 'HPは満タンです。') :
     current && current.kind === 'SUPPLIES' ? '回収済み。' : '';
   const guidance = paused ? '<p>冒険を再開すると進めます。</p>' :
+    isOssuary ? (
+      board.current === 'ossuary_boss' && board.next.includes('ossuary_exit')
+        ? '<p>王都内郭の納骨路を突破しました。帰還口から拠点へ戻れます。</p>'
+        : board.next.includes('ossuary_boss')
+          ? '<p>納骨路の重殻蟲へ挑むか、帰還口から拠点へ戻るかを選べます。</p>'
+          : ''
+    ) :
+    isBarracks ? (
+      board.current === 'barracks_boss' && board.next.includes('barracks_exit')
+        ? '<p>崩れた兵舎を突破しました。帰還口から拠点へ戻れます。</p>'
+        : board.next.includes('barracks_boss')
+          ? '<p>兵舎の骸骨隊長へ挑むか、帰還口から拠点へ戻るかを選べます。</p>'
+          : ''
+    ) :
     isBellTower ? (
       board.current === 'c_boss' && board.next.includes('c_exit')
         ? '<p>鐘楼跡（仮）の中ボスを撃破しました。帰還口から拠点へ戻れます。</p>'

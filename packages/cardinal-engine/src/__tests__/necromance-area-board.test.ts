@@ -3,13 +3,17 @@ import assert from 'node:assert/strict';
 import {
   NECROMANCE_AREA_BOARD_CONTRACT_VERSION,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
+  NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+  NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
   getAreaBoardContractSnapshot,
   necromanceBellTowerRuinsBoardDefinition,
+  necromanceCollapsedBarracksBoardDefinition,
   necromanceCollapsedRoadBoardDefinition,
+  necromanceInnerOssuaryBoardDefinition,
   necromanceOldSluiceBoardDefinitionV1,
   necromanceOldSluiceBoardDefinitionV2,
   necromanceOldTownGuardhouseBoardDefinition,
@@ -137,7 +141,41 @@ test('collapsed road separates base, exploration and request tile counts without
   });
   assert.equal(report.maxExplorationTilesInSingleSortie, 4);
   const snapshot = getAreaBoardContractSnapshot();
-  assert.equal(snapshot.registeredBoards.length, 5);
+  assert.equal(snapshot.registeredBoards.length, 7);
+});
+
+test('collapsed barracks (E) and inner ossuary (F) pass STANDARD_AREA validation with expected tile counts and branching', () => {
+  const barracks = validateNecromanceAreaBoard(necromanceCollapsedBarracksBoardDefinition, 'STANDARD_AREA');
+  assert.equal(barracks.valid, true, JSON.stringify(barracks.diagnostics));
+  assert.equal(barracks.areaId, 'COLLAPSED_BARRACKS');
+  assert.equal(barracks.boardVersion, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION);
+  assert.deepEqual(barracks.counts, {
+    totalTiles: 14,
+    baseTiles: 14,
+    explorationTiles: 11,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 0,
+  });
+  assert.equal(barracks.mandatoryBattlesBeforeBoss.bypassable, false);
+  assert.deepEqual(barracks.consecutiveQuietPassThroughs, []);
+
+  const ossuary = validateNecromanceAreaBoard(necromanceInnerOssuaryBoardDefinition, 'STANDARD_AREA');
+  assert.equal(ossuary.valid, true, JSON.stringify(ossuary.diagnostics));
+  assert.equal(ossuary.areaId, 'INNER_OSSUARY');
+  assert.equal(ossuary.boardVersion, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION);
+  assert.deepEqual(ossuary.counts, {
+    totalTiles: 15,
+    baseTiles: 15,
+    explorationTiles: 12,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 0,
+  });
+  assert.equal(ossuary.mandatoryBattlesBeforeBoss.bypassable, false);
+  assert.deepEqual(ossuary.consecutiveQuietPassThroughs, []);
 });
 
 test('validator rejects structural errors: duplicate ID, undefined neighbor, isolated tile, unreachable exit, key self-lock, bypassable battle and consecutive quiet tiles', () => {

@@ -1,11 +1,15 @@
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
 import {
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
+  NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+  NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   necromanceBellTowerRuinsAreaRules,
+  necromanceCollapsedBarracksAreaRules,
   necromanceDistrictDiscoveryRules,
+  necromanceInnerOssuaryAreaRules,
   necromanceOldSluiceAreaRules,
   necromanceOldSluiceAreaRulesV2,
   necromanceOldTownGuardhouseAreaRules,
@@ -1121,6 +1125,76 @@ export const necromanceBellTowerRuinsBoardDefinition: AreaBoardDefinition = {
   encounters: necromanceBellTowerRuinsAreaRules.encounters,
 };
 
+export const necromanceCollapsedBarracksBoardDefinition: AreaBoardDefinition = {
+  areaId: necromanceCollapsedBarracksAreaRules.id,
+  boardVersion: NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+  label: necromanceCollapsedBarracksAreaRules.label,
+  depth: 1,
+  entrySiteId: necromanceCollapsedBarracksAreaRules.entrySiteId,
+  requiresFact: necromanceCollapsedBarracksAreaRules.requiresFact,
+  requiredClues: necromanceCollapsedBarracksAreaRules.requiredClues,
+  bossDefeatReturnsToExit: true,
+  tiles: Object.entries(necromanceCollapsedBarracksAreaRules.tiles).map(([id, tile]) => {
+    const role: AreaBoardTileRole =
+      id === necromanceCollapsedBarracksAreaRules.entryTileId ? 'ENTRY' :
+      id === necromanceCollapsedBarracksAreaRules.exitTileId ? 'EXIT' :
+      id === necromanceCollapsedBarracksAreaRules.bossTileId ? 'BOSS' : 'EXPLORATION';
+    const event = toAreaBoardEvent(
+      (necromanceCollapsedBarracksAreaRules.events as Partial<Record<string, OpeningDistrictEvent>>)[id],
+      (necromanceCollapsedBarracksAreaRules.supplies as Partial<Record<string, AreaBoardSupplyRewardRef>>)[id],
+    );
+    return {
+      id,
+      label: tile.label,
+      role,
+      siteId: tile.siteId,
+      row: tile.row,
+      x: tile.x,
+      next: [...tile.next],
+      ...('unlockCondition' in tile && tile.unlockCondition ? { unlockCondition: tile.unlockCondition } : {}),
+      ...('grantsClue' in tile && tile.grantsClue ? { grantsClue: tile.grantsClue } : {}),
+      ...('requiredBattle' in tile && tile.requiredBattle ? { requiredBattle: true } : {}),
+      ...(event ? { event } : {}),
+    } satisfies AreaBoardTileDefinition;
+  }),
+  encounters: necromanceCollapsedBarracksAreaRules.encounters,
+};
+
+export const necromanceInnerOssuaryBoardDefinition: AreaBoardDefinition = {
+  areaId: necromanceInnerOssuaryAreaRules.id,
+  boardVersion: NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
+  label: necromanceInnerOssuaryAreaRules.label,
+  depth: 1,
+  entrySiteId: necromanceInnerOssuaryAreaRules.entrySiteId,
+  requiresFact: necromanceInnerOssuaryAreaRules.requiresFact,
+  requiredClues: necromanceInnerOssuaryAreaRules.requiredClues,
+  bossDefeatReturnsToExit: true,
+  tiles: Object.entries(necromanceInnerOssuaryAreaRules.tiles).map(([id, tile]) => {
+    const role: AreaBoardTileRole =
+      id === necromanceInnerOssuaryAreaRules.entryTileId ? 'ENTRY' :
+      id === necromanceInnerOssuaryAreaRules.exitTileId ? 'EXIT' :
+      id === necromanceInnerOssuaryAreaRules.bossTileId ? 'BOSS' : 'EXPLORATION';
+    const event = toAreaBoardEvent(
+      (necromanceInnerOssuaryAreaRules.events as Partial<Record<string, OpeningDistrictEvent>>)[id],
+      (necromanceInnerOssuaryAreaRules.supplies as Partial<Record<string, AreaBoardSupplyRewardRef>>)[id],
+    );
+    return {
+      id,
+      label: tile.label,
+      role,
+      siteId: tile.siteId,
+      row: tile.row,
+      x: tile.x,
+      next: [...tile.next],
+      ...('unlockCondition' in tile && tile.unlockCondition ? { unlockCondition: tile.unlockCondition } : {}),
+      ...('grantsClue' in tile && tile.grantsClue ? { grantsClue: tile.grantsClue } : {}),
+      ...('requiredBattle' in tile && tile.requiredBattle ? { requiredBattle: true } : {}),
+      ...(event ? { event } : {}),
+    } satisfies AreaBoardTileDefinition;
+  }),
+  encounters: necromanceInnerOssuaryAreaRules.encounters,
+};
+
 export function getRegisteredAreaBoardDefinitions(): readonly AreaBoardDefinition[] {
   return structuredClone([
     necromanceCollapsedRoadBoardDefinition,
@@ -1128,6 +1202,8 @@ export function getRegisteredAreaBoardDefinitions(): readonly AreaBoardDefinitio
     necromanceOldSluiceBoardDefinitionV2,
     necromanceOldTownGuardhouseBoardDefinition,
     necromanceBellTowerRuinsBoardDefinition,
+    necromanceCollapsedBarracksBoardDefinition,
+    necromanceInnerOssuaryBoardDefinition,
   ]);
 }
 
@@ -1142,6 +1218,8 @@ export function getAreaBoardContractSnapshot() {
       necromanceOldSluiceBoardDefinitionV2,
       necromanceOldTownGuardhouseBoardDefinition,
       necromanceBellTowerRuinsBoardDefinition,
+      necromanceCollapsedBarracksBoardDefinition,
+      necromanceInnerOssuaryBoardDefinition,
     ],
   });
 }

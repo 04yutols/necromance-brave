@@ -1,5 +1,5 @@
 import type { NecromanceSave } from '@necromance/core-runtime';
-import { runOpeningGrowthRoute, openingGrowthBossMatrix, type Area } from './NecromanceOpeningBalanceMatrix.js';
+import { runOpeningGrowthRoute, openingGrowthBossMatrix, type Area, type GrowthRouteArea } from './NecromanceOpeningBalanceMatrix.js';
 import { isMainThread, parentPort } from 'node:worker_threads';
 import { performance } from 'node:perf_hooks';
 import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, sha256 } from '@necromance/cardinal-engine';
@@ -300,14 +300,14 @@ function prepareGrowthRoutes(seed: number, candidate: OpeningBalanceCandidate | 
   const zeroOnly = stopAfterA || (soloFinalD && candidate?.diff.encounterScales !== undefined);
   const gears = zeroOnly ? ['zero'] as const : ['zero', 'budget-max'] as const;
   const routes = gears.map(gear => {
-    const starts = new Map<Area, { save: NecromanceSave; before: NecromanceSave }>();
+    const starts = new Map<GrowthRouteArea, { save: NecromanceSave; before: NecromanceSave }>();
     const roadBattles: (Omit<ReturnType<typeof evaluateOpeningBalanceBattle>, 'end' | 'feel'> & { id: string })[] = [];
     const observeRoadBattle = measureRoad ? (save: NecromanceSave, id: string) => {
       if (id === 'NBO_ENCOUNTER_GUARDIAN') return;
       const { outcome, error, metrics, instrumentation } = evaluateOpeningBalanceBattle(save, 'reactive', candidate, false, true);
       roadBattles.push({ id, outcome, error, metrics, instrumentation });
     } : undefined;
-    const onBoss = (save: NecromanceSave, area: Area, before: NecromanceSave) => {
+    const onBoss = (save: NecromanceSave, area: GrowthRouteArea, before: NecromanceSave) => {
       starts.set(area, { save, before });
       if (candidate?.diff.encounterScales && singleUndead && !stopAfterA) {
         // Reuse verified prefixes for the route end and the boss branches.
