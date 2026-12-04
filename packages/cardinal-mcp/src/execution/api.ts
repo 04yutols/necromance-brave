@@ -9,7 +9,7 @@ import { NecromanceStoryPackage, necromanceStoryContract, NECROMANCE_NARRATIVE_V
 import { projectNecromanceStory } from '@necromance/core-runtime';
 import { auditNecromanceStory, summarizeNecromanceStoryAudit } from '../simulator/NecromanceStoryAuditor.js';
 const api = { type: 'string', const: '1.0.0' };
-const schema = (properties: Record<string, unknown>) => ({ type: 'object' as const, properties: { apiVersion: api, ...properties }, required: ['apiVersion', ...Object.keys(properties)], additionalProperties: false });
+const schema = (properties: Record<string, unknown>, optional: Record<string, unknown> = {}) => ({ type: 'object' as const, properties: { apiVersion: api, ...properties, ...optional }, required: ['apiVersion', ...Object.keys(properties)], additionalProperties: false });
 export const EXECUTION_TOOLS = [
   { name: 'cardinal_compile_necromance_story', description: 'Compile the registered opening structure and sixteen-variable policy; edited prose remains an unregistered preview.', inputSchema: schema({ intent: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['kind', 'definition', 'digest'], additionalProperties: true } },
   { name: 'cardinal_validate_necromance_story', description: 'Regenerate a story artifact from its input and reject changed derived fields or unregistered packages.', inputSchema: schema({ artifact: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['valid', 'digest', 'diagnostics'], additionalProperties: true } },
@@ -25,7 +25,7 @@ export const EXECUTION_TOOLS = [
   { name: 'cardinal_get_necromance_regional_progress', description: 'Replay a regional audit checkpoint and return the local route and package. Does not write a save.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'package', 'expedition', 'moves', 'stateChanged'], additionalProperties: true } },
   { name: 'cardinal_get_necromance_opening_progress', description: 'Replay a normal opening checkpoint and return only current legal actions and known result facts. No narrative package or writes.', inputSchema: schema({ checkpoint: { type: 'object' } }), outputSchema: { type: 'object' as const, required: ['scope', 'rulesetVersion', 'location', 'complete', 'stateChanged'], additionalProperties: true } },
   { name: 'cardinal_audit_necromance_opening', description: 'Execute normal starting commands, acquisition choices and 0-3 formations through the opening. FULL is 48 deterministic paths; no audit growth or story bake.', inputSchema: schema({ rulesetVersion: { type: 'string', const: NECROMANCE_OPENING_VERSION }, mode: { type: 'string', enum: ['FULL', 'SMOKE'] } }), outputSchema: { type: 'object' as const, required: ['scope', 'trials', 'completedTrials', 'errors', 'checks', 'passed'], additionalProperties: true } },
-  { name: 'cardinal_validate_necromance_area_board', description: 'Validate a versioned area tile board definition for graph integrity, route metrics, branching, mandatory battles and standard area baselines.', inputSchema: schema({ board: { type: 'object' }, profile: { type: 'string', enum: NECROMANCE_AREA_BOARD_VALIDATION_PROFILES } }), outputSchema: { type: 'object' as const, required: ['valid', 'profile', 'contractVersion', 'standardsVersion', 'areaId', 'boardVersion', 'counts', 'routes', 'distinctBranchCount', 'maxExplorationTilesInSingleSortie', 'mandatoryBattlesBeforeBoss', 'diagnostics'], additionalProperties: true } },
+  { name: 'cardinal_validate_necromance_area_board', description: 'Validate a versioned area tile board definition for graph integrity, route metrics, branching, mandatory battles and standard area baselines.', inputSchema: schema({ board: { type: 'object' }, profile: { type: 'string', enum: NECROMANCE_AREA_BOARD_VALIDATION_PROFILES } }, { rulesetVersion: { type: 'string' } }), outputSchema: { type: 'object' as const, required: ['valid', 'profile', 'contractVersion', 'standardsVersion', 'areaId', 'boardVersion', 'counts', 'routes', 'distinctBranchCount', 'maxExplorationTilesInSingleSortie', 'mandatoryBattlesBeforeBoss', 'diagnostics'], additionalProperties: true } },
 ];
 export const EXECUTION_RESOURCE_URIS = ['cardinal://necromance-execution/v1/capabilities', 'cardinal://necromance-execution/v1/audit-contract', 'cardinal://necromance-execution/v1/opening-contract', 'cardinal://necromance-execution/v1/story-contract', 'cardinal://necromance-execution/v1/story-package', 'cardinal://necromance-execution/v1/area-board-contract'];
 export function executionFailure(code: string, message: string): never { throw new NecromanceContractError({ code, severity: 'ERROR', path: '$', ruleId: 'AUTH-02', relatedIds: [], message, repairHint: 'Use the explicit execution endpoint, matching API/runtime versions and an unmodified new-rules checkpoint.' }); }
@@ -34,7 +34,7 @@ export function executionCapabilities() {
     latestRulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION,
     published: Object.entries(NECROMANCE_EXECUTION_REGISTRY).map(([version, capabilities]) => ({ binding: NecromanceExecutionRules.binding(version), capabilities: [...capabilities] })),
     capabilities: { acquisitionGrowthFormation: true, headlessCommandCombat: true, transformation: true, transformationStoryAcquisition: false, combatAudit1000: true,
-      openingRouteResultsKnowledge: true, openingNarrativePackage: true, openingNarrativeReachability: true, openingWorldRuntime: true, openingSupplyContact: true, openingOldTownGuardhouseArea: true, openingBellTowerRuinsArea: true, openingCollapsedBarracksArea: true, openingInnerOssuaryArea: true, monsterVarietyPhase1: true, regionalGeneration: true, regionalExpeditionAudit: true, campaignCityEntry: true, campaignCityAndRidge: true, campaignFort: true, campaignTemple: true, campaignBasin: true, campaignGateway: true, campaignForest: true, campaignCastleGate: true, campaignThroneApproach: true, campaignFinale: true, campaignCommanderDuel: true, fullChapterReachability: false,
+      openingRouteResultsKnowledge: true, openingNarrativePackage: true, openingNarrativeReachability: true, openingWorldRuntime: true, openingSupplyContact: true, openingOldTownGuardhouseArea: true, openingBellTowerRuinsArea: true, openingCollapsedBarracksArea: true, openingInnerOssuaryArea: true, openingExecutionHallArea: true, enemyOnlyCatalogV1: true, regionCompletionRecord: true, monsterVarietyPhase1: true, regionalGeneration: true, regionalExpeditionAudit: true, campaignCityEntry: true, campaignCityAndRidge: true, campaignFort: true, campaignTemple: true, campaignBasin: true, campaignGateway: true, campaignForest: true, campaignCastleGate: true, campaignThroneApproach: true, campaignFinale: true, campaignCommanderDuel: true, fullChapterReachability: false,
       saveCodec: true, atomicStorageAdapter: true, indexedDbBrowserVerified: false, authoringPackIsSave: false, worldRuntime: false, storyReachability: false, ui: false, cloud: false, gameGate: 'NOT_READY' } };
 }
 export function readExecutionResource(uri: string) {
@@ -51,7 +51,9 @@ export function callExecutionTool(name: string, raw: unknown): Record<string, un
   const declaration = EXECUTION_TOOLS.find(t => t.name === name); if (!declaration) executionFailure('UNKNOWN_EXECUTION_TOOL', 'Unknown execution operation');
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) executionFailure('INVALID_ARGUMENTS', 'Expected a strict object');
   const args = raw as Record<string, unknown>;
-  if (Object.keys(args).sort().join(',') !== [...declaration.inputSchema.required].sort().join(',')) executionFailure('INVALID_ARGUMENTS', 'Unknown or missing input fields');
+  const allowedKeys = Object.keys(declaration.inputSchema.properties);
+  const argKeys = Object.keys(args);
+  if (declaration.inputSchema.required.some(key => !Object.hasOwn(args, key)) || argKeys.some(key => !allowedKeys.includes(key))) executionFailure('INVALID_ARGUMENTS', 'Unknown or missing input fields');
   if (args.apiVersion !== '1.0.0') executionFailure('UNSUPPORTED_API_VERSION', 'Execution API version is not supported');
   if (name === 'cardinal_get_necromance_execution_capabilities') return executionCapabilities();
   if (name === 'cardinal_compile_necromance_story') return NecromanceStoryPackage.compile(args.intent);
@@ -75,7 +77,13 @@ export function callExecutionTool(name: string, raw: unknown): Record<string, un
   if (name === 'cardinal_generate_necromance_region') return NecromanceRegionalRules.generate({ generatorVersion: args.generatorVersion, depth: args.depth, seed: args.seed });
   if (name === 'cardinal_validate_necromance_area_board') {
     if (!NECROMANCE_AREA_BOARD_VALIDATION_PROFILES.includes(args.profile as AreaBoardValidationProfile)) executionFailure('INVALID_ARGUMENTS', 'Invalid area board validation profile');
-    return validateNecromanceAreaBoard(args.board, args.profile as AreaBoardValidationProfile) as unknown as Record<string, unknown>;
+    let rulesetVersion: string | undefined;
+    if (Object.hasOwn(args, 'rulesetVersion')) {
+      if (typeof args.rulesetVersion !== 'string') executionFailure('INVALID_ARGUMENTS', 'Invalid area board validation rulesetVersion');
+      if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, args.rulesetVersion)) executionFailure('UNSUPPORTED_EXECUTION_RULESET', 'Unknown execution ruleset version');
+      rulesetVersion = args.rulesetVersion;
+    }
+    return validateNecromanceAreaBoard(args.board, args.profile as AreaBoardValidationProfile, rulesetVersion) as unknown as Record<string, unknown>;
   }
   const state = decodeNecromanceSave(args.checkpoint);
   if (name === 'cardinal_get_necromance_campaign_progress') return projectNecromanceCampaign(state);

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, openingBalanceRegionEfDefinition,
+import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
   legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -1682,5 +1682,331 @@ test('Region EF (1.16.0/1.20.0/1.9.0) enforces D->E->F progression gates, 3-leve
   assert.equal(R.binding(NECROMANCE_CAMPAIGN_REGION_EF_VERSION).rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.20.0');
   assert.equal(R.binding(NECROMANCE_EQUIPMENT_REGION_EF_VERSION).rulesetVersion, 'NB-EQUIPMENT-1.9.0');
   assert.deepEqual(decodeNecromanceSave(fresh.s), fresh.s);
+});
+
+test('Region G (1.17.0/1.21.0/1.10.0) isolates 1.15.0/1.16.0 lineages, unlocks G after F return, verifies enemy-only boss, enemy guard + mid-guard save/resume, and versioned region clear', () => {
+  // 1. Legacy 1.15.0 and 1.16.0 do not auto-migrate, cannot enter G, and reject cross-lineage upgrades into 1.17.0
+  for (const oldVer of [NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION]) {
+    const legacy = new Run();
+    legacy.s = createNecromanceGame({ ...initial, worldId: 'LEGACY_G_GUARD_' + oldVer.replace(/\./g, '_'), rulesetVersion: oldVer });
+    assert.equal(getNecromanceExecutionHallStatus(legacy.s).available, false);
+    assert.equal(getNecromanceRegionClear(legacy.s), undefined);
+    rejectsUnchanged(legacy, { kind: 'OPENING_ENTER_AREA', areaId: ExecutionHall.id }, /OPENING_AREA_UNAVAILABLE/);
+    rejectsUnchanged(legacy, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REGION_G_VERSION }, /UNSUPPORTED_UPGRADE/);
+    assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
+  }
+
+  // 2. Full A -> B -> C -> D -> E -> F -> G -> Return route on 1.17.0
+  const r = new Run();
+  r.s = createNecromanceGame({ worldId: 'REGION_G_FULL_ROUTE', seed: 132, rulesetVersion: NECROMANCE_OPENING_REGION_G_VERSION });
+  assert.equal(getNecromanceExecutionHallStatus(r.s).boardVersion, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION);
+  assert.equal(getNecromanceExecutionHallStatus(r.s).available, false);
+  rejectsUnchanged(r, { kind: 'OPENING_ENTER_AREA', areaId: ExecutionHall.id }, /OPENING_AREA_UNAVAILABLE/);
+
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) {
+      const pick = choice === 'ACQUIRE' && r.s.ownership.ownedIds.length < 3 ? 'ACQUIRE' : 'MATERIAL';
+      r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: pick });
+    }
+  };
+  const prepareBase = () => {
+    if (r.s.expedition.location === 'SAFE' && r.s.ownership.deployedIds.length === 0 && r.s.ownership.ownedIds.length > 0) {
+      r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+    }
+    for (const id of r.s.ownership.deployedIds) {
+      if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    if (r.s.expedition.location === 'SAFE') {
+      const hero = r.s.identity.protagonistId;
+      const res = r.s.inventory.resourcesByOwner[hero];
+      const stats = actorStats(r.s, hero);
+      if (res.hp < stats.maxHp || res.sp < stats.maxSp) r.send({ kind: 'RECOVER' });
+    }
+    if (r.s.rules.rulesetVersion === NECROMANCE_EQUIPMENT_REGION_G_VERSION && r.s.inventory.equipment) {
+      const rarityRules = NecromanceEquipmentRules.snapshot().rarityRules;
+      while (true) {
+        const eq = r.s.inventory.equipment;
+        const wallet = r.s.inventory.wallet;
+        const next = Object.values(eq.equipped)
+          .map(id => eq.items.find(i => i.id === id)!)
+          .flatMap(item => {
+            const cost = item.plusLevel < rarityRules[item.rarity].maxPlus
+              ? NecromanceEquipmentRules.upgradeCost(item)
+              : openingShopCappedRebuildCost(r.s, item);
+            return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
+          })
+          .sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+        if (!next) break;
+        r.send({ kind: 'UPGRADE_ITEM', itemId: next.item.id });
+      }
+    }
+  };
+  const useMedicineIfNeeded = () => {
+    const contact = projectNecromanceWorld(r.s).contact;
+    if (contact && contact.medicine > 0 && contact.treatment > 0) r.send({ kind: 'WORLD_USE_MEDICINE' });
+  };
+  const stepAll = (...tiles: string[]) => { for (const tileId of tiles) r.send({ kind: 'OPENING_BOARD_STEP', tileId }); };
+
+  // Area A (5 rounds to reach guardian + campaign connection)
+  r.move('D1_ENTRY');
+  stepAll('wolf'); r.finishBattle(); clearBody('ACQUIRE');
+  stepAll('refuge');
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  if (r.s.ownership.ownedIds.length) r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  stepAll('barracks'); r.finishBattle(); clearBody('ACQUIRE');
+  stepAll('bridge', 'exit');
+  for (let round = 2; round <= 5; round++) {
+    prepareBase();
+    if (round === 3) r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: Rescue.id });
+    if (round === 4) r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: Hunt.id });
+    r.move('D1_ENTRY');
+    stepAll('wolf'); r.finishBattle(); clearBody();
+    stepAll('refuge'); r.send({ kind: 'RECOVER' });
+    if (round === 3) { stepAll(Rescue.entryFrom, Rescue.tileId); r.finishBattle(); clearBody(); stepAll('exit'); }
+    else if (round === 4) { stepAll(Hunt.entryFrom); r.finishBattle(); clearBody(); stepAll(Hunt.tileId); r.finishBattle(); clearBody(); stepAll('exit'); }
+    else if (round === 5) { stepAll('wagon', 'cistern', 'deepest'); r.finishBattle(); clearBody(); stepAll('exit'); }
+    else { stepAll('wagon', 'cistern', 'exit'); }
+  }
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_REGION_G_VERSION);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_REGION_G_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_REGION_G_VERSION);
+
+  // Area B (5 rounds)
+  for (let round = 1; round <= 5; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+    stepAll('sluice_approach_east', 'sluice_patrol'); r.finishBattle(); clearBody();
+    stepAll('sluice_drain_walk', 'sluice_cabinet', 'sluice_sluicegate');
+    if (round === 5) { useMedicineIfNeeded(); stepAll('sluice_boss'); r.finishBattle(); }
+    stepAll('sluice_exit');
+  }
+  // Area C (5 rounds)
+  for (let round = 1; round <= 5; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+    stepAll('guardhouse_tracks', 'guardhouse_watchpost'); r.finishBattle(); clearBody();
+    stepAll('guardhouse_courtyard');
+    if (round === 1) stepAll('guardhouse_stone_bench', 'guardhouse_aid_box');
+    else { stepAll('guardhouse_narrow_alley'); r.finishBattle(); clearBody(); stepAll('guardhouse_locked_store'); }
+    stepAll('guardhouse_front');
+    if (round === 5) { useMedicineIfNeeded(); stepAll('guardhouse_boss'); r.finishBattle(); }
+    stepAll('guardhouse_exit');
+  }
+  // Area D (5 rounds)
+  for (let round = 1; round <= 5; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+    stepAll('c_approach', 'c_front_gate'); r.finishBattle(); clearBody();
+    if (round === 5) {
+      stepAll('c_aidbox', 'c_mid_plaza', 'c_back_entrance', 'c_back_plaque2'); r.finishBattle(); clearBody();
+      stepAll('c_back_ossuary', 'c_top_front'); useMedicineIfNeeded();
+      stepAll('c_boss'); r.finishBattle();
+    } else {
+      stepAll('c_plaque1', 'c_mid_plaza', 'c_front_landing', 'c_plaque3', 'c_front_store', 'c_top_front');
+    }
+    stepAll('c_exit');
+  }
+  // Area E (5 rounds)
+  for (let round = 1; round <= 5; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Barracks.id });
+    stepAll('barracks_survey', 'barracks_fight'); r.finishBattle(); clearBody();
+    stepAll('barracks_trace');
+    if (round === 1) stepAll('barracks_med', 'barracks_exit');
+    else if (round === 3) { stepAll('barracks_direct'); r.finishBattle(); clearBody(); stepAll('barracks_banner', 'barracks_gate', 'barracks_exit'); }
+    else {
+      stepAll('barracks_med', 'barracks_rest', 'barracks_rear'); r.finishBattle(); clearBody();
+      stepAll('barracks_gate');
+      if (round === 5) { useMedicineIfNeeded(); stepAll('barracks_boss'); r.finishBattle(); }
+      stepAll('barracks_exit');
+    }
+  }
+  // Area F (5 rounds) — verify G stays locked until F boss defeat AND return to B0
+  for (let round = 1; round <= 5; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Ossuary.id });
+    stepAll('ossuary_survey', 'ossuary_fight'); r.finishBattle(); clearBody();
+    stepAll('ossuary_trace');
+    if (round === 1) stepAll('ossuary_med', 'ossuary_exit');
+    else if (round === 3) { stepAll('ossuary_direct'); r.finishBattle(); clearBody(); stepAll('ossuary_ward'); r.finishBattle(); clearBody(); stepAll('ossuary_banner', 'ossuary_gate', 'ossuary_exit'); }
+    else {
+      stepAll('ossuary_med', 'ossuary_rest', 'ossuary_rear'); r.finishBattle(); clearBody();
+      stepAll('ossuary_gate');
+      if (round === 5) {
+        useMedicineIfNeeded();
+        stepAll('ossuary_boss'); r.finishBattle();
+        // Defeated F boss, still inside F -> G must still be unavailable until returnedAfterClear
+        assert.equal(getNecromanceExecutionHallStatus(r.s).available, false);
+      }
+      stepAll('ossuary_exit');
+    }
+  }
+  assert.equal(getNecromanceInnerOssuaryStatus(r.s).returnedAfterClear, true);
+  assert.equal(getNecromanceExecutionHallStatus(r.s).available, true);
+
+  // 3. Enter Area G (EXECUTION_HALL), visit optional archive + medicine + recovery branches, obtain key, then fight boss
+  prepareBase();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: ExecutionHall.id });
+  const boardG = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(boardG.areaId, 'EXECUTION_HALL');
+  assert.equal(boardG.tiles.length, 12);
+  stepAll('execution_survey', 'execution_gallery', 'execution_archive', 'execution_seal', 'execution_stairs', 'execution_threshold');
+  assert.equal(getNecromanceOpeningBoard(r.s)!.tiles.find(t => t.id === 'execution_boss')?.locked, false);
+  assert.ok(getNecromanceOpeningBoard(r.s)!.next.includes('execution_boss'));
+
+  // Enter Boss Encounter (ENC_EXECUTION_HALL_BOSS -> NRE_ABYSSAL_EXECUTIONER / SKEL_DEMON)
+  const oppCountBeforeBoss = r.s.ownership.opportunities.length;
+  const colBeforeBoss = r.s.inventory.wallet.col;
+  const xpBeforeBoss = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  stepAll('execution_boss');
+  const battle = r.s.combat!;
+  assert.equal(battle.definition.maxHp, 9270);
+  assert.equal(battle.definition.atk, 416);
+  assert.equal(battle.definition.def, 102);
+  assert.equal(battle.definition.agi, 8);
+  assert.deepEqual(battle.definition.enemyTarget, { kind: 'ENEMY_ONLY', enemyId: 'NRE_ABYSSAL_EXECUTIONER' });
+  assert.ok(battle.control?.enemyGuard);
+  assert.equal(battle.control?.metrics.enemyGuardPrevented, 0);
+
+  // Verify ally guard (NRA_HERO_DEFEND) increases total metrics.prevented WITHOUT increasing metrics.enemyGuardPrevented
+  {
+    const branchStart = structuredClone(r.s);
+    let bs = branchStart;
+    let bseq = 0;
+    const sendBranch = (operation: Operation) => {
+      bs = applyNecromanceCommand(bs, {
+        producerId: 'REGION_G_GUARD_SPLIT',
+        actionSeq: ++bseq,
+        commandId: 'RG_SPLIT_' + bseq,
+        expectedRevision: bs.revision,
+        operation,
+      }).save;
+    };
+    let heroDefended = false;
+    let observedAllyPreventedOnly = false;
+    for (let step = 0; step < 30 && bs.combat?.phase !== 'SETTLED'; step++) {
+      const b = bs.combat!;
+      const ctrl = b.control!;
+      const heroId = bs.identity.protagonistId;
+      if (b.phase === 'WAITING_INPUT') {
+        if (!heroDefended) {
+          sendBranch({ kind: 'ACT', abilityId: 'NRA_HERO_DEFEND', targetId: heroId });
+          heroDefended = true;
+        } else {
+          sendBranch({ kind: 'ACT', abilityId: 'NRA_HERO_DEFEND', targetId: heroId });
+        }
+      } else {
+        const prevTotal = ctrl.metrics.prevented;
+        const prevEnemyGuard = ctrl.metrics.enemyGuardPrevented ?? 0;
+        const activeActor = b.participants.find(p => p.id === b.activeId)!;
+        sendBranch({ kind: 'ADVANCE' });
+        if (activeActor.role === 'ENEMY') {
+          const nextTotal = bs.combat!.control!.metrics.prevented;
+          const nextEnemyGuard = bs.combat!.control!.metrics.enemyGuardPrevented ?? 0;
+          if (nextTotal > prevTotal) {
+            assert.equal(nextEnemyGuard, prevEnemyGuard, 'Ally guard mitigation must not be counted in enemyGuardPrevented');
+            observedAllyPreventedOnly = true;
+            break;
+          }
+        }
+      }
+    }
+    assert.equal(observedAllyPreventedOnly, true, 'Must observe ally guard mitigation separate from enemyGuardPrevented');
+  }
+
+  // 4. Step battle manually to observe ENEMY_GUARD activation, mid-guard save/resume, reduced damage (>0), expiry, and HEAVY windup
+  const startSeq = r.s.events.nextSeq;
+  let observedGuardActive = false;
+  let observedMidGuardReplay = false;
+  let observedGuardedHit = false;
+  let observedGuardExpired = false;
+  let observedPostGuardHeavy = false;
+  let guardStepGuard = 0;
+  while (r.s.combat!.phase !== 'SETTLED') {
+    if (++guardStepGuard > 300) throw new Error('REGION_G_BOSS_NON_TERMINATION');
+    const s = r.s, b = s.combat!, ctrl = b.control!, hero = s.identity.protagonistId;
+    const enemy = b.participants.find(p => p.role === 'ENEMY')!;
+    if (ctrl.enemyGuard?.active && !observedGuardActive) {
+      observedGuardActive = true;
+      assert.equal(ctrl.enemyGuard.active.reductionBps, openingBalanceRegionGDefinition.bossGuard.ENC_EXECUTION_HALL_BOSS.reductionBps);
+      assert.equal(ctrl.enemyGuard.active.expiresAtCount - ctrl.enemyGuard.active.startedAtCount, openingBalanceRegionGDefinition.bossGuard.ENC_EXECUTION_HALL_BOSS.durationCounts);
+      // Save & resume mid-guard must reproduce active guard, expiresAtCount, nextActionStep, and enemyIntent byte-for-byte
+      const encoded = encodeNecromanceSave(s);
+      const resumed = decodeNecromanceSave(encoded);
+      assert.deepEqual(resumed.combat?.control?.enemyGuard, ctrl.enemyGuard);
+      assert.deepEqual(resumed.combat?.control?.enemyIntent, ctrl.enemyIntent);
+      observedMidGuardReplay = true;
+    }
+    const prevEnemyGuardPrevented = ctrl.metrics.enemyGuardPrevented ?? 0;
+    const wasGuarding = Boolean(ctrl.enemyGuard?.active && ctrl.enemyGuard.active.expiresAtCount > b.count);
+    const seqBefore = s.events.nextSeq;
+    if (b.phase === 'AUTO_PENDING') {
+      r.send({ kind: 'ADVANCE' });
+    } else {
+      const intent = ctrl.enemyIntent;
+      let abilityId = 'NRA_HERO_ATTACK', targetId = enemy.id;
+      if (intent && b.count >= ctrl.interruptImmuneUntil && !abilityUnavailable(s, hero, 'NRA_BIND', enemy.id)) abilityId = 'NRA_BIND';
+      else if (intent && !abilityUnavailable(s, hero, 'NRA_HERO_GUARD', intent.targetId)) { abilityId = 'NRA_HERO_GUARD'; targetId = intent.targetId; }
+      else if (!wasGuarding && !abilityUnavailable(s, hero, 'NRA_HERO_BREAK', enemy.id) && s.inventory.resourcesByOwner[hero].sp >= 35) abilityId = 'NRA_HERO_BREAK';
+      r.send({ kind: 'ACT', abilityId, targetId });
+    }
+    const newEvents = r.s.events.outbox.filter(e => e.seq >= seqBefore);
+    if (wasGuarding && (r.s.combat!.control!.metrics.enemyGuardPrevented ?? 0) > prevEnemyGuardPrevented) {
+      const hitEv = newEvents.find(e => e.kind === 'ACTION_RESOLVED' && e.payload.targetId === enemy.id && typeof e.payload.damage === 'number');
+      if (hitEv) {
+        assert.ok((hitEv.payload.damage as number) >= 1, 'Guarded hit must still deal >= 1 damage');
+        observedGuardedHit = true;
+      }
+    }
+    if (newEvents.some(e => e.kind === 'ENEMY_GUARD_EXPIRED')) {
+      observedGuardExpired = true;
+      const expEv = newEvents.find(e => e.kind === 'ENEMY_GUARD_EXPIRED')!;
+      assert.ok((expEv.payload.count as number) >= (expEv.payload.expiredAtCount as number));
+    }
+    if (observedGuardExpired && newEvents.some(e => e.kind === 'ENEMY_PREPARED' && e.payload.kind === 'HEAVY')) {
+      observedPostGuardHeavy = true;
+    }
+  }
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  assert.equal(observedGuardActive, true, 'ENEMY_GUARD must activate');
+  assert.equal(observedMidGuardReplay, true, 'Mid-guard save/resume must succeed');
+  assert.equal(observedGuardedHit, true, 'Hit during ENEMY_GUARD must reduce damage while dealing >= 1');
+  assert.equal(observedGuardExpired, true, 'ENEMY_GUARD must expire');
+  assert.equal(observedPostGuardHeavy, true, 'HEAVY windup must begin after ENEMY_GUARD expires');
+  assert.ok(r.s.events.outbox.some(e => e.seq >= startSeq && e.kind === 'ACTION_RESOLVED' && e.payload.abilityId === 'ENEMY_GUARD'));
+
+  // 5. Verify no body opportunity, normal XP/Col settlement, depth-1 cap (<= 4500), and regionClear deferred until return
+  assert.equal(r.s.ownership.opportunities.length, oppCountBeforeBoss, 'Enemy-only boss must not drop a body opportunity');
+  assert.ok(r.s.inventory.wallet.col > colBeforeBoss, 'Boss must grant Col');
+  const xpAfterBoss = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  assert.equal(xpAfterBoss - xpBeforeBoss, 200, 'First kill of G boss grants 200 XP');
+  assert.ok(xpAfterBoss <= 4500, `Cumulative XP ${xpAfterBoss} must fit within Depth 1 cap (4500)`);
+  assert.equal(getNecromanceRegionClear(r.s), undefined, 'Region clear is recorded only upon return to base');
+
+  // 6. Return to B0 -> versioned region clear recorded + projected in results + survives save/resume
+  stepAll('execution_exit');
+  assert.equal(r.s.expedition.siteId, 'B0');
+  const clearRec = getNecromanceRegionClear(r.s, 'NR_FALLEN_CAPITAL');
+  assert.ok(clearRec, 'Region clear must be recorded after returning from G boss defeat');
+  assert.equal(clearRec.version, NECROMANCE_REGION_COMPLETION_VERSION);
+  assert.equal(clearRec.regionId, 'NR_FALLEN_CAPITAL');
+  assert.equal(clearRec.regionLabel, '陥没した王都');
+  assert.equal(clearRec.areaId, 'EXECUTION_HALL');
+  assert.equal(clearRec.bossEncounterId, 'ENC_EXECUTION_HALL_BOSS');
+  assert.equal(clearRec.boardVersion, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION);
+  const returnRouteEvent = r.s.events.outbox.find(e => e.eventId === clearRec.returnEventId);
+  assert.ok(returnRouteEvent, 'returnEventId must match an emitted event in outbox');
+  assert.equal(returnRouteEvent.kind, 'ROUTE_REACHED');
+  assert.equal(returnRouteEvent.payload.destinationId, 'B0');
+  assert.notEqual(clearRec.returnEventId, returnRouteEvent.payload.resultId);
+  const regionClearedEvent = r.s.events.outbox.find(e => e.kind === 'REGION_CLEARED' && e.payload.regionId === 'NR_FALLEN_CAPITAL');
+  assert.ok(regionClearedEvent);
+  assert.equal(regionClearedEvent.payload.returnEventId, returnRouteEvent.eventId);
+  assert.equal('firstClear' in regionClearedEvent.payload, false);
+  const results = projectNecromanceResults(r.s);
+  const lastJourney = results.journeys.at(-1);
+  assert.equal(lastJourney?.regionFirstClear, true);
+  assert.equal(lastJourney?.regionCleared?.regionLabel, '陥没した王都');
+  const finalDecoded = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  assert.deepEqual(finalDecoded, r.s);
+  assert.deepEqual(getNecromanceRegionClear(finalDecoded), clearRec);
 });
 

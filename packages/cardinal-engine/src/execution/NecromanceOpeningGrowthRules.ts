@@ -1,6 +1,8 @@
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
+import { NecromanceRules } from '../necromance/NecromanceRules.js';
 import { openingBoardTiles, openingBoardRequests, openingEncounterDefinition } from './NecromanceOpeningBoardRules.js';
+import type { BossGuardTuning } from './NecromanceOpeningBoardRules.js';
 
 type GrowthDefaults = {
   targetRuns: number;
@@ -125,6 +127,19 @@ export const openingGrowthRegionEfDefinition = {
   areas: regionEfAreas,
 } as const;
 
+// Area G (EXECUTION_HALL) is a boss-only area with no road battles, grinding runs, or XP budget.
+// Cumulative XP after F is 4,080; depth 1 cap is Lv10 (4,500 XP), leaving 420 XP headroom.
+const regionGBossOnlyRewards: Readonly<Record<string, Reward>> = {
+  ENC_EXECUTION_HALL_BOSS: boss(200, 120),
+};
+
+export const openingGrowthRegionGDefinition = {
+  requiredXp: { version: Progression.version, xpPerLevel: Progression.rules.xpPerLevel, maxLevel: Progression.rules.maxLevel },
+  depth, regions,
+  areas: regionEfAreas,
+  bossOnlyRewards: regionGBossOnlyRewards,
+} as const;
+
 export const openingBalanceDefinition = {
   version: 'NB-OPENING-BALANCE-1.0.0',
   deployment: { depth: 1, maxUndead: 1 },
@@ -182,6 +197,31 @@ export const openingBalanceRegionEfDefinition = {
   } as Readonly<Record<string, number>>,
 } as const;
 
+export const openingBalanceRegionGDefinition = {
+  ...openingBalanceRegionEfDefinition,
+  version: 'NB-OPENING-BALANCE-1.3.0',
+  bossHpBps: {
+    ...openingBalanceRegionEfDefinition.bossHpBps,
+    ENC_EXECUTION_HALL_BOSS: 34500,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceRegionEfDefinition.bossAttackBps,
+    ENC_EXECUTION_HALL_BOSS: 13600,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceRegionEfDefinition.bossDefBps,
+    ENC_EXECUTION_HALL_BOSS: 60000,
+  } as Record<string, number>,
+  bossGuard: {
+    ENC_EXECUTION_HALL_BOSS: {
+      reductionBps: 5000,
+      durationCounts: 90,
+      intervalActions: 3,
+      guardWait: 24,
+    },
+  } as Record<string, BossGuardTuning>,
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {
@@ -195,16 +235,20 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
     const reward = rewards[encounterId];
     return previouslyWon ? reward.repeat : reward.first;
   }
+  if (Object.hasOwn(regionGBossOnlyRewards, encounterId)) {
+    const reward = regionGBossOnlyRewards[encounterId];
+    return previouslyWon ? reward.repeat : reward.first;
+  }
   throw new RangeError('Unknown opening growth encounter: ' + encounterId);
 }
 
 export function verifyOpeningGrowthBudgets(
-  definition: typeof openingGrowthDefinition | typeof openingGrowthRegionEfDefinition = openingGrowthDefinition,
+  definition: typeof openingGrowthDefinition | typeof openingGrowthRegionEfDefinition | typeof openingGrowthRegionGDefinition = openingGrowthDefinition,
 ) {
   const encounterAreas = new Set<string>();
   const routeIds = new Set<string>();
   const requests = new Set<string>();
-  return (Object.keys(definition.areas) as GrowthArea[]).map(area => {
+  const rows = (Object.keys(definition.areas) as GrowthArea[]).map(area => {
     const config = { ...definition.depth[1], ...definition.regions.OPENING, ...regionEfAreas[area] };
     if (routeIds.has(config.routeId) || config.runs.length !== config.targetRuns) throw new Error('Invalid opening growth route: ' + area);
     routeIds.add(config.routeId);
@@ -245,6 +289,21 @@ export function verifyOpeningGrowthBudgets(
     } else if (last >= next) throw new Error('Bell tower growth exceeds entry level');
     return { area, routeId: config.routeId, runs, entrance, beforeLast, last };
   });
+  if ('bossOnlyRewards' in definition && definition.bossOnlyRewards) {
+    const depth1CapXp = Progression.cumulativeXp(NecromanceRules.levelCap(1));
+    const cumulativeAfterF = rows.reduce((sum, row) => sum + row.runs.reduce((a, b) => a + b, 0), 0);
+    for (const [id, reward] of Object.entries(definition.bossOnlyRewards)) {
+      openingEncounterDefinition(id);
+      if (encounterAreas.has(id) || reward.kind !== 'BOSS' ||
+          !Number.isSafeInteger(reward.first) || reward.first < 0 ||
+          !Number.isSafeInteger(reward.repeat) || reward.repeat < 0 ||
+          cumulativeAfterF + reward.first > depth1CapXp) {
+        throw new Error('Invalid boss-only opening reward: ' + id);
+      }
+      encounterAreas.add(id);
+    }
+  }
+  return rows;
 }
 
 export const OPENING_GROWTH_COMPARISON_VERSION = 'NB-OPENING-GROWTH-COMPARISON-1.0.0';

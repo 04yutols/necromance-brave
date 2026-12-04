@@ -1,10 +1,10 @@
-import { NecromanceOpeningRules, NecromanceRegionalRules, necromanceOldSluiceAreaRules, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules } from '@necromance/cardinal-engine';
-import { getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, hasNecromanceOpeningFlow } from '@necromance/core-runtime';
+import { NecromanceOpeningRules, NecromanceRegionalRules, necromanceOldSluiceAreaRules, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules } from '@necromance/cardinal-engine';
+import { getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningFlow } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { explorationChoices, openingAreaName } from './OpeningChoices.js';
 
-type Site = 'B0' | 'D1_ENTRY' | 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS' | 'COLLAPSED_BARRACKS' | 'INNER_OSSUARY' | 'campaign-enter';
+type Site = 'B0' | 'D1_ENTRY' | 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS' | 'COLLAPSED_BARRACKS' | 'INNER_OSSUARY' | 'EXECUTION_HALL' | 'campaign-enter';
 type Edge = { a: Site; b: Site };
 type Pin = { id: Site; label: string; status: string; caption: string; buttonAttributes?: string };
 
@@ -25,11 +25,11 @@ export function campaignMapRegion(depth: number) {
 }
 
 export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false) {
-  const first = { id: openingRegionId, label: regionLabels[openingRegionId] };
+  const first = { id: openingRegionId, label: regionLabels[openingRegionId], cleared: openingRegionId === 'NR_FALLEN_CAPITAL' && Boolean(getNecromanceRegionClear(save, 'NR_FALLEN_CAPITAL')) };
   if (!allowLegacyCampaign) return [first];
   const campaign = save.campaign && explorationChoices(save, true).some(choice => choice.id === 'campaign-enter') ?
     campaignMapRegion(save.campaign.connectedThrough) : undefined;
-  return campaign && campaign.id !== first.id ? [first, campaign] : [first];
+  return campaign && campaign.id !== first.id ? [first, { ...campaign, cleared: false }] : [first];
 }
 
 export function worldTerrainMap(regions: ReturnType<typeof departureRegions>) {
@@ -44,12 +44,12 @@ export function worldTerrainMap(regions: ReturnType<typeof departureRegions>) {
     </svg></div>
     <ul class="nc-terrain-pins" aria-label="選べる地域">
       ${regions.map((region, index) => `<li style="--nc-pin-x:${index ? 74 : regions.length > 1 ? 26 : 49}%;--nc-pin-y:${index ? 32 : 43}%">
-        <button type="button" class="nc-terrain-pin" data-map-region="${esc(region.id)}"><span class="nc-terrain-mark" aria-hidden="true"></span><strong>${esc(region.label)}</strong></button></li>`).join('')}
+        <button type="button" class="nc-terrain-pin" data-map-region="${esc(region.id)}"${region.cleared ? ' data-region-cleared="true"' : ''}><span class="nc-terrain-mark" aria-hidden="true"></span><strong>${esc(region.label)}${region.cleared ? '（制覇済み）' : ''}</strong></button></li>`).join('')}
       <li style="--nc-pin-x:33%;--nc-pin-y:80%"><div class="nc-terrain-pin" aria-current="location"><span class="nc-terrain-mark" aria-hidden="true"></span><strong>縁辺の拠点</strong></div></li>
     </ul>
   </div>`;
 }
-const coordinates = { B0: [25, 80], D1_ENTRY: [45, 59], OLD_SLUICE: [68, 36], OLD_TOWN_GUARDHOUSE: [46, 20], BELL_TOWER_RUINS: [75, 16], COLLAPSED_BARRACKS: [82, 50], INNER_OSSUARY: [65, 72], 'campaign-enter': [18, 34] } as const;
+const coordinates = { B0: [25, 80], D1_ENTRY: [45, 59], OLD_SLUICE: [68, 36], OLD_TOWN_GUARDHOUSE: [46, 20], BELL_TOWER_RUINS: [75, 16], COLLAPSED_BARRACKS: [82, 50], INNER_OSSUARY: [65, 72], EXECUTION_HALL: [83, 82], 'campaign-enter': [18, 34] } as const;
 const roadGeometry: Readonly<Record<string, string>> = {
   'B0:D1_ENTRY': 'M98 306 110 286 127 279 132 261 154 252 157 238 176 225',
   'D1_ENTRY:OLD_SLUICE': 'M176 225 196 206 218 190 236 168 252 152 265 138',
@@ -57,6 +57,7 @@ const roadGeometry: Readonly<Record<string, string>> = {
   'OLD_TOWN_GUARDHOUSE:BELL_TOWER_RUINS': 'M179 76 212 68 242 64 268 62 292 61',
   'BELL_TOWER_RUINS:COLLAPSED_BARRACKS': 'M292 61 308 100 318 148 320 191',
   'COLLAPSED_BARRACKS:INNER_OSSUARY': 'M320 191 304 226 282 254 254 275',
+  'INNER_OSSUARY:EXECUTION_HALL': 'M254 275 280 292 304 304 324 313',
   'B0:campaign-enter': 'M98 306 120 279 100 258 111 232 116 194 97 174 101 158 70 130',
 };
 
@@ -90,17 +91,19 @@ export function departureTerrainMap(save: NecromanceSave, destinations: readonly
   if (getNecromanceBellTowerRuinsStatus(save).visited) visited.add('BELL_TOWER_RUINS');
   if (getNecromanceCollapsedBarracksStatus(save).visited) visited.add('COLLAPSED_BARRACKS');
   if (getNecromanceInnerOssuaryStatus(save).visited) visited.add('INNER_OSSUARY');
+  if (getNecromanceExecutionHallStatus(save).visited) visited.add('EXECUTION_HALL');
   const pins: Pin[] = showOpening ? [{ id: 'B0', label: progress.location.label, status: '現在地 · 安全点', caption: '現在地' }] : [];
   if (showIntro) pins.push({ id: 'D1_ENTRY', label: openingAreaName, caption: openingAreaName, status: 'エリア',
     buttonAttributes: `data-map-area-intro aria-pressed="${selectedId === 'D1_ENTRY'}"` });
   for (const destination of destinations) {
-    if (destination.id !== 'D1_ENTRY' && destination.id !== 'OLD_SLUICE' && destination.id !== 'OLD_TOWN_GUARDHOUSE' && destination.id !== 'BELL_TOWER_RUINS' && destination.id !== 'COLLAPSED_BARRACKS' && destination.id !== 'INNER_OSSUARY' && destination.id !== 'campaign-enter') continue;
+    if (destination.id !== 'D1_ENTRY' && destination.id !== 'OLD_SLUICE' && destination.id !== 'OLD_TOWN_GUARDHOUSE' && destination.id !== 'BELL_TOWER_RUINS' && destination.id !== 'COLLAPSED_BARRACKS' && destination.id !== 'INNER_OSSUARY' && destination.id !== 'EXECUTION_HALL' && destination.id !== 'campaign-enter') continue;
     const caption = destination.id === 'D1_ENTRY' ? openingAreaName :
       destination.id === 'OLD_SLUICE' ? necromanceOldSluiceAreaRules.label :
       destination.id === 'OLD_TOWN_GUARDHOUSE' ? necromanceOldTownGuardhouseAreaRules.label :
       destination.id === 'BELL_TOWER_RUINS' ? necromanceBellTowerRuinsAreaRules.label :
       destination.id === 'COLLAPSED_BARRACKS' ? necromanceCollapsedBarracksAreaRules.label :
-      destination.id === 'INNER_OSSUARY' ? necromanceInnerOssuaryAreaRules.label : '連絡路';
+      destination.id === 'INNER_OSSUARY' ? necromanceInnerOssuaryAreaRules.label :
+      destination.id === 'EXECUTION_HALL' ? necromanceExecutionHallAreaRules.label : '連絡路';
     pins.push({ id: destination.id, label: destination.name, caption, status: destination.status,
       buttonAttributes: `data-map-destination="${destination.id}" data-route-choice="${destination.id}" aria-pressed="${selectedId === destination.id}"` });
   }
@@ -114,6 +117,7 @@ export function departureTerrainMap(save: NecromanceSave, destinations: readonly
   if (showOpening && pins.some(pin => pin.id === 'BELL_TOWER_RUINS')) edges.push({ a: 'OLD_TOWN_GUARDHOUSE', b: 'BELL_TOWER_RUINS' });
   if (showOpening && pins.some(pin => pin.id === 'COLLAPSED_BARRACKS')) edges.push({ a: 'BELL_TOWER_RUINS', b: 'COLLAPSED_BARRACKS' });
   if (showOpening && pins.some(pin => pin.id === 'INNER_OSSUARY')) edges.push({ a: 'COLLAPSED_BARRACKS', b: 'INNER_OSSUARY' });
+  if (showOpening && pins.some(pin => pin.id === 'EXECUTION_HALL')) edges.push({ a: 'INNER_OSSUARY', b: 'EXECUTION_HALL' });
   if (showOpening && pins.some(pin => pin.id === 'campaign-enter')) edges.push({ a: 'B0', b: 'campaign-enter' });
   return terrainBoard(pins, edges, visited, selectedId);
 }

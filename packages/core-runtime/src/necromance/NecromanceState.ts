@@ -93,6 +93,25 @@ export interface OpeningStory {
 export interface OpeningKnowledge {
   factsByViewer: Record<string, Record<string, { sourceResultId: string; observationId: string; observedByCommandId: string | null; observedAtRevision: number }>>;
 }
+export interface RegionClearRecord {
+  version: 'NB-REGION-COMPLETION-1.0.0';
+  regionId: string;
+  regionLabel: string;
+  areaId: string;
+  boardVersion: string;
+  bossEncounterId: string;
+  bossResultId: string;
+  returnEventId: string;
+  rulesetVersion: string;
+  clearedAtRevision: number;
+}
+export interface EnemyGuardState {
+  effectId: string;
+  reductionBps: number;
+  startedAtCount: number;
+  expiresAtCount: number;
+  sourceActionId: string;
+}
 export interface NecromanceSave {
   kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0' | '1.4.0' | '1.5.0' | '1.6.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
@@ -100,7 +119,7 @@ export interface NecromanceSave {
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
   inventory: { resourcesByOwner: Record<string, Resource>; wallet: { col: number; researchRemnants: number }; weapon: { id: string; depth: number };
     equipment?: { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout; lottery: NecromanceUniqueLotteryState } };
-  progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; linkAllocation?: NecromanceLinkAllocation; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' | 'STORY_COOPERATION' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout } };
+  progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; linkAllocation?: NecromanceLinkAllocation; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' | 'STORY_COOPERATION' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout }; regionClears?: Record<string, RegionClearRecord> };
   expedition: { id: string | null; serial: number; location: 'SAFE' | 'FIELD'; depth: number; registeredSafeDepths: number[]; encounterSerial: number;
     siteId?: OpeningSiteId; visitedSiteIds?: OpeningSiteId[]; registeredSafeSiteIds?: OpeningSiteId[] };
   story?: OpeningStory; knowledge?: OpeningKnowledge; presentation?: { acknowledgedResultIds: string[]; narrative?: NarrativePresentation };
@@ -131,6 +150,7 @@ export interface CombatControl {
   objective: 'DEFEAT' | 'RESCUE'; hazard: 'NONE' | 'POISON' | 'STUN';
   pendingDirective: (Directive & { sourceCommandId: string }) | null; policies: Record<string, NecromancePolicy>;
   enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number } | null;
+  enemyGuard?: { active: EnemyGuardState | null; nextActionStep: number };
   interruptImmuneUntil: number; effects: CombatEffect[]; statuses: CombatStatus[]; skipActorId: string | null;
-  metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
+  metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; enemyGuardPrevented?: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
 }

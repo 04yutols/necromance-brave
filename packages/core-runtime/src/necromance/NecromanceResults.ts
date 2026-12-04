@@ -4,7 +4,7 @@ import {createNecromanceGame,applyNecromanceCommand,actorStats} from './Necroman
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
 import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
 import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
-import {getNecromanceBellTowerRuinsStatus,getNecromanceCollapsedBarracksStatus,getNecromanceInnerOssuaryStatus,getNecromanceOldSluiceStatus,getNecromanceOldTownGuardhouseStatus,hasNecromanceOpeningFlow} from '../narrative/NecromanceOpeningRuntime.js';
+import {getNecromanceBellTowerRuinsStatus,getNecromanceCollapsedBarracksStatus,getNecromanceExecutionHallStatus,getNecromanceInnerOssuaryStatus,getNecromanceOldSluiceStatus,getNecromanceOldTownGuardhouseStatus,hasNecromanceOpeningFlow} from '../narrative/NecromanceOpeningRuntime.js';
 
 export interface NecromanceBattleResult {
   id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
@@ -25,6 +25,7 @@ export interface NecromanceJourneyResult {
   id:string; startRevision:number; endRevision:number; status:'IN_PROGRESS'|'RETURNED'|'DEFEAT';
   from:string; location:string; highestDepth:number; startTick:number|null; endTick:number|null;
   areaId?:string; areaLabel?:string; bossDefeated?:boolean; areaCleared?:boolean; areaFirstClear?:boolean;
+  regionCleared?:{regionId:string; regionLabel:string}; regionFirstClear?:boolean;
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
   remnantsFromBoard?:number; remnantsFromBattle?:number; colFromBoard?:number; colFromBattle?:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
@@ -45,6 +46,7 @@ const location=(s:NecromanceSave)=>s.campaign?.active?projectNecromanceCampaign(
   getNecromanceBellTowerRuinsStatus(s).active?'鐘楼跡（仮）':
   getNecromanceCollapsedBarracksStatus(s).active?'崩れた兵舎':
   getNecromanceInnerOssuaryStatus(s).active?'王都内郭の納骨路':
+  getNecromanceExecutionHallStatus(s).active?'執行の間':
   s.expedition.siteId?NecromanceOpeningRules.site(s.expedition.siteId).label:'深度 '+s.expedition.depth;
 const areaInfo=(s:NecromanceSave):{id:string;label:string}=>
   s.campaign?.active?{id:'CAMPAIGN_D'+s.campaign.depth,label:projectNecromanceCampaign(s).label}:
@@ -53,6 +55,7 @@ const areaInfo=(s:NecromanceSave):{id:string;label:string}=>
   getNecromanceBellTowerRuinsStatus(s).active?{id:'BELL_TOWER_RUINS',label:'鐘楼跡（仮）'}:
   getNecromanceCollapsedBarracksStatus(s).active?{id:'COLLAPSED_BARRACKS',label:'崩れた兵舎'}:
   getNecromanceInnerOssuaryStatus(s).active?{id:'INNER_OSSUARY',label:'王都内郭の納骨路'}:
+  getNecromanceExecutionHallStatus(s).active?{id:'EXECUTION_HALL',label:'執行の間'}:
   hasNecromanceOpeningFlow(s)&&s.expedition.siteId!=='B0'?{id:'COLLAPSED_ROAD',label:'崩落街道'}:
   {id:s.expedition.siteId??'DEPTH_'+s.expedition.depth,label:location(s)};
 const medicine=(s:NecromanceSave)=>s.world?projectNecromanceWorld(s).contact?.medicine??0:0;
@@ -139,6 +142,13 @@ export class NecromanceResultsProjector {
         if (clearedAreaId) journey.areaId = clearedAreaId;
         if (!before.events.outbox.some(e => e.kind === 'OPENING_AREA_CLEARED' && e.payload.areaId === event.payload.areaId)) {
           journey.areaFirstClear = true;
+        }
+      } else if (event.kind === 'REGION_CLEARED') {
+        const regionId = typeof event.payload.regionId === 'string' ? event.payload.regionId : '';
+        const regionLabel = typeof event.payload.regionLabel === 'string' ? event.payload.regionLabel : '';
+        if (regionId) {
+          journey.regionCleared = { regionId, regionLabel };
+          journey.regionFirstClear = true;
         }
       } else if (event.kind === 'OPENING_BOARD_SUPPLY_FOUND') {
         if (event.payload.item === 'MEDICINE') {

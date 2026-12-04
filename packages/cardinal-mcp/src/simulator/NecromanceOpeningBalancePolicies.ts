@@ -12,14 +12,14 @@ export type OpeningBalancePolicy = typeof openingBalancePolicies[number];
 function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean, candidate?: OpeningBalanceCandidate) {
   const battle = s.combat!;
   const { rulesetVersion } = s.rules;
-  const { speciesId } = battle.definition;
+  const enemyTarget = battle.definition.enemyTarget ?? battle.definition.speciesId;
   const defense = Math.max(...(['NORMAL', 'ELITE'] as const)
-    .map(rank => R.encounter(battle.depth, speciesId, rank, undefined, rulesetVersion).def));
+    .map(rank => R.encounter(battle.depth, enemyTarget, rank, undefined, rulesetVersion).def));
 
   // Reconstruct the hero's offense and critical stats from their own equipment,
   // growth and link allocation (preparation UI), plus the basic ability rules.
-  // Ignore any hidden positive support. These encounters have no enemy guard
-  // action, and friendly guard skills cannot target enemies (NecromanceCombat).
+  // Ignore any hidden positive support. Friendly guard skills cannot target
+  // enemies (NecromanceCombat); enemy self-guard applies reductionBps if active.
   // The basic action uses KEEP, so binding release does not modify its power.
   const basic = F.calculateAbility('NRA_HERO_ATTACK', s.progression, s.inventory.weapon.depth);
   const stats = (hasEquipmentStats(s, candidate))
@@ -27,12 +27,17 @@ function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean, candi
   const power = stats ? Math.floor(stats.patk * basic.potencyBps / 10000) : basic.rawPower;
   const { damageMinBps, damageMaxBps } = executionTuning;
   const critical = evaluateCritical ? stats : undefined;
-  const minimum = resolveNecromanceHitDamage(power, defense, damageMinBps, critical);
+  const applyEnemyGuard = (raw: number) => {
+    const active = battle.control?.enemyGuard?.active;
+    if (!active || active.expiresAtCount <= battle.count) return raw;
+    return Math.max(1, Math.floor(raw * (10000 - active.reductionBps) / 10000));
+  };
+  const minimum = applyEnemyGuard(resolveNecromanceHitDamage(power, defense, damageMinBps, critical));
   if (!critical || critical.critRateBps <= 0) return minimum;
   // Damage is monotone within each branch. Also test the first noncritical roll.
   const firstNoncritical = damageMinBps + Math.ceil(critical.critRateBps / 10);
   return firstNoncritical > damageMaxBps ? minimum
-    : Math.min(minimum, resolveNecromanceHitDamage(power, defense, firstNoncritical, critical));
+    : Math.min(minimum, applyEnemyGuard(resolveNecromanceHitDamage(power, defense, firstNoncritical, critical)));
 }
 
 export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: OpeningBalanceCandidate) {
@@ -65,6 +70,8 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
         }
       }
     }
+    const enemyGuarding = Boolean(control.enemyGuard?.active && control.enemyGuard.active.expiresAtCount > battle.count);
+    if (policy === 'reactive' && enemyGuarding) return act(attack);
     if (!legal('NRA_HERO_BREAK')) return act(attack);
 
     // Keep the reactive control (also used on the route) on its original

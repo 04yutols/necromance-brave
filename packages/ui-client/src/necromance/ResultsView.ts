@@ -86,7 +86,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
 export function journeyResultCard(j:NecromanceJourneyResult) {
   return `<section class="nc-result-card" aria-label="冒険の結果">
     <button type="button" data-result-open="${esc(j.id)}" aria-label="今回の成果・消耗を確認">
-      <strong>${states[j.status]}の成果</strong><small>深度 ${j.highestDepth} · 収入 +${j.colGained} Col${j.completedRequests?.length ? ' · 依頼完了' : ''}${j.baseRecovery?.length ? ' · HP・SP回復' : ''}</small>
+      <strong>${states[j.status]}の成果</strong><small>深度 ${j.highestDepth} · 収入 +${j.colGained} Col${j.regionCleared ? ' · ' + esc(j.regionCleared.regionLabel) + 'を制覇' : ''}${j.completedRequests?.length ? ' · 依頼完了' : ''}${j.baseRecovery?.length ? ' · HP・SP回復' : ''}</small>
     </button></section>`;
 }
 export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,id?:string,allowLegacyCampaign=false) {
@@ -101,8 +101,9 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const openingFlow = hasNecromanceOpeningFlow(save) && journey.highestDepth === 1;
   const justClearedOpening = !inProgress && openingFlow && definitions.has('NBO_RETURN');
   const wins=journey.battles.filter(b=>b.outcome==='VICTORY').length;
-  const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':journey.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':journey.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':journey.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':journey.location);
+  const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':journey.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':journey.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':journey.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':journey.areaId==='EXECUTION_HALL'?'執行の間':journey.location);
   const bossDefeated=Boolean(journey.areaCleared||journey.bossDefeated);
+  const regionCleared=journey.regionCleared;
   const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remNet=remFound-remUsed,remCarried=Math.max(0,remNet);
   const remBoard=journey.remnantsFromBoard??0,remBattle=journey.remnantsFromBattle??Math.max(0,remFound-remBoard);
   const medFound=journey.medicineFound??0,medUsed=journey.medicineUsed,medNet=medFound-medUsed,medCarried=Math.max(0,medNet);
@@ -116,6 +117,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const colAfter=journey.inventory?.col.after??save.inventory.wallet.col;
   const statusBadge=inProgress?states.IN_PROGRESS:
     journey.status==='DEFEAT'?states.DEFEAT:
+    regionCleared?'地域制覇':
     journey.areaFirstClear||justClearedOpening?'エリア突破':
     bossDefeated?'ボス撃破':
     wins===0&&journey.status==='RETURNED'?'早帰り':states[journey.status];
@@ -125,6 +127,8 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       :`${areaLabel}を探索中。現在までの入手と消耗を記録している。`)
     :journey.status==='DEFEAT'
       ?`${areaLabel}から安全点へ退避した。`
+      :regionCleared
+        ?`${regionCleared.regionLabel}を制覇して帰還した。`
       :bossDefeated
         ?(remCarried>0||medCarried>0||colCarried>0?`${areaLabel}のボスを撃破し、物資を持ち帰った。`:`${areaLabel}のボスを撃破して帰還した。`)
         :medUsed>0&&medCarried===0
@@ -163,6 +167,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <h2>${heading}</h2>
       <p class="nc-settlement-lead">${esc(headline)}</p>
       ${justClearedOpening?'<p class="nc-settlement-opening" data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>':''}
+      ${regionCleared?`<p class="nc-settlement-region-clear" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。深淵執行者を退け、この地域の踏破を記録しています。</p>`:''}
       ${journey.completedRequests?.map(title=>`<p class="nc-settlement-request" data-result-request>依頼完了「${esc(title)}」</p>`).join('')??''}
     </header>
     <section class="nc-settlement-box" aria-label="物資の収支">
@@ -219,6 +224,6 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <p>現在の次の目的：${esc(save.campaign?.active?(!allowLegacyCampaign?'拠点へ帰還して深度1のエリアを選ぶ':projectNecromanceCampaign(save).label+'で探索を続ける'):objective(save,allowLegacyCampaign))}</p>
       <div class="nc-settlement-detail-links">${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${go('explore',atHub?'マップへ':'探索へ')}${go('recovery','回復・再構成へ')}</div>
     </details>
-    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':j.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':j.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':j.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
+    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':j.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':j.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':j.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':j.areaId==='EXECUTION_HALL'?'執行の間':j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
   </section>`;
 }

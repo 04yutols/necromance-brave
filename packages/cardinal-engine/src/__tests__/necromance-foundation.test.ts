@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, openingGrowthRegionEfDefinition, openingBalanceRegionEfDefinition } from '../index.js';
+import { NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_ENEMY_CATALOG_V1_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NecromanceEnemyCatalog, resolveNecromanceEnemyTarget, openingGrowthRegionGDefinition, openingBalanceRegionGDefinition, necromanceExecutionHallAreaRules, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, openingGrowthRegionEfDefinition, openingBalanceRegionEfDefinition } from '../index.js';
 import { canUpgradeNecromanceCampaign, resolveOpeningGrowthReward, verifyOpeningGrowthBudgets, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -305,13 +305,14 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION,
     NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION,
     NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION,
+    NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
     NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
     NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION,
   ];
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_REGION_G_VERSION);
   assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).length, Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {
     const binding = NecromanceExecutionRules.binding(version);
@@ -331,6 +332,7 @@ test('version-gated species and ability validation aligns with foundationSnapsho
     NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION,
     NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION,
     NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION,
+    NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
@@ -389,4 +391,79 @@ test('Region EF binds separate shipping editions, reconciles A-F growth budgets,
   assert.equal(openingBalanceRegionEfDefinition.version, 'NB-OPENING-BALANCE-1.2.0');
   assert.deepEqual(verifyOpeningGrowthBudgets(openingGrowthRegionEfDefinition).map(({ beforeLast, last }) => [beforeLast, last]),
     [[680, 1000], [1325, 1500], [1900, 2100], [2380, 2580], [2565, 2800], [3345, 3600]]);
+});
+
+test('Region G binds separate shipping editions, resolves enemy-only SKEL_DEMON boss via shared catalog, and isolates older lineages', () => {
+  const versions = [NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION];
+  assert.equal(new Set(versions.map(version => NecromanceExecutionRules.binding(version).rulesDigest)).size, 3);
+  assert.equal(canUpgradeNecromanceCampaign(versions[1], versions[2]), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_REGION_EF_VERSION, versions[2]), false);
+  assert.equal(canUpgradeNecromanceCampaign(versions[1], NECROMANCE_EQUIPMENT_REGION_EF_VERSION), false);
+  assert.equal(canUpgradeNecromanceCampaign(versions[2], NECROMANCE_EQUIPMENT_REGION_EF_VERSION), false);
+  assert.equal(NecromanceEnemyCatalog.version, NECROMANCE_ENEMY_CATALOG_V1_VERSION);
+  assert.equal(NECROMANCE_REGION_COMPLETION_VERSION, 'NB-REGION-COMPLETION-1.0.0');
+  assert.equal(openingBalanceRegionGDefinition.version, 'NB-OPENING-BALANCE-1.3.0');
+  assert.equal(openingBalanceRegionGDefinition.bossHpBps.ENC_EXECUTION_HALL_BOSS, 34500);
+  assert.equal(openingBalanceRegionGDefinition.bossAttackBps.ENC_EXECUTION_HALL_BOSS, 13600);
+  assert.equal(openingBalanceRegionGDefinition.bossDefBps.ENC_EXECUTION_HALL_BOSS, 60000);
+  assert.deepEqual(openingBalanceRegionGDefinition.bossGuard.ENC_EXECUTION_HALL_BOSS, {
+    reductionBps: 5000,
+    durationCounts: 90,
+    intervalActions: 3,
+    guardWait: 24,
+  });
+
+  // Enemy-only definition is rejected by species catalog and older versions, but resolved by 1.17.0+ shared resolver.
+  assert.throws(() => R.species('NRE_ABYSSAL_EXECUTIONER'), /UNKNOWN_SPECIES/);
+  assert.throws(
+    () => resolveNecromanceEnemyTarget({ kind: 'ENEMY_ONLY', enemyId: 'NRE_ABYSSAL_EXECUTIONER' }, NECROMANCE_OPENING_REGION_EF_VERSION),
+    /UNKNOWN_ENEMY_DEFINITION/,
+  );
+  const resolved = resolveNecromanceEnemyTarget(
+    necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS.enemyTarget,
+    NECROMANCE_OPENING_REGION_G_VERSION,
+  );
+  assert.equal(resolved.kind, 'ENEMY_ONLY');
+  assert.equal(resolved.skeleton, 'SKEL_DEMON');
+  assert.equal(resolved.recruitable, false);
+
+  // Base encounter stats for SKEL_DEMON (16500 bps HP, 12000 bps ATK): HP 2687 / ATK 306 / DEF 17 / AGI 8.
+  const baseEnc = NecromanceExecutionRules.encounter(
+    1,
+    necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS.enemyTarget,
+    'ELITE',
+    necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS.combat,
+    NECROMANCE_OPENING_REGION_G_VERSION,
+  );
+  assert.equal(baseEnc.maxHp, 2687);
+  assert.equal(baseEnc.atk, 306);
+  assert.equal(baseEnc.def, 17);
+  assert.equal(baseEnc.agi, 8);
+  assert.deepEqual(baseEnc.enemyTarget, { kind: 'ENEMY_ONLY', enemyId: 'NRE_ABYSSAL_EXECUTIONER' });
+
+  // Production G4 balanced stats (bossHpBps 34500, bossAttackBps 13600, bossDefBps 60000): HP 9270 / ATK 416 / DEF 102 / AGI 8.
+  const enc = NecromanceExecutionRules.encounter(
+    1,
+    necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS.enemyTarget,
+    'ELITE',
+    {
+      ...necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS.combat,
+      finalHpBps: openingBalanceRegionGDefinition.bossHpBps.ENC_EXECUTION_HALL_BOSS,
+      finalAttackBps: openingBalanceRegionGDefinition.bossAttackBps.ENC_EXECUTION_HALL_BOSS,
+      finalDefBps: openingBalanceRegionGDefinition.bossDefBps.ENC_EXECUTION_HALL_BOSS,
+    },
+    NECROMANCE_OPENING_REGION_G_VERSION,
+  );
+  assert.equal(enc.maxHp, 9270);
+  assert.equal(enc.atk, 416);
+  assert.equal(enc.def, 102);
+  assert.equal(enc.agi, 8);
+  assert.deepEqual(enc.enemyTarget, { kind: 'ENEMY_ONLY', enemyId: 'NRE_ABYSSAL_EXECUTIONER' });
+
+  // G has no growth interval; A-F growth budgets stay unchanged and G boss first-kill XP fits under depth 1 cap (4500).
+  assert.deepEqual(verifyOpeningGrowthBudgets(openingGrowthRegionGDefinition).map(({ beforeLast, last }) => [beforeLast, last]),
+    [[680, 1000], [1325, 1500], [1900, 2100], [2380, 2580], [2565, 2800], [3345, 3600]]);
+  assert.equal(resolveOpeningGrowthReward('ENC_EXECUTION_HALL_BOSS', false), 200);
+  assert.equal(resolveOpeningGrowthReward('ENC_EXECUTION_HALL_BOSS', true), 120);
+  assert.ok(4080 + resolveOpeningGrowthReward('ENC_EXECUTION_HALL_BOSS', false) <= 4500);
 });

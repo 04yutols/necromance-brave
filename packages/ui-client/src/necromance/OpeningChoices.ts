@@ -4,9 +4,10 @@ import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecr
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, necromanceBellTowerRuinsAreaRules,
   NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, necromanceCollapsedBarracksAreaRules,
   NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, necromanceInnerOssuaryAreaRules,
+  NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, necromanceExecutionHallAreaRules,
   NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion, hasNecromanceGuardhouseCampaign,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow,
+import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -164,7 +165,9 @@ const milestones = [
 ] as const;
 export function objective(save: NecromanceSave, allowLegacyCampaign = false) {
   const board = getNecromanceOpeningBoard(save);
+  const regionClear = getNecromanceRegionClear(save);
   if (board?.unitedFlow) {
+    if (regionClear && save.expedition.siteId === 'B0') return `${regionClear.regionLabel}を制覇済み。拠点で準備を整え、各エリアを再訪できます。`;
     if (save.story?.results.NBO_RETURN && save.expedition.siteId === 'B0') return 'マップから次のエリアを選ぶ。';
     if (board.current === 'deepest' && board.cleared) return '街道出口から拠点へ帰還する。';
     if (!save.story?.results.NBO_EDGE) return 'マップで崩落街道を選ぶ。';
@@ -282,6 +285,15 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       description: '崩れた兵舎の先にある王都内郭の納骨路。送り路の刻印と納骨門の手掛かりをそろえると、重殻蟲へ挑めます。',
       label: necromanceInnerOssuaryAreaRules.label + 'へ入る',
       operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceInnerOssuaryAreaRules.id, boardVersion: NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION },
+    });
+  }
+  if (view.location.id === 'B0' && getNecromanceExecutionHallStatus(save).available) {
+    context.push({
+      id: necromanceExecutionHallAreaRules.id,
+      title: necromanceExecutionHallAreaRules.label,
+      description: '王都内郭の納骨路の先にある執行の間。封印台で通行鍵を得て、地域ボス「深淵執行者」へ挑めます。',
+      label: necromanceExecutionHallAreaRules.label + 'へ入る',
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceExecutionHallAreaRules.id, boardVersion: NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION },
     });
   }
   const board = getNecromanceOpeningBoard(save);

@@ -1,5 +1,5 @@
 import { necromanceDeploymentLimit, necromanceEquipmentUpgrade } from '@necromance/core-runtime';
-import { hasNecromanceRegionEf, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, hasNecromanceGuardianGate, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, hasNecromanceOpeningBalance, NECROMANCE_EQUIPMENT_BALANCED_VERSION, hasNecromanceOpeningGrowth, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '@necromance/cardinal-engine';
+import { hasNecromanceRegionG, NECROMANCE_EQUIPMENT_REGION_G_VERSION, hasNecromanceRegionEf, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, hasNecromanceGuardianGate, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, hasNecromanceOpeningBalance, NECROMANCE_EQUIPMENT_BALANCED_VERSION, hasNecromanceOpeningGrowth, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '@necromance/cardinal-engine';
 import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION,NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,hasNecromanceMonsterVarietyVersion,hasNecromanceBellTowerVersion,hasNecromanceGuardhouseVersion,isNecromanceSupplyContactVersion,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules,canUpgradeNecromanceCampaign,hasNecromanceEquipmentSystem} from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy,NecromanceLinkAllocation} from '@necromance/cardinal-engine';
@@ -122,7 +122,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 
 export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button,workshop:boolean) {
   if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
-    const equipmentVersion = hasNecromanceRegionEf(save.rules.rulesetVersion)
+    const equipmentVersion = hasNecromanceRegionG(save.rules.rulesetVersion)
+      ? NECROMANCE_EQUIPMENT_REGION_G_VERSION
+      : hasNecromanceRegionEf(save.rules.rulesetVersion)
       ? NECROMANCE_EQUIPMENT_REGION_EF_VERSION
       : hasNecromanceGuardianGate(save.rules.rulesetVersion)
       ? NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION

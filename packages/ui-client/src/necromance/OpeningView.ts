@@ -1,7 +1,7 @@
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromancePolicy, NecromanceEquipmentSlot, NecromanceEquipmentItem } from '@necromance/cardinal-engine';
-import { necromanceDeploymentLimit, actorStats, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
+import { necromanceDeploymentLimit, actorStats, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, getNecromanceRegionClear, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   actorStats18, projectNecromanceResults } from '@necromance/core-runtime';
 import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
@@ -621,6 +621,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   const bellTowerRuins = getNecromanceBellTowerRuinsStatus(save);
   const collapsedBarracks = getNecromanceCollapsedBarracksStatus(save);
   const innerOssuary = getNecromanceInnerOssuaryStatus(save);
+  const executionHall = getNecromanceExecutionHallStatus(save);
   const [hero, ...party] = expeditionParty(save);
   const equipment = save.inventory.equipment;
   const weapon = equipment?.items.find(item => item.id === equipment.equipped.WEAPON);
@@ -634,6 +635,8 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     '鐘楼跡の先にある崩れた兵舎。手掛かりを2件そろえると、奥の骸骨隊長へ挑める。' :
     id === 'INNER_OSSUARY' ?
     '崩れた兵舎の先にある王都内郭の納骨路。手掛かりを2件そろえると、奥の重殻蟲へ挑める。' :
+    id === 'EXECUTION_HALL' ?
+    '王都内郭の納骨路の先にある執行の間。封印台で通行鍵を得て、地域ボス「深淵執行者」へ挑める。' :
     id === 'campaign-enter' && save.campaign ?
     board?.unitedFlow && save.campaign.connectedThrough === 1 ? '崩落街道の先に開いた道。' : '連絡路の深度 ' + save.campaign.connectedThrough + ' から再開' :
     board?.unitedFlow ? '王都の入口から崩落街道を探索する。' : progress.complete ? '王都の入口を再訪。街道や見つけた横道へ。' :
@@ -641,12 +644,13 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
 
   const pins = destinations.map(destination => ({
     id: destination.id, name: destination.id === 'D1_ENTRY' ? openingAreaName + ' · ' + destination.title :
-      destination.id === 'OLD_SLUICE' || destination.id === 'OLD_TOWN_GUARDHOUSE' || destination.id === 'BELL_TOWER_RUINS' || destination.id === 'COLLAPSED_BARRACKS' || destination.id === 'INNER_OSSUARY' ? destination.title : departureDestinationTitle(save, destination),
+      destination.id === 'OLD_SLUICE' || destination.id === 'OLD_TOWN_GUARDHOUSE' || destination.id === 'BELL_TOWER_RUINS' || destination.id === 'COLLAPSED_BARRACKS' || destination.id === 'INNER_OSSUARY' || destination.id === 'EXECUTION_HALL' ? destination.title : departureDestinationTitle(save, destination),
     status: destination.id === 'OLD_SLUICE' ? (oldSluice.cleared ? '突破済み' : oldSluice.visited ? '訪問済み' : '未踏') :
       destination.id === 'OLD_TOWN_GUARDHOUSE' ? (oldTownGuardhouse.cleared ? '突破済み' : oldTownGuardhouse.visited ? '訪問済み' : '未踏') :
       destination.id === 'BELL_TOWER_RUINS' ? (bellTowerRuins.cleared ? '突破済み' : bellTowerRuins.visited ? '訪問済み' : '未踏') :
       destination.id === 'COLLAPSED_BARRACKS' ? (collapsedBarracks.cleared ? '突破済み' : collapsedBarracks.visited ? '訪問済み' : '未踏') :
       destination.id === 'INNER_OSSUARY' ? (innerOssuary.cleared ? '突破済み' : innerOssuary.visited ? '訪問済み' : '未踏') :
+      destination.id === 'EXECUTION_HALL' ? (executionHall.regionCleared ? '地域制覇済み' : executionHall.cleared ? '突破済み' : executionHall.visited ? '訪問済み' : '未踏') :
       destination.id === 'campaign-enter' ? board?.unitedFlow && save.campaign?.connectedThrough === 1 ? '出発可能' : '確保済み' :
       save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
   }));
@@ -676,7 +680,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   </section>`;
   const html = `<section class="nc-departure-map" aria-label="マップ" data-map-level="region">
     <div class="nc-departure-terrain">
-      <div class="nc-terrain-heading nc-region-heading"><div><small>エリアを選ぶ</small><h2>${esc(region.label)}</h2></div>
+      <div class="nc-terrain-heading nc-region-heading"><div><small>エリアを選ぶ</small><h2>${esc(region.label)}${region.cleared ? '（制覇済み）' : ''}</h2></div>
         <button type="button" data-map-world>地域選択へ</button></div>
       ${departureTerrainMap(save, pins, introSelected ? 'D1_ENTRY' : selected?.id, openingRegion, Boolean(begin))}
       <div class="nc-terrain-position nc-location"><span><small>現在地</small> <strong data-exploration-location>${esc(progress.location.label)}</strong></span>
@@ -689,7 +693,8 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
           destination.id === 'OLD_TOWN_GUARDHOUSE' ? `<p data-district-clues>${oldTownGuardhouse.cleared ? '突破済み' : oldTownGuardhouse.visited ? `発見済み ${oldTownGuardhouse.exploredCount} / ${oldTownGuardhouse.totalCount}` : '探索可能'}</p>` :
           destination.id === 'BELL_TOWER_RUINS' ? `<p data-district-clues>${bellTowerRuins.cleared ? '突破済み' : bellTowerRuins.visited ? `発見済み ${bellTowerRuins.exploredCount} / ${bellTowerRuins.totalCount} · 鐘の銘板 ${bellTowerRuins.cluesCount} / ${bellTowerRuins.requiredClues}` : '探索可能'}</p>` :
           destination.id === 'COLLAPSED_BARRACKS' ? `<p data-district-clues>${collapsedBarracks.cleared ? '突破済み' : collapsedBarracks.visited ? `発見済み ${collapsedBarracks.exploredCount} / ${collapsedBarracks.totalCount} · 手掛かり ${collapsedBarracks.cluesCount} / ${collapsedBarracks.requiredClues}` : '探索可能'}</p>` :
-          destination.id === 'INNER_OSSUARY' ? `<p data-district-clues>${innerOssuary.cleared ? '突破済み' : innerOssuary.visited ? `発見済み ${innerOssuary.exploredCount} / ${innerOssuary.totalCount} · 手掛かり ${innerOssuary.cluesCount} / ${innerOssuary.requiredClues}` : '探索可能'}</p>` : ''}
+          destination.id === 'INNER_OSSUARY' ? `<p data-district-clues>${innerOssuary.cleared ? '突破済み' : innerOssuary.visited ? `発見済み ${innerOssuary.exploredCount} / ${innerOssuary.totalCount} · 手掛かり ${innerOssuary.cluesCount} / ${innerOssuary.requiredClues}` : '探索可能'}</p>` :
+          destination.id === 'EXECUTION_HALL' ? `<p data-district-clues>${executionHall.regionCleared ? '陥没した王都を制覇済み' : executionHall.cleared ? '突破済み' : executionHall.visited ? `発見済み ${executionHall.exploredCount} / ${executionHall.totalCount}` : '地域ボスへ挑戦可能'}</p>` : ''}
         ${requests.map(request => `<p>依頼「${esc(request.title)}」 · 行き先 ${esc(request.tileLabel)}</p>`).join('')}
       </section>` : introSelected ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
         <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgressView(save)}
@@ -728,7 +733,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
       ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine)}
       ${events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : ''}
-      ${returnChoice && !board.next.includes('exit') && !board.next.includes('sluice_exit') && !board.next.includes('guardhouse_exit') && !board.next.includes('c_exit') ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">${AbyssDescentComponent.returnButton('return')}</nav>` : ''}
+      ${returnChoice && !board.next.includes('exit') && !board.next.includes('sluice_exit') && !board.next.includes('guardhouse_exit') && !board.next.includes('c_exit') && !board.next.includes('barracks_exit') && !board.next.includes('ossuary_exit') && !board.next.includes('execution_exit') ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">${AbyssDescentComponent.returnButton('return')}</nav>` : ''}
       ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(party)}${worldEntry(save, 'field')}
     </section>`;
   }
@@ -794,7 +799,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   const campaign = save.campaign?.active ? projectNecromanceCampaign(save) : undefined;
   const board = getNecromanceOpeningBoard(save);
   const site = campaign?.label ?? board?.tiles.find(tile => tile.status === 'current')?.label ?? progress.location.label;
-  const siteId = campaign ? 'CAMPAIGN_D' + campaign.depth : board?.areaId === 'OLD_SLUICE' ? 'OLD_SLUICE' : board?.areaId === 'OLD_TOWN_GUARDHOUSE' ? 'OLD_TOWN_GUARDHOUSE' : board?.areaId === 'BELL_TOWER_RUINS' ? 'BELL_TOWER_RUINS' : board?.areaId === 'COLLAPSED_BARRACKS' ? 'COLLAPSED_BARRACKS' : board?.areaId === 'INNER_OSSUARY' ? 'INNER_OSSUARY' : progress.location.id;
+  const siteId = campaign ? 'CAMPAIGN_D' + campaign.depth : board?.areaId === 'OLD_SLUICE' ? 'OLD_SLUICE' : board?.areaId === 'OLD_TOWN_GUARDHOUSE' ? 'OLD_TOWN_GUARDHOUSE' : board?.areaId === 'BELL_TOWER_RUINS' ? 'BELL_TOWER_RUINS' : board?.areaId === 'COLLAPSED_BARRACKS' ? 'COLLAPSED_BARRACKS' : board?.areaId === 'INNER_OSSUARY' ? 'INNER_OSSUARY' : board?.areaId === 'EXECUTION_HALL' ? 'EXECUTION_HALL' : progress.location.id;
   const story = projectNecromanceStory(save, 'HISTORY');
   const readEntry = story.entries.find(entry => entry.entryId === story.cursor?.entryId);
   const atScene = readEntry?.siteId === siteId && tab === (atDepartureHub(save) ? 'home' : 'explore');
@@ -877,6 +882,12 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         (returnReason ? '<p>' + esc(returnReason) + '</p>' : '') + '<button type="button" data-tab="explore">冒険へ戻る</button>') : '';
       const hero=save.identity.protagonistId, hp=save.inventory.resourcesByOwner[hero], max=actorStats(save,hero);
       const lastJourney = results.journeys.at(-1);
+      const regionClear = getNecromanceRegionClear(save);
+      const regionClearBanner = regionClear ? `<section class="no-panel nc-region-clear-banner" data-region-cleared="${esc(regionClear.regionId)}" aria-label="地域の制覇記録">
+        <small>地域制覇</small>
+        <h2>${esc(regionClear.regionLabel)}を制覇した</h2>
+        <p>執行の間で深淵執行者を退け、${esc(regionClear.regionLabel)}の制覇を記録しました。</p>
+      </section>` : '';
       const requests = getNecromanceOpeningRequests(save).filter(request => request.status !== 'COMPLETED');
       content = away ? awayNotice : `<section class="nc-home" aria-label="拠点での準備">
         <div class="nc-hub-journey">
@@ -886,6 +897,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
             <p>勇者 Lv.${save.progression.hero.level} · HP ${hp.hp}/${max.maxHp} · SP ${hp.sp}/${max.maxSp}</p>
           </div></div>
         </div>
+        ${regionClearBanner}
         <button type="button" data-tab="explore" data-hub-action="descent">冒険に出る <small>マップ</small></button>
         ${requests.map(request => `<button type="button" data-request-journal="${esc(request.id)}">
           <span><strong>${esc(request.title)}</strong><small>${request.status === 'AVAILABLE' ? '新着依頼' : '受注済み'}</small></span>

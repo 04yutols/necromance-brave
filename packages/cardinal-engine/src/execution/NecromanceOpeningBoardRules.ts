@@ -7,7 +7,8 @@ export type OpeningAreaId =
   | 'OLD_TOWN_GUARDHOUSE'
   | 'BELL_TOWER_RUINS'
   | 'COLLAPSED_BARRACKS'
-  | 'INNER_OSSUARY';
+  | 'INNER_OSSUARY'
+  | 'EXECUTION_HALL';
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
   'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory';
 export type OldSluiceTileId = 'sluice_entry' | 'sluice_warehouse' | 'sluice_patrol' | 'sluice_cabinet' | 'sluice_exit' | 'sluice_boss';
@@ -90,6 +91,19 @@ export type InnerOssuaryTileId =
   | 'ossuary_gate'
   | 'ossuary_boss'
   | 'ossuary_exit';
+export type ExecutionHallTileId =
+  | 'execution_entry'
+  | 'execution_survey'
+  | 'execution_hearing'
+  | 'execution_seal'
+  | 'execution_stairs'
+  | 'execution_threshold'
+  | 'execution_gallery'
+  | 'execution_archive'
+  | 'execution_stock'
+  | 'execution_rest'
+  | 'execution_boss'
+  | 'execution_exit';
 export const NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export const NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION = 'NB-AREA-BOARD-2.0.0' as const;
 export type OldSluiceBoardVersion = typeof NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
@@ -101,6 +115,8 @@ export const NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0
 export type CollapsedBarracksBoardVersion = typeof NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
 export const NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export type InnerOssuaryBoardVersion = typeof NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION;
+export const NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
+export type ExecutionHallBoardVersion = typeof NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION;
 type EncounterId =
   | 'NBO_ENCOUNTER_SHELL'
   | 'NBO_ENCOUNTER_WISP'
@@ -122,7 +138,8 @@ type EncounterId =
   | 'ENC_OSSUARY_REAR_SHELL'
   | 'ENC_OSSUARY_DIRECT_SHELL'
   | 'ENC_OSSUARY_WARD_WISP'
-  | 'ENC_OSSUARY_BOSS';
+  | 'ENC_OSSUARY_BOSS'
+  | 'ENC_EXECUTION_HALL_BOSS';
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
 type DistrictEvent = BoardEvent | { kind: 'RECOVERY' | 'QUIET'; label: string };
@@ -193,6 +210,12 @@ export const openingBoardRequests = [
   necromanceBarracksHuntRules,
 ] as const;
 export type OpeningBoardRequest = typeof openingBoardRequests[number];
+export type BossGuardTuning = {
+  readonly reductionBps: number;
+  readonly durationCounts: number;
+  readonly intervalActions: number;
+  readonly guardWait: number;
+};
 export type OpeningEncounterTuning = {
   readonly hpBps: number;
   readonly attackBps: number;
@@ -204,6 +227,7 @@ export type OpeningEncounterTuning = {
   readonly firstIntentTarget?: 'PROTAGONIST';
   readonly actionPattern?: readonly ('HEAVY' | 'ATTACK')[];
   readonly intentLabel?: string;
+  readonly enemyGuard?: BossGuardTuning;
 };
 
 export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = {
@@ -792,6 +816,85 @@ export function isInnerOssuaryEncounterId(id: string): boolean {
   return Object.hasOwn(necromanceInnerOssuaryAreaRules.encounters, id);
 }
 
+type ExecutionHallTile = {
+  label: string;
+  siteId: OpeningSiteId;
+  row: number;
+  x: number;
+  next: readonly ExecutionHallTileId[];
+  grantsKey?: string;
+  unlockCondition?: BellTowerRuinsUnlockCondition;
+};
+
+export const necromanceExecutionHallAreaRules = {
+  id: 'EXECUTION_HALL' as const,
+  boardVersion: NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION,
+  label: '執行の間',
+  regionId: 'NR_FALLEN_CAPITAL' as const,
+  regionLabel: '陥没した王都',
+  entrySiteId: 'D1_GATE' as OpeningSiteId,
+  entryTileId: 'execution_entry' as ExecutionHallTileId,
+  exitTileId: 'execution_exit' as ExecutionHallTileId,
+  bossTileId: 'execution_boss' as ExecutionHallTileId,
+  requiresFact: 'NBO_FIRST_LOOP_RETURNED',
+  requiresClearedAreaId: 'INNER_OSSUARY' as const,
+  requiredClues: 0,
+  keyLabels: {
+    EXECUTION_HALL_SEAL: '執行殿の通行鍵',
+  } as const,
+  tiles: {
+    execution_entry: { label: '入口', siteId: 'D1_GATE', row: 0, x: 50, next: ['execution_survey'] },
+    execution_survey: { label: '執行殿を望む門', siteId: 'D1_GATE', row: 1, x: 50, next: ['execution_hearing', 'execution_gallery'] },
+    execution_hearing: { label: '開廷の碑', siteId: 'D1_GATE', row: 2, x: 65, next: ['execution_seal'] },
+    execution_seal: { label: '封印台', siteId: 'D1_GATE', row: 3, x: 65, next: ['execution_stairs'], grantsKey: 'EXECUTION_HALL_SEAL' },
+    execution_stairs: { label: '執行殿への石段', siteId: 'D1_GATE', row: 4, x: 65, next: ['execution_threshold', 'execution_exit'] },
+    execution_threshold: { label: '執行の間の前室', siteId: 'D1_GATE', row: 5, x: 65, next: ['execution_boss', 'execution_exit'] },
+    execution_gallery: { label: '記録回廊', siteId: 'D1_GATE', row: 2, x: 25, next: ['execution_archive', 'execution_stock'] },
+    execution_archive: { label: '旧い裁決の記録', siteId: 'D1_GATE', row: 3, x: 10, next: ['execution_seal'] },
+    execution_stock: { label: '門衛の薬箱', siteId: 'D1_GATE', row: 3, x: 35, next: ['execution_rest', 'execution_exit'] },
+    execution_rest: { label: '石壁の休息所', siteId: 'D1_GATE', row: 4, x: 35, next: ['execution_seal'] },
+    execution_boss: { label: '深淵執行者', siteId: 'D1_GATE', row: 6, x: 65, next: ['execution_exit'], unlockCondition: { kind: 'KEY', keyId: 'EXECUTION_HALL_SEAL' } },
+    execution_exit: { label: '帰還口', siteId: 'B0', row: 7, x: 50, next: [] },
+  } satisfies Record<ExecutionHallTileId, ExecutionHallTile>,
+  events: {
+    execution_survey: { kind: 'RECORD', label: '崩れた王都の奥に執行殿の黒い門がそびえている。正面の碑へ向かうか、脇の記録回廊へ逸れるかを選べる。' },
+    execution_hearing: { kind: 'RECORD', label: '開廷の碑に、旧王都の裁定と封鎖の手順が刻まれている。' },
+    execution_gallery: { kind: 'RECORD', label: '記録回廊の壁に古い石板が並ぶ。奥に裁決の記録と門衛の薬箱が見える。' },
+    execution_archive: { kind: 'RECORD', label: '旧い裁決の記録が残っている。王都が陥没する直前、最奥の執行殿に深淵執行者が封じられた経緯が記されていた。' },
+    execution_stock: { kind: 'SUPPLIES', label: '門衛の薬箱から携行薬を回収した。' },
+    execution_rest: { kind: 'RECOVERY', label: '石壁の休息所で息を整え、傷を手当てした。' },
+    execution_seal: { kind: 'RECORD', label: '封印台の錠を解き、執行殿の通行鍵を手に入れた。' },
+    execution_stairs: { kind: 'QUIET', label: '執行殿への石段は静まり返っている。このまま上るか、拠点へ引き返すかを選べる。' },
+    execution_threshold: { kind: 'RECORD', label: '執行の間の前室に着いた。重い扉の先に深淵執行者の気配がある。挑むか、帰還口から戻るかを選べる。' },
+    execution_boss: { kind: 'BATTLE', encounterId: 'ENC_EXECUTION_HALL_BOSS' },
+  } satisfies Partial<Record<ExecutionHallTileId, DistrictEvent>>,
+  supplies: {
+    execution_stock: { item: 'MEDICINE', quantity: 1 },
+  } as const,
+  encounters: {
+    ENC_EXECUTION_HALL_BOSS: {
+      id: 'ENC_EXECUTION_HALL_BOSS', label: '深淵執行者', level: 7,
+      siteId: 'D1_GATE' as OpeningSiteId,
+      enemyTarget: { kind: 'ENEMY_ONLY', enemyId: 'NRE_ABYSSAL_EXECUTIONER' } as const,
+      rank: 'ELITE' as const,
+      origin: 'UNKNOWN' as const, eventId: null, once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[], objective: 'DEFEAT' as const, hazard: 'NONE' as const,
+      combat: { hpBps: 16500, attackBps: 12000 },
+    },
+  },
+} as const;
+
+export const isExecutionHallBoardVersion = (value: unknown): value is ExecutionHallBoardVersion =>
+  value === NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION;
+
+export function executionHallAreaRulesFor(_boardVersion: ExecutionHallBoardVersion) {
+  return necromanceExecutionHallAreaRules;
+}
+
+export function isExecutionHallEncounterId(id: string): boolean {
+  return Object.hasOwn(necromanceExecutionHallAreaRules.encounters, id);
+}
+
 export const legacyOldSluiceAreaRules = {
   ...necromanceOldSluiceAreaRules,
   encounters: {
@@ -887,6 +990,9 @@ export function openingEncounterDefinition(id: string) {
   }
   if (Object.hasOwn(necromanceInnerOssuaryAreaRules.encounters, id)) {
     return structuredClone(necromanceInnerOssuaryAreaRules.encounters[id as keyof typeof necromanceInnerOssuaryAreaRules.encounters]);
+  }
+  if (Object.hasOwn(necromanceExecutionHallAreaRules.encounters, id)) {
+    return structuredClone(necromanceExecutionHallAreaRules.encounters[id as keyof typeof necromanceExecutionHallAreaRules.encounters]);
   }
   if (isBellTowerMidbossEncounterId(id)) {
     return structuredClone(necromanceBellTowerMidbossRules.encounter);

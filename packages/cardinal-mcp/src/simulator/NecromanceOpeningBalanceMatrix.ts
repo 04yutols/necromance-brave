@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, openingGrowthRegionEfDefinition, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, openingGrowthRegionEfDefinition, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, NecromanceEquipmentRules, resolveOpeningGrowth, verifyOpeningGrowthBudgets } from '@necromance/cardinal-engine';
 import {
@@ -357,6 +357,7 @@ export const openingGrowthBossMatrix = openingBattleMatrix.filter(spec => spec.e
 }));
 
 export type GrowthRouteArea = Area | 'E' | 'F';
+export type RegionGRouteArea = GrowthRouteArea | 'G';
 type GrowthBossSpec = {
   area: GrowthRouteArea;
   areaId: string;
@@ -365,8 +366,10 @@ type GrowthBossSpec = {
   definitionId: string;
   encounterClass: 'boss';
   routeId: string;
+  defaultRounds?: number;
   gear: readonly ['zero', 'budget-max'];
 };
+export type RegionGBossSpec = Omit<GrowthBossSpec, 'area'> & { area: RegionGRouteArea };
 export const regionEfGrowthBossMatrix: readonly GrowthBossSpec[] = [
   ...openingGrowthBossMatrix as unknown as GrowthBossSpec[],
   {
@@ -387,6 +390,20 @@ export const regionEfGrowthBossMatrix: readonly GrowthBossSpec[] = [
     definitionId: 'ENC_OSSUARY_BOSS',
     encounterClass: 'boss',
     routeId: resolveOpeningGrowth('INNER_OSSUARY').routeId,
+    gear: ['zero', 'budget-max'],
+  },
+];
+export const regionGGrowthBossMatrix: readonly RegionGBossSpec[] = [
+  ...regionEfGrowthBossMatrix,
+  {
+    area: 'G',
+    areaId: 'EXECUTION_HALL',
+    boardVersion: NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION,
+    tile: 'execution_boss',
+    definitionId: 'ENC_EXECUTION_HALL_BOSS',
+    encounterClass: 'boss',
+    routeId: 'P0_EXECUTION_HALL',
+    defaultRounds: 1,
     gear: ['zero', 'budget-max'],
   },
 ];

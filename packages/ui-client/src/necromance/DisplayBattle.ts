@@ -1,4 +1,4 @@
-import { NecromanceAuthoring, NecromanceRules, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+import { NecromanceAuthoring, NecromanceExecutionRules, NecromanceRules, canonicalJson, sha256 } from '@necromance/cardinal-engine';
 import { abilityUnavailable, getNecromanceOpeningProgress } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
@@ -15,7 +15,7 @@ export function projectDisplayBattle(save: NecromanceSave) {
   const canAdvance = battle.phase === 'AUTO_PENDING';
   const actorName = (actor: Participant) => {
     if (actor.role === 'PROTAGONIST') return save.identity.name;
-    if (actor.role === 'ENEMY') return NecromanceRules.species(battle.definition.speciesId).skeletonDefinition.nameJa;
+    if (actor.role === 'ENEMY') return NecromanceExecutionRules.resolveEnemyTarget(battle.definition.enemyTarget ?? battle.definition.speciesId, save.rules.rulesetVersion).label;
     return save.actors.undeadById[actor.id]?.name ?? '護衛対象';
   };
   const actorView = (actor: Participant) => ({ id: actor.id, role: actor.role, name: actorName(actor), nextAt: actor.nextAt, active: actor.id === battle.activeId,
@@ -42,6 +42,7 @@ export function projectDisplayBattle(save: NecromanceSave) {
     guide = '次の手番を進めます。';
   }
   const intent = battle.phase === 'SETTLED' ? null : battle.control?.enemyIntent;
+  const enemyGuard = battle.phase === 'SETTLED' ? null : battle.control?.enemyGuard?.active ?? null;
   const target = intent && battle.participants.find(actor => actor.id === intent.targetId);
   return {
     digest: sha256(canonicalJson(save)), revision: save.revision, encounterId: battle.encounterId,
@@ -53,6 +54,11 @@ export function projectDisplayBattle(save: NecromanceSave) {
     order: battle.phase === 'SETTLED' ? [] : battle.participants.filter(actor => save.inventory.resourcesByOwner[actor.id].hp > 0 && actor.role !== 'RESCUE')
       .sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey).map(actorView),
     intent: intent && target ? { kind: intent.kind, target: actorName(target), at: intent.resolveAt } : null,
+    enemyGuard: enemyGuard ? {
+      reductionBps: enemyGuard.reductionBps,
+      expiresAtCount: enemyGuard.expiresAtCount,
+      remainingCounts: Math.max(0, enemyGuard.expiresAtCount - battle.count),
+    } : null,
   };
 }
 
@@ -80,6 +86,9 @@ function combatant(actor: DisplayBattle['hero']) {
 
 export function renderDisplayBattle(view: DisplayBattle, resumed: boolean) {
   const intent = view.intent ? `${view.intent.kind === 'HEAVY' ? '強撃' : '呪詛'}の構え。対象 ${view.intent.target}。発動 ${view.intent.at} CTB。` : '公開された構えはありません。';
+  const guardNotice = view.enemyGuard
+    ? `<p class="nb-intent" data-enemy-guard="true" data-enemy-guard-remaining="${view.enemyGuard.remainingCounts}">敵が防護中（被ダメージ ${Math.round(view.enemyGuard.reductionBps / 100)}% 軽減・あと ${view.enemyGuard.remainingCounts} CTB / ${view.enemyGuard.expiresAtCount} CTBまで）。</p>`
+    : '';
   const order = view.order.map(actor => `<li data-active="${actor.active}" data-next-at="${actor.nextAt}"><span>${actor.active ? '次' : actor.nextAt}</span><b>${escape(actor.role === 'ENEMY' ? '敵' : actor.role === 'UNDEAD' ? '死霊' : '主人公')}</b></li>`).join('');
   const commands = view.skills.map(skill => {
     const reason = skill.reason ? reasons[skill.reason] ?? '使用不可' : '';
@@ -95,6 +104,7 @@ export function renderDisplayBattle(view: DisplayBattle, resumed: boolean) {
     <section class="nb-order" aria-label="行動順"><span>行動順</span>${order ? `<ol>${order}</ol>` : '<p>戦闘終了</p>'}</section>
     <div class="nb-actors">${combatant(view.hero)}${combatant(view.enemy)}${view.undead.map(combatant).join('')}</div>
     <p class="nb-intent" data-intent>${escape(intent)}</p>
+    ${guardNotice}
     <section class="nb-commands" aria-label="主人公の行動">${commands}</section>
   </main>`;
 }
