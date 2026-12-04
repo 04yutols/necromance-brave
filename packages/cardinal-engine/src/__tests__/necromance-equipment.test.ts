@@ -4,12 +4,16 @@ import {
   CardinalFloorScaler as S,
   NECROMANCE_EQUIPMENT_VERSION,
   NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+  NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION,
+  NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as E,
   NecromanceExecutionRules as R,
   openingBalanceEquipmentStage1Definition,
+  openingBalanceEquipmentStage2Definition,
 } from '../index.js';
 
 test('five equipment slots, seven archetypes and eighteen stats obey long-lifespan crossover across 95 floors', () => {
@@ -384,5 +388,45 @@ test('Stage 1 signature passives attach to RARE+, apply once without stacking, r
   assert.equal(undeadWard.stats18.heavyResBps, heroWard.heavyResBps);
   assert.ok(undeadWard.stats18.ailmentResBps > undeadNoWard.stats18.ailmentResBps);
   assert.ok(undeadWard.stats18.heavyResBps > undeadNoWard.stats18.heavyResBps);
+});
+
+test('Stage 2 shopPrice scales with CardinalFloorScaler.getBaseCol and balance shopPriceMultBps', () => {
+  assert.equal(openingBalanceEquipmentStage2Definition.equipment.shopPriceMultBps, 10000);
+  assert.equal(E.shopPrice(1), 140);
+  for (const depth of [1, 5, 10, 25, 50, 100]) {
+    const expected = Math.floor(S.getBaseCol(depth) * openingBalanceEquipmentStage2Definition.equipment.shopPriceMultBps / 10000);
+    assert.equal(E.shopPrice(depth), expected, `depth ${depth} shopPrice`);
+  }
+  assert.equal(E.snapshotForVersion(NECROMANCE_EQUIPMENT_STAGE2_VERSION).version, NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION);
+  assert.equal(E.snapshotForVersion(NECROMANCE_EQUIPMENT_STAGE1_VERSION).version, NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION);
+  assert.equal(E.snapshotForVersion(NECROMANCE_EQUIPMENT_VERSION).version, NECROMANCE_EQUIPMENT_VERSION);
+  // Stage 2 buildItem produces identical COMMON SHOP +0 stats as Stage 1 unified calculation.
+  for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+    for (const archetype of NECROMANCE_EQUIPMENT_ARCHETYPES) {
+      const s2 = E.buildItem({
+        id: `S2_${slot}_${archetype}`,
+        slot,
+        archetype,
+        rarity: 'COMMON',
+        depth: 1,
+        plusLevel: 0,
+        equipmentClass: 'SHOP',
+        rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+      });
+      const s1 = E.buildItem({
+        id: `S2_${slot}_${archetype}`,
+        slot,
+        archetype,
+        rarity: 'COMMON',
+        depth: 1,
+        plusLevel: 0,
+        equipmentClass: 'SHOP',
+        rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+      });
+      assert.deepEqual(s2, s1);
+      assert.equal(s2.signaturePassive, null);
+      assert.equal(s2.equipmentClass, 'SHOP');
+    }
+  }
 });
 

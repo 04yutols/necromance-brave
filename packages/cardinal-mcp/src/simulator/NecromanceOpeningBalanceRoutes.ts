@@ -1,11 +1,14 @@
 import {
-  canonicalJson, sha256, NecromanceEquipmentRules, hasNecromanceEquipmentStage1,
+  canonicalJson, sha256, NecromanceEquipmentRules, hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2,
+  NECROMANCE_EQUIPMENT_SLOTS, necromanceEquipmentTuning,
   NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
   NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
 } from '@necromance/cardinal-engine';
+import type { NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
 import {
-  applyNecromanceCommand, createNecromanceGame, getNecromanceOpeningBoard, projectNecromanceWorld, resolveNecromanceUpgradeAreaId,
+  applyNecromanceCommand, createNecromanceGame, getNecromanceOpeningBoard, projectNecromanceWorld,
+  resolveNecromanceUpgradeAreaId, isNecromanceShopSlotUnlocked, resolveNecromanceShopDepth, openingShopCappedRebuildCost,
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import { openingBalancePolicy, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
@@ -153,6 +156,96 @@ export function upgrade(run: OpeningBalanceRun, slot: 'WEAPON' | 'BODY', planned
   }
   run.send({ kind: 'UPGRADE_ITEM', itemId: item.id });
   return { slot, planned, wallet, cost, bought: true };
+}
+
+export type BudgetMaxPurchaseRecord = {
+  kind: 'BUY' | 'UPGRADE';
+  slot: NecromanceEquipmentSlot;
+  col: number;
+  remnants: number;
+  nextPlusLevel: number;
+  wallet: NecromanceSave['inventory']['wallet'];
+};
+
+export function applyBudgetMaxEquipment(
+  run: OpeningBalanceRun,
+  candidate?: OpeningBalanceCandidate,
+): BudgetMaxPurchaseRecord[] {
+  const records: BudgetMaxPurchaseRecord[] = [];
+  if (!run.save.inventory.equipment) return records;
+
+  if (hasNecromanceEquipmentStage2(run.save.rules.rulesetVersion)) {
+    const depth = resolveNecromanceShopDepth(run.save);
+    const shopCost = NecromanceEquipmentRules.shopPrice(depth);
+    for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+      const eq = run.save.inventory.equipment;
+      if (!eq) break;
+      if (!isNecromanceShopSlotUnlocked(run.save, slot)) continue;
+      const current = eq.items.find(item => item.id === eq.equipped[slot]);
+      if (!current || current.equipmentClass !== 'WORN') continue;
+      if (run.save.inventory.wallet.col < shopCost) continue;
+      if (eq.items.length >= necromanceEquipmentTuning.maxInventoryItems) {
+        const equippedIds = new Set(Object.values(eq.equipped));
+        const victim =
+          eq.items.find(item => !equippedIds.has(item.id) && item.equipmentClass === 'WORN') ??
+          eq.items.find(item => !equippedIds.has(item.id) && item.rarity !== 'FLOOR_UNIQUE');
+        if (!victim) break;
+        run.send({ kind: 'DISMANTLE_ITEM', itemId: victim.id });
+      }
+      const walletBeforeBuy = { ...run.save.inventory.wallet };
+      const prevIds = new Set(run.save.inventory.equipment!.items.map(item => item.id));
+      run.send({ kind: 'BUY_ITEM', slot, archetype: 'BASTION' });
+      const bought = run.save.inventory.equipment!.items.find(item => !prevIds.has(item.id));
+      if (!bought) throw new Error(`BUY_ITEM did not add an item for slot ${slot}`);
+      run.send({ kind: 'EQUIP_ITEM', itemId: bought.id });
+      records.push({ kind: 'BUY', slot, col: shopCost, remnants: 0, nextPlusLevel: 0, wallet: walletBeforeBuy });
+    }
+    while (run.save.inventory.equipment) {
+      const equipment = run.save.inventory.equipment;
+      const wallet = run.save.inventory.wallet;
+      const version = run.save.rules.rulesetVersion;
+      const areaId = resolveNecromanceUpgradeAreaId(run.save);
+      const equippedItems = Object.values(equipment.equipped)
+        .map(id => equipment.items.find(item => item.id === id)!)
+        .filter(item => item.equipmentClass !== 'WORN');
+      const next = equippedItems
+        .flatMap(item => {
+          const cap = NecromanceEquipmentRules.maxPlusFor(item, version, areaId);
+          if (item.plusLevel >= cap) return [];
+          const cost = NecromanceEquipmentRules.upgradeCost(item, version, areaId);
+          return cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
+        })
+        .sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+      if (!next) break;
+      const walletBefore = { ...wallet };
+      run.send({ kind: 'UPGRADE_ITEM', itemId: next.item.id });
+      records.push({ kind: 'UPGRADE', slot: next.item.slot, ...next.cost, wallet: walletBefore });
+    }
+    return records;
+  }
+
+  // Legacy lines (Stage 1 and earlier): keep starter items equipped and rely on WORN -> SHOP rebuild.
+  while (run.save.inventory.equipment) {
+    const equipment = run.save.inventory.equipment;
+    const wallet = run.save.inventory.wallet;
+    const version = run.save.rules.rulesetVersion;
+    const areaId = hasNecromanceEquipmentStage1(version) ? resolveNecromanceUpgradeAreaId(run.save) : undefined;
+    const equippedItems = Object.values(equipment.equipped).map(id => equipment.items.find(item => item.id === id)!);
+    const next = equippedItems
+      .flatMap(item => {
+        const cap = NecromanceEquipmentRules.maxPlusFor(item, version, areaId);
+        const cost = item.plusLevel < cap
+          ? NecromanceEquipmentRules.upgradeCost(item, version, areaId)
+          : openingShopCappedRebuildCost(run.save, item, candidate);
+        return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
+      })
+      .sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+    if (!next) break;
+    const walletBefore = { ...wallet };
+    run.send({ kind: 'UPGRADE_ITEM', itemId: next.item.id });
+    records.push({ kind: 'UPGRADE', slot: next.item.slot, ...next.cost, wallet: walletBefore });
+  }
+  return records;
 }
 
 type Purchase = ReturnType<typeof upgrade>;

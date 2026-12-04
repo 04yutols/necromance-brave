@@ -7,7 +7,8 @@ import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@nec
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
 import { campaignMapRegion, departureRegions, departureTerrainMap, openingRegionId, worldTerrainMap } from './OpeningTerrainMap.js';
-import {equipmentPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
+import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
+import {equipmentPreparation,shopPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { atDepartureHub, completedObjectives, departureDestinationTitle, explorationChoices, explorationKind, isDepartureDestination,
@@ -62,9 +63,11 @@ const detail = (label: string, value: string) => `<p><small>${esc(label)}</small
 const goal = (save: NecromanceSave, allowLegacyCampaign = false) => '<div class="no-objective">' + detail('現在の目的', objective(save, allowLegacyCampaign)) + '</div>';
 const equipmentStatus = (save: NecromanceSave) => save.inventory.equipment ? '装着・強化' :
   save.story?.results.NBO_RETURN ? '装備と解放条件を見る' : '初回の調査と帰還で解放';
+const shopStatus = (save: NecromanceSave) => hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && save.inventory.equipment ? '通常品を購入' :
+  save.story?.results.NBO_RETURN ? '店と解放条件を見る' : '初回の調査と帰還で解放';
 const noFee = '費用なし。安全点で確定できます。';
 const facilityTitles = {
-  directory: '施設', equipment: '装備', forge: '鍛冶', training: '技の習得', loadout: '技の装着',
+  directory: '施設', equipment: '装備', forge: '鍛冶', shop: '店', training: '技の習得', loadout: '技の装着',
   formation: '死霊術の中核', growth: '成長', link: '死霊連結', recovery: '回復・再構成',
   supply: '補給', world: '世界時間', weapon: '武器の能力',
 } as const;
@@ -190,7 +193,8 @@ function facilityNavigation(category: Facility) {
   if (category === 'directory') return '';
   const nearby = category === 'training' ? facilityButton('loadout') :
     category === 'loadout' ? facilityButton('training') :
-    category === 'forge' ? facilityButton('equipment', '装備に戻る') : '';
+    category === 'forge' ? facilityButton('equipment', '装備に戻る') :
+    category === 'shop' ? facilityButton('equipment', '装備を見る') : '';
   return `<div class="nc-facility-nav" role="group" aria-label="施設内の移動">${facilityButton('directory', '施設一覧')}${nearby}</div>`;
 }
 
@@ -200,6 +204,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     return `<div class="nc-facility-grid" aria-label="施設一覧">
       ${facilityButton('equipment', '装備', '武具を比較・装着')}
       ${facilityButton('forge', '鍛冶', '武具の強化・分解')}
+      ${hasNecromanceEquipmentStage2(save.rules.rulesetVersion) && atDepartureHub(save) ? facilityButton('shop', '店', '通常品を購入') : ''}
       ${facilityButton('training', '技', '習得と装着')}
       <button type="button" data-tab="roster"><strong>死霊編成</strong><small>個体と出撃枠</small></button>
     </div>
@@ -211,6 +216,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     </div>`;
   }
   if (category === 'equipment' || category === 'forge') return equipmentPreparation(save, values, button, category === 'forge');
+  if (category === 'shop') return shopPreparation(save, values, button);
   if (category === 'growth') return growthPreparation(save);
   if (category === 'link') return linkPreparation(save, values, button);
   if (category === 'supply') {
@@ -908,6 +914,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
           <div class="nc-facility-grid">
             ${facilityButton('equipment', '装備', equipmentStatus(save))}
             ${facilityButton('forge', '鍛冶', save.inventory.equipment ? '強化・分解' : '解放条件を見る')}
+            ${hasNecromanceEquipmentStage2(save.rules.rulesetVersion) ? facilityButton('shop', '店', shopStatus(save)) : ''}
             ${facilityButton('training', '技', '習得・装着')}
             <button type="button" data-tab="roster"><strong>死霊編成</strong><small>出撃 ${save.ownership.deployedIds.length}体</small></button>
           </div>

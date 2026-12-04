@@ -2,13 +2,17 @@ import { withOpeningBalanceCommand } from '../necromance/NecromanceOpeningBalanc
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION,
   NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION,
   NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, OPENING_GROWTH_COMPARISON_VERSION, NECROMANCE_OPENING_GROWTH_VERSION,
-  openingBalanceEquipmentStage1Definition, canonicalJson, sha256,
+  openingBalanceEquipmentStage1Definition, openingBalanceEquipmentStage2Definition, canonicalJson, sha256,
   resolveOpeningGrowthComparison, openingEncounterDefinition, enemyTargetFromEncounterRef,
-  NECROMANCE_EQUIPMENT_SLOTS,
+  NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_CAMPAIGN_COMMANDER_VERSION,
+  necromanceOpeningRequestRules,
+  necromanceBarracksHuntRules,
+  campaignEntryRules,
   campaignFortRules,
   campaignFinaleRules,
   NecromanceEquipmentRules,
@@ -22,7 +26,7 @@ import {
   applyNecromanceCommand,
   actorStats,
   actorStats18, openingEncounterCombatRules, OpeningBalanceCandidate,
-  hasEquipmentSystem, decodeNecromanceSave, necromanceDeploymentLimit,
+  hasEquipmentSystem, decodeNecromanceSave, encodeNecromanceSave, necromanceDeploymentLimit,
   predictNecromanceAutonomy,
   abilityUnavailable,
 } from '../index.js';
@@ -721,4 +725,449 @@ test('Stage 1 runtime applies B..G tuned boss stats while keeping Region G (1.3.
     openingEncounterCombatRules(s14, 'ENC_EXECUTION_HALL_BOSS')?.enemyGuard,
     openingEncounterCombatRules(s13, 'ENC_EXECUTION_HALL_BOSS')?.enemyGuard,
   );
+});
+
+test('Stage 2 BUY_ITEM enforces unlock ladder, Col, inventory cap, depth scaling, all 35 combinations, and no auto-equip', () => {
+  // Lineage isolation and capability gating
+  const s1Opening = createNecromanceGame({ worldId: 'S2_ISO_1', seed: 132, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION });
+  assert.throws(() => send(s1Opening, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION }), /UNSUPPORTED_UPGRADE/);
+
+  const s1Equip = createNecromanceGame({ worldId: 'S2_ISO_2', seed: 132, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION });
+  s1Equip.inventory.wallet.col = 5000;
+  assert.throws(() => send(s1Equip, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'BASTION' }), /CAPABILITY_UNAVAILABLE/);
+
+  const s2Opening = createNecromanceGame({ worldId: 'S2_ISO_3', seed: 132, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION });
+  assert.throws(() => send(s2Opening, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'BASTION' }), /CAPABILITY_UNAVAILABLE/);
+
+  const s2Campaign = createNecromanceGame({ worldId: 'S2_ISO_4', seed: 132, rulesetVersion: NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION });
+  assert.throws(() => send(s2Campaign, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'BASTION' }), /CAPABILITY_UNAVAILABLE/);
+
+  let s = createNecromanceGame({ worldId: 'S2_SHOP_TEST', seed: 132, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+  const initialWeaponId = s.inventory.equipment!.equipped.WEAPON;
+
+  // Before any boss victory, all 5 slots are locked.
+  for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+    assert.throws(() => send(s, { kind: 'BUY_ITEM', slot, archetype: 'BASTION' }), /SHOP_SLOT_LOCKED/, `${slot} should be locked initially`);
+  }
+
+  // Record Guardian victory -> unlocks WEAPON and BODY, while HEAD/ARM/ACCESSORY stay locked.
+  const grantVictory = (save: NecromanceSave, definitionId: string) => {
+    save.story!.encounters[`TEST_${definitionId}`] = {
+      definitionId,
+      instanceId: `INST_${definitionId}`,
+      scope: 'REPEATABLE_EXPLORATION',
+      ownerId: save.identity.protagonistId,
+      occurrence: 1,
+      siteId: 'B0',
+      outcome: 'VICTORY',
+      resultId: null,
+      opportunityId: null,
+    };
+  };
+  grantVictory(s, 'NBO_ENCOUNTER_GUARDIAN');
+  // Insufficient Col (0 < 140)
+  assert.throws(() => send(s, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'EXECUTIONER' }), /INSUFFICIENT_COL/);
+  for (const lockedSlot of ['HEAD', 'ARM', 'ACCESSORY'] as const) {
+    assert.throws(() => send(s, { kind: 'BUY_ITEM', slot: lockedSlot, archetype: 'BASTION' }), /SHOP_SLOT_LOCKED/);
+  }
+
+  // Exact Col 140 succeeds for depth 1, adds COMMON +0 SHOP item without auto-equipping
+  s.inventory.wallet.col = 140;
+  s = send(s, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'EXECUTIONER' });
+  assert.equal(s.inventory.wallet.col, 0);
+  assert.equal(s.inventory.equipment!.equipped.WEAPON, initialWeaponId);
+  assert.equal(s.inventory.equipment!.items.length, 6);
+  const boughtWeapon = s.inventory.equipment!.items[5];
+  const expectedWeapon = NecromanceEquipmentRules.buildItem({
+    id: boughtWeapon.id,
+    slot: 'WEAPON',
+    archetype: 'EXECUTIONER',
+    rarity: 'COMMON',
+    depth: 1,
+    plusLevel: 0,
+    equipmentClass: 'SHOP',
+    rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  });
+  assert.deepEqual(boughtWeapon, expectedWeapon);
+  assert.equal(boughtWeapon.equipmentClass, 'SHOP');
+  assert.equal(boughtWeapon.rarity, 'COMMON');
+  assert.equal(boughtWeapon.plusLevel, 0);
+  assert.equal(boughtWeapon.depth, 1);
+
+  // Unlock B boss -> HEAD & ARM unlock, ACCESSORY still locked
+  grantVictory(s, 'NBO_ENCOUNTER_SLUICE_BOSS');
+  s.inventory.wallet.col = 1000;
+  assert.throws(() => send(s, { kind: 'BUY_ITEM', slot: 'ACCESSORY', archetype: 'GALE' }), /SHOP_SLOT_LOCKED/);
+  s = send(s, { kind: 'BUY_ITEM', slot: 'HEAD', archetype: 'GALE' });
+  s = send(s, { kind: 'BUY_ITEM', slot: 'ARM', archetype: 'AEGIS' });
+  assert.equal(s.inventory.wallet.col, 1000 - 280);
+
+  // Unlock C boss -> ACCESSORY unlocks; test depth following highestSafeDepth (depth 5)
+  grantVictory(s, 'NBO_ENCOUNTER_GUARDHOUSE_BOSS');
+  s.progression.highestSafeDepth = 5;
+  const priceDepth5 = NecromanceEquipmentRules.shopPrice(5);
+  assert.equal(priceDepth5, 272);
+  s.inventory.wallet.col = priceDepth5;
+  s = send(s, { kind: 'BUY_ITEM', slot: 'ACCESSORY', archetype: 'HEXBINDER' });
+  const boughtAcc = s.inventory.equipment!.items.at(-1)!;
+  assert.equal(boughtAcc.depth, 5);
+  assert.equal(s.inventory.wallet.col, 0);
+  assert.deepEqual(boughtAcc, NecromanceEquipmentRules.buildItem({
+    id: boughtAcc.id,
+    slot: 'ACCESSORY',
+    archetype: 'HEXBINDER',
+    rarity: 'COMMON',
+    depth: 5,
+    plusLevel: 0,
+    equipmentClass: 'SHOP',
+    rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  }));
+
+  // Inventory full (25 items) blocks purchase without auto-dismantling
+  s.progression.highestSafeDepth = 1;
+  s.inventory.wallet.col = 10000;
+  while (s.inventory.equipment!.items.length < necromanceEquipmentTuning.maxInventoryItems) {
+    s = send(s, { kind: 'BUY_ITEM', slot: 'BODY', archetype: 'WARDEN' });
+  }
+  assert.equal(s.inventory.equipment!.items.length, necromanceEquipmentTuning.maxInventoryItems);
+  const colAtFull = s.inventory.wallet.col;
+  assert.throws(() => send(s, { kind: 'BUY_ITEM', slot: 'BODY', archetype: 'WARDEN' }), /EQUIPMENT_INVENTORY_FULL/);
+  assert.equal(s.inventory.wallet.col, colAtFull);
+
+  // Verify all 5 slots x 7 archetypes produce exact COMMON +0 SHOP stats
+  for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+    for (const archetype of NECROMANCE_EQUIPMENT_ARCHETYPES) {
+      let fresh = createNecromanceGame({ worldId: `S2_ALL_${slot}_${archetype}`, seed: 7, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+      grantVictory(fresh, 'NBO_ENCOUNTER_GUARDIAN');
+      grantVictory(fresh, 'NBO_ENCOUNTER_SLUICE_BOSS');
+      grantVictory(fresh, 'NBO_ENCOUNTER_GUARDHOUSE_BOSS');
+      fresh.inventory.wallet.col = 140;
+      fresh = send(fresh, { kind: 'BUY_ITEM', slot, archetype });
+      const item = fresh.inventory.equipment!.items.at(-1)!;
+      assert.deepEqual(item, NecromanceEquipmentRules.buildItem({
+        id: item.id,
+        slot,
+        archetype,
+        rarity: 'COMMON',
+        depth: 1,
+        plusLevel: 0,
+        equipmentClass: 'SHOP',
+        rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+      }));
+    }
+  }
+});
+
+test('Stage 2 disables WORN->SHOP rebuild on upgrade while Stage 1 preserves legacy rebuild behavior', () => {
+  const setupUnlocked = (rulesetVersion: string, worldId: string) => {
+    const s = createNecromanceGame({ worldId, seed: 132, rulesetVersion });
+    s.inventory.wallet.col = 100000;
+    s.inventory.wallet.researchRemnants = 1000;
+    s.story!.encounters.TEST_GUARDIAN = {
+      definitionId: 'NBO_ENCOUNTER_GUARDIAN',
+      instanceId: 'INST_GUARDIAN',
+      scope: 'REPEATABLE_EXPLORATION',
+      ownerId: s.identity.protagonistId,
+      occurrence: 1,
+      siteId: 'B0',
+      outcome: 'VICTORY',
+      resultId: null,
+      opportunityId: null,
+    };
+    return s;
+  };
+
+  // Stage 2: WORN stays WORN through +1..+5 and stops with EQUIPMENT_MAX_PLUS (no capped rebuild)
+  let s2 = setupUnlocked(NECROMANCE_EQUIPMENT_STAGE2_VERSION, 'S2_NO_REBUILD');
+  const s2WeaponId = s2.inventory.equipment!.equipped.WEAPON;
+  for (let plus = 1; plus <= 5; plus++) {
+    s2 = send(s2, { kind: 'UPGRADE_ITEM', itemId: s2WeaponId });
+    const w = s2.inventory.equipment!.items.find(i => i.id === s2WeaponId)!;
+    assert.equal(w.plusLevel, plus);
+    assert.equal(w.equipmentClass, 'WORN', `Stage 2 WORN must remain WORN at +${plus}`);
+    assert.match(w.name, /^型落ち・/);
+  }
+  assert.equal(s2.inventory.equipment!.items.find(i => i.id === s2WeaponId)!.stats.patk, 13);
+  assert.throws(() => send(s2, { kind: 'UPGRADE_ITEM', itemId: s2WeaponId }), /EQUIPMENT_MAX_PLUS/);
+
+  // Stage 1 (legacy): WORN converts to SHOP on upgrade after Guardian victory, and capped rebuild works at +5
+  let s1 = setupUnlocked(NECROMANCE_EQUIPMENT_STAGE1_VERSION, 'S1_LEGACY_REBUILD');
+  const s1WeaponId = s1.inventory.equipment!.equipped.WEAPON;
+  s1 = send(s1, { kind: 'UPGRADE_ITEM', itemId: s1WeaponId });
+  const s1Weapon = s1.inventory.equipment!.items.find(i => i.id === s1WeaponId)!;
+  assert.equal(s1Weapon.plusLevel, 1);
+  assert.equal(s1Weapon.equipmentClass, 'SHOP');
+  assert.doesNotMatch(s1Weapon.name, /^型落ち・/);
+
+  // Also test capped rebuild at +5 in Stage 1 (upgrade WORN HEAD to +5 BEFORE B boss, then unlock B boss, then upgrade again -> converts to SHOP +5)
+  const s1HeadId = s1.inventory.equipment!.equipped.HEAD;
+  for (let plus = 1; plus <= 5; plus++) {
+    s1 = send(s1, { kind: 'UPGRADE_ITEM', itemId: s1HeadId });
+  }
+  assert.equal(s1.inventory.equipment!.items.find(i => i.id === s1HeadId)!.equipmentClass, 'WORN');
+  s1.story!.encounters.TEST_SLUICE = {
+    definitionId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+    instanceId: 'INST_SLUICE',
+    scope: 'REPEATABLE_EXPLORATION',
+    ownerId: s1.identity.protagonistId,
+    occurrence: 1,
+    siteId: 'B0',
+    outcome: 'VICTORY',
+    resultId: null,
+    opportunityId: null,
+  };
+  s1 = send(s1, { kind: 'UPGRADE_ITEM', itemId: s1HeadId });
+  const s1RebuiltHead = s1.inventory.equipment!.items.find(i => i.id === s1HeadId)!;
+  assert.equal(s1RebuiltHead.plusLevel, 5);
+  assert.equal(s1RebuiltHead.equipmentClass, 'SHOP');
+
+  // Verify Stage 2 tunes only B boss (NBO_ENCOUNTER_SLUICE_BOSS -> HP 3547 / ATK 259 / DEF 13) while keeping Guardian A and C..G identical to Stage 1 (1.4.0)
+  const s2Boss = createNecromanceGame({ worldId: 'S2_BOSS_MATCH', seed: 42, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+  const s1Boss = createNecromanceGame({ worldId: 'S1_BOSS_MATCH', seed: 42, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION });
+  assert.deepEqual(
+    openingEncounterCombatRules(s2Boss, 'NBO_ENCOUNTER_GUARDIAN'),
+    openingEncounterCombatRules(s1Boss, 'NBO_ENCOUNTER_GUARDIAN'),
+    'Guardian A combat rules match 1.4.0',
+  );
+  const bDef = openingEncounterDefinition('NBO_ENCOUNTER_SLUICE_BOSS');
+  const bTarget = enemyTargetFromEncounterRef(bDef);
+  const bTuningS2 = openingEncounterCombatRules(s2Boss, 'NBO_ENCOUNTER_SLUICE_BOSS')!;
+  const bTuningS1 = openingEncounterCombatRules(s1Boss, 'NBO_ENCOUNTER_SLUICE_BOSS')!;
+  assert.equal(bTuningS2.finalHpBps, 30500);
+  assert.equal(bTuningS2.finalAttackBps, 10600);
+  assert.equal(bTuningS2.finalDefBps, 10800);
+  assert.equal(bTuningS1.finalHpBps, 28500);
+  assert.equal(bTuningS1.finalAttackBps, 10200);
+  assert.equal(bTuningS1.finalDefBps, 10400);
+  const bDerivedS2 = NecromanceExecutionRules.encounter(1, bTarget, bDef.rank, bTuningS2, s2Boss.rules.rulesetVersion);
+  const bDerivedS1 = NecromanceExecutionRules.encounter(1, bTarget, bDef.rank, bTuningS1, s1Boss.rules.rulesetVersion);
+  assert.deepEqual({ maxHp: bDerivedS2.maxHp, atk: bDerivedS2.atk, def: bDerivedS2.def }, { maxHp: 3547, atk: 259, def: 13 });
+  assert.deepEqual({ maxHp: bDerivedS1.maxHp, atk: bDerivedS1.atk, def: bDerivedS1.def }, { maxHp: 3315, atk: 249, def: 12 });
+  for (const id of Object.keys(openingBalanceEquipmentStage2Definition.bossHpBps)) {
+    if (id === 'NBO_ENCOUNTER_SLUICE_BOSS') continue;
+    assert.deepEqual(openingEncounterCombatRules(s2Boss, id), openingEncounterCombatRules(s1Boss, id), `${id} combat rules match 1.4.0`);
+  }
+});
+
+test('Stage 2 BUY_ITEM is restricted to base and rejects safe points outside base in both opening and campaign routes', () => {
+  const grantGuardianVictory = (save: NecromanceSave) => {
+    save.story!.encounters.TEST_GUARDIAN = {
+      definitionId: 'NBO_ENCOUNTER_GUARDIAN',
+      instanceId: 'INST_GUARDIAN',
+      scope: 'REPEATABLE_EXPLORATION',
+      ownerId: save.identity.protagonistId,
+      occurrence: 1,
+      siteId: 'B0',
+      outcome: 'VICTORY',
+      resultId: null,
+      opportunityId: null,
+    };
+  };
+
+  // Opening route mid-depth safe point (D1_SAFE with location === 'SAFE')
+  const openingSafe = createNecromanceGame({ worldId: 'S2_OPENING_SAFE', seed: 132, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+  grantGuardianVictory(openingSafe);
+  openingSafe.inventory.wallet.col = 500;
+  openingSafe.expedition.siteId = 'D1_SAFE';
+  openingSafe.expedition.location = 'SAFE';
+  assert.throws(() => send(openingSafe, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'BASTION' }), /SHOP_REQUIRES_BASE/);
+
+  // Campaign route mid-depth safe point (depth 25 camp with location === 'SAFE' and campaign.active === true)
+  let campaignSafe = createNecromanceGame({ worldId: 'S2_CAMPAIGN_SAFE', seed: 132, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+  grantGuardianVictory(campaignSafe);
+  campaignSafe.inventory.wallet.col = 5000;
+  campaignSafe.campaign!.active = true;
+  campaignSafe.campaign!.depth = campaignFortRules.campDepth;
+  campaignSafe.campaign!.connectedThrough = campaignFortRules.campDepth;
+  campaignSafe.expedition.depth = campaignFortRules.campDepth;
+  campaignSafe.expedition.location = 'SAFE';
+  assert.equal(campaignSafe.expedition.siteId, 'B0');
+  assert.throws(() => send(campaignSafe, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'BASTION' }), /SHOP_REQUIRES_BASE/);
+
+  // Returning from campaign to base restores BUY_ITEM availability
+  campaignSafe = send(campaignSafe, { kind: 'CAMPAIGN_RETURN' });
+  assert.equal(campaignSafe.campaign!.active, false);
+  assert.equal(campaignSafe.expedition.siteId, 'B0');
+  const afterBuy = send(campaignSafe, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'BASTION' });
+  assert.equal(afterBuy.inventory.equipment!.items.at(-1)!.equipmentClass, 'SHOP');
+  assert.equal(afterBuy.inventory.equipment!.items.at(-1)!.depth, campaignFortRules.campDepth);
+});
+
+test('Stage 2 legal opening + BUY_ITEM + mid-depth safe-point rejection + campaign depth-9 safe-point rejection + decodeNecromanceSave replay match', () => {
+  let s = createNecromanceGame({ worldId: 'S2_LEGAL_REPLAY', seed: 132, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION });
+
+  const clearCombat = (acquireChoice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    let respondedTo: string | undefined;
+    for (let step = 0; step < 300; step++) {
+      const battle = s.combat;
+      if (!battle || battle.phase === 'SETTLED') break;
+      if (battle.phase === 'AUTO_PENDING') {
+        s = send(s, { kind: 'ADVANCE' });
+        continue;
+      }
+      const control = battle.control!;
+      const enemy = battle.participants.find(p => p.role === 'ENEMY' && s.inventory.resourcesByOwner[p.id].hp > 0)!;
+      const hero = battle.participants.find(p => p.role === 'PROTAGONIST')!;
+      const legal = (abilityId: string, targetId = enemy.id) => !abilityUnavailable(s, hero.id, abilityId, targetId);
+      const intent = control.enemyIntent;
+      let abilityId = 'NRA_HERO_ATTACK';
+      let targetId = enemy.id;
+      if (intent && intent.resolveAt >= battle.count) {
+        const key = JSON.stringify(intent);
+        if (key !== respondedTo) {
+          if (battle.count >= control.interruptImmuneUntil && legal('NRA_BIND')) {
+            respondedTo = key;
+            abilityId = 'NRA_BIND';
+          } else {
+            const defense = intent.targetId === hero.id ? 'NRA_HERO_DEFEND' : 'NRA_HERO_GUARD';
+            if (!control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(defense, intent.targetId)) {
+              respondedTo = key;
+              abilityId = defense;
+              targetId = intent.targetId;
+            }
+          }
+        }
+      } else if (legal('NRA_HERO_BREAK')) {
+        abilityId = 'NRA_HERO_BREAK';
+      }
+      s = send(s, { kind: 'ACT', abilityId, targetId });
+    }
+    assert.equal(s.combat?.outcome, 'VICTORY');
+    const body = s.ownership.opportunities.find(o => o.choice === null);
+    if (body) s = send(s, { kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: acquireChoice });
+  };
+
+  const prepareAtBase = () => {
+    for (const id of s.ownership.ownedIds) {
+      if (s.actors.undeadById[id].dispersedExpeditionId !== null) s = send(s, { kind: 'RECONSTRUCT', individualId: id });
+    }
+    s = send(s, { kind: 'PREPARE', deployedIds: s.ownership.ownedIds.slice(0, 3), core: 'DOMINION' });
+    s = send(s, { kind: 'RECOVER' });
+  };
+
+  const stepTiles = (...tiles: string[]) => {
+    for (const tileId of tiles) s = send(s, { kind: 'OPENING_BOARD_STEP', tileId });
+  };
+
+  // Run 1: collapsed road entry -> wolf -> refuge setup -> barracks -> bridge -> exit
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  stepTiles('wolf');
+  clearCombat('ACQUIRE');
+  stepTiles('refuge');
+  s = send(s, { kind: 'TRAIN', lessonId: 'HERO' });
+  s = send(s, { kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  prepareAtBase();
+  stepTiles('barracks');
+  clearCombat('ACQUIRE');
+  stepTiles('bridge', 'exit');
+
+  // Run 2: wagon + cistern -> exit (progress toward guardian gate)
+  prepareAtBase();
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  stepTiles('wolf');
+  clearCombat();
+  stepTiles('refuge');
+  s = send(s, { kind: 'RECOVER' });
+  stepTiles('wagon', 'cistern', 'exit');
+
+  // Run 3: canal rescue request -> exit
+  s = send(s, { kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceOpeningRequestRules.id });
+  prepareAtBase();
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  stepTiles('wolf');
+  clearCombat();
+  stepTiles('refuge');
+  s = send(s, { kind: 'RECOVER' });
+  stepTiles(necromanceOpeningRequestRules.entryFrom, necromanceOpeningRequestRules.tileId);
+  clearCombat();
+  stepTiles('exit');
+
+  // Run 4: barracks hunt request -> exit
+  s = send(s, { kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceBarracksHuntRules.id });
+  prepareAtBase();
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  stepTiles('wolf');
+  clearCombat();
+  stepTiles('refuge');
+  s = send(s, { kind: 'RECOVER' });
+  stepTiles(necromanceBarracksHuntRules.entryFrom);
+  clearCombat();
+  stepTiles(necromanceBarracksHuntRules.tileId);
+  clearCombat();
+  stepTiles('exit');
+
+  // Run 5: defeat Guardian boss and return to base -> auto-connects NB-CAMPAIGN-ENTRY-1.23.0
+  prepareAtBase();
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  stepTiles('wolf');
+  clearCombat();
+  stepTiles('refuge');
+  s = send(s, { kind: 'RECOVER' });
+  stepTiles('wagon', 'cistern', 'deepest');
+  clearCombat();
+  stepTiles('exit');
+  assert.equal(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION);
+  assert.equal(s.expedition.siteId, 'B0');
+
+  // Enable Stage 2 equipment/shop at base
+  s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+  assert.equal(s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_STAGE2_VERSION);
+
+  // Legal BUY_ITEM -> EQUIP_ITEM -> UPGRADE_ITEM at base
+  const prevItemCount = s.inventory.equipment!.items.length;
+  s = send(s, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'EXECUTIONER' });
+  assert.equal(s.inventory.equipment!.items.length, prevItemCount + 1);
+  const boughtWeapon = s.inventory.equipment!.items.at(-1)!;
+  assert.equal(boughtWeapon.equipmentClass, 'SHOP');
+  assert.equal(boughtWeapon.depth, 1);
+  s = send(s, { kind: 'EQUIP_ITEM', itemId: boughtWeapon.id });
+  s = send(s, { kind: 'UPGRADE_ITEM', itemId: boughtWeapon.id });
+
+  // Regression assertion: encode -> decodeNecromanceSave replays BUY_ITEM identically
+  const encodedAfterBuy = encodeNecromanceSave(s);
+  const replayedAfterBuy = decodeNecromanceSave(encodedAfterBuy);
+  assert.equal(canonicalJson(replayedAfterBuy), canonicalJson(s));
+  assert.ok(replayedAfterBuy.receipts.commands.some(c => c.operation.kind === 'BUY_ITEM'));
+
+  // Re-enter opening route to D1_SAFE (safe point outside base): BUY_ITEM must fail with SHOP_REQUIRES_BASE
+  prepareAtBase();
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  stepTiles('wolf');
+  clearCombat();
+  stepTiles('refuge');
+  assert.equal(s.expedition.siteId, 'D1_SAFE');
+  assert.equal(s.expedition.location, 'SAFE');
+  assert.throws(() => send(s, { kind: 'BUY_ITEM', slot: 'BODY', archetype: 'BASTION' }), /SHOP_REQUIRES_BASE/);
+  s = send(s, { kind: 'RETURN' });
+  assert.equal(s.expedition.siteId, 'B0');
+
+  // Enter campaign and descend legally to depth 9 safe point: BUY_ITEM must fail with SHOP_REQUIRES_BASE
+  prepareAtBase();
+  s = send(s, { kind: 'CAMPAIGN_ENTER' });
+  while (s.campaign!.depth < campaignEntryRules.reachableDepth) {
+    if (!s.campaign!.surveyed.includes(s.campaign!.depth)) {
+      s = send(s, { kind: 'CAMPAIGN_SURVEY' });
+    }
+    s = send(s, { kind: 'CAMPAIGN_DESCEND' });
+  }
+  assert.equal(s.campaign!.active, true);
+  assert.equal(s.campaign!.depth, campaignEntryRules.reachableDepth);
+  assert.equal(s.expedition.location, 'SAFE');
+  assert.throws(() => send(s, { kind: 'BUY_ITEM', slot: 'BODY', archetype: 'BASTION' }), /SHOP_REQUIRES_BASE/);
+
+  // Return to base from depth 9 -> BUY_ITEM succeeds at depth 9 price and replays identically
+  s = send(s, { kind: 'CAMPAIGN_RETURN' });
+  assert.equal(s.campaign!.active, false);
+  assert.equal(s.expedition.siteId, 'B0');
+  const expectedDepth9Price = NecromanceEquipmentRules.shopPrice(campaignEntryRules.reachableDepth);
+  const colBeforeDepth9Buy = s.inventory.wallet.col;
+  s = send(s, { kind: 'BUY_ITEM', slot: 'BODY', archetype: 'WARDEN' });
+  const boughtBody = s.inventory.equipment!.items.at(-1)!;
+  assert.equal(boughtBody.depth, campaignEntryRules.reachableDepth);
+  assert.equal(colBeforeDepth9Buy - s.inventory.wallet.col, expectedDepth9Price);
+
+  const encodedFinal = encodeNecromanceSave(s);
+  const replayedFinal = decodeNecromanceSave(encodedFinal);
+  assert.equal(canonicalJson(replayedFinal), canonicalJson(s));
+  assert.equal(replayedFinal.receipts.commands.filter(c => c.operation.kind === 'BUY_ITEM').length, 2);
 });

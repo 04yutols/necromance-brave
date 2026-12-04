@@ -1,4 +1,4 @@
-import { openingBalanceDefinition, openingBalanceEquipmentStage1Definition } from './NecromanceOpeningGrowthRules.js';
+import { openingBalanceDefinition, openingBalanceEquipmentStage1Definition, openingBalanceEquipmentStage2Definition } from './NecromanceOpeningGrowthRules.js';
 import { openingGrowthIncrement, openingGrowthAttackLink, type OpeningGrowthComparison } from './NecromanceOpeningGrowthRules.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { NecromanceRules as Foundation, necromanceFail, necromanceInteger } from '../necromance/NecromanceRules.js';
@@ -6,9 +6,10 @@ import type { NecromanceGrowth } from '../necromance/NecromanceTypes.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { CardinalFloorScaler as Scaler, type WeaponRarity } from '../scaling/CardinalFloorScaler.js';
 import { NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION } from '../story/NecromanceCampaignPackage.js';
-import { hasNecromanceEquipmentStage1 } from '../world/NecromanceWorldRules.js';
+import { hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2 } from '../world/NecromanceWorldRules.js';
 
 export const NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION = 'NB-EQUIPMENT-RULES-2.0.0';
+export const NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION = 'NB-EQUIPMENT-RULES-2.1.0';
 export const NECROMANCE_EQUIPMENT_GROWTH_TYPES = ['EARLY', 'BALANCED', 'LATE'] as const;
 export type NecromanceEquipmentGrowthType = typeof NECROMANCE_EQUIPMENT_GROWTH_TYPES[number];
 
@@ -153,6 +154,7 @@ const scaleBps = (value: number, bps: number) => Math.floor(value * bps / 10000)
 export class NecromanceEquipmentRules {
   static readonly version = NECROMANCE_EQUIPMENT_VERSION;
   static readonly stage1Version = NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION;
+  static readonly stage2Version = NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION;
 
   static snapshot() {
     return structuredClone({
@@ -183,10 +185,36 @@ export class NecromanceEquipmentRules {
     });
   }
 
+  static stage2Snapshot() {
+    return structuredClone({
+      ...this.stage1Snapshot(),
+      version: this.stage2Version,
+      shop: {
+        priceMultBps: openingBalanceEquipmentStage2Definition.equipment.shopPriceMultBps,
+        unlockAfter: openingBalanceEquipmentStage2Definition.equipment.unlockAfter,
+        wornRebuildEnabled: false,
+        requiresBase: true,
+      },
+    });
+  }
+
   static snapshotForVersion(rulesetVersion?: string) {
+    if (rulesetVersion && hasNecromanceEquipmentStage2(rulesetVersion)) {
+      return NecromanceEquipmentRules.stage2Snapshot();
+    }
     return rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion)
       ? NecromanceEquipmentRules.stage1Snapshot()
       : NecromanceEquipmentRules.snapshot();
+  }
+
+  static shopPrice(depth: number): number {
+    Scaler.assertFloor(depth);
+    const multBps = openingBalanceEquipmentStage2Definition.equipment.shopPriceMultBps;
+    return Math.floor(Scaler.getBaseCol(depth) * multBps / 10000);
+  }
+
+  static archetypeLabel(archetype: NecromanceEquipmentArchetype): string {
+    return ARCHETYPE_META[archetype].label;
   }
 
   static growthTypeFor(archetype: NecromanceEquipmentArchetype, rarity: WeaponRarity): NecromanceEquipmentGrowthType {
