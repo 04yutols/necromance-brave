@@ -222,6 +222,103 @@ export const openingBalanceRegionGDefinition = {
   } as Record<string, BossGuardTuning>,
 } as const;
 
+export const openingBalanceEquipmentStage1Definition = {
+  ...openingBalanceRegionGDefinition,
+  version: 'NB-OPENING-BALANCE-1.4.0',
+  bossHpBps: {
+    ...openingBalanceRegionGDefinition.bossHpBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 28500,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 66500,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 56000,
+    ENC_BARRACKS_BOSS: 45500,
+    ENC_OSSUARY_BOSS: 42000,
+    ENC_EXECUTION_HALL_BOSS: 35250,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceRegionGDefinition.bossAttackBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 10200,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 10250,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 10250,
+    ENC_BARRACKS_BOSS: 14750,
+    ENC_OSSUARY_BOSS: 16000,
+    ENC_EXECUTION_HALL_BOSS: 13800,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceRegionGDefinition.bossDefBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 10400,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 10500,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 10500,
+    ENC_BARRACKS_BOSS: 56500,
+    ENC_OSSUARY_BOSS: 87000,
+    ENC_EXECUTION_HALL_BOSS: 61000,
+  } as Record<string, number>,
+  bossGuard: Object.fromEntries(
+    Object.entries(openingBalanceRegionGDefinition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+  ) as Record<string, BossGuardTuning>,
+  equipment: {
+    ...openingBalanceRegionGDefinition.equipment,
+    stage1: {
+      archetypeGrowthType: {
+        BASTION: 'BALANCED',
+        AEGIS: 'BALANCED',
+        WARDEN: 'BALANCED',
+        EXECUTIONER: 'LATE',
+        ASSASSIN: 'EARLY',
+        GALE: 'EARLY',
+        HEXBINDER: 'LATE',
+      } as const,
+      growthTypes: {
+        EARLY: { baseMultBps: 11000, stepBps: 600, maxPlus: 1 },
+        BALANCED: { baseMultBps: 10000, stepBps: 400, maxPlus: 5 },
+        LATE: { baseMultBps: 9600, stepBps: 500, maxPlus: 10 },
+      } as const,
+      rarityBaseMultBps: {
+        COMMON: 10000,
+        MAGIC: 10800,
+        RARE: 11500,
+        EPIC: 12200,
+        FLOOR_UNIQUE: 37000,
+      } as const,
+      rarityMaxPlusBonus: {
+        COMMON: 0,
+        MAGIC: 1,
+        RARE: 2,
+        EPIC: 3,
+        FLOOR_UNIQUE: 5,
+      } as const,
+      unique: {
+        baseMultBps: 37000,
+        growthType: 'LATE' as const,
+        stepBps: 500,
+      },
+      drop: {
+        uniqueRatePer100M: 5000,
+        standardRollScale: 10000,
+        epicRateBps: 30,
+        rareRateBps: 100,
+        magicRateBps: 500,
+      },
+      passiveEffects: {
+        TECTONIC_CRUSH: { dexBonusBps: 1000 },
+        SOUL_AEGIS: { guardBpsBonus: 500 },
+        ABYSS_WARD: { ailmentResBpsBonus: 500, heavyResBpsBonus: 500 },
+        COUNTER_BREAKER: { spRegenBonusBps: 1500 },
+        GALE_CHAIN: { agiBonusBps: 1000 },
+      },
+      areaMaxPlusBonus: {
+        BASE: 0,
+        COLLAPSED_ROAD: 0,
+        OLD_SLUICE: 0,
+        OLD_TOWN_GUARDHOUSE: 0,
+        BELL_TOWER_RUINS: 0,
+        COLLAPSED_BARRACKS: 0,
+        INNER_OSSUARY: 0,
+        EXECUTION_HALL: 0,
+      } as Record<string, number>,
+    },
+  },
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {

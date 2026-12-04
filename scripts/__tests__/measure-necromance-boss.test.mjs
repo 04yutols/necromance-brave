@@ -332,9 +332,9 @@ test('runMeasurement measures ENC_EXECUTION_HALL_BOSS (G) across all 3 policies 
     });
     const runProd = await runMeasurement(condProd);
     assert.equal(runProd.summary.byGear['budget-max'].reached, 1);
-    assert.equal(runProd.summary.tuning.enemy.maxHp, 9270);
-    assert.equal(runProd.summary.tuning.enemy.atk, 416);
-    assert.equal(runProd.summary.tuning.enemy.def, 102);
+    assert.equal(runProd.summary.tuning.enemy.maxHp, 9472);
+    assert.equal(runProd.summary.tuning.enemy.atk, 422);
+    assert.equal(runProd.summary.tuning.enemy.def, 104);
     const prodRow = runProd.rows[0].byGear['budget-max'];
     for (const policy of ['skill', 'spam', 'reactive']) {
       const p = prodRow.byPolicy[policy];
@@ -362,6 +362,119 @@ test('runMeasurement measures ENC_EXECUTION_HALL_BOSS (G) across all 3 policies 
     assert.equal(runOverride.summary.tuning.effectiveGuard.reductionBps, 2000);
     const overrideRow = runOverride.rows[0].byGear['budget-max'];
     assert.ok(overrideRow.byPolicy.skill.enemyGuardPrevented < prodRow.byPolicy.skill.enemyGuardPrevented);
+  } finally {
+    rmSync(workDir, { recursive: true, force: true });
+  }
+});
+
+test('normalizeCondition validates fixed-normal-max and passive-ref gear conditions', () => {
+  const condFixed = normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+    route: {
+      gears: ['fixed-normal-max', 'passive-ref'],
+      passiveRef: {
+        archetype: 'WARDEN',
+        rarity: 'RARE',
+        slots: ['HEAD', 'ACCESSORY'],
+        count: 2,
+      },
+    },
+    seeds: [132],
+    outputDir: 'dist/tmp-fixed',
+  });
+  assert.deepEqual(condFixed.route.gears, ['fixed-normal-max', 'passive-ref']);
+  assert.equal(condFixed.route.passiveRef.items.length, 2);
+  assert.deepEqual(condFixed.route.passiveRef.items.map(i => [i.slot, i.archetype, i.rarity, i.plusLevel, i.signaturePassive]), [
+    ['HEAD', 'WARDEN', 'RARE', 7, 'ABYSS_WARD'],
+    ['ACCESSORY', 'WARDEN', 'RARE', 7, 'ABYSS_WARD'],
+  ]);
+
+  const condExplicit = normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+    route: {
+      gears: ['passive-ref'],
+      passiveRef: {
+        items: [
+          { slot: 'WEAPON', archetype: 'GALE', rarity: 'RARE', plusLevel: 3 },
+          { slot: 'BODY', archetype: 'AEGIS', rarity: 'EPIC', plusLevel: 'max' },
+        ],
+      },
+    },
+    seeds: [132],
+    outputDir: 'dist/tmp-explicit',
+  });
+  assert.deepEqual(condExplicit.route.passiveRef.items.map(i => [i.slot, i.plusLevel, i.signaturePassive]), [
+    ['WEAPON', 3, 'GALE_CHAIN'],
+    ['BODY', 8, 'SOUL_AEGIS'],
+  ]);
+
+  // Reject COMMON rarity in passiveRef
+  assert.throws(() => normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+    route: { gears: ['passive-ref'], passiveRef: { archetype: 'GALE', rarity: 'COMMON', count: 1 } },
+    seeds: [132],
+    outputDir: 'dist/tmp-bad-rarity',
+  }), /Passive reference items require/);
+
+  // Reject count exceeding slots
+  assert.throws(() => normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+    route: { gears: ['passive-ref'], passiveRef: { archetype: 'GALE', rarity: 'RARE', slots: ['WEAPON'], count: 2 } },
+    seeds: [132],
+    outputDir: 'dist/tmp-bad-count',
+  }), /exceeds available slots/);
+
+  // Reject plusLevel above growth+rarity cap (GALE EARLY +1 + RARE +2 = +3)
+  assert.throws(() => normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+    route: { gears: ['passive-ref'], passiveRef: { archetype: 'GALE', rarity: 'RARE', count: 1, plusLevel: 4 } },
+    seeds: [132],
+    outputDir: 'dist/tmp-bad-plus',
+  }), /0\.\.3/);
+});
+
+test('runMeasurement evaluates fixed-normal-max and passive-ref from shared budget-max checkpoint', async () => {
+  const workDir = mkdtempSync(join(tmpdir(), 'nb-measure-cli-stage1-'));
+  try {
+    const cpDir = join(workDir, 'checkpoints');
+    const cond = normalizeCondition({
+      encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+      route: {
+        gears: ['budget-max', 'fixed-normal-max', 'passive-ref'],
+        passiveRef: {
+          archetype: 'GALE',
+          rarity: 'RARE',
+          slots: ['WEAPON', 'HEAD'],
+          count: 2,
+          plusLevel: 'max',
+        },
+      },
+      seeds: [132],
+      policies: ['skill'],
+      outputDir: join(workDir, 'out-stage1'),
+      checkpointDir: cpDir,
+      workers: 1,
+    });
+    const run = await runMeasurement(cond);
+    assert.equal(run.summary.version.rulesetVersion, 'NB-SUPPLY-CONTACT-1.18.0');
+    assert.equal(run.summary.version.equipmentVersion, 'NB-EQUIPMENT-1.11.0');
+    assert.equal(run.summary.version.balanceVersion, 'NB-OPENING-BALANCE-1.4.0');
+    const row = run.rows[0];
+    const fixed = row.byGear['fixed-normal-max'];
+    const passive = row.byGear['passive-ref'];
+    assert.equal(fixed.reached, true);
+    assert.equal(passive.reached, true);
+    assert.equal(fixed.arrival.equipped.length, 5);
+    for (const item of fixed.arrival.equipped) {
+      assert.equal(item.archetype, 'BASTION');
+      assert.equal(item.rarity, 'COMMON');
+      assert.equal(item.equipmentClass, 'SHOP');
+      assert.equal(item.plusLevel, 5);
+      assert.equal(item.signaturePassive, null);
+    }
+    assert.deepEqual(fixed.arrival.activePassives, []);
+    assert.deepEqual(passive.arrival.activePassives, ['GALE_CHAIN']);
+    assert.ok(passive.arrival.heroStats.agi > fixed.arrival.heroStats.agi);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }

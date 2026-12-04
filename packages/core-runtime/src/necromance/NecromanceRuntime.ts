@@ -1,11 +1,11 @@
-import { NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
 import { withOpeningBalanceCommand, openingBalanceCandidateFor, openingShopStarter, openingShopLadderBaseScale, openingShopCappedRebuildCost as comparisonRebuildCost, openingBalanceAbilityRules, type OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
 import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperation } from './NecromanceRegionalRuntime.js';
 import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, initializeNecromanceWorldFactions, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
-import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow } from '../narrative/NecromanceOpeningRuntime.js';
+import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
@@ -31,21 +31,34 @@ function shopRebuildUnlocked(s: NecromanceSave, item: NecromanceEquipmentItem) {
   return item.equipmentClass === 'WORN' && Object.values(s.story?.encounters ?? {}).some(encounter =>
     encounter.definitionId === openingBalanceDefinition.equipment.unlockAfter[item.slot] && encounter.outcome === 'VICTORY');
 }
+export function resolveNecromanceUpgradeAreaId(s: NecromanceSave): string {
+  if (s.expedition.siteId === 'B0' && !s.campaign?.active) return 'BASE';
+  if (hasOpeningRuntime(s)) {
+    const board = getNecromanceOpeningBoard(s);
+    if (board?.current !== undefined) return board.areaId;
+  }
+  return 'BASE';
+}
 export function openingShopCappedRebuildCost(s: NecromanceSave, item: NecromanceEquipmentItem, candidate = openingBalanceCandidateFor(s)) {
   if (!hasNecromanceOpeningBalance(s.rules.rulesetVersion)) return comparisonRebuildCost(s, item, candidate);
-  const cap = NecromanceEquipmentRules.snapshot().rarityRules[item.rarity].maxPlus;
+  const stage1 = hasNecromanceEquipmentStage1(s.rules.rulesetVersion);
+  const areaId = stage1 ? resolveNecromanceUpgradeAreaId(s) : undefined;
+  const cap = NecromanceEquipmentRules.maxPlusFor(item, s.rules.rulesetVersion, areaId);
   if (item.plusLevel === cap && shopRebuildUnlocked(s, item)) {
-    return NecromanceEquipmentRules.upgradeCost({ ...item, plusLevel: cap - 1 });
+    return NecromanceEquipmentRules.upgradeCost({ ...item, plusLevel: cap - 1 }, s.rules.rulesetVersion, areaId);
   }
 }
 export function necromanceEquipmentUpgrade(s: NecromanceSave, item: NecromanceEquipmentItem) {
-  const cost = openingShopCappedRebuildCost(s, item) ?? NecromanceEquipmentRules.upgradeCost(item);
+  const stage1 = hasNecromanceEquipmentStage1(s.rules.rulesetVersion);
+  const areaId = stage1 ? resolveNecromanceUpgradeAreaId(s) : undefined;
+  const cost = openingShopCappedRebuildCost(s, item) ?? NecromanceEquipmentRules.upgradeCost(item, s.rules.rulesetVersion, areaId);
   const equipmentClass = hasNecromanceOpeningBalance(s.rules.rulesetVersion) && shopRebuildUnlocked(s, item) ? 'SHOP' : item.equipmentClass;
   const diff = openingBalanceCandidateFor(s)?.diff;
   const baseScaleBps = openingShopLadderBaseScale(s, item);
   const upgraded = NecromanceEquipmentRules.buildItem({
     id: item.id, slot: item.slot, archetype: item.archetype, rarity: item.rarity, depth: item.depth,
     plusLevel: cost.nextPlusLevel, baseScaleBps, worn: baseScaleBps === 1250, equipmentClass,
+    ...(stage1 ? { rulesetVersion: s.rules.rulesetVersion, areaId } : {}),
   }, diff?.commonStepBps, openingShopStarter(s, item));
   return { cost, upgraded };
 }
@@ -56,7 +69,8 @@ export function initializeNecromanceEquipment(s: NecromanceSave, candidate = ope
   const depth = Math.max(1, s.inventory.weapon.depth);
   if (!s.inventory.equipment) {
     const starter = NecromanceEquipmentRules.starterSet(s.worldId, depth, candidate?.diff.shopEquipmentComparison,
-      hasNecromanceOpeningBalance(s.rules.rulesetVersion) ? 'WORN' : undefined);
+      hasNecromanceOpeningBalance(s.rules.rulesetVersion) ? 'WORN' : undefined,
+      hasNecromanceEquipmentStage1(s.rules.rulesetVersion) ? s.rules.rulesetVersion : undefined);
     const unlockedDepth = Math.max(1, s.progression.highestSafeDepth, depth);
     const milestones = Math.max(1, Math.floor(unlockedDepth / 10) + 1);
     s.inventory.equipment = {
@@ -116,7 +130,13 @@ export function actorStats18(s: NecromanceSave, id: string, candidate = openingB
   const comparison = candidate?.diff.growth;
   const eq = s.inventory.equipment;
   const equippedItems = NECROMANCE_EQUIPMENT_SLOTS.map(slot => eq.items.find(i => i.id === eq.equipped[slot])!);
-  const hero18 = NecromanceEquipmentRules.heroStats18({ hero: s.progression.hero, necromancy: s.progression.necromancy }, equippedItems, s.progression.linkAllocation, comparison);
+  const hero18 = NecromanceEquipmentRules.heroStats18(
+    { hero: s.progression.hero, necromancy: s.progression.necromancy },
+    equippedItems,
+    s.progression.linkAllocation,
+    comparison,
+    s.rules.rulesetVersion,
+  );
   if (id === s.identity.protagonistId) return hero18;
   const u = s.actors.undeadById[id];
   if (u) return NecromanceEquipmentRules.undeadStats18(u.origin.speciesId, u.growth.level, s.progression.necromancy.level, hero18, comparison).stats18;
@@ -188,7 +208,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_REGION_G_VERSION
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION
+      ? NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_REGION_G_VERSION
       ? NECROMANCE_CAMPAIGN_REGION_G_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION
       ? NECROMANCE_CAMPAIGN_REGION_EF_VERSION
@@ -265,6 +287,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (hasNecromanceEquipmentStage1(from) !== hasNecromanceEquipmentStage1(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceRegionG(from) !== hasNecromanceRegionG(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceRegionEf(from) !== hasNecromanceRegionEf(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceGuardianGate(from) !== hasNecromanceGuardianGate(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
@@ -581,14 +604,21 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
       s.progression.linkAllocation.defPoints += gainedLevels;
     }
     const eq = s.inventory.equipment;
-    eq.lottery.unlockedDepth = Math.max(eq.lottery.unlockedDepth, b.depth);
-    const dropSeed = parseInt(sha256(canonicalJson([s.worldId, b.encounterId, eq.lottery.uniquePityPoints])).slice(0, 8), 16);
+    const isStage1 = hasNecromanceEquipmentStage1(s.rules.rulesetVersion);
+    if (!isStage1) {
+      eq.lottery.unlockedDepth = Math.max(eq.lottery.unlockedDepth, b.depth);
+    }
+    const dropSeed = isStage1
+      ? parseInt(sha256(canonicalJson(['NB-EQUIPMENT-DROP-STAGE1', s.worldId, b.encounterId])).slice(0, 8), 16)
+      : parseInt(sha256(canonicalJson([s.worldId, b.encounterId, eq.lottery.uniquePityPoints])).slice(0, 8), 16);
     const rank = b.storyActor ? 'FLOOR_BOSS' : b.definition.rank;
     const drop = NecromanceEquipmentRules.rollBattleDrop({
       worldId: s.worldId, encounterId: b.encounterId, depth: b.depth, rank, rngState: dropSeed, lottery: eq.lottery,
+      ...(isStage1 ? { rulesetVersion: s.rules.rulesetVersion } : {}),
     });
     eq.lottery = drop.nextLottery;
-    if (eq.items.length < necromanceEquipmentTuning.maxInventoryItems && !eq.items.some(i => i.id === drop.item.id)) {
+    const protectUnique = isStage1 && drop.item.rarity === 'FLOOR_UNIQUE';
+    if ((protectUnique || eq.items.length < necromanceEquipmentTuning.maxInventoryItems) && !eq.items.some(i => i.id === drop.item.id)) {
       eq.items.push(drop.item);
       emitNecromanceEvent(s, c, 'EQUIPMENT_DROPPED', { encounterId: b.encounterId, item: drop.item, autoDismantled: false });
     } else {

@@ -35,8 +35,9 @@ node scripts/measure-necromance-boss.mjs <condition.json> [options]
 | `route.startArea` | 任意 | `"A"` | 開始エリア（`"A"` または `"COLLAPSED_ROAD"`）。現行 Runtime の解放契約により `A` 開始のみ対応。 |
 | `route.targetArea` | 任意 | `encounterId` から自動判定 | 対象エリア（例: `"E"` または `"COLLAPSED_BARRACKS"`）。指定時は `encounterId` と整合検証する。 |
 | `route.rounds` | 任意 | 各エリアの既定周回数（Cardinal 定義の `targetRuns`） | 各エリアの周回数マップ（例: `{ "A": 5, "B": 5, "C": 5, "D": 5, "E": 5 }`）。 |
-| `route.gears` | 任意 | `["budget-max"]` | 評価する装備条件の配列。`"budget-max"`、`"zero"` を複数指定可。 |
+| `route.gears` | 任意 | `["budget-max"]` | 評価する装備条件の配列。`"budget-max"`、`"zero"`、`"fixed-normal-max"`（深度対応の通常品一式・バランス型フル強化 `+5` へボス前に置換）、`"passive-ref"`（固定装備をベースにパッシブ付き参考装備へ置換）を複数指定可。 |
 | `route.zeroGearMode` | 任意 | `"paired"` | `"zero"` の評価方式。`"paired"` は `budget-max` 到達時点の直前で初期装備 WORN+0 に差し替えて比較する。`"route"` は経路全体を通して無強化で歩く（D 以降では道中敗北で未到達になる場合がある）。 |
+| `route.passiveRef` | `"passive-ref"` 使用時は必須 | なし | パッシブ付き参考条件の指定。`{ "items": [{ "slot", "archetype", "rarity", "plusLevel" }] }`（個別指定）または `{ "archetype", "rarity", "slots", "count", "plusLevel" }`（省略指定。`rarity` は `"RARE"` / `"EPIC"` / `"FLOOR_UNIQUE"`、`plusLevel` 省略または `"max"` で成長型＋レア度＋エリア上限）。 |
 | `route.singleUndead` | 任意 | `true` | 死霊出撃上限 1 体規則（現行の序盤〜E/F 規則に一致）。 |
 | `overrides` | 任意 | なし（本番値） | 対象ボスへの候補上書き。省略または `null` 指定の軸は本番の確定値を使う。 |
 | `overrides.bossHpBps` | 任意 | `null` | ボス HP の上書き倍率（basis points、例: `77500` = 7.75 倍）。 |

@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_ENEMY_CATALOG_V1_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NecromanceEnemyCatalog, resolveNecromanceEnemyTarget, openingGrowthRegionGDefinition, openingBalanceRegionGDefinition, necromanceExecutionHallAreaRules, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, openingGrowthRegionEfDefinition, openingBalanceRegionEfDefinition } from '../index.js';
+import { NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION, openingBalanceEquipmentStage1Definition, NecromanceEquipmentRules, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_ENEMY_CATALOG_V1_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NecromanceEnemyCatalog, resolveNecromanceEnemyTarget, openingGrowthRegionGDefinition, openingBalanceRegionGDefinition, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, openingGrowthRegionEfDefinition, openingBalanceRegionEfDefinition } from '../index.js';
 import { canUpgradeNecromanceCampaign, resolveOpeningGrowthReward, verifyOpeningGrowthBudgets, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -306,13 +306,14 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION,
     NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION,
     NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION,
+    NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
     NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
     NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION,
   ];
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_REGION_G_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION);
   assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).length, Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {
     const binding = NecromanceExecutionRules.binding(version);
@@ -333,6 +334,7 @@ test('version-gated species and ability validation aligns with foundationSnapsho
     NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION,
     NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION,
     NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION,
+    NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
@@ -466,4 +468,85 @@ test('Region G binds separate shipping editions, resolves enemy-only SKEL_DEMON 
   assert.equal(resolveOpeningGrowthReward('ENC_EXECUTION_HALL_BOSS', false), 200);
   assert.equal(resolveOpeningGrowthReward('ENC_EXECUTION_HALL_BOSS', true), 120);
   assert.ok(4080 + resolveOpeningGrowthReward('ENC_EXECUTION_HALL_BOSS', false) <= 4500);
+});
+
+test('Equipment Stage 1 binds separate shipping editions, balance 1.4.0, and isolates Region G digests', () => {
+  const versions = [
+    NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION,
+    NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION,
+    NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+  ];
+  assert.equal(versions[0], 'NB-SUPPLY-CONTACT-1.18.0');
+  assert.equal(versions[1], 'NB-CAMPAIGN-ENTRY-1.22.0');
+  assert.equal(versions[2], 'NB-EQUIPMENT-1.11.0');
+  assert.equal(openingBalanceEquipmentStage1Definition.version, 'NB-OPENING-BALANCE-1.4.0');
+  assert.equal(NecromanceEquipmentRules.stage1Version, NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION);
+  assert.equal(new Set(versions.map(v => NecromanceExecutionRules.binding(v).rulesDigest)).size, 3);
+  assert.equal(canUpgradeNecromanceCampaign(versions[1], versions[2]), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_REGION_G_VERSION, versions[2]), false);
+  assert.equal(canUpgradeNecromanceCampaign(versions[1], NECROMANCE_EQUIPMENT_REGION_G_VERSION), false);
+  assert.equal(canUpgradeNecromanceCampaign(versions[2], NECROMANCE_EQUIPMENT_REGION_G_VERSION), false);
+  assert.equal(NecromanceEquipmentRules.snapshotForVersion(NECROMANCE_EQUIPMENT_REGION_G_VERSION).version, 'NB-EQUIPMENT-1.0.0');
+  assert.equal(NecromanceEquipmentRules.snapshotForVersion(NECROMANCE_EQUIPMENT_STAGE1_VERSION).version, NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION);
+  assert.deepEqual(openingBalanceEquipmentStage1Definition.bossHpBps, {
+    NBO_ENCOUNTER_SLUICE_BOSS: 28500,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 66500,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 56000,
+    ENC_BARRACKS_BOSS: 45500,
+    ENC_OSSUARY_BOSS: 42000,
+    ENC_EXECUTION_HALL_BOSS: 35250,
+  });
+  assert.deepEqual(openingBalanceEquipmentStage1Definition.bossAttackBps, {
+    NBO_ENCOUNTER_SLUICE_BOSS: 10200,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 10250,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 10250,
+    ENC_BARRACKS_BOSS: 14750,
+    ENC_OSSUARY_BOSS: 16000,
+    ENC_EXECUTION_HALL_BOSS: 13800,
+  });
+  assert.deepEqual(openingBalanceEquipmentStage1Definition.bossDefBps, {
+    NBO_ENCOUNTER_SLUICE_BOSS: 10400,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 10500,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 10500,
+    ENC_BARRACKS_BOSS: 56500,
+    ENC_OSSUARY_BOSS: 87000,
+    ENC_EXECUTION_HALL_BOSS: 61000,
+  });
+  assert.deepEqual(openingBalanceEquipmentStage1Definition.bossGuard, openingBalanceRegionGDefinition.bossGuard);
+
+  // Region G (1.3.0) remains isolated without B/C/D attack or defense overrides.
+  assert.equal(openingBalanceRegionGDefinition.bossAttackBps.NBO_ENCOUNTER_SLUICE_BOSS, undefined);
+  assert.equal(openingBalanceRegionGDefinition.bossAttackBps.NBO_ENCOUNTER_GUARDHOUSE_BOSS, undefined);
+  assert.equal(openingBalanceRegionGDefinition.bossAttackBps.NBO_ENCOUNTER_BELL_TOWER_MIDBOSS, undefined);
+  assert.equal(openingBalanceRegionGDefinition.bossDefBps.NBO_ENCOUNTER_SLUICE_BOSS, undefined);
+  assert.equal(openingBalanceRegionGDefinition.bossDefBps.NBO_ENCOUNTER_GUARDHOUSE_BOSS, undefined);
+  assert.equal(openingBalanceRegionGDefinition.bossDefBps.NBO_ENCOUNTER_BELL_TOWER_MIDBOSS, undefined);
+
+  // Stage 1 (1.4.0) derived boss stats for B..G match tuned production values.
+  const stage1BossExpectations = [
+    { enc: necromanceOldSluiceAreaRulesV2.encounters.NBO_ENCOUNTER_SLUICE_BOSS, maxHp: 3315, atk: 249, def: 12 },
+    { enc: necromanceOldTownGuardhouseAreaRules.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS, maxHp: 9842, atk: 214, def: 19 },
+    { enc: necromanceBellTowerRuinsAreaRules.encounters.NBO_ENCOUNTER_BELL_TOWER_MIDBOSS, maxHp: 8338, atk: 245, def: 13 },
+    { enc: necromanceCollapsedBarracksAreaRules.encounters.ENC_BARRACKS_BOSS, maxHp: 7144, atk: 388, def: 79 },
+    { enc: necromanceInnerOssuaryAreaRules.encounters.ENC_OSSUARY_BOSS, maxHp: 7190, atk: 363, def: 157 },
+    { enc: necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS, maxHp: 9472, atk: 422, def: 104 },
+  ];
+  for (const { enc, maxHp, atk, def } of stage1BossExpectations) {
+    const target = 'enemyTarget' in enc ? enc.enemyTarget : enc.speciesId;
+    const derived = NecromanceExecutionRules.encounter(
+      1,
+      target,
+      enc.rank,
+      {
+        ...enc.combat,
+        finalHpBps: openingBalanceEquipmentStage1Definition.bossHpBps[enc.id],
+        finalAttackBps: openingBalanceEquipmentStage1Definition.bossAttackBps[enc.id],
+        finalDefBps: openingBalanceEquipmentStage1Definition.bossDefBps[enc.id],
+      },
+      NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+    );
+    assert.equal(derived.maxHp, maxHp, `${enc.id} maxHp`);
+    assert.equal(derived.atk, atk, `${enc.id} atk`);
+    assert.equal(derived.def, def, `${enc.id} def`);
+  }
 });

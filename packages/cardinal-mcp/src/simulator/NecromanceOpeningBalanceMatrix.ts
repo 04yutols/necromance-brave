@@ -1,4 +1,4 @@
-import { NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, openingGrowthRegionEfDefinition, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, openingGrowthRegionEfDefinition, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, NecromanceEquipmentRules, resolveOpeningGrowth, verifyOpeningGrowthBudgets } from '@necromance/cardinal-engine';
 import {
@@ -6,7 +6,7 @@ import {
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   necromanceOpeningRequestRules, necromanceBarracksHuntRules, NecromanceRules,
 } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, getNecromanceOpeningBoard, fieldTreatmentAmount, openingShopCappedRebuildCost, projectNecromanceWorld } from '@necromance/core-runtime';
+import { actorStats, createNecromanceGame, getNecromanceOpeningBoard, fieldTreatmentAmount, openingShopCappedRebuildCost, projectNecromanceWorld, resolveNecromanceUpgradeAreaId } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import {
   OpeningBalanceRun, prepareCollapsedRoad, reachGuardian, clearOldSluiceV2, clearGuardhouse,
@@ -412,14 +412,16 @@ type GrowthGear = typeof openingGrowthBossMatrix[number]['gear'][number];
 
 export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (save: NecromanceSave, area: GrowthRouteArea, before: NecromanceSave) => void, candidate?: OpeningBalanceCandidate, singleUndead = false,
   verifyEnd?: (save: NecromanceSave) => boolean, soloFinalD = false, stopAfterA = false,
-  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION | typeof NECROMANCE_OPENING_GUARDIAN_GATE_VERSION | typeof NECROMANCE_OPENING_REGION_EF_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
-  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION
+  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION | typeof NECROMANCE_OPENING_GUARDIAN_GATE_VERSION | typeof NECROMANCE_OPENING_REGION_EF_VERSION | typeof NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
+  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION
+    ? NECROMANCE_EQUIPMENT_STAGE1_VERSION
+    : rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION
     ? NECROMANCE_EQUIPMENT_REGION_EF_VERSION
     : rulesetVersion === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION
     ? NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION
     : rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
     ? NECROMANCE_EQUIPMENT_BALANCED_VERSION : NECROMANCE_EQUIPMENT_GROWTH_VERSION;
-  const isRegionEf = rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION;
+  const isRegionEf = rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION || rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION;
   const bossMatrix: readonly GrowthBossSpec[] = isRegionEf ? regionEfGrowthBossMatrix : (openingGrowthBossMatrix as unknown as GrowthBossSpec[]);
   const activeBudgets = isRegionEf ? regionEfGrowthBudgets : growthBudgets;
   const run = new MatrixRun(createNecromanceGame({
@@ -428,18 +430,21 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
   const rounds = [];
   const entries = [];
   const input = run.save.receipts.initial;
-  const rarityRules = NecromanceEquipmentRules.snapshot().rarityRules;
   type Wallet = NecromanceSave['inventory']['wallet'];
   type Purchase = ReturnType<typeof NecromanceEquipmentRules.upgradeCost> & { slot: NecromanceEquipmentItem['slot'] };
   const purchases: (Purchase & { area: GrowthRouteArea; round: number; wallet: Wallet })[] = [];
   const budgetDiagnostics: { area: GrowthRouteArea; affordableAtBoss: Purchase[]; walletBefore: Wallet; walletAfter: Wallet }[] = [];
-  const nextUpgrade = (items: readonly NecromanceEquipmentItem[], wallet: Wallet, simulatedUpgrades?: ReadonlySet<string>) =>
-    items.flatMap(item => {
-      const cost = item.plusLevel < rarityRules[item.rarity].maxPlus
-        ? NecromanceEquipmentRules.upgradeCost(item)
+  const nextUpgrade = (items: readonly NecromanceEquipmentItem[], wallet: Wallet, simulatedUpgrades?: ReadonlySet<string>) => {
+    const version = run.save.rules.rulesetVersion;
+    const areaId = hasNecromanceEquipmentStage1(version) ? resolveNecromanceUpgradeAreaId(run.save) : undefined;
+    return items.flatMap(item => {
+      const cap = NecromanceEquipmentRules.maxPlusFor(item, version, areaId);
+      const cost = item.plusLevel < cap
+        ? NecromanceEquipmentRules.upgradeCost(item, version, areaId)
         : simulatedUpgrades?.has(item.id) ? undefined : openingShopCappedRebuildCost(run.save, item, candidate);
       return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
     }).sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+  };
   let failure: { area: GrowthRouteArea; round: number; reason: string; encounter?: string } | undefined;
 
   const road = () => {

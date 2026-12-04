@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import {startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_REGION_G_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
@@ -31,7 +31,7 @@ test('normal opening saves the world clock and stops it while reading, hidden or
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await expect(clock(page)).toHaveText('0');
-  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_REGION_G_VERSION);
+  expect((await stored(page)).rules.rulesetVersion).toBe(NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION);
   await worldPanel(page);
   await action(page, 'world-wait').click();
   await expect(clock(page)).toHaveText('3');

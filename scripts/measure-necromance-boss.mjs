@@ -53,14 +53,16 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 
 import {
   CardinalProgressionRules,
-  NECROMANCE_EQUIPMENT_REGION_G_VERSION,
-  NECROMANCE_OPENING_REGION_G_VERSION,
+  NECROMANCE_EQUIPMENT_ARCHETYPES,
+  NECROMANCE_EQUIPMENT_SLOTS,
+  NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+  NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
   canonicalJson,
   necromanceBarracksHuntRules,
   necromanceOpeningRequestRules,
-  openingBalanceRegionGDefinition,
+  openingBalanceEquipmentStage1Definition,
   resolveOpeningGrowth,
   sha256,
 } from '../packages/cardinal-engine/dist/index.js';
@@ -70,6 +72,7 @@ import {
   createNecromanceGame,
   getNecromanceOpeningBoard,
   openingShopCappedRebuildCost,
+  resolveNecromanceUpgradeAreaId,
 } from '../packages/core-runtime/dist/index.js';
 import {
   evaluateOpeningBalanceBattle,
@@ -86,12 +89,13 @@ export const MEASURE_CLI_SCHEMA_VERSION = '1.0.0';
 // Bump this version whenever arrival-state construction / route-walking logic changes
 // (tile traversal order, medicine usage position, upgrade procedure, prefix resume steps, etc.)
 // so stale cached arrival checkpoints are never reused.
-export const ARRIVAL_CONSTRUCTION_VERSION = '1.1.0';
+export const ARRIVAL_CONSTRUCTION_VERSION = '1.2.0';
 export const DEFAULT_WORKERS = 2;
 export const DEFAULT_CHECKPOINT_DIR = 'dist/necromance-verification/measure-cli/checkpoints';
 export const SUPPORTED_POLICIES = ['skill', 'spam', 'reactive'];
-export const SUPPORTED_GEARS = ['budget-max', 'zero'];
+export const SUPPORTED_GEARS = ['budget-max', 'zero', 'fixed-normal-max', 'passive-ref'];
 export const SUPPORTED_ZERO_GEAR_MODES = ['paired', 'route'];
+export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
 
 const AREA_ORDER = regionGGrowthBossMatrix.map(spec => spec.area);
 const AREA_SPEC_BY_CODE = new Map(regionGGrowthBossMatrix.map(spec => [spec.area, spec]));
@@ -109,20 +113,20 @@ const AREA_EXIT_TILE = {
 
 // Snapshot canonical production BPS and boss-guard values before any temporary worker-local override.
 const CANONICAL_BPS = {
-  bossHpBps: { ...openingBalanceRegionGDefinition.bossHpBps },
-  bossAttackBps: { ...openingBalanceRegionGDefinition.bossAttackBps },
-  bossDefBps: { ...openingBalanceRegionGDefinition.bossDefBps },
+  bossHpBps: { ...openingBalanceEquipmentStage1Definition.bossHpBps },
+  bossAttackBps: { ...openingBalanceEquipmentStage1Definition.bossAttackBps },
+  bossDefBps: { ...openingBalanceEquipmentStage1Definition.bossDefBps },
 };
 const CANONICAL_GUARD = Object.fromEntries(
-  Object.entries(openingBalanceRegionGDefinition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+  Object.entries(openingBalanceEquipmentStage1Definition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
 );
 
 const CANONICAL_BINDINGS = {
-  rulesetVersion: NECROMANCE_OPENING_REGION_G_VERSION,
-  equipmentVersion: NECROMANCE_EQUIPMENT_REGION_G_VERSION,
-  balanceVersion: openingBalanceRegionGDefinition.version,
-  openingRulesDigest: NecromanceExecutionRules.binding(NECROMANCE_OPENING_REGION_G_VERSION).rulesDigest,
-  equipmentRulesDigest: NecromanceExecutionRules.binding(NECROMANCE_EQUIPMENT_REGION_G_VERSION).rulesDigest,
+  rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION,
+  equipmentVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+  balanceVersion: openingBalanceEquipmentStage1Definition.version,
+  openingRulesDigest: NecromanceExecutionRules.binding(NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION).rulesDigest,
+  equipmentRulesDigest: NecromanceExecutionRules.binding(NECROMANCE_EQUIPMENT_STAGE1_VERSION).rulesDigest,
 };
 
 function normalizeAreaCode(value, fieldName) {
@@ -158,6 +162,123 @@ function parseOptionalBoundedInt(value, fieldName, min, max) {
     throw new Error(`${fieldName} must be a safe integer in ${min}..${max} or null (got ${JSON.stringify(value)}).`);
   }
   return value;
+}
+
+function parsePassivePlusLevel(value, spec, areaId, fieldName) {
+  const maxPlus = NecromanceEquipmentRules.maxPlusFor(spec, NECROMANCE_EQUIPMENT_STAGE1_VERSION, areaId);
+  if (value === undefined || value === null || value === 'max') return maxPlus;
+  if (!Number.isSafeInteger(value) || value < 0 || value > maxPlus) {
+    throw new Error(`${fieldName} must be "max" or an integer in 0..${maxPlus} (got ${JSON.stringify(value)}).`);
+  }
+  return value;
+}
+
+function normalizePassiveRef(rawPassiveRef, areaId) {
+  if (!rawPassiveRef || typeof rawPassiveRef !== 'object' || Array.isArray(rawPassiveRef)) {
+    throw new Error('route.passiveRef must be an object when "passive-ref" is included in route.gears.');
+  }
+  const normalizedItems = [];
+  const usedSlots = new Set();
+
+  if (Array.isArray(rawPassiveRef.items)) {
+    if (rawPassiveRef.items.length === 0 || rawPassiveRef.items.length > NECROMANCE_EQUIPMENT_SLOTS.length) {
+      throw new Error(`route.passiveRef.items must contain 1..${NECROMANCE_EQUIPMENT_SLOTS.length} entries.`);
+    }
+    for (let i = 0; i < rawPassiveRef.items.length; i++) {
+      const entry = rawPassiveRef.items[i];
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        throw new Error(`route.passiveRef.items[${i}] must be an object.`);
+      }
+      const { slot, archetype, rarity = 'RARE', plusLevel } = entry;
+      if (!NECROMANCE_EQUIPMENT_SLOTS.includes(slot)) {
+        throw new Error(`Invalid slot "${slot}" in route.passiveRef.items[${i}]. Supported: ${NECROMANCE_EQUIPMENT_SLOTS.join(', ')}.`);
+      }
+      if (usedSlots.has(slot)) {
+        throw new Error(`Duplicate slot "${slot}" in route.passiveRef.items.`);
+      }
+      usedSlots.add(slot);
+      if (!NECROMANCE_EQUIPMENT_ARCHETYPES.includes(archetype)) {
+        throw new Error(`Invalid archetype "${archetype}" in route.passiveRef.items[${i}]. Supported: ${NECROMANCE_EQUIPMENT_ARCHETYPES.join(', ')}.`);
+      }
+      if (!SUPPORTED_PASSIVE_RARITIES.includes(rarity)) {
+        throw new Error(`Invalid rarity "${rarity}" in route.passiveRef.items[${i}]. Passive reference items require: ${SUPPORTED_PASSIVE_RARITIES.join(', ')}.`);
+      }
+      const resolvedPlus = parsePassivePlusLevel(plusLevel, { archetype, rarity }, areaId, `route.passiveRef.items[${i}].plusLevel`);
+      const sample = NecromanceEquipmentRules.buildItem({
+        id: `PASSIVE_REF_PREVIEW_${slot}`,
+        slot,
+        archetype,
+        rarity,
+        depth: 1,
+        plusLevel: resolvedPlus,
+        rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+        areaId,
+      });
+      normalizedItems.push({
+        slot,
+        archetype,
+        rarity,
+        plusLevel: resolvedPlus,
+        signaturePassive: sample.signaturePassive,
+      });
+    }
+  } else {
+    const { archetype, rarity = 'RARE', slots, count, plusLevel } = rawPassiveRef;
+    if (!NECROMANCE_EQUIPMENT_ARCHETYPES.includes(archetype)) {
+      throw new Error(`Invalid route.passiveRef.archetype "${archetype}". Supported: ${NECROMANCE_EQUIPMENT_ARCHETYPES.join(', ')}.`);
+    }
+    if (!SUPPORTED_PASSIVE_RARITIES.includes(rarity)) {
+      throw new Error(`Invalid route.passiveRef.rarity "${rarity}". Passive reference items require: ${SUPPORTED_PASSIVE_RARITIES.join(', ')}.`);
+    }
+    let candidateSlots;
+    if (slots !== undefined) {
+      if (!Array.isArray(slots) || slots.length === 0) {
+        throw new Error(`route.passiveRef.slots must be a non-empty array of slots (${NECROMANCE_EQUIPMENT_SLOTS.join(', ')}).`);
+      }
+      for (const s of slots) {
+        if (!NECROMANCE_EQUIPMENT_SLOTS.includes(s)) {
+          throw new Error(`Invalid slot "${s}" in route.passiveRef.slots.`);
+        }
+        if (usedSlots.has(s)) {
+          throw new Error(`Duplicate slot "${s}" in route.passiveRef.slots.`);
+        }
+        usedSlots.add(s);
+      }
+      candidateSlots = [...slots];
+    } else {
+      candidateSlots = [...NECROMANCE_EQUIPMENT_SLOTS];
+    }
+    const resolvedCount = count !== undefined ? parsePositiveInt(count, 'route.passiveRef.count') : (slots !== undefined ? candidateSlots.length : 1);
+    if (resolvedCount > candidateSlots.length) {
+      throw new Error(`route.passiveRef.count (${resolvedCount}) exceeds available slots (${candidateSlots.length}).`);
+    }
+    const chosenSlots = candidateSlots.slice(0, resolvedCount);
+    const resolvedPlus = parsePassivePlusLevel(plusLevel, { archetype, rarity }, areaId, 'route.passiveRef.plusLevel');
+    for (const slot of chosenSlots) {
+      const sample = NecromanceEquipmentRules.buildItem({
+        id: `PASSIVE_REF_PREVIEW_${slot}`,
+        slot,
+        archetype,
+        rarity,
+        depth: 1,
+        plusLevel: resolvedPlus,
+        rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+        areaId,
+      });
+      normalizedItems.push({
+        slot,
+        archetype,
+        rarity,
+        plusLevel: resolvedPlus,
+        signaturePassive: sample.signaturePassive,
+      });
+    }
+  }
+
+  return {
+    baseGear: 'fixed-normal-max',
+    items: normalizedItems,
+  };
 }
 
 function parseSeeds(rawSeeds) {
@@ -284,6 +405,12 @@ export function normalizeCondition(raw, cliOptions = {}) {
     throw new Error('route.singleUndead must be a boolean.');
   }
 
+  const passiveRef = gears.includes('passive-ref')
+    ? normalizePassiveRef(rawRoute.passiveRef, bossSpec.areaId)
+    : rawRoute.passiveRef !== undefined
+      ? normalizePassiveRef(rawRoute.passiveRef, bossSpec.areaId)
+      : null;
+
   const rawOverrides = raw.overrides ?? {};
   if (typeof rawOverrides !== 'object' || Array.isArray(rawOverrides)) {
     throw new Error('overrides must be an object when provided.');
@@ -373,6 +500,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       gears,
       zeroGearMode,
       singleUndead,
+      ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
       usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides,
@@ -472,17 +600,19 @@ function writeCheckpoint(checkpointDir, descriptor, seed, checkpoint) {
 }
 
 function buyBudgetMaxUpgrades(run) {
-  const rarityRules = NecromanceEquipmentRules.snapshot().rarityRules;
   while (run.save.inventory.equipment) {
     const equipment = run.save.inventory.equipment;
     const wallet = run.save.inventory.wallet;
+    const version = run.save.rules.rulesetVersion;
+    const areaId = resolveNecromanceUpgradeAreaId(run.save);
     const equippedItems = Object.values(equipment.equipped).map(id =>
       equipment.items.find(item => item.id === id),
     );
     const next = equippedItems
       .flatMap(item => {
-        const cost = item.plusLevel < rarityRules[item.rarity].maxPlus
-          ? NecromanceEquipmentRules.upgradeCost(item)
+        const cap = NecromanceEquipmentRules.maxPlusFor(item, version, areaId);
+        const cost = item.plusLevel < cap
+          ? NecromanceEquipmentRules.upgradeCost(item, version, areaId)
           : openingShopCappedRebuildCost(run.save, item, undefined);
         return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants
           ? [{ item, cost }]
@@ -518,8 +648,8 @@ function runArea(run, step, { isTarget, routeGear }) {
     const save = run.save;
     const board = getNecromanceOpeningBoard(save);
     const expectedVersion = area === 'A'
-      ? NECROMANCE_OPENING_REGION_G_VERSION
-      : NECROMANCE_EQUIPMENT_REGION_G_VERSION;
+      ? NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION
+      : NECROMANCE_EQUIPMENT_STAGE1_VERSION;
     if (
       board?.areaId !== spec.areaId ||
       board.current !== spec.tile ||
@@ -543,7 +673,7 @@ function runArea(run, step, { isTarget, routeGear }) {
   for (let round = 1; round <= targetRounds; round++) {
     const final = round === targetRounds;
     if (area === 'B' && round === 1) {
-      run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_REGION_G_VERSION });
+      run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION });
     }
     if (area !== 'A' && final && routeGear === 'budget-max') {
       buyBudgetMaxUpgrades(run);
@@ -738,7 +868,7 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
       createNecromanceGame({
         seed,
         worldId: 'OPENING_GROWTH_' + seed,
-        rulesetVersion: NECROMANCE_OPENING_REGION_G_VERSION,
+        rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION,
       }),
       undefined,
       singleUndead,
@@ -774,7 +904,7 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
 function applyZeroGear(before) {
   const s = structuredClone(before);
   if (!s.inventory.equipment) return s;
-  const starter = NecromanceEquipmentRules.starterSet(s.worldId, 1, false, 'WORN');
+  const starter = NecromanceEquipmentRules.starterSet(s.worldId, 1, false, 'WORN', s.rules.rulesetVersion);
   s.inventory.equipment = {
     ...s.inventory.equipment,
     items: starter.items,
@@ -792,29 +922,124 @@ function applyZeroGear(before) {
   return s;
 }
 
+function applyReplacedLoadout(before, buildItems) {
+  const s = structuredClone(before);
+  if (!s.inventory.equipment) return s;
+  const prevByOwner = Object.fromEntries(
+    [s.identity.protagonistId, ...s.ownership.ownedIds]
+      .filter(ownerId => {
+        const u = s.actors.undeadById[ownerId];
+        return !u || u.dispersedExpeditionId === null;
+      })
+      .map(ownerId => [ownerId, actorStats(s, ownerId)]),
+  );
+  const depth = Math.max(1, s.expedition.depth);
+  const items = buildItems(s, depth);
+  const equipped = Object.fromEntries(items.map(item => [item.slot, item.id]));
+  s.inventory.equipment = {
+    ...s.inventory.equipment,
+    items,
+    equipped,
+  };
+  s.inventory.weapon = { id: equipped.WEAPON, depth };
+  for (const [ownerId, prevStats] of Object.entries(prevByOwner)) {
+    const nextStats = actorStats(s, ownerId);
+    const res = s.inventory.resourcesByOwner[ownerId];
+    const missingHp = Math.max(0, prevStats.maxHp - res.hp);
+    res.hp = nextStats.maxHp >= prevStats.maxHp
+      ? Math.max(1, Math.min(nextStats.maxHp, nextStats.maxHp - missingHp))
+      : Math.min(res.hp, nextStats.maxHp);
+    const missingSp = Math.max(0, prevStats.maxSp - res.sp);
+    res.sp = nextStats.maxSp >= prevStats.maxSp
+      ? Math.max(0, Math.min(nextStats.maxSp, nextStats.maxSp - missingSp))
+      : Math.min(res.sp, nextStats.maxSp);
+  }
+  return s;
+}
+
+function applyFixedNormalMaxGear(before, condition) {
+  const areaId = condition.target.areaId;
+  return applyReplacedLoadout(before, (s, depth) => {
+    const plusLevel = NecromanceEquipmentRules.maxPlusFor(
+      { archetype: 'BASTION', rarity: 'COMMON' },
+      s.rules.rulesetVersion,
+      areaId,
+    );
+    return NECROMANCE_EQUIPMENT_SLOTS.map(slot => NecromanceEquipmentRules.buildItem({
+      id: `N_equip_${sha256(canonicalJson([s.worldId, 'FIXED_NORMAL_MAX', slot, depth, plusLevel])).slice(0, 24)}`,
+      slot,
+      archetype: 'BASTION',
+      rarity: 'COMMON',
+      depth,
+      plusLevel,
+      equipmentClass: 'SHOP',
+      rulesetVersion: s.rules.rulesetVersion,
+      areaId,
+    }));
+  });
+}
+
+function applyPassiveRefGear(before, condition) {
+  const areaId = condition.target.areaId;
+  const overridesBySlot = new Map(condition.route.passiveRef.items.map(item => [item.slot, item]));
+  return applyReplacedLoadout(before, (s, depth) => {
+    const basePlus = NecromanceEquipmentRules.maxPlusFor(
+      { archetype: 'BASTION', rarity: 'COMMON' },
+      s.rules.rulesetVersion,
+      areaId,
+    );
+    return NECROMANCE_EQUIPMENT_SLOTS.map(slot => {
+      const override = overridesBySlot.get(slot);
+      if (override) {
+        return NecromanceEquipmentRules.buildItem({
+          id: `N_equip_${sha256(canonicalJson([s.worldId, 'PASSIVE_REF', slot, override.archetype, override.rarity, depth, override.plusLevel])).slice(0, 24)}`,
+          slot,
+          archetype: override.archetype,
+          rarity: override.rarity,
+          depth,
+          plusLevel: override.plusLevel,
+          rulesetVersion: s.rules.rulesetVersion,
+          areaId,
+        });
+      }
+      return NecromanceEquipmentRules.buildItem({
+        id: `N_equip_${sha256(canonicalJson([s.worldId, 'FIXED_NORMAL_MAX', slot, depth, basePlus])).slice(0, 24)}`,
+        slot,
+        archetype: 'BASTION',
+        rarity: 'COMMON',
+        depth,
+        plusLevel: basePlus,
+        equipmentClass: 'SHOP',
+        rulesetVersion: s.rules.rulesetVersion,
+        areaId,
+      });
+    });
+  });
+}
+
 function withBossOverrides(encounterId, overrides, fn) {
-  const hadHp = Object.hasOwn(openingBalanceRegionGDefinition.bossHpBps, encounterId);
-  const prevHp = openingBalanceRegionGDefinition.bossHpBps[encounterId];
-  const hadAtk = Object.hasOwn(openingBalanceRegionGDefinition.bossAttackBps, encounterId);
-  const prevAtk = openingBalanceRegionGDefinition.bossAttackBps[encounterId];
-  const hadDef = Object.hasOwn(openingBalanceRegionGDefinition.bossDefBps, encounterId);
-  const prevDef = openingBalanceRegionGDefinition.bossDefBps[encounterId];
-  const hadGuard = Object.hasOwn(openingBalanceRegionGDefinition.bossGuard, encounterId);
-  const prevGuard = hadGuard ? { ...openingBalanceRegionGDefinition.bossGuard[encounterId] } : undefined;
+  const hadHp = Object.hasOwn(openingBalanceEquipmentStage1Definition.bossHpBps, encounterId);
+  const prevHp = openingBalanceEquipmentStage1Definition.bossHpBps[encounterId];
+  const hadAtk = Object.hasOwn(openingBalanceEquipmentStage1Definition.bossAttackBps, encounterId);
+  const prevAtk = openingBalanceEquipmentStage1Definition.bossAttackBps[encounterId];
+  const hadDef = Object.hasOwn(openingBalanceEquipmentStage1Definition.bossDefBps, encounterId);
+  const prevDef = openingBalanceEquipmentStage1Definition.bossDefBps[encounterId];
+  const hadGuard = Object.hasOwn(openingBalanceEquipmentStage1Definition.bossGuard, encounterId);
+  const prevGuard = hadGuard ? { ...openingBalanceEquipmentStage1Definition.bossGuard[encounterId] } : undefined;
 
   try {
     if (overrides.bossHpBps !== null) {
-      openingBalanceRegionGDefinition.bossHpBps[encounterId] = overrides.bossHpBps;
+      openingBalanceEquipmentStage1Definition.bossHpBps[encounterId] = overrides.bossHpBps;
     }
     if (overrides.bossAttackBps !== null) {
-      openingBalanceRegionGDefinition.bossAttackBps[encounterId] = overrides.bossAttackBps;
+      openingBalanceEquipmentStage1Definition.bossAttackBps[encounterId] = overrides.bossAttackBps;
     }
     if (overrides.bossDefBps !== null) {
-      openingBalanceRegionGDefinition.bossDefBps[encounterId] = overrides.bossDefBps;
+      openingBalanceEquipmentStage1Definition.bossDefBps[encounterId] = overrides.bossDefBps;
     }
     if (hadGuard && (overrides.guardReductionBps !== null || overrides.guardDurationCounts !== null ||
         overrides.guardIntervalActions !== null || overrides.guardWait !== null)) {
-      openingBalanceRegionGDefinition.bossGuard[encounterId] = {
+      openingBalanceEquipmentStage1Definition.bossGuard[encounterId] = {
         reductionBps: overrides.guardReductionBps ?? prevGuard.reductionBps,
         durationCounts: overrides.guardDurationCounts ?? prevGuard.durationCounts,
         intervalActions: overrides.guardIntervalActions ?? prevGuard.intervalActions,
@@ -823,24 +1048,28 @@ function withBossOverrides(encounterId, overrides, fn) {
     }
     return fn();
   } finally {
-    if (hadHp) openingBalanceRegionGDefinition.bossHpBps[encounterId] = prevHp;
-    else delete openingBalanceRegionGDefinition.bossHpBps[encounterId];
+    if (hadHp) openingBalanceEquipmentStage1Definition.bossHpBps[encounterId] = prevHp;
+    else delete openingBalanceEquipmentStage1Definition.bossHpBps[encounterId];
 
-    if (hadAtk) openingBalanceRegionGDefinition.bossAttackBps[encounterId] = prevAtk;
-    else delete openingBalanceRegionGDefinition.bossAttackBps[encounterId];
+    if (hadAtk) openingBalanceEquipmentStage1Definition.bossAttackBps[encounterId] = prevAtk;
+    else delete openingBalanceEquipmentStage1Definition.bossAttackBps[encounterId];
 
-    if (hadDef) openingBalanceRegionGDefinition.bossDefBps[encounterId] = prevDef;
-    else delete openingBalanceRegionGDefinition.bossDefBps[encounterId];
+    if (hadDef) openingBalanceEquipmentStage1Definition.bossDefBps[encounterId] = prevDef;
+    else delete openingBalanceEquipmentStage1Definition.bossDefBps[encounterId];
 
-    if (hadGuard) openingBalanceRegionGDefinition.bossGuard[encounterId] = prevGuard;
-    else delete openingBalanceRegionGDefinition.bossGuard[encounterId];
+    if (hadGuard) openingBalanceEquipmentStage1Definition.bossGuard[encounterId] = prevGuard;
+    else delete openingBalanceEquipmentStage1Definition.bossGuard[encounterId];
   }
 }
 
 function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
   const preparedBefore = gear === 'zero' && condition.route.zeroGearMode === 'paired'
     ? applyZeroGear(checkpoint.before)
-    : checkpoint.before;
+    : gear === 'fixed-normal-max'
+      ? applyFixedNormalMaxGear(checkpoint.before, condition)
+      : gear === 'passive-ref'
+        ? applyPassiveRefGear(checkpoint.before, condition)
+        : checkpoint.before;
 
   return withBossOverrides(condition.encounterId, condition.tuning.overrides, () => {
     const bossStart = applyNecromanceCommand(preparedBefore, checkpoint.entry).save;
@@ -854,12 +1083,15 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
           const item = bossStart.inventory.equipment.items.find(i => i.id === id);
           return {
             slot: item.slot,
+            archetype: item.archetype,
             plusLevel: item.plusLevel,
             equipmentClass: item.equipmentClass,
             rarity: item.rarity,
+            signaturePassive: item.signaturePassive,
           };
         })
       : [];
+    const activePassives = [...new Set(equipped.map(e => e.signaturePassive).filter(Boolean))].sort();
 
     const byPolicy = {};
     for (const policy of condition.policies) {
@@ -910,6 +1142,7 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
           def: u.stats.def,
         })),
         equipped,
+        activePassives,
         wallet: bossStart.inventory.wallet,
       },
       enemy: bossStart.combat.definition,
@@ -920,7 +1153,7 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
 
 function processChunk(seeds, condition) {
   const { gears, zeroGearMode } = condition.route;
-  const needsBudgetRoute = gears.includes('budget-max') || (gears.includes('zero') && zeroGearMode === 'paired');
+  const needsBudgetRoute = gears.includes('budget-max') || gears.includes('fixed-normal-max') || gears.includes('passive-ref') || (gears.includes('zero') && zeroGearMode === 'paired');
   const needsZeroRoute = gears.includes('zero') && zeroGearMode === 'route';
 
   const checkpointStatsByRouteGear = {};
