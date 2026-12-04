@@ -1,4 +1,4 @@
-import { NECROMANCE_LATEST_EXECUTION_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -557,7 +557,14 @@ async function commit(operation?: Operation) {
       } else if (returned) tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
       if(operation.kind==='UPGRADE_EXECUTION'&&hasNecromanceEquipmentSystem(operation.rulesetVersion)&&!before.inventory.equipment){
-        tab='prep';values.prepCategory=values.prepCategory === 'forge' ? 'forge' : 'equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
+        tab='prep';values.prepCategory=values.prepCategory === 'forge' || values.prepCategory === 'shop' ? values.prepCategory : 'equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
+      }
+      else if (operation.kind === 'BUY_ITEM') {
+        const eq = save.inventory.equipment;
+        const bought = eq?.items.at(-1);
+        notice = bought
+          ? `${bought.name}を購入しました（所持 ${eq!.items.length}/${necromanceEquipmentTuning.maxInventoryItems}点）。装備画面で装着できます。`
+          : '武具を購入しました。装備画面で装着できます。';
       }
       else if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
@@ -1114,6 +1121,13 @@ root.addEventListener('click', event => {
     if (!slot || slot === values.equipmentSlot) return;
     values.equipmentSlot = slot;
     delete values.forgeItem;
+    render(true);
+    return;
+  }
+  if (target.dataset.shopSlot) {
+    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(slot => slot === target.dataset.shopSlot);
+    if (!slot || slot === values.shopSlot) return;
+    values.shopSlot = slot;
     render(true);
     return;
   }

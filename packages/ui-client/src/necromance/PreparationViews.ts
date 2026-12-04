@@ -1,8 +1,8 @@
-import { necromanceDeploymentLimit, necromanceEquipmentUpgrade } from '@necromance/core-runtime';
-import { hasNecromanceEquipmentStage1, NECROMANCE_EQUIPMENT_STAGE1_VERSION, hasNecromanceRegionG, NECROMANCE_EQUIPMENT_REGION_G_VERSION, hasNecromanceRegionEf, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, hasNecromanceGuardianGate, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, hasNecromanceOpeningBalance, NECROMANCE_EQUIPMENT_BALANCED_VERSION, hasNecromanceOpeningGrowth, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '@necromance/cardinal-engine';
+import { necromanceDeploymentLimit, necromanceEquipmentUpgrade, isNecromanceShopSlotUnlocked, necromanceShopPreview } from '@necromance/core-runtime';
+import { hasNecromanceEquipmentStage2, NECROMANCE_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_EQUIPMENT_STAGE1_VERSION, hasNecromanceRegionG, NECROMANCE_EQUIPMENT_REGION_G_VERSION, hasNecromanceRegionEf, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, hasNecromanceGuardianGate, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, hasNecromanceOpeningBalance, NECROMANCE_EQUIPMENT_BALANCED_VERSION, hasNecromanceOpeningGrowth, NECROMANCE_EQUIPMENT_GROWTH_VERSION, NECROMANCE_EQUIPMENT_ARCHETYPES, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
 import {CardinalProgressionRules,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION,NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,hasNecromanceMonsterVarietyVersion,hasNecromanceBellTowerVersion,hasNecromanceGuardhouseVersion,isNecromanceSupplyContactVersion,NECROMANCE_EQUIPMENT_SLOTS,NECROMANCE_STAT_KEYS_18,
   NecromanceEquipmentRules as Equipment,NecromanceRules,NecromanceExecutionRules,canUpgradeNecromanceCampaign,hasNecromanceEquipmentSystem} from '@necromance/cardinal-engine';
-import type {NecromanceEquipmentSlot,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy,NecromanceLinkAllocation} from '@necromance/cardinal-engine';
+import type {NecromanceEquipmentSlot,NecromanceEquipmentArchetype,NecromanceEquipmentGrowthType,NecromanceEquipmentItem,NecromanceStatKey18,NecromanceStats18,NecromancePolicy,NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {actorStats,actorStats18} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
@@ -19,6 +19,16 @@ const statNames=['HP上限','SP上限','SP再生','物理攻撃','術式攻撃',
 const amount=(key:string,n:number)=>key.endsWith('Bps')?(n/100).toLocaleString('ja-JP',{maximumFractionDigits:2})+'%':String(n);
 const equipmentRarity: Record<NecromanceEquipmentItem['rarity'],string> = {
   COMMON:'通常', MAGIC:'魔力', RARE:'希少', EPIC:'逸品', FLOOR_UNIQUE:'固有',
+};
+const growthTypeNames: Record<NecromanceEquipmentGrowthType, string> = {
+  EARLY: '早熟',
+  BALANCED: 'バランス',
+  LATE: '晩成',
+};
+const shopUnlockBossLabels: Record<string, string> = {
+  NBO_ENCOUNTER_GUARDIAN: '崩落街道の守護者',
+  NBO_ENCOUNTER_SLUICE_BOSS: '旧水門のボス',
+  NBO_ENCOUNTER_GUARDHOUSE_BOSS: '旧市街詰所のボス',
 };
 const comparisonPriority: Record<NecromanceEquipmentSlot, NecromanceStatKey18[]> = {
   WEAPON:['patk','matk','agi'], HEAD:['pdef','mdef','ailmentResBps'],
@@ -120,45 +130,55 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
   };
 }
 
-export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button,workshop:boolean) {
-  if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
-    const equipmentVersion = hasNecromanceEquipmentStage1(save.rules.rulesetVersion)
-      ? NECROMANCE_EQUIPMENT_STAGE1_VERSION
-      : hasNecromanceRegionG(save.rules.rulesetVersion)
-      ? NECROMANCE_EQUIPMENT_REGION_G_VERSION
-      : hasNecromanceRegionEf(save.rules.rulesetVersion)
-      ? NECROMANCE_EQUIPMENT_REGION_EF_VERSION
-      : hasNecromanceGuardianGate(save.rules.rulesetVersion)
-      ? NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION
-      : hasNecromanceOpeningBalance(save.rules.rulesetVersion)
-      ? NECROMANCE_EQUIPMENT_BALANCED_VERSION
-      : hasNecromanceOpeningGrowth(save.rules.rulesetVersion)
-      ? NECROMANCE_EQUIPMENT_GROWTH_VERSION
-      : hasNecromanceMonsterVarietyVersion(save.rules.rulesetVersion)
-      ? NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION
-      : hasNecromanceBellTowerVersion(save.rules.rulesetVersion)
-        ? NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION
-        : hasNecromanceGuardhouseVersion(save.rules.rulesetVersion)
-          ? NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION
-          : NECROMANCE_EQUIPMENT_CYCLE_VERSION;
-    const target={kind:'UPGRADE_EXECUTION',rulesetVersion:equipmentVersion} as const;
-    const supported=isNecromanceSupplyContactVersion(save.rules.rulesetVersion)||canUpgradeNecromanceCampaign(save.rules.rulesetVersion,equipmentVersion);
-    const atBase = save.expedition.siteId === 'B0' && !save.campaign?.active;
-    const firstReturn = Boolean(save.story?.results.NBO_RETURN);
-    const weapon = actorStats(save, save.identity.protagonistId);
-    const available = atBase && firstReturn && supported;
-    const status = !firstReturn ? '王都の調査を終えて拠点に帰ると、装備の変更と鍛冶が使えるようになります。' :
-      !atBase ? '縁辺の拠点へ帰還すると、装備の変更と鍛冶を始められます。' :
-      !supported ? 'この保存では、先に拠点で冒険の最新版に切り替えてください。' :
-      save.inventory.equipment ? '手持ちの武具を使って、装備の変更と鍛冶を始められます。' : '装備を使えるようにして、最初の武具5点を受け取れます。';
-    return `<section class="nc-forge" aria-label="武具と鍛冶の案内">
-      <h2>${workshop ? '鍛冶の解放' : '装備の解放'}</h2>
+function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
+  return hasNecromanceEquipmentStage2(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_STAGE2_VERSION
+    : hasNecromanceEquipmentStage1(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_STAGE1_VERSION
+    : hasNecromanceRegionG(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_REGION_G_VERSION
+    : hasNecromanceRegionEf(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_REGION_EF_VERSION
+    : hasNecromanceGuardianGate(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION
+    : hasNecromanceOpeningBalance(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_BALANCED_VERSION
+    : hasNecromanceOpeningGrowth(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_GROWTH_VERSION
+    : hasNecromanceMonsterVarietyVersion(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION
+    : hasNecromanceBellTowerVersion(rulesetVersion)
+      ? NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION
+      : hasNecromanceGuardhouseVersion(rulesetVersion)
+        ? NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION
+        : NECROMANCE_EQUIPMENT_CYCLE_VERSION;
+}
+
+function renderEquipmentUnlockGuidance(save: NecromanceSave, button: Button, heading: string, actionLabel: string) {
+  const equipmentVersion = resolveEquipmentUpgradeVersion(save.rules.rulesetVersion);
+  const target = { kind: 'UPGRADE_EXECUTION', rulesetVersion: equipmentVersion } as const;
+  const supported = isNecromanceSupplyContactVersion(save.rules.rulesetVersion) || canUpgradeNecromanceCampaign(save.rules.rulesetVersion, equipmentVersion);
+  const atBase = save.expedition.siteId === 'B0' && !save.campaign?.active;
+  const firstReturn = Boolean(save.story?.results.NBO_RETURN);
+  const weapon = actorStats(save, save.identity.protagonistId);
+  const available = atBase && firstReturn && supported;
+  const status = !firstReturn ? '王都の調査を終えて拠点に帰ると、装備の変更と鍛冶が使えるようになります。' :
+    !atBase ? '縁辺の拠点へ帰還すると、装備の変更と鍛冶を始められます。' :
+    !supported ? 'この保存では、先に拠点で冒険の最新版に切り替えてください。' :
+    save.inventory.equipment ? '手持ちの武具を使って、装備の変更と鍛冶を始められます。' : '装備を使えるようにして、最初の武具5点を受け取れます。';
+  return `<section class="nc-forge" aria-label="武具と鍛冶の案内">
+      <h2>${esc(heading)}</h2>
       <p>現在の武器は深度 ${save.inventory.weapon.depth}。主人公の攻撃 ${weapon.atk}。</p>
       <p>${status}</p>
       ${available ? `<details><summary>引き継ぐ内容を確認</summary>
         <p>切替前の保存を保管し、所持個体・育成・調査の進捗を引き継ぎます。離散していない本人と死霊のHP/SPを上限へ整えます。</p>
-        </details>${button('enable-equipment','装備・鍛冶を始める',target)}` : ''}
+        </details>${button('enable-equipment', actionLabel, target)}` : ''}
       </section>`;
+}
+
+export function equipmentPreparation(save:NecromanceSave,values:Values,button:Button,workshop:boolean) {
+  if(!hasNecromanceEquipmentSystem(save.rules.rulesetVersion)||!save.inventory.equipment){
+    return renderEquipmentUnlockGuidance(save, button, workshop ? '鍛冶の解放' : '装備の解放', '装備・鍛冶を始める');
   }
   const eq=save.inventory.equipment,slot=selectedValue(NECROMANCE_EQUIPMENT_SLOTS.map(s=>[s,slotNames[s]]),values.equipmentSlot) as NecromanceEquipmentSlot;
   const current=eq.items.find(i=>i.id===eq.equipped[slot])!;
@@ -183,6 +203,58 @@ export function equipmentPreparation(save:NecromanceSave,values:Values,button:Bu
     slots:NECROMANCE_EQUIPMENT_SLOTS.map(id=>({id,label:slotNames[id],name:eq.items.find(i=>i.id===eq.equipped[id])!.name})),
     items:items.map(i=>({id:i.id,name:i.name,plus:i.plusLevel,equipped:i.id===eq.equipped[slot]})),
     comparisonHtml:workshop ? '' : equipmentComparison(current,selected,items.length,button),workbenchHtml:detail});
+}
+
+export function shopPreparation(save: NecromanceSave, values: Values, button: Button) {
+  if (!hasNecromanceEquipmentStage2(save.rules.rulesetVersion)) {
+    return `<section class="nc-forge" aria-label="武具店"><h2>店</h2><p>この保存の実行版では店を利用できません。</p></section>`;
+  }
+  const atBase = save.expedition.siteId === 'B0' && !save.campaign?.active;
+  if (!atBase) {
+    return `<section class="nc-forge nc-shop" aria-label="武具店"><h2>店</h2><p>縁辺の拠点へ帰還すると、店で通常品を購入できます。</p></section>`;
+  }
+  if (!hasNecromanceEquipmentSystem(save.rules.rulesetVersion) || !save.inventory.equipment) {
+    return renderEquipmentUnlockGuidance(save, button, '店の解放', '装備・鍛冶・店を始める');
+  }
+  const eq = save.inventory.equipment;
+  const slot = selectedValue(NECROMANCE_EQUIPMENT_SLOTS.map(s => [s, slotNames[s]]), values.shopSlot) as NecromanceEquipmentSlot;
+  const archetypeOptions = NECROMANCE_EQUIPMENT_ARCHETYPES.map(a => [
+    a,
+    `${Equipment.archetypeLabel(a)}（${growthTypeNames[Equipment.growthTypeFor(a, 'COMMON')]}）`,
+  ] as const);
+  const archetype = selectedValue(archetypeOptions, values.shopArchetype) as NecromanceEquipmentArchetype;
+  const preview = necromanceShopPreview(save, slot, archetype);
+  const current = eq.items.find(i => i.id === eq.equipped[slot])!;
+  const unlockBoss = shopUnlockBossLabels[preview.requiredEncounterId] ?? preview.requiredEncounterId;
+  const slotsHtml = NECROMANCE_EQUIPMENT_SLOTS.map(s => {
+    const unlocked = isNecromanceShopSlotUnlocked(save, s);
+    return `<button type="button" data-shop-slot="${s}" aria-pressed="${s === slot}" data-shop-locked="${!unlocked}">${esc(slotNames[s])}${unlocked ? '' : '<small>未解放</small>'}</button>`;
+  }).join('');
+  const growthLabel = growthTypeNames[Equipment.growthTypeFor(archetype, 'COMMON')];
+  const full = eq.items.length >= necromanceEquipmentTuning.maxInventoryItems;
+
+  return `<section class="nc-forge nc-shop" aria-label="武具店">
+    <p data-shop-wallet>所持 ${save.inventory.wallet.col} Col · 武具 ${eq.items.length}/${necromanceEquipmentTuning.maxInventoryItems}点 · 深度 ${preview.depth}</p>
+    <div class="nc-forge-slots" role="group" aria-label="購入する部位">${slotsHtml}</div>
+    <label class="nc-gear-picker">型を選ぶ <small>通常品 +0</small>
+      ${selectField('shopArchetype', '購入する武具の型', archetypeOptions, archetype)}</label>
+    <section class="nc-gear-comparison nc-shop-card" aria-label="購入候補の武具">
+      <div class="nc-gear-pair">
+        <div><small>装着中 · ${equipmentRarity[current.rarity]}</small><strong>${esc(current.name)} +${current.plusLevel}</strong></div>
+        <div><small>購入品 · 通常 · ${growthLabel}</small><strong>${esc(preview.item.name)} +0</strong></div>
+      </div>
+      <dl class="nc-shop-price">
+        <div><dt>価格</dt><dd data-shop-price>${preview.price} Col</dd></div>
+        <div><dt>現在の所持</dt><dd data-shop-balance>${save.inventory.wallet.col} Col</dd></div>
+      </dl>
+      ${preview.unlocked ? '' : `<p class="nc-shop-locked-note" data-shop-unlock-note>未解放：${esc(unlockBoss)}を倒すと購入できます。</p>`}
+      ${full ? '<p class="nc-shop-locked-note" data-shop-full-note>所持上限（25点）に達しています。鍛冶で分解して空きを作ってください。</p>' : ''}
+      ${equipmentDeltas(current, preview.item, ['装着中', '購入品'])}
+      ${button('buy-item', `購入する（${preview.price} Col）`, { kind: 'BUY_ITEM', slot, archetype })}
+    </section>
+    <details><summary>購入品の18能力を比べる</summary>${statTable(current.stats, preview.item.stats, ['装着中', '購入品'])}</details>
+    <button type="button" data-tab="prep" data-prep-category="equipment">装備画面で装着する</button>
+  </section>`;
 }
 
 const signed = (value: number) => value > 0 ? '+' + value : String(value);

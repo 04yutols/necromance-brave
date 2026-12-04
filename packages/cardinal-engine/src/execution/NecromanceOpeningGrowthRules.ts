@@ -319,6 +319,30 @@ export const openingBalanceEquipmentStage1Definition = {
   },
 } as const;
 
+export const openingBalanceEquipmentStage2Definition = {
+  ...openingBalanceEquipmentStage1Definition,
+  version: 'NB-OPENING-BALANCE-1.5.0',
+  bossHpBps: {
+    ...openingBalanceEquipmentStage1Definition.bossHpBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 30500,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceEquipmentStage1Definition.bossAttackBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 10600,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceEquipmentStage1Definition.bossDefBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 10800,
+  } as Record<string, number>,
+  bossGuard: Object.fromEntries(
+    Object.entries(openingBalanceEquipmentStage1Definition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+  ) as Record<string, BossGuardTuning>,
+  equipment: {
+    ...openingBalanceEquipmentStage1Definition.equipment,
+    shopPriceMultBps: 10000,
+  },
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {

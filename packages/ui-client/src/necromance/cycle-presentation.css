@@ -259,7 +259,15 @@
 #nb-opening .nc-gear-deltas thead { color:var(--nc-green); }
 #nb-opening .nc-gear-deltas [data-gear-delta] { font-weight:700; color:#b3ddc9; }
 #nb-opening .nc-gear-deltas [data-gear-delta^="-"] { color:#f3ba9a; }
-#nb-opening .nc-gear-comparison [data-run="equip-item"] { min-height:44px; width:100%; background:#d5b779; color:#182126; font-weight:700; }
+#nb-opening .nc-gear-comparison [data-run="equip-item"],
+#nb-opening .nc-gear-comparison [data-run="buy-item"] { min-height:44px; width:100%; background:#d5b779; color:#182126; font-weight:700; }
+#nb-opening .nc-gear-comparison [data-run="buy-item"]:disabled { background:#2a393c; color:#9eb0ac; border-color:#495c5a; }
+#nb-opening .nc-forge-slots [data-shop-locked="true"] { opacity:.72; }
+#nb-opening .nc-shop-price { display:grid; gap:4px; margin:0; padding:6px 8px; border:1px solid #536660; border-radius:5px; background:#203332; }
+#nb-opening .nc-shop-price div { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); font-variant-numeric:tabular-nums; }
+#nb-opening .nc-shop-price dt { color:var(--nc-green); }
+#nb-opening .nc-shop-price dd { margin:0; text-align:right; font-weight:700; }
+#nb-opening .nc-shop-locked-note { color:#f3ba9a; font-size:.8125rem; }
 #nb-opening .nc-forge [data-forge-disclosure] { padding:0 8px; border:1px solid var(--nc-line); border-radius:6px; min-width:0; overflow-wrap:anywhere; }
 #nb-opening .nc-forge-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 #nb-opening [data-forge-workbench] { display:grid; gap:8px; min-width:0; }

@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, openingGrowthRegionEfDefinition, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, openingGrowthRegionEfDefinition, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, NecromanceEquipmentRules, resolveOpeningGrowth, verifyOpeningGrowthBudgets } from '@necromance/cardinal-engine';
 import {
@@ -6,11 +6,11 @@ import {
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   necromanceOpeningRequestRules, necromanceBarracksHuntRules, NecromanceRules,
 } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, getNecromanceOpeningBoard, fieldTreatmentAmount, openingShopCappedRebuildCost, projectNecromanceWorld, resolveNecromanceUpgradeAreaId } from '@necromance/core-runtime';
+import { actorStats, createNecromanceGame, getNecromanceOpeningBoard, fieldTreatmentAmount, isNecromanceShopSlotUnlocked, openingShopCappedRebuildCost, projectNecromanceWorld, resolveNecromanceShopDepth, resolveNecromanceUpgradeAreaId } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import {
   OpeningBalanceRun, prepareCollapsedRoad, reachGuardian, clearOldSluiceV2, clearGuardhouse,
-  reachBellTower, openingBalanceTargets, upgrade, measureOpeningHp, type Gear,
+  reachBellTower, openingBalanceTargets, upgrade, applyBudgetMaxEquipment, measureOpeningHp, type Gear,
 } from './NecromanceOpeningBalanceRoutes.js';
 import type { OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
 
@@ -410,10 +410,93 @@ export const regionGGrowthBossMatrix: readonly RegionGBossSpec[] = [
 
 type GrowthGear = typeof openingGrowthBossMatrix[number]['gear'][number];
 
+export type BudgetDiagnosticPurchase =
+  ReturnType<typeof NecromanceEquipmentRules.upgradeCost> & { slot: NecromanceEquipmentItem['slot']; kind?: 'BUY' | 'UPGRADE' };
+
+export function diagnoseAffordableAtBoss(
+  save: NecromanceSave,
+  candidate?: OpeningBalanceCandidate,
+): {
+  affordableAtBoss: BudgetDiagnosticPurchase[];
+  walletBefore: NecromanceSave['inventory']['wallet'];
+  walletAfter: NecromanceSave['inventory']['wallet'];
+} {
+  const wallet = { ...save.inventory.wallet };
+  const equipment = save.inventory.equipment;
+  const items = equipment
+    ? Object.values(equipment.equipped).map(id => ({ ...equipment.items.find(item => item.id === id)! }))
+    : [];
+  const additional: BudgetDiagnosticPurchase[] = [];
+  const version = save.rules.rulesetVersion;
+  const areaId = hasNecromanceEquipmentStage1(version) ? resolveNecromanceUpgradeAreaId(save) : undefined;
+
+  if (hasNecromanceEquipmentStage2(version)) {
+    if (equipment && hasNecromanceEquipmentSystem(version)) {
+      const depth = resolveNecromanceShopDepth(save);
+      const shopCost = NecromanceEquipmentRules.shopPrice(depth);
+      for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+        if (!isNecromanceShopSlotUnlocked(save, slot)) continue;
+        const idx = items.findIndex(item => item.slot === slot);
+        if (idx < 0 || items[idx].equipmentClass !== 'WORN') continue;
+        if (wallet.col < shopCost) continue;
+        wallet.col -= shopCost;
+        items[idx] = NecromanceEquipmentRules.buildItem({
+          id: `DIAG_SHOP_${slot}_${depth}`,
+          slot,
+          archetype: 'BASTION',
+          rarity: 'COMMON',
+          depth,
+          plusLevel: 0,
+          equipmentClass: 'SHOP',
+          rulesetVersion: version,
+        });
+        additional.push({ kind: 'BUY', slot, col: shopCost, remnants: 0, nextPlusLevel: 0 });
+      }
+      const nextStage2Upgrade = () => items
+        .filter(item => item.equipmentClass !== 'WORN')
+        .flatMap(item => {
+          const cap = NecromanceEquipmentRules.maxPlusFor(item, version, areaId);
+          if (item.plusLevel >= cap) return [];
+          const cost = NecromanceEquipmentRules.upgradeCost(item, version, areaId);
+          return cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
+        })
+        .sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+      for (let next = nextStage2Upgrade(); next; next = nextStage2Upgrade()) {
+        const { item, cost } = next;
+        wallet.col -= cost.col;
+        wallet.researchRemnants -= cost.remnants;
+        item.plusLevel = cost.nextPlusLevel;
+        additional.push({ kind: 'UPGRADE', slot: item.slot, ...cost });
+      }
+    }
+    return { affordableAtBoss: additional, walletBefore: save.inventory.wallet, walletAfter: wallet };
+  }
+
+  const simulatedUpgrades = new Set<string>();
+  const nextLegacyUpgrade = () => items.flatMap(item => {
+    const cap = NecromanceEquipmentRules.maxPlusFor(item, version, areaId);
+    const cost = item.plusLevel < cap
+      ? NecromanceEquipmentRules.upgradeCost(item, version, areaId)
+      : simulatedUpgrades.has(item.id) ? undefined : openingShopCappedRebuildCost(save, item, candidate);
+    return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
+  }).sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+  for (let next = nextLegacyUpgrade(); next; next = nextLegacyUpgrade()) {
+    const { item, cost } = next;
+    wallet.col -= cost.col;
+    wallet.researchRemnants -= cost.remnants;
+    simulatedUpgrades.add(item.id);
+    item.plusLevel = cost.nextPlusLevel;
+    additional.push({ slot: item.slot, ...cost });
+  }
+  return { affordableAtBoss: additional, walletBefore: save.inventory.wallet, walletAfter: wallet };
+}
+
 export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (save: NecromanceSave, area: GrowthRouteArea, before: NecromanceSave) => void, candidate?: OpeningBalanceCandidate, singleUndead = false,
   verifyEnd?: (save: NecromanceSave) => boolean, soloFinalD = false, stopAfterA = false,
-  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION | typeof NECROMANCE_OPENING_GUARDIAN_GATE_VERSION | typeof NECROMANCE_OPENING_REGION_EF_VERSION | typeof NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
-  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION
+  observeRoadBattle?: (save: NecromanceSave, id: string) => void, rulesetVersion: typeof NECROMANCE_OPENING_GROWTH_VERSION | typeof NECROMANCE_OPENING_BALANCED_VERSION | typeof NECROMANCE_OPENING_GUARDIAN_GATE_VERSION | typeof NECROMANCE_OPENING_REGION_EF_VERSION | typeof NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION | typeof NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION = NECROMANCE_OPENING_GROWTH_VERSION) {
+  const equipmentVersion = rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION
+    ? NECROMANCE_EQUIPMENT_STAGE2_VERSION
+    : rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION
     ? NECROMANCE_EQUIPMENT_STAGE1_VERSION
     : rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION
     ? NECROMANCE_EQUIPMENT_REGION_EF_VERSION
@@ -421,7 +504,7 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
     ? NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION
     : rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION
     ? NECROMANCE_EQUIPMENT_BALANCED_VERSION : NECROMANCE_EQUIPMENT_GROWTH_VERSION;
-  const isRegionEf = rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION || rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION;
+  const isRegionEf = rulesetVersion === NECROMANCE_OPENING_REGION_EF_VERSION || rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION || rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION;
   const bossMatrix: readonly GrowthBossSpec[] = isRegionEf ? regionEfGrowthBossMatrix : (openingGrowthBossMatrix as unknown as GrowthBossSpec[]);
   const activeBudgets = isRegionEf ? regionEfGrowthBudgets : growthBudgets;
   const run = new MatrixRun(createNecromanceGame({
@@ -431,20 +514,9 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
   const entries = [];
   const input = run.save.receipts.initial;
   type Wallet = NecromanceSave['inventory']['wallet'];
-  type Purchase = ReturnType<typeof NecromanceEquipmentRules.upgradeCost> & { slot: NecromanceEquipmentItem['slot'] };
+  type Purchase = BudgetDiagnosticPurchase;
   const purchases: (Purchase & { area: GrowthRouteArea; round: number; wallet: Wallet })[] = [];
   const budgetDiagnostics: { area: GrowthRouteArea; affordableAtBoss: Purchase[]; walletBefore: Wallet; walletAfter: Wallet }[] = [];
-  const nextUpgrade = (items: readonly NecromanceEquipmentItem[], wallet: Wallet, simulatedUpgrades?: ReadonlySet<string>) => {
-    const version = run.save.rules.rulesetVersion;
-    const areaId = hasNecromanceEquipmentStage1(version) ? resolveNecromanceUpgradeAreaId(run.save) : undefined;
-    return items.flatMap(item => {
-      const cap = NecromanceEquipmentRules.maxPlusFor(item, version, areaId);
-      const cost = item.plusLevel < cap
-        ? NecromanceEquipmentRules.upgradeCost(item, version, areaId)
-        : simulatedUpgrades?.has(item.id) ? undefined : openingShopCappedRebuildCost(run.save, item, candidate);
-      return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
-    }).sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
-  };
   let failure: { area: GrowthRouteArea; round: number; reason: string; encounter?: string } | undefined;
 
   const road = () => {
@@ -468,21 +540,7 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
       throw new Error('Invalid growth boss checkpoint: ' + spec.definitionId);
     }
     if (candidate && gear === 'budget-max') {
-      const wallet = { ...save.inventory.wallet };
-      const equipment = save.inventory.equipment;
-      const items = equipment ? Object.values(equipment.equipped).map(id =>
-        ({ ...equipment.items.find(item => item.id === id)! })) : [];
-      const additional = [];
-      const simulatedUpgrades = new Set<string>();
-      for (let next = nextUpgrade(items, wallet, simulatedUpgrades); next; next = nextUpgrade(items, wallet, simulatedUpgrades)) {
-        const { item, cost } = next;
-        wallet.col -= cost.col;
-        wallet.researchRemnants -= cost.remnants;
-        simulatedUpgrades.add(item.id);
-        item.plusLevel = cost.nextPlusLevel;
-        additional.push({ slot: item.slot, ...cost });
-      }
-      budgetDiagnostics.push({ area: spec.area, affordableAtBoss: additional, walletBefore: save.inventory.wallet, walletAfter: wallet });
+      budgetDiagnostics.push({ area: spec.area, ...diagnoseAffordableAtBoss(save, candidate) });
     }
     onBoss(save, spec.area, before);
     run.clear();
@@ -502,16 +560,10 @@ export function runOpeningGrowthRoute(seed: number, gear: GrowthGear, onBoss: (s
         }
         if (area === 'B' && round === 1) run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: equipmentVersion });
         if (area !== 'A' && final && gear === 'budget-max') {
-          // Keep the starting items equipped. Buy the next cheapest upgrade
-          // across all equipped slots until none is affordable, including a
-          // newly unlocked starter still worn at the upgrade cap.
-          while (run.save.inventory.equipment) {
-            const equipment = run.save.inventory.equipment;
-            const wallet = run.save.inventory.wallet;
-            const next = nextUpgrade(Object.values(equipment.equipped).map(id => equipment.items.find(item => item.id === id)!), wallet);
-            if (!next) break;
-            run.send({ kind: 'UPGRADE_ITEM', itemId: next.item.id });
-            purchases.push({ area, round, slot: next.item.slot, ...next.cost, wallet });
+          const isStage2 = hasNecromanceEquipmentStage2(run.save.rules.rulesetVersion);
+          for (const record of applyBudgetMaxEquipment(run, candidate)) {
+            const { kind, ...rest } = record;
+            purchases.push({ area, round, ...rest, ...(isStage2 ? { kind } : {}) });
           }
         }
         if (area === 'A') {

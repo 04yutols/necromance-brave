@@ -3,7 +3,7 @@ import type { NecromanceRegionalProfile } from '@necromance/cardinal-engine';
 import type { RegionalExpedition } from './NecromanceRegionalRuntime.js';
 import type { NecromanceWorldState } from '../world/NecromanceWorldRuntime.js';
 import type { NecromanceCore, NecromanceGrowth, NecromancePolicy, NecromanceOrigin, NecromanceStats, NecromanceFormState,
-  NecromanceEquipmentItem, NecromanceEquippedLoadout, NecromanceUniqueLotteryState, NecromanceLinkAllocation, NecromanceStats18 } from '@necromance/cardinal-engine';
+  NecromanceEquipmentItem, NecromanceEquipmentSlot, NecromanceEquipmentArchetype, NecromanceEquippedLoadout, NecromanceUniqueLotteryState, NecromanceLinkAllocation, NecromanceStats18 } from '@necromance/cardinal-engine';
 import { NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' }
@@ -12,6 +12,7 @@ export type Operation =
   | { kind: 'EQUIP_ITEM'; itemId: string }
   | { kind: 'UPGRADE_ITEM'; itemId: string }
   | { kind: 'DISMANTLE_ITEM'; itemId: string }
+  | { kind: 'BUY_ITEM'; slot: NecromanceEquipmentSlot; archetype: NecromanceEquipmentArchetype }
   | { kind: 'ALLOCATE_LINK_POINTS'; hpPoints: number; atkPoints: number; defPoints: number }
   | { kind: 'REGIONAL_CONFIGURE'; depth: number; profile: NecromanceRegionalProfile }
   | { kind: 'REGIONAL_PROVISION' | 'REGIONAL_WORK' | 'REGIONAL_RETURN' }

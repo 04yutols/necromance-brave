@@ -456,14 +456,34 @@ test('runMeasurement evaluates fixed-normal-max and passive-ref from shared budg
       workers: 1,
     });
     const run = await runMeasurement(cond);
-    assert.equal(run.summary.version.rulesetVersion, 'NB-SUPPLY-CONTACT-1.18.0');
-    assert.equal(run.summary.version.equipmentVersion, 'NB-EQUIPMENT-1.11.0');
-    assert.equal(run.summary.version.balanceVersion, 'NB-OPENING-BALANCE-1.4.0');
+    assert.equal(run.summary.version.rulesetVersion, 'NB-SUPPLY-CONTACT-1.19.0');
+    assert.equal(run.summary.version.equipmentVersion, 'NB-EQUIPMENT-1.12.0');
+    assert.equal(run.summary.version.balanceVersion, 'NB-OPENING-BALANCE-1.5.0');
+    assert.deepEqual(run.summary.tuning.productionBps, {
+      bossHpBps: 30500,
+      bossAttackBps: 10600,
+      bossDefBps: 10800,
+    });
+    assert.equal(run.summary.tuning.enemy.maxHp, 3547);
+    assert.equal(run.summary.tuning.enemy.atk, 259);
+    assert.equal(run.summary.tuning.enemy.def, 13);
     const row = run.rows[0];
+    const budget = row.byGear['budget-max'];
     const fixed = row.byGear['fixed-normal-max'];
     const passive = row.byGear['passive-ref'];
+    assert.equal(budget.reached, true);
     assert.equal(fixed.reached, true);
     assert.equal(passive.reached, true);
+    // At B boss arrival under Stage 2 shop-based budget-max: WEAPON & BODY are bought SHOP items; HEAD/ARM/ACCESSORY remain WORN +0.
+    const budgetBySlot = Object.fromEntries(budget.arrival.equipped.map(i => [i.slot, i]));
+    assert.equal(budgetBySlot.WEAPON.equipmentClass, 'SHOP');
+    assert.equal(budgetBySlot.BODY.equipmentClass, 'SHOP');
+    assert.equal(budgetBySlot.HEAD.equipmentClass, 'WORN');
+    assert.equal(budgetBySlot.HEAD.plusLevel, 0);
+    assert.equal(budgetBySlot.ARM.equipmentClass, 'WORN');
+    assert.equal(budgetBySlot.ARM.plusLevel, 0);
+    assert.equal(budgetBySlot.ACCESSORY.equipmentClass, 'WORN');
+    assert.equal(budgetBySlot.ACCESSORY.plusLevel, 0);
     assert.equal(fixed.arrival.equipped.length, 5);
     for (const item of fixed.arrival.equipped) {
       assert.equal(item.archetype, 'BASTION');
