@@ -1,11 +1,16 @@
-import { openingBalanceDefinition } from './NecromanceOpeningGrowthRules.js';
+import { openingBalanceDefinition, openingBalanceEquipmentStage1Definition } from './NecromanceOpeningGrowthRules.js';
 import { openingGrowthIncrement, openingGrowthAttackLink, type OpeningGrowthComparison } from './NecromanceOpeningGrowthRules.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { NecromanceRules as Foundation, necromanceFail, necromanceInteger } from '../necromance/NecromanceRules.js';
 import type { NecromanceGrowth } from '../necromance/NecromanceTypes.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { CardinalFloorScaler as Scaler, type WeaponRarity } from '../scaling/CardinalFloorScaler.js';
-import { NECROMANCE_EQUIPMENT_VERSION } from '../story/NecromanceCampaignPackage.js';
+import { NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION } from '../story/NecromanceCampaignPackage.js';
+import { hasNecromanceEquipmentStage1 } from '../world/NecromanceWorldRules.js';
+
+export const NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION = 'NB-EQUIPMENT-RULES-2.0.0';
+export const NECROMANCE_EQUIPMENT_GROWTH_TYPES = ['EARLY', 'BALANCED', 'LATE'] as const;
+export type NecromanceEquipmentGrowthType = typeof NECROMANCE_EQUIPMENT_GROWTH_TYPES[number];
 
 export const NECROMANCE_EQUIPMENT_SLOTS = ['WEAPON', 'HEAD', 'BODY', 'ARM', 'ACCESSORY'] as const;
 export type NecromanceEquipmentSlot = typeof NECROMANCE_EQUIPMENT_SLOTS[number];
@@ -147,6 +152,7 @@ const scaleBps = (value: number, bps: number) => Math.floor(value * bps / 10000)
 
 export class NecromanceEquipmentRules {
   static readonly version = NECROMANCE_EQUIPMENT_VERSION;
+  static readonly stage1Version = NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION;
 
   static snapshot() {
     return structuredClone({
@@ -157,6 +163,80 @@ export class NecromanceEquipmentRules {
       tuning: necromanceEquipmentTuning,
       rarityRules: RARITY_RULES,
     });
+  }
+
+  static stage1Snapshot() {
+    return structuredClone({
+      version: this.stage1Version,
+      slots: NECROMANCE_EQUIPMENT_SLOTS,
+      archetypes: NECROMANCE_EQUIPMENT_ARCHETYPES,
+      growthTypes: NECROMANCE_EQUIPMENT_GROWTH_TYPES,
+      statKeys: NECROMANCE_STAT_KEYS_18,
+      tuning: necromanceEquipmentTuning,
+      stage1: openingBalanceEquipmentStage1Definition.equipment.stage1,
+      dismantleRules: Object.fromEntries(
+        Object.entries(RARITY_RULES).map(([rarity, rule]) => [
+          rarity,
+          { dismantleColMult: rule.dismantleColMult, dismantleRemnants: rule.dismantleRemnants },
+        ]),
+      ),
+    });
+  }
+
+  static snapshotForVersion(rulesetVersion?: string) {
+    return rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion)
+      ? NecromanceEquipmentRules.stage1Snapshot()
+      : NecromanceEquipmentRules.snapshot();
+  }
+
+  static growthTypeFor(archetype: NecromanceEquipmentArchetype, rarity: WeaponRarity): NecromanceEquipmentGrowthType {
+    const stage1 = openingBalanceEquipmentStage1Definition.equipment.stage1;
+    if (rarity === 'FLOOR_UNIQUE') return stage1.unique.growthType;
+    return stage1.archetypeGrowthType[archetype];
+  }
+
+  static areaMaxPlusBonus(areaId?: string): number {
+    if (!areaId) return 0;
+    return openingBalanceEquipmentStage1Definition.equipment.stage1.areaMaxPlusBonus[areaId] ?? 0;
+  }
+
+  static maxPlusFor(
+    spec: { archetype: NecromanceEquipmentArchetype; rarity: WeaponRarity },
+    rulesetVersion?: string,
+    areaId?: string,
+  ): number {
+    if (!rulesetVersion || !hasNecromanceEquipmentStage1(rulesetVersion)) {
+      const rule = RARITY_RULES[spec.rarity];
+      if (!rule) necromanceFail('INVALID_EQUIPMENT_UPGRADE', 'rarity', 'EQUIP-01', 'Invalid rarity');
+      return rule.maxPlus;
+    }
+    const stage1 = openingBalanceEquipmentStage1Definition.equipment.stage1;
+    const growthType = NecromanceEquipmentRules.growthTypeFor(spec.archetype, spec.rarity);
+    const rarityBonus = stage1.rarityMaxPlusBonus[spec.rarity];
+    if (rarityBonus === undefined) necromanceFail('INVALID_EQUIPMENT_UPGRADE', 'rarity', 'EQUIP-01', 'Invalid rarity');
+    return stage1.growthTypes[growthType].maxPlus + rarityBonus + NecromanceEquipmentRules.areaMaxPlusBonus(areaId);
+  }
+
+  static scaleStage1(
+    base: number,
+    archetype: NecromanceEquipmentArchetype,
+    rarity: WeaponRarity,
+    plusLevel: number,
+    areaId?: string,
+  ): number {
+    const stage1 = openingBalanceEquipmentStage1Definition.equipment.stage1;
+    const maxPlus = NecromanceEquipmentRules.maxPlusFor({ archetype, rarity }, NECROMANCE_EQUIPMENT_STAGE1_VERSION, areaId);
+    if (!Number.isInteger(plusLevel) || plusLevel < 0 || plusLevel > maxPlus) {
+      necromanceFail('INVALID_EQUIPMENT_UPGRADE', 'plusLevel', 'EQUIP-01', 'Invalid rarity or plus level');
+    }
+    const growth = stage1.growthTypes[NecromanceEquipmentRules.growthTypeFor(archetype, rarity)];
+    if (rarity === 'FLOOR_UNIQUE') {
+      const itemBase = Math.floor(base * stage1.unique.baseMultBps / 10000);
+      return Math.floor(itemBase * (10000 + plusLevel * growth.stepBps) / 10000);
+    }
+    const rarityMultBps = stage1.rarityBaseMultBps[rarity];
+    const itemBase = Number((BigInt(base) * BigInt(rarityMultBps) * BigInt(growth.baseMultBps)) / 100000000n);
+    return Math.floor(itemBase * (10000 + plusLevel * growth.stepBps) / 10000);
   }
 
   static armorTotalBaseHp(depth: number): number {
@@ -192,9 +272,13 @@ export class NecromanceEquipmentRules {
     baseScaleBps?: number;
     worn?: boolean;
     equipmentClass?: NecromanceEquipmentItem['equipmentClass'];
+    rulesetVersion?: string;
+    areaId?: string;
   }, commonStepBps?: number, shopComparison = false): NecromanceEquipmentItem {
-    const { id, slot, archetype, rarity, depth, plusLevel = 0, equipmentClass } = params;
-    const { wornBaseBps, shopBaseBps } = openingBalanceDefinition.equipment;
+    const { id, slot, archetype, rarity, depth, plusLevel = 0, equipmentClass, rulesetVersion, areaId } = params;
+    const isStage1 = Boolean(rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion));
+    const equipDef = isStage1 ? openingBalanceEquipmentStage1Definition.equipment : openingBalanceDefinition.equipment;
+    const { wornBaseBps, shopBaseBps } = equipDef;
     const baseScaleBps = equipmentClass === 'WORN' ? wornBaseBps : equipmentClass === 'SHOP' ? shopBaseBps : params.baseScaleBps ?? 10000;
     const worn = equipmentClass === 'WORN' || params.worn;
     if (!NECROMANCE_EQUIPMENT_SLOTS.includes(slot)) necromanceFail('INVALID_EQUIPMENT_SLOT', 'slot', 'EQUIP-01', 'Unknown equipment slot');
@@ -202,7 +286,12 @@ export class NecromanceEquipmentRules {
     Scaler.assertFloor(depth);
     const meta = ARCHETYPE_META[archetype];
     const w = (key: NecromanceStatKey18) => meta.weights[key] ?? 10000;
-    const scale = (base: number, key: NecromanceStatKey18) => this.scaleWithRarityAndPlus(scaleBps(scaleBps(base, w(key)), baseScaleBps), rarity, plusLevel, commonStepBps, shopComparison, equipmentClass);
+    const scale = (base: number, key: NecromanceStatKey18) => {
+      const afterClass = scaleBps(scaleBps(base, w(key)), baseScaleBps);
+      return isStage1
+        ? this.scaleStage1(afterClass, archetype, rarity, plusLevel, areaId)
+        : this.scaleWithRarityAndPlus(afterClass, rarity, plusLevel, commonStepBps, shopComparison, equipmentClass);
+    };
 
     const wAtk = Scaler.getWeaponBaseAtk(depth);
     const aHp = this.armorTotalBaseHp(depth);
@@ -251,8 +340,13 @@ export class NecromanceEquipmentRules {
       stats.linkDefBps = scale(Math.floor(aDef * 2.5), 'linkDefBps');
     }
 
-    const rarityPrefix = rarity === 'FLOOR_UNIQUE' ? `第${depth}層秘宝・` : rarity === 'RARE' || rarity === 'EPIC' ? '精錬・' : '';
+    const rarityPrefix = rarity === 'FLOOR_UNIQUE'
+      ? (isStage1 ? `第${depth}層ユニーク・` : `第${depth}層秘宝・`)
+      : rarity === 'RARE' || rarity === 'EPIC' ? '精錬・' : '';
     const name = `${worn ? '型落ち・' : ''}${rarityPrefix}${meta.label}の${SLOT_LABELS[slot]}`;
+    const signaturePassive = isStage1
+      ? (rarity === 'RARE' || rarity === 'EPIC' || rarity === 'FLOOR_UNIQUE' ? meta.signature : null)
+      : (rarity === 'FLOOR_UNIQUE' ? meta.signature : null);
     return {
       id,
       slot,
@@ -261,13 +355,19 @@ export class NecromanceEquipmentRules {
       depth,
       plusLevel,
       name,
-      signaturePassive: rarity === 'FLOOR_UNIQUE' ? meta.signature : null,
+      signaturePassive,
       stats,
       ...(equipmentClass && { equipmentClass }),
     };
   }
 
-  static starterSet(worldId: string, depth = 1, wornComparison = false, equipmentClass?: NecromanceEquipmentItem['equipmentClass']): { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout } {
+  static starterSet(
+    worldId: string,
+    depth = 1,
+    wornComparison = false,
+    equipmentClass?: NecromanceEquipmentItem['equipmentClass'],
+    rulesetVersion?: string,
+  ): { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout } {
     const items = NECROMANCE_EQUIPMENT_SLOTS.map(slot =>
       this.buildItem({
         id: `N_equip_${sha256(canonicalJson([worldId, 'STARTER', slot, depth])).slice(0, 24)}`,
@@ -277,6 +377,7 @@ export class NecromanceEquipmentRules {
         depth,
         plusLevel: 0,
         equipmentClass,
+        ...(rulesetVersion ? { rulesetVersion } : {}),
       })
     );
     if (wornComparison) {
@@ -321,7 +422,8 @@ export class NecromanceEquipmentRules {
     growth: { hero: NecromanceGrowth; necromancy: NecromanceGrowth },
     equippedItems: NecromanceEquipmentItem[],
     linkAllocation?: NecromanceLinkAllocation,
-    comparison?: OpeningGrowthComparison
+    comparison?: OpeningGrowthComparison,
+    rulesetVersion?: string,
   ): NecromanceStats18 {
     Foundation.assertGrowth(growth.hero, 'growth.hero');
     Foundation.assertGrowth(growth.necromancy, 'growth.necromancy');
@@ -359,6 +461,30 @@ export class NecromanceEquipmentRules {
     for (const item of equippedItems) {
       for (const key of NECROMANCE_STAT_KEYS_18) {
         total[key] += item.stats[key];
+      }
+    }
+    if (rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion)) {
+      const activePassives = new Set(
+        equippedItems
+          .map(item => item.signaturePassive)
+          .filter((passive): passive is NonNullable<NecromanceEquipmentItem['signaturePassive']> => passive !== null),
+      );
+      const fx = openingBalanceEquipmentStage1Definition.equipment.stage1.passiveEffects;
+      if (activePassives.has('TECTONIC_CRUSH')) {
+        total.dex += Math.floor(total.dex * fx.TECTONIC_CRUSH.dexBonusBps / 10000);
+      }
+      if (activePassives.has('SOUL_AEGIS')) {
+        total.guardBps += fx.SOUL_AEGIS.guardBpsBonus;
+      }
+      if (activePassives.has('ABYSS_WARD')) {
+        total.ailmentResBps += fx.ABYSS_WARD.ailmentResBpsBonus;
+        total.heavyResBps += fx.ABYSS_WARD.heavyResBpsBonus;
+      }
+      if (activePassives.has('COUNTER_BREAKER')) {
+        total.spRegen += Math.floor(total.spRegen * fx.COUNTER_BREAKER.spRegenBonusBps / 10000);
+      }
+      if (activePassives.has('GALE_CHAIN')) {
+        total.agi += Math.floor(total.agi * fx.GALE_CHAIN.agiBonusBps / 10000);
       }
     }
     total.critRateBps = Math.min(necromanceEquipmentTuning.maxCritRateBps, total.critRateBps);
@@ -407,9 +533,13 @@ export class NecromanceEquipmentRules {
     };
   }
 
-  static upgradeCost(item: NecromanceEquipmentItem): { col: number; remnants: number; nextPlusLevel: number } {
-    const rule = RARITY_RULES[item.rarity];
-    if (item.plusLevel >= rule.maxPlus) {
+  static upgradeCost(
+    item: NecromanceEquipmentItem,
+    rulesetVersion?: string,
+    areaId?: string,
+  ): { col: number; remnants: number; nextPlusLevel: number } {
+    const maxPlus = NecromanceEquipmentRules.maxPlusFor(item, rulesetVersion, areaId);
+    if (item.plusLevel >= maxPlus) {
       necromanceFail('EQUIPMENT_MAX_PLUS', 'plusLevel', 'EQUIP-02', 'Equipment has reached its maximum upgrade level');
     }
     const nextPlusLevel = item.plusLevel + 1;
@@ -432,11 +562,38 @@ export class NecromanceEquipmentRules {
     rank: 'NORMAL' | 'ELITE' | 'SUB_BOSS' | 'FLOOR_BOSS';
     rngState: number;
     lottery: NecromanceUniqueLotteryState;
+    rulesetVersion?: string;
   }): { item: NecromanceEquipmentItem; nextRngState: number; nextLottery: NecromanceUniqueLotteryState } {
-    const { worldId, encounterId, depth, rank, rngState, lottery } = params;
+    const { worldId, encounterId, depth, rank, rngState, lottery, rulesetVersion } = params;
     Scaler.assertFloor(depth);
     const rng = new SeededPRNG(rngState);
     const nextLottery = { ...lottery };
+
+    if (rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion)) {
+      const drop = openingBalanceEquipmentStage1Definition.equipment.stage1.drop;
+      const uniqueRoll = rng.nextInt(0, 99999999);
+      let rarity: WeaponRarity;
+      if (uniqueRoll < drop.uniqueRatePer100M) {
+        rarity = 'FLOOR_UNIQUE';
+      } else {
+        const tierRoll = rng.nextInt(0, drop.standardRollScale - 1);
+        if (tierRoll < drop.epicRateBps) {
+          rarity = 'EPIC';
+        } else if (tierRoll < drop.epicRateBps + drop.rareRateBps) {
+          rarity = 'RARE';
+        } else if (tierRoll < drop.epicRateBps + drop.rareRateBps + drop.magicRateBps) {
+          rarity = 'MAGIC';
+        } else {
+          rarity = 'COMMON';
+        }
+      }
+      const slot = NECROMANCE_EQUIPMENT_SLOTS[rng.nextInt(0, NECROMANCE_EQUIPMENT_SLOTS.length - 1)];
+      const archetype = NECROMANCE_EQUIPMENT_ARCHETYPES[rng.nextInt(0, NECROMANCE_EQUIPMENT_ARCHETYPES.length - 1)];
+      const id = `N_equip_${sha256(canonicalJson([worldId, encounterId, slot, archetype, rarity, depth])).slice(0, 24)}`;
+      const item = this.buildItem({ id, slot, archetype, rarity, depth, plusLevel: 0, rulesetVersion });
+      return { item, nextRngState: rng.getState(), nextLottery };
+    }
+
     const mult = rank === 'NORMAL' ? 1 : rank === 'ELITE' ? 2.5 : 5;
     let isUnique = false;
     if (nextLottery.unlockedDepth >= depth && nextLottery.cachedBaseUniqueRate > 0) {
@@ -463,24 +620,62 @@ export class NecromanceEquipmentRules {
     return { item, nextRngState: rng.getState(), nextLottery };
   }
 
-  static verifyArmorCrossoverInequalities(maxFloor = 95): { passed: boolean; violations: string[]; checkedFloors: number } {
+  static verifyArmorCrossoverInequalities(maxFloor = 90): { passed: boolean; violations: string[]; checkedFloors: number } {
     Scaler.assertFloor(maxFloor);
+    const uniqueBaseMax = this.maxPlusFor({ archetype: 'EXECUTIONER', rarity: 'FLOOR_UNIQUE' }, NECROMANCE_EQUIPMENT_STAGE1_VERSION);
+    const lateEpicBaseMax = this.maxPlusFor({ archetype: 'EXECUTIONER', rarity: 'EPIC' }, NECROMANCE_EQUIPMENT_STAGE1_VERSION);
+    const slotStatCaps: Partial<Record<`${NecromanceEquipmentSlot}:${NecromanceStatKey18}`, number>> = {
+      'WEAPON:critRateBps': 4500,
+      'HEAD:ailmentResBps': 4000,
+      'BODY:heavyResBps': 2500,
+      'ARM:heavyResBps': 3000,
+      'ACCESSORY:ailmentResBps': 3500,
+    };
+    const isEnemyBaseStatDerived = (slot: NecromanceEquipmentSlot, key: NecromanceStatKey18) =>
+      (slot === 'WEAPON' && (key === 'agi' || key === 'dex')) || (slot === 'HEAD' && key === 'dex');
     const violations: string[] = [];
     for (let f = 1; f <= maxFloor; f++) {
-      for (const slot of ['HEAD', 'BODY', 'ARM', 'ACCESSORY'] as const) {
-        const curRare = this.buildItem({ id: 'R', slot, archetype: 'BASTION', rarity: 'RARE', depth: f, plusLevel: 15 });
-        const curUnique = this.buildItem({ id: 'U', slot, archetype: 'BASTION', rarity: 'FLOOR_UNIQUE', depth: f, plusLevel: 10 });
-        const key: NecromanceStatKey18 = slot === 'ACCESSORY' ? 'linkHpBps' : slot === 'BODY' ? 'maxHp' : 'pdef';
-        if (f + 3 <= 100) {
-          const plus3Rare = this.buildItem({ id: 'R3', slot, archetype: 'BASTION', rarity: 'RARE', depth: f + 3, plusLevel: 15 });
-          if (plus3Rare.stats[key] <= Math.max(curRare.stats[key], curUnique.stats[key])) {
-            violations.push(`Slot ${slot} Floor ${f}->${f + 3} late-bloomer +15 crossover failed on ${key}`);
-          }
-        }
-        if (f + 5 <= 100) {
-          const plus5Rare = this.buildItem({ id: 'R5', slot, archetype: 'BASTION', rarity: 'RARE', depth: f + 5, plusLevel: 15 });
-          if (plus5Rare.stats[key] <= curUnique.stats[key]) {
-            violations.push(`Slot ${slot} Floor ${f}->${f + 5} unique +10 -> late-bloomer +15 crossover failed on ${key}`);
+      if (f + 10 > 100) continue;
+      const compareDepth = f + 10;
+      const uWeaponBase = this.scaleStage1(Scaler.getWeaponBaseAtk(f), 'EXECUTIONER', 'FLOOR_UNIQUE', uniqueBaseMax);
+      const eWeaponBase = this.scaleStage1(Scaler.getWeaponBaseAtk(compareDepth), 'EXECUTIONER', 'EPIC', lateEpicBaseMax);
+      if (uWeaponBase <= eWeaponBase) {
+        violations.push(`Floor ${f}->${compareDepth} base weapon ATK unique +${uniqueBaseMax} (${uWeaponBase}) <= late epic +${lateEpicBaseMax} (${eWeaponBase})`);
+      }
+      const uArmorHpBase = this.scaleStage1(this.armorTotalBaseHp(f), 'EXECUTIONER', 'FLOOR_UNIQUE', uniqueBaseMax);
+      const eArmorHpBase = this.scaleStage1(this.armorTotalBaseHp(compareDepth), 'EXECUTIONER', 'EPIC', lateEpicBaseMax);
+      if (uArmorHpBase <= eArmorHpBase) {
+        violations.push(`Floor ${f}->${compareDepth} base armor HP unique +${uniqueBaseMax} (${uArmorHpBase}) <= late epic +${lateEpicBaseMax} (${eArmorHpBase})`);
+      }
+      const uArmorDefBase = this.scaleStage1(this.armorTotalBaseDef(f), 'EXECUTIONER', 'FLOOR_UNIQUE', uniqueBaseMax);
+      const eArmorDefBase = this.scaleStage1(this.armorTotalBaseDef(compareDepth), 'EXECUTIONER', 'EPIC', lateEpicBaseMax);
+      if (uArmorDefBase <= eArmorDefBase) {
+        violations.push(`Floor ${f}->${compareDepth} base armor DEF unique +${uniqueBaseMax} (${uArmorDefBase}) <= late epic +${lateEpicBaseMax} (${eArmorDefBase})`);
+      }
+      for (const archetype of NECROMANCE_EQUIPMENT_ARCHETYPES) {
+        const uniqueMax = this.maxPlusFor({ archetype, rarity: 'FLOOR_UNIQUE' }, NECROMANCE_EQUIPMENT_STAGE1_VERSION);
+        const epicMax = this.maxPlusFor({ archetype, rarity: 'EPIC' }, NECROMANCE_EQUIPMENT_STAGE1_VERSION);
+        for (const slot of NECROMANCE_EQUIPMENT_SLOTS) {
+          const uItem = this.buildItem({
+            id: `U_${slot}`, slot, archetype, rarity: 'FLOOR_UNIQUE', depth: f, plusLevel: uniqueMax,
+            rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+          });
+          const eItem = this.buildItem({
+            id: `E_${slot}`, slot, archetype, rarity: 'EPIC', depth: compareDepth, plusLevel: epicMax,
+            rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION,
+          });
+          for (const key of NECROMANCE_STAT_KEYS_18) {
+            const uVal = uItem.stats[key];
+            const eVal = eItem.stats[key];
+            if (uVal === 0 && eVal === 0) continue;
+            if (isEnemyBaseStatDerived(slot, key)) continue;
+            const cap = slotStatCaps[`${slot}:${key}`];
+            if (cap !== undefined && uVal === cap && eVal === cap) continue;
+            if (uVal <= eVal) {
+              violations.push(
+                `Floor ${f}->${compareDepth} ${archetype} ${slot}.${key} unique +${uniqueMax} (${uVal}) <= epic +${epicMax} (${eVal})`,
+              );
+            }
           }
         }
       }

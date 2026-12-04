@@ -1,11 +1,11 @@
 import {
-  canonicalJson, sha256, NecromanceEquipmentRules,
+  canonicalJson, sha256, NecromanceEquipmentRules, hasNecromanceEquipmentStage1,
   NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
   NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
 } from '@necromance/cardinal-engine';
 import {
-  applyNecromanceCommand, createNecromanceGame, getNecromanceOpeningBoard, projectNecromanceWorld,
+  applyNecromanceCommand, createNecromanceGame, getNecromanceOpeningBoard, projectNecromanceWorld, resolveNecromanceUpgradeAreaId,
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import { openingBalancePolicy, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
@@ -143,7 +143,9 @@ export function reachBellTower(run: OpeningBalanceRun) {
 export function upgrade(run: OpeningBalanceRun, slot: 'WEAPON' | 'BODY', planned: number) {
   const equipment = run.save.inventory.equipment!;
   const item = equipment.items.find(i => i.id === equipment.equipped[slot])!;
-  const cost = NecromanceEquipmentRules.upgradeCost(item);
+  const version = run.save.rules.rulesetVersion;
+  const areaId = hasNecromanceEquipmentStage1(version) ? resolveNecromanceUpgradeAreaId(run.save) : undefined;
+  const cost = NecromanceEquipmentRules.upgradeCost(item, version, areaId);
   const wallet = { ...run.save.inventory.wallet };
   if (item.plusLevel !== planned - 1) return { slot, planned, wallet, cost, bought: false, reason: 'PREREQUISITE' };
   if (wallet.col < cost.col || wallet.researchRemnants < cost.remnants) {

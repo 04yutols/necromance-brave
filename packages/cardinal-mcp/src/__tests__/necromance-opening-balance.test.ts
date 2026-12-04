@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { executionTuning, NecromanceRules } from '@necromance/cardinal-engine';
+import {
+  executionTuning, NecromanceRules, NECROMANCE_EQUIPMENT_STAGE1_VERSION, openingBalanceEquipmentStage1Definition,
+} from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, resolveNecromanceHitDamage } from '@necromance/core-runtime';
 import { auditOpeningBalance, openingBalanceGates } from '../simulator/NecromanceOpeningBalanceAuditor.js';
-import { openingBalanceDigest, OpeningBalanceRun, reachOpeningBalanceCheckpoints } from '../simulator/NecromanceOpeningBalanceRoutes.js';
+import { openingBalanceDigest, OpeningBalanceRun, reachOpeningBalanceCheckpoints, upgrade } from '../simulator/NecromanceOpeningBalanceRoutes.js';
 import { openingBalancePolicy } from '../simulator/NecromanceOpeningBalancePolicies.js';
 
 test('opening balance reaches each declared boss and branches legal policies from identical checkpoints', () => {
@@ -89,4 +91,27 @@ test('seed 48 standard sluice uses a guaranteed basic kill at CTB 57', () => {
     run.send(command);
   }
   assert.fail('CTB 57 hero input was not reached');
+});
+
+test('OpeningBalanceRoutes upgrade forwards current area bonus to upgradeCost for Stage 1', () => {
+  const save = createNecromanceGame({ worldId: 'ROUTES_AREA_CAP', seed: 132, rulesetVersion: NECROMANCE_EQUIPMENT_STAGE1_VERSION });
+  save.inventory.wallet.col = 100000;
+  save.inventory.wallet.researchRemnants = 1000;
+  const run = new OpeningBalanceRun(save);
+  for (let next = 1; next <= 5; next++) {
+    const res = upgrade(run, 'WEAPON', next);
+    assert.equal(res.bought, true);
+  }
+  const bonuses = openingBalanceEquipmentStage1Definition.equipment.stage1.areaMaxPlusBonus;
+  const prevBase = bonuses.BASE;
+  try {
+    bonuses.BASE = 2;
+    const sixth = upgrade(run, 'WEAPON', 6);
+    assert.equal(sixth.bought, true);
+    assert.equal(sixth.cost.nextPlusLevel, 6);
+    const weapon = run.save.inventory.equipment!.items.find(i => i.id === run.save.inventory.equipment!.equipped.WEAPON)!;
+    assert.equal(weapon.plusLevel, 6);
+  } finally {
+    bonuses.BASE = prevBase;
+  }
 });

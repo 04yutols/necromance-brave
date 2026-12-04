@@ -6,7 +6,7 @@ import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NEC
   NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignRouteRules, campaignEntryRules as Rules, NecromanceCampaignPackage,
   necromanceCampaignTravel, supportsNecromanceCampaignStage,
   NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules,
-  hasNecromanceEquipmentSystem, hasNecromanceCommanderStage, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
+  hasNecromanceEquipmentStage1, hasNecromanceEquipmentSystem, hasNecromanceCommanderStage, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
 import { emitNecromanceEvent as emit, stableId, actorStats } from '../necromance/NecromanceRuntime.js';
 import type { Command, NecromanceSave, Operation } from '../necromance/NecromanceState.js';
 import { fail } from '../necromance/NecromanceValidation.js';
@@ -216,7 +216,7 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
     case 'CAMPAIGN_SURVEY':
       if (!state.active || !needsSurvey(s)) fail('CAMPAIGN_SURVEY_UNAVAILABLE');
       state.surveyed.push(state.depth);
-      if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment) {
+      if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment && !hasNecromanceEquipmentStage1(s.rules.rulesetVersion)) {
         s.inventory.equipment.lottery.unlockedDepth = Math.max(s.inventory.equipment.lottery.unlockedDepth, state.depth);
         s.inventory.equipment.lottery.cachedBaseUniqueRate = Math.min(necromanceEquipmentTuning.maxBaseUniqueRate, s.inventory.equipment.lottery.cachedBaseUniqueRate + necromanceEquipmentTuning.baseUniqueRatePerMilestone);
       }
@@ -242,6 +242,7 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
               rarity: 'COMMON',
               depth,
               plusLevel: 0,
+              ...(hasNecromanceEquipmentStage1(s.rules.rulesetVersion) ? { rulesetVersion: s.rules.rulesetVersion } : {}),
             });
             const oldIdx = eq.items.findIndex(i => i.id === currentItem?.id);
             if (oldIdx >= 0) {
@@ -350,7 +351,7 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
         facts[factId] = { sourceResultId: resultId, observationId: stableId('campaign_fact', resultId, factId),
           observedByCommandId: c.commandId, observedAtRevision: s.revision + 1 };
       }
-      if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment) {
+      if (hasNecromanceEquipmentSystem(s.rules.rulesetVersion) && s.inventory.equipment && !hasNecromanceEquipmentStage1(s.rules.rulesetVersion)) {
         s.inventory.equipment.lottery.unlockedDepth = Math.max(s.inventory.equipment.lottery.unlockedDepth, state.depth);
         s.inventory.equipment.lottery.cachedBaseUniqueRate = Math.min(necromanceEquipmentTuning.maxBaseUniqueRate, s.inventory.equipment.lottery.cachedBaseUniqueRate + necromanceEquipmentTuning.baseUniqueRatePerMilestone);
       }
