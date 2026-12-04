@@ -4,7 +4,10 @@ import {
   NECROMANCE_AREA_BOARD_CONTRACT_VERSION,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
   NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+  NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION,
   NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
+  NECROMANCE_OPENING_REGION_EF_VERSION,
+  NECROMANCE_OPENING_REGION_G_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
@@ -13,6 +16,7 @@ import {
   necromanceBellTowerRuinsBoardDefinition,
   necromanceCollapsedBarracksBoardDefinition,
   necromanceCollapsedRoadBoardDefinition,
+  necromanceExecutionHallBoardDefinition,
   necromanceInnerOssuaryBoardDefinition,
   necromanceOldSluiceBoardDefinitionV1,
   necromanceOldSluiceBoardDefinitionV2,
@@ -141,7 +145,30 @@ test('collapsed road separates base, exploration and request tile counts without
   });
   assert.equal(report.maxExplorationTilesInSingleSortie, 4);
   const snapshot = getAreaBoardContractSnapshot();
-  assert.equal(snapshot.registeredBoards.length, 7);
+  assert.equal(snapshot.registeredBoards.length, 8);
+});
+
+test('execution hall (G) passes REGION_BOSS_AREA validation and version-gates its enemy-only boss target', () => {
+  const report = validateNecromanceAreaBoard(necromanceExecutionHallBoardDefinition, 'REGION_BOSS_AREA', NECROMANCE_OPENING_REGION_G_VERSION);
+  assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
+  assert.equal(report.areaId, 'EXECUTION_HALL');
+  assert.equal(report.boardVersion, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION);
+  assert.deepEqual(report.counts, {
+    totalTiles: 12,
+    baseTiles: 12,
+    explorationTiles: 9,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 0,
+  });
+  assert.equal(report.mandatoryBattlesBeforeBoss.minBattlesOnAnyBossPath, 0);
+  assert.equal(report.mandatoryBattlesBeforeBoss.bypassable, true);
+  assert.deepEqual(report.consecutiveQuietPassThroughs, []);
+
+  const olderVersion = validateNecromanceAreaBoard(necromanceExecutionHallBoardDefinition, 'REGION_BOSS_AREA', NECROMANCE_OPENING_REGION_EF_VERSION);
+  assert.equal(olderVersion.valid, false);
+  assert.ok(olderVersion.diagnostics.some(d => d.code === 'INVALID_ENCOUNTER_REF'));
 });
 
 test('collapsed barracks (E) and inner ossuary (F) pass STANDARD_AREA validation with expected tile counts and branching', () => {

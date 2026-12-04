@@ -76,8 +76,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const customEnemy = encounterDef && 'label' in encounterDef
     ? `${encounterDef.label}${'level' in encounterDef ? ` Lv.${encounterDef.level}` : ''}`
     : undefined;
-  const enemyLabel = battle.storyActor?.label ?? customEnemy ?? (encounterDef?.origin === 'UNKNOWN' ? '番獣' :
-    Rules.species(battle.definition.speciesId).skeletonDefinition.nameJa);
+  const resolvedEnemy = NecromanceExecutionRules.resolveEnemyTarget(battle.definition.enemyTarget ?? battle.definition.speciesId, save.rules.rulesetVersion);
+  const enemyLabel = battle.storyActor?.label ?? customEnemy ?? (encounterDef?.origin === 'UNKNOWN' && resolvedEnemy.kind === 'SPECIES' ? '番獣' : resolvedEnemy.label);
   const undeadNames = battle.participants.filter(actor => actor.role === 'UNDEAD').map(actor => save.actors.undeadById[actor.id].name);
   const duplicateNames = new Set(undeadNames.filter((label, index) => undeadNames.indexOf(label) !== index));
   const actorNumber = (actor: Participant) => actor.role === 'UNDEAD' && duplicateNames.has(save.actors.undeadById[actor.id].name)
@@ -158,6 +158,11 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const effects = ctrl.effects.filter(effect => effect.targetId === statusId).map(effect =>
     (effect.kind === 'GUARD' ? '防護' : '支援') + ' ' + (effect.remainingPool ?? effect.power) +
     ' / ' + name(effect.ownerId) + 'の機会 ' + effect.expiresAtOpportunity + ' で終了');
+  const activeEnemyGuard = battle.phase !== 'SETTLED' ? ctrl.enemyGuard?.active ?? null : null;
+  if (activeEnemyGuard && statusId === enemy.id) {
+    const remaining = Math.max(0, activeEnemyGuard.expiresAtCount - battle.count);
+    effects.push(`自己防護（被ダメージ ${Math.round(activeEnemyGuard.reductionBps / 100)}% 軽減） / ${activeEnemyGuard.expiresAtCount} CTBまで（残り ${remaining} CTB）`);
+  }
   if (ctrl.binding?.targetId === statusId) effects.push(`拘束 ${ctrl.binding.expiresAtCount} CTBまで`);
   const form = ctrl.form?.state;
   const modeOptions: Option[] = [['NONE', '形態を維持']];
@@ -350,10 +355,16 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
       </section>`;
   const threatTitle = intent ? (intent.kind === 'HEAVY' ? (intentLabel ?? '強撃') : commanderDuel ? '崩しの一撃' : '呪詛') : '';
+  const enemyGuardRemaining = activeEnemyGuard ? Math.max(0, activeEnemyGuard.expiresAtCount - battle.count) : 0;
+  const enemyGuardPct = activeEnemyGuard ? Math.round(activeEnemyGuard.reductionBps / 100) : 0;
+  const enemyGuardBanner = activeEnemyGuard
+    ? `<p data-enemy-guard="true" data-enemy-guard-remaining="${enemyGuardRemaining}" data-enemy-guard-expires="${activeEnemyGuard.expiresAtCount}"><strong>敵が防護中（被ダメージ ${enemyGuardPct}% 軽減）</strong><span>あと ${enemyGuardRemaining} CTB（${activeEnemyGuard.expiresAtCount} CTBまで）</span></p>`
+    : '';
   const threat = `<section class="nc-battle-threat" aria-label="予兆と対処">
         ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣が強撃の構えを見せたら、防護や妨害を使える。</p>' : ''}
+        ${enemyGuardBanner}
         <p data-intent data-intent-kind="${intent?.kind??'NONE'}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>${intent ? `<strong>${esc(threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong><span>あと ${Math.max(0,intent.resolveAt-battle.count)} CTB</span>${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}` : '予兆なし'}</p>
-        ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : ''}${duelProgress}
+        ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : activeEnemyGuard && ready ? '<p data-enemy-guard-hint>防護中も削りは通ります。通常攻撃でSPを温存し、防護解除後に技で攻められます。</p>' : ''}${duelProgress}
       </section>`;
   const resources = `<section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}</section>`;
   const timeline = `<section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>`;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION, OPENING_GROWTH_COMPARISON_VERSION, NECROMANCE_OPENING_GROWTH_VERSION,
-  resolveOpeningGrowthComparison, openingEncounterDefinition,
+  resolveOpeningGrowthComparison, openingEncounterDefinition, enemyTargetFromEncounterRef,
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_CAMPAIGN_COMMANDER_VERSION,
   campaignFortRules,
@@ -375,7 +375,7 @@ test('P1 encounter curves are strictly monotonic after Cardinal rounding, with a
   const areas = ['COLLAPSED_ROAD', 'OLD_SLUICE', 'OLD_TOWN_GUARDHOUSE', 'BELL_TOWER_RUINS'] as const;
   const stats = (id: string) => {
     const encounter = openingEncounterDefinition(id);
-    return NecromanceExecutionRules.encounter(1, encounter.speciesId, encounter.rank, openingEncounterCombatRules(save, id), save.rules.rulesetVersion);
+    return NecromanceExecutionRules.encounter(1, enemyTargetFromEncounterRef(encounter), encounter.rank, openingEncounterCombatRules(save, id), save.rules.rulesetVersion);
   };
   const first = stats('NBO_ENCOUNTER_FIRST');
   const slots = areas.map(area => resolveOpeningGrowthComparison(area).slots);

@@ -1,23 +1,17 @@
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
+import { resolveNecromanceEnemyTarget } from '../execution/NecromanceEnemyCatalog.js';
+import type { NecromanceEnemyTargetRef } from '../execution/NecromanceEnemyCatalog.js';
 
 export const NECROMANCE_BATTLE_PRESENTATION_VERSION = 'nb-opening-presentation-1.0.0';
 
 type Role = 'PROTAGONIST' | 'UNDEAD' | 'ENEMY' | 'RESCUE';
-export type NecromanceSilhouette = 'hero' | 'demon' | 'wolf' | 'shell' | 'wisp' | 'slime' | 'skeleton' | 'armor' | 'guardian' | 'living' | 'unknown';
+export type NecromanceSilhouette = 'hero' | 'demon' | 'wolf' | 'shell' | 'wisp' | 'slime' | 'skeleton' | 'armor' | 'abyssal-executioner' | 'guardian' | 'living' | 'unknown';
 
-export function necromanceSilhouette(role: Role, speciesId: string | undefined, transformed = false): NecromanceSilhouette {
+export function necromanceSilhouette(role: Role, target: string | NecromanceEnemyTargetRef | undefined, transformed = false): NecromanceSilhouette {
   if (role === 'PROTAGONIST') return transformed ? 'demon' : 'hero';
   if (role === 'RESCUE') return 'living';
-  if (!speciesId) return role === 'ENEMY' ? 'guardian' : 'unknown';
-  switch (NecromanceRules.species(speciesId).skeleton) {
-    case 'SKEL_WOLF': return 'wolf';
-    case 'SKEL_INSECT': return 'shell';
-    case 'SKEL_WRAITH': return 'wisp';
-    case 'SKEL_SLIME': return 'slime';
-    case 'SKEL_SKELETON': return 'skeleton';
-    case 'SKEL_ARMOR': return 'armor';
-    default: return 'unknown';
-  }
+  if (!target) return role === 'ENEMY' ? 'guardian' : 'unknown';
+  return resolveNecromanceEnemyTarget(target).silhouette;
 }
 
 interface RecordedEvent { eventId: string; kind: string; payload: Record<string, unknown> }
@@ -51,8 +45,10 @@ export function necromanceBattleCues(events: readonly RecordedEvent[], heroId: s
       return [{ ...cue, kind: 'contribution', detail: p.source === 'HERO' ? 'HERO' : 'NECROMANCY' }];
     }
     if (event.kind === 'STATUS_RESOLVED') return [{ ...cue, kind: 'status', detail: p.kind === 'STUN' ? 'STUN' : 'POISON' }];
+    if (event.kind === 'ENEMY_GUARD_EXPIRED') return [{ ...cue, abilityId: 'ENEMY_GUARD', kind: 'status', detail: 'ENEMY_GUARD_EXPIRED' }];
     if (event.kind !== 'ACTION_RESOLVED') return [];
     if (cue.abilityId === 'SKIP') return [{ ...cue, kind: 'skip' }];
+    if (cue.abilityId === 'ENEMY_GUARD' && p.effective === true) return [{ ...cue, kind: 'guard', detail: 'ENEMY_GUARD' }];
     if (typeof p.damage === 'number' && p.damage > 0) return [{ ...cue, kind: 'hit', damage: p.damage }];
     const effect = cue.abilityId ? abilities.get(cue.abilityId)?.effect : undefined;
     if (p.effective === true && effect && effect !== 'DAMAGE') return [{ ...cue, kind: effectCues[effect] }];

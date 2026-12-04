@@ -1,7 +1,9 @@
-import { NecromanceRules } from '../necromance/NecromanceRules.js';
+import { enemyTargetFromEncounterRef, resolveNecromanceEnemyTarget } from './NecromanceEnemyCatalog.js';
+import type { NecromanceEnemyTargetRef } from './NecromanceEnemyCatalog.js';
 import {
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
   NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+  NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION,
   NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
@@ -9,6 +11,7 @@ import {
   necromanceBellTowerRuinsAreaRules,
   necromanceCollapsedBarracksAreaRules,
   necromanceDistrictDiscoveryRules,
+  necromanceExecutionHallAreaRules,
   necromanceInnerOssuaryAreaRules,
   necromanceOldSluiceAreaRules,
   necromanceOldSluiceAreaRulesV2,
@@ -79,7 +82,8 @@ export interface AreaBoardEncounterRef {
   readonly id: string;
   readonly label?: string;
   readonly level?: number;
-  readonly speciesId: string;
+  readonly speciesId?: string;
+  readonly enemyTarget?: NecromanceEnemyTargetRef;
   readonly rank: 'NORMAL' | 'ELITE';
   readonly combat?: { readonly hpBps: number; readonly attackBps: number; readonly firstAttackWindup?: boolean };
 }
@@ -173,13 +177,16 @@ interface SortieState {
 
 const VALID_ROLES: ReadonlySet<string> = new Set(['ENTRY', 'EXPLORATION', 'EXIT', 'BOSS', 'REQUEST']);
 
-function isValidEncounterRef(ref: unknown, expectedId: string): boolean {
+function isValidEncounterRef(ref: unknown, expectedId: string, rulesetVersion?: string): boolean {
   if (!ref || typeof ref !== 'object' || Array.isArray(ref)) return false;
   const candidate = ref as Record<string, unknown>;
   if (candidate.id !== expectedId) return false;
-  if (typeof candidate.speciesId !== 'string' || !candidate.speciesId) return false;
   try {
-    NecromanceRules.species(candidate.speciesId);
+    const target = enemyTargetFromEncounterRef({
+      enemyTarget: candidate.enemyTarget as NecromanceEnemyTargetRef | undefined,
+      speciesId: typeof candidate.speciesId === 'string' ? candidate.speciesId : undefined,
+    });
+    resolveNecromanceEnemyTarget(target, rulesetVersion);
   } catch {
     return false;
   }
@@ -193,13 +200,13 @@ function isValidEncounterRef(ref: unknown, expectedId: string): boolean {
   return true;
 }
 
-function hasRegisteredEncounter(definition: AreaBoardDefinition, encounterId: string): boolean {
+function hasRegisteredEncounter(definition: AreaBoardDefinition, encounterId: string, rulesetVersion?: string): boolean {
   if (definition.encounters && typeof definition.encounters === 'object' && !Array.isArray(definition.encounters) && Object.hasOwn(definition.encounters, encounterId)) {
-    return isValidEncounterRef((definition.encounters as Record<string, unknown>)[encounterId], encounterId);
+    return isValidEncounterRef((definition.encounters as Record<string, unknown>)[encounterId], encounterId, rulesetVersion);
   }
   try {
     const resolved = openingEncounterDefinition(encounterId);
-    return isValidEncounterRef(resolved, encounterId);
+    return isValidEncounterRef(resolved, encounterId, rulesetVersion);
   } catch {
     return false;
   }
@@ -260,6 +267,7 @@ function outcomeSignature(tile: AreaBoardTileDefinition): string {
 export function validateNecromanceAreaBoard(
   raw: unknown,
   profile: AreaBoardValidationProfile = 'STANDARD_AREA',
+  rulesetVersion?: string,
 ): AreaBoardValidationReport {
   const diagnostics: AreaBoardValidationDiagnostic[] = [];
   const err = (code: string, message: string, tileIds?: readonly string[]) => {
@@ -332,7 +340,7 @@ export function validateNecromanceAreaBoard(
     if (tile.event !== undefined && (!tile.event || typeof tile.event !== 'object' || Array.isArray(tile.event))) {
       err('INVALID_TILE_EVENT', `Tile ${tile.id} has a malformed event object.`, [tile.id]);
     } else if (tile.event?.kind === 'BATTLE') {
-      if (typeof tile.event.encounterId !== 'string' || !tile.event.encounterId || !hasRegisteredEncounter(def, tile.event.encounterId)) {
+      if (typeof tile.event.encounterId !== 'string' || !tile.event.encounterId || !hasRegisteredEncounter(def, tile.event.encounterId, rulesetVersion)) {
         err('INVALID_ENCOUNTER_REF', `Tile ${tile.id} references unknown encounter ${String(tile.event.encounterId)}.`, [tile.id]);
       }
     } else if (tile.event?.kind === 'SUPPLIES') {
@@ -1195,6 +1203,40 @@ export const necromanceInnerOssuaryBoardDefinition: AreaBoardDefinition = {
   encounters: necromanceInnerOssuaryAreaRules.encounters,
 };
 
+export const necromanceExecutionHallBoardDefinition: AreaBoardDefinition = {
+  areaId: necromanceExecutionHallAreaRules.id,
+  boardVersion: NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION,
+  label: necromanceExecutionHallAreaRules.label,
+  depth: 1,
+  entrySiteId: necromanceExecutionHallAreaRules.entrySiteId,
+  requiresFact: necromanceExecutionHallAreaRules.requiresFact,
+  requiredClues: necromanceExecutionHallAreaRules.requiredClues,
+  bossDefeatReturnsToExit: true,
+  tiles: Object.entries(necromanceExecutionHallAreaRules.tiles).map(([id, tile]) => {
+    const role: AreaBoardTileRole =
+      id === necromanceExecutionHallAreaRules.entryTileId ? 'ENTRY' :
+      id === necromanceExecutionHallAreaRules.exitTileId ? 'EXIT' :
+      id === necromanceExecutionHallAreaRules.bossTileId ? 'BOSS' : 'EXPLORATION';
+    const event = toAreaBoardEvent(
+      (necromanceExecutionHallAreaRules.events as Partial<Record<string, OpeningDistrictEvent>>)[id],
+      (necromanceExecutionHallAreaRules.supplies as Partial<Record<string, AreaBoardSupplyRewardRef>>)[id],
+    );
+    return {
+      id,
+      label: tile.label,
+      role,
+      siteId: tile.siteId,
+      row: tile.row,
+      x: tile.x,
+      next: [...tile.next],
+      ...('unlockCondition' in tile && tile.unlockCondition ? { unlockCondition: tile.unlockCondition } : {}),
+      ...('grantsKey' in tile && tile.grantsKey ? { grantsKey: tile.grantsKey } : {}),
+      ...(event ? { event } : {}),
+    } satisfies AreaBoardTileDefinition;
+  }),
+  encounters: necromanceExecutionHallAreaRules.encounters,
+};
+
 export function getRegisteredAreaBoardDefinitions(): readonly AreaBoardDefinition[] {
   return structuredClone([
     necromanceCollapsedRoadBoardDefinition,
@@ -1204,6 +1246,7 @@ export function getRegisteredAreaBoardDefinitions(): readonly AreaBoardDefinitio
     necromanceBellTowerRuinsBoardDefinition,
     necromanceCollapsedBarracksBoardDefinition,
     necromanceInnerOssuaryBoardDefinition,
+    necromanceExecutionHallBoardDefinition,
   ]);
 }
 
@@ -1220,6 +1263,7 @@ export function getAreaBoardContractSnapshot() {
       necromanceBellTowerRuinsBoardDefinition,
       necromanceCollapsedBarracksBoardDefinition,
       necromanceInnerOssuaryBoardDefinition,
+      necromanceExecutionHallBoardDefinition,
     ],
   });
 }

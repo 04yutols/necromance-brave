@@ -125,7 +125,7 @@ export class OpeningBattleInstrumentation {
       if (p.actorId === pending.preparerId && p.targetId === pending.targetId && p.abilityId === pending.abilityId) {
         this.end('landed', ctb, e);
       } else if (pending === prior && p.effective && after.combat!.control!.metrics.interrupts > ctrl.metrics.interrupts &&
-        typeof p.abilityId === 'string' && !['ENEMY_ATTACK', 'HEAVY', 'HEX'].includes(p.abilityId)) {
+        typeof p.abilityId === 'string' && !['ENEMY_ATTACK', 'ENEMY_GUARD', 'HEAVY', 'HEX'].includes(p.abilityId)) {
         const effect = NecromanceRules.ability(p.abilityId).effect;
         if (effect === 'BIND' || effect === 'INTERRUPT') this.end('interrupted', ctb, e);
       }

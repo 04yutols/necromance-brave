@@ -54,6 +54,11 @@ export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-pred
     <path class="art-metal" d="M16 27l-8 6 2 14 9-5zm38 0 8 6-2 14-9-5z"/>
     <path class="art-blade" d="M52 46l6-5 8-22 2 10-8 17-5 4z"/>
     <path class="art-light" d="M29 16l6 2 6-2"/>`,
+  'abyssal-executioner': `<path class="art-cloth" d="M20 18L8 27 4 59l18-6 13 8 14-8 18 5-7-32-13-8z"/>
+    <path class="art-metal" d="M24 12L15 3l4 15 7 5 9-2 9 2 7-5 4-15-9 9-11-4zM18 27l17 6 17-6 4 17-21 10-21-10zM24 47l-7 15h11l7-12 7 12h11l-7-15z"/>
+    <path class="art-metal" d="M15 26l-8 8 3 13 9-6zm40 0 8 8-3 13-9-6z"/>
+    <path class="art-blade" d="M55 58l-3-24-5-6 8-21 6 16-2 9 2 26zM48 39l13 5-2 4-13-5z"/>
+    <path class="art-light" d="M28 16l7 3 7-3M31 33l4 4 4-4-4 7z"/>`,
   guardian: `<path class="art-cloth" d="M6 55l11-19 6-3 10-10 16 3 10 11 6 19-9-3-8-11-8 12H21l-6 5z"/>
     <path class="art-metal" d="M15 39l10-13 11-6 11 6 9 15-14 5-7-7-10 7zM46 30l8-11 5 7-3 11z"/>
     <path class="art-line" d="M23 43l-7 15h-6m20-12-5 14h-6m31-15 6 13h7"/>
@@ -84,13 +89,14 @@ export function undeadArtworkSvg(speciesId: string, state: 'deployed' | 'reserve
 export function battleArtwork(save: NecromanceSave, name: (id: string) => string, stage = false) {
   const battle = save.combat!, control = battle.control;
   const encounter = save.story?.encounters[battle.encounterId];
-  const concealed = encounter && openingEncounterDefinition(encounter.definitionId).origin === 'UNKNOWN';
-  const enemyId = concealed ? undefined : battle.definition.speciesId;
+  const isEnemyOnly = battle.definition.enemyTarget?.kind === 'ENEMY_ONLY';
+  const concealed = !isEnemyOnly && encounter && openingEncounterDefinition(encounter.definitionId).origin === 'UNKNOWN';
+  const enemyTarget = isEnemyOnly ? battle.definition.enemyTarget : concealed ? undefined : battle.definition.speciesId;
   const roleLabels = { PROTAGONIST: '主人公', UNDEAD: '死霊', ENEMY: '敵', RESCUE: '生者' };
   const order = [...battle.participants.filter(actor => actor.role !== 'ENEMY'), ...battle.participants.filter(actor => actor.role === 'ENEMY')];
   const unit = (actor: (typeof order)[number]) => {
       const isHero = actor.role === 'PROTAGONIST';
-      const speciesId = actor.role === 'ENEMY' ? enemyId : save.actors.undeadById[actor.id]?.origin.speciesId;
+      const speciesId = actor.role === 'ENEMY' ? enemyTarget : save.actors.undeadById[actor.id]?.origin.speciesId;
       const shape = actor.role === 'ENEMY' && battle.storyActor ?
         (battle.storyActor.origin.sourceId === campaignCommanderRules.encounter.origin.sourceId ? 'commander' :
           battle.storyActor.origin.kind === 'PERSON' ? 'monarch' :
@@ -100,10 +106,11 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
       const companion = actor.role === 'UNDEAD' || actor.role === 'RESCUE';
       const dispersed = actor.role === 'UNDEAD' && resource.hp === 0;
-      const enemyTarget = control?.enemyIntent?.targetId === actor.id;
+      const enemyTargetHit = control?.enemyIntent?.targetId === actor.id;
+      const enemyGuarding = actor.role === 'ENEMY' && Boolean(control?.enemyGuard?.active);
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
         data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"
-        data-down="${resource.hp === 0}" data-tell="${actor.role === 'ENEMY' && !!control?.enemyIntent}" data-target="${enemyTarget}"
+        data-down="${resource.hp === 0}" data-tell="${actor.role === 'ENEMY' && !!control?.enemyIntent}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}">
         <svg class="nb-silhouette" viewBox="0 0 72 68" aria-hidden="true">
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
