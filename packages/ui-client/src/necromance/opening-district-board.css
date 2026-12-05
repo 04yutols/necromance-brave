@@ -1,221 +1,1080 @@
+/* W4: The Demon King's Obsidian - Exploration District Board */
 #nb-opening .nc-district {
-  border: 1px solid #3a4650;
-  border-radius: .65rem;
-  background: #0d1418;
-  color: #ece4cd;
+  --w4-obsidian-0: #06090c;
+  --w4-obsidian-1: #0c1116;
+  --w4-obsidian-2: #131a21;
+  --w4-iron: #2b343d;
+  --w4-edge-pale: #58646f;
+  --w4-edge-dim: #2b333b;
+  --w4-bone: #e8e1d3;
+  --w4-bone-muted: #a9a295;
+  --w4-gold: #d5b779;
+  --w4-gold-bright: #efd59a;
+  --w4-gold-dim: #796747;
+  --w4-abyss: #9a66cf;
+  --w4-abyss-bright: #c892ff;
+  --w4-soul: #8ec5d3;
+  --w4-soul-bright: #bce4ee;
+
+  border: 1px solid #303941;
+  border-radius: 3px;
+  background: var(--w4-obsidian-0);
+  color: var(--w4-bone);
   overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
 }
-#nb-opening .nc-district-cover { position: relative; isolation: isolate; background: #131c22; min-height: 76px; }
-#nb-opening .nc-district-cover > :first-child { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+
+#nb-opening .nc-district :is(h2, p) { margin: 0; }
+
+/* Area Header / Cover */
+#nb-opening .nc-district-cover {
+  position: relative;
+  isolation: isolate;
+  background: #0a0e12;
+  min-height: 74px;
+}
+
+#nb-opening .nc-district-cover > :first-child {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.46;
+  filter: saturate(0.45) brightness(0.68) contrast(1.1);
+}
+
 #nb-opening .nc-district-cover > div:last-child {
-  padding: .45rem .75rem;
-  background: linear-gradient(90deg,#0a0f13f5,#0a0f1380);
+  padding: .46rem .78rem;
+  background: linear-gradient(90deg, rgba(6, 9, 12, 0.96) 0%, rgba(8, 12, 16, 0.84) 64%, rgba(6, 9, 12, 0.62) 100%);
+  border-bottom: 1px solid #242d35;
 }
-#nb-opening .nc-district :is(h2,p) { margin: 0; }
-#nb-opening .nc-district-cover h2 { font-family: ui-serif, "Hiragino Mincho ProN", serif; font-size: 1.32rem; line-height: 1.2; }
-#nb-opening .nc-district-cover :is(small,p), #nb-opening .nc-district-status { font-size: .75rem; }
+
+#nb-opening .nc-district-cover small {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  color: var(--w4-bone-muted);
+}
+
+#nb-opening .nc-district-cover h2 {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", ui-serif, Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: .06em;
+  color: #f3ecde;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+#nb-opening .nc-district-cover p {
+  font-size: .75rem;
+  color: var(--w4-bone-muted);
+}
+
+#nb-opening .nc-district-cover p strong {
+  color: var(--w4-gold);
+  font-weight: 600;
+}
+
+/* Status Strip */
 #nb-opening .nc-district-status {
-  display: flex; justify-content: space-between; align-items: center; gap: .3rem .65rem; flex-wrap: wrap;
-  padding: .38rem .7rem; border-block: 1px solid #2c3840; background: #111a20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .3rem .65rem;
+  flex-wrap: wrap;
+  padding: .38rem .74rem;
+  border-bottom: 1px solid #252e36;
+  background: linear-gradient(180deg, #10161c 0%, #0b1015 100%);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
 }
-#nb-opening .nc-district-status strong { color: #edcf96; }
-#nb-opening .nc-district-status span { color: #b9c4c4; }
+
+#nb-opening .nc-district-status strong {
+  color: var(--w4-gold);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+#nb-opening .nc-district-status span {
+  color: #c7c1b4;
+}
+
+/* Obsidian Board Floor: pure black tonal gradation, deepening toward top & corners */
 #nb-opening .nc-district-grid {
-  height: var(--grid-height, 290px); position: relative;
-  background:
-    linear-gradient(180deg, #100c16 0, #0c0a12 12%, transparent 30%),
-    radial-gradient(120% 60% at 50% 108%, #1c2a30 0, transparent 60%),
-    repeating-linear-gradient(97deg, transparent 0 46px, #d5b77910 46px 47px, transparent 47px 118px),
-    repeating-linear-gradient(3deg, transparent 0 58px, #00000055 58px 59px, transparent 59px 131px),
-    linear-gradient(160deg,#141e24,#0a0f13 55%,#0d1418);
+  height: var(--grid-height, 290px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #080c10;
+  background-image:
+    /* Top-down boss-side darkness + corner shadow falloff (pure black tonal gradation only) */
+    linear-gradient(180deg, rgba(2, 3, 5, 0.88) 0%, rgba(3, 5, 8, 0.42) 34%, rgba(6, 9, 13, 0.08) 72%, rgba(2, 3, 5, 0.36) 100%),
+    radial-gradient(ellipse 84% 78% at 50% 58%, transparent 48%, rgba(1, 2, 4, 0.78) 100%),
+    /* Subtle obsidian flagstone seams */
+    repeating-linear-gradient(90deg, rgba(160, 178, 192, 0.028) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(160, 178, 192, 0.024) 0 1px, transparent 1px 44px),
+    /* Subtle dark slate mineral grain */
+    radial-gradient(circle at 22% 72%, rgba(24, 34, 42, 0.34) 0%, transparent 56%),
+    radial-gradient(circle at 78% 66%, rgba(19, 28, 36, 0.28) 0%, transparent 52%),
+    linear-gradient(180deg, #070a0e 0%, #0d141a 62%, #111920 100%);
 }
+
+/* Per-area atmosphere (subtle, strictly within W4 color reservations) */
 #nb-opening .nc-district[data-district-area="OLD_SLUICE"] .nc-district-grid {
-  background:
-    linear-gradient(180deg, #101a20 0, #0c141a 12%, transparent 30%),
-    radial-gradient(120% 60% at 50% 108%, #16303a 0, transparent 62%),
-    repeating-linear-gradient(97deg, transparent 0 46px, #ffffff09 46px 47px, transparent 47px 118px),
-    repeating-linear-gradient(3deg, transparent 0 58px, #00000055 58px 59px, transparent 59px 131px),
-    linear-gradient(160deg,#122027,#0a1116 55%,#0c141a);
+  /* Wet stone sheen */
+  background-color: #070c11;
+  background-image:
+    linear-gradient(180deg, rgba(2, 4, 7, 0.84) 0%, rgba(4, 7, 11, 0.36) 34%, rgba(6, 11, 16, 0.06) 72%, rgba(2, 4, 6, 0.34) 100%),
+    radial-gradient(ellipse 86% 78% at 50% 58%, transparent 48%, rgba(1, 3, 5, 0.76) 100%),
+    linear-gradient(128deg, transparent 18%, rgba(154, 184, 198, 0.055) 31%, transparent 42%, rgba(154, 184, 198, 0.04) 64%, transparent 76%),
+    repeating-linear-gradient(90deg, rgba(156, 186, 200, 0.036) 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(0deg, rgba(156, 186, 200, 0.028) 0 1px, transparent 1px 42px),
+    linear-gradient(180deg, #070c11 0%, #0c151d 58%, #101d26 100%);
 }
+
+#nb-opening .nc-district[data-district-area="OLD_SLUICE"] .nc-district-tile:not([data-district-special="boss"]) {
+  --edge-base: #4b5c69;
+  --tile-sheen: linear-gradient(135deg, rgba(166, 196, 210, 0.08) 0%, transparent 46%);
+}
+
+#nb-opening .nc-district[data-district-area="INNER_OSSUARY"] {
+  /* Bone-white accents */
+  border-color: #464744;
+}
+
+#nb-opening .nc-district[data-district-area="INNER_OSSUARY"] .nc-district-status {
+  border-bottom-color: #3b3c38;
+}
+
 #nb-opening .nc-district[data-district-area="INNER_OSSUARY"] .nc-district-grid {
-  background:
-    linear-gradient(180deg, #18131f 0, #100c18 12%, transparent 30%),
-    radial-gradient(120% 60% at 50% 108%, #232028 0, transparent 60%),
-    repeating-linear-gradient(97deg, transparent 0 46px, #d5b77910 46px 47px, transparent 47px 118px),
-    repeating-linear-gradient(3deg, transparent 0 58px, #00000055 58px 59px, transparent 59px 131px),
-    linear-gradient(160deg,#151a1e,#0a0f12 55%,#0d1216);
+  background-color: #08090b;
+  background-image:
+    linear-gradient(180deg, rgba(2, 2, 4, 0.88) 0%, rgba(4, 4, 6, 0.42) 34%, rgba(8, 9, 11, 0.08) 72%, rgba(2, 2, 4, 0.4) 100%),
+    radial-gradient(ellipse 84% 78% at 50% 58%, transparent 46%, rgba(1, 1, 3, 0.82) 100%),
+    repeating-linear-gradient(90deg, rgba(226, 219, 204, 0.036) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(226, 219, 204, 0.028) 0 1px, transparent 1px 44px),
+    linear-gradient(180deg, #07080a 0%, #0e1013 60%, #131619 100%);
 }
+
+#nb-opening .nc-district[data-district-area="INNER_OSSUARY"] .nc-district-tile:not([data-district-special="boss"]) {
+  --edge-base: #767267;
+  --tile-sheen: linear-gradient(180deg, rgba(235, 228, 214, 0.07) 0%, transparent 38%);
+}
+
+#nb-opening .nc-district[data-district-area="INNER_OSSUARY"] .nc-district-grid .nc-district-tile:not([data-state="bypassed"]):not([data-event-kind="UNKNOWN"]) strong {
+  color: #f3ede0;
+}
+
+#nb-opening .nc-district[data-district-area="EXECUTION_HALL"] {
+  /* Darkest, abyss-leaning */
+  border-color: #242932;
+}
+
+#nb-opening .nc-district[data-district-area="EXECUTION_HALL"] .nc-district-cover > div:last-child {
+  background: linear-gradient(90deg, rgba(3, 4, 7, 0.98) 0%, rgba(5, 6, 10, 0.9) 66%, rgba(3, 4, 7, 0.74) 100%);
+}
+
 #nb-opening .nc-district[data-district-area="EXECUTION_HALL"] .nc-district-grid {
-  background:
-    linear-gradient(180deg, #170d24 0, #100818 14%, transparent 34%),
-    radial-gradient(90% 46% at 50% -6%, #7b4fc44d 0, transparent 70%),
-    radial-gradient(120% 60% at 50% 108%, #1c2a30 0, transparent 60%),
-    repeating-linear-gradient(97deg, transparent 0 46px, #d5b77912 46px 47px, transparent 47px 118px),
-    repeating-linear-gradient(3deg, transparent 0 58px, #00000055 58px 59px, transparent 59px 131px),
-    linear-gradient(160deg,#131a20,#090d11 55%,#0c1216);
+  background-color: #030406;
+  background-image:
+    linear-gradient(180deg, rgba(1, 1, 3, 0.96) 0%, rgba(2, 3, 5, 0.66) 36%, rgba(4, 5, 8, 0.24) 74%, rgba(1, 1, 3, 0.56) 100%),
+    radial-gradient(ellipse 80% 74% at 50% 60%, transparent 40%, rgba(0, 0, 2, 0.9) 100%),
+    repeating-linear-gradient(90deg, rgba(130, 142, 160, 0.022) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(130, 142, 160, 0.018) 0 1px, transparent 1px 44px),
+    linear-gradient(180deg, #030406 0%, #07090d 62%, #0a0d13 100%);
 }
-#nb-opening .nc-district-grid > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#nb-opening .nc-district-grid line { vector-effect: non-scaling-stroke; stroke: #5d6d76; stroke-width: 1.2; opacity: .38; }
-#nb-opening .nc-district-grid line[data-path="bypassed"] { opacity: .12; }
-#nb-opening .nc-district-grid line[data-path="locked"] { stroke: #6d6252; stroke-dasharray: 2.5 2.5; opacity: .3; }
-#nb-opening .nc-district-grid line[data-path="visited"] { stroke: #d5b779; opacity: .95; stroke-width: 2.4; }
-#nb-opening .nc-district-grid line[data-path="open"] { stroke: #edcf96; opacity: 1; stroke-width: 2.2; }
+
+#nb-opening .nc-district[data-district-area="EXECUTION_HALL"] .nc-district-tile:not([data-district-special="boss"]) {
+  --edge-base: #3c434e;
+  --tile-base: #0b0e13;
+}
+
+/* Path Connections */
+#nb-opening .nc-district-grid > svg.nc-district-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#nb-opening .nc-district-grid line {
+  vector-effect: non-scaling-stroke;
+  stroke: #46515c;
+  stroke-width: 1.3;
+  opacity: .5;
+}
+
+#nb-opening .nc-district-grid line[data-path="bypassed"] {
+  stroke: #323a42;
+  opacity: .2;
+}
+
+#nb-opening .nc-district-grid line[data-path="locked"] {
+  stroke: #505660;
+  stroke-dasharray: 2.5 2.5;
+  opacity: .42;
+}
+
+#nb-opening .nc-district-grid line[data-path="visited"] {
+  stroke: #8c7b5c;
+  opacity: .88;
+  stroke-width: 1.9;
+}
+
+#nb-opening .nc-district-grid line[data-path="open"] {
+  stroke: var(--w4-gold);
+  opacity: 1;
+  stroke-width: 2.1;
+}
+
+/* Normal Obsidian Stone Tiles */
 #nb-opening .nc-district-grid .nc-district-tile {
-  --edge: #2c3840; --tile: #161e24; --hint: #b9c4c4;
-  position: absolute; top: var(--tile-y); left: var(--tile-x); transform: translate(-50%,-50%);
-  width: min(29%, 7.2rem); min-width: 44px; height: 48px; min-height: 44px;
-  padding: 3px 2px; border: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
-  gap: 1px; isolation: isolate; color: #e9e2cd; background: transparent; text-align: center; line-height: 1.1;
+  --edge: var(--edge-base, #4b5660);
+  --tile: var(--tile-base, #10151b);
+  --tile-sheen: none;
+  --hint: #a7a093;
+  --mark-color: #c8c1b3;
+  position: absolute;
+  top: var(--tile-y);
+  left: var(--tile-x);
+  transform: translate(-50%, -50%);
+  width: min(29%, 7.2rem);
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 3px 4px;
+  border: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  isolation: isolate;
+  z-index: 2;
+  color: var(--w4-bone);
+  background: transparent;
+  text-align: center;
+  line-height: 1.1;
+  font-family: inherit;
+  box-sizing: border-box;
 }
-#nb-opening .nc-district-tile::before, #nb-opening .nc-district-tile::after {
-  content: ""; position: absolute; inset: 0 1px; z-index: -1; pointer-events: none;
-  clip-path: polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+
+/* Octagonal slightly cut stone slab & thin pale border */
+#nb-opening .nc-district-tile::before,
+#nb-opening .nc-district-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0 1px;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
   background: var(--edge);
 }
+
 #nb-opening .nc-district-tile::after {
-  inset: 1px 2px 2px;
-  background:
-    linear-gradient(115deg, transparent 62%, #d5b77914 62.4%, transparent 63.2%),
-    linear-gradient(28deg, transparent 78%, #00000040 78.4%, transparent 79.4%),
-    var(--tile);
+  inset: 1px 2px;
+  background-color: var(--tile);
+  background-image:
+    var(--tile-sheen),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, transparent 45%, rgba(0, 0, 0, 0.24) 100%);
 }
-#nb-opening .nc-district-grid .nc-district-tile strong { font-size: clamp(.65rem, 2.2vw, .79rem); white-space: nowrap; }
-#nb-opening .nc-district-grid .nc-district-tile small { font-size: clamp(.6rem, 1.9vw, .7rem); color: var(--hint); white-space: nowrap; }
-#nb-opening .nc-district-grid .nc-district-mark { width: 19px; height: 19px; flex: none; color: #cfd6cf; }
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="REFUGE"] .nc-district-mark,
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="RECOVERY"] .nc-district-mark { color: #a2c6d5; }
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="SUPPLIES"] .nc-district-mark { color: #edcf96; }
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="RECORD"] .nc-district-mark { color: #d8cdb8; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-locked="true"] { opacity: .68; }
-#nb-opening .nc-district-grid .nc-district-tile[data-state="bypassed"] { --edge: #232c33; --tile: #10161b; --hint: #8b968f; color: #a9a294; }
-#nb-opening .nc-district-grid .nc-district-tile[data-state="visited"] { --edge: #6d5c39; --tile: #1d2320; }
-#nb-opening .nc-district-grid .nc-district-tile[data-state="current"] { --edge: #edcf96; --tile: #232a26; --hint: #edcf96; }
-#nb-opening .nc-district-grid .nc-district-tile[data-state="current"]::after { inset: 2px 3px 3px; }
-#nb-opening .nc-district-grid button.nc-district-tile { --edge: #d5b779; --tile: #1c2622; --hint: #e6d9b8; }
-#nb-opening .nc-district-grid button.nc-district-tile:hover:not(:disabled) { --tile: #27332c; }
-#nb-opening .nc-district-grid button.nc-district-tile:focus-visible { outline: 2px solid #edcf96; outline-offset: 1px; border-radius: .25rem; }
-#nb-opening .nc-district-grid .nc-district-hero {
-  position: absolute; top: -7px; left: 50%; width: 9px; height: 9px; flex: none;
-  transform: translateX(-50%) rotate(45deg);
-  background: #0d1117; border: 1.5px solid #edcf96;
+
+/* Fine gold hairline cracks on selected tiles */
+#nb-opening .nc-tile-crack {
+  position: absolute;
+  inset: 2px 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 4px);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
-#nb-opening .nc-district-grid .nc-district-clue-mark {
-  position: absolute; top: 3px; right: 5px; width: 6px; height: 9px; flex: none;
-  background: #d8cdb8; clip-path: polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+
+#nb-opening .nc-tile-crack path {
+  fill: none;
+  stroke: var(--w4-gold);
+  stroke-width: 0.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: .38;
 }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-compact] { width: min(23%, 7.2rem); }
-#nb-opening .nc-district-grid[data-district-dense] .nc-district-tile[data-district-compact] { width: min(18%, 7.2rem); padding-inline: 0; }
-#nb-opening .nc-district-grid [data-district-compact] strong { font-size: .74rem; }
-#nb-opening .nc-district-grid [data-district-compact] small { font-size: .66rem; }
-#nb-opening .nc-district-grid[data-district-dense] [data-district-compact] strong { font-size: .68rem; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"] {
-  clip-path: none; border-radius: 10px;
-  width: min(44%, 10.5rem); height: 56px; z-index: 2;
-  --edge: #57462a; --tile: #14100d; color: #e9d9ae;
+
+#nb-opening .nc-district-tile[data-state="bypassed"] .nc-tile-crack path,
+#nb-opening .nc-district-tile[data-event-kind="UNKNOWN"] .nc-tile-crack path {
+  opacity: .16;
 }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"]::before {
-  box-shadow: 0 10px 22px 4px #7b4fc433, 0 2px 10px #00000090;
+
+#nb-opening .nc-district-tile[data-state="current"] .nc-tile-crack path,
+#nb-opening button.nc-district-tile:not(:disabled) .nc-tile-crack path {
+  opacity: .56;
 }
-#nb-opening .nc-district-grid .nc-district-boss-door { width: 34px; height: 34px; flex: none; color: #c9a86a; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"][data-seal-stage="open"] .nc-district-boss-door { color: #e5c886; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"][data-seal-stage="cleared"] { --edge: #4c4436; --tile: #171a17; color: #b6ac93; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"][data-seal-stage="cleared"] .nc-district-boss-door { color: #8d8271; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"] small { color: #cbb27a; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"][data-seal-stage="open"] small { color: #e8c9f2; }
-#nb-opening .nc-district-grid [data-district-request][data-state="future"] { --edge: #7a6c46; --tile: #1d1c14; }
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"] .nc-district-question { font: 700 1.35rem/1 Georgia, serif; color: #77828a; }
+
+/* Tile Head (Engraved Silhouette Mark + Title) */
+#nb-opening .nc-tile-head {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#nb-opening .nc-tile-mark {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  color: var(--mark-color);
+  overflow: visible;
+}
+
+#nb-opening .nc-tile-mark[data-mark="battle"] {
+  width: 15px;
+  height: 15px;
+}
+
+#nb-opening .nc-tile-mark .nc-mark-body {
+  fill: currentColor;
+}
+
+#nb-opening .nc-tile-mark .nc-mark-cut {
+  fill: var(--tile);
+}
+
+#nb-opening .nc-tile-mark[data-mark="battle"] .nc-mark-body {
+  fill: color-mix(in srgb, var(--mark-color) 74%, #30363c);
+}
+
+#nb-opening .nc-tile-mark[data-mark="battle"] .nc-mark-eye {
+  fill: #faf4e6;
+}
+
+/* Soul aqua reserved strictly for refuge / recovery soul lamp */
+#nb-opening .nc-tile-mark[data-mark="soul"] {
+  color: var(--w4-soul);
+}
+
+#nb-opening .nc-tile-mark[data-mark="soul"] .nc-mark-spark {
+  fill: var(--w4-soul-bright);
+}
+
+#nb-opening .nc-district-grid .nc-district-tile strong {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(.63rem, 2.15vw, .76rem);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile small {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(.57rem, 1.8vw, .66rem);
+  color: var(--hint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero Marker on Current Tile */
+#nb-opening .nc-hero-marker {
+  position: absolute;
+  top: -7px;
+  left: 5px;
+  width: 14px;
+  height: 16px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.92));
+}
+
+#nb-opening .nc-hero-marker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#nb-opening .nc-hero-marker .nc-hero-rim {
+  fill: var(--w4-gold-bright);
+}
+
+#nb-opening .nc-hero-marker .nc-hero-body {
+  fill: #090d11;
+}
+
+#nb-opening .nc-hero-marker .nc-hero-core {
+  fill: var(--w4-gold);
+}
+
+/* Clue Known Plaque Badge */
+#nb-opening .nc-clue-badge {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 9px;
+  height: 11px;
+  z-index: 4;
+  color: var(--w4-gold);
+  opacity: .88;
+  pointer-events: none;
+}
+
+#nb-opening .nc-clue-badge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tile States (Strict W4 Color Reservations: gold = current & touchable now, no constant glow) */
+#nb-opening .nc-district-grid .nc-district-tile[data-district-locked="true"]:not([data-district-special="boss"]) {
+  opacity: .66;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-state="bypassed"] {
+  --edge: #272f36;
+  --tile: #0a0e12;
+  --hint: #6f6c65;
+  --mark-color: #6b6e72;
+  color: #8b867d;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-state="visited"] {
+  --edge: #6b614e;
+  --tile: #14191e;
+  --hint: #b2aa9c;
+  --mark-color: #cfc6b5;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-state="current"]:not([data-district-special="boss"]) {
+  --edge: var(--w4-gold-bright);
+  --tile: #171a1d;
+  --hint: var(--w4-gold);
+  --mark-color: var(--w4-gold-bright);
+  z-index: 4;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-state="current"]:not([data-district-special="boss"])::after {
+  inset: 1.5px 2.5px;
+}
+
+/* Touchable right now: Demon King gold border + subtle glow ONLY on interactive open tiles */
+#nb-opening .nc-district-grid button.nc-district-tile:not([data-district-special="boss"]) {
+  --edge: var(--w4-gold);
+  --tile: #161b20;
+  --hint: #dec58e;
+  --mark-color: var(--w4-gold-bright);
+  cursor: pointer;
+  z-index: 3;
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile:not(:disabled):not([data-district-special="boss"]) {
+  filter: drop-shadow(0 0 4px rgba(213, 183, 121, 0.36));
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile:hover:not(:disabled):not([data-district-special="boss"]) {
+  --edge: var(--w4-gold-bright);
+  --tile: #1e2326;
+  filter: drop-shadow(0 0 6px rgba(239, 213, 154, 0.52));
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile:disabled:not([data-district-special="boss"]) {
+  --edge: #4c5258;
+  --tile: #101419;
+  --hint: #8b867d;
+  --mark-color: #939598;
+  cursor: not-allowed;
+  filter: none;
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile:focus-visible {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Soul aqua hint text strictly on REFUGE / RECOVERY */
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="REFUGE"] small,
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="RECOVERY"] small {
+  color: var(--w4-soul);
+}
+
+/* Unknown non-boss tiles: dark obsidian with only "?" */
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"]:not([data-district-special="boss"]) {
+  --edge: #2f3840;
+  --tile: #0a0e12;
+  color: #8f8a80;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"]:not([data-district-special="boss"]) .nc-district-question {
+  position: relative;
+  z-index: 1;
+  font: 700 1.2rem/1 "Shippori Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", Georgia, serif;
+  color: inherit;
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile[data-event-kind="UNKNOWN"]:not(:disabled):not([data-district-special="boss"]) {
+  --edge: var(--w4-gold);
+  --tile: #13171b;
+  color: var(--w4-gold-bright);
+}
+
 #nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"][data-district-special="request"] {
-  --edge: #d9a95b; --tile: #241c10; color: #ffe0a5;
+  --edge: #9d8452;
+  --tile: #141412;
+  color: var(--w4-gold);
 }
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="UNKNOWN"][data-district-special="request"][data-state="open"] { filter: drop-shadow(0 0 3px #d9a95b80); }
-#nb-opening .nc-district-grid .nc-district-tile[data-discovery-pulse] { animation: nc-district-discovery 680ms ease-in-out 2; }
-@keyframes nc-district-discovery { 50% { filter: brightness(1.27) drop-shadow(0 0 7px #edcf96a0); } }
+
+#nb-opening .nc-district-grid button.nc-district-tile[data-event-kind="UNKNOWN"][data-district-special="request"]:not(:disabled) {
+  --edge: var(--w4-gold-bright);
+  color: var(--w4-gold-bright);
+}
+
+#nb-opening .nc-district-grid [data-district-request][data-state="future"]:not([data-event-kind="UNKNOWN"]) {
+  --edge: #9c8454;
+  --tile: #151718;
+}
+
+/* Narrow-spaced row tiles (e.g., Execution Hall row 3) */
+#nb-opening .nc-district-grid .nc-district-tile[data-narrow-row] {
+  width: min(19%, 6.2rem);
+  padding: 2px;
+}
+
+#nb-opening .nc-district-grid [data-narrow-row] .nc-tile-mark {
+  width: 12px;
+  height: 12px;
+}
+
+#nb-opening .nc-district-grid [data-narrow-row] strong {
+  font-size: .65rem;
+}
+
+/* Compact / Dense Branch Tiles (Collapsed Road 4-5 wide rows at 320px) */
+#nb-opening .nc-district-grid .nc-district-tile[data-district-compact] {
+  width: min(23%, 7.2rem);
+  padding: 2px;
+  gap: 1px;
+}
+
+#nb-opening .nc-district-grid[data-district-dense] .nc-district-tile[data-district-compact] {
+  width: min(18%, 7.2rem);
+  padding-inline: 1px;
+}
+
+#nb-opening .nc-district-grid [data-district-compact] .nc-tile-head {
+  gap: 2px;
+}
+
+#nb-opening .nc-district-grid [data-district-compact] .nc-tile-mark {
+  width: 11px;
+  height: 11px;
+}
+
+#nb-opening .nc-district-grid [data-district-compact] strong {
+  font-size: .68rem;
+}
+
+#nb-opening .nc-district-grid [data-district-compact] small {
+  font-size: .58rem;
+}
+
+#nb-opening .nc-district-grid[data-district-dense] [data-district-compact] .nc-tile-head {
+  flex-direction: column;
+  gap: 1px;
+}
+
+#nb-opening .nc-district-grid[data-district-dense] [data-district-compact] .nc-tile-mark {
+  width: 10px;
+  height: 10px;
+}
+
+#nb-opening .nc-district-grid[data-district-dense] [data-district-compact] strong {
+  font-size: .62rem;
+}
+
+#nb-opening .nc-district-grid[data-district-dense] [data-district-compact] small {
+  font-size: .55rem;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-discovery-pulse] {
+  animation: nc-district-discovery 680ms ease-in-out 2;
+}
+
+@keyframes nc-district-discovery {
+  50% { filter: brightness(1.24) drop-shadow(0 0 6px rgba(213, 183, 121, 0.56)); }
+}
+
+/* ==========================================================================
+   Boss Tile Centerpiece: Great Sealed Door + Two-Layer Volumetric Mist
+   ========================================================================== */
+#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"] {
+  --boss-edge: #5a636d;
+  --boss-arch-fill: #12171d;
+  --boss-door-fill: #0d1218;
+  --boss-door-trim: #353f49;
+  --boss-skull-fill: #d2cab9;
+  --boss-chain-fill: #8d969f;
+  --boss-wedge-fill: #66707b;
+  --boss-wedge-core: var(--w4-abyss);
+  --mist-back-mid: 0.45;
+  --mist-front-mid: 0.27;
+
+  width: min(39%, 8.8rem);
+  height: 66px;
+  min-height: 66px;
+  padding: 0;
+  overflow: visible;
+  z-index: 4;
+  background: transparent;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"]::before,
+#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"]::after {
+  content: none;
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile[data-district-special="boss"] {
+  cursor: pointer;
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile[data-district-special="boss"]:disabled {
+  cursor: not-allowed;
+}
+
+/* Stage Tokens & Exact Mist Opacities (sealed/shut: 0.45/0.27, unsealing: 0.60/0.36, open: 0.78/0.47, cleared: 0.14/none) */
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="sealed"] {
+  --boss-edge: #5d6671;
+  --boss-chain-fill: #98a1aa;
+  --boss-wedge-fill: #707985;
+  --boss-wedge-core: var(--w4-abyss);
+  --mist-back-mid: 0.45;
+  --mist-front-mid: 0.27;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="shut"] {
+  --boss-edge: #535d67;
+  --boss-chain-fill: #838c96;
+  --boss-wedge-fill: #5f6873;
+  --boss-wedge-core: #8057a8;
+  --mist-back-mid: 0.45;
+  --mist-front-mid: 0.27;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="unsealing"] {
+  --boss-edge: #7b6691;
+  --boss-arch-fill: #13161e;
+  --boss-door-trim: #443f54;
+  --boss-skull-fill: #dfd6c4;
+  --boss-chain-fill: #a2a9b2;
+  --boss-wedge-fill: #797288;
+  --boss-wedge-core: var(--w4-abyss-bright);
+  --mist-back-mid: 0.60;
+  --mist-front-mid: 0.36;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="open"] {
+  --boss-edge: var(--w4-gold-bright);
+  --boss-arch-fill: #15181e;
+  --boss-door-fill: #10141a;
+  --boss-door-trim: #695b40;
+  --boss-skull-fill: #ebe0c7;
+  --mist-back-mid: 0.78;
+  --mist-front-mid: 0.47;
+  z-index: 5;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="cleared"] {
+  --boss-edge: #3d454d;
+  --boss-arch-fill: #0d1116;
+  --boss-door-fill: #090d11;
+  --boss-door-trim: #272f37;
+  --boss-skull-fill: #71767d;
+  --mist-back-mid: 0.14;
+  --mist-front-mid: 0;
+}
+
+/* Boss Mist Layers (MIST_CLOUD_URL image asset only, never CSS shapes) */
+#nb-opening .nc-boss-mist {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  object-fit: cover;
+  filter: sepia(1) hue-rotate(234deg) saturate(4.4) brightness(0.76) contrast(1.16);
+  mix-blend-mode: screen;
+}
+
+#nb-opening .nc-district[data-district-area="EXECUTION_HALL"] .nc-boss-mist {
+  filter: sepia(1) hue-rotate(238deg) saturate(4.9) brightness(0.84) contrast(1.22);
+}
+
+#nb-opening .nc-boss-mist-back {
+  --mist-mid: var(--mist-back-mid);
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  height: 245%;
+  z-index: 0;
+  opacity: var(--mist-mid);
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.68) 60%, transparent 96%);
+  mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.68) 60%, transparent 96%);
+  animation: nc-boss-mist-breathe 8s ease-in-out infinite;
+}
+
+/* Front mist over lower half of the door only, thin enough for door & skull to read through */
+#nb-opening .nc-boss-mist-front-wrap {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -10%;
+  height: 54%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+  -webkit-mask-image:
+    linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.78) 52%, rgba(0, 0, 0, 0.28) 84%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.78) 52%, rgba(0, 0, 0, 0.28) 84%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+#nb-opening .nc-boss-mist-front {
+  --mist-mid: var(--mist-front-mid);
+  left: 50%;
+  top: 52%;
+  width: 142%;
+  height: 178%;
+  opacity: var(--mist-mid);
+  transform: translate(-50%, -50%);
+  filter: sepia(1) hue-rotate(234deg) saturate(4.2) brightness(0.92) contrast(1.18);
+  animation: nc-boss-mist-breathe 8.4s ease-in-out -3.1s infinite;
+}
+
+@keyframes nc-boss-mist-breathe {
+  0%, 100% {
+    opacity: calc(var(--mist-mid) * 0.85);
+    transform: translate(-50%, -50%) scale(0.985);
+  }
+  50% {
+    opacity: calc(var(--mist-mid) * 1.15);
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
+/* Great Sealed Door Frame & SVG */
+#nb-opening .nc-boss-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--boss-edge);
+  border-radius: 3px 3px 2px 2px;
+  background: #080b0f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 3px 10px rgba(0, 0, 0, 0.85);
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="open"] .nc-boss-frame {
+  border-width: 1.5px;
+  border-color: var(--w4-gold-bright);
+  box-shadow:
+    0 0 10px rgba(213, 183, 121, 0.42),
+    inset 0 0 0 1px rgba(239, 213, 154, 0.25),
+    0 3px 12px rgba(0, 0, 0, 0.9);
+}
+
+#nb-opening button.nc-district-tile[data-district-special="boss"][data-seal-stage="open"]:hover:not(:disabled) .nc-boss-frame {
+  box-shadow:
+    0 0 14px rgba(239, 213, 154, 0.62),
+    inset 0 0 0 1px rgba(239, 213, 154, 0.42),
+    0 3px 14px rgba(0, 0, 0, 0.95);
+}
+
+#nb-opening .nc-boss-door {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#nb-opening .nc-boss-arch {
+  fill: var(--boss-arch-fill);
+  stroke: #262e36;
+  stroke-width: 1.2;
+}
+
+#nb-opening .nc-boss-arch-line {
+  fill: none;
+  stroke: var(--boss-edge);
+  stroke-width: 0.9;
+  opacity: .55;
+}
+
+#nb-opening .nc-boss-arch-crack {
+  fill: none;
+  stroke: var(--w4-gold);
+  stroke-width: 0.9;
+  opacity: .52;
+}
+
+#nb-opening .nc-boss-abyss {
+  fill: #020306;
+}
+
+#nb-opening .nc-boss-door-leaf {
+  fill: var(--boss-door-fill);
+  stroke: #2a333c;
+  stroke-width: 0.9;
+}
+
+#nb-opening .nc-boss-door-trim {
+  fill: none;
+  stroke: var(--boss-door-trim);
+  stroke-width: 1;
+}
+
+#nb-opening .nc-boss-seam {
+  stroke: #040608;
+  stroke-width: 1.8;
+}
+
+#nb-opening .nc-boss-seam-glow {
+  stroke: var(--w4-abyss-bright);
+  stroke-width: 1.6;
+  opacity: .82;
+}
+
+#nb-opening .nc-boss-skull-body {
+  fill: var(--boss-skull-fill);
+  stroke: #070a0e;
+  stroke-width: 0.9;
+}
+
+#nb-opening .nc-boss-skull-glint {
+  fill: var(--w4-abyss-bright);
+}
+
+#nb-opening .nc-boss-chain-shadow {
+  fill: none;
+  stroke: #040608;
+  stroke-width: 5.2;
+  stroke-linecap: round;
+}
+
+#nb-opening .nc-boss-chain-links {
+  fill: none;
+  stroke: var(--boss-chain-fill);
+  stroke-width: 2.8;
+  stroke-dasharray: 4.2 2.4;
+  stroke-linecap: round;
+}
+
+#nb-opening .nc-boss-chain-links-alt {
+  fill: none;
+  stroke: #cfd5dc;
+  stroke-width: 1.1;
+  stroke-dasharray: 1.8 4.8;
+  stroke-dashoffset: 1.2;
+  stroke-linecap: round;
+  opacity: .68;
+}
+
+#nb-opening .nc-boss-ring {
+  fill: #1b2229;
+  stroke: var(--boss-chain-fill);
+  stroke-width: 1.3;
+}
+
+#nb-opening .nc-boss-wedge-body {
+  fill: var(--boss-wedge-fill);
+  stroke: #080b0f;
+  stroke-width: 1.1;
+}
+
+#nb-opening .nc-boss-wedge-core {
+  fill: var(--boss-wedge-core);
+}
+
+/* Abyssal purple eyes inside the open dark doorway */
+#nb-opening .nc-boss-eye-halo {
+  fill: var(--w4-abyss);
+  opacity: .42;
+}
+
+#nb-opening .nc-boss-eye-shape {
+  fill: var(--w4-abyss-bright);
+}
+
+#nb-opening .nc-boss-eye-core {
+  fill: #f6e7ff;
+}
+
+/* Boss Name & Hint Text: strictly ABOVE front mist layer (z-index: 3) */
+#nb-opening .nc-boss-copy {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+  padding: 2px 3px 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 5, 8, 0) 0%, rgba(3, 5, 8, 0.42) 45%, rgba(3, 5, 8, 0.68) 100%);
+  border-radius: 2px;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="open"] .nc-boss-copy {
+  background: linear-gradient(180deg, rgba(2, 3, 6, 0) 0%, rgba(2, 3, 6, 0.44) 48%, rgba(2, 3, 6, 0.7) 100%);
+}
+
+#nb-opening .nc-boss-copy strong {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", ui-serif, Georgia, serif;
+  font-size: clamp(.68rem, 2.3vw, .8rem);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #f6f0e4;
+  text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 12px rgba(1, 2, 5, 0.98);
+  line-height: 1.15;
+}
+
+#nb-opening .nc-boss-copy small {
+  font-size: clamp(.54rem, 1.7vw, .62rem);
+  font-weight: 600;
+  color: #d6cfc2;
+  text-shadow: 0 1px 2px #000, 0 0 5px #000;
+  line-height: 1.1;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="open"] .nc-boss-copy strong {
+  color: #fff7e6;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="open"] .nc-boss-copy small {
+  color: var(--w4-gold-bright);
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="unsealing"] .nc-boss-copy small {
+  color: #dfd2ee;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="cleared"] .nc-boss-copy strong {
+  color: #9e9a91;
+}
+
+#nb-opening .nc-district-tile[data-district-special="boss"][data-seal-stage="cleared"] .nc-boss-copy small {
+  color: #7d7a73;
+}
+
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  #nb-opening .nc-district-grid .nc-district-tile[data-discovery-pulse] { animation: none; }
+  #nb-opening .nc-district-grid .nc-district-tile[data-discovery-pulse] {
+    animation: none;
+  }
+  #nb-opening .nc-boss-mist-back,
+  #nb-opening .nc-boss-mist-front {
+    animation: none;
+    opacity: var(--mist-mid);
+  }
 }
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="BATTLE"] small { color: #e0b49a; }
-#nb-opening .nc-district-grid .nc-district-tile[data-event-kind="RECOVERY"] small { color: #abddc4; }
+
+/* Vitals Panel (W4 Obsidian) */
 #nb-opening .nc-district-vitals {
-  padding: .34rem .7rem;
-  border-top: 1px solid #2c3840;
-  background: #10181d;
+  padding: .36rem .74rem;
+  border-top: 1px solid #252e36;
+  background: #0c1116;
   display: grid;
   gap: .22rem;
   font-size: .75rem;
+  font-variant-numeric: tabular-nums;
 }
+
 #nb-opening .nc-district-vitals-hero {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: .3rem .5rem;
 }
-#nb-opening .nc-district-vitals-label { color: #b9c4c4; font-size: .72rem; }
-#nb-opening .nc-district-vitals-hero strong[data-hp-tone="high"] { color: #b7e3b9; }
-#nb-opening .nc-district-vitals-hero strong[data-hp-tone="mid"] { color: #edcf96; }
-#nb-opening .nc-district-vitals-hero strong[data-hp-tone="low"] { color: #f49f8b; }
+
+#nb-opening .nc-district-vitals-label {
+  color: var(--w4-bone-muted);
+  font-size: .72rem;
+}
+
+#nb-opening .nc-district-vitals-hero strong[data-hp-tone="high"] { color: #dcd5c6; }
+#nb-opening .nc-district-vitals-hero strong[data-hp-tone="mid"] { color: var(--w4-gold); }
+#nb-opening .nc-district-vitals-hero strong[data-hp-tone="low"] { color: #d98c7c; }
+
 #nb-opening .nc-district-hp-bar {
   flex: 1 1 56px;
   min-width: 48px;
   max-width: 110px;
-  height: 7px;
-  border-radius: 999px;
-  background: #0a0f13;
-  border: 1px solid #3a4650;
+  height: 6px;
+  border-radius: 1px;
+  background: #06090c;
+  border: 1px solid #303942;
   overflow: hidden;
 }
-#nb-opening .nc-district-hp-bar > span { display: block; height: 100%; background: #74b887; }
-#nb-opening .nc-district-hp-bar > span[data-hp-tone="mid"] { background: #ddb061; }
-#nb-opening .nc-district-hp-bar > span[data-hp-tone="low"] { background: #d96d5c; }
-#nb-opening .nc-district-vitals-hero small { color: #cbbda3; font-size: .72rem; }
+
+#nb-opening .nc-district-hp-bar > span { display: block; height: 100%; background: #8c969b; }
+#nb-opening .nc-district-hp-bar > span[data-hp-tone="mid"] { background: #c9a765; }
+#nb-opening .nc-district-hp-bar > span[data-hp-tone="low"] { background: #b85d4f; }
+
+#nb-opening .nc-district-vitals-hero small {
+  color: var(--w4-bone-muted);
+  font-size: .72rem;
+}
+
 #nb-opening .nc-district-vitals-allies {
   display: flex;
   flex-wrap: wrap;
   gap: .2rem .6rem;
-  color: #cbbda3;
+  color: var(--w4-soul);
   font-size: .71rem;
 }
-#nb-opening .nc-district-event:not(:empty), 
-/* Boss mist: a generated cloud asset (transparent PNG) layered behind and in front of the door. */
-#nb-opening .nc-district-boss-mist {
-  position: absolute; pointer-events: none;
-  background: center / contain no-repeat;
-}
-#nb-opening .nc-district-boss-mist-back {
-  inset: -60% -50%; z-index: 0; opacity: var(--mist-back, .44);
-  animation: nc-mist-breathe 8s ease-in-out infinite alternate;
-}
-#nb-opening .nc-district-boss-mist-front {
-  left: -12%; right: -12%; bottom: -14%; height: 78%; z-index: 2;
-  background-position: center bottom; background-size: 135% auto;
-  opacity: var(--mist-front, .26);
-  animation: nc-mist-breathe 8s ease-in-out -4s infinite alternate;
-}
-#nb-opening .nc-district-grid .nc-district-tile[data-seal-stage="sealed"] { --mist-back: .38; --mist-front: .22; }
-#nb-opening .nc-district-grid .nc-district-tile[data-seal-stage="unsealing"] { --mist-back: .5; --mist-front: .3; }
-#nb-opening .nc-district-grid .nc-district-tile[data-seal-stage="shut"] { --mist-back: .44; --mist-front: .26; }
-#nb-opening .nc-district-grid .nc-district-tile[data-seal-stage="open"] { --mist-back: .62; --mist-front: .38; }
-#nb-opening .nc-district-grid .nc-district-tile[data-seal-stage="cleared"] { --mist-back: .14; }
-#nb-opening .nc-district-boss-door { position: relative; z-index: 1; }
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"] strong,
-#nb-opening .nc-district-grid .nc-district-tile[data-district-special="boss"] small { position: relative; z-index: 3; }
-@keyframes nc-mist-breathe {
-  from { opacity: calc(var(--mist-back, .44) * .85); }
-  to { opacity: calc(var(--mist-back, .44) * 1.15); }
-}
-#nb-opening .nc-district-boss-mist-front {
-  animation-name: nc-mist-breathe-front;
-}
-@keyframes nc-mist-breathe-front {
-  from { opacity: calc(var(--mist-front, .26) * .85); }
-  to { opacity: calc(var(--mist-front, .26) * 1.15); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #nb-opening .nc-district-boss-mist { animation: none; }
-  #nb-opening .nc-district-boss-mist-back { opacity: var(--mist-back, .44); }
-  #nb-opening .nc-district-boss-mist-front { opacity: var(--mist-front, .26); }
+
+/* Event Log, Branch Signs, Clue Record */
+#nb-opening .nc-district-event:not(:empty),
+#nb-opening .nc-district-record {
+  padding: .42rem .74rem;
+  border-top: 1px solid #252e36;
+  background: #0a0e13;
 }
 
-#nb-opening .nc-district-record { padding: .4rem .7rem; border-top: 1px solid #2c3840; }
+#nb-opening .nc-district-event p {
+  font-size: .78rem;
+  line-height: 1.4;
+  color: #ded8cb;
+}
+
+#nb-opening .nc-district-event p + p {
+  margin-top: .26rem;
+}
+
+#nb-opening .nc-district-event strong {
+  color: var(--w4-gold);
+}
+
 #nb-opening .nc-district-branch-signs {
   list-style: none;
   margin: .32rem 0 0;
@@ -225,19 +1084,45 @@
   font-size: .76rem;
   line-height: 1.3;
 }
+
 #nb-opening .nc-district-branch-signs li {
   display: grid;
   grid-template-columns: 2.3rem 1fr;
   gap: .35rem;
   align-items: baseline;
 }
+
 #nb-opening .nc-district-branch-signs strong {
-  color: #edcf96;
+  color: var(--w4-gold);
   font-size: .73rem;
 }
-#nb-opening .nc-district-branch-signs span { color: #e6dac3; }
-#nb-opening .nc-district-record summary { min-height: 36px; display: list-item; align-content: center; color: #edcf96; cursor: pointer; }
-#nb-opening .nc-district-record ul { margin: .15rem 0 .5rem; }
+
+#nb-opening .nc-district-branch-signs span {
+  color: #dbd4c6;
+}
+
+#nb-opening .nc-district-record summary {
+  min-height: 36px;
+  display: list-item;
+  align-content: center;
+  color: var(--w4-gold);
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+#nb-opening .nc-district-record ul {
+  margin: .15rem 0 .4rem;
+  padding-left: 1.2rem;
+  font-size: .76rem;
+  color: #d6cfc1;
+}
+
+#nb-opening .nc-district-record p {
+  font-size: .76rem;
+  color: var(--w4-bone-muted);
+}
+
+/* Preserved request journal & opening request styles */
 #nb-opening .nc-opening-request { border-color: #957749; }
 #nb-opening .nc-opening-request h2 { margin: .2rem 0; }
 #nb-opening .nc-opening-request > p > small { display: block; color: var(--nc-green); }
