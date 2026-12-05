@@ -488,8 +488,8 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('入口');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_west"]')).toHaveText('?');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_east"]')).toHaveText('?');
-  await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toContainText('旧水門の最奥');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveAttribute('data-seal-stage', 'shut');
+  await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toContainText('ボス戦');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveAttribute('data-district-special', 'boss');
 
   // Verify no tile overlap on mobile portrait viewport
@@ -979,8 +979,8 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await expect(ghBoard.locator('.nc-district-tile')).toHaveCount(13);
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('入口');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_tracks"]')).toHaveText('?');
-  await expect(ghBoard.locator('[data-district-tile="guardhouse_boss"]')).toContainText('番所の最奥');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_boss"]')).toHaveAttribute('data-seal-stage', 'shut');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_boss"]')).toContainText('ボス戦');
 
   // Sortie 1 (Left branch): entry -> tracks -> watchpost (wolf battle) -> courtyard (3-way fork) -> loading_bay (+1 remnant) -> return_slope -> exit
   const remBefore1 = (await state(page)).inventory.wallet.researchRemnants;

@@ -3,6 +3,13 @@ import { uiEscape as esc } from '../../UIPrimitives.js';
 import { MIST_CLOUD_URL } from '../art/mistCloudData.js';
 
 type Board = NonNullable<ReturnType<typeof getNecromanceOpeningBoard>>;
+type BoardTile = Board['tiles'][number];
+type SealStage = 'sealed' | 'unsealing' | 'shut' | 'open' | 'cleared';
+
+const MIST_CLOUD_SRC = MIST_CLOUD_URL.startsWith('data:')
+  ? MIST_CLOUD_URL
+  : `data:image/webp;base64,${MIST_CLOUD_URL}`;
+
 const eventLabel = {
   UNKNOWN: '未確認', ENTRY: '入口', BATTLE: '戦闘', REFUGE: '安全点',
   EXIT: '帰還', TALK: '会話', RECORD: '調査', SUPPLIES: 'アイテム', RESCUE: '救援戦',
@@ -10,44 +17,23 @@ const eventLabel = {
 };
 const itemLabel = { MEDICINE: '携行薬', REMNANT: '研究残滓' };
 
-// Tile marks are drawn as filled shapes so they stay readable at small sizes.
-// Eyes and fangs are cut out with the tile colour (fill: var(--tile)).
-const markFace = '<svg class="nc-district-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.2 1.5 12 4l2.8-2.5.9 4.1c2.9 1.5 4.6 4.3 4.6 7.5 0 4.9-3.7 8.4-8.3 8.4S3.7 18 3.7 13.1c0-3.2 1.7-6 4.6-7.5l.9-4.1Zm-.4 10.2c-1 0-1.8.9-1.8 2s.8 2 1.8 2 1.8-.9 1.8-2-.8-2-1.8-2Zm6.4 0c-1 0-1.8.9-1.8 2s.8 2 1.8 2 1.8-.9 1.8-2-.8-2-1.8-2ZM8.6 17.4l1.1 2.3 1-2.1-2.1-.2Zm6.8 0-2.1.2 1 2.1 1.1-2.3Z"/></svg>';
-const markLamp = '<svg class="nc-district-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c1.9 2.6 3.4 4.9 3.4 7.3a3.4 3.4 0 1 1-6.8 0c0-2.4 1.5-4.7 3.4-7.3ZM5 20.5h14v1.6H5zM7.5 16.8h9l.9 2.2H6.6l.9-2.2Z"/></svg>';
-const markGate = '<svg class="nc-district-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 21.5V11C4 6.6 7.6 3 12 3s8 3.6 8 8v10.5h-5.4V11a2.6 2.6 0 1 0-5.2 0v10.5H4Z"/></svg>';
-const markPlaque = '<svg class="nc-district-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 3h12a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 6 3Zm1.8 4.2h8.4v1.7H7.8V7.2Zm0 4h8.4v1.7H7.8v-1.7Zm0 4h5.4v1.7H7.8v-1.7Z"/></svg>';
-const markCrystal = '<svg class="nc-district-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6l3.2 6.2L12 21.5 5.8 9.2 9 3Zm1.7 2.2L8.6 9.2h2.5l-.4-4Zm2.6 0-.4 4h2.5l-2.1-4Z"/></svg>';
-const markTalk = '<svg class="nc-district-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 4C7.6 4 4 6.9 4 10.5c0 2 1.2 3.8 3 4.9V19l3.4-2.1c.5.1 1 .1 1.6.1 4.4 0 8-2.9 8-6.5S16.4 4 12 4ZM8.2 9.4h7.6v1.7H8.2V9.4Zm0 3.4h5.4v1.7H8.2v-1.7Z"/></svg>';
-const markStone = '<svg class="nc-district-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 18.5 7.2 8.8A2.5 2.5 0 0 1 9.6 6.9h5.1a2.5 2.5 0 0 1 2.4 1.7l2 9.9H5Z"/></svg>';
-const markByKind: Record<string, string> = {
-  BATTLE: markFace, RESCUE: markFace,
-  REFUGE: markLamp, RECOVERY: markLamp,
-  ENTRY: markGate, EXIT: markGate,
-  RECORD: markPlaque, SUPPLIES: markCrystal,
-  TALK: markTalk, QUIET: markStone,
-};
-const bossNameByTileId: Record<string, string> = {
+const bossTileIds = new Set([
+  'deepest',
+  'sluice_boss',
+  'guardhouse_boss',
+  'c_boss',
+  'barracks_boss',
+  'ossuary_boss',
+  'execution_boss',
+]);
+
+const bossNameByTile: Readonly<Record<string, string>> = {
   deepest: '守護者',
   c_boss: '鐘守の怨霊',
   barracks_boss: '骸骨隊長',
   ossuary_boss: '重殻蟲',
   execution_boss: '深淵執行者',
 };
-type SealStage = 'sealed' | 'unsealing' | 'shut' | 'open' | 'cleared';
-// The sealed boss door: skull crest, double door, chains and wedges that
-// loosen as clues are gathered, and eyes in the dark once it can be entered.
-function bossDoorMark(sealStage: SealStage) {
-  const chains = sealStage === 'sealed'
-    ? '<path stroke="#d8cdb8" stroke-width="1.6" d="M4 9.5 20 15M20 9.5 4 15"/><circle cx="12" cy="12.2" r="2.1" fill="none" stroke="#d8cdb8" stroke-width="1.4"/>'
-    : sealStage === 'unsealing'
-      ? '<path stroke="#d8cdb8" stroke-width="1.6" d="M4 9.5 10.8 12M13.2 13.4 20 15.6" stroke-dasharray="2.4 1.6"/><path fill="#d8cdb8" d="M10.4 16.8l1.7 2.6 1-1.2-1.2-2.2z"/>'
-      : '';
-  const eyes = sealStage === 'open'
-    ? '<path fill="#05070a" d="M7.2 11h9.6v5.4H7.2z"/><circle cx="9.9" cy="13.7" r="1.35" fill="#c09bf5"/><circle cx="14.1" cy="13.7" r="1.35" fill="#c09bf5"/>'
-    : '';
-  const ajar = sealStage === 'open' ? '<path fill="#05070a" d="M10.9 8h2.2v12.6h-2.2z"/>' : '';
-  return `<svg class="nc-district-boss-door" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1.6c2.5 0 4.3 1.9 4.3 4.3 0 1.5-.7 2.6-1.7 3.3v1.1h-4.9V9.2C8.4 8.5 7.7 7.4 7.7 5.9 7.7 3.5 9.5 1.6 12 1.6ZM10 5.2c-.8 0-1.4.7-1.4 1.5S9.2 8.2 10 8.2s1.4-.7 1.4-1.5S10.8 5.2 10 5.2Zm4 0c-.8 0-1.4.7-1.4 1.5s.6 1.5 1.4 1.5 1.4-.7 1.4-1.5S14.8 5.2 14 5.2Z"/><path fill="currentColor" d="M5.2 10.6h13.6v11H5.2z"/><path fill="#05070a" d="M11.4 10.6h1.2v11h-1.2z"/>${ajar}${eyes}${chains}</svg>`;
-}
 
 export interface DistrictBoardVital {
   name: string;
@@ -68,6 +54,252 @@ const bellPlazaBranchSigns = [
   { direction: '右・裏', hint: '表門で得た鍵で開く裏口。怨霊の先で銘板・二と納骨堂へ続く。' },
 ] as const;
 
+function isBossTile(tile: BoardTile): boolean {
+  return bossTileIds.has(tile.id);
+}
+
+function bossKindLabel(tileId: string): string {
+  if (tileId === 'execution_boss') return '地域ボス戦';
+  if (tileId === 'c_boss') return '中ボス戦';
+  return 'ボス戦';
+}
+
+function resolveBossSealStage(board: Board, tile: BoardTile, paused: boolean): SealStage {
+  if (tile.status === 'open' && !paused) return 'open';
+  if (board.cleared) return 'cleared';
+  if (tile.locked) {
+    if (board.requiredClues > 0 && board.clues.length > 0 && board.clues.length < board.requiredClues) {
+      return 'unsealing';
+    }
+    return 'sealed';
+  }
+  return 'shut';
+}
+
+function crackPatternForTile(tileId: string): number {
+  let hash = 0;
+  for (let i = 0; i < tileId.length; i++) {
+    hash = ((hash * 31) + tileId.charCodeAt(i)) >>> 0;
+  }
+  // Roughly one-third of non-boss tiles carry fine gold hairline cracks.
+  const slot = hash % 9;
+  return slot === 1 ? 1 : slot === 4 ? 2 : slot === 7 ? 3 : 0;
+}
+
+function tileCrackSvg(variant: number): string {
+  if (variant === 1) {
+    return '<svg class="nc-tile-crack" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M10 0 L17 12 L13 21 L23 31 M17 12 L27 15"/></svg>';
+  }
+  if (variant === 2) {
+    return '<svg class="nc-tile-crack" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M92 48 L84 34 L88 24 L76 14 M84 34 L73 36"/></svg>';
+  }
+  if (variant === 3) {
+    return '<svg class="nc-tile-crack" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M0 30 L12 26 L19 33 L28 29 M78 0 L74 11 L81 17"/></svg>';
+  }
+  return '';
+}
+
+/**
+ * Engraved silhouette marks: filled shapes with carved negative-space cutouts/highlights.
+ * Consistent 24x24 viewBox across all tile kinds.
+ */
+function tileMarkSvg(kind: BoardTile['kind']): string {
+  switch (kind) {
+    case 'BATTLE':
+    case 'RESCUE':
+      // Horned beast face: bold filled silhouette, bright negative-space eyes, two fangs below.
+      return '<svg class="nc-tile-mark" data-mark="battle" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" d="M2.2 2.8 C1.6 7.8 3.8 11.4 6.1 13.1 L6.9 17.5 L8.8 19.0 L9.7 22.6 L11.1 19.7 L12.9 19.7 L14.3 22.6 L15.2 19.0 L17.1 17.5 L17.9 13.1 C20.2 11.4 22.4 7.8 21.8 2.8 C19.8 5.8 17.5 7.3 15.2 7.5 L13.8 6.1 L10.2 6.1 L8.8 7.5 C6.5 7.3 4.2 5.8 2.2 2.8 Z"/>' +
+        '<polygon class="nc-mark-eye" points="7.1,11.6 10.7,13.1 8.0,14.5"/>' +
+        '<polygon class="nc-mark-eye" points="16.9,11.6 13.3,13.1 16.0,14.5"/>' +
+        '<path class="nc-mark-cut" d="M11.1 15.8 L12 14.4 L12.9 15.8 L12 16.9 Z"/>' +
+      '</svg>';
+    case 'REFUGE':
+    case 'RECOVERY':
+      // Soul lamp (reserved soul aqua): iron lantern silhouette with carved flame cutout.
+      return '<svg class="nc-tile-mark" data-mark="soul" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" fill-rule="evenodd" d="M11 2.4 H13 V4.4 L16.2 6.8 H7.8 L11 4.4 Z M8.2 7.8 H15.8 L17.2 16.6 H6.8 Z M12 9.4 C10.4 11.3 9.9 13.1 10.7 14.5 C11.2 15.3 12.8 15.3 13.3 14.5 C14.1 13.1 13.6 11.3 12 9.4 Z M6.2 17.6 H17.8 L16.4 19.4 H14.2 V21.2 H9.8 V19.4 H7.6 Z"/>' +
+        '<path class="nc-mark-spark" d="M12 11.1 C11.3 12.2 11.2 13.2 12 14.1 C12.8 13.2 12.7 12.2 12 11.1 Z"/>' +
+      '</svg>';
+    case 'ENTRY':
+    case 'EXIT':
+      // Gate: royal stepped stone archway silhouette with carved portal cutout.
+      return '<svg class="nc-tile-mark" data-mark="gate" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" fill-rule="evenodd" d="M3.5 4 H7.5 V6.2 H10.2 V4 H13.8 V6.2 H16.5 V4 H20.5 V8.2 H19.2 V20.5 H14.8 V13.6 C14.8 11.5 13.6 10.2 12 10.2 C10.4 10.2 9.2 11.5 9.2 13.6 V20.5 H4.8 V8.2 H3.5 Z"/>' +
+        '<path class="nc-mark-cut" d="M6.8 8.2 H17.2 V9.1 H6.8 Z"/>' +
+      '</svg>';
+    case 'RECORD':
+      // Stone plaque: beveled memorial tablet with carved unequal inscription grooves.
+      return '<svg class="nc-tile-mark" data-mark="plaque" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" fill-rule="evenodd" d="M6.2 3.2 H17.8 L19.6 5.6 V19.2 L17.8 21 H6.2 L4.4 19.2 V5.6 Z M8 8.2 H16 V9.6 H8 Z M8 11.6 H14.4 V13 H8 Z M8 15 H15.6 V16.4 H8 Z"/>' +
+      '</svg>';
+    case 'SUPPLIES':
+      // Remnant crystal: tall central faceted shard + secondary side shard with facet cutout.
+      return '<svg class="nc-tile-mark" data-mark="crystal" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" fill-rule="evenodd" d="M11.6 2.4 L16.2 8.4 L14.4 20.6 H8.8 L7.0 8.4 Z M11.6 5.2 L9.6 8.8 L11.4 17.8 L12.0 8.8 Z"/>' +
+        '<path class="nc-mark-body" d="M16.8 10.4 L20.0 13.2 L18.2 20.6 H15.6 Z"/>' +
+        '<path class="nc-mark-body" d="M6.4 12.6 L4.2 15.0 L5.8 20.6 H7.8 Z"/>' +
+      '</svg>';
+    case 'TALK':
+      // Speech mark: chiseled octagonal speech plaque with tail and carved lines.
+      return '<svg class="nc-tile-mark" data-mark="talk" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" fill-rule="evenodd" d="M5.4 4.4 H18.6 L20.6 6.4 V14.6 L18.6 16.6 H11.4 L7.2 20.4 V16.6 H5.4 L3.4 14.6 V6.4 Z M7.4 8.6 H16.6 V10.0 H7.4 Z M7.4 11.6 H13.8 V13.0 H7.4 Z"/>' +
+      '</svg>';
+    case 'QUIET':
+    default:
+      // Plain stone: quiet beveled flagstone slab with a subtle carved fissure.
+      return '<svg class="nc-tile-mark" data-mark="stone" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" fill-rule="evenodd" d="M5.2 8.4 L10.0 6.6 H17.4 L20.2 10.4 L19.0 16.8 L13.8 18.2 H6.0 L3.8 14.2 Z M11.4 10.2 L13.2 12.4 L12.2 14.6 L13.1 14.9 L14.4 12.3 L12.2 9.6 Z"/>' +
+      '</svg>';
+  }
+}
+
+function heroMarkerSvg(): string {
+  return '<span class="nc-hero-marker" aria-hidden="true">' +
+    '<svg viewBox="0 0 18 20" aria-hidden="true">' +
+      '<path class="nc-hero-rim" d="M9 1.2 L12.6 4.4 L11.9 7.8 L15.4 11.8 L13.8 18.4 H4.2 L2.6 11.8 L6.1 7.8 L5.4 4.4 Z"/>' +
+      '<path class="nc-hero-body" d="M9 2.6 L11.4 4.8 L10.9 7.9 L14.0 11.8 L12.7 17.2 H5.3 L4.0 11.8 L7.1 7.9 L6.6 4.8 Z"/>' +
+      '<circle class="nc-hero-core" cx="9" cy="5.7" r="1.05"/>' +
+    '</svg>' +
+  '</span>';
+}
+
+function cluePlaqueBadgeSvg(): string {
+  return '<span class="nc-clue-badge" aria-hidden="true">' +
+    '<svg viewBox="0 0 14 16" aria-hidden="true">' +
+      '<path fill="currentColor" fill-rule="evenodd" d="M2.5 1.2 H11.5 L12.8 2.8 V13.2 L11.5 14.8 H2.5 L1.2 13.2 V2.8 Z M4 5.2 H10 V6.4 H4 Z M4 8.0 H8.8 V9.2 H4 Z M4 10.8 H9.6 V12.0 H4 Z"/>' +
+    '</svg>' +
+  '</span>';
+}
+
+/**
+ * Centerpiece boss door SVG (2:1 aspect ratio matching 140x68 boss tile with zero cropping):
+ * - Stone monolith archway & unclipped skull crest above a heavy double door
+ * - Stages: sealed (tight crossed chains + binding wedge), unsealing (loosened/broken chain +
+ *   abyssal seam crack), shut (heavy closed door + iron bar chain & lock), open (chains gone,
+ *   door ajar, deep black doorway with piercing purple eyes), cleared (quiet door, hollow skull).
+ */
+function bossDoorSvg(stage: SealStage): string {
+  const showPurpleEyes = stage === 'open';
+  const skullLit = stage === 'unsealing' || stage === 'open';
+  const showChains = stage === 'sealed' || stage === 'unsealing' || stage === 'shut';
+
+  const doorLeaves = stage === 'open'
+    ? // Swung ajar left & right heavy door leaves revealing a deep black central doorway
+      '<rect class="nc-boss-abyss" x="34" y="21" width="72" height="47"/>' +
+      '<path class="nc-boss-door-leaf" d="M24 21 L39 24.5 V68 L24 68 Z"/>' +
+      '<path class="nc-boss-door-leaf" d="M116 21 L101 24.5 V68 L116 68 Z"/>' +
+      '<path class="nc-boss-door-trim" d="M39 24.5 V68 M101 24.5 V68 M27 33 H37 M27 52 H37 M103 33 H113 M103 52 H113"/>' +
+      // Broken wall rings left on the stone jambs
+      '<circle class="nc-boss-ring" cx="27" cy="27" r="2.2"/>' +
+      '<circle class="nc-boss-ring" cx="113" cy="27" r="2.2"/>'
+    : stage === 'cleared'
+      ? // Quiet dark doors, no chains, no eyes
+        '<rect class="nc-boss-abyss" x="25" y="21" width="90" height="47"/>' +
+        '<path class="nc-boss-door-leaf" d="M25 21 H68 V68 H25 Z M72 21 H115 V68 H72 Z"/>' +
+        '<path class="nc-boss-door-trim" d="M31 27 H63 V62 H31 Z M77 27 H109 V62 H77 Z"/>'
+      : // Heavy closed obsidian double door panels with iron straps and center seam
+        '<rect class="nc-boss-door-leaf" x="25" y="21" width="44.2" height="47"/>' +
+        '<rect class="nc-boss-door-leaf" x="70.8" y="21" width="44.2" height="47"/>' +
+        '<path class="nc-boss-door-trim" d="M31 26 H64 V62 H31 Z M76 26 H109 V62 H76 Z M25 34 H69 M71 34 H115 M25 51 H69 M71 51 H115"/>' +
+        (stage === 'unsealing'
+          ? '<path class="nc-boss-seam-glow" d="M70 21 V68"/>'
+          : '<path class="nc-boss-seam" d="M70 21 V68"/>');
+
+  let chainsAndWedge = '';
+  if (stage === 'sealed') {
+    // Heavy crossed iron chains & soul-binding wedge placed clearly in the upper-middle above the nameplate
+    chainsAndWedge =
+      '<g class="nc-boss-chains">' +
+        '<path class="nc-boss-chain-shadow" d="M24 25 Q70 37 116 46 M116 25 Q70 37 24 46"/>' +
+        '<path class="nc-boss-chain-links" d="M24 25 Q70 37 116 46 M116 25 Q70 37 24 46"/>' +
+        '<path class="nc-boss-chain-links-alt" d="M24 25 Q70 37 116 46 M116 25 Q70 37 24 46"/>' +
+        '<circle class="nc-boss-ring" cx="26.5" cy="25.8" r="2.5"/>' +
+        '<circle class="nc-boss-ring" cx="113.5" cy="25.8" r="2.5"/>' +
+        '<circle class="nc-boss-ring" cx="26.5" cy="45.6" r="2.5"/>' +
+        '<circle class="nc-boss-ring" cx="113.5" cy="45.6" r="2.5"/>' +
+      '</g>' +
+      '<g class="nc-boss-wedge">' +
+        '<polygon class="nc-boss-wedge-body" points="70,25 78,34 74.5,45 70,49.5 65.5,45 62,34"/>' +
+        '<polygon class="nc-boss-wedge-core" points="70,30.5 73.5,35.5 70,41 66.5,35.5"/>' +
+      '</g>';
+  } else if (stage === 'unsealing') {
+    // One chain still pulling taut; second chain visibly snapped & dangling slackly; cracked tilted wedge
+    chainsAndWedge =
+      '<g class="nc-boss-chains">' +
+        '<path class="nc-boss-chain-shadow" d="M24 26 Q70 37 116 45"/>' +
+        '<path class="nc-boss-chain-links" d="M24 26 Q70 37 116 45"/>' +
+        '<path class="nc-boss-chain-links-alt" d="M24 26 Q70 37 116 45"/>' +
+        // Broken slack chain halves hanging down from top-right and bottom-left rings
+        '<path class="nc-boss-chain-shadow" d="M113 26 Q104 37 101 47 M27 45 Q38 43 44 53"/>' +
+        '<path class="nc-boss-chain-links" d="M113 26 Q104 37 101 47 M27 45 Q38 43 44 53"/>' +
+        '<circle class="nc-boss-ring" cx="26.5" cy="26.4" r="2.4"/>' +
+        '<circle class="nc-boss-ring" cx="113.5" cy="26.4" r="2.4"/>' +
+        '<circle class="nc-boss-ring" cx="26.5" cy="45" r="2.4"/>' +
+        '<circle class="nc-boss-ring" cx="113.5" cy="45" r="2.4"/>' +
+      '</g>' +
+      '<g class="nc-boss-wedge nc-boss-wedge-loose" transform="rotate(-13 70 36)">' +
+        '<polygon class="nc-boss-wedge-body" points="70,26 77,34.5 74,43.5 70,47.5 66,43.5 63,34.5"/>' +
+        '<polygon class="nc-boss-wedge-core" points="70,31 73,35.5 70,40.5 67,35.5"/>' +
+      '</g>';
+  } else if (stage === 'shut') {
+    // Heavy closed double doors bound by taut horizontal chain & central iron lock wedge
+    chainsAndWedge =
+      '<g class="nc-boss-chains">' +
+        '<path class="nc-boss-chain-shadow" d="M24 35 H116"/>' +
+        '<path class="nc-boss-chain-links" d="M24 35 H116"/>' +
+        '<path class="nc-boss-chain-links-alt" d="M24 35 H116"/>' +
+        '<circle class="nc-boss-ring" cx="26.5" cy="35" r="2.4"/>' +
+        '<circle class="nc-boss-ring" cx="113.5" cy="35" r="2.4"/>' +
+      '</g>' +
+      '<g class="nc-boss-wedge">' +
+        '<polygon class="nc-boss-wedge-body" points="70,26 77,35 70,44.5 63,35"/>' +
+        '<polygon class="nc-boss-wedge-core" points="70,31 72.8,35 70,39 67.2,35"/>' +
+      '</g>';
+  }
+
+  const abyssEyes = showPurpleEyes
+    ? '<g class="nc-boss-eyes">' +
+        '<ellipse class="nc-boss-eye-halo" cx="56.5" cy="32.8" rx="8.6" ry="3.6"/>' +
+        '<ellipse class="nc-boss-eye-halo" cx="83.5" cy="32.8" rx="8.6" ry="3.6"/>' +
+        '<polygon class="nc-boss-eye-shape" points="49.2,31.6 61.6,33.6 54.4,35.4"/>' +
+        '<polygon class="nc-boss-eye-shape" points="90.8,31.6 78.4,33.6 85.6,35.4"/>' +
+        '<circle class="nc-boss-eye-core" cx="56.4" cy="33.3" r="1.25"/>' +
+        '<circle class="nc-boss-eye-core" cx="83.6" cy="33.3" r="1.25"/>' +
+      '</g>'
+    : '';
+
+  const skullEyes = skullLit
+    ? '<circle class="nc-boss-skull-glint" cx="65.2" cy="11.2" r="1.15"/>' +
+      '<circle class="nc-boss-skull-glint" cx="74.8" cy="11.2" r="1.15"/>'
+    : '';
+
+  const archCracks = (stage === 'unsealing' || stage === 'open')
+    ? '<path class="nc-boss-arch-crack" d="M16 14 L24 20 L21 26 M124 16 L116 22 L120 29"/>'
+    : '';
+
+  return `<svg class="nc-boss-door" data-door-stage="${stage}" viewBox="0 0 140 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true">` +
+    // Monolithic obsidian door arch frame
+    '<path class="nc-boss-arch" d="M4 69 V16 L16 6 H51 L58 1.5 H82 L89 6 H124 L136 16 V69 H116 V21 H24 V69 Z"/>' +
+    '<path class="nc-boss-arch-line" d="M9 68 V17.5 L18.5 9.5 H52.5 L59 5 H81 L87.5 9.5 H121.5 L131 17.5 V68"/>' +
+    archCracks +
+    doorLeaves +
+    abyssEyes +
+    (showChains ? chainsAndWedge : '') +
+    // Full unclipped skull crest mounted prominently in the pediment above the lintel
+    '<g class="nc-boss-skull">' +
+      '<path class="nc-boss-skull-body" fill-rule="evenodd" d="M70 2.6 C62.8 2.6 58.6 6.2 58.8 10.9 C58.9 13.3 60.3 14.9 62.2 15.8 L62.9 19.6 H65.6 V17.5 H67.6 V19.6 H72.4 V17.5 H74.4 V19.6 H77.1 L77.8 15.8 C79.7 14.9 81.1 13.3 81.2 10.9 C81.4 6.2 77.2 2.6 70 2.6 Z ' +
+      'M62.6 9.8 L67.4 10.7 L66.4 13.1 L63.0 12.6 Z ' +
+      'M77.4 9.8 L72.6 10.7 L73.6 13.1 L77.0 12.6 Z ' +
+      'M70 12.5 L71.6 15.1 H68.4 Z"/>' +
+      skullEyes +
+    '</g>' +
+  '</svg>';
+}
+
 export function openingDistrictBoard(
   board: Board,
   scenery: string,
@@ -77,8 +309,24 @@ export function openingDistrictBoard(
 ) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const gridHeight = maxRow <= 5 ? 290 : maxRow === 6 ? 356 : 54 + maxRow * 46;
-  const y = (row: number) => maxRow <= 3 ? 244 - row * 66 : maxRow <= 5 ? 263 - row * 47 : maxRow === 6 ? 326 - row * 48 : (gridHeight - 26) - row * 46;
+  const bossRows = new Set(board.tiles.filter(isBossTile).map(tile => tile.row));
+
+  // Compute vertical row positions with guaranteed clearance above and below the larger boss tile.
+  const normalH = 44;
+  const bossH = 66;
+  const rowGap = maxRow <= 3 ? 20 : maxRow <= 5 ? 9 : maxRow === 6 ? 7 : 5;
+  const padTop = bossRows.has(maxRow) ? 14 : 10;
+  const padBottom = 10;
+  const rowY = new Map<number, number>();
+  let cursor = padTop;
+  for (let row = maxRow; row >= 0; row--) {
+    const h = bossRows.has(row) ? bossH : normalH;
+    rowY.set(row, cursor + h / 2);
+    cursor += h + (row > 0 ? rowGap : 0);
+  }
+  const gridHeight = Math.round(cursor + padBottom);
+  const y = (row: number) => rowY.get(row) ?? padTop + normalH / 2;
+
   const isSluice = board.areaId === 'OLD_SLUICE';
   const isGuardhouse = board.areaId === 'OLD_TOWN_GUARDHOUSE';
   const isBellTower = board.areaId === 'BELL_TOWER_RUINS';
@@ -88,6 +336,7 @@ export function openingDistrictBoard(
   const tileX = (x: number) => (isBellTower || isBarracks || isOssuary || isExecutionHall) ? Math.max(15, Math.min(85, x)) : x;
   const remainingClues = Math.max(0, board.requiredClues - board.clues.length);
   const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
+
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
     const next = byId.get(id)!;
     const index = board.path.indexOf(tile.id);
@@ -97,55 +346,128 @@ export function openingDistrictBoard(
       tile.status === 'bypassed' || tile.status === 'visited' ? 'bypassed' : 'future';
     return `<line data-path="${tone}" x1="${tileX(tile.x)}" y1="${y(tile.row)}" x2="${tileX(next.x)}" y2="${y(next.row)}"></line>`;
   })).join('');
+
   const tiles = board.tiles.map(tile => {
     const open = tile.status === 'open';
     const tag = open ? 'button' : 'div';
     const unknown = tile.kind === 'UNKNOWN';
-    const special = tile.request ? 'request' : tile.id === 'deepest' || tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss' || tile.id === 'c_boss' || tile.id === 'barracks_boss' || tile.id === 'ossuary_boss' || tile.id === 'execution_boss' ? 'boss' : '';
+    const boss = isBossTile(tile);
+    const special = tile.request ? 'request' : boss ? 'boss' : '';
     const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue) && board.unlocked);
     const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
-    const kind = pickup || (tile.id === 'execution_boss' && tile.kind === 'BATTLE' ? '地域ボス戦' :
-      tile.id === 'c_boss' && tile.kind === 'BATTLE' ? '中ボス戦' :
-      (tile.id === 'sluice_boss' || tile.id === 'guardhouse_boss' || tile.id === 'barracks_boss' || tile.id === 'ossuary_boss') && tile.kind === 'BATTLE' ? 'ボス戦' : eventLabel[tile.kind]);
+
+    if (boss) {
+      const stage = resolveBossSealStage(board, tile, paused);
+      const kind = bossKindLabel(tile.id);
+      const bossName = bossNameByTile[tile.id] ?? kind;
+      const flavor = tile.label && tile.label !== bossName && !tile.label.includes(bossName) ? tile.label : '';
+      const clueUnit = isBellTower ? '枚' : '件';
+      const clueNoun = isBellTower ? '鐘の銘板' : '手掛かり';
+
+      let bossHint = '';
+      let sealAria = '';
+      if (stage === 'open') {
+        bossHint = flavor ? `${flavor} · 挑める` : '挑める';
+        sealAria = board.requiredClues > 0
+          ? `開放・挑める（${clueNoun} ${board.clues.length} / ${board.requiredClues}）`
+          : '開放・挑める';
+      } else if (stage === 'cleared') {
+        bossHint = flavor ? `${flavor} · 突破済` : '突破済';
+        sealAria = tile.status === 'current' ? '現在地・突破済み' : '突破済み';
+      } else if (stage === 'unsealing') {
+        bossHint = flavor
+          ? `${flavor} · 封印 ${board.clues.length} / ${board.requiredClues}`
+          : `封印 ${board.clues.length} / ${board.requiredClues}`;
+        sealAria = `封印解除中（${clueNoun} ${board.clues.length} / ${board.requiredClues}、残り${remainingClues}${clueUnit}）`;
+      } else if (stage === 'sealed') {
+        if (board.requiredClues > 0) {
+          bossHint = flavor
+            ? `${flavor} · 封印 ${board.clues.length} / ${board.requiredClues}`
+            : `封印 ${board.clues.length} / ${board.requiredClues}`;
+          sealAria = `封印中（${clueNoun} ${board.clues.length} / ${board.requiredClues}、残り${remainingClues}${clueUnit}）`;
+        } else if (tile.id === 'execution_boss') {
+          bossHint = flavor ? `${flavor} · 封印（要通行鍵）` : '封印 · 要通行鍵';
+          sealAria = '封印中（執行殿の通行鍵が必要）';
+        } else {
+          bossHint = flavor ? `${flavor} · 封印` : '封印';
+          sealAria = '封印中';
+        }
+      } else {
+        // stage === 'shut'
+        if (paused) {
+          bossHint = flavor ? `${flavor} · 中断中` : '中断中';
+          sealAria = '中断中';
+        } else if (tile.status === 'current') {
+          bossHint = flavor ? `${flavor} · 対峙中` : '対峙中';
+          sealAria = '現在地・対峙中';
+        } else {
+          bossHint = flavor ? `${flavor} · 閉鎖` : '閉鎖';
+          sealAria = board.requiredClues > 0
+            ? `閉鎖中（${clueNoun} ${board.clues.length} / ${board.requiredClues}）`
+            : '閉鎖中';
+        }
+      }
+
+      const nameForAria = flavor && bossName !== kind
+        ? `${bossName}（${flavor}）`
+        : flavor
+          ? flavor
+          : bossName;
+      const kindPart = nameForAria.includes(kind) ? '' : `、${kind}`;
+      const bossAriaLabel = `${nameForAria}${kindPart}、${sealAria}`;
+      const action = open ? ` type="button" data-route-choice="board-${tile.id}"${paused ? ' disabled' : ''}` : '';
+      const accessible = open ? ` aria-label="${esc(bossAriaLabel)}"` : ` role="group" aria-label="${esc(bossAriaLabel)}"`;
+      const frontMistHtml = stage === 'cleared'
+        ? ''
+        : `<span class="nc-boss-mist-front-wrap" aria-hidden="true"><img class="nc-boss-mist nc-boss-mist-front" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true"></span>`;
+
+      return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
+        ` style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"` +
+        `${tile.locked ? ' data-district-locked="true"' : ''} data-district-special="boss" data-seal-stage="${stage}"` +
+        `${pulse ? ' data-discovery-pulse' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${action}${accessible}>` +
+        `<img class="nc-boss-mist nc-boss-mist-back" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true">` +
+        `<span class="nc-boss-frame" aria-hidden="true">${bossDoorSvg(stage)}</span>` +
+        `${tile.status === 'current' ? heroMarkerSvg() : ''}` +
+        `${frontMistHtml}` +
+        `<span class="nc-boss-copy"><strong>${esc(bossName)}</strong><small>${esc(bossHint)}</small></span>` +
+      `</${tag}>`;
+    }
+
+    const kind = pickup || eventLabel[tile.kind];
     const fork = open && tile.next.length > 1;
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
-    const visibleHint = denseBranches && tile.compact && tile.status !== 'current' ? kind : hint;
-    const lockNote = tile.locked
-      ? (tile.id === 'c_boss' ? `・未開放（鐘の銘板 ${board.clues.length} / ${board.requiredClues}、残り${remainingClues}枚）`
-        : (tile.id === 'barracks_boss' || tile.id === 'ossuary_boss') ? `・未開放（手掛かり ${board.clues.length} / ${board.requiredClues}、残り${remainingClues}件）`
-        : tile.id === 'execution_boss' ? '・施錠中（執行殿の通行鍵が必要）'
-        : '・施錠中（裏口の鍵が必要）')
-      : '';
+    const visibleHint = denseBranches && tile.compact ? kind : hint;
+    const narrowRow = !tile.compact && board.tiles.some(other =>
+      other.id !== tile.id && other.row === tile.row && Math.abs(tileX(other.x) - tileX(tile.x)) < 28);
+    const lockNote = tile.locked ? '・施錠中（裏口の鍵が必要）' : '';
     const unknownLabel = (tile.explored ? '再調査の区画' : '未開拓の区画') +
-      (special === 'request' ? '・依頼' : special === 'boss' ? '・最奥' : '') +
+      (special === 'request' ? '・依頼' : '') +
       lockNote +
       `、${tile.row + 1}段目の左から${board.tiles.filter(other => other.row === tile.row && other.x < tile.x).length + 1}番`;
-    const isBoss = special === 'boss';
-    const sealStage: SealStage = !isBoss ? 'open'
-      : board.cleared ? 'cleared'
-      : tile.locked ? (board.clues.length > 0 && board.requiredClues > 0 ? 'unsealing' : 'sealed')
-      : tile.status === 'open' && !paused ? 'open'
-      : 'shut';
-    const bossName = bossNameByTileId[tile.id];
-    const bossKind = tile.id === 'execution_boss' ? '地域ボス戦' : tile.id === 'c_boss' ? '中ボス戦' : 'ボス戦';
-    const bossLabel = isBoss ? `${tile.label}、${bossName ? `${bossName}、` : ''}${bossKind}${sealStage === 'sealed' ? (board.requiredClues > 0 ? `・封印（手掛かり ${board.clues.length} / ${board.requiredClues}）` : '・施錠中') : sealStage === 'unsealing' ? `・封印が解けかけている（手掛かり ${board.clues.length} / ${board.requiredClues}）` : sealStage === 'open' ? '・挑める' : sealStage === 'cleared' ? '・突破済み' : ''}` : '';
     const label = unknown ? unknownLabel : `${tile.label}、${pickup ? 'アイテム・' : ''}${hint}${lockNote}`;
     const action = open ? ` type="button" data-route-choice="board-${tile.id}"${paused ? ' disabled' : ''}` : '';
-    const accessible = open ? ` aria-label="${esc(isBoss ? bossLabel : label)}"` : unknown ? ` role="img" aria-label="${esc(isBoss ? bossLabel : label)}"` : '';
-    const bossHint = isBoss
-      ? `${bossName ? `${bossName} · ` : ''}${bossKind}${sealStage === 'sealed' ? ' · 封印' : sealStage === 'unsealing' ? ` · 封印 ${board.clues.length}/${board.requiredClues}` : sealStage === 'open' ? ' · 挑める' : ''}`
-      : visibleHint;
-    const mark = pickup ? markCrystal : (markByKind[tile.kind] ?? '');
-    const heroMark = tile.status === 'current' ? '<span class="nc-district-hero" aria-hidden="true"></span>' : '';
-    const clueMark = !isBoss && tile.clueKnown ? '<span class="nc-district-clue-mark" aria-hidden="true"></span>' : '';
-    const content = unknown
-      ? (isBoss ? `<span class="nc-district-boss-mist nc-district-boss-mist-back" style="background-image:url(${MIST_CLOUD_URL})" aria-hidden="true"></span>${bossDoorMark(sealStage)}${sealStage !== 'cleared' ? '<span class="nc-district-boss-mist nc-district-boss-mist-front" style="background-image:url(${MIST_CLOUD_URL})" aria-hidden="true"></span>' : ''}<strong>${esc(tile.label)}</strong><small>${esc(bossHint)}</small>` : '<span class="nc-district-question" aria-hidden="true">?</span>')
-      : isBoss ? `${heroMark}<span class="nc-district-boss-mist nc-district-boss-mist-back" style="background-image:url(${MIST_CLOUD_URL})" aria-hidden="true"></span>${bossDoorMark(sealStage)}${sealStage !== 'cleared' ? '<span class="nc-district-boss-mist nc-district-boss-mist-front" style="background-image:url(${MIST_CLOUD_URL})" aria-hidden="true"></span>' : ''}<strong>${esc(tile.label)}</strong><small>${esc(bossHint)}</small>`
-      : `${heroMark}${mark}${clueMark}<strong>${esc(tile.label)}</strong><small>${esc(visibleHint)}</small>`;
-    return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"
-        style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"${tile.locked ? ' data-district-locked="true"' : ''}${special ? ` data-district-special="${special}"` : ''}${isBoss ? ` data-seal-stage="${sealStage}"` : ''}${pulse ? ' data-discovery-pulse' : ''}${tile.request ? ' data-district-request' : ''}${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${action}${accessible}>${content}</${tag}>`;
+    const accessible = open ? ` aria-label="${esc(label)}"` : unknown ? ` role="img" aria-label="${esc(label)}"` : '';
+    const crackVariant = crackPatternForTile(tile.id);
+
+    const innerHtml = unknown
+      ? `${crackVariant ? tileCrackSvg(crackVariant) : ''}<span class="nc-district-question" aria-hidden="true">?</span>`
+      : `${crackVariant ? tileCrackSvg(crackVariant) : ''}` +
+        `${tile.status === 'current' ? heroMarkerSvg() : ''}` +
+        `${tile.clueKnown ? cluePlaqueBadgeSvg() : ''}` +
+        `<span class="nc-tile-head">${tileMarkSvg(tile.kind)}<strong>${esc(tile.label)}</strong></span>` +
+        `<small>${esc(visibleHint)}</small>`;
+
+    return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
+      ` style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"` +
+      `${tile.locked ? ' data-district-locked="true"' : ''}${special ? ` data-district-special="${special}"` : ''}` +
+      `${crackVariant ? ` data-obsidian-crack="${crackVariant}"` : ''}` +
+      `${narrowRow ? ' data-narrow-row' : ''}` +
+      `${pulse ? ' data-discovery-pulse' : ''}${tile.request ? ' data-district-request' : ''}` +
+      `${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}` +
+      `${action}${accessible}>${innerHtml}</${tag}>`;
   }).join('');
+
   const current = board.current && byId.get(board.current);
   const growthGate = 'growthGate' in board ? board.growthGate : undefined;
   const status = isExecutionHall
@@ -161,6 +483,7 @@ export function openingDistrictBoard(
       : isSluice
         ? (board.cleared ? '旧水門跡を突破' : '手前で回収 · 奥へ挑戦')
         : (board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`);
+
   let gateGuidance = '';
   if (growthGate && !board.unlocked) {
     const remainingXp = growthGate.requiredXp - growthGate.cumulativeXp;
@@ -168,14 +491,17 @@ export function openingDistrictBoard(
     const xpStatus = remainingXp > 0 ? `残り ${remainingXp} XP` : '達成';
     gateGuidance = `<p data-guardian-gate-status>最奥へ進むには、手掛かりをすべて集め、勇者の累積XPを${growthGate.requiredXp}まで上げる必要があります。手掛かり ${clueStatus} · 勇者の累積XP ${growthGate.cumulativeXp} / ${growthGate.requiredXp}（${xpStatus}）</p>`;
   }
+
   const message = board.clue
     ? (isBellTower ? `${board.clue}を発見（${board.clues.length} / ${board.requiredClues}）` : `${board.clue}を発見`)
     : board.keyFound
       ? `${board.keyFound}を入手`
       : board.next.length ? `進める区画 ${board.next.length}` : '';
+
   const effect = board.pickup ? `${itemLabel[board.pickup.item]}を${board.pickup.quantity}個回収した。` :
     board.restoredHp !== undefined ? (board.restoredHp ? `HPが${board.restoredHp}回復した。` : 'HPは満タンです。') :
     current && current.kind === 'SUPPLIES' ? '回収済み。' : '';
+
   const guidance = paused ? '<p>冒険を再開すると進めます。</p>' :
     isExecutionHall ? (
       board.current === 'execution_boss' && board.next.includes('execution_exit')
@@ -217,6 +543,7 @@ export function openingDistrictBoard(
       board.next.includes('sluice_boss') ? '<p>旧水門の最奥へ挑むか、街道へ帰還するかを選べます。</p>' : '') :
     (board.current === 'deepest' && board.next.includes('exit') ? '<p>街道出口から帰還すると、次のエリアに出発できます。</p>' :
       board.next.includes('deepest') ? '<p>最奥へ進むか、街道出口から帰還するかを選べます。</p>' : '');
+
   const hero = party?.[0];
   const allies = party?.slice(1) ?? [];
   const heroPct = hero && hero.maxHp > 0 ? Math.max(0, Math.min(100, Math.round((hero.hp / hero.maxHp) * 100))) : 100;
@@ -230,23 +557,26 @@ export function openingDistrictBoard(
     </div>
     ${allies.length ? `<div class="nc-district-vitals-allies">${allies.map(unit => `<span>${esc(unit.name)} ${unit.hp}/${unit.maxHp}</span>`).join('')}</div>` : ''}
   </div>` : '';
+
   const branchSignsHtml = isGuardhouse && board.current === 'guardhouse_courtyard' ? `<ul class="nc-district-branch-signs" data-branch-signs aria-label="各方向の気配">
     ${courtyardBranchSigns.map(sign => `<li><strong>${sign.direction}</strong><span>${sign.hint}</span></li>`).join('')}
   </ul>` : isBellTower && board.current === 'c_mid_plaza' ? `<ul class="nc-district-branch-signs" data-branch-signs aria-label="各方向の気配">
     ${bellPlazaBranchSigns.map(sign => `<li><strong>${sign.direction}</strong><span>${sign.hint}</span></li>`).join('')}
   </ul>` : '';
+
   const clueRecordTitle = isBellTower
     ? `鐘の銘板 ${board.clues.length} / ${board.requiredClues} 枚${remainingClues > 0 ? `（残り ${remainingClues} 枚）` : '（開放済み）'}`
     : `最奥への手掛かり ${board.clues.length}件`;
   const clueEmptyText = isBellTower
     ? 'まだ銘板は見つかっていません。表と裏の経路で3枚集めると頂上が開きます。'
     : 'まだ手掛かりはありません。';
+
   return `<section class="nc-district" data-district-area="${esc(board.areaId)}" aria-label="${esc(board.areaLabel)}の区画タイル">
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
       <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
     <div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>
     <div class="nc-district-grid"${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
-      <svg viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
+      <svg class="nc-district-paths" viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
     </div>
     ${vitalsHtml}
     <div class="nc-district-event" aria-live="polite">
