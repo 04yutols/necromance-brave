@@ -45,7 +45,7 @@ function drops(battles:NecromanceBattleResult[],save:NecromanceSave) {
     const owned=save.inventory.equipment?.items.find(i=>i.id===d.item.id);
     return `<details data-result-drop="${esc(d.item.id)}"><summary>${esc(d.item.name)} / ${d.autoDismantled?'所持上限で自動分解':owned?'獲得済み':'現在は所持なし'}</summary>
       ${d.autoDismantled?'<p>+'+d.colGained+' Col / 研究素材 +'+d.remnantsGained+'。通貨計に含まれます。</p>':
-        ItemComparisonComponent.readOnly(current,d.item)+(owned?go('equipment','武具を確認',d.item.id):'<p>獲得時の記録です。再取得は行いません。</p>')}</details>`;
+        ItemComparisonComponent.readOnly(current,d.item,save.rules.rulesetVersion)+(owned?go('equipment','武具を確認',d.item.id):'<p>獲得時の記録です。再取得は行いません。</p>')}</details>`;
   }).join(''):'<p>新規武具はありません。</p>';
 }
 export function bindingResultView(b: NecromanceBattleResult, save: NecromanceSave) {
