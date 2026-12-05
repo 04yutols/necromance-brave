@@ -30,6 +30,10 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
   await expect(target).toHaveJSProperty('tagName','BUTTON');
   const fromMap = await target.getAttribute('data-map-destination');
   if(key){await target.focus();await page.keyboard.press(key);}else await target.click();
+  if (await target.getAttribute('data-district-tile')) {
+    expect(await stored(page)).toEqual(before);
+    await activate(page.locator(`[data-district-confirm="${id}"]`));
+  }
   if (fromMap) {
     const departure = page.getByRole('button', { name: 'エリアに入る', exact: true });
     if (key) await departure.press(key);

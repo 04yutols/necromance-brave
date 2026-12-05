@@ -291,7 +291,7 @@ function renderEntry() {
     </main>`;
 }
 
-function render(preserveFocus = false) {
+function render(preserveFocus = false, selectedDistrictTile?: string) {
   const oldRoster = preserveFocus && tab === 'roster' ? root.querySelector('[data-screen="roster"]') : null;
   const growthView = preserveFocus && tab === 'prep' && values.prepCategory === 'link' ? root.querySelector('.nc-link-growth') : null;
   const stageScroll = (oldRoster ?? growthView)?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
@@ -321,7 +321,7 @@ function render(preserveFocus = false) {
     playback.attachSword(root, current);
   } else {
     delete root.dataset.openingEntry;
-    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot);
+    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot, selectedDistrictTile);
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -920,8 +920,38 @@ function travelDetail(current: NecromanceSave, id: string) {
       `<button type="button" data-confirm-route="${esc(choice.id)}">${esc(label)}</button>`}` };
 }
 
+function showDistrictSelection(selected?: string, focusTile?: string) {
+  const stageScroll = root.querySelector<HTMLElement>('[data-opening-stage]')?.scrollTop;
+  render(false, selected);
+  const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
+  if (stage && stageScroll !== undefined) stage.scrollTop = stageScroll;
+  const card = root.querySelector<HTMLElement>('.nc-district-step');
+  if (card) {
+    card.querySelector('button')?.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'nearest' });
+  } else if (focusTile) {
+    root.querySelector<HTMLElement>(`[data-district-tile="${CSS.escape(focusTile)}"]`)?.focus({ preventScroll: true });
+  }
+}
+
 root.addEventListener('click', event => {
-  if (busy) return;
+  if (busy || finishingHit) return;
+  const hit = event.target instanceof Element ? event.target : null;
+  const grid = hit?.closest('[data-district-interactive="true"]');
+  if (grid && !detailSheet && !worldSheet && !forgeSheet && !save?.world?.manualPause) {
+    const tile = hit?.closest<HTMLButtonElement>('button[data-district-tile]');
+    const selected = grid.querySelector<HTMLElement>('[data-district-tile][aria-pressed="true"]')?.dataset.districtTile;
+    if (tile && !tile.disabled) {
+      const id = tile.dataset.districtTile;
+      const clear = tile.dataset.state === 'current' || (id === selected && !grid.querySelector('.nc-district-step'));
+      showDistrictSelection(clear ? undefined : id, id);
+      return;
+    }
+    if (selected && (hit?.closest('[data-district-cancel]') || !hit?.closest('button, .nc-district-step'))) {
+      showDistrictSelection(undefined, selected);
+      return;
+    }
+  }
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
   if (!target || target.disabled || finishingHit) return;
   if ('resetSave' in target.dataset && (!detailSheet || detailSheet.getElement().contains(target))) {
@@ -1138,8 +1168,10 @@ root.addEventListener('click', event => {
     render(true);
     return;
   }
-  if (target.dataset.routeChoice && tab === 'explore' && !battleActive() && !save.campaign?.active) {
-    const choice = explorationChoices(save, allowLegacyCampaign).find(item => item.id === target.dataset.routeChoice);
+  const routeChoice = target.dataset.districtConfirm ?? target.dataset.routeChoice;
+  if (routeChoice && tab === 'explore' && !battleActive() && !save.campaign?.active) {
+    if (target.hasAttribute('data-district-tile') || target.dataset.districtConfirm && save.world?.manualPause) return;
+    const choice = explorationChoices(save, allowLegacyCampaign).find(item => item.id === routeChoice);
     if (choice) void commit(choice.operation);
     return;
   }
@@ -1341,7 +1373,14 @@ root.addEventListener('click', event => {
 });
 
 root.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || busy || detailSheet || !root.querySelector('[data-battle-sheet-open="true"]')) return;
+  if (event.key !== 'Escape' || busy || detailSheet || worldSheet || forgeSheet) return;
+  const selected = root.querySelector<HTMLElement>('[data-district-tile][aria-pressed="true"]');
+  if (selected) {
+    event.preventDefault();
+    showDistrictSelection(undefined, selected.dataset.districtTile);
+    return;
+  }
+  if (!root.querySelector('[data-battle-sheet-open="true"]')) return;
   event.preventDefault();
   closeBattleControls();
 });

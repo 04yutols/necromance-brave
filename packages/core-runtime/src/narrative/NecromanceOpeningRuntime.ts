@@ -118,10 +118,11 @@ type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { k
   tuning?: OpeningEncounterTuning, rewardXp?: number, enemyTarget?: NecromanceEnemyTargetRef) => void;
 const isLegacyPreMonsterVarietySave = (s: NecromanceSave) =>
   !hasNecromanceMonsterVarietyVersion(s.rules.rulesetVersion);
+const openingEncounterForSave = (s: NecromanceSave, definitionId: string) =>
+  isLegacyPreMonsterVarietySave(s) ? openingEncounterDefinitionForLegacy(definitionId) : openingEncounterDefinition(definitionId);
+
 function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, definitionId: string, allowGuardianRepeat = false) {
-  const definition = isLegacyPreMonsterVarietySave(s)
-    ? openingEncounterDefinitionForLegacy(definitionId)
-    : openingEncounterDefinition(definitionId);
+  const definition = openingEncounterForSave(s, definitionId);
   const enemyTarget = enemyTargetFromEncounterRef(definition);
   const bellTrial = isBellTowerMidbossEncounterId(definitionId);
   if (!bellTrial && definition.siteId !== s.expedition.siteId) fail('WRONG_STORY_LOCATION');
@@ -540,6 +541,7 @@ type StandardAreaTile = {
   x: number;
   next: readonly string[];
   grantsClue?: string;
+  requiredBattle?: boolean;
   grantsKey?: string;
   unlockCondition?: StandardAreaTileUnlock;
 };
@@ -998,6 +1000,35 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
   }
 }
 
+function boardStepPreview(
+  s: NecromanceSave,
+  kind: OpeningBoardEventKind,
+  event: OpeningDistrictEvent | undefined,
+  encounterId: string | undefined,
+  uncollectedClue: boolean,
+  supply: StandardAreaSupplyMap[string],
+  requiredBattle = false,
+) {
+  const encounter = encounterId ? openingEncounterForSave(s, encounterId) : undefined;
+  const enemy = encounter && NecromanceExecutionRules.resolveEnemyTarget(enemyTargetFromEncounterRef(encounter), s.rules.rulesetVersion);
+  return {
+    kind,
+    hint: event && event.kind !== 'BATTLE' ? event.label : undefined,
+    enemyName: enemy ? enemy.label : undefined,
+    elite: encounter?.rank === 'ELITE',
+    requiredBattle,
+    uncollectedClue,
+    supply,
+  };
+}
+
+function selectedStepPreview(
+  s: NecromanceSave, selected: string | undefined, next: readonly string[],
+  resolve: (id: string) => ReturnType<typeof boardStepPreview>,
+) {
+  return selected && !s.world?.manualPause && next.includes(selected) ? resolve(selected) : undefined;
+}
+
 function projectStandardAreaBoard(
   s: NecromanceSave,
   rules: StandardAreaRules,
@@ -1013,6 +1044,7 @@ function projectStandardAreaBoard(
     lastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
     lastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
   },
+  previewTileId?: string,
 ) {
   const current = areaHistory.path.at(-1);
   const blocked = s.combat && (s.combat.phase !== 'SETTLED' || s.combat.outcome === 'RETREAT') ||
@@ -1045,6 +1077,12 @@ function projectStandardAreaBoard(
     unlocked, requiredClues, unitedFlow: true, cleared: areaHistory.cleared,
     allClues: requiredClues > 0 && heldClues.size >= requiredClues, clues, keys,
     clue, keyFound,
+    ...(previewTileId ? { stepPreview: selectedStepPreview(s, previewTileId, next, id => {
+      const tile = rules.tiles[id], event = rules.events[id];
+      return boardStepPreview(s, standardAreaKind(rules, id, event), event,
+        event?.kind === 'BATTLE' ? event.encounterId : undefined,
+        Boolean(tile.grantsClue && !heldClues.has(tile.grantsClue)), rules.supplies[id], tile.requiredBattle);
+    }) } : {}),
     observation: discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
     supplies: Boolean(supply),
     ...(supply ? { pickup: { item: supply.payload.item === 'MEDICINE' ? 'MEDICINE' : 'REMNANT', quantity: Number(supply.payload.quantity) } as const } : {}),
@@ -1066,32 +1104,32 @@ function projectStandardAreaBoard(
   };
 }
 
-export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: OpeningBalanceCandidate) {
+export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: OpeningBalanceCandidate, previewTileId?: string) {
   if (s.campaign?.active) return undefined;
   const history = openingBoardHistory(s);
   if (history.activeArea === 'OLD_SLUICE') {
     const boardVersion = history.sluice.boardVersion;
-    return projectStandardAreaBoard(s, sluiceRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.sluice);
+    return projectStandardAreaBoard(s, sluiceRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.sluice, previewTileId);
   }
   if (history.activeArea === 'OLD_TOWN_GUARDHOUSE') {
     const boardVersion = history.guardhouse.boardVersion;
-    return projectStandardAreaBoard(s, guardhouseRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.guardhouse);
+    return projectStandardAreaBoard(s, guardhouseRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.guardhouse, previewTileId);
   }
   if (history.activeArea === 'BELL_TOWER_RUINS') {
     const boardVersion = history.bellTower.boardVersion;
-    return projectStandardAreaBoard(s, bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.bellTower);
+    return projectStandardAreaBoard(s, bellTowerRules(boardVersion, isLegacyPreMonsterVarietySave(s)), boardVersion, history.bellTower, previewTileId);
   }
   if (history.activeArea === 'COLLAPSED_BARRACKS') {
     const boardVersion = history.collapsedBarracks.boardVersion;
-    return projectStandardAreaBoard(s, collapsedBarracksRules(boardVersion), boardVersion, history.collapsedBarracks);
+    return projectStandardAreaBoard(s, collapsedBarracksRules(boardVersion), boardVersion, history.collapsedBarracks, previewTileId);
   }
   if (history.activeArea === 'INNER_OSSUARY') {
     const boardVersion = history.innerOssuary.boardVersion;
-    return projectStandardAreaBoard(s, innerOssuaryRules(boardVersion), boardVersion, history.innerOssuary);
+    return projectStandardAreaBoard(s, innerOssuaryRules(boardVersion), boardVersion, history.innerOssuary, previewTileId);
   }
   if (history.activeArea === 'EXECUTION_HALL') {
     const boardVersion = history.executionHall.boardVersion;
-    return projectStandardAreaBoard(s, executionHallRules(boardVersion), boardVersion, history.executionHall);
+    return projectStandardAreaBoard(s, executionHallRules(boardVersion), boardVersion, history.executionHall, previewTileId);
   }
   if (!hasOpeningBoard(s)) return undefined;
   const current = history.path.at(-1);
@@ -1120,6 +1158,18 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
     ...(growthGate ? { growthGate } : {}),
     allClues: history.clues.size === totalClues, clues: [...history.clues].map(id => openingBoardTiles[id].clue!),
     keys: [] as string[], clue, keyFound: undefined as string | undefined,
+    ...(previewTileId ? { stepPreview: selectedStepPreview(s, previewTileId, next, selected => {
+      const id = selected as OpeningBoardTileId;
+      const event = boardEvent(history, id, persistent);
+      const request = requestByTile.get(id);
+      const encounterId = id === 'wolf' ? (known(s, 'NBO_BODY_DECIDED') ? 'NBO_ENCOUNTER_WOLF_REVISIT' : 'NBO_ENCOUNTER_FIRST')
+        : id === 'deepest' ? 'NBO_ENCOUNTER_GUARDIAN' : request?.encounter.id ?? (event?.kind === 'BATTLE' ? event.encounterId : undefined);
+      const seen = history.seen.has(id + ':' + boardObservation(id, event));
+      const supply = persistent ? discoverySupplies[id] :
+        event?.kind === 'SUPPLIES' && !seen ? { item: 'REMNANT' as const, quantity: necromanceOpeningBoardRules.firstSupplyRemnants } : undefined;
+      return boardStepPreview(s, boardKind(id, event), event, encounterId,
+        Boolean(openingBoardTiles[id].clue && !history.clues.has(id)), supply, id === 'wolf');
+    }) } : {}),
     observation: request && history.completed.has(request.id) ? request.completionText :
       discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
     supplies: Boolean(supply),

@@ -23,6 +23,35 @@ test('normal opening uses the district board and shows both conditions for the d
   await expect(gate).toHaveAccessibleName(/未開拓の区画/);
   await expect(board.locator('[data-district-tile="exit"]')).toHaveText('?');
   await expect(board.locator('[data-district-tile="deepest"]')).toHaveCount(0);
+  const refuge = board.locator('[data-district-tile="refuge"]');
+  const beforePreview = await raw(page);
+  await refuge.click();
+  await expect(board.locator('.nc-district-distance')).toHaveText('あと2マス');
+  await expect(board.locator('[data-preview-edge]')).toHaveCount(2);
+  await expect(refuge).toHaveText('?');
+  await expect(gate).toHaveText('?');
+  await refuge.click();
+  await expect(board.locator('.nc-district-distance')).toHaveCount(0);
+  await refuge.click();
+  await board.locator('[data-district-tile="canal"]').click();
+  await expect(board.locator('.nc-district-distance')).toHaveText('あと3マス');
+  await board.locator('[aria-current="location"]').click();
+  await expect(board.locator('.nc-district-distance')).toHaveCount(0);
+  await refuge.click();
+  await board.locator('.nc-district-grid').click({ position: { x: 3, y: 3 } });
+  await expect(board.locator('.nc-district-distance')).toHaveCount(0);
+  await refuge.click();
+  await gate.press('Enter');
+  await expect(board.locator('.nc-district-distance')).toHaveCount(0);
+  await expect(gate).toHaveAccessibleName(/未開拓の区画/);
+  await expect(gate).toHaveAttribute('aria-pressed', 'true');
+  const card = board.getByRole('region', { name: '崩れた門' });
+  await expect(card).toContainText('通過に必要な戦闘');
+  await expect(card.getByRole('button', { name: '進む', exact: true })).toBeFocused();
+  await card.getByRole('button', { name: 'やめる', exact: true }).click();
+  await expect(card).toHaveCount(0);
+  await expect(gate).toBeFocused();
+  expect(await raw(page)).toEqual(beforePreview);
   const wolf = async () => {
     const saved = await route(page, 'board-wolf');
     expect(saved.combat?.phase).toBe('WAITING_INPUT');
@@ -1416,6 +1445,12 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   await expect(bellBoard.locator('[data-route-choice="board-c_boss"]')).toHaveCount(0);
   await expect(bellBoard.locator('[data-district-tile="c_boss"]')).toHaveAttribute('data-district-locked', 'true');
   await expect(bellBoard.locator('[data-route-choice="board-c_exit"]')).toBeVisible();
+
+  await bellBoard.locator('[data-district-tile="c_boss"]').click();
+  const seal = bellBoard.locator('.nc-district-step');
+  await expect(seal).toContainText('2 / 3');
+  await expect(seal.locator('[data-district-confirm]')).toHaveCount(0);
+  await seal.getByRole('button', { name: 'やめる', exact: true }).click();
 
   // Verify board layout at 390px and 320px (zero overflow, zero tile overlap)
   await checkBoardBounds(bellBoard);

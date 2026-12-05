@@ -47,6 +47,10 @@ export async function routeCommitSelector(page: Page, id: string) {
   const routeId = boardAliases[id] && await page.locator('[data-exploration-mode="district-board"]').count() ? boardAliases[id] : id;
   const selector = `[data-route-choice="${routeId}"]`;
   const target = page.locator(selector);
+  if (await target.getAttribute('data-district-tile')) {
+    await target.click();
+    return `[data-district-confirm="${routeId}"]`;
+  }
   if (await target.getAttribute('data-map-destination')) {
     await target.click();
     return mapDeparture;
