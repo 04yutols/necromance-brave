@@ -1,4 +1,5 @@
 import { NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
+import type { NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -7,11 +8,12 @@ import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
-import { nav, openingView, tabs } from './OpeningView.js';
+import { nav, navTabs, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
-import { worldPanel } from './WorldPanel.js';
+import { worldPanel, worldPanelTitle } from './WorldPanel.js';
+import type { WorldPanelView } from './WorldPanel.js';
 import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSize } from './PreparationViews.js';
 import type { ForgeOperation } from './PreparationViews.js';
 import {scenerySvg} from './OpeningScenery.js';
@@ -73,9 +75,32 @@ let automaticTurnDelay = standardTurnDelay;
 let commands = new Map<string, Operation>();
 let currentPrimaryAction: PrimaryAction | undefined;
 let detailSheet: BottomSheetComponent | undefined;
-let worldSheet: { sheet: BottomSheetComponent; source: string; confirmed: Map<string, Operation> } | undefined;
+let worldSheet: { sheet: BottomSheetComponent; source: string; viewMode: WorldPanelView; confirmed: Map<string, Operation> } | undefined;
 let forgeSheet: { sheet: BottomSheetComponent; operation: ForgeOperation } | undefined;
+let highlightedEquipSlot: NecromanceEquipmentSlot | undefined;
+let highlightEquipTimer: number | undefined;
 let storyReturn: { tab: Tab; position: ReturnType<typeof stagePosition> } | undefined;
+
+function clearHighlightedEquipSlot() {
+  window.clearTimeout(highlightEquipTimer);
+  highlightEquipTimer = undefined;
+  highlightedEquipSlot = undefined;
+}
+
+function flashEquippedSlot(slot: NecromanceEquipmentSlot) {
+  clearHighlightedEquipSlot();
+  highlightedEquipSlot = slot;
+  highlightEquipTimer = window.setTimeout(() => {
+    highlightedEquipSlot = undefined;
+    highlightEquipTimer = undefined;
+    const el = root.querySelector<HTMLElement>(`[data-gear-open-slot="${slot}"][data-just-equipped]`);
+    if (el) {
+      delete el.dataset.justEquipped;
+      el.classList.remove('is-just-equipped');
+      el.querySelector('.nc-slot-equipped-flash')?.remove();
+    }
+  }, 2800);
+}
 const battleActive = () => save?.combat && save.combat.phase !== 'SETTLED';
 
 const readerStorageKey = 'necromance-opening-reader';
@@ -273,7 +298,7 @@ function render(preserveFocus = false) {
   const focused = document.activeElement;
   const rosterActionId = oldRoster && focused instanceof HTMLElement && focused.dataset.rosterAction ? focused.dataset.actorId : undefined;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'mapRegion', 'slotSwitch', 'rosterPage', 'rosterInspect'].find(key => focused.dataset[key]) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'mapRegion', 'gearMode', 'gearOpenSlot', 'gearSelectItem', 'shopSlot', 'rosterPage', 'rosterInspect'].find(key => focused.dataset[key]) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
@@ -296,7 +321,7 @@ function render(preserveFocus = false) {
     playback.attachSword(root, current);
   } else {
     delete root.dataset.openingEntry;
-    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign);
+    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot);
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -307,7 +332,7 @@ function render(preserveFocus = false) {
       primaryHtml = `<div class="nb-primary-action-deck"><button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     root.innerHTML = frame(view.html,
-      `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(tabs).map(([id, title]) =>
+      `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
         nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id)).join('')}</nav>`);
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
@@ -556,20 +581,44 @@ async function commit(operation?: Operation) {
         values.journeyResult = journey?.id ?? '';
       } else if (returned) tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
-      if(operation.kind==='UPGRADE_EXECUTION'&&hasNecromanceEquipmentSystem(operation.rulesetVersion)&&!before.inventory.equipment){
-        tab='prep';values.prepCategory=values.prepCategory === 'forge' || values.prepCategory === 'shop' ? values.prepCategory : 'equipment';notice='切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
+      if (operation.kind === 'UPGRADE_EXECUTION' && hasNecromanceEquipmentSystem(operation.rulesetVersion) && !before.inventory.equipment) {
+        tab = 'prep';
+        values.prepCategory = 'equipment';
+        values.gearMode = values.gearMode === 'forge' || values.gearMode === 'shop' ? values.gearMode : 'equip';
+        values.gearView = 'silhouette';
+        delete values.gearSelectedItem;
+        notice = '切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
       }
       else if (operation.kind === 'BUY_ITEM') {
         const eq = save.inventory.equipment;
         const bought = eq?.items.at(-1);
-        notice = bought
-          ? `${bought.name}を購入しました（所持 ${eq!.items.length}/${necromanceEquipmentTuning.maxInventoryItems}点）。装備画面で装着できます。`
-          : '武具を購入しました。装備画面で装着できます。';
+        if (bought) {
+          values.lastBoughtItemId = bought.id;
+          notice = `${bought.name}を購入しました（所持品 ${eq!.items.length}/${necromanceEquipmentTuning.maxInventoryItems}枠）。`;
+        } else {
+          notice = '武具を購入しました。';
+        }
       }
       else if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
-      else if (operation.kind === 'EQUIP_ITEM') notice = '装備を変更しました。';
-      else if (operation.kind === 'DISMANTLE_ITEM') values.forgeItem = '';
+      else if (operation.kind === 'EQUIP_ITEM') {
+        const equippedItem = save.inventory.equipment?.items.find(i => i.id === operation.itemId);
+        values.gearView = 'silhouette';
+        delete values.gearSelectedItem;
+        if (equippedItem) flashEquippedSlot(equippedItem.slot);
+        notice = equippedItem ? `${equippedItem.name}を装着しました。` : '装備を変更しました。';
+      }
+      else if (operation.kind === 'UPGRADE_ITEM') {
+        const prevItem = before.inventory.equipment?.items.find(i => i.id === operation.itemId);
+        const nextItem = save.inventory.equipment?.items.find(i => i.id === operation.itemId);
+        const rebuilt = prevItem?.equipmentClass === 'WORN' && nextItem?.equipmentClass === 'SHOP';
+        notice = nextItem
+          ? (rebuilt ? `${nextItem.name}へ作り直しました。` : `${nextItem.name}を +${nextItem.plusLevel} に強化しました。`)
+          : '武具を強化しました。';
+      }
+      else if (operation.kind === 'DISMANTLE_ITEM') {
+        delete values.gearSelectedItem;
+      }
       else if (tab === 'roster' && operation.kind === 'PREPARE') {
         const added = save.ownership.deployedIds.find(id => !before.ownership.deployedIds.includes(id));
         const removed = before.ownership.deployedIds.find(id => !save!.ownership.deployedIds.includes(id));
@@ -690,26 +739,43 @@ async function confirmForge(before: NecromanceSave, { sheet, operation }: NonNul
   const position = stagePosition();
   sheet.lock();
   if (!await commit(operation) || !save) return;
-  const selector = operation.kind === 'DISMANTLE_ITEM' ? '[data-select="forgeItem"]' : '[data-forge-action="UPGRADE_ITEM"]';
-  const opener = restoreStage<HTMLElement>(position, selector);
+  const selector = operation.kind === 'DISMANTLE_ITEM'
+    ? '[data-gear-back]'
+    : root.querySelector('[data-forge-action="UPGRADE_ITEM"]')
+      ? '[data-forge-action="UPGRADE_ITEM"]'
+      : '[data-run="forge-upgrade"]';
+  const opener = restoreStage<HTMLElement>(position, selector) ?? root.querySelector<HTMLElement>('[data-gear-back]') ?? root.querySelector<HTMLElement>('h1');
   if (!opener) return;
   opener.scrollIntoView({ block: 'nearest' });
   const result = forgeResult(before, save, operation);
   openDetail(opener, result.title, result.contentHtml);
 }
 
-function openWorldPanel(opener: HTMLButtonElement, result = '') {
-  if (!save?.world || !opener.dataset.openWorld) return;
-  const { html, confirmed } = worldPanel(save, undefined, result);
-  const sheet = openDetail(opener, '補給隊・世界時間', html);
-  worldSheet = { sheet, source: opener.dataset.openWorld, confirmed };
+function openWorldPanel(opener: HTMLButtonElement, result = '', viewMode: WorldPanelView = 'summary') {
+  const source = opener.dataset.openWorld ?? opener.dataset.openWorldReport ?? opener.dataset.openWorldShop;
+  if (!save?.world || !source) return;
+  const { html, confirmed } = worldPanel(save, undefined, result, viewMode);
+  const sheet = openDetail(opener, worldPanelTitle(viewMode), html);
+  worldSheet = { sheet, source, viewMode, confirmed };
 }
 
 async function handleWorldPanel(target: HTMLButtonElement, panel: NonNullable<typeof worldSheet>) {
   if (!save?.world) return;
+  const nextView = target.dataset.worldView as WorldPanelView | undefined;
+  if (nextView === 'summary' || nextView === 'report' || nextView === 'shop') {
+    panel.viewMode = nextView;
+    const { html, confirmed } = worldPanel(save, undefined, '', nextView);
+    panel.confirmed = confirmed;
+    const titleEl = panel.sheet.getElement().querySelector<HTMLElement>('.nb-sheet-title');
+    if (titleEl) titleEl.textContent = worldPanelTitle(nextView);
+    panel.sheet.setContent(html);
+    const body = panel.sheet.getElement().querySelector<HTMLElement>('.nb-sheet-body');
+    if (body) body.scrollTop = 0;
+    return;
+  }
   const selected = target.dataset.worldChoice;
   if (selected || 'worldBack' in target.dataset) {
-    const { html, confirmed } = worldPanel(save, selected);
+    const { html, confirmed } = worldPanel(save, selected, '', panel.viewMode);
     panel.confirmed = confirmed;
     panel.sheet.setContent(html);
     const body = panel.sheet.getElement().querySelector<HTMLElement>('.nb-sheet-body');
@@ -721,10 +787,16 @@ async function handleWorldPanel(target: HTMLButtonElement, panel: NonNullable<ty
   const operation = panel.confirmed.get(target.dataset.worldCommit ?? '');
   if (!operation) return;
   const position = stagePosition();
+  const prevViewMode = panel.viewMode;
   await commit(operation);
   if (entryState !== 'ready' || !save.world) return;
-  const opener = restoreStage(position, `[data-open-world="${CSS.escape(panel.source)}"]`);
-  if (opener) openWorldPanel(opener, notice);
+  const openerSelector = prevViewMode === 'report'
+    ? `[data-open-world-report="${CSS.escape(panel.source)}"], [data-open-world="${CSS.escape(panel.source)}"]`
+    : prevViewMode === 'shop'
+      ? `[data-open-world-shop="${CSS.escape(panel.source)}"], [data-open-world="${CSS.escape(panel.source)}"]`
+      : `[data-open-world="${CSS.escape(panel.source)}"]`;
+  const opener = restoreStage(position, openerSelector);
+  if (opener) openWorldPanel(opener, notice, prevViewMode);
 }
 
 function stagePosition() {
@@ -896,7 +968,9 @@ root.addEventListener('click', event => {
     return;
   }
   if ('sessionSettings' in target.dataset) { void openSessionSettings(); return; }
-  if (target.dataset.openWorld) { void openWorldPanel(target); return; }
+  if (target.dataset.openWorldReport) { openWorldPanel(target, '', 'report'); return; }
+  if (target.dataset.openWorldShop) { openWorldPanel(target, '', 'shop'); return; }
+  if (target.dataset.openWorld) { openWorldPanel(target, '', 'summary'); return; }
   if (target.dataset.forgeAction) { openForgePanel(save, target); return; }
   if ('storyJournal' in target.dataset) {
     tab = 'quests';
@@ -964,7 +1038,14 @@ root.addEventListener('click', event => {
       tab = preparation === 'roster' ? 'roster' : 'prep';
       values.returnToMap = '1';
       delete values.prepReturnToResult;
-      if (tab === 'prep') values.prepCategory = preparation === 'growth' ? 'growth' : 'equipment';
+      if (tab === 'prep') {
+        values.prepCategory = preparation === 'growth' ? 'growth' : 'equipment';
+        if (values.prepCategory === 'equipment') {
+          values.gearMode = 'equip';
+          values.gearView = 'silhouette';
+          delete values.gearSelectedItem;
+        }
+      }
       notice = '';
       render(true);
       return;
@@ -994,8 +1075,10 @@ root.addEventListener('click', event => {
     if (go !== 'explore' && go !== 'home' && tab === 'quests' && values.questCategory === 'results') values.prepReturnToResult = '1';
     if (go === 'home') {
       tab = 'home';
+      delete values.questCategory;
     } else if(go==='explore'){
       tab='explore';
+      delete values.questCategory;
       if ('journeyContinue' in target.dataset) {
         values.mapRegion = allowLegacyCampaign && save.campaign
           ? (campaignMapRegion(save.campaign.connectedThrough)?.id ?? openingRegionId)
@@ -1008,9 +1091,19 @@ root.addEventListener('click', event => {
       tab='roster';values.rosterCategory='all';values.rosterPage='0';
       if(target.dataset.resultItem)selectRosterIndividual(save,target.dataset.resultItem,true);
     }else {
-      tab='prep';values.prepCategory=go;
-      const item=save.inventory.equipment?.items.find(i=>i.id===target.dataset.resultItem);
-      if(go==='equipment'&&item){values.equipmentSlot=item.slot;values.forgeItem=item.id;}
+      tab='prep';values.prepCategory=go === 'forge' || go === 'shop' ? 'equipment' : go;
+      if (go === 'equipment' || go === 'forge' || go === 'shop') {
+        values.gearMode = go === 'forge' || go === 'shop' ? go : 'equip';
+        const item = save.inventory.equipment?.items.find(i => i.id === target.dataset.resultItem);
+        if (item) {
+          values.gearView = 'slot';
+          values.equipmentSlot = item.slot;
+          values.gearSelectedItem = item.id;
+        } else {
+          values.gearView = 'silhouette';
+          delete values.gearSelectedItem;
+        }
+      }
     }
     render(true);if(go==='individual')focusRosterDetail();return;
   }
@@ -1052,13 +1145,43 @@ root.addEventListener('click', event => {
   }
   if (target.dataset.tab && Object.hasOwn(tabs, target.dataset.tab)) {
     const previousTab = tab;
-    tab = target.dataset.tab as Tab;
-    if (tab === 'prep') {
-      values.prepCategory = target.dataset.prepCategory || 'directory';
-      if (previousTab !== 'prep') delete values.prepReturnToResult;
-    } else delete values.prepReturnToResult;
-    if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
-    if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
+    const requestedTab = target.dataset.tab as Tab;
+    const requestedCategory = target.dataset.prepCategory;
+    if (requestedTab === 'prep' && (!requestedCategory || requestedCategory === 'directory')) {
+      tab = 'home';
+      delete values.prepReturnToResult;
+      delete values.returnToMap;
+    } else {
+      tab = requestedTab;
+      if (tab === 'prep') {
+        if (requestedCategory === 'forge' || requestedCategory === 'shop') {
+          values.prepCategory = 'equipment';
+          values.gearMode = requestedCategory;
+          values.gearView = 'silhouette';
+          delete values.gearSelectedItem;
+          delete values.lastBoughtItemId;
+        } else if (requestedCategory === 'equipment') {
+          values.prepCategory = 'equipment';
+          if (previousTab !== 'prep') {
+            values.gearMode = 'equip';
+            values.gearView = 'silhouette';
+            delete values.gearSelectedItem;
+            delete values.lastBoughtItemId;
+          }
+        } else {
+          values.prepCategory = requestedCategory!;
+        }
+        if (previousTab !== 'prep') delete values.prepReturnToResult;
+      } else {
+        delete values.prepReturnToResult;
+      }
+      if (tab === 'quests' && previousTab !== 'quests') {
+        values.questCategory = 'goal';
+      }
+      if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
+      if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
+    }
+    clearHighlightedEquipSlot();
     notice = '';
     render(true);
     root.querySelector<HTMLElement>('h1')?.focus({preventScroll:true});
@@ -1116,11 +1239,51 @@ root.addEventListener('click', event => {
       return;
     }
   }
-  if (target.dataset.slotSwitch) {
-    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(slot => slot === target.dataset.slotSwitch);
-    if (!slot || slot === values.equipmentSlot) return;
+  if (target.dataset.gearMode) {
+    const mode = target.dataset.gearMode;
+    if (mode === 'equip' || mode === 'forge' || mode === 'shop') {
+      values.gearMode = mode;
+      values.gearView = 'silhouette';
+      delete values.gearSelectedItem;
+      delete values.lastBoughtItemId;
+      clearHighlightedEquipSlot();
+      notice = '';
+      render(true);
+    }
+    return;
+  }
+  if (target.dataset.gearOpenSlot) {
+    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(s => s === target.dataset.gearOpenSlot);
+    if (!slot) return;
     values.equipmentSlot = slot;
-    delete values.forgeItem;
+    values.gearView = 'slot';
+    delete values.gearSelectedItem;
+    clearHighlightedEquipSlot();
+    notice = '';
+    render(true);
+    return;
+  }
+  if ('gearBack' in target.dataset) {
+    values.gearView = 'silhouette';
+    delete values.gearSelectedItem;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.gearSelectItem) {
+    values.gearSelectedItem = target.dataset.gearSelectItem;
+    render(true);
+    return;
+  }
+  if (target.dataset.gearGotoEquip) {
+    const itemId = target.dataset.gearGotoEquip;
+    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(s => s === target.dataset.gearGotoSlot);
+    values.gearMode = 'equip';
+    values.gearView = 'slot';
+    if (slot) values.equipmentSlot = slot;
+    values.gearSelectedItem = itemId;
+    delete values.lastBoughtItemId;
+    notice = '';
     render(true);
     return;
   }

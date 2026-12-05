@@ -1,5 +1,17 @@
 import {uiEscape as esc} from '../../UIPrimitives.js';
 import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
+import {
+  EQUIPMENT_RARITY_LABELS,
+  areEquipmentPassivesActive,
+  formatEquipmentPassiveForVersion,
+} from '../EquipmentPresentation.js';
+
+const legacyRarityLabels: Record<'common' | 'rare' | 'relic' | 'unique', string> = {
+  common: '通常',
+  rare: 'レア',
+  relic: 'エピック',
+  unique: 'ユニーク',
+};
 
 /**
  * Necromance Brave - Loot & Equipment Comparison Component
@@ -43,10 +55,16 @@ export interface ItemComparisonOptions {
 
 export class ItemComparisonComponent {
   /** A committed item is already owned. This view offers no grant or field equip. */
-  static readOnly(current:NecromanceEquipmentItem|undefined,candidate:NecromanceEquipmentItem) {
-    const rows=[['maxHp','HP'],['patk','物理攻撃'],['pdef','物理防御'],['matk','術式攻撃'],['mdef','術式防御'],['agi','速度']] as const;
-    return `<section class="nc-item-comparison" aria-label="獲得武具の比較"><h3>${esc(candidate.name)}</h3>
+  static readOnly(current:NecromanceEquipmentItem|undefined,candidate:NecromanceEquipmentItem,rulesetVersion?:string) {
+    const rows=[['maxHp','HP'],['patk','物理攻撃'],['pdef','物理防御'],['matk','術式攻撃'],['mdef','術式防御'],['agi','素早さ']] as const;
+    const rarityLabel = EQUIPMENT_RARITY_LABELS[candidate.rarity];
+    const passivesActive = Boolean(rulesetVersion && areEquipmentPassivesActive(rulesetVersion));
+    const passiveLine = candidate.signaturePassive
+      ? `<p data-gear-passive="${candidate.signaturePassive}" data-gear-passive-active="${passivesActive}">固有特性：${esc(formatEquipmentPassiveForVersion(candidate.signaturePassive, rulesetVersion))}</p>`
+      : '';
+    return `<section class="nc-item-comparison" aria-label="獲得武具の比較"><h3>${esc(candidate.name)} <span class="nc-rarity-badge" data-rarity="${candidate.rarity}">${rarityLabel}</span></h3>
       <p>現在装着：${esc(current?.name??'装着なし')} / 武具単体の能力を比較します。</p>
+      ${passiveLine}
       <table><thead><tr><th>能力</th><th>現在装着</th><th>獲得時</th></tr></thead><tbody>${rows.map(([key,label])=>
         `<tr><th scope="row">${label}</th><td>${current?.stats[key]??'—'}</td><td>${candidate.stats[key]}</td></tr>`).join('')}</tbody></table>
       <p>装着・強化・分解は、安全点の武具画面で確認できます。</p></section>`;
@@ -91,7 +109,7 @@ export class ItemComparisonComponent {
           <header class="nb-comp-header">
             <span class="nb-comp-tag">現在装備</span>
             <h3 class="nb-comp-name">${currentEquip.name}</h3>
-            <span class="nb-comp-rarity rarity-${currentEquip.rarity}">${currentEquip.rarity.toUpperCase()}</span>
+            <span class="nb-comp-rarity rarity-${currentEquip.rarity}">${legacyRarityLabels[currentEquip.rarity]}</span>
           </header>
           <div class="nb-comp-stats">
             ${currentEquip.stats.map(s => `
@@ -109,7 +127,7 @@ export class ItemComparisonComponent {
           <header class="nb-comp-header">
             <span class="nb-comp-tag is-highlight">新規ドロップ</span>
             <h3 class="nb-comp-name">${newDrop.name}</h3>
-            <span class="nb-comp-rarity rarity-${newDrop.rarity}">${newDrop.rarity.toUpperCase()}</span>
+            <span class="nb-comp-rarity rarity-${newDrop.rarity}">${legacyRarityLabels[newDrop.rarity]}</span>
           </header>
           <div class="nb-comp-stats">
             ${newDrop.stats.map(s => {
