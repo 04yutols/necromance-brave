@@ -1,10 +1,11 @@
 import { NecromanceSupplyRules } from '@necromance/cardinal-engine';
-import type { getNecromanceOpeningBoard } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../../UIPrimitives.js';
 import { MIST_CLOUD_URL } from '../art/mistCloudData.js';
+import { isVisitedBoardTile, planDistrictAutoWalk, previewDistrictRoute } from './OpeningDistrictAutoWalk.js';
+import type { DistrictAutoWalkView, DistrictBoard, DistrictBoardTile } from './OpeningDistrictAutoWalk.js';
 
-type Board = NonNullable<ReturnType<typeof getNecromanceOpeningBoard>>;
-type BoardTile = Board['tiles'][number];
+type Board = DistrictBoard;
+type BoardTile = DistrictBoardTile;
 type SealStage = 'sealed' | 'unsealing' | 'shut' | 'open' | 'cleared';
 
 const MIST_CLOUD_SRC = MIST_CLOUD_URL.startsWith('data:')
@@ -301,25 +302,269 @@ function bossDoorSvg(stage: SealStage): string {
   '</svg>';
 }
 
-function previewRoute(board: Board, destination: string, tiles: ReadonlyMap<string, BoardTile>): string[] {
-  if (!board.current) return [];
-  const previous = new Map<string, string | undefined>([[board.current, undefined]]);
-  const queue = [board.current];
-  for (const id of queue) {
-    if (id === destination) {
-      const path = [id];
-      for (let parent = previous.get(id); parent !== undefined; parent = previous.get(parent)) path.push(parent);
-      return path.reverse();
+function bossMiniDoorSvg(): string {
+  return '<svg class="nc-tile-mark" data-mark="boss-door" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path class="nc-mark-body" fill-rule="evenodd" d="M4 21 V7 L8 3 H16 L20 7 V21 H16.4 V9 H7.6 V21 Z M9.2 10.6 H11.4 V20 H9.2 Z M12.6 10.6 H14.8 V20 H12.6 Z"/>' +
+    '<circle class="nc-boss-mini-seal" cx="12" cy="6.2" r="1.45"/>' +
+  '</svg>';
+}
+
+function tileXForBoard(board: Board, x: number): number {
+  const clamp = board.areaId === 'BELL_TOWER_RUINS' || board.areaId === 'COLLAPSED_BARRACKS' ||
+    board.areaId === 'INNER_OSSUARY' || board.areaId === 'EXECUTION_HALL';
+  return clamp ? Math.max(15, Math.min(85, x)) : x;
+}
+
+/**
+ * Minimap: strictly static landmarks only (entrance, exit when revealed,
+ * safe points when revealed, collected clues, and current location).
+ * Never renders enemy positions or unvisited tile kinds.
+ */
+function renderDistrictMinimap(board: Board, byId: ReadonlyMap<string, BoardTile>, maxRow: number): string {
+  const mx = (x: number) => 10 + (tileXForBoard(board, x) / 100) * 80;
+  const my = (row: number) => maxRow > 0 ? 54 - (row / maxRow) * 46 : 31;
+
+  const edges = board.tiles.flatMap(tile => tile.next.map(id => {
+    const next = byId.get(id);
+    if (!next) return '';
+    return `<line class="nc-minimap-edge" x1="${mx(tile.x).toFixed(1)}" y1="${my(tile.row).toFixed(1)}" x2="${mx(next.x).toFixed(1)}" y2="${my(next.row).toFixed(1)}"/>`;
+  })).join('');
+
+  const staticDots = board.tiles.map(tile => {
+    const cx = mx(tile.x).toFixed(1);
+    const cy = my(tile.row).toFixed(1);
+    if (tile.kind === 'ENTRY' || tile.kind === 'EXIT') {
+      return `<rect class="nc-minimap-dot-gate" x="${(mx(tile.x) - 2.3).toFixed(1)}" y="${(my(tile.row) - 2.3).toFixed(1)}" width="4.6" height="4.6" rx="0.8"/>`;
     }
-    const next = id === board.current ? board.next : tiles.get(id)?.next ?? [];
-    for (const neighbor of next) {
-      const tile = tiles.get(neighbor);
-      if (!tile || tile.locked || previous.has(neighbor)) continue;
-      previous.set(neighbor, id);
-      queue.push(neighbor);
+    if (tile.kind === 'REFUGE' || tile.kind === 'RECOVERY') {
+      return `<circle class="nc-minimap-dot-safe" cx="${cx}" cy="${cy}" r="2.6"/>`;
+    }
+    if (tile.clueKnown) {
+      const px = mx(tile.x);
+      const py = my(tile.row);
+      return `<polygon class="nc-minimap-dot-clue" points="${px.toFixed(1)},${(py - 2.8).toFixed(1)} ${(px + 2.8).toFixed(1)},${py.toFixed(1)} ${px.toFixed(1)},${(py + 2.8).toFixed(1)} ${(px - 2.8).toFixed(1)},${py.toFixed(1)}"/>`;
+    }
+    return '';
+  }).join('');
+
+  const currentTile = board.current ? byId.get(board.current) : undefined;
+  const currentDot = currentTile
+    ? `<circle class="nc-minimap-dot-current-ring" cx="${mx(currentTile.x).toFixed(1)}" cy="${my(currentTile.row).toFixed(1)}" r="4.6"/>` +
+      `<circle class="nc-minimap-dot-current" cx="${mx(currentTile.x).toFixed(1)}" cy="${my(currentTile.row).toFixed(1)}" r="2.9"/>`
+    : '';
+
+  return `<button type="button" class="nc-district-minimap" data-minimap-open aria-haspopup="dialog" aria-label="全体図を開く">` +
+    `<svg class="nc-district-minimap-svg" viewBox="0 0 100 62" aria-hidden="true">${edges}${staticDots}${currentDot}</svg>` +
+    `<span class="nc-district-minimap-label">全体図</span>` +
+  `</button>`;
+}
+
+type FullMapStaticKind = 'entry' | 'exit' | 'safe' | 'clue' | 'boss' | 'visited' | 'unknown';
+
+interface FullMapTilePresentation {
+  readonly staticKind: FullMapStaticKind;
+  readonly label: string;
+  readonly sub: string;
+  readonly markHtml: string;
+  readonly ariaLabel: string;
+}
+
+/**
+ * Full map ("黒曜石の見取り図"): strictly static-only content.
+ * Shows entrance, exit, safe points, found clues, boss door, and current location.
+ * Never reveals enemies, battle icons, or unvisited tile kinds/labels.
+ */
+function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean): FullMapTilePresentation {
+  const currentSuffix = tile.status === 'current' ? '、現在地' : '';
+  if (isBossTile(tile)) {
+    const stage = resolveBossSealStage(board, tile, paused);
+    const bossName = bossNameByTile[tile.id] ?? bossKindLabel(tile.id);
+    const stageText = stage === 'open' ? '開放' : stage === 'cleared' ? '突破済' : stage === 'unsealing' ? '解除中' : '封印';
+    return {
+      staticKind: 'boss',
+      label: bossName,
+      sub: stageText,
+      markHtml: bossMiniDoorSvg(),
+      ariaLabel: `${bossName}、封印の扉、${stageText}${currentSuffix}`,
+    };
+  }
+  if (tile.kind === 'UNKNOWN') {
+    const lockText = tile.locked ? '・施錠中' : '';
+    return {
+      staticKind: 'unknown',
+      label: '?',
+      sub: '',
+      markHtml: '',
+      ariaLabel: `未踏の区画${lockText}${currentSuffix}`,
+    };
+  }
+  if (tile.kind === 'ENTRY') {
+    return {
+      staticKind: 'entry',
+      label: tile.label,
+      sub: '入口',
+      markHtml: tileMarkSvg('ENTRY'),
+      ariaLabel: `${tile.label}、入口${currentSuffix}`,
+    };
+  }
+  if (tile.kind === 'EXIT') {
+    return {
+      staticKind: 'exit',
+      label: tile.label,
+      sub: '帰還',
+      markHtml: tileMarkSvg('EXIT'),
+      ariaLabel: `${tile.label}、帰還${currentSuffix}`,
+    };
+  }
+  if (tile.kind === 'REFUGE' || tile.kind === 'RECOVERY') {
+    const sub = tile.kind === 'REFUGE' ? '安全点' : '回復';
+    return {
+      staticKind: 'safe',
+      label: tile.label,
+      sub,
+      markHtml: tileMarkSvg('REFUGE'),
+      ariaLabel: `${tile.label}、${sub}${currentSuffix}`,
+    };
+  }
+  if (tile.clueKnown) {
+    return {
+      staticKind: 'clue',
+      label: tile.label,
+      sub: '手掛かり',
+      markHtml: tileMarkSvg('RECORD'),
+      ariaLabel: `${tile.label}、発見済みの手掛かり${currentSuffix}`,
+    };
+  }
+  return {
+    staticKind: 'visited',
+    label: tile.label,
+    sub: '',
+    markHtml: tileMarkSvg('QUIET'),
+    ariaLabel: `${tile.label}、踏破済み${currentSuffix}`,
+  };
+}
+
+export function openingDistrictFullMap(
+  board: Board,
+  paused: boolean,
+  selectedId?: string,
+): string {
+  const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
+  const current = board.current ? byId.get(board.current) : undefined;
+  const selected = selectedId && selectedId !== current?.id ? byId.get(selectedId) : undefined;
+  const plan = selected ? planDistrictAutoWalk(board, selected.id, byId) : undefined;
+  const maxRow = Math.max(...board.tiles.map(tile => tile.row));
+  const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
+  const tallBoard = maxRow >= 8;
+  const padY = tallBoard ? 6 : 8;
+  const fx = (x: number) => Math.max(10, Math.min(90, tileXForBoard(board, x)));
+  const fy = (row: number) => maxRow > 0 ? (100 - padY) - (row / maxRow) * (100 - padY * 2) : 50;
+
+  const route = plan?.route ?? [];
+  const routeSet = new Set(route);
+  const stopIndex = plan
+    ? (plan.canAutoWalk ? route.length - 1 : (plan.stopBeforeId ? route.indexOf(plan.stopBeforeId) : 0))
+    : -1;
+
+  const edges = board.tiles.flatMap(tile => tile.next.map(id => {
+    const next = byId.get(id);
+    if (!next) return '';
+    const routeIdx = route.indexOf(tile.id);
+    const onRoute = routeIdx >= 0 && route[routeIdx + 1] === id;
+    const edgeState = onRoute
+      ? (plan?.canAutoWalk ? 'route' : routeIdx < stopIndex ? 'visited-prefix' : 'blocked')
+      : next.locked ? 'locked' : 'base';
+    return `<line data-fullmap-edge="${edgeState}" x1="${fx(tile.x).toFixed(2)}" y1="${fy(tile.row).toFixed(2)}" x2="${fx(next.x).toFixed(2)}" y2="${fy(next.row).toFixed(2)}"/>`;
+  })).join('');
+
+  const nodes = board.tiles.map(tile => {
+    const info = fullMapTilePresentation(board, tile, paused);
+    const isCurrent = tile.status === 'current';
+    const isSelected = selected?.id === tile.id;
+    const isStopPoint = Boolean(plan && !plan.canAutoWalk && plan.stopBeforeId === tile.id);
+    const onRoute = routeSet.has(tile.id);
+    const visited = isVisitedBoardTile(tile);
+    const nodeRouteState = !onRoute ? '' : plan?.canAutoWalk ? 'route' : (route.indexOf(tile.id) <= stopIndex ? 'visited-prefix' : 'blocked');
+    const narrowRow = !tile.compact && board.tiles.some(other =>
+      other.id !== tile.id && other.row === tile.row && Math.abs(fx(other.x) - fx(tile.x)) < 26);
+
+    const inner = info.staticKind === 'unknown'
+      ? `${isCurrent ? '<span class="nc-fullmap-current-dot" aria-hidden="true"></span>' : ''}<span class="nc-fullmap-question" aria-hidden="true">?</span>`
+      : `${isCurrent ? '<span class="nc-fullmap-current-dot" aria-hidden="true"></span>' : ''}` +
+        `<span class="nc-fullmap-node-head">${info.markHtml}<strong>${esc(info.label)}</strong></span>` +
+        `${info.sub && !tallBoard ? `<small>${esc(info.sub)}</small>` : ''}`;
+
+    return `<button type="button" class="nc-fullmap-node" data-fullmap-tile="${esc(tile.id)}" data-fullmap-static="${info.staticKind}"` +
+      ` data-fullmap-visited="${visited}"${isCurrent ? ' data-fullmap-current="true"' : ''}` +
+      `${isSelected ? ' data-fullmap-selected="true" aria-pressed="true"' : ' aria-pressed="false"'}` +
+      `${isStopPoint ? ' data-fullmap-stop-point="true"' : ''}` +
+      `${nodeRouteState ? ` data-fullmap-route="${nodeRouteState}"` : ''}` +
+      `${tile.locked ? ' data-fullmap-locked="true"' : ''}` +
+      `${tile.compact ? ' data-fullmap-compact="true"' : ''}${narrowRow ? ' data-fullmap-narrow="true"' : ''}` +
+      ` style="--fm-x:${fx(tile.x)}%;--fm-y:${fy(tile.row)}%" aria-label="${esc(info.ariaLabel)}">` +
+      `${inner}${isStopPoint ? '<span class="nc-fullmap-stop-badge" aria-hidden="true">ここで停止</span>' : ''}</button>`;
+  }).join('');
+
+  const distancePlaque = selected && plan
+    ? `<span class="nc-fullmap-distance" data-fullmap-distance role="status" style="--fm-x:${fx(selected.x)}%;--fm-y:${fy(selected.row)}%">${plan.steps > 0 ? `あと${plan.steps}マス` : '進める経路なし'}</span>`
+    : '';
+
+  let footerHtml = '<p class="nc-fullmap-note">行き先の区画を選ぶと経路を確認できます。踏破済みの道は自動で歩けます。</p>';
+  if (selected && plan) {
+    const destInfo = fullMapTilePresentation(board, selected, paused);
+    const destName = destInfo.staticKind === 'unknown' ? '未踏の区画' : destInfo.label;
+    const stepBadge = plan.steps > 0 ? `あと${plan.steps}マス` : '進める経路なし';
+    if (paused) {
+      footerHtml = `<div class="nc-fullmap-plan">
+        <div class="nc-fullmap-plan-head"><strong>${esc(destName)}</strong><span class="nc-fullmap-steps">${stepBadge}</span></div>
+        <p class="nc-fullmap-note">冒険を中断中のため自動歩行はできません。</p>
+      </div>`;
+    } else if (plan.canAutoWalk) {
+      footerHtml = `<div class="nc-fullmap-plan">
+        <div class="nc-fullmap-plan-copy">
+          <div class="nc-fullmap-plan-head"><strong>${esc(destName)}</strong><span class="nc-fullmap-steps">${stepBadge}</span></div>
+          <p class="nc-fullmap-note">踏破済みの区画だけで進めます。</p>
+        </div>
+        <button type="button" class="nc-fullmap-walk-btn" data-fullmap-autowalk="${esc(selected.id)}">自動で歩く</button>
+      </div>`;
+    } else if (plan.steps > 0 && plan.stopBeforeId) {
+      const stopTile = byId.get(plan.stopBeforeId);
+      const stopDesc = stopTile
+        ? (stopTile.id === board.current ? `現在地「${stopTile.label}」` : `手前の「${stopTile.label}」`)
+        : '手前の区画';
+      footerHtml = `<div class="nc-fullmap-plan">
+        <div class="nc-fullmap-plan-head"><strong>${esc(destName)}</strong><span class="nc-fullmap-steps">${stepBadge}</span></div>
+        <p class="nc-fullmap-note" data-fullmap-blocked-note>未踏の区画を通るため自動では歩けません（${esc(stopDesc)}で停止します）。</p>
+      </div>`;
+    } else {
+      footerHtml = `<div class="nc-fullmap-plan">
+        <div class="nc-fullmap-plan-head"><strong>${esc(destName)}</strong><span class="nc-fullmap-steps">進める経路なし</span></div>
+        <p class="nc-fullmap-note">現在地から進める経路がありません。</p>
+      </div>`;
     }
   }
-  return [];
+
+  return `<section class="nc-fullmap-overlay" data-district-fullmap role="dialog" aria-modal="true" aria-labelledby="nc-fullmap-title">
+    <div class="nc-fullmap-tablet">
+      <header class="nc-fullmap-head">
+        <div><small>黒曜石の見取り図</small><h2 id="nc-fullmap-title">${esc(board.areaLabel)}</h2></div>
+        <button type="button" class="nc-fullmap-close" data-fullmap-close>閉じる</button>
+      </header>
+      <div class="nc-fullmap-canvas"${route.length ? ' data-fullmap-has-route="true"' : ''}${denseBranches ? ' data-fullmap-dense="true"' : ''}${tallBoard ? ' data-fullmap-tall="true"' : ''}>
+        <svg class="nc-fullmap-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
+        ${nodes}
+        ${distancePlaque}
+      </div>
+      <div class="nc-fullmap-legend" aria-hidden="true">
+        <span><i class="nc-legend-dot is-current"></i>現在地</span>
+        <span><i class="nc-legend-dot is-gate"></i>入口・帰還</span>
+        <span><i class="nc-legend-dot is-safe"></i>安全点</span>
+        <span><i class="nc-legend-dot is-clue"></i>手掛かり</span>
+        <span><i class="nc-legend-dot is-boss"></i>封印扉</span>
+      </div>
+      <footer class="nc-fullmap-footer">${footerHtml}</footer>
+    </div>
+  </section>`;
 }
 
 export function openingDistrictBoard(
@@ -329,13 +574,20 @@ export function openingDistrictBoard(
   party?: readonly DistrictBoardVital[],
   medicine?: number,
   selectedId?: string,
+  autoWalk?: DistrictAutoWalkView,
 ) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const current = board.current ? byId.get(board.current) : undefined;
-  const selected = !paused && selectedId !== current?.id && selectedId ? byId.get(selectedId) : undefined;
+  const walking = Boolean(autoWalk && autoWalk.route.length > 1 && !paused);
+  const effectiveWalkedCount = walking && autoWalk
+    ? Math.max(autoWalk.walkedCount, board.current ? Math.max(0, autoWalk.route.indexOf(board.current)) : 0)
+    : 0;
+  const walkRoute = walking && autoWalk ? autoWalk.route : [];
+  const walkRouteSet = new Set(walkRoute);
+  const selected = !paused && !walking && selectedId !== current?.id && selectedId ? byId.get(selectedId) : undefined;
   const enterable = Boolean(selected && board.next.includes(selected.id));
   const showsCard = Boolean(selected && (enterable || isBossTile(selected) && current?.next.some(id => id === selected.id)));
-  const route = selected && !showsCard ? previewRoute(board, selected.id, byId) : [];
+  const route = selected && !showsCard ? previewDistrictRoute(board, selected.id, byId, false) : [];
   const routeTiles = new Set(route);
   let card = '';
 
@@ -387,7 +639,11 @@ export function openingDistrictBoard(
       next.locked ? 'locked' :
       tile.status === 'bypassed' || tile.status === 'visited' ? 'bypassed' : 'future';
     const highlighted = routeTiles.has(tile.id) && route[route.indexOf(tile.id) + 1] === id;
-    return `<line data-path="${tone}"${highlighted ? ' data-preview-edge' : ''} x1="${tileX(tile.x)}" y1="${y(tile.row)}" x2="${tileX(next.x)}" y2="${y(next.row)}"></line>`;
+    const walkSegIdx = walking ? walkRoute.indexOf(tile.id) : -1;
+    const walkEdge = walkSegIdx >= 0 && walkRoute[walkSegIdx + 1] === id
+      ? (walkSegIdx < effectiveWalkedCount ? ' data-walk-edge="walked"' : ' data-walk-edge="remaining"')
+      : '';
+    return `<line data-path="${tone}"${highlighted ? ' data-preview-edge' : ''}${walkEdge} x1="${tileX(tile.x)}" y1="${y(tile.row)}" x2="${tileX(next.x)}" y2="${y(next.row)}"></line>`;
   })).join('');
 
   const tiles = board.tiles.map(tile => {
@@ -403,6 +659,10 @@ export function openingDistrictBoard(
       paused ? ' disabled' : ` aria-pressed="${selectedTile}"${selectedTile && showsCard ? ' aria-controls="nc-district-step"' : ''}`
     }` : '';
     const previewMark = routeTiles.has(tile.id) ? ' data-preview-tile' : '';
+    const walkTileIdx = walking && walkRouteSet.has(tile.id) ? walkRoute.indexOf(tile.id) : -1;
+    const walkMark = walkTileIdx >= 0
+      ? ` data-walk-tile="${walkTileIdx === effectiveWalkedCount ? 'current' : walkTileIdx < effectiveWalkedCount ? 'walked' : 'remaining'}"`
+      : '';
 
     if (boss) {
       const stage = resolveBossSealStage(board, tile, paused);
@@ -475,7 +735,7 @@ export function openingDistrictBoard(
       return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
         ` style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"` +
         `${tile.locked ? ' data-district-locked="true"' : ''} data-district-special="boss" data-seal-stage="${stage}"` +
-        `${pulse ? ' data-discovery-pulse' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${previewMark}${action}${accessible}>` +
+        `${pulse ? ' data-discovery-pulse' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${previewMark}${walkMark}${action}${accessible}>` +
         `<img class="nc-boss-mist nc-boss-mist-back" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true">` +
         `<span class="nc-boss-frame" aria-hidden="true">${bossDoorSvg(stage)}</span>` +
         `${tile.status === 'current' ? heroMarkerSvg() : ''}` +
@@ -536,7 +796,7 @@ export function openingDistrictBoard(
       `${narrowRow ? ' data-narrow-row' : ''}` +
       `${pulse ? ' data-discovery-pulse' : ''}${tile.request ? ' data-district-request' : ''}` +
       `${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}` +
-      `${previewMark}${action}${accessible}>${innerHtml}</${tag}>`;
+      `${previewMark}${walkMark}${action}${accessible}>${innerHtml}</${tag}>`;
   }).join('');
 
   const growthGate = 'growthGate' in board ? board.growthGate : undefined;
@@ -641,12 +901,26 @@ export function openingDistrictBoard(
     ? 'まだ銘板は見つかっていません。表と裏の経路で3枚集めると頂上が開きます。'
     : 'まだ手掛かりはありません。';
 
+  const remainingWalkSteps = walking && autoWalk ? Math.max(0, autoWalk.route.length - 1 - effectiveWalkedCount) : 0;
+  const autoWalkBarHtml = walking && autoWalk
+    ? `<div class="nc-district-autowalk" data-autowalk-status role="status" aria-live="polite">
+        <div class="nc-district-autowalk-copy">
+          <strong>自動で歩いています</strong>
+          <small>目的地：${esc(autoWalk.destinationLabel)}${remainingWalkSteps > 0 ? `（あと${remainingWalkSteps}マス）` : ''}</small>
+        </div>
+        <button type="button" class="nc-district-autowalk-stop" data-autowalk-stop>止まる</button>
+      </div>`
+    : '';
+  const minimapHtml = renderDistrictMinimap(board, byId, maxRow);
+
   return `<section class="nc-district" data-district-area="${esc(board.areaId)}" aria-label="${esc(board.areaLabel)}の区画タイル">
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
       <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
     <div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>
-    <div class="nc-district-grid" data-district-interactive="${!paused}"${route.length ? ' data-route-preview' : ''}${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
+    ${autoWalkBarHtml}
+    <div class="nc-district-grid" data-district-interactive="${!paused && !walking}"${route.length ? ' data-route-preview' : ''}${walking ? ' data-autowalk-active="true"' : ''}${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
       <svg class="nc-district-paths" viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
+      ${minimapHtml}
       ${selected && !showsCard ? `<span class="nc-district-distance" role="status"
         style="--preview-offset:${isBossTile(selected) ? 36 : 25}px;--preview-x:${tileX(selected.x)}%;--preview-y:${y(selected.row)}px">${route.length ? `あと${route.length - 1}マス` : '進める経路なし'}</span>` : ''}
       ${card}

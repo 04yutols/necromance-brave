@@ -597,6 +597,7 @@
     "packages/ui-client/src/necromance/TacticalStudy.ts",
     "packages/ui-client/src/necromance/ZeroBaseArt.ts",
     "packages/ui-client/src/necromance/components/AbyssDescentComponent.ts",
+    "packages/ui-client/src/necromance/components/OpeningDistrictAutoWalk.ts",
     "packages/ui-client/src/necromance/components/OpeningDistrictBoard.ts",
     "packages/ui-client/src/necromance/components/ActionDeckComponent.ts",
     "packages/ui-client/src/necromance/components/BattleStageComponent.ts",

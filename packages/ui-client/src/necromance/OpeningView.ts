@@ -17,7 +17,8 @@ import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
 import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
 import { worldEntry, worldWaitTicks } from './WorldPanel.js';
-import { openingDistrictBoard } from './components/OpeningDistrictBoard.js';
+import { openingDistrictBoard, openingDistrictFullMap } from './components/OpeningDistrictBoard.js';
+import type { DistrictAutoWalkView } from './components/OpeningDistrictAutoWalk.js';
 import {
   AbyssDescentComponent,
 } from './components/index.js';
@@ -32,6 +33,13 @@ export type Tab = keyof typeof tabs;
 export type Selections = Record<string, string>;
 type Button = (id: string, label: string, operation: Operation, reason?: string) => string;
 type Option = readonly [string, string];
+
+export interface DistrictBoardUiState {
+  readonly selectedTileId?: string;
+  readonly fullMapOpen?: boolean;
+  readonly fullMapSelectedId?: string;
+  readonly autoWalk?: DistrictAutoWalkView;
+}
 
 export interface PrimaryAction {
   id: string;
@@ -772,7 +780,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   return { html, primaryAction };
 }
 
-function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false, selectedDistrictTile?: string) {
+function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false, districtUi?: DistrictBoardUiState) {
   const lastBattle = results.lastBattle;
   const sameSite = lastBattle && save.combat?.encounterId === lastBattle.encounterId && (save.campaign?.active ?
     save.campaign.depth === save.combat.depth : save.story?.encounters[lastBattle.encounterId]?.siteId === save.expedition.siteId);
@@ -780,6 +788,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   if (save.campaign?.active) return campaignExploration(save, button, resultHtml, storyHtml, allowLegacyCampaign);
   const progress = getNecromanceOpeningProgress(save);
   const choices = explorationChoices(save, allowLegacyCampaign).filter(choice => choice.id !== 'B0');
+  const selectedDistrictTile = districtUi?.autoWalk ? undefined : districtUi?.selectedTileId;
   const board = getNecromanceOpeningBoard(save, undefined, selectedDistrictTile);
   if (board?.current && !progress.pendingAcquisitions.length) {
     const events = board.unitedFlow ? [] : choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
@@ -787,7 +796,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     const party = expeditionParty(save);
     const medicine = save.world ? projectNecromanceWorld(save).contact?.medicine : undefined;
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
-      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile)}
+      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk)}
       ${events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : ''}
       ${returnChoice && !board.next.includes('exit') && !board.next.includes('sluice_exit') && !board.next.includes('guardhouse_exit') && !board.next.includes('c_exit') && !board.next.includes('barracks_exit') && !board.next.includes('ossuary_exit') && !board.next.includes('execution_exit') ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">${AbyssDescentComponent.returnButton('return')}</nav>` : ''}
       ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(party)}${worldEntry(save, 'field')}
@@ -845,7 +854,10 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
 }
 
-export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save), allowLegacyCampaign = false, highlightedSlot?: NecromanceEquipmentSlot, selectedDistrictTile?: string) {
+export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save), allowLegacyCampaign = false, highlightedSlot?: NecromanceEquipmentSlot, districtState?: string | DistrictBoardUiState) {
+  const districtUi: DistrictBoardUiState | undefined = typeof districtState === 'string'
+    ? { selectedTileId: districtState }
+    : districtState;
   const commands = new Map<string, Operation>();
   const button: Button = (id, label, operation, reason = unavailable(save, operation, allowLegacyCampaign)) => {
     if (!reason) commands.set(id, operation);
@@ -924,7 +936,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         content = battleSettlementView(results.lastBattle, save, actions, pendingBody.bindingChanceBps);
         break;
       }
-      content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign, selectedDistrictTile);
+      content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign, districtUi);
       if (!allowLegacyCampaign && save.campaign?.active && !pendingBody) {
         primaryAction = { id: 'primary-return-home', label: '拠点へ帰還する', operation: { kind: 'CAMPAIGN_RETURN' } };
       }
@@ -1014,10 +1026,16 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     else commands.set(primaryAction.id, primaryAction.operation);
   }
 
+  const fullMapHtml = tab === 'explore' && !atDepartureHub(save) && !save.campaign?.active &&
+    !progress.pendingAcquisitions.length && board?.current && districtUi?.fullMapOpen
+    ? openingDistrictFullMap(board, Boolean(save.world?.manualPause), districtUi.fullMapSelectedId)
+    : '';
+
   return {
     site,
     commands,
     primaryAction,
+    fullMapHtml,
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
       <header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'prep' || showingJourney || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}

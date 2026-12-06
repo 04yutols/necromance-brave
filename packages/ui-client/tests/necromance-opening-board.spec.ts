@@ -51,6 +51,27 @@ test('normal opening uses the district board and shows both conditions for the d
   await card.getByRole('button', { name: 'やめる', exact: true }).click();
   await expect(card).toHaveCount(0);
   await expect(gate).toBeFocused();
+  const minimap = board.locator('[data-minimap-open]');
+  await expect(minimap).toBeVisible();
+  await minimap.click();
+  const fullMap = page.locator('[data-district-fullmap]');
+  await expect(fullMap).toBeVisible();
+  await expect(fullMap.locator('[data-fullmap-tile="refuge"]')).toHaveText('?');
+  await fullMap.locator('[data-fullmap-tile="refuge"]').click();
+  await expect(fullMap.locator('[data-fullmap-distance]')).toHaveText('あと2マス');
+  await expect(fullMap.locator('[data-fullmap-tile="entry"]')).toHaveAttribute('data-fullmap-stop-point', 'true');
+  await expect(fullMap.locator('[data-fullmap-blocked-note]')).toContainText('未踏の区画を通るため自動では歩けません');
+  await expect(fullMap.locator('[data-fullmap-autowalk]')).toHaveCount(0);
+  const closeButton = fullMap.locator('[data-fullmap-close]');
+  const closeHit = await closeButton.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return Boolean(hit && (hit === el || el.contains(hit)));
+  });
+  expect(closeHit).toBe(true);
+  await closeButton.click();
+  await expect(fullMap).toHaveCount(0);
+  await expect(minimap).toBeFocused();
   expect(await raw(page)).toEqual(beforePreview);
   const wolf = async () => {
     const saved = await route(page, 'board-wolf');
@@ -521,15 +542,23 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toContainText('ボス戦');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveAttribute('data-district-special', 'boss');
 
-  // Verify no tile overlap on mobile portrait viewport
-  const overlaps = await sluiceBoard.locator('.nc-district-tile').evaluateAll(nodes => {
-    const boxes = nodes.map(n => ({ id: n.getAttribute('data-district-tile'), r: n.getBoundingClientRect() }));
+  // Verify no tile overlap on mobile portrait viewport (and minimap clears every tile)
+  const overlaps = await sluiceBoard.locator('.nc-district-grid').evaluate(grid => {
+    const tiles = [...grid.querySelectorAll<HTMLElement>('.nc-district-tile')];
+    const boxes = tiles.map(n => ({ id: n.getAttribute('data-district-tile'), r: n.getBoundingClientRect() }));
+    const minimapEl = grid.querySelector<HTMLElement>('[data-minimap-open]');
     const hits: string[] = [];
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
         const a = boxes[i].r, b = boxes[j].r;
         if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
           hits.push(`${boxes[i].id}:${boxes[j].id}`);
+        }
+      }
+      if (minimapEl) {
+        const a = boxes[i].r, m = minimapEl.getBoundingClientRect();
+        if (a.left < m.right - 1 && a.right > m.left + 1 && a.top < m.bottom - 1 && a.bottom > m.top + 1) {
+          hits.push(`${boxes[i].id}:minimap`);
         }
       }
     }
@@ -584,6 +613,20 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('研究残滓');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_exit"]')).toContainText('街道へ帰還');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_east"]')).toHaveText('?');
+  const beforeSluiceFullMap = await raw(page);
+  await sluiceBoard.locator('[data-minimap-open]').click();
+  const sluiceFullMap = page.locator('[data-district-fullmap]');
+  await expect(sluiceFullMap).toBeVisible();
+  await sluiceFullMap.locator('[data-fullmap-tile="sluice_warehouse"]').click();
+  await expect(sluiceFullMap.locator('[data-fullmap-distance]')).toHaveText('あと2マス');
+  await expect(sluiceFullMap.locator('[data-fullmap-autowalk="sluice_warehouse"]')).toBeVisible();
+  await sluiceFullMap.locator('[data-fullmap-tile="sluice_shell_nest"]').click();
+  await expect(sluiceFullMap.locator('[data-fullmap-distance]')).toHaveText('あと2マス');
+  await expect(sluiceFullMap.locator('[data-fullmap-tile="sluice_approach_west"]')).toHaveAttribute('data-fullmap-stop-point', 'true');
+  await expect(sluiceFullMap.locator('[data-fullmap-autowalk]')).toHaveCount(0);
+  await sluiceFullMap.locator('[data-fullmap-close]').click();
+  await expect(sluiceFullMap).toHaveCount(0);
+  expect(await raw(page)).toEqual(beforeSluiceFullMap);
 
   const medBefore2 = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-sluice_approach_east');
