@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceRoadSidepathRules, necromanceSluiceEliteHuntRules, necromanceRoadEliteHuntRules, necromanceSluiceSidepathRules, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
+import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceRoadSidepathRules, necromanceSluiceEliteHuntRules, necromanceRoadEliteHuntRules, necromanceSluiceSidepathRules, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignCycleVersionFor, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
   legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
   resolveOpeningGrowthReward,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, hasNecromanceOpeningBoard, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -2393,5 +2393,201 @@ test('exploration stage 4 review fixes: legacy pre-variety saves entering OLD_SL
     assert.equal(journey.bossDefeated, undefined, 'Legacy Q2 elite victory must not set bossDefeated');
     assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
   }
+});
+
+test('stage-4 quest visibility fix: hasNecromanceOpeningBoard tracks history across campaign upgrades and V2 road rules resolve side-path/treasure/elite without legacy fallback', () => {
+  const clearBody = (r: Run, choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const stepIfBattle = (r: Run, tileId: string, choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+    if (r.s.combat && r.s.combat.phase !== 'SETTLED') {
+      r.finishBattle();
+      clearBody(r, choice);
+    }
+  };
+  const recon = (r: Run) => {
+    for (const id of r.s.ownership.deployedIds) {
+      if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+  };
+
+  // 1. Pre-board save (NB-SUPPLY-CONTACT-1.1.0): false initially and still false after upgrading directly to campaign
+  const preBoard = new Run();
+  preBoard.s = createNecromanceGame({ worldId: 'HAS_BOARD_PRE_1_1_0', seed: 42, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
+  assert.equal(hasNecromanceOpeningBoard(preBoard.s), false);
+  preBoard.begin();
+  preBoard.fight('NBO_ENCOUNTER_FIRST'); clearBody(preBoard, 'ACQUIRE');
+  preBoard.move('D1_SAFE');
+  preBoard.send({ kind: 'PREPARE', deployedIds: [preBoard.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  preBoard.send({ kind: 'RECOVER' });
+  preBoard.move('D1_STREET'); preBoard.investigate('SURVEY_STREET');
+  preBoard.move('D1_GATE'); preBoard.fight('NBO_ENCOUNTER_GUARDIAN');
+  preBoard.investigate('OBSERVE_REMAINS'); preBoard.investigate('LOOK_AROUND'); preBoard.investigate('CONFIRM_PASSAGE');
+  preBoard.send({ kind: 'RETURN' });
+  preBoard.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: campaignCycleVersionFor(preBoard.s.rules.rulesetVersion) });
+  assert.equal(preBoard.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CYCLE_VERSION);
+  assert.equal(hasNecromanceOpeningBoard(preBoard.s), false, 'Pre-board save upgraded directly to campaign must remain false');
+
+  // 2. Bare board save (NB-SUPPLY-CONTACT-1.2.0) upgraded via UPGRADE_EXECUTION (campaignCycleVersionFor): true
+  const bareBoard = new Run();
+  bareBoard.s = createNecromanceGame({ worldId: 'HAS_BOARD_1_2_0_CAMPAIGN', seed: 42, rulesetVersion: NECROMANCE_OPENING_BOARD_VERSION });
+  assert.equal(hasNecromanceOpeningBoard(bareBoard.s), true);
+  bareBoard.send({ kind: 'OPENING_BEGIN' });
+  bareBoard.move('D1_ENTRY');
+  stepIfBattle(bareBoard, 'wolf', 'ACQUIRE');
+  bareBoard.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  bareBoard.send({ kind: 'PREPARE', deployedIds: [bareBoard.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  bareBoard.send({ kind: 'RECOVER' });
+  stepIfBattle(bareBoard, 'wagon'); stepIfBattle(bareBoard, 'cistern'); bareBoard.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  recon(bareBoard);
+  bareBoard.move('D1_ENTRY');
+  stepIfBattle(bareBoard, 'wolf');
+  bareBoard.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); bareBoard.send({ kind: 'RECOVER' });
+  stepIfBattle(bareBoard, 'canal'); stepIfBattle(bareBoard, 'chapel'); stepIfBattle(bareBoard, 'deepest');
+  bareBoard.investigate('OBSERVE_REMAINS'); bareBoard.investigate('LOOK_AROUND'); bareBoard.investigate('CONFIRM_PASSAGE');
+  bareBoard.send({ kind: 'RETURN' });
+  bareBoard.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: campaignCycleVersionFor(bareBoard.s.rules.rulesetVersion) });
+  assert.equal(bareBoard.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CYCLE_VERSION);
+  assert.equal(hasNecromanceOpeningBoard(bareBoard.s), true, 'Board save upgraded via campaignCycleVersionFor must stay true');
+
+  // 3. Pre-board save upgraded via UPGRADE_EXECUTION to 1.4.0 then connected to campaign: true (middle UPGRADE_EXECUTION branch)
+  const midUpgrade = new Run();
+  midUpgrade.s = createNecromanceGame({ worldId: 'HAS_BOARD_MID_UPGRADE', seed: 42, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
+  midUpgrade.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION });
+  assert.equal(hasNecromanceOpeningBoard(midUpgrade.s), true);
+  midUpgrade.move('D1_ENTRY');
+  stepIfBattle(midUpgrade, 'wolf', 'ACQUIRE');
+  midUpgrade.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  midUpgrade.send({ kind: 'PREPARE', deployedIds: [midUpgrade.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  midUpgrade.send({ kind: 'RECOVER' });
+  stepIfBattle(midUpgrade, 'wagon'); stepIfBattle(midUpgrade, 'cistern'); midUpgrade.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  recon(midUpgrade);
+  midUpgrade.move('D1_ENTRY');
+  stepIfBattle(midUpgrade, 'wolf');
+  midUpgrade.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); midUpgrade.send({ kind: 'RECOVER' });
+  stepIfBattle(midUpgrade, 'canal'); stepIfBattle(midUpgrade, 'chapel'); stepIfBattle(midUpgrade, 'deepest');
+  midUpgrade.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  assert.equal(midUpgrade.s.receipts.initial.rulesetVersion, NECROMANCE_OPENING_CYCLE_VERSION);
+  assert.equal(midUpgrade.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_CYCLE_VERSION);
+  assert.equal(hasNecromanceOpeningBoard(midUpgrade.s), true, 'Save upgraded through board version to campaign must stay true');
+
+  // 4. Current-build save (1.19.0) cleared on V1 -> auto-connects NB-CAMPAIGN-ENTRY-1.23.0 -> upgraded to NB-EQUIPMENT-1.12.0:
+  //    entering Area A with V2 unlocks Q1 (sortie >= 2), resolves V2 side-path/treasure (Q1) and V2 elite (Q3) without legacy fallback
+  const r = new Run();
+  r.s = createNecromanceGame({ worldId: 'STAGE4_CAMPAIGN_V2_ROAD', seed: 42, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION });
+  assert.equal(hasNecromanceOpeningBoard(r.s), true);
+  const reqById = (id: string) => getNecromanceOpeningRequests(r.s).find(req => req.id === id);
+
+  // Clear Area A on legacy V1 (3 clues + XP gate) so NBO_RETURN auto-connects NB-CAMPAIGN-ENTRY-1.23.0
+  r.move('D1_ENTRY');
+  stepIfBattle(r, 'wolf', 'ACQUIRE');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  if (r.s.ownership.ownedIds.length) r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  stepIfBattle(r, 'barracks'); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' }); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  recon(r);
+  r.move('D1_ENTRY');
+  stepIfBattle(r, 'wolf');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' }); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' }); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  recon(r);
+  r.move('D1_ENTRY');
+  stepIfBattle(r, 'wolf');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' }); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' }); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  for (let i = 0; i < 20 && r.s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION; i++) {
+    recon(r);
+    r.move('D1_ENTRY');
+    stepIfBattle(r, 'wolf');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); r.send({ kind: 'RECOVER' });
+    stepIfBattle(r, 'barracks'); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    if (getNecromanceOpeningBoard(r.s)?.unlocked) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+      r.finishBattle();
+      clearBody(r);
+      if (r.s.combat!.outcome === 'VICTORY') r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+      else r.send({ kind: 'RETURN' });
+    } else {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    }
+  }
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION);
+  assert.equal(hasNecromanceOpeningBoard(r.s), true);
+  assert.equal(reqById(necromanceRoadSidepathRules.id), undefined, 'Q1 stays hidden while save has only V1 entries');
+
+  // Upgrade to equipment campaign version too
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_STAGE2_VERSION);
+  assert.equal(hasNecromanceOpeningBoard(r.s), true);
+
+  // Enter Area A with V2 on campaign/equipment save -> Q1 becomes AVAILABLE immediately (sortie >= 2)
+  recon(r);
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.status, 'AVAILABLE', 'Q1 must become AVAILABLE on V2 entry for campaign save');
+  stepIfBattle(r, 'wolf');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' }); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' }); r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  // Accept Q1 -> enter Area A V2 -> verify V2 side-path + medicine treasure resolve and complete Q1
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id });
+  recon(r);
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  stepIfBattle(r, 'wolf');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); r.send({ kind: 'RECOVER' });
+  const q1Board = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(q1Board.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+  assert.ok(q1Board.next.includes('road_side_path'), 'Campaign save V2 refuge must connect to Q1 road_side_path');
+  assert.equal(q1Board.tiles.find(t => t.id === 'road_side_path')?.requestKind, 'SIDEPATH');
+  assert.equal(q1Board.tiles.find(t => t.id === 'road_side_treasure')?.requestKind, 'TREASURE');
+  assert.equal(q1Board.tiles.find(t => t.id === 'road_side_treasure')?.pickupItem, 'MEDICINE');
+  const medBefore = projectNecromanceWorld(r.s).contact!.medicine;
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'road_side_path' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'road_side_treasure' });
+  assert.equal(projectNecromanceWorld(r.s).contact!.medicine, medBefore + 1);
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.status, 'COMPLETED');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  // Complete Q2 (Area B V3) so Q3 unlocks, then verify Q3 V2 elite tile on Area A resolves cleanly
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'AVAILABLE');
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceSluiceEliteHuntRules.id });
+  for (let attempt = 0; attempt < 4 && reqById(necromanceSluiceEliteHuntRules.id)?.status !== 'COMPLETED'; attempt++) {
+    recon(r);
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+    stepIfBattle(r, 'sluice_patrol');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_elite_nest' });
+    r.finishBattle(); clearBody(r);
+    if (r.s.combat!.outcome === 'VICTORY') r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+  }
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'COMPLETED');
+  assert.equal(reqById(necromanceRoadEliteHuntRules.id)?.status, 'AVAILABLE');
+
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadEliteHuntRules.id });
+  recon(r);
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  stepIfBattle(r, 'wolf');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' }); r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  const q3Board = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(q3Board.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+  assert.ok(q3Board.next.includes('road_elite_lair'), 'Campaign save V2 wagon must connect to Q3 road_elite_lair');
+  assert.equal(q3Board.tiles.find(t => t.id === 'road_elite_lair')?.requestKind, 'ELITE');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'road_elite_lair' });
+  assert.equal(r.s.combat!.definition.speciesId, 'NRS_WOLF');
+  assert.equal(r.s.combat!.definition.rank, 'ELITE');
+  r.finishBattle(); clearBody(r);
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  assert.equal(reqById(necromanceRoadEliteHuntRules.id)?.status, 'COMPLETED');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
 });
 

@@ -1,5 +1,4 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
-  isNecromanceOpeningBoardVersion,
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceOldSluiceAreaRules,
@@ -10,7 +9,7 @@ import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecr
   NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, necromanceExecutionHallAreaRules,
   NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion, hasNecromanceGuardhouseCampaign,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningFlow,
+import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningBoard, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -251,7 +250,7 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
     title: site.label,
     description: routes[site.id],
     label: site.label + 'へ進む',
-    operation: site.id === 'D1_ENTRY' && view.location.id === 'B0' && isNecromanceOpeningBoardVersion(save.rules.rulesetVersion)
+    operation: site.id === 'D1_ENTRY' && view.location.id === 'B0' && hasNecromanceOpeningBoard(save)
       ? { kind: 'OPENING_MOVE' as const, destinationId: site.id, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION }
       : { kind: 'OPENING_MOVE' as const, destinationId: site.id },
   }));
