@@ -772,7 +772,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   return { html, primaryAction };
 }
 
-function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false) {
+function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false, selectedDistrictTile?: string) {
   const lastBattle = results.lastBattle;
   const sameSite = lastBattle && save.combat?.encounterId === lastBattle.encounterId && (save.campaign?.active ?
     save.campaign.depth === save.combat.depth : save.story?.encounters[lastBattle.encounterId]?.siteId === save.expedition.siteId);
@@ -780,14 +780,14 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   if (save.campaign?.active) return campaignExploration(save, button, resultHtml, storyHtml, allowLegacyCampaign);
   const progress = getNecromanceOpeningProgress(save);
   const choices = explorationChoices(save, allowLegacyCampaign).filter(choice => choice.id !== 'B0');
-  const board = getNecromanceOpeningBoard(save);
+  const board = getNecromanceOpeningBoard(save, undefined, selectedDistrictTile);
   if (board?.current && !progress.pendingAcquisitions.length) {
     const events = board.unitedFlow ? [] : choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
     const returnChoice = choices.find(choice => choice.id === 'return');
     const party = expeditionParty(save);
     const medicine = save.world ? projectNecromanceWorld(save).contact?.medicine : undefined;
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
-      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine)}
+      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile)}
       ${events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : ''}
       ${returnChoice && !board.next.includes('exit') && !board.next.includes('sluice_exit') && !board.next.includes('guardhouse_exit') && !board.next.includes('c_exit') && !board.next.includes('barracks_exit') && !board.next.includes('ossuary_exit') && !board.next.includes('execution_exit') ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">${AbyssDescentComponent.returnButton('return')}</nav>` : ''}
       ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(party)}${worldEntry(save, 'field')}
@@ -845,7 +845,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
 }
 
-export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save), allowLegacyCampaign = false, highlightedSlot?: NecromanceEquipmentSlot) {
+export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save), allowLegacyCampaign = false, highlightedSlot?: NecromanceEquipmentSlot, selectedDistrictTile?: string) {
   const commands = new Map<string, Operation>();
   const button: Button = (id, label, operation, reason = unavailable(save, operation, allowLegacyCampaign)) => {
     if (!reason) commands.set(id, operation);
@@ -924,7 +924,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         content = battleSettlementView(results.lastBattle, save, actions, pendingBody.bindingChanceBps);
         break;
       }
-      content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign);
+      content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign, selectedDistrictTile);
       if (!allowLegacyCampaign && save.campaign?.active && !pendingBody) {
         primaryAction = { id: 'primary-return-home', label: '拠点へ帰還する', operation: { kind: 'CAMPAIGN_RETURN' } };
       }

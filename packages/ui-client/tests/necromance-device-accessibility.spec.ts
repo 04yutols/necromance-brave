@@ -47,7 +47,8 @@ test('keyboard commits real operations and accessible names identify state witho
  await keyboardTo(page,'[data-run="recover"]');const outline=await page.locator('[data-run="recover"]').evaluate(e=>({style:getComputedStyle(e).outlineStyle,width:parseFloat(getComputedStyle(e).outlineWidth)}));expect(outline.style).not.toBe('none');expect(outline.width).toBeGreaterThanOrEqual(2);
  const prior=await state(page);await page.keyboard.press('Space');await expect.poll(async()=>(await state(page)).revision).toBeGreaterThan(prior.revision);expect(await page.evaluate(()=>document.activeElement?.matches('h1,[data-run="recover"]'))).toBe(true);
  for(const selector of ['nav [data-tab="explore"]','[data-map-region]','[data-map-area-intro]','[data-primary-action="begin"]',
-   '[data-route-choice="D1_ENTRY"]','[data-primary-action="depart-map"]','[data-route-choice="board-wolf"]']){
+   '[data-route-choice="D1_ENTRY"]','[data-primary-action="depart-map"]','[data-route-choice="board-wolf"]',
+   '[data-district-confirm="board-wolf"]']){
    await keyboardTo(page,selector);await page.keyboard.press('Enter');
  }
  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');await keyboardTo(page,'[data-command="NRA_HERO_ATTACK"]');const before=await state(page);await page.keyboard.press('Enter');await expect.poll(async()=>(await state(page)).revision).toBeGreaterThan(before.revision);await expect.poll(async()=>(await state(page)).combat!.phase).toBe('WAITING_INPUT');

@@ -140,7 +140,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
   expect(await stored(page)).toEqual(before);
   await page.locator('nav [data-tab="explore"]').click();
   await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
-  await page.locator('[data-route-choice="board-wolf"]').click();
+  await page.locator(await routeCommitSelector(page, 'board-wolf')).click();
   await expect(page.locator('[data-live-battle]')).toBeVisible();
   await expect(panel(page, 'form')).toHaveCount(0);
   await expect(choice(page, '行動に添える形態操作')).toHaveCount(0);

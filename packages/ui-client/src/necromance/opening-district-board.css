@@ -311,7 +311,7 @@
 }
 
 #nb-opening .nc-district-tile[data-state="current"] .nc-tile-crack path,
-#nb-opening button.nc-district-tile:not(:disabled) .nc-tile-crack path {
+#nb-opening button.nc-district-tile[data-state="open"]:not(:disabled) .nc-tile-crack path {
   opacity: .56;
 }
 
@@ -470,7 +470,7 @@
 }
 
 /* Touchable right now: Demon King gold border + subtle glow ONLY on interactive open tiles */
-#nb-opening .nc-district-grid button.nc-district-tile:not([data-district-special="boss"]) {
+#nb-opening .nc-district-grid button.nc-district-tile[data-state="open"]:not([data-district-special="boss"]) {
   --edge: var(--w4-gold);
   --tile: #161b20;
   --hint: #dec58e;
@@ -479,17 +479,17 @@
   z-index: 3;
 }
 
-#nb-opening .nc-district-grid button.nc-district-tile:not(:disabled):not([data-district-special="boss"]) {
+#nb-opening .nc-district-grid button.nc-district-tile[data-state="open"]:not(:disabled):not([data-district-special="boss"]) {
   filter: drop-shadow(0 0 4px rgba(213, 183, 121, 0.36));
 }
 
-#nb-opening .nc-district-grid button.nc-district-tile:hover:not(:disabled):not([data-district-special="boss"]) {
+#nb-opening .nc-district-grid button.nc-district-tile[data-state="open"]:hover:not(:disabled):not([data-district-special="boss"]) {
   --edge: var(--w4-gold-bright);
   --tile: #1e2326;
   filter: drop-shadow(0 0 6px rgba(239, 213, 154, 0.52));
 }
 
-#nb-opening .nc-district-grid button.nc-district-tile:disabled:not([data-district-special="boss"]) {
+#nb-opening .nc-district-grid button.nc-district-tile[data-state="open"]:disabled:not([data-district-special="boss"]) {
   --edge: #4c5258;
   --tile: #101419;
   --hint: #8b867d;
@@ -524,7 +524,7 @@
   color: inherit;
 }
 
-#nb-opening .nc-district-grid button.nc-district-tile[data-event-kind="UNKNOWN"]:not(:disabled):not([data-district-special="boss"]) {
+#nb-opening .nc-district-grid button.nc-district-tile[data-state="open"][data-event-kind="UNKNOWN"]:not(:disabled):not([data-district-special="boss"]) {
   --edge: var(--w4-gold);
   --tile: #13171b;
   color: var(--w4-gold-bright);
@@ -536,7 +536,7 @@
   color: var(--w4-gold);
 }
 
-#nb-opening .nc-district-grid button.nc-district-tile[data-event-kind="UNKNOWN"][data-district-special="request"]:not(:disabled) {
+#nb-opening .nc-district-grid button.nc-district-tile[data-state="open"][data-event-kind="UNKNOWN"][data-district-special="request"]:not(:disabled) {
   --edge: var(--w4-gold-bright);
   color: var(--w4-gold-bright);
 }
@@ -1129,3 +1129,138 @@
 #nb-opening .nc-home [data-request-journal] { display: grid; gap: 2px; min-height: 56px; padding: 6px 10px; border-color: #957749; text-align: start; white-space: normal; }
 #nb-opening .nc-home [data-request-journal] > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
 #nb-opening .nc-home [data-request-journal] > span > small { color: var(--nc-gold); }
+
+
+#nb-opening .nc-district-grid button.nc-district-tile:not(:disabled) {
+  cursor: pointer;
+}
+
+#nb-opening .nc-district-grid[data-route-preview] .nc-district-tile:not([data-preview-tile]) {
+  opacity: .43;
+}
+
+#nb-opening .nc-district-grid[data-route-preview] line:not([data-preview-edge]) {
+  opacity: .2;
+}
+
+#nb-opening .nc-district-grid line[data-preview-edge] {
+  stroke: var(--w4-gold-bright);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-preview-tile]::before {
+  background: var(--w4-gold-bright);
+  animation: nc-route-edge 2.6s ease-in-out infinite alternate;
+}
+
+#nb-opening .nc-district-tile[data-preview-tile][data-district-special="boss"] .nc-boss-frame {
+  filter: drop-shadow(0 0 3px var(--w4-gold));
+  animation: nc-route-boss-edge 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes nc-route-edge {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+@keyframes nc-route-boss-edge {
+  from { filter: drop-shadow(0 0 1px var(--w4-gold)); }
+  to { filter: drop-shadow(0 0 5px var(--w4-gold)); }
+}
+
+#nb-opening .nc-district-distance {
+  position: absolute;
+  top: min(calc(var(--preview-y) + var(--preview-offset)), calc(100% - .75rem));
+  left: clamp(3.65rem, var(--preview-x), calc(100% - 3.65rem));
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border: 1px solid #76633e;
+  background: #11171b;
+  color: var(--w4-gold-bright);
+  font-size: .7rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 6;
+}
+
+#nb-opening .nc-district-tile[aria-controls="nc-district-step"] {
+  outline: 1px solid var(--w4-gold);
+  outline-offset: 2px;
+}
+
+#nb-opening .nc-district-step {
+  position: absolute;
+  inset: auto 6px 6px;
+  z-index: 7;
+  display: grid;
+  grid-template-columns: 1.55rem minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid #667078;
+  background: repeating-linear-gradient(165deg, transparent 0 9px, #89939b09 10px 11px),
+    linear-gradient(160deg, #20292e, #10151a 75%);
+  box-shadow: inset 0 0 0 2px #0b0f13, 0 4px 16px #000a;
+  color: var(--w4-bone);
+}
+
+#nb-opening .nc-district-step > svg {
+  width: 100%;
+  height: auto;
+  color: var(--w4-gold);
+}
+
+#nb-opening .nc-district-step h3 {
+  margin: 0;
+  font: 700 .95rem/1.3 "Shippori Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", Georgia, serif;
+}
+
+#nb-opening .nc-district-step p {
+  margin: 2px 0 0;
+  color: #d2c7b2;
+  font-size: .73rem;
+  line-height: 1.35;
+}
+
+#nb-opening .nc-district-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+#nb-opening .nc-district-step-actions button {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid #746b5b;
+  border-radius: 2px;
+  background: #14191e;
+  color: var(--w4-bone);
+  font-size: .75rem;
+}
+
+#nb-opening .nc-district-step-actions [data-district-confirm] {
+  border-color: var(--w4-gold-bright);
+  background: var(--w4-gold);
+  color: #16140f;
+}
+
+#nb-opening .nc-district-step-actions button:focus-visible {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nb-opening .nc-district-grid .nc-district-tile[data-preview-tile]::before,
+  #nb-opening .nc-district-tile[data-preview-tile][data-district-special="boss"] .nc-boss-frame {
+    animation: none;
+  }
+}
+
+#nb-opening[data-session-motion-enabled="false"] .nc-district-grid .nc-district-tile[data-preview-tile]::before,
+#nb-opening[data-session-motion-enabled="false"] .nc-district-tile[data-preview-tile][data-district-special="boss"] .nc-boss-frame {
+  animation: none;
+}

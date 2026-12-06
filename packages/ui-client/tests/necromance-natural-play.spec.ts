@@ -63,7 +63,9 @@ class VisiblePlayer {
     if (await regions.count()) await this.click(value === 'campaign-enter' ? regions.last() : regions.first());
     const target = this.page.locator(`[data-route-choice="${value}"], [data-run="${value}"]`);
     const fromMap = await target.getAttribute('data-map-destination');
+    const districtTile = await target.getAttribute('data-district-tile');
     await this.click(target);
+    if (districtTile) await this.click(this.page.locator(`[data-district-confirm="${value}"]`));
     if (fromMap) await this.click(this.page.getByRole('button', { name: 'エリアに入る', exact: true }));
     if (value === 'return') await this.click(this.page.locator('[data-confirm-route="return"]'));
   }

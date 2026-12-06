@@ -1,3 +1,4 @@
+import { NecromanceSupplyRules } from '@necromance/cardinal-engine';
 import type { getNecromanceOpeningBoard } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../../UIPrimitives.js';
 import { MIST_CLOUD_URL } from '../art/mistCloudData.js';
@@ -300,14 +301,54 @@ function bossDoorSvg(stage: SealStage): string {
   '</svg>';
 }
 
+function previewRoute(board: Board, destination: string, tiles: ReadonlyMap<string, BoardTile>): string[] {
+  if (!board.current) return [];
+  const previous = new Map<string, string | undefined>([[board.current, undefined]]);
+  const queue = [board.current];
+  for (const id of queue) {
+    if (id === destination) {
+      const path = [id];
+      for (let parent = previous.get(id); parent !== undefined; parent = previous.get(parent)) path.push(parent);
+      return path.reverse();
+    }
+    const next = id === board.current ? board.next : tiles.get(id)?.next ?? [];
+    for (const neighbor of next) {
+      const tile = tiles.get(neighbor);
+      if (!tile || tile.locked || previous.has(neighbor)) continue;
+      previous.set(neighbor, id);
+      queue.push(neighbor);
+    }
+  }
+  return [];
+}
+
 export function openingDistrictBoard(
   board: Board,
   scenery: string,
   paused: boolean,
   party?: readonly DistrictBoardVital[],
   medicine?: number,
+  selectedId?: string,
 ) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
+  const current = board.current ? byId.get(board.current) : undefined;
+  const selected = !paused && selectedId !== current?.id && selectedId ? byId.get(selectedId) : undefined;
+  const enterable = Boolean(selected && board.next.includes(selected.id));
+  const showsCard = Boolean(selected && (enterable || isBossTile(selected) && current?.next.some(id => id === selected.id)));
+  const route = selected && !showsCard ? previewRoute(board, selected.id, byId) : [];
+  const routeTiles = new Set(route);
+  let card = '';
+
+  const stepCard = (tile: BoardTile, kind: BoardTile['kind'], name: string, hint: string) =>
+    `<section class="nc-district-step" id="nc-district-step" aria-labelledby="nc-district-step-title">
+      ${tileMarkSvg(kind)}
+      <div><h3 id="nc-district-step-title">${esc(name)}</h3><p>${esc(hint)}</p></div>
+      <div class="nc-district-step-actions">
+        ${enterable ? `<button type="button" data-district-confirm="board-${esc(tile.id)}" aria-describedby="nc-district-step-title">進む</button>` : ''}
+        <button type="button" data-district-cancel aria-describedby="nc-district-step-title">やめる</button>
+      </div>
+    </section>`;
+
   const maxRow = Math.max(...board.tiles.map(tile => tile.row));
   const bossRows = new Set(board.tiles.filter(isBossTile).map(tile => tile.row));
 
@@ -338,23 +379,30 @@ export function openingDistrictBoard(
   const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
 
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
-    const next = byId.get(id)!;
+    const next = byId.get(id);
+    if (!next) return '';
     const index = board.path.indexOf(tile.id);
     const tone = index >= 0 && board.path[index + 1] === id ? 'visited' :
       tile.id === board.current && board.next.includes(id) ? 'open' :
       next.locked ? 'locked' :
       tile.status === 'bypassed' || tile.status === 'visited' ? 'bypassed' : 'future';
-    return `<line data-path="${tone}" x1="${tileX(tile.x)}" y1="${y(tile.row)}" x2="${tileX(next.x)}" y2="${y(next.row)}"></line>`;
+    const highlighted = routeTiles.has(tile.id) && route[route.indexOf(tile.id) + 1] === id;
+    return `<line data-path="${tone}"${highlighted ? ' data-preview-edge' : ''} x1="${tileX(tile.x)}" y1="${y(tile.row)}" x2="${tileX(next.x)}" y2="${y(next.row)}"></line>`;
   })).join('');
 
   const tiles = board.tiles.map(tile => {
     const open = tile.status === 'open';
-    const tag = open ? 'button' : 'div';
+    const tag = open || !paused ? 'button' : 'div';
     const unknown = tile.kind === 'UNKNOWN';
     const boss = isBossTile(tile);
     const special = tile.request ? 'request' : boss ? 'boss' : '';
     const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue) && board.unlocked);
     const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
+    const selectedTile = selected?.id === tile.id;
+    const action = tag === 'button' ? ` type="button"${open ? ` data-route-choice="board-${esc(tile.id)}"` : ''}${
+      paused ? ' disabled' : ` aria-pressed="${selectedTile}"${selectedTile && showsCard ? ' aria-controls="nc-district-step"' : ''}`
+    }` : '';
+    const previewMark = routeTiles.has(tile.id) ? ' data-preview-tile' : '';
 
     if (boss) {
       const stage = resolveBossSealStage(board, tile, paused);
@@ -415,8 +463,11 @@ export function openingDistrictBoard(
           : bossName;
       const kindPart = nameForAria.includes(kind) ? '' : `、${kind}`;
       const bossAriaLabel = `${nameForAria}${kindPart}、${sealAria}`;
-      const action = open ? ` type="button" data-route-choice="board-${tile.id}"${paused ? ' disabled' : ''}` : '';
-      const accessible = open ? ` aria-label="${esc(bossAriaLabel)}"` : ` role="group" aria-label="${esc(bossAriaLabel)}"`;
+      if (selectedTile && showsCard) {
+        card = stepCard(tile, 'BATTLE', board.stepPreview?.enemyName ?? bossName,
+          [flavor, kind, sealAria].filter(Boolean).join(' · '));
+      }
+      const accessible = tag === 'button' ? ` aria-label="${esc(bossAriaLabel)}"` : ` role="group" aria-label="${esc(bossAriaLabel)}"`;
       const frontMistHtml = stage === 'cleared'
         ? ''
         : `<span class="nc-boss-mist-front-wrap" aria-hidden="true"><img class="nc-boss-mist nc-boss-mist-front" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true"></span>`;
@@ -424,7 +475,7 @@ export function openingDistrictBoard(
       return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
         ` style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"` +
         `${tile.locked ? ' data-district-locked="true"' : ''} data-district-special="boss" data-seal-stage="${stage}"` +
-        `${pulse ? ' data-discovery-pulse' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${action}${accessible}>` +
+        `${pulse ? ' data-discovery-pulse' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${previewMark}${action}${accessible}>` +
         `<img class="nc-boss-mist nc-boss-mist-back" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true">` +
         `<span class="nc-boss-frame" aria-hidden="true">${bossDoorSvg(stage)}</span>` +
         `${tile.status === 'current' ? heroMarkerSvg() : ''}` +
@@ -446,8 +497,28 @@ export function openingDistrictBoard(
       lockNote +
       `、${tile.row + 1}段目の左から${board.tiles.filter(other => other.row === tile.row && other.x < tile.x).length + 1}番`;
     const label = unknown ? unknownLabel : `${tile.label}、${pickup ? 'アイテム・' : ''}${hint}${lockNote}`;
-    const action = open ? ` type="button" data-route-choice="board-${tile.id}"${paused ? ' disabled' : ''}` : '';
-    const accessible = open ? ` aria-label="${esc(label)}"` : unknown ? ` role="img" aria-label="${esc(label)}"` : '';
+    if (selectedTile && showsCard) {
+      const preview = board.stepPreview;
+      const stepKind = preview?.kind ?? tile.kind;
+      const fallback = unknown ? eventLabel[stepKind] : hint;
+      let detail = preview?.hint ?? fallback;
+      if (preview?.enemyName) {
+        const guide = preview.elite ? '強敵' : preview.requiredBattle ? '通過に必要な戦闘' : fallback;
+        detail = `${preview.enemyName} · ${guide}`;
+      } else if (stepKind === 'RECOVERY') {
+        const maxHp = party?.[0]?.maxHp;
+        const cap = maxHp === undefined ? undefined : Math.floor(maxHp / NecromanceSupplyRules.snapshot().medicineHealDivisor);
+        detail = cap === undefined ? '主人公のHPを回復' : `主人公のHPを最大${cap}回復`;
+      } else if (stepKind === 'REFUGE') {
+        detail = '安全点に到達し、帰還先として登録する';
+      } else if (stepKind === 'SUPPLIES' && preview?.supply) {
+        detail = `${itemLabel[preview.supply.item]}を${preview.supply.quantity}個回収`;
+      } else if (preview?.uncollectedClue && (stepKind === 'RECORD' || !preview.hint)) {
+        detail = '手掛かりが眠っている気配';
+      }
+      card = stepCard(tile, stepKind, tile.label, detail);
+    }
+    const accessible = tag === 'button' ? ` aria-label="${esc(label)}"` : unknown ? ` role="img" aria-label="${esc(label)}"` : '';
     const crackVariant = crackPatternForTile(tile.id);
 
     const innerHtml = unknown
@@ -465,10 +536,9 @@ export function openingDistrictBoard(
       `${narrowRow ? ' data-narrow-row' : ''}` +
       `${pulse ? ' data-discovery-pulse' : ''}${tile.request ? ' data-district-request' : ''}` +
       `${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}` +
-      `${action}${accessible}>${innerHtml}</${tag}>`;
+      `${previewMark}${action}${accessible}>${innerHtml}</${tag}>`;
   }).join('');
 
-  const current = board.current && byId.get(board.current);
   const growthGate = 'growthGate' in board ? board.growthGate : undefined;
   const status = isExecutionHall
     ? (board.cleared ? '執行の間を突破' : board.keys.includes('EXECUTION_HALL_SEAL') ? '執行殿開放 · 通行鍵あり' : '封印台で通行鍵を得る')
@@ -575,8 +645,11 @@ export function openingDistrictBoard(
     <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
       <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
     <div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>
-    <div class="nc-district-grid"${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
+    <div class="nc-district-grid" data-district-interactive="${!paused}"${route.length ? ' data-route-preview' : ''}${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
       <svg class="nc-district-paths" viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
+      ${selected && !showsCard ? `<span class="nc-district-distance" role="status"
+        style="--preview-offset:${isBossTile(selected) ? 36 : 25}px;--preview-x:${tileX(selected.x)}%;--preview-y:${y(selected.row)}px">${route.length ? `あと${route.length - 1}マス` : '進める経路なし'}</span>` : ''}
+      ${card}
     </div>
     ${vitalsHtml}
     <div class="nc-district-event" aria-live="polite">
