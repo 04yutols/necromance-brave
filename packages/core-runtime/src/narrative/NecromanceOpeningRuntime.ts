@@ -255,7 +255,8 @@ export function openingEncounterCombatRules(s: NecromanceSave, definitionId: str
     definitionId === 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS' ? diff?.D : undefined;
   return baseline && patch ? { ...baseline, ...patch } : baseline;
 }
-const hasOpeningBoard = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningBoardVersion);
+export const hasNecromanceOpeningBoard = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningBoardVersion);
+const hasOpeningBoard = hasNecromanceOpeningBoard;
 export const hasNecromanceOpeningFlow = (s: NecromanceSave) => startedWith(s, isNecromanceOpeningFlowVersion);
 const tiles = Object.entries(openingBoardTiles) as [OpeningBoardTileId, typeof openingBoardTiles[OpeningBoardTileId]][];
 const totalClues = tiles.filter(([, tile]) => tile.clue).length;
