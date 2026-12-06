@@ -1250,7 +1250,8 @@ root.addEventListener('click', event => {
   }
   if (atDepartureHub(save) && !battleActive()) {
     if (tab === 'quests' && 'requestMap' in target.dataset) {
-      const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === 'D1_ENTRY' && isDepartureDestination(choice));
+      const targetDestId = target.dataset.requestMap || 'D1_ENTRY';
+      const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === targetDestId && isDepartureDestination(choice));
       tab = 'explore';
       values.mapRegion = openingRegionId;
       if (destination) {

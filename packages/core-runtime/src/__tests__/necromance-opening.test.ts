@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
+import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceRoadSidepathRules, necromanceSluiceEliteHuntRules, necromanceRoadEliteHuntRules, necromanceSluiceSidepathRules, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
   legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
+  resolveOpeningGrowthReward,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
@@ -2008,5 +2009,389 @@ test('Region G (1.17.0/1.21.0/1.10.0) isolates 1.15.0/1.16.0 lineages, unlocks G
   const finalDecoded = decodeNecromanceSave(encodeNecromanceSave(r.s));
   assert.deepEqual(finalDecoded, r.s);
   assert.deepEqual(getNecromanceRegionClear(finalDecoded), clearRec);
+});
+
+test('exploration stage 4: Q1-Q4 cross-area quest chain (sidepath treasure + elite hunt), sortie/previous gating, disappearing tiles, Cardinal elite scaling and save replay', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({
+    worldId: 'EXPLORATION_STAGE4_CHAIN',
+    seed: 42,
+    rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
+  });
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS' = 'MATERIAL') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const enterRoadV2 = () => r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  const enterSluiceV3 = () => r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+  const reqById = (id: string) => getNecromanceOpeningRequests(r.s).find(req => req.id === id);
+
+  // Sortie 1 of Area A V2: Q1 (minSortie: 2) is NOT available yet
+  enterRoadV2();
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+  step('wolf'); r.finishBattle(); clearBody('ACQUIRE');
+  step('refuge');
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  if (r.s.ownership.ownedIds.length) r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  step('barracks'); r.finishBattle(); clearBody('MATERIAL');
+  step('bridge'); step('exit');
+  assert.equal(reqById(necromanceRoadSidepathRules.id), undefined, 'Q1 must not unlock after Area A sortie 1');
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id), undefined);
+  assert.equal(reqById(necromanceRoadEliteHuntRules.id), undefined);
+  assert.equal(reqById(necromanceSluiceSidepathRules.id), undefined);
+
+  // Sortie 2 of Area A V2: complete 2nd sortie (also collect canal clue + return) -> Q1 unlocks!
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  enterRoadV2();
+  step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('canal'); step('chapel'); step('exit');
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.status, 'AVAILABLE', 'Q1 must unlock at Area A sortie >= 2');
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id), undefined, 'Q2 must remain locked before Q1 completion');
+
+  // Accept Q1 -> enter Area A V2 (sortie 3): side-path + medicine treasure tiles appear branching from refuge
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id });
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.status, 'ACCEPTED');
+  enterRoadV2();
+  step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  const boardQ1 = getNecromanceOpeningBoard(r.s)!;
+  assert.ok(boardQ1.next.includes('road_side_path'), 'refuge must connect to Q1 side-path tile');
+  const q1SideTile = boardQ1.tiles.find(t => t.id === 'road_side_path');
+  const q1TreasureTile = boardQ1.tiles.find(t => t.id === 'road_side_treasure');
+  assert.equal(q1SideTile?.request, true);
+  assert.equal(q1SideTile?.requestKind, 'SIDEPATH');
+  assert.equal(q1TreasureTile?.request, true);
+  assert.equal(q1TreasureTile?.requestKind, 'TREASURE');
+  assert.equal(q1TreasureTile?.pickupItem, 'MEDICINE');
+
+  // Traverse Q1 side-path -> treasure (medicine +1, XP granted, Q1 completed)
+  const medBeforeQ1 = projectNecromanceWorld(r.s).contact!.medicine;
+  const xpBeforeQ1 = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  step('road_side_path');
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['road_side_treasure']);
+  step('road_side_treasure');
+  assert.equal(projectNecromanceWorld(r.s).contact!.medicine, medBeforeQ1 + 1);
+  const xpAfterQ1 = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  assert.equal(xpAfterQ1 - xpBeforeQ1, necromanceRoadSidepathRules.rewardXp);
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.status, 'COMPLETED');
+  assert.equal(getNecromanceOpeningBoard(r.s)?.observation, necromanceRoadSidepathRules.completionText);
+  step('exit');
+
+  // Q2 unlocks immediately upon Q1 completion; Q3 still locked
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'AVAILABLE', 'Q2 must unlock after Q1 completion');
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.areaId, 'OLD_SLUICE');
+  assert.equal(reqById(necromanceRoadEliteHuntRules.id), undefined, 'Q3 must remain locked before Q2 completion');
+
+  // Re-enter Area A V2 (sortie 4) -> Q1 tiles must be gone! Also farm/clear Guardian so Area B unlocks
+  enterRoadV2();
+  assert.equal(getNecromanceOpeningBoard(r.s)!.tiles.some(t => t.id === 'road_side_path' || t.id === 'road_side_treasure'), false, 'Completed Q1 tiles must disappear');
+  step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('wagon'); step('cistern'); step('exit');
+
+  while (!getNecromanceOpeningBoard(r.s)?.unlocked) {
+    enterRoadV2();
+    step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+    step('refuge'); r.send({ kind: 'RECOVER' });
+    step('barracks'); r.finishBattle(); clearBody('MATERIAL');
+    if (getNecromanceOpeningBoard(r.s)?.unlocked) {
+      step('bridge');
+      step('deepest'); r.finishBattle();
+      step('exit');
+      break;
+    }
+    step('bridge'); step('exit');
+  }
+  if (!getNecromanceOldSluiceStatus(r.s).available) {
+    enterRoadV2();
+    step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+    step('refuge'); r.send({ kind: 'RECOVER' });
+    step('wagon'); step('cistern');
+    step('deepest'); r.finishBattle();
+    step('exit');
+  }
+  assert.equal(getNecromanceOldSluiceStatus(r.s).available, true);
+
+  // Accept Q2 -> enter Area B V3 (sortie 1): elite slime tile appears branching from sluice_drain_walk
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceSluiceEliteHuntRules.id });
+  enterSluiceV3();
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION);
+  step('sluice_approach_east');
+  step('sluice_patrol'); r.finishBattle(); clearBody('MATERIAL');
+  step('sluice_drain_walk');
+  const boardQ2 = getNecromanceOpeningBoard(r.s)!;
+  assert.ok(boardQ2.next.includes('sluice_elite_nest'), 'sluice_drain_walk must connect to Q2 elite tile');
+  const q2Tile = boardQ2.tiles.find(t => t.id === 'sluice_elite_nest');
+  assert.equal(q2Tile?.request, true);
+  assert.equal(q2Tile?.requestKind, 'ELITE');
+  const q2Preview = getNecromanceOpeningBoard(r.s, undefined, 'sluice_elite_nest')?.stepPreview;
+  assert.equal(q2Preview?.elite, true);
+
+  // Fight Q2 elite slime -> verify exact Cardinal ELITE + quest combat tuning AND stacked combat + request XP
+  const q2CombatXp = resolveOpeningGrowthReward(necromanceSluiceEliteHuntRules.encounter.id, false);
+  assert.equal(q2CombatXp, 85);
+  let xpBeforeQ2Win = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  step('sluice_elite_nest');
+  const expectedQ2 = R.encounter(1, 'NRS_SLIME', 'ELITE', necromanceSluiceEliteHuntRules.combat, r.s.rules.rulesetVersion);
+  assert.equal(r.s.combat!.definition.speciesId, 'NRS_SLIME');
+  assert.equal(r.s.combat!.definition.rank, 'ELITE');
+  assert.equal(r.s.combat!.definition.maxHp, expectedQ2.maxHp);
+  assert.equal(r.s.combat!.definition.atk, expectedQ2.atk);
+  assert.equal(r.s.combat!.definition.xp, q2CombatXp);
+  r.finishBattle(); clearBody('MATERIAL');
+  if (r.s.combat!.outcome === 'VICTORY') {
+    const xpAfterQ2Win = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+    assert.equal(xpAfterQ2Win - xpBeforeQ2Win, q2CombatXp + necromanceSluiceEliteHuntRules.rewardXp, 'Q2 must grant both combat XP and request completion XP');
+    assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'COMPLETED');
+    step('sluice_exit');
+  } else {
+    assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'ACCEPTED');
+    for (let retry = 0; retry < 3 && reqById(necromanceSluiceEliteHuntRules.id)?.status !== 'COMPLETED'; retry++) {
+      for (const id of r.s.ownership.deployedIds) {
+        if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+      }
+      enterSluiceV3();
+      step('sluice_approach_west'); step('sluice_shell_nest'); r.finishBattle(); clearBody('MATERIAL');
+      step('sluice_drain_walk');
+      xpBeforeQ2Win = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+      step('sluice_elite_nest'); r.finishBattle(); clearBody('MATERIAL');
+      if (reqById(necromanceSluiceEliteHuntRules.id)?.status === 'COMPLETED') {
+        const xpAfterQ2Win = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+        assert.equal(xpAfterQ2Win - xpBeforeQ2Win, q2CombatXp + necromanceSluiceEliteHuntRules.rewardXp, 'Q2 must grant both combat XP and request completion XP');
+        step('sluice_exit');
+      }
+    }
+  }
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'COMPLETED', 'Q2 must complete on victory');
+  const q2ReturnJourney = projectNecromanceResults(r.s).journeys.at(-1)!;
+  assert.equal(q2ReturnJourney.status, 'RETURNED');
+  assert.equal(q2ReturnJourney.bossDefeated, undefined, 'Defeating Q2 ELITE request must not mark bossDefeated');
+  assert.ok(q2ReturnJourney.completedRequests?.includes(necromanceSluiceEliteHuntRules.title));
+  const guardianJourney = projectNecromanceResults(r.s).journeys.find(j => j.areaFirstClear);
+  assert.equal(guardianJourney?.bossDefeated, true, 'Canonical Area A boss defeat must still mark bossDefeated');
+
+  // Re-enter Area B V3 -> Q2 elite tile must be gone
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+  enterSluiceV3();
+  assert.equal(getNecromanceOpeningBoard(r.s)!.tiles.some(t => t.id === 'sluice_elite_nest'), false, 'Completed Q2 tile must disappear');
+  step('sluice_approach_west'); step('sluice_warehouse'); step('sluice_ditch'); step('sluice_valve_room'); step('sluice_exit');
+
+  // Q3 unlocks after Q2 completion + Area A sortie >= 3
+  assert.equal(reqById(necromanceRoadEliteHuntRules.id)?.status, 'AVAILABLE', 'Q3 must unlock after Q2 + Area A sortie >= 3');
+  assert.equal(reqById(necromanceSluiceSidepathRules.id), undefined, 'Q4 must remain locked before Q3 completion');
+
+  // Accept Q3 -> enter Area A V2 -> elite wolf tile appears branching from wagon
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadEliteHuntRules.id });
+  enterRoadV2();
+  step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('wagon');
+  const boardQ3 = getNecromanceOpeningBoard(r.s)!;
+  assert.ok(boardQ3.next.includes('road_elite_lair'), 'wagon must connect to Q3 elite tile');
+  const q3Tile = boardQ3.tiles.find(t => t.id === 'road_elite_lair');
+  assert.equal(q3Tile?.request, true);
+  assert.equal(q3Tile?.requestKind, 'ELITE');
+  const q3CombatXp = resolveOpeningGrowthReward(necromanceRoadEliteHuntRules.encounter.id, false);
+  assert.equal(q3CombatXp, 140);
+  const xpBeforeQ3Win = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  step('road_elite_lair');
+  const expectedQ3 = R.encounter(1, 'NRS_WOLF', 'ELITE', necromanceRoadEliteHuntRules.combat, r.s.rules.rulesetVersion);
+  assert.equal(r.s.combat!.definition.speciesId, 'NRS_WOLF');
+  assert.equal(r.s.combat!.definition.rank, 'ELITE');
+  assert.equal(r.s.combat!.definition.maxHp, expectedQ3.maxHp);
+  assert.equal(r.s.combat!.definition.atk, expectedQ3.atk);
+  assert.equal(r.s.combat!.definition.xp, q3CombatXp);
+  r.finishBattle(); clearBody('MATERIAL');
+  assert.equal(r.s.combat!.outcome, 'VICTORY');
+  const xpAfterQ3Win = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  assert.equal(xpAfterQ3Win - xpBeforeQ3Win, q3CombatXp + necromanceRoadEliteHuntRules.rewardXp, 'Q3 must grant both combat XP and request completion XP');
+  assert.equal(reqById(necromanceRoadEliteHuntRules.id)?.status, 'COMPLETED');
+  step('exit');
+  const q3ReturnJourney = projectNecromanceResults(r.s).journeys.at(-1)!;
+  assert.equal(q3ReturnJourney.status, 'RETURNED');
+  assert.equal(q3ReturnJourney.bossDefeated, undefined, 'Defeating Q3 ELITE request must not mark bossDefeated');
+  assert.ok(q3ReturnJourney.completedRequests?.includes(necromanceRoadEliteHuntRules.title));
+
+  // Q3 elite victory may disperse the deployed undead; reconstruct before departing again
+  for (const id of r.s.ownership.deployedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+  }
+
+  // Q4 requires Q3 completed + Area B sortie >= 4: verify locked while B sortie < 4, unlocks at sortie 4
+  const sluiceEntries = () => r.s.events.outbox.filter(e => e.kind === 'OPENING_BOARD_ENTERED' && e.payload.areaId === 'OLD_SLUICE' && e.payload.tileId === 'sluice_entry').length;
+  while (sluiceEntries() < 4) {
+    assert.equal(reqById(necromanceSluiceSidepathRules.id), undefined, 'Q4 must stay locked while Area B sortie < 4');
+    enterSluiceV3();
+    step('sluice_approach_west'); step('sluice_warehouse'); step('sluice_ditch'); step('sluice_valve_room'); step('sluice_exit');
+  }
+  assert.equal(reqById(necromanceSluiceSidepathRules.id)?.status, 'AVAILABLE', 'Q4 must unlock after Q3 + Area B sortie >= 4');
+
+  // Accept Q4 -> enter Area B V3 -> sidepath + remnant treasure tiles appear branching from sluice_ditch
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceSluiceSidepathRules.id });
+  enterSluiceV3();
+  step('sluice_approach_west'); step('sluice_warehouse'); step('sluice_ditch');
+  const boardQ4 = getNecromanceOpeningBoard(r.s)!;
+  assert.ok(boardQ4.next.includes('sluice_side_path'), 'sluice_ditch must connect to Q4 side-path tile');
+  const q4SideTile = boardQ4.tiles.find(t => t.id === 'sluice_side_path');
+  const q4TreasureTile = boardQ4.tiles.find(t => t.id === 'sluice_side_treasure');
+  assert.equal(q4SideTile?.request, true);
+  assert.equal(q4SideTile?.requestKind, 'SIDEPATH');
+  assert.equal(q4TreasureTile?.request, true);
+  assert.equal(q4TreasureTile?.requestKind, 'TREASURE');
+  assert.equal(q4TreasureTile?.pickupItem, 'REMNANT');
+
+  const remBeforeQ4 = r.s.inventory.wallet.researchRemnants;
+  const xpBeforeQ4 = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  step('sluice_side_path');
+  assert.deepEqual(getNecromanceOpeningBoard(r.s)?.next, ['sluice_side_treasure']);
+  step('sluice_side_treasure');
+  assert.equal(r.s.inventory.wallet.researchRemnants, remBeforeQ4 + 1);
+  const xpAfterQ4 = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+  assert.equal(xpAfterQ4 - xpBeforeQ4, necromanceSluiceSidepathRules.rewardXp);
+  assert.equal(reqById(necromanceSluiceSidepathRules.id)?.status, 'COMPLETED');
+  step('sluice_exit');
+
+  // Re-enter Area B V3 -> Q4 tiles must disappear
+  enterSluiceV3();
+  assert.equal(getNecromanceOpeningBoard(r.s)!.tiles.some(t => t.id === 'sluice_side_path' || t.id === 'sluice_side_treasure'), false, 'Completed Q4 tiles must disappear');
+  step('sluice_approach_west'); step('sluice_warehouse'); step('sluice_ditch'); step('sluice_valve_room'); step('sluice_exit');
+
+  // Full deterministic save replay matches byte-for-byte
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+});
+
+test('exploration stage 4: legacy Area A v1 and Area B v2 saves stay on old boards without stage 4 leakage and transition cleanly at B0', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({
+    worldId: 'STAGE4_LEGACY_COMPAT',
+    seed: 42,
+    rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
+  });
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const clearBody = () => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+  };
+  // Enter Area A twice WITHOUT boardVersion (legacy V1 behavior)
+  r.move('D1_ENTRY');
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION);
+  step('wolf'); r.finishBattle(); clearBody();
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('wagon'); step('cistern'); step('exit');
+
+  r.move('D1_ENTRY');
+  step('wolf'); r.finishBattle(); clearBody();
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('barracks'); r.finishBattle(); clearBody();
+  step('bridge'); step('exit');
+
+  // On legacy V1 board, only the 2 legacy requests appear (Q1 must NOT leak onto V1 saves)
+  assert.deepEqual(getNecromanceOpeningRequests(r.s).map(req => req.id), [Rescue.id, Hunt.id]);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+
+  // Transition to Area A V2 at B0 -> preserves sortie count (now 3) and unlocks Q1 cleanly
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+  step('wolf'); r.finishBattle(); clearBody();
+  step('refuge'); r.send({ kind: 'RECOVER' });
+  step('wagon'); step('cistern'); step('exit');
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'AVAILABLE');
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+});
+
+test('exploration stage 4 review fixes: legacy pre-variety saves entering OLD_SLUICE V3 keep LegacySluiceV2 14-tile board, connect Q2, stack pre-growth combat+quest XP, and keep bossDefeated false', () => {
+  for (const legacyVersion of [NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION]) {
+    const r = new Run();
+    r.s = createNecromanceGame({
+      worldId: 'STAGE4_LEGACY_PRE_VARIETY_V3_' + legacyVersion.replaceAll('.', '_'),
+      seed: 42,
+      rulesetVersion: legacyVersion,
+    });
+    const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+    const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+      const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+      if (opp) r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+    };
+
+    // Clear Area A on legacy V1 board (2 sorties) to unlock Area B
+    r.move('D1_ENTRY');
+    step('wolf'); r.finishBattle(); clearBody('ACQUIRE');
+    step('refuge');
+    r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+    r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+    if (r.s.ownership.ownedIds.length) r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+    r.send({ kind: 'RECOVER' });
+    step('barracks'); r.finishBattle(); clearBody('MATERIAL');
+    step('bridge'); step('exit');
+
+    r.move('D1_ENTRY');
+    step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+    step('refuge'); r.send({ kind: 'RECOVER' });
+    step('canal'); step('chapel');
+    step('deepest'); r.finishBattle();
+    step('exit');
+    assert.equal(getNecromanceOldSluiceStatus(r.s).available, true);
+
+    // UI departs to OLD_SLUICE with boardVersion V3 on legacy pre-variety save:
+    // Must route to 14-tile LegacySluiceV2 (NOT 6-tile V1 LegacySluice!)
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+    const sluiceBoard = getNecromanceOpeningBoard(r.s)!;
+    assert.equal(sluiceBoard.boardVersion, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION);
+    assert.equal(sluiceBoard.tiles.length, 14, `${legacyVersion} + V3 must render 14-tile LegacySluiceV2 board, not 6-tile V1`);
+    assert.ok(sluiceBoard.tiles.some(t => t.id === 'sluice_drain_walk'), 'Must include Q2 entryFrom tile sluice_drain_walk');
+    assert.ok(sluiceBoard.tiles.some(t => t.id === 'sluice_ditch'), 'Must include Q4 entryFrom tile sluice_ditch');
+    step('sluice_approach_east');
+    step('sluice_patrol');
+    assert.equal(r.s.story!.encounters[r.s.combat!.encounterId].definitionId, 'NBO_ENCOUNTER_SLUICE_WISP', 'Legacy pre-variety V3 must keep WISP on sluice_patrol');
+    r.finishBattle(); clearBody('MATERIAL');
+    step('sluice_drain_walk'); step('sluice_valve_room'); step('sluice_exit');
+
+    // Complete Q1 on Area A V2 (sortie 3 >= 2) -> Q2 unlocks
+    assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'AVAILABLE');
+    r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id });
+    r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+    step('wolf'); r.finishBattle(); clearBody('MATERIAL');
+    step('refuge'); r.send({ kind: 'RECOVER' });
+    step('road_side_path'); step('road_side_treasure'); step('exit');
+    assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceSluiceEliteHuntRules.id)?.status, 'AVAILABLE');
+
+    // Accept Q2 -> enter Area B V3 -> sluice_drain_walk connects to sluice_elite_nest and completes cleanly
+    for (const id of r.s.ownership.deployedIds) {
+      if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceSluiceEliteHuntRules.id });
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+    step('sluice_approach_east');
+    step('sluice_patrol'); r.finishBattle(); clearBody('MATERIAL');
+    step('sluice_drain_walk');
+    const q2Board = getNecromanceOpeningBoard(r.s)!;
+    assert.ok(q2Board.next.includes('sluice_elite_nest'), `${legacyVersion} + V3 must connect sluice_drain_walk -> sluice_elite_nest`);
+    const xpBeforeQ2 = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+    step('sluice_elite_nest');
+    assert.equal(r.s.combat!.definition.speciesId, 'NRS_WISP', 'Pre-variety legacy save substitutes NRS_WISP for Q2 elite');
+    const expectedPreGrowthCombatXp = CardinalProgressionRules.enemyXp(1, 'ELITE');
+    assert.equal(r.s.combat!.definition.xp, expectedPreGrowthCombatXp);
+    r.finishBattle(); clearBody('MATERIAL');
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    const xpAfterQ2 = CardinalProgressionRules.cumulativeXp(r.s.progression.hero.level) + r.s.progression.hero.xp;
+    assert.equal(xpAfterQ2 - xpBeforeQ2, expectedPreGrowthCombatXp + necromanceSluiceEliteHuntRules.rewardXp, 'Pre-growth Q2 victory must grant both combat XP and request completion XP');
+    assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceSluiceEliteHuntRules.id)?.status, 'COMPLETED');
+    step('sluice_exit');
+
+    const journey = projectNecromanceResults(r.s).journeys.at(-1)!;
+    assert.equal(journey.bossDefeated, undefined, 'Legacy Q2 elite victory must not set bossDefeated');
+    assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+  }
 });
 

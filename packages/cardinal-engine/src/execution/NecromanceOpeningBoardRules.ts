@@ -10,7 +10,8 @@ export type OpeningAreaId =
   | 'INNER_OSSUARY'
   | 'EXECUTION_HALL';
 export type OpeningBoardTileId = 'entry' | 'wolf' | 'refuge' | 'barracks' | 'canal' | 'wagon' |
-  'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory';
+  'bridge' | 'chapel' | 'cistern' | 'exit' | 'deepest' | 'sluice' | 'armory' |
+  'road_side_path' | 'road_side_treasure' | 'road_elite_lair';
 export type OldSluiceTileId = 'sluice_entry' | 'sluice_warehouse' | 'sluice_patrol' | 'sluice_cabinet' | 'sluice_exit' | 'sluice_boss';
 export type OldSluiceV2TileId =
   | 'sluice_entry'
@@ -27,7 +28,12 @@ export type OldSluiceV2TileId =
   | 'sluice_sluicegate'
   | 'sluice_exit'
   | 'sluice_boss';
-export type OldSluiceAnyTileId = OldSluiceTileId | OldSluiceV2TileId;
+export type OldSluiceV3TileId =
+  | OldSluiceV2TileId
+  | 'sluice_elite_nest'
+  | 'sluice_side_path'
+  | 'sluice_side_treasure';
+export type OldSluiceAnyTileId = OldSluiceTileId | OldSluiceV2TileId | OldSluiceV3TileId;
 export type OldTownGuardhouseTileId =
   | 'guardhouse_entry'
   | 'guardhouse_tracks'
@@ -104,9 +110,18 @@ export type ExecutionHallTileId =
   | 'execution_rest'
   | 'execution_boss'
   | 'execution_exit';
+export const NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
+export const NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION = 'NB-AREA-BOARD-2.0.0' as const;
+export type CollapsedRoadBoardVersion =
+  | typeof NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION
+  | typeof NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION;
 export const NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export const NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION = 'NB-AREA-BOARD-2.0.0' as const;
-export type OldSluiceBoardVersion = typeof NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
+export const NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION = 'NB-AREA-BOARD-3.0.0' as const;
+export type OldSluiceBoardVersion =
+  | typeof NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION
+  | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION
+  | typeof NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION;
 export const NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export type OldTownGuardhouseBoardVersion = typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
 export const NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
@@ -120,9 +135,11 @@ export type ExecutionHallBoardVersion = typeof NECROMANCE_EXECUTION_HALL_BOARD_V
 type EncounterId =
   | 'NBO_ENCOUNTER_SHELL'
   | 'NBO_ENCOUNTER_WISP'
+  | 'NBO_ENCOUNTER_ROAD_ELITE'
   | 'NBO_ENCOUNTER_SLUICE_SHELL'
   | 'NBO_ENCOUNTER_SLUICE_SLIME'
   | 'NBO_ENCOUNTER_SLUICE_WISP'
+  | 'NBO_ENCOUNTER_SLUICE_ELITE'
   | 'NBO_ENCOUNTER_SLUICE_BOSS'
   | 'NBO_ENCOUNTER_GUARDHOUSE_WOLF'
   | 'NBO_ENCOUNTER_GUARDHOUSE_WISP'
@@ -174,7 +191,7 @@ export const necromanceOpeningBoardRules = {
       events: [{ kind: 'SUPPLIES', label: '点検棚の備品箱' }, { kind: 'SUPPLIES', label: '点検棚の備品箱' }] },
     exit: { label: '街道出口', siteId: 'B0', row: 5, x: 31, next: [] },
     deepest: { label: '最奥', siteId: 'D1_GATE', row: 5, x: 69, next: [] },
-  } satisfies Record<Exclude<OpeningBoardTileId, 'sluice' | 'armory'>, Tile>,
+  } satisfies Record<Exclude<OpeningBoardTileId, 'sluice' | 'armory' | 'road_side_path' | 'road_side_treasure' | 'road_elite_lair'>, Tile>,
 } as const;
 
 export const necromanceOpeningRequestRules = {
@@ -204,10 +221,119 @@ export const necromanceBarracksHuntRules = {
   completionText: '武器庫跡に居座っていた魔物を討伐した。',
 } as const;
 
+export const necromanceRoadSidepathRules = {
+  id: 'NBQ_ROAD_SIDEPATH_1',
+  areaId: 'COLLAPSED_ROAD' as const,
+  boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
+  kind: 'SIDEPATH' as const,
+  title: '石垣の横道調査',
+  requires: { minSortie: 2 },
+  entryFrom: 'refuge' as const,
+  tileId: 'road_side_path' as const,
+  tile: { label: '石垣の横道', siteId: 'D1_STREET', row: 3, x: 87.5, next: ['road_side_treasure'] } satisfies Tile,
+  treasureTileId: 'road_side_treasure' as const,
+  treasureTile: { label: '隠された薬箱', siteId: 'D1_STREET', row: 4, x: 87.5, next: ['exit', 'deepest'] } satisfies Tile,
+  supply: { item: 'MEDICINE' as const, quantity: 1 },
+  sidePathEvent: { kind: 'QUIET' as const, label: '石垣の陰に崩れた隙間が開いている。奥に薬箱の気配がある。' },
+  treasureEvent: { kind: 'SUPPLIES' as const, label: '崩れた壁の奥から携行薬を見つけた。' },
+  rewardXp: 30,
+  brief: '石垣の陰の崩れた壁の先に、見過ごされていた横道があるらしい。',
+  objectiveText: '石垣の陰から横道に入り、奥の薬箱を回収する。',
+  completionText: '石垣の横道の奥で携行薬を回収し、調査を終えた。',
+} as const;
+
+export const necromanceSluiceEliteHuntRules = {
+  id: 'NBQ_SLUICE_ELITE_HUNT_1',
+  areaId: 'OLD_SLUICE' as const,
+  boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
+  kind: 'ELITE_HUNT' as const,
+  title: '旧水門跡の強敵討伐',
+  requires: { previousRequest: 'NBQ_ROAD_SIDEPATH_1' },
+  entryFrom: 'sluice_drain_walk' as const,
+  tileId: 'sluice_elite_nest' as const,
+  tile: { label: '腐食の溜まり', siteId: 'D1_SIDE_WISP' as OpeningSiteId, row: 4, x: 50, next: ['sluice_exit'] as readonly OldSluiceV3TileId[] },
+  encounter: {
+    id: 'NBO_ENCOUNTER_SLUICE_ELITE',
+    label: '排水路の巨大粘体',
+    level: 2,
+    siteId: 'D1_SIDE_WISP' as OpeningSiteId,
+    speciesId: 'NRS_SLIME',
+    rank: 'ELITE' as const,
+    origin: 'ECOLOGICAL_MONSTER' as const,
+    eventId: null,
+    once: false,
+    requires: ['NBO_FIRST_LOOP_RETURNED'] as readonly string[],
+    objective: 'DEFEAT' as const,
+    hazard: 'NONE' as const,
+  },
+  combat: { hpBps: 35000, attackBps: 16800, firstAttackWindup: true },
+  rewardXp: 80,
+  brief: '旧水門跡の水門管理廊の先に、巨大な腐食粘体が居座っている。',
+  objectiveText: '腐食の溜まりにいる強敵を倒す。',
+  completionText: '旧水門跡に居座っていた強敵の腐食粘体を討伐した。',
+} as const;
+
+export const necromanceRoadEliteHuntRules = {
+  id: 'NBQ_ROAD_ELITE_HUNT_1',
+  areaId: 'COLLAPSED_ROAD' as const,
+  boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
+  kind: 'ELITE_HUNT' as const,
+  title: '崩落街道の強敵討伐',
+  requires: { previousRequest: 'NBQ_SLUICE_ELITE_HUNT_1', minSortie: 3 },
+  entryFrom: 'wagon' as const,
+  tileId: 'road_elite_lair' as const,
+  tile: { label: '崩落の巣穴', siteId: 'D1_STREET', row: 4, x: 87.5, next: ['exit', 'deepest'] } satisfies Tile,
+  encounter: {
+    id: 'NBO_ENCOUNTER_ROAD_ELITE',
+    label: '崩落街道の群長魔狼',
+    level: 2,
+    siteId: 'D1_STREET' as OpeningSiteId,
+    speciesId: 'NRS_WOLF',
+    rank: 'ELITE' as const,
+    origin: 'ECOLOGICAL_MONSTER' as const,
+    eventId: null,
+    once: false,
+    requires: ['NBO_STREET_SURVEYED'] as readonly string[],
+    objective: 'DEFEAT' as const,
+    hazard: 'NONE' as const,
+  },
+  combat: { hpBps: 40000, attackBps: 14000, firstAttackWindup: true },
+  rewardXp: 80,
+  brief: '荷車置場の奥に、ひときわ強い魔狼が縄張りを張っている。',
+  objectiveText: '崩落の巣穴にいる強敵を倒す。',
+  completionText: '崩落街道に縄張りを張っていた強敵の魔狼を討伐した。',
+} as const;
+
+export const necromanceSluiceSidepathRules = {
+  id: 'NBQ_SLUICE_SIDEPATH_1',
+  areaId: 'OLD_SLUICE' as const,
+  boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
+  kind: 'SIDEPATH' as const,
+  title: '旧水門跡の横道調査',
+  requires: { previousRequest: 'NBQ_ROAD_ELITE_HUNT_1', minSortie: 4 },
+  entryFrom: 'sluice_ditch' as const,
+  tileId: 'sluice_side_path' as const,
+  tile: { label: '側溝の横道', siteId: 'D1_SIDE_WISP' as OpeningSiteId, row: 4, x: 50, next: ['sluice_side_treasure'] as readonly OldSluiceV3TileId[] },
+  treasureTileId: 'sluice_side_treasure' as const,
+  treasureTile: { label: '沈んだ保管箱', siteId: 'D1_SIDE_WISP' as OpeningSiteId, row: 5, x: 40, next: ['sluice_exit'] as readonly OldSluiceV3TileId[] },
+  supply: { item: 'REMNANT' as const, quantity: 1 },
+  sidePathEvent: { kind: 'QUIET' as const, label: '乾いた側溝の壁に崩れた隙間がある。奥に古い保管箱が覗いている。' },
+  treasureEvent: { kind: 'SUPPLIES' as const, label: '横道の奥の保管箱から研究残滓を回収した。' },
+  rewardXp: 40,
+  brief: '乾いた側溝の壁に、奥へ抜ける古い横道が隠されているらしい。',
+  objectiveText: '乾いた側溝から横道に入り、奥の残滓を回収する。',
+  completionText: '旧水門跡の横道の奥で研究残滓を回収し、調査を終えた。',
+} as const;
+
 export const openingBoardRequests = [
-  { ...necromanceOpeningRequestRules, brief: '崩落街道の水路に取り残された人がいる。',
+  { ...necromanceOpeningRequestRules, areaId: 'COLLAPSED_ROAD' as const, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION,
+    brief: '崩落街道の水路に取り残された人がいる。',
     objectiveText: '避難者を守り、魔物を退ける。', completionText: '水門に取り残されていた人を救助した。' },
-  necromanceBarracksHuntRules,
+  { ...necromanceBarracksHuntRules, areaId: 'COLLAPSED_ROAD' as const, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION },
+  necromanceRoadSidepathRules,
+  necromanceSluiceEliteHuntRules,
+  necromanceRoadEliteHuntRules,
+  necromanceSluiceSidepathRules,
 ] as const;
 export type OpeningBoardRequest = typeof openingBoardRequests[number];
 export type BossGuardTuning = {
@@ -234,6 +360,9 @@ export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = {
   ...necromanceOpeningBoardRules.tiles,
   [necromanceOpeningRequestRules.tileId]: necromanceOpeningRequestRules.tile,
   [necromanceBarracksHuntRules.tileId]: necromanceBarracksHuntRules.tile,
+  [necromanceRoadSidepathRules.tileId]: necromanceRoadSidepathRules.tile,
+  [necromanceRoadSidepathRules.treasureTileId]: necromanceRoadSidepathRules.treasureTile,
+  [necromanceRoadEliteHuntRules.tileId]: necromanceRoadEliteHuntRules.tile,
 };
 
 type OldSluiceTile = {
@@ -360,6 +489,28 @@ export const necromanceOldSluiceAreaRulesV2 = {
   },
 } as const;
 
+export const necromanceOldSluiceAreaRulesV3 = {
+  ...necromanceOldSluiceAreaRulesV2,
+  boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
+  events: {
+    ...necromanceOldSluiceAreaRulesV2.events,
+    [necromanceSluiceEliteHuntRules.tileId]: { kind: 'BATTLE' as const, encounterId: necromanceSluiceEliteHuntRules.encounter.id },
+    [necromanceSluiceSidepathRules.tileId]: necromanceSluiceSidepathRules.sidePathEvent,
+    [necromanceSluiceSidepathRules.treasureTileId]: necromanceSluiceSidepathRules.treasureEvent,
+  } satisfies Partial<Record<OldSluiceV3TileId, DistrictEvent>>,
+  supplies: {
+    ...necromanceOldSluiceAreaRulesV2.supplies,
+    [necromanceSluiceSidepathRules.treasureTileId]: necromanceSluiceSidepathRules.supply,
+  } as const,
+  encounters: {
+    ...necromanceOldSluiceAreaRulesV2.encounters,
+    [necromanceSluiceEliteHuntRules.encounter.id]: {
+      ...necromanceSluiceEliteHuntRules.encounter,
+      combat: necromanceSluiceEliteHuntRules.combat,
+    },
+  },
+} as const;
+
 type OldTownGuardhouseTile = {
   label: string;
   siteId: OpeningSiteId;
@@ -437,10 +588,16 @@ export const necromanceOldTownGuardhouseAreaRules = {
   },
 } as const;
 
+export const isCollapsedRoadBoardVersion = (value: unknown): value is CollapsedRoadBoardVersion =>
+  value === NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION || value === NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION;
+
 export const isOldSluiceBoardVersion = (value: unknown): value is OldSluiceBoardVersion =>
-  value === NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION || value === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION;
+  value === NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION ||
+  value === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION ||
+  value === NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION;
 
 export function oldSluiceAreaRulesFor(boardVersion: OldSluiceBoardVersion) {
+  if (boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION) return necromanceOldSluiceAreaRulesV3;
   return boardVersion === NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION ? necromanceOldSluiceAreaRulesV2 : necromanceOldSluiceAreaRules;
 }
 
@@ -452,7 +609,7 @@ export function oldTownGuardhouseAreaRulesFor(_boardVersion: OldTownGuardhouseBo
 }
 
 export function isOldSluiceEncounterId(id: string): boolean {
-  return Object.hasOwn(necromanceOldSluiceAreaRulesV2.encounters, id);
+  return Object.hasOwn(necromanceOldSluiceAreaRulesV3.encounters, id);
 }
 
 export function isOldTownGuardhouseEncounterId(id: string): boolean {
@@ -959,6 +1116,13 @@ export const legacyGuardhouseOldSluiceAreaRulesV2 = legacyOldSluiceAreaRulesV2;
 export const legacyGuardhouseOldTownGuardhouseAreaRules = legacyOldTownGuardhouseAreaRules;
 
 export function openingEncounterDefinitionForLegacy(id: string) {
+  if (id === necromanceSluiceEliteHuntRules.encounter.id) {
+    return structuredClone({
+      ...necromanceSluiceEliteHuntRules.encounter,
+      label: '排水路の強敵怨霊',
+      speciesId: 'NRS_WISP' as const,
+    });
+  }
   if (Object.hasOwn(legacyOldSluiceAreaRulesV2.encounters, id)) {
     return structuredClone(legacyOldSluiceAreaRulesV2.encounters[id as keyof typeof legacyOldSluiceAreaRulesV2.encounters]);
   }
@@ -974,10 +1138,10 @@ export function openingEncounterDefinitionForLegacy(id: string) {
 export const openingEncounterDefinitionForLegacyGuardhouse = openingEncounterDefinitionForLegacy;
 
 export function openingEncounterDefinition(id: string) {
-  const request = openingBoardRequests.find(request => request.encounter.id === id);
-  if (request) return structuredClone(request.encounter);
-  if (Object.hasOwn(necromanceOldSluiceAreaRulesV2.encounters, id)) {
-    return structuredClone(necromanceOldSluiceAreaRulesV2.encounters[id as keyof typeof necromanceOldSluiceAreaRulesV2.encounters]);
+  const request = openingBoardRequests.find(request => 'encounter' in request && request.encounter.id === id);
+  if (request && 'encounter' in request) return structuredClone(request.encounter);
+  if (Object.hasOwn(necromanceOldSluiceAreaRulesV3.encounters, id)) {
+    return structuredClone(necromanceOldSluiceAreaRulesV3.encounters[id as keyof typeof necromanceOldSluiceAreaRulesV3.encounters]);
   }
   if (Object.hasOwn(necromanceOldTownGuardhouseAreaRules.encounters, id)) {
     return structuredClone(necromanceOldTownGuardhouseAreaRules.encounters[id as keyof typeof necromanceOldTownGuardhouseAreaRules.encounters]);

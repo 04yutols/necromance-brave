@@ -1,5 +1,8 @@
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
-  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, necromanceOldSluiceAreaRules,
+  isNecromanceOpeningBoardVersion,
+  NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION,
+  NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
+  NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceOldSluiceAreaRules,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, necromanceOldTownGuardhouseAreaRules,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, necromanceBellTowerRuinsAreaRules,
   NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, necromanceCollapsedBarracksAreaRules,
@@ -243,8 +246,15 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       description: definition.origin === 'UNKNOWN' ? '強敵。事前に安全点で準備できます。' : '通常戦。勝利すると身体の扱いを選べます。',
       label: title + 'に近づく', operation: { kind: 'OPENING_ENCOUNTER', definitionId: e.id } } as const;
   });
-  const moves = view.moves.map(site => ({ id: site.id, title: site.label, description: routes[site.id],
-      label: site.label + 'へ進む', operation: { kind: 'OPENING_MOVE', destinationId: site.id } } as const));
+  const moves = view.moves.map(site => ({
+    id: site.id,
+    title: site.label,
+    description: routes[site.id],
+    label: site.label + 'へ進む',
+    operation: site.id === 'D1_ENTRY' && view.location.id === 'B0' && isNecromanceOpeningBoardVersion(save.rules.rulesetVersion)
+      ? { kind: 'OPENING_MOVE' as const, destinationId: site.id, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION }
+      : { kind: 'OPENING_MOVE' as const, destinationId: site.id },
+  }));
   if (view.location.id !== 'B0') moves.sort((a, b) => Number(b.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(b.id)) - Number(a.id !== 'B0' && !save.expedition.visitedSiteIds!.includes(a.id)));
   const context: Choice[] = [];
   if (view.location.id === 'B0' && getNecromanceOldSluiceStatus(save).available) {
@@ -253,7 +263,7 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       title: necromanceOldSluiceAreaRules.label,
       description: '崩落街道の先にある古い水門。手前で強化素材を回収するか、奥の怨霊とボスへ挑めます。',
       label: necromanceOldSluiceAreaRules.label + 'へ入る',
-      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldSluiceAreaRules.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION },
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldSluiceAreaRules.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION },
     });
   }
   if (view.location.id === 'B0' && getNecromanceOldTownGuardhouseStatus(save).available) {

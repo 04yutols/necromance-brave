@@ -33,7 +33,7 @@ export type Operation =
   | { kind: 'STORY_SKIP'; entryId: string }
   | { kind: 'STORY_SET_MODE'; mode: 'NORMAL' | 'FAST' }
   | { kind: 'OPENING_BEGIN' }
-  | { kind: 'OPENING_MOVE'; destinationId: string }
+  | { kind: 'OPENING_MOVE'; destinationId: string; boardVersion?: string }
   | { kind: 'OPENING_ENTER_AREA'; areaId: string; boardVersion?: string }
   | { kind: 'OPENING_BOARD_STEP'; tileId: string }
   | { kind: 'OPENING_ACCEPT_REQUEST'; requestId: string }

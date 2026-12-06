@@ -1,4 +1,13 @@
-import {NecromanceOpeningRules,openingBoardRequests} from '@necromance/cardinal-engine';
+import {
+  NecromanceOpeningRules,
+  necromanceBellTowerMidbossRules,
+  necromanceCollapsedBarracksAreaRules,
+  necromanceExecutionHallAreaRules,
+  necromanceInnerOssuaryAreaRules,
+  necromanceOldSluiceAreaRules,
+  necromanceOldTownGuardhouseAreaRules,
+  openingBoardRequests,
+} from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
 import {createNecromanceGame,applyNecromanceCommand,actorStats} from './NecromanceRuntime.js';
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
@@ -40,6 +49,15 @@ export interface NecromanceResults {
   scope:'COMMITTED_HISTORY_PROJECTION_NOT_REWARD';
   journeys:NecromanceJourneyResult[]; lastBattle:NecromanceBattleResult|null;
 }
+const CANONICAL_BOSS_ENCOUNTER_IDS = new Set<string>([
+  'NBO_ENCOUNTER_GUARDIAN',
+  necromanceOldSluiceAreaRules.encounters.NBO_ENCOUNTER_SLUICE_BOSS.id,
+  necromanceOldTownGuardhouseAreaRules.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS.id,
+  necromanceBellTowerMidbossRules.encounter.id,
+  necromanceCollapsedBarracksAreaRules.encounters.ENC_BARRACKS_BOSS.id,
+  necromanceInnerOssuaryAreaRules.encounters.ENC_OSSUARY_BOSS.id,
+  necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS.id,
+]);
 const location=(s:NecromanceSave)=>s.campaign?.active?projectNecromanceCampaign(s).label:
   getNecromanceOldSluiceStatus(s).active?'旧水門跡':
   getNecromanceOldTownGuardhouseStatus(s).active?'旧市街の番所（仮）':
@@ -128,7 +146,10 @@ export class NecromanceResultsProjector {
     if(journey?.status!=='IN_PROGRESS')return;
     if(battle){
       journey.battles.push(battle);
-      if(battle.outcome==='VICTORY'&&after.combat?.definition.rank==='ELITE')journey.bossDefeated=true;
+      const encounterDefId = after.story?.encounters[battle.encounterId]?.definitionId;
+      const isCanonicalBoss = Boolean(after.combat?.storyActor) ||
+        (encounterDefId !== undefined && CANONICAL_BOSS_ENCOUNTER_IDS.has(encounterDefId));
+      if(battle.outcome==='VICTORY'&&isCanonicalBoss)journey.bossDefeated=true;
     }
     let boardRemnants = 0, boardCol = 0;
     for (const event of events) {

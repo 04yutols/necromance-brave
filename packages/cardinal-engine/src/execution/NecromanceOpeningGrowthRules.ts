@@ -349,6 +349,11 @@ export function resolveOpeningGrowth(area: GrowthArea) {
   return { ...openingGrowthRegionEfDefinition.depth[1], ...openingGrowthRegionEfDefinition.regions.OPENING, ...regionEfAreas[area] };
 }
 
+const stage4EliteBattleRewards: Readonly<Record<string, Reward>> = {
+  NBO_ENCOUNTER_SLUICE_ELITE: route(85, 55),
+  NBO_ENCOUNTER_ROAD_ELITE: route(140, 100),
+};
+
 export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: boolean) {
   for (const area of Object.keys(regionEfAreas) as GrowthArea[]) {
     const rewards: Record<string, Reward> = resolveOpeningGrowth(area).rewards;
@@ -358,6 +363,10 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
   }
   if (Object.hasOwn(regionGBossOnlyRewards, encounterId)) {
     const reward = regionGBossOnlyRewards[encounterId];
+    return previouslyWon ? reward.repeat : reward.first;
+  }
+  if (Object.hasOwn(stage4EliteBattleRewards, encounterId)) {
+    const reward = stage4EliteBattleRewards[encounterId];
     return previouslyWon ? reward.repeat : reward.first;
   }
   throw new RangeError('Unknown opening growth encounter: ' + encounterId);
@@ -376,7 +385,7 @@ export function verifyOpeningGrowthBudgets(
     const rewards: Record<string, Reward> = config.rewards;
     for (const [id, reward] of Object.entries(rewards)) {
       openingEncounterDefinition(id);
-      const request = openingBoardRequests.find(request => request.encounter.id === id);
+      const request = openingBoardRequests.find(request => 'encounter' in request && request.encounter.id === id);
       if (request?.id !== reward.requestId || (reward.kind === 'REQUEST') !== Boolean(request) ||
           [reward.first, reward.repeat].some(xp => !Number.isSafeInteger(xp) || xp < 0) ||
           (reward.kind === 'REQUEST' && reward.repeat !== 0)) {

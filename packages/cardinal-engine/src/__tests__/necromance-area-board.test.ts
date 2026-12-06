@@ -4,23 +4,32 @@ import {
   NECROMANCE_AREA_BOARD_CONTRACT_VERSION,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
   NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION,
+  NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION,
+  NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION,
   NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION,
   NECROMANCE_OPENING_REGION_EF_VERSION,
   NECROMANCE_OPENING_REGION_G_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
+  NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
   getAreaBoardContractSnapshot,
   necromanceBellTowerRuinsBoardDefinition,
   necromanceCollapsedBarracksBoardDefinition,
   necromanceCollapsedRoadBoardDefinition,
+  necromanceCollapsedRoadBoardDefinitionV2,
   necromanceExecutionHallBoardDefinition,
   necromanceInnerOssuaryBoardDefinition,
   necromanceOldSluiceBoardDefinitionV1,
   necromanceOldSluiceBoardDefinitionV2,
+  necromanceOldSluiceBoardDefinitionV3,
   necromanceOldTownGuardhouseBoardDefinition,
+  necromanceRoadEliteHuntRules,
+  necromanceRoadSidepathRules,
+  necromanceSluiceEliteHuntRules,
+  necromanceSluiceSidepathRules,
   validateNecromanceAreaBoard,
 } from '../index.js';
 import type { AreaBoardDefinition } from '../index.js';
@@ -144,8 +153,62 @@ test('collapsed road separates base, exploration and request tile counts without
     requestTiles: 2,
   });
   assert.equal(report.maxExplorationTilesInSingleSortie, 4);
+  assert.equal(report.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION);
   const snapshot = getAreaBoardContractSnapshot();
-  assert.equal(snapshot.registeredBoards.length, 8);
+  assert.equal(snapshot.registeredBoards.length, 10);
+});
+
+test('exploration stage 4: collapsed road v2 (explicit LEGACY_COMPAT exception) and old sluice v3 (STANDARD_AREA) pass board validation with chained sidepath and elite hunt request tiles', () => {
+  // 明示例外（決定済み）:
+  // 崩落街道 V2 は旧盤面（V1）の地形・経路を変更せず依頼タイル（Q1・Q3）のみを追加した旧盤面改訂のため、
+  // 通常基準（STANDARD_AREA）ではなく構造互換基準（LEGACY_COMPAT）を適用する。
+  const roadV2 = validateNecromanceAreaBoard(necromanceCollapsedRoadBoardDefinitionV2, 'LEGACY_COMPAT');
+  assert.equal(roadV2.valid, true, JSON.stringify(roadV2.diagnostics));
+  assert.equal(roadV2.areaId, 'COLLAPSED_ROAD');
+  assert.equal(roadV2.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+  assert.deepEqual(roadV2.counts, {
+    totalTiles: 16,
+    baseTiles: 11,
+    explorationTiles: 8,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 5,
+  });
+  // 旧盤面由来の通常基準未達3項目が明示的に固定されていることも確認する
+  const roadV2Standard = validateNecromanceAreaBoard(necromanceCollapsedRoadBoardDefinitionV2, 'STANDARD_AREA');
+  assert.equal(roadV2Standard.valid, false);
+  assert.deepEqual(
+    roadV2Standard.diagnostics.map(d => d.code).sort(),
+    ['BOSS_PATH_TOO_SHORT', 'EXPLORATION_TILES_TOO_FEW', 'MAX_SORTIE_EXPLORATION_TOO_SHORT'],
+  );
+  assert.deepEqual(necromanceRoadSidepathRules.requires, { minSortie: 2 });
+  assert.deepEqual(necromanceRoadEliteHuntRules.requires, { previousRequest: necromanceSluiceEliteHuntRules.id, minSortie: 3 });
+  assert.equal(necromanceRoadEliteHuntRules.encounter.speciesId, 'NRS_WOLF');
+  assert.equal(necromanceRoadEliteHuntRules.encounter.rank, 'ELITE');
+  assert.ok(necromanceRoadEliteHuntRules.combat.hpBps > 0 && necromanceRoadEliteHuntRules.combat.attackBps > 0);
+
+  const sluiceV3 = validateNecromanceAreaBoard(necromanceOldSluiceBoardDefinitionV3, 'STANDARD_AREA');
+  assert.equal(sluiceV3.valid, true, JSON.stringify(sluiceV3.diagnostics));
+  assert.equal(sluiceV3.areaId, 'OLD_SLUICE');
+  assert.equal(sluiceV3.boardVersion, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION);
+  assert.deepEqual(sluiceV3.counts, {
+    totalTiles: 17,
+    baseTiles: 14,
+    explorationTiles: 11,
+    entryTiles: 1,
+    exitTiles: 1,
+    bossTiles: 1,
+    requestTiles: 3,
+  });
+  assert.equal(sluiceV3.mandatoryBattlesBeforeBoss.bypassable, false);
+  assert.equal(sluiceV3.routes.shortestBossExplorationTiles, 5);
+  assert.equal(sluiceV3.routes.longestBossExplorationTiles, 5);
+  assert.deepEqual(necromanceSluiceEliteHuntRules.requires, { previousRequest: necromanceRoadSidepathRules.id });
+  assert.equal(necromanceSluiceEliteHuntRules.encounter.speciesId, 'NRS_SLIME');
+  assert.equal(necromanceSluiceEliteHuntRules.encounter.rank, 'ELITE');
+  assert.ok(necromanceSluiceEliteHuntRules.combat.hpBps > 0 && necromanceSluiceEliteHuntRules.combat.attackBps > 0);
+  assert.deepEqual(necromanceSluiceSidepathRules.requires, { previousRequest: necromanceRoadEliteHuntRules.id, minSortie: 4 });
 });
 
 test('execution hall (G) passes REGION_BOSS_AREA validation and version-gates its enemy-only boss target', () => {

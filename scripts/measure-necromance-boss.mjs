@@ -53,15 +53,20 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 
 import {
   CardinalProgressionRules,
+  NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
   canonicalJson,
   necromanceBarracksHuntRules,
   necromanceOpeningRequestRules,
+  necromanceRoadEliteHuntRules,
+  necromanceRoadSidepathRules,
+  necromanceSluiceEliteHuntRules,
   openingBalanceEquipmentStage2Definition,
   resolveOpeningGrowth,
   sha256,
@@ -88,7 +93,7 @@ export const MEASURE_CLI_SCHEMA_VERSION = '1.0.0';
 // Bump this version whenever arrival-state construction / route-walking logic changes
 // (tile traversal order, medicine usage position, upgrade procedure, prefix resume steps, etc.)
 // so stale cached arrival checkpoints are never reused.
-export const ARRIVAL_CONSTRUCTION_VERSION = '1.3.0';
+export const ARRIVAL_CONSTRUCTION_VERSION = '1.4.0';
 export const DEFAULT_WORKERS = 2;
 export const DEFAULT_CHECKPOINT_DIR = 'dist/necromance-verification/measure-cli/checkpoints';
 export const SUPPORTED_POLICIES = ['skill', 'spam', 'reactive'];
@@ -99,7 +104,40 @@ export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
 const AREA_ORDER = regionGGrowthBossMatrix.map(spec => spec.area);
 const AREA_SPEC_BY_CODE = new Map(regionGGrowthBossMatrix.map(spec => [spec.area, spec]));
 const AREA_CODE_BY_ID = new Map(regionGGrowthBossMatrix.map(spec => [spec.areaId, spec.area]));
-const BOSS_SPEC_BY_ENCOUNTER = new Map(regionGGrowthBossMatrix.map(spec => [spec.definitionId, spec]));
+const BOSS_SPEC_BY_ENCOUNTER = new Map(regionGGrowthBossMatrix.map(spec => [spec.definitionId, { ...spec, kind: 'boss' }]));
+const ELITE_REQUEST_SPECS = [
+  {
+    kind: 'elite-request',
+    area: 'B',
+    areaId: 'OLD_SLUICE',
+    boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
+    tile: necromanceSluiceEliteHuntRules.tileId,
+    definitionId: necromanceSluiceEliteHuntRules.encounter.id,
+    requestId: necromanceSluiceEliteHuntRules.id,
+    combatRules: necromanceSluiceEliteHuntRules.combat,
+    defaultLegs: [
+      { area: 'A', areaId: 'COLLAPSED_ROAD', rounds: 5, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, questGoal: 'Q1_AND_CLEAR_A' },
+      { area: 'B', areaId: 'OLD_SLUICE', rounds: 1, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, questGoal: 'Q2_SLUICE_ELITE' },
+    ],
+  },
+  {
+    kind: 'elite-request',
+    area: 'A',
+    areaId: 'COLLAPSED_ROAD',
+    boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
+    tile: necromanceRoadEliteHuntRules.tileId,
+    definitionId: necromanceRoadEliteHuntRules.encounter.id,
+    requestId: necromanceRoadEliteHuntRules.id,
+    combatRules: necromanceRoadEliteHuntRules.combat,
+    defaultLegs: [
+      { area: 'A', areaId: 'COLLAPSED_ROAD', rounds: 5, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, questGoal: 'Q1_AND_CLEAR_A' },
+      { area: 'B', areaId: 'OLD_SLUICE', rounds: 1, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, questGoal: 'Q2_SLUICE_ELITE' },
+      { area: 'A', areaId: 'COLLAPSED_ROAD', rounds: 1, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, questGoal: 'Q3_ROAD_ELITE' },
+    ],
+  },
+];
+const ELITE_SPEC_BY_ENCOUNTER = new Map(ELITE_REQUEST_SPECS.map(spec => [spec.definitionId, spec]));
+const ENCOUNTER_SPEC_BY_ID = new Map([...BOSS_SPEC_BY_ENCOUNTER.entries(), ...ELITE_SPEC_BY_ENCOUNTER.entries()]);
 const AREA_EXIT_TILE = {
   A: 'exit',
   B: 'sluice_exit',
@@ -110,12 +148,15 @@ const AREA_EXIT_TILE = {
   G: 'execution_exit',
 };
 
-// Snapshot canonical production BPS and boss-guard values before any temporary worker-local override.
+// Snapshot canonical production BPS, elite quest combat, and boss-guard values before any temporary worker-local override.
 const CANONICAL_BPS = {
   bossHpBps: { ...openingBalanceEquipmentStage2Definition.bossHpBps },
   bossAttackBps: { ...openingBalanceEquipmentStage2Definition.bossAttackBps },
   bossDefBps: { ...openingBalanceEquipmentStage2Definition.bossDefBps },
 };
+const CANONICAL_ELITE_COMBAT = Object.fromEntries(
+  ELITE_REQUEST_SPECS.map(spec => [spec.definitionId, { ...spec.combatRules }]),
+);
 const CANONICAL_GUARD = Object.fromEntries(
   Object.entries(openingBalanceEquipmentStage2Definition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
 );
@@ -327,12 +368,12 @@ export function normalizeCondition(raw, cliOptions = {}) {
   }
 
   const encounterId = raw.encounterId;
-  if (typeof encounterId !== 'string' || !BOSS_SPEC_BY_ENCOUNTER.has(encounterId)) {
+  if (typeof encounterId !== 'string' || !ENCOUNTER_SPEC_BY_ID.has(encounterId)) {
     throw new Error(
-      `Unknown encounterId "${encounterId}". Supported boss encounters: ${[...BOSS_SPEC_BY_ENCOUNTER.keys()].join(', ')}.`,
+      `Unknown encounterId "${encounterId}". Supported encounters: ${[...ENCOUNTER_SPEC_BY_ID.keys()].join(', ')}.`,
     );
   }
-  const bossSpec = BOSS_SPEC_BY_ENCOUNTER.get(encounterId);
+  const bossSpec = ENCOUNTER_SPEC_BY_ID.get(encounterId);
 
   const rawRoute = raw.route ?? {};
   if (typeof rawRoute !== 'object' || Array.isArray(rawRoute)) {
@@ -354,27 +395,103 @@ export function normalizeCondition(raw, cliOptions = {}) {
     );
   }
 
-  const targetIndex = AREA_ORDER.indexOf(targetArea);
-  const pathAreas = AREA_ORDER.slice(0, targetIndex + 1);
+  const rawLegs = rawRoute.legs;
+  const rawRounds = rawRoute.rounds;
+  if (rawLegs !== undefined && rawRounds !== undefined) {
+    throw new Error('route.legs and route.rounds cannot be specified together; use route.legs for multi-leg sequences.');
+  }
 
-  const rawRounds = rawRoute.rounds ?? {};
-  if (typeof rawRounds !== 'object' || Array.isArray(rawRounds)) {
-    throw new Error('route.rounds must be an object mapping area code or areaId to positive integer round counts.');
+  let steps;
+  if (rawLegs !== undefined) {
+    if (!Array.isArray(rawLegs) || rawLegs.length === 0) {
+      throw new Error('route.legs must be a non-empty array of { area, rounds } objects.');
+    }
+    const parsedLegs = rawLegs.map((entry, idx) => {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        throw new Error(`route.legs[${idx}] must be an object.`);
+      }
+      const code = normalizeAreaCode(entry.area, `route.legs[${idx}].area`);
+      const areaSpec = AREA_SPEC_BY_CODE.get(code);
+      const rounds = parsePositiveInt(entry.rounds, `route.legs[${idx}].rounds`);
+      return {
+        area: code,
+        areaId: areaSpec.areaId,
+        rounds,
+      };
+    });
+    if (parsedLegs[0].area !== 'A') {
+      throw new Error(`route.legs[0].area must be "A" (got "${parsedLegs[0].area}").`);
+    }
+    if (parsedLegs.at(-1).area !== targetArea) {
+      throw new Error(`route.legs[${parsedLegs.length - 1}].area (${parsedLegs.at(-1).area}) must match targetArea (${targetArea}).`);
+    }
+    if (bossSpec.kind === 'elite-request') {
+      const expectedAreas = bossSpec.defaultLegs.map(leg => leg.area);
+      const actualAreas = parsedLegs.map(leg => leg.area);
+      if (actualAreas.length !== expectedAreas.length || actualAreas.some((a, i) => a !== expectedAreas[i])) {
+        throw new Error(
+          `route.legs for ${encounterId} must follow area sequence ${expectedAreas.join(' -> ')} (got ${actualAreas.join(' -> ')}).`,
+        );
+      }
+      if (parsedLegs[0].rounds < 5) {
+        throw new Error(
+          `route.legs[0].rounds for ${encounterId} must be at least 5 so Area A clears Q1 and Guardian Gate to unlock Area B (got ${parsedLegs[0].rounds}).`,
+        );
+      }
+      steps = parsedLegs.map((leg, i) => ({
+        ...leg,
+        boardVersion: bossSpec.defaultLegs[i].boardVersion,
+        questGoal: bossSpec.defaultLegs[i].questGoal,
+      }));
+    } else {
+      const targetIndex = AREA_ORDER.indexOf(targetArea);
+      const expectedAreas = AREA_ORDER.slice(0, targetIndex + 1);
+      const actualAreas = parsedLegs.map(leg => leg.area);
+      if (actualAreas.length !== expectedAreas.length || actualAreas.some((a, i) => a !== expectedAreas[i])) {
+        throw new Error(
+          `route.legs for ${encounterId} must follow area sequence ${expectedAreas.join(' -> ')} (got ${actualAreas.join(' -> ')}).`,
+        );
+      }
+      steps = parsedLegs;
+    }
+  } else {
+    const roundsObj = rawRounds ?? {};
+    if (typeof roundsObj !== 'object' || Array.isArray(roundsObj)) {
+      throw new Error('route.rounds must be an object mapping area code or areaId to positive integer round counts.');
+    }
+    const customRoundsByCode = {};
+    for (const [key, value] of Object.entries(roundsObj)) {
+      const code = normalizeAreaCode(key, `route.rounds.${key}`);
+      customRoundsByCode[code] = parsePositiveInt(value, `route.rounds.${key}`);
+    }
+    if (bossSpec.kind === 'elite-request') {
+      if (customRoundsByCode.A !== undefined && customRoundsByCode.A < 5) {
+        throw new Error(
+          `route.rounds.A for ${encounterId} must be at least 5 so Area A clears Q1 and Guardian Gate to unlock Area B (got ${customRoundsByCode.A}).`,
+        );
+      }
+      steps = bossSpec.defaultLegs.map((leg, idx) => ({
+        ...leg,
+        rounds: (idx === 0 && customRoundsByCode.A !== undefined)
+          ? customRoundsByCode.A
+          : (leg.area === 'B' && customRoundsByCode.B !== undefined)
+            ? customRoundsByCode.B
+            : leg.rounds,
+      }));
+    } else {
+      const targetIndex = AREA_ORDER.indexOf(targetArea);
+      const pathAreas = AREA_ORDER.slice(0, targetIndex + 1);
+      steps = pathAreas.map(code => {
+        const spec = AREA_SPEC_BY_CODE.get(code);
+        const defaultRounds = spec.defaultRounds ?? resolveOpeningGrowth(spec.areaId).targetRuns;
+        return {
+          area: code,
+          areaId: spec.areaId,
+          rounds: customRoundsByCode[code] ?? defaultRounds,
+        };
+      });
+    }
   }
-  const customRoundsByCode = {};
-  for (const [key, value] of Object.entries(rawRounds)) {
-    const code = normalizeAreaCode(key, `route.rounds.${key}`);
-    customRoundsByCode[code] = parsePositiveInt(value, `route.rounds.${key}`);
-  }
-  const steps = pathAreas.map(code => {
-    const spec = AREA_SPEC_BY_CODE.get(code);
-    const defaultRounds = spec.defaultRounds ?? resolveOpeningGrowth(spec.areaId).targetRuns;
-    return {
-      area: code,
-      areaId: spec.areaId,
-      rounds: customRoundsByCode[code] ?? defaultRounds,
-    };
-  });
 
   let rawGears = rawRoute.gears;
   if (rawGears === undefined && rawRoute.gear !== undefined) {
@@ -465,11 +582,18 @@ export function normalizeCondition(raw, cliOptions = {}) {
 
   const workers = parsePositiveInt(cliOptions.workers ?? raw.workers ?? DEFAULT_WORKERS, 'workers');
 
-  const productionBps = {
-    bossHpBps: CANONICAL_BPS.bossHpBps[encounterId] ?? null,
-    bossAttackBps: CANONICAL_BPS.bossAttackBps[encounterId] ?? null,
-    bossDefBps: CANONICAL_BPS.bossDefBps[encounterId] ?? null,
-  };
+  const canonicalElite = CANONICAL_ELITE_COMBAT[encounterId];
+  const productionBps = canonicalElite
+    ? {
+        bossHpBps: canonicalElite.hpBps,
+        bossAttackBps: canonicalElite.attackBps,
+        bossDefBps: CANONICAL_BPS.bossDefBps[encounterId] ?? 10000,
+      }
+    : {
+        bossHpBps: CANONICAL_BPS.bossHpBps[encounterId] ?? null,
+        bossAttackBps: CANONICAL_BPS.bossAttackBps[encounterId] ?? null,
+        bossDefBps: CANONICAL_BPS.bossDefBps[encounterId] ?? null,
+      };
   const effectiveBps = {
     bossHpBps: overrides.bossHpBps ?? productionBps.bossHpBps,
     bossAttackBps: overrides.bossAttackBps ?? productionBps.bossAttackBps,
@@ -522,19 +646,30 @@ export function normalizeCondition(raw, cliOptions = {}) {
 
 export function buildCheckpointIdentity({
   area,
+  encounterId,
+  stepIndex,
   steps,
   routeGear,
   singleUndead,
   bindings = CANONICAL_BINDINGS,
   arrivalConstructionVersion = ARRIVAL_CONSTRUCTION_VERSION,
 }) {
-  const spec = AREA_SPEC_BY_CODE.get(area);
-  if (!spec) throw new Error(`Unknown area code: ${area}`);
-  const areaIdx = AREA_ORDER.indexOf(area);
-  const prefixSteps = steps.slice(0, areaIdx + 1).map(step => ({
+  const areaSpec = AREA_SPEC_BY_CODE.get(area);
+  if (!areaSpec) throw new Error(`Unknown area code: ${area}`);
+  const resolvedEncounterId = encounterId ?? areaSpec.definitionId;
+  const spec = ENCOUNTER_SPEC_BY_ID.get(resolvedEncounterId);
+  if (!spec) throw new Error(`Unknown encounterId: ${resolvedEncounterId}`);
+  const resolvedStepIndex = stepIndex !== undefined
+    ? stepIndex
+    : spec.kind === 'elite-request'
+      ? steps.length - 1
+      : AREA_ORDER.indexOf(area);
+  const prefixSteps = steps.slice(0, resolvedStepIndex + 1).map(step => ({
     area: step.area,
     areaId: step.areaId,
     rounds: step.rounds,
+    ...(step.boardVersion ? { boardVersion: step.boardVersion } : {}),
+    ...(step.questGoal ? { questGoal: step.questGoal } : {}),
   }));
   const identity = {
     schemaVersion: MEASURE_CLI_SCHEMA_VERSION,
@@ -603,38 +738,50 @@ function buyBudgetMaxUpgrades(run) {
 }
 
 function runArea(run, step, { isTarget, routeGear }) {
-  const { area, rounds: targetRounds } = step;
+  const { area, rounds: targetRounds, boardVersion, questGoal } = step;
   const spec = AREA_SPEC_BY_CODE.get(area);
   let captured = null;
 
   const roadA = () => {
     run.prepare();
-    run.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    run.send({
+      kind: 'OPENING_MOVE',
+      destinationId: 'D1_ENTRY',
+      ...(boardVersion ? { boardVersion } : {}),
+    });
     run.step('wolf');
     run.clear();
     run.step('refuge');
     run.send({ kind: 'RECOVER' });
   };
 
-  const handleBossTile = () => {
+  const enterStandard = (areaId) => {
+    run.send({
+      kind: 'OPENING_ENTER_AREA',
+      areaId,
+      ...(boardVersion ? { boardVersion } : {}),
+    });
+  };
+
+  const handleBossTile = (targetSpec = spec) => {
     const before = structuredClone(run.save);
-    run.step(spec.tile);
+    run.step(targetSpec.tile);
     const save = run.save;
     const board = getNecromanceOpeningBoard(save);
-    const expectedVersion = area === 'A'
+    const expectedVersion = (area === 'A' && (!questGoal || questGoal === 'Q1_AND_CLEAR_A'))
       ? NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION
       : NECROMANCE_EQUIPMENT_STAGE2_VERSION;
     if (
-      board?.areaId !== spec.areaId ||
-      board.current !== spec.tile ||
+      board?.areaId !== targetSpec.areaId ||
+      board.current !== targetSpec.tile ||
       !save.combat ||
-      save.story?.encounters[save.combat.encounterId]?.definitionId !== spec.definitionId ||
+      save.story?.encounters[save.combat.encounterId]?.definitionId !== targetSpec.definitionId ||
       save.combat.phase === 'SETTLED' ||
       save.combat.actionCount !== 0 ||
       save.rules.rulesetVersion !== expectedVersion ||
       ((save.inventory.equipment?.items.some(item => item.plusLevel > 0) ?? false) && routeGear === 'zero')
     ) {
-      throw new Error(`Invalid boss checkpoint at ${spec.definitionId}`);
+      throw new Error(`Invalid boss checkpoint at ${targetSpec.definitionId}`);
     }
     if (isTarget) {
       captured = { before, entry: save.receipts.commands.at(-1) };
@@ -649,11 +796,80 @@ function runArea(run, step, { isTarget, routeGear }) {
     if (area === 'B' && round === 1) {
       run.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
     }
-    if (area !== 'A' && final && routeGear === 'budget-max') {
+    if ((area !== 'A' || questGoal === 'Q3_ROAD_ELITE') && final && routeGear === 'budget-max') {
       buyBudgetMaxUpgrades(run);
     }
 
-    if (area === 'A') {
+    if (questGoal === 'Q1_AND_CLEAR_A') {
+      if (round === 1) {
+        run.send({
+          kind: 'OPENING_MOVE',
+          destinationId: 'D1_ENTRY',
+          boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
+        });
+        run.step('wolf');
+        run.clear('ACQUIRE');
+        run.step('refuge');
+        run.send({ kind: 'TRAIN', lessonId: 'HERO' });
+        run.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+        run.prepare();
+        run.step('barracks');
+        run.clear('ACQUIRE');
+        run.step('bridge', 'exit');
+      } else if (round === 2) {
+        run.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceOpeningRequestRules.id });
+        roadA();
+        run.step(necromanceOpeningRequestRules.entryFrom);
+        run.step(necromanceOpeningRequestRules.tileId);
+        run.clear();
+        run.step('exit');
+      } else if (round === 3) {
+        run.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id });
+        roadA();
+        run.step(necromanceRoadSidepathRules.tileId, necromanceRoadSidepathRules.treasureTileId, 'exit');
+      } else if (round === 4) {
+        run.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceBarracksHuntRules.id });
+        roadA();
+        run.step(necromanceBarracksHuntRules.entryFrom);
+        run.clear();
+        run.step(necromanceBarracksHuntRules.tileId);
+        run.clear();
+        run.step('exit');
+      } else {
+        roadA();
+        run.step('wagon', 'cistern');
+        if (final && handleBossTile()) return captured;
+        run.step('exit');
+      }
+    } else if (questGoal === 'Q2_SLUICE_ELITE') {
+      if (final) {
+        run.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceSluiceEliteHuntRules.id });
+      }
+      run.prepare();
+      enterStandard('OLD_SLUICE');
+      run.step('sluice_approach_east', 'sluice_patrol');
+      run.clear(round === 1 ? 'ACQUIRE' : 'MATERIAL');
+      run.step('sluice_drain_walk');
+      if (final) {
+        run.medicine();
+        if (handleBossTile(ELITE_SPEC_BY_ENCOUNTER.get(necromanceSluiceEliteHuntRules.encounter.id))) return captured;
+        run.step('sluice_exit');
+      } else {
+        run.step('sluice_cabinet', 'sluice_sluicegate', 'sluice_exit');
+      }
+    } else if (questGoal === 'Q3_ROAD_ELITE') {
+      if (final) {
+        run.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadEliteHuntRules.id });
+      }
+      roadA();
+      run.step('wagon');
+      if (final) {
+        if (handleBossTile(ELITE_SPEC_BY_ENCOUNTER.get(necromanceRoadEliteHuntRules.encounter.id))) return captured;
+        run.step('exit');
+      } else {
+        run.step('cistern', 'exit');
+      }
+    } else if (area === 'A') {
       if (round === 1 && !final) {
         prepareCollapsedRoad(run);
         run.clear('ACQUIRE');
@@ -796,7 +1012,14 @@ function runArea(run, step, { isTarget, routeGear }) {
 function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
   const { steps, targetArea, singleUndead } = condition.route;
   const { enabled, dir } = condition.checkpoints;
-  const targetDesc = buildCheckpointIdentity({ area: targetArea, steps, routeGear, singleUndead });
+  const targetDesc = buildCheckpointIdentity({
+    area: targetArea,
+    encounterId: condition.encounterId,
+    stepIndex: steps.length - 1,
+    steps,
+    routeGear,
+    singleUndead,
+  });
 
   if (enabled) {
     const cached = readCheckpoint(dir, targetDesc, seed);
@@ -807,29 +1030,42 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
     checkpointStats.misses++;
   }
 
-  // Try resuming from the deepest existing prefix area checkpoint with matching version & route.
+  // Try resuming from the deepest existing prefix area/quest checkpoint with matching version & route.
   let startIndex = 0;
   let run = null;
   let source = 'walked';
   if (enabled && steps.length > 1) {
     for (let idx = steps.length - 2; idx >= 0; idx--) {
-      const prefixArea = steps[idx].area;
-      const prefixDesc = buildCheckpointIdentity({ area: prefixArea, steps, routeGear, singleUndead });
+      const prefixStep = steps[idx];
+      const prefixArea = prefixStep.area;
+      if (prefixStep.questGoal === 'Q1_AND_CLEAR_A') continue;
+      const prefixEncounterId = prefixStep.questGoal === 'Q2_SLUICE_ELITE'
+        ? necromanceSluiceEliteHuntRules.encounter.id
+        : AREA_SPEC_BY_CODE.get(prefixArea).definitionId;
+      const prefixDesc = buildCheckpointIdentity({
+        area: prefixArea,
+        encounterId: prefixEncounterId,
+        stepIndex: idx,
+        steps,
+        routeGear,
+        singleUndead,
+      });
       const prefixCp = readCheckpoint(dir, prefixDesc, seed);
       if (prefixCp) {
+        const prefixLabel = prefixStep.questGoal === 'Q2_SLUICE_ELITE' ? 'Q2' : prefixArea;
         try {
           const entered = applyNecromanceCommand(prefixCp.before, prefixCp.entry).save;
           run = new OpeningBalanceRun(entered, undefined, singleUndead);
           run.clear();
           run.step(AREA_EXIT_TILE[prefixArea]);
           startIndex = idx + 1;
-          source = `prefix:${prefixArea}`;
+          source = `prefix:${prefixLabel}`;
           checkpointStats.resumedFromPrefix++;
           break;
         } catch (error) {
           return {
             checkpoint: null,
-            source: `prefix:${prefixArea}`,
+            source: `prefix:${prefixLabel}`,
             failure: { area: prefixArea, reason: String(error) },
           };
         }
@@ -992,6 +1228,10 @@ function applyPassiveRefGear(before, condition) {
 }
 
 function withBossOverrides(encounterId, overrides, fn) {
+  const eliteSpec = ELITE_SPEC_BY_ENCOUNTER.get(encounterId);
+  const prevEliteHp = eliteSpec ? eliteSpec.combatRules.hpBps : undefined;
+  const prevEliteAtk = eliteSpec ? eliteSpec.combatRules.attackBps : undefined;
+
   const hadHp = Object.hasOwn(openingBalanceEquipmentStage2Definition.bossHpBps, encounterId);
   const prevHp = openingBalanceEquipmentStage2Definition.bossHpBps[encounterId];
   const hadAtk = Object.hasOwn(openingBalanceEquipmentStage2Definition.bossAttackBps, encounterId);
@@ -1002,11 +1242,20 @@ function withBossOverrides(encounterId, overrides, fn) {
   const prevGuard = hadGuard ? { ...openingBalanceEquipmentStage2Definition.bossGuard[encounterId] } : undefined;
 
   try {
-    if (overrides.bossHpBps !== null) {
-      openingBalanceEquipmentStage2Definition.bossHpBps[encounterId] = overrides.bossHpBps;
-    }
-    if (overrides.bossAttackBps !== null) {
-      openingBalanceEquipmentStage2Definition.bossAttackBps[encounterId] = overrides.bossAttackBps;
+    if (eliteSpec) {
+      if (overrides.bossHpBps !== null) {
+        eliteSpec.combatRules.hpBps = overrides.bossHpBps;
+      }
+      if (overrides.bossAttackBps !== null) {
+        eliteSpec.combatRules.attackBps = overrides.bossAttackBps;
+      }
+    } else {
+      if (overrides.bossHpBps !== null) {
+        openingBalanceEquipmentStage2Definition.bossHpBps[encounterId] = overrides.bossHpBps;
+      }
+      if (overrides.bossAttackBps !== null) {
+        openingBalanceEquipmentStage2Definition.bossAttackBps[encounterId] = overrides.bossAttackBps;
+      }
     }
     if (overrides.bossDefBps !== null) {
       openingBalanceEquipmentStage2Definition.bossDefBps[encounterId] = overrides.bossDefBps;
@@ -1022,6 +1271,10 @@ function withBossOverrides(encounterId, overrides, fn) {
     }
     return fn();
   } finally {
+    if (eliteSpec) {
+      eliteSpec.combatRules.hpBps = prevEliteHp;
+      eliteSpec.combatRules.attackBps = prevEliteAtk;
+    }
     if (hadHp) openingBalanceEquipmentStage2Definition.bossHpBps[encounterId] = prevHp;
     else delete openingBalanceEquipmentStage2Definition.bossHpBps[encounterId];
 
@@ -1277,6 +1530,8 @@ function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs
   for (const [routeGear, stats] of Object.entries(checkpointStatsByRouteGear)) {
     const desc = buildCheckpointIdentity({
       area: condition.target.area,
+      encounterId: condition.encounterId,
+      stepIndex: condition.route.steps.length - 1,
       steps: condition.route.steps,
       routeGear,
       singleUndead: condition.route.singleUndead,
@@ -1420,8 +1675,8 @@ Options:
   --no-checkpoint        Disable checkpoint read/write
   --help, -h             Print this help message
 
-Supported boss encounterId values:
-  ${[...BOSS_SPEC_BY_ENCOUNTER.entries()].map(([id, spec]) => `${id} (area ${spec.area} / ${spec.areaId})`).join('\n  ')}
+Supported encounterId values:
+  ${[...ENCOUNTER_SPEC_BY_ID.entries()].map(([id, spec]) => `${id} (area ${spec.area} / ${spec.areaId}${spec.kind === 'elite-request' ? ` / ${spec.requestId}` : ''})`).join('\n  ')}
 
 Example condition.json:
 {
