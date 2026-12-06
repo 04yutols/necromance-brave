@@ -3,7 +3,7 @@ import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards
 import type { NecromanceCore, NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
 import { necromanceDeploymentLimit, actorStats, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, getNecromanceRegionClear, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   projectNecromanceResults } from '@necromance/core-runtime';
-import type { Loadout, NecromanceSave, Operation, NecromanceResults } from '@necromance/core-runtime';
+import type { Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
 import { campaignMapRegion, departureRegions, departureTerrainMap, openingRegionId, worldTerrainMap } from './OpeningTerrainMap.js';
@@ -11,7 +11,7 @@ import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@nec
 import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
-import { atDepartureHub, completedObjectives, departureDestinationTitle, explorationChoices, explorationKind, isDepartureDestination,
+import { atDepartureHub, departureDestinationTitle, explorationChoices, explorationKind, isDepartureDestination,
   openingAreaName, openingAreaProgress, openingArrival, openingReturnStops, recommendedExplorationChoice, objective, streetFootprint, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
 import { storyConversation, storyTranscript } from './StoryView.js';
@@ -65,8 +65,8 @@ function navIconSvg(id: Tab): string {
   }
 }
 
-export const nav = (id: Tab, label: string, current = false) =>
-  `<button type="button" data-tab="${id}" ${current ? 'aria-current="page"' : ''}>${navIconSvg(id)}<span>${esc(label)}</span></button>`;
+export const nav = (id: Tab, label: string, current = false, hasNotice = false) =>
+  `<button type="button" data-tab="${id}" ${current ? 'aria-current="page"' : ''}${hasNotice ? ' data-nav-notice="true"' : ''}>${navIconSvg(id)}<span>${esc(label)}</span>${hasNotice ? '<span class="nb-nav-quest-dot" aria-hidden="true"></span>' : ''}</button>`;
 const panel = (content: string) => '<section class="no-panel">' + content + '</section>';
 const controls = (...content: string[]) => '<div class="no-controls">' + content.join('') + '</div>';
 const detail = (label: string, value: string) => `<p><small>${esc(label)}</small> ${esc(value)}</p>`;
@@ -370,41 +370,288 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     '<div class="no-footer">' + controls(nav('roster', '死霊を選ぶ')) + '</div>';
 }
 
-function openingRequestCard(save: NecromanceSave, button: Button, request: ReturnType<typeof getNecromanceOpeningRequests>[number]) {
+function questKindIconSvg(kind: OpeningRequestView['kind']): string {
+  if (kind === 'ELITE_HUNT') {
+    // Horned beast face with large sweeping horns and abyssal purple eyes (reserved color on eyes only).
+    return '<svg class="nc-q-icon nc-q-icon-elite" data-quest-mark="elite" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="nc-q-mark-body" d="M0.9 1.0 C0.6 7.4 2.8 11.4 5.5 13.5 L6.4 18.0 L8.5 19.5 L9.5 23.0 L11.1 20.0 L12.9 20.0 L14.5 23.0 L15.5 19.5 L17.6 18.0 L18.5 13.5 C21.2 11.4 23.4 7.4 23.1 1.0 C20.4 4.9 17.9 6.8 15.2 7.2 L13.8 5.4 L10.2 5.4 L8.8 7.2 C6.1 6.8 3.6 4.9 0.9 1.0 Z"/>' +
+      '<polygon class="nc-q-elite-eye" points="6.6,11.2 10.9,13.0 7.7,14.8"/>' +
+      '<polygon class="nc-q-elite-eye" points="17.4,11.2 13.1,13.0 16.3,14.8"/>' +
+      '<path class="nc-q-mark-cut" d="M11.0 16.0 L12 14.5 L13.0 16.0 L12 17.2 Z"/>' +
+    '</svg>';
+  }
+  if (kind === 'HUNT') {
+    // Standard horned beast face (monochrome line/cutout, no purple).
+    return '<svg class="nc-q-icon nc-q-icon-hunt" data-quest-mark="hunt" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="nc-q-mark-body" d="M2.2 2.8 C1.6 7.8 3.8 11.4 6.1 13.1 L6.9 17.5 L8.8 19.0 L9.7 22.6 L11.1 19.7 L12.9 19.7 L14.3 22.6 L15.2 19.0 L17.1 17.5 L17.9 13.1 C20.2 11.4 22.4 7.8 21.8 2.8 C19.8 5.8 17.5 7.3 15.2 7.5 L13.8 6.1 L10.2 6.1 L8.8 7.5 C6.5 7.3 4.2 5.8 2.2 2.8 Z"/>' +
+      '<polygon class="nc-q-mark-cut" points="7.1,11.6 10.7,13.1 8.0,14.5"/>' +
+      '<polygon class="nc-q-mark-cut" points="16.9,11.6 13.3,13.1 16.0,14.5"/>' +
+      '<path class="nc-q-mark-cut" d="M11.1 15.8 L12 14.4 L12.9 15.8 L12 16.9 Z"/>' +
+    '</svg>';
+  }
+  if (kind === 'SIDEPATH') {
+    // Fractured stone archway line-art icon.
+    return '<svg class="nc-q-icon" data-quest-mark="sidepath" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M4 20V7.5L8 4H16L20 7.5V20H15.5V11C15.5 9.1 13.9 7.8 12 7.8C10.1 7.8 8.5 9.1 8.5 11V20H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="M7.5 5.2L10 7.6L8.8 9.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
+    '</svg>';
+  }
+  // RESCUE: iron shield / guard lantern line-art icon.
+  return '<svg class="nc-q-icon" data-quest-mark="rescue" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M12 3L5 6V11.8C5 16.5 8.1 20.1 12 21.5C15.9 20.1 19 16.5 19 11.8V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<path d="M12 8.2V14.8M8.8 11.5H15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+  '</svg>';
+}
+
+function questLockIconSvg(): string {
+  return '<svg class="nc-q-icon nc-q-icon-lock" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<rect x="5" y="11" width="14" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+    '<path d="M8.5 11V8C8.5 6.1 10.1 4.5 12 4.5C13.9 4.5 15.5 6.1 15.5 8V11" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+    '<line x1="12" y1="14.5" x2="12" y2="17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+  '</svg>';
+}
+
+function questSealIconSvg(): string {
+  return '<svg class="nc-q-icon nc-q-icon-seal" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+    '<path d="M8.5 12.2L10.9 14.6L15.8 9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+}
+
+function questGoldCrackSvg(): string {
+  return '<svg class="nc-q-gold-crack" viewBox="0 0 18 64" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M2 0 L6 14 L3 26 L8 39 L4 52 L6 64 M6 14 L12 18 M8 39 L14 43" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+}
+
+function formatRewardShort(reward: OpeningRequestView['reward']): string {
+  const parts: string[] = [];
+  if (reward.xp !== null) parts.push(`経験値${reward.xp}`);
+  else parts.push('経験値（戦闘の勝利分）');
+  if (reward.supply) {
+    const itemName = reward.supply.item === 'MEDICINE' ? '薬' : '残滓';
+    parts.push(`${itemName}×${reward.supply.quantity}`);
+  }
+  return parts.join('・');
+}
+
+function formatRewardFull(reward: OpeningRequestView['reward']): string {
+  const parts: string[] = [];
+  if (reward.xp !== null) {
+    parts.push(reward.xpSource === 'BATTLE_VICTORY' ? `経験値 ${reward.xp}（初回勝利分）` : `経験値 ${reward.xp}`);
+  } else {
+    parts.push('経験値（戦闘の勝利分）');
+  }
+  if (reward.supply) {
+    const itemName = reward.supply.item === 'MEDICINE' ? '携行薬' : '研究残滓';
+    parts.push(`${itemName} × ${reward.supply.quantity}`);
+  }
+  return parts.join(' ／ ');
+}
+
+function questDestinationId(areaId: OpeningRequestView['areaId']): string {
+  return areaId === 'OLD_SLUICE' ? 'OLD_SLUICE' : 'D1_ENTRY';
+}
+
+function questChainStatusText(link: NonNullable<NonNullable<OpeningRequestView['chain']>['next']>): string {
+  if (link.status === 'COMPLETED') return '完了';
+  if (link.status === 'ACCEPTED') return '進めている';
+  if (link.status === 'AVAILABLE') return '受けられる';
+  return link.unlockConditionText ?? 'まだ受けられない';
+}
+
+function openingRequestRow(request: OpeningRequestView): string {
+  if (request.status === 'LOCKED') {
+    return `<div class="nc-q-row is-locked" data-opening-request="LOCKED" data-request-id="${esc(request.id)}" aria-label="${esc(request.title)}（まだ受けられない）">
+      <div class="nc-q-row-body">
+        <div class="nc-q-row-head">
+          ${questLockIconSvg()}
+          <strong class="nc-q-title">${esc(request.title)}</strong>
+        </div>
+        <p class="nc-q-unlock-cond">${esc(request.unlockConditionText ?? '条件を満たすと受けられる')}</p>
+      </div>
+    </div>`;
+  }
+  const stateClass = request.status === 'AVAILABLE' ? 'is-available' : request.status === 'ACCEPTED' ? 'is-accepted' : 'is-completed';
+  const statusBadge = request.status === 'AVAILABLE'
+    ? '<span class="nc-q-badge is-available"><span class="nc-q-new-bang" aria-hidden="true">!</span><span class="nc-q-new-dot" aria-hidden="true"></span>受けられる</span>'
+    : request.status === 'ACCEPTED'
+      ? '<span class="nc-q-badge is-accepted">進行中</span>'
+      : `<span class="nc-q-badge is-completed">${questSealIconSvg()}完了</span>`;
+  const kindIcon = request.status === 'COMPLETED' && request.kind !== 'ELITE_HUNT'
+    ? ''
+    : questKindIconSvg(request.kind);
+  const metaParts = request.status === 'COMPLETED'
+    ? [formatRewardShort(request.reward)]
+    : [request.areaLabel, formatRewardShort(request.reward)];
+  return `<button type="button" class="nc-q-row ${stateClass}" data-opening-request="${request.status}" data-request-id="${esc(request.id)}" data-quest-open="${esc(request.id)}">
+    ${request.status === 'AVAILABLE' ? questGoldCrackSvg() : ''}
+    <span class="nc-q-row-body">
+      <span class="nc-q-row-head">
+        ${kindIcon}
+        <strong class="nc-q-title">${esc(request.title)}</strong>
+        ${statusBadge}
+      </span>
+      <span class="nc-q-row-meta">
+        ${metaParts.map((part, index) => `<span class="${index === metaParts.length - 1 ? 'nc-q-meta-reward' : 'nc-q-meta-area'}">${esc(part)}</span>`).join('<span class="nc-q-meta-sep" aria-hidden="true">·</span>')}
+      </span>
+    </span>
+    <span class="nc-q-row-chevron" aria-hidden="true">&gt;</span>
+  </button>`;
+}
+
+function openingRequestDetail(save: NecromanceSave, button: Button, request: OpeningRequestView, allowLegacyCampaign = false): string {
   const available = request.status === 'AVAILABLE';
+  const accepted = request.status === 'ACCEPTED';
   const completed = request.status === 'COMPLETED';
-  const status = available ? '受注可能' : completed ? '完了' : '受注済み';
-  return `<section class="no-panel nc-opening-request" data-opening-request="${request.status}" data-request-id="${esc(request.id)}" aria-label="${esc(request.title)}">
-    <small>${status}</small><h2 tabindex="-1">${esc(request.title)}</h2>
-    ${completed ? `<p>${esc(request.completionText)}</p>` : `<p>${esc(request.brief)}</p>
-      ${detail('目的地', `${request.areaLabel}の${request.approachLabel}から「${request.tileLabel}」へ向かう。`)}
-      ${detail('達成条件', request.objectiveText)}`}
-    ${available ? button('opening-request-accept-' + request.id, '受注する', { kind: 'OPENING_ACCEPT_REQUEST', requestId: request.id }) : ''}
-    ${request.status === 'ACCEPTED' ? atDepartureHub(save)
-      ? `<button type="button" data-request-map="${esc(request.areaId === 'OLD_SLUICE' ? 'OLD_SLUICE' : 'D1_ENTRY')}">行き先をマップで見る</button>`
-      : '<button type="button" data-tab="explore">探索に戻る</button>' : ''}
+  const statusLabel = available ? '受注可能' : completed ? '完了' : '受注済み';
+  const stateClass = available ? 'is-available' : accepted ? 'is-accepted' : 'is-completed';
+  const heroLevel = save.progression.hero.level;
+  const levelCompare = heroLevel >= request.recommendedLevel
+    ? `現在 勇者Lv${heroLevel}`
+    : `現在 勇者Lv${heroLevel}（推奨より低め）`;
+  const enemyLine = request.enemy
+    ? (() => {
+      const attrs: string[] = [];
+      if (request.enemy.speciesName !== request.enemy.label) attrs.push(request.enemy.speciesName);
+      if (request.enemy.rank === 'ELITE') attrs.push('強敵');
+      const suffix = attrs.length ? `（${attrs.join('・')}）` : '';
+      return `<p class="nc-q-detail-enemy"><small>対象</small> ${esc(request.enemy.label)}${esc(suffix)}</p>`;
+    })()
+    : '';
+  const atHub = atDepartureHub(save);
+  const destId = questDestinationId(request.areaId);
+  const canOpenMap = atHub && request.destinationAvailable &&
+    explorationChoices(save, allowLegacyCampaign).some(choice => choice.id === destId && isDepartureDestination(choice));
+  const destBlockedText = request.destinationUnlockText ?? `${request.areaLabel}への道が開くと行ける`;
+  const destMapControl = !completed && atHub
+    ? (canOpenMap
+      ? `<button type="button" class="nc-q-map-btn" data-request-map="${esc(destId)}">行き先をマップで見る</button>`
+      : `<p class="nc-q-map-blocked" data-request-map-blocked="${esc(request.id)}">${esc(destBlockedText)}</p>`)
+    : '';
+  let chainHtml = '';
+  if (request.chain) {
+    const lines: string[] = [];
+    if (request.chain.previous && request.chain.previous.status === 'COMPLETED') {
+      lines.push(`<p class="nc-q-chain-line">前：<button type="button" class="nc-q-chain-link" data-quest-open="${esc(request.chain.previous.id)}">${esc(request.chain.previous.title)}</button>（完了）</p>`);
+    }
+    if (request.chain.next) {
+      const next = request.chain.next;
+      const nextNote = questChainStatusText(next);
+      const nextOpenable = next.status === 'AVAILABLE' || next.status === 'ACCEPTED' || next.status === 'COMPLETED';
+      lines.push(nextOpenable
+        ? `<p class="nc-q-chain-line">次：<button type="button" class="nc-q-chain-link" data-quest-open="${esc(next.id)}">${esc(next.title)}</button>（${esc(nextNote)}）</p>`
+        : `<p class="nc-q-chain-line">次：${esc(next.title)}（${esc(nextNote)}）</p>`);
+    } else if (request.chain.isChainEnd) {
+      lines.push('<p class="nc-q-chain-line nc-q-chain-end">この連なりの最後</p>');
+    }
+    if (lines.length) {
+      chainHtml = `<div class="nc-q-chain" aria-label="依頼の連なり">${lines.join('')}</div>`;
+    }
+  }
+  const primaryActionHtml = available
+    ? `<div class="nc-q-detail-actions">${button('opening-request-accept-' + request.id, '受注する', { kind: 'OPENING_ACCEPT_REQUEST', requestId: request.id })}</div>`
+    : accepted
+      ? `<div class="nc-q-detail-actions">${atHub
+        ? (canOpenMap
+          ? `<button type="button" class="nc-q-primary-map" data-request-map="${esc(destId)}">行き先をマップで見る</button>`
+          : `<p class="nc-q-map-blocked is-primary" data-request-map-blocked="${esc(request.id)}">${esc(destBlockedText)}</p>`)
+        : '<button type="button" class="nc-q-primary-map" data-tab="explore">探索に戻る</button>'}</div>`
+      : '';
+  return `<section class="no-panel nc-opening-request nc-q-detail ${stateClass}" data-opening-request="${request.status}" data-request-id="${esc(request.id)}" aria-label="${esc(request.title)}">
+    ${available ? questGoldCrackSvg() : ''}
+    <header class="nc-q-detail-head">
+      <div class="nc-q-detail-status">
+        ${available ? '<span class="nc-q-new-bang" aria-hidden="true">!</span><span class="nc-q-new-dot" aria-hidden="true"></span>' : ''}
+        ${completed ? questSealIconSvg() : ''}
+        <small>${statusLabel}</small>
+      </div>
+      <div class="nc-q-detail-title-row">
+        ${questKindIconSvg(request.kind)}
+        <h2 tabindex="-1">${esc(request.title)}</h2>
+      </div>
+    </header>
+    <p class="nc-q-detail-story">${esc(completed ? request.completionText : request.brief)}</p>
+    <div class="nc-q-detail-block">
+      <small>やること</small>
+      <p>${esc(request.objectiveText)}</p>
+    </div>
+    <div class="nc-q-detail-block nc-q-detail-dest">
+      <small>行き先</small>
+      <p>${esc(`${request.areaLabel}の${request.approachLabel}から「${request.tileLabel}」へ向かう。`)}</p>
+      ${destMapControl}
+    </div>
+    <div class="nc-q-detail-block nc-q-detail-reward">
+      <small>報酬</small>
+      <p class="nc-q-num">${esc(formatRewardFull(request.reward))}</p>
+    </div>
+    <div class="nc-q-detail-block nc-q-detail-strength" data-recommended-level="${request.recommendedLevel}">
+      <small>強さの目安</small>
+      <p class="nc-q-strength-line"><strong class="nc-q-num">推奨Lv${request.recommendedLevel}</strong><span class="nc-q-strength-cur nc-q-num">${esc(levelCompare)}</span></p>
+      ${enemyLine}
+    </div>
+    ${primaryActionHtml}
+    ${chainHtml}
+    <div class="nc-q-detail-back">
+      <button type="button" data-quest-back="true">一覧へ戻る</button>
+    </div>
   </section>`;
 }
 
-function quests(save: NecromanceSave, values: Selections, button: Button, results:NecromanceResults, story: ObservedStory, allowLegacyCampaign = false) {
-  const categories = [['goal', '現在の目的'], ['completed', '達成した依頼'], ['story', '見聞きした物語'],['results','冒険の記録']] as const;
-  const category = selected(categories, values.questCategory);
-  const top = controls(choice('questCategory', '依頼のカテゴリ', categories, category));
-  if(category==='results')return top+resultHistoryView(save,results,values.journeyResult,allowLegacyCampaign);
-  if (category === 'goal') {
-    const active = getNecromanceOpeningRequests(save).filter(request => request.status !== 'COMPLETED');
-    return top + active.map(request => openingRequestCard(save, button, request)).join('') + goal(save, allowLegacyCampaign) +
-      (active.some(request => request.status === 'ACCEPTED') ? '' : controls(nav('explore', '探索を開く')));
-  }
-  if (category === 'completed') {
-    const completed = getNecromanceOpeningRequests(save).filter(request => request.status === 'COMPLETED');
-    const results = [...completed, ...completedObjectives(save)];
-    if (!results.length) return top + panel('<p>達成した依頼はまだありません。</p>');
-    const options = results.map(r => [r.id, r.title] as const), id = selected(options, values.result);
-    const request = completed.find(entry => entry.id === id);
-    return top + controls(choice('result', '達成した依頼', options, id)) +
-      (request ? openingRequestCard(save, button, request) :
-        panel(`<h2>${esc(results.find(r => r.id === id)!.title)}</h2>` + detail('状態', '達成済み。主人公の調査記録に保存されています。')));
+function quests(save: NecromanceSave, values: Selections, button: Button, results: NecromanceResults, story: ObservedStory, allowLegacyCampaign = false) {
+  const categories = [['journal', '依頼帳'], ['story', '見聞きした物語'], ['results', '冒険の記録']] as const;
+  const normalizedCategory = values.questCategory === 'goal' || values.questCategory === 'completed'
+    ? 'journal'
+    : values.questCategory;
+  const category = selected(categories, normalizedCategory);
+  const top = `<div class="nc-q-tabs" role="tablist" aria-label="依頼の切り替え">${categories.map(([id, label]) =>
+    `<button type="button" role="tab" class="nc-q-tab" data-quest-category="${id}" aria-selected="${category === id}">${esc(label)}</button>`).join('')}</div>`;
+  if (category === 'results') return top + resultHistoryView(save, results, values.journeyResult, allowLegacyCampaign);
+  if (category === 'journal') {
+    const allRequests = getNecromanceOpeningRequests(save);
+    const selectedRequest = values.selectedRequestId
+      ? allRequests.find(request => request.id === values.selectedRequestId && request.status !== 'LOCKED')
+      : undefined;
+    if (selectedRequest) {
+      return top + openingRequestDetail(save, button, selectedRequest, allowLegacyCampaign);
+    }
+    const accepted = allRequests.filter(request => request.status === 'ACCEPTED');
+    const available = allRequests.filter(request => request.status === 'AVAILABLE');
+    const locked = allRequests.filter(request => request.status === 'LOCKED');
+    const completed = allRequests.filter(request => request.status === 'COMPLETED');
+
+    const emptyNotice = accepted.length === 0 && available.length === 0
+      ? (() => {
+        const firstLocked = locked[0];
+        let guidance: string;
+        if (firstLocked?.id === 'NBQ_CANAL_RESCUE_1') {
+          guidance = '今受けられる依頼はない。崩落街道へ出て拠点へ帰ると「水路の救援」が受けられるようになる。';
+        } else if (firstLocked?.unlockConditionText) {
+          guidance = `今受けられる依頼はない。${firstLocked.unlockConditionText.replace(/と受けられる$/, '')}と「${firstLocked.title}」が受けられるようになる。`;
+        } else if (completed.length > 0) {
+          guidance = '今受けられる依頼はない。記録された依頼はすべて終えた。';
+        } else {
+          guidance = '今受けられる依頼はない。探索を進めて拠点へ帰ると依頼が届く。';
+        }
+        return `<section class="no-panel nc-q-empty" data-quest-empty="true"><p>${esc(guidance)}</p></section>`;
+      })()
+      : '';
+
+    const groupSection = (key: string, heading: string, items: readonly OpeningRequestView[]) => {
+      if (!items.length) return '';
+      return `<section class="nc-q-group" data-quest-group="${key}" aria-label="${esc(heading)}">
+        <header class="nc-q-group-head"><h2>${esc(heading)}</h2><span class="nc-q-num">${items.length}</span></header>
+        <div class="nc-q-list">${items.map(request => openingRequestRow(request)).join('')}</div>
+      </section>`;
+    };
+
+    return top +
+      emptyNotice +
+      groupSection('accepted', '進めている', accepted) +
+      groupSection('available', '受けられる', available) +
+      groupSection('locked', 'まだ受けられない', locked) +
+      groupSection('completed', '終えた', completed) +
+      (accepted.length === 0 ? controls(nav('explore', '探索を開く')) : '');
   }
   const options = story.entries.map(e => [e.entryId, e.title] as const).reverse();
   const id = selected(options, values.story), observed = story.entries.find(e => e.entryId === id);
@@ -706,6 +953,15 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     board?.unitedFlow ? '王都の入口から崩落街道を探索する。' : progress.complete ? '王都の入口を再訪。街道や見つけた横道へ。' :
     save.story?.results.NBO_FIRST ? '街道の調査を続ける。' : '王都の入口から崩れた街道へ。';
 
+  const allMapRequests = getNecromanceOpeningRequests(save);
+  const questBadgeForArea = (destId: string): 'AVAILABLE' | 'ACCEPTED' | undefined => {
+    const areaId = destId === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destId === 'OLD_SLUICE' ? 'OLD_SLUICE' : undefined;
+    if (!areaId) return undefined;
+    const areaReqs = allMapRequests.filter(request => request.areaId === areaId && (request.status === 'AVAILABLE' || request.status === 'ACCEPTED'));
+    if (areaReqs.some(request => request.status === 'AVAILABLE')) return 'AVAILABLE';
+    if (areaReqs.some(request => request.status === 'ACCEPTED')) return 'ACCEPTED';
+    return undefined;
+  };
   const pins = destinations.map(destination => ({
     id: destination.id, name: destination.id === 'D1_ENTRY' ? openingAreaName + ' · ' + destination.title :
       destination.id === 'OLD_SLUICE' || destination.id === 'OLD_TOWN_GUARDHOUSE' || destination.id === 'BELL_TOWER_RUINS' || destination.id === 'COLLAPSED_BARRACKS' || destination.id === 'INNER_OSSUARY' || destination.id === 'EXECUTION_HALL' ? destination.title : departureDestinationTitle(save, destination),
@@ -717,11 +973,15 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
       destination.id === 'EXECUTION_HALL' ? (executionHall.regionCleared ? '地域制覇済み' : executionHall.cleared ? '突破済み' : executionHall.visited ? '訪問済み' : '未踏') :
       destination.id === 'campaign-enter' ? board?.unitedFlow && save.campaign?.connectedThrough === 1 ? '出発可能' : '確保済み' :
       save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
+    questBadge: questBadgeForArea(destination.id),
   }));
   const destination = pins.find(pin => pin.id === selected?.id);
   const destinationAreaId = destination?.id === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destination?.id === 'OLD_SLUICE' ? 'OLD_SLUICE' : undefined;
   const requests = destinationAreaId
-    ? getNecromanceOpeningRequests(save).filter(request => request.status === 'ACCEPTED' && request.areaId === destinationAreaId)
+    ? [
+      ...allMapRequests.filter(request => request.status === 'ACCEPTED' && request.areaId === destinationAreaId),
+      ...allMapRequests.filter(request => request.status === 'AVAILABLE' && request.areaId === destinationAreaId),
+    ]
     : [];
   const departureActions = choices.filter(choice => choice.id !== 'begin' && !isDepartureDestination(choice) &&
     (choice.id === 'campaign-update' ? continuation?.id === region.id : openingRegion)).map(choice => {
@@ -762,7 +1022,9 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
           destination.id === 'COLLAPSED_BARRACKS' ? `<p data-district-clues>${collapsedBarracks.cleared ? '突破済み' : collapsedBarracks.visited ? `発見済み ${collapsedBarracks.exploredCount} / ${collapsedBarracks.totalCount} · 手掛かり ${collapsedBarracks.cluesCount} / ${collapsedBarracks.requiredClues}` : '探索可能'}</p>` :
           destination.id === 'INNER_OSSUARY' ? `<p data-district-clues>${innerOssuary.cleared ? '突破済み' : innerOssuary.visited ? `発見済み ${innerOssuary.exploredCount} / ${innerOssuary.totalCount} · 手掛かり ${innerOssuary.cluesCount} / ${innerOssuary.requiredClues}` : '探索可能'}</p>` :
           destination.id === 'EXECUTION_HALL' ? `<p data-district-clues>${executionHall.regionCleared ? '陥没した王都を制覇済み' : executionHall.cleared ? '突破済み' : executionHall.visited ? `発見済み ${executionHall.exploredCount} / ${executionHall.totalCount}` : '地域ボスへ挑戦可能'}</p>` : ''}
-        ${requests.map(request => `<p>依頼「${esc(request.title)}」 · 行き先 ${esc(request.tileLabel)}</p>`).join('')}
+        ${requests.map(request => request.status === 'AVAILABLE'
+          ? `<div class="nc-map-quest-line is-available" data-map-quest-status="AVAILABLE" data-map-quest-id="${esc(request.id)}"><span class="nc-map-quest-text"><span class="nc-map-quest-tag is-available"><span class="nc-q-new-bang" aria-hidden="true">!</span>受けられる依頼あり</span> 依頼「${esc(request.title)}」 · 行き先 ${esc(request.tileLabel)}</span><button type="button" class="nc-map-quest-go" data-request-journal="${esc(request.id)}">依頼を見る</button></div>`
+          : `<div class="nc-map-quest-line is-accepted" data-map-quest-status="ACCEPTED" data-map-quest-id="${esc(request.id)}"><span class="nc-map-quest-text"><span class="nc-map-quest-tag is-accepted">進行中</span> 依頼「${esc(request.title)}」 · 行き先 ${esc(request.tileLabel)}</span><button type="button" class="nc-map-quest-go" data-request-journal="${esc(request.id)}">詳細</button></div>`).join('')}
       </section>` : introSelected ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
         <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgressView(save)}
       </section>` : ''}
@@ -964,16 +1226,35 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         <p>執行の間で深淵執行者を退け、${esc(regionClear.regionLabel)}の制覇を記録しました。</p>
       </section>` : '';
       const allRequests = getNecromanceOpeningRequests(save);
-      const featuredRequest = allRequests.find(request => request.status === 'ACCEPTED')
-        ?? allRequests.find(request => request.status === 'AVAILABLE');
-      const requestSummaryHtml = featuredRequest
-        ? `<button type="button" class="nc-hub-request-banner" data-request-journal="${esc(featuredRequest.id)}">
-            <span class="nc-hub-request-head">
-              <small>${featuredRequest.status === 'ACCEPTED' ? '進行中の依頼' : '受注可能な依頼'}</small>
-              <strong>${esc(featuredRequest.title)}</strong>
-            </span>
-            <small class="nc-hub-request-progress">${esc(featuredRequest.status === 'ACCEPTED' ? '受注済み · ' + featuredRequest.objectiveText : '未受注 · ' + featuredRequest.objectiveText)}</small>
-          </button>`
+      const trackedPool = [
+        ...allRequests.filter(request => request.status === 'ACCEPTED'),
+        ...allRequests.filter(request => request.status === 'AVAILABLE'),
+      ];
+      const trackedRequests = trackedPool.slice(0, 2);
+      const overflowRequests = trackedPool.length - trackedRequests.length;
+      const departureDestIds = trackedRequests.length && !away
+        ? new Set(explorationChoices(save, allowLegacyCampaign).filter(isDepartureDestination).map(choice => choice.id))
+        : new Set<string>();
+      const requestSummaryHtml = trackedRequests.length
+        ? `<div class="nc-hub-request-strip" aria-label="追跡中の依頼">${trackedRequests.map(req => {
+          const isAvail = req.status === 'AVAILABLE';
+          const destId = questDestinationId(req.areaId);
+          const canGo = req.destinationAvailable && departureDestIds.has(destId);
+          const goControl = canGo
+            ? `<button type="button" class="nc-hub-request-go" data-request-map="${esc(destId)}" aria-label="${esc(req.title)}の行き先（${esc(req.areaLabel)}）へ行く">行く</button>`
+            : `<span class="nc-hub-request-blocked" data-request-map-blocked="${esc(req.id)}">${esc(req.destinationUnlockText ?? `${req.areaLabel}への道が開くと行ける`)}</span>`;
+          return `<div class="nc-hub-request-banner ${isAvail ? 'is-available' : 'is-accepted'}${canGo ? '' : ' is-dest-locked'}" data-hub-request-status="${req.status}" data-hub-request-id="${esc(req.id)}">
+            <button type="button" class="nc-hub-request-main" data-request-journal="${esc(req.id)}">
+              <span class="nc-hub-request-head">
+                <small class="nc-hub-request-tag ${isAvail ? 'is-available' : 'is-accepted'}">${isAvail ? '<span class="nc-q-new-bang" aria-hidden="true">!</span><span class="nc-q-new-dot" aria-hidden="true"></span>受けられる' : '進行中'}</small>
+                ${req.kind === 'ELITE_HUNT' ? questKindIconSvg(req.kind) : ''}
+                <strong>${esc(req.title)}</strong>
+              </span>
+              <small class="nc-hub-request-progress">${esc(req.objectiveText)}</small>
+            </button>
+            ${goControl}
+          </div>`;
+        }).join('')}${overflowRequests > 0 ? `<button type="button" class="nc-hub-request-more" data-tab="quests">依頼帳にあと${overflowRequests}件</button>` : ''}</div>`
         : '';
       content = away ? awayNotice : `<section class="nc-home" aria-label="拠点での準備">
         <div class="nc-hub-journey">

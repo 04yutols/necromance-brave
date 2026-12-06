@@ -1689,17 +1689,43 @@
   color: #95a6a2;
 }
 
-/* Hub Home Active Request Banner, Locked Facility Cards, Recovery Cards, Supply Screen */
+/* Hub Home Active Request Strip (max 2 tracked requests + Go button) */
+#nb-opening .nc-hub-request-strip {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+}
 #nb-opening .nc-hub-request-banner {
   display: grid;
-  gap: 2px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 6px;
   width: 100%;
-  min-height: 44px;
-  padding: 7px 10px;
-  border: 1px solid #6f867c;
-  border-radius: 6px;
-  background: #172b2ec8;
+  border: 1px solid #3c4c52;
+  border-left: 3px solid #6b5c3e;
+  border-radius: 2px;
+  background: #141d21eb;
   color: #f4ebd8;
+  overflow: hidden;
+}
+#nb-opening .nc-hub-request-banner.is-available {
+  border-color: #705f3f;
+  border-left-color: #d5b779;
+}
+#nb-opening .nc-hub-request-banner.is-accepted {
+  border-color: #4c6874;
+  border-left-color: #a2c6d5;
+}
+#nb-opening .nc-hub-request-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
   text-align: start;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -1707,12 +1733,77 @@
 #nb-opening .nc-hub-request-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 8px;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
 }
-#nb-opening .nc-hub-request-head small { color: var(--nc-gold); font-weight: 700; }
-#nb-opening .nc-hub-request-head strong { font-size: .82rem; }
-#nb-opening .nc-hub-request-progress { color: var(--nc-green); font-size: .72rem; }
+#nb-opening .nc-hub-request-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: .68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#nb-opening .nc-hub-request-tag.is-available { color: #d5b779; }
+#nb-opening .nc-hub-request-tag.is-accepted { color: #a2c6d5; }
+#nb-opening .nc-hub-request-head strong {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: .82rem;
+  line-height: 1.25;
+}
+#nb-opening .nc-hub-request-head .nc-q-icon {
+  width: 14px;
+  height: 14px;
+}
+#nb-opening .nc-hub-request-progress {
+  color: #b4c0bc;
+  font-size: .71rem;
+  line-height: 1.3;
+}
+#nb-opening .nc-hub-request-go {
+  align-self: center;
+  min-width: 48px;
+  min-height: 36px;
+  margin-right: 6px;
+  padding: 4px 10px;
+  border: 1px solid #6b5c3e;
+  border-radius: 2px;
+  background: #20282c;
+  color: #e9d6a7;
+  font-size: .74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#nb-opening .nc-hub-request-banner.is-accepted .nc-hub-request-go {
+  border-color: #567684;
+  color: #cbe3ee;
+}
+#nb-opening .nc-hub-request-banner.is-dest-locked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+#nb-opening .nc-hub-request-blocked {
+  display: block;
+  padding: 5px 8px;
+  border-top: 1px dashed #2e3b41;
+  background: #10171b;
+  color: #9ba8aa;
+  font-size: .71rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-hub-request-more {
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px dashed #3d4d53;
+  border-radius: 2px;
+  background: #11181cc8;
+  color: #b8c2be;
+  font-size: .73rem;
+  text-align: center;
+}
 
 #nb-opening .nc-facility-grid > button.is-locked {
   border-color: #444f54;

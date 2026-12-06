@@ -190,7 +190,7 @@ export function objective(save: NecromanceSave, allowLegacyCampaign = false) {
 }
 export const completedObjectives = (save: NecromanceSave) =>
   [...milestones, ['NBO_SHELL', '殻の跡が続く横道を調べた'], ['NBO_WISP', '灯の浮かぶ回廊を調べた']]
-    .filter(([id]) => save.story!.results[id] && (!hasNecromanceOpeningFlow(save) || !['NBO_REMNANT', 'NBO_BANDIT', 'NBO_PASSAGE'].includes(id)))
+    .filter(([id]) => Boolean(save.story?.results[id]) && (!hasNecromanceOpeningFlow(save) || !['NBO_REMNANT', 'NBO_BANDIT', 'NBO_PASSAGE'].includes(id)))
     .map(([id, title]) => ({ id, title }));
 
 export interface Choice {

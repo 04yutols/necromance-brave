@@ -1,7 +1,7 @@
 import { NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
+import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
@@ -394,9 +394,10 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       const disabledAttr = pa.disabled ? `disabled aria-description="${esc(pa.reason ?? '')}"` : '';
       primaryHtml = `<div class="nb-primary-action-deck"><button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
+    const hasNewQuest = getNecromanceOpeningRequests(current).some(request => request.status === 'AVAILABLE');
     root.innerHTML = frame(view.html,
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
-        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id)).join('')}</nav>`) +
+        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`) +
       (view.fullMapHtml ?? '');
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
@@ -1238,29 +1239,51 @@ root.addEventListener('click', event => {
     render(true);
     return;
   }
+  if (target.dataset.questCategory) {
+    values.questCategory = target.dataset.questCategory;
+    delete values.selectedRequestId;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.questOpen && tab === 'quests') {
+    values.questCategory = 'journal';
+    values.selectedRequestId = target.dataset.questOpen;
+    notice = '';
+    render(true);
+    root.querySelector<HTMLElement>(`[data-request-id="${CSS.escape(target.dataset.questOpen)}"] h2`)?.focus();
+    return;
+  }
+  if ('questBack' in target.dataset && tab === 'quests') {
+    const previousId = values.selectedRequestId;
+    delete values.selectedRequestId;
+    notice = '';
+    render(true);
+    if (previousId) {
+      root.querySelector<HTMLElement>(`[data-quest-open="${CSS.escape(previousId)}"]`)?.focus();
+    }
+    return;
+  }
   if (target.dataset.requestJournal) {
     cancelDistrictAutoWalk('left-board');
     closeDistrictFullMap();
     tab = 'quests';
-    values.questCategory = 'goal';
+    values.questCategory = 'journal';
+    values.selectedRequestId = target.dataset.requestJournal;
     notice = '';
     render(true);
     root.querySelector<HTMLElement>(`[data-request-id="${CSS.escape(target.dataset.requestJournal)}"] h2`)?.focus();
     return;
   }
   if (atDepartureHub(save) && !battleActive()) {
-    if (tab === 'quests' && 'requestMap' in target.dataset) {
+    if ((tab === 'quests' || tab === 'home') && 'requestMap' in target.dataset) {
       const targetDestId = target.dataset.requestMap || 'D1_ENTRY';
       const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === targetDestId && isDepartureDestination(choice));
+      if (!destination) return;
       tab = 'explore';
       values.mapRegion = openingRegionId;
-      if (destination) {
-        values.mapDestination = destination.id;
-        values.mapDestinationName = departureDestinationTitle(save, destination);
-      } else {
-        delete values.mapDestination;
-        delete values.mapDestinationName;
-      }
+      values.mapDestination = destination.id;
+      values.mapDestinationName = departureDestinationTitle(save, destination);
       notice = '';
       render(true);
       root.querySelector<HTMLElement>('[data-map-destination][aria-pressed="true"]')?.focus();
@@ -1443,7 +1466,8 @@ root.addEventListener('click', event => {
         delete values.prepReturnToResult;
       }
       if (tab === 'quests' && previousTab !== 'quests') {
-        values.questCategory = 'goal';
+        values.questCategory = 'journal';
+        delete values.selectedRequestId;
       }
       if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
       if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;

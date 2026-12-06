@@ -216,10 +216,12 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await page.screenshot({ path: info.outputPath('collapsed-road-settlement-320.png') });
   await firstRoadSettlement.locator('[data-result-go="home"]').click();
   const home = page.locator('main[data-screen="home"]');
-  const offer = home.getByRole('button', { name: /水路の救援.*新着依頼/ });
-  await expect(offer).toContainText('崩落街道の水路に取り残された人がいる。');
+  await expect(home.locator('[data-hub-request-id]')).toHaveCount(1);
+  await expect(home.locator('.nc-hub-request-more')).toHaveCount(0);
+  const offer = home.getByRole('button', { name: /受けられる.*水路の救援/ });
+  await expect(offer).toContainText('避難者を守り、魔物を退ける。');
   await expect(home.getByText('達成条件', { exact: true })).toHaveCount(0);
-  await expect(home.getByRole('region', { name: '出撃の準備' })).toBeVisible();
+  await expect(home.getByRole('region', { name: '拠点の施設' })).toBeVisible();
   await page.screenshot({ path: info.outputPath('home-first-return-320.png') });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: info.outputPath('home-first-return-390.png') });
@@ -239,14 +241,17 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await expect(request).toContainText('受注済み');
   await expect(request).toContainText('崩れた水門');
   const afterRequest = await raw(page);
-  await request.getByRole('button', { name: '行き先をマップで見る' }).click();
+  await request.locator('.nc-q-primary-map').click();
   await expect(page.locator('[data-map-level="region"] [data-map-destination="D1_ENTRY"]')).toHaveAttribute('aria-pressed', 'true');
   const mapDetail = page.getByRole('region', { name: '選んだ行き先' });
   await expect(mapDetail).toContainText('依頼「水路の救援」 · 行き先 崩れた水門');
   await expect(mapDetail).not.toContainText('分岐が追加');
   expect(await raw(page)).toBe(afterRequest);
   await page.reload();
-  await expect(page.getByRole('button', { name: /水路の救援.*受注済み/ })).toBeVisible();
+  await expect(page.locator('[data-hub-request-id]')).toHaveCount(1);
+  await expect(page.locator('.nc-hub-request-more')).toHaveCount(0);
+  await expect(page.locator('[data-hub-request-id="NBQ_CANAL_RESCUE_1"]')).toHaveAttribute('data-hub-request-status', 'ACCEPTED');
+  await expect(page.getByRole('button', { name: /進行中.*水路の救援/ })).toBeVisible();
   expect(getNecromanceOpeningRequest(decodeNecromanceSave(await raw(page)))?.status).toBe('ACCEPTED');
 
   await enterRefuge(11);
@@ -324,8 +329,8 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
   const hunt = page.getByRole('region', { name: '兵舎跡の討伐', exact: true });
   const rescue = page.getByRole('region', { name: '水路の救援', exact: true });
-  const buyHunt = page.getByRole('button', { name: /兵舎跡の討伐.*新着依頼/ });
-  const buyRescue = page.getByRole('button', { name: /水路の救援.*新着依頼/ });
+  const buyHunt = page.getByRole('button', { name: /受けられる.*兵舎跡の討伐/ });
+  const buyRescue = page.getByRole('button', { name: /受けられる.*水路の救援/ });
   const endBattle = async () => {
     const { combat } = await state(page);
     if (!combat || combat.phase === 'SETTLED') return;
@@ -353,6 +358,8 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await route(page, 'board-exit');
   await expect(page.getByRole('region', { name: '帰還精算' })).toBeVisible();
   await page.getByRole('region', { name: '帰還精算' }).locator('[data-result-go="home"]').click();
+  await expect(page.locator('[data-hub-request-id]')).toHaveCount(1);
+  await expect(page.locator('.nc-hub-request-more')).toHaveCount(0);
   await expect(buyRescue).toBeVisible();
   await expect(buyHunt).toHaveCount(0);
 
@@ -361,7 +368,11 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await tab(page, 'explore').click();
   await route(page, 'board-barracks'); await endBattle();
   await expect(board.locator('[data-district-tile="armory"]')).toHaveCount(0);
-  expect(getNecromanceOpeningRequests(await state(page)).map(request => request.title)).toEqual(['水路の救援']);
+  expect(getNecromanceOpeningRequests(await state(page)).map(request => [request.title, request.status])).toEqual([
+    ['水路の救援', 'AVAILABLE'],
+    ['兵舎跡の討伐', 'LOCKED'],
+    ['石垣の横道調査', 'AVAILABLE'],
+  ]);
   const medicine = await route(page, 'board-bridge');
   expect(projectNecromanceWorld(medicine).contact?.medicine).toBe(1);
   await expect(board.locator('[data-district-observation]')).toContainText('携行薬を1個回収');
@@ -369,6 +380,8 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await expect(page.getByRole('region', { name: '帰還精算' })).toBeVisible();
   await expect(page.getByRole('region', { name: '帰還精算' }).locator('[data-ledger-item="medicine"] [data-ledger-carried]')).toHaveText('+1');
   await page.getByRole('region', { name: '帰還精算' }).locator('[data-result-go="home"]').click();
+  await expect(page.locator('[data-hub-request-id]')).toHaveCount(2);
+  await expect(page.locator('.nc-hub-request-more')).toHaveText('依頼帳にあと1件');
   await expect(buyHunt).toBeInViewport({ ratio: 1 });
   await expect(buyRescue).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: info.outputPath('two-new-requests-320.png') });
@@ -380,9 +393,12 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   expect(await raw(page)).toBe(beforeDetails);
   await commit(page, `[data-run="opening-request-accept-${necromanceBarracksHuntRules.id}"]`);
   await expect(hunt).toContainText('受注済み');
+  await page.getByRole('button', { name: '一覧へ戻る', exact: true }).click();
+  await page.locator('[data-quest-open="NBQ_CANAL_RESCUE_1"]').click();
   await expect(rescue).toContainText('受注可能');
   await commit(page, '[data-run="opening-request-accept-NBQ_CANAL_RESCUE_1"]');
-  await hunt.getByRole('button', { name: '行き先をマップで見る' }).click();
+  await expect(rescue).toContainText('受注済み');
+  await rescue.locator('.nc-q-primary-map').click();
   const map = page.getByRole('region', { name: '選んだ行き先' });
   await expect(map).toContainText('行き先 武器庫跡');
   await expect(map).toContainText('行き先 崩れた水門');
@@ -420,7 +436,11 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   const result = page.getByRole('region', { name: '帰還精算' });
   await expect(result.locator('[data-result-request]')).toHaveText('依頼完了「兵舎跡の討伐」');
   await page.reload();
-  expect(getNecromanceOpeningRequests(decodeNecromanceSave(await raw(page))).map(request => request.status)).toEqual(['ACCEPTED', 'COMPLETED']);
+  await expect(page.locator('[data-hub-request-id]')).toHaveCount(2);
+  await expect(page.locator('.nc-hub-request-more')).toHaveCount(0);
+  await expect(page.locator('[data-hub-request-id="NBQ_CANAL_RESCUE_1"]')).toHaveAttribute('data-hub-request-status', 'ACCEPTED');
+  await expect(page.getByRole('button', { name: /進行中.*水路の救援/ })).toBeVisible();
+  expect(getNecromanceOpeningRequests(decodeNecromanceSave(await raw(page))).map(request => request.status)).toEqual(['ACCEPTED', 'COMPLETED', 'AVAILABLE']);
 
   await enterRefuge();
   await expect(board.locator('[data-district-tile="armory"]')).toHaveCount(0);
@@ -428,7 +448,7 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await route(page, 'board-sluice'); await endBattle();
   await route(page, 'board-exit');
   await expect(result.locator('[data-result-request]')).toHaveText('依頼完了「水路の救援」');
-  expect(getNecromanceOpeningRequests(decodeNecromanceSave(await raw(page))).map(request => request.status)).toEqual(['COMPLETED', 'COMPLETED']);
+  expect(getNecromanceOpeningRequests(decodeNecromanceSave(await raw(page))).map(request => request.status)).toEqual(['COMPLETED', 'COMPLETED', 'AVAILABLE']);
 });
 
 test('old sluice opens after collapsed road return in the prior growth edition, remembers discovered tiles, and connects supplies, wisp and boss battles', async ({ page }, info) => {
@@ -461,7 +481,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await route(page, 'D1_ENTRY');
   // In-progress adventure record during Collapsed Road must not claim return/settlement
   await tab(page, 'quests').click();
-  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  await page.getByRole('tab', { name: '冒険の記録', exact: true }).click();
   const roadInProgress = page.getByRole('region', { name: '冒険の記録' });
   await expect(roadInProgress).toBeVisible();
   await expect(roadInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
@@ -485,7 +505,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await enterRoad();
   // Second sortie in-progress record must point to current IN_PROGRESS sortie, not previous RETURNED sortie
   await tab(page, 'quests').click();
-  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  await page.getByRole('tab', { name: '冒険の記録', exact: true }).click();
   await expect(roadInProgress).toBeVisible();
   await expect(roadInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
   await expect(roadInProgress).not.toContainText(/帰還した|持ち帰った/);
@@ -500,7 +520,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await route(page, 'board-deepest'); await endBattle();
   // Even after defeating the area boss before exiting, the record must not say returned yet
   await tab(page, 'quests').click();
-  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  await page.getByRole('tab', { name: '冒険の記録', exact: true }).click();
   await expect(roadInProgress).toBeVisible();
   await expect(roadInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
   await expect(roadInProgress).toContainText('拠点へ戻ると精算される');
@@ -576,7 +596,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remnantsBefore1 + 1);
   // In-progress adventure record during Old Sluice must show current progress without claiming return
   await tab(page, 'quests').click();
-  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  await page.getByRole('tab', { name: '冒険の記録', exact: true }).click();
   const sluiceInProgress = page.getByRole('region', { name: '冒険の記録' });
   await expect(sluiceInProgress).toBeVisible();
   await expect(sluiceInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
@@ -724,7 +744,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await page.getByRole('button', { name: '閉じる' }).click();
   // Mid-sortie record after using brought medicine must show net -1 and stock 1->0
   await tab(page, 'quests').click();
-  await page.getByRole('combobox', { name: '依頼のカテゴリ', exact: true }).selectOption('results');
+  await page.getByRole('tab', { name: '冒険の記録', exact: true }).click();
   const usedMedInProgress = page.getByRole('region', { name: '冒険の記録' });
   await expect(usedMedInProgress).toBeVisible();
   await expect(usedMedInProgress).toHaveAttribute('data-journey-status', 'IN_PROGRESS');
@@ -1752,7 +1772,10 @@ test('explorationChoices sends Collapsed Road V2 for campaign-lineage saves and 
     }
   }
   expect(latest.get().rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION);
-  expect(getNecromanceOpeningRequests(latest.get()).find(r => r.id === necromanceRoadSidepathRules.id)).toBeUndefined();
+  expect(getNecromanceOpeningRequests(latest.get()).find(r => r.id === necromanceRoadSidepathRules.id)).toMatchObject({
+    status: 'LOCKED',
+    unlockConditionText: '拠点から崩落街道へ出直すと受けられる',
+  });
 
   const latestCampaignMove = explorationChoices(latest.get()).find(c => c.id === 'D1_ENTRY')?.operation;
   expect(latestCampaignMove).toEqual({

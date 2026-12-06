@@ -551,37 +551,252 @@ function openingBoardHistory(s: NecromanceSave) {
   };
 }
 type OpeningBoardHistory = ReturnType<typeof openingBoardHistory>;
-export function getNecromanceOpeningRequests(s: NecromanceSave) {
+export type OpeningRequestStatus = 'LOCKED' | 'AVAILABLE' | 'ACCEPTED' | 'COMPLETED';
+export type OpeningRequestKind = 'RESCUE' | 'HUNT' | 'SIDEPATH' | 'ELITE_HUNT';
+export interface OpeningRequestReward {
+  readonly xp: number | null;
+  readonly xpSource: 'COMPLETION' | 'BATTLE_VICTORY';
+  readonly supply?: {
+    readonly item: 'MEDICINE' | 'REMNANT';
+    readonly quantity: number;
+  };
+}
+export interface OpeningRequestEnemy {
+  readonly label: string;
+  readonly speciesId: string;
+  readonly speciesName: string;
+  readonly rank: 'NORMAL' | 'ELITE';
+  readonly level: number;
+}
+export interface OpeningRequestChainLink {
+  readonly id: string;
+  readonly title: string;
+  readonly status: OpeningRequestStatus | 'HIDDEN';
+  readonly unlockConditionText?: string;
+}
+export interface OpeningRequestChain {
+  readonly previous?: OpeningRequestChainLink;
+  readonly next?: OpeningRequestChainLink;
+  readonly isChainEnd: boolean;
+}
+export interface OpeningRequestView {
+  readonly id: string;
+  readonly kind: OpeningRequestKind;
+  readonly title: string;
+  readonly brief: string;
+  readonly objectiveText: string;
+  readonly completionText: string;
+  readonly areaId: 'COLLAPSED_ROAD' | 'OLD_SLUICE';
+  readonly areaLabel: string;
+  readonly tileLabel: string;
+  readonly approachLabel: string;
+  readonly status: OpeningRequestStatus;
+  readonly recommendedLevel: number;
+  readonly reward: OpeningRequestReward;
+  readonly enemy?: OpeningRequestEnemy;
+  readonly unlockConditionText?: string;
+  readonly destinationAvailable: boolean;
+  readonly destinationUnlockText?: string;
+  readonly chain?: OpeningRequestChain;
+}
+
+const requestByIdMap = new Map<string, OpeningBoardRequest>(
+  openingBoardRequests.map(request => [request.id, request] as const),
+);
+const nextRequestByPreviousId = new Map<string, OpeningBoardRequest>();
+for (const request of openingBoardRequests) {
+  if ('requires' in request && 'previousRequest' in request.requires && request.requires.previousRequest) {
+    nextRequestByPreviousId.set(request.requires.previousRequest, request);
+  }
+}
+
+function areaLabelForRequest(areaId: OpeningBoardRequest['areaId']): string {
+  return areaId === 'OLD_SLUICE' ? SluiceV3.label : '崩落街道';
+}
+
+function areaSortieForRequest(history: OpeningBoardHistory, areaId: OpeningBoardRequest['areaId']): number {
+  return areaId === 'OLD_SLUICE' ? history.sluice.sortie : history.sortie;
+}
+
+function evaluateOpeningRequestState(
+  s: NecromanceSave,
+  history: OpeningBoardHistory,
+  request: OpeningBoardRequest,
+): { status: OpeningRequestStatus; unlockConditionText?: string } | undefined {
+  if (history.completed.has(request.id)) return { status: 'COMPLETED' };
+  if (history.accepted.has(request.id)) return { status: 'ACCEPTED' };
+  if (request.id === Rescue.id) {
+    if (history.returned || Boolean(s.story?.results.NBO_RETURN)) return { status: 'AVAILABLE' };
+    return { status: 'LOCKED', unlockConditionText: '拠点へ初めて帰ると受けられる' };
+  }
+  if (request.id === Hunt.id) {
+    if (!hasBarracksHunt(s)) return undefined;
+    if (history.returnedFromBarracks) return { status: 'AVAILABLE' };
+    return { status: 'LOCKED', unlockConditionText: '兵舎跡から帰ると受けられる' };
+  }
+  if (request.areaId === 'OLD_SLUICE' && !hasOldSluiceArea(s)) return undefined;
+  const reqs = 'requires' in request ? request.requires : undefined;
+  const prevId = reqs && 'previousRequest' in reqs ? reqs.previousRequest : undefined;
+  if (prevId && !history.completed.has(prevId)) return undefined;
+  const minSortie = reqs && 'minSortie' in reqs ? reqs.minSortie : undefined;
+  if (minSortie !== undefined) {
+    const remaining = minSortie - areaSortieForRequest(history, request.areaId);
+    if (remaining > 0) {
+      return {
+        status: 'LOCKED',
+        unlockConditionText: `${areaLabelForRequest(request.areaId)}をあと${remaining}周すると受けられる`,
+      };
+    }
+  }
+  if (!history.seenStage4Board) {
+    return {
+      status: 'LOCKED',
+      unlockConditionText: '拠点から崩落街道へ出直すと受けられる',
+    };
+  }
+  return { status: 'AVAILABLE' };
+}
+
+const areaRequiresFactUnlockText: Readonly<Record<string, string>> = {
+  NBO_FIRST_LOOP_RETURNED: '崩落街道を突破して帰還すると行ける',
+};
+
+function requestDestinationAccess(
+  s: NecromanceSave,
+  areaId: OpeningBoardRequest['areaId'],
+): { readonly available: boolean; readonly unlockConditionText?: string } {
+  if (areaId === 'OLD_SLUICE') {
+    if (getNecromanceOldSluiceStatus(s).available) return { available: true };
+    const unlockConditionText = !known(s, Sluice.requiresFact)
+      ? (areaRequiresFactUnlockText[Sluice.requiresFact] ?? `${SluiceV3.label}への道が開くと行ける`)
+      : `${SluiceV3.label}へはまだ出発できない`;
+    return { available: false, unlockConditionText };
+  }
+  return { available: true };
+}
+
+function requestKindFor(request: OpeningBoardRequest): OpeningRequestKind {
+  if ('kind' in request) return request.kind;
+  return request.id === Hunt.id ? 'HUNT' : 'RESCUE';
+}
+
+function requestRewardFor(s: NecromanceSave, request: OpeningBoardRequest): OpeningRequestReward {
+  const supply = 'supply' in request ? { item: request.supply.item, quantity: request.supply.quantity } : undefined;
+  if ('rewardXp' in request) {
+    return { xp: request.rewardXp, xpSource: 'COMPLETION', ...(supply ? { supply } : {}) };
+  }
+  const xp = 'encounter' in request && hasNecromanceOpeningGrowth(s.rules.rulesetVersion)
+    ? resolveOpeningGrowthReward(request.encounter.id, false)
+    : null;
+  return { xp, xpSource: 'BATTLE_VICTORY', ...(supply ? { supply } : {}) };
+}
+
+function requestEnemyFor(s: NecromanceSave, request: OpeningBoardRequest): OpeningRequestEnemy | undefined {
+  if (!('encounter' in request)) return undefined;
+  const enc = openingEncounterForSave(s, request.encounter.id);
+  const speciesId = 'speciesId' in enc ? enc.speciesId : request.encounter.speciesId;
+  const speciesName = Foundation.species(speciesId).skeletonDefinition.nameJa;
+  const label = 'label' in enc && typeof enc.label === 'string' ? enc.label : speciesName;
+  const level = 'level' in enc && typeof enc.level === 'number' ? enc.level : 1;
+  return {
+    label,
+    speciesId,
+    speciesName,
+    rank: enc.rank,
+    level,
+  };
+}
+
+function requestChainFor(
+  s: NecromanceSave,
+  history: OpeningBoardHistory,
+  request: OpeningBoardRequest,
+): OpeningRequestChain | undefined {
+  const reqs = 'requires' in request ? request.requires : undefined;
+  const prevId = reqs && 'previousRequest' in reqs ? reqs.previousRequest : undefined;
+  const prevDef = prevId ? requestByIdMap.get(prevId) : undefined;
+  const rawNextDef = nextRequestByPreviousId.get(request.id);
+  const nextDef = rawNextDef && (rawNextDef.areaId !== 'OLD_SLUICE' || hasOldSluiceArea(s)) ? rawNextDef : undefined;
+  if (!prevDef && !nextDef) return undefined;
+
+  let previous: OpeningRequestChainLink | undefined;
+  if (prevDef) {
+    const prevEval = evaluateOpeningRequestState(s, history, prevDef);
+    previous = {
+      id: prevDef.id,
+      title: prevDef.title,
+      status: prevEval?.status ?? 'HIDDEN',
+    };
+  }
+
+  let next: OpeningRequestChainLink | undefined;
+  if (nextDef) {
+    const nextEval = evaluateOpeningRequestState(s, history, nextDef);
+    let unlockConditionText = nextEval?.unlockConditionText;
+    if (!nextEval) {
+      const nextReqs = 'requires' in nextDef ? nextDef.requires : undefined;
+      const nextMinSortie = nextReqs && 'minSortie' in nextReqs ? nextReqs.minSortie : undefined;
+      const remaining = nextMinSortie !== undefined ? nextMinSortie - areaSortieForRequest(history, nextDef.areaId) : 0;
+      unlockConditionText = remaining > 0
+        ? `${request.title}を終え、${areaLabelForRequest(nextDef.areaId)}をあと${remaining}周すると受けられる`
+        : `${request.title}を終えると受けられる`;
+    }
+    next = {
+      id: nextDef.id,
+      title: nextDef.title,
+      status: nextEval?.status ?? 'HIDDEN',
+      ...(unlockConditionText ? { unlockConditionText } : {}),
+    };
+  }
+
+  return {
+    ...(previous ? { previous } : {}),
+    ...(next ? { next } : {}),
+    isChainEnd: Boolean(prevDef && !nextDef),
+  };
+}
+
+export function getNecromanceOpeningRequests(s: NecromanceSave): readonly OpeningRequestView[] {
   if (!hasNecromanceOpeningFlow(s)) return [];
   const history = openingBoardHistory(s);
-  return openingBoardRequests.filter(request => {
-    if (request.id === Hunt.id) return hasBarracksHunt(s) && history.returnedFromBarracks;
-    if (request.id === Rescue.id) return history.returned || Boolean(s.story?.results.NBO_RETURN);
-    if (!history.seenStage4Board) return false;
-    if (request.areaId === 'OLD_SLUICE' && !hasOldSluiceArea(s)) return false;
-    const reqs = 'requires' in request ? request.requires : undefined;
-    if (reqs) {
-      if ('previousRequest' in reqs && reqs.previousRequest && !history.completed.has(reqs.previousRequest)) return false;
-      if ('minSortie' in reqs && reqs.minSortie !== undefined) {
-        const areaSortie = request.areaId === 'OLD_SLUICE' ? history.sluice.sortie : history.sortie;
-        if (areaSortie < reqs.minSortie) return false;
-      }
-    }
-    return true;
-  }).map(request => {
-    const { id, title, brief, objectiveText, completionText, areaId } = request;
-    const status = history.completed.has(id) ? 'COMPLETED' : history.accepted.has(id) ? 'ACCEPTED' : 'AVAILABLE';
-    const areaLabel = areaId === 'OLD_SLUICE' ? SluiceV3.label : '崩落街道';
+  const out: OpeningRequestView[] = [];
+  for (const request of openingBoardRequests) {
+    const evaluated = evaluateOpeningRequestState(s, history, request);
+    if (!evaluated) continue;
+    const { id, title, brief, objectiveText, completionText, areaId, recommendedLevel } = request;
+    const areaLabel = areaLabelForRequest(areaId);
     const approachLabel = areaId === 'OLD_SLUICE'
       ? SluiceV3.tiles[request.entryFrom as keyof typeof SluiceV3.tiles].label
       : openingBoardTiles[request.entryFrom as OpeningBoardTileId].label;
-    return { id, title, brief, objectiveText, completionText, areaId, areaLabel, tileLabel: request.tile.label,
-      approachLabel, status } as const;
-  });
+    const enemy = requestEnemyFor(s, request);
+    const destinationAccess = requestDestinationAccess(s, areaId);
+    const chain = requestChainFor(s, history, request);
+    out.push({
+      id,
+      kind: requestKindFor(request),
+      title,
+      brief,
+      objectiveText,
+      completionText,
+      areaId,
+      areaLabel,
+      tileLabel: request.tile.label,
+      approachLabel,
+      status: evaluated.status,
+      recommendedLevel,
+      reward: requestRewardFor(s, request),
+      ...(enemy ? { enemy } : {}),
+      ...(evaluated.unlockConditionText ? { unlockConditionText: evaluated.unlockConditionText } : {}),
+      destinationAvailable: destinationAccess.available,
+      ...(destinationAccess.unlockConditionText ? { destinationUnlockText: destinationAccess.unlockConditionText } : {}),
+      ...(chain ? { chain } : {}),
+    });
+  }
+  return out;
 }
 export function getNecromanceOpeningRequest(s: NecromanceSave) {
   const rescue = getNecromanceOpeningRequests(s).find(request => request.id === Rescue.id);
-  if (!rescue) return undefined;
+  if (!rescue || rescue.status === 'LOCKED') return undefined;
   const { title, tileLabel, approachLabel, status } = rescue;
   return { id: Rescue.id, title, tileLabel, approachLabel, status } as const;
 }
