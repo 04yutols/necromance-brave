@@ -499,3 +499,210 @@ test('runMeasurement evaluates fixed-normal-max and passive-ref from shared budg
     rmSync(workDir, { recursive: true, force: true });
   }
 });
+
+test('normalizeCondition supports Q2 (NBO_ENCOUNTER_SLUICE_ELITE) and Q3 (NBO_ENCOUNTER_ROAD_ELITE) with multi-leg routes and quest combat defaults', () => {
+  const condQ2 = normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_SLUICE_ELITE',
+    seeds: { start: 132, count: 2 },
+    outputDir: 'dist/tmp-q2',
+  });
+  assert.equal(condQ2.target.area, 'B');
+  assert.equal(condQ2.target.areaId, 'OLD_SLUICE');
+  assert.equal(condQ2.target.boardVersion, 'NB-AREA-BOARD-3.0.0');
+  assert.equal(condQ2.target.tile, 'sluice_elite_nest');
+  assert.deepEqual(condQ2.route.steps.map(s => [s.area, s.rounds, s.questGoal]), [
+    ['A', 5, 'Q1_AND_CLEAR_A'],
+    ['B', 1, 'Q2_SLUICE_ELITE'],
+  ]);
+  assert.deepEqual(condQ2.tuning.productionBps, {
+    bossHpBps: 35000,
+    bossAttackBps: 16800,
+    bossDefBps: 10000,
+  });
+  assert.deepEqual(condQ2.tuning.effectiveBps, condQ2.tuning.productionBps);
+
+  const condQ3 = normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_ROAD_ELITE',
+    route: {
+      legs: [
+        { area: 'A', rounds: 5 },
+        { area: 'B', rounds: 2 },
+        { area: 'A', rounds: 1 },
+      ],
+      gears: ['budget-max', 'zero'],
+    },
+    seeds: [132],
+    outputDir: 'dist/tmp-q3',
+  });
+  assert.equal(condQ3.target.area, 'A');
+  assert.equal(condQ3.target.areaId, 'COLLAPSED_ROAD');
+  assert.equal(condQ3.target.boardVersion, 'NB-AREA-BOARD-2.0.0');
+  assert.equal(condQ3.target.tile, 'road_elite_lair');
+  assert.deepEqual(condQ3.route.steps.map(s => [s.area, s.rounds, s.questGoal]), [
+    ['A', 5, 'Q1_AND_CLEAR_A'],
+    ['B', 2, 'Q2_SLUICE_ELITE'],
+    ['A', 1, 'Q3_ROAD_ELITE'],
+  ]);
+  assert.deepEqual(condQ3.tuning.productionBps, {
+    bossHpBps: 40000,
+    bossAttackBps: 14000,
+    bossDefBps: 10000,
+  });
+
+  // Checkpoint keys for Q2/Q3 must be distinct from regular A/B boss keys
+  const bossBKey = buildCheckpointIdentity({
+    area: 'B',
+    steps: [{ area: 'A', areaId: 'COLLAPSED_ROAD', rounds: 5 }, { area: 'B', areaId: 'OLD_SLUICE', rounds: 1 }],
+    routeGear: 'budget-max',
+    singleUndead: true,
+  });
+  const q2Key = buildCheckpointIdentity({
+    area: 'B',
+    encounterId: 'NBO_ENCOUNTER_SLUICE_ELITE',
+    stepIndex: 1,
+    steps: condQ2.route.steps,
+    routeGear: 'budget-max',
+    singleUndead: true,
+  });
+  assert.notEqual(bossBKey.dirName, q2Key.dirName);
+
+  // Reject conflicting route.legs + route.rounds
+  assert.throws(() => normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_ROAD_ELITE',
+    route: { legs: [{ area: 'A', rounds: 5 }, { area: 'B', rounds: 1 }, { area: 'A', rounds: 1 }], rounds: { A: 5 } },
+    seeds: [132],
+    outputDir: 'dist/tmp-conflict',
+  }), /cannot be specified together/);
+
+  // Reject invalid leg sequence for Q3 (must be A -> B -> A)
+  assert.throws(() => normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_ROAD_ELITE',
+    route: { legs: [{ area: 'A', rounds: 5 }] },
+    seeds: [132],
+    outputDir: 'dist/tmp-bad-legs',
+  }), /must follow area sequence A -> B -> A/);
+
+  // Reject Area A < 5 rounds on Q2/Q3 (cannot unlock Area B under Guardian Gate)
+  assert.throws(() => normalizeCondition({
+    encounterId: 'NBO_ENCOUNTER_SLUICE_ELITE',
+    route: { rounds: { A: 2, B: 1 } },
+    seeds: [132],
+    outputDir: 'dist/tmp-short-a',
+  }), /at least 5/);
+});
+
+test('runMeasurement measures Q2 and Q3 elites across budget-max/zero and 3 policies, applies 3-axis overrides without double-scaling, and resumes Q3 from Q2 checkpoint', async () => {
+  const workDir = mkdtempSync(join(tmpdir(), 'nb-measure-cli-elite-'));
+  try {
+    const cpDir = join(workDir, 'checkpoints');
+    const seeds = [132, 133];
+
+    // 1. Measure Q2 production values (no overrides)
+    const condQ2Prod = normalizeCondition({
+      encounterId: 'NBO_ENCOUNTER_SLUICE_ELITE',
+      route: { gears: ['budget-max', 'zero'], zeroGearMode: 'paired' },
+      seeds,
+      policies: ['skill', 'spam', 'reactive'],
+      outputDir: join(workDir, 'out-q2-prod'),
+      checkpointDir: cpDir,
+      workers: 1,
+    });
+    const runQ2Prod = await runMeasurement(condQ2Prod);
+    assert.equal(runQ2Prod.summary.arrivalConstructionVersion, ARRIVAL_CONSTRUCTION_VERSION);
+    assert.equal(runQ2Prod.summary.byGear['budget-max'].reached, 2);
+    assert.equal(runQ2Prod.summary.byGear.zero.reached, 2);
+    assert.equal(runQ2Prod.summary.tuning.enemy.speciesId, 'NRS_SLIME');
+    assert.equal(runQ2Prod.summary.tuning.enemy.rank, 'ELITE');
+    assert.equal(runQ2Prod.summary.execution.checkpoints.byRouteGear['budget-max'].written, 2);
+
+    // 2. Passing the exact productionBps as overrides must yield identical enemy stats (no double-multiplication)
+    const condQ2Same = normalizeCondition({
+      encounterId: 'NBO_ENCOUNTER_SLUICE_ELITE',
+      route: { gears: ['budget-max'] },
+      overrides: { bossHpBps: 35000, bossAttackBps: 16800, bossDefBps: 10000 },
+      seeds: [132],
+      policies: ['skill'],
+      outputDir: join(workDir, 'out-q2-same'),
+      checkpointDir: cpDir,
+      workers: 1,
+    });
+    const runQ2Same = await runMeasurement(condQ2Same);
+    assert.equal(runQ2Same.summary.execution.checkpoints.byRouteGear['budget-max'].hits, 1);
+    assert.deepEqual(runQ2Same.summary.tuning.enemy, runQ2Prod.summary.tuning.enemy);
+
+    // 3. Overriding HP, ATK, DEF on Q2 must all take effect cleanly
+    const condQ2Over = normalizeCondition({
+      encounterId: 'NBO_ENCOUNTER_SLUICE_ELITE',
+      route: { gears: ['budget-max'] },
+      overrides: { bossHpBps: 50000, bossAttackBps: 20000, bossDefBps: 20000 },
+      seeds: [132],
+      policies: ['skill'],
+      outputDir: join(workDir, 'out-q2-over'),
+      checkpointDir: cpDir,
+      workers: 1,
+    });
+    const runQ2Over = await runMeasurement(condQ2Over);
+    assert.ok(runQ2Over.summary.tuning.enemy.maxHp > runQ2Prod.summary.tuning.enemy.maxHp);
+    assert.ok(runQ2Over.summary.tuning.enemy.atk > runQ2Prod.summary.tuning.enemy.atk);
+    assert.ok(runQ2Over.summary.tuning.enemy.def > runQ2Prod.summary.tuning.enemy.def);
+
+    // 4. Measure Q3 from scratch (no checkpoints)
+    const condQ3Scratch = normalizeCondition({
+      encounterId: 'NBO_ENCOUNTER_ROAD_ELITE',
+      route: { gears: ['budget-max', 'zero'], zeroGearMode: 'paired' },
+      seeds,
+      policies: ['skill', 'spam', 'reactive'],
+      outputDir: join(workDir, 'out-q3-scratch'),
+      useCheckpoints: false,
+      workers: 1,
+    });
+    const runQ3Scratch = await runMeasurement(condQ3Scratch);
+    assert.equal(runQ3Scratch.summary.byGear['budget-max'].reached, 2);
+    assert.equal(runQ3Scratch.summary.byGear.zero.reached, 2);
+    assert.equal(runQ3Scratch.summary.tuning.enemy.speciesId, 'NRS_WOLF');
+    assert.equal(runQ3Scratch.summary.tuning.enemy.rank, 'ELITE');
+    // Arrival XP for Q3 must exceed Q2 because Q2 battle XP (85) + Q2 completion XP (80) + A3 wolf XP (140) were gained
+    assert.ok(
+      runQ3Scratch.rows[0].byGear['budget-max'].arrival.cumulativeXp >
+      runQ2Prod.rows[0].byGear['budget-max'].arrival.cumulativeXp,
+    );
+
+    // 5. Measure Q3 with checkpoints enabled -> must resume from Q2 checkpoint and match from-scratch exactly
+    const condQ3Resumed = normalizeCondition({
+      encounterId: 'NBO_ENCOUNTER_ROAD_ELITE',
+      route: { gears: ['budget-max', 'zero'], zeroGearMode: 'paired' },
+      seeds,
+      policies: ['skill', 'spam', 'reactive'],
+      outputDir: join(workDir, 'out-q3-resumed'),
+      checkpointDir: cpDir,
+      useCheckpoints: true,
+      workers: 1,
+    });
+    const runQ3Resumed = await runMeasurement(condQ3Resumed);
+    assert.equal(runQ3Resumed.summary.execution.checkpoints.byRouteGear['budget-max'].resumedFromPrefix, 2);
+    for (let i = 0; i < seeds.length; i++) {
+      assert.equal(runQ3Resumed.rows[i].byGear['budget-max'].checkpointSource, 'prefix:Q2');
+      assert.deepEqual(runQ3Resumed.rows[i].byGear['budget-max'].arrival, runQ3Scratch.rows[i].byGear['budget-max'].arrival);
+      assert.deepEqual(runQ3Resumed.rows[i].byGear['budget-max'].byPolicy, runQ3Scratch.rows[i].byGear['budget-max'].byPolicy);
+    }
+
+    // 6. Overriding HP, ATK, DEF on Q3 must all take effect cleanly
+    const condQ3Over = normalizeCondition({
+      encounterId: 'NBO_ENCOUNTER_ROAD_ELITE',
+      route: { gears: ['budget-max'] },
+      overrides: { bossHpBps: 50000, bossAttackBps: 20000, bossDefBps: 20000 },
+      seeds: [132],
+      policies: ['skill'],
+      outputDir: join(workDir, 'out-q3-over'),
+      checkpointDir: cpDir,
+      workers: 1,
+    });
+    const runQ3Over = await runMeasurement(condQ3Over);
+    assert.equal(runQ3Over.summary.execution.checkpoints.byRouteGear['budget-max'].hits, 1);
+    assert.ok(runQ3Over.summary.tuning.enemy.maxHp > runQ3Scratch.summary.tuning.enemy.maxHp);
+    assert.ok(runQ3Over.summary.tuning.enemy.atk > runQ3Scratch.summary.tuning.enemy.atk);
+    assert.ok(runQ3Over.summary.tuning.enemy.def > runQ3Scratch.summary.tuning.enemy.def);
+  } finally {
+    rmSync(workDir, { recursive: true, force: true });
+  }
+});

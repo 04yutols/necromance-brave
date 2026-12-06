@@ -356,6 +356,32 @@
   fill: #faf4e6;
 }
 
+#nb-opening .nc-tile-mark[data-mark="elite"] {
+  width: 16px;
+  height: 16px;
+}
+
+#nb-opening .nc-tile-mark[data-mark="elite"] .nc-mark-body {
+  fill: color-mix(in srgb, var(--mark-color) 76%, #2a2434);
+}
+
+#nb-opening .nc-tile-mark[data-mark="elite"] .nc-mark-elite-eye {
+  fill: var(--w4-abyss-bright);
+}
+
+#nb-opening .nc-tile-mark[data-mark="sidepath-open"] .nc-mark-crack {
+  fill: none;
+  stroke: var(--w4-gold-bright);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#nb-opening .nc-tile-mark[data-mark="medicine"] {
+  width: 14px;
+  height: 14px;
+}
+
 /* Soul aqua reserved strictly for refuge / recovery soul lamp */
 #nb-opening .nc-tile-mark[data-mark="soul"] {
   color: var(--w4-soul);
@@ -544,6 +570,68 @@
 #nb-opening .nc-district-grid [data-district-request][data-state="future"]:not([data-event-kind="UNKNOWN"]) {
   --edge: #9c8454;
   --tile: #151718;
+}
+
+/* Stage 4 Request Tiles: Sidepath, Treasure, and Elite Hunt */
+#nb-opening .nc-district-grid .nc-district-tile[data-request-kind="sidepath"] {
+  --edge: #7b6a48;
+  --tile: #14171a;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-request-kind="sidepath"][data-sidepath-open="true"] .nc-tile-crack path {
+  stroke: var(--w4-gold-bright);
+  stroke-width: 1.05;
+  opacity: .78;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-request-kind="treasure"] {
+  --edge: #8e784b;
+  --tile: #15191d;
+  --hint: #d8c393;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-request-kind="elite"] {
+  --edge: #755896;
+  --tile: #131119;
+  --hint: #caa6ef;
+  overflow: visible;
+  z-index: 3;
+}
+
+#nb-opening .nc-district-grid button.nc-district-tile[data-request-kind="elite"][data-state="open"]:not(:disabled) {
+  --edge: var(--w4-gold);
+  --hint: #dec58e;
+}
+
+/* Thin foot mist on Elite Hunt tile (MIST_CLOUD_URL image asset only, never CSS shapes) */
+#nb-opening .nc-elite-mist-wrap {
+  position: absolute;
+  left: -26%;
+  right: -26%;
+  bottom: -34%;
+  height: 82%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  -webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 60%, #000 18%, rgba(0, 0, 0, 0.62) 52%, transparent 92%);
+  mask-image: radial-gradient(ellipse 52% 48% at 50% 60%, #000 18%, rgba(0, 0, 0, 0.62) 52%, transparent 92%);
+}
+
+#nb-opening .nc-elite-mist {
+  --mist-mid: 0.48;
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 152%;
+  height: 174%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--mist-mid);
+  transform: translate(-50%, -50%);
+  filter: sepia(1) hue-rotate(234deg) saturate(4.4) brightness(0.86) contrast(1.16);
+  mix-blend-mode: screen;
+  animation: nc-boss-mist-breathe 9s ease-in-out infinite;
 }
 
 /* Narrow-spaced row tiles (e.g., Execution Hall row 3) */
@@ -992,7 +1080,8 @@
     animation: none;
   }
   #nb-opening .nc-boss-mist-back,
-  #nb-opening .nc-boss-mist-front {
+  #nb-opening .nc-boss-mist-front,
+  #nb-opening .nc-elite-mist {
     animation: none;
     opacity: var(--mist-mid);
   }

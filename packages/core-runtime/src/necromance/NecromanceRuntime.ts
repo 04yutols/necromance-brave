@@ -202,11 +202,18 @@ function validateCommand(c: Command) {
     FAVORITE: ['individualId', 'value'], RELEASE: ['individualId', 'confirmedId'],
   };
   if (!c.operation || !Object.hasOwn(shapes, c.operation.kind)) fail('UNKNOWN_OPERATION');
-  const expectedKeys = c.operation.kind === 'OPENING_ENTER_AREA' && Object.hasOwn(c.operation, 'boardVersion')
-    ? ['kind', 'areaId', 'boardVersion']
-    : ['kind', ...shapes[c.operation.kind]];
+  const expectedKeys =
+    c.operation.kind === 'OPENING_ENTER_AREA' && Object.hasOwn(c.operation, 'boardVersion')
+      ? ['kind', 'areaId', 'boardVersion']
+      : c.operation.kind === 'OPENING_MOVE' && Object.hasOwn(c.operation, 'boardVersion')
+        ? ['kind', 'destinationId', 'boardVersion']
+        : ['kind', ...shapes[c.operation.kind]];
   exact(c.operation, expectedKeys);
-  if (c.operation.kind === 'OPENING_ENTER_AREA' && c.operation.boardVersion !== undefined && typeof c.operation.boardVersion !== 'string') {
+  if (
+    (c.operation.kind === 'OPENING_ENTER_AREA' || c.operation.kind === 'OPENING_MOVE') &&
+    c.operation.boardVersion !== undefined &&
+    typeof c.operation.boardVersion !== 'string'
+  ) {
     fail('INVALID_SHAPE');
   }
   for (const [k, v] of Object.entries(c.operation)) if (k.endsWith('Id')) identifier(v);

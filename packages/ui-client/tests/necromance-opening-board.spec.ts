@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, necromanceBarracksHuntRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
@@ -773,7 +773,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
 });
 
-test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save transition cleanly to old sluice v2', async ({ page }) => {
+test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save transition cleanly to old sluice v3 (14-tile base layout)', async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto('/necromance-opening.html');
   await expect(page.locator('[data-start]')).toBeVisible();
@@ -815,7 +815,7 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
     return { get: () => legacy, run };
   };
 
-  // 1.7.0 cleared collapsed road save -> enters v2 14-tile board immediately
+  // 1.7.0 cleared collapsed road save -> enters v3 14-tile base board immediately (routed via LegacySluiceV2)
   const s17 = clearCollapsed(NECROMANCE_OPENING_DISCOVERY_VERSION, 'OLD_SLUICE_LEGACY_17_UI');
   await restoreRecord(page, { current: encodeNecromanceSave(s17.get()), generation: 1, backups: [], archives: [] });
   await page.reload();
@@ -834,9 +834,9 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
   await expect(page.locator('[data-return-settlement="OLD_SLUICE"]')).toBeVisible();
   await page.locator('[data-return-settlement="OLD_SLUICE"] [data-result-go="home"]').click();
   await expect(page.locator('main[data-screen="home"]')).toBeVisible();
-  expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
+  expect(getNecromanceOldSluiceStatus(decodeNecromanceSave(await raw(page))).boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION);
 
-  // 1.8.0 mid-sortie save on 6-tile v1 board -> finishes v1 sortie, then enters 14-tile v2 board at B0 keeping visited tiles
+  // 1.8.0 mid-sortie save on 6-tile v1 board -> finishes v1 sortie, then enters 14-tile v3 board at B0 keeping visited tiles
   const s18 = clearCollapsed(NECROMANCE_OPENING_SLUICE_VERSION, 'OLD_SLUICE_LEGACY_18_MID_UI');
   s18.run({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE' });
   s18.run({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_warehouse' });
@@ -854,7 +854,7 @@ test('already cleared collapsed road save from 1.7.0 and mid-sortie 1.8.0 save t
   await route(page, 'OLD_SLUICE');
   await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(14);
   await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('用具置場');
-  expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
+  expect(getNecromanceOpeningBoard(await state(page))?.boardVersion).toBe(NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION);
 });
 
 test('depth-2+ existing save returns safely to base keeping progress and inventory, and trial mode restricts legacy corridor and depth 2+', async ({ page }) => {

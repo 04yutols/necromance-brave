@@ -108,7 +108,40 @@ function tileCrackSvg(variant: number): string {
  * Engraved silhouette marks: filled shapes with carved negative-space cutouts/highlights.
  * Consistent 24x24 viewBox across all tile kinds.
  */
-function tileMarkSvg(kind: BoardTile['kind']): string {
+function tileMarkSvg(
+  kind: BoardTile['kind'],
+  options?: { requestKind?: BoardTile['requestKind']; pickupItem?: BoardTile['pickupItem']; sidePathOpen?: boolean },
+): string {
+  if (options?.requestKind === 'SIDEPATH') {
+    if (options.sidePathOpen) {
+      // Opened side-path doorway: parted fractured arch with dark passage and gold hairline crack.
+      return '<svg class="nc-tile-mark" data-mark="sidepath-open" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="nc-mark-body" fill-rule="evenodd" d="M3.2 20.6 V6.6 L7.6 3.2 H16.4 L20.8 6.6 V20.6 H15.8 V10.2 C15.8 8.4 14.2 7.2 12 7.2 C9.8 7.2 8.2 8.4 8.2 10.2 V20.6 Z"/>' +
+        '<path class="nc-mark-crack" d="M6.4 4.4 L9.2 7.4 L7.6 9.8 M17.6 5.2 L15.4 8.0 L16.9 10.6"/>' +
+      '</svg>';
+    }
+    // Closed side-path wall / sealed stone doorway with fractured masonry seam.
+    return '<svg class="nc-tile-mark" data-mark="sidepath-closed" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="nc-mark-body" fill-rule="evenodd" d="M3.2 20.6 V6.6 L7.6 3.2 H16.4 L20.8 6.6 V20.6 Z M7.6 9.0 H16.4 V19.0 H7.6 Z"/>' +
+      '<path class="nc-mark-body" d="M8.5 9.9 H15.5 V18.4 H8.5 Z"/>' +
+      '<path class="nc-mark-cut" d="M12.2 4.6 L10.8 9.2 L13.1 13.4 L11.4 18.6 L12.4 18.9 L14.2 13.3 L11.9 9.1 L13.1 4.9 Z"/>' +
+    '</svg>';
+  }
+  if (options?.requestKind === 'ELITE') {
+    // Elite horned beast face: same family as battle mark, with dramatically larger sweeping horns and abyssal purple eyes.
+    return '<svg class="nc-tile-mark" data-mark="elite" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="nc-mark-body" d="M0.9 1.0 C0.6 7.4 2.8 11.4 5.5 13.5 L6.4 18.0 L8.5 19.5 L9.5 23.0 L11.1 20.0 L12.9 20.0 L14.5 23.0 L15.5 19.5 L17.6 18.0 L18.5 13.5 C21.2 11.4 23.4 7.4 23.1 1.0 C20.4 4.9 17.9 6.8 15.2 7.2 L13.8 5.4 L10.2 5.4 L8.8 7.2 C6.1 6.8 3.6 4.9 0.9 1.0 Z"/>' +
+      '<polygon class="nc-mark-elite-eye" points="6.6,11.2 10.9,13.0 7.7,14.8"/>' +
+      '<polygon class="nc-mark-elite-eye" points="17.4,11.2 13.1,13.0 16.3,14.8"/>' +
+      '<path class="nc-mark-cut" d="M11.0 16.0 L12 14.5 L13.0 16.0 L12 17.2 Z"/>' +
+    '</svg>';
+  }
+  if ((kind === 'SUPPLIES' || options?.requestKind === 'TREASURE') && options?.pickupItem === 'MEDICINE') {
+    // Apothecary medicine vial: stoppered neck, flared shoulder, rounded flask body with carved cross-notch cutout.
+    return '<svg class="nc-tile-mark" data-mark="medicine" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="nc-mark-body" fill-rule="evenodd" d="M9.6 2.6 H14.4 V4.8 H13.4 V7.4 L17.8 11.6 C18.8 12.6 19.2 14.0 19.2 15.6 C19.2 18.8 16.8 21.0 12 21.0 C7.2 21.0 4.8 18.8 4.8 15.6 C4.8 14.0 5.2 12.6 6.2 11.6 L10.6 7.4 V4.8 H9.6 Z M11.1 12.2 V14.4 H8.9 V16.2 H11.1 V18.4 H12.9 V16.2 H15.1 V14.4 H12.9 V12.2 Z"/>' +
+    '</svg>';
+  }
   switch (kind) {
     case 'BATTLE':
     case 'RESCUE':
@@ -388,7 +421,7 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
       ariaLabel: `${bossName}、封印の扉、${stageText}${currentSuffix}`,
     };
   }
-  if (tile.kind === 'UNKNOWN') {
+  if (tile.kind === 'UNKNOWN' || (!tile.explored && tile.kind !== 'ENTRY')) {
     const lockText = tile.locked ? '・施錠中' : '';
     return {
       staticKind: 'unknown',
@@ -444,6 +477,17 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
   };
 }
 
+function hasDenseCompactRow(tiles: readonly BoardTile[]): boolean {
+  const counts = new Map<number, number>();
+  for (const tile of tiles) {
+    if (!tile.compact) continue;
+    const count = (counts.get(tile.row) ?? 0) + 1;
+    if (count > 4) return true;
+    counts.set(tile.row, count);
+  }
+  return false;
+}
+
 export function openingDistrictFullMap(
   board: Board,
   paused: boolean,
@@ -454,7 +498,7 @@ export function openingDistrictFullMap(
   const selected = selectedId && selectedId !== current?.id ? byId.get(selectedId) : undefined;
   const plan = selected ? planDistrictAutoWalk(board, selected.id, byId) : undefined;
   const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
+  const denseBranches = hasDenseCompactRow(board.tiles);
   const tallBoard = maxRow >= 8;
   const padY = tallBoard ? 6 : 8;
   const fx = (x: number) => Math.max(10, Math.min(90, tileXForBoard(board, x)));
@@ -593,7 +637,7 @@ export function openingDistrictBoard(
 
   const stepCard = (tile: BoardTile, kind: BoardTile['kind'], name: string, hint: string) =>
     `<section class="nc-district-step" id="nc-district-step" aria-labelledby="nc-district-step-title">
-      ${tileMarkSvg(kind)}
+      ${tileMarkSvg(kind, { requestKind: tile.requestKind, pickupItem: tile.pickupItem, sidePathOpen: tile.status === 'open' || tile.status === 'current' || tile.explored })}
       <div><h3 id="nc-district-step-title">${esc(name)}</h3><p>${esc(hint)}</p></div>
       <div class="nc-district-step-actions">
         ${enterable ? `<button type="button" data-district-confirm="board-${esc(tile.id)}" aria-describedby="nc-district-step-title">進む</button>` : ''}
@@ -628,7 +672,7 @@ export function openingDistrictBoard(
   const isExecutionHall = board.areaId === 'EXECUTION_HALL';
   const tileX = (x: number) => (isBellTower || isBarracks || isOssuary || isExecutionHall) ? Math.max(15, Math.min(85, x)) : x;
   const remainingClues = Math.max(0, board.requiredClues - board.clues.length);
-  const denseBranches = board.tiles.filter(tile => tile.compact).length > 4;
+  const denseBranches = hasDenseCompactRow(board.tiles);
 
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
     const next = byId.get(id);
@@ -744,7 +788,11 @@ export function openingDistrictBoard(
       `</${tag}>`;
     }
 
-    const kind = pickup || eventLabel[tile.kind];
+    const requestKind = tile.requestKind;
+    const sidePathOpen = requestKind === 'SIDEPATH' && (tile.status === 'open' || tile.status === 'current' || tile.explored);
+    const kind = requestKind === 'SIDEPATH' ? '横道' :
+      requestKind === 'ELITE' ? '強敵' :
+      pickup || eventLabel[tile.kind];
     const fork = open && tile.next.length > 1;
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
@@ -779,19 +827,26 @@ export function openingDistrictBoard(
       card = stepCard(tile, stepKind, tile.label, detail);
     }
     const accessible = tag === 'button' ? ` aria-label="${esc(label)}"` : unknown ? ` role="img" aria-label="${esc(label)}"` : '';
-    const crackVariant = crackPatternForTile(tile.id);
+    const crackVariant = sidePathOpen ? 1 : crackPatternForTile(tile.id);
+    const eliteMistHtml = requestKind === 'ELITE'
+      ? `<span class="nc-elite-mist-wrap" aria-hidden="true"><img class="nc-elite-mist" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true"></span>`
+      : '';
+    const markSvg = tileMarkSvg(tile.kind, { requestKind, pickupItem: tile.pickupItem, sidePathOpen });
 
     const innerHtml = unknown
       ? `${crackVariant ? tileCrackSvg(crackVariant) : ''}<span class="nc-district-question" aria-hidden="true">?</span>`
-      : `${crackVariant ? tileCrackSvg(crackVariant) : ''}` +
+      : `${eliteMistHtml}` +
+        `${crackVariant ? tileCrackSvg(crackVariant) : ''}` +
         `${tile.status === 'current' ? heroMarkerSvg() : ''}` +
         `${tile.clueKnown ? cluePlaqueBadgeSvg() : ''}` +
-        `<span class="nc-tile-head">${tileMarkSvg(tile.kind)}<strong>${esc(tile.label)}</strong></span>` +
+        `<span class="nc-tile-head">${markSvg}<strong>${esc(tile.label)}</strong></span>` +
         `<small>${esc(visibleHint)}</small>`;
 
     return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
       ` style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"` +
       `${tile.locked ? ' data-district-locked="true"' : ''}${special ? ` data-district-special="${special}"` : ''}` +
+      `${requestKind ? ` data-request-kind="${requestKind.toLowerCase()}"` : ''}` +
+      `${sidePathOpen ? ' data-sidepath-open="true"' : ''}` +
       `${crackVariant ? ` data-obsidian-crack="${crackVariant}"` : ''}` +
       `${narrowRow ? ' data-narrow-row' : ''}` +
       `${pulse ? ' data-discovery-pulse' : ''}${tile.request ? ' data-district-request' : ''}` +

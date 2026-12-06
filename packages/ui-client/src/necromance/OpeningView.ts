@@ -377,11 +377,11 @@ function openingRequestCard(save: NecromanceSave, button: Button, request: Retur
   return `<section class="no-panel nc-opening-request" data-opening-request="${request.status}" data-request-id="${esc(request.id)}" aria-label="${esc(request.title)}">
     <small>${status}</small><h2 tabindex="-1">${esc(request.title)}</h2>
     ${completed ? `<p>${esc(request.completionText)}</p>` : `<p>${esc(request.brief)}</p>
-      ${detail('目的地', `${openingAreaName}の${request.approachLabel}から「${request.tileLabel}」へ向かう。`)}
+      ${detail('目的地', `${request.areaLabel}の${request.approachLabel}から「${request.tileLabel}」へ向かう。`)}
       ${detail('達成条件', request.objectiveText)}`}
     ${available ? button('opening-request-accept-' + request.id, '受注する', { kind: 'OPENING_ACCEPT_REQUEST', requestId: request.id }) : ''}
     ${request.status === 'ACCEPTED' ? atDepartureHub(save)
-      ? '<button type="button" data-request-map>行き先をマップで見る</button>'
+      ? `<button type="button" data-request-map="${esc(request.areaId === 'OLD_SLUICE' ? 'OLD_SLUICE' : 'D1_ENTRY')}">行き先をマップで見る</button>`
       : '<button type="button" data-tab="explore">探索に戻る</button>' : ''}
   </section>`;
 }
@@ -719,7 +719,10 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
       save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
   }));
   const destination = pins.find(pin => pin.id === selected?.id);
-  const requests = destination?.id === 'D1_ENTRY' ? getNecromanceOpeningRequests(save).filter(request => request.status === 'ACCEPTED') : [];
+  const destinationAreaId = destination?.id === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destination?.id === 'OLD_SLUICE' ? 'OLD_SLUICE' : undefined;
+  const requests = destinationAreaId
+    ? getNecromanceOpeningRequests(save).filter(request => request.status === 'ACCEPTED' && request.areaId === destinationAreaId)
+    : [];
   const departureActions = choices.filter(choice => choice.id !== 'begin' && !isDepartureDestination(choice) &&
     (choice.id === 'campaign-update' ? continuation?.id === region.id : openingRegion)).map(choice => {
     const reason = unavailable(save, choice.operation, allowLegacyCampaign);
