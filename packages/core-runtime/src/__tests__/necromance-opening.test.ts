@@ -712,9 +712,10 @@ test('already cleared collapsed road save from 1.7.0 can enter old sluice while 
   step('wagon'); step('cistern'); step('deepest'); r.finishBattle();
   step('exit');
 
-  // Legacy cleared save is already upgraded to campaign cycle version with requests available
+  // Legacy cleared save is already upgraded to campaign cycle version with requests available (Q1 shown as LOCKED until V2 entry)
   assert.ok(r.s.campaign);
-  assert.equal(getNecromanceOpeningRequests(r.s).length, 2);
+  assert.equal(getNecromanceOpeningRequests(r.s).filter(req => req.status === 'AVAILABLE').length, 2);
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'LOCKED');
   assert.equal(getNecromanceOldSluiceStatus(r.s).available, true);
 
   for (const id of r.s.ownership.deployedIds) {
@@ -727,7 +728,8 @@ test('already cleared collapsed road save from 1.7.0 can enter old sluice while 
   assert.equal(r.s.expedition.siteId, 'B0');
 
   // Requests and campaign entry remain intact
-  assert.equal(getNecromanceOpeningRequests(r.s).length, 2);
+  assert.equal(getNecromanceOpeningRequests(r.s).filter(req => req.status === 'AVAILABLE').length, 2);
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'LOCKED');
   r.send({ kind: 'CAMPAIGN_ENTER' });
   assert.equal(r.s.campaign?.active, true);
   r.send({ kind: 'CAMPAIGN_RETURN' });
@@ -856,7 +858,8 @@ test('existing 1.7.0 and 1.8.0 saves (unvisited, mid-sortie v1, and cleared v1) 
   s17.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_ditch' });
   s17.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_valve_room' });
   s17.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
-  assert.equal(getNecromanceOpeningRequests(s17.s).length, 2);
+  assert.equal(getNecromanceOpeningRequests(s17.s).filter(req => req.status === 'AVAILABLE').length, 2);
+  assert.equal(getNecromanceOpeningRequests(s17.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'LOCKED');
   assert.deepEqual(decodeNecromanceSave(s17.s), s17.s);
 
   // Case B: 1.8.0 save before departing to old sluice upgrades to 1.9.0 at B0
@@ -910,7 +913,8 @@ test('existing 1.7.0 and 1.8.0 saves (unvisited, mid-sortie v1, and cleared v1) 
   assert.equal(v2AfterCleared.tiles.find(t => t.id === 'sluice_patrol')?.explored, true);
   assert.equal(v2AfterCleared.tiles.find(t => t.id === 'sluice_cabinet')?.explored, true);
   assert.equal(v2AfterCleared.tiles.find(t => t.id === 'sluice_boss')?.explored, true);
-  assert.equal(getNecromanceOpeningRequests(s18Cleared.s).length, 2);
+  assert.equal(getNecromanceOpeningRequests(s18Cleared.s).filter(req => req.status === 'AVAILABLE').length, 2);
+  assert.equal(getNecromanceOpeningRequests(s18Cleared.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'LOCKED');
   assert.deepEqual(decodeNecromanceSave(s18Cleared.s), s18Cleared.s);
 });
 
@@ -2038,7 +2042,9 @@ test('exploration stage 4: Q1-Q4 cross-area quest chain (sidepath treasure + eli
   r.send({ kind: 'RECOVER' });
   step('barracks'); r.finishBattle(); clearBody('MATERIAL');
   step('bridge'); step('exit');
-  assert.equal(reqById(necromanceRoadSidepathRules.id), undefined, 'Q1 must not unlock after Area A sortie 1');
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.status, 'LOCKED', 'Q1 must stay locked after Area A sortie 1');
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.unlockConditionText, '崩落街道をあと1周すると受けられる');
+  rejectsUnchanged(r, { kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id }, /OPENING_REQUEST_UNAVAILABLE/);
   assert.equal(reqById(necromanceSluiceEliteHuntRules.id), undefined);
   assert.equal(reqById(necromanceRoadEliteHuntRules.id), undefined);
   assert.equal(reqById(necromanceSluiceSidepathRules.id), undefined);
@@ -2083,9 +2089,13 @@ test('exploration stage 4: Q1-Q4 cross-area quest chain (sidepath treasure + eli
   assert.equal(getNecromanceOpeningBoard(r.s)?.observation, necromanceRoadSidepathRules.completionText);
   step('exit');
 
-  // Q2 unlocks immediately upon Q1 completion; Q3 still locked
-  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'AVAILABLE', 'Q2 must unlock after Q1 completion');
-  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.areaId, 'OLD_SLUICE');
+  // Q2 unlocks immediately upon Q1 completion; before Old Sluice opens on the map, destinationAvailable must be false with area unlock text
+  const q2BeforeSluice = reqById(necromanceSluiceEliteHuntRules.id);
+  assert.equal(q2BeforeSluice?.status, 'AVAILABLE', 'Q2 must unlock after Q1 completion');
+  assert.equal(q2BeforeSluice?.areaId, 'OLD_SLUICE');
+  assert.equal(getNecromanceOldSluiceStatus(r.s).available, false);
+  assert.equal(q2BeforeSluice?.destinationAvailable, false, 'Q2 destination must report unavailable while Old Sluice is not yet on the map');
+  assert.equal(q2BeforeSluice?.destinationUnlockText, '崩落街道を突破して帰還すると行ける');
   assert.equal(reqById(necromanceRoadEliteHuntRules.id), undefined, 'Q3 must remain locked before Q2 completion');
 
   // Re-enter Area A V2 (sortie 4) -> Q1 tiles must be gone! Also farm/clear Guardian so Area B unlocks
@@ -2117,6 +2127,8 @@ test('exploration stage 4: Q1-Q4 cross-area quest chain (sidepath treasure + eli
     step('exit');
   }
   assert.equal(getNecromanceOldSluiceStatus(r.s).available, true);
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.destinationAvailable, true, 'Q2 destination must become available once Old Sluice opens on the map');
+  assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.destinationUnlockText, undefined);
 
   // Accept Q2 -> enter Area B V3 (sortie 1): elite slime tile appears branching from sluice_drain_walk
   for (const id of r.s.ownership.deployedIds) {
@@ -2231,7 +2243,10 @@ test('exploration stage 4: Q1-Q4 cross-area quest chain (sidepath treasure + eli
   // Q4 requires Q3 completed + Area B sortie >= 4: verify locked while B sortie < 4, unlocks at sortie 4
   const sluiceEntries = () => r.s.events.outbox.filter(e => e.kind === 'OPENING_BOARD_ENTERED' && e.payload.areaId === 'OLD_SLUICE' && e.payload.tileId === 'sluice_entry').length;
   while (sluiceEntries() < 4) {
-    assert.equal(reqById(necromanceSluiceSidepathRules.id), undefined, 'Q4 must stay locked while Area B sortie < 4');
+    const q4Locked = reqById(necromanceSluiceSidepathRules.id);
+    assert.equal(q4Locked?.status, 'LOCKED', 'Q4 must stay locked while Area B sortie < 4');
+    assert.equal(q4Locked?.unlockConditionText, `旧水門跡をあと${4 - sluiceEntries()}周すると受けられる`);
+    rejectsUnchanged(r, { kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceSluiceSidepathRules.id }, /OPENING_REQUEST_UNAVAILABLE/);
     enterSluiceV3();
     step('sluice_approach_west'); step('sluice_warehouse'); step('sluice_ditch'); step('sluice_valve_room'); step('sluice_exit');
   }
@@ -2296,8 +2311,18 @@ test('exploration stage 4: legacy Area A v1 and Area B v2 saves stay on old boar
   step('barracks'); r.finishBattle(); clearBody();
   step('bridge'); step('exit');
 
-  // On legacy V1 board, only the 2 legacy requests appear (Q1 must NOT leak onto V1 saves)
-  assert.deepEqual(getNecromanceOpeningRequests(r.s).map(req => req.id), [Rescue.id, Hunt.id]);
+  // On legacy V1 board with >= 2 sorties, Q1 appears as LOCKED with actionable V2 re-entry guidance and cannot be accepted yet
+  const legacyV1Reqs = getNecromanceOpeningRequests(r.s);
+  assert.deepEqual(legacyV1Reqs.map(req => [req.id, req.status]), [
+    [Rescue.id, 'AVAILABLE'],
+    [Hunt.id, 'AVAILABLE'],
+    [necromanceRoadSidepathRules.id, 'LOCKED'],
+  ]);
+  assert.equal(
+    legacyV1Reqs.find(req => req.id === necromanceRoadSidepathRules.id)?.unlockConditionText,
+    '拠点から崩落街道へ出直すと受けられる',
+  );
+  rejectsUnchanged(r, { kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id }, /OPENING_REQUEST_UNAVAILABLE/);
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
 
   // Transition to Area A V2 at B0 -> preserves sortie count (now 3) and unlocks Q1 cleanly
@@ -2520,7 +2545,9 @@ test('stage-4 quest visibility fix: hasNecromanceOpeningBoard tracks history acr
   }
   assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION);
   assert.equal(hasNecromanceOpeningBoard(r.s), true);
-  assert.equal(reqById(necromanceRoadSidepathRules.id), undefined, 'Q1 stays hidden while save has only V1 entries');
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.status, 'LOCKED', 'Q1 must appear as LOCKED while save has only V1 entries');
+  assert.equal(reqById(necromanceRoadSidepathRules.id)?.unlockConditionText, '拠点から崩落街道へ出直すと受けられる');
+  rejectsUnchanged(r, { kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id }, /OPENING_REQUEST_UNAVAILABLE/);
 
   // Upgrade to equipment campaign version too
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
@@ -2589,5 +2616,57 @@ test('stage-4 quest visibility fix: hasNecromanceOpeningBoard tracks history acr
   assert.equal(reqById(necromanceRoadEliteHuntRules.id)?.status, 'COMPLETED');
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+});
+
+test('quest screen redesign projection: next-tier LOCKED visibility, rewards, recommended levels, enemy info, chain links, and LOCKED accept rejection', () => {
+  // 1. Fresh latest-version save: Rescue, Hunt, Q1 appear as LOCKED with unlock text; Q2-Q4 stay hidden
+  const fresh = new Run();
+  fresh.s = createNecromanceGame({ worldId: 'QUEST_REDESIGN_FRESH', seed: 42, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION });
+  const freshReqs = getNecromanceOpeningRequests(fresh.s);
+  assert.deepEqual(freshReqs.map(r => [r.id, r.status, r.unlockConditionText]), [
+    [Rescue.id, 'LOCKED', '拠点へ初めて帰ると受けられる'],
+    [Hunt.id, 'LOCKED', '兵舎跡から帰ると受けられる'],
+    [necromanceRoadSidepathRules.id, 'LOCKED', '崩落街道をあと2周すると受けられる'],
+  ]);
+  for (const locked of freshReqs) {
+    rejectsUnchanged(fresh, { kind: 'OPENING_ACCEPT_REQUEST', requestId: locked.id }, /OPENING_REQUEST_UNAVAILABLE/);
+  }
+  const freshRescue = freshReqs.find(r => r.id === Rescue.id)!;
+  const freshHunt = freshReqs.find(r => r.id === Hunt.id)!;
+  const freshQ1 = freshReqs.find(r => r.id === necromanceRoadSidepathRules.id)!;
+  assert.equal(freshRescue.kind, 'RESCUE');
+  assert.equal(freshRescue.recommendedLevel, 2);
+  assert.deepEqual(freshRescue.reward, { xp: resolveOpeningGrowthReward(Rescue.encounter.id, false), xpSource: 'BATTLE_VICTORY' });
+  assert.equal(freshRescue.chain, undefined);
+  assert.equal(freshHunt.kind, 'HUNT');
+  assert.equal(freshHunt.recommendedLevel, 3);
+  assert.deepEqual(freshHunt.reward, { xp: resolveOpeningGrowthReward(Hunt.encounter.id, false), xpSource: 'BATTLE_VICTORY' });
+  assert.equal(freshHunt.chain, undefined);
+  assert.equal(freshQ1.kind, 'SIDEPATH');
+  assert.equal(freshQ1.recommendedLevel, 2);
+  assert.deepEqual(freshQ1.reward, { xp: 30, xpSource: 'COMPLETION', supply: { item: 'MEDICINE', quantity: 1 } });
+  assert.equal(freshQ1.chain?.previous, undefined);
+  assert.equal(freshQ1.chain?.next?.id, necromanceSluiceEliteHuntRules.id);
+  assert.equal(freshQ1.chain?.next?.unlockConditionText, '石垣の横道調査を終えると受けられる');
+  assert.equal(freshQ1.chain?.isChainEnd, false);
+
+  assert.equal(freshRescue.destinationAvailable, true);
+  assert.equal(freshHunt.destinationAvailable, true);
+  assert.equal(freshQ1.destinationAvailable, true);
+
+  // 2. Pre-growth save (NECROMANCE_OPENING_HUNT_VERSION): Rescue & Hunt battle-victory reward XP must be null
+  const preGrowth = new Run();
+  preGrowth.s = createNecromanceGame({ worldId: 'QUEST_REDESIGN_PREGROWTH', seed: 42, rulesetVersion: NECROMANCE_OPENING_HUNT_VERSION });
+  const preGrowthReqs = getNecromanceOpeningRequests(preGrowth.s);
+  assert.equal(preGrowthReqs.find(r => r.id === Rescue.id)?.reward.xp, null);
+  assert.equal(preGrowthReqs.find(r => r.id === Hunt.id)?.reward.xp, null);
+  // Pre-sluice save must not reference Q2 in Q1's chain.next
+  assert.equal(preGrowthReqs.find(r => r.id === necromanceRoadSidepathRules.id)?.chain, undefined);
+
+  // 3. Verify all 6 recommended levels on rule definitions
+  assert.equal(necromanceRoadSidepathRules.recommendedLevel, 2);
+  assert.equal(necromanceSluiceEliteHuntRules.recommendedLevel, 5);
+  assert.equal(necromanceRoadEliteHuntRules.recommendedLevel, 5);
+  assert.equal(necromanceSluiceSidepathRules.recommendedLevel, 6);
 });
 

@@ -89,9 +89,20 @@ export function journeyResultCard(j:NecromanceJourneyResult) {
       <strong>${states[j.status]}の成果</strong><small>深度 ${j.highestDepth} · 収入 +${j.colGained} Col${j.regionCleared ? ' · ' + esc(j.regionCleared.regionLabel) + 'を制覇' : ''}${j.completedRequests?.length ? ' · 依頼完了' : ''}${j.baseRecovery?.length ? ' · HP・SP回復' : ''}</small>
     </button></section>`;
 }
+function investigationRecordsView(save: NecromanceSave): string {
+  const records = completedObjectives(save);
+  if (!records.length) return '';
+  return `<section class="nc-result-history nc-investigation-records" data-investigation-records aria-label="序盤の調査記録">
+    <h3>序盤の調査記録（${records.length}件）</h3>
+    <p class="nc-investigation-note">達成済み。主人公の調査記録に保存されています。</p>
+    <ul class="nc-investigation-list">${records.map(record =>
+      `<li data-investigation-record="${esc(record.id)}"><strong>${esc(record.title)}</strong><small>達成済み</small></li>`).join('')}</ul>
+  </section>`;
+}
 export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,id?:string,allowLegacyCampaign=false) {
+  const investigationRecords = investigationRecordsView(save);
   const journey=results.journeys.find(j=>j.id===id)??results.journeys.at(-1);
-  if(!journey)return '<section class="nc-result-history"><h2>冒険の記録</h2><p>出発後の成果と消耗をここに記録します。</p></section>';
+  if(!journey)return '<section class="nc-result-history"><h2>冒険の記録</h2><p>出発後の成果と消耗をここに記録します。</p></section>' + investigationRecords;
   const inProgress=journey.status==='IN_PROGRESS';
   const atHub=atDepartureHub(save);
   const growthRows=growth(journey.battles,save),last=journey.battles.at(-1);
@@ -225,5 +236,5 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <div class="nc-settlement-detail-links">${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${go('explore',atHub?'マップへ':'探索へ')}${go('recovery','回復・再構成へ')}</div>
     </details>
     <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':j.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':j.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':j.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':j.areaId==='EXECUTION_HALL'?'執行の間':j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
-  </section>`;
+  </section>${investigationRecords}`;
 }

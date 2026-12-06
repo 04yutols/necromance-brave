@@ -182,7 +182,8 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(sidePath).toContainText('未踏');
   await expect(sidePath).toHaveAttribute('data-choice-kind', '寄り道');
   await tab(page, 'quests').click();
-  await expect(screen(page, 'quests')).toContainText('街道の奥の番獣');
+  await expect(page.getByRole('tab', { name: '依頼帳', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(screen(page, 'quests').locator('[data-quest-empty="true"]')).toContainText('今受けられる依頼はない');
   await capture(page, info, 'quests');
   await tab(page, 'explore').click();
   await expect(page.locator('[data-route-choice="D1_SIDE_SHELL"]')).toBeVisible();
@@ -251,10 +252,10 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).expedition.siteId).toBe('B0');
 
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('completed');
-  await select(page, '達成した依頼').selectOption('NBO_RETURN');
-  await expect(screen(page, 'quests')).toContainText('達成済み');
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '冒険の記録', exact: true }).click();
+  await expect(page.locator('[data-investigation-record="NBO_RETURN"]')).toContainText('縁辺の拠点へ帰る');
+  await expect(page.locator('[data-investigation-record="NBO_RETURN"]')).toContainText('達成済み');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await run(page, 'open-story').click();
   await expect(run(page, 'close-story')).toBeVisible();
   const storyCheckpoint = await stored(page);
@@ -341,7 +342,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const contact = await stored(page);
   expect(contact.campaign!.contactResultId).toBeTruthy();
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await run(page, 'open-story').click();
   await expect(page.getByText(/若い騎士は地図を広げ/)).toBeVisible();
   await page.reload();
@@ -373,7 +374,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const ridge = await stored(page);
   expect(ridge.campaign!.ridgeResultId).toBeTruthy();
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(ridge.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/村を背にした/)).toBeVisible();
@@ -458,7 +459,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const fort = await stored(page);
   expect(fort.campaign!.traditionResultId).toBeTruthy();
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(fort.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/死後の魂が向かう先/)).toBeVisible();
@@ -524,7 +525,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const temple = await stored(page);
   expect(temple.campaign!.knightResultId).toBeTruthy();
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(temple.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/研究者たちが実験のために流した/)).toBeVisible();
@@ -562,7 +563,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(contactEvent.payload.performerRole).toBe('GUILD_LEADER');
   expect(contactEvent.payload.causalTradeRecordId).toBe(evidence.campaign!.tradeRecordId);
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(basin.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/ギルド総長は処刑を執行した/)).toBeVisible();
@@ -604,7 +605,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const gateway = await stored(page);
   expect(gateway.campaign!.surveillanceResultId).toBeTruthy();
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(gateway.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/聖女の視線は/)).toBeVisible();
@@ -673,7 +674,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const forest = await stored(page);
   expect(forest.campaign!.forestReleaseResultId).toBeTruthy();
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(forest.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/先代の魂を解放した/)).toBeVisible();
@@ -712,7 +713,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(castleResolve.campaign!.heroResolveResultId).toBeTruthy();
   expect(castleResolve.ownership.deployedIds).toEqual(forestEnd.ownership.deployedIds);
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(castleResolve.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/二人は玉座まで進む覚悟を確かめた/)).toBeVisible();
@@ -791,7 +792,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   expect(throne.campaign!.throneApproachResultId).toBeTruthy();
   await page.screenshot({ path: info.outputPath('campaign-throne-approach-320x568.png') });
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(throne.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/最後に連れていく死霊と携行品を選ぶ/)).toBeVisible();
@@ -851,7 +852,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const finale = await stored(page);
   await page.screenshot({ path: info.outputPath('campaign-ex-revelation-320x568.png') });
   await tab(page, 'quests').click();
-  await select(page, '依頼のカテゴリ').selectOption('story');
+  await page.getByRole('tab', { name: '見聞きした物語', exact: true }).click();
   await select(page, '見聞きした物語').selectOption(finale.presentation!.narrative!.entries.at(-1)!.entryId);
   await run(page, 'open-story').click();
   await expect(page.getByText(/天界への反逆にあり/)).toBeVisible();

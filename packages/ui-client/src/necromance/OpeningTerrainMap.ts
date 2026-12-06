@@ -6,7 +6,7 @@ import { explorationChoices, openingAreaName } from './OpeningChoices.js';
 
 type Site = 'B0' | 'D1_ENTRY' | 'OLD_SLUICE' | 'OLD_TOWN_GUARDHOUSE' | 'BELL_TOWER_RUINS' | 'COLLAPSED_BARRACKS' | 'INNER_OSSUARY' | 'EXECUTION_HALL' | 'campaign-enter';
 type Edge = { a: Site; b: Site };
-type Pin = { id: Site; label: string; status: string; caption: string; buttonAttributes?: string };
+type Pin = { id: Site; label: string; status: string; caption: string; buttonAttributes?: string; questBadge?: 'AVAILABLE' | 'ACCEPTED' };
 
 const opening = NecromanceOpeningRules.snapshot();
 const chapters = NecromanceRegionalRules.snapshot().chapters;
@@ -69,10 +69,19 @@ function terrainBoard(pins: readonly Pin[], edges: readonly Edge[], visited: Rea
   }).join('');
   const markers = pins.map(pin => {
     const point = coordinates[pin.id];
-    const attrs = `class="nc-terrain-pin" data-nearby-site="${pin.id}"${visited.has(pin.id) ? ' data-terrain-visited' : ''}${pin.id === 'B0' ? ' data-safe aria-current="location"' : ''}`;
-    const face = `<span class="nc-terrain-mark" aria-hidden="true"></span>
+    const questAttr = pin.questBadge ? ` data-pin-quest="${pin.questBadge.toLowerCase()}"` : '';
+    const attrs = `class="nc-terrain-pin" data-nearby-site="${pin.id}"${visited.has(pin.id) ? ' data-terrain-visited' : ''}${pin.id === 'B0' ? ' data-safe aria-current="location"' : ''}${questAttr}`;
+    const questMark = pin.questBadge
+      ? `<span class="nc-pin-quest-mark" aria-hidden="true">!</span>`
+      : '';
+    const questSr = pin.questBadge === 'AVAILABLE'
+      ? ' · 受けられる依頼あり'
+      : pin.questBadge === 'ACCEPTED'
+        ? ' · 進行中の依頼あり'
+        : '';
+    const face = `<span class="nc-terrain-mark" aria-hidden="true">${questMark}</span>
       <strong aria-hidden="true">${esc(pin.caption)}</strong>
-      <span class="nb-visually-hidden">${esc(pin.label)} · ${esc(pin.status)}</span>`;
+      <span class="nb-visually-hidden">${esc(pin.label)} · ${esc(pin.status)}${questSr}</span>`;
     return `<li style="--nc-pin-x:${point[0]}%;--nc-pin-y:${point[1]}%">${pin.buttonAttributes ?
       `<button type="button" ${attrs} ${pin.buttonAttributes}>${face}</button>` : `<div ${attrs}>${face}</div>`}</li>`;
   }).join('');
@@ -82,7 +91,7 @@ function terrainBoard(pins: readonly Pin[], edges: readonly Edge[], visited: Rea
     <ul class="nc-terrain-pins" aria-label="地図の地点">${markers}</ul></div>`;
 }
 
-export function departureTerrainMap(save: NecromanceSave, destinations: readonly { id: string; name: string; status: string }[],
+export function departureTerrainMap(save: NecromanceSave, destinations: readonly { id: string; name: string; status: string; questBadge?: 'AVAILABLE' | 'ACCEPTED' }[],
   selectedId: string | undefined, showOpening: boolean, showIntro: boolean) {
   const progress = getNecromanceOpeningProgress(save);
   const visited = new Set<string>(save.expedition.visitedSiteIds);
@@ -105,6 +114,7 @@ export function departureTerrainMap(save: NecromanceSave, destinations: readonly
       destination.id === 'INNER_OSSUARY' ? necromanceInnerOssuaryAreaRules.label :
       destination.id === 'EXECUTION_HALL' ? necromanceExecutionHallAreaRules.label : '連絡路';
     pins.push({ id: destination.id, label: destination.name, caption, status: destination.status,
+      ...(destination.questBadge ? { questBadge: destination.questBadge } : {}),
       buttonAttributes: `data-map-destination="${destination.id}" data-route-choice="${destination.id}" aria-pressed="${selectedId === destination.id}"` });
   }
   const edges: Edge[] = [];

@@ -280,6 +280,18 @@
   pointer-events: none;
 }
 
+.no-nav button .nb-nav-quest-dot {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d5b779;
+  border: 1px solid #131a1d;
+  pointer-events: none;
+}
+
 .no-nav button:hover:not(:disabled) {
   color: var(--ui-paper, #f3eee1);
   background: linear-gradient(180deg, #233339 0%, #19262b 100%);

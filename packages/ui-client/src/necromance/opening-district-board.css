@@ -1211,13 +1211,532 @@
   color: var(--w4-bone-muted);
 }
 
-/* Preserved request journal & opening request styles */
-#nb-opening .nc-opening-request { border-color: #957749; }
-#nb-opening .nc-opening-request h2 { margin: .2rem 0; }
-#nb-opening .nc-opening-request > p > small { display: block; color: var(--nc-green); }
-#nb-opening .nc-home [data-request-journal] { display: grid; gap: 2px; min-height: 56px; padding: 6px 10px; border-color: #957749; text-align: start; white-space: normal; }
-#nb-opening .nc-home [data-request-journal] > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
-#nb-opening .nc-home [data-request-journal] > span > small { color: var(--nc-gold); }
+/* Quest Journal (Plan F, W4 Obsidian Stone Aesthetic) */
+#nb-opening .nc-q-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+#nb-opening .nc-q-tab {
+  min-height: 40px;
+  padding: 6px 4px;
+  border: 1px solid #354247;
+  border-radius: 2px;
+  background: #12191d;
+  color: #aeb8b3;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-q-tab[aria-selected="true"] {
+  border-color: #d5b779;
+  background: #1c2429;
+  color: #f3e8d0;
+  box-shadow: inset 0 -2px 0 #d5b779;
+}
+#nb-opening .nc-q-num {
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening .nc-q-empty {
+  border: 1px solid #3c4a4f;
+  border-radius: 2px;
+  background: #12191d;
+  color: #cfd6d0;
+  margin-bottom: 10px;
+}
+#nb-opening .nc-q-empty p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+#nb-opening .nc-q-group {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+#nb-opening .nc-q-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #2b373c;
+}
+#nb-opening .nc-q-group-head h2 {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #aeb8b3;
+}
+#nb-opening .nc-q-group[data-quest-group="accepted"] .nc-q-group-head h2 {
+  color: #a2c6d5;
+}
+#nb-opening .nc-q-group[data-quest-group="available"] .nc-q-group-head h2 {
+  color: #d5b779;
+}
+#nb-opening .nc-q-group[data-quest-group="locked"] .nc-q-group-head h2 {
+  color: #7c8a8e;
+}
+#nb-opening .nc-q-group-head span {
+  font-size: .72rem;
+  color: #829094;
+}
+#nb-opening .nc-q-list {
+  display: grid;
+  gap: 6px;
+}
+#nb-opening .nc-q-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 10px 9px 13px;
+  border: 1px solid #354247;
+  border-left: 3px solid #48565b;
+  border-radius: 2px;
+  background: #141c20;
+  color: #efe6d4;
+  text-align: start;
+  white-space: normal;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-q-row.is-available {
+  border-color: #6b5c3e;
+  border-left-color: #d5b779;
+  background: #182024;
+}
+#nb-opening .nc-q-row.is-accepted {
+  border-color: #4b6773;
+  border-left-color: #a2c6d5;
+  background: #151f24;
+}
+#nb-opening .nc-q-row.is-locked {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 46px;
+  border-color: #242e33;
+  border-left-color: #364146;
+  background: #0f1417;
+  color: #7d8b8f;
+  cursor: default;
+}
+#nb-opening .nc-q-row.is-completed {
+  border-color: #313d42;
+  border-left-color: #5b696e;
+  background: #12181c;
+  color: #a4b0ae;
+}
+#nb-opening button.nc-q-row:hover {
+  background: #1c262b;
+}
+#nb-opening button.nc-q-row:focus-visible {
+  outline: 2px solid #f0dfa8;
+  outline-offset: 1px;
+}
+#nb-opening .nc-q-gold-crack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 100%;
+  color: #d5b779;
+  opacity: .55;
+  pointer-events: none;
+}
+#nb-opening .nc-q-row-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+#nb-opening .nc-q-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  min-width: 0;
+}
+#nb-opening .nc-q-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: inherit;
+}
+#nb-opening .nc-q-row.is-completed .nc-q-title {
+  text-decoration: line-through;
+  text-decoration-color: #7c8b8e;
+}
+#nb-opening .nc-q-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid #3f4e54;
+  border-radius: 2px;
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+#nb-opening .nc-q-badge.is-available {
+  border-color: #957749;
+  background: #231e14;
+  color: #d5b779;
+}
+#nb-opening .nc-q-badge.is-accepted {
+  border-color: #5b7c8a;
+  background: #142229;
+  color: #a2c6d5;
+}
+#nb-opening .nc-q-badge.is-locked {
+  border-color: #2c373c;
+  background: #12181b;
+  color: #768488;
+}
+#nb-opening .nc-q-badge.is-completed {
+  border-color: #4c5a5f;
+  background: #171f23;
+  color: #96a4a3;
+}
+#nb-opening .nc-q-new-bang {
+  display: inline-block;
+  font-weight: 800;
+  color: #d5b779;
+  line-height: 1;
+}
+#nb-opening .nc-q-new-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c24c44;
+  flex-shrink: 0;
+}
+#nb-opening .nc-q-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  font-size: .74rem;
+  color: #adb8b4;
+}
+#nb-opening .nc-q-meta-reward {
+  color: #d8cfa8;
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening .nc-q-row.is-completed .nc-q-meta-reward {
+  color: #8f9d9c;
+}
+#nb-opening .nc-q-meta-sep {
+  color: #5f6f74;
+}
+#nb-opening .nc-q-unlock-cond {
+  margin: 0;
+  font-size: .75rem;
+  line-height: 1.4;
+  color: #7d8b8f;
+}
+#nb-opening .nc-q-row-chevron {
+  font-size: .82rem;
+  color: #7a898d;
+  flex-shrink: 0;
+}
+#nb-opening .nc-q-row.is-available .nc-q-row-chevron {
+  color: #d5b779;
+}
+#nb-opening .nc-q-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #c7c0ae;
+}
+#nb-opening .nc-q-icon-lock {
+  width: 15px;
+  height: 15px;
+  color: #6b797d;
+}
+#nb-opening .nc-q-icon-seal {
+  width: 12px;
+  height: 12px;
+  color: #96a4a3;
+}
+#nb-opening .nc-q-icon-elite .nc-q-mark-body {
+  fill: #d4cbb7;
+}
+#nb-opening .nc-q-icon-elite .nc-q-elite-eye {
+  fill: #a368d2;
+}
+#nb-opening .nc-q-icon-elite .nc-q-mark-cut {
+  fill: #141c20;
+}
+#nb-opening .nc-q-icon-hunt .nc-q-mark-body {
+  fill: #c7c0ae;
+}
+#nb-opening .nc-q-icon-hunt .nc-q-mark-cut {
+  fill: #141c20;
+}
+
+/* Quest Detail Slate */
+#nb-opening .nc-opening-request.nc-q-detail {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 12px 12px 12px 15px;
+  border: 1px solid #3f4e54;
+  border-left: 3px solid #6b5c3e;
+  border-radius: 2px;
+  background: #141c20;
+  overflow: hidden;
+}
+#nb-opening .nc-opening-request.nc-q-detail.is-available {
+  border-color: #786544;
+  border-left-color: #d5b779;
+}
+#nb-opening .nc-opening-request.nc-q-detail.is-accepted {
+  border-color: #4f6c78;
+  border-left-color: #a2c6d5;
+}
+#nb-opening .nc-opening-request.nc-q-detail.is-completed {
+  border-color: #364449;
+  border-left-color: #6b7a7e;
+}
+#nb-opening .nc-q-detail-head {
+  display: grid;
+  gap: 4px;
+}
+#nb-opening .nc-q-detail-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .74rem;
+  font-weight: 600;
+  color: #aeb8b3;
+}
+#nb-opening .nc-q-detail.is-available .nc-q-detail-status small {
+  color: #d5b779;
+}
+#nb-opening .nc-q-detail.is-accepted .nc-q-detail-status small {
+  color: #a2c6d5;
+}
+#nb-opening .nc-q-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#nb-opening .nc-q-detail-title-row .nc-q-icon {
+  width: 21px;
+  height: 21px;
+}
+#nb-opening .nc-q-detail-title-row h2 {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #f3ead7;
+}
+#nb-opening .nc-q-detail.is-completed .nc-q-detail-title-row h2 {
+  text-decoration: line-through;
+  text-decoration-color: #7c8b8e;
+}
+#nb-opening .nc-q-detail-story {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: #ded6c5;
+}
+#nb-opening .nc-q-detail-block {
+  display: grid;
+  gap: 3px;
+  padding-top: 8px;
+  border-top: 1px solid #263136;
+}
+#nb-opening .nc-q-detail-block small {
+  font-size: .72rem;
+  letter-spacing: .04em;
+  color: #8fa0a3;
+}
+#nb-opening .nc-q-detail-block p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.45;
+  color: #efe6d4;
+}
+#nb-opening .nc-q-detail-reward p {
+  color: #e4d2a1;
+  font-weight: 600;
+}
+#nb-opening .nc-q-strength-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+#nb-opening .nc-q-strength-line strong {
+  color: #f0e3c4;
+  font-size: .92rem;
+}
+#nb-opening .nc-q-strength-cur {
+  font-size: .76rem;
+  color: #a5b4b6;
+}
+#nb-opening .nc-q-detail-enemy {
+  margin-top: 2px;
+  font-size: .78rem;
+  color: #c2cbc7;
+}
+#nb-opening .nc-q-detail-enemy small {
+  display: inline;
+  margin-right: 4px;
+}
+#nb-opening .nc-q-map-btn {
+  justify-self: start;
+  margin-top: 4px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid #4c5e64;
+  border-radius: 2px;
+  background: #1a2429;
+  color: #dce2dc;
+  font-size: .78rem;
+}
+#nb-opening .nc-q-map-blocked {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  border: 1px dashed #3d4d53;
+  border-radius: 2px;
+  background: #10171b;
+  color: #9ba8aa;
+  font-size: .75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-q-map-blocked.is-primary {
+  margin: 0;
+  padding: 9px 10px;
+  text-align: center;
+}
+#nb-opening .nc-investigation-records {
+  margin-top: 10px;
+}
+#nb-opening .nc-investigation-records h3 {
+  margin-top: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+#nb-opening .nc-investigation-note {
+  margin: 0 0 8px;
+  color: #9aa7a5;
+  font-size: .74rem;
+}
+#nb-opening .nc-investigation-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#nb-opening .nc-investigation-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #303d42;
+  border-radius: 2px;
+  background: #121a1e;
+}
+#nb-opening .nc-investigation-list strong {
+  color: #e6dfd0;
+  font-size: .8rem;
+  font-weight: 600;
+}
+#nb-opening .nc-investigation-list small {
+  color: #9bb3a5;
+  font-size: .7rem;
+  white-space: nowrap;
+}
+#nb-opening .nc-q-detail-actions {
+  padding-top: 4px;
+}
+#nb-opening .nc-q-detail-actions button {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 2px;
+}
+#nb-opening .nc-q-detail.is-available .nc-q-detail-actions button:not(:disabled) {
+  border-color: #d5b779;
+  background: #d5b779;
+  color: #151c20;
+  font-weight: 700;
+}
+#nb-opening .nc-q-primary-map {
+  border: 1px solid #6b8896;
+  background: #1a2930;
+  color: #e4eff4;
+  font-weight: 600;
+}
+#nb-opening .nc-q-chain {
+  display: grid;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed #2e3b41;
+}
+#nb-opening .nc-q-chain-line {
+  margin: 0;
+  font-size: .74rem;
+  line-height: 1.45;
+  color: #93a2a5;
+}
+#nb-opening .nc-q-chain-link {
+  display: inline;
+  min-height: auto;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: #d5b779;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#nb-opening .nc-q-chain-end {
+  color: #7c8a8e;
+}
+#nb-opening .nc-q-detail-back {
+  padding-top: 4px;
+}
+#nb-opening .nc-q-detail-back button {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #3c4b51;
+  border-radius: 2px;
+  background: #12191d;
+  color: #c8d0cb;
+  font-size: .82rem;
+}
+
+@media (max-width: 340px) {
+  #nb-opening .nc-q-tab {
+    font-size: .72rem;
+    padding: 6px 2px;
+  }
+  #nb-opening .nc-q-row {
+    padding: 8px 8px 8px 11px;
+  }
+  #nb-opening .nc-q-title {
+    font-size: .84rem;
+  }
+}
 
 
 #nb-opening .nc-district-grid button.nc-district-tile:not(:disabled) {
