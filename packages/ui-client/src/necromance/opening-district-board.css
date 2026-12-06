@@ -1264,3 +1264,675 @@
 #nb-opening[data-session-motion-enabled="false"] .nc-district-tile[data-preview-tile][data-district-special="boss"] .nc-boss-frame {
   animation: none;
 }
+
+/* ==========================================================================
+   Stage 3: Minimap (A2), Full-Screen Obsidian Map Tablet, and Auto-Walk (A3)
+   ========================================================================== */
+#nb-opening {
+  position: relative;
+}
+
+/* Minimap Tablet at Bottom-Right of Board (clears all tiles on every area) */
+#nb-opening .nc-district-minimap {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  z-index: 5;
+  width: 72px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 4px 3px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1px;
+  border: 1px solid #595244;
+  border-radius: 2px;
+  background: linear-gradient(160deg, #171f26 0%, #090d11 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(213, 183, 121, 0.14),
+    0 3px 10px rgba(0, 0, 0, 0.85);
+  color: var(--w4-bone);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+#nb-opening .nc-district-minimap:hover,
+#nb-opening .nc-district-minimap:focus-visible {
+  border-color: var(--w4-gold-bright);
+  box-shadow:
+    inset 0 0 0 1px rgba(239, 213, 154, 0.34),
+    0 0 8px rgba(213, 183, 121, 0.32),
+    0 3px 10px rgba(0, 0, 0, 0.9);
+}
+
+#nb-opening .nc-district-minimap:focus-visible {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 2px;
+}
+
+#nb-opening .nc-district-minimap-svg {
+  display: block;
+  width: 100%;
+  height: 30px;
+  pointer-events: none;
+}
+
+#nb-opening .nc-minimap-edge {
+  stroke: #46525e;
+  stroke-width: 1.4;
+  opacity: .7;
+}
+
+#nb-opening .nc-minimap-dot-gate {
+  fill: #d6cfc0;
+  stroke: #090d11;
+  stroke-width: 0.8;
+}
+
+#nb-opening .nc-minimap-dot-safe {
+  fill: var(--w4-soul);
+  stroke: #090d11;
+  stroke-width: 0.8;
+}
+
+#nb-opening .nc-minimap-dot-clue {
+  fill: var(--w4-gold);
+  stroke: #090d11;
+  stroke-width: 0.7;
+}
+
+#nb-opening .nc-minimap-dot-current-ring {
+  fill: #070a0d;
+  opacity: .92;
+}
+
+#nb-opening .nc-minimap-dot-current {
+  fill: var(--w4-gold-bright);
+}
+
+#nb-opening .nc-district-minimap-label {
+  display: block;
+  font-size: min(.56rem, 10px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .08em;
+  color: var(--w4-gold);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Auto-Walk Status Strip & Walked/Remaining Route Highlighting */
+#nb-opening .nc-district-autowalk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .34rem .62rem;
+  border-bottom: 1px solid #494132;
+  background: linear-gradient(90deg, #151a1f 0%, #10151b 70%, #0b1015 100%);
+  box-shadow: inset 3px 0 0 var(--w4-gold);
+}
+
+#nb-opening .nc-district-autowalk-copy {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+#nb-opening .nc-district-autowalk-copy strong {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--w4-gold-bright);
+  letter-spacing: .03em;
+}
+
+#nb-opening .nc-district-autowalk-copy small {
+  font-size: .7rem;
+  color: #d6cfc0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+#nb-opening .nc-district-autowalk-stop {
+  flex: 0 0 auto;
+  min-width: 68px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid #76684f;
+  border-radius: 2px;
+  background: #14191e;
+  color: var(--w4-bone);
+  font-size: .76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#nb-opening .nc-district-autowalk-stop:hover,
+#nb-opening .nc-district-autowalk-stop:focus-visible {
+  border-color: var(--w4-gold-bright);
+  background: #1c2228;
+  color: #fff6e2;
+}
+
+#nb-opening .nc-district-autowalk-stop:focus-visible {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 2px;
+}
+
+#nb-opening .nc-district-grid[data-autowalk-active="true"] .nc-district-tile:not([data-walk-tile]) {
+  opacity: .42;
+}
+
+#nb-opening .nc-district-grid[data-autowalk-active="true"] line:not([data-walk-edge]) {
+  opacity: .2;
+}
+
+/* Walked segments read brighter gold than the remaining route */
+#nb-opening .nc-district-grid line[data-walk-edge="walked"] {
+  stroke: var(--w4-gold-bright);
+  stroke-width: 2.9;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+
+#nb-opening .nc-district-grid line[data-walk-edge="remaining"] {
+  stroke: var(--w4-gold);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 4 2.5;
+  opacity: .68;
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-walk-tile="walked"]::before {
+  background: var(--w4-gold-bright);
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-walk-tile="remaining"]::before {
+  background: var(--w4-gold-dim);
+}
+
+#nb-opening .nc-district-grid .nc-district-tile[data-walk-tile="current"] .nc-hero-marker {
+  animation: nc-autowalk-step 420ms ease-out 1;
+}
+
+@keyframes nc-autowalk-step {
+  0% { transform: translateY(4px) scale(0.92); opacity: .7; }
+  60% { transform: translateY(-2px) scale(1.06); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Full-Screen Obsidian Map Tablet ("黒曜石の見取り図") */
+#nb-opening .nc-fullmap-overlay {
+  --w4-obsidian-0: #06090c;
+  --w4-obsidian-1: #0c1116;
+  --w4-obsidian-2: #131a21;
+  --w4-bone: #e8e1d3;
+  --w4-bone-muted: #a9a295;
+  --w4-gold: #d5b779;
+  --w4-gold-bright: #efd59a;
+  --w4-gold-dim: #796747;
+  --w4-abyss: #9a66cf;
+  --w4-abyss-bright: #c892ff;
+  --w4-soul: #8ec5d3;
+  --w4-soul-bright: #bce4ee;
+
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  padding: max(6px, var(--nc-safe-top, env(safe-area-inset-top, 0px))) 6px max(6px, var(--nb-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  background: rgba(3, 5, 8, 0.94);
+  display: flex;
+  box-sizing: border-box;
+}
+
+#nb-opening .nc-fullmap-tablet {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #4d5660;
+  border-radius: 3px;
+  background: #080c10;
+  box-shadow:
+    inset 0 0 0 2px #05080b,
+    0 12px 32px rgba(0, 0, 0, 0.9);
+  color: var(--w4-bone);
+  overflow: hidden;
+}
+
+#nb-opening .nc-fullmap-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .42rem .66rem;
+  border-bottom: 1px solid #2b343d;
+  background: linear-gradient(180deg, #11171d 0%, #0b1015 100%);
+}
+
+#nb-opening .nc-fullmap-head small {
+  display: block;
+  font-size: .64rem;
+  letter-spacing: .1em;
+  color: var(--w4-gold);
+}
+
+#nb-opening .nc-fullmap-head h2 {
+  margin: 0;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", ui-serif, Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f3ecde;
+}
+
+#nb-opening .nc-fullmap-close {
+  flex: 0 0 auto;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid #4a545e;
+  border-radius: 2px;
+  background: #12171d;
+  color: #d6cfc2;
+  font-size: .76rem;
+  cursor: pointer;
+}
+
+#nb-opening .nc-fullmap-close:hover,
+#nb-opening .nc-fullmap-close:focus-visible {
+  border-color: var(--w4-gold);
+  color: #f3ecde;
+}
+
+#nb-opening .nc-fullmap-close:focus-visible {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 2px;
+}
+
+/* Whole-Board Obsidian Map Canvas */
+#nb-opening .nc-fullmap-canvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #070b0f;
+  background-image:
+    linear-gradient(180deg, rgba(2, 3, 5, 0.78) 0%, rgba(5, 8, 11, 0.16) 45%, rgba(2, 3, 5, 0.45) 100%),
+    repeating-linear-gradient(90deg, rgba(160, 178, 192, 0.025) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, rgba(160, 178, 192, 0.02) 0 1px, transparent 1px 36px);
+}
+
+#nb-opening .nc-fullmap-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#nb-opening .nc-fullmap-paths line {
+  vector-effect: non-scaling-stroke;
+  stroke: #3f4b56;
+  stroke-width: 1.3;
+  opacity: .65;
+}
+
+#nb-opening .nc-fullmap-paths line[data-fullmap-edge="locked"] {
+  stroke: #4c535d;
+  stroke-dasharray: 2.5 2.5;
+  opacity: .42;
+}
+
+#nb-opening .nc-fullmap-canvas[data-fullmap-has-route="true"] .nc-fullmap-paths line[data-fullmap-edge="base"],
+#nb-opening .nc-fullmap-canvas[data-fullmap-has-route="true"] .nc-fullmap-paths line[data-fullmap-edge="locked"] {
+  opacity: .22;
+}
+
+#nb-opening .nc-fullmap-paths line[data-fullmap-edge="route"],
+#nb-opening .nc-fullmap-paths line[data-fullmap-edge="visited-prefix"] {
+  stroke: var(--w4-gold-bright);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+#nb-opening .nc-fullmap-paths line[data-fullmap-edge="blocked"] {
+  stroke: var(--w4-gold-dim);
+  stroke-width: 1.7;
+  stroke-dasharray: 3.5 2.5;
+  opacity: .85;
+}
+
+#nb-opening .nc-fullmap-node {
+  --fm-edge: #46525d;
+  --fm-bg: #10151b;
+  --fm-mark: #c8c1b3;
+  position: absolute;
+  left: var(--fm-x);
+  top: var(--fm-y);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: min(26%, 6.2rem);
+  min-width: 44px;
+  height: 32px;
+  padding: 2px 4px;
+  margin: 0;
+  border: 1px solid var(--fm-edge);
+  border-radius: 2px;
+  background: var(--fm-bg);
+  color: var(--w4-bone);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: inherit;
+  line-height: 1.05;
+  text-align: center;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+#nb-opening .nc-fullmap-canvas[data-fullmap-tall="true"] .nc-fullmap-node {
+  height: 25px;
+  padding: 1px 3px;
+}
+
+#nb-opening .nc-fullmap-canvas[data-fullmap-dense="true"] .nc-fullmap-node[data-fullmap-compact="true"],
+#nb-opening .nc-fullmap-node[data-fullmap-narrow="true"] {
+  width: min(18%, 5.2rem);
+  min-width: 34px;
+  padding: 1px 2px;
+}
+
+#nb-opening .nc-fullmap-node-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#nb-opening .nc-fullmap-node .nc-tile-mark {
+  width: 11px;
+  height: 11px;
+  color: var(--fm-mark);
+}
+
+#nb-opening .nc-fullmap-node .nc-boss-mini-seal {
+  fill: var(--w4-abyss-bright);
+}
+
+#nb-opening .nc-fullmap-node strong {
+  font-size: clamp(.55rem, 1.85vw, .66rem);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#nb-opening .nc-fullmap-node small {
+  font-size: .52rem;
+  color: var(--w4-bone-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+#nb-opening .nc-fullmap-question {
+  font: 700 .88rem/1 "Shippori Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", Georgia, serif;
+  color: #8b867c;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-static="unknown"] {
+  --fm-edge: #2f3840;
+  --fm-bg: #0a0e12;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-static="entry"],
+#nb-opening .nc-fullmap-node[data-fullmap-static="exit"] {
+  --fm-edge: #6f7984;
+  --fm-mark: #e4ddd0;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-static="safe"] {
+  --fm-edge: #4c727c;
+  --fm-mark: var(--w4-soul);
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-static="safe"] small {
+  color: var(--w4-soul);
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-static="clue"] {
+  --fm-edge: #8a7650;
+  --fm-mark: var(--w4-gold);
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-static="boss"] {
+  --fm-edge: var(--w4-abyss);
+  --fm-bg: #110d17;
+  --fm-mark: #d8cceb;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-static="boss"] small {
+  color: var(--w4-abyss-bright);
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-locked="true"] {
+  opacity: .72;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-current="true"] {
+  --fm-edge: var(--w4-gold-bright);
+  --fm-bg: #1a1d20;
+  z-index: 4;
+  box-shadow: 0 0 0 1px rgba(239, 213, 154, 0.35);
+}
+
+#nb-opening .nc-fullmap-current-dot {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--w4-gold-bright);
+  border: 1.5px solid #080c10;
+  pointer-events: none;
+}
+
+#nb-opening .nc-fullmap-canvas[data-fullmap-has-route="true"] .nc-fullmap-node:not([data-fullmap-route]):not([data-fullmap-selected="true"]) {
+  opacity: .42;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-route="route"],
+#nb-opening .nc-fullmap-node[data-fullmap-route="visited-prefix"] {
+  --fm-edge: var(--w4-gold-bright);
+  z-index: 3;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-route="blocked"] {
+  --fm-edge: var(--w4-gold-dim);
+  z-index: 3;
+}
+
+#nb-opening .nc-fullmap-node[data-fullmap-selected="true"] {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 1px;
+  z-index: 5;
+}
+
+#nb-opening .nc-fullmap-node:focus-visible {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 2px;
+}
+
+#nb-opening .nc-fullmap-stop-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  border: 1px solid var(--w4-gold);
+  border-radius: 2px;
+  background: #14171a;
+  color: var(--w4-gold-bright);
+  font-size: .54rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 6;
+}
+
+#nb-opening .nc-fullmap-distance {
+  position: absolute;
+  top: clamp(16px, calc(var(--fm-y) + 22px), calc(100% - 14px));
+  left: clamp(3.6rem, var(--fm-x), calc(100% - 3.6rem));
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  border: 1px solid #8a7347;
+  border-radius: 2px;
+  background: #101519;
+  color: var(--w4-gold-bright);
+  font-size: .68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Full-Map Legend */
+#nb-opening .nc-fullmap-legend {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem .65rem;
+  padding: .28rem .55rem;
+  border-top: 1px solid #222b33;
+  background: #0a0e13;
+  font-size: .62rem;
+  color: var(--w4-bone-muted);
+}
+
+#nb-opening .nc-fullmap-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#nb-opening .nc-legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+#nb-opening .nc-legend-dot.is-current { background: var(--w4-gold-bright); }
+#nb-opening .nc-legend-dot.is-gate { background: #d6cfc0; border-radius: 1px; }
+#nb-opening .nc-legend-dot.is-safe { background: var(--w4-soul); }
+#nb-opening .nc-legend-dot.is-clue { background: var(--w4-gold); transform: rotate(45deg); border-radius: 1px; }
+#nb-opening .nc-legend-dot.is-boss { background: var(--w4-abyss); border-radius: 1px; }
+
+/* Full-Map Footer & Auto-Walk CTA */
+#nb-opening .nc-fullmap-footer {
+  flex: 0 0 auto;
+  padding: .5rem .66rem;
+  border-top: 1px solid #2d3740;
+  background: linear-gradient(180deg, #10161c 0%, #0a0f14 100%);
+}
+
+#nb-opening .nc-fullmap-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+#nb-opening .nc-fullmap-plan-copy {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+#nb-opening .nc-fullmap-plan-head {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+#nb-opening .nc-fullmap-plan-head strong {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", ui-serif, Georgia, serif;
+  font-size: .92rem;
+  color: #f3ecde;
+}
+
+#nb-opening .nc-fullmap-steps {
+  padding: 1px 6px;
+  border: 1px solid #76633e;
+  border-radius: 2px;
+  background: #12171b;
+  color: var(--w4-gold-bright);
+  font-size: .7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#nb-opening .nc-fullmap-note {
+  margin: 3px 0 0;
+  font-size: .74rem;
+  line-height: 1.38;
+  color: #cfc7b8;
+}
+
+#nb-opening .nc-fullmap-walk-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--w4-gold-bright);
+  border-radius: 2px;
+  background: var(--w4-gold);
+  color: #16140f;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+#nb-opening .nc-fullmap-walk-btn:hover,
+#nb-opening .nc-fullmap-walk-btn:focus-visible {
+  background: var(--w4-gold-bright);
+}
+
+#nb-opening .nc-fullmap-walk-btn:focus-visible {
+  outline: 2px solid var(--w4-gold-bright);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Overrides for Stage 3 */
+@media (prefers-reduced-motion: reduce) {
+  #nb-opening .nc-district-grid .nc-district-tile[data-walk-tile="current"] .nc-hero-marker {
+    animation: none;
+  }
+}
+
+#nb-opening[data-session-motion-enabled="false"] .nc-district-grid .nc-district-tile[data-walk-tile="current"] .nc-hero-marker {
+  animation: none;
+}

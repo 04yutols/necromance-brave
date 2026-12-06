@@ -10,6 +10,8 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
+import { autoWalkStopNotice, checkAutoWalkPostStep, checkAutoWalkPreStep, districtMedicineCount, isVisitedBoardTile, planDistrictAutoWalk } from './components/OpeningDistrictAutoWalk.js';
+import type { AutoWalkStopReason, DistrictAutoWalkView } from './components/OpeningDistrictAutoWalk.js';
 import { campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel, worldPanelTitle } from './WorldPanel.js';
@@ -80,6 +82,57 @@ let forgeSheet: { sheet: BottomSheetComponent; operation: ForgeOperation } | und
 let highlightedEquipSlot: NecromanceEquipmentSlot | undefined;
 let highlightEquipTimer: number | undefined;
 let storyReturn: { tab: Tab; position: ReturnType<typeof stagePosition> } | undefined;
+
+interface DistrictAutoWalkRun {
+  readonly id: number;
+  readonly areaId: string;
+  readonly route: readonly string[];
+  readonly destinationId: string;
+  readonly destinationLabel: string;
+  readonly initialMedicine: number | undefined;
+  walkedCount: number;
+  timer: number | undefined;
+  cancelled: boolean;
+  cancelReason?: AutoWalkStopReason;
+}
+let districtFullMapOpen = false;
+let districtFullMapSelected: string | undefined;
+let districtAutoWalk: DistrictAutoWalkRun | undefined;
+let districtAutoWalkSeq = 0;
+
+function isReducedMotion(): boolean {
+  return !playback.motion || Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+}
+
+function closeDistrictFullMap() {
+  districtFullMapOpen = false;
+  districtFullMapSelected = undefined;
+}
+
+function cancelDistrictAutoWalk(reason: AutoWalkStopReason = 'user'): boolean {
+  if (!districtAutoWalk) return false;
+  window.clearTimeout(districtAutoWalk.timer);
+  districtAutoWalk.timer = undefined;
+  districtAutoWalk.cancelled = true;
+  districtAutoWalk.cancelReason = reason;
+  if (!busy) {
+    districtAutoWalk = undefined;
+  }
+  return true;
+}
+
+function currentAutoWalkView(current: NecromanceSave | undefined): DistrictAutoWalkView | undefined {
+  if (!districtAutoWalk || districtAutoWalk.cancelled || !current || tab !== 'explore' ||
+    battleActive() || finishingHit || current.world?.manualPause) {
+    return undefined;
+  }
+  return {
+    route: districtAutoWalk.route,
+    walkedCount: districtAutoWalk.walkedCount,
+    destinationId: districtAutoWalk.destinationId,
+    destinationLabel: districtAutoWalk.destinationLabel,
+  };
+}
 
 function clearHighlightedEquipSlot() {
   window.clearTimeout(highlightEquipTimer);
@@ -192,6 +245,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     hiddenPauses++;
     playback.stopSword();
+    if (cancelDistrictAutoWalk('paused') && !busy && !finishingHit && save && tab === 'explore' && !battleActive()) {
+      render(false);
+    }
   } else {
     resumes++;
   }
@@ -298,7 +354,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   const focused = document.activeElement;
   const rosterActionId = oldRoster && focused instanceof HTMLElement && focused.dataset.rosterAction ? focused.dataset.actorId : undefined;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'mapRegion', 'gearMode', 'gearOpenSlot', 'gearSelectItem', 'shopSlot', 'rosterPage', 'rosterInspect'].find(key => focused.dataset[key]) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'mapRegion', 'gearMode', 'gearOpenSlot', 'gearSelectItem', 'shopSlot', 'rosterPage', 'rosterInspect', 'autowalkStop'].find(key => focused.dataset[key] !== undefined) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
@@ -310,9 +366,11 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   root.dataset.sessionMotionEnabled = String(playback.motion);
   const showEntry = entryState !== 'ready' || !current;
   if (showEntry) {
+    closeDistrictFullMap();
     root.dataset.openingEntry = entryState;
     root.innerHTML = renderEntry();
   } else if (battleActive() || finishingHit) {
+    closeDistrictFullMap();
     delete root.dataset.openingEntry;
     const view = tacticalBattle(current, battleChoices, resumed, playback, true);
     commands = view.commands;
@@ -321,7 +379,12 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
     playback.attachSword(root, current);
   } else {
     delete root.dataset.openingEntry;
-    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot, selectedDistrictTile);
+    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot, {
+      selectedTileId: selectedDistrictTile,
+      fullMapOpen: districtFullMapOpen,
+      fullMapSelectedId: districtFullMapSelected,
+      autoWalk: currentAutoWalkView(current),
+    });
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -333,7 +396,8 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
     }
     root.innerHTML = frame(view.html,
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
-        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id)).join('')}</nav>`);
+        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id)).join('')}</nav>`) +
+      (view.fullMapHtml ?? '');
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const roster = root.querySelector('[data-screen="roster"]');
@@ -341,6 +405,8 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   if (stage && stageScroll !== undefined) stage.scrollTop = stageScroll;
   const replacement = rosterActionId ?
     roster?.querySelector<HTMLElement>(`[data-roster-action][data-actor-id="${CSS.escape(rosterActionId)}"]:not(:disabled)`) :
+    focusKey === 'autowalkStop' ?
+      root.querySelector<HTMLElement>('[data-autowalk-stop]:not(:disabled)') :
     focusKey && focusId ?
       root.querySelector<HTMLElement>(`[data-${focusKey.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())}="${CSS.escape(focusId)}"]:not(:disabled)`) : null;
   let rosterFallback: HTMLElement | null | undefined;
@@ -409,6 +475,8 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
 
 async function load(restoreFocus = false, backupIndex?: number) {
   if (busy) return;
+  cancelDistrictAutoWalk('left-board');
+  closeDistrictFullMap();
   busy = true;
   entryState = backupIndex === undefined ? 'loading' : 'restoring';
   recoveryBackups = [];
@@ -499,6 +567,10 @@ async function commit(operation?: Operation) {
     return false;
   }
   const t0 = performance.now();
+  if (!operation || operation.kind !== 'OPENING_BOARD_STEP') {
+    cancelDistrictAutoWalk('interruption');
+    closeDistrictFullMap();
+  }
   busy = true;
   root.setAttribute('aria-busy', 'true');
   root.setAttribute('aria-disabled', 'true');
@@ -869,6 +941,8 @@ async function openSessionSettings() {
 async function resetSave() {
   if (!store.hasStoredSave() ||
     !window.confirm('この端末の冒険とバックアップを削除します。削除したセーブは元に戻せません。削除しますか？')) return;
+  cancelDistrictAutoWalk('left-board');
+  closeDistrictFullMap();
   busy = true;
   window.clearTimeout(automaticTurn);
   try {
@@ -934,9 +1008,152 @@ function showDistrictSelection(selected?: string, focusTile?: string) {
   }
 }
 
+function showDistrictFullMap(open: boolean, selectedId?: string, focusSelector?: string) {
+  const stageScroll = root.querySelector<HTMLElement>('[data-opening-stage]')?.scrollTop;
+  districtFullMapOpen = open;
+  districtFullMapSelected = open ? selectedId : undefined;
+  render(false);
+  const stage = root.querySelector<HTMLElement>('[data-opening-stage]');
+  if (stage && stageScroll !== undefined) stage.scrollTop = stageScroll;
+  if (focusSelector) root.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+}
+
+function startDistrictAutoWalk(destinationId: string) {
+  if (busy || finishingHit || entryState !== 'ready' || !save || tab !== 'explore' || battleActive() ||
+    save.campaign?.active || save.world?.manualPause || save.presentation?.narrative?.cursor) return;
+  const board = getNecromanceOpeningBoard(save);
+  if (!board?.current) return;
+  const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
+  const plan = planDistrictAutoWalk(board, destinationId, byId);
+  if (!plan.canAutoWalk || plan.route.length <= 1) return;
+  if (!plan.route.slice(1).every(id => isVisitedBoardTile(byId.get(id)))) return;
+  const destination = byId.get(destinationId);
+  if (!destination) return;
+  cancelDistrictAutoWalk('user');
+  closeDistrictFullMap();
+  const runId = ++districtAutoWalkSeq;
+  const walk: DistrictAutoWalkRun = {
+    id: runId,
+    areaId: board.areaId,
+    route: plan.route,
+    destinationId,
+    destinationLabel: destination.label,
+    initialMedicine: districtMedicineCount(save),
+    walkedCount: 0,
+    timer: undefined,
+    cancelled: false,
+  };
+  districtAutoWalk = walk;
+  notice = '';
+  render(false);
+  root.querySelector<HTMLElement>('[data-autowalk-stop]')?.focus({ preventScroll: true });
+  const initialDelay = isReducedMotion() ? 60 : 180;
+  walk.timer = window.setTimeout(() => { void runDistrictAutoWalkStep(runId); }, initialDelay);
+}
+
+async function runDistrictAutoWalkStep(runId: number) {
+  const walk = districtAutoWalk;
+  if (!walk || walk.id !== runId || walk.cancelled) return;
+  walk.timer = undefined;
+  if (busy || finishingHit || entryState !== 'ready' || document.hidden || !save ||
+    tab !== 'explore' || battleActive() || save.campaign?.active || save.world?.manualPause ||
+    save.presentation?.narrative?.cursor || detailSheet || worldSheet || forgeSheet) {
+    districtAutoWalk = undefined;
+    if (save && tab === 'explore' && !battleActive() && !finishingHit) render(false);
+    return;
+  }
+  const board = getNecromanceOpeningBoard(save);
+  const currentExpected = walk.route[walk.walkedCount];
+  const nextIndex = walk.walkedCount + 1;
+  const nextTileId = walk.route[nextIndex];
+  const pre = checkAutoWalkPreStep(board, walk.areaId, currentExpected, nextTileId);
+  if (pre.stop) {
+    districtAutoWalk = undefined;
+    const msg = pre.reason ? autoWalkStopNotice(pre.reason) : '';
+    if (msg) notice = msg;
+    render(false);
+    return;
+  }
+  const choice = explorationChoices(save, allowLegacyCampaign).find(
+    item => item.id === 'board-' + nextTileId && item.operation.kind === 'OPENING_BOARD_STEP',
+  );
+  if (!choice) {
+    districtAutoWalk = undefined;
+    render(false);
+    return;
+  }
+  const before = save;
+  const committed = await commit(choice.operation);
+  const activeWalk = districtAutoWalk;
+  if (!activeWalk || activeWalk.id !== runId) return;
+  if (activeWalk.cancelled) {
+    const reason = activeWalk.cancelReason ?? 'user';
+    districtAutoWalk = undefined;
+    const stayingOnBoard = Boolean(save && tab === 'explore' && !battleActive() && !finishingHit && !atDepartureHub(save));
+    if (stayingOnBoard) {
+      const msg = autoWalkStopNotice(reason);
+      if (msg) notice = msg;
+      render(false);
+    }
+    return;
+  }
+  if (!committed || !save) {
+    districtAutoWalk = undefined;
+    if (save && tab === 'explore' && !battleActive() && !finishingHit) render(false);
+    return;
+  }
+  activeWalk.walkedCount = nextIndex;
+  const followingTileId = activeWalk.route[nextIndex + 1];
+  const post = checkAutoWalkPostStep(before, save, activeWalk.areaId, nextTileId, followingTileId, activeWalk.initialMedicine);
+  if (post.stop) {
+    districtAutoWalk = undefined;
+    const stayingOnBoard = Boolean(tab === 'explore' && !battleActive() && !finishingHit && !atDepartureHub(save));
+    if (stayingOnBoard) {
+      const msg = post.reason ? autoWalkStopNotice(post.reason) : '';
+      if (msg) notice = msg;
+      render(false);
+    }
+    return;
+  }
+  const stepDelay = isReducedMotion() ? 120 : 340;
+  activeWalk.timer = window.setTimeout(() => { void runDistrictAutoWalkStep(runId); }, stepDelay);
+}
+
 root.addEventListener('click', event => {
+  const rawHit = event.target instanceof Element ? event.target : null;
+  if (rawHit?.closest('[data-autowalk-stop]')) {
+    if (cancelDistrictAutoWalk('user') && !busy && !finishingHit) {
+      notice = autoWalkStopNotice('user');
+      render(false);
+    }
+    return;
+  }
   if (busy || finishingHit) return;
-  const hit = event.target instanceof Element ? event.target : null;
+  const hit = rawHit;
+  if (districtFullMapOpen && !detailSheet && !worldSheet && !forgeSheet) {
+    const closeBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-close]');
+    if (closeBtn) {
+      showDistrictFullMap(false, undefined, '[data-minimap-open]');
+      return;
+    }
+    const walkBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-autowalk]');
+    if (walkBtn && !walkBtn.disabled && walkBtn.dataset.fullmapAutowalk) {
+      startDistrictAutoWalk(walkBtn.dataset.fullmapAutowalk);
+      return;
+    }
+    const fmTile = hit?.closest<HTMLButtonElement>('[data-fullmap-tile]');
+    if (fmTile && !fmTile.disabled && fmTile.dataset.fullmapTile) {
+      const id = fmTile.dataset.fullmapTile;
+      const clear = fmTile.dataset.fullmapCurrent === 'true' || id === districtFullMapSelected;
+      showDistrictFullMap(true, clear ? undefined : id, `[data-fullmap-tile="${CSS.escape(id)}"]`);
+      return;
+    }
+    if (hit?.closest('.nc-fullmap-canvas') && districtFullMapSelected) {
+      showDistrictFullMap(true, undefined);
+      return;
+    }
+    if (hit?.closest('[data-district-fullmap]')) return;
+  }
   const grid = hit?.closest('[data-district-interactive="true"]');
   if (grid && !detailSheet && !worldSheet && !forgeSheet && !save?.world?.manualPause) {
     const tile = hit?.closest<HTMLButtonElement>('button[data-district-tile]');
@@ -997,12 +1214,24 @@ root.addEventListener('click', event => {
     }
     return;
   }
-  if ('sessionSettings' in target.dataset) { void openSessionSettings(); return; }
-  if (target.dataset.openWorldReport) { openWorldPanel(target, '', 'report'); return; }
-  if (target.dataset.openWorldShop) { openWorldPanel(target, '', 'shop'); return; }
-  if (target.dataset.openWorld) { openWorldPanel(target, '', 'summary'); return; }
+  if ('minimapOpen' in target.dataset && tab === 'explore' && !battleActive() && !save.campaign?.active) {
+    cancelDistrictAutoWalk('user');
+    showDistrictFullMap(true, undefined, '[data-fullmap-close]');
+    return;
+  }
+  if ('sessionSettings' in target.dataset) {
+    cancelDistrictAutoWalk('paused');
+    closeDistrictFullMap();
+    void openSessionSettings();
+    return;
+  }
+  if (target.dataset.openWorldReport) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'report'); return; }
+  if (target.dataset.openWorldShop) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'shop'); return; }
+  if (target.dataset.openWorld) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'summary'); return; }
   if (target.dataset.forgeAction) { openForgePanel(save, target); return; }
   if ('storyJournal' in target.dataset) {
+    cancelDistrictAutoWalk('left-board');
+    closeDistrictFullMap();
     tab = 'quests';
     values.questCategory = 'story';
     notice = '';
@@ -1010,6 +1239,8 @@ root.addEventListener('click', event => {
     return;
   }
   if (target.dataset.requestJournal) {
+    cancelDistrictAutoWalk('left-board');
+    closeDistrictFullMap();
     tab = 'quests';
     values.questCategory = 'goal';
     notice = '';
@@ -1091,6 +1322,7 @@ root.addEventListener('click', event => {
     }
   }
   if (target.dataset.routeDetail && tab === 'explore' && !battleActive()) {
+    cancelDistrictAutoWalk('left-board');
     const route = travelDetail(save, target.dataset.routeDetail);
     if (route) openDetail(target, route.title, route.html);
     return;
@@ -1176,6 +1408,8 @@ root.addEventListener('click', event => {
     return;
   }
   if (target.dataset.tab && Object.hasOwn(tabs, target.dataset.tab)) {
+    cancelDistrictAutoWalk('left-board');
+    closeDistrictFullMap();
     const previousTab = tab;
     const requestedTab = target.dataset.tab as Tab;
     const requestedCategory = target.dataset.prepCategory;
@@ -1373,7 +1607,21 @@ root.addEventListener('click', event => {
 });
 
 root.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || busy || detailSheet || worldSheet || forgeSheet) return;
+  if (event.key !== 'Escape' || detailSheet || worldSheet || forgeSheet) return;
+  if (districtAutoWalk) {
+    event.preventDefault();
+    if (cancelDistrictAutoWalk('user') && !busy && !finishingHit) {
+      notice = autoWalkStopNotice('user');
+      render(false);
+    }
+    return;
+  }
+  if (busy) return;
+  if (districtFullMapOpen) {
+    event.preventDefault();
+    showDistrictFullMap(false, undefined, '[data-minimap-open]');
+    return;
+  }
   const selected = root.querySelector<HTMLElement>('[data-district-tile][aria-pressed="true"]');
   if (selected) {
     event.preventDefault();
