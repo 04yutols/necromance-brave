@@ -629,6 +629,7 @@
     "scripts/audit-necromance-mcp.mjs",
     "scripts/audit-necromance-opening-balance.mjs",
     "scripts/create-necromance-area.mjs",
+    "scripts/create-necromance-quest.mjs",
     "scripts/audit-necromance-opening-growth.mjs",
     "scripts/audit-necromance-opening-matrix.mjs",
     "docs/design/necromance-reframe/opening-balance-audit-seeds.json",

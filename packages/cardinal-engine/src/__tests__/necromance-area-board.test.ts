@@ -16,6 +16,7 @@ import {
   NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION,
   NECROMANCE_STANDARD_AREA_BOARD_STANDARDS,
   getAreaBoardContractSnapshot,
+  getRegisteredAreaBoardDefinitions,
   necromanceBellTowerRuinsBoardDefinition,
   necromanceCollapsedBarracksBoardDefinition,
   necromanceCollapsedRoadBoardDefinition,
@@ -155,7 +156,13 @@ test('collapsed road separates base, exploration and request tile counts without
   assert.equal(report.maxExplorationTilesInSingleSortie, 4);
   assert.equal(report.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION);
   const snapshot = getAreaBoardContractSnapshot();
-  assert.equal(snapshot.registeredBoards.length, 10);
+  const registered = getRegisteredAreaBoardDefinitions();
+  assert.equal(snapshot.registeredBoards.length, registered.length);
+  assert.ok(registered.length >= 10);
+  assert.deepEqual(
+    snapshot.registeredBoards.map(b => `${b.areaId}@${b.boardVersion}`),
+    registered.map(b => `${b.areaId}@${b.boardVersion}`),
+  );
 });
 
 test('exploration stage 4: collapsed road v2 (explicit LEGACY_COMPAT exception) and old sluice v3 (STANDARD_AREA) pass board validation with chained sidepath and elite hunt request tiles', () => {

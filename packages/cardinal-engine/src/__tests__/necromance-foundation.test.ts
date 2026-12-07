@@ -647,3 +647,74 @@ test('Equipment Stage 2 binds 1.19.0/1.23.0/1.12.0, balance 1.5.0, tunes B boss 
     '28ecd0aea9e472e673fc1f1ddbbf17200eb8ac895aa8a02a627f5e386ffe0526',
   );
 });
+
+test('verifyOpeningGrowthBudgets validates candidate quest sortie rewards and rejects budget/cap/repeat violations', () => {
+  // Valid Area C ELITE_HUNT candidate (first=150, repeat=110, completionXp=100 -> 2100 + 360 = 2460 < 2800)
+  const validRows = verifyOpeningGrowthBudgets(openingGrowthRegionGDefinition, {
+    extraEncounterIds: ['NBO_ENCOUNTER_CANDIDATE_C_TEST'],
+    candidateQuests: [{
+      areaId: 'OLD_TOWN_GUARDHOUSE',
+      requestId: 'NBQ_CANDIDATE_C_TEST',
+      minSortie: 3,
+      completionXp: 100,
+      encounterId: 'NBO_ENCOUNTER_CANDIDATE_C_TEST',
+      battleReward: { kind: 'ROUTE', first: 150, repeat: 110 },
+    }],
+  });
+  const areaC = validRows.find(r => r.area === 'OLD_TOWN_GUARDHOUSE')!;
+  assert.equal(areaC.last, 2460);
+  assert.ok(areaC.runs[3] > 110 && areaC.runs[4] > 200);
+
+  // Excessive repeat XP must be rejected by engine verification
+  assert.throws(() => verifyOpeningGrowthBudgets(openingGrowthRegionGDefinition, {
+    extraEncounterIds: ['NBO_ENCOUNTER_CANDIDATE_C_OVER'],
+    candidateQuests: [{
+      areaId: 'OLD_TOWN_GUARDHOUSE',
+      requestId: 'NBQ_CANDIDATE_C_OVER',
+      minSortie: 3,
+      completionXp: 100,
+      encounterId: 'NBO_ENCOUNTER_CANDIDATE_C_OVER',
+      battleReward: { kind: 'ROUTE', first: 150, repeat: 999999 },
+    }],
+  }), /Invalid opening growth reward/);
+
+  // Excessive SIDEPATH completion XP reaching next level (2800) must be rejected
+  assert.throws(() => verifyOpeningGrowthBudgets(openingGrowthRegionGDefinition, {
+    candidateQuests: [{
+      areaId: 'OLD_TOWN_GUARDHOUSE',
+      requestId: 'NBQ_CANDIDATE_C_SIDE_OVER',
+      minSortie: 2,
+      completionXp: 700,
+    }],
+  }), /Invalid opening growth budget: OLD_TOWN_GUARDHOUSE/);
+
+  // REQUEST kind with repeat !== 0 must be rejected
+  assert.throws(() => verifyOpeningGrowthBudgets(openingGrowthRegionGDefinition, {
+    extraEncounterIds: ['NBO_ENCOUNTER_CANDIDATE_REQ_BAD'],
+    candidateQuests: [{
+      areaId: 'OLD_TOWN_GUARDHOUSE',
+      requestId: 'NBQ_CANDIDATE_REQ_BAD',
+      encounterId: 'NBO_ENCOUNTER_CANDIDATE_REQ_BAD',
+      battleReward: { kind: 'REQUEST', first: 100, repeat: 50, requestId: 'NBQ_CANDIDATE_REQ_BAD' },
+    }],
+  }), /Invalid opening growth reward/);
+
+  // Bell Tower candidate exceeding entry level cap (2800) must be rejected
+  assert.throws(() => verifyOpeningGrowthBudgets(openingGrowthRegionGDefinition, {
+    candidateQuests: [{
+      areaId: 'BELL_TOWER_RUINS',
+      requestId: 'NBQ_CANDIDATE_D_OVER',
+      minSortie: 2,
+      completionXp: 250,
+    }],
+  }), /Bell tower growth exceeds entry level/);
+
+  // EXECUTION_HALL candidate exceeding depth 1 cap (4500) must be rejected
+  assert.throws(() => verifyOpeningGrowthBudgets(openingGrowthRegionGDefinition, {
+    candidateQuests: [{
+      areaId: 'EXECUTION_HALL',
+      requestId: 'NBQ_CANDIDATE_G_OVER',
+      completionXp: 300,
+    }],
+  }), /Invalid opening growth budget: EXECUTION_HALL/);
+});

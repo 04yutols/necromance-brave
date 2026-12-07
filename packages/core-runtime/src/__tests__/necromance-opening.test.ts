@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceRoadSidepathRules, necromanceSluiceEliteHuntRules, necromanceRoadEliteHuntRules, necromanceSluiceSidepathRules, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignCycleVersionFor, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
   legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
   resolveOpeningGrowthReward,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
-import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, hasNecromanceOpeningBoard, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
+import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, hasNecromanceOpeningBoard, inspectOpeningRequestArea, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
@@ -2669,4 +2670,430 @@ test('quest screen redesign projection: next-tier LOCKED visibility, rewards, re
   assert.equal(necromanceRoadEliteHuntRules.recommendedLevel, 5);
   assert.equal(necromanceSluiceSidepathRules.recommendedLevel, 6);
 });
+
+test('data-driven request area projection covers Area C (guardhouse) and Area D (bell tower): labels, independent sortie counts, destination access, and upgrade-history gating', () => {
+  // 1. Pre-guardhouse save (SLUICE version): Area C & D are disabled; Area B is enabled
+  const preGuard = new Run();
+  preGuard.s = createNecromanceGame({ worldId: 'REQ_AREA_PRE_GUARD', seed: 42, rulesetVersion: NECROMANCE_OPENING_SLUICE_VERSION });
+  assert.equal(inspectOpeningRequestArea(preGuard.s, 'OLD_SLUICE').enabled, true);
+  assert.equal(inspectOpeningRequestArea(preGuard.s, 'OLD_TOWN_GUARDHOUSE').enabled, false);
+  assert.equal(inspectOpeningRequestArea(preGuard.s, 'BELL_TOWER_RUINS').enabled, false);
+
+  // 2. Upgraded save (started on SLUICE -> UPGRADE_EXECUTION to GUARDHOUSE -> BELL_TOWER): startedWith enables Area C & D
+  preGuard.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_GUARDHOUSE_VERSION });
+  assert.equal(inspectOpeningRequestArea(preGuard.s, 'OLD_TOWN_GUARDHOUSE').enabled, true);
+  assert.equal(inspectOpeningRequestArea(preGuard.s, 'BELL_TOWER_RUINS').enabled, false);
+  preGuard.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_BELL_TOWER_VERSION });
+  assert.equal(inspectOpeningRequestArea(preGuard.s, 'BELL_TOWER_RUINS').enabled, true);
+
+  // 3. Fresh latest save: labels match board definitions, destinationAccess starts locked with prerequisite text
+  const r = new Run();
+  r.s = createNecromanceGame({ worldId: 'REQ_AREA_CD_PROJECTION', seed: 42, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION });
+  const cInit = inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE');
+  const dInit = inspectOpeningRequestArea(r.s, 'BELL_TOWER_RUINS');
+  assert.equal(cInit.label, Guardhouse.label);
+  assert.equal(dInit.label, BellTower.label);
+  assert.equal(cInit.sortie, 0);
+  assert.equal(dInit.sortie, 0);
+  assert.equal(cInit.destinationAccess.available, false);
+  assert.equal(cInit.destinationAccess.unlockConditionText, '崩落街道を突破して帰還すると行ける');
+  assert.equal(dInit.destinationAccess.available, false);
+  assert.equal(dInit.destinationAccess.unlockConditionText, '崩落街道を突破して帰還すると行ける');
+
+  // 4. Clear Area A -> Area B becomes available, Area C still locked waiting for Area B clear
+  const winBattle = (run: Run) => { run.finishBattle(); assert.equal(run.s.combat!.outcome, 'VICTORY'); };
+  const startBoard = (boardVersion?: string) => r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', ...(boardVersion ? { boardVersion } : {}) });
+  startBoard(NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winBattle(r);
+  r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'ACQUIRE' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  r.send({ kind: 'PREPARE', deployedIds: r.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+  winBattle(r);
+  r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  // Farm A to satisfy Guardian Gate & clear Guardian
+  for (let i = 0; i < 4; i++) {
+    r.send({ kind: 'PREPARE', deployedIds: r.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+    r.send({ kind: 'RECOVER' });
+    startBoard(NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    winBattle(r);
+    r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    r.send({ kind: 'RECOVER' });
+    if (i === 0) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    } else if (i === 1) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    } else if (i === 2) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+      winBattle(r);
+      r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    } else {
+      // Ensure cumulative XP >= guardianGate.requiredXp via barracks + wagon if needed, then clear Guardian
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+      winBattle(r);
+      r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    }
+  }
+  while (!getNecromanceOpeningBoard(r.s)?.unlocked) {
+    r.send({ kind: 'PREPARE', deployedIds: r.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+    r.send({ kind: 'RECOVER' });
+    startBoard(NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION);
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    winBattle(r);
+    r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    r.send({ kind: 'RECOVER' });
+    if (getNecromanceOpeningBoard(r.s)?.unlocked) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+      winBattle(r);
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+      break;
+    }
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+    winBattle(r);
+    r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  }
+
+  // After Area A clear: upgrade to EQUIPMENT_STAGE2 (campaign lineage), verify startedWith keeps Area C/D enabled
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+  assert.equal(inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE').enabled, true);
+  assert.equal(inspectOpeningRequestArea(r.s, 'BELL_TOWER_RUINS').enabled, true);
+  // After Area A clear: Area B available, Area C locked waiting for Old Sluice clear, Area C sortie still 0 (not Area A's sortie!)
+  assert.equal(inspectOpeningRequestArea(r.s, 'OLD_SLUICE').destinationAccess.available, true);
+  const cAfterA = inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(cAfterA.sortie, 0);
+  assert.ok(inspectOpeningRequestArea(r.s, 'COLLAPSED_ROAD').sortie >= 5);
+  assert.equal(cAfterA.destinationAccess.available, false);
+  assert.equal(cAfterA.destinationAccess.unlockConditionText, `${Sluice.label}を突破して帰還すると行ける`);
+
+  // 5. Clear Area B -> Area C becomes available; enter Area C twice -> Area C sortie is 2 while Area D sortie stays 0
+  r.send({ kind: 'PREPARE', deployedIds: r.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_SLUICE', boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_patrol' });
+  winBattle(r);
+  r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_sluicegate' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' });
+  winBattle(r);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+
+  const cUnlocked = inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE');
+  assert.equal(cUnlocked.destinationAccess.available, true);
+  assert.equal(cUnlocked.sortie, 0);
+  const dBeforeC = inspectOpeningRequestArea(r.s, 'BELL_TOWER_RUINS');
+  assert.equal(dBeforeC.destinationAccess.available, false);
+  assert.equal(dBeforeC.destinationAccess.unlockConditionText, `${Guardhouse.label}を突破して帰還すると行ける`);
+
+  const prep = (run: Run) => {
+    for (const id of run.s.ownership.ownedIds) {
+      if (run.s.actors.undeadById[id].dispersedExpeditionId !== null) run.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    run.send({ kind: 'PREPARE', deployedIds: run.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+    run.send({ kind: 'RECOVER' });
+  };
+  for (let sortie = 1; sortie <= 2; sortie++) {
+    prep(r);
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_TOWN_GUARDHOUSE', boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_watchpost' });
+    winBattle(r);
+    r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_stone_bench' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_aid_box' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_front' });
+    if (sortie === 2) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_boss' });
+      winBattle(r);
+    }
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+    assert.equal(inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE').sortie, sortie);
+    assert.equal(inspectOpeningRequestArea(r.s, 'BELL_TOWER_RUINS').sortie, 0);
+  }
+
+  // 6. After Area C clear -> Area D becomes available; enter Area D once -> Area D sortie is 1
+  assert.equal(inspectOpeningRequestArea(r.s, 'BELL_TOWER_RUINS').destinationAccess.available, true);
+  prep(r);
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'BELL_TOWER_RUINS', boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_approach' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_front_gate' });
+  winBattle(r);
+  r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'MATERIAL' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_shed' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_slope' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'c_exit' });
+  assert.equal(inspectOpeningRequestArea(r.s, 'BELL_TOWER_RUINS').sortie, 1);
+  assert.equal(inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE').sortie, 2);
+});
+
+test('per-area seenBoardMajor isolation: 1.19.0 save + campaign upgrade + Area A V2 keeps Q1-Q4 identical and guardhouse V1-only saves never leak V2+ requests', () => {
+  const clearBody = (run: Run, choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    const opp = run.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) run.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const stepIfBattle = (run: Run, tileId: string, choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    run.send({ kind: 'OPENING_BOARD_STEP', tileId });
+    if (run.s.combat && run.s.combat.phase !== 'SETTLED') {
+      run.finishBattle();
+      clearBody(run, choice);
+    }
+  };
+  const prep = (run: Run) => {
+    for (const id of run.s.ownership.ownedIds) {
+      if (run.s.actors.undeadById[id].dispersedExpeditionId !== null) run.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    run.send({ kind: 'PREPARE', deployedIds: run.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+    run.send({ kind: 'RECOVER' });
+  };
+
+  // Start on 1.19.0 (NB-SUPPLY-CONTACT-1.19.0)
+  const r = new Run();
+  r.s = createNecromanceGame({ worldId: 'PER_AREA_SEEN_BOARD_1_19', seed: 42, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION });
+  assert.equal(inspectOpeningRequestArea(r.s, 'COLLAPSED_ROAD').seenBoardMajor, 0);
+  assert.equal(inspectOpeningRequestArea(r.s, 'OLD_SLUICE').seenBoardMajor, 0);
+  assert.equal(inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE').seenBoardMajor, 0);
+
+  // Enter Area A on V2, clear Area A to auto-connect campaign, then upgrade to NB-EQUIPMENT-1.12.0
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  stepIfBattle(r, 'wolf', 'ACQUIRE');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  prep(r);
+  stepIfBattle(r, 'barracks');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  for (let i = 0; i < 12 && r.s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION; i++) {
+    prep(r);
+    r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+    stepIfBattle(r, 'wolf');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    r.send({ kind: 'RECOVER' });
+    if (i === 0) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    } else if (i === 1) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+    } else {
+      stepIfBattle(r, 'barracks');
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    }
+    if (getNecromanceOpeningBoard(r.s)?.unlocked) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+      r.finishBattle();
+      clearBody(r);
+      if (r.s.combat!.outcome === 'VICTORY') r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+      else r.send({ kind: 'RETURN' });
+    } else {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    }
+  }
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+
+  // Q1 is AVAILABLE after Area A V2 seen + campaign upgrade
+  assert.equal(inspectOpeningRequestArea(r.s, 'COLLAPSED_ROAD').seenBoardMajor, 2);
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'AVAILABLE');
+
+  // Complete Q1 -> Q2 becomes AVAILABLE
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceRoadSidepathRules.id });
+  prep(r);
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  stepIfBattle(r, 'wolf');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'road_side_path' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'road_side_treasure' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceRoadSidepathRules.id)?.status, 'COMPLETED');
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceSluiceEliteHuntRules.id)?.status, 'AVAILABLE');
+
+  // Clear Area B on V3 (complete Q2 + boss) so Guardhouse opens, then visit Guardhouse on V1 only
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: necromanceSluiceEliteHuntRules.id });
+  for (let attempt = 0; attempt < 4 && getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceSluiceEliteHuntRules.id)?.status !== 'COMPLETED'; attempt++) {
+    prep(r);
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+    stepIfBattle(r, 'sluice_patrol');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_elite_nest' });
+    r.finishBattle(); clearBody(r);
+    if (r.s.combat!.outcome === 'VICTORY') r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+  }
+  assert.equal(inspectOpeningRequestArea(r.s, 'OLD_SLUICE').seenBoardMajor, 3);
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceSluiceEliteHuntRules.id)?.status, 'COMPLETED');
+  assert.equal(getNecromanceOpeningRequests(r.s).find(req => req.id === necromanceRoadEliteHuntRules.id)?.status, 'AVAILABLE');
+
+  // Clear Sluice boss to unlock Guardhouse
+  for (let attempt = 0; attempt < 4 && !getNecromanceOldTownGuardhouseStatus(r.s).available; attempt++) {
+    prep(r);
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_east' });
+    stepIfBattle(r, 'sluice_patrol');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_drain_walk' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_cabinet' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_sluicegate' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_boss' });
+    r.finishBattle(); clearBody(r);
+    if (r.s.combat!.outcome === 'VICTORY') r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+  }
+  assert.equal(getNecromanceOldTownGuardhouseStatus(r.s).available, true);
+
+  // Enter Guardhouse WITHOUT boardVersion (V1 default) -> seenBoardMajor.OLD_TOWN_GUARDHOUSE stays 1
+  prep(r);
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'OLD_TOWN_GUARDHOUSE' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION);
+  assert.equal(inspectOpeningRequestArea(r.s, 'OLD_TOWN_GUARDHOUSE').seenBoardMajor, 1);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_tracks' });
+  stepIfBattle(r, 'guardhouse_watchpost');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_courtyard' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_loading_bay' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_return_slope' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'guardhouse_exit' });
+
+  // No Area C V2+ request leaks on V1-only Guardhouse save, and replay roundtrip preserves exact state
+  const reqs = getNecromanceOpeningRequests(r.s);
+  assert.equal(reqs.some(req => req.areaId === 'OLD_TOWN_GUARDHOUSE'), false);
+  const replayed = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  assert.deepEqual(replayed, r.s);
+  assert.equal(inspectOpeningRequestArea(replayed, 'OLD_TOWN_GUARDHOUSE').seenBoardMajor, 1);
+  assert.equal(getNecromanceOpeningRequests(replayed).some(req => req.areaId === 'OLD_TOWN_GUARDHOUSE'), false);
+});
+
+test('H3 old-save replay regression: pre-fix HEAD (b63e0393) command sequence (1.19.0 -> campaign -> Old Sluice V3 -> omitted re-entry -> Collapsed Road omitted) reproduces bit-for-bit identical digest', () => {
+  const clearBody = (run: Run, choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    const opp = run.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) run.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice });
+  };
+  const stepIfBattle = (run: Run, tileId: string, choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    run.send({ kind: 'OPENING_BOARD_STEP', tileId });
+    if (run.s.combat && run.s.combat.phase !== 'SETTLED') {
+      run.finishBattle();
+      clearBody(run, choice);
+    }
+  };
+  const prep = (run: Run) => {
+    for (const id of run.s.ownership.ownedIds) {
+      if (run.s.actors.undeadById[id].dispersedExpeditionId !== null) run.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    run.send({ kind: 'PREPARE', deployedIds: run.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+    run.send({ kind: 'RECOVER' });
+  };
+
+  // Exact command sequence executed on pre-fix HEAD commit b63e0393
+  const r = new Run();
+  r.s = createNecromanceGame({
+    worldId: 'LEGACY_OMITTED_SLUICE_REPLAY_1_19',
+    seed: 42,
+    rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
+  });
+
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+  stepIfBattle(r, 'wolf', 'ACQUIRE');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'TRAIN', lessonId: 'HERO' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  prep(r);
+  stepIfBattle(r, 'barracks');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  for (let i = 0; i < 12 && r.s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION; i++) {
+    prep(r);
+    r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY', boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION });
+    stepIfBattle(r, 'wolf');
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    r.send({ kind: 'RECOVER' });
+    if (i === 0) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    } else if (i === 1) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+    } else {
+      stepIfBattle(r, 'barracks');
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    }
+    if (getNecromanceOpeningBoard(r.s)?.unlocked) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+      r.finishBattle();
+      clearBody(r);
+      if (r.s.combat!.outcome === 'VICTORY') r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+      else r.send({ kind: 'RETURN' });
+    } else {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    }
+  }
+
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION });
+
+  // 1. Explicit Old Sluice V3 entry -> exit
+  prep(r);
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id, boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_west' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_warehouse' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_ditch' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_valve_room' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+
+  // 2. Omitted boardVersion re-entry to Old Sluice -> MUST stay V2 (identical to pre-fix HEAD)
+  prep(r);
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION);
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_approach_west' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_warehouse' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_ditch' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_valve_room' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'sluice_exit' });
+
+  // 3. Omitted boardVersion re-entry to Collapsed Road -> MUST stay V1 (identical to pre-fix HEAD)
+  prep(r);
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  assert.equal(getNecromanceOpeningBoard(r.s)?.boardVersion, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION);
+  stepIfBattle(r, 'wolf');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'RECOVER' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  const encoded = encodeNecromanceSave(r.s);
+  const digest = createHash('sha256').update(encoded, 'utf8').digest('hex');
+  assert.equal(r.s.receipts.commands.length, 238);
+  assert.equal(
+    digest,
+    '0b2615522f3bf8a9d901113ce3fa2c992e80be08cc755506e24cc0cdba8411b4',
+    'Replayed save digest must match pre-fix HEAD (b63e0393) bit-for-bit',
+  );
+  assert.deepEqual(decodeNecromanceSave(encoded), r.s);
+});
+
 

@@ -992,11 +992,133 @@ function requestBoardTilesFor(requests: readonly typeof openingBoardRequests[num
   });
 }
 
+function attachRequestEntryEdges(
+  tiles: readonly AreaBoardTileDefinition[],
+  requests: readonly typeof openingBoardRequests[number][],
+): AreaBoardTileDefinition[] {
+  return tiles.map(tile => {
+    const extraNext: string[] = [];
+    for (const req of requests) {
+      if (req.entryFrom === tile.id && !tile.next.includes(req.tileId) && !extraNext.includes(req.tileId)) {
+        extraNext.push(req.tileId);
+      }
+    }
+    return extraNext.length > 0 ? { ...tile, next: [...tile.next, ...extraNext] } : tile;
+  });
+}
+
+function parseAreaBoardMajor(boardVersion: string): number {
+  const match = /^NB-AREA-BOARD-(\d+)\.0\.0$/.exec(boardVersion);
+  return match ? Number.parseInt(match[1], 10) : 1;
+}
+
+type StandardAreaBoardRuleInput = {
+  readonly id: string;
+  readonly label: string;
+  readonly entrySiteId: string;
+  readonly entryTileId: string;
+  readonly exitTileId: string;
+  readonly bossTileId: string;
+  readonly requiresFact?: string;
+  readonly requiredClues?: number;
+  readonly tiles: Readonly<Record<string, {
+    readonly label: string;
+    readonly siteId: string;
+    readonly row: number;
+    readonly x: number;
+    readonly next: readonly string[];
+    readonly unlockCondition?: AreaBoardUnlockCondition;
+    readonly grantsClue?: string;
+    readonly grantsKey?: string;
+    readonly requiredBattle?: boolean;
+  }>>;
+  readonly events: Partial<Record<string, OpeningDistrictEvent>>;
+  readonly supplies: Partial<Record<string, AreaBoardSupplyRewardRef>>;
+  readonly encounters: AreaBoardDefinition['encounters'];
+};
+
+function buildStandardAreaBoardDefinition(
+  rules: StandardAreaBoardRuleInput,
+  boardVersion: string,
+): AreaBoardDefinition {
+  const targetMajor = parseAreaBoardMajor(boardVersion);
+  const areaRequests = openingBoardRequests.filter(req =>
+    req.areaId === rules.id &&
+    parseAreaBoardMajor(req.boardVersion) <= targetMajor,
+  );
+  const baseTiles: AreaBoardTileDefinition[] = Object.entries(rules.tiles).map(([id, tile]) => {
+    const req = areaRequests.find(r => r.tileId === id || ('treasureTileId' in r && r.treasureTileId === id));
+    const role: AreaBoardTileRole =
+      req ? 'REQUEST' :
+      id === rules.entryTileId ? 'ENTRY' :
+      id === rules.exitTileId ? 'EXIT' :
+      id === rules.bossTileId ? 'BOSS' : 'EXPLORATION';
+    const event = toAreaBoardEvent(
+      rules.events[id],
+      rules.supplies[id],
+    );
+    return {
+      id,
+      label: tile.label,
+      role,
+      siteId: tile.siteId,
+      row: tile.row,
+      x: tile.x,
+      next: [...tile.next],
+      ...(req ? { unlockCondition: { kind: 'REQUEST' as const, requestId: req.id } } : (tile.unlockCondition ? { unlockCondition: tile.unlockCondition } : {})),
+      ...(tile.grantsClue ? { grantsClue: tile.grantsClue } : {}),
+      ...(tile.grantsKey ? { grantsKey: tile.grantsKey } : {}),
+      ...(tile.requiredBattle ? { requiredBattle: true } : {}),
+      ...(event ? { event } : {}),
+    } satisfies AreaBoardTileDefinition;
+  });
+  const existingTileIds = new Set(baseTiles.map(t => t.id));
+  const missingRequestTiles = requestBoardTilesFor(areaRequests).filter(t => !existingTileIds.has(t.id));
+  return {
+    areaId: rules.id,
+    boardVersion,
+    label: rules.label,
+    depth: 1,
+    entrySiteId: rules.entrySiteId,
+    ...(rules.requiresFact !== undefined ? { requiresFact: rules.requiresFact } : {}),
+    requiredClues: rules.requiredClues ?? 0,
+    bossDefeatReturnsToExit: true,
+    tiles: attachRequestEntryEdges([...baseTiles, ...missingRequestTiles], areaRequests),
+    encounters: rules.encounters,
+  };
+}
+
 function buildCollapsedRoadBoardDefinition(boardVersion: string): AreaBoardDefinition {
+  const targetMajor = parseAreaBoardMajor(boardVersion);
   const areaRequests = openingBoardRequests.filter(req =>
     req.areaId === 'COLLAPSED_ROAD' &&
-    (boardVersion === NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION || req.boardVersion === NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION),
+    parseAreaBoardMajor(req.boardVersion) <= targetMajor,
   );
+  const baseTiles: AreaBoardTileDefinition[] = Object.entries(necromanceOpeningBoardRules.tiles).map(([id, tile]) => {
+    const role: AreaBoardTileRole =
+      id === 'entry' ? 'ENTRY' : id === 'exit' ? 'EXIT' : id === 'deepest' ? 'BOSS' : 'EXPLORATION';
+    const event = id === 'wolf'
+      ? { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_FIRST' }
+      : id === 'deepest'
+        ? { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_GUARDIAN' }
+        : toAreaBoardEvent(
+            (necromanceDistrictDiscoveryRules.events as Partial<Record<string, OpeningDistrictEvent>>)[id],
+            (necromanceDistrictDiscoveryRules.supplies as Partial<Record<string, AreaBoardSupplyRewardRef>>)[id],
+          );
+    return {
+      id,
+      label: tile.label,
+      role,
+      siteId: tile.siteId,
+      row: tile.row,
+      x: tile.x,
+      next: [...tile.next] as string[],
+      ...(id === 'deepest' ? { unlockCondition: { kind: 'CLUES' as const, count: necromanceOpeningBoardRules.requiredClues } } : {}),
+      ...('clue' in tile && tile.clue ? { grantsClue: tile.clue } : {}),
+      ...(id === 'wolf' ? { requiredBattle: true } : {}),
+      ...(event ? { event } : {}),
+    } satisfies AreaBoardTileDefinition;
+  });
   return {
     areaId: 'COLLAPSED_ROAD',
     boardVersion,
@@ -1005,38 +1127,7 @@ function buildCollapsedRoadBoardDefinition(boardVersion: string): AreaBoardDefin
     entrySiteId: 'D1_ENTRY',
     requiredClues: necromanceOpeningBoardRules.requiredClues,
     bossDefeatReturnsToExit: true,
-    tiles: [
-      ...Object.entries(necromanceOpeningBoardRules.tiles).map(([id, tile]) => {
-        const role: AreaBoardTileRole =
-          id === 'entry' ? 'ENTRY' : id === 'exit' ? 'EXIT' : id === 'deepest' ? 'BOSS' : 'EXPLORATION';
-        const event = id === 'wolf'
-          ? { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_FIRST' }
-          : id === 'deepest'
-            ? { kind: 'BATTLE' as const, encounterId: 'NBO_ENCOUNTER_GUARDIAN' }
-            : toAreaBoardEvent(
-                (necromanceDistrictDiscoveryRules.events as Partial<Record<string, OpeningDistrictEvent>>)[id],
-                (necromanceDistrictDiscoveryRules.supplies as Partial<Record<string, AreaBoardSupplyRewardRef>>)[id],
-              );
-        const next = [...tile.next] as string[];
-        for (const req of areaRequests) {
-          if (req.entryFrom === id) next.push(req.tileId);
-        }
-        return {
-          id,
-          label: tile.label,
-          role,
-          siteId: tile.siteId,
-          row: tile.row,
-          x: tile.x,
-          next,
-          ...(id === 'deepest' ? { unlockCondition: { kind: 'CLUES' as const, count: necromanceOpeningBoardRules.requiredClues } } : {}),
-          ...('clue' in tile && tile.clue ? { grantsClue: tile.clue } : {}),
-          ...(id === 'wolf' ? { requiredBattle: true } : {}),
-          ...(event ? { event } : {}),
-        } satisfies AreaBoardTileDefinition;
-      }),
-      ...requestBoardTilesFor(areaRequests),
-    ],
+    tiles: attachRequestEntryEdges([...baseTiles, ...requestBoardTilesFor(areaRequests)], areaRequests),
   };
 }
 
@@ -1114,47 +1205,10 @@ export const necromanceOldSluiceBoardDefinitionV2: AreaBoardDefinition = {
   encounters: necromanceOldSluiceAreaRulesV2.encounters,
 };
 
-const oldSluiceV3Requests = openingBoardRequests.filter(req => req.areaId === 'OLD_SLUICE');
-
-export const necromanceOldSluiceBoardDefinitionV3: AreaBoardDefinition = {
-  areaId: necromanceOldSluiceAreaRulesV3.id,
-  boardVersion: NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
-  label: necromanceOldSluiceAreaRulesV3.label,
-  depth: 1,
-  entrySiteId: necromanceOldSluiceAreaRulesV3.entrySiteId,
-  requiresFact: necromanceOldSluiceAreaRulesV3.requiresFact,
-  requiredClues: 0,
-  bossDefeatReturnsToExit: true,
-  tiles: [
-    ...Object.entries(necromanceOldSluiceAreaRulesV3.tiles).map(([id, tile]) => {
-      const role: AreaBoardTileRole =
-        id === necromanceOldSluiceAreaRulesV3.entryTileId ? 'ENTRY' :
-        id === necromanceOldSluiceAreaRulesV3.exitTileId ? 'EXIT' :
-        id === necromanceOldSluiceAreaRulesV3.bossTileId ? 'BOSS' : 'EXPLORATION';
-      const event = toAreaBoardEvent(
-        (necromanceOldSluiceAreaRulesV3.events as Partial<Record<string, OpeningDistrictEvent>>)[id],
-        (necromanceOldSluiceAreaRulesV3.supplies as Partial<Record<string, AreaBoardSupplyRewardRef>>)[id],
-      );
-      const next = [...tile.next] as string[];
-      for (const req of oldSluiceV3Requests) {
-        if (req.entryFrom === id) next.push(req.tileId);
-      }
-      return {
-        id,
-        label: tile.label,
-        role,
-        siteId: tile.siteId,
-        row: tile.row,
-        x: tile.x,
-        next,
-        ...('requiredBattle' in tile && tile.requiredBattle ? { requiredBattle: true } : {}),
-        ...(event ? { event } : {}),
-      } satisfies AreaBoardTileDefinition;
-    }),
-    ...requestBoardTilesFor(oldSluiceV3Requests),
-  ],
-  encounters: necromanceOldSluiceAreaRulesV3.encounters,
-};
+export const necromanceOldSluiceBoardDefinitionV3: AreaBoardDefinition = buildStandardAreaBoardDefinition(
+  necromanceOldSluiceAreaRulesV3,
+  NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
+);
 
 export const necromanceOldTownGuardhouseBoardDefinition: AreaBoardDefinition = {
   areaId: necromanceOldTownGuardhouseAreaRules.id,

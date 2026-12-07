@@ -38,6 +38,8 @@ test('unregistered source files are refused instead of silently joining a direct
 test('unregistered canonical documents and changed pinned fixtures are refused', async () => fixture(async dir => {
   const p = resolve(dir, 'docs/specs/necromance_unregistered.json'); await writeFile(p, '{}\n');
   await rejects(() => preflight(dir), 'UNREGISTERED_CANONICAL_DOCUMENT'); await rm(p);
+  const s = resolve(dir, 'scripts/create-necromance-unregistered.mjs'); await writeFile(s, 'export {};\n');
+  await rejects(() => preflight(dir), 'UNREGISTERED_BUILD_INPUT'); await rm(s);
   await writeFile(resolve(dir, registry.compatibilityFixtures[0].path), '{}\n');
   await rejects(() => preflight(dir), 'PINNED_INPUT_CHANGED');
 }));
