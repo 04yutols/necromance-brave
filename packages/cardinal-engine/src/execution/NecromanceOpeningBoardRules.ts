@@ -48,6 +48,9 @@ export type OldTownGuardhouseTileId =
   | 'guardhouse_front'
   | 'guardhouse_exit'
   | 'guardhouse_boss';
+export type OldTownGuardhouseV2TileId = OldTownGuardhouseTileId | "guardhouse_side_path" | "guardhouse_side_treasure";
+export type OldTownGuardhouseV3TileId = OldTownGuardhouseV2TileId | "guardhouse_elite_lair";
+export type OldTownGuardhouseAnyTileId = OldTownGuardhouseTileId | OldTownGuardhouseV2TileId | OldTownGuardhouseV3TileId;
 export type BellTowerRuinsTileId =
   | 'c_entry'
   | 'c_approach'
@@ -66,6 +69,8 @@ export type BellTowerRuinsTileId =
   | 'c_top_front'
   | 'c_exit'
   | 'c_boss';
+export type BellTowerRuinsV2TileId = BellTowerRuinsTileId | "bell_side_path" | "bell_side_treasure";
+export type BellTowerRuinsAnyTileId = BellTowerRuinsTileId | BellTowerRuinsV2TileId;
 export type CollapsedBarracksTileId =
   | 'barracks_entry'
   | 'barracks_survey'
@@ -123,9 +128,17 @@ export type OldSluiceBoardVersion =
   | typeof NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION
   | typeof NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION;
 export const NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
-export type OldTownGuardhouseBoardVersion = typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
+export const NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION = "NB-AREA-BOARD-2.0.0" as const;
+export const NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION = "NB-AREA-BOARD-3.0.0" as const;
+export type OldTownGuardhouseBoardVersion =
+  | typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION
+  | typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION
+  | typeof NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION;
 export const NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
-export type BellTowerRuinsBoardVersion = typeof NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
+export const NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION = "NB-AREA-BOARD-2.0.0" as const;
+export type BellTowerRuinsBoardVersion =
+  | typeof NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION
+  | typeof NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION;
 export const NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
 export type CollapsedBarracksBoardVersion = typeof NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
 export const NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION = 'NB-AREA-BOARD-1.0.0' as const;
@@ -156,7 +169,8 @@ type EncounterId =
   | 'ENC_OSSUARY_DIRECT_SHELL'
   | 'ENC_OSSUARY_WARD_WISP'
   | 'ENC_OSSUARY_BOSS'
-  | 'ENC_EXECUTION_HALL_BOSS';
+  | 'ENC_EXECUTION_HALL_BOSS'
+  | "NBO_ENCOUNTER_GUARDHOUSE_ELITE";
 type BoardEvent = { kind: 'BATTLE'; encounterId: EncounterId } |
   { kind: 'TALK' | 'RECORD' | 'SUPPLIES'; label: string };
 type DistrictEvent = BoardEvent | { kind: 'RECOVERY' | 'QUIET'; label: string };
@@ -329,6 +343,82 @@ export const necromanceSluiceSidepathRules = {
   completionText: '旧水門跡の横道の奥で研究残滓を回収し、調査を終えた。',
 } as const;
 
+export const necromanceGuardhouseSidepath1Rules = {
+  id: "NBQ_GUARDHOUSE_SIDEPATH_1",
+  areaId: "OLD_TOWN_GUARDHOUSE" as const,
+  boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION,
+  kind: "SIDEPATH" as const,
+  title: "旧市街の番所の横道調査",
+  recommendedLevel: 6,
+  requires: { previousRequest: "NBQ_SLUICE_SIDEPATH_1", minSortie: 2 },
+  entryFrom: "guardhouse_courtyard" as const,
+  tileId: "guardhouse_side_path" as const,
+  tile: { label: "番所の横道", siteId: "D1_SIDE_SHELL" as OpeningSiteId, row: 4, x: 35, next: ["guardhouse_side_treasure"] as readonly OldTownGuardhouseV2TileId[] },
+  treasureTileId: "guardhouse_side_treasure" as const,
+  treasureTile: { label: "隠された手当箱", siteId: "D1_SIDE_SHELL" as OpeningSiteId, row: 5, x: 35, next: ["guardhouse_aid_box"] as readonly OldTownGuardhouseV2TileId[] },
+  supply: { item: "MEDICINE" as const, quantity: 1 },
+  sidePathEvent: { kind: "QUIET" as const, label: "中庭の石垣の陰に崩れた隙間が開いている。奥に手当箱の気配がある。" },
+  treasureEvent: { kind: "SUPPLIES" as const, label: "横道の奥の手当箱から携行薬を回収した。" },
+  rewardXp: 40,
+  brief: "旧市街の番所の中庭に、見過ごされていた横道があるらしい。",
+  objectiveText: "番所の中庭から横道に入り、奥の手当箱を回収する。",
+  completionText: "番所の横道の奥で携行薬を回収し、調査を終えた。",
+} as const;
+
+export const necromanceGuardhouseEliteHunt1Rules = {
+  id: "NBQ_GUARDHOUSE_ELITE_HUNT_1",
+  areaId: "OLD_TOWN_GUARDHOUSE" as const,
+  boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION,
+  kind: "ELITE_HUNT" as const,
+  title: "旧市街の番所の強敵討伐",
+  recommendedLevel: 7,
+  requires: { previousRequest: "NBQ_GUARDHOUSE_SIDEPATH_1" },
+  entryFrom: "guardhouse_stone_bench" as const,
+  tileId: "guardhouse_elite_lair" as const,
+  tile: { label: "番所の抜け穴", siteId: "D1_SIDE_SHELL" as OpeningSiteId, row: 5, x: 65, next: ["guardhouse_front"] as readonly OldTownGuardhouseV3TileId[] },
+  encounter: {
+    id: "NBO_ENCOUNTER_GUARDHOUSE_ELITE",
+    label: "番所の骸骨剣士長",
+    level: 3,
+    siteId: "D1_SIDE_SHELL" as OpeningSiteId,
+    speciesId: "NRS_SKELETON",
+    rank: "ELITE" as const,
+    origin: "ECOLOGICAL_MONSTER" as const,
+    eventId: null,
+    once: false,
+    requires: ["NBO_FIRST_LOOP_RETURNED"] as readonly string[],
+    objective: "DEFEAT" as const,
+    hazard: "NONE" as const,
+  },
+  combat: { hpBps: 63000, attackBps: 17900, firstAttackWindup: true },
+  rewardXp: 80,
+  brief: "番所の石の腰掛けの奥に、ひときわ強い骸骨剣士が潜んでいる。",
+  objectiveText: "番所の抜け穴にいる強敵を倒す。",
+  completionText: "番所に潜んでいた強敵の骸骨剣士を討伐した。",
+} as const;
+
+export const necromanceBellTowerSidepath1Rules = {
+  id: "NBQ_BELL_TOWER_SIDEPATH_1",
+  areaId: "BELL_TOWER_RUINS" as const,
+  boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION,
+  kind: "SIDEPATH" as const,
+  title: "鐘楼跡の横道調査",
+  recommendedLevel: 7,
+  requires: { previousRequest: "NBQ_GUARDHOUSE_ELITE_HUNT_1", minSortie: 2 },
+  entryFrom: "c_front_store" as const,
+  tileId: "bell_side_path" as const,
+  tile: { label: "物置の裏手", siteId: "D1_SIDE_WISP" as OpeningSiteId, row: 8, x: 18, next: ["bell_side_treasure"] as readonly BellTowerRuinsV2TileId[] },
+  treasureTileId: "bell_side_treasure" as const,
+  treasureTile: { label: "鐘楼の古箱", siteId: "D1_SIDE_WISP" as OpeningSiteId, row: 9, x: 18, next: ["c_exit", "c_boss"] as readonly BellTowerRuinsV2TileId[] },
+  supply: { item: "REMNANT" as const, quantity: 1 },
+  sidePathEvent: { kind: "QUIET" as const, label: "表の物置の裏に崩れた隙間が開いている。奥に古い箱の気配がある。" },
+  treasureEvent: { kind: "SUPPLIES" as const, label: "横道の奥の古箱から研究残滓を回収した。" },
+  rewardXp: 50,
+  brief: "鐘楼跡の表の物置の裏に、奥へ抜ける古い横道が隠されているらしい。",
+  objectiveText: "表の物置から横道に入り、奥の残滓を回収する。",
+  completionText: "鐘楼跡の横道の奥で研究残滓を回収し、調査を終えた。",
+} as const;
+
 export const openingBoardRequests = [
   { ...necromanceOpeningRequestRules, areaId: 'COLLAPSED_ROAD' as const, boardVersion: NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION,
     recommendedLevel: 2,
@@ -340,6 +430,9 @@ export const openingBoardRequests = [
   necromanceSluiceEliteHuntRules,
   necromanceRoadEliteHuntRules,
   necromanceSluiceSidepathRules,
+  necromanceGuardhouseSidepath1Rules,
+  necromanceGuardhouseEliteHunt1Rules,
+  necromanceBellTowerSidepath1Rules,
 ] as const;
 export type OpeningBoardRequest = typeof openingBoardRequests[number];
 export type BossGuardTuning = {
@@ -594,6 +687,53 @@ export const necromanceOldTownGuardhouseAreaRules = {
   },
 } as const;
 
+export const necromanceOldTownGuardhouseAreaRulesV2 = {
+  ...necromanceOldTownGuardhouseAreaRules,
+  boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION,
+  tiles: {
+    ...necromanceOldTownGuardhouseAreaRules.tiles,
+    guardhouse_courtyard: {
+      ...necromanceOldTownGuardhouseAreaRules.tiles.guardhouse_courtyard,
+      next: [...necromanceOldTownGuardhouseAreaRules.tiles.guardhouse_courtyard.next, necromanceGuardhouseSidepath1Rules.tileId] as readonly OldTownGuardhouseV2TileId[],
+    },
+    [necromanceGuardhouseSidepath1Rules.tileId]: necromanceGuardhouseSidepath1Rules.tile,
+    [necromanceGuardhouseSidepath1Rules.treasureTileId]: necromanceGuardhouseSidepath1Rules.treasureTile,
+  } satisfies Record<OldTownGuardhouseV2TileId, Omit<OldTownGuardhouseTile, 'next'> & { readonly next: readonly OldTownGuardhouseV2TileId[] }>,
+  events: {
+    ...necromanceOldTownGuardhouseAreaRules.events,
+    [necromanceGuardhouseSidepath1Rules.tileId]: necromanceGuardhouseSidepath1Rules.sidePathEvent,
+    [necromanceGuardhouseSidepath1Rules.treasureTileId]: necromanceGuardhouseSidepath1Rules.treasureEvent,
+  } satisfies Partial<Record<OldTownGuardhouseV2TileId, DistrictEvent>>,
+  supplies: {
+    ...necromanceOldTownGuardhouseAreaRules.supplies,
+    [necromanceGuardhouseSidepath1Rules.treasureTileId]: necromanceGuardhouseSidepath1Rules.supply,
+  } as const,
+} as const;
+
+export const necromanceOldTownGuardhouseAreaRulesV3 = {
+  ...necromanceOldTownGuardhouseAreaRulesV2,
+  boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION,
+  tiles: {
+    ...necromanceOldTownGuardhouseAreaRulesV2.tiles,
+    guardhouse_stone_bench: {
+      ...necromanceOldTownGuardhouseAreaRulesV2.tiles.guardhouse_stone_bench,
+      next: [...necromanceOldTownGuardhouseAreaRulesV2.tiles.guardhouse_stone_bench.next, necromanceGuardhouseEliteHunt1Rules.tileId] as readonly OldTownGuardhouseV3TileId[],
+    },
+    [necromanceGuardhouseEliteHunt1Rules.tileId]: necromanceGuardhouseEliteHunt1Rules.tile,
+  } satisfies Record<OldTownGuardhouseV3TileId, Omit<OldTownGuardhouseTile, 'next'> & { readonly next: readonly OldTownGuardhouseV3TileId[] }>,
+  events: {
+    ...necromanceOldTownGuardhouseAreaRulesV2.events,
+    [necromanceGuardhouseEliteHunt1Rules.tileId]: { kind: 'BATTLE' as const, encounterId: necromanceGuardhouseEliteHunt1Rules.encounter.id },
+  } satisfies Partial<Record<OldTownGuardhouseV3TileId, DistrictEvent>>,
+  encounters: {
+    ...necromanceOldTownGuardhouseAreaRulesV2.encounters,
+    [necromanceGuardhouseEliteHunt1Rules.encounter.id]: {
+      ...necromanceGuardhouseEliteHunt1Rules.encounter,
+      combat: necromanceGuardhouseEliteHunt1Rules.combat,
+    },
+  },
+} as const;
+
 export const isCollapsedRoadBoardVersion = (value: unknown): value is CollapsedRoadBoardVersion =>
   value === NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION || value === NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION;
 
@@ -608,9 +748,13 @@ export function oldSluiceAreaRulesFor(boardVersion: OldSluiceBoardVersion) {
 }
 
 export const isOldTownGuardhouseBoardVersion = (value: unknown): value is OldTownGuardhouseBoardVersion =>
-  value === NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
+  value === NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION ||
+  value === NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION ||
+  value === NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION;
 
-export function oldTownGuardhouseAreaRulesFor(_boardVersion: OldTownGuardhouseBoardVersion) {
+export function oldTownGuardhouseAreaRulesFor(boardVersion: OldTownGuardhouseBoardVersion) {
+  if (boardVersion === NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION) return necromanceOldTownGuardhouseAreaRulesV3;
+  if (boardVersion === NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION) return necromanceOldTownGuardhouseAreaRulesV2;
   return necromanceOldTownGuardhouseAreaRules;
 }
 
@@ -619,7 +763,7 @@ export function isOldSluiceEncounterId(id: string): boolean {
 }
 
 export function isOldTownGuardhouseEncounterId(id: string): boolean {
-  return Object.hasOwn(necromanceOldTownGuardhouseAreaRules.encounters, id);
+  return Object.hasOwn(necromanceOldTownGuardhouseAreaRulesV3.encounters, id);
 }
 
 export const NECROMANCE_BELL_TOWER_MIDBOSS_VERSION = 'NB-TRIAL-BELL-MIDBOSS-1.0.0' as const;
@@ -753,15 +897,40 @@ export const necromanceBellTowerRuinsAreaRules = {
   },
 } as const;
 
-export const isBellTowerRuinsBoardVersion = (value: unknown): value is BellTowerRuinsBoardVersion =>
-  value === NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
+export const necromanceBellTowerRuinsAreaRulesV2 = {
+  ...necromanceBellTowerRuinsAreaRules,
+  boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION,
+  tiles: {
+    ...necromanceBellTowerRuinsAreaRules.tiles,
+    c_front_store: {
+      ...necromanceBellTowerRuinsAreaRules.tiles.c_front_store,
+      next: [...necromanceBellTowerRuinsAreaRules.tiles.c_front_store.next, necromanceBellTowerSidepath1Rules.tileId] as readonly BellTowerRuinsV2TileId[],
+    },
+    [necromanceBellTowerSidepath1Rules.tileId]: necromanceBellTowerSidepath1Rules.tile,
+    [necromanceBellTowerSidepath1Rules.treasureTileId]: necromanceBellTowerSidepath1Rules.treasureTile,
+  } satisfies Record<BellTowerRuinsV2TileId, Omit<BellTowerRuinsTile, 'next'> & { readonly next: readonly BellTowerRuinsV2TileId[] }>,
+  events: {
+    ...necromanceBellTowerRuinsAreaRules.events,
+    [necromanceBellTowerSidepath1Rules.tileId]: necromanceBellTowerSidepath1Rules.sidePathEvent,
+    [necromanceBellTowerSidepath1Rules.treasureTileId]: necromanceBellTowerSidepath1Rules.treasureEvent,
+  } satisfies Partial<Record<BellTowerRuinsV2TileId, DistrictEvent>>,
+  supplies: {
+    ...necromanceBellTowerRuinsAreaRules.supplies,
+    [necromanceBellTowerSidepath1Rules.treasureTileId]: necromanceBellTowerSidepath1Rules.supply,
+  } as const,
+} as const;
 
-export function bellTowerRuinsAreaRulesFor(_boardVersion: BellTowerRuinsBoardVersion) {
+export const isBellTowerRuinsBoardVersion = (value: unknown): value is BellTowerRuinsBoardVersion =>
+  value === NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION ||
+  value === NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION;
+
+export function bellTowerRuinsAreaRulesFor(boardVersion: BellTowerRuinsBoardVersion) {
+  if (boardVersion === NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION) return necromanceBellTowerRuinsAreaRulesV2;
   return necromanceBellTowerRuinsAreaRules;
 }
 
 export function isBellTowerRuinsEncounterId(id: string): boolean {
-  return Object.hasOwn(necromanceBellTowerRuinsAreaRules.encounters, id);
+  return Object.hasOwn(necromanceBellTowerRuinsAreaRulesV2.encounters, id);
 }
 
 type CollapsedBarracksTile = {

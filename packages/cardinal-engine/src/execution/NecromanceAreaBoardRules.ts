@@ -23,6 +23,12 @@ import {
   necromanceOpeningBoardRules,
   openingBoardRequests,
   openingEncounterDefinition,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION,
+  necromanceOldTownGuardhouseAreaRulesV2,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION,
+  necromanceOldTownGuardhouseAreaRulesV3,
+  NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION,
+  necromanceBellTowerRuinsAreaRulesV2,
 } from './NecromanceOpeningBoardRules.js';
 import type { OpeningDistrictEvent } from './NecromanceOpeningBoardRules.js';
 
@@ -1383,6 +1389,21 @@ export const necromanceExecutionHallBoardDefinition: AreaBoardDefinition = {
   encounters: necromanceExecutionHallAreaRules.encounters,
 };
 
+export const necromanceOldTownGuardhouseBoardDefinitionV2: AreaBoardDefinition = buildStandardAreaBoardDefinition(
+  necromanceOldTownGuardhouseAreaRulesV2,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V2_VERSION,
+);
+
+export const necromanceOldTownGuardhouseBoardDefinitionV3: AreaBoardDefinition = buildStandardAreaBoardDefinition(
+  necromanceOldTownGuardhouseAreaRulesV3,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION,
+);
+
+export const necromanceBellTowerRuinsBoardDefinitionV2: AreaBoardDefinition = buildStandardAreaBoardDefinition(
+  necromanceBellTowerRuinsAreaRulesV2,
+  NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION,
+);
+
 export function getRegisteredAreaBoardDefinitions(): readonly AreaBoardDefinition[] {
   return structuredClone([
     necromanceCollapsedRoadBoardDefinition,
@@ -1395,6 +1416,9 @@ export function getRegisteredAreaBoardDefinitions(): readonly AreaBoardDefinitio
     necromanceCollapsedBarracksBoardDefinition,
     necromanceInnerOssuaryBoardDefinition,
     necromanceExecutionHallBoardDefinition,
+    necromanceOldTownGuardhouseBoardDefinitionV2,
+    necromanceOldTownGuardhouseBoardDefinitionV3,
+    necromanceBellTowerRuinsBoardDefinitionV2,
   ]);
 }
 
@@ -1414,6 +1438,9 @@ export function getAreaBoardContractSnapshot() {
       necromanceCollapsedBarracksBoardDefinition,
       necromanceInnerOssuaryBoardDefinition,
       necromanceExecutionHallBoardDefinition,
+      necromanceOldTownGuardhouseBoardDefinitionV2,
+      necromanceOldTownGuardhouseBoardDefinitionV3,
+      necromanceBellTowerRuinsBoardDefinitionV2,
     ],
   });
 }
