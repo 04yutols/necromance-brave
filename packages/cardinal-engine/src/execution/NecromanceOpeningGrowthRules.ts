@@ -350,6 +350,7 @@ export function resolveOpeningGrowth(area: GrowthArea) {
 }
 
 const stage4EliteBattleRewards: Readonly<Record<string, Reward>> = {
+  NBO_ENCOUNTER_GUARDHOUSE_ELITE: route(160, 110),
   NBO_ENCOUNTER_SLUICE_ELITE: route(85, 55),
   NBO_ENCOUNTER_ROAD_ELITE: route(140, 100),
 };

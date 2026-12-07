@@ -2,8 +2,8 @@ import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecr
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceOldSluiceAreaRules,
-  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, necromanceOldTownGuardhouseAreaRules,
-  NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, necromanceBellTowerRuinsAreaRules,
+  NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION, necromanceOldTownGuardhouseAreaRules,
+  NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION, necromanceBellTowerRuinsAreaRules,
   NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, necromanceCollapsedBarracksAreaRules,
   NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, necromanceInnerOssuaryAreaRules,
   NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, necromanceExecutionHallAreaRules,
@@ -271,7 +271,7 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       title: necromanceOldTownGuardhouseAreaRules.label,
       description: '旧水門跡の先にある旧市街の番所。見張り場の戦闘後、消耗に合わせて三つの進路を選べます。',
       label: necromanceOldTownGuardhouseAreaRules.label + 'へ入る',
-      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldTownGuardhouseAreaRules.id, boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION },
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceOldTownGuardhouseAreaRules.id, boardVersion: NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION },
     });
   }
   if (view.location.id === 'B0' && getNecromanceBellTowerRuinsStatus(save).available) {
@@ -280,7 +280,7 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       title: necromanceBellTowerRuinsAreaRules.label,
       description: '旧市街の番所の先にある鐘楼跡。表と裏の経路で鐘の銘板を3枚集めると、頂上の中ボスへ挑めます。',
       label: necromanceBellTowerRuinsAreaRules.label + 'へ入る',
-      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceBellTowerRuinsAreaRules.id, boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION },
+      operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceBellTowerRuinsAreaRules.id, boardVersion: NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION },
     });
   }
   if (view.location.id === 'B0' && getNecromanceCollapsedBarracksStatus(save).available) {
