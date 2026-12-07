@@ -78,6 +78,15 @@ export async function preflight(root, registry = null) {
   }
   const names = (await readdir(resolve(root, r.canonicalDirectory.root))).filter(n => n.startsWith(r.canonicalDirectory.prefix) && /\.(md|json)$/.test(n)).map(n => r.canonicalDirectory.root + '/' + n).sort();
   if (stable(names) !== stable([...r.canonicalDirectory.files].sort())) fail('UNREGISTERED_CANONICAL_DOCUMENT', r.canonicalDirectory.root, 'Canonical documents differ from the explicit allowlist');
+  try {
+    const scriptNames = (await readdir(resolve(root, 'scripts'))).filter(n => /^create-necromance-.*\.mjs$/.test(n)).map(n => 'scripts/' + n).sort();
+    const buildInputSet = new Set(r.buildInputs);
+    for (const scriptPath of scriptNames) {
+      if (!buildInputSet.has(scriptPath)) fail('UNREGISTERED_BUILD_INPUT', scriptPath, 'Authoring CLI script must be registered in buildInputs');
+    }
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
   for (const p of [...r.originals, ...r.compatibilityFixtures]) if (sha(await file(root, p.path)) !== p.sha256) fail('PINNED_INPUT_CHANGED', p.path, 'A preserved original or compatibility fixture changed');
   const paths = [...new Set([REGISTRY_PATH, ...r.documents, ...r.buildInputs, ...r.inventories.flatMap(i => i.files), ...r.components.flatMap(c => c.sourceFiles), ...r.copyGroups.flatMap(g => Object.values(g.copies))])].sort();
   // Generated parent provenance is verified after its producer runs, not during preflight.

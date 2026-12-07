@@ -450,7 +450,7 @@ function formatRewardFull(reward: OpeningRequestView['reward']): string {
 }
 
 function questDestinationId(areaId: OpeningRequestView['areaId']): string {
-  return areaId === 'OLD_SLUICE' ? 'OLD_SLUICE' : 'D1_ENTRY';
+  return areaId === 'COLLAPSED_ROAD' ? 'D1_ENTRY' : areaId;
 }
 
 function questChainStatusText(link: NonNullable<NonNullable<OpeningRequestView['chain']>['next']>): string {
@@ -955,8 +955,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
 
   const allMapRequests = getNecromanceOpeningRequests(save);
   const questBadgeForArea = (destId: string): 'AVAILABLE' | 'ACCEPTED' | undefined => {
-    const areaId = destId === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destId === 'OLD_SLUICE' ? 'OLD_SLUICE' : undefined;
-    if (!areaId) return undefined;
+    const areaId = destId === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destId;
     const areaReqs = allMapRequests.filter(request => request.areaId === areaId && (request.status === 'AVAILABLE' || request.status === 'ACCEPTED'));
     if (areaReqs.some(request => request.status === 'AVAILABLE')) return 'AVAILABLE';
     if (areaReqs.some(request => request.status === 'ACCEPTED')) return 'ACCEPTED';
@@ -976,7 +975,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     questBadge: questBadgeForArea(destination.id),
   }));
   const destination = pins.find(pin => pin.id === selected?.id);
-  const destinationAreaId = destination?.id === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destination?.id === 'OLD_SLUICE' ? 'OLD_SLUICE' : undefined;
+  const destinationAreaId = destination ? (destination.id === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destination.id) : undefined;
   const requests = destinationAreaId
     ? [
       ...allMapRequests.filter(request => request.status === 'ACCEPTED' && request.areaId === destinationAreaId),

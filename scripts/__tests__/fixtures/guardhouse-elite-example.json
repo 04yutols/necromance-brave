@@ -1,0 +1,52 @@
+{
+  "id": "NBQ_GUARDHOUSE_ELITE_EXAMPLE_1",
+  "areaId": "OLD_TOWN_GUARDHOUSE",
+  "boardVersion": "NB-AREA-BOARD-2.0.0",
+  "kind": "ELITE_HUNT",
+  "title": "旧市街の番所の強敵討伐",
+  "recommendedLevel": 7,
+  "requires": {
+    "previousRequest": "NBQ_SLUICE_SIDEPATH_1",
+    "minSortie": 3
+  },
+  "entryFrom": "guardhouse_aid_box",
+  "tileId": "guardhouse_elite_post",
+  "tile": {
+    "label": "古びた詰所跡",
+    "siteId": "D1_SIDE_SHELL",
+    "row": 6,
+    "x": 34,
+    "next": [
+      "guardhouse_exit"
+    ]
+  },
+  "encounter": {
+    "id": "NBO_ENCOUNTER_GUARDHOUSE_ELITE_EXAMPLE",
+    "label": "番所の剣士長",
+    "level": 4,
+    "siteId": "D1_SIDE_SHELL",
+    "speciesId": "NRS_SKELETON",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE"
+  },
+  "combat": {
+    "hpBps": 92500,
+    "attackBps": 13900,
+    "firstAttackWindup": true
+  },
+  "battleReward": {
+    "first": 150,
+    "repeat": 110
+  },
+  "rewardXp": 100,
+  "brief": "旧市街の番所の手当箱の先にある詰所跡に、歴戦の骸骨剣士が居座っているらしい。",
+  "objectiveText": "古びた詰所跡にいる強敵の骸骨剣士を倒す。",
+  "completionText": "旧市街の番所の詰所跡に居座っていた強敵の骸骨剣士を討伐した。"
+}

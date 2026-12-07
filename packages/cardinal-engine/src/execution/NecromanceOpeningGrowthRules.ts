@@ -372,20 +372,57 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
   throw new RangeError('Unknown opening growth encounter: ' + encounterId);
 }
 
+export interface OpeningGrowthCandidateQuest {
+  readonly areaId: GrowthArea | 'EXECUTION_HALL';
+  readonly requestId: string;
+  readonly completionXp?: number;
+  readonly minSortie?: number;
+  readonly encounterId?: string;
+  readonly battleReward?: Reward;
+  readonly allowExistingEncounter?: boolean;
+}
+
+export interface VerifyOpeningGrowthBudgetsOptions {
+  readonly candidateQuests?: readonly OpeningGrowthCandidateQuest[];
+  readonly extraEncounterIds?: ReadonlySet<string> | readonly string[];
+  readonly extraRequests?: readonly { readonly id: string; readonly encounter?: { readonly id: string } }[];
+}
+
+function insertBeforeTrailingBoss(run: string[], encounterId: string, rewards: Readonly<Record<string, Reward>>) {
+  const lastId = run.at(-1);
+  if (lastId && rewards[lastId]?.kind === 'BOSS') {
+    run.splice(run.length - 1, 0, encounterId);
+  } else {
+    run.push(encounterId);
+  }
+}
+
 export function verifyOpeningGrowthBudgets(
   definition: typeof openingGrowthDefinition | typeof openingGrowthRegionEfDefinition | typeof openingGrowthRegionGDefinition = openingGrowthDefinition,
+  options?: VerifyOpeningGrowthBudgetsOptions,
 ) {
   const encounterAreas = new Set<string>();
   const routeIds = new Set<string>();
   const requests = new Set<string>();
+  const extraEncounterIds = new Set<string>(options?.extraEncounterIds ?? []);
+  const allRequests: readonly { readonly id: string; readonly encounter?: { readonly id: string } }[] = [
+    ...openingBoardRequests,
+    ...(options?.extraRequests ?? []),
+  ];
+  const candidateQuests = options?.candidateQuests ?? [];
+  const depth1CapXp = Progression.cumulativeXp(NecromanceRules.levelCap(1));
+
+  let baselineCumulativeAfterF = 0;
+
   const rows = (Object.keys(definition.areas) as GrowthArea[]).map(area => {
-    const config = { ...definition.depth[1], ...definition.regions.OPENING, ...regionEfAreas[area] };
+    const areaDef = (definition.areas as Readonly<Record<GrowthArea, typeof regionEfAreas[GrowthArea]>>)[area] ?? regionEfAreas[area];
+    const config = { ...definition.depth[1], ...definition.regions.OPENING, ...areaDef };
     if (routeIds.has(config.routeId) || config.runs.length !== config.targetRuns) throw new Error('Invalid opening growth route: ' + area);
     routeIds.add(config.routeId);
-    const rewards: Record<string, Reward> = config.rewards;
+    const rewards: Record<string, Reward> = { ...config.rewards };
     for (const [id, reward] of Object.entries(rewards)) {
-      openingEncounterDefinition(id);
-      const request = openingBoardRequests.find(request => 'encounter' in request && request.encounter.id === id);
+      if (!extraEncounterIds.has(id)) openingEncounterDefinition(id);
+      const request = allRequests.find(req => req.encounter?.id === id);
       if (request?.id !== reward.requestId || (reward.kind === 'REQUEST') !== Boolean(request) ||
           [reward.first, reward.repeat].some(xp => !Number.isSafeInteger(xp) || xp < 0) ||
           (reward.kind === 'REQUEST' && reward.repeat !== 0)) {
@@ -395,42 +432,145 @@ export function verifyOpeningGrowthBudgets(
       encounterAreas.add(id);
       if (reward.requestId) requests.add(reward.requestId);
     }
-    const won = new Set<string>();
-    const runs = config.runs.map((run, index) => run.reduce((sum, id) => {
+
+    // Track baseline area total before optional candidate quest additions
+    const baselineWon = new Set<string>();
+    const baselineTotal = config.runs.reduce((areaSum, run) => areaSum + run.reduce((sum, id) => {
       const reward = rewards[id];
-      if (!reward || (reward.kind === 'REQUEST' && won.has(id)) ||
-          (reward.kind === 'BOSS' && (index !== config.targetRuns - 1 || id !== run.at(-1)))) {
-        throw new Error('Invalid opening growth encounter sequence: ' + id);
-      }
-      const xp = resolveOpeningGrowthReward(id, won.has(id));
-      won.add(id);
+      const xp = reward ? (baselineWon.has(id) ? reward.repeat : reward.first) : 0;
+      baselineWon.add(id);
       return sum + xp;
-    }, 0));
+    }, 0), 0);
+    baselineCumulativeAfterF += baselineTotal;
+
+    const runs: string[][] = config.runs.map(run => [...run]);
+    const completionXpByRun: number[] = Array.from({ length: config.targetRuns }, () => 0);
+    const areaCandidates = candidateQuests.filter(cq => cq.areaId === area);
+
+    for (const cq of areaCandidates) {
+      const completionXp = cq.completionXp ?? 0;
+      if (!Number.isSafeInteger(completionXp) || completionXp < 0 || completionXp > depth1CapXp) {
+        throw new Error('Invalid opening growth completion XP: ' + cq.requestId);
+      }
+      const firstSortieIdx = Math.min(config.targetRuns - 1, Math.max(0, cq.minSortie ?? 0));
+      completionXpByRun[firstSortieIdx] += completionXp;
+
+      if (cq.encounterId !== undefined || cq.battleReward !== undefined) {
+        if (!cq.encounterId || !cq.battleReward) {
+          throw new Error('Candidate quest battle reward requires both encounterId and battleReward: ' + cq.requestId);
+        }
+        const id = cq.encounterId;
+        const reward = cq.battleReward;
+        if (!extraEncounterIds.has(id)) openingEncounterDefinition(id);
+        if ((reward.kind !== 'ROUTE' && reward.kind !== 'REQUEST') ||
+            !Number.isSafeInteger(reward.first) || reward.first < 0 ||
+            !Number.isSafeInteger(reward.repeat) || reward.repeat < 0 ||
+            reward.repeat > reward.first ||
+            reward.first + completionXp > depth1CapXp ||
+            reward.repeat > depth1CapXp ||
+            (reward.kind === 'REQUEST' && (reward.repeat !== 0 || reward.requestId !== cq.requestId)) ||
+            (reward.kind === 'ROUTE' && reward.requestId !== undefined)) {
+          throw new Error('Invalid opening growth reward: ' + id);
+        }
+        const registeredOutside = Object.hasOwn(regionGBossOnlyRewards, id) ||
+          (!cq.allowExistingEncounter && Object.hasOwn(stage4EliteBattleRewards, id));
+        if (encounterAreas.has(id) || registeredOutside || (reward.requestId && requests.has(reward.requestId))) {
+          throw new Error('Duplicate opening growth reward: ' + id);
+        }
+        rewards[id] = reward;
+        encounterAreas.add(id);
+        if (reward.requestId) requests.add(reward.requestId);
+
+        insertBeforeTrailingBoss(runs[firstSortieIdx], id, rewards);
+        if (reward.kind === 'ROUTE' && reward.repeat > 0) {
+          const repeatSortieIdx = Math.min(config.targetRuns - 1, firstSortieIdx + 1);
+          insertBeforeTrailingBoss(runs[repeatSortieIdx], id, rewards);
+        }
+      }
+    }
+
+    const won = new Set<string>();
+    const runTotals = runs.map((run, index) => {
+      const battleSum = run.reduce((sum, id) => {
+        const reward = rewards[id];
+        if (!reward || (reward.kind === 'REQUEST' && won.has(id)) ||
+            (reward.kind === 'BOSS' && (index !== config.targetRuns - 1 || id !== run.at(-1)))) {
+          throw new Error('Invalid opening growth encounter sequence: ' + id);
+        }
+        const xp = won.has(id) ? reward.repeat : reward.first;
+        won.add(id);
+        return sum + xp;
+      }, 0);
+      return battleSum + completionXpByRun[index];
+    });
     const entrance = Progression.cumulativeXp(config.entryLevel);
-    const total = runs.reduce((sum, xp) => sum + xp, 0);
-    const beforeLast = entrance + total - runs.at(-1)!;
+    const total = runTotals.reduce((sum, xp) => sum + xp, 0);
+    const beforeLast = entrance + total - runTotals.at(-1)!;
     const last = entrance + total;
     const next = Progression.cumulativeXp((config.targetLevel ?? config.entryLevel) + 1);
     if (config.targetLevel !== null) {
       const target = Progression.cumulativeXp(config.targetLevel);
-      if (total !== config.budget || !(beforeLast < target && target <= last && last < next)) {
+      if (areaCandidates.length === 0) {
+        if (total !== config.budget || !(beforeLast < target && target <= last && last < next)) {
+          throw new Error('Invalid opening growth budget: ' + area);
+        }
+      } else if (!(target <= last && last < next)) {
         throw new Error('Invalid opening growth budget: ' + area);
       }
-    } else if (last >= next) throw new Error('Bell tower growth exceeds entry level');
-    return { area, routeId: config.routeId, runs, entrance, beforeLast, last };
+    } else if (last >= next) {
+      throw new Error('Bell tower growth exceeds entry level');
+    }
+    return { area, routeId: config.routeId, runs: runTotals, entrance, beforeLast, last };
   });
+
   if ('bossOnlyRewards' in definition && definition.bossOnlyRewards) {
-    const depth1CapXp = Progression.cumulativeXp(NecromanceRules.levelCap(1));
-    const cumulativeAfterF = rows.reduce((sum, row) => sum + row.runs.reduce((a, b) => a + b, 0), 0);
+    let bossRewardFirstTotal = 0;
     for (const [id, reward] of Object.entries(definition.bossOnlyRewards)) {
-      openingEncounterDefinition(id);
+      if (!extraEncounterIds.has(id)) openingEncounterDefinition(id);
       if (encounterAreas.has(id) || reward.kind !== 'BOSS' ||
           !Number.isSafeInteger(reward.first) || reward.first < 0 ||
           !Number.isSafeInteger(reward.repeat) || reward.repeat < 0 ||
-          cumulativeAfterF + reward.first > depth1CapXp) {
+          baselineCumulativeAfterF + reward.first > depth1CapXp) {
         throw new Error('Invalid boss-only opening reward: ' + id);
       }
       encounterAreas.add(id);
+      bossRewardFirstTotal += reward.first;
+    }
+
+    const execCandidates = candidateQuests.filter(cq => cq.areaId === 'EXECUTION_HALL');
+    let execCandidateXp = 0;
+    for (const cq of execCandidates) {
+      const completionXp = cq.completionXp ?? 0;
+      if (!Number.isSafeInteger(completionXp) || completionXp < 0 || completionXp > depth1CapXp) {
+        throw new Error('Invalid opening growth completion XP: ' + cq.requestId);
+      }
+      execCandidateXp += completionXp;
+      if (cq.encounterId !== undefined || cq.battleReward !== undefined) {
+        if (!cq.encounterId || !cq.battleReward) {
+          throw new Error('Candidate quest battle reward requires both encounterId and battleReward: ' + cq.requestId);
+        }
+        const id = cq.encounterId;
+        const reward = cq.battleReward;
+        if (!extraEncounterIds.has(id)) openingEncounterDefinition(id);
+        if ((reward.kind !== 'ROUTE' && reward.kind !== 'REQUEST') ||
+            !Number.isSafeInteger(reward.first) || reward.first < 0 ||
+            !Number.isSafeInteger(reward.repeat) || reward.repeat < 0 ||
+            reward.repeat > reward.first ||
+            (reward.kind === 'REQUEST' && (reward.repeat !== 0 || reward.requestId !== cq.requestId)) ||
+            (reward.kind === 'ROUTE' && reward.requestId !== undefined)) {
+          throw new Error('Invalid opening growth reward: ' + id);
+        }
+        if (encounterAreas.has(id) || (!cq.allowExistingEncounter && Object.hasOwn(stage4EliteBattleRewards, id)) ||
+            (reward.requestId && requests.has(reward.requestId))) {
+          throw new Error('Duplicate opening growth reward: ' + id);
+        }
+        encounterAreas.add(id);
+        if (reward.requestId) requests.add(reward.requestId);
+        execCandidateXp += reward.first + reward.repeat;
+      }
+    }
+    if (execCandidates.length > 0 && baselineCumulativeAfterF + bossRewardFirstTotal + execCandidateXp > depth1CapXp) {
+      throw new Error('Invalid opening growth budget: EXECUTION_HALL');
     }
   }
   return rows;
