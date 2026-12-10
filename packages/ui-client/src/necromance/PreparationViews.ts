@@ -8,6 +8,8 @@ import {
   actorStats18,
 } from '@necromance/core-runtime';
 import {
+  hasNecromanceBattleRedesignStage1,
+  NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
   hasNecromanceEquipmentStage2,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   hasNecromanceEquipmentStage1,
@@ -194,7 +196,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 }
 
 function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
-  return hasNecromanceEquipmentStage2(rulesetVersion)
+  return hasNecromanceBattleRedesignStage1(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION
+    : hasNecromanceEquipmentStage2(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_STAGE2_VERSION
     : hasNecromanceEquipmentStage1(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_STAGE1_VERSION
