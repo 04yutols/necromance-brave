@@ -877,6 +877,16 @@
   100% { filter: none; }
 }
 
+.nb-hit-effect {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  translate: -50% -50%;
+  z-index: 50;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
 /* フローティングダメージポップアップ */
 .nb-damage-pop {
   position: absolute;
@@ -989,7 +999,8 @@
   font-weight: 600;
 }
 
-/* 指示予約を受けている死霊ユニットのオーラ */
+/* 指示予約を受けている死霊・割り込み予約中の主人公ユニットのオーラ */
+.nb-unit[data-art-role="PROTAGONIST"][data-directive="true"],
 .nb-unit[data-art-role="UNDEAD"][data-directive="true"],
 .nb-unit[data-directive-target="true"] {
   filter: drop-shadow(0 0 8px rgba(61, 161, 151, 0.6));
@@ -1209,6 +1220,12 @@
   pointer-events: none;
   border: 1px solid #f0a179;
   border-radius: 40% 40% 14% 14%;
+}
+
+.nb-unit[data-tell="true"][data-tell-weakened="true"]::before {
+  inset: 10px 10px 24px;
+  border-color: #d6a488;
+  opacity: 0.75;
 }
 
 .nb-unit[data-target="true"]::after {

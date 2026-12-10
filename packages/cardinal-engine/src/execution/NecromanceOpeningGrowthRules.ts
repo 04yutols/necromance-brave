@@ -343,6 +343,41 @@ export const openingBalanceEquipmentStage2Definition = {
   },
 } as const;
 
+export const openingBalanceBattleRedesignStage1Definition = {
+  ...openingBalanceEquipmentStage2Definition,
+  version: 'NB-OPENING-BALANCE-1.6.0',
+  bossHpBps: {
+    ...openingBalanceEquipmentStage2Definition.bossHpBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 40000,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 70000,
+    ENC_BARRACKS_BOSS: 50000,
+    ENC_OSSUARY_BOSS: 50000,
+    ENC_EXECUTION_HALL_BOSS: 37000,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceEquipmentStage2Definition.bossAttackBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 13500,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 12000,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 10500,
+    ENC_BARRACKS_BOSS: 21000,
+    ENC_OSSUARY_BOSS: 21500,
+    ENC_EXECUTION_HALL_BOSS: 15000,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceEquipmentStage2Definition.bossDefBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 12000,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 10750,
+    ENC_EXECUTION_HALL_BOSS: 62000,
+  } as Record<string, number>,
+  eliteCombat: {
+    NBO_ENCOUNTER_SLUICE_ELITE: { hpBps: 44500, attackBps: 21250, finalDefBps: 10000 },
+    NBO_ENCOUNTER_ROAD_ELITE: { hpBps: 49000, attackBps: 19500, finalDefBps: 10000 },
+  } as Record<string, { hpBps: number; attackBps: number; finalDefBps: number }>,
+  bossGuard: Object.fromEntries(
+    Object.entries(openingBalanceEquipmentStage2Definition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+  ) as Record<string, BossGuardTuning>,
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {

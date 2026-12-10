@@ -1,4 +1,4 @@
-import { NecromanceAuthoring, NecromanceExecutionRules, NecromanceRules, canonicalJson, sha256 } from '@necromance/cardinal-engine';
+import { NecromanceAuthoring, NecromanceExecutionRules, NecromanceRules, canonicalJson, hasNecromanceBattleRedesignStage1, sha256 } from '@necromance/cardinal-engine';
 import { abilityUnavailable, getNecromanceOpeningProgress } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
@@ -21,7 +21,10 @@ export function projectDisplayBattle(save: NecromanceSave) {
   const actorView = (actor: Participant) => ({ id: actor.id, role: actor.role, name: actorName(actor), nextAt: actor.nextAt, active: actor.id === battle.activeId,
     ...save.inventory.resourcesByOwner[actor.id], maxHp: actor.stats.maxHp, maxSp: actor.stats.maxSp });
   const training = save.progression.training!;
-  const skillIds = ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', ...training.loadout.hero, training.loadout.necromancy, training.loadout.free].filter((id): id is string => id !== null);
+  const basicIds = hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion)
+    ? ['NRA_HERO_ATTACK']
+    : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'];
+  const skillIds = [...basicIds, ...training.loadout.hero, training.loadout.necromancy, training.loadout.free].filter((id): id is string => id !== null);
   const skills = skillIds.map(id => {
     const ability = NecromanceRules.ability(id);
     const targetId = ability.target === 'ENEMY' ? enemy.id : hero.id;

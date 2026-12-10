@@ -43,6 +43,9 @@ for(const [width,height] of [[320,568],[390,844]]){
     const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);
     await expect(cmd(page,'auto')).toHaveCount(0);await expect(cmd(page,'speed')).toHaveCount(0);await expect(cmd(page,'advance')).toHaveCount(0);
     await expect(page.locator('.nb-tableau')).toHaveCount(1);
+    await expect(page.locator('.nb-order li')).toHaveCount(6);
+    await expect(page.locator('.nb-order li[data-repeat]').first()).toBeVisible();
+    await expect(page.locator('[data-art-role="PROTAGONIST"] figcaption [data-status-role="PROTAGONIST"]')).toBeVisible();
     for(let i=0;i<4&&!(await stored(page)).combat!.control!.enemyIntent;i++){
       await dispatch(page,'[data-command="NRA_HERO_DEFEND"]');await hero(page);
     }
@@ -50,7 +53,10 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(page.locator('[data-intent-target]')).toHaveAttribute('data-intent-target',intent.targetId);
     await expect(page.locator('[data-target="true"][data-art-actor]')).toHaveAttribute('data-art-actor',intent.targetId);
     await expect(page.locator('.nb-order [data-enemy-target="true"]')).toHaveAttribute('data-actor-id',intent.targetId);
-    await expect(page.locator('[data-intent]')).toContainText('あと '+(intent.resolveAt-before.combat!.count)+' CTB');
+    await expect(page.locator('[data-intent]')).not.toContainText('CTB');
+    const enemyTurn = page.locator('.nb-order li[data-role="ENEMY"]:not([data-repeat])');
+    await expect(enemyTurn).toHaveAttribute('data-next-at', String(intent.resolveAt));
+    await expect(enemyTurn.locator('.nc-intent-icon')).toBeVisible();
     await expect(page.locator('[data-intent-response]')).toContainText('構えを崩せます');
     await expect(cmd(page,'NRA_BIND')).toContainText('12 SP / 敵');
     const digest=sha256(canonicalJson(before));
@@ -64,7 +70,7 @@ for(const [width,height] of [[320,568],[390,844]]){
       expect(sha256(canonicalJson(await stored(page)))).toBe(digest);
     }
     await panel(page,'skills').click();
-    await expect(page.locator('.nc-battle-sheet')).toContainText('CTB');
+    await expect(page.locator('.nc-battle-sheet')).toContainText('手番の並びを予告');
     await page.screenshot({path:info.outputPath('skill-details.png')});
     await expect(battlefield).toBeInViewport({ratio:1});
     await expect(page.locator('.nc-battle-sheet')).toBeInViewport({ratio:1});
@@ -135,7 +141,7 @@ test('normal battle keeps explicit ally targeting and an optional order on the s
   await page.locator('nav [data-tab="explore"]').click();
   await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
   const before=await stored(page),ally=before.ownership.deployedIds[0];
-  const vitals=page.locator(`[data-art-actor="${ally}"] [data-companion-vitals]`);
+  const vitals=page.locator(`[data-status-actor="${ally}"] [data-companion-vitals]`);
   await expect(vitals).toContainText('HP '+before.inventory.resourcesByOwner[ally].hp);
   await expect(vitals).toContainText('SP '+before.inventory.resourcesByOwner[ally].sp);
   const opener=page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]');
@@ -162,6 +168,16 @@ test('normal battle keeps explicit ally targeting and an optional order on the s
   await select(page,'指示する技').selectOption('NRA_UNDEAD_GUARD');
   await select(page,'指示の対象').selectOption(ally);
   await expect(page.locator('[data-directive-draft]')).toContainText('SPは死霊が実行時に支払う');
+  await page.locator('[data-battle-close]').click();
+  await expect(page.locator('[data-directive-draft]')).toContainText('SPは死霊が実行時に支払う');
+  expect(await stored(page)).toEqual(before);
+  await panel(page,'directive').click();
+  await expect(select(page,'任意指示')).toHaveValue(ally);
+  await expect(select(page,'指示する技')).toHaveValue('NRA_UNDEAD_GUARD');
+  await expect(select(page,'指示の対象')).toHaveValue(ally);
+  await panel(page,'actions').click();
+  await opener.click();
+  await select(page,'技の対象').selectOption(ally);
   await panel(page,'status').click();await select(page,'状態を確認する対象').selectOption(ally);
   await panel(page,'skills').click();await expect(select(page,'技の対象')).toHaveValue(ally);
   await expect(page.locator('[data-battle-targeted]')).toHaveAttribute('data-art-actor',ally);
@@ -222,12 +238,15 @@ test('the portrait field keeps all three acquired undead visible with the live c
   expect(before.ownership.deployedIds).toHaveLength(3);
   const arena = page.locator('.nc-battle-art');
   await expect(arena).toBeInViewport({ratio:1});
-  await expect(page.locator('.nb-order [data-role="ENEMY"]')).toBeInViewport({ratio:1});
+  await expect(page.locator('.nb-order [data-role="ENEMY"]:not([data-repeat])')).toBeInViewport({ratio:1});
   for (const id of before.ownership.deployedIds) {
     const unit = arena.locator(`[data-art-actor="${id}"]`);
     const res = before.inventory.resourcesByOwner[id];
     await expect(unit).toBeInViewport({ratio:1});
-    await expect(unit.locator('[data-companion-vitals]')).toHaveText(`HP ${res.hp} SP ${res.sp}`);
+    const status = page.locator(`[data-status-actor="${id}"]`);
+    await expect(status).toBeInViewport({ratio:1});
+    await expect(status.locator('[data-companion-vitals]')).toHaveText(`HP ${res.hp} SP ${res.sp}`);
+    await expect(status.getByRole('meter')).toHaveCount(2);
   }
   await expect(cmd(page,'NRA_HERO_ATTACK')).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('three-320.png')});
@@ -315,12 +334,14 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
   const rescue = encounter.participants.find(actor => actor.role === 'RESCUE')!.id;
   const enemy = encounter.participants.find(actor => actor.role === 'ENEMY')!.id;
   const ally = page.locator(`[data-art-actor="${rescue}"]`);
-  const separatedRows = () => page.locator('[data-rescue-battle]').evaluate(arena => {
-    const alliesTop = arena.querySelector('.nc-arena-allies')!.getBoundingClientRect().top;
-    return Array.from(arena.querySelectorAll('[data-primary-vitals]')).every(vitals => vitals.getBoundingClientRect().bottom <= alliesTop);
+  const partyBelowArena = () => page.locator('[data-rescue-battle]').evaluate(arena => {
+    const status = arena.nextElementSibling;
+    return Boolean(status?.matches('.nc-party-status') &&
+      arena.getBoundingClientRect().bottom <= status.getBoundingClientRect().top);
   });
   await expect(page.locator('[data-rescue-objective]')).toBeInViewport({ratio:1});
-  await expect(ally.locator('[data-companion-vitals]')).toHaveText('HP '+before.inventory.resourcesByOwner[rescue].hp);
+  await expect(page.locator(`[data-status-actor="${rescue}"] [data-companion-vitals]`))
+    .toHaveText('HP '+before.inventory.resourcesByOwner[rescue].hp);
   await expect(page.locator(`.nb-order [data-actor-id="${rescue}"]`)).toHaveCount(0);
   expect(before.actors.undeadById[first].name).toBe(before.actors.undeadById[second].name);
   await expect(page.locator(`[data-art-actor="${first}"] figcaption`)).toHaveText('#01 '+before.actors.undeadById[first].name);
@@ -346,7 +367,7 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
   await page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]').click();
   await ally.locator('button[data-arena-target]').click();
   await expect(cmd(page,'NRA_HERO_GUARD')).toBeInViewport({ratio:1});
-  expect(await separatedRows()).toBe(true);
+  expect(await partyBelowArena()).toBe(true);
   await page.screenshot({path:info.outputPath('rescue-target-320.png')});
   await page.evaluate(revision => sessionStorage.setItem('rescuePauseRevision', String(revision)), before.revision+1);
   await cmd(page,'NRA_HERO_GUARD').click();
@@ -380,7 +401,7 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
   await page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]').click();
   await ally.locator('button[data-arena-target]').click();
   await expect(cmd(page,'NRA_HERO_GUARD')).toBeInViewport({ratio:1});
-  expect(await separatedRows()).toBe(true);
+  expect(await partyBelowArena()).toBe(true);
   await page.screenshot({path:info.outputPath('rescue-target-with-warning-320.png')});
   await page.locator('[data-battle-close]').click();
   expect(await stored(page)).toEqual(resumed);
@@ -420,7 +441,7 @@ test('retreat preserves the acquired individual and recovers on arrival at base'
     await dispatch(page,'[data-command="NRA_HERO_DEFEND"]');await hero(page);
   }
   const fighting=await stored(page);expect(fighting.actors.undeadById[owned].dispersedExpeditionId).not.toBeNull();
-  const dispersed=page.locator(`[data-art-actor="${owned}"] [data-companion-vitals]`);
+  const dispersed=page.locator(`[data-status-actor="${owned}"] [data-companion-vitals]`);
   await expect(dispersed).toContainText('HP 0');
   await expect(dispersed).toContainText('離散');
   await expect(page.locator(`.nb-order [data-actor-id="${owned}"]`)).toHaveCount(0);

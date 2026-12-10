@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { NECROMANCE_LATEST_EXECUTION_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE, projectNecromanceResults } from '@necromance/core-runtime';
 
 test.use({actionTimeout:15000});
@@ -115,11 +115,11 @@ class VisiblePlayer {
     throw new Error('The visible-input battle did not settle within 100 opportunities.');
   }
   private async heroDecision() {
-    const page = this.page, intent = await page.locator('[data-intent]').innerText();
+    const page = this.page;
     const targetName = (await page.locator('[data-intent-target]').allTextContents())[0];
     if (targetName) {
       await this.click(battleTab(page, '状態'));
-      const canInterrupt = !/敵の中断耐性/.test(await page.locator('[data-battle-detail="status"]').innerText());
+      const canInterrupt = !await page.locator('[data-intent-immune]').isVisible();
       const status = choice(page, '状態を確認する対象');
       const options = await status.locator('option').allTextContents();
       if (targetName !== '主人公' && options.includes(targetName)) await this.select('状態を確認する対象', { label: targetName });
@@ -143,12 +143,10 @@ class VisiblePlayer {
         }
       }
     }
-    const heroSp = Number((await page.locator('[data-art-role="PROTAGONIST"] [data-primary-vitals]').innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');
+    const heroSp = Number((await page.locator('[data-status-role="PROTAGONIST"] [data-primary-vitals]').innerText()).match(/SP\s+(\d+)/)?.[1] ?? '0');
     const heavy = command(page, 'NRA_HERO_BREAK');
     if (heroSp >= 35 && await heavy.isVisible() && await heavy.isEnabled()) { await this.click(heavy); return; }
-    const wait = Number(intent.match(/あと (\d+) CTB/)?.[1]);
-    const defend = targetName === '主人公' && wait <= 18;
-    await this.click(command(page, defend ? 'NRA_HERO_DEFEND' : 'NRA_HERO_ATTACK'));
+    await this.click(command(page, 'NRA_HERO_ATTACK'));
   }
 }
 
@@ -192,7 +190,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(page.locator('[data-start]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
-    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION);
+    expect(initial.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
     expect(initial.receipts.commands).toEqual([]);
     expect(initial.progression.hero.level).toBe(1);
@@ -289,7 +287,7 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     player.section = 'guardian';
     let guardianRecoveries=0;
     await player.explore('board-deepest');
-    const allies = page.locator('[data-art-role="UNDEAD"] [data-companion-vitals]');
+    const allies = page.locator('[data-status-role="UNDEAD"] [data-companion-vitals]');
     await expect(allies).toHaveCount(1);
     for (const vital of await allies.all()) await expect(vital).toContainText(/HP \d+/);
     while(await player.fight(true)==='DEFEAT'){

@@ -1,7 +1,8 @@
-import { necromanceBattleCues } from '@necromance/cardinal-engine';
+import { hasNecromanceBattleRedesignStage1, necromanceBattleRedesignStage1Rules, necromanceBattleCues } from '@necromance/cardinal-engine';
 import type { NecromanceCue } from '@necromance/cardinal-engine';
 import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
-import { HeroSwordPlayback } from './HeroSwordPlayback.js';
+import { HeroSwordPlayback, mapProtagonistSkill } from './HeroSwordPlayback.js';
+import { battleHitEffectUrls } from './art/battleHitEffectData.js';
 
 function committedBattleCues(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
   if (result.revision !== after.revision || result.revision <= before.revision) return [];
@@ -50,6 +51,50 @@ function spawnPopup(parent: HTMLElement | null, cue: NecromanceCue, text: string
   setTimeout(() => { pop.remove(); }, 750);
 }
 
+type HitEffect = keyof typeof battleHitEffectUrls;
+const swordHitEffects = { FIRE_SWEEP: 'fire', THUNDER_THRUST: 'thunder', HEAVY_CLEAVE: 'cleave' } as const;
+const hitSizes = { slash: 1, claw: .78, blunt: .78, heavy: 1.35, fire: 1, thunder: 1, cleave: 1 };
+
+function hitEffect(cue: NecromanceCue, actor: HTMLElement | null): HitEffect | undefined {
+  switch (cue.abilityId) {
+    case 'HEX': return undefined;
+    case 'HEAVY': return 'heavy';
+    case 'NRA_HERO_ATTACK':
+    case 'NRA_WEAPON_APPLICATION':
+    case 'NRA_BONE_STRIKE': return 'slash';
+    case 'NRA_PURSUIT': return 'claw';
+    case 'NRA_UNDEAD_ATTACK': return 'blunt';
+    case 'ENEMY_ATTACK': return actor?.dataset.shape === 'wolf' ? 'claw' : 'blunt';
+    default:
+      return actor?.dataset.artRole === 'PROTAGONIST' && cue.abilityId
+        ? swordHitEffects[mapProtagonistSkill(cue.abilityId)] : undefined;
+  }
+}
+
+function spawnHitEffect(target: HTMLElement, effect: HitEffect, duration: number) {
+  const art = target.querySelector('svg');
+  if (!art) return;
+  const image = document.createElement('img');
+  image.className = 'nb-hit-effect';
+  image.dataset.hitEffect = effect;
+  image.alt = '';
+  image.setAttribute('aria-hidden', 'true');
+  image.src = battleHitEffectUrls[effect];
+  const body = art.getBoundingClientRect();
+  const unit = target.getBoundingClientRect();
+  image.style.left = `${body.left - unit.left + body.width / 2}px`;
+  image.style.top = `${body.top - unit.top + body.height / 2}px`;
+  image.style.width = `${Math.min(art.clientWidth, art.clientHeight) * hitSizes[effect]}px`;
+  target.append(image);
+  const animation = image.animate([
+    { opacity: 1, scale: '1.14', offset: 0 },
+    { opacity: 1, scale: '1', offset: 24 / duration },
+    { opacity: .92, scale: '.98', offset: (effect === 'heavy' ? 96 : 90) / duration, easing: 'ease-out' },
+    { opacity: 0, scale: '.58' },
+  ], duration);
+  animation.onfinish = animation.oncancel = () => image.remove();
+}
+
 export class BattlePlayback {
   cues: NecromanceCue[] = [];
   motion = true;
@@ -57,20 +102,37 @@ export class BattlePlayback {
   haptics = false;
   private context?: AudioContext;
   private readonly sword = new HeroSwordPlayback();
-  private mitigation?: { eventId: string; amount: number };
+  private mitigation?: { eventId: string; amount: number; capped: boolean };
+  private preloadedHitEffects?: HTMLImageElement[];
+  private hitEffectUntil = 0;
+
+  get hitEffectRemaining() {
+    return Math.max(0, this.hitEffectUntil - performance.now());
+  }
 
   record(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
+    this.hitEffectUntil = 0;
     this.cues = committedBattleCues(before, after, result);
     this.mitigation = undefined;
     const hits = this.cues.filter(cue => cue.kind === 'hit');
     if (hits.length !== 1 || before.combat?.encounterId !== after.combat?.encounterId) return;
     const prevented = (after.combat?.control?.metrics.prevented ?? 0) - (before.combat?.control?.metrics.prevented ?? 0);
-    if (prevented > 0) this.mitigation = { eventId: hits[0].eventId, amount: prevented };
+    if (prevented <= 0) return;
+    const [hit] = hits;
+    const target = after.combat?.participants.find(actor => actor.id === hit.targetId);
+    const targetHp = target ? after.inventory.resourcesByOwner[target.id]?.hp ?? 0 : 0;
+    const capBps = hit.abilityId === 'HEAVY' ? necromanceBattleRedesignStage1Rules.guardAbsorbCapHeavyBps :
+      necromanceBattleRedesignStage1Rules.guardAbsorbCapBps;
+    // A lethal hit reports HP lost, so only surviving targets reveal the full incoming damage.
+    const capped = hasNecromanceBattleRedesignStage1(after.rules.rulesetVersion) &&
+      target?.role !== 'ENEMY' && targetHp > 0 && hit.damage !== undefined &&
+      prevented === Math.floor((hit.damage + prevented) * capBps / 10000);
+    this.mitigation = { eventId: hit.eventId, amount: prevented, capped };
   }
 
   description(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string, intentLabel?: string) {
     const prevented = this.preventedAt(cue);
-    return describeBattleCue(cue, actor, ability, intentLabel) + (prevented ? ` / 防護で ${prevented} 軽減` : '');
+    return describeBattleCue(cue, actor, ability, intentLabel) + (prevented ? ` / 防護で ${prevented} 軽減${this.mitigation?.capped ? '（上限）' : ''}` : '');
   }
 
   private preventedAt(cue: NecromanceCue) {
@@ -88,6 +150,14 @@ export class BattlePlayback {
   }
 
   attachSword(root: HTMLElement, save: NecromanceSave) {
+    if (hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion) && this.showMotion) {
+      this.preloadedHitEffects ??= Object.values(battleHitEffectUrls).map(src => {
+        const image = new Image();
+        image.src = src;
+        void image.decode().catch(() => {});
+        return image;
+      });
+    }
     this.sword.attach(root, save);
   }
 
@@ -96,6 +166,12 @@ export class BattlePlayback {
   canPlaySword(save: NecromanceSave) {
     const cue = this.cue;
     return !!cue && this.showMotion && !document.hidden && this.sword.canPlay(save, cue);
+  }
+
+  canPresentHit(save: NecromanceSave) {
+    return this.canPlaySword(save) || (this.showMotion && !document.hidden &&
+      this.cue?.kind === 'hit' && this.cue.abilityId !== 'HEX' &&
+      hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion));
   }
 
   set(key: string, value: boolean) {
@@ -118,14 +194,30 @@ export class BattlePlayback {
     const tableau = root.querySelector('.nb-tableau');
     const unitFor = (id: string | null) => id ? tableau?.querySelector<HTMLElement>(`[data-art-actor="${CSS.escape(id)}"]`) ?? null : null;
     const actor = unitFor(cue.actorId), target = unitFor(cue.targetId);
+    const stage1Hit = cue.abilityId !== 'HEX' && save && hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion);
+    const finish = complete && (() => {
+      const remaining = this.hitEffectRemaining;
+      if (remaining > 0) setTimeout(complete, remaining);
+      else complete();
+    });
     const contact = () => {
       if (tableau?.isConnected && this.showMotion && cue.kind === 'hit' && cue.damage !== undefined) {
+        if (stage1Hit && target) {
+          const effect = hitEffect(cue, actor);
+          if (effect) {
+            const duration = effect === 'heavy' ? 450 : 290;
+            this.hitEffectUntil = performance.now() + duration;
+            tableau.setAttribute('data-stage1-impact', '');
+            spawnHitEffect(target, effect, duration);
+          }
+          this.sword.flash(target);
+        }
         const prevented = this.preventedAt(cue);
         spawnPopup(target, cue, `−${cue.damage}` + (prevented ? ` / 防護 ${prevented}` : ''), prevented ? 'nb-pop-blocked' : undefined);
       }
       if (!tableau || tableau.isConnected) this.feedback(cue, save);
     };
-    if (save && this.canPlaySword(save) && this.sword.play(cue, contact, complete)) return;
+    if (save && this.canPlaySword(save) && this.sword.play(cue, contact, finish)) return;
 
     if (this.showMotion) {
       const direction = actor && target && target.offsetLeft < actor.offsetLeft ? -1 : 1;
@@ -147,7 +239,8 @@ export class BattlePlayback {
       }
 
       if (cue.kind === 'hit' && target) {
-        target.classList.add('nb-hit-shake', 'nb-hit-flash');
+        target.classList.add('nb-hit-shake');
+        if (!stage1Hit) target.classList.add('nb-hit-flash');
         setTimeout(() => {
           target.classList.remove('nb-hit-shake', 'nb-hit-flash');
         }, 340);
@@ -165,7 +258,7 @@ export class BattlePlayback {
     if (save && this.showMotion) {
       void this.sword.attach(root, save);
     }
-    complete?.();
+    finish?.();
   }
 
   private feedback(cue: NecromanceCue, save?: NecromanceSave) {

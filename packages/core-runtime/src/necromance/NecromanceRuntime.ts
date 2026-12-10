@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, hasNecromanceBattleRedesignStage1, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
 import { withOpeningBalanceCommand, openingBalanceCandidateFor, openingShopStarter, openingShopLadderBaseScale, openingShopCappedRebuildCost as comparisonRebuildCost, openingBalanceAbilityRules, type OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
 import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperation } from './NecromanceRegionalRuntime.js';
@@ -140,7 +140,7 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
     identity: { protagonistId, cohabitingSoulId: stableId('soul', input.worldId), name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(input.seed)), seed: input.seed, prngStates: { combat: input.seed } },
     actors: { undeadById: {}, releasedIds: [] }, ownership: { ownedIds: [], deployedIds: [], opportunities: [] },
     inventory: { resourcesByOwner: { [protagonistId]: { hp: stats.maxHp, sp: stats.maxSp } }, wallet: { col: 0, researchRemnants: 0 }, weapon: { id: stableId('weapon', input.worldId), depth: 1 } },
-    progression: { ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', NECROMANCE_NARRATIVE_VERSION].includes(input.rulesetVersion) || isNecromanceWorldVersion(input.rulesetVersion) ? { formLearning: null } : {}), ...(input.rulesetVersion === 'NB-ACQUISITION-1.0.0' ? {} : { training: initialTraining() }), hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
+    progression: { ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', NECROMANCE_NARRATIVE_VERSION].includes(input.rulesetVersion) || isNecromanceWorldVersion(input.rulesetVersion) ? { formLearning: null } : {}), ...(input.rulesetVersion === 'NB-ACQUISITION-1.0.0' ? {} : { training: initialTraining(input.rulesetVersion) }), hero: { level: 1, xp: 0 }, necromancy: { level: 1, xp: 0 }, core: 'DOMINION', highestSafeDepth: 0, rewards: {} },
     expedition: { id: null, serial: 0, location: 'SAFE', depth: 1, registeredSafeDepths: [0], encounterSerial: 0 }, combat: null,
     events: { nextSeq: 1, outbox: [] }, receipts: { initial: structuredClone(input), commands: [], byProducer: {} } };
   if (input.rulesetVersion === NECROMANCE_REGIONAL_VERSION) { save.schemaVersion = '1.5.0'; save.regional = null; }
@@ -241,7 +241,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION
+      ? NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION
       ? NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION
       ? NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION
@@ -322,6 +324,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (hasNecromanceBattleRedesignStage1(from) !== hasNecromanceBattleRedesignStage1(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceEquipmentStage2(from) !== hasNecromanceEquipmentStage2(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceEquipmentStage1(from) !== hasNecromanceEquipmentStage1(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceRegionG(from) !== hasNecromanceRegionG(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
@@ -391,7 +394,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       }
       if (!(from === 'NB-ACQUISITION-1.0.0' && op.rulesetVersion === 'NB-CTB-1.0.0' || from === 'NB-CTB-1.0.0' && op.rulesetVersion === 'NB-FORM-1.0.0' || from === 'NB-FORM-1.0.0' && op.rulesetVersion === 'NB-AUDIT-1.0.0' || from === 'NB-OPENING-1.0.0' && op.rulesetVersion === 'NB-NARRATIVE-1.0.0')) fail('UNSUPPORTED_UPGRADE');
       if (op.rulesetVersion === 'NB-NARRATIVE-1.0.0') upgradeNecromanceStory(s);
-      s.rules = Rules.binding(op.rulesetVersion); if (!s.progression.training) s.progression.training = initialTraining();
+      s.rules = Rules.binding(op.rulesetVersion); if (!s.progression.training) s.progression.training = initialTraining(op.rulesetVersion);
       if (op.rulesetVersion === 'NB-FORM-1.0.0') s.progression.formLearning = null; break;
     }
     case 'EQUIP_ITEM': {
@@ -522,7 +525,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'ACT': {
       if (s.combat?.control) { resolveTacticalInput(s, c, op.abilityId, op.targetId, null, {}); break; }
       const b = s.combat; if (!b || b.phase !== 'WAITING_INPUT' || b.activeId !== hero) fail('NOT_HERO_TURN');
-      member(op.abilityId, ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND']);
+      member(op.abilityId, hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion) ? ['NRA_HERO_ATTACK'] : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND']);
       basicAction(s, c, b.participants.find(p => p.id === hero)!, op.abilityId, op.targetId); break;
     }
     case 'ADVANCE': {

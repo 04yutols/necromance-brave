@@ -2,6 +2,7 @@ import {
   NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION,
   NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,
   canonicalJson,
+  hasNecromanceBattleRedesignStage1,
   necromanceBellTowerMidbossRules,
   sha256,
 } from '@necromance/cardinal-engine';
@@ -15,7 +16,7 @@ import {
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { BattlePlayback } from './BattlePlayback.js';
 import { openingCommand, openingError } from './OpeningChoices.js';
-import { abilityName, tacticalBattle } from './TacticalBattle.js';
+import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import './display.css';
@@ -53,7 +54,6 @@ const PRESETS: readonly PresetSpec[] = [
 ];
 
 type LogEntry = {
-  readonly count: number;
   readonly text: string;
   readonly prevented: number;
 };
@@ -87,7 +87,7 @@ function resolveCurrentBattle(save: NecromanceSave, options?: { drainSp?: boolea
       abilityId = 'NRA_BIND';
     } else if (intent && intent.targetId === heroId && !immune && heroRes.sp >= 12) {
       abilityId = 'NRA_BIND';
-    } else if (intent && intent.targetId === heroId && intent.resolveAt <= b.count + 12) {
+    } else if (!hasNecromanceBattleRedesignStage1(current.rules.rulesetVersion) && intent && intent.targetId === heroId && intent.resolveAt <= b.count + 12) {
       abilityId = 'NRA_HERO_DEFEND';
     }
     const targetId = abilityId === 'NRA_HERO_DEFEND' ? heroId : enemy.id;
@@ -258,7 +258,7 @@ function commitStep(op: Operation): boolean {
   const preventedDelta = (save.combat?.control?.metrics.prevented ?? 0) - (before.combat?.control?.metrics.prevented ?? 0);
   for (const cue of playback.cues) {
     const text = playback.description(cue, id => actorLabelFor(save, id), abilityName, tuning?.intentLabel);
-    recentLog.unshift({ count: save.combat?.count ?? 0, text, prevented: cue.kind === 'hit' ? preventedDelta : 0 });
+    recentLog.unshift({ text, prevented: cue.kind === 'hit' ? preventedDelta : 0 });
   }
   if (recentLog.length > 8) recentLog = recentLog.slice(0, 8);
   return playback.cues.length > 0;
@@ -287,7 +287,7 @@ function render(focus?: HTMLElement) {
   const settledSummary = battle && battle.phase === 'SETTLED'
     ? `<main class="no-stage" data-trial-settled="${esc(battle.outcome ?? '')}">
         <h1 tabindex="-1">${battle.outcome === 'VICTORY' ? '勝利：鐘守の怨霊（仮）を撃破' : battle.outcome === 'DEFEAT' ? '敗北：主人公が倒れた' : '撤退'}</h1>
-        <p>経過 ${battle.count} CTB / 累計防護軽減 ${preventedTotal} / 拘束・妨害 ${ctrl?.metrics.interrupts ?? 0} 回 / 消費SP ${ctrl?.metrics.spSpent ?? 0}</p>
+        <p>累計防護軽減 ${preventedTotal} / 拘束・妨害 ${ctrl?.metrics.interrupts ?? 0} 回 / 消費SP ${ctrl?.metrics.spSpent ?? 0}</p>
         ${hero && heroRes ? `<p>主人公 HP ${heroRes.hp}/${hero.stats.maxHp} ・ SP ${heroRes.sp}/${hero.stats.maxSp}</p>` : ''}
         ${enemy && enemyRes ? `<p>${esc(necromanceBellTowerMidbossRules.encounter.label)} HP ${enemyRes.hp}/${enemy.stats.maxHp}</p>` : ''}
         <button type="button" data-trial-reset>同じ条件でやり直す</button>
@@ -296,13 +296,13 @@ function render(focus?: HTMLElement) {
 
   const logHtml = `<section class="nb-trial-log" aria-label="解決結果と防護軽減" data-trial-log>
     <div class="nb-trial-metrics">
-      <span data-trial-count="${battle?.count ?? 0}">現在: ${battle?.count ?? 0} CTB</span>
+      <span data-trial-count="${battle?.count ?? 0}" hidden></span>
       <span data-trial-prevented>累計防護軽減: ${preventedTotal}</span>
       <span data-trial-interrupts>妨害: ${ctrl?.metrics.interrupts ?? 0}回</span>
-      <span data-trial-immune>${ctrl && battle && ctrl.interruptImmuneUntil > battle.count ? `中断耐性: ${ctrl.interruptImmuneUntil} CTBまで` : '中断耐性: なし'}</span>
+      <span data-trial-immune>${ctrl && battle && ctrl.interruptImmuneUntil > battle.count ? '中断耐性中' : '中断耐性: なし'}</span>
     </div>
     ${recentLog.length ? `<ol>${recentLog.slice(0, 4).map(entry =>
-      `<li data-log-prevented="${entry.prevented}"><span>${entry.count} CTB</span> ${esc(entry.text)}</li>`).join('')}</ol>` : '<p class="nb-trial-empty">初回の鐘撃（対象：主人公）を確認し、拘束・身構え・攻撃を比較できます。</p>'}
+      `<li data-log-prevented="${entry.prevented}"> ${esc(entry.text)}</li>`).join('')}</ol>` : '<p class="nb-trial-empty">初回の鐘撃（対象：主人公）を確認し、拘束・身構え・攻撃を比較できます。</p>'}
   </section>`;
 
   root.innerHTML = `<header class="nb-frame-header nb-trial-header">
@@ -544,7 +544,7 @@ root.addEventListener('click', event => {
   } else if (target.hasAttribute('data-trial-save')) {
     savedSnapshot = JSON.stringify({ preset: activePreset, save: encodeNecromanceSave(save) });
     try { sessionStorage.setItem(STORAGE_KEY, savedSnapshot); } catch { /* ignore storage quota */ }
-    notice = `途中保存しました（${save.combat?.count ?? 0} CTB）。`;
+    notice = '途中保存しました。';
   } else if (target.hasAttribute('data-trial-resume')) {
     const raw = savedSnapshot ?? (() => { try { return sessionStorage.getItem(STORAGE_KEY); } catch { return null; } })();
     const inspected = inspectStoredSnapshot(raw);
@@ -567,7 +567,7 @@ root.addEventListener('click', event => {
     recentLog = [];
     playback.cues = [];
     resumed = true;
-    notice = `保存した状態から再開しました（${save.combat?.count ?? 0} CTB）。`;
+    notice = '保存した状態から再開しました。';
   } else if (target.hasAttribute('data-trial-mode')) {
     stepMode = !stepMode;
     if (!stepMode) advanceUntilHeroTurn();
@@ -588,6 +588,15 @@ root.addEventListener('click', event => {
   render(target);
   if (play) playback.play(root, save);
 });
+
+bindBattleTimelinePreview(root, () => ({
+  save,
+  choice: choices,
+  resumed,
+  playback,
+  automatic: !stepMode,
+  active: Boolean(save.combat && save.combat.phase !== 'SETTLED'),
+}));
 
 try {
   const stored = sessionStorage.getItem(STORAGE_KEY);

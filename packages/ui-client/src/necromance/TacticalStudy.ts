@@ -4,7 +4,7 @@ import type { Operation } from '@necromance/core-runtime';
 import checkpoint from '../../../../docs/design/necromance-reframe/evidence/nb2-03-2026-11-05/save-v3-audit.json' with { type: 'json' };
 import { openingCommand, openingError } from './OpeningChoices.js';
 import { BattlePlayback } from './BattlePlayback.js';
-import { tacticalBattle } from './TacticalBattle.js';
+import { bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import './display.css';
@@ -92,4 +92,12 @@ root.addEventListener('click', event => {
   render(target);
   if (play) playback.play(root, save);
 });
+bindBattleTimelinePreview(root, () => ({
+  save,
+  choice: choices,
+  resumed,
+  playback,
+  automatic: false,
+  active: Boolean(save.combat && save.combat.phase !== 'SETTLED'),
+}));
 render();

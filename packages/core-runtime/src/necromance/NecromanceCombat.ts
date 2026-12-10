@@ -1,15 +1,24 @@
 import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalanceCandidateFor } from './NecromanceOpeningBalanceCandidate.js';
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
+  necromanceBattleRedesignStage1Rules as BR1, hasNecromanceBattleRedesignStage1,
   chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { BossGuardTuning } from '@necromance/cardinal-engine';
-import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation } from './NecromanceState.js';
+import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory, hasEquipmentStats, actorStats18 } from './NecromanceRuntime.js';
 import { openingEncounterCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
 const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', 'NB-NARRATIVE-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(s.rules.rulesetVersion) || isNecromanceWorldVersion(s.rules.rulesetVersion);
+const hasBattleRedesignStage1 = (s: NecromanceSave) => hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
+const isBossOrElite = (b: Battle) => b.definition.rank === 'ELITE' || Boolean(b.storyActor);
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
-export const initialTraining = () => ({ learned: ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'], lessonResults: [] as string[], loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout });
+export const initialTraining = (rulesetVersion?: string) => ({
+  learned: rulesetVersion && hasNecromanceBattleRedesignStage1(rulesetVersion)
+    ? ['NRA_HERO_ATTACK', 'NRA_BIND']
+    : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'],
+  lessonResults: [] as string[],
+  loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout,
+});
 export const necromanceLessons = { CORE: ['NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD'], HERO: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], RESONANCE: ['NRA_RESONANCE'], WEAPON: ['NRA_WEAPON_APPLICATION'] } as const;
 export function trainNecromance(s: NecromanceSave, c: Command, lessonId: string) {
   member(lessonId, ['CORE', 'HERO', 'RESONANCE', 'WEAPON']);
@@ -62,6 +71,7 @@ function alive(s: NecromanceSave, id: string) { return (s.inventory.resourcesByO
 export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId: string, targetId: string, checkCost = true, formOverride = false, candidate = openingBalanceCandidateFor(s)): string | null {
   const b = s.combat!, p = b.participants.find(p => p.id === actorId), target = b.participants.find(p => p.id === targetId);
   if (!p || !alive(s, actorId) || p.role === 'RESCUE' || p.role === 'ENEMY') return 'INELIGIBLE_USER';
+  if (hasBattleRedesignStage1(s) && abilityId === 'NRA_HERO_DEFEND') return 'NOT_LEARNED';
   R.assertAbilityForVersion(s.rules.rulesetVersion, abilityId);
   const a = { ...F.ability(abilityId), ...openingBalanceBreakOverride(abilityId, candidate) };
   if (p.role === 'PROTAGONIST') {
@@ -69,7 +79,7 @@ export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId
     const tr = s.progression.training!;
     const demon = a.source === 'DEMON_FORM' && hasFormRuntime(s) && s.progression.formLearning !== null;
     if (!demon && !tr.learned.includes(abilityId)) return 'NOT_LEARNED';
-    if (!demon && !['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'].includes(abilityId) && ![...tr.loadout.hero, tr.loadout.necromancy, tr.loadout.free].includes(abilityId)) return 'NOT_EQUIPPED';
+    if (!demon && !['NRA_HERO_ATTACK', ...(hasBattleRedesignStage1(s) ? [] : ['NRA_HERO_DEFEND'])].includes(abilityId) && ![...tr.loadout.hero, tr.loadout.necromancy, tr.loadout.free].includes(abilityId)) return 'NOT_EQUIPPED';
     if (a.requiredCore && a.requiredCore !== s.progression.core) return 'WRONG_CORE';
     if (a.requiredForm === 'ACTIVE' && !formOverride && !formAllowsDemon(s, 'NONE')) return 'FORM_REQUIRED';
   } else {
@@ -115,7 +125,7 @@ export function resolveTacticalInput(s: NecromanceSave, c: Command, abilityId: s
   exactPolicyMap(s, policyChanges, true);
   if (directive !== null && directive !== 'CANCEL') {
     exact(directive, ['actorId', 'abilityId', 'targetId']); for (const id of Object.values(directive)) identifier(id);
-    if (!s.ownership.deployedIds.includes(directive.actorId)) fail('DIRECTIVE_NOT_DEPLOYED');
+    if (!s.ownership.deployedIds.includes(directive.actorId) && !(hasBattleRedesignStage1(s) && directive.actorId === hero)) fail('DIRECTIVE_NOT_DEPLOYED');
     const reason = abilityUnavailable(s, directive.actorId, directive.abilityId, directive.targetId, false); if (reason) fail(reason);
   }
   applyFormModifier(s, c, formMode, abilityId);
@@ -137,7 +147,24 @@ export function advanceTactical(s: NecromanceSave, c: Command) {
     ctrl.effects = ctrl.effects.filter(e => !(e.consumable && e.targetId === actor.id));
     endOpportunity(s, c, actor, T.enemyWait, true); return;
   }
-  if (actor.role === 'ENEMY') { executeEnemy(s, c, actor); return; }
+  if (actor.role === 'ENEMY') {
+    const heroId = s.identity.protagonistId;
+    if (hasBattleRedesignStage1(s) && ctrl.pendingDirective?.actorId === heroId) {
+      const reserved = ctrl.pendingDirective;
+      ctrl.pendingDirective = null;
+      const hero = b.participants.find(p => p.id === heroId);
+      const reason = hero ? abilityUnavailable(s, heroId, reserved.abilityId, reserved.targetId, true, false) : 'INELIGIBLE_USER';
+      if (reason || !hero) {
+        emit(s, c, 'DIRECTIVE_EXPIRED', { ...reserved, reason: reason ?? 'INELIGIBLE_USER' });
+        ctrl.metrics.expiredDirectives++;
+      } else {
+        executeFriendly(s, c, hero, reserved.abilityId, reserved.targetId, 'INTERRUPT_RESERVATION', null, 'KEEP', false);
+        if (b.outcome !== null || checkEnd(s, c)) return;
+        if (actor.nextAt > b.count) { selectTacticalNext(s, c); return; }
+      }
+    }
+    executeEnemy(s, c, actor); return;
+  }
   const decision = predictNecromanceUndeadAction(s, actor.id);
   if (ctrl.pendingDirective?.actorId === actor.id) {
     ctrl.pendingDirective = null;
@@ -149,7 +176,7 @@ function expireDirective(s: NecromanceSave, c: Command, reason: string) {
   const ctrl = s.combat!.control!;
   if (ctrl.pendingDirective) { emit(s, c, 'DIRECTIVE_EXPIRED', { ...ctrl.pendingDirective, reason }); ctrl.metrics.expiredDirectives++; ctrl.pendingDirective = null; }
 }
-function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abilityId: string, targetId: string, reason: string, fallbackReason: string | null, strikeBinding = 'KEEP') {
+function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abilityId: string, targetId: string, reason: string, fallbackReason: string | null, strikeBinding = 'KEEP', advanceTurn = true) {
   const b = s.combat!, ctrl = b.control!, target = b.participants.find(p => p.id === targetId)!;
   const u = s.actors.undeadById[actor.id];
   const rules = openingBalanceAbilityRules(abilityId, openingBalanceCandidateFor(s));
@@ -195,12 +222,39 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     const dexBonus = equipActive
       ? Math.min(12, Math.floor(actor.stats18!.dex / Math.max(10, target.stats18?.poise ?? 20) * 4))
       : 0;
-    const nextAt = Math.max(target.nextAt, b.count + C.bindDelay + dexBonus + supportBonus);
-    const changesResult = ctrl.enemyIntent !== null || nextAt > target.nextAt;
-    if (!hasAuditedCombat(s) || changesResult) {
-      target.nextAt = nextAt; ctrl.enemyIntent = null; ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
-      if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
-      ctrl.metrics.interrupts++; effective = true;
+    if (hasBattleRedesignStage1(s) && isBossOrElite(b)) {
+      const delayBase = BR1.intentBindDelayCounts + dexBonus + supportBonus;
+      if (ctrl.enemyIntent !== null && (ctrl.intentCrushes ?? 0) >= BR1.intentCrushCap) {
+        const nextAt = target.nextAt + delayBase;
+        target.nextAt = nextAt;
+        ctrl.enemyIntent.resolveAt = nextAt;
+        ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+        if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
+        effective = true;
+      } else {
+        const nextAt = Math.max(target.nextAt, b.count + delayBase);
+        const hadIntent = ctrl.enemyIntent !== null;
+        const changesResult = hadIntent || nextAt > target.nextAt;
+        if (!hasAuditedCombat(s) || changesResult) {
+          target.nextAt = nextAt;
+          if (hadIntent) {
+            ctrl.enemyIntent = null;
+            ctrl.intentCrushes = (ctrl.intentCrushes ?? 0) + 1;
+          }
+          ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+          if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
+          ctrl.metrics.interrupts++;
+          effective = true;
+        }
+      }
+    } else {
+      const nextAt = Math.max(target.nextAt, b.count + C.bindDelay + dexBonus + supportBonus);
+      const changesResult = ctrl.enemyIntent !== null || nextAt > target.nextAt;
+      if (!hasAuditedCombat(s) || changesResult) {
+        target.nextAt = nextAt; ctrl.enemyIntent = null; ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+        if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
+        ctrl.metrics.interrupts++; effective = true;
+      }
     }
   }
   if (effective && ['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect)) acceptFormContribution(s, c, c.commandId);
@@ -211,7 +265,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     resource.sp = Math.min(actor.stats.maxSp, resource.sp + spRecovery);
   }
   emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective });
-  endOpportunity(s, c, actor, a.nextWait);
+  endOpportunity(s, c, actor, a.nextWait, false, advanceTurn);
 }
 /** Resolve a physical or magical hit after ability and resistance modifiers. */
 export function resolveNecromanceHitDamage(power: number, defense: number, roll: number, critical?: { critRateBps: number; critMultBps: number }) {
@@ -245,7 +299,12 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
     ctrl.metrics.enemyGuardPrevented = (ctrl.metrics.enemyGuardPrevented ?? 0) + enemyGuardPrevented;
   }
   const guard = ctrl.effects.filter(e => e.kind === 'GUARD' && e.targetId === target.id).sort((a, z) => (z.remainingPool ?? z.power) - (a.remainingPool ?? a.power) || a.id.localeCompare(z.id))[0];
-  const damage = Math.max(1, afterEnemyGuard - (guard?.remainingPool ?? guard?.power ?? 0)), resource = s.inventory.resourcesByOwner[target.id], actual = Math.min(resource.hp, damage);
+  const guardPool = guard?.remainingPool ?? guard?.power ?? 0;
+  const capBps = damageKind === 'HEAVY' ? BR1.guardAbsorbCapHeavyBps : BR1.guardAbsorbCapBps;
+  const maxAbsorb = hasBattleRedesignStage1(s)
+    ? Math.min(guardPool, Math.floor(afterEnemyGuard * capBps / 10000))
+    : guardPool;
+  const damage = Math.max(1, afterEnemyGuard - maxAbsorb), resource = s.inventory.resourcesByOwner[target.id], actual = Math.min(resource.hp, damage);
   if (guard) {
     const prevented = afterEnemyGuard - damage; ctrl.metrics.prevented += prevented;
     if (prevented > 0) acceptFormContribution(s, c, guard.sourceActionId);
@@ -254,6 +313,12 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   const support = ctrl.effects.find(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id);
   if (support) acceptFormContribution(s, c, support.sourceActionId);
   resource.hp -= actual;
+  if (hasBattleRedesignStage1(s) && isBossOrElite(b) && target.role === 'ENEMY' && ctrl.enemyIntent && actual > 0) {
+    ctrl.enemyIntent.hitCount = (ctrl.enemyIntent.hitCount ?? 0) + 1;
+    if (!ctrl.enemyIntent.weakened && ctrl.enemyIntent.hitCount >= BR1.intentWeakenHitThreshold) {
+      ctrl.enemyIntent.weakened = true;
+    }
+  }
   if (actor.role === 'PROTAGONIST') ctrl.metrics.heroDamage += actual; else if (actor.role === 'UNDEAD') ctrl.metrics.undeadDamage += actual; else ctrl.metrics.enemyDamage += actual;
   if (resource.hp === 0 && target.role === 'UNDEAD') { s.actors.undeadById[target.id].dispersedExpeditionId = s.expedition.id; ctrl.metrics.dispersed++; if (hasFormRuntime(s)) ctrl.effects = ctrl.effects.filter(e => e.targetId !== target.id && e.ownerId !== target.id); if (ctrl.pendingDirective?.actorId === target.id) expireDirective(s, c, 'DISPERSED'); }
   return actual;
@@ -326,29 +391,34 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
     const intent = ctrl.enemyIntent; ctrl.enemyIntent = null;
     const target = b.participants.find(p => p.id === intent.targetId);
     if (target && alive(s, target.id)) {
-      const damage = hit(s, c, actor, target, Math.floor(actor.stats.atk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000), false, intent.kind);
-      if (intent.kind === 'HEX') {
-        const kind = ctrl.hazard === 'STUN' ? 'STUN' : 'POISON';
-        const resistedStun = hasEquipmentStats(s) && target.stats18 && kind === 'STUN' &&
-          (target.stats18.ailmentResBps >= 5000 || target.stats18.poise >= (actor.stats18?.poise ?? 20) * 2);
-        if (!resistedStun) {
-          ctrl.statuses = ctrl.statuses.filter(e => !(e.targetId === target.id && e.kind === kind));
-          const poisonPower = hasEquipmentStats(s) && target.stats18
-            ? Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000 * (10000 - target.stats18.ailmentResBps) / 10000))
-            : Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000));
-          ctrl.statuses.push({ id: stableId('status', c.commandId, target.id), targetId: target.id, ownerId: target.role === 'RESCUE' ? actor.id : target.id, kind, remainingOpportunities: kind === 'STUN' ? 1 : C.poisonOpportunities,
-            power: poisonPower });
+      if (intent.weakened) {
+        const damage = hit(s, c, actor, target, actor.stats.atk, false, 'PHYSICAL');
+        emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0, weakenedFrom: intent.kind });
+      } else {
+        const damage = hit(s, c, actor, target, Math.floor(actor.stats.atk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000), false, intent.kind);
+        if (intent.kind === 'HEX') {
+          const kind = ctrl.hazard === 'STUN' ? 'STUN' : 'POISON';
+          const resistedStun = hasEquipmentStats(s) && target.stats18 && kind === 'STUN' &&
+            (target.stats18.ailmentResBps >= 5000 || target.stats18.poise >= (actor.stats18?.poise ?? 20) * 2);
+          if (!resistedStun) {
+            ctrl.statuses = ctrl.statuses.filter(e => !(e.targetId === target.id && e.kind === kind));
+            const poisonPower = hasEquipmentStats(s) && target.stats18
+              ? Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000 * (10000 - target.stats18.ailmentResBps) / 10000))
+              : Math.max(1, Math.floor(target.stats.maxHp * C.poisonPowerBps / 10000));
+            ctrl.statuses.push({ id: stableId('status', c.commandId, target.id), targetId: target.id, ownerId: target.role === 'RESCUE' ? actor.id : target.id, kind, remainingOpportunities: kind === 'STUN' ? 1 : C.poisonOpportunities,
+              power: poisonPower });
+          }
         }
+        emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: intent.kind, damage, effective: damage > 0 });
       }
-      emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: intent.kind, damage, effective: damage > 0 });
     }
   }
   endOpportunity(s, c, actor, T.enemyWait);
 }
-function endOpportunity(s: NecromanceSave, c: Command, actor: Participant, wait: number, skipped = false) {
+function endOpportunity(s: NecromanceSave, c: Command, actor: Participant, wait: number, skipped = false, advanceTurn = true) {
   actor.nextAt = s.combat!.count + R.wait(wait, actor.stats.agi); s.combat!.actionCount++;
   if (s.combat!.control!.form && checkEnd(s, c)) return;
-  finishFormOpportunity(s, c, actor, skipped); selectTacticalNext(s, c);
+  finishFormOpportunity(s, c, actor, skipped); if (advanceTurn) selectTacticalNext(s, c);
 }
 function checkEnd(s: NecromanceSave, c: Command) {
   const b = s.combat!, ctrl = b.control!;
@@ -391,4 +461,47 @@ export function selectTacticalNext(s: NecromanceSave, c: Command) {
   if (!alive(s, next.id)) { selectTacticalNext(s, c); return; }
   if (next.role === 'PROTAGONIST') ctrl.metrics.heroOpportunities++; else if (next.role === 'UNDEAD') ctrl.metrics.undeadOpportunities++; else ctrl.metrics.enemyOpportunities++;
   b.activeId = next.id; b.phase = next.role === 'PROTAGONIST' && ctrl.skipActorId !== next.id ? 'WAITING_INPUT' : 'AUTO_PENDING';
+}
+export interface CombatTimelineEntry {
+  readonly id: string;
+  readonly role: Participant['role'];
+  readonly nextAt: number;
+  readonly active: boolean;
+  readonly previewed: boolean;
+}
+/** Compute display-only turn order without mutating combat state; optionally previews protagonist's nextAt for abilityId. */
+export function previewNecromanceCombatOrder(save: NecromanceSave, abilityId?: string): CombatTimelineEntry[] {
+  const battle = save.combat;
+  if (!battle || battle.phase === 'SETTLED') return [];
+  const alive = battle.participants.filter(actor => actor.role !== 'RESCUE' && (save.inventory.resourcesByOwner[actor.id]?.hp ?? 0) > 0);
+  const canPreview = Boolean(abilityId) && battle.phase === 'WAITING_INPUT' && !save.world?.manualPause;
+  let previewNextAt: number | null = null;
+  if (canPreview && abilityId) {
+    const protagonist = alive.find(actor => actor.role === 'PROTAGONIST');
+    if (protagonist) {
+      try {
+        // The preview has no chosen target or form operation yet.
+        const available = !hasBattleRedesignStage1(save) || alive.some(target =>
+          abilityUnavailable(save, protagonist.id, abilityId, target.id, false, true) === null);
+        if (available) {
+          const wait = R.wait(F.ability(abilityId).nextWait, protagonist.stats.agi);
+          previewNextAt = battle.count + wait;
+        }
+      } catch {
+        previewNextAt = null;
+      }
+    }
+  }
+  const isPreview = previewNextAt !== null;
+  return alive
+    .map(actor => ({
+      id: actor.id,
+      role: actor.role,
+      tieKey: actor.tieKey,
+      nextAt: isPreview && actor.role === 'PROTAGONIST' ? previewNextAt! : actor.nextAt,
+      active: !isPreview && actor.id === battle.activeId,
+      previewed: isPreview && actor.role === 'PROTAGONIST',
+    }))
+    .sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey)
+    .map(({ id, role, nextAt, active, previewed }) => ({ id, role, nextAt, active, previewed }));
 }

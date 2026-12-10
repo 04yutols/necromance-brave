@@ -1,10 +1,10 @@
-import {openingScene,scenerySvg} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, openingEncounterDefinitionForLegacy, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import {openingScene} from './OpeningScenery.js';
+import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, openingEncounterDefinitionForLegacy, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
-  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction } from '@necromance/core-runtime';
+  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, previewNecromanceCombatOrder } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
-import { battleArtwork } from './BattleArtwork.js';
+import { battleArtwork, battleFace, battleGround } from './BattleArtwork.js';
 import { individualNumber } from './OpeningChoices.js';
 import type { BattlePlayback } from './BattlePlayback.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -37,6 +37,25 @@ export function selectedValue(options: readonly Option[], value?: string) {
   return options.find(([id]) => id === value)?.[0] ?? options[0]?.[0] ?? '';
 }
 
+function upcomingTurns(save: NecromanceSave, scheduled: ReturnType<typeof previewNecromanceCombatOrder>) {
+  const actors = new Map(save.combat!.participants.map(actor => [actor.id, actor]));
+  const queue = scheduled.map(turn => {
+    const actor = actors.get(turn.id)!;
+    // Beyond the scheduled turn, project the rhythm of a standard action.
+    const baseWait = turn.role === 'ENEMY' ? executionTuning.enemyWait
+      : Rules.ability(turn.role === 'UNDEAD' ? 'NRA_UNDEAD_ATTACK' : 'NRA_HERO_ATTACK').nextWait;
+    return { turn, tieKey: actor.tieKey, wait: NecromanceExecutionRules.wait(baseWait, actor.stats.agi), repeated: false };
+  });
+  const turns = [];
+  while (queue.length && turns.length < 6) {
+    queue.sort((a, b) => a.turn.nextAt - b.turn.nextAt || a.tieKey - b.tieKey);
+    const { turn, tieKey, wait, repeated } = queue.shift()!;
+    turns.push({ ...turn, repeated });
+    queue.push({ turn: { ...turn, nextAt: turn.nextAt + wait, active: false, previewed: false }, tieKey, wait, repeated: true });
+  }
+  return turns;
+}
+
 function formSummary(save: NecromanceSave) {
   const state = save.combat!.control!.form?.state;
   if (!state || state.kind === 'UNLEARNED') return '未習得。序盤では発動できません。';
@@ -46,6 +65,61 @@ function formSummary(save: NecromanceSave) {
     case 'ACTIVE': return `発動中。本人の残り ${state.remainingOpportunities} 機会。通常技に解除を添えられます。`;
     case 'RECOVERING': return `回復中。通常行動あと ${state.remainingNormalActions} 回。`;
   }
+}
+
+export function timelinePreviewSkill(element: EventTarget | null): string | undefined {
+  const button = element instanceof Element
+    ? element.closest<HTMLButtonElement>('.nc-command-card, .nc-battle-sheet footer button[data-command]')
+    : null;
+  if (!button || button.disabled) return undefined;
+  const id = button.dataset.command ?? button.dataset.battleTargetSkill;
+  return id && id !== 'retreat' && id !== 'advance' && id !== 'world-pause' ? id : undefined;
+}
+
+export function bindBattleTimelinePreview(
+  root: HTMLElement,
+  getState: () => { save: NecromanceSave | undefined; choice: BattleChoices; resumed: boolean; playback: BattlePlayback; automatic: boolean; active: boolean },
+) {
+  const refresh = () => {
+    const state = getState();
+    if (!state.active || !state.save) return;
+    const order = root.querySelector<HTMLElement>('.nc-battle .nb-order');
+    if (!order) return;
+    order.outerHTML = tacticalBattle(state.save, state.choice, state.resumed, state.playback, state.automatic).timelineHtml;
+  };
+  const setPreview = (nextSkill?: string) => {
+    const state = getState();
+    if (!state.active) return;
+    const prev = state.choice.battlePreviewSkill;
+    if ((prev || undefined) === (nextSkill || undefined)) return;
+    if (nextSkill) state.choice.battlePreviewSkill = nextSkill;
+    else delete state.choice.battlePreviewSkill;
+    refresh();
+  };
+  root.addEventListener('mouseover', event => {
+    const nextSkill = timelinePreviewSkill(event.target);
+    if (nextSkill) setPreview(nextSkill);
+  });
+  root.addEventListener('mouseout', event => {
+    const state = getState();
+    if (!state.active || !state.choice.battlePreviewSkill) return;
+    const card = event.target instanceof Element ? event.target.closest('.nc-command-card, .nc-battle-sheet footer button[data-command]') : null;
+    if (!card) return;
+    const related = event.relatedTarget instanceof Element ? event.relatedTarget.closest('.nc-command-card, .nc-battle-sheet footer button[data-command]') : null;
+    if (related === card) return;
+    setPreview(timelinePreviewSkill(event.relatedTarget));
+  });
+  root.addEventListener('focusin', event => {
+    const nextSkill = timelinePreviewSkill(event.target);
+    if (nextSkill) setPreview(nextSkill);
+  });
+  root.addEventListener('focusout', event => {
+    const state = getState();
+    if (!state.active || !state.choice.battlePreviewSkill) return;
+    const card = event.target instanceof Element ? event.target.closest('.nc-command-card, .nc-battle-sheet footer button[data-command]') : null;
+    if (!card) return;
+    setPreview(timelinePreviewSkill(event.relatedTarget));
+  });
 }
 
 export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resumed: boolean, playback: BattlePlayback, automatic = false) {
@@ -109,9 +183,6 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     (ctrl.metrics.interrupts >= campaignCommanderRules.resolution.interrupts ? '済' : '未') + ' / 主人公の一撃 ' +
     (ctrl.metrics.heroDamage >= campaignCommanderRules.resolution.heroDamage ? '済' : '未') + '</p>' : '';
   const pending = ctrl.pendingDirective;
-  const order = [...alive].filter(actor => actor.role !== 'RESCUE').sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey);
-  const orderHtml = order.map(actor => `<li data-next-at="${actor.nextAt}" data-active="${actor.id === battle.activeId}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${intent?.targetId === actor.id ? ' data-enemy-target="true"' : ''}${pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}>
-    <span>${actor.id === battle.activeId ? '次' : actor.nextAt}</span><b title="${esc(actorLabel(actor))}">${esc(actorNumber(actor) || actorLabel(actor))}</b></li>`).join('');
   const vital = (actor: Participant) => {
     const current = save.inventory.resourcesByOwner[actor.id];
     const down = current.hp === 0 ? actor.role === 'UNDEAD' ? ' / 離散' : ' / 戦闘不能' : '';
@@ -119,11 +190,14 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <span>HP ${current.hp}/${actor.stats.maxHp}</span>${actor.role !== 'ENEMY' ? '<span>SP ' + current.sp + '/' + actor.stats.maxSp + '</span>' : ''}</div>`;
   };
 
+  const hasHeroInterrupt = hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion);
   const orderOptions: Option[] = [['keep', pending ? '現在の予約を維持' : '指示なし']];
   if (pending) orderOptions.push(['cancel', '現在の予約を取消']);
+  if (hasHeroInterrupt) orderOptions.push([hero, '割り込み　' + actorLabel(protagonist)]);
   orderOptions.push(...undead.map(actor => [actor.id, '指示先　' + actorLabel(actor)] as const));
   const reservation = selectedValue(orderOptions, choice.battleDirective);
   const receiver = undead.find(actor => actor.id === reservation);
+  const interruptReceiver = hasHeroInterrupt && reservation === hero ? protagonist : null;
   const policyActors: Option[] = [['', '方針変更なし'], ...undead.map(actor => [actor.id, '方針　' + actorLabel(actor)] as const)];
   const policyActor = selectedValue(policyActors, choice.battlePolicyActor);
   const currentPolicy = ctrl.policies[policyActor];
@@ -145,8 +219,23 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     directiveFields = `<div class="no-controls">${selectField('directiveAbility-' + receiver.id, '指示する技', options, abilityId)}
       ${selectField('directiveTarget-' + receiver.id + '-' + abilityId, '指示の対象', candidates, targetId)}</div>
       <p>${!targetId ? '対象を選べる技に変更してください。' : costReason ? '現在は' + (reasons[costReason] ?? '実行不可') + '。実行時に使えなければ自律行動へ移ります。' : '本人の行動に添え、死霊の次手番に実行。'}</p>`;
+  } else if (interruptReceiver) {
+    const loadout = save.progression.training!.loadout;
+    const demonActive = formAllowsDemon(save, 'NONE');
+    const abilities = [...new Set(['NRA_HERO_ATTACK', ...loadout.hero, loadout.necromancy, loadout.free,
+      ...(demonActive ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])].filter((id): id is string => id !== null))];
+    const options: Option[] = abilities.map(id => [id, abilityName(id) + ' / ' + Rules.ability(id).spCost + ' SP']);
+    const abilityId = selectedValue(options, choice['directiveAbility-' + hero]);
+    const candidates = targets(hero, abilityId);
+    const targetId = selectedValue(candidates, choice['directiveTarget-' + hero + '-' + abilityId]);
+    if (targetId) directive = { actorId: hero, abilityId, targetId };
+    if (field === 'directive' && choice.battleOrders !== 'policy') highlightedTarget = targetId;
+    const costReason = targetId && abilityUnavailable(save, hero, abilityId, targetId);
+    directiveFields = `<div class="no-controls">${selectField('directiveAbility-' + hero, '割り込む技', options, abilityId)}
+      ${selectField('directiveTarget-' + hero + '-' + abilityId, '割り込みの対象', candidates, targetId)}</div>
+      <p>${!targetId ? '対象を選べる技に変更してください。' : costReason ? '現在は' + (reasons[costReason] ?? '実行不可') + '。実行時に使えなければ失効します。' : '次の敵手番の直前に割り込んで実行。'}</p>`;
   }
-  const pendingLabel = pending ? `${name(pending.actorId)}・${abilityName(pending.abilityId)} → ${name(pending.targetId)}` : 'なし';
+  const pendingLabel = pending ? `${pending.actorId === hero ? '割り込み予約：' : ''}${name(pending.actorId)}・${abilityName(pending.abilityId)} → ${name(pending.targetId)}` : 'なし';
   const forecastActor = active?.role === 'UNDEAD' ? active : receiver ?? undead.find(actor => actor.id === policyActor) ?? undead[0];
   const forecast = forecastActor && ctrl.skipActorId !== forecastActor.id ? predictNecromanceUndeadAction(save, forecastActor.id) : null;
   const statusText = ctrl.skipActorId ? `${name(ctrl.skipActorId)}は今回行動不能。` : '';
@@ -160,10 +249,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     ' / ' + name(effect.ownerId) + 'の機会 ' + effect.expiresAtOpportunity + ' で終了');
   const activeEnemyGuard = battle.phase !== 'SETTLED' ? ctrl.enemyGuard?.active ?? null : null;
   if (activeEnemyGuard && statusId === enemy.id) {
-    const remaining = Math.max(0, activeEnemyGuard.expiresAtCount - battle.count);
-    effects.push(`自己防護（被ダメージ ${Math.round(activeEnemyGuard.reductionBps / 100)}% 軽減） / ${activeEnemyGuard.expiresAtCount} CTBまで（残り ${remaining} CTB）`);
+    effects.push(`自己防護（被ダメージ ${Math.round(activeEnemyGuard.reductionBps / 100)}% 軽減）`);
   }
-  if (ctrl.binding?.targetId === statusId) effects.push(`拘束 ${ctrl.binding.expiresAtCount} CTBまで`);
+  if (ctrl.binding?.targetId === statusId) effects.push('拘束中');
   const form = ctrl.form?.state;
   const modeOptions: Option[] = [['NONE', '形態を維持']];
   if (form?.kind === 'READY') modeOptions.push(['ACTIVATE', '魔神化を起動']);
@@ -173,7 +261,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const training = save.progression.training!.loadout;
   const equippedInterrupt = [training.necromancy, training.free, ...training.hero].find(id =>
     id && ['BIND', 'INTERRUPT'].includes(Rules.ability(id).effect)) ?? null;
-  const skillIds = [...new Set([equippedInterrupt ?? null, 'NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', ...training.hero, training.necromancy, training.free,
+  const heroBasicAbilities = hasHeroInterrupt ? ['NRA_HERO_ATTACK'] : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'];
+  const skillIds = [...new Set([equippedInterrupt ?? null, ...heroBasicAbilities, ...training.hero, training.necromancy, training.free,
     ...(demon ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])].filter((id): id is string => id !== null))];
   const canChooseAllies = skillIds.some(id => ['ALLY', 'DEPLOYED_UNDEAD'].includes(Rules.ability(id).target));
   const allyOptions: Option[] = alive.filter(actor => actor.role !== 'ENEMY').map(actor => [actor.id, actorLabel(actor)]);
@@ -190,18 +279,22 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const preference = (key: 'motion' | 'sound' | 'haptics', label: string) =>
     '<div class="no-controls">' + selectField('media-' + key, label, [['off', label + 'なし'], ['on', label + 'あり']], playback[key] ? 'on' : 'off') + '</div>';
   const showPolicies = choice.battleOrders === 'policy';
+  const guardCaps = necromanceBattleRedesignStage1Rules;
+  const guardLimit = hasHeroInterrupt
+    ? `防護の軽減上限：通常 ${guardCaps.guardAbsorbCapBps / 100}%／大技 ${guardCaps.guardAbsorbCapHeavyBps / 100}%` : '';
   const panels: Record<string, string> = {
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
-      ${ready && undead.length ? '<div class="no-controls">' + selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') +
-        (showPolicies ? selectField('battlePolicyActor', '方針を変える死霊', policyActors, policyActor) : selectField('battleDirective', '任意指示', orderOptions, reservation)) + '</div>' +
-        (showPolicies ? (policyActor ? '<div class="no-controls">' + selectField('battlePolicy-' + policyActor, 'この戦闘の自律方針', Object.entries(policyNames), policy) + '</div>' : '') : directiveFields)
+      ${ready && (undead.length || hasHeroInterrupt) ? '<div class="no-controls">' + (undead.length ? selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') : '') +
+        (showPolicies && undead.length ? selectField('battlePolicyActor', '方針を変える死霊', policyActors, policyActor) : selectField('battleDirective', '任意指示', orderOptions, reservation)) + '</div>' +
+        (showPolicies && undead.length ? (policyActor ? '<div class="no-controls">' + selectField('battlePolicy-' + policyActor, 'この戦闘の自律方針', Object.entries(policyNames), policy) + '</div>' : '') : directiveFields)
         : '<p>' + (ready ? '出撃中の死霊はいません。' : '主人公の手番で指示できます。') + '</p>'}
       ${forecast && forecastActor ? `<p>現時点の見通し　${esc(actorLabel(forecastActor))}・${policyNames[ctrl.policies[forecastActor.id]]}。
       ${esc(abilityName(forecast.abilityId))} → ${esc(name(forecast.targetId))}${forecast.fallbackReason ? '（' + esc(reasons[forecast.fallbackReason] ?? '自律行動') + '）' : ''}。</p>` : '<p>行動を予測できる死霊はいません。</p>'}
-      ${showPolicies ? '<p>方針は主人公の行動に添えて変更します。</p>' : receiver ? '' : '<p>指示は編成で一件。主人公の行動に添えて確定します。</p>'}`,
+      ${showPolicies && undead.length ? '<p>方針は主人公の行動に添えて変更します。</p>' : (receiver || interruptReceiver) ? '' : '<p>指示は編成で一件。主人公の行動に添えて確定します。</p>'}`,
     status: `${monarchBattle && !automatic ? allyTarget : ''}<div class="no-controls">${selectField('battleStatus', '状態を確認する対象', statusOptions, statusId)}</div>${vital(statusActor)}
       <p>${esc([...statuses, ...effects].join('。') || '持続中の効果・状態異常はありません。')}</p>
-      <p>${ctrl.interruptImmuneUntil > battle.count ? '敵の中断耐性は ' + ctrl.interruptImmuneUntil + ' CTBまで。' : '構えには拘束や防護で対処できます。'}</p>`,
+      ${guardLimit ? `<p>${esc(guardLimit)}</p>` : ''}
+      <p>${ctrl.interruptImmuneUntil > battle.count ? '敵は中断耐性中です。' : '構えには拘束や防護で対処できます。'}</p>`,
     media: `${preference('motion', '動き')}${preference('sound', '効果音')}${preference('haptics', '振動')}
       ${save.world && !paused ? '<div class="no-controls"><button type="button" data-command="world-pause">世界時間を停止</button></div>' : ''}
       <p>消音時も結果は文字で確認できます。端末の動きを減らす設定を優先します。</p>`,
@@ -238,7 +331,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       strikeBinding:isRelease&&id==='NRA_DEMON_STRIKE'&&targetId===bindingTarget?'RELEASE':'KEEP'} :
       {kind:'ACT_TACTICAL',abilityId:id,targetId,directive,policyChanges});
     const cost = a.spCost + (mode === 'ACTIVATE' ? formTuning.activationSp : 0);
-    const waitLabel = '行動後の待ち '+NecromanceExecutionRules.wait(a.nextWait,protagonist.stats.agi)+' CTB';
+    const waitLabel = '選択時に手番の並びを予告';
     if (field === 'skills' && skillId === id) {
       highlightedTarget = targetId;
       skillNeedsTarget = chooseTarget;
@@ -258,8 +351,15 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       id,
       commandId: id,
       title: abilityName(id),
+      reserved: pending?.actorId === hero && pending.abilityId === id,
       kind,
       description:descriptions.get(id),
+      shortDescription: id === 'NRA_HERO_ATTACK' ? '標準の速さ' :
+        id === 'NRA_HERO_DEFEND' ? guardLimit ? '軽減は最大七割' : '自分への攻撃に備える' :
+        id === 'NRA_BIND' && hasHeroInterrupt ? '敵の構えを崩す' : {
+          DAMAGE: '敵を攻める', GUARD: '味方を護る', INTERRUPT: '敵の行動を妨げる',
+          BIND: '敵の動きを拘束する', SUPPORT: '味方の働きを支える',
+        }[a.effect],
       targetLabel:chooseTarget?'対象を選ぶ':targetId?name(targetId):'対象なし',
       waitLabel,
       chooseTarget,
@@ -271,7 +371,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   });
 
   const draft = [directive === 'CANCEL' ? '予約を取消' : directive ?
-    name(directive.actorId)+'・'+abilityName(directive.abilityId)+' → '+name(directive.targetId)+'（'+Rules.ability(directive.abilityId).spCost+' SPは死霊が実行時に支払う）'+(pending?' / 前の予約を置換':'') : '',
+    name(directive.actorId)+'・'+abilityName(directive.abilityId)+' → '+name(directive.targetId)+'（'+Rules.ability(directive.abilityId).spCost+(directive.actorId === hero ? ' SPは敵手番直前に実行時支払い' : ' SPは死霊が実行時に支払う')+'）'+(pending?' / 前の予約を置換':'') : '',
     ...Object.entries(policyChanges).map(([id,p])=>name(id)+'の方針を'+policyNames[p]+'へ変更'),
     mode==='ACTIVATE'?'魔神化を起動（起動 '+formTuning.activationSp+' SPを各技の表示費用に含む）':mode==='DISMISS'?'魔神化を解除':''].filter(Boolean).join('。');
   const interruptImmune = ctrl.interruptImmuneUntil > battle.count;
@@ -280,8 +380,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const interruptUnavailable = equippedInterrupt ? abilityUnavailable(save, hero, equippedInterrupt, enemy.id) : 'NOT_EQUIPPED';
   const targetActor = intent ? battle.participants.find(actor => actor.id === intent.targetId) : undefined;
   const heroDefendWait = NecromanceExecutionRules.wait(Rules.ability('NRA_HERO_DEFEND').nextWait, protagonist.stats.agi);
-  const heroDefendCovers = Boolean(intent && intent.targetId === hero && battle.count + heroDefendWait > intent.resolveAt);
-  const allyGuardId = intent && intent.targetId !== hero
+  const heroDefendCovers = Boolean(!hasHeroInterrupt && intent && intent.targetId === hero && battle.count + heroDefendWait > intent.resolveAt);
+  const allyGuardId = intent && (hasHeroInterrupt || intent.targetId !== hero)
     ? skillIds.find(id => {
         const a = Rules.ability(id);
         return a.effect === 'GUARD' && (a.target === 'ALLY' || a.target === 'DEPLOYED_UNDEAD') &&
@@ -295,22 +395,23 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     targetActor.nextAt + NecromanceExecutionRules.wait(Rules.ability('NRA_UNDEAD_GUARD').nextWait, targetActor.stats.agi) > intent.resolveAt
   );
   const bellDefenseHint = !intent ? '' :
-    intent.targetId === hero
+    !hasHeroInterrupt && intent.targetId === hero
       ? (heroDefendCovers ? '身構え（0 SP）で軽減' : '発動直前の手番で身構えが有効')
       : allyGuardId ? `${abilityName(allyGuardId)}で${name(intent.targetId)}を防護`
       : targetCanSelfGuard ? `${name(intent.targetId)}へ「指示」で防御を予約可能`
-      : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
+      : hasHeroInterrupt ? `${name(intent.targetId)}への防護は間に合わない` : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
   const countermeasure = tunedRescue && intent ?
     !abilityUnavailable(save, hero, 'NRA_HERO_GUARD', intent.targetId) ? '強撃が来る直前に避難者を防護。' : '' :
     interruptible && equippedInterrupt && !interruptUnavailable ?
     abilityName(equippedInterrupt)+'で構えを崩せます。' :
-    interruptImmune ? `中断耐性中（あと ${ctrl.interruptImmuneUntil - battle.count} CTB）・${intentLabel ? bellDefenseHint : '防護が有効'}` :
+    interruptImmune ? `中断耐性中・${intentLabel ? bellDefenseHint : '防護が有効'}` :
     intentLabel ? `拘束不可（${reasons[interruptUnavailable ?? ''] ?? '未装着'}）・${bellDefenseHint}` : '狙われた味方を防護';
   const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
     intentLabel ? countermeasure + (interruptible && equippedInterrupt && !interruptUnavailable ? ' ' + bellDefenseHint + '。' : '') :
-    countermeasure + (intent.kind==='HEX' ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
-  const mainCards = automatic ? ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'].map(id => deckCards.find(card => card.id === id)!)
-    .concat(deckCards.filter(card => card.id !== 'NRA_HERO_ATTACK' && card.id !== 'NRA_HERO_DEFEND')) : deckCards;
+    countermeasure + (intent.kind==='HEX' && !intent.weakened ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
+  const basicMainIds = hasHeroInterrupt ? ['NRA_HERO_ATTACK'] : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'];
+  const mainCards = automatic ? basicMainIds.map(id => deckCards.find(card => card.id === id)!)
+    .concat(deckCards.filter(card => !basicMainIds.includes(card.id))) : deckCards;
   const actionDeckHtml = ActionDeckComponent.render({
     isCommandStop:ready, isDemonAwakened:demon, retreatAvailable:ready && !automatic,
     showNotes: !automatic,
@@ -332,7 +433,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     return id !== 'media';
   }) : tabs;
   const tabsHtml = `<div class="nt-tabs" role="group" aria-label="戦闘の表示">${visibleTabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}</button>`).join('')}</div>`;
-  const directions = `<section class="nc-order-summary" aria-label="指示と同時確定" data-order-empty="${!pending && !draft}">
+  const directions = `<section class="nc-order-summary" aria-label="指示と同時確定" data-order-empty="${!pending && !draft}"${pending?.actorId === hero ? ` data-hero-interrupt="${esc(pending.abilityId)}"` : ''}>
     <p data-confirmed-directive>実行待ちの指示：${esc(pendingLabel)}</p>
     ${draft?'<p data-directive-draft>未確定：'+esc(draft)+'</p>':''}</section>`;
   const companionHtml = companions.length ? `<details class="nc-companion-resources"><summary>死霊・救援の資源と状態（${companions.length}体）</summary>${companions.map(vital).join('')}</details>` : '';
@@ -358,24 +459,47 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const enemyGuardRemaining = activeEnemyGuard ? Math.max(0, activeEnemyGuard.expiresAtCount - battle.count) : 0;
   const enemyGuardPct = activeEnemyGuard ? Math.round(activeEnemyGuard.reductionBps / 100) : 0;
   const enemyGuardBanner = activeEnemyGuard
-    ? `<p data-enemy-guard="true" data-enemy-guard-remaining="${enemyGuardRemaining}" data-enemy-guard-expires="${activeEnemyGuard.expiresAtCount}"><strong>敵が防護中（被ダメージ ${enemyGuardPct}% 軽減）</strong><span>あと ${enemyGuardRemaining} CTB（${activeEnemyGuard.expiresAtCount} CTBまで）</span></p>`
+    ? `<p data-enemy-guard="true" data-enemy-guard-remaining="${enemyGuardRemaining}" data-enemy-guard-expires="${activeEnemyGuard.expiresAtCount}"><strong>敵が防護中（被ダメージ ${enemyGuardPct}% 軽減）</strong></p>`
     : '';
-  const threat = `<section class="nc-battle-threat" aria-label="予兆と対処">
-        ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣が強撃の構えを見せたら、防護や妨害を使える。</p>' : ''}
+  const intentIcon = `<svg class="nc-intent-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${intent?.weakened ? 'M4 6l6 6 6-6m-9 7 3 3 3-3' : intent?.kind === 'HEX' ? 'M10 2l7 8-7 8-7-8zM10 6v5m0 2v1' : 'M5 15L15 5l2-2-1 6-8 8M4 12l5 5m-5 0-2 2'}"/></svg>`;
+  const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>
+    ${intentIcon}<strong>${esc(intent.weakened ? threatTitle + 'が弱まった' : threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong>
+    ${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}</p>` : '';
+  const threatDetails = `
+        ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣の構えには、防護や妨害を使える。</p>' : ''}
         ${enemyGuardBanner}
-        <p data-intent data-intent-kind="${intent?.kind??'NONE'}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>${intent ? `<strong>${esc(threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong><span>あと ${Math.max(0,intent.resolveAt-battle.count)} CTB</span>${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}` : '予兆なし'}</p>
-        ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : activeEnemyGuard && ready ? '<p data-enemy-guard-hint>防護中も削りは通ります。通常攻撃でSPを温存し、防護解除後に技で攻められます。</p>' : ''}${duelProgress}
-      </section>`;
+        ${automatic ? '' : tell}
+        ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : activeEnemyGuard && ready ? '<p data-enemy-guard-hint>防護中も削りは通ります。通常攻撃でSPを温存できます。</p>' : ''}${duelProgress}
+      `.trim();
+  const threat = threatDetails ? `<section class="nc-battle-threat" aria-label="戦況と対処">${threatDetails}</section>` : '';
   const resources = `<section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}</section>`;
-  const timeline = `<section class="nb-order" aria-label="行動順"><span class="nb-order-label">行動順</span><ol>${orderHtml}</ol></section>`;
+  const previewSkillId = ready
+    ? (choice.battlePreviewSkill || (automatic && field === 'skills' ? skillId : undefined)) || undefined
+    : undefined;
+  const scheduled = previewNecromanceCombatOrder(save, previewSkillId);
+  const order = automatic ? upcomingTurns(save, scheduled) : scheduled.map(entry => ({ ...entry, repeated: false }));
+  const isPreview = scheduled.some(entry => entry.previewed);
+  const actorById = new Map(alive.map(actor => [actor.id, actor]));
+  const orderHtml = order.map((entry, index) => {
+    const actor = actorById.get(entry.id)!;
+    const isNext = index === 0;
+    const label = actor.role === 'ENEMY' ? enemyLabel : actorLabel(actor);
+    return `<li data-next-at="${entry.nextAt}" data-active="${entry.active}" data-leading="${isNext}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${entry.repeated ? ' data-repeat' : ''}${!entry.repeated && intent?.targetId === actor.id ? ' data-enemy-target="true"' : ''}${!entry.repeated && pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}${entry.previewed ? ' data-preview-actor="true"' : ''} title="${esc(label)}">
+      <div class="nc-order-portrait">${battleFace(save, actor)}${!entry.repeated && actor.role === 'ENEMY' && intent ? intentIcon : ''}
+        ${!entry.repeated && pending?.actorId === actor.id ? '<svg class="nc-order-reserved" viewBox="0 0 16 16" role="img" aria-label="予約中"><path d="M8 1l6 7-6 7-6-7zM8 4v4l2 2"/></svg>' : ''}
+      </div><b>${esc(actorNumber(actor) || label)}</b></li>`;
+  }).join('');
+  const timeline = `<section class="nb-order" aria-label="手番の列"${isPreview && previewSkillId ? ` data-preview-skill="${esc(previewSkillId)}"` : ''}>
+    <span class="nb-order-label">${isPreview ? '手番の予告' : '手番の列'}</span><ol>${orderHtml}</ol></section>`;
   const scene = openingScene(save);
-  const art = `<div class="nc-battle-art" data-scene-theme="${scene}"${rescue ? ' data-rescue-battle' : ''}>${scenerySvg(scene)}
-      ${automatic ? `<div class="nc-arena-hud">${decision}${threat}</div>` : ''}
-      ${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id),automatic)}${automatic ? cueMarkup : ''}</div>`;
-  return {ready,commands,cueText,monarchBattle,controlsHtml,highlightedTarget,targetCandidates,sheetOpen,where,count:battle.count,
+  const boss = battle.definition.rank === 'ELITE' || Boolean(battle.storyActor);
+  const tellNear = boss && intent && previewNecromanceCombatOrder(save).findIndex(entry => entry.id === enemy.id) <= 1;
+  const art = `<div class="nc-battle-art" data-scene-theme="${scene}"${boss ? ' data-boss-arena' : ''}${tellNear ? ' data-abyss-near' : ''}${rescue ? ' data-rescue-battle' : ''}>${battleGround(boss)}
+      ${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id),automatic,tell,boss && Boolean(intent))}</div>`;
+  return {ready,commands,cueText,monarchBattle,controlsHtml,timelineHtml:timeline,highlightedTarget,targetCandidates,sheetOpen,where,count:battle.count,
     get html() { return `<main class="no-stage nt-stage nc-battle"${automatic ? ` data-live-battle data-battle-sheet-open="${sheetOpen}"` : ''}${monarchBattle?' data-monarch-layout':''} data-motion-enabled="${playback.motion}" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
-      ${automatic ? `${timeline}${art}<div data-battle-controls>${controlsHtml}</div>` :
-        `<header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count>${battle.count} CTB</span></header>
-        ${decision}${threat}${resources}${timeline}${art}${cueMarkup}${controlsHtml}`}
+      ${automatic ? `${timeline}${art}<div data-battle-controls><div class="nc-arena-hud">${decision}${threat}</div>${cueMarkup}<div data-battle-inputs>${controlsHtml}</div></div>` :
+        `<header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count="${battle.count}" hidden></span></header>
+        ${decision}${threat}${resources}${timeline}${art}<div class="nc-arena-hud">${decision}${threat}</div>${cueMarkup}${controlsHtml}`}
     </main>`; }};
 }

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import { canonicalJson, NecromanceExecutionRules, NecromanceRules, MASTER_PROVENANCE, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { canonicalJson, hasNecromanceBattleRedesignStage1, NecromanceExecutionRules, NecromanceRules, MASTER_PROVENANCE, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { abilityUnavailable, applyNecromanceCommand, createNecromanceGame, encodeNecromanceSave, createOpeningBalanceSaveVerifier, openingBalanceBaseline } from '@necromance/core-runtime';
 import type { NecromanceSave, OpeningBalanceCandidate, Operation } from '@necromance/core-runtime';
 import { openingBalancePolicies, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
@@ -31,7 +31,8 @@ function responseOperations(save: NecromanceSave, telegraph: Telegraph, candidat
   const hero = battle.participants.find(p => p.id === heroId)!;
   const preparer = battle.participants.find(p => p.id === telegraph.preparerId)!;
   const training = save.progression.training!;
-  return [...new Set(['NRA_HERO_DEFEND', ...training.loadout.hero, training.loadout.necromancy, training.loadout.free])]
+  const basicDefense = hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion) ? [] : ['NRA_HERO_DEFEND'];
+  return [...new Set([...basicDefense, ...training.loadout.hero, training.loadout.necromancy, training.loadout.free])]
     .flatMap(abilityId => {
       if (!abilityId) return [];
       const ability = NecromanceRules.ability(abilityId);
@@ -122,7 +123,7 @@ export class OpeningBattleInstrumentation {
         if (status && status.kind === 'POISON') recordDamage(status.targetId, status.power, ctb, e);
       }
       if (!pending || e.kind !== 'ACTION_RESOLVED') continue;
-      if (p.actorId === pending.preparerId && p.targetId === pending.targetId && p.abilityId === pending.abilityId) {
+      if (p.actorId === pending.preparerId && p.targetId === pending.targetId && (p.abilityId === pending.abilityId || (p.abilityId === 'ENEMY_ATTACK' && p.weakenedFrom === pending.abilityId))) {
         this.end('landed', ctb, e);
       } else if (pending === prior && p.effective && after.combat!.control!.metrics.interrupts > ctrl.metrics.interrupts &&
         typeof p.abilityId === 'string' && !['ENEMY_ATTACK', 'ENEMY_GUARD', 'HEAVY', 'HEX'].includes(p.abilityId)) {
@@ -186,7 +187,7 @@ export function evaluateOpeningBalanceBattle(start: NecromanceSave, policy: Open
         pending = { start: event.encounterCount!, due: Number(event.payload.resolveAt), resolved: null, interrupted: null, responses: 0 };
         telegraphs.push(pending);
       }
-      if (pending && event.kind === 'ACTION_RESOLVED' && (event.payload.abilityId === 'HEAVY' || event.payload.abilityId === 'HEX')) {
+      if (pending && event.kind === 'ACTION_RESOLVED' && (event.payload.abilityId === 'HEAVY' || event.payload.abilityId === 'HEX' || (event.payload.abilityId === 'ENEMY_ATTACK' && (event.payload.weakenedFrom === 'HEAVY' || event.payload.weakenedFrom === 'HEX')))) {
         pending.resolved = event.encounterCount!;
         pending = undefined;
       }

@@ -3,7 +3,7 @@ import {routeCommitSelector, openFacility} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { CardinalFloorScaler, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
+import { CardinalFloorScaler, NECROMANCE_LATEST_EXECUTION_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 
 const panels = ['actions', 'directive', 'status', 'form'] as const;
@@ -43,7 +43,10 @@ test('the form study displays costs, activation, dismissal and identical codec r
   const root = page.locator('#nb-opening');
   await expect(state(page)).toHaveAttribute('data-form', 'READY');
   await expect(state(page)).toHaveAttribute('data-phase', 'WAITING_INPUT');
-  await expect(page.locator('[data-intent]')).toHaveText(/強撃.*あと\s+0 CTB/);
+  await expect(page.locator('[data-intent]')).toContainText('強撃');
+  await expect(page.locator('[data-intent]')).not.toContainText('CTB');
+  const count = await state(page).locator('[data-count]').getAttribute('data-count');
+  await expect(page.locator('.nb-order li[data-role="ENEMY"]')).toHaveAttribute('data-next-at', count!);
   const readyDigest = await root.getAttribute('data-audit-digest');
   await panel(page, 'form').click();
   await expect(page.getByText(/発動可能。起動 20 SP/)).toBeVisible();
@@ -124,7 +127,7 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await page.locator('nav [data-tab="prep"]').click();
   const before = await stored(page);
-  expect(before.rules.rulesetVersion).toBe(NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION);
+  expect(before.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
   await openFacility(page, 'loadout');
   await choice(page, '技の装着枠').selectOption('hero1');
   await choice(page, '比較する技').selectOption('NRA_HERO_BREAK');

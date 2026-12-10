@@ -22,6 +22,7 @@ type Motion = {
   key: string;
   poses: Pose[];
   impact: Pose;
+  idleBounds: { left: number; right: number; top: number; bottom: number };
   nativeDuration: number;
   skill: SignatureSkill;
   isDemon: boolean;
@@ -29,6 +30,22 @@ type Motion = {
 
 const frameWidth = 256, frameHeight = 224;
 export const HERO_SWORD_DURATION_MS = 300;
+function visibleBounds(image: HTMLCanvasElement) {
+  const { width, height } = image;
+  const pixels = image.getContext('2d')!.getImageData(0, 0, width, height).data;
+  const bounds = { left: width, right: 0, top: height, bottom: 0 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (pixels[(y * width + x) * 4 + 3] === 0) continue;
+      bounds.left = Math.min(bounds.left, x);
+      bounds.right = Math.max(bounds.right, x + 1);
+      bounds.top = Math.min(bounds.top, y);
+      bounds.bottom = Math.max(bounds.bottom, y + 1);
+    }
+  }
+  return bounds;
+}
+
 const smooth = (value: number) => value * value * (3 - 2 * value);
 
 const TONE_MAP: Record<string, number> = {
@@ -43,7 +60,10 @@ const TONE_MAP: Record<string, number> = {
 const resolveTone = (t?: string | number): number =>
   typeof t === 'number' ? t : (t ? TONE_MAP[t] ?? 0 : 0);
 
-function mapProtagonistSkill(abilityId?: string): SignatureSkill {
+export function mapProtagonistSkill(abilityId?: string): 'FIRE_SWEEP' | 'THUNDER_THRUST' | 'HEAVY_CLEAVE' {
+  if (abilityId === 'FIRE_SWEEP' || abilityId === 'THUNDER_THRUST' || abilityId === 'HEAVY_CLEAVE') {
+    return abilityId;
+  }
   if (abilityId === 'NRA_HERO_BREAK' || abilityId === 'NRA_RESONANCE' || abilityId === 'NRA_DEMON_STRIKE') {
     return 'HEAVY_CLEAVE';
   }
@@ -119,6 +139,42 @@ export class HeroSwordPlayback {
   private materials?: Awaited<ReturnType<typeof loadCombatMaterials>>;
   private readonly unitFrameCache = new Map<string, { canvas: HTMLCanvasElement; bounds: { left: number; top: number; right: number; bottom: number } }>();
   private readonly motionCache = new Map<string, Motion>();
+  private flashTarget?: HTMLElement;
+  private flashTimer?: ReturnType<typeof setTimeout>;
+  private flashMask?: HTMLCanvasElement;
+
+  flash(target: HTMLElement) {
+    const duration = 72;
+    target.querySelector('svg')?.animate?.([
+      { filter: 'brightness(0) invert(1)' },
+      { filter: 'none' },
+    ], { duration, easing: 'steps(1, end)' });
+    if (!this.tableau?.contains(target)) return;
+    clearTimeout(this.flashTimer);
+    this.flashTarget = target;
+    const refreshIdle = () => {
+      if (this.tableau?.isConnected && this.motion && this.canvas && this.raf === undefined) {
+        this.draw(this.motion.poses[0], null, 0, false);
+      }
+    };
+    refreshIdle();
+    this.flashTimer = setTimeout(() => {
+      this.flashTarget = undefined;
+      refreshIdle();
+    }, duration);
+  }
+
+  private whiteFlashImage(image: HTMLCanvasElement) {
+    const mask = this.flashMask ??= document.createElement('canvas');
+    mask.width = image.width;
+    mask.height = image.height;
+    const ctx = mask.getContext('2d')!;
+    ctx.drawImage(image, 0, 0);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, mask.width, mask.height);
+    return mask;
+  }
 
   canPlay(save: NecromanceSave, cue?: NecromanceCue): boolean {
     if (!cue) return false;
@@ -271,6 +327,7 @@ export class HeroSwordPlayback {
         key,
         poses,
         impact: impactPose,
+        idleBounds: visibleBounds(poses[0].image),
         nativeDuration: recipe.duration,
         skill,
         isDemon,
@@ -467,6 +524,7 @@ export class HeroSwordPlayback {
       const renderH = sh * fitScale;
       const renderX = destX + (destW - renderW) / 2;
       const renderY = destY + (destH - renderH);
+      const sprite = unit === this.flashTarget ? this.whiteFlashImage(cached.canvas) : cached.canvas;
 
       if (role === 'UNDEAD') {
         ctx.save();
@@ -474,7 +532,7 @@ export class HeroSwordPlayback {
         ctx.scale(-1, 1);
         ctx.translate(-Math.round(destX + destW / 2), 0);
         ctx.drawImage(
-          cached.canvas,
+          sprite,
           cached.bounds.left,
           cached.bounds.top,
           sw,
@@ -487,7 +545,7 @@ export class HeroSwordPlayback {
         ctx.restore();
       } else {
         ctx.drawImage(
-          cached.canvas,
+          sprite,
           cached.bounds.left,
           cached.bounds.top,
           sw,
@@ -515,14 +573,21 @@ export class HeroSwordPlayback {
     if (canvas.height !== height) canvas.height = height;
     const ctx = canvas.getContext('2d')!;
 
-    const scale = resting.height / 110;
-    const origin = resting.left + resting.width / 2 - area.left - idle.hips[0] * scale;
+    const live = tableau.closest('[data-live-battle]');
+    const bounds = motion.idleBounds;
+    const useBounds = live && bounds.right > bounds.left && bounds.bottom > bounds.top;
+    const scale = useBounds
+      ? Math.min(resting.width / (bounds.right - bounds.left), resting.height / (bounds.bottom - bounds.top))
+      : resting.height / 110;
+    const anchorX = useBounds ? (bounds.left + bounds.right) / 2 : idle.hips[0];
+    const origin = resting.left + resting.width / 2 - area.left - anchorX * scale;
     const contact = targetArt ? targetArt.left + targetArt.width * 0.38 - area.left - motion.impact.geometry.tip[0] * scale : origin;
-    const ground = resting.bottom - area.top - 4;
+    const ground = resting.bottom - area.top - (useBounds ? 0 : 4);
+    const anchorY = useBounds ? bounds.bottom : Math.max(idle.rearFoot[1], idle.frontFoot[1]);
     const impact = motion.impact.time / motion.nativeDuration;
     const approach = progress <= impact ? smooth(progress / impact) : smooth(1 - (progress - impact) / (1 - impact));
     const x = origin + (contact - origin) * approach;
-    const y = ground - Math.max(idle.rearFoot[1], idle.frontFoot[1]) * scale;
+    const y = ground - anchorY * scale;
 
     ctx.clearRect(0, 0, width, height);
     ctx.imageSmoothingEnabled = false;
@@ -531,7 +596,8 @@ export class HeroSwordPlayback {
       this.renderOtherUnits(ctx, tableau, this.currentSave, area, target, contacted);
     }
 
-    ctx.drawImage(pose.image, Math.round(x), Math.round(y), frameWidth * scale, frameHeight * scale);
+    const sprite = hero === this.flashTarget ? this.whiteFlashImage(pose.image) : pose.image;
+    ctx.drawImage(sprite, Math.round(x), Math.round(y), frameWidth * scale, frameHeight * scale);
 
     if (target && pose.time === motion.impact.time) {
       const tipX = Math.round(x + pose.geometry.tip[0] * scale);
