@@ -4,8 +4,8 @@ export type ActionCardKind = 'normal' | 'spell' | 'tactic' | 'demon';
 export interface ActionCardItem {
   id: string; commandId: string; title: string; costLabel?: string;
   kind: ActionCardKind; selected?: boolean; disabled?: boolean; reason?: string; spCost?: number;
-  description?: string; targetLabel?: string; waitLabel?: string;
-  chooseTarget?: boolean;
+  description?: string; shortDescription?: string; targetLabel?: string; waitLabel?: string;
+  chooseTarget?: boolean; reserved?: boolean;
 }
 export interface ActionDeckProps {
   isCommandStop: boolean; isDemonAwakened?: boolean; canDemonAwaken?: boolean;
@@ -23,9 +23,9 @@ export class ActionDeckComponent {
       ${props.detailHtml ?? `${props.compact ? '' : `<p class="nc-command-help">${esc(props.commandHelp??'技を押すと実行します。敵と死霊の手番は自動で進みます。')}</p>`}
         <div class="nc-command-cards" aria-label="主人公の行動">${props.cards.map(c=>`
           <button type="button" class="nb-action-card nc-command-card" data-skill-kind="${c.kind}" ${c.chooseTarget ? `data-battle-target-skill="${esc(c.id)}"` : `data-command="${esc(c.commandId)}"`}
-            ${c.disabled?'disabled aria-description="'+esc(c.reason??'使用不可')+'"':''}>
-            <strong>${esc(c.title)}</strong><span>${esc(c.costLabel??'SP '+(c.spCost??0))} / ${esc(c.targetLabel??'')}</span>
-            ${c.reason?'<small class="nc-command-reason">'+esc(c.reason)+'</small>':''}${props.compact?'':`<small>${esc(c.waitLabel??'')}</small>`}
+            ${c.reserved ? 'data-interrupt-reserved="true"' : ''} ${c.disabled?'disabled aria-description="'+esc(c.reason??'使用不可')+'"':''}>
+            <strong>${esc(c.title)}</strong>${c.reserved ? '<span class="nc-interrupt-reserved">割り込み予約中</span>' : ''}<span>${esc(c.costLabel??'SP '+(c.spCost??0))} / ${esc(c.targetLabel??'')}</span>
+            ${c.reason?'<small class="nc-command-reason">'+esc(c.reason)+'</small>':''}${props.compact ? c.shortDescription ? `<small class="nc-command-description">${esc(c.shortDescription)}</small>` : '' : `<small>${esc(c.waitLabel??'')}</small>`}
           </button>`).join('')}</div>${props.showNotes === false ? '' : `<details class="nc-technique-notes"><summary>技の効果を詳しく読む</summary>${props.cards.map(c=>'<section><h3>'+esc(c.title)+'</h3><p>'+esc(c.description??'')+'</p><p>'+esc(c.costLabel??'')+' / '+esc(c.targetLabel??'')+' / '+esc(c.waitLabel??'')+'</p></section>').join('')}</details>`}`}
       ${primary?`<button type="button" class="nb-primary-cta nc-battle-primary" data-primary-action="${esc(primary.id)}"
         ${primary.commandId?'data-command="'+esc(primary.commandId)+'"':''}

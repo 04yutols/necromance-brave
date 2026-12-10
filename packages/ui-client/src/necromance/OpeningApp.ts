@@ -5,7 +5,7 @@ import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceO
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
-import { abilityName, tacticalBattle } from './TacticalBattle.js';
+import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
@@ -234,10 +234,15 @@ function scheduleAutomaticTurn() {
   if (busy || entryState !== 'ready' || document.hidden || save?.world?.manualPause ||
     save?.presentation?.narrative?.cursor || save?.combat?.phase !== 'AUTO_PENDING') return;
   const revision = save.revision;
-  automaticTurn = window.setTimeout(() => {
+  const advance = () => {
     if (!busy && entryState === 'ready' && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
-      !save.presentation?.narrative?.cursor && save.combat?.phase === 'AUTO_PENDING') void commit({ kind: 'ADVANCE' });
-  }, automaticTurnDelay);
+      !save.presentation?.narrative?.cursor && save.combat?.phase === 'AUTO_PENDING') {
+      const remaining = playback.hitEffectRemaining;
+      if (remaining > 0) automaticTurn = window.setTimeout(advance, remaining);
+      else void commit({ kind: 'ADVANCE' });
+    }
+  };
+  automaticTurn = window.setTimeout(advance, automaticTurnDelay);
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -268,7 +273,7 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
   const sessionButton = `<button type="button" class="nc-session-button" data-session-settings aria-haspopup="dialog">${save?.world?.manualPause
     ? '中断中' : save?.world ? '中断・設定' : '表示設定'}</button>`;
   if (battle) return `<header class="nb-frame-header nc-battle-header">
-    <h1 tabindex="-1">${esc(battle.where)}</h1><span data-count>${battle.count} CTB</span>${sessionButton}
+    <h1 tabindex="-1">${esc(battle.where)}</h1><span data-count="${battle.count}" hidden></span>${sessionButton}
   </header><div data-opening-stage class="nb-zero-stage-container">${stage}</div><footer class="nb-frame-footer"></footer>`;
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
@@ -434,11 +439,13 @@ function paintBattleTarget(id: string, candidates: readonly string[]) {
 
 function refreshBattleControls(focusSelector?: string, resetScroll = false) {
   const battle = root.querySelector<HTMLElement>('[data-live-battle]');
-  const controls = battle?.querySelector<HTMLElement>('[data-battle-controls]');
+  const controls = battle?.querySelector<HTMLElement>('[data-battle-inputs]');
   if (!save || !battle || !controls) return;
   const oldScroll = controls.querySelector('.nc-battle-sheet-body')?.scrollTop ?? 0;
   const view = tacticalBattle(save, battleChoices, resumed, playback, true);
   commands = view.commands;
+  const order = battle.querySelector<HTMLElement>('.nb-order');
+  if (order) order.outerHTML = view.timelineHtml;
   controls.innerHTML = view.controlsHtml;
   battle.dataset.battleSheetOpen = String(view.sheetOpen);
   paintBattleTarget(view.highlightedTarget, view.targetCandidates);
@@ -452,7 +459,8 @@ function refreshBattleControls(focusSelector?: string, resetScroll = false) {
 }
 
 function closeBattleControls() {
-  battleChoices = {};
+  battleChoices = Object.fromEntries(Object.entries(battleChoices).filter(([key]) =>
+    key === 'battleDirective' || key.startsWith('directiveAbility-') || key.startsWith('directiveTarget-')));
   const opener = battleControlOpener || '[data-battle-panel="skills"]';
   refreshBattleControls(opener, true);
   root.querySelector(opener)?.scrollIntoView({ block: 'nearest' });
@@ -720,7 +728,7 @@ async function commit(operation?: Operation) {
         notice = hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点へ帰還しました。' : '拠点へ帰還しました。傷がある場合は準備で回復できます。';
       }
       else if (wasFighting && !battleActive()) {
-        finishingHit = tab === 'explore' && playback.canPlaySword(save);
+        finishingHit = tab === 'explore' && playback.canPresentHit(save);
         const battleResult=results.read(save).lastBattle;
         notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
@@ -1683,5 +1691,14 @@ root.addEventListener('change', event => {
   }
   render(true);
 });
+
+bindBattleTimelinePreview(root, () => ({
+  save,
+  choice: battleChoices,
+  resumed,
+  playback,
+  automatic: true,
+  active: Boolean(!busy && entryState === 'ready' && battleActive()),
+}));
 
 void load();

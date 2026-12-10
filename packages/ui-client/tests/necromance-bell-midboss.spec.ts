@@ -227,7 +227,9 @@ test('390px: Bell Tower mid-boss telegraph, defend mitigation, reset, bind -> in
   await expect(intent).toBeVisible();
   await expect(intent).toContainText('鐘撃');
   await expect(page.locator('[data-intent-target]')).toHaveText('主人公');
-  await expect(intent).toContainText(/あと\s+2 CTB/);
+  await expect(intent).not.toContainText('CTB');
+  await expect(page.locator('.nb-order ol li').first()).toHaveAttribute('data-role', 'PROTAGONIST');
+  await expect(page.locator('.nb-order li[data-role="ENEMY"]:not([data-repeat]) .nc-intent-icon')).toBeVisible();
   await expect(page.locator('.nb-order')).toBeVisible();
   await expect(page.locator('button[data-command="NRA_HERO_DEFEND"]')).toBeVisible();
   await expect(page.locator('button[data-command="NRA_BIND"]')).toBeVisible();
@@ -378,7 +380,7 @@ test('current fixed-version save resumes with preset, immunity, turn, CTB count 
   const savedDigest = await page.locator('#nb-opening').getAttribute('data-audit-digest');
 
   await page.locator('button[data-trial-save]').click();
-  await expect(page.locator('.nb-trial-notice')).toContainText(`途中保存しました（${savedCount} CTB）`);
+  await expect(page.locator('.nb-trial-notice')).toHaveText('途中保存しました。');
 
   await page.goto('/bell-tower-midboss-trial.html?preset=no-bind');
   await expect(page.locator('button[data-trial-resume]')).toBeEnabled();
@@ -386,9 +388,9 @@ test('current fixed-version save resumes with preset, immunity, turn, CTB count 
 
   await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
   await expect(page.locator('#nb-opening')).toHaveAttribute('data-trial-preset', 'geared-1');
-  await expect(page.locator('.nb-trial-notice')).toContainText(`保存した状態から再開しました（${savedCount} CTB）`);
+  await expect(page.locator('.nb-trial-notice')).toHaveText('保存した状態から再開しました。');
   await expect(page.locator('[data-trial-count]')).toHaveAttribute('data-trial-count', String(savedCount));
-  await expect(page.locator('[data-trial-count]')).toHaveText(`現在: ${savedCount} CTB`);
+  await expect(page.locator('[data-trial-count]')).toBeHidden();
   await expect(page.locator('.nc-battle-decision[data-ready="true"]')).toBeVisible();
   await expect(page.locator('.nc-battle-decision h2')).toHaveText(savedTurnHeading);
   await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();

@@ -2,6 +2,7 @@ import { withOpeningBalanceCommand } from '../necromance/NecromanceOpeningBalanc
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, hasNecromanceBattleRedesignStage1,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION,
   NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION,
@@ -29,6 +30,7 @@ import {
   hasEquipmentSystem, decodeNecromanceSave, encodeNecromanceSave, necromanceDeploymentLimit,
   predictNecromanceAutonomy,
   abilityUnavailable,
+  previewNecromanceCombatOrder,
 } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
 
@@ -1170,4 +1172,602 @@ test('Stage 2 legal opening + BUY_ITEM + mid-depth safe-point rejection + campai
   const replayedFinal = decodeNecromanceSave(encodedFinal);
   assert.equal(canonicalJson(replayedFinal), canonicalJson(s));
   assert.equal(replayedFinal.receipts.commands.filter(c => c.operation.kind === 'BUY_ITEM').length, 2);
+});
+
+test('Battle Redesign Stage 1 caps GUARD absorption at 70% while legacy Stage 2 remains uncapped', () => {
+  function runGuardedHit(rulesetVersion: string, label: string) {
+    let seq = 0;
+    let s = createNecromanceGame({ worldId: `GUARD_CAP_${label}`, seed: 132, rulesetVersion });
+    const send = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
+      seq++;
+      s = applyNecromanceCommand(s, {
+        producerId: 'PLAYER',
+        actionSeq: seq,
+        commandId: `CMD_${seq}`,
+        expectedRevision: s.revision,
+        operation,
+      }).save;
+    };
+    send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    const heroId = s.identity.protagonistId;
+    const isStage1 = hasNecromanceBattleRedesignStage1(rulesetVersion);
+    if (isStage1) {
+      s.progression.training!.learned = [...new Set([...s.progression.training!.learned, 'NRA_HERO_GUARD'])];
+      s.progression.training!.loadout.hero = ['NRA_HERO_GUARD'];
+    }
+    const guardAbility = isStage1 ? 'NRA_HERO_GUARD' : 'NRA_HERO_DEFEND';
+    const maxHp = s.inventory.resourcesByOwner[heroId].hp;
+    // Defend on hero's turn, then advance until the enemy lands a guarded hit on the hero
+    let guardedDamage = 0;
+    let preventedDuringHit = 0;
+    for (let step = 0; step < 30 && s.combat && s.combat.phase !== 'SETTLED'; step++) {
+      if (s.combat.phase === 'WAITING_INPUT') {
+        send({ kind: 'ACT', abilityId: guardAbility, targetId: heroId });
+      } else {
+        const hpBefore = s.inventory.resourcesByOwner[heroId].hp;
+        const preventedBefore = s.combat.control!.metrics.prevented;
+        send({ kind: 'ADVANCE' });
+        const hpAfter = s.inventory.resourcesByOwner[heroId].hp;
+        const preventedAfter = s.combat!.control!.metrics.prevented;
+        if (hpAfter < hpBefore && preventedAfter > preventedBefore) {
+          guardedDamage = hpBefore - hpAfter;
+          preventedDuringHit = preventedAfter - preventedBefore;
+          break;
+        }
+      }
+    }
+    assert.ok(maxHp > 0);
+    assert.ok(guardedDamage > 0, `${rulesetVersion}: expected hero to take a guarded hit`);
+    assert.ok(preventedDuringHit > 0, `${rulesetVersion}: expected GUARD to prevent some damage`);
+    return { guardedDamage, preventedDuringHit };
+  }
+
+  const legacy = runGuardedHit(NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, 'STAGE2');
+  const redesigned = runGuardedHit(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1');
+
+  // In 1.19.0 (uncapped), guard pool absorbs the hit down to 1 damage.
+  assert.equal(legacy.guardedDamage, 1);
+  // In 1.20.0 (70% cap), hero takes >= 30% of raw damage instead of sticking to 1.
+  const rawDamage = redesigned.guardedDamage + redesigned.preventedDuringHit;
+  const expectedCap = Math.floor(rawDamage * 7000 / 10000);
+  assert.equal(redesigned.preventedDuringHit, expectedCap);
+  assert.equal(redesigned.guardedDamage, Math.max(1, rawDamage - expectedCap));
+  assert.ok(redesigned.guardedDamage > 1, `expected guardedDamage > 1, got ${redesigned.guardedDamage}`);
+
+  // Direct upgrade from 1.19.0 to 1.20.0 is blocked; 1.20.0 cannot downgrade to 1.19.0.
+  let s19 = createNecromanceGame({ worldId: 'GUARD_CAP_NO_CROSS_UPGRADE', seed: 132, rulesetVersion: NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION });
+  assert.throws(
+    () => applyNecromanceCommand(s19, {
+      producerId: 'PLAYER', actionSeq: 1, commandId: 'UP_19_20', expectedRevision: s19.revision,
+      operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION },
+    }),
+    /UNSUPPORTED_UPGRADE/,
+  );
+  // Campaign upgrade path on 1.20.0 -> 1.24.0 -> 1.13.0 works cleanly
+  assert.equal(
+    NecromanceExecutionRules.binding(NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION).rulesetVersion,
+    'NB-CAMPAIGN-ENTRY-1.24.0',
+  );
+  assert.equal(
+    NecromanceExecutionRules.binding(NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION).rulesetVersion,
+    'NB-EQUIPMENT-1.13.0',
+  );
+});
+
+test('Battle Redesign Stage 1: boss/elite intent crush cap (2), 3+ delay-only, hit-to-weaken (3 hits), normal mob unchanged, legacy unchanged', () => {
+  function setupBattle(rulesetVersion: string, worldId: string, rank: 'ELITE' | 'NORMAL') {
+    let s = createNecromanceGame({ worldId, seed: 204, rulesetVersion });
+    let seq = 1;
+    const send = (operation: Operation) => {
+      s = applyNecromanceCommand(s, {
+        producerId: 'TEST', actionSeq: seq++, commandId: `${worldId}_${seq}`, expectedRevision: s.revision, operation,
+      }).save;
+      return s;
+    };
+    const heroId = s.identity.protagonistId;
+    s = {
+      ...s,
+      progression: {
+        ...s.progression,
+        hero: { level: 10, xp: 0 },
+        necromancy: { level: 10, xp: 0 },
+      },
+      inventory: {
+        ...s.inventory,
+        resourcesByOwner: {
+          ...s.inventory.resourcesByOwner,
+          [heroId]: { hp: 5000, sp: 500 },
+        },
+      },
+    };
+    send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    s.combat!.definition.rank = rank;
+    // Keep enemy alive through multiple intents
+    const enemy = s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    s = {
+      ...s,
+      inventory: {
+        ...s.inventory,
+        resourcesByOwner: {
+          ...s.inventory.resourcesByOwner,
+          [enemy.id]: { hp: 50000, sp: 500 },
+        },
+      },
+    };
+    const isStage1 = hasNecromanceBattleRedesignStage1(rulesetVersion);
+    const stepUntilIntent = (minCount = 0) => {
+      for (let i = 0; i < 60 && s.combat && s.combat.phase !== 'SETTLED'; i++) {
+        if (s.combat.phase === 'AUTO_PENDING') {
+          send({ kind: 'ADVANCE' });
+        } else if (s.combat.control!.enemyIntent && s.combat.count >= minCount) {
+          return true;
+        } else {
+          send({
+            kind: 'ACT',
+            abilityId: isStage1 ? 'NRA_HERO_ATTACK' : 'NRA_HERO_DEFEND',
+            targetId: isStage1 ? enemy.id : heroId,
+          });
+        }
+      }
+      return false;
+    };
+    return { get s() { return s; }, set s(v) { s = v; }, send, heroId, enemyId: enemy.id, stepUntilIntent };
+  }
+
+  // 1. New version (1.20.0) ELITE: 2 crushes allowed, 3rd+ delays only without clearing intent
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_CRUSH_CAP', 'ELITE');
+    assert.equal(ctx.stepUntilIntent(0), true);
+    ctx.send({ kind: 'ACT', abilityId: 'NRA_BIND', targetId: ctx.enemyId });
+    assert.equal(ctx.s.combat!.control!.enemyIntent, null);
+    assert.equal(ctx.s.combat!.control!.intentCrushes, 1);
+    assert.equal(ctx.s.combat!.control!.metrics.interrupts, 1);
+
+    assert.equal(ctx.stepUntilIntent(ctx.s.combat!.control!.interruptImmuneUntil), true);
+    ctx.send({ kind: 'ACT', abilityId: 'NRA_BIND', targetId: ctx.enemyId });
+    assert.equal(ctx.s.combat!.control!.enemyIntent, null);
+    assert.equal(ctx.s.combat!.control!.intentCrushes, 2);
+    assert.equal(ctx.s.combat!.control!.metrics.interrupts, 2);
+
+    assert.equal(ctx.stepUntilIntent(ctx.s.combat!.control!.interruptImmuneUntil), true);
+    const resolveAtBefore3rd = ctx.s.combat!.control!.enemyIntent!.resolveAt;
+    const nextAtBefore3rd = ctx.s.combat!.participants.find(p => p.id === ctx.enemyId)!.nextAt;
+    ctx.send({ kind: 'ACT', abilityId: 'NRA_BIND', targetId: ctx.enemyId });
+    assert.notEqual(ctx.s.combat!.control!.enemyIntent, null, '3rd bind must NOT clear enemyIntent');
+    assert.equal(ctx.s.combat!.control!.intentCrushes, 2, 'intentCrushes stays at cap 2');
+    assert.equal(ctx.s.combat!.control!.metrics.interrupts, 2, 'interrupts does not increment on delay-only');
+    assert.ok(ctx.s.combat!.control!.enemyIntent!.resolveAt > resolveAtBefore3rd, 'resolveAt must be delayed');
+    assert.equal(ctx.s.combat!.participants.find(p => p.id === ctx.enemyId)!.nextAt, ctx.s.combat!.control!.enemyIntent!.resolveAt);
+    assert.ok(ctx.s.combat!.participants.find(p => p.id === ctx.enemyId)!.nextAt > nextAtBefore3rd);
+    assert.ok(ctx.s.combat!.control!.interruptImmuneUntil > ctx.s.combat!.count, 'delay-only must still trigger immunity to prevent stunlock');
+  }
+
+  // 2. New version (1.20.0) ELITE: 3 hits weaken HEAVY intent to ENEMY_ATTACK
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_WEAKEN_HIT', 'ELITE');
+    assert.equal(ctx.stepUntilIntent(0), true);
+    // Push enemy resolveAt out far enough or boost hero AGI so hero can land 3 hits before intent resolves
+    const enemy = ctx.s.combat!.participants.find(p => p.id === ctx.enemyId)!;
+    const hero = ctx.s.combat!.participants.find(p => p.id === ctx.heroId)!;
+    enemy.nextAt = ctx.s.combat!.count + 100;
+    ctx.s.combat!.control!.enemyIntent!.resolveAt = enemy.nextAt;
+    hero.stats.agi = 200;
+
+    for (let h = 1; h <= 3; h++) {
+      while (ctx.s.combat!.phase === 'AUTO_PENDING') ctx.send({ kind: 'ADVANCE' });
+      ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: ctx.enemyId });
+      assert.equal(ctx.s.combat!.control!.enemyIntent!.hitCount, h);
+      assert.equal(Boolean(ctx.s.combat!.control!.enemyIntent!.weakened), h >= 3);
+    }
+    const eventsBeforeResolve = ctx.s.events.outbox.length;
+    while (ctx.s.combat!.control!.enemyIntent) {
+      if (ctx.s.combat!.phase === 'AUTO_PENDING') ctx.send({ kind: 'ADVANCE' });
+      else ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: ctx.enemyId });
+    }
+    const resolved = ctx.s.events.outbox.slice(eventsBeforeResolve).find(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === ctx.enemyId);
+    assert.ok(resolved);
+    assert.equal(resolved!.payload.abilityId, 'ENEMY_ATTACK');
+    assert.equal(resolved!.payload.weakenedFrom, 'HEAVY');
+  }
+
+  // 3. New version (1.20.0) NORMAL mob: no crush cap, no hit-to-weaken
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_NORMAL_MOB', 'NORMAL');
+    assert.equal(ctx.stepUntilIntent(0), true);
+    const enemy = ctx.s.combat!.participants.find(p => p.id === ctx.enemyId)!;
+    const hero = ctx.s.combat!.participants.find(p => p.id === ctx.heroId)!;
+    enemy.nextAt = ctx.s.combat!.count + 100;
+    ctx.s.combat!.control!.enemyIntent!.resolveAt = enemy.nextAt;
+    hero.stats.agi = 200;
+    for (let h = 0; h < 3; h++) {
+      while (ctx.s.combat!.phase === 'AUTO_PENDING') ctx.send({ kind: 'ADVANCE' });
+      ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: ctx.enemyId });
+    }
+    assert.equal(ctx.s.combat!.control!.enemyIntent!.hitCount, undefined);
+    assert.equal(ctx.s.combat!.control!.enemyIntent!.weakened, undefined);
+  }
+
+  // 4. Legacy version (1.19.0) ELITE: 3rd bind still clears intent, 3 hits do not weaken
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, 'LEGACY_NO_CAP', 'ELITE');
+    for (let k = 1; k <= 3; k++) {
+      assert.equal(ctx.stepUntilIntent(ctx.s.combat!.control!.interruptImmuneUntil), true);
+      ctx.send({ kind: 'ACT', abilityId: 'NRA_BIND', targetId: ctx.enemyId });
+      assert.equal(ctx.s.combat!.control!.enemyIntent, null, `legacy bind #${k} must still clear intent`);
+      assert.equal(ctx.s.combat!.control!.intentCrushes, undefined);
+      assert.equal(ctx.s.combat!.control!.metrics.interrupts, k);
+    }
+    assert.equal(ctx.stepUntilIntent(ctx.s.combat!.control!.interruptImmuneUntil), true);
+    const enemy = ctx.s.combat!.participants.find(p => p.id === ctx.enemyId)!;
+    const hero = ctx.s.combat!.participants.find(p => p.id === ctx.heroId)!;
+    enemy.nextAt = ctx.s.combat!.count + 100;
+    ctx.s.combat!.control!.enemyIntent!.resolveAt = enemy.nextAt;
+    hero.stats.agi = 200;
+    for (let h = 0; h < 3; h++) {
+      while (ctx.s.combat!.phase === 'AUTO_PENDING') ctx.send({ kind: 'ADVANCE' });
+      ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: ctx.enemyId });
+    }
+    assert.equal(ctx.s.combat!.control!.enemyIntent!.hitCount, undefined);
+    assert.equal(ctx.s.combat!.control!.enemyIntent!.weakened, undefined);
+  }
+});
+
+test('Battle Redesign Stage 1 caps GUARD absorption at 50% on HEAVY while keeping 70% on normal attacks and uncapped on legacy 1.19.0', () => {
+  function runGuardedHeavy(rulesetVersion: string, worldId: string) {
+    let s = createNecromanceGame({ worldId, seed: 305, rulesetVersion });
+    let seq = 1;
+    const send = (operation: Operation) => {
+      s = applyNecromanceCommand(s, {
+        producerId: 'TEST', actionSeq: seq++, commandId: `${worldId}_${seq}`, expectedRevision: s.revision, operation,
+      }).save;
+      return s;
+    };
+    send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    const heroId = s.identity.protagonistId;
+    const isStage1 = hasNecromanceBattleRedesignStage1(rulesetVersion);
+    if (isStage1) {
+      s.progression.training!.learned = [...new Set([...s.progression.training!.learned, 'NRA_HERO_GUARD'])];
+      s.progression.training!.loadout.hero = ['NRA_HERO_GUARD'];
+    }
+    const guardAbility = isStage1 ? 'NRA_HERO_GUARD' : 'NRA_HERO_DEFEND';
+    const hero = s.combat!.participants.find(p => p.id === heroId)!;
+    const enemy = s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    s.combat!.definition.rank = 'ELITE';
+    enemy.stats.atk = 60;
+    hero.stats.maxHp = 500;
+    s.inventory.resourcesByOwner[heroId].hp = 500;
+    if (isStage1) {
+      s.inventory.resourcesByOwner[heroId].sp = 500;
+    }
+
+    // Step until enemy prepares HEAVY intent
+    for (let i = 0; i < 40 && s.combat && s.combat.phase !== 'SETTLED'; i++) {
+      if (s.combat.control!.enemyIntent?.kind === 'HEAVY') break;
+      if (s.combat.phase === 'AUTO_PENDING') send({ kind: 'ADVANCE' });
+      else send({ kind: 'ACT', abilityId: guardAbility, targetId: heroId });
+    }
+    assert.equal(s.combat!.control!.enemyIntent?.kind, 'HEAVY');
+    // Ensure hero has an active GUARD with ample pool so the cap (not pool size) governs absorption
+    if (s.combat!.phase === 'WAITING_INPUT') {
+      send({ kind: 'ACT', abilityId: guardAbility, targetId: heroId });
+    }
+    const guardEffect = s.combat!.control!.effects.find(e => e.kind === 'GUARD' && e.targetId === heroId);
+    if (guardEffect) {
+      guardEffect.power = 5000;
+      if (guardEffect.remainingPool !== undefined) guardEffect.remainingPool = 5000;
+    } else {
+      s.combat!.control!.effects.push({
+        id: 'TEST_GUARD_POOL', kind: 'GUARD', ownerId: heroId, targetId: heroId,
+        power: 5000, remainingPool: 5000, expiresAtOpportunity: 100, scope: 'SKILL_DEADLINE',
+        sourceActionId: 'TEST_GUARD', sourceAbilityId: guardAbility,
+      });
+    }
+
+    let heavyDamage = 0;
+    let heavyPrevented = 0;
+    for (let i = 0; i < 40 && s.combat && s.combat.phase !== 'SETTLED'; i++) {
+      if (s.combat.phase === 'WAITING_INPUT') {
+        send({ kind: 'ACT', abilityId: guardAbility, targetId: heroId });
+      } else {
+        const hpBefore = s.inventory.resourcesByOwner[heroId].hp;
+        const preventedBefore = s.combat.control!.metrics.prevented;
+        const outboxBefore = s.events.outbox.length;
+        send({ kind: 'ADVANCE' });
+        const resolved = s.events.outbox.slice(outboxBefore).find(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === enemy.id);
+        if (resolved?.payload.abilityId === 'HEAVY') {
+          heavyDamage = hpBefore - s.inventory.resourcesByOwner[heroId].hp;
+          heavyPrevented = s.combat!.control!.metrics.prevented - preventedBefore;
+          break;
+        }
+      }
+    }
+    assert.ok(heavyDamage > 0, `${rulesetVersion}: expected HEAVY damage > 0`);
+    assert.ok(heavyPrevented > 0, `${rulesetVersion}: expected GUARD to prevent some HEAVY damage`);
+    return { heavyDamage, heavyPrevented };
+  }
+
+  const br1Heavy = runGuardedHeavy(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_HEAVY_CAP');
+  const rawHeavy = br1Heavy.heavyDamage + br1Heavy.heavyPrevented;
+  const expectedHeavyCap = Math.floor(rawHeavy * 5000 / 10000);
+  assert.equal(br1Heavy.heavyPrevented, expectedHeavyCap, '1.20.0 HEAVY must cap GUARD absorption at 50%');
+  assert.equal(br1Heavy.heavyDamage, Math.max(1, rawHeavy - expectedHeavyCap));
+
+  const legacyHeavy = runGuardedHeavy(NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, 'LEGACY_HEAVY_CAP');
+  assert.equal(legacyHeavy.heavyDamage, 1, '1.19.0 HEAVY must remain uncapped');
+});
+
+test('Battle Redesign Stage 1: protagonist interrupt reservation fires before enemy turn, consumes reservation, shares single reservation slot, increments intent hitCount, and legacy rejects it', () => {
+  function setupBattle(rulesetVersion: string, worldId: string, withUndead = false) {
+    let s = createNecromanceGame({ worldId, seed: 407, rulesetVersion });
+    let seq = 1;
+    const send = (operation: Operation) => {
+      s = applyNecromanceCommand(s, {
+        producerId: 'TEST', actionSeq: seq, commandId: `${worldId}_${seq + 1}`, expectedRevision: s.revision, operation,
+      }).save;
+      seq++;
+      return s;
+    };
+    if (withUndead) {
+      const uId = 'undead_slot_test';
+      s.actors.undeadById[uId] = {
+        individualId: uId,
+        coreId: 'DOMINION',
+        name: 'Servant_Wolf',
+        origin: {
+          kind: 'ECOLOGICAL_MONSTER',
+          speciesId: 'NRS_WOLF',
+          encounterId: 'enc_slot',
+          bodyId: 'body_slot',
+          opportunityId: 'opp_slot',
+          victoryResultId: 'vic_slot',
+        },
+        growth: { level: 1, xp: 0 },
+        policy: 'ASSAULT',
+        favorite: false,
+        dispersedExpeditionId: null,
+      };
+      s.ownership.ownedIds.push(uId);
+      const uStats = actorStats(s, uId);
+      s.inventory.resourcesByOwner[uId] = { hp: uStats.maxHp, sp: uStats.maxSp };
+      send({ kind: 'PREPARE', deployedIds: [uId], core: 'DOMINION' });
+    }
+    send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    if (hasNecromanceBattleRedesignStage1(rulesetVersion)) {
+      s.progression.training!.learned = [...new Set([...s.progression.training!.learned, 'NRA_HERO_GUARD'])];
+      s.progression.training!.loadout.hero = ['NRA_HERO_GUARD'];
+      s.inventory.resourcesByOwner[s.identity.protagonistId].sp = 500;
+    }
+    return { get s() { return s; }, send };
+  }
+
+  // 1. New version (1.20.0): interrupt reservation executes right before enemy turn and is consumed
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_HERO_INTERRUPT');
+    const heroId = ctx.s.identity.protagonistId;
+    const enemy = ctx.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    enemy.stats.maxHp = 500;
+    ctx.s.inventory.resourcesByOwner[enemy.id].hp = 500;
+
+    // Reserve hero interrupt (NRA_HERO_ATTACK) while acting on hero's turn
+    ctx.send({
+      kind: 'ACT_TACTICAL',
+      abilityId: 'NRA_HERO_GUARD',
+      targetId: heroId,
+      directive: { actorId: heroId, abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id },
+      policyChanges: {},
+    });
+    assert.equal(ctx.s.combat!.control!.pendingDirective?.actorId, heroId);
+    assert.equal(ctx.s.combat!.control!.pendingDirective?.abilityId, 'NRA_HERO_ATTACK');
+
+    // Step until enemy turn resolves
+    let interruptResolvedIdx = -1;
+    let enemyResolvedIdx = -1;
+    for (let i = 0; i < 20 && ctx.s.combat && ctx.s.combat.phase !== 'SETTLED'; i++) {
+      if (ctx.s.combat.phase === 'WAITING_INPUT') {
+        ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_GUARD', targetId: heroId });
+      } else {
+        const beforeLen = ctx.s.events.outbox.length;
+        const wasEnemy = ctx.s.combat.activeId === enemy.id;
+        ctx.send({ kind: 'ADVANCE' });
+        if (wasEnemy) {
+          const newEvents = ctx.s.events.outbox.slice(beforeLen);
+          const intEv = newEvents.findIndex(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === heroId && e.payload.reason === 'INTERRUPT_RESERVATION');
+          const enmEv = newEvents.findIndex(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === enemy.id || e.kind === 'ENEMY_PREPARED' && e.payload.actorId === enemy.id);
+          if (intEv >= 0) interruptResolvedIdx = beforeLen + intEv;
+          if (enmEv >= 0) enemyResolvedIdx = beforeLen + enmEv;
+          break;
+        }
+      }
+    }
+    assert.ok(interruptResolvedIdx >= 0, 'Hero interrupt must resolve on enemy turn');
+    assert.ok(enemyResolvedIdx > interruptResolvedIdx, 'Hero interrupt must resolve before enemy action');
+    assert.equal(ctx.s.combat!.control!.pendingDirective, null, 'Interrupt reservation must be consumed after firing');
+  }
+
+  // 2. Single reservation slot: guard directive and hero interrupt cannot coexist; later replaces earlier
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_SINGLE_SLOT', true);
+    const heroId = ctx.s.identity.protagonistId;
+    const undeadId = ctx.s.ownership.deployedIds[0];
+    const enemy = ctx.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    assert.ok(undeadId, 'Expected at least 1 deployed undead');
+
+    const undeadParticipant = ctx.s.combat!.participants.find(p => p.id === undeadId)!;
+    undeadParticipant.nextAt = 9999;
+
+    ctx.send({
+      kind: 'ACT_TACTICAL',
+      abilityId: 'NRA_HERO_GUARD',
+      targetId: heroId,
+      directive: { actorId: undeadId, abilityId: 'NRA_UNDEAD_GUARD', targetId: undeadId },
+      policyChanges: {},
+    });
+    assert.equal(ctx.s.combat!.control!.pendingDirective?.actorId, undeadId);
+
+    // Advance to next hero turn (undead is delayed at 9999), then reserve hero interrupt -> replaces undead guard
+    for (let i = 0; i < 15 && ctx.s.combat && ctx.s.combat.phase === 'AUTO_PENDING'; i++) {
+      ctx.send({ kind: 'ADVANCE' });
+    }
+    assert.equal(ctx.s.combat!.phase, 'WAITING_INPUT');
+    const beforeExpired = ctx.s.combat!.control!.metrics.expiredDirectives;
+    ctx.send({
+      kind: 'ACT_TACTICAL',
+      abilityId: 'NRA_HERO_GUARD',
+      targetId: heroId,
+      directive: { actorId: heroId, abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id },
+      policyChanges: {},
+    });
+    assert.equal(ctx.s.combat!.control!.pendingDirective?.actorId, heroId);
+    assert.equal(ctx.s.combat!.control!.metrics.expiredDirectives, beforeExpired + 1);
+  }
+
+  // 3. Interrupt hit increments boss/elite intent hitCount and weakens HEAVY when reaching threshold (3)
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_INTERRUPT_WEAKEN');
+    const heroId = ctx.s.identity.protagonistId;
+    const enemy = ctx.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    ctx.s.combat!.definition.rank = 'ELITE';
+    enemy.stats.maxHp = 1000;
+    ctx.s.inventory.resourcesByOwner[enemy.id].hp = 1000;
+
+    // Step until enemy prepares HEAVY intent
+    for (let i = 0; i < 30 && ctx.s.combat && ctx.s.combat.phase !== 'SETTLED'; i++) {
+      if (ctx.s.combat.control!.enemyIntent?.kind === 'HEAVY') break;
+      if (ctx.s.combat.phase === 'AUTO_PENDING') ctx.send({ kind: 'ADVANCE' });
+      else ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_GUARD', targetId: heroId });
+    }
+    assert.equal(ctx.s.combat!.control!.enemyIntent?.kind, 'HEAVY');
+    ctx.s.combat!.control!.enemyIntent!.hitCount = 2;
+
+    // Wait for hero input, reserve hero interrupt attack right before enemy resolves HEAVY
+    for (let i = 0; i < 15 && ctx.s.combat && ctx.s.combat.phase === 'AUTO_PENDING'; i++) {
+      ctx.send({ kind: 'ADVANCE' });
+    }
+    assert.equal(ctx.s.combat!.phase, 'WAITING_INPUT');
+    ctx.send({
+      kind: 'ACT_TACTICAL',
+      abilityId: 'NRA_HERO_GUARD',
+      targetId: heroId,
+      directive: { actorId: heroId, abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id },
+      policyChanges: {},
+    });
+
+    let enemyAbilityResolved = '';
+    for (let i = 0; i < 20 && ctx.s.combat && ctx.s.combat.outcome === null; i++) {
+      if (ctx.s.combat.phase === 'WAITING_INPUT') {
+        ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_GUARD', targetId: heroId });
+      } else {
+        const beforeLen = ctx.s.events.outbox.length;
+        ctx.send({ kind: 'ADVANCE' });
+        const ev = ctx.s.events.outbox.slice(beforeLen).find(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === enemy.id);
+        if (ev) {
+          enemyAbilityResolved = String(ev.payload.abilityId);
+          assert.equal(ev.payload.weakenedFrom, 'HEAVY');
+          break;
+        }
+      }
+    }
+    assert.equal(enemyAbilityResolved, 'ENEMY_ATTACK', '3rd hit from hero interrupt must weaken HEAVY to ENEMY_ATTACK');
+  }
+
+  // 4. Legacy version (1.19.0): protagonist cannot be set as directive.actorId
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, 'LEGACY_NO_HERO_INTERRUPT');
+    const heroId = ctx.s.identity.protagonistId;
+    const enemy = ctx.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    assert.throws(() => {
+      ctx.send({
+        kind: 'ACT_TACTICAL',
+        abilityId: 'NRA_HERO_DEFEND',
+        targetId: heroId,
+        directive: { actorId: heroId, abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id },
+        policyChanges: {},
+      });
+    }, /DIRECTIVE_NOT_DEPLOYED/);
+  }
+
+  // 5. Lethal interrupt kills enemy before enemy acts
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_LETHAL_INTERRUPT');
+    const heroId = ctx.s.identity.protagonistId;
+    const enemy = ctx.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    ctx.s.inventory.resourcesByOwner[enemy.id].hp = 1;
+    ctx.send({
+      kind: 'ACT_TACTICAL',
+      abilityId: 'NRA_HERO_GUARD',
+      targetId: heroId,
+      directive: { actorId: heroId, abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id },
+      policyChanges: {},
+    });
+    const beforeLen = ctx.s.events.outbox.length;
+    for (let i = 0; i < 15 && ctx.s.combat && ctx.s.combat.outcome === null; i++) {
+      if (ctx.s.combat.phase === 'AUTO_PENDING') ctx.send({ kind: 'ADVANCE' });
+      else ctx.send({ kind: 'ACT', abilityId: 'NRA_HERO_GUARD', targetId: heroId });
+    }
+    const newEvents = ctx.s.events.outbox.slice(beforeLen);
+    assert.equal(ctx.s.combat!.outcome, 'VICTORY');
+    assert.equal(newEvents.some(e => e.payload.actorId === enemy.id && e.kind === 'ACTION_RESOLVED'), false, 'Killed enemy must not act');
+  }
+
+  // 6. Timeline preview reorders by action interval without mutating combat state
+  {
+    const ctx = setupBattle(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, 'BR1_TIMELINE_PREVIEW', true);
+    const heroId = ctx.s.identity.protagonistId;
+    const undeadId = ctx.s.ownership.deployedIds[0];
+    const enemy = ctx.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    const hero = ctx.s.combat!.participants.find(p => p.id === heroId)!;
+    const undead = ctx.s.combat!.participants.find(p => p.id === undeadId)!;
+    assert.equal(ctx.s.combat!.phase, 'WAITING_INPUT');
+
+    const removedAbility = 'NRA_HERO_DEFEND';
+    assert.throws(() => ctx.send({ kind: 'ACT', abilityId: removedAbility, targetId: heroId }), /NOT_LEARNED/);
+    assert.throws(() => ctx.send({
+      kind: 'ACT_TACTICAL',
+      abilityId: 'NRA_HERO_ATTACK',
+      targetId: enemy.id,
+      directive: { actorId: heroId, abilityId: removedAbility, targetId: heroId },
+      policyChanges: {},
+    }), /NOT_LEARNED/);
+
+    const currentOrder = previewNecromanceCombatOrder(ctx.s);
+    assert.deepEqual(previewNecromanceCombatOrder(ctx.s, removedAbility), currentOrder);
+    assert.ok(!ctx.s.progression.training!.learned.includes('NRA_HERO_BREAK'));
+    assert.deepEqual(previewNecromanceCombatOrder(ctx.s, 'NRA_HERO_BREAK'), currentOrder);
+    ctx.s.progression.training!.learned.push('NRA_HERO_BREAK');
+    ctx.s.progression.training!.loadout.hero.push('NRA_HERO_BREAK');
+
+    const lightWait = NecromanceExecutionRules.wait(NecromanceRules.ability('NRA_HERO_ATTACK').nextWait, hero.stats.agi);
+    const heavyWait = NecromanceExecutionRules.wait(NecromanceRules.ability('NRA_HERO_BREAK').nextWait, hero.stats.agi);
+    assert.ok(heavyWait > lightWait, 'Expected NRA_HERO_BREAK to have longer wait than NRA_HERO_ATTACK');
+
+    const baseCount = ctx.s.combat!.count;
+    undead.nextAt = baseCount + lightWait + 1;
+    enemy.nextAt = baseCount + lightWait + 2;
+    assert.ok(baseCount + heavyWait > enemy.nextAt, 'Expected heavy action to place hero after enemy');
+
+    const snapshotBefore = canonicalJson(ctx.s);
+
+    const normalOrder = previewNecromanceCombatOrder(ctx.s);
+    assert.deepEqual(normalOrder.map(e => e.id), [heroId, undeadId, enemy.id]);
+    assert.equal(normalOrder[0].active, true);
+    assert.equal(normalOrder.some(e => e.previewed), false);
+
+    const lightOrder = previewNecromanceCombatOrder(ctx.s, 'NRA_HERO_ATTACK');
+    assert.deepEqual(lightOrder.map(e => e.id), [heroId, undeadId, enemy.id]);
+    assert.equal(lightOrder[0].previewed, true);
+    assert.equal(lightOrder[0].nextAt, baseCount + lightWait);
+
+    const heavyOrder = previewNecromanceCombatOrder(ctx.s, 'NRA_HERO_BREAK');
+    assert.deepEqual(heavyOrder.map(e => e.id), [undeadId, enemy.id, heroId]);
+    assert.equal(heavyOrder[2].previewed, true);
+    assert.equal(heavyOrder[2].nextAt, baseCount + heavyWait);
+
+    const restoredOrder = previewNecromanceCombatOrder(ctx.s);
+    assert.deepEqual(restoredOrder.map(e => e.id), [heroId, undeadId, enemy.id]);
+    assert.equal(canonicalJson(ctx.s), snapshotBefore, 'Timeline preview must not mutate combat state');
+  }
 });

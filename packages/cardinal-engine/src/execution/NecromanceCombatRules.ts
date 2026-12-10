@@ -4,6 +4,14 @@ export const necromanceCombatTuning = {
   heavyPowerBps: 20000, windupCounts: 36, poisonPowerBps: 400, poisonOpportunities: 3,
   enemySpRecovery: 6, learnedMinimumLevel: 2,
 } as const;
+/** Battle Redesign Stage 1 combat rules (isolated from legacy necromanceCombatTuning). */
+export const necromanceBattleRedesignStage1Rules = {
+  guardAbsorbCapBps: 7000,
+  guardAbsorbCapHeavyBps: 5000,
+  intentCrushCap: 2,
+  intentWeakenHitThreshold: 3,
+  intentBindDelayCounts: 12,
+} as const;
 export interface AutonomyView {
   actorId: string; speciesAbility: string; policy: 'ASSAULT' | 'GUARD' | 'DISRUPT'; sp: number;
   abilityCost: number; enemyId: string; intentTargetId: string | null; interruptible: boolean;

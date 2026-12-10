@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { gunzipSync } from 'node:zlib';
 import {
   ARRIVAL_CONSTRUCTION_VERSION,
   DEFAULT_WORKERS,
@@ -159,6 +160,47 @@ test('runMeasurement executes smoke test, reuses checkpoint, and applies candida
     assert.equal(run2.summary.execution.checkpoints.byRouteGear['budget-max'].misses, 0);
     assert.equal(run2.summary.tuning.usesOverrides, true);
     assert.ok(run2.summary.tuning.enemy.maxHp > run1.summary.tuning.enemy.maxHp);
+  } finally {
+    rmSync(workDir, { recursive: true, force: true });
+  }
+});
+
+test('stage1 measures B with the stage1 save and isolates checkpoints from the default rules', async () => {
+  const workDir = mkdtempSync(join(tmpdir(), 'nb-measure-cli-stage1-'));
+  try {
+    const checkpointDir = join(workDir, 'checkpoints');
+    const raw = {
+      encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',
+      seeds: [132],
+      policies: ['reactive'],
+      outputDir: join(workDir, 'legacy'),
+      checkpointDir,
+    };
+    assert.throws(() => normalizeCondition({ ...raw, ruleset: 'unknown' }), /ruleset must be/);
+    const legacy = await runMeasurement(normalizeCondition(raw));
+    const condition = normalizeCondition({ ...raw, ruleset: 'stage1', outputDir: join(workDir, 'stage1') });
+    const stage1 = await runMeasurement(condition);
+    const { version } = stage1.summary;
+    assert.equal(version.rulesetVersion, 'NB-SUPPLY-CONTACT-1.20.0');
+    assert.equal(version.campaignVersion, 'NB-CAMPAIGN-ENTRY-1.24.0');
+    assert.equal(version.equipmentVersion, 'NB-EQUIPMENT-1.13.0');
+    assert.equal(version.balanceVersion, 'NB-OPENING-BALANCE-1.6.0');
+    assert.notEqual(version.openingRulesDigest, legacy.summary.version.openingRulesDigest);
+    assert.notEqual(version.equipmentRulesDigest, legacy.summary.version.equipmentRulesDigest);
+    assert.equal(stage1.summary.cells[0].reached, 1);
+    assert.equal(stage1.summary.cells[0].errors, 0);
+
+    const cache = stage1.summary.execution.checkpoints.byRouteGear['budget-max'];
+    assert.notEqual(cache.cacheKey, legacy.summary.execution.checkpoints.byRouteGear['budget-max'].cacheKey);
+    assert.equal(cache.hits, 0);
+    assert.equal(cache.written, 1);
+    const saved = JSON.parse(gunzipSync(readFileSync(join(checkpointDir, cache.cacheKey, 'seed-132.json.gz'))));
+    assert.equal(saved.before.rules.rulesetVersion, version.equipmentVersion);
+    assert.equal(saved.before.rules.rulesDigest, version.equipmentRulesDigest);
+
+    const cached = await runMeasurement(condition);
+    assert.equal(cached.summary.execution.checkpoints.byRouteGear['budget-max'].hits, 1);
+    assert.deepEqual(cached.summary.cells, stage1.summary.cells);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
