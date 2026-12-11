@@ -409,6 +409,76 @@ test('runMeasurement measures ENC_EXECUTION_HALL_BOSS (G) across all 3 policies 
   }
 });
 
+test('normalizeCondition supports definition-region boss ENC_RTR01_BOSS under rtr-stage1 only', () => {
+  const cond = normalizeCondition({
+    ruleset: 'rtr-stage1',
+    encounterId: 'ENC_RTR01_BOSS',
+    seeds: { start: 132, count: 2 },
+    outputDir: 'dist/tmp-rtr01',
+  });
+  assert.equal(cond.target.area, 'RTR_MILITARY_ROAD_ENTRANCE');
+  assert.equal(cond.target.areaId, 'RTR_MILITARY_ROAD_ENTRANCE');
+  assert.equal(cond.target.tile, 'rtr01_boss');
+  assert.deepEqual(cond.route.steps.map(s => [s.area, s.rounds]), [
+    ['A', 5], ['B', 5], ['C', 5], ['D', 5], ['E', 5], ['F', 5], ['G', 1],
+    ['RTR_MILITARY_ROAD_ENTRANCE', 5],
+  ]);
+  assert.deepEqual(cond.tuning.productionBps, {
+    bossHpBps: 52000,
+    bossAttackBps: 12800,
+    bossDefBps: 10500,
+  });
+  assert.equal(cond.tuning.usesOverrides, false);
+
+  // The definition region only unlocks under the rtr-stage1 version set.
+  assert.throws(() => normalizeCondition({
+    ruleset: 'stage2',
+    encounterId: 'ENC_RTR01_BOSS',
+    seeds: [132],
+    outputDir: 'dist/tmp-rtr01-stage2',
+  }), /requires "ruleset": "rtr-stage1"/);
+
+  // Rounds can be overridden by areaId, like the Fallen Capital areas.
+  const condRounds1 = normalizeCondition({
+    ruleset: 'rtr-stage1',
+    encounterId: 'ENC_RTR01_BOSS',
+    route: { rounds: { RTR_MILITARY_ROAD_ENTRANCE: 1 } },
+    seeds: [132],
+    outputDir: 'dist/tmp-rtr01-r1',
+  });
+  assert.equal(condRounds1.route.steps.at(-1).rounds, 1);
+});
+
+test('runMeasurement reaches ENC_RTR01_BOSS through the Fallen Capital route', async () => {
+  const workDir = mkdtempSync(join(tmpdir(), 'nb-measure-cli-rtr01-'));
+  try {
+    const cond = normalizeCondition({
+      ruleset: 'rtr-stage1',
+      encounterId: 'ENC_RTR01_BOSS',
+      route: { gears: ['budget-max'] },
+      seeds: [132],
+      policies: ['skill', 'reactive'],
+      outputDir: join(workDir, 'out-rtr01'),
+      checkpointDir: join(workDir, 'checkpoints'),
+      workers: 1,
+    });
+    const run = await runMeasurement(cond);
+    assert.equal(run.summary.byGear['budget-max'].reached, 1);
+    assert.equal(run.summary.tuning.enemy.maxHp, 7868);
+    assert.equal(run.summary.tuning.enemy.atk, 291);
+    assert.equal(run.summary.tuning.enemy.def, 21);
+    const row = run.rows[0].byGear['budget-max'];
+    assert.equal(row.arrival.undead.length, 1);
+    for (const policy of ['skill', 'reactive']) {
+      const p = row.byPolicy[policy];
+      assert.ok(p.outcome === 'VICTORY' || p.outcome === 'DEFEAT', `${policy} must terminate cleanly`);
+      assert.equal(p.error, undefined, `${policy} must not error`);
+    }
+  } finally {
+    rmSync(workDir, { recursive: true, force: true });
+  }
+});
+
 test('normalizeCondition validates fixed-normal-max and passive-ref gear conditions', () => {
   const condFixed = normalizeCondition({
     encounterId: 'NBO_ENCOUNTER_SLUICE_BOSS',

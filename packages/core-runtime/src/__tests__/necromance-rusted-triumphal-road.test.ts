@@ -2,14 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_LATEST_EXECUTION_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_REGION_COMPLETION_VERSION,
   getRegisteredRegion,
+  openingBalanceRustedTriumphalRoadArea01TuningDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
 } from '@necromance/cardinal-engine';
 import {
@@ -155,13 +159,13 @@ function boostHeroForTest(save: NecromanceSave, level: number): NecromanceSave {
   return next;
 }
 
-test('new save flow, version upgrade chain, and equipment unlock work on 1.22.0 / 1.26.0 / 1.15.0', () => {
+test('new save flow, version upgrade chain, and equipment unlock work on 1.23.0 / 1.27.0 / 1.16.0', () => {
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  // Automatically transitioned to campaign 1.26.0 after NBO_RETURN
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION);
-  // Upgrade to equipment 1.15.0 (same flow as UI enable-equipment button)
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION });
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION);
+  // Automatically transitioned to campaign 1.27.0 after NBO_RETURN
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
+  // Upgrade to equipment 1.16.0 (same flow as UI enable-equipment button)
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -185,6 +189,26 @@ test('new save flow, version upgrade chain, and equipment unlock work on 1.22.0 
   s2Equip.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION });
   assert.equal(s2Equip.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION);
   assert.deepEqual(decodeNecromanceSave(s2Equip.s), s2Equip.s);
+
+  // Stage 1 saves (1.22.0 / 1.26.0 / 1.15.0) upgrade to area 01 tuning at B0,
+  // and the boss tuning switches from provisional to measured values
+  const rTuneSupply = makeRunner(createNecromanceGame({ worldId: 'RTR_TUNE_SUPPLY', seed: 7, rulesetVersion: NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION }));
+  assert.equal(openingEncounterCombatRules(rTuneSupply.s, 'ENC_RTR01_BOSS')?.finalHpBps, 52000);
+  rTuneSupply.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION });
+  assert.equal(rTuneSupply.s.rules.rulesetVersion, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
+  const tunedBoss = openingEncounterCombatRules(rTuneSupply.s, 'ENC_RTR01_BOSS');
+  assert.equal(tunedBoss?.finalHpBps, openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossHpBps.ENC_RTR01_BOSS);
+  assert.equal(tunedBoss?.finalAttackBps, openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossAttackBps.ENC_RTR01_BOSS);
+  assert.equal(tunedBoss?.finalDefBps, openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossDefBps.ENC_RTR01_BOSS);
+  assert.deepEqual(decodeNecromanceSave(rTuneSupply.s), rTuneSupply.s);
+
+  const rTuneCamp = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'RTR_TUNE_CAMP');
+  assert.equal(rTuneCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION);
+  rTuneCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION });
+  assert.equal(rTuneCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
+  rTuneCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION });
+  assert.equal(rTuneCamp.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
+  assert.deepEqual(decodeNecromanceSave(rTuneCamp.s), rTuneCamp.s);
 });
 
 test('rusted triumphal road unlock gating: locked before Fallen Capital clear, locked on legacy saves, opens on 1.8.0 after clear', () => {

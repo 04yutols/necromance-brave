@@ -438,6 +438,32 @@ export const openingBalanceRustedTriumphalRoadStage1Definition = {
   ) as Record<string, BossGuardTuning>,
 } as const;
 
+// Area 01 boss tuning from the 2026-12-11 measurement (skill policy 56.6%,
+// pass band 40-75%). New balance version so stage 1 saves keep the
+// provisional values.
+export const openingBalanceRustedTriumphalRoadArea01TuningDefinition = {
+  ...openingBalanceRustedTriumphalRoadStage1Definition,
+  version: 'NB-OPENING-BALANCE-1.9.0',
+  bossHpBps: {
+    ...openingBalanceRustedTriumphalRoadStage1Definition.bossHpBps,
+    ENC_RTR01_BOSS: 121000,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceRustedTriumphalRoadStage1Definition.bossAttackBps,
+    ENC_RTR01_BOSS: 21000,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceRustedTriumphalRoadStage1Definition.bossDefBps,
+    ENC_RTR01_BOSS: 49000,
+  } as Record<string, number>,
+  eliteCombat: {
+    ...openingBalanceRustedTriumphalRoadStage1Definition.eliteCombat,
+  } as Record<string, { hpBps: number; attackBps: number; finalDefBps: number }>,
+  bossGuard: Object.fromEntries(
+    Object.entries(openingBalanceRustedTriumphalRoadStage1Definition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+  ) as Record<string, BossGuardTuning>,
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {
