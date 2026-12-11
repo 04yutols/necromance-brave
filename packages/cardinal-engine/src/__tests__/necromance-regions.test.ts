@@ -2,12 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_EXECUTION_REGISTRY,
   NECROMANCE_LATEST_EXECUTION_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NecromanceExecutionRules,
   NecromanceRules,
@@ -20,8 +23,10 @@ import {
   hasNecromanceBattleRedesignStage2,
   hasNecromanceEquipmentStage2,
   hasNecromanceEquipmentSystem,
+  hasNecromanceRustedTriumphalRoadArea01Tuning,
   hasNecromanceRustedTriumphalRoadStage1,
   openingBalanceBattleRedesignStage2Definition,
+  openingBalanceRustedTriumphalRoadArea01TuningDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
   openingGrowthDefinition,
   openingGrowthRegionEfDefinition,
@@ -86,7 +91,7 @@ test('rusted triumphal road stage 1 version set, capabilities, balance 1.8.0, an
   assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.26.0');
   assert.equal(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-EQUIPMENT-1.15.0');
   assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.version, 'NB-OPENING-BALANCE-1.8.0');
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
 
   for (const v of newVersions) {
     assert.equal(hasNecromanceRustedTriumphalRoadStage1(v), true, v);
@@ -143,6 +148,63 @@ test('rusted triumphal road stage 1 version set, capabilities, balance 1.8.0, an
   assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION), true);
   assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION), false);
   assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION), false);
+});
+
+test('area 01 boss tuning version set, balance 1.9.0 measured values, stage 1 values preserved', () => {
+  assert.equal(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, 'NB-SUPPLY-CONTACT-1.23.0');
+  assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, 'NB-CAMPAIGN-ENTRY-1.27.0');
+  assert.equal(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, 'NB-EQUIPMENT-1.16.0');
+  assert.equal(openingBalanceRustedTriumphalRoadArea01TuningDefinition.version, 'NB-OPENING-BALANCE-1.9.0');
+
+  // Measured candidate values (skill policy 56.6%, pass band 40-75%)
+  assert.equal(openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossHpBps.ENC_RTR01_BOSS, 121000);
+  assert.equal(openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossAttackBps.ENC_RTR01_BOSS, 21000);
+  assert.equal(openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossDefBps.ENC_RTR01_BOSS, 49000);
+  // Stage 1 provisional values stay untouched for existing saves
+  assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.bossHpBps.ENC_RTR01_BOSS, 52000);
+  assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.bossAttackBps.ENC_RTR01_BOSS, 12800);
+  assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.bossDefBps.ENC_RTR01_BOSS, 10500);
+  // Everything else carries over from balance 1.8.0
+  assert.equal(openingBalanceRustedTriumphalRoadArea01TuningDefinition.levelCap, 15);
+  for (const [id, val] of Object.entries(openingBalanceRustedTriumphalRoadStage1Definition.bossHpBps)) {
+    if (id === 'ENC_RTR01_BOSS') continue;
+    assert.equal(openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossHpBps[id], val, `bossHpBps.${id}`);
+  }
+
+  for (const v of [
+    NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+    NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+    NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+  ] as const) {
+    assert.equal(hasNecromanceRustedTriumphalRoadArea01Tuning(v), true, v);
+    assert.equal(hasNecromanceRustedTriumphalRoadStage1(v), true, v);
+    const caps = NECROMANCE_EXECUTION_REGISTRY[v] as readonly string[];
+    assert.ok(caps.includes('RUSTED_TRIUMPHAL_ROAD_REGION'), `${v} missing RUSTED_TRIUMPHAL_ROAD_REGION`);
+    assert.ok(caps.includes('UNDEAD_DEPLOYMENT_SLOT_2'), `${v} missing UNDEAD_DEPLOYMENT_SLOT_2`);
+    assert.ok(caps.includes('RTR_AREA01_BOSS_TUNING'), `${v} missing RTR_AREA01_BOSS_TUNING`);
+  }
+  for (const v of [
+    NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+    NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+    NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+  ] as const) {
+    assert.equal(hasNecromanceRustedTriumphalRoadArea01Tuning(v), false, v);
+    const caps = NECROMANCE_EXECUTION_REGISTRY[v] as readonly string[];
+    assert.equal(caps.includes('RTR_AREA01_BOSS_TUNING'), false, v);
+  }
+
+  // Distinct digests between 1.8.0 and 1.9.0 lineages
+  assert.notEqual(
+    NecromanceExecutionRules.binding(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION).rulesDigest,
+    NecromanceExecutionRules.binding(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION).rulesDigest,
+  );
+
+  // Campaign upgrade chain stage 1 -> area 01 tuning
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION), false);
+  assert.equal(campaignCycleVersionFor(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION), NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
 });
 
 test('growth resolution preserves legacy areas and resolves area 01 rewards and budgets', () => {

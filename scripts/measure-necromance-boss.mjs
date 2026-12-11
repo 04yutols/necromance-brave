@@ -55,22 +55,26 @@ import {
   CardinalProgressionRules,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
   canonicalJson,
+  getRegisteredRegions,
   hasNecromanceBattleRedesignStage2,
   necromanceBarracksHuntRules,
   necromanceOpeningRequestRules,
@@ -79,6 +83,7 @@ import {
   necromanceSluiceEliteHuntRules,
   openingBalanceBattleRedesignStage1Definition,
   openingBalanceBattleRedesignStage2Definition,
+  openingBalanceRustedTriumphalRoadArea01TuningDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
   openingBalanceEquipmentStage2Definition,
   resolveOpeningGrowth,
@@ -114,10 +119,39 @@ export const SUPPORTED_GEARS = ['budget-max', 'zero', 'fixed-normal-max', 'passi
 export const SUPPORTED_ZERO_GEAR_MODES = ['paired', 'route'];
 export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
 
-const AREA_ORDER = regionGGrowthBossMatrix.map(spec => spec.area);
-const AREA_SPEC_BY_CODE = new Map(regionGGrowthBossMatrix.map(spec => [spec.area, spec]));
-const AREA_CODE_BY_ID = new Map(regionGGrowthBossMatrix.map(spec => [spec.areaId, spec.area]));
-const BOSS_SPEC_BY_ENCOUNTER = new Map(regionGGrowthBossMatrix.map(spec => [spec.definitionId, { ...spec, kind: 'boss' }]));
+// Definition-driven region areas (region definition files) are appended after the
+// Fallen Capital areas A-G, in registry order. The measurement route therefore
+// walks A-G first (clearing the capital, which unlocks the definition region)
+// and then each implemented definition area up to the target. The area code of a
+// definition area is its areaId. Boss multipliers stay in the balance definition;
+// the definition file only supplies the board, boss tile, and growth route.
+const DEFINITION_AREA_SPECS = getRegisteredRegions().flatMap(entry =>
+  [...entry.implementedAreaIds]
+    .sort((a, b) =>
+      entry.region.areas.find(s => s.areaId === a).order -
+      entry.region.areas.find(s => s.areaId === b).order)
+    .map(areaId => {
+      const definitionArea = entry.areasById[areaId];
+      return {
+        kind: 'definition-boss',
+        area: areaId,
+        areaId,
+        regionId: entry.region.regionId,
+        boardVersion: definitionArea.boardVersion,
+        tile: definitionArea.bossTileId,
+        definitionId: definitionArea.boss.encounterId,
+        defaultRounds: definitionArea.growth.targetRuns,
+        definitionArea,
+      };
+    }),
+);
+const ALL_AREA_SPECS = [...regionGGrowthBossMatrix, ...DEFINITION_AREA_SPECS];
+const AREA_ORDER = ALL_AREA_SPECS.map(spec => spec.area);
+const AREA_SPEC_BY_CODE = new Map(ALL_AREA_SPECS.map(spec => [spec.area, spec]));
+const AREA_CODE_BY_ID = new Map(ALL_AREA_SPECS.map(spec => [spec.areaId, spec.area]));
+const BOSS_SPEC_BY_ENCOUNTER = new Map(
+  ALL_AREA_SPECS.map(spec => [spec.definitionId, { ...spec, kind: spec.kind ?? 'boss' }]),
+);
 const ELITE_REQUEST_SPECS = [
   {
     kind: 'elite-request',
@@ -159,6 +193,7 @@ const AREA_EXIT_TILE = {
   E: 'barracks_exit',
   F: 'ossuary_exit',
   G: 'execution_exit',
+  ...Object.fromEntries(DEFINITION_AREA_SPECS.map(spec => [spec.area, spec.definitionArea.exitTileId])),
 };
 
 // Both versions use the same elite request definitions in the runtime.
@@ -204,6 +239,12 @@ const MEASUREMENT_RULES = {
     NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
     openingBalanceRustedTriumphalRoadStage1Definition,
     NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+  ),
+  'rtr-area01-tuning': measurementRules(
+    NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+    NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+    openingBalanceRustedTriumphalRoadArea01TuningDefinition,
+    NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   ),
 };
 const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
@@ -408,7 +449,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
 
   const ruleset = raw.ruleset === undefined ? 'equipment-stage2' : raw.ruleset;
   if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULES, ruleset)) {
-    throw new Error('ruleset must be "equipment-stage2", "stage1", or "stage2".');
+    throw new Error('ruleset must be "equipment-stage2", "stage1", "stage2", "rtr-stage1", or "rtr-area01-tuning".');
   }
   const { bindings, productionBalance } = MEASUREMENT_RULES[ruleset];
   const { bossGuard } = productionBalance;
@@ -419,6 +460,12 @@ export function normalizeCondition(raw, cliOptions = {}) {
     );
   }
   const bossSpec = ENCOUNTER_SPEC_BY_ID.get(encounterId);
+  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning') {
+    throw new Error(
+      `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1" or "rtr-area01-tuning" ` +
+      `(the region only unlocks under those version sets; got "${ruleset}").`,
+    );
+  }
 
   const rawRoute = raw.route ?? {};
   if (typeof rawRoute !== 'object' || Array.isArray(rawRoute)) {
@@ -1057,6 +1104,73 @@ function runArea(run, step, { isTarget, routeGear, bindings }) {
         if (handleBossTile()) return captured;
       }
       run.step('execution_exit');
+    } else if (spec.kind === 'definition-boss') {
+      // Generic walk for definition-driven areas: enter the area, fight the
+      // encounters of this round's growth route (definition growth.runs, boss
+      // excluded), then either capture/clear the boss on the final round or
+      // leave through the exit tile. Board paths are derived from the tile
+      // graph, so clue/supply/recovery tiles on the way are stepped on
+      // naturally, mirroring the hand-written walks of areas B-G.
+      const definition = spec.definitionArea;
+      const tileById = new Map(definition.tiles.map(tile => [tile.id, tile]));
+      const encounterTileById = new Map();
+      for (const tile of definition.tiles) {
+        if (tile.event?.kind === 'BATTLE') encounterTileById.set(tile.event.encounterId, tile.id);
+      }
+      const pathTo = (from, to) => {
+        if (from === to) return [];
+        const queue = [[from]];
+        const seen = new Set([from]);
+        while (queue.length) {
+          const path = queue.shift();
+          for (const next of tileById.get(path.at(-1))?.next ?? []) {
+            if (seen.has(next)) continue;
+            const extended = [...path, next];
+            if (next === to) return extended.slice(1);
+            seen.add(next);
+            queue.push(extended);
+          }
+        }
+        throw new Error(`No board path from ${from} to ${to} in ${definition.areaId}`);
+      };
+
+      run.prepare();
+      run.send({
+        kind: 'OPENING_ENTER_AREA',
+        areaId: definition.areaId,
+        boardVersion: definition.boardVersion,
+      });
+      let current = definition.entryTileId;
+      const moveTo = (tileId) => {
+        for (const stepTile of pathTo(current, tileId)) {
+          run.step(stepTile);
+          current = stepTile;
+          if (run.save.combat && run.save.combat.phase !== 'SETTLED') run.clear();
+        }
+      };
+
+      const growthRuns = definition.growth.runs;
+      const roundEncounters = growthRuns[Math.min(round, growthRuns.length) - 1]
+        .filter(encounterId => encounterId !== definition.boss.encounterId);
+      for (const encounterId of roundEncounters) {
+        const tileId = encounterTileById.get(encounterId);
+        if (!tileId) {
+          throw new Error(`Growth route encounter ${encounterId} has no battle tile in ${definition.areaId}`);
+        }
+        moveTo(tileId);
+      }
+
+      if (final) {
+        for (const stepTile of pathTo(current, definition.bossTileId).slice(0, -1)) {
+          run.step(stepTile);
+          current = stepTile;
+          if (run.save.combat && run.save.combat.phase !== 'SETTLED') run.clear();
+        }
+        run.medicine();
+        if (handleBossTile()) return captured;
+        current = definition.bossTileId;
+      }
+      moveTo(definition.exitTileId);
     } else {
       throw new Error(`Unsupported area: ${area}`);
     }
@@ -1755,6 +1869,9 @@ Supported encounterId values:
 
 Set "ruleset": "stage1" or "stage2" in the condition file to measure Battle Redesign Stage 1 or Stage 2.
 Omit ruleset or use "equipment-stage2" for the default rules.
+Definition-region bosses (e.g. ENC_RTR01_BOSS) require "ruleset": "rtr-stage1" or
+"rtr-area01-tuning" (measured Area 01 boss values); the route then
+walks areas A-G (clearing the Fallen Capital) and the definition areas in registry order.
 
 Example condition.json:
 {
