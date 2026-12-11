@@ -1,7 +1,7 @@
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticBias } from '@necromance/cardinal-engine';
 import {openingScene} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, openingEncounterDefinitionForLegacy, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, equippedHeroAbilities, formActionUnavailable, formAllowsDemon,
   hasEquipmentStats, hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, previewNecromanceCombatOrder } from '@necromance/core-runtime';
@@ -145,7 +145,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const guardianHint = encounter?.definitionId === 'NBO_ENCOUNTER_GUARDIAN' && getNecromanceOpeningBoard(save)?.allClues;
   const encounterDef = encounter
     ? (hasNecromanceMonsterVarietyVersion(save.rules.rulesetVersion)
-      ? openingEncounterDefinition(encounter.definitionId)
+      ? resolveNecromanceEncounterDefinition(encounter.definitionId)
       : openingEncounterDefinitionForLegacy(encounter.definitionId))
     : undefined;
   const encounterTuning = openingEncounterCombatRules(save, encounter?.definitionId);

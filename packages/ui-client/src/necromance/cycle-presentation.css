@@ -1036,6 +1036,7 @@
   color: #c5d0cc;
 }
 #nb-opening .nc-settlement-opening,
+#nb-opening .nc-settlement-deployment-unlock,
 #nb-opening .nc-settlement-request {
   margin: 2px 0 0;
   padding: 5px 8px;

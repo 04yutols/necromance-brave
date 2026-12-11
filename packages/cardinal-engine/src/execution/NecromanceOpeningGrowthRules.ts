@@ -3,6 +3,8 @@ import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
 import { openingBoardTiles, openingBoardRequests, openingEncounterDefinition } from './NecromanceOpeningBoardRules.js';
 import type { BossGuardTuning } from './NecromanceOpeningBoardRules.js';
+import { getRegisteredRegions } from './regions/index.js';
+import type { AreaDefinition, RegionDefinition } from './regions/types.js';
 
 type GrowthDefaults = {
   targetRuns: number;
@@ -405,6 +407,37 @@ export const openingBalanceBattleRedesignStage2Definition = {
   ) as Record<string, BossGuardTuning>,
 } as const;
 
+export const openingBalanceRustedTriumphalRoadStage1Definition = {
+  ...openingBalanceBattleRedesignStage2Definition,
+  version: 'NB-OPENING-BALANCE-1.8.0',
+  levelCap: 15,
+  deployment: {
+    ...openingBalanceBattleRedesignStage2Definition.deployment,
+    unlocks: [
+      { slots: 2, afterAreaClear: 'RTR_MILITARY_ROAD_ENTRANCE' },
+    ] as readonly { readonly slots: number; readonly afterAreaClear: string }[],
+  },
+  bossHpBps: {
+    ...openingBalanceBattleRedesignStage2Definition.bossHpBps,
+    // Provisional unmeasured tuning for Area 01 boss (Lv.8 hero + 1 undead, C-D reference)
+    ENC_RTR01_BOSS: 52000,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceBattleRedesignStage2Definition.bossAttackBps,
+    ENC_RTR01_BOSS: 12800,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceBattleRedesignStage2Definition.bossDefBps,
+    ENC_RTR01_BOSS: 10500,
+  } as Record<string, number>,
+  eliteCombat: {
+    ...openingBalanceBattleRedesignStage2Definition.eliteCombat,
+  } as Record<string, { hpBps: number; attackBps: number; finalDefBps: number }>,
+  bossGuard: Object.fromEntries(
+    Object.entries(openingBalanceBattleRedesignStage2Definition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+  ) as Record<string, BossGuardTuning>,
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {
@@ -432,7 +465,119 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
     const reward = stage4EliteBattleRewards[encounterId];
     return previouslyWon ? reward.repeat : reward.first;
   }
+  for (const entry of getRegisteredRegions()) {
+    for (const areaId of entry.implementedAreaIds) {
+      const rewards = entry.areasById[areaId].growth.rewards;
+      if (Object.hasOwn(rewards, encounterId)) {
+        const reward = rewards[encounterId];
+        return previouslyWon ? reward.repeat : reward.first;
+      }
+    }
+  }
   throw new RangeError('Unknown opening growth encounter: ' + encounterId);
+}
+
+export interface DefinitionRegionGrowthRow {
+  readonly areaId: string;
+  readonly routeId: string;
+  readonly implemented: boolean;
+  readonly entryLevel: number;
+  readonly targetLevel: number;
+  readonly budget: number;
+  readonly runs: readonly number[];
+  readonly entrance: number;
+  readonly beforeLast: number;
+  readonly last: number;
+}
+
+export function verifyDefinitionRegionGrowthBudgets(
+  region: RegionDefinition,
+  areasById: Readonly<Record<string, AreaDefinition>>,
+): readonly DefinitionRegionGrowthRow[] {
+  const capXp = Progression.cumulativeXp(region.levelBand.levelCap);
+  const entryBaseXp = Progression.cumulativeXp(region.levelBand.entryLevel);
+  const sortedSkeletons = [...region.areas].sort((a, b) => a.order - b.order);
+  const totalBudget = sortedSkeletons.reduce((sum, item) => sum + item.xpBudget, 0);
+  if (entryBaseXp + totalBudget > capXp) {
+    throw new Error(`Region ${region.regionId} total xpBudget (${totalBudget}) exceeds levelCap ${region.levelBand.levelCap} XP (${capXp - entryBaseXp}).`);
+  }
+  const seenRouteIds = new Set<string>();
+  const seenEncounterIds = new Set<string>();
+  return sortedSkeletons.map(skeleton => {
+    const entrance = Progression.cumulativeXp(skeleton.entryLevel);
+    const target = Progression.cumulativeXp(skeleton.targetLevel);
+    const next = Progression.cumulativeXp(skeleton.targetLevel + 1);
+    if (skeleton.entryLevel < region.levelBand.entryLevel || skeleton.targetLevel > region.levelBand.levelCap || skeleton.targetLevel < skeleton.entryLevel) {
+      throw new Error(`Invalid level band for region area: ${skeleton.areaId}`);
+    }
+    if (entrance + skeleton.xpBudget < target || entrance + skeleton.xpBudget > capXp) {
+      throw new Error(`Invalid skeleton xpBudget for region area: ${skeleton.areaId}`);
+    }
+    const area = areasById[skeleton.areaId];
+    if (!area) {
+      return {
+        areaId: skeleton.areaId,
+        routeId: '',
+        implemented: false,
+        entryLevel: skeleton.entryLevel,
+        targetLevel: skeleton.targetLevel,
+        budget: skeleton.xpBudget,
+        runs: [],
+        entrance,
+        beforeLast: entrance,
+        last: entrance + skeleton.xpBudget,
+      };
+    }
+    const growth = area.growth;
+    const targetRuns = growth.targetRuns ?? 5;
+    if (seenRouteIds.has(growth.routeId) || growth.runs.length !== targetRuns) {
+      throw new Error(`Invalid definition growth route: ${skeleton.areaId}`);
+    }
+    seenRouteIds.add(growth.routeId);
+    const areaEncounterIds = new Set(area.encounters.map(e => e.id));
+    for (const [encId, reward] of Object.entries(growth.rewards)) {
+      if (!areaEncounterIds.has(encId)) {
+        throw new Error(`Growth reward references unknown encounter ${encId} in area ${skeleton.areaId}`);
+      }
+      if (!Number.isSafeInteger(reward.first) || reward.first < 0 || !Number.isSafeInteger(reward.repeat) || reward.repeat < 0) {
+        throw new Error(`Invalid definition growth reward: ${encId}`);
+      }
+      if (seenEncounterIds.has(encId)) {
+        throw new Error(`Duplicate definition growth encounter: ${encId}`);
+      }
+      seenEncounterIds.add(encId);
+    }
+    const won = new Set<string>();
+    const runTotals = growth.runs.map((run, index) =>
+      run.reduce((sum, encId) => {
+        const reward = growth.rewards[encId];
+        if (!reward || (reward.kind === 'BOSS' && (index !== targetRuns - 1 || encId !== run.at(-1)))) {
+          throw new Error(`Invalid definition growth encounter sequence: ${encId}`);
+        }
+        const xp = won.has(encId) ? reward.repeat : reward.first;
+        won.add(encId);
+        return sum + xp;
+      }, 0),
+    );
+    const total = runTotals.reduce((sum, xp) => sum + xp, 0);
+    const beforeLast = entrance + total - runTotals.at(-1)!;
+    const last = entrance + total;
+    if (total !== skeleton.xpBudget || !(beforeLast < target && target <= last && last < next && last <= capXp)) {
+      throw new Error(`Invalid definition growth budget: ${skeleton.areaId} (total=${total}, budget=${skeleton.xpBudget}, beforeLast=${beforeLast}, last=${last}, target=${target}, next=${next})`);
+    }
+    return {
+      areaId: skeleton.areaId,
+      routeId: growth.routeId,
+      implemented: true,
+      entryLevel: skeleton.entryLevel,
+      targetLevel: skeleton.targetLevel,
+      budget: skeleton.xpBudget,
+      runs: runTotals,
+      entrance,
+      beforeLast,
+      last,
+    };
+  });
 }
 
 export interface OpeningGrowthCandidateQuest {
@@ -637,6 +782,34 @@ export function verifyOpeningGrowthBudgets(
     }
   }
   return rows;
+}
+
+export function grantNecromanceGrowthWithMinCap(
+  growth: { level: number; xp: number },
+  reward: number,
+  highestSafeDepth: number,
+  minLevelCap?: number,
+) {
+  if (minLevelCap === undefined) {
+    return NecromanceRules.grantGrowth(growth, reward, highestSafeDepth);
+  }
+  NecromanceRules.assertGrowth(growth);
+  if (!Number.isSafeInteger(reward) || reward < 0) {
+    throw new RangeError('Invalid growth reward');
+  }
+  const cap = Math.max(NecromanceRules.levelCap(highestSafeDepth), minLevelCap);
+  let { level, xp } = growth;
+  if (!Number.isSafeInteger(xp + reward)) {
+    throw new RangeError('Growth xp overflow');
+  }
+  xp += reward;
+  while (level < cap && xp >= Progression.requiredXp(level)) {
+    xp -= Progression.requiredXp(level);
+    level++;
+  }
+  const discardedXp = level >= cap ? xp : 0;
+  if (level >= cap) xp = 0;
+  return { growth: { level, xp }, discardedXp, cap };
 }
 
 export const OPENING_GROWTH_COMPARISON_VERSION = 'NB-OPENING-GROWTH-COMPARISON-1.0.0';

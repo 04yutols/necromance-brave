@@ -1,5 +1,6 @@
 import {
   NecromanceOpeningRules,
+  isRegisteredDefinitionBossEncounterId,
   necromanceBellTowerMidbossRules,
   necromanceCollapsedBarracksAreaRules,
   necromanceExecutionHallAreaRules,
@@ -9,11 +10,11 @@ import {
   openingBoardRequests,
 } from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
-import {createNecromanceGame,applyNecromanceCommand,actorStats} from './NecromanceRuntime.js';
+import {createNecromanceGame,applyNecromanceCommand,actorStats,necromanceDeploymentLimit} from './NecromanceRuntime.js';
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
 import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
 import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
-import {getNecromanceBellTowerRuinsStatus,getNecromanceCollapsedBarracksStatus,getNecromanceExecutionHallStatus,getNecromanceInnerOssuaryStatus,getNecromanceOldSluiceStatus,getNecromanceOldTownGuardhouseStatus,hasNecromanceOpeningFlow} from '../narrative/NecromanceOpeningRuntime.js';
+import {getActiveDefinitionRegionArea,getNecromanceBellTowerRuinsStatus,getNecromanceCollapsedBarracksStatus,getNecromanceExecutionHallStatus,getNecromanceInnerOssuaryStatus,getNecromanceOldSluiceStatus,getNecromanceOldTownGuardhouseStatus,hasNecromanceOpeningFlow} from '../narrative/NecromanceOpeningRuntime.js';
 
 export interface NecromanceBattleResult {
   id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
@@ -35,6 +36,7 @@ export interface NecromanceJourneyResult {
   from:string; location:string; highestDepth:number; startTick:number|null; endTick:number|null;
   areaId?:string; areaLabel?:string; bossDefeated?:boolean; areaCleared?:boolean; areaFirstClear?:boolean;
   regionCleared?:{regionId:string; regionLabel:string}; regionFirstClear?:boolean;
+  deploymentUnlocked?:number;
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
   remnantsFromBoard?:number; remnantsFromBattle?:number; colFromBoard?:number; colFromBattle?:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
@@ -59,16 +61,19 @@ const CANONICAL_BOSS_ENCOUNTER_IDS = new Set<string>([
   necromanceExecutionHallAreaRules.encounters.ENC_EXECUTION_HALL_BOSS.id,
 ]);
 const location=(s:NecromanceSave)=>s.campaign?.active?projectNecromanceCampaign(s).label:
-  getNecromanceOldSluiceStatus(s).active?'旧水門跡':
+  getActiveDefinitionRegionArea(s)?.label??
+  (getNecromanceOldSluiceStatus(s).active?'旧水門跡':
   getNecromanceOldTownGuardhouseStatus(s).active?'旧市街の番所（仮）':
   getNecromanceBellTowerRuinsStatus(s).active?'鐘楼跡（仮）':
   getNecromanceCollapsedBarracksStatus(s).active?'崩れた兵舎':
   getNecromanceInnerOssuaryStatus(s).active?'王都内郭の納骨路':
   getNecromanceExecutionHallStatus(s).active?'執行の間':
-  s.expedition.siteId?NecromanceOpeningRules.site(s.expedition.siteId).label:'深度 '+s.expedition.depth;
-const areaInfo=(s:NecromanceSave):{id:string;label:string}=>
-  s.campaign?.active?{id:'CAMPAIGN_D'+s.campaign.depth,label:projectNecromanceCampaign(s).label}:
-  getNecromanceOldSluiceStatus(s).active?{id:'OLD_SLUICE',label:'旧水門跡'}:
+  s.expedition.siteId?NecromanceOpeningRules.site(s.expedition.siteId).label:'深度 '+s.expedition.depth);
+const areaInfo=(s:NecromanceSave):{id:string;label:string}=>{
+  if(s.campaign?.active)return {id:'CAMPAIGN_D'+s.campaign.depth,label:projectNecromanceCampaign(s).label};
+  const activeDef=getActiveDefinitionRegionArea(s);
+  if(activeDef)return {id:activeDef.areaId,label:activeDef.label};
+  return getNecromanceOldSluiceStatus(s).active?{id:'OLD_SLUICE',label:'旧水門跡'}:
   getNecromanceOldTownGuardhouseStatus(s).active?{id:'OLD_TOWN_GUARDHOUSE',label:'旧市街の番所（仮）'}:
   getNecromanceBellTowerRuinsStatus(s).active?{id:'BELL_TOWER_RUINS',label:'鐘楼跡（仮）'}:
   getNecromanceCollapsedBarracksStatus(s).active?{id:'COLLAPSED_BARRACKS',label:'崩れた兵舎'}:
@@ -76,6 +81,7 @@ const areaInfo=(s:NecromanceSave):{id:string;label:string}=>
   getNecromanceExecutionHallStatus(s).active?{id:'EXECUTION_HALL',label:'執行の間'}:
   hasNecromanceOpeningFlow(s)&&s.expedition.siteId!=='B0'?{id:'COLLAPSED_ROAD',label:'崩落街道'}:
   {id:s.expedition.siteId??'DEPTH_'+s.expedition.depth,label:location(s)};
+};
 const medicine=(s:NecromanceSave)=>s.world?projectNecromanceWorld(s).contact?.medicine??0:0;
 const atBase=(s:NecromanceSave)=>s.expedition.siteId==='B0'&&!s.campaign?.active;
 
@@ -148,7 +154,7 @@ export class NecromanceResultsProjector {
       journey.battles.push(battle);
       const encounterDefId = after.story?.encounters[battle.encounterId]?.definitionId;
       const isCanonicalBoss = Boolean(after.combat?.storyActor) ||
-        (encounterDefId !== undefined && CANONICAL_BOSS_ENCOUNTER_IDS.has(encounterDefId));
+        (encounterDefId !== undefined && (CANONICAL_BOSS_ENCOUNTER_IDS.has(encounterDefId) || isRegisteredDefinitionBossEncounterId(encounterDefId)));
       if(battle.outcome==='VICTORY'&&isCanonicalBoss)journey.bossDefeated=true;
     }
     let boardRemnants = 0, boardCol = 0;
@@ -225,6 +231,10 @@ export class NecromanceResultsProjector {
         after:structuredClone(after.inventory.resourcesByOwner[ownerId]),maxHp:stats.maxHp,maxSp:stats.maxSp,
         dispersed:Boolean(u&&u.dispersedExpeditionId!==null)};
     });
+    if(events.some(e=>e.kind==='ROUTE_REACHED'&&e.payload.destinationId==='B0')){
+      const limitBefore=necromanceDeploymentLimit(before),limitAfter=necromanceDeploymentLimit(after);
+      if(limitAfter>limitBefore)journey.deploymentUnlocked=limitAfter;
+    }
     if(battle?.outcome==='DEFEAT')journey.status='DEFEAT';
     else if(atBase(after)&&!atBase(before))journey.status='RETURNED';
   }

@@ -1,4 +1,6 @@
-import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+  hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap,
+  NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, hasNecromanceBattleRedesignStage1, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
 import { withOpeningBalanceCommand, openingBalanceCandidateFor, openingShopStarter, openingShopLadderBaseScale, openingShopCappedRebuildCost as comparisonRebuildCost, openingBalanceAbilityRules, type OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
@@ -7,7 +9,7 @@ import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperatio
 import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, initializeNecromanceWorldFactions, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
-import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard } from '../narrative/NecromanceOpeningRuntime.js';
+import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard, hasReturnedAfterClearingDefinitionArea } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
@@ -24,7 +26,23 @@ export const hasEquipmentSystem = (s: NecromanceSave) => hasNecromanceEquipmentS
 export const hasEquipmentStats = (s: NecromanceSave, candidate = openingBalanceCandidateFor(s)) =>
   hasEquipmentSystem(s) || hasNecromanceOpeningBalance(s.rules.rulesetVersion) || candidate?.diff.shopEquipmentComparison === true;
 const standardDeploymentLimit = Foundation.snapshot().tuning.party.deployed;
+export function necromanceEffectiveLevelCap(s: NecromanceSave): number {
+  const depthCap = Foundation.levelCap(s.progression.highestSafeDepth);
+  if (hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion)) {
+    return Math.max(depthCap, openingBalanceRustedTriumphalRoadStage1Definition.levelCap);
+  }
+  return depthCap;
+}
 export function necromanceDeploymentLimit(s: NecromanceSave) {
+  if (hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion)) {
+    let limit: number = openingBalanceRustedTriumphalRoadStage1Definition.deployment.maxUndead;
+    for (const unlock of openingBalanceRustedTriumphalRoadStage1Definition.deployment.unlocks) {
+      if (hasReturnedAfterClearingDefinitionArea(s, unlock.afterAreaClear)) {
+        limit = Math.max(limit, unlock.slots);
+      }
+    }
+    return limit;
+  }
   // No additional slot unlocks in this execution lineage.
   return hasNecromanceOpeningBalance(s.rules.rulesetVersion)
     ? openingBalanceDefinition.deployment.maxUndead : standardDeploymentLimit;
@@ -244,7 +262,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION
+      ? NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION
       ? NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION
       ? NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION
@@ -329,6 +349,16 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (hasNecromanceRustedTriumphalRoadStage1(from) !== hasNecromanceRustedTriumphalRoadStage1(op.rulesetVersion)) {
+        const entering = op.rulesetVersion === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION && from === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION ||
+          hasNecromanceRustedTriumphalRoadStage1(op.rulesetVersion) && canUpgradeNecromanceCampaign(from, op.rulesetVersion);
+        if (!entering) fail('UNSUPPORTED_UPGRADE');
+        safe(s); noPending(s);
+        if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
+        if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+        s.rules = Rules.binding(op.rulesetVersion);
+        break;
+      }
       if (hasNecromanceBattleRedesignStage2(from) !== hasNecromanceBattleRedesignStage2(op.rulesetVersion)) {
         const entering = op.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION && from === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION ||
           hasNecromanceBattleRedesignStage2(op.rulesetVersion) && canUpgradeNecromanceCampaign(from, op.rulesetVersion);
@@ -707,8 +737,11 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
   if (s.progression.rewards[rewardId]) fail('DUPLICATE_REWARD');
   const prevNecroLevel = s.progression.necromancy.level;
   const grants: GrowthReceipt[] = [], owned = [...s.ownership.ownedIds];
+  const minLevelCap = hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion)
+    ? openingBalanceRustedTriumphalRoadStage1Definition.levelCap
+    : undefined;
   const grant = (recipientId: string, track: string, growth: { level: number; xp: number }) => {
-    const before = { ...growth }, result = Foundation.grantGrowth(growth, b.definition.xp, s.progression.highestSafeDepth);
+    const before = { ...growth }, result = grantNecromanceGrowthWithMinCap(growth, b.definition.xp, s.progression.highestSafeDepth, minLevelCap);
     Object.assign(growth, result.growth); grants.push({ recipientId, track, before, after: { ...growth }, cap: result.cap, discardedXp: result.discardedXp });
   };
   grant(s.identity.protagonistId, 'HERO', s.progression.hero); grant(s.identity.protagonistId, 'NECROMANCY', s.progression.necromancy);

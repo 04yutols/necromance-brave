@@ -1,5 +1,5 @@
-import { NecromanceOpeningRules, NecromanceRegionalRules, necromanceOldSluiceAreaRules, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules } from '@necromance/cardinal-engine';
-import { getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningFlow } from '@necromance/core-runtime';
+import { NecromanceOpeningRules, NecromanceRegionalRules, getRegisteredRegion, getRegisteredRegions, necromanceOldSluiceAreaRules, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules } from '@necromance/cardinal-engine';
+import { getDefinitionRegionAreaStatus, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningFlow, isDefinitionRegionUnlocked } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { explorationChoices, openingAreaName } from './OpeningChoices.js';
@@ -24,12 +24,29 @@ export function campaignMapRegion(depth: number) {
   return id ? { id, label: regionLabels[id] ?? '確保済みの連絡路' } : undefined;
 }
 
-export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false) {
-  const first = { id: openingRegionId, label: regionLabels[openingRegionId], cleared: openingRegionId === 'NR_FALLEN_CAPITAL' && Boolean(getNecromanceRegionClear(save, 'NR_FALLEN_CAPITAL')) };
-  if (!allowLegacyCampaign) return [first];
+export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false): { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] {
+  const first: { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } } = {
+    id: openingRegionId,
+    label: regionLabels[openingRegionId],
+    cleared: openingRegionId === 'NR_FALLEN_CAPITAL' && Boolean(getNecromanceRegionClear(save, 'NR_FALLEN_CAPITAL')),
+  };
+  const regions: { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] = [first];
+  for (const entry of getRegisteredRegions()) {
+    if (!isDefinitionRegionUnlocked(save, entry.region.regionId)) continue;
+    regions.push({
+      id: entry.region.regionId,
+      label: entry.region.label,
+      cleared: Boolean(getNecromanceRegionClear(save, entry.region.regionId)),
+      pin: entry.region.map.regionPin,
+    });
+  }
+  if (!allowLegacyCampaign) return regions;
   const campaign = save.campaign && explorationChoices(save, true).some(choice => choice.id === 'campaign-enter') ?
     campaignMapRegion(save.campaign.connectedThrough) : undefined;
-  return campaign && campaign.id !== first.id ? [first, { ...campaign, cleared: false }] : [first];
+  if (campaign && !regions.some(r => r.id === campaign.id)) {
+    regions.push({ ...campaign, cleared: false });
+  }
+  return regions;
 }
 
 export function worldTerrainMap(regions: ReturnType<typeof departureRegions>) {
@@ -43,8 +60,12 @@ export function worldTerrainMap(regions: ReturnType<typeof departureRegions>) {
       <path d="M86 306 126 266 120 216 147 176 142 125 170 71M285 345l-19-58 21-33-8-46 34-51 24-56" fill="none" stroke="#adc1a9" stroke-width="3" stroke-opacity=".46"/>
     </svg></div>
     <ul class="nc-terrain-pins" aria-label="選べる地域">
-      ${regions.map((region, index) => `<li style="--nc-pin-x:${index ? 74 : regions.length > 1 ? 26 : 49}%;--nc-pin-y:${index ? 32 : 43}%">
-        <button type="button" class="nc-terrain-pin" data-map-region="${esc(region.id)}"${region.cleared ? ' data-region-cleared="true"' : ''}><span class="nc-terrain-mark" aria-hidden="true"></span><strong>${esc(region.label)}${region.cleared ? '（制覇済み）' : ''}</strong></button></li>`).join('')}
+      ${regions.map((region, index) => {
+        const pinX = region.pin ? Math.round(region.pin.x * 100) : (index ? 74 : regions.length > 1 ? 26 : 49);
+        const pinY = region.pin ? Math.round(region.pin.y * 100) : (index ? 32 : 43);
+        return `<li style="--nc-pin-x:${pinX}%;--nc-pin-y:${pinY}%">
+        <button type="button" class="nc-terrain-pin" data-map-region="${esc(region.id)}"${region.cleared ? ' data-region-cleared="true"' : ''}><span class="nc-terrain-mark" aria-hidden="true"></span><strong>${esc(region.label)}${region.cleared ? '（制覇済み）' : ''}</strong></button></li>`;
+      }).join('')}
       <li style="--nc-pin-x:33%;--nc-pin-y:80%"><div class="nc-terrain-pin" aria-current="location"><span class="nc-terrain-mark" aria-hidden="true"></span><strong>縁辺の拠点</strong></div></li>
     </ul>
   </div>`;
@@ -132,6 +153,80 @@ export function departureTerrainMap(save: NecromanceSave, destinations: readonly
   return terrainBoard(pins, edges, visited, selectedId);
 }
 
+export function definitionRegionTerrainMap(
+  save: NecromanceSave,
+  regionId: string,
+  destinations: readonly { id: string; name: string; status: string; questBadge?: 'AVAILABLE' | 'ACCEPTED' }[],
+  selectedId: string | undefined,
+) {
+  const entry = getRegisteredRegion(regionId);
+  if (!entry) return '';
+  const region = entry.region;
+  const progress = getNecromanceOpeningProgress(save);
+  const visited = new Set<string>(['B0']);
+  const coords: Record<string, readonly [number, number]> = {
+    B0: [22, 82],
+  };
+  for (const [areaId, pin] of Object.entries(region.map.areaPins)) {
+    coords[areaId] = [Math.round(pin.x * 100), Math.round(pin.y * 100)];
+  }
+  const destById = new Map(destinations.map(d => [d.id, d] as const));
+  const pins: { id: string; label: string; status: string; caption: string; buttonAttributes?: string }[] = [
+    { id: 'B0', label: progress.location.label, status: '現在地 · 安全点', caption: '現在地' },
+  ];
+  for (const areaId of entry.implementedAreaIds) {
+    const dest = destById.get(areaId);
+    if (!dest) continue;
+    const status = getDefinitionRegionAreaStatus(save, regionId, areaId);
+    if (status.visited) visited.add(areaId);
+    const area = entry.areasById[areaId];
+    pins.push({
+      id: areaId,
+      label: dest.name,
+      caption: area.label,
+      status: dest.status,
+      buttonAttributes: `data-map-destination="${esc(areaId)}" data-route-choice="${esc(areaId)}" aria-pressed="${selectedId === areaId}"`,
+    });
+  }
+  const pinIds = new Set(pins.map(p => p.id));
+  const edges: { a: string; b: string }[] = [];
+  for (const skeleton of region.areas) {
+    if (skeleton.requiresAreaClear === null && pinIds.has(skeleton.areaId)) {
+      edges.push({ a: 'B0', b: skeleton.areaId });
+    }
+  }
+  for (const conn of region.map.connections) {
+    if (pinIds.has(conn.from) && pinIds.has(conn.to)) {
+      edges.push({ a: conn.from, b: conn.to });
+    }
+  }
+  const roads = edges.map(edge => {
+    const a = coords[edge.a];
+    const b = coords[edge.b];
+    if (!a || !b) return '';
+    const key = edge.a + ':' + edge.b;
+    const state = edge.b === selectedId ? 'selected' : visited.has(edge.b) ? 'visited' : 'known';
+    const x1 = Math.round((a[0] / 100) * 390);
+    const y1 = Math.round((a[1] / 100) * 382);
+    const x2 = Math.round((b[0] / 100) * 390);
+    const y2 = Math.round((b[1] / 100) * 382);
+    return `<path class="nc-terrain-road" data-terrain-road="${esc(key)}" data-road-state="${state}" d="M${x1} ${y1} L${x2} ${y2}"/>`;
+  }).join('');
+  const markers = pins.map(pin => {
+    const point = coords[pin.id] ?? [50, 50];
+    const attrs = `class="nc-terrain-pin" data-nearby-site="${esc(pin.id)}"${visited.has(pin.id) ? ' data-terrain-visited' : ''}${pin.id === 'B0' ? ' data-safe aria-current="location"' : ''}`;
+    const face = `<span class="nc-terrain-mark" aria-hidden="true"></span>
+      <strong aria-hidden="true">${esc(pin.caption)}</strong>
+      <span class="nb-visually-hidden">${esc(pin.label)} · ${esc(pin.status)}</span>`;
+    return `<li style="--nc-pin-x:${point[0]}%;--nc-pin-y:${point[1]}%">${pin.buttonAttributes ?
+      `<button type="button" ${attrs} ${pin.buttonAttributes}>${face}</button>` : `<div ${attrs}>${face}</div>`}</li>`;
+  }).join('');
+  return `<div class="nc-terrain-board" data-terrain-scope="region" data-terrain-region="${esc(regionId)}">
+    <div class="nc-terrain-art">${REGION_ART_RUSTED.replace('<!-- routes -->', roads)}
+      <span style="top:11%;left:7%">錆の軍道</span><span style="top:68%;right:7%">凱旋の跡</span></div>
+    <ul class="nc-terrain-pins" aria-label="地図の地点">${markers}</ul></div>`;
+}
+
 const REGION_ART = `<svg viewBox="0 0 390 382" preserveAspectRatio="none" aria-hidden="true">
 <defs>
 <linearGradient id="terrain-region-earth" x2=".84" y2="1">
@@ -168,3 +263,15 @@ const REGION_ART = `<svg viewBox="0 0 390 382" preserveAspectRatio="none" aria-h
 <rect width="390" height="105" fill="url(#terrain-region-fog)"/>
 <!-- routes -->
 </svg>`;
+
+const REGION_ART_RUSTED = REGION_ART
+  .replaceAll('#576959', '#6e5749')
+  .replaceAll('#435649', '#56433a')
+  .replaceAll('#30493d', '#3e2f2b')
+  .replaceAll('#1b302d', '#2b1e1c')
+  .replaceAll('#233631', '#352522')
+  .replaceAll('#314438', '#42312a')
+  .replaceAll('#465745', '#584237')
+  .replaceAll('#56664e', '#695041')
+  .replaceAll('#778466', '#846854')
+  .replaceAll('#86a69a', '#a8836b');

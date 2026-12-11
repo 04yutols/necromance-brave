@@ -1,5 +1,6 @@
 import {
   necromanceDeploymentLimit,
+  necromanceEffectiveLevelCap,
   necromanceEquipmentUpgrade,
   isNecromanceShopSlotUnlocked,
   necromanceShopPreview,
@@ -8,6 +9,7 @@ import {
   actorStats18,
 } from '@necromance/core-runtime';
 import {
+  hasNecromanceRustedTriumphalRoadStage1, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   hasNecromanceBattleRedesignStage2, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   hasNecromanceBattleRedesignStage1,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
@@ -201,7 +203,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 }
 
 function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
-  return hasNecromanceBattleRedesignStage2(rulesetVersion)
+  return hasNecromanceRustedTriumphalRoadStage1(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION
+    : hasNecromanceBattleRedesignStage2(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION
     : hasNecromanceBattleRedesignStage1(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION
@@ -624,7 +628,7 @@ export function growthPreparation(save: NecromanceSave) {
   const full = equipmentActive(save) ? [actorStats18(baseline, heroId), actorStats18(save, heroId)] as const : undefined;
   const primaryStats = ({ maxHp, patk, pdef, agi }: NecromanceStats18) => ({ maxHp, atk: patk, def: pdef, agi });
   const [before, current] = full ? full.map(primaryStats) : [actorStats(baseline, heroId), actorStats(save, heroId)];
-  const cap = NecromanceRules.levelCap(highestSafeDepth);
+  const cap = necromanceEffectiveLevelCap(save);
   const growth = (label: string, track: typeof hero) =>
     `<div><dt>${label}</dt><dd>Lv.${track.level} · ${track.level >= cap ? '現在の成長上限' :
       `${track.xp} / ${CardinalProgressionRules.requiredXp(track.level)} XP`}</dd></div>`;

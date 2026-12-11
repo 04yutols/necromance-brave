@@ -1,0 +1,473 @@
+import rustedTriumphalRoadRegionJson from './rusted-triumphal-road/region.json' with { type: 'json' };
+import rtrArea01Json from './rusted-triumphal-road/areas/01-military-road-entrance.json' with { type: 'json' };
+import { openingEncounterDefinition } from '../NecromanceOpeningBoardRules.js';
+import {
+  validateNecromanceAreaBoard,
+  type AreaBoardDefinition,
+  type AreaBoardEncounterRef,
+  type AreaBoardValidationProfile,
+  type AreaBoardValidationReport,
+} from '../NecromanceAreaBoardRules.js';
+import { containsEmoji, forbiddenMatches } from '../../text/NarrativeGovernance.js';
+import type {
+  AreaDefinition,
+  AreaEncounterDefinition,
+  RegionAreaKind,
+  RegionAreaSkeleton,
+  RegionDefinition,
+  RegisteredRegionEntry,
+} from './types.js';
+
+export * from './types.js';
+
+export const LEGACY_OPENING_AREA_IDS: ReadonlySet<string> = new Set([
+  'COLLAPSED_ROAD',
+  'OLD_SLUICE',
+  'OLD_TOWN_GUARDHOUSE',
+  'BELL_TOWER_RUINS',
+  'COLLAPSED_BARRACKS',
+  'INNER_OSSUARY',
+  'EXECUTION_HALL',
+]);
+
+export function areaBoardValidationProfileForKind(kind: RegionAreaKind): AreaBoardValidationProfile {
+  if (kind === 'MIDBOSS') return 'MIDBOSS_AREA';
+  if (kind === 'REGION_BOSS') return 'REGION_BOSS_AREA';
+  return 'STANDARD_AREA';
+}
+
+export function toAreaBoardDefinition(region: RegionDefinition, area: AreaDefinition): AreaBoardDefinition {
+  const encounters: Record<string, AreaBoardEncounterRef> = {};
+  for (const encounter of area.encounters) {
+    encounters[encounter.id] = {
+      id: encounter.id,
+      label: encounter.label,
+      level: encounter.level,
+      ...(encounter.speciesId ? { speciesId: encounter.speciesId } : {}),
+      ...(encounter.enemyTarget ? { enemyTarget: encounter.enemyTarget } : {}),
+      rank: encounter.rank,
+      combat: {
+        hpBps: encounter.combat.hpBps,
+        attackBps: encounter.combat.attackBps,
+        ...(encounter.combat.firstAttackWindup !== undefined ? { firstAttackWindup: encounter.combat.firstAttackWindup } : {}),
+      },
+    };
+  }
+  return {
+    areaId: area.areaId,
+    boardVersion: area.boardVersion,
+    label: area.label,
+    depth: area.depth ?? region.depth,
+    entrySiteId: area.entrySiteId,
+    ...(area.requiresFact ? { requiresFact: area.requiresFact } : {}),
+    ...(area.requiredClues !== undefined ? { requiredClues: area.requiredClues } : {}),
+    tiles: area.tiles,
+    encounters,
+  };
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isUnitCoord(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1;
+}
+
+function checkTextPolicy(value: unknown, path: string, errors: string[]): void {
+  if (typeof value === 'string') {
+    if (containsEmoji(value)) errors.push(`${path}: emoji is forbidden`);
+    const forbidden = forbiddenMatches(value);
+    if (forbidden.length > 0) errors.push(`${path}: forbidden term(s): ${forbidden.join(', ')}`);
+  } else if (Array.isArray(value)) {
+    value.forEach((item, index) => checkTextPolicy(item, `${path}[${index}]`, errors));
+  } else if (isObject(value)) {
+    for (const [key, item] of Object.entries(value)) {
+      checkTextPolicy(item, `${path}.${key}`, errors);
+    }
+  }
+}
+
+export function validateRegionDefinitionShape(raw: unknown): {
+  readonly valid: boolean;
+  readonly errors: readonly string[];
+  readonly region?: RegionDefinition;
+} {
+  const errors: string[] = [];
+  if (!isObject(raw)) {
+    return { valid: false, errors: ['Region definition must be a JSON object.'] };
+  }
+  if (!isNonEmptyString(raw.regionId)) errors.push('regionId must be a non-empty string.');
+  if (!isNonEmptyString(raw.label)) errors.push('label must be a non-empty string.');
+  if (typeof raw.depth !== 'number' || !Number.isInteger(raw.depth) || raw.depth < 1) {
+    errors.push('depth must be a positive integer.');
+  }
+  if (!isNonEmptyString(raw.definitionVersion)) errors.push('definitionVersion must be a non-empty string.');
+  if (!isObject(raw.unlock) || !isNonEmptyString(raw.unlock.requiresRegionClear)) {
+    errors.push('unlock.requiresRegionClear must be a non-empty string.');
+  }
+  if (!isNonEmptyString(raw.clearAreaId)) errors.push('clearAreaId must be a non-empty string.');
+  if (raw.clearText !== undefined && typeof raw.clearText !== 'string') {
+    errors.push('clearText must be a string when provided.');
+  }
+  if (
+    !isObject(raw.levelBand) ||
+    typeof raw.levelBand.entryLevel !== 'number' ||
+    !Number.isInteger(raw.levelBand.entryLevel) ||
+    raw.levelBand.entryLevel < 1 ||
+    typeof raw.levelBand.levelCap !== 'number' ||
+    !Number.isInteger(raw.levelBand.levelCap) ||
+    raw.levelBand.levelCap < raw.levelBand.entryLevel
+  ) {
+    errors.push('levelBand must provide integer entryLevel >= 1 and levelCap >= entryLevel.');
+  }
+  if (!Array.isArray(raw.deploymentUnlocks)) {
+    errors.push('deploymentUnlocks must be an array.');
+  }
+  if (!Array.isArray(raw.areas) || raw.areas.length === 0) {
+    errors.push('areas must be a non-empty array.');
+  }
+  const areaIds = new Set<string>();
+  const orders = new Set<number>();
+  const validKinds = new Set(['STANDARD', 'MIDBOSS', 'REGION_BOSS']);
+  const areasList = Array.isArray(raw.areas) ? raw.areas : [];
+  for (let i = 0; i < areasList.length; i++) {
+    const item = areasList[i];
+    if (!isObject(item)) {
+      errors.push(`areas[${i}] must be an object.`);
+      continue;
+    }
+    if (!isNonEmptyString(item.areaId)) {
+      errors.push(`areas[${i}].areaId must be a non-empty string.`);
+    } else {
+      if (areaIds.has(item.areaId)) errors.push(`Duplicate areaId in region: ${item.areaId}`);
+      if (LEGACY_OPENING_AREA_IDS.has(item.areaId)) {
+        errors.push(`areaId collides with legacy opening area: ${item.areaId}`);
+      }
+      areaIds.add(item.areaId);
+    }
+    if (!isNonEmptyString(item.label)) errors.push(`areas[${i}].label must be a non-empty string.`);
+    if (typeof item.kind !== 'string' || !validKinds.has(item.kind)) {
+      errors.push(`areas[${i}].kind must be STANDARD, MIDBOSS, or REGION_BOSS.`);
+    }
+    if (typeof item.order !== 'number' || !Number.isInteger(item.order) || item.order < 1) {
+      errors.push(`areas[${i}].order must be a positive integer.`);
+    } else {
+      if (orders.has(item.order)) errors.push(`Duplicate area order: ${item.order}`);
+      orders.add(item.order);
+    }
+    if (item.requiresAreaClear !== null && !isNonEmptyString(item.requiresAreaClear)) {
+      errors.push(`areas[${i}].requiresAreaClear must be null or a non-empty string.`);
+    }
+    if (typeof item.entryLevel !== 'number' || !Number.isInteger(item.entryLevel) || item.entryLevel < 1) {
+      errors.push(`areas[${i}].entryLevel must be a positive integer.`);
+    }
+    if (typeof item.targetLevel !== 'number' || !Number.isInteger(item.targetLevel) || item.targetLevel < 1) {
+      errors.push(`areas[${i}].targetLevel must be a positive integer.`);
+    }
+    if (typeof item.xpBudget !== 'number' || !Number.isSafeInteger(item.xpBudget) || item.xpBudget < 0) {
+      errors.push(`areas[${i}].xpBudget must be a non-negative safe integer.`);
+    }
+    if (typeof item.equipmentMaxPlusBonus !== 'number' || !Number.isInteger(item.equipmentMaxPlusBonus) || item.equipmentMaxPlusBonus < 0) {
+      errors.push(`areas[${i}].equipmentMaxPlusBonus must be a non-negative integer.`);
+    }
+  }
+  if (isNonEmptyString(raw.clearAreaId) && !areaIds.has(raw.clearAreaId)) {
+    errors.push(`clearAreaId "${raw.clearAreaId}" does not match any area in region.areas.`);
+  }
+  if (Array.isArray(raw.deploymentUnlocks)) {
+    for (let i = 0; i < raw.deploymentUnlocks.length; i++) {
+      const unlock = raw.deploymentUnlocks[i];
+      if (!isObject(unlock) || typeof unlock.slots !== 'number' || !Number.isInteger(unlock.slots) || unlock.slots < 1 || !isNonEmptyString(unlock.afterAreaClear)) {
+        errors.push(`deploymentUnlocks[${i}] must have integer slots >= 1 and non-empty afterAreaClear.`);
+      } else if (!areaIds.has(unlock.afterAreaClear)) {
+        errors.push(`deploymentUnlocks[${i}].afterAreaClear "${unlock.afterAreaClear}" does not exist in region.areas.`);
+      }
+    }
+  }
+  // Check unlock chain reachability from null-prereq start to clearAreaId
+  const byId = new Map<string, RegionAreaSkeleton>();
+  for (const item of areasList) {
+    if (isObject(item) && isNonEmptyString(item.areaId)) {
+      byId.set(item.areaId, item as unknown as RegionAreaSkeleton);
+    }
+  }
+  const reachable = new Set<string>();
+  let progress = true;
+  while (progress) {
+    progress = false;
+    for (const [id, area] of byId.entries()) {
+      if (reachable.has(id)) continue;
+      if (area.requiresAreaClear === null || (typeof area.requiresAreaClear === 'string' && reachable.has(area.requiresAreaClear))) {
+        reachable.add(id);
+        progress = true;
+      }
+    }
+  }
+  for (const id of byId.keys()) {
+    if (!reachable.has(id)) {
+      errors.push(`Area "${id}" is not reachable via requiresAreaClear chain.`);
+    }
+  }
+  if (isNonEmptyString(raw.clearAreaId) && areaIds.has(raw.clearAreaId) && !reachable.has(raw.clearAreaId)) {
+    errors.push(`clearAreaId "${raw.clearAreaId}" is unreachable via requiresAreaClear chain.`);
+  }
+
+  // Validate map
+  if (!isObject(raw.map)) {
+    errors.push('map must be an object.');
+  } else {
+    const map = raw.map;
+    if (!isObject(map.regionPin) || !isUnitCoord(map.regionPin.x) || !isUnitCoord(map.regionPin.y)) {
+      errors.push('map.regionPin must have x and y in [0, 1].');
+    }
+    if (!isObject(map.areaPins)) {
+      errors.push('map.areaPins must be an object.');
+    } else {
+      for (const areaId of areaIds) {
+        const pin = map.areaPins[areaId];
+        if (!isObject(pin) || !isUnitCoord(pin.x) || !isUnitCoord(pin.y)) {
+          errors.push(`map.areaPins["${areaId}"] must have x and y in [0, 1].`);
+        }
+      }
+    }
+    if (!Array.isArray(map.connections)) {
+      errors.push('map.connections must be an array.');
+    } else {
+      for (let i = 0; i < map.connections.length; i++) {
+        const conn = map.connections[i];
+        if (!isObject(conn) || !isNonEmptyString(conn.from) || !isNonEmptyString(conn.to)) {
+          errors.push(`map.connections[${i}] must have non-empty from and to.`);
+        } else {
+          if (!areaIds.has(conn.from)) errors.push(`map.connections[${i}].from "${conn.from}" is not a known areaId.`);
+          if (!areaIds.has(conn.to)) errors.push(`map.connections[${i}].to "${conn.to}" is not a known areaId.`);
+        }
+      }
+    }
+  }
+
+  if (raw.art !== undefined && !isObject(raw.art)) {
+    errors.push('art must be an object when provided.');
+  }
+
+  checkTextPolicy(raw, '$region', errors);
+
+  return errors.length === 0
+    ? { valid: true, errors, region: raw as unknown as RegionDefinition }
+    : { valid: false, errors };
+}
+
+export function validateAreaDefinitionShape(
+  raw: unknown,
+  region: RegionDefinition,
+  rulesetVersion?: string,
+): {
+  readonly valid: boolean;
+  readonly errors: readonly string[];
+  readonly area?: AreaDefinition;
+  readonly boardReport?: AreaBoardValidationReport;
+} {
+  const errors: string[] = [];
+  if (!isObject(raw)) {
+    return { valid: false, errors: ['Area definition must be a JSON object.'] };
+  }
+  if (!isNonEmptyString(raw.areaId)) errors.push('areaId must be a non-empty string.');
+  if (!isNonEmptyString(raw.boardVersion)) errors.push('boardVersion must be a non-empty string.');
+  if (!isNonEmptyString(raw.label)) errors.push('label must be a non-empty string.');
+  if (!isNonEmptyString(raw.entrySiteId)) errors.push('entrySiteId must be a non-empty string.');
+  if (!isNonEmptyString(raw.entryTileId)) errors.push('entryTileId must be a non-empty string.');
+  if (!isNonEmptyString(raw.exitTileId)) errors.push('exitTileId must be a non-empty string.');
+  if (!isNonEmptyString(raw.bossTileId)) errors.push('bossTileId must be a non-empty string.');
+
+  const skeleton = isNonEmptyString(raw.areaId)
+    ? region.areas.find(a => a.areaId === raw.areaId)
+    : undefined;
+  if (isNonEmptyString(raw.areaId) && !skeleton) {
+    errors.push(`areaId "${raw.areaId}" is not declared in region "${region.regionId}".`);
+  }
+  if (skeleton && isNonEmptyString(raw.label) && raw.label !== skeleton.label) {
+    errors.push(`label "${raw.label}" does not match region skeleton label "${skeleton.label}".`);
+  }
+  if (!Array.isArray(raw.tiles) || raw.tiles.length === 0) {
+    errors.push('tiles must be a non-empty array.');
+  }
+  if (!Array.isArray(raw.encounters) || raw.encounters.length === 0) {
+    errors.push('encounters must be a non-empty array.');
+  }
+  if (!isObject(raw.boss) || !isNonEmptyString(raw.boss.encounterId) || !isNonEmptyString(raw.boss.name)) {
+    errors.push('boss must specify non-empty encounterId and name.');
+  } else {
+    // §7.3: Numeric boss multipliers must not live in the area definition file.
+    for (const forbiddenKey of ['hpBps', 'attackBps', 'defBps', 'bossHpBps', 'bossAttackBps', 'bossDefBps']) {
+      if (Object.hasOwn(raw.boss, forbiddenKey)) {
+        errors.push(`boss.${forbiddenKey} must not be stored in area definition (belongs in balance definition).`);
+      }
+    }
+  }
+  if (!isObject(raw.texts) || !isNonEmptyString(raw.texts.description) || !isNonEmptyString(raw.texts.bossCleared) || !isObject(raw.texts.tileEvents)) {
+    errors.push('texts must specify non-empty description, bossCleared, and tileEvents map.');
+  }
+  if (!isObject(raw.growth) || !isNonEmptyString(raw.growth.routeId) || !isObject(raw.growth.rewards) || !Array.isArray(raw.growth.runs) || raw.growth.runs.length === 0) {
+    errors.push('growth must specify routeId, rewards map, and non-empty runs.');
+  }
+
+  const encounterIds = new Set<string>();
+  if (Array.isArray(raw.encounters)) {
+    for (let i = 0; i < raw.encounters.length; i++) {
+      const enc = raw.encounters[i];
+      if (!isObject(enc) || !isNonEmptyString(enc.id) || !isNonEmptyString(enc.label)) {
+        errors.push(`encounters[${i}] must have non-empty id and label.`);
+        continue;
+      }
+      if (encounterIds.has(enc.id)) errors.push(`Duplicate encounter id: ${enc.id}`);
+      encounterIds.add(enc.id);
+    }
+  }
+  if (isObject(raw.boss) && isNonEmptyString(raw.boss.encounterId) && !encounterIds.has(raw.boss.encounterId)) {
+    errors.push(`boss.encounterId "${raw.boss.encounterId}" is not defined in area.encounters.`);
+  }
+
+  const tileIds = new Set<string>();
+  if (Array.isArray(raw.tiles)) {
+    for (const tile of raw.tiles) {
+      if (isObject(tile) && isNonEmptyString(tile.id)) tileIds.add(tile.id);
+    }
+  }
+  if (isNonEmptyString(raw.entryTileId) && !tileIds.has(raw.entryTileId)) {
+    errors.push(`entryTileId "${raw.entryTileId}" not found in tiles.`);
+  }
+  if (isNonEmptyString(raw.exitTileId) && !tileIds.has(raw.exitTileId)) {
+    errors.push(`exitTileId "${raw.exitTileId}" not found in tiles.`);
+  }
+  if (isNonEmptyString(raw.bossTileId) && !tileIds.has(raw.bossTileId)) {
+    errors.push(`bossTileId "${raw.bossTileId}" not found in tiles.`);
+  }
+
+  checkTextPolicy(raw, `$area:${String(raw.areaId ?? '')}`, errors);
+
+  let boardReport: AreaBoardValidationReport | undefined;
+  if (errors.length === 0 && skeleton) {
+    const candidate = raw as unknown as AreaDefinition;
+    const boardDef = toAreaBoardDefinition(region, candidate);
+    const profile = areaBoardValidationProfileForKind(skeleton.kind);
+    boardReport = validateNecromanceAreaBoard(boardDef, profile, rulesetVersion);
+    if (!boardReport.valid) {
+      for (const diag of boardReport.diagnostics) {
+        if (diag.severity === 'ERROR') {
+          errors.push(`board[${diag.code}]: ${diag.message}`);
+        }
+      }
+    }
+  }
+
+  return errors.length === 0
+    ? { valid: true, errors, area: raw as unknown as AreaDefinition, boardReport }
+    : { valid: false, errors, boardReport };
+}
+
+function buildRegisteredEntry(
+  rawRegion: unknown,
+  rawAreas: readonly unknown[],
+): RegisteredRegionEntry {
+  const regionCheck = validateRegionDefinitionShape(rawRegion);
+  if (!regionCheck.valid || !regionCheck.region) {
+    throw new Error(`Invalid region definition: ${regionCheck.errors.join('; ')}`);
+  }
+  const region = regionCheck.region;
+  const areasById: Record<string, AreaDefinition> = {};
+  const implementedAreaIds: string[] = [];
+  for (const rawArea of rawAreas) {
+    const areaCheck = validateAreaDefinitionShape(rawArea, region);
+    if (!areaCheck.valid || !areaCheck.area) {
+      throw new Error(`Invalid area definition in region ${region.regionId}: ${areaCheck.errors.join('; ')}`);
+    }
+    if (Object.hasOwn(areasById, areaCheck.area.areaId)) {
+      throw new Error(`Duplicate registered area definition: ${areaCheck.area.areaId}`);
+    }
+    areasById[areaCheck.area.areaId] = areaCheck.area;
+    implementedAreaIds.push(areaCheck.area.areaId);
+  }
+  return Object.freeze({
+    region,
+    areasById: Object.freeze(areasById),
+    implementedAreaIds: Object.freeze(implementedAreaIds),
+  });
+}
+
+const rustedTriumphalRoadEntry = buildRegisteredEntry(
+  rustedTriumphalRoadRegionJson,
+  [rtrArea01Json],
+);
+
+export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
+  [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+});
+
+const areaLookup = new Map<string, { readonly region: RegionDefinition; readonly skeleton: RegionAreaSkeleton; readonly area: AreaDefinition }>();
+const encounterLookup = new Map<string, { readonly region: RegionDefinition; readonly area: AreaDefinition; readonly encounter: AreaEncounterDefinition }>();
+const bossEncounterIds = new Set<string>();
+
+for (const entry of Object.values(NECROMANCE_REGION_REGISTRY)) {
+  for (const areaId of entry.implementedAreaIds) {
+    const area = entry.areasById[areaId];
+    const skeleton = entry.region.areas.find(s => s.areaId === areaId)!;
+    areaLookup.set(areaId, { region: entry.region, skeleton, area });
+    bossEncounterIds.add(area.boss.encounterId);
+    for (const encounter of area.encounters) {
+      if (encounterLookup.has(encounter.id)) {
+        throw new Error(`Duplicate encounter id across regions: ${encounter.id}`);
+      }
+      encounterLookup.set(encounter.id, { region: entry.region, area, encounter });
+    }
+  }
+}
+
+export function getRegisteredRegions(): readonly RegisteredRegionEntry[] {
+  return Object.values(NECROMANCE_REGION_REGISTRY);
+}
+
+export function getRegisteredRegion(regionId: string): RegisteredRegionEntry | undefined {
+  return Object.hasOwn(NECROMANCE_REGION_REGISTRY, regionId) ? NECROMANCE_REGION_REGISTRY[regionId] : undefined;
+}
+
+export function getRegisteredRegionArea(areaId: string) {
+  return areaLookup.get(areaId);
+}
+
+export function isRegisteredDefinitionAreaId(areaId: string): boolean {
+  return areaLookup.has(areaId);
+}
+
+export function isRegisteredDefinitionEncounterId(encounterId: string): boolean {
+  return encounterLookup.has(encounterId);
+}
+
+export function getRegisteredDefinitionEncounter(encounterId: string) {
+  return encounterLookup.get(encounterId);
+}
+
+export function isRegisteredDefinitionBossEncounterId(encounterId: string): boolean {
+  return bossEncounterIds.has(encounterId);
+}
+
+export function resolveNecromanceEncounterDefinition(encounterId: string) {
+  const found = encounterLookup.get(encounterId);
+  if (found) return structuredClone(found.encounter);
+  return openingEncounterDefinition(encounterId);
+}
+
+export function getRegisteredDefinitionRegionsSnapshot() {
+  return Object.fromEntries(
+    Object.values(NECROMANCE_REGION_REGISTRY).map(entry => [
+      entry.region.regionId,
+      {
+        region: entry.region,
+        areas: entry.implementedAreaIds.map(id => entry.areasById[id]),
+      },
+    ]),
+  );
+}

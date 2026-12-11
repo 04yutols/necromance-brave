@@ -1,4 +1,4 @@
-import { hasNecromanceBattleRedesignStage2Campaign, hasNecromanceBattleRedesignStage1Campaign, hasNecromanceEquipmentStage2Campaign, hasNecromanceEquipmentStage1Campaign, hasNecromanceRegionGCampaign, hasNecromanceRegionEfCampaign, hasNecromanceGuardianGateCampaign, hasNecromanceBalancedCampaign, hasNecromanceCampaignGrowth, isNecromanceCampaignVersion, hasNecromanceCampaignCycle, hasNecromanceGuardhouseCampaign, hasNecromanceBellTowerCampaign, hasNecromanceMonsterVarietyCampaign, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
+import { hasNecromanceRustedTriumphalRoadStage1Campaign, hasNecromanceBattleRedesignStage2Campaign, hasNecromanceBattleRedesignStage1Campaign, hasNecromanceEquipmentStage2Campaign, hasNecromanceEquipmentStage1Campaign, hasNecromanceRegionGCampaign, hasNecromanceRegionEfCampaign, hasNecromanceGuardianGateCampaign, hasNecromanceBalancedCampaign, hasNecromanceCampaignGrowth, isNecromanceCampaignVersion, hasNecromanceCampaignCycle, hasNecromanceGuardhouseCampaign, hasNecromanceBellTowerCampaign, hasNecromanceMonsterVarietyCampaign, NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions } from '../story/NecromanceCampaignPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { SyllableNameGenerator } from '../naming/SyllableNameGenerator.js';
@@ -28,14 +28,17 @@ export const NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION = 'NB-SUPPLY-CONTACT-1.
 export const NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION = 'NB-SUPPLY-CONTACT-1.19.0';
 export const NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION = 'NB-SUPPLY-CONTACT-1.20.0';
 export const NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION = 'NB-SUPPLY-CONTACT-1.21.0';
+export const NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION = 'NB-SUPPLY-CONTACT-1.22.0';
+export const hasNecromanceRustedTriumphalRoadStage1 = (version: string) =>
+  version === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION || hasNecromanceRustedTriumphalRoadStage1Campaign(version);
 export const hasNecromanceBattleRedesignStage2 = (version: string) =>
-  version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION || hasNecromanceBattleRedesignStage2Campaign(version);
+  version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION || version === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION || hasNecromanceBattleRedesignStage2Campaign(version);
 export const isNecromanceBalancedOpeningVersion = (version: string) =>
-  version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION || version === NECROMANCE_OPENING_REGION_EF_VERSION || version === NECROMANCE_OPENING_REGION_G_VERSION || version === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION || version === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION;
+  version === NECROMANCE_OPENING_BALANCED_VERSION || version === NECROMANCE_OPENING_GUARDIAN_GATE_VERSION || version === NECROMANCE_OPENING_REGION_EF_VERSION || version === NECROMANCE_OPENING_REGION_G_VERSION || version === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION || version === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION || version === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION;
 export const hasNecromanceBattleRedesignStage1 = (version: string) =>
-  version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION || hasNecromanceBattleRedesignStage1Campaign(version);
+  version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION || version === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION || hasNecromanceBattleRedesignStage1Campaign(version);
 export const hasNecromanceEquipmentStage2 = (version: string) =>
-  version === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION || hasNecromanceEquipmentStage2Campaign(version);
+  version === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION || version === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION || hasNecromanceEquipmentStage2Campaign(version);
 export const hasNecromanceEquipmentStage1 = (version: string) =>
   version === NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION || hasNecromanceEquipmentStage2(version) || hasNecromanceEquipmentStage1Campaign(version);
 export const hasNecromanceRegionG = (version: string) =>

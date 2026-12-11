@@ -1,4 +1,4 @@
-import {NecromanceRules,hasNecromanceBattleRedesignStage2,necromanceNewlyLearnedSkills,necromanceSkillSlotLimit} from '@necromance/cardinal-engine';
+import {NecromanceRules,getRegisteredRegionArea,hasNecromanceBattleRedesignStage2,necromanceNewlyLearnedSkills,necromanceSkillSlotLimit} from '@necromance/cardinal-engine';
 import type {NecromanceBattleResult,NecromanceJourneyResult,NecromanceResults,NecromanceSave} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
 import {ItemComparisonComponent} from './components/ItemComparisonComponent.js';
@@ -129,7 +129,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const openingFlow = hasNecromanceOpeningFlow(save) && journey.highestDepth === 1;
   const justClearedOpening = !inProgress && openingFlow && definitions.has('NBO_RETURN');
   const wins=journey.battles.filter(b=>b.outcome==='VICTORY').length;
-  const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':journey.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':journey.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':journey.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':journey.areaId==='EXECUTION_HALL'?'執行の間':journey.location);
+  const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':journey.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':journey.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':journey.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':journey.areaId==='EXECUTION_HALL'?'執行の間':(journey.areaId?getRegisteredRegionArea(journey.areaId)?.area.label:undefined)??journey.location);
   const bossDefeated=Boolean(journey.areaCleared||journey.bossDefeated);
   const regionCleared=journey.regionCleared;
   const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remNet=remFound-remUsed,remCarried=Math.max(0,remNet);
@@ -196,6 +196,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <p class="nc-settlement-lead">${esc(headline)}</p>
       ${justClearedOpening?'<p class="nc-settlement-opening" data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>':''}
       ${regionCleared?`<p class="nc-settlement-region-clear" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。深淵執行者を退け、この地域の踏破を記録しています。</p>`:''}
+      ${!inProgress&&journey.deploymentUnlocked?`<p class="nc-settlement-deployment-unlock" data-result-deployment-unlock="${journey.deploymentUnlocked}" role="status">隊を率いる資格を得た。死霊の編成枠が${journey.deploymentUnlocked}体になった。編成で次の死霊を置ける。</p>`:''}
       ${skillGrowthNotices(journey.battles,save)}
       ${journey.completedRequests?.map(title=>`<p class="nc-settlement-request" data-result-request>依頼完了「${esc(title)}」</p>`).join('')??''}
     </header>
@@ -253,6 +254,6 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <p>現在の次の目的：${esc(save.campaign?.active?(!allowLegacyCampaign?'拠点へ帰還して深度1のエリアを選ぶ':projectNecromanceCampaign(save).label+'で探索を続ける'):objective(save,allowLegacyCampaign))}</p>
       <div class="nc-settlement-detail-links">${go('equipment','装備へ')}${go('formation','死霊の編成へ')}${go('explore',atHub?'マップへ':'探索へ')}${go('recovery','回復・再構成へ')}</div>
     </details>
-    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':j.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':j.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':j.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':j.areaId==='EXECUTION_HALL'?'執行の間':j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
+    <details><summary>過去の冒険を見直す</summary>${[...results.journeys].reverse().map(j=>`<button type="button" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(j.areaLabel??(j.areaId==='OLD_SLUICE'?'旧水門跡':j.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':j.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':j.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':j.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':j.areaId==='EXECUTION_HALL'?'執行の間':(j.areaId?getRegisteredRegionArea(j.areaId)?.area.label:undefined)??j.location))} / ${j.battles.length}戦</button>`).join('')}</details>
   </section>${investigationRecords}`;
 }
