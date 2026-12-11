@@ -1,0 +1,405 @@
+{
+  "areaId": "RTR_MILITARY_ROAD_ENTRANCE",
+  "boardVersion": "NB-AREA-BOARD-RTR01-1.0.0",
+  "label": "軍道の入口",
+  "depth": 1,
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rtr01_entry",
+  "exitTileId": "rtr01_exit",
+  "bossTileId": "rtr01_boss",
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RTR01_BANNER_ORDER": "軍旗の隊列札",
+    "RTR01_GATE_SIGIL": "関門の合印"
+  },
+  "tiles": [
+    {
+      "id": "rtr01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rtr01_milepost"
+      ]
+    },
+    {
+      "id": "rtr01_milepost",
+      "label": "崩れた道標",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "rtr01_wagon_side",
+        "rtr01_vanguard"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "錆びた道標に行軍の区間が刻まれている。左に置き去りの輜重、右に本道の前哨が続いている。"
+      }
+    },
+    {
+      "id": "rtr01_wagon_side",
+      "label": "置き去りの輜重",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "rtr01_weapon_rack"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "車輪の折れた輜重車が道脇に並んでいる。辺りは静まり返っている。"
+      }
+    },
+    {
+      "id": "rtr01_weapon_rack",
+      "label": "錆びた武具架",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "rtr01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "倒れた武具架の陰から、まだ使える研究残滓を拾い集めた。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr01_vanguard",
+      "label": "前哨の魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "rtr01_banner_post"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR01_WOLF"
+      }
+    },
+    {
+      "id": "rtr01_banner_post",
+      "label": "倒れた軍旗",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "rtr01_med_crate",
+        "rtr01_armored_lane"
+      ],
+      "grantsClue": "RTR01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗の柄に隊列札が結ばれている。関門を守る番兵の配置を読み取った。"
+      }
+    },
+    {
+      "id": "rtr01_med_crate",
+      "label": "軍医の荷箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "rtr01_shelter",
+        "rtr01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "荷箱の底に残っていた携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr01_shelter",
+      "label": "荷馬車の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "rtr01_flank_skeleton"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "傾いた荷馬車の陰で風を避け、傷を手当てした。"
+      }
+    },
+    {
+      "id": "rtr01_flank_skeleton",
+      "label": "側道の骸骨兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "rtr01_gate_approach"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR01_SKELETON"
+      }
+    },
+    {
+      "id": "rtr01_armored_lane",
+      "label": "轍の鎧兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "rtr01_milestone_tally"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR01_ARMOR"
+      }
+    },
+    {
+      "id": "rtr01_milestone_tally",
+      "label": "行軍の荷札",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "rtr01_gate_approach"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石畳の隙間に落ちた荷札に、凱旋路の奥へ運ばれた武具の数が記されている。"
+      }
+    },
+    {
+      "id": "rtr01_gate_approach",
+      "label": "関門前の石畳",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "rtr01_boss",
+        "rtr01_exit"
+      ],
+      "grantsClue": "RTR01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "石柱に刻まれた関門の合印を見つけた。門の奥に重い鎧の気配が立ちふさがっている。"
+      }
+    },
+    {
+      "id": "rtr01_boss",
+      "label": "軍旗なき門衛",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "rtr01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR01_BOSS"
+      }
+    },
+    {
+      "id": "rtr01_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RTR01_WOLF",
+      "label": "前哨の魔狼",
+      "level": 8,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 11500,
+        "attackBps": 11000
+      }
+    },
+    {
+      "id": "ENC_RTR01_SKELETON",
+      "label": "側道の骸骨兵",
+      "level": 8,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 11500,
+        "attackBps": 11000
+      }
+    },
+    {
+      "id": "ENC_RTR01_ARMOR",
+      "label": "轍の鎧兵",
+      "level": 8,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 11500,
+        "attackBps": 11000
+      }
+    },
+    {
+      "id": "ENC_RTR01_BOSS",
+      "label": "軍旗なき門衛",
+      "level": 9,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RTR01_BOSS",
+    "name": "軍旗なき門衛",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "supplies": [
+    {
+      "tileId": "rtr01_weapon_rack",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr01_med_crate",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ],
+  "texts": {
+    "description": "錆びた武具と軍旗の残骸が並ぶ凱旋路の入口。手前で残滓を拾うか、奥で隊列の手掛かりを集めて門衛へ挑める。",
+    "status": {
+      "unvisited": "探索可能",
+      "cleared": "突破済み"
+    },
+    "bossCleared": "軍旗なき門衛を退けた。帰還口から拠点へ戻ると、死霊の編成枠が増え、先の道へ備えられる。",
+    "tileEvents": {
+      "rtr01_milepost": "錆びた道標に行軍の区間が刻まれている。左に置き去りの輜重、右に本道の前哨が続いている。",
+      "rtr01_wagon_side": "車輪の折れた輜重車が道脇に並んでいる。辺りは静まり返っている。",
+      "rtr01_weapon_rack": "倒れた武具架の陰から、まだ使える研究残滓を拾い集めた。",
+      "rtr01_banner_post": "裂けた軍旗の柄に隊列札が結ばれている。関門を守る番兵の配置を読み取った。",
+      "rtr01_med_crate": "荷箱の底に残っていた携行薬を回収した。",
+      "rtr01_shelter": "傾いた荷馬車の陰で風を避け、傷を手当てした。",
+      "rtr01_milestone_tally": "石畳の隙間に落ちた荷札に、凱旋路の奥へ運ばれた武具の数が記されている。",
+      "rtr01_gate_approach": "石柱に刻まれた関門の合印を見つけた。門の奥に重い鎧の気配が立ちふさがっている。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_RTR_MILITARY_ROAD_ENTRANCE",
+    "targetRuns": 5,
+    "rewards": {
+      "ENC_RTR01_WOLF": {
+        "kind": "ROUTE",
+        "first": 80,
+        "repeat": 80
+      },
+      "ENC_RTR01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 65,
+        "repeat": 65
+      },
+      "ENC_RTR01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 65,
+        "repeat": 65
+      },
+      "ENC_RTR01_BOSS": {
+        "kind": "BOSS",
+        "first": 140,
+        "repeat": 100
+      }
+    },
+    "runs": [
+      [
+        "ENC_RTR01_WOLF"
+      ],
+      [
+        "ENC_RTR01_WOLF",
+        "ENC_RTR01_SKELETON"
+      ],
+      [
+        "ENC_RTR01_WOLF",
+        "ENC_RTR01_ARMOR"
+      ],
+      [
+        "ENC_RTR01_WOLF",
+        "ENC_RTR01_SKELETON"
+      ],
+      [
+        "ENC_RTR01_WOLF",
+        "ENC_RTR01_SKELETON",
+        "ENC_RTR01_BOSS"
+      ]
+    ]
+  }
+}

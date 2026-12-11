@@ -1,0 +1,163 @@
+{
+  "regionId": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "label": "錆びた凱旋路",
+  "depth": 1,
+  "definitionVersion": "NB-REGION-RTR-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_FALLEN_CAPITAL"
+  },
+  "clearAreaId": "RTR_TRIUMPHAL_GATE",
+  "clearText": "",
+  "levelBand": {
+    "entryLevel": 8,
+    "levelCap": 15
+  },
+  "deploymentUnlocks": [
+    {
+      "slots": 2,
+      "afterAreaClear": "RTR_MILITARY_ROAD_ENTRANCE"
+    }
+  ],
+  "areas": [
+    {
+      "areaId": "RTR_MILITARY_ROAD_ENTRANCE",
+      "label": "軍道の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 8,
+      "targetLevel": 9,
+      "xpBudget": 800,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "RTR_SUPPLY_DEPOT_RUINS",
+      "label": "兵站の跡",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "RTR_MILITARY_ROAD_ENTRANCE",
+      "entryLevel": 9,
+      "targetLevel": 10,
+      "xpBudget": 900,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "RTR_RUSTED_TRAINING_GROUND",
+      "label": "錆びた練兵場",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "RTR_SUPPLY_DEPOT_RUINS",
+      "entryLevel": 10,
+      "targetLevel": 11,
+      "xpBudget": 1000,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "RTR_SIEGE_ENGINE_HILL",
+      "label": "攻城兵器の丘",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "RTR_RUSTED_TRAINING_GROUND",
+      "entryLevel": 11,
+      "targetLevel": 12,
+      "xpBudget": 1100,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "RTR_BANNER_AVENUE",
+      "label": "軍旗の並木",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "RTR_SIEGE_ENGINE_HILL",
+      "entryLevel": 12,
+      "targetLevel": 13,
+      "xpBudget": 1200,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "RTR_TRIUMPHAL_GATE_FORECOURT",
+      "label": "凱旋門の前庭",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "RTR_BANNER_AVENUE",
+      "entryLevel": 13,
+      "targetLevel": 14,
+      "xpBudget": 1300,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "RTR_TRIUMPHAL_GATE",
+      "label": "凱旋門",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "RTR_TRIUMPHAL_GATE_FORECOURT",
+      "entryLevel": 14,
+      "targetLevel": 15,
+      "xpBudget": 1400,
+      "equipmentMaxPlusBonus": 0
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.74,
+      "y": 0.34
+    },
+    "areaPins": {
+      "RTR_MILITARY_ROAD_ENTRANCE": {
+        "x": 0.44,
+        "y": 0.68
+      },
+      "RTR_SUPPLY_DEPOT_RUINS": {
+        "x": 0.64,
+        "y": 0.58
+      },
+      "RTR_RUSTED_TRAINING_GROUND": {
+        "x": 0.44,
+        "y": 0.46
+      },
+      "RTR_SIEGE_ENGINE_HILL": {
+        "x": 0.68,
+        "y": 0.38
+      },
+      "RTR_BANNER_AVENUE": {
+        "x": 0.46,
+        "y": 0.26
+      },
+      "RTR_TRIUMPHAL_GATE_FORECOURT": {
+        "x": 0.68,
+        "y": 0.2
+      },
+      "RTR_TRIUMPHAL_GATE": {
+        "x": 0.82,
+        "y": 0.14
+      }
+    },
+    "connections": [
+      {
+        "from": "RTR_MILITARY_ROAD_ENTRANCE",
+        "to": "RTR_SUPPLY_DEPOT_RUINS"
+      },
+      {
+        "from": "RTR_SUPPLY_DEPOT_RUINS",
+        "to": "RTR_RUSTED_TRAINING_GROUND"
+      },
+      {
+        "from": "RTR_RUSTED_TRAINING_GROUND",
+        "to": "RTR_SIEGE_ENGINE_HILL"
+      },
+      {
+        "from": "RTR_SIEGE_ENGINE_HILL",
+        "to": "RTR_BANNER_AVENUE"
+      },
+      {
+        "from": "RTR_BANNER_AVENUE",
+        "to": "RTR_TRIUMPHAL_GATE_FORECOURT"
+      },
+      {
+        "from": "RTR_TRIUMPHAL_GATE_FORECOURT",
+        "to": "RTR_TRIUMPHAL_GATE"
+      }
+    ]
+  },
+  "art": {}
+}

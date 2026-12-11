@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION } from '@necromance/cardinal-engine';
+import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, getRegisteredRegions } from '@necromance/cardinal-engine';
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
@@ -10,7 +10,7 @@ import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecr
   NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, necromanceExecutionHallAreaRules,
   NECROMANCE_EQUIPMENT_CYCLE_VERSION, isNecromanceCampaignVersion, hasNecromanceGuardhouseCampaign,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningBoard, hasNecromanceOpeningFlow,
+import { applyNecromanceCommand, getDefinitionRegionAreaStatus, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningBoard, hasNecromanceOpeningFlow,
   projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
@@ -311,12 +311,29 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
       operation: { kind: 'OPENING_ENTER_AREA', areaId: necromanceExecutionHallAreaRules.id, boardVersion: NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION },
     });
   }
+  if (view.location.id === 'B0') {
+    for (const entry of getRegisteredRegions()) {
+      for (const areaId of entry.implementedAreaIds) {
+        if (!getDefinitionRegionAreaStatus(save, entry.region.regionId, areaId).available) continue;
+        const area = entry.areasById[areaId];
+        context.push({
+          id: area.areaId,
+          title: area.label,
+          description: area.texts.description,
+          label: area.label + 'へ入る',
+          operation: { kind: 'OPENING_ENTER_AREA', areaId: area.areaId, boardVersion: area.boardVersion },
+        });
+      }
+    }
+  }
   const board = getNecromanceOpeningBoard(save);
   for (const tile of board?.tiles ?? []) if (tile.status === 'open') context.push({
     id: 'board-' + tile.id, title: tile.label, description: '', label: tile.label + 'へ進む',
     operation: { kind: 'OPENING_BOARD_STEP', tileId: tile.id },
   });
-  const targetVersion = save.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION
+  const targetVersion = save.rules.rulesetVersion === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION
+    ? NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION
+    : save.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION
     ? NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION
     : campaignCycleVersionFor(save.rules.rulesetVersion);
 

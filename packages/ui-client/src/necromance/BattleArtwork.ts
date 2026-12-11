@@ -1,4 +1,4 @@
-import { campaignCommanderRules, openingEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -96,7 +96,8 @@ function battleActorShape(save: NecromanceSave, actor: Participant) {
   }
   const encounter = save.story?.encounters[battle.encounterId];
   const enemyTarget = battle.definition.enemyTarget?.kind === 'ENEMY_ONLY' ? battle.definition.enemyTarget :
-    encounter && openingEncounterDefinition(encounter.definitionId).origin === 'UNKNOWN' ? undefined : battle.definition.speciesId;
+    encounter && !isRegisteredDefinitionEncounterId(encounter.definitionId) &&
+      resolveNecromanceEncounterDefinition(encounter.definitionId).origin === 'UNKNOWN' ? undefined : battle.definition.speciesId;
   const speciesId = actor.role === 'ENEMY' ? enemyTarget : save.actors.undeadById[actor.id]?.origin.speciesId;
   return necromanceSilhouette(actor.role, speciesId, actor.role === 'PROTAGONIST' && battle.control?.form?.state.kind === 'ACTIVE');
 }

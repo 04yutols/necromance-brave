@@ -1,4 +1,4 @@
-import { NecromanceSupplyRules } from '@necromance/cardinal-engine';
+import { NecromanceSupplyRules, getRegisteredRegionArea, isRegisteredDefinitionAreaId } from '@necromance/cardinal-engine';
 import { uiEscape as esc } from '../../UIPrimitives.js';
 import { MIST_CLOUD_URL } from '../art/mistCloudData.js';
 import { isVisitedBoardTile, planDistrictAutoWalk, previewDistrictRoute } from './OpeningDistrictAutoWalk.js';
@@ -56,14 +56,37 @@ const bellPlazaBranchSigns = [
   { direction: '右・裏', hint: '表門で得た鍵で開く裏口。怨霊の先で銘板・二と納骨堂へ続く。' },
 ] as const;
 
-function isBossTile(tile: BoardTile): boolean {
-  return bossTileIds.has(tile.id);
+function isBossTile(tile: BoardTile, board?: Board): boolean {
+  if (bossTileIds.has(tile.id)) return true;
+  if (board) {
+    const defArea = getRegisteredRegionArea(board.areaId);
+    if (defArea && defArea.area.bossTileId === tile.id) return true;
+  }
+  return false;
 }
 
-function bossKindLabel(tileId: string): string {
+function bossKindLabel(tileId: string, board?: Board): string {
+  if (board) {
+    const defArea = getRegisteredRegionArea(board.areaId);
+    if (defArea && defArea.area.bossTileId === tileId) {
+      if (defArea.skeleton.kind === 'REGION_BOSS') return '地域ボス戦';
+      if (defArea.skeleton.kind === 'MIDBOSS') return '中ボス戦';
+      return 'ボス戦';
+    }
+  }
   if (tileId === 'execution_boss') return '地域ボス戦';
   if (tileId === 'c_boss') return '中ボス戦';
   return 'ボス戦';
+}
+
+function bossNameForTile(tileId: string, board?: Board): string | undefined {
+  if (board) {
+    const defArea = getRegisteredRegionArea(board.areaId);
+    if (defArea && defArea.area.bossTileId === tileId) {
+      return defArea.area.boss.name;
+    }
+  }
+  return bossNameByTile[tileId];
 }
 
 function resolveBossSealStage(board: Board, tile: BoardTile, paused: boolean): SealStage {
@@ -344,7 +367,7 @@ function bossMiniDoorSvg(): string {
 
 function tileXForBoard(board: Board, x: number): number {
   const clamp = board.areaId === 'BELL_TOWER_RUINS' || board.areaId === 'COLLAPSED_BARRACKS' ||
-    board.areaId === 'INNER_OSSUARY' || board.areaId === 'EXECUTION_HALL';
+    board.areaId === 'INNER_OSSUARY' || board.areaId === 'EXECUTION_HALL' || isRegisteredDefinitionAreaId(board.areaId);
   return clamp ? Math.max(15, Math.min(85, x)) : x;
 }
 
@@ -409,9 +432,9 @@ interface FullMapTilePresentation {
  */
 function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean): FullMapTilePresentation {
   const currentSuffix = tile.status === 'current' ? '、現在地' : '';
-  if (isBossTile(tile)) {
+  if (isBossTile(tile, board)) {
     const stage = resolveBossSealStage(board, tile, paused);
-    const bossName = bossNameByTile[tile.id] ?? bossKindLabel(tile.id);
+    const bossName = bossNameForTile(tile.id, board) ?? bossKindLabel(tile.id, board);
     const stageText = stage === 'open' ? '開放' : stage === 'cleared' ? '突破済' : stage === 'unsealing' ? '解除中' : '封印';
     return {
       staticKind: 'boss',
@@ -630,7 +653,7 @@ export function openingDistrictBoard(
   const walkRouteSet = new Set(walkRoute);
   const selected = !paused && !walking && selectedId !== current?.id && selectedId ? byId.get(selectedId) : undefined;
   const enterable = Boolean(selected && board.next.includes(selected.id));
-  const showsCard = Boolean(selected && (enterable || isBossTile(selected) && current?.next.some(id => id === selected.id)));
+  const showsCard = Boolean(selected && (enterable || isBossTile(selected, board) && current?.next.some(id => id === selected.id)));
   const route = selected && !showsCard ? previewDistrictRoute(board, selected.id, byId, false) : [];
   const routeTiles = new Set(route);
   let card = '';
@@ -646,7 +669,7 @@ export function openingDistrictBoard(
     </section>`;
 
   const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const bossRows = new Set(board.tiles.filter(isBossTile).map(tile => tile.row));
+  const bossRows = new Set(board.tiles.filter(tile => isBossTile(tile, board)).map(tile => tile.row));
 
   // Compute vertical row positions with guaranteed clearance above and below the larger boss tile.
   const normalH = 44;
@@ -670,7 +693,8 @@ export function openingDistrictBoard(
   const isBarracks = board.areaId === 'COLLAPSED_BARRACKS';
   const isOssuary = board.areaId === 'INNER_OSSUARY';
   const isExecutionHall = board.areaId === 'EXECUTION_HALL';
-  const tileX = (x: number) => (isBellTower || isBarracks || isOssuary || isExecutionHall) ? Math.max(15, Math.min(85, x)) : x;
+  const defAreaEntry = getRegisteredRegionArea(board.areaId);
+  const tileX = (x: number) => (isBellTower || isBarracks || isOssuary || isExecutionHall || Boolean(defAreaEntry)) ? Math.max(15, Math.min(85, x)) : x;
   const remainingClues = Math.max(0, board.requiredClues - board.clues.length);
   const denseBranches = hasDenseCompactRow(board.tiles);
 
@@ -694,7 +718,7 @@ export function openingDistrictBoard(
     const open = tile.status === 'open';
     const tag = open || !paused ? 'button' : 'div';
     const unknown = tile.kind === 'UNKNOWN';
-    const boss = isBossTile(tile);
+    const boss = isBossTile(tile, board);
     const special = tile.request ? 'request' : boss ? 'boss' : '';
     const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue) && board.unlocked);
     const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
@@ -710,8 +734,8 @@ export function openingDistrictBoard(
 
     if (boss) {
       const stage = resolveBossSealStage(board, tile, paused);
-      const kind = bossKindLabel(tile.id);
-      const bossName = bossNameByTile[tile.id] ?? kind;
+      const kind = bossKindLabel(tile.id, board);
+      const bossName = bossNameForTile(tile.id, board) ?? kind;
       const flavor = tile.label && tile.label !== bossName && !tile.label.includes(bossName) ? tile.label : '';
       const clueUnit = isBellTower ? '枚' : '件';
       const clueNoun = isBellTower ? '鐘の銘板' : '手掛かり';
@@ -855,7 +879,13 @@ export function openingDistrictBoard(
   }).join('');
 
   const growthGate = 'growthGate' in board ? board.growthGate : undefined;
-  const status = isExecutionHall
+  const status = defAreaEntry
+    ? (board.cleared
+      ? `${board.areaLabel}を突破`
+      : board.requiredClues > 0
+        ? (board.unlocked ? `最奥開放 · 手掛かり ${board.clues.length} / ${board.requiredClues}` : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}（残り ${remainingClues}）`)
+        : `${board.areaLabel}を探索中`)
+    : isExecutionHall
     ? (board.cleared ? '執行の間を突破' : board.keys.includes('EXECUTION_HALL_SEAL') ? '執行殿開放 · 通行鍵あり' : '封印台で通行鍵を得る')
     : isOssuary
     ? (board.cleared ? '王都内郭の納骨路を突破' : board.unlocked ? `最奥開放 · 手掛かり ${board.clues.length} / ${board.requiredClues}` : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}（残り ${remainingClues}）`)
@@ -888,6 +918,13 @@ export function openingDistrictBoard(
     current && current.kind === 'SUPPLIES' ? '回収済み。' : '';
 
   const guidance = paused ? '<p>冒険を再開すると進めます。</p>' :
+    defAreaEntry ? (
+      board.current === defAreaEntry.area.bossTileId && board.next.includes(defAreaEntry.area.exitTileId)
+        ? `<p>${esc(defAreaEntry.area.texts.bossCleared)}</p>`
+        : board.next.includes(defAreaEntry.area.bossTileId)
+          ? `<p>${esc(defAreaEntry.area.boss.name)}へ挑むか、帰還口から拠点へ戻るかを選べます。</p>`
+          : ''
+    ) :
     isExecutionHall ? (
       board.current === 'execution_boss' && board.next.includes('execution_exit')
         ? '<p>深淵執行者を撃破しました。帰還口から拠点へ戻ると、陥没した王都の制覇が記録されます。</p>'
@@ -977,7 +1014,7 @@ export function openingDistrictBoard(
       <svg class="nc-district-paths" viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
       ${minimapHtml}
       ${selected && !showsCard ? `<span class="nc-district-distance" role="status"
-        style="--preview-offset:${isBossTile(selected) ? 36 : 25}px;--preview-x:${tileX(selected.x)}%;--preview-y:${y(selected.row)}px">${route.length ? `あと${route.length - 1}マス` : '進める経路なし'}</span>` : ''}
+        style="--preview-offset:${isBossTile(selected, board) ? 36 : 25}px;--preview-x:${tileX(selected.x)}%;--preview-y:${y(selected.row)}px">${route.length ? `あと${route.length - 1}マス` : '進める経路なし'}</span>` : ''}
       ${card}
     </div>
     ${vitalsHtml}
