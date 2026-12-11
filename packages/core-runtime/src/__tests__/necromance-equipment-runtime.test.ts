@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, hasNecromanceBattleRedesignStage1,
+  NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION,
   NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION,
@@ -18,6 +19,8 @@ import {
   campaignFinaleRules,
   NecromanceEquipmentRules,
   necromanceEquipmentTuning,
+  necromanceGuardMembraneRefreshRules,
+  necromanceAuditedCombatTuning,
   NecromanceExecutionRules,
   NecromanceRules,
   type NecromanceEquipmentItem,
@@ -30,9 +33,12 @@ import {
   hasEquipmentSystem, decodeNecromanceSave, encodeNecromanceSave, necromanceDeploymentLimit,
   predictNecromanceAutonomy,
   abilityUnavailable,
+  equippedHeroAbilities,
+  learnedHeroAbilities,
+  migrateLoadoutToStage2,
   previewNecromanceCombatOrder,
 } from '../index.js';
-import type { NecromanceSave, Operation, Command } from '../index.js';
+import type { LegacyLoadout, NecromanceSave, Operation, Command } from '../index.js';
 
 function send(s: NecromanceSave, operation: Operation, candidate?: OpeningBalanceCandidate): NecromanceSave {
   const actionSeq = (s.receipts.byProducer.EQUIP_TEST?.highWater ?? 0) + 1;
@@ -1194,7 +1200,7 @@ test('Battle Redesign Stage 1 caps GUARD absorption at 70% while legacy Stage 2 
     const isStage1 = hasNecromanceBattleRedesignStage1(rulesetVersion);
     if (isStage1) {
       s.progression.training!.learned = [...new Set([...s.progression.training!.learned, 'NRA_HERO_GUARD'])];
-      s.progression.training!.loadout.hero = ['NRA_HERO_GUARD'];
+      (s.progression.training!.loadout as LegacyLoadout).hero = ['NRA_HERO_GUARD'];
     }
     const guardAbility = isStage1 ? 'NRA_HERO_GUARD' : 'NRA_HERO_DEFEND';
     const maxHp = s.inventory.resourcesByOwner[heroId].hp;
@@ -1430,7 +1436,7 @@ test('Battle Redesign Stage 1 caps GUARD absorption at 50% on HEAVY while keepin
     const isStage1 = hasNecromanceBattleRedesignStage1(rulesetVersion);
     if (isStage1) {
       s.progression.training!.learned = [...new Set([...s.progression.training!.learned, 'NRA_HERO_GUARD'])];
-      s.progression.training!.loadout.hero = ['NRA_HERO_GUARD'];
+      (s.progression.training!.loadout as LegacyLoadout).hero = ['NRA_HERO_GUARD'];
     }
     const guardAbility = isStage1 ? 'NRA_HERO_GUARD' : 'NRA_HERO_DEFEND';
     const hero = s.combat!.participants.find(p => p.id === heroId)!;
@@ -1538,7 +1544,7 @@ test('Battle Redesign Stage 1: protagonist interrupt reservation fires before en
     send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
     if (hasNecromanceBattleRedesignStage1(rulesetVersion)) {
       s.progression.training!.learned = [...new Set([...s.progression.training!.learned, 'NRA_HERO_GUARD'])];
-      s.progression.training!.loadout.hero = ['NRA_HERO_GUARD'];
+      (s.progression.training!.loadout as LegacyLoadout).hero = ['NRA_HERO_GUARD'];
       s.inventory.resourcesByOwner[s.identity.protagonistId].sp = 500;
     }
     return { get s() { return s; }, send };
@@ -1738,7 +1744,7 @@ test('Battle Redesign Stage 1: protagonist interrupt reservation fires before en
     assert.ok(!ctx.s.progression.training!.learned.includes('NRA_HERO_BREAK'));
     assert.deepEqual(previewNecromanceCombatOrder(ctx.s, 'NRA_HERO_BREAK'), currentOrder);
     ctx.s.progression.training!.learned.push('NRA_HERO_BREAK');
-    ctx.s.progression.training!.loadout.hero.push('NRA_HERO_BREAK');
+    (ctx.s.progression.training!.loadout as LegacyLoadout).hero.push('NRA_HERO_BREAK');
 
     const lightWait = NecromanceExecutionRules.wait(NecromanceRules.ability('NRA_HERO_ATTACK').nextWait, hero.stats.agi);
     const heavyWait = NecromanceExecutionRules.wait(NecromanceRules.ability('NRA_HERO_BREAK').nextWait, hero.stats.agi);
@@ -1770,4 +1776,402 @@ test('Battle Redesign Stage 1: protagonist interrupt reservation fires before en
     assert.deepEqual(restoredOrder.map(e => e.id), [heroId, undeadId, enemy.id]);
     assert.equal(canonicalJson(ctx.s), snapshotBefore, 'Timeline preview must not mutate combat state');
   }
+});
+
+function tacticsWolf(version = NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION as string) {
+  let s = createNecromanceGame({ worldId: 'TACTICS_WOLF', seed: 407, rulesetVersion: version });
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = send(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  for (let steps = 0; s.combat!.phase !== 'SETTLED' && steps < 30; steps++) {
+    const enemy = s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    s = send(s, s.combat!.phase === 'WAITING_INPUT'
+      ? { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id } : { kind: 'ADVANCE' });
+  }
+  const opportunity = s.ownership.opportunities.find(o => o.choice === null)!;
+  s = send(s, { kind: 'ACQUIRE', opportunityId: opportunity.opportunityId, choice: 'ACQUIRE' });
+  assert.equal(s.ownership.ownedIds.length, 1);
+  return send(s, { kind: 'RETURN' });
+}
+
+test('battle redesign stage 2 presets, validates and replays individual tactics including an empty list', () => {
+  let s = tacticsWolf(NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION);
+  const individualId = s.ownership.ownedIds[0];
+  const clearRows: Operation = { kind: 'SET_UNDEAD_TACTICS', individualId, rows: [] };
+  assert.equal(s.actors.undeadById[individualId].tactics, undefined);
+  assert.throws(() => send(s, clearRows), /CAPABILITY_UNAVAILABLE/);
+  s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION });
+  assert.deepEqual(s.actors.undeadById[individualId].tactics, [{ abilityId: 'NRA_PURSUIT', condition: 'ALWAYS' }]);
+  assert.throws(() => send(s, { ...clearRows, rows: [{ abilityId: 'NRA_UNDEAD_ATTACK', condition: 'ALWAYS' }] }), /INVALID_TACTIC_ROW/);
+  assert.throws(() => send(s, { ...clearRows, rows: [{ abilityId: 'NRA_PURSUIT', condition: 'SELF_HALF_HP' }] }), /INVALID_TACTIC_ROW/);
+  s = send(s, clearRows);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(s)).actors.undeadById[individualId].tactics, []);
+});
+
+test('battle redesign stage 2 executes the first eligible row and prioritizes a reservation', () => {
+  let s = tacticsWolf();
+  const individualId = s.ownership.ownedIds[0], hero = s.identity.protagonistId;
+  assert.deepEqual(s.actors.undeadById[individualId].tactics, [{ abilityId: 'NRA_PURSUIT', condition: 'ALWAYS' }]);
+  s = send(s, { kind: 'SET_UNDEAD_TACTICS', individualId, rows: [
+    { abilityId: 'NRA_UNDEAD_GUARD', condition: 'SELF_HALF_HP' },
+    { abilityId: 'NRA_PURSUIT', condition: 'ALWAYS' },
+  ] });
+  s = send(s, { kind: 'PREPARE', deployedIds: [individualId], core: 'DOMINION' });
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = send(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  const enemy = s.combat!.participants.find(p => p.role === 'ENEMY')!.id;
+  assert.equal(predictNecromanceAutonomy(s, individualId).abilityId, 'NRA_PURSUIT');
+  const lowSp = structuredClone(s);
+  lowSp.inventory.resourcesByOwner[individualId].sp = 0;
+  assert.equal(predictNecromanceAutonomy(lowSp, individualId).abilityId, 'NRA_UNDEAD_ATTACK');
+  const lowHp = structuredClone(s);
+  lowHp.inventory.resourcesByOwner[individualId].hp = 1;
+  assert.equal(predictNecromanceAutonomy(lowHp, individualId).abilityId, 'NRA_UNDEAD_GUARD');
+  const biased = send(lowHp, { kind: 'SET_TACTIC_BIAS', bias: 'OFFENSE' });
+  assert.equal(biased.combat!.count, s.combat!.count);
+  assert.equal(biased.combat!.activeId, hero);
+  assert.equal(biased.world!.tick, s.world!.tick);
+  assert.deepEqual(biased.actors.undeadById[individualId].tactics, s.actors.undeadById[individualId].tactics);
+  assert.equal(predictNecromanceAutonomy(biased, individualId).abilityId, 'NRA_PURSUIT');
+
+  function firstUndeadAction(save: NecromanceSave, directive: null | { actorId: string; abilityId: string; targetId: string }) {
+    for (let steps = 0; steps < 12 && save.combat?.phase !== 'SETTLED'; steps++) {
+      save = send(save, save.combat?.phase === 'WAITING_INPUT'
+        ? { kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy, directive, policyChanges: {} }
+        : { kind: 'ADVANCE' });
+      const action = save.events.outbox.find(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === individualId);
+      if (action) return action.payload;
+    }
+    assert.fail('No undead action resolved');
+  }
+  // The opening encounter is a controlled fixture here so the hero cannot end it before the undead turn.
+  s.inventory.resourcesByOwner[enemy].hp = 1000;
+  assert.equal(firstUndeadAction(s, null).abilityId, 'NRA_PURSUIT');
+  const reserved = firstUndeadAction(s, { actorId: individualId, abilityId: 'NRA_UNDEAD_GUARD', targetId: individualId });
+  assert.equal(reserved.abilityId, 'NRA_UNDEAD_GUARD');
+  assert.equal(reserved.reason, 'RESERVATION');
+});
+
+test('battle redesign stage 2 first return and equipment unlock keep the battle edition', () => {
+  let s = createNecromanceGame({ worldId: 'TACTICS_EQUIPMENT', seed: 42, rulesetVersion: NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION });
+  s.story!.results.NBO_RETURN = {
+    resultId: 'NBO_RETURN', definitionId: 'NBO_RETURN', instanceId: 'RETURN_FIXTURE',
+    scope: 'PERSONAL_STORY', ownerId: s.identity.protagonistId, occurrence: 1,
+    participants: [s.identity.protagonistId], causeCommandId: 'RETURN_FIXTURE', causalResultIds: [],
+  };
+  s = send(s, { kind: 'PREPARE', deployedIds: [], core: 'DOMINION' });
+  assert.equal(s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION);
+  s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION });
+  assert.equal(s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION);
+  assert.equal(s.inventory.equipment?.items.length, 5);
+  assert.equal(necromanceDeploymentLimit(s), 1);
+});
+
+test('battle redesign stage 2 skill refresh: level derivation, free slots, core removal, TRAIN rejection, and migration', () => {
+  // 1. Fresh Stage 2 save starts with free-slot loadout ['NRA_BIND'], rejects TRAIN and legacy loadout
+  let s = createNecromanceGame({ worldId: 'SKILL_REFRESH_1', seed: 42, rulesetVersion: NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION });
+  assert.deepEqual(s.progression.training!.loadout, { skills: ['NRA_BIND'] });
+  assert.deepEqual(learnedHeroAbilities(s), ['NRA_HERO_ATTACK', 'NRA_BIND']);
+  assert.throws(() => send(s, { kind: 'TRAIN', lessonId: 'HERO' }), /CAPABILITY_UNAVAILABLE/);
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { hero: [], necromancy: 'NRA_BIND', free: null }, policies: {} }), /INVALID_SHAPE|UNEXPECTED_KEYS/);
+
+  // 2. Unlearned skill cannot be equipped or executed; always-available weapon attack cannot occupy a slot
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_BIND', 'NRA_HERO_BREAK'] }, policies: {} }), /NOT_LEARNED/);
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_ATTACK'] }, policies: {} }), /INELIGIBLE_LOADOUT/);
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_BIND', 'NRA_BIND'] }, policies: {} }), /DUPLICATE_LOADOUT/);
+
+  // Enter battle at Lv.1: NRA_HERO_ATTACK and NRA_BIND are usable; Lv.2 NRA_HERO_BREAK is NOT_LEARNED
+  let battleSave = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  battleSave = send(battleSave, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  const heroId = battleSave.identity.protagonistId;
+  const enemyId = battleSave.combat!.participants.find(p => p.role === 'ENEMY')!.id;
+  assert.equal(abilityUnavailable(battleSave, heroId, 'NRA_HERO_ATTACK', enemyId), null);
+  assert.equal(abilityUnavailable(battleSave, heroId, 'NRA_BIND', enemyId), null);
+  assert.equal(abilityUnavailable(battleSave, heroId, 'NRA_HERO_BREAK', enemyId), 'NOT_LEARNED');
+
+  // 3. Level up unlocks skills and increases free slot cap (Lv.2=2, Lv.3=3, Lv.6=4)
+  s.progression.hero.level = 2;
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_DOMINION'] }, policies: {} }), /INVALID_LOADOUT/);
+  s = send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_BREAK', 'NRA_DOMINION'] }, policies: {} });
+  assert.deepEqual(equippedHeroAbilities(s.progression.training!.loadout), ['NRA_HERO_BREAK', 'NRA_DOMINION']);
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_GUARD'] }, policies: {} }), /NOT_LEARNED/);
+
+  // 4. Core mismatch restriction is removed on Stage 2 (DOMINION / WARD / BINDING all equippable & usable under any core)
+  s.progression.hero.level = 5;
+  s = send(s, { kind: 'PREPARE', deployedIds: [], core: 'DOMINION' });
+  // Equip WARD + BINDING + DOMINION together (3 slots at Lv.5, despite core='DOMINION')
+  s = send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_WARD', 'NRA_BINDING', 'NRA_DOMINION'] }, policies: {} });
+  assert.deepEqual(equippedHeroAbilities(s.progression.training!.loadout), ['NRA_WARD', 'NRA_BINDING', 'NRA_DOMINION']);
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_WARD', 'NRA_BINDING', 'NRA_DOMINION', 'NRA_BIND'] }, policies: {} }), /INVALID_LOADOUT/);
+
+  // Verify execution works without WRONG_CORE in battle
+  let coreBattle = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  coreBattle = send(coreBattle, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  const coreEnemyId = coreBattle.combat!.participants.find(p => p.role === 'ENEMY')!.id;
+  assert.equal(abilityUnavailable(coreBattle, heroId, 'NRA_WARD', heroId), null);
+  assert.equal(abilityUnavailable(coreBattle, heroId, 'NRA_BINDING', coreEnemyId), null);
+  coreBattle = send(coreBattle, { kind: 'ACT_TACTICAL', abilityId: 'NRA_WARD', targetId: heroId, directive: null, policyChanges: {} });
+  assert.ok(coreBattle.events.outbox.some(e => e.kind === 'ACTION_RESOLVED' && e.payload.abilityId === 'NRA_WARD'));
+
+  // At Lv.6: 4 slots open, NRA_RESONANCE still NOT_LEARNED until Lv.7
+  s.progression.hero.level = 6;
+  assert.throws(() => send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_RESONANCE'] }, policies: {} }), /NOT_LEARNED/);
+  s = send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_WARD', 'NRA_BINDING'] }, policies: {} });
+  assert.equal(equippedHeroAbilities(s.progression.training!.loadout).length, 4);
+
+  // At Lv.7: NRA_RESONANCE becomes equippable
+  s.progression.hero.level = 7;
+  s = send(s, { kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_RESONANCE', 'NRA_HERO_GUARD', 'NRA_WARD', 'NRA_BINDING'] }, policies: {} });
+  assert.ok(equippedHeroAbilities(s.progression.training!.loadout).includes('NRA_RESONANCE'));
+
+  // 5. Migration unit checks: hero -> necromancy -> free order, unlearned dropped, excess truncated from back, duplicates collapsed
+  assert.deepEqual(
+    migrateLoadoutToStage2({ hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: 'NRA_RESONANCE' }, 2),
+    { skills: ['NRA_HERO_BREAK', 'NRA_BIND'] },
+  );
+  assert.deepEqual(
+    migrateLoadoutToStage2({ hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: 'NRA_RESONANCE' }, 3),
+    { skills: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND'] },
+  );
+  assert.deepEqual(
+    migrateLoadoutToStage2({ hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: 'NRA_WEAPON_APPLICATION' }, 4),
+    { skills: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND'] },
+  );
+  assert.deepEqual(
+    migrateLoadoutToStage2({ hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: 'NRA_WEAPON_APPLICATION' }, 6),
+    { skills: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND', 'NRA_WEAPON_APPLICATION'] },
+  );
+
+  // 6. Full Stage 1 -> Stage 2 upgrade migration with deterministic replay (decodeNecromanceSave)
+  let legacy = createNecromanceGame({ worldId: 'SKILL_MIGRATE_REPLAY', seed: 42, rulesetVersion: NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION });
+  legacy = send(legacy, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  legacy = send(legacy, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  // Win first wolf battle to reach Lv.2
+  for (let i = 0; i < 40 && legacy.combat && legacy.combat.phase !== 'SETTLED'; i++) {
+    const b = legacy.combat;
+    const eId = b.participants.find(p => p.role === 'ENEMY')!.id;
+    legacy = send(legacy, b.phase === 'AUTO_PENDING'
+      ? { kind: 'ADVANCE' }
+      : { kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: eId, directive: null, policyChanges: {} });
+  }
+  const opp = legacy.ownership.opportunities.find(o => o.choice === null);
+  if (opp) legacy = send(legacy, { kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+  legacy = send(legacy, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  // Stage 1: TRAIN still works, core restriction still active, legacy 4-slot loadout works at Lv.2
+  legacy = send(legacy, { kind: 'TRAIN', lessonId: 'HERO' });
+  legacy = send(legacy, { kind: 'TRAIN', lessonId: 'RESONANCE' });
+  legacy = send(legacy, { kind: 'TRAIN', lessonId: 'CORE' });
+  // Core mismatch rejected on Stage 1
+  assert.throws(() => send(legacy, { kind: 'PREPARE_TACTICS', loadout: { hero: [], necromancy: 'NRA_WARD', free: null }, policies: {} }), /INELIGIBLE_LOADOUT/);
+  legacy = send(legacy, { kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: 'NRA_RESONANCE' }, policies: {} });
+  // Return to B0 and upgrade Stage 1 -> Stage 2
+  legacy = send(legacy, { kind: 'RETURN' });
+  const levelBeforeUpgrade = legacy.progression.hero.level;
+  assert.equal(levelBeforeUpgrade, 2);
+  const upgraded = send(legacy, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION });
+  // At Lv.2: NRA_HERO_GUARD (Lv.3) and NRA_RESONANCE (Lv.7) are dropped; NRA_HERO_BREAK + NRA_BIND kept within 2 slots
+  assert.deepEqual(upgraded.progression.training!.loadout, { skills: ['NRA_HERO_BREAK', 'NRA_BIND'] });
+  assert.throws(() => send(upgraded, { kind: 'TRAIN', lessonId: 'WEAPON' }), /CAPABILITY_UNAVAILABLE/);
+  // Deterministic replay passes cleanly
+  const replayed = decodeNecromanceSave(encodeNecromanceSave(upgraded));
+  assert.deepEqual(replayed.progression.training!.loadout, { skills: ['NRA_HERO_BREAK', 'NRA_BIND'] });
+});
+
+test('battle redesign stage 2 guard membrane refresh: ARM conversion, SOUL_AEGIS +5%, defense-only reference, NRA_WARD mdef, undead parity, and legacy isolation', () => {
+  const scale = necromanceAuditedCombatTuning.guardPowerScale;
+  const heroGuardPotency = NecromanceRules.ability('NRA_HERO_GUARD').potencyBps;
+  const wardPotency = NecromanceRules.ability('NRA_WARD').potencyBps;
+  const undeadGuardPotency = NecromanceRules.ability('NRA_UNDEAD_GUARD').potencyBps;
+
+  // Build Stage 1 and Stage 2 saves with equipment enabled via legitimate UPGRADE_EXECUTION
+  const makeEquippedSave = (worldId: string, openingVersion: string, equipmentVersion: string) => {
+    let s = createNecromanceGame({ worldId, seed: 77, rulesetVersion: openingVersion });
+    s.story!.results.NBO_RETURN = {
+      resultId: 'NBO_RETURN', definitionId: 'NBO_RETURN', instanceId: 'RETURN_FIXTURE',
+      scope: 'PERSONAL_STORY', ownerId: s.identity.protagonistId, occurrence: 1,
+      participants: [s.identity.protagonistId], causeCommandId: 'RETURN_FIXTURE', causalResultIds: [],
+    };
+    s = send(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion: equipmentVersion });
+    s.progression.hero.level = 5;
+    s.progression.necromancy.level = 5;
+    return s;
+  };
+
+  const s1 = makeEquippedSave('MEMBRANE_LEGACY_S1', NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION);
+  const s2 = makeEquippedSave('MEMBRANE_NEW_S2', NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION);
+
+  const arm1 = s1.inventory.equipment!.items.find(i => i.id === s1.inventory.equipment!.equipped.ARM)!;
+  const arm2 = s2.inventory.equipment!.items.find(i => i.id === s2.inventory.equipment!.equipped.ARM)!;
+  assert.equal(arm1.stats.guardBps, arm2.stats.guardBps);
+  assert.ok(arm2.stats.guardBps > 0);
+
+  // 1 & 2. Stage 2 excludes ARM guardBps from guardBps and converts floor(guardBps / 200) -> pdef, floor(guardBps / 400) -> mdef
+  const stats1 = actorStats18(s1, s1.identity.protagonistId);
+  const stats2 = actorStats18(s2, s2.identity.protagonistId);
+  assert.equal(stats1.guardBps, 10000 + arm1.stats.guardBps);
+  assert.equal(stats2.guardBps, 10000);
+  assert.equal(stats2.pdef, stats1.pdef + Math.floor(arm2.stats.guardBps / necromanceGuardMembraneRefreshRules.armGuardToPdefDivisor));
+  assert.equal(stats2.mdef, stats1.mdef + Math.floor(arm2.stats.guardBps / necromanceGuardMembraneRefreshRules.armGuardToMdefDivisor));
+
+  // Existing Stage 1 save migrated to Stage 2 receives conversion automatically without mutating saved item stats
+  const migrated = send(s1, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION });
+  const migratedArm = migrated.inventory.equipment!.items.find(i => i.id === migrated.inventory.equipment!.equipped.ARM)!;
+  assert.equal(migratedArm.stats.guardBps, arm1.stats.guardBps);
+  const migratedStats = actorStats18(migrated, migrated.identity.protagonistId);
+  assert.equal(migratedStats.guardBps, 10000);
+  assert.equal(migratedStats.pdef, stats2.pdef);
+  assert.equal(migratedStats.mdef, stats2.mdef);
+
+  // Helper to run one hero guard action and return the created GUARD effect power
+  const measureHeroGuard = (baseSave: NecromanceSave, abilityId: 'NRA_HERO_GUARD' | 'NRA_WARD') => {
+    const s = structuredClone(baseSave);
+    if (s.rules.rulesetVersion === NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION) {
+      s.progression.training!.loadout = { skills: ['NRA_HERO_GUARD', 'NRA_WARD', 'NRA_BIND'] };
+    } else {
+      s.progression.core = 'WARD';
+      s.progression.training!.learned = [...new Set([...s.progression.training!.learned, 'NRA_HERO_GUARD', 'NRA_WARD'])];
+      s.progression.training!.loadout = { hero: ['NRA_HERO_GUARD'], necromancy: 'NRA_WARD', free: 'NRA_BIND' };
+    }
+    let battle = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    battle = send(battle, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    const heroId = battle.identity.protagonistId;
+    const heroPart = battle.combat!.participants.find(p => p.id === heroId)!;
+    const after = send(battle, { kind: 'ACT_TACTICAL', abilityId, targetId: heroId, directive: null, policyChanges: {} });
+    const effect = after.combat!.control!.effects.find(e => e.kind === 'GUARD' && e.sourceAbilityId === abilityId && e.targetId === heroId)!;
+    return { effectPower: effect.power, stats18: heroPart.stats18! };
+  };
+
+  // Base comparison: Stage 2 NRA_HERO_GUARD uses pdef * potency * scale * 10000 / 10000; Stage 1 includes ARM guardBps
+  const g1 = measureHeroGuard(s1, 'NRA_HERO_GUARD');
+  const g2 = measureHeroGuard(s2, 'NRA_HERO_GUARD');
+  assert.equal(g1.effectPower, Math.floor(Math.floor(Math.max(g1.stats18.pdef, Math.floor(g1.stats18.patk * 0.6)) * heroGuardPotency / 10000) * scale * g1.stats18.guardBps / 10000));
+  assert.equal(g2.effectPower, Math.floor(Math.floor(g2.stats18.pdef * heroGuardPotency / 10000) * scale * 10000 / 10000));
+  assert.ok(g2.effectPower < g1.effectPower, 'Stage 2 guard membrane must be thinner than Stage 1 with ARM equipped');
+
+  // 3. SOUL_AEGIS gives +5% membrane bonus (guardBps = 10500) on Stage 2
+  const aegisArm = NecromanceEquipmentRules.buildItem({
+    id: 'N_runtime_aegis_arm',
+    slot: 'ARM',
+    archetype: 'AEGIS',
+    rarity: 'RARE',
+    depth: 1,
+    plusLevel: 7,
+    rulesetVersion: NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+  });
+  const s2NoAegis = structuredClone(s2);
+  const plainSameStatsArm = { ...structuredClone(aegisArm), id: 'N_runtime_plain_arm', signaturePassive: null };
+  s2NoAegis.inventory.equipment!.items.push(plainSameStatsArm);
+  s2NoAegis.inventory.equipment!.equipped.ARM = plainSameStatsArm.id;
+
+  const s2WithAegis = structuredClone(s2);
+  s2WithAegis.inventory.equipment!.items.push(aegisArm);
+  s2WithAegis.inventory.equipment!.equipped.ARM = aegisArm.id;
+
+  const g2Plain = measureHeroGuard(s2NoAegis, 'NRA_HERO_GUARD');
+  const g2Aegis = measureHeroGuard(s2WithAegis, 'NRA_HERO_GUARD');
+  assert.equal(g2Plain.stats18.guardBps, 10000);
+  assert.equal(g2Aegis.stats18.guardBps, 10500);
+  assert.equal(g2Aegis.stats18.pdef, g2Plain.stats18.pdef);
+  assert.equal(
+    g2Aegis.effectPower,
+    Math.floor(Math.floor(g2Aegis.stats18.pdef * heroGuardPotency / 10000) * scale * 10500 / 10000),
+  );
+  assert.ok(g2Aegis.effectPower > g2Plain.effectPower);
+
+  // 5. NRA_WARD continues to reference mdef on Stage 2 (with distinct pdef and mdef)
+  const w2 = measureHeroGuard(s2WithAegis, 'NRA_WARD');
+  assert.notEqual(w2.stats18.mdef, w2.stats18.pdef);
+  assert.equal(
+    w2.effectPower,
+    Math.floor(Math.floor(w2.stats18.mdef * wardPotency / 10000) * scale * 10500 / 10000),
+  );
+
+  // 4 & 6. High-PATK scenario (floor(patk * 0.6) > pdef): Stage 2 uses pdef only, Stage 1 uses max(pdef, floor(patk * 0.6))
+  const highPatkWeapon = NecromanceEquipmentRules.buildItem({
+    id: 'N_runtime_high_patk_weapon',
+    slot: 'WEAPON',
+    archetype: 'EXECUTIONER',
+    rarity: 'FLOOR_UNIQUE',
+    depth: 5,
+    plusLevel: 10,
+    rulesetVersion: NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+  });
+  const s1HighAtk = structuredClone(s1);
+  s1HighAtk.inventory.equipment!.items.push(structuredClone(highPatkWeapon));
+  s1HighAtk.inventory.equipment!.equipped.WEAPON = highPatkWeapon.id;
+
+  const s2HighAtk = structuredClone(s2);
+  s2HighAtk.inventory.equipment!.items.push(structuredClone(highPatkWeapon));
+  s2HighAtk.inventory.equipment!.equipped.WEAPON = highPatkWeapon.id;
+
+  const g1HighAtk = measureHeroGuard(s1HighAtk, 'NRA_HERO_GUARD');
+  const g2HighAtk = measureHeroGuard(s2HighAtk, 'NRA_HERO_GUARD');
+  assert.ok(Math.floor(g1HighAtk.stats18.patk * 0.6) > g1HighAtk.stats18.pdef, 'test precondition: patk*0.6 > pdef on S1');
+  assert.ok(Math.floor(g2HighAtk.stats18.patk * 0.6) > g2HighAtk.stats18.pdef, 'test precondition: patk*0.6 > pdef on S2');
+  // Stage 1 takes floor(patk * 0.6)
+  assert.equal(
+    g1HighAtk.effectPower,
+    Math.floor(Math.floor(Math.floor(g1HighAtk.stats18.patk * 0.6) * heroGuardPotency / 10000) * scale * g1HighAtk.stats18.guardBps / 10000),
+  );
+  // Stage 2 ignores patk * 0.6 and uses pdef only
+  assert.equal(
+    g2HighAtk.effectPower,
+    Math.floor(Math.floor(g2HighAtk.stats18.pdef * heroGuardPotency / 10000) * scale * 10000 / 10000),
+  );
+
+  // Undead (NRS_WOLF: patk * 0.6 > pdef) follows the same defense-only rule on Stage 2 and max(pdef, patk * 0.6) on Stage 1
+  const measureWolfGuard = (baseSave: NecromanceSave) => {
+    const s = structuredClone(baseSave);
+    const wolfId = 'N_test_wolf_membrane';
+    s.actors.undeadById[wolfId] = {
+      individualId: wolfId,
+      coreId: 'N_test_wolf_core',
+      name: 'テスト狼',
+      origin: { kind: 'ECOLOGICAL_MONSTER', speciesId: 'NRS_WOLF', encounterId: 'TEST_ENC', bodyId: 'TEST_BODY', opportunityId: 'TEST_OPP', victoryResultId: 'TEST_VIC' },
+      growth: { level: 5, xp: 0 },
+      policy: 'GUARD',
+      favorite: false,
+      tactics: [{ abilityId: 'NRA_UNDEAD_GUARD', condition: 'ALWAYS' }],
+      dispersedExpeditionId: null,
+    };
+    s.ownership.ownedIds.push(wolfId);
+    s.ownership.deployedIds = [wolfId];
+    const uStats = actorStats(s, wolfId);
+    s.inventory.resourcesByOwner[wolfId] = { hp: uStats.maxHp, sp: uStats.maxSp };
+    let battle = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    battle = send(battle, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    const wolfPart = battle.combat!.participants.find(p => p.id === wolfId)!;
+    const enemyId = battle.combat!.participants.find(p => p.role === 'ENEMY')!.id;
+    let cur = battle;
+    let guardPower: number | null = null;
+    for (let i = 0; i < 12 && guardPower === null && cur.combat?.phase !== 'SETTLED'; i++) {
+      if (cur.combat!.phase === 'WAITING_INPUT') {
+        cur = send(cur, {
+          kind: 'ACT_TACTICAL',
+          abilityId: 'NRA_HERO_ATTACK',
+          targetId: enemyId,
+          directive: { actorId: wolfId, abilityId: 'NRA_UNDEAD_GUARD', targetId: wolfId },
+          policyChanges: {},
+        });
+      } else {
+        cur = send(cur, { kind: 'ADVANCE' });
+      }
+      const eff = cur.combat?.control?.effects.find(e => e.kind === 'GUARD' && e.ownerId === wolfId && e.sourceAbilityId === 'NRA_UNDEAD_GUARD');
+      if (eff) guardPower = eff.power;
+    }
+    assert.ok(guardPower !== null, 'wolf should cast NRA_UNDEAD_GUARD');
+    return { effectPower: guardPower!, stats18: wolfPart.stats18! };
+  };
+
+  const wolf1 = measureWolfGuard(s1);
+  const wolf2 = measureWolfGuard(s2);
+  assert.ok(Math.floor(wolf1.stats18.patk * 0.6) > wolf1.stats18.pdef, 'wolf precondition: patk*0.6 > pdef');
+  assert.equal(
+    wolf1.effectPower,
+    Math.floor(Math.floor(Math.floor(wolf1.stats18.patk * 0.6) * undeadGuardPotency / 10000) * scale * 10000 / 10000),
+  );
+  assert.equal(
+    wolf2.effectPower,
+    Math.floor(Math.floor(wolf2.stats18.pdef * undeadGuardPotency / 10000) * scale * 10000 / 10000),
+  );
+  assert.ok(wolf2.effectPower < wolf1.effectPower);
 });

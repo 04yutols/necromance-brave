@@ -2,7 +2,9 @@ import {
   NecromanceEquipmentRules as Equipment,
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_STAT_KEYS_18,
+  hasNecromanceBattleRedesignStage2,
   hasNecromanceEquipmentStage1,
+  necromanceGuardMembraneRefreshRules,
   openingBalanceEquipmentStage1Definition,
   openingBalanceEquipmentStage2Definition,
 } from '@necromance/cardinal-engine';
@@ -105,17 +107,49 @@ export function formatEquipmentStatDelta(key: NecromanceStatKey18, delta: number
 
 export const EQUIPMENT_PASSIVE_INACTIVE_NOTE = 'この版では効果は適用されません';
 
+export function isGuardMembraneRefreshed(rulesetVersion?: string): boolean {
+  return Boolean(rulesetVersion && hasNecromanceBattleRedesignStage2(rulesetVersion));
+}
+
+export function visibleEquipmentStatKeys(rulesetVersion?: string): readonly NecromanceStatKey18[] {
+  return isGuardMembraneRefreshed(rulesetVersion)
+    ? NECROMANCE_STAT_KEYS_18.filter(key => key !== 'guardBps')
+    : NECROMANCE_STAT_KEYS_18;
+}
+
+export function visibleEquipmentStatList(rulesetVersion?: string): readonly { key: NecromanceStatKey18; label: string }[] {
+  return isGuardMembraneRefreshed(rulesetVersion)
+    ? EQUIPMENT_STAT_LIST.filter(({ key }) => key !== 'guardBps')
+    : EQUIPMENT_STAT_LIST;
+}
+
+export function equipmentSlotPriorityStats(slot: NecromanceEquipmentSlot, rulesetVersion?: string): readonly NecromanceStatKey18[] {
+  const keys = EQUIPMENT_SLOT_PRIORITY_STATS[slot];
+  return isGuardMembraneRefreshed(rulesetVersion)
+    ? keys.filter(key => key !== 'guardBps')
+    : keys;
+}
+
+export function displayEquipmentItemStats(
+  item: Pick<NecromanceEquipmentItem, 'slot' | 'stats'>,
+  rulesetVersion?: string,
+) {
+  return Equipment.effectiveItemStats(item, rulesetVersion);
+}
+
 export function areEquipmentPassivesActive(rulesetVersion: string): boolean {
   return hasNecromanceEquipmentStage1(rulesetVersion);
 }
 
-export function equipmentPassiveEffectText(id: SignaturePassiveId): string {
+export function equipmentPassiveEffectText(id: SignaturePassiveId, rulesetVersion?: string): string {
   const fx = openingBalanceEquipmentStage1Definition.equipment.stage1.passiveEffects;
   switch (id) {
     case 'TECTONIC_CRUSH':
       return `${EQUIPMENT_STAT_LABELS.dex} +${formatPercentFromBps(fx.TECTONIC_CRUSH.dexBonusBps)}`;
     case 'SOUL_AEGIS':
-      return `${EQUIPMENT_STAT_LABELS.guardBps} +${formatPercentFromBps(fx.SOUL_AEGIS.guardBpsBonus)}`;
+      return isGuardMembraneRefreshed(rulesetVersion)
+        ? `護りの膜 +${formatPercentFromBps(necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps)}`
+        : `${EQUIPMENT_STAT_LABELS.guardBps} +${formatPercentFromBps(fx.SOUL_AEGIS.guardBpsBonus)}`;
     case 'ABYSS_WARD':
       return fx.ABYSS_WARD.ailmentResBpsBonus === fx.ABYSS_WARD.heavyResBpsBonus
         ? `${EQUIPMENT_STAT_LABELS.ailmentResBps}・${EQUIPMENT_STAT_LABELS.heavyResBps} +${formatPercentFromBps(fx.ABYSS_WARD.ailmentResBpsBonus)}`
@@ -127,13 +161,13 @@ export function equipmentPassiveEffectText(id: SignaturePassiveId): string {
   }
 }
 
-export function formatEquipmentPassive(id: SignaturePassiveId): string {
-  return `${EQUIPMENT_PASSIVE_NAMES[id]}（${equipmentPassiveEffectText(id)}）`;
+export function formatEquipmentPassive(id: SignaturePassiveId, rulesetVersion?: string): string {
+  return `${EQUIPMENT_PASSIVE_NAMES[id]}（${equipmentPassiveEffectText(id, rulesetVersion)}）`;
 }
 
 export function formatEquipmentPassiveForVersion(id: SignaturePassiveId, rulesetVersion?: string): string {
   return rulesetVersion && areEquipmentPassivesActive(rulesetVersion)
-    ? formatEquipmentPassive(id)
+    ? formatEquipmentPassive(id, rulesetVersion)
     : `${EQUIPMENT_PASSIVE_NAMES[id]}（${EQUIPMENT_PASSIVE_INACTIVE_NOTE}）`;
 }
 

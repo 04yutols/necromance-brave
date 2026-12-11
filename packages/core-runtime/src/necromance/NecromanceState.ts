@@ -1,3 +1,4 @@
+import type { NecromanceTacticBias, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import type { CampaignProgress } from '../narrative/NecromanceCampaignRuntime.js';
 import type { NecromanceRegionalProfile } from '@necromance/cardinal-engine';
 import type { RegionalExpedition } from './NecromanceRegionalRuntime.js';
@@ -9,6 +10,8 @@ import type { OpeningSiteId } from '@necromance/cardinal-engine';
 export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
+  | { kind: 'SET_UNDEAD_TACTICS'; individualId: string; rows: NecromanceTacticRow[] }
+  | { kind: 'SET_TACTIC_BIAS'; bias: NecromanceTacticBias }
   | { kind: 'EQUIP_ITEM'; itemId: string }
   | { kind: 'UPGRADE_ITEM'; itemId: string }
   | { kind: 'DISMANTLE_ITEM'; itemId: string }
@@ -63,7 +66,7 @@ export type Operation =
   | { kind: 'RELEASE'; individualId: string; confirmedId: string };
 export interface Individual {
   individualId: string; coreId: string; name: string; origin: Extract<NecromanceOrigin, { kind: 'ECOLOGICAL_MONSTER' }>;
-  growth: NecromanceGrowth; policy: NecromancePolicy; favorite: boolean; dispersedExpeditionId: string | null;
+  tactics?: NecromanceTacticRow[]; growth: NecromanceGrowth; policy: NecromancePolicy; favorite: boolean; dispersedExpeditionId: string | null;
 }
 export interface Resource { hp: number; sp: number }
 export interface Participant { id: string; role: 'PROTAGONIST' | 'UNDEAD' | 'ENEMY' | 'RESCUE'; tieKey: number; nextAt: number; opportunitySeq: number; stats: NecromanceStats; stats18?: NecromanceStats18; guardUntilSeq: number; guardPower: number }
@@ -141,7 +144,9 @@ export interface NarrativePresentation {
 }
 export interface CommandResult { commandId: string; revision: number; eventIds: string[] }
 
-export interface Loadout { hero: string[]; necromancy: string | null; free: string | null }
+export interface LegacyLoadout { hero: string[]; necromancy: string | null; free: string | null }
+export interface FreeSlotLoadout { skills: string[] }
+export type Loadout = LegacyLoadout | FreeSlotLoadout;
 export interface Directive { actorId: string; abilityId: string; targetId: string }
 export interface CombatEffect { id: string; kind: 'GUARD' | 'SUPPORT'; targetId: string; ownerId: string; sourceActionId: string; sourceAbilityId: string; power: number; expiresAtOpportunity: number; scope: 'SKILL_DEADLINE' | 'FORM_BOUND'; consumable?: boolean; remainingPool?: number }
 export interface CombatStatus { id: string; kind: 'POISON' | 'STUN'; targetId: string; ownerId: string; remainingOpportunities: number; power: number }
@@ -149,6 +154,7 @@ export interface CombatControl {
   form?: { state: NecromanceFormState; periodSerial: number; lastDismissedCommandId: string | null; sources: Record<string, { source: 'HERO' | 'NECROMANCY'; periodId: string | null; actorId: string; opportunitySeq: number }> };
   binding?: { effectId: string; targetId: string; ownerId: string; expiresAtCount: number } | null;
   objective: 'DEFEAT' | 'RESCUE'; hazard: 'NONE' | 'POISON' | 'STUN';
+  tacticBias?: NecromanceTacticBias;
   pendingDirective: (Directive & { sourceCommandId: string }) | null; policies: Record<string, NecromancePolicy>;
   enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; hitCount?: number; weakened?: boolean } | null;
   intentCrushes?: number;

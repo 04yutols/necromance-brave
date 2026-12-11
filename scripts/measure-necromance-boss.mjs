@@ -54,23 +54,28 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import {
   CardinalProgressionRules,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION,
+  NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
+  NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION,
+  NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
   canonicalJson,
+  hasNecromanceBattleRedesignStage2,
   necromanceBarracksHuntRules,
   necromanceOpeningRequestRules,
   necromanceRoadEliteHuntRules,
   necromanceRoadSidepathRules,
   necromanceSluiceEliteHuntRules,
   openingBalanceBattleRedesignStage1Definition,
+  openingBalanceBattleRedesignStage2Definition,
   openingBalanceEquipmentStage2Definition,
   resolveOpeningGrowth,
   sha256,
@@ -183,6 +188,12 @@ const MEASUREMENT_RULES = {
     NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
     openingBalanceBattleRedesignStage1Definition,
     NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION,
+  ),
+  stage2: measurementRules(
+    NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+    NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+    openingBalanceBattleRedesignStage2Definition,
+    NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   ),
 };
 const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
@@ -387,7 +398,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
 
   const ruleset = raw.ruleset === undefined ? 'equipment-stage2' : raw.ruleset;
   if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULES, ruleset)) {
-    throw new Error('ruleset must be "equipment-stage2" or "stage1".');
+    throw new Error('ruleset must be "equipment-stage2", "stage1", or "stage2".');
   }
   const { bindings, productionBalance } = MEASUREMENT_RULES[ruleset];
   const { bossGuard } = productionBalance;
@@ -840,8 +851,12 @@ function runArea(run, step, { isTarget, routeGear, bindings }) {
         run.step('wolf');
         run.clear('ACQUIRE');
         run.step('refuge');
-        run.send({ kind: 'TRAIN', lessonId: 'HERO' });
-        run.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+        if (hasNecromanceBattleRedesignStage2(run.save.rules.rulesetVersion)) {
+          run.syncStage2Loadout();
+        } else {
+          run.send({ kind: 'TRAIN', lessonId: 'HERO' });
+          run.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+        }
         run.prepare();
         run.step('barracks');
         run.clear('ACQUIRE');
@@ -1290,7 +1305,7 @@ function withBossOverrides(condition, fn) {
   const prevDef = balance.bossDefBps[encounterId];
   // The runtime still reads the inherited equipment-stage2 guard table in stage1.
   const runtimeGuards = openingBalanceEquipmentStage2Definition.bossGuard;
-  const applyGuard = effectiveGuard && (ruleset === 'stage1' ||
+  const applyGuard = effectiveGuard && (ruleset === 'stage1' || ruleset === 'stage2' ||
     overrides.guardReductionBps !== null || overrides.guardDurationCounts !== null ||
     overrides.guardIntervalActions !== null || overrides.guardWait !== null);
   const previousGuard = runtimeGuards[encounterId];
@@ -1728,7 +1743,7 @@ Options:
 Supported encounterId values:
   ${[...ENCOUNTER_SPEC_BY_ID.entries()].map(([id, spec]) => `${id} (area ${spec.area} / ${spec.areaId}${spec.kind === 'elite-request' ? ` / ${spec.requestId}` : ''})`).join('\n  ')}
 
-Set "ruleset": "stage1" in the condition file to measure Battle Redesign Stage 1.
+Set "ruleset": "stage1" or "stage2" in the condition file to measure Battle Redesign Stage 1 or Stage 2.
 Omit ruleset or use "equipment-stage2" for the default rules.
 
 Example condition.json:

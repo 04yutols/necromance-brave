@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { canonicalJson, hasNecromanceBattleRedesignStage1, NecromanceExecutionRules, NecromanceRules, MASTER_PROVENANCE, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
-import { abilityUnavailable, applyNecromanceCommand, createNecromanceGame, encodeNecromanceSave, createOpeningBalanceSaveVerifier, openingBalanceBaseline } from '@necromance/core-runtime';
+import { abilityUnavailable, applyNecromanceCommand, createNecromanceGame, encodeNecromanceSave, equippedHeroAbilities, createOpeningBalanceSaveVerifier, openingBalanceBaseline } from '@necromance/core-runtime';
 import type { NecromanceSave, OpeningBalanceCandidate, Operation } from '@necromance/core-runtime';
 import { openingBalancePolicies, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
 import { OpeningBalanceRun, type OpeningBalanceRouteCache, openingBalanceDigest, openingBalanceTargets, reachOpeningBalanceCheckpoints, measureOpeningHp } from './NecromanceOpeningBalanceRoutes.js';
@@ -32,7 +32,7 @@ function responseOperations(save: NecromanceSave, telegraph: Telegraph, candidat
   const preparer = battle.participants.find(p => p.id === telegraph.preparerId)!;
   const training = save.progression.training!;
   const basicDefense = hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion) ? [] : ['NRA_HERO_DEFEND'];
-  return [...new Set([...basicDefense, ...training.loadout.hero, training.loadout.necromancy, training.loadout.free])]
+  return [...new Set([...basicDefense, ...equippedHeroAbilities(training.loadout)])]
     .flatMap(abilityId => {
       if (!abilityId) return [];
       const ability = NecromanceRules.ability(abilityId);

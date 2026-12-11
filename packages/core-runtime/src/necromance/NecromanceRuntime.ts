@@ -1,3 +1,5 @@
+import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, hasNecromanceBattleRedesignStage1, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '@necromance/cardinal-engine';
 import { withOpeningBalanceCommand, openingBalanceCandidateFor, openingShopStarter, openingShopLadderBaseScale, openingShopCappedRebuildCost as comparisonRebuildCost, openingBalanceAbilityRules, type OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { campaignBodyEligible, initializeNecromanceCampaign, isCampaignHunt, observeCampaignOperation, preservePassedCommanderRoute, resolveCampaignOperation } from '../narrative/NecromanceCampaignRuntime.js';
@@ -6,7 +8,7 @@ import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupp
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
 import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard } from '../narrative/NecromanceOpeningRuntime.js';
-import { hasTacticalCombat, initialTraining, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
+import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
@@ -195,6 +197,7 @@ function validateCommand(c: Command) {
     WORLD_OBSERVE_FACTIONS: [], WORLD_UNDERTAKE_TRIAL: [],
     STORY_OPEN: ['entryId', 'pageIndex'], STORY_NEXT: [], STORY_CLOSE: [], STORY_SKIP: ['entryId'], STORY_SET_MODE: ['mode'],
     OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_ENTER_AREA: ['areaId'], OPENING_BOARD_STEP: ['tileId'], OPENING_ACCEPT_REQUEST: ['requestId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
+    SET_UNDEAD_TACTICS: ['individualId', 'rows'], SET_TACTIC_BIAS: ['bias'],
     PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
     ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
     AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
@@ -241,7 +244,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION
+      ? NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION
       ? NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION
       ? NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION
@@ -324,6 +329,24 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (hasNecromanceBattleRedesignStage2(from) !== hasNecromanceBattleRedesignStage2(op.rulesetVersion)) {
+        const entering = op.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION && from === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION ||
+          hasNecromanceBattleRedesignStage2(op.rulesetVersion) && canUpgradeNecromanceCampaign(from, op.rulesetVersion);
+        if (!entering) fail('UNSUPPORTED_UPGRADE');
+        safe(s); noPending(s);
+        if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
+        if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+        s.rules = Rules.binding(op.rulesetVersion);
+        for (const unit of Object.values(s.actors.undeadById)) {
+          unit.tactics = necromanceTacticPreset(Foundation.species(unit.origin.speciesId).abilityId);
+        }
+        if (!s.progression.training) {
+          s.progression.training = initialTraining(op.rulesetVersion);
+        } else {
+          s.progression.training.loadout = migrateLoadoutToStage2(s.progression.training.loadout, s.progression.hero.level);
+        }
+        break;
+      }
       if (hasNecromanceBattleRedesignStage1(from) !== hasNecromanceBattleRedesignStage1(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceEquipmentStage2(from) !== hasNecromanceEquipmentStage2(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
       if (hasNecromanceEquipmentStage1(from) !== hasNecromanceEquipmentStage1(op.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
@@ -515,7 +538,34 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       emitNecromanceEvent(s, c, 'COMBAT_SETTLED', { encounterId: s.combat.encounterId, outcome: 'RETREAT' }); break;
     }
     case 'ACT_FORM': { if (!hasFormRuntime(s) || !s.combat?.control?.form) fail('CAPABILITY_UNAVAILABLE'); resolveTacticalInput(s, c, op.abilityId, op.targetId, op.directive, op.policyChanges, op.mode, op.strikeBinding); break; }
-    case 'TRAIN': { safe(s); if (!hasTacticalCombat(s)) fail('CAPABILITY_UNAVAILABLE'); trainNecromance(s, c, op.lessonId); break; }
+    case 'TRAIN': { safe(s); if (!hasTacticalCombat(s) || hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) fail('CAPABILITY_UNAVAILABLE'); trainNecromance(s, c, op.lessonId); break; }
+    case 'SET_UNDEAD_TACTICS': {
+      if (!hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) fail('CAPABILITY_UNAVAILABLE');
+      safe(s); noPending(s);
+      if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
+      identifier(op.individualId);
+      if (!s.ownership.ownedIds.includes(op.individualId)) fail('NOT_OWNED');
+      const unit = s.actors.undeadById[op.individualId];
+      const signature = Foundation.species(unit.origin.speciesId).abilityId;
+      if (!Array.isArray(op.rows) || op.rows.length > necromanceUndeadTacticsRules.maxRows) fail('INVALID_TACTIC_ROWS');
+      for (const row of op.rows) {
+        exact(row, ['abilityId', 'condition']);
+        const option = necromanceTacticOption(row.abilityId);
+        if (!option || !['NRA_UNDEAD_GUARD', signature].includes(row.abilityId) ||
+          !(option.conditions as readonly string[]).includes(row.condition)) fail('INVALID_TACTIC_ROW');
+      }
+      unit.tactics = structuredClone(op.rows);
+      break;
+    }
+    case 'SET_TACTIC_BIAS': {
+      if (!hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) fail('CAPABILITY_UNAVAILABLE');
+      const battle = s.combat;
+      if (!battle?.control || battle.phase !== 'WAITING_INPUT' || battle.activeId !== hero ||
+        battle.control.skipActorId === hero) fail('NOT_HERO_TURN');
+      member(op.bias, Object.keys(necromanceUndeadTacticsRules.biases));
+      battle.control.tacticBias = op.bias;
+      break;
+    }
     case 'PREPARE_TACTICS': { safe(s); if (!hasTacticalCombat(s)) fail('CAPABILITY_UNAVAILABLE'); prepareTactics(s, op.loadout, op.policies); break; }
     case 'TACTICAL_ENCOUNTER':
     case 'ENCOUNTER': {
@@ -550,6 +600,9 @@ function resolveOperation(s: NecromanceSave, c: Command) {
         s.actors.undeadById[id] = { individualId: id, coreId, name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(parseInt(sha256(id).slice(0, 8), 16))),
           origin: { kind: 'ECOLOGICAL_MONSTER', speciesId: o.speciesId, encounterId: o.encounterId, bodyId: o.bodyId, opportunityId: o.opportunityId, victoryResultId: o.victoryResultId },
           growth, policy: 'ASSAULT', favorite: false, dispersedExpeditionId: null };
+        if (hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) {
+          s.actors.undeadById[id].tactics = necromanceTacticPreset(Foundation.species(o.speciesId).abilityId);
+        }
         s.ownership.ownedIds.push(id); o.individualId = id;
         const stats = actorStats(s, id); s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
       } else if (op.choice === 'MATERIAL') s.inventory.wallet.researchRemnants += T.materialPerBody;

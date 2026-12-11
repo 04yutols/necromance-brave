@@ -5,7 +5,7 @@ import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { canonicalJson, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
-import type { NecromanceSave } from '@necromance/core-runtime';
+import type { LegacyLoadout, NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 test.use({actionTimeout:15000});
@@ -170,7 +170,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await openFacility(page, 'training');
   await run(page, 'train-hero').click();
   await run(page, 'equip-hero').click();
-  await expect.poll(async () => (await stored(page)).progression.training!.loadout.hero)
+  await expect.poll(async () => ((await stored(page)).progression.training!.loadout as LegacyLoadout).hero)
     .toEqual(['NRA_HERO_BREAK', 'NRA_HERO_GUARD']);
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
@@ -275,7 +275,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect(run(page, 'equip-slot')).toHaveAttribute('aria-description', /別の枠に装着されています/);
   await select(page, '比較する技').selectOption('NRA_WEAPON_APPLICATION');
   await run(page, 'equip-slot').click();
-  await expect.poll(async () => (await stored(page)).progression.training!.loadout.free).toBe('NRA_WEAPON_APPLICATION');
+  await expect.poll(async () => ((await stored(page)).progression.training!.loadout as LegacyLoadout).free).toBe('NRA_WEAPON_APPLICATION');
   await tab(page, 'roster').click();
   await page.locator(`[data-roster-inspect="${first}"]`).click();
   await page.locator(`[data-roster-action="add"][data-actor-id="${first}"]`).click();
