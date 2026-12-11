@@ -3,6 +3,7 @@ import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
 import {
   EQUIPMENT_RARITY_LABELS,
   areEquipmentPassivesActive,
+  displayEquipmentItemStats,
   formatEquipmentPassiveForVersion,
 } from '../EquipmentPresentation.js';
 
@@ -57,6 +58,8 @@ export class ItemComparisonComponent {
   /** A committed item is already owned. This view offers no grant or field equip. */
   static readOnly(current:NecromanceEquipmentItem|undefined,candidate:NecromanceEquipmentItem,rulesetVersion?:string) {
     const rows=[['maxHp','HP'],['patk','物理攻撃'],['pdef','物理防御'],['matk','術式攻撃'],['mdef','術式防御'],['agi','素早さ']] as const;
+    const currentStats = current ? displayEquipmentItemStats(current, rulesetVersion) : undefined;
+    const candidateStats = displayEquipmentItemStats(candidate, rulesetVersion);
     const rarityLabel = EQUIPMENT_RARITY_LABELS[candidate.rarity];
     const passivesActive = Boolean(rulesetVersion && areEquipmentPassivesActive(rulesetVersion));
     const passiveLine = candidate.signaturePassive
@@ -66,7 +69,7 @@ export class ItemComparisonComponent {
       <p>現在装着：${esc(current?.name??'装着なし')} / 武具単体の能力を比較します。</p>
       ${passiveLine}
       <table><thead><tr><th>能力</th><th>現在装着</th><th>獲得時</th></tr></thead><tbody>${rows.map(([key,label])=>
-        `<tr><th scope="row">${label}</th><td>${current?.stats[key]??'—'}</td><td>${candidate.stats[key]}</td></tr>`).join('')}</tbody></table>
+        `<tr><th scope="row">${label}</th><td>${currentStats?.[key]??'—'}</td><td>${candidateStats[key]}</td></tr>`).join('')}</tbody></table>
       <p>装着・強化・分解は、安全点の武具画面で確認できます。</p></section>`;
   }
   private container: HTMLElement;

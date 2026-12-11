@@ -1,9 +1,10 @@
-import {NecromanceRules} from '@necromance/cardinal-engine';
+import {NecromanceRules,hasNecromanceBattleRedesignStage2,necromanceNewlyLearnedSkills,necromanceSkillSlotLimit} from '@necromance/cardinal-engine';
 import type {NecromanceBattleResult,NecromanceJourneyResult,NecromanceResults,NecromanceSave} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
 import {ItemComparisonComponent} from './components/ItemComparisonComponent.js';
 import {hasNecromanceOpeningFlow,projectNecromanceStory,projectNecromanceCampaign} from '@necromance/core-runtime';
 import {atDepartureHub,completedObjectives,objective} from './OpeningChoices.js';
+import {abilityName} from './TacticalBattle.js';
 
 const outcomes={VICTORY:'勝利',DEFEAT:'敗北',RETREAT:'撤退'};
 const states={IN_PROGRESS:'冒険中',RETURNED:'帰還',DEFEAT:'敗北・安全点へ退避'};
@@ -19,6 +20,21 @@ function ledgerIconSvg(id:'remnants'|'medicine'|'col'){
 export const battleResultText=(b:NecromanceBattleResult)=>outcomes[b.outcome]+(b.outcome==='VICTORY'?' +'+b.col+' Col / 成長 +'+b.xp+' XP':' / 勝利報酬なし');
 const go=(id:string,label:string,itemId?:string)=>`<button type="button" data-result-go="${id}"${itemId?' data-result-item="'+esc(itemId)+'"':''}>${esc(label)}</button>`;
 export const bodyChoiceLabels = { ACQUIRE: '死霊にする', MATERIAL: '素材を採る', PASS: '見送る' } as const;
+function skillGrowthNotices(battles:NecromanceBattleResult[],save:NecromanceSave):string{
+  if(!hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion))return '';
+  let beforeLevel:number|undefined,afterLevel:number|undefined;
+  for(const b of battles)for(const g of b.grants){
+    if(g.track!=='HERO')continue;
+    if(beforeLevel===undefined)beforeLevel=g.before.level;
+    afterLevel=g.after.level;
+  }
+  if(beforeLevel===undefined||afterLevel===undefined||afterLevel<=beforeLevel)return '';
+  const learned=necromanceNewlyLearnedSkills(beforeLevel,afterLevel);
+  const nextSlots=necromanceSkillSlotLimit(afterLevel);
+  const slotGrew=nextSlots>necromanceSkillSlotLimit(beforeLevel);
+  if(!learned.length&&!slotGrew)return '';
+  return `<div class="nc-skill-growth-notices" data-skill-growth-notices role="status">${learned.map(id=>`<p data-skill-learned="${esc(id)}">${esc(abilityName(id))}を覚えた！</p>`).join('')}${slotGrew?`<p data-skill-slot-grew="${nextSlots}">持っていける技が増えた！（${nextSlots}枠）</p>`:''}</div>`;
+}
 const growth=(battles:NecromanceBattleResult[],save:NecromanceSave)=>{
   const rows=new Map<string,{name:string;before:{level:number;xp:number};after:{level:number;xp:number};xp:number;discarded:number}>();
   for(const b of battles)for(const g of b.grants){
@@ -26,7 +42,7 @@ const growth=(battles:NecromanceBattleResult[],save:NecromanceSave)=>{
     rows.set(key,{name:g.track==='HERO'?'勇者':g.track==='NECROMANCY'?'死霊術':save.actors.undeadById[g.recipientId]?.name??'育成した個体',
       before:old?.before??g.before,after:g.after,xp:(old?.xp??0)+b.xp,discarded:(old?.discarded??0)+g.discardedXp});
   }
-  return rows.size?`<ul>${[...rows.values()].map(g=>`<li>${esc(g.name)} Lv.${g.before.level} → ${g.after.level} / +${g.xp} XP${g.discarded?'（上限で破棄 '+g.discarded+'）':''}</li>`).join('')}</ul>`:'<p>成長の付与はありません。</p>';
+  return (rows.size?`<ul>${[...rows.values()].map(g=>`<li>${esc(g.name)} Lv.${g.before.level} → ${g.after.level} / +${g.xp} XP${g.discarded?'（上限で破棄 '+g.discarded+'）':''}</li>`).join('')}</ul>`:'<p>成長の付与はありません。</p>')+skillGrowthNotices(battles,save);
 };
 function bodies(battles:NecromanceBattleResult[],save:NecromanceSave) {
   const list=battles.flatMap(b=>b.body?[b.body]:[]);
@@ -74,6 +90,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
     <header><h2>勝利</h2><p>${esc(species)}</p></header>
     <section aria-label="獲得した戦利品">
       <h3>戦利品</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
+      ${skillGrowthNotices([b],save)}
       ${loot ? '<p class="nc-settlement-loot">' + esc(loot) + '</p>' : ''}
       <details><summary>戦利品と成長の内訳</summary>${growth([b],save)}${drops([b],save)}</details>
     </section>
@@ -179,6 +196,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <p class="nc-settlement-lead">${esc(headline)}</p>
       ${justClearedOpening?'<p class="nc-settlement-opening" data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>':''}
       ${regionCleared?`<p class="nc-settlement-region-clear" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。深淵執行者を退け、この地域の踏破を記録しています。</p>`:''}
+      ${skillGrowthNotices(journey.battles,save)}
       ${journey.completedRequests?.map(title=>`<p class="nc-settlement-request" data-result-request>依頼完了「${esc(title)}」</p>`).join('')??''}
     </header>
     <section class="nc-settlement-box" aria-label="物資の収支">

@@ -1,3 +1,4 @@
+import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, necromanceSkillRefreshRules, necromanceGuardMembraneRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceNextSkillUnlocks, necromanceNewlyLearnedSkills, necromanceSkillSlotLimit, necromanceNextSkillSlotUnlock, necromancePotencyTierLabel, necromanceSpeedLabel, necromanceSkillBasisLabel } from '../index.js';
 import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, openingBalanceBattleRedesignStage1Definition, necromanceBattleRedesignStage1Rules, necromanceCombatTuning, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION, openingBalanceEquipmentStage2Definition, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION, openingBalanceEquipmentStage1Definition, NecromanceEquipmentRules, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_ENEMY_CATALOG_V1_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NecromanceEnemyCatalog, resolveNecromanceEnemyTarget, openingGrowthRegionGDefinition, openingBalanceRegionGDefinition, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, openingGrowthRegionEfDefinition, openingBalanceRegionEfDefinition } from '../index.js';
 import { canUpgradeNecromanceCampaign, resolveOpeningGrowthReward, verifyOpeningGrowthBudgets, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../index.js';
 import test from 'node:test';
@@ -302,6 +303,7 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     assert.equal(binding.rulesDigest, expectedRulesDigest, `${version} rulesDigest`);
   }
   const newVersions = [
+    NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
     NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION,
     NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION,
     NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION,
@@ -315,7 +317,7 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
     NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION,
   ];
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION);
   assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).length, Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {
     const binding = NecromanceExecutionRules.binding(version);
@@ -339,6 +341,7 @@ test('version-gated species and ability validation aligns with foundationSnapsho
     NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION,
     NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION,
     NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
+    NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
@@ -667,7 +670,6 @@ test('Battle Redesign Stage 1 binds 1.20.0/1.24.0/1.13.0, balance 1.6.0, isolate
   assert.equal(necromanceBattleRedesignStage1Rules.intentBindDelayCounts, 12);
   assert.equal('guardAbsorbCapBps' in necromanceCombatTuning, false);
   assert.equal('guardAbsorbCapHeavyBps' in necromanceCombatTuning, false);
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION);
   assert.equal(new Set(versions.map(v => NecromanceExecutionRules.binding(v).rulesDigest)).size, 3);
   assert.equal(canUpgradeNecromanceCampaign(versions[1], versions[2]), true);
   assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, versions[2]), false);
@@ -756,4 +758,124 @@ test('verifyOpeningGrowthBudgets validates candidate quest sortie rewards and re
       completionXp: 300,
     }],
   }), /Invalid opening growth budget: EXECUTION_HALL/);
+});
+
+test('battle redesign stage 2 skill refresh rules define level schedule, slot limits, and presentation tiers', () => {
+  assert.deepEqual(necromanceSkillRefreshRules.alwaysAvailable, ['NRA_HERO_ATTACK']);
+  assert.deepEqual(necromanceSkillRefreshRules.initialEquipped, ['NRA_BIND']);
+  assert.deepEqual(necromanceLearnedAbilitiesForLevel(1), ['NRA_HERO_ATTACK', 'NRA_BIND']);
+  assert.deepEqual(necromanceEquippableAbilitiesForLevel(2), ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_DOMINION']);
+  assert.deepEqual(necromanceEquippableAbilitiesForLevel(3), ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_DOMINION', 'NRA_HERO_GUARD', 'NRA_WARD']);
+  assert.deepEqual(necromanceEquippableAbilitiesForLevel(4), ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_DOMINION', 'NRA_HERO_GUARD', 'NRA_WARD', 'NRA_WEAPON_APPLICATION']);
+  assert.deepEqual(necromanceEquippableAbilitiesForLevel(5), ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_DOMINION', 'NRA_HERO_GUARD', 'NRA_WARD', 'NRA_WEAPON_APPLICATION', 'NRA_BINDING']);
+  assert.deepEqual(necromanceEquippableAbilitiesForLevel(6), necromanceEquippableAbilitiesForLevel(5));
+  assert.deepEqual(necromanceEquippableAbilitiesForLevel(7), ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_DOMINION', 'NRA_HERO_GUARD', 'NRA_WARD', 'NRA_WEAPON_APPLICATION', 'NRA_BINDING', 'NRA_RESONANCE']);
+
+  assert.deepEqual(necromanceNextSkillUnlocks(1), { level: 2, abilityIds: ['NRA_HERO_BREAK', 'NRA_DOMINION'] });
+  assert.deepEqual(necromanceNextSkillUnlocks(5), { level: 7, abilityIds: ['NRA_RESONANCE'] });
+  assert.equal(necromanceNextSkillUnlocks(7), null);
+  assert.deepEqual(necromanceNewlyLearnedSkills(1, 3), ['NRA_HERO_BREAK', 'NRA_DOMINION', 'NRA_HERO_GUARD', 'NRA_WARD']);
+
+  assert.equal(necromanceSkillSlotLimit(1), 2);
+  assert.equal(necromanceSkillSlotLimit(2), 2);
+  assert.equal(necromanceSkillSlotLimit(3), 3);
+  assert.equal(necromanceSkillSlotLimit(5), 3);
+  assert.equal(necromanceSkillSlotLimit(6), 4);
+  assert.deepEqual(necromanceNextSkillSlotUnlock(1), { minLevel: 3, slots: 3 });
+  assert.deepEqual(necromanceNextSkillSlotUnlock(3), { minLevel: 6, slots: 4 });
+  assert.equal(necromanceNextSkillSlotUnlock(6), null);
+
+  assert.equal(necromancePotencyTierLabel('DAMAGE', 10000), '威力 小');
+  assert.equal(necromancePotencyTierLabel('DAMAGE', 12000), '威力 中');
+  assert.equal(necromancePotencyTierLabel('DAMAGE', 15000), '威力 大');
+  assert.equal(necromancePotencyTierLabel('DAMAGE', 17500), '威力 大');
+  assert.equal(necromancePotencyTierLabel('BIND', 10000), '拘束 小');
+  assert.equal(necromancePotencyTierLabel('BIND', 12500), '拘束 中');
+  assert.equal(necromancePotencyTierLabel('SUPPORT', 12000), '支援 中');
+  assert.equal(necromancePotencyTierLabel('GUARD', 5000), '護り 中');
+  assert.equal(necromancePotencyTierLabel('GUARD', 6500), '護り 大');
+
+  assert.equal(necromanceSpeedLabel(12), '速い');
+  assert.equal(necromanceSpeedLabel(14), '速い');
+  assert.equal(necromanceSpeedLabel(16), 'ふつう');
+  assert.equal(necromanceSpeedLabel(18), '遅い');
+  assert.equal(necromanceSpeedLabel(20), '遅い');
+
+  assert.equal(necromanceSkillBasisLabel(R.ability('NRA_RESONANCE'), false), '攻撃をもとに');
+  assert.equal(necromanceSkillBasisLabel(R.ability('NRA_RESONANCE'), true), '術攻撃をもとに');
+  assert.equal(necromanceSkillBasisLabel(R.ability('NRA_WARD'), false), '防御をもとに味方を護る');
+  assert.equal(necromanceSkillBasisLabel(R.ability('NRA_WARD'), true), '術防御をもとに味方を護る');
+  assert.equal(necromanceSkillBasisLabel(R.ability('NRA_HERO_GUARD'), true), '物理防御や物理攻撃をもとに味方を護る');
+});
+
+test('battle redesign stage 2 guard membrane refresh rules convert ARM guardBps, preserve legacy versions, and register capability', () => {
+  assert.equal(necromanceGuardMembraneRefreshRules.armGuardToPdefDivisor, 200);
+  assert.equal(necromanceGuardMembraneRefreshRules.armGuardToMdefDivisor, 400);
+  assert.equal(
+    necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps,
+    openingBalanceEquipmentStage1Definition.equipment.stage1.passiveEffects.SOUL_AEGIS.guardBpsBonus,
+  );
+  assert.equal(necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps, 500);
+  assert.equal(necromanceGuardMembraneRefreshRules.referenceStatMode, 'DEFENSE_ONLY');
+
+  const stage2Versions = [
+    NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+    NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+    NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+  ] as const;
+  for (const version of stage2Versions) {
+    assert.ok(NECROMANCE_EXECUTION_REGISTRY[version].includes('GUARD_MEMBRANE_REFRESH'), `${version} must include GUARD_MEMBRANE_REFRESH`);
+  }
+  assert.equal(
+    (NECROMANCE_EXECUTION_REGISTRY[NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION] as readonly string[]).includes('GUARD_MEMBRANE_REFRESH'),
+    false,
+  );
+  assert.notEqual(
+    NecromanceExecutionRules.binding(NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION).rulesDigest,
+    NecromanceExecutionRules.binding(NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION).rulesDigest,
+  );
+
+  const growth = { hero: { level: 5, xp: 0 }, necromancy: { level: 5, xp: 0 } };
+  const starter = NecromanceEquipmentRules.starterSet('MEMBRANE_FOUNDATION', 1, false, 'WORN', NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION);
+  const armItem = starter.items.find(i => i.slot === 'ARM')!;
+  const rawArmGuardBps = armItem.stats.guardBps;
+  assert.ok(rawArmGuardBps > 0);
+
+  // Stage 1 (legacy): ARM guardBps adds into guardBps, not into pdef/mdef
+  const legacyEff = NecromanceEquipmentRules.effectiveItemStats(armItem, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION);
+  assert.deepEqual(legacyEff, armItem.stats);
+  const legacyHero = NecromanceEquipmentRules.heroStats18(growth, starter.items, undefined, undefined, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION);
+  assert.equal(legacyHero.guardBps, 10000 + rawArmGuardBps);
+
+  // Stage 2: ARM guardBps is converted to pdef (floor / 200) and mdef (floor / 400), and excluded from guardBps
+  const stage2Eff = NecromanceEquipmentRules.effectiveItemStats(armItem, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION);
+  assert.equal(stage2Eff.guardBps, 0);
+  assert.equal(stage2Eff.pdef, armItem.stats.pdef + Math.floor(rawArmGuardBps / 200));
+  assert.equal(stage2Eff.mdef, armItem.stats.mdef + Math.floor(rawArmGuardBps / 400));
+  // Original item stats are never mutated
+  assert.equal(armItem.stats.guardBps, rawArmGuardBps);
+
+  const stage2Hero = NecromanceEquipmentRules.heroStats18(growth, starter.items, undefined, undefined, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION);
+  assert.equal(stage2Hero.guardBps, 10000);
+  assert.equal(stage2Hero.pdef, legacyHero.pdef + Math.floor(rawArmGuardBps / 200));
+  assert.equal(stage2Hero.mdef, legacyHero.mdef + Math.floor(rawArmGuardBps / 400));
+
+  // SOUL_AEGIS adds +500 membrane bonus on Stage 2 while keeping ARM guardBps out of guardBps
+  const aegisArm = NecromanceEquipmentRules.buildItem({
+    id: 'N_test_aegis_arm',
+    slot: 'ARM',
+    archetype: 'AEGIS',
+    rarity: 'RARE',
+    depth: 1,
+    plusLevel: 7,
+    rulesetVersion: NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
+  });
+  assert.equal(aegisArm.signaturePassive, 'SOUL_AEGIS');
+  const aegisItems = starter.items.map(i => (i.slot === 'ARM' ? aegisArm : i));
+  const stage2AegisHero = NecromanceEquipmentRules.heroStats18(growth, aegisItems, undefined, undefined, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION);
+  const legacyAegisHero = NecromanceEquipmentRules.heroStats18(growth, aegisItems, undefined, undefined, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION);
+  assert.equal(stage2AegisHero.guardBps, 10500);
+  assert.equal(legacyAegisHero.guardBps, 10000 + aegisArm.stats.guardBps + 500);
+  assert.equal(stage2AegisHero.pdef, legacyAegisHero.pdef + Math.floor(aegisArm.stats.guardBps / 200));
+  assert.equal(stage2AegisHero.mdef, legacyAegisHero.mdef + Math.floor(aegisArm.stats.guardBps / 400));
 });

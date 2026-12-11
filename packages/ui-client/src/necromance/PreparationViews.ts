@@ -8,6 +8,7 @@ import {
   actorStats18,
 } from '@necromance/core-runtime';
 import {
+  hasNecromanceBattleRedesignStage2, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   hasNecromanceBattleRedesignStage1,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
   hasNecromanceEquipmentStage2,
@@ -62,18 +63,20 @@ import {
   EQUIPMENT_PASSIVE_NAMES,
   EQUIPMENT_RARITY_LABELS,
   EQUIPMENT_SLOT_LABELS,
-  EQUIPMENT_SLOT_PRIORITY_STATS,
   EQUIPMENT_STAT_LABELS,
-  EQUIPMENT_STAT_LIST,
   areEquipmentPassivesActive,
   collectActivePassives,
+  displayEquipmentItemStats,
   equipmentGrowthLabel,
+  equipmentSlotPriorityStats,
   equipmentUnlockBossLabel,
   formatEquipmentPassive,
   formatEquipmentStatAmount,
   formatEquipmentStatDelta,
   isPassiveActiveInOtherSlot,
   sortEquipmentSlotItems,
+  visibleEquipmentStatKeys,
+  visibleEquipmentStatList,
 } from './EquipmentPresentation.js';
 
 type Button = (id: string, label: string, operation: Operation, reason?: string) => string;
@@ -83,8 +86,8 @@ export type GearMode = 'equip' | 'forge' | 'shop';
 
 const amount = (key: NecromanceStatKey18, n: number) => formatEquipmentStatAmount(key, n);
 
-function statTable(current: NecromanceStats18, candidate: NecromanceStats18, labels = ['現在', '比較先']) {
-  return `<table class="nc-prep-table"><thead><tr><th>能力</th><th>${esc(labels[0])}</th><th>${esc(labels[1])}</th></tr></thead><tbody>${NECROMANCE_STAT_KEYS_18.map(key =>
+function statTable(current: NecromanceStats18, candidate: NecromanceStats18, labels = ['現在', '比較先'], rulesetVersion?: string) {
+  return `<table class="nc-prep-table"><thead><tr><th>能力</th><th>${esc(labels[0])}</th><th>${esc(labels[1])}</th></tr></thead><tbody>${visibleEquipmentStatKeys(rulesetVersion).map(key =>
     `<tr><th scope="row">${EQUIPMENT_STAT_LABELS[key]}</th><td>${amount(key, current[key])}</td><td>${amount(key, candidate[key])}${candidate[key] !== current[key] ? ' (' + formatEquipmentStatDelta(key, candidate[key] - current[key]) + ')' : ''}</td></tr>`,
   ).join('')}</tbody></table>`;
 }
@@ -95,8 +98,9 @@ function statDeltaTable(
   slot: NecromanceEquipmentSlot,
   labels: [string, string],
   limit?: number,
+  rulesetVersion?: string,
 ) {
-  const ordered = [...new Set([...EQUIPMENT_SLOT_PRIORITY_STATS[slot], ...NECROMANCE_STAT_KEYS_18])];
+  const ordered = [...new Set([...equipmentSlotPriorityStats(slot, rulesetVersion), ...visibleEquipmentStatKeys(rulesetVersion)])];
   const relevant = ordered.filter(key => current[key] !== candidate[key]);
   const shown = limit ? relevant.slice(0, limit) : relevant;
   if (!shown.length) {
@@ -117,12 +121,13 @@ function statDeltaTable(
   </table>`;
 }
 
-function itemStatsList(item: NecromanceEquipmentItem) {
-  const ordered = [...new Set([...EQUIPMENT_SLOT_PRIORITY_STATS[item.slot], ...NECROMANCE_STAT_KEYS_18])];
-  const rows = ordered.filter(key => item.stats[key] !== 0);
+function itemStatsList(item: NecromanceEquipmentItem, rulesetVersion?: string) {
+  const stats = displayEquipmentItemStats(item, rulesetVersion);
+  const ordered = [...new Set([...equipmentSlotPriorityStats(item.slot, rulesetVersion), ...visibleEquipmentStatKeys(rulesetVersion)])];
+  const rows = ordered.filter(key => stats[key] !== 0);
   if (!rows.length) return '<p class="nc-gear-same-note">補正値はありません。</p>';
   return `<dl class="nc-gear-stat-list">${rows.map(key =>
-    `<div><dt>${EQUIPMENT_STAT_LABELS[key]}</dt><dd>${amount(key, item.stats[key])}</dd></div>`,
+    `<div><dt>${EQUIPMENT_STAT_LABELS[key]}</dt><dd>${amount(key, stats[key])}</dd></div>`,
   ).join('')}</dl>`;
 }
 
@@ -153,8 +158,8 @@ export function forgeConfirmation(save: NecromanceSave, operation: ForgeOperatio
     contentHtml = forgeTarget(item, next) + (cost && next ? `
       <dl><div><dt>必要な費用</dt><dd data-forge-cost>${forgeResource(cost.col, cost.remnants)}</dd></div>
         <div><dt>現在の所持</dt><dd data-forge-balance>${wallet}</dd></div></dl>
-      ${statDeltaTable(item.stats, next.stats, item.slot, ['現在', rebuild ? '作り直し後' : '強化後'])}
-      <details><summary>武具の18能力を比べる</summary>${statTable(item.stats, next.stats)}</details>` : '');
+      ${statDeltaTable(displayEquipmentItemStats(item, save.rules.rulesetVersion), displayEquipmentItemStats(next, save.rules.rulesetVersion), item.slot, ['現在', rebuild ? '作り直し後' : '強化後'], undefined, save.rules.rulesetVersion)}
+      <details><summary>武具の18能力を比べる</summary>${statTable(displayEquipmentItemStats(item, save.rules.rulesetVersion), displayEquipmentItemStats(next, save.rules.rulesetVersion), undefined, save.rules.rulesetVersion)}</details>` : '');
   } else {
     const gain = Equipment.dismantleValue(item);
     const uniqueWarn = isUnique
@@ -187,7 +192,7 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
     title: rebuilt ? '店売りの武具へ作り直しました' : updated ? '強化しました' : '分解しました',
     contentHtml: `<div class="nc-forge-sheet" data-forge-result>
       ${forgeTarget(item, updated)}
-      ${updated ? statDeltaTable(item.stats, updated.stats, item.slot, [rebuilt ? '作り直し前' : '強化前', rebuilt ? '作り直し後' : '強化後']) :
+      ${updated ? statDeltaTable(displayEquipmentItemStats(item, after.rules.rulesetVersion), displayEquipmentItemStats(updated, after.rules.rulesetVersion), item.slot, [rebuilt ? '作り直し前' : '強化前', rebuilt ? '作り直し後' : '強化後'], undefined, after.rules.rulesetVersion) :
         `<p>この武具を所持品から取り除きました。${EQUIPMENT_SLOT_LABELS[item.slot]}の所持数は ${eq.items.filter(candidate => candidate.slot === item.slot).length} 点です。</p>`}
       <dl><div><dt>${updated ? '支払った費用' : '受け取った資源'}</dt><dd>${change}</dd></div>
         <div><dt>現在の所持</dt><dd data-forge-balance>${forgeWallet(now)}</dd></div></dl>
@@ -196,7 +201,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 }
 
 function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
-  return hasNecromanceBattleRedesignStage1(rulesetVersion)
+  return hasNecromanceBattleRedesignStage2(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION
+    : hasNecromanceBattleRedesignStage1(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION
     : hasNecromanceEquipmentStage2(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_STAGE2_VERSION
@@ -316,12 +323,12 @@ function renderHeroStatsAndPassives(save: NecromanceSave) {
     ${passivesActive ? `<div class="nc-gear-active-passives" aria-label="発動中の固有特性">
       <h3>発動中の固有特性</h3>
       ${activePassives.length
-        ? `<ul>${activePassives.map(p => `<li data-active-passive="${p}">${esc(formatEquipmentPassive(p))}</li>`).join('')}</ul>`
+        ? `<ul>${activePassives.map(p => `<li data-active-passive="${p}">${esc(formatEquipmentPassive(p, save.rules.rulesetVersion))}</li>`).join('')}</ul>`
         : '<p class="nc-gear-empty-passive">発動中の固有特性はありません</p>'}
     </div>` : ''}
     <details class="nc-gear-all-stats">
       <summary>${passivesActive ? '詳細（全能力・装備と特性込み）' : '詳細（全能力・装備込み）'}</summary>
-      <dl class="nc-gear-all-stats-grid">${EQUIPMENT_STAT_LIST.map(({ key, label }) =>
+      <dl class="nc-gear-all-stats-grid">${visibleEquipmentStatList(save.rules.rulesetVersion).map(({ key, label }) =>
         `<div><dt>${label}</dt><dd>${amount(key, hero18[key])}</dd></div>`,
       ).join('')}</dl>
     </details>
@@ -384,19 +391,19 @@ function renderEquipSlotView(save: NecromanceSave, values: Values, button: Butto
         </div>
       </header>
       ${selected.signaturePassive ? `<p class="nc-gear-passive-line${passivesActive ? '' : ' is-inactive'}" data-gear-passive="${selected.signaturePassive}" data-gear-passive-active="${passivesActive}">
-        固有特性：<strong>${esc(passivesActive ? formatEquipmentPassive(selected.signaturePassive) : EQUIPMENT_PASSIVE_NAMES[selected.signaturePassive])}</strong>
+        固有特性：<strong>${esc(passivesActive ? formatEquipmentPassive(selected.signaturePassive, save.rules.rulesetVersion) : EQUIPMENT_PASSIVE_NAMES[selected.signaturePassive])}</strong>
         ${!passivesActive ? `<span class="nc-gear-passive-inactive">（${EQUIPMENT_PASSIVE_INACTIVE_NOTE}）</span>` : ''}
         ${duplicatePassive ? '<span class="nc-gear-passive-dup">すでに発動中（重複しない）</span>' : ''}
       </p>` : ''}
       <div class="nc-gear-detail-block">
         <h4>武具の能力値</h4>
-        ${itemStatsList(selected)}
+        ${itemStatsList(selected, save.rules.rulesetVersion)}
       </div>
       <div class="nc-gear-detail-block">
         <h4>装着中との差分</h4>
         ${selected.id === current.id
           ? '<p class="nc-gear-same-note">現在装着中の武具です。</p>'
-          : statDeltaTable(current.stats, selected.stats, slot, ['装着中', '選択中'])}
+          : statDeltaTable(displayEquipmentItemStats(current, save.rules.rulesetVersion), displayEquipmentItemStats(selected, save.rules.rulesetVersion), slot, ['装着中', '選択中'], undefined, save.rules.rulesetVersion)}
       </div>
       <div class="nc-gear-detail-actions">
         ${selected.id === current.id
@@ -450,7 +457,7 @@ function renderForgeSlotView(save: NecromanceSave, values: Values, button: Butto
         </div>
       </header>
       ${selected.signaturePassive ? `<p class="nc-gear-passive-line${passivesActive ? '' : ' is-inactive'}" data-gear-passive="${selected.signaturePassive}" data-gear-passive-active="${passivesActive}">
-        固有特性：<strong>${esc(passivesActive ? formatEquipmentPassive(selected.signaturePassive) : EQUIPMENT_PASSIVE_NAMES[selected.signaturePassive])}</strong>
+        固有特性：<strong>${esc(passivesActive ? formatEquipmentPassive(selected.signaturePassive, save.rules.rulesetVersion) : EQUIPMENT_PASSIVE_NAMES[selected.signaturePassive])}</strong>
         ${!passivesActive ? `<span class="nc-gear-passive-inactive">（${EQUIPMENT_PASSIVE_INACTIVE_NOTE}）</span>` : ''}
       </p>` : ''}
       ${atMaxPlus ? `
@@ -466,7 +473,7 @@ function renderForgeSlotView(save: NecromanceSave, values: Values, button: Butto
             <div><dt>1回の費用</dt><dd data-forge-cost>${forgeResource(upgrade.cost.col, upgrade.cost.remnants)}</dd></div>
             <div><dt>現在の所持</dt><dd data-forge-balance>${forgeWallet(save.inventory.wallet)}</dd></div>
           </dl>
-          ${statDeltaTable(selected.stats, upgrade.upgraded.stats, slot, ['現在', rebuild ? '作り直し後' : '強化後'])}
+          ${statDeltaTable(displayEquipmentItemStats(selected, save.rules.rulesetVersion), displayEquipmentItemStats(upgrade.upgraded, save.rules.rulesetVersion), slot, ['現在', rebuild ? '作り直し後' : '強化後'], undefined, save.rules.rulesetVersion)}
           <div class="nc-gear-detail-actions">
             ${rebuild
               ? `<button type="button" class="nc-gear-primary-btn" data-forge-action="UPGRADE_ITEM" data-forge-item="${esc(selected.id)}">作り直す</button>`
@@ -533,11 +540,12 @@ function renderShopMode(save: NecromanceSave, values: Values, button: Button) {
     const preview = necromanceShopPreview(save, slot, archetype);
     const growth = equipmentGrowthLabel({ archetype, rarity: 'COMMON' });
     const maxPlus = Equipment.maxPlusFor({ archetype, rarity: 'COMMON' }, save.rules.rulesetVersion, areaId);
-    const priorityStats = EQUIPMENT_SLOT_PRIORITY_STATS[slot]
-      .filter(key => preview.item.stats[key] !== 0)
+    const previewStats = displayEquipmentItemStats(preview.item, save.rules.rulesetVersion);
+    const priorityStats = equipmentSlotPriorityStats(slot, save.rules.rulesetVersion)
+      .filter(key => previewStats[key] !== 0)
       .slice(0, 4);
     const statsPreview = priorityStats.map(key =>
-      `<span><small>${EQUIPMENT_STAT_LABELS[key]}</small> ${amount(key, preview.item.stats[key])}</span>`,
+      `<span><small>${EQUIPMENT_STAT_LABELS[key]}</small> ${amount(key, previewStats[key])}</span>`,
     ).join('');
 
     return `<article class="nc-shop-archetype-card${!preview.unlocked ? ' is-locked' : ''}" data-rarity="COMMON" data-shop-archetype="${archetype}">
@@ -631,9 +639,9 @@ export function growthPreparation(save: NecromanceSave) {
       <tbody>${stats.map(([key, label]) => `<tr data-hero-growth-stat="${key}"><th scope="row">${label}</th>
         <td data-base>${before[key]}</td><td data-current>${current[key]}</td><td data-delta="${current[key] - before[key]}">${signed(current[key] - before[key])}</td></tr>`).join('')}</tbody>
     </table>
-    ${full ? `<details><summary>本人の18能力を比べる</summary>${statTable(...full, ['勇者Lv.1', '現在'])}</details>` : ''}
+    ${full ? `<details><summary>本人の18能力を比べる</summary>${statTable(...full, ['勇者Lv.1', '現在'], save.rules.rulesetVersion)}</details>` : ''}
     <div class="nc-growth-links">
-      <button type="button" data-tab="prep" data-prep-category="training">技と訓練</button>
+      <button type="button" data-tab="prep" data-prep-category="training">${hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '技' : '技と訓練'}</button>
       ${equipmentActive(save) ? '<button type="button" data-tab="prep" data-prep-category="link">死霊の連結を確認</button>' :
         '<p>武具が使えるようになると、死霊術の連結を配分できます。</p>'}
     </div>
@@ -737,6 +745,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
     reserve: '出撃枠に加えられる待機中の死霊はいません。',
     dispersed: '離散中の死霊はいません。',
   }[category];
+  const hasTactics = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
   let detail = '';
   if (unit) {
     const field = 'policy-' + id;
@@ -757,14 +766,14 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
         <button type="button" data-roster-back>一覧へ戻る</button></div>
       <p><b data-roster-detail-state="${states[id]}">${rosterStateLabel[states[id]]}</b> · Lv.${unit.growth.level} · HP ${resource.hp}/${stats.maxHp} · SP ${resource.sp}/${stats.maxSp}</p>
       ${states[id] === 'DISPERSED' ? `<section class="nc-roster-reconstruct" aria-label="離散した個体の再構成">
-        <p>安全点で同じ核から体を戻します。費用はかかりません。レベル・経験値・方針を引き継ぎます。${deployedIds.includes(id) ? '出撃枠に入っています。' : '再構成すると出撃枠へ加えられます。'}</p>
+        <p>安全点で同じ核から体を戻します。費用はかかりません。レベル・経験値・${hasTactics ? '作戦' : '方針'}を引き継ぎます。${deployedIds.includes(id) ? '出撃枠に入っています。' : '再構成すると出撃枠へ加えられます。'}</p>
         ${button('reconstruct', '同じ核から再構成する', { kind: 'RECONSTRUCT', individualId: id })}</section>` : ''}
       <p>固有技　${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}</p>
-      <label class="nc-roster-field">個体の方針
+      ${hasTactics ? '' : `<label class="nc-roster-field">個体の方針
         ${selectField(field, '個体の方針', Object.entries(policyNames), policy)}</label>
       <small class="nc-roster-policy">現在の方針　${esc(policyNames[unit.policy])}。方針に合う有効な行動がない場合は通常攻撃などを使います。</small>
       ${button('policy', '選んだ方針を確定する', { kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [id]: policy } },
-        policy === unit.policy ? '別の方針を選ぶと確定できます。' : undefined)}
+        policy === unit.policy ? '別の方針を選ぶと確定できます。' : undefined)}`}
       <details><summary>種・個体育成・連結の内訳</summary><p>個体 Lv.${unit.growth.level} / 経験値 ${unit.growth.xp}。術者の死霊術 Lv.${save.progression.necromancy.level}。</p>
         <p>種と個体育成の基礎　HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
         <p>連結後の実効　HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
@@ -786,7 +795,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
       const unit = unitById[member];
       return {
         id: member, number: number(member), name: unit.name, species: NecromanceRules.species(unit.origin.speciesId).skeletonDefinition.nameJa,
-        speciesId: unit.origin.speciesId, level: unit.growth.level, policy: policyNames[unit.policy], selected: id === member,
+        speciesId: unit.origin.speciesId, level: unit.growth.level, policy: hasTactics ? '作戦リスト' : policyNames[unit.policy], selected: id === member,
         state: states[member], deployed: deployedIds.includes(member), reason: unavailable(save, rosterFormationOperation(save, member)!),
       };
     }),

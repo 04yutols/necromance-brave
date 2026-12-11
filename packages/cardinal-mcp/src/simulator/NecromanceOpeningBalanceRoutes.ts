@@ -1,5 +1,5 @@
 import {
-  canonicalJson, sha256, NecromanceEquipmentRules, hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2,
+  canonicalJson, sha256, NecromanceEquipmentRules, hasNecromanceBattleRedesignStage2, hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2, necromanceEquippableAbilitiesForLevel, necromanceSkillSlotLimit,
   NECROMANCE_EQUIPMENT_SLOTS, necromanceEquipmentTuning,
   NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
   NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
@@ -7,7 +7,7 @@ import {
 } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
 import {
-  applyNecromanceCommand, createNecromanceGame, getNecromanceOpeningBoard, projectNecromanceWorld,
+  applyNecromanceCommand, createNecromanceGame, equippedHeroAbilities, getNecromanceOpeningBoard, projectNecromanceWorld,
   resolveNecromanceUpgradeAreaId, isNecromanceShopSlotUnlocked, resolveNecromanceShopDepth, openingShopCappedRebuildCost,
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
@@ -62,10 +62,24 @@ export class OpeningBalanceRun {
     if (body) this.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice });
   }
 
+  syncStage2Loadout() {
+    if (!hasNecromanceBattleRedesignStage2(this.save.rules.rulesetVersion) || !this.save.progression.training) return;
+    const heroLevel = this.save.progression.hero.level;
+    const available = new Set(necromanceEquippableAbilitiesForLevel(heroLevel));
+    const desired = ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND']
+      .filter(id => available.has(id))
+      .slice(0, necromanceSkillSlotLimit(heroLevel));
+    const current = equippedHeroAbilities(this.save.progression.training.loadout);
+    if (canonicalJson(current) !== canonicalJson(desired)) {
+      this.send({ kind: 'PREPARE_TACTICS', loadout: { skills: desired }, policies: {} });
+    }
+  }
+
   prepare(withoutUndead = false) {
     for (const id of this.save.ownership.ownedIds) {
       if (this.save.actors.undeadById[id].dispersedExpeditionId !== null) this.send({ kind: 'RECONSTRUCT', individualId: id });
     }
+    this.syncStage2Loadout();
     this.send({ kind: 'PREPARE', deployedIds: withoutUndead ? [] : this.save.ownership.ownedIds.slice(0, this.singleUndead ? 1 : 3), core: 'DOMINION' });
     this.send({ kind: 'RECOVER' });
   }
@@ -82,8 +96,12 @@ export function prepareCollapsedRoad(run: OpeningBalanceRun, atRefuge?: () => vo
   run.step('wolf');
   run.clear('ACQUIRE');
   run.step('refuge');
-  run.send({ kind: 'TRAIN', lessonId: 'HERO' });
-  run.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  if (hasNecromanceBattleRedesignStage2(run.save.rules.rulesetVersion)) {
+    run.syncStage2Loadout();
+  } else {
+    run.send({ kind: 'TRAIN', lessonId: 'HERO' });
+    run.send({ kind: 'PREPARE_TACTICS', loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null }, policies: {} });
+  }
   run.prepare();
   atRefuge?.();
   run.step('barracks');

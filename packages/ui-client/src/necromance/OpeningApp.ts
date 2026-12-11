@@ -1,3 +1,6 @@
+import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION } from '@necromance/cardinal-engine';
 import { NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
@@ -9,6 +12,7 @@ import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './Tactic
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
+import { canOpenTactics } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { autoWalkStopNotice, checkAutoWalkPostStep, checkAutoWalkPreStep, districtMedicineCount, isVisitedBoardTile, planDistrictAutoWalk } from './components/OpeningDistrictAutoWalk.js';
 import type { AutoWalkStopReason, DistrictAutoWalkView } from './components/OpeningDistrictAutoWalk.js';
@@ -473,6 +477,9 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
+  if (version === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION) return NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION;
+  if (version === NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION) return NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION;
+  if (version === NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION) return NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION;
   if ([NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION].includes(version)) {
     return NECROMANCE_OPENING_MONSTER_VARIETY_VERSION;
   }
@@ -700,6 +707,12 @@ async function commit(operation?: Operation) {
       else if (operation.kind === 'DISMANTLE_ITEM') {
         delete values.gearSelectedItem;
       }
+      else if (operation.kind === 'SET_UNDEAD_TACTICS') {
+        for (const key of Object.keys(values)) {
+          if (key.startsWith('tacticRow-' + operation.individualId + '-')) delete values[key];
+        }
+        notice = '死霊の作戦を保存しました。';
+      }
       else if (tab === 'roster' && operation.kind === 'PREPARE') {
         const added = save.ownership.deployedIds.find(id => !before.ownership.deployedIds.includes(id));
         const removed = before.ownership.deployedIds.find(id => !save!.ownership.deployedIds.includes(id));
@@ -707,6 +720,11 @@ async function commit(operation?: Operation) {
         if (removed) notice = save.actors.undeadById[removed].name + 'を出撃枠から外しました。';
       } else if (tab === 'roster' && operation.kind === 'PREPARE_TACTICS') {
         notice = '個体の方針を更新しました。';
+      } else if (operation.kind === 'PREPARE_TACTICS') {
+        for (const key of Object.keys(values)) {
+          if (key.startsWith('loadout-')) delete values[key];
+        }
+        notice = '技の装着を更新しました。';
       } else if (tab === 'roster' && operation.kind === 'RECONSTRUCT') {
         notice = save.actors.undeadById[operation.individualId].name + 'を同じ核から再構成しました。';
         if (values.rosterCategory === 'dispersed') selectRosterIndividual(save, operation.individualId, true);
@@ -1444,6 +1462,7 @@ root.addEventListener('click', event => {
     closeDistrictFullMap();
     const previousTab = tab;
     const requestedTab = target.dataset.tab as Tab;
+    if (requestedTab === 'tactics' && !canOpenTactics(save)) return;
     const requestedCategory = target.dataset.prepCategory;
     if (requestedTab === 'prep' && (!requestedCategory || requestedCategory === 'directory')) {
       tab = 'home';

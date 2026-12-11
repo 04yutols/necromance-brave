@@ -6,7 +6,7 @@ import type { NecromanceGrowth } from '../necromance/NecromanceTypes.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { CardinalFloorScaler as Scaler, type WeaponRarity } from '../scaling/CardinalFloorScaler.js';
 import { NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION } from '../story/NecromanceCampaignPackage.js';
-import { hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2 } from '../world/NecromanceWorldRules.js';
+import { hasNecromanceBattleRedesignStage2, hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2 } from '../world/NecromanceWorldRules.js';
 
 export const NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION = 'NB-EQUIPMENT-RULES-2.0.0';
 export const NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION = 'NB-EQUIPMENT-RULES-2.1.0';
@@ -136,6 +136,14 @@ export const necromanceEquipmentTuning = {
   pityCap: 20000,
   baseUniqueRatePerMilestone: 1000,
   maxBaseUniqueRate: 10000,
+} as const;
+
+/** Battle Redesign Stage 2 Part 2: guard membrane refresh and ARM guardBps-to-defense conversion rules. */
+export const necromanceGuardMembraneRefreshRules = {
+  armGuardToPdefDivisor: 200,
+  armGuardToMdefDivisor: 400,
+  soulAegisMembraneBonusBps: openingBalanceEquipmentStage1Definition.equipment.stage1.passiveEffects.SOUL_AEGIS.guardBpsBonus,
+  referenceStatMode: 'DEFENSE_ONLY',
 } as const;
 
 export function emptyStats18(): NecromanceStats18 {
@@ -446,6 +454,20 @@ export class NecromanceEquipmentRules {
     return { ...allocation };
   }
 
+  static effectiveItemStats(
+    item: Pick<NecromanceEquipmentItem, 'slot' | 'stats'>,
+    rulesetVersion?: string,
+  ): NecromanceStats18 {
+    const stats: NecromanceStats18 = { ...item.stats };
+    if (rulesetVersion && hasNecromanceBattleRedesignStage2(rulesetVersion) && item.slot === 'ARM') {
+      const armGuardBps = stats.guardBps;
+      stats.pdef += Math.floor(armGuardBps / necromanceGuardMembraneRefreshRules.armGuardToPdefDivisor);
+      stats.mdef += Math.floor(armGuardBps / necromanceGuardMembraneRefreshRules.armGuardToMdefDivisor);
+      stats.guardBps = 0;
+    }
+    return stats;
+  }
+
   static heroStats18(
     growth: { hero: NecromanceGrowth; necromancy: NecromanceGrowth },
     equippedItems: NecromanceEquipmentItem[],
@@ -487,8 +509,9 @@ export class NecromanceEquipmentRules {
     total.linkDefBps = alloc.defPoints * necromanceEquipmentTuning.linkPointBps.def;
 
     for (const item of equippedItems) {
+      const stats = this.effectiveItemStats(item, rulesetVersion);
       for (const key of NECROMANCE_STAT_KEYS_18) {
-        total[key] += item.stats[key];
+        total[key] += stats[key];
       }
     }
     if (rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion)) {
@@ -502,7 +525,9 @@ export class NecromanceEquipmentRules {
         total.dex += Math.floor(total.dex * fx.TECTONIC_CRUSH.dexBonusBps / 10000);
       }
       if (activePassives.has('SOUL_AEGIS')) {
-        total.guardBps += fx.SOUL_AEGIS.guardBpsBonus;
+        total.guardBps += hasNecromanceBattleRedesignStage2(rulesetVersion)
+          ? necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps
+          : fx.SOUL_AEGIS.guardBpsBonus;
       }
       if (activePassives.has('ABYSS_WARD')) {
         total.ailmentResBps += fx.ABYSS_WARD.ailmentResBpsBonus;

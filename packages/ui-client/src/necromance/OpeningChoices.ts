@@ -1,3 +1,4 @@
+import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION } from '@necromance/cardinal-engine';
 import { NecromanceOpeningRules, NecromanceRules, necromanceCombatTuning, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards,
   NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
@@ -315,7 +316,9 @@ export function explorationChoices(save: NecromanceSave, allowLegacyCampaign = f
     id: 'board-' + tile.id, title: tile.label, description: '', label: tile.label + 'へ進む',
     operation: { kind: 'OPENING_BOARD_STEP', tileId: tile.id },
   });
-  const targetVersion = campaignCycleVersionFor(save.rules.rulesetVersion);
+  const targetVersion = save.rules.rulesetVersion === NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION
+    ? NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION
+    : campaignCycleVersionFor(save.rules.rulesetVersion);
 
   if (view.location.id !== 'B0') context.push({id:'return',title:'拠点へ帰還',label:'拠点へ帰還する',
     description:hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点に着くとHP・SPが回復します。' : '確かめた帰路を使って戻ります。帰還後は準備から回復できます。',operation:{kind:'RETURN'}});

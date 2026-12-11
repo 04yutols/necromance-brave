@@ -226,8 +226,9 @@ for (const route of runs) test(`normal opening journey ${route.id}`, async ({ br
     await player.click(button(page, '出撃に加える'));
     await player.click(tab(page, '施設'));
     await player.click(page.locator('main [data-prep-category="training"]'));
-    await player.click(button(page, '勇者の技を学ぶ'));
-    await player.click(button(page, '習得した技を装着'));
+    await player.select('技の装着枠', { value: 'slot2' });
+    await player.select('装着する技', { value: 'NRA_HERO_BREAK' });
+    await player.click(button(page, '装着を確定'));
     await player.recover();
 
     if (route.branch) {

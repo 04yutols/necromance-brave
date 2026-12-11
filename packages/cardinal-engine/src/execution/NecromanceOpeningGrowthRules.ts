@@ -378,6 +378,33 @@ export const openingBalanceBattleRedesignStage1Definition = {
   ) as Record<string, BossGuardTuning>,
 } as const;
 
+export const openingBalanceBattleRedesignStage2Definition = {
+  ...openingBalanceBattleRedesignStage1Definition,
+  version: 'NB-OPENING-BALANCE-1.7.0',
+  bossHpBps: {
+    ...openingBalanceBattleRedesignStage1Definition.bossHpBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 41200,
+    NBO_ENCOUNTER_GUARDHOUSE_BOSS: 72800,
+    NBO_ENCOUNTER_BELL_TOWER_MIDBOSS: 56560,
+    ENC_OSSUARY_BOSS: 51500,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceBattleRedesignStage1Definition.bossAttackBps,
+    NBO_ENCOUNTER_SLUICE_BOSS: 13635,
+    ENC_OSSUARY_BOSS: 21715,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceBattleRedesignStage1Definition.bossDefBps,
+  } as Record<string, number>,
+  eliteCombat: {
+    NBO_ENCOUNTER_SLUICE_ELITE: { hpBps: 45835, attackBps: 21675, finalDefBps: 10000 },
+    NBO_ENCOUNTER_ROAD_ELITE: { hpBps: 49980, attackBps: 19695, finalDefBps: 10000 },
+  } as Record<string, { hpBps: number; attackBps: number; finalDefBps: number }>,
+  bossGuard: Object.fromEntries(
+    Object.entries(openingBalanceBattleRedesignStage1Definition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+  ) as Record<string, BossGuardTuning>,
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {

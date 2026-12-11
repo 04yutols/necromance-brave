@@ -2,9 +2,9 @@ import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalance
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
   necromanceBattleRedesignStage1Rules as BR1, hasNecromanceBattleRedesignStage1,
-  chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
+  hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { BossGuardTuning } from '@necromance/cardinal-engine';
-import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, Operation, Battle } from './NecromanceState.js';
+import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory, hasEquipmentStats, actorStats18 } from './NecromanceRuntime.js';
 import { openingEncounterCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
@@ -12,15 +12,39 @@ const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1
 const hasBattleRedesignStage1 = (s: NecromanceSave) => hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
 const isBossOrElite = (b: Battle) => b.definition.rank === 'ELITE' || Boolean(b.storyActor);
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
+export function isFreeSlotLoadout(loadout: Loadout): loadout is FreeSlotLoadout {
+  return Boolean(loadout && typeof loadout === 'object' && 'skills' in loadout);
+}
+export function equippedHeroAbilities(loadout: Loadout): string[] {
+  return isFreeSlotLoadout(loadout)
+    ? [...loadout.skills]
+    : [...loadout.hero, ...[loadout.necromancy, loadout.free].filter((id): id is string => id !== null)];
+}
+export function learnedHeroAbilities(s: NecromanceSave): string[] {
+  return hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)
+    ? necromanceLearnedAbilitiesForLevel(s.progression.hero.level)
+    : [...(s.progression.training?.learned ?? [])];
+}
+export function migrateLoadoutToStage2(loadout: Loadout, heroLevel: number): FreeSlotLoadout {
+  const ordered = isFreeSlotLoadout(loadout)
+    ? loadout.skills
+    : [...loadout.hero, loadout.necromancy, loadout.free].filter((id): id is string => id !== null);
+  const allowed = new Set(necromanceEquippableAbilitiesForLevel(heroLevel));
+  const unique = [...new Set(ordered.filter(id => allowed.has(id)))];
+  return { skills: unique.slice(0, necromanceSkillSlotLimit(heroLevel)) };
+}
 export const initialTraining = (rulesetVersion?: string) => ({
   learned: rulesetVersion && hasNecromanceBattleRedesignStage1(rulesetVersion)
     ? ['NRA_HERO_ATTACK', 'NRA_BIND']
     : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND'],
   lessonResults: [] as string[],
-  loadout: { hero: [], necromancy: 'NRA_BIND', free: null } as Loadout,
+  loadout: (rulesetVersion && hasNecromanceBattleRedesignStage2(rulesetVersion)
+    ? { skills: [...necromanceSkillRefreshRules.initialEquipped] }
+    : { hero: [], necromancy: 'NRA_BIND', free: null }) as Loadout,
 });
 export const necromanceLessons = { CORE: ['NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD'], HERO: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], RESONANCE: ['NRA_RESONANCE'], WEAPON: ['NRA_WEAPON_APPLICATION'] } as const;
 export function trainNecromance(s: NecromanceSave, c: Command, lessonId: string) {
+  if (hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) fail('CAPABILITY_UNAVAILABLE');
   member(lessonId, ['CORE', 'HERO', 'RESONANCE', 'WEAPON']);
   if (Math.min(s.progression.hero.level, s.progression.necromancy.level) < C.learnedMinimumLevel) fail('GROWTH_REQUIRED');
   const training = s.progression.training!, resultId = stableId('lesson', s.worldId, lessonId);
@@ -29,14 +53,34 @@ export function trainNecromance(s: NecromanceSave, c: Command, lessonId: string)
   training.lessonResults.push(resultId);
 }
 export function prepareTactics(s: NecromanceSave, loadout: Loadout, policies: Record<string, string>) {
-  exact(loadout, ['hero', 'necromancy', 'free']); exactPolicyMap(s, policies, false);
-  if (!Array.isArray(loadout.hero) || loadout.hero.length > 2) fail('INVALID_LOADOUT');
-  const ids = [...loadout.hero, ...[loadout.necromancy, loadout.free].filter((id): id is string => id !== null)];
+  exactPolicyMap(s, policies, false);
+  const learned = learnedHeroAbilities(s);
+  if (hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) {
+    exact(loadout, ['skills']);
+    const next = loadout as FreeSlotLoadout;
+    const limit = necromanceSkillSlotLimit(s.progression.hero.level);
+    if (!Array.isArray(next.skills) || next.skills.length > limit) fail('INVALID_LOADOUT');
+    if (new Set(next.skills).size !== next.skills.length) fail('DUPLICATE_LOADOUT');
+    for (const id of next.skills) {
+      if (typeof id !== 'string') fail('INVALID_LOADOUT');
+      R.assertAbilityForVersion(s.rules.rulesetVersion, id);
+      if (!learned.includes(id)) fail('NOT_LEARNED');
+      if (necromanceSkillRefreshRules.alwaysAvailable.includes(id)) fail('INELIGIBLE_LOADOUT');
+      const a = F.ability(id);
+      if (a.user !== 'PROTAGONIST' || a.requiredForm !== 'ANY') fail('INELIGIBLE_LOADOUT');
+    }
+    s.progression.training!.loadout = { skills: [...next.skills] };
+    return;
+  }
+  exact(loadout, ['hero', 'necromancy', 'free']);
+  const legacy = loadout as LegacyLoadout;
+  if (!Array.isArray(legacy.hero) || legacy.hero.length > 2) fail('INVALID_LOADOUT');
+  const ids = [...legacy.hero, ...[legacy.necromancy, legacy.free].filter((id): id is string => id !== null)];
   if (new Set(ids).size !== ids.length) fail('DUPLICATE_LOADOUT');
-  for (const id of ids) { R.assertAbilityForVersion(s.rules.rulesetVersion, id); if (!s.progression.training!.learned.includes(id)) fail('NOT_LEARNED'); const a = F.ability(id);
+  for (const id of ids) { R.assertAbilityForVersion(s.rules.rulesetVersion, id); if (!learned.includes(id)) fail('NOT_LEARNED'); const a = F.ability(id);
     if (a.user !== 'PROTAGONIST' || a.requiredForm !== 'ANY' || a.requiredCore && a.requiredCore !== s.progression.core) fail('INELIGIBLE_LOADOUT'); }
-  if (loadout.hero.some(id => F.ability(id).source !== 'HERO') || loadout.necromancy && F.ability(loadout.necromancy).source !== 'NECROMANCY' || loadout.free && !['WEAPON', 'HERO', 'NECROMANCY', 'RESONANCE'].includes(F.ability(loadout.free).source)) fail('INVALID_SLOT_SOURCE');
-  s.progression.training!.loadout = structuredClone(loadout);
+  if (legacy.hero.some(id => F.ability(id).source !== 'HERO') || legacy.necromancy && F.ability(legacy.necromancy).source !== 'NECROMANCY' || legacy.free && !['WEAPON', 'HERO', 'NECROMANCY', 'RESONANCE'].includes(F.ability(legacy.free).source)) fail('INVALID_SLOT_SOURCE');
+  s.progression.training!.loadout = structuredClone(legacy);
   for (const [id, policy] of Object.entries(policies)) s.actors.undeadById[id].policy = policy as 'ASSAULT' | 'GUARD' | 'DISRUPT';
 }
 function exactPolicyMap(s: NecromanceSave, policies: Record<string, string>, deployedOnly: boolean) {
@@ -47,7 +91,10 @@ export function beginTacticalEncounter(s: NecromanceSave, options?: Extract<Oper
   const b = s.combat!, objective = options?.objective ?? 'DEFEAT', hazard = options?.hazard ?? 'NONE';
   member(objective, ['DEFEAT', 'RESCUE']); member(hazard, ['NONE', 'POISON', 'STUN']);
   if (options && typeof options.enemyInitiative !== 'boolean') fail('INVALID_BOOLEAN');
-  b.control = { objective, hazard, pendingDirective: null, policies: Object.fromEntries(s.ownership.deployedIds.map(id => [id, s.actors.undeadById[id].policy])),
+  const usesTactics = hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion);
+  b.control = { objective, hazard, pendingDirective: null,
+    policies: usesTactics ? {} : Object.fromEntries(s.ownership.deployedIds.map(id => [id, s.actors.undeadById[id].policy])),
+    ...(usesTactics ? { tacticBias: 'LIST' } as const : {}),
     enemyIntent: null, ...(enemyGuardTuning ? { enemyGuard: { active: null, nextActionStep: 0 } } : {}),
     interruptImmuneUntil: 0, effects: [], statuses: [], skipActorId: null,
     metrics: { heroDamage: 0, undeadDamage: 0, enemyDamage: 0, prevented: 0, ...(enemyGuardTuning ? { enemyGuardPrevented: 0 } : {}), interrupts: 0, expiredDirectives: 0, heroOpportunities: 0, undeadOpportunities: 0, enemyOpportunities: 0, spSpent: 0, dispersed: 0 } };
@@ -77,10 +124,12 @@ export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId
   if (p.role === 'PROTAGONIST') {
     if (a.user !== 'PROTAGONIST') return 'INELIGIBLE_USER';
     const tr = s.progression.training!;
+    const stage2 = hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion);
     const demon = a.source === 'DEMON_FORM' && hasFormRuntime(s) && s.progression.formLearning !== null;
-    if (!demon && !tr.learned.includes(abilityId)) return 'NOT_LEARNED';
-    if (!demon && !['NRA_HERO_ATTACK', ...(hasBattleRedesignStage1(s) ? [] : ['NRA_HERO_DEFEND'])].includes(abilityId) && ![...tr.loadout.hero, tr.loadout.necromancy, tr.loadout.free].includes(abilityId)) return 'NOT_EQUIPPED';
-    if (a.requiredCore && a.requiredCore !== s.progression.core) return 'WRONG_CORE';
+    if (!demon && !learnedHeroAbilities(s).includes(abilityId)) return 'NOT_LEARNED';
+    const basics = stage2 ? necromanceSkillRefreshRules.alwaysAvailable : ['NRA_HERO_ATTACK', ...(hasBattleRedesignStage1(s) ? [] : ['NRA_HERO_DEFEND'])];
+    if (!demon && !basics.includes(abilityId) && !equippedHeroAbilities(tr.loadout).includes(abilityId)) return 'NOT_EQUIPPED';
+    if (!stage2 && a.requiredCore && a.requiredCore !== s.progression.core) return 'WRONG_CORE';
     if (a.requiredForm === 'ACTIVE' && !formOverride && !formAllowsDemon(s, 'NONE')) return 'FORM_REQUIRED';
   } else {
     const u = s.actors.undeadById[actorId]; if (!u || !['NRA_UNDEAD_ATTACK', 'NRA_UNDEAD_GUARD', F.species(u.origin.speciesId).abilityId].includes(abilityId)) return 'SPECIES_ABILITY_REQUIRED';
@@ -95,6 +144,36 @@ export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
   const u = s.actors.undeadById[actorId]; if (!u || !s.ownership.deployedIds.includes(actorId) || !alive(s, actorId)) fail('INELIGIBLE_USER');
   const ability = F.ability(F.species(u.origin.speciesId).abilityId), enemyId = b.participants.find(p => p.role === 'ENEMY')!.id;
   const actor = b.participants.find(p => p.id === actorId)!;
+  if (hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) {
+    const rows = u.tactics ?? necromanceTacticPreset(ability.id);
+    const bias = b.control.tacticBias ?? 'LIST';
+    const preferred = (abilityId: string) => necromanceTacticOption(abilityId)?.group === bias;
+    const ordered = bias === 'LIST' ? rows : [
+      ...rows.filter(row => preferred(row.abilityId)), ...rows.filter(row => !preferred(row.abilityId)),
+    ];
+    const allies = b.participants.filter(p => (p.role === 'PROTAGONIST' || p.role === 'UNDEAD') && alive(s, p.id));
+    const hp = (p: Participant) => s.inventory.resourcesByOwner[p.id].hp;
+    const half = (p: Participant) => hp(p) * 2 <= p.stats.maxHp;
+    const weakest = allies.filter(half).sort((a, b) =>
+      hp(a) * b.stats.maxHp - hp(b) * a.stats.maxHp || a.tieKey - b.tieKey)[0];
+    const intent = b.control.enemyIntent;
+    for (const row of ordered) {
+      const target = row.abilityId === 'NRA_UNDEAD_GUARD' ? actorId
+        : ability.target === 'ALLY' ? s.identity.protagonistId : enemyId;
+      const targets = {
+        ALWAYS: target,
+        INTENT: intent ? enemyId : null,
+        ALLY_TARGETED: allies.find(p => p.id === intent?.targetId)?.id,
+        ALLY_HALF_HP: weakest?.id,
+        SELF_HALF_HP: half(actor) ? actorId : null,
+      };
+      const targetId = targets[row.condition];
+      if (targetId && !abilityUnavailable(s, actorId, row.abilityId, targetId)) {
+        return { abilityId: row.abilityId, targetId, reason: 'TACTIC_LIST', fallbackReason: null };
+      }
+    }
+    return { abilityId: 'NRA_UNDEAD_ATTACK', targetId: enemyId, reason: 'LEGAL_BASIC_ATTACK', fallbackReason: null };
+  }
   const guardWindow = !hasEquipmentStats(s) || (b.control.enemyIntent !== null && b.count + R.wait(F.ability('NRA_UNDEAD_ATTACK').nextWait, actor.stats.agi) >= b.control.enemyIntent.resolveAt);
   const intentTargetId = guardWindow ? (b.control.enemyIntent?.targetId ?? null) : null;
   return chooseNecromanceAutonomy({ actorId, speciesAbility: ability.id, policy: b.control.policies[actorId], sp: s.inventory.resourcesByOwner[actorId].sp,
@@ -129,7 +208,9 @@ export function resolveTacticalInput(s: NecromanceSave, c: Command, abilityId: s
     const reason = abilityUnavailable(s, directive.actorId, directive.abilityId, directive.targetId, false); if (reason) fail(reason);
   }
   applyFormModifier(s, c, formMode, abilityId);
-  for (const [id, value] of Object.entries(policyChanges)) ctrl.policies[id] = value as 'ASSAULT' | 'GUARD' | 'DISRUPT';
+  if (!hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) {
+    for (const [id, value] of Object.entries(policyChanges)) ctrl.policies[id] = value as 'ASSAULT' | 'GUARD' | 'DISRUPT';
+  }
   if (directive === 'CANCEL') expireDirective(s, c, 'CANCELLED');
   else if (directive) {
     if (ctrl.pendingDirective) expireDirective(s, c, 'REPLACED');
@@ -204,7 +285,11 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     const kind = a.effect;
     let power: number;
     if (equipActive && kind === 'GUARD') {
-      const guardStat = abilityId === 'NRA_WARD' ? actor.stats18!.mdef : Math.max(actor.stats18!.pdef, Math.floor(actor.stats18!.patk * 0.6));
+      const guardStat = abilityId === 'NRA_WARD'
+        ? actor.stats18!.mdef
+        : hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)
+          ? actor.stats18!.pdef
+          : Math.max(actor.stats18!.pdef, Math.floor(actor.stats18!.patk * 0.6));
       const rawGuard = Math.floor(guardStat * a.potencyBps / 10000);
       power = Math.floor(rawGuard * (hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale) * actor.stats18!.guardBps / 10000) + supportBonus;
     } else {

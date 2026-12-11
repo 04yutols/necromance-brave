@@ -1,8 +1,10 @@
+import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
+import type { NecromanceTacticBias } from '@necromance/cardinal-engine';
 import {openingScene} from './OpeningScenery.js';
 import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinition, openingEncounterDefinitionForLegacy, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
-import { abilityUnavailable, canReleaseNecromanceBinding, formActionUnavailable, formAllowsDemon,
-  hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, previewNecromanceCombatOrder } from '@necromance/core-runtime';
+import { abilityUnavailable, canReleaseNecromanceBinding, equippedHeroAbilities, formActionUnavailable, formAllowsDemon,
+  hasEquipmentStats, hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, previewNecromanceCombatOrder } from '@necromance/core-runtime';
 import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork, battleFace, battleGround } from './BattleArtwork.js';
 import { individualNumber } from './OpeningChoices.js';
@@ -15,6 +17,7 @@ const formTuning = Rules.snapshot().tuning.form;
 const labels = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.name]));
 const descriptions = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.description]));
 export const abilityName = (id: string) => labels.get(id) ?? id;
+export const abilityDescription = (id: string) => descriptions.get(id) ?? '';
 export const policyNames = { ASSAULT: '攻勢', GUARD: '防護', DISRUPT: '妨害' };
 export const sourceNames = { HERO: '勇者', NECROMANCY: '死霊術', WEAPON: '武器', RESONANCE: '共鳴', DEMON_FORM: '魔神化', UNDEAD: '死霊' };
 export const effectNames = { DAMAGE: '攻撃', GUARD: '防護', INTERRUPT: '妨害', BIND: '拘束', SUPPORT: '支援' };
@@ -198,13 +201,14 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const reservation = selectedValue(orderOptions, choice.battleDirective);
   const receiver = undead.find(actor => actor.id === reservation);
   const interruptReceiver = hasHeroInterrupt && reservation === hero ? protagonist : null;
+  const hasTactics = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
   const policyActors: Option[] = [['', '方針変更なし'], ...undead.map(actor => [actor.id, '方針　' + actorLabel(actor)] as const)];
   const policyActor = selectedValue(policyActors, choice.battlePolicyActor);
   const currentPolicy = ctrl.policies[policyActor];
   const policy = selectedValue(Object.entries(policyNames), choice['battlePolicy-' + policyActor] ?? currentPolicy) as NecromancePolicy;
   let directive: Directive | 'CANCEL' | null = reservation === 'cancel' ? 'CANCEL' : null;
   const policyChanges: Record<string, NecromancePolicy> = {};
-  if (policyActor && policy !== currentPolicy) policyChanges[policyActor] = policy;
+  if (!hasTactics && policyActor && policy !== currentPolicy) policyChanges[policyActor] = policy;
   let directiveFields = '';
   if (receiver) {
     const individual = save.actors.undeadById[receiver.id];
@@ -222,8 +226,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   } else if (interruptReceiver) {
     const loadout = save.progression.training!.loadout;
     const demonActive = formAllowsDemon(save, 'NONE');
-    const abilities = [...new Set(['NRA_HERO_ATTACK', ...loadout.hero, loadout.necromancy, loadout.free,
-      ...(demonActive ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])].filter((id): id is string => id !== null))];
+    const abilities = [...new Set(['NRA_HERO_ATTACK', ...equippedHeroAbilities(loadout),
+      ...(demonActive ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])])];
     const options: Option[] = abilities.map(id => [id, abilityName(id) + ' / ' + Rules.ability(id).spCost + ' SP']);
     const abilityId = selectedValue(options, choice['directiveAbility-' + hero]);
     const candidates = targets(hero, abilityId);
@@ -237,7 +241,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   }
   const pendingLabel = pending ? `${pending.actorId === hero ? '割り込み予約：' : ''}${name(pending.actorId)}・${abilityName(pending.abilityId)} → ${name(pending.targetId)}` : 'なし';
   const forecastActor = active?.role === 'UNDEAD' ? active : receiver ?? undead.find(actor => actor.id === policyActor) ?? undead[0];
-  const forecast = forecastActor && ctrl.skipActorId !== forecastActor.id ? predictNecromanceUndeadAction(save, forecastActor.id) : null;
+  const forecast = !hasTactics && forecastActor && ctrl.skipActorId !== forecastActor.id ? predictNecromanceUndeadAction(save, forecastActor.id) : null;
   const statusText = ctrl.skipActorId ? `${name(ctrl.skipActorId)}は今回行動不能。` : '';
   const statusOptions: Option[] = battle.participants.map(actor => [actor.id, actorLabel(actor)]);
   const statusId = selectedValue(statusOptions, choice.battleStatus);
@@ -259,10 +263,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const mode = selectedValue(modeOptions, choice.battleForm) as 'NONE' | 'ACTIVATE' | 'DISMISS';
   const demon = formAllowsDemon(save, mode);
   const training = save.progression.training!.loadout;
-  const equippedInterrupt = [training.necromancy, training.free, ...training.hero].find(id =>
-    id && ['BIND', 'INTERRUPT'].includes(Rules.ability(id).effect)) ?? null;
+  const equipped = equippedHeroAbilities(training);
+  const equippedInterrupt = equipped.find(id => ['BIND', 'INTERRUPT'].includes(Rules.ability(id).effect)) ?? null;
   const heroBasicAbilities = hasHeroInterrupt ? ['NRA_HERO_ATTACK'] : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'];
-  const skillIds = [...new Set([equippedInterrupt ?? null, ...heroBasicAbilities, ...training.hero, training.necromancy, training.free,
+  const skillIds = [...new Set([equippedInterrupt ?? null, ...heroBasicAbilities, ...equipped,
     ...(demon ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])].filter((id): id is string => id !== null))];
   const canChooseAllies = skillIds.some(id => ['ALLY', 'DEPLOYED_UNDEAD'].includes(Rules.ability(id).target));
   const allyOptions: Option[] = alive.filter(actor => actor.role !== 'ENEMY').map(actor => [actor.id, actorLabel(actor)]);
@@ -278,17 +282,26 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     `<span data-cue-kind="${cue.kind}" data-cue-id="${esc(cue.eventId)}">${esc(cueText[index])}</span>`).join('')}</p>` : '';
   const preference = (key: 'motion' | 'sound' | 'haptics', label: string) =>
     '<div class="no-controls">' + selectField('media-' + key, label, [['off', label + 'なし'], ['on', label + 'あり']], playback[key] ? 'on' : 'off') + '</div>';
-  const showPolicies = choice.battleOrders === 'policy';
+  const showPolicies = !hasTactics && choice.battleOrders === 'policy';
+  const biasControls = ready && undead.length && hasTactics
+    ? '<div class="no-controls" role="group" aria-label="作戦の寄せ">' +
+      (Object.entries(necromanceUndeadTacticsRules.biases) as [NecromanceTacticBias, string][]).map(([bias, label]) => {
+        const id = 'tactic-bias-' + bias;
+        const current = bias === (ctrl.tacticBias ?? 'LIST');
+        if (!current) commands.set(id, { kind: 'SET_TACTIC_BIAS', bias });
+        return `<button type="button" data-command="${id}" aria-pressed="${current}" ${current ? 'disabled' : ''}>${label}</button>`;
+      }).join('') + '</div>' : '';
   const guardCaps = necromanceBattleRedesignStage1Rules;
   const guardLimit = hasHeroInterrupt
     ? `防護の軽減上限：通常 ${guardCaps.guardAbsorbCapBps / 100}%／大技 ${guardCaps.guardAbsorbCapHeavyBps / 100}%` : '';
   const panels: Record<string, string> = {
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
-      ${ready && (undead.length || hasHeroInterrupt) ? '<div class="no-controls">' + (undead.length ? selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') : '') +
+      ${biasControls}
+      ${ready && (undead.length || hasHeroInterrupt) ? '<div class="no-controls">' + (!hasTactics && undead.length ? selectField('battleOrders', '指示画面の項目', [['directive','任意指示'],['policy','自律方針']], showPolicies ? 'policy' : 'directive') : '') +
         (showPolicies && undead.length ? selectField('battlePolicyActor', '方針を変える死霊', policyActors, policyActor) : selectField('battleDirective', '任意指示', orderOptions, reservation)) + '</div>' +
         (showPolicies && undead.length ? (policyActor ? '<div class="no-controls">' + selectField('battlePolicy-' + policyActor, 'この戦闘の自律方針', Object.entries(policyNames), policy) + '</div>' : '') : directiveFields)
         : '<p>' + (ready ? '出撃中の死霊はいません。' : '主人公の手番で指示できます。') + '</p>'}
-      ${forecast && forecastActor ? `<p>現時点の見通し　${esc(actorLabel(forecastActor))}・${policyNames[ctrl.policies[forecastActor.id]]}。
+      ${hasTactics ? '' : forecast && forecastActor ? `<p>現時点の見通し　${esc(actorLabel(forecastActor))}・${policyNames[ctrl.policies[forecastActor.id]]}。
       ${esc(abilityName(forecast.abilityId))} → ${esc(name(forecast.targetId))}${forecast.fallbackReason ? '（' + esc(reasons[forecast.fallbackReason] ?? '自律行動') + '）' : ''}。</p>` : '<p>行動を予測できる死霊はいません。</p>'}
       ${showPolicies && undead.length ? '<p>方針は主人公の行動に添えて変更します。</p>' : (receiver || interruptReceiver) ? '' : '<p>指示は編成で一件。主人公の行動に添えて確定します。</p>'}`,
     status: `${monarchBattle && !automatic ? allyTarget : ''}<div class="no-controls">${selectField('battleStatus', '状態を確認する対象', statusOptions, statusId)}</div>${vital(statusActor)}
@@ -332,13 +345,15 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       {kind:'ACT_TACTICAL',abilityId:id,targetId,directive,policyChanges});
     const cost = a.spCost + (mode === 'ACTIVATE' ? formTuning.activationSp : 0);
     const waitLabel = '選択時に手番の並びを予告';
+    const tierLabel = hasTactics ? necromancePotencyTierLabel(a.effect, a.potencyBps) : undefined;
+    const basisLabel = hasTactics ? necromanceSkillBasisLabel(a, hasEquipmentStats(save)) : undefined;
     if (field === 'skills' && skillId === id) {
       highlightedTarget = targetId;
       skillNeedsTarget = chooseTarget;
       if (ready && chooseTarget) targetCandidates = possible.map(([id]) => id);
       skillCost = `${cost} SP · ${waitLabel}${directive === 'CANCEL' ? ' · 指示を取消' : directive ? ' · 指示あり' : ''}`;
       const targetPicker = chooseTarget ? selectField(targetKey,'技の対象',[['','一覧から対象を選ぶ'],...possible],targetId) : '';
-      skillPanel = `${targetPicker}<p>${esc(descriptions.get(id) ?? effectNames[a.effect])}</p>
+      skillPanel = `${targetPicker}${tierLabel ? `<p data-skill-detail-tier>${esc(tierLabel)} · ${esc(basisLabel ?? '')}</p>` : ''}<p>${esc(descriptions.get(id) ?? effectNames[a.effect])}</p>
         ${chooseTarget ? '' : `<p>対象　${esc(targetId ? name(targetId) : 'なし')}</p>`}
         ${reason ? `<p>${esc(reason)}</p>` : ''}
         <label>技${selectField('battleSkill','効果を読む技',skillIds.map(key=>[key,abilityName(key)]),skillId)}</label>`;
@@ -353,6 +368,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       title: abilityName(id),
       reserved: pending?.actorId === hero && pending.abilityId === id,
       kind,
+      tierLabel,
+      basisLabel,
       description:descriptions.get(id),
       shortDescription: id === 'NRA_HERO_ATTACK' ? '標準の速さ' :
         id === 'NRA_HERO_DEFEND' ? guardLimit ? '軽減は最大七割' : '自分への攻撃に備える' :

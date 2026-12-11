@@ -3,7 +3,7 @@ import { runOpeningGrowthRoute, openingGrowthBossMatrix, type Area, type GrowthR
 import { isMainThread, parentPort } from 'node:worker_threads';
 import { performance } from 'node:perf_hooks';
 import { NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, sha256 } from '@necromance/cardinal-engine';
-import { createNecromanceGame, applyNecromanceCommand, createOpeningBalanceSaveVerifier, OpeningBalanceCandidate } from '@necromance/core-runtime';
+import { createNecromanceGame, applyNecromanceCommand, createOpeningBalanceSaveVerifier, learnedHeroAbilities, OpeningBalanceCandidate } from '@necromance/core-runtime';
 import type { OpeningBalanceDiff } from '@necromance/core-runtime';
 import {
   evaluateOpeningBalanceBattle, openingBalanceDistribution, openingBalanceSeeds, openingBalanceWinRateInterval,
@@ -61,7 +61,7 @@ export function auditOpeningMatrixSeed(seed: number, candidate?: OpeningBalanceC
         item.slot === 'WEAPON' && expectedPurchases ? expectedPurchases - 1 : item.slot === 'BODY' && expectedPurchases ? 1 : 0
       ));
     const undead = save.combat!.participants.filter(p => p.role === 'UNDEAD' && save.inventory.resourcesByOwner[p.id].hp > 0).length;
-    const learned = save.progression.training?.learned.includes('NRA_HERO_BREAK') ?? false;
+    const learned = learnedHeroAbilities(save).includes('NRA_HERO_BREAK');
     const binding = { areaId: spec.areaId, boardVersion: spec.boardVersion, rulesetVersion: save.rules.rulesetVersion,
       speciesId: save.combat!.definition.speciesId, rank: save.combat!.definition.rank, depth: save.combat!.depth };
     function codec(state: typeof save, digest: string, retain: boolean) {

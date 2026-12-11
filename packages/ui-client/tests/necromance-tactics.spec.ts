@@ -125,17 +125,22 @@ test('three undead intent orders and form controls remain reachable at four port
 test('ordinary entry compares learned requirements and weapon values without writing or learning the form', async ({ page }) => {
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
-  await page.locator('nav [data-tab="prep"]').click();
+  await expect(page.locator('nav [data-tab="home"]')).toBeVisible();
   const before = await stored(page);
   expect(before.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
-  await openFacility(page, 'loadout');
-  await choice(page, '技の装着枠').selectOption('hero1');
-  await choice(page, '比較する技').selectOption('NRA_HERO_BREAK');
+  await openFacility(page, 'training');
+  await expect(page.locator('[data-skill-slot="1"]')).toContainText('縛魂の楔');
+  await expect(page.locator('[data-skill-slot="2"]')).toHaveAttribute('data-skill-slot-empty', 'true');
+  await expect(page.locator('[data-next-skill-level="2"]')).toContainText('誓いの突破');
+  await expect(page.locator('[data-next-slot-level="3"]')).toContainText('Lv.3');
+  await expect(page.locator('[data-learned-skill="NRA_BIND"]')).toContainText('拘束 小');
+  await expect(page.locator('[data-learned-skill="NRA_BIND"]')).toContainText('器用さをもとに');
+  await expect(page.locator('[data-learned-skill="NRA_BIND"]')).toContainText('速さ：ふつう');
+  await expect(page.locator('[data-prep-view="training"]')).not.toContainText('基礎 ');
+  await choice(page, '技の装着枠').selectOption('slot2');
   const equip = page.locator('[data-run="equip-slot"]');
   await expect(equip).toBeDisabled();
-  await expect(equip).toHaveAttribute('aria-description', '未習得。技と訓練で学べます。');
-  const comparison = NecromanceRules.calculateAbility('NRA_HERO_BREAK', before.progression, before.inventory.weapon.depth);
-  await expect(page.getByText(new RegExp('攻撃基礎 ' + comparison.rawPower + ' / ' + comparison.spCost + ' SP'))).toBeVisible();
+  await expect(equip).toHaveAttribute('aria-description', '変更する技を選ぶと確定できます。');
   await openFacility(page, 'weapon');
   await choice(page, '比較する武器深度').selectOption('2');
   await expect(page.getByText(new RegExp('武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(2) + ' / 本人攻撃 ' +

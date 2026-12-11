@@ -1,16 +1,18 @@
+import { hasNecromanceBattleRedesignStage2, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOption, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
+import type { NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules as Equipment, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
 import type { NecromanceCore, NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
-import { necromanceDeploymentLimit, actorStats, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, getNecromanceRegionClear, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
+import { necromanceDeploymentLimit, actorStats, equippedHeroAbilities, hasEquipmentStats, isFreeSlotLoadout, learnedHeroAbilities, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, getNecromanceRegionClear, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   projectNecromanceResults } from '@necromance/core-runtime';
-import type { Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
+import type { LegacyLoadout, Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,sceneryBanner} from './OpeningScenery.js';
 import { campaignMapRegion, departureRegions, departureTerrainMap, openingRegionId, worldTerrainMap } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
 import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
-import { abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
+import { abilityDescription, abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, explorationChoices, explorationKind, isDepartureDestination,
   openingAreaName, openingAreaProgress, openingArrival, openingReturnStops, recommendedExplorationChoice, objective, streetFootprint, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
@@ -27,7 +29,7 @@ import type {
 } from './components/index.js';
 
 export const navTabs = { home: '拠点', roster: '死霊', quests: '依頼', explore: '探索' } as const;
-export const tabs = { ...navTabs, prep: '拠点' } as const;
+export const tabs = { ...navTabs, prep: '拠点', tactics: '作戦' } as const;
 export type NavTab = keyof typeof navTabs;
 export type Tab = keyof typeof tabs;
 export type Selections = Record<string, string>;
@@ -54,6 +56,7 @@ function navIconSvg(id: Tab): string {
   switch (id) {
     case 'home':
       return `<svg class="nb-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V21H9V15H15V21H20V10L12 3L4 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7V10" stroke="currentColor" stroke-width="1.8"/></svg>`;
+    case 'tactics':
     case 'roster':
       return `<svg class="nb-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7.5 3 4 6.5 4 11C4 13.5 5.2 15.8 7 17.2V20H17V17.2C18.8 15.8 20 13.5 20 11C20 6.5 16.5 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="11" r="1.5" fill="currentColor"/><circle cx="15" cy="11" r="1.5" fill="currentColor"/><path d="M10 17V20M14 17V20" stroke="currentColor" stroke-width="1.6"/></svg>`;
     case 'prep':
@@ -112,9 +115,15 @@ function facilityGrid(save: NecromanceSave) {
     ? `${save.world.tick} tick${save.world.manualPause ? '（停止中）' : ''}`
     : '世界時計へ切替';
 
+  const stage2Skills = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
+  const skillLimit = necromanceSkillSlotLimit(save.progression.hero.level);
+  const equippedSkillCount = save.progression.training ? equippedHeroAbilities(save.progression.training.loadout).length : 0;
+  const skillDesc = stage2Skills
+    ? (equippedSkillCount < skillLimit ? `装着 ${equippedSkillCount}/${skillLimit} · 空き枠あり` : `装着 ${equippedSkillCount}/${skillLimit}`)
+    : '習得・装着';
   return `<div class="nc-facility-grid" aria-label="拠点の施設">
     ${facilityButton('equipment', '武具', equipDesc, equipLocked, '崩落街道を突破して帰還で解放')}
-    ${facilityButton('training', '技', '習得・装着')}
+    ${facilityButton('training', '技', skillDesc)}
     ${facilityButton('growth', '成長', `勇者 Lv.${save.progression.hero.level} / 死霊術 Lv.${save.progression.necromancy.level}`)}
     ${facilityButton('link', '死霊連結', `配分枠 ${Equipment.availableLinkPoints(save.progression.necromancy.level)}点`, !equipActive, '武具の解放で利用可能')}
     ${facilityButton('recovery', '回復', recoveryDesc)}
@@ -152,7 +161,7 @@ function rosterHud(save: NecromanceSave) {
         <div class="nb-hud-slot-art" aria-hidden="true">${undeadArtworkSvg(actor.origin.speciesId, 'deployed')}</div>
         <div class="nb-hud-slot-meta">
           <span class="nb-hud-slot-name">${esc(actor.name)}</span>
-          <span class="nb-hud-slot-sub">Lv.${actor.growth.level} / ${policyNames[actor.policy]}</span>
+          <span class="nb-hud-slot-sub">Lv.${actor.growth.level} / ${(hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '作戦リスト' : policyNames[actor.policy])}</span>
         </div>
       </div>`;
     }
@@ -192,9 +201,60 @@ function roster(save: NecromanceSave, values: Selections, button: Button) {
   return rosterPreparation(save,values,button);
 }
 
-function facilityNavigation(category: Facility, atHub: boolean) {
+function tacticsView(save: NecromanceSave, values: Selections, button: Button) {
+  const back = '<button type="button" data-tab="roster">死霊の編成</button>';
+  if (!canOpenTactics(save)) return back;
+  const units = save.ownership.ownedIds.map(id => [id, save.actors.undeadById[id].name] as const);
+  if (!units.length) return back + '<p>所持している死霊はまだいません。</p>';
+  const individualId = selected(units, values.tacticUnit);
+  const unit = save.actors.undeadById[individualId];
+  const signature = NecromanceRules.species(unit.origin.speciesId).abilityId;
+  const preset = necromanceTacticPreset(signature);
+  const rows = unit.tactics ?? preset;
+  const update = (id: string, label: string, rows: NecromanceTacticRow[]) =>
+    button(id, label, { kind: 'SET_UNDEAD_TACTICS', individualId, rows });
+  const skills = [signature, 'NRA_UNDEAD_GUARD'].map(id => [id, abilityName(id)] as const);
+  const list = rows.map((row, index) => {
+    const prefix = 'tacticRow-' + individualId + '-' + index;
+    const abilityId = selected(skills, values[prefix + '-skill'] ?? row.abilityId);
+    const option = necromanceTacticOption(abilityId)!;
+    const conditions = option.conditions.map(id => [id, necromanceUndeadTacticsRules.conditions[id]] as const);
+    const condition = selected(conditions, values[prefix + '-condition'] ?? row.condition) as NecromanceTacticCondition;
+    const edited = rows.map((item, position) => position === index ? { abilityId, condition } : item);
+    const move = (offset: number) => {
+      const reordered = [...rows];
+      [reordered[index], reordered[index + offset]] = [reordered[index + offset], reordered[index]];
+      return update('tactic-move-' + index + '-' + offset, offset < 0 ? '上へ' : '下へ', reordered);
+    };
+    return `<li><fieldset><legend>作戦 ${index + 1}</legend>
+      <label>技 ${choice(prefix + '-skill', '使う技', skills, abilityId)}</label>
+      <label>条件 ${choice(prefix + '-condition', '使う条件', conditions, condition)}</label>
+      <p>${esc(option.description)} 消費SP ${NecromanceRules.ability(abilityId).spCost}</p>
+      <div class="no-controls">
+        ${abilityId !== row.abilityId || condition !== row.condition ? update('tactic-edit-' + index, '変更を保存', edited) : ''}
+        ${index > 0 ? move(-1) : ''}
+        ${index + 1 < rows.length ? move(1) : ''}
+        ${update('tactic-remove-' + index, '削除', rows.filter((_, position) => position !== index))}
+      </div></fieldset></li>`;
+  }).join('');
+  return `<section class="nc-roster">
+    ${back}
+    <label>死霊 ${choice('tacticUnit', '作戦を編集する死霊', units, individualId)}</label>
+    <p>上の行から順に確認し、条件を満たして使える技を選びます。該当する行がなければ通常攻撃します。</p>
+    <ol>${list}</ol>
+    <div class="no-controls">
+      ${rows.length < necromanceUndeadTacticsRules.maxRows ? update('tactic-add', '行を追加', [...rows, ...preset]) : ''}
+      ${update('tactic-reset', '初期設定に戻す', preset)}
+    </div></section>`;
+}
+
+export function canOpenTactics(save: NecromanceSave) {
+  return hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) && atDepartureHub(save);
+}
+
+function facilityNavigation(category: Facility, atHub: boolean, stage2Skills = false) {
   if (category === 'directory') return '';
-  const nearby = category === 'training' ? facilityButton('loadout', '技の装着') :
+  const nearby = stage2Skills ? '' : category === 'training' ? facilityButton('loadout', '技の装着') :
     category === 'loadout' ? facilityButton('training', '技の習得') : '';
   const back = atHub
     ? '<button type="button" data-tab="home">拠点へ戻る</button>'
@@ -310,11 +370,81 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
         detail('比較　深度 ' + compared, '武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(compared) + ' / 本人攻撃 ' + NecromanceRules.heroStats(heroLevel, compared).atk) +
         '<p>深度別に武器の基準値と本人の攻撃を比べられます。</p>');
   }
+  const stage2Skills = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
+  if (stage2Skills && (category === 'training' || category === 'loadout')) {
+    const heroLevel = save.progression.hero.level;
+    const equipActive = hasEquipmentStats(save);
+    const slotLimit = necromanceSkillSlotLimit(heroLevel);
+    const equipped = equippedHeroAbilities(training.loadout);
+    const learnedAll = learnedHeroAbilities(save);
+    const equippableLearned = learnedAll.filter(id => !necromanceSkillRefreshRules.alwaysAvailable.includes(id));
+    const emptySlots = Math.max(0, slotLimit - equipped.length);
+    const nextSkills = necromanceNextSkillUnlocks(heroLevel);
+    const nextSlot = necromanceNextSkillSlotUnlock(heroLevel);
+    const describeSkill = (id: string) => {
+      const a = NecromanceRules.ability(id);
+      const tier = necromancePotencyTierLabel(a.effect, a.potencyBps);
+      const basis = necromanceSkillBasisLabel(a, equipActive);
+      const speed = necromanceSpeedLabel(a.nextWait);
+      return { name: abilityName(id), tier, basis, speed, sp: a.spCost, desc: abilityDescription(id) };
+    };
+    const slotOptions: Option[] = Array.from({ length: slotLimit }, (_, index) => ['slot' + (index + 1), '枠 ' + (index + 1)] as const);
+    const slot = selected(slotOptions, values.slot);
+    const slotIndex = Math.max(0, Number(slot.replace('slot', '')) - 1);
+    const current = equipped[slotIndex] ?? '';
+    const options: Option[] = [['', '空にする'], ...equippableLearned.map(id => [id, abilityName(id)] as const)];
+    const key = 'loadout-' + slot;
+    const candidate = selected(options, values[key] ?? current);
+    const slotsDraft: (string | null)[] = Array.from({ length: slotLimit }, (_, index) => equipped[index] ?? null);
+    slotsDraft[slotIndex] = candidate || null;
+    const nextLoadout: Loadout = { skills: slotsDraft.filter((id): id is string => Boolean(id)) };
+    const change = candidate === current ? '変更する技を選ぶと確定できます。' : undefined;
+    const formatCompare = (id: string) => {
+      if (!id) return '空き枠';
+      const d = describeSkill(id);
+      return `${d.name} / ${d.tier} / ${d.basis} / 速さ：${d.speed} / ${d.sp} SP`;
+    };
+    const slotListHtml = Array.from({ length: slotLimit }, (_, index) => {
+      const id = equipped[index];
+      if (!id) {
+        return `<li class="is-empty" data-skill-slot="${index + 1}" data-skill-slot-empty="true"><strong>枠 ${index + 1}</strong>：空き枠（未装着）</li>`;
+      }
+      const d = describeSkill(id);
+      return `<li data-skill-slot="${index + 1}"><strong>枠 ${index + 1}</strong>：${esc(d.name)}（${esc(d.tier)} · ${d.sp} SP）</li>`;
+    }).join('');
+    const learnedListHtml = [
+      ...necromanceSkillRefreshRules.alwaysAvailable.map(id => {
+        const d = describeSkill(id);
+        return `<li data-learned-skill="${esc(id)}"><strong>${esc(d.name)}</strong><span>常時使用可（枠外） · ${esc(d.tier)} · ${esc(d.basis)} · 速さ：${esc(d.speed)} · ${d.sp} SP</span><p>${esc(d.desc)}</p></li>`;
+      }),
+      ...equippableLearned.map(id => {
+        const d = describeSkill(id);
+        return `<li data-learned-skill="${esc(id)}"><strong>${esc(d.name)}${equipped.includes(id) ? '（装着中）' : ''}</strong><span>${esc(d.tier)} · ${esc(d.basis)} · 速さ：${esc(d.speed)} · ${d.sp} SP</span><p>${esc(d.desc)}</p></li>`;
+      }),
+    ].join('');
+    const previewHtml = (nextSkills
+      ? `<p data-next-skill-level="${nextSkills.level}">次は Lv.${nextSkills.level} で ${esc(nextSkills.abilityIds.map(abilityName).join('・'))} を覚える</p>`
+      : '<p data-next-skill-level="complete">覚えられる技はすべて習得済みです。</p>') +
+      (nextSlot ? `<p data-next-slot-level="${nextSlot.minLevel}">Lv.${nextSlot.minLevel} で枠が増える（${nextSlot.slots}枠）</p>` : '');
+    return panel(`<h2>装着枠（${equipped.length} / ${slotLimit}枠）</h2>` +
+        `<p>勇者 Lv.${heroLevel}。覚えた技から自由に選んで戦闘へ持ち込めます。</p>` +
+        (emptySlots > 0 ? `<p class="nc-skill-empty-notice" data-empty-slots="${emptySlots}">空き枠が ${emptySlots} つあります。</p>` : '') +
+        `<ul class="nc-skill-slots" aria-label="現在の装着枠">${slotListHtml}</ul>` +
+        controls(choice('slot', '技の装着枠', slotOptions, slot), choice(key, '装着する技', options, candidate)) +
+        detail('装着中', formatCompare(current)) + detail('候補', formatCompare(candidate)) +
+        detail('条件', noFee) +
+        controls(button('equip-slot', '装着を確定', { kind: 'PREPARE_TACTICS', loadout: nextLoadout, policies: {} }, change))) +
+      panel(`<h2>次の習得と枠の予告</h2>${previewHtml}`) +
+      panel(`<h2>覚えた技</h2><ul class="nc-learned-skills" aria-label="覚えた技の一覧">${learnedListHtml}</ul>`);
+  }
+  const legacyLoadout: LegacyLoadout = isFreeSlotLoadout(training.loadout)
+    ? { hero: [], necromancy: null, free: null }
+    : training.loadout;
   if (category === 'loadout') {
     const slots = [['hero1', '勇者枠 1'], ['hero2', '勇者枠 2'], ['necromancy', '死霊術枠'], ['free', '自由枠']] as const;
     const slot = selected(slots, values.slot);
-    const currentSlots = { hero1: training.loadout.hero[0], hero2: training.loadout.hero[1],
-      necromancy: training.loadout.necromancy, free: training.loadout.free };
+    const currentSlots = { hero1: legacyLoadout.hero[0], hero2: legacyLoadout.hero[1],
+      necromancy: legacyLoadout.necromancy, free: legacyLoadout.free };
     const current = currentSlots[slot as keyof typeof currentSlots];
     const catalog = [...new Set(['NRA_BIND', ...Object.values(necromanceLessons).flat()])];
     const options: Option[] = [['', '空にする'], ...catalog.filter(id => {
@@ -328,7 +458,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
       necromancy: next.necromancy, free: next.free };
     const change = candidate === (current ?? '') ? '比較する技を選ぶと確定できます。' :
       slot === 'hero2' && !currentSlots.hero1 ? '先に勇者枠 1 に装着してください。' :
-      candidate && !training.learned.includes(candidate) ? '未習得。技と訓練で学べます。' :
+      candidate && !learnedHeroAbilities(save).includes(candidate) ? '未習得。技と訓練で学べます。' :
       candidate && NecromanceRules.ability(candidate).requiredCore && NecromanceRules.ability(candidate).requiredCore !== save.progression.core ?
         '中核が異なります。編成で中核を変更してください。' : undefined;
     const describe = (id?: string | null) => {
@@ -347,18 +477,18 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     const lessonId = selected(lessonOptions, values.lesson) as keyof typeof necromanceLessons;
     const lessonAbilities = [...necromanceLessons[lessonId]];
     const lessonLabel = lessonOptions.find(([id]) => id === lessonId)![1];
-    const learned = lessonAbilities.every(id => training.learned.includes(id));
-    const isEquipped = lessonAbilities.every(id => training.loadout.hero.includes(id));
+    const learned = lessonAbilities.every(id => learnedHeroAbilities(save).includes(id));
+    const isEquipped = lessonAbilities.every(id => legacyLoadout.hero.includes(id));
     const learning = button('train-hero', lessonLabel + 'の技を学ぶ', { kind: 'TRAIN', lessonId },
       learned ? '習得済みです。' : undefined);
-    const equipping = lessonId === 'HERO' ? button('equip-hero', '習得した技を装着', { kind: 'PREPARE_TACTICS', policies: {}, loadout: { ...training.loadout, hero: lessonAbilities } },
+    const equipping = lessonId === 'HERO' ? button('equip-hero', '習得した技を装着', { kind: 'PREPARE_TACTICS', policies: {}, loadout: { ...legacyLoadout, hero: lessonAbilities } },
       isEquipped ? '装着済みです。' : !learned ? '先に勇者の技を習得してください。' : undefined) : '';
     return controls(choice('lesson', '訓練の種類', lessonOptions, lessonId)) + panel('<h2>' + lessonLabel + 'の技</h2>' + detail('成長', '勇者 Lv.' + save.progression.hero.level + ' / 死霊術 Lv.' + save.progression.necromancy.level) +
-      detail('習得対象', lessonAbilities.map(abilityName).join(' / ')) + detail('装着中', training.loadout.hero.map(abilityName).join(' / ') || '追加の勇者技なし') +
+      detail('習得対象', lessonAbilities.map(abilityName).join(' / ')) + detail('装着中', legacyLoadout.hero.map(abilityName).join(' / ') || '追加の勇者技なし') +
       detail('条件', noFee)) + '<div class="no-footer">' + controls(learning, equipping) + '</div>';
   }
   const current = save.progression.core, core = (values.core || current) as NecromanceCore;
-  const incompatible = [training.loadout.necromancy, training.loadout.free].some(id => {
+  const incompatible = !stage2Skills && [legacyLoadout.necromancy, legacyLoadout.free].some(id => {
     const required = id && NecromanceRules.ability(id).requiredCore;
     return required && required !== core;
   });
@@ -695,7 +825,7 @@ function quickRosterDock(save: NecromanceSave, selectedSlot?: string): string {
       return `<button type="button" class="nb-quick-slot nb-quick-undead ${isSelected ? 'is-selected' : ''}" data-quick-slot="${slotNum}" aria-label="死霊枠${slotNum}: ${esc(actor.name)}">
         <span class="nb-quick-role">枠${slotNum}</span>
         <span class="nb-quick-name">${esc(actor.name)}</span>
-        <span class="nb-quick-sub">Lv.${actor.growth.level} / ${policyNames[actor.policy]}</span>
+        <span class="nb-quick-sub">Lv.${actor.growth.level} / ${(hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '作戦リスト' : policyNames[actor.policy])}</span>
       </button>`;
     }
     return `<button type="button" class="nb-quick-slot nb-quick-empty ${isSelected ? 'is-selected' : ''}" data-quick-slot="${slotNum}" aria-label="死霊枠${slotNum}: 未出撃">
@@ -730,7 +860,7 @@ function quickSwapDrawer(save: NecromanceSave, selectedSlot: string): string {
       const art = `<div class="nb-quick-reserve-art" aria-hidden="true">${undeadArtworkSvg(other.origin.speciesId, isDispersed ? 'dispersed' : 'reserve')}</div>`;
       const meta = `<div class="nb-quick-reserve-meta">
         <span class="nb-quick-reserve-name">${esc(other.name)}</span>
-        <span class="nb-quick-reserve-sub">Lv.${other.growth.level} / ${policyNames[other.policy]}${isDispersed ? ' (離散中)' : ''}</span>
+        <span class="nb-quick-reserve-sub">Lv.${other.growth.level} / ${(hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '作戦リスト' : policyNames[other.policy])}${isDispersed ? ' (離散中)' : ''}</span>
       </div>`;
       const action = isDispersed ?
         `<button type="button" class="nb-quick-action-btn nb-quick-btn-reconstruct" data-quick-action="reconstruct" data-actor-id="${otherId}">再構成</button>` :
@@ -756,7 +886,7 @@ function expeditionParty(save:NecromanceSave) {
     const stats=actorStats(save,id), resource=save.inventory.resourcesByOwner[id];
     return {id,name:hero?save.identity.name:individual.name,
       detail:hero?'主人公 / 勇者 Lv.'+save.progression.hero.level+' / 死霊術 Lv.'+save.progression.necromancy.level:
-        individual.dispersedExpeditionId!==null?'離散中':policyNames[individual.policy]+' / Lv.'+individual.growth.level,
+        individual.dispersedExpeditionId!==null?'離散中':(hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '作戦リスト' : policyNames[individual.policy])+' / Lv.'+individual.growth.level,
       hp:resource.hp,maxHp:stats.maxHp,sp:resource.sp,maxSp:stats.maxSp};
   });
 }
@@ -992,7 +1122,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     <p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}${world?.contact ? ' · 携行薬 ' + world.contact.medicine + '個' : ''}</p>
     <p data-map-party>${party.length ? '出撃する死霊 ' + party.length + ' / ' + necromanceDeploymentLimit(save) + '体 · ' + party.map(unit => esc(unit.name)).join('、') : '主人公のみで出撃'}</p>
     ${weapon ? `<p data-map-weapon>主武器 ${esc(weapon.name)} +${weapon.plusLevel}</p>` : ''}
-    ${party.length ? `<details><summary>死霊の方針・HP・SP</summary><ul>${party.map(unit =>
+    ${party.length ? `<details><summary>死霊の${canOpenTactics(save) ? '作戦' : '方針'}・HP・SP</summary><ul>${party.map(unit =>
       `<li data-expedition-actor="${esc(unit.id)}">${esc(unit.name)} · ${esc(unit.detail)} · HP ${unit.hp}/${unit.maxHp} · SP ${unit.sp}/${unit.maxSp}</li>`).join('')}</ul></details>` : ''}
     ${equipment ? `<details><summary>装着中の武具5点</summary><ul>${NECROMANCE_EQUIPMENT_SLOTS.map(slot => {
       const item=equipment.items.find(item => item.id===equipment.equipped[slot])!;
@@ -1001,6 +1131,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     <div class="nc-map-preparation" aria-label="出発前の準備">
       <button type="button" data-map-preparation="prep">武具</button>
       <button type="button" data-map-preparation="roster">死霊の編成</button>
+      ${canOpenTactics(save) ? '<button type="button" data-tab="tactics">作戦</button>' : ''}
       <button type="button" data-map-preparation="growth">成長</button>
     </div>
   </section>`;
@@ -1157,9 +1288,14 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
 
   switch (tab) {
     case 'roster': {
-      content = roster(save, values, button);
+      content = (canOpenTactics(save) ? '<div class="nc-facility-nav"><button type="button" data-tab="tactics">作戦</button></div>' : '') +
+        roster(save, values, button);
       if (values.returnToMap && atDepartureHub(save)) primaryAction = { id: 'primary-back-to-map', label: 'マップへ戻る', tab: 'explore' };
       else if (values.prepReturnToResult) primaryAction = { id: 'primary-results', label: '冒険の成果へ戻る', tab: 'quests' };
+      break;
+    }
+    case 'tactics': {
+      content = tacticsView(save, values, button);
       break;
     }
     case 'prep': {
@@ -1297,7 +1433,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     : undefined;
   const showingJourney = Boolean(activeJourney);
   const showingInProgressJourney = activeJourney?.status === 'IN_PROGRESS';
-  const compactStageTitle = tab === 'roster' || choosingBody;
+  const compactStageTitle = (tab === 'roster' || tab === 'tactics') || choosingBody;
   const returnOnHome = tab === 'home' && atDepartureHub(save) && results.journeys.length > 0 && notice.startsWith('拠点へ帰還しました。');
   const visibleNotice = returnOnHome || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
   const bindingResult = tab === 'explore' && results.lastBattle ? bindingResultView(results.lastBattle, save) : '';
@@ -1322,8 +1458,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
       <header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'prep' || showingJourney || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
-        <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? (showingInProgressJourney ? '冒険の記録' : '帰還精算') : tab === 'roster' ? '死霊の編成' : tab === 'prep' ? facilityTitles[facility] : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
-        ${tab === 'prep' ? facilityNavigation(facility, atDepartureHub(save)) : ''}
+        <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? (showingInProgressJourney ? '冒険の記録' : '帰還精算') : tab === 'roster' ? '死霊の編成' : tab === 'tactics' ? '死霊の作戦' : tab === 'prep' ? (hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) && facility === 'loadout' ? '技' : facilityTitles[facility]) : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
+        ${tab === 'prep' ? facilityNavigation(facility, atDepartureHub(save), hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion)) : ''}
       </header>
       <div role="status" class="no-notice" ${visibleNotice ? '' : 'hidden'}>${esc(visibleNotice)}</div>
       ${bindingResult}

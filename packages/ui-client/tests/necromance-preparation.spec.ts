@@ -587,8 +587,12 @@ function buildOpeningFixture(worldId: string, rulesetVersion: string, upgradeTo?
   send({ kind: 'ACQUIRE', opportunityId: save.ownership.opportunities.find(o => o.choice === null)!.opportunityId, choice: 'ACQUIRE' });
   send({ kind: 'OPENING_MOVE', destinationId: 'D1_SAFE' });
   send({ kind: 'RECOVER' });
-  send({ kind: 'TRAIN', lessonId: 'HERO' });
-  send({ kind: 'PREPARE_TACTICS', policies: {}, loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null } });
+  if (save.progression.training && 'skills' in save.progression.training.loadout) {
+    send({ kind: 'PREPARE_TACTICS', policies: {}, loadout: { skills: ['NRA_HERO_BREAK', 'NRA_BIND'] } });
+  } else {
+    send({ kind: 'TRAIN', lessonId: 'HERO' });
+    send({ kind: 'PREPARE_TACTICS', policies: {}, loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null } });
+  }
   send({ kind: 'OPENING_MOVE', destinationId: 'D1_STREET' });
   send({ kind: 'OPENING_INVESTIGATE', investigationId: 'SURVEY_STREET' });
   send({ kind: 'OPENING_MOVE', destinationId: 'D1_GATE' });
