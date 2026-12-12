@@ -1,0 +1,199 @@
+# Boss measurement, parallelized with a seed-shard matrix.
+# Run from the Actions tab: paste a condition JSON (same shape as the local
+# measure CLI), pick a shard count, and read the merged result in the
+# run summary / merged-summary artifact.
+name: measure-boss
+
+on:
+  workflow_dispatch:
+    inputs:
+      condition_json:
+        description: 'Measurement condition JSON (seeds as {start, count})'
+        required: true
+        type: string
+      shards:
+        description: 'Parallel shards'
+        required: true
+        default: '8'
+        type: choice
+        options: ['1', '2', '4', '8', '16']
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - id: plan
+        env:
+          CONDITION_JSON: ${{ inputs.condition_json }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          node -e '
+            const c = JSON.parse(process.env.CONDITION_JSON);
+            const total = c.seeds && c.seeds.count;
+            if (!Number.isInteger(total) || total < 1) { console.error("condition.seeds.count required"); process.exit(1); }
+            const shards = Math.min(Number(process.env.SHARDS), total);
+            const matrix = JSON.stringify({ shard: Array.from({ length: shards }, (_, i) => i) });
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nshards=${shards}\n`);
+          '
+
+  measure:
+    needs: setup
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build measurement dependencies
+        run: |
+          npm run build -w @necromance/cardinal-engine
+          npm run build -w @necromance/core-runtime
+          npm run build -w @necromance/cardinal-mcp
+      - name: Write shard condition
+        env:
+          CONDITION_JSON: ${{ inputs.condition_json }}
+        run: |
+          cat > shard-condition.mjs <<'EOF_SHARD'
+          // Split a measurement condition's seed range for one shard.
+          // Usage: CONDITION_JSON='...' node shard-condition.mjs <shardIndex> <shardCount> <output.json>
+          import { writeFileSync } from 'node:fs';
+
+          const [index, count, outPath] = process.argv.slice(2);
+          const shard = Number(index), shards = Number(count);
+          const condition = JSON.parse(process.env.CONDITION_JSON);
+          const { start, count: total } = condition.seeds;
+          if (!Number.isInteger(start) || !Number.isInteger(total) || total < 1) {
+            console.error('condition.seeds must be {start, count}'); process.exit(1);
+          }
+          const base = Math.floor(total / shards), rest = total % shards;
+          const size = base + (shard < rest ? 1 : 0);
+          const offset = shard * base + Math.min(shard, rest);
+          if (size < 1) { console.error('empty shard'); process.exit(1); }
+          condition.seeds = { start: start + offset, count: size };
+          condition.outputDir = 'shard-out';
+          writeFileSync(outPath, JSON.stringify(condition, null, 2) + '\n');
+          console.log(`shard ${shard}/${shards}: seeds ${start + offset}..${start + offset + size - 1} (${size})`);
+          EOF_SHARD
+          node shard-condition.mjs ${{ matrix.shard }} ${{ needs.setup.outputs.shards }} shard-condition.json
+      - name: Measure
+        run: node scripts/measure-necromance-boss.mjs shard-condition.json --workers 4 --output-dir shard-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard-out
+          if-no-files-found: error
+
+  merge:
+    needs: [setup, measure]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+      - name: Merge shard results
+        run: |
+          cat > merge-shards.mjs <<'EOF_MERGE'
+          // Merge shard outputs of scripts/measure-necromance-boss.mjs into one summary.
+          // Usage: node merge-shards.mjs <dir-with-shard-subdirs> <output.json>
+          // Each shard subdir must contain summary.json and seeds.jsonl.
+          // Cells are recomputed from the per-seed rows, so medians match a single run.
+          import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const [root, outPath] = process.argv.slice(2);
+          if (!root || !outPath) { console.error('usage: merge-shards.mjs <dir> <output.json>'); process.exit(1); }
+
+          const shardDirs = readdirSync(root, { withFileTypes: true })
+            .filter(d => d.isDirectory() && existsSync(join(root, d.name, 'summary.json')))
+            .map(d => join(root, d.name)).sort();
+          if (!shardDirs.length) { console.error('no shard outputs found under ' + root); process.exit(1); }
+
+          const summaries = shardDirs.map(d => JSON.parse(readFileSync(join(d, 'summary.json'), 'utf8')));
+          const rows = shardDirs.flatMap(d =>
+            readFileSync(join(d, 'seeds.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)));
+          rows.sort((a, b) => a.seed - b.seed);
+
+          const first = summaries[0];
+          for (const s of summaries.slice(1)) {
+            if (JSON.stringify(s.target) !== JSON.stringify(first.target)
+              || JSON.stringify(s.version) !== JSON.stringify(first.version)
+              || JSON.stringify(s.tuning) !== JSON.stringify(first.tuning)) {
+              console.error('shard mismatch: target/version/tuning differ between shards'); process.exit(1);
+            }
+          }
+          const seeds = rows.map(r => r.seed);
+          if (new Set(seeds).size !== seeds.length) { console.error('duplicate seeds across shards'); process.exit(1); }
+
+          const dist = values => {
+            const o = [...values].sort((a, b) => a - b), n = o.length;
+            return { median: n ? (o[Math.floor((n - 1) / 2)] + o[Math.floor(n / 2)]) / 2 : null,
+                     p90: n ? o[Math.ceil(n * 0.9) - 1] : null };
+          };
+          const wilson = (wins, n) => {
+            if (!n) return null;
+            const p = wins / n, z = 1.96, den = 1 + z * z / n;
+            const center = (p + z * z / (2 * n)) / den;
+            const radius = z * Math.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / den;
+            return { method: 'Wilson', confidence: 0.95, lower: Math.max(0, center - radius), upper: Math.min(1, center + radius) };
+          };
+
+          const gears = first.route.gears, policies = first.policies;
+          const cells = [];
+          for (const gear of gears) {
+            const gearRows = rows.map(r => r.byGear[gear]);
+            const reachedRows = gearRows.filter(r => r.reached);
+            for (const policy of policies) {
+              const trials = reachedRows.map(r => r.byPolicy[policy]);
+              const count = outcome => trials.filter(t => t.outcome === outcome).length;
+              const wins = count('VICTORY'), n = reachedRows.length;
+              const ctb = dist(trials.map(t => t.ctb));
+              const dmg = dist(trials.map(t => (t.heroMaxHp ? t.heroDamage / t.heroMaxHp : 0)));
+              cells.push({
+                gear, policy, requested: rows.length, reached: n, unreached: rows.length - n,
+                wins, defeats: count('DEFEAT'), retreats: count('RETREAT'), aborts: count('ABORT'), errors: count('ERROR'),
+                winRate: n ? Number((wins / n).toFixed(4)) : null,
+                winRatePct: n ? `${(100 * wins / n).toFixed(1)}%` : 'N/A',
+                wilson95: wilson(wins, n),
+                ctbMedian: ctb.median, ctbP90: ctb.p90,
+                heroDamageRatioMedian: dmg.median !== null ? Number(dmg.median.toFixed(4)) : null,
+              });
+            }
+          }
+
+          const merged = {
+            schemaVersion: first.schemaVersion,
+            arrivalConstructionVersion: first.arrivalConstructionVersion,
+            tool: first.tool + ' (merged from ' + shardDirs.length + ' shards)',
+            version: first.version, target: first.target, route: first.route, tuning: first.tuning,
+            seeds: { count: rows.length, start: seeds[0], end: seeds[seeds.length - 1],
+                     contiguous: seeds.every((s, i) => i === 0 || s === seeds[i - 1] + 1) },
+            policies, cells,
+          };
+          writeFileSync(outPath, JSON.stringify(merged, null, 2) + '\n');
+          for (const c of cells) {
+            console.log(`${c.gear} / ${c.policy}: ${c.winRatePct} (${c.wins}/${c.reached}, unreached ${c.unreached})`);
+          }
+          EOF_MERGE
+          node merge-shards.mjs shards merged-summary.json | tee merge.log
+          {
+            echo '## Measurement result'
+            echo '```'
+            cat merge.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merged-summary
+          path: merged-summary.json
