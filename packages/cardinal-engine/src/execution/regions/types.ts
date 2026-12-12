@@ -158,8 +158,57 @@ export interface AreaDefinition {
   readonly growth: AreaGrowthDefinition;
 }
 
+export interface QuestRequiresDefinition {
+  readonly previousRequest?: string;
+  readonly afterAreaClear?: string;
+  readonly minSortie?: number;
+}
+
+export interface QuestTileDefinition {
+  readonly label: string;
+  readonly siteId: OpeningSiteId;
+  readonly row: number;
+  readonly x: number;
+  readonly next: readonly string[];
+}
+
+export interface QuestSupplyDefinition {
+  readonly item: 'REMNANT' | 'MEDICINE';
+  readonly quantity: number;
+}
+
+export interface QuestBattleRewardDefinition {
+  readonly first: number;
+  readonly repeat: number;
+}
+
+export interface QuestDefinition {
+  readonly id: string;
+  readonly kind: 'SIDEPATH' | 'ELITE_HUNT';
+  readonly title: string;
+  readonly areaId: string;
+  readonly areaBoardVersion: string;
+  readonly recommendedLevel: number;
+  readonly requires: QuestRequiresDefinition;
+  readonly entryFrom: string;
+  readonly tileId: string;
+  readonly tile: QuestTileDefinition;
+  readonly treasureTileId?: string;
+  readonly treasureTile?: QuestTileDefinition;
+  readonly supply?: QuestSupplyDefinition;
+  readonly sidePathEvent?: { readonly kind: 'QUIET'; readonly label: string };
+  readonly treasureEvent?: { readonly kind: 'SUPPLIES'; readonly label: string };
+  readonly encounter?: AreaEncounterDefinition;
+  readonly battleReward?: QuestBattleRewardDefinition;
+  readonly rewardXp: number;
+  readonly brief: string;
+  readonly objectiveText: string;
+  readonly completionText: string;
+}
+
 export interface RegisteredRegionEntry {
   readonly region: RegionDefinition;
   readonly areasById: Readonly<Record<string, AreaDefinition>>;
   readonly implementedAreaIds: readonly string[];
+  readonly quests: readonly QuestDefinition[];
 }

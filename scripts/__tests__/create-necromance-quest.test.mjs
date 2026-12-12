@@ -18,6 +18,11 @@ import {
   patchBoardRulesTs,
   patchGrowthRulesTs,
   proposeInitialCombat,
+  getAreaMetadata,
+  isDefinitionAreaId,
+  patchProvenanceRegistryJson,
+  patchRegionsIndexTs,
+  serializeDefinitionQuestJson,
   validateQuestInput,
 } from '../create-necromance-quest.mjs';
 
@@ -1012,5 +1017,142 @@ test('CLI create writes artifacts on valid input (registry-derived chain tail & 
     assert.equal(JSON.parse(auditQ2.stdout).valid, true);
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+
+test('definition-area metadata, Q8 zero-diff regeneration, validation, standard-state measure conditions, and dry-run integration', async () => {
+  const engine = await loadEngine();
+
+  // 1. Metadata from region registry (King's Capital legacy preserved)
+  const rtr01 = getAreaMetadata('RTR_MILITARY_ROAD_ENTRANCE', engine);
+  assert.equal(rtr01.isDefinitionArea, true);
+  assert.equal(rtr01.defaultProfile, 'STANDARD_AREA');
+  assert.equal(rtr01.regionDir, 'rusted-triumphal-road');
+  assert.equal(getAreaMetadata('RTR_SIEGE_ENGINE_HILL', engine).defaultProfile, 'MIDBOSS_AREA');
+  assert.equal(getAreaMetadata('RTR_TRIUMPHAL_GATE', engine).defaultProfile, 'REGION_BOSS_AREA');
+  assert.equal(isDefinitionAreaId('COLLAPSED_ROAD', engine), false);
+  assert.equal(isDefinitionAreaId('RTR_MILITARY_ROAD_ENTRANCE', engine), true);
+
+  // 2. Q8 audit & zero-diff CLI regeneration
+  const q8Path = resolve(REPO_ROOT, 'packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/quests/q08-blank-return-date.json');
+  const q8Raw = readFileSync(q8Path, 'utf8');
+  const q8Obj = JSON.parse(q8Raw);
+  const q8Audit = await validateQuestInput(q8Obj, { engine, allowExistingId: true, allowSameBoardVersion: true });
+  assert.equal(q8Audit.valid, true, JSON.stringify(q8Audit.diagnostics));
+  assert.equal(JSON.stringify(serializeDefinitionQuestJson(q8Obj), null, 2) + '\n', q8Raw);
+
+  // 3. Prototype definition-area ELITE_HUNT validation & rejection cases
+  const area02 = engine.getRegisteredRegionArea('RTR_TRIUMPHAL_GATE').area;
+  const nonTerminal = area02.tiles.find(t => t.role !== 'ENTRY' && t.role !== 'EXIT' && t.role !== 'BOSS');
+  const exitTile = area02.tiles.find(t => t.role === 'EXIT');
+  const ecoSpecies = area02.encounters.find(e => e.speciesId)?.speciesId ?? 'RUT_HOUND';
+  const protoQ9 = {
+    id: 'NBQ_RTR07_ELITE_PROTO_TEST',
+    kind: 'ELITE_HUNT',
+    title: '試作精鋭討伐',
+    areaId: area02.areaId,
+    areaBoardVersion: area02.boardVersion,
+    recommendedLevel: engine.getRegisteredRegionArea(area02.areaId).skeleton.entryLevel,
+    requires: { afterAreaClear: area02.areaId, minSortie: 2 },
+    entryFrom: nonTerminal.id,
+    tileId: 'rtr07_proto_elite_tile',
+    tile: {
+      label: '試作精鋭の巣',
+      siteId: nonTerminal.siteId,
+      row: nonTerminal.row + 1,
+      x: 10,
+      next: [exitTile.id],
+    },
+    encounter: {
+      id: 'NB_ENC_RTR07_PROTO_ELITE_TEST',
+      label: '試作の錆びた精鋭',
+      level: engine.getRegisteredRegionArea(area02.areaId).skeleton.entryLevel,
+      siteId: nonTerminal.siteId,
+      speciesId: ecoSpecies,
+      rank: 'ELITE',
+      origin: 'ECOLOGICAL_MONSTER',
+      eventId: null,
+      once: false,
+      requires: ['RTR_AREA_07_CLEARED'],
+      objective: 'DEFEAT',
+      hazard: 'NONE',
+      combat: { hpBps: 10000, attackBps: 10000, firstAttackWindup: true },
+    },
+    battleReward: { first: 140, repeat: 95 },
+    rewardXp: 80,
+    brief: '補給庫跡の奥に潜む精鋭個体を討伐する。',
+    objectiveText: '試作精鋭の巣へ向かい、精鋭個体を撃破する。',
+    completionText: '精鋭個体の討伐を確認した。',
+  };
+
+  const validRes = await validateQuestInput(protoQ9, { engine });
+  assert.equal(validRes.valid, true, JSON.stringify(validRes.diagnostics));
+  assert.equal(validRes.boardProfile, 'REGION_BOSS_AREA');
+  assert.ok(validRes.enemyPreview && validRes.enemyPreview.maxHp > 0);
+
+  // Reject missing battleReward
+  const noReward = structuredClone(protoQ9);
+  delete noReward.battleReward;
+  const noRewardRes = await validateQuestInput(noReward, { engine });
+  assert.equal(noRewardRes.valid, false);
+  assert.ok(noRewardRes.diagnostics.some(d => d.code === 'MISSING_REQUIRED_FIELD' && d.target === 'battleReward'));
+
+  // Reject tile ID collision with base area
+  const collide = structuredClone(protoQ9);
+  collide.tileId = nonTerminal.id;
+  const collideRes = await validateQuestInput(collide, { engine });
+  assert.equal(collideRes.valid, false);
+  assert.ok(collideRes.diagnostics.some(d => d.code === 'TILE_ID_REUSED'));
+
+  // Reject areaBoardVersion mismatch
+  const badVer = structuredClone(protoQ9);
+  badVer.areaBoardVersion = 'NB-AREA-BOARD-RTR07-9.0.0';
+  const badVerRes = await validateQuestInput(badVer, { engine });
+  assert.equal(badVerRes.valid, false);
+  assert.ok(badVerRes.diagnostics.some(d => d.code === 'BOARD_VERSION_MISMATCH'));
+
+  // 4. Standard-state measure conditions (route.mode = 'standard', no ELITE_REQUEST_SPECS)
+  const cond = buildMeasureConditions(protoQ9, engine);
+  assert.equal(cond.mode, 'standard');
+  assert.equal(cond.fixedCondition.route.mode, 'standard');
+  assert.equal(cond.fixedCondition.route.targetArea, area02.areaId);
+  assert.equal(cond.fixedCondition.ruleset, 'rtr-quests-full');
+  assert.equal(cond.newSeedsCondition.route.mode, 'standard');
+
+  // 5. Patch helpers for regions/index.ts & provenance registry
+  const regionsIdx = readFileSync(resolve(REPO_ROOT, 'packages/cardinal-engine/src/execution/regions/index.ts'), 'utf8');
+  const patchedIdx = patchRegionsIndexTs(regionsIdx, {
+    regionDir: 'rusted-triumphal-road',
+    questFileName: 'q14-proto-test.json',
+    importVarName: 'rtrQ14Json',
+  });
+  assert.ok(patchedIdx.includes("import rtrQ14Json from './rusted-triumphal-road/quests/q14-proto-test.json' with { type: 'json' };"));
+  assert.ok(patchedIdx.includes('rtrQ14Json]'));
+
+  const provRaw = readFileSync(resolve(REPO_ROOT, 'docs/specs/necromance_provenance_registry.json'), 'utf8');
+  const questRel = 'packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/quests/q14-proto-test.json';
+  const patchedProv = patchProvenanceRegistryJson(provRaw, questRel);
+  assert.ok(patchedProv.includes(questRel));
+
+  // 6. Dry-run integration targets quests/*.json + regions/index.ts + provenance registry
+  const tmpDir = mkdtempSync(join(tmpdir(), 'rtr-quest-cli-test-'));
+  try {
+    const tmpQuestPath = join(tmpDir, 'proto-q9.json');
+    writeFileSync(tmpQuestPath, JSON.stringify(protoQ9, null, 2) + '\n');
+    const dryRun = spawnSync(process.execPath, [CLI_PATH, '--integrate', tmpQuestPath, '--dry-run', '--json'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    });
+    assert.equal(dryRun.status, 0, dryRun.stderr || dryRun.stdout);
+    const dryJson = JSON.parse(dryRun.stdout);
+    assert.equal(dryJson.valid, true);
+    assert.equal(dryJson.dryRun, true);
+    assert.ok(dryJson.targetFiles.some(f => f.startsWith('packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/quests/')));
+    assert.ok(dryJson.targetFiles.includes('packages/cardinal-engine/src/execution/regions/index.ts'));
+    assert.ok(dryJson.targetFiles.includes('docs/specs/necromance_provenance_registry.json'));
+    assert.ok(!dryJson.targetFiles.some(f => f.includes('NecromanceOpeningBoardRules.ts')));
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
   }
 });

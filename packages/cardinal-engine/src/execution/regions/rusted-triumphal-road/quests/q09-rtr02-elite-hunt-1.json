@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_RTR02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "糧秣庫を塞ぐ大粘体",
+  "areaId": "RTR_SUPPLY_DEPOT_RUINS",
+  "areaBoardVersion": "NB-AREA-BOARD-RTR02-1.0.0",
+  "recommendedLevel": 10,
+  "requires": {
+    "previousRequest": "NBQ_RTR01_SIDEPATH_1"
+  },
+  "entryFrom": "rtr02_storehouse_door",
+  "tileId": "rtr02_quest_storeroom",
+  "tile": {
+    "label": "糧秣庫の裏口",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 72,
+    "next": [
+      "rtr02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_RTR02_QUEST_SLIME",
+    "label": "糧秣庫を塞ぐ大粘体",
+    "level": 10,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_SLIME",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 224000,
+      "attackBps": 46800,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 150,
+    "repeat": 0
+  },
+  "rewardXp": 100,
+  "brief": "兵站の跡の糧秣庫を塞ぐ粘体の核を討ち、貯蔵庫への道を開く。",
+  "objectiveText": "主計の机跡から糧秣庫の裏口へ入り、大粘体を撃破する。",
+  "completionText": "大粘体を討伐し、糧秣庫を塞いでいた粘液の塊を崩した。"
+}

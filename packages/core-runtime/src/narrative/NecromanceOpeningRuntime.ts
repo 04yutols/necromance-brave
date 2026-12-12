@@ -1,6 +1,6 @@
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
-import { hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
-import type { AreaDefinition } from '@necromance/cardinal-engine';
+import { hasNecromanceRtrQuestsFull, hasNecromanceRtrQuests, openingBalanceRtrQuestsFullDefinition, openingBalanceRtrQuestsDefinition, enabledDefinitionQuestIdsForVersion, getRegisteredRegionQuests, getRegisteredQuestByTile, getRegisteredQuestByEncounter, hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
+import type { AreaDefinition, QuestDefinition } from '@necromance/cardinal-engine';
 import { openingBalanceCandidateFor, type OpeningBalanceCandidate } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
   hasNecromanceCycleRewards, necromanceCycleRules, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion,
@@ -146,7 +146,7 @@ type BeginEncounter = (s: NecromanceSave, c: Command, op: Extract<Operation, { k
 const isLegacyPreMonsterVarietySave = (s: NecromanceSave) =>
   !hasNecromanceMonsterVarietyVersion(s.rules.rulesetVersion);
 const openingEncounterForSave = (s: NecromanceSave, definitionId: string) =>
-  isLegacyPreMonsterVarietySave(s) ? openingEncounterDefinitionForLegacy(definitionId) : resolveNecromanceEncounterDefinition(definitionId);
+  isLegacyPreMonsterVarietySave(s) ? openingEncounterDefinitionForLegacy(definitionId) : resolveNecromanceEncounterDefinition(definitionId, s.rules.rulesetVersion);
 
 function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, definitionId: string, allowGuardianRepeat = false) {
   const definition = openingEncounterForSave(s, definitionId);
@@ -246,8 +246,8 @@ const baselineOpeningEncounterCombatRules = (s: NecromanceSave, definitionId: st
   if (definitionId && isBellTowerMidbossEncounterId(definitionId)) {
     return BellTowerMidboss.encounter.combat;
   }
-  if (definitionId && isRegisteredDefinitionEncounterId(definitionId)) {
-    const { area, encounter } = getRegisteredDefinitionEncounter(definitionId)!;
+  if (definitionId && isRegisteredDefinitionEncounterId(definitionId, s.rules.rulesetVersion)) {
+    const { area, encounter } = getRegisteredDefinitionEncounter(definitionId, s.rules.rulesetVersion)!;
     if (!isDefinitionAreaEnabledForVersion(area.areaId, s.rules.rulesetVersion)) return undefined;
     const { hpBps = 10000, attackBps = 10000, ...pattern } = encounter.combat;
     return { hpBps, attackBps, ...pattern };
@@ -258,20 +258,22 @@ export function openingEncounterCombatRules(s: NecromanceSave, definitionId: str
   const baseline = baselineOpeningEncounterCombatRules(s, definitionId);
   const diff = openingBalanceCandidateFor(s)?.diff;
   const adopted = definitionId && hasNecromanceOpeningBalance(s.rules.rulesetVersion);
+  const isRtrQuestsFull = hasNecromanceRtrQuestsFull(s.rules.rulesetVersion);
+  const isRtrQuests = hasNecromanceRtrQuests(s.rules.rulesetVersion);
   const isRtrAreas0204 = hasNecromanceRustedTriumphalRoadAreas0204(s.rules.rulesetVersion);
   const isRtrArea01Tuning = hasNecromanceRustedTriumphalRoadArea01Tuning(s.rules.rulesetVersion);
   const isRtrStage1 = hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion);
   const isBattleRedesignStage2 = hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion);
   const isBattleRedesignStage1 = hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
   const eliteCombat = isBattleRedesignStage1 && definitionId
-    ? (isRtrAreas0204 ? openingBalanceRustedTriumphalRoadFullRegionDefinition : isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : openingBalanceBattleRedesignStage1Definition).eliteCombat[definitionId]
+    ? (isRtrQuestsFull ? openingBalanceRtrQuestsFullDefinition : isRtrQuests ? openingBalanceRtrQuestsDefinition : isRtrAreas0204 ? openingBalanceRustedTriumphalRoadFullRegionDefinition : isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : openingBalanceBattleRedesignStage1Definition).eliteCombat[definitionId]
     : undefined;
   if (eliteCombat) return { ...baseline, ...eliteCombat };
   const isEquipmentStage2 = hasNecromanceEquipmentStage2(s.rules.rulesetVersion);
   const isEquipmentStage1 = hasNecromanceEquipmentStage1(s.rules.rulesetVersion);
   const isRegionG = hasNecromanceRegionG(s.rules.rulesetVersion);
   const isRegionEf = hasNecromanceRegionEf(s.rules.rulesetVersion);
-  const balanceDef = isRtrAreas0204 ? openingBalanceRustedTriumphalRoadFullRegionDefinition : isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : isBattleRedesignStage1 ? openingBalanceBattleRedesignStage1Definition : isEquipmentStage2 ? openingBalanceEquipmentStage2Definition : isEquipmentStage1 ? openingBalanceEquipmentStage1Definition : isRegionG ? openingBalanceRegionGDefinition : isRegionEf ? openingBalanceRegionEfDefinition : openingBalanceDefinition;
+  const balanceDef = isRtrQuestsFull ? openingBalanceRtrQuestsFullDefinition : isRtrQuests ? openingBalanceRtrQuestsDefinition : isRtrAreas0204 ? openingBalanceRustedTriumphalRoadFullRegionDefinition : isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : isBattleRedesignStage1 ? openingBalanceBattleRedesignStage1Definition : isEquipmentStage2 ? openingBalanceEquipmentStage2Definition : isEquipmentStage1 ? openingBalanceEquipmentStage1Definition : isRegionG ? openingBalanceRegionGDefinition : isRegionEf ? openingBalanceRegionEfDefinition : openingBalanceDefinition;
   const finalHpBps = adopted ? balanceDef.bossHpBps[definitionId] : undefined;
   const finalAttackBps = adopted && 'bossAttackBps' in balanceDef ? balanceDef.bossAttackBps[definitionId] : undefined;
   const finalDefBps = adopted && 'bossDefBps' in balanceDef ? balanceDef.bossDefBps[definitionId] : undefined;
@@ -341,8 +343,8 @@ const requestByEncounter = new Map<string, OpeningBoardRequest>(
   openingBoardRequests.flatMap(request => 'encounter' in request ? [[request.encounter.id, request] as const] : []),
 );
 export type OpeningRequestTileKind = 'SIDEPATH' | 'TREASURE' | 'ELITE';
-function requestTileKindFor(tileId: string): OpeningRequestTileKind | undefined {
-  const req = requestByTile.get(tileId);
+function requestTileKindFor(tileId: string, rulesetVersion?: string): OpeningRequestTileKind | undefined {
+  const req = requestByTile.get(tileId) ?? getRegisteredQuestByTile(tileId, rulesetVersion);
   if (!req || !('kind' in req)) return undefined;
   if (req.kind === 'SIDEPATH') return tileId === req.treasureTileId ? 'TREASURE' : 'SIDEPATH';
   if (req.kind === 'ELITE_HUNT') return 'ELITE';
@@ -375,7 +377,7 @@ function grantOpeningRequestXp(s: NecromanceSave, c: Command, requestId: string,
   }
 }
 const parseBoardMajor = (boardVersion: string): number => {
-  const match = /^NB-AREA-BOARD-(\d+)\.0\.0$/.exec(boardVersion);
+  const match = /^NB-AREA-BOARD-(?:[A-Z0-9]+-)?(\d+)\.0\.0$/.exec(boardVersion);
   return match ? Number.parseInt(match[1], 10) : 1;
 };
 
@@ -778,7 +780,7 @@ export interface OpeningRequestView {
   readonly brief: string;
   readonly objectiveText: string;
   readonly completionText: string;
-  readonly areaId: OpeningAreaId;
+  readonly areaId: OpeningAreaId | (string & {});
   readonly areaLabel: string;
   readonly tileLabel: string;
   readonly approachLabel: string;
@@ -1068,6 +1070,105 @@ function requestChainFor(
   };
 }
 
+// minSortie is the sortie number from which the quest can be played
+// (design: "2周目以上" means playable on the second sortie). The sortie
+// counter increments when the entry tile is stepped on, so at base the
+// relevant number is the upcoming sortie, not the completed count.
+function definitionQuestSortieForAcceptance(
+  s: NecromanceSave,
+  history: OpeningBoardHistory,
+  areaId: string,
+): number {
+  const completedSorties = history.definitionAreas[areaId]?.sortie ?? 0;
+  const atBase = s.expedition.siteId === 'B0' && !s.campaign?.active;
+  return completedSorties + (atBase ? 1 : 0);
+}
+
+function evaluateDefinitionQuestState(
+  s: NecromanceSave,
+  history: OpeningBoardHistory,
+  quest: QuestDefinition,
+): { status: OpeningRequestStatus; unlockConditionText?: string } | undefined {
+  if (history.completed.has(quest.id)) return { status: 'COMPLETED' };
+  if (history.accepted.has(quest.id)) return { status: 'ACCEPTED' };
+  if (!isDefinitionAreaEnabledForVersion(quest.areaId, s.rules.rulesetVersion)) return undefined;
+  const areaEntry = getRegisteredRegionArea(quest.areaId);
+  if (!areaEntry || !isDefinitionRegionUnlocked(s, areaEntry.region.regionId)) return undefined;
+  const { previousRequest, afterAreaClear, minSortie } = quest.requires;
+  if (previousRequest && !history.completed.has(previousRequest)) return undefined;
+  if (afterAreaClear && !history.definitionAreas[afterAreaClear]?.returnedAfterClear) {
+    const clearAreaLabel = getRegisteredRegionArea(afterAreaClear)?.area.label ?? afterAreaClear;
+    return {
+      status: 'LOCKED',
+      unlockConditionText: `${clearAreaLabel}を突破して拠点へ帰ると受けられる`,
+    };
+  }
+  if (minSortie !== undefined) {
+    const remaining = minSortie - definitionQuestSortieForAcceptance(s, history, quest.areaId);
+    if (remaining > 0) {
+      return {
+        status: 'LOCKED',
+        unlockConditionText: `${areaEntry.area.label}をあと${remaining}周すると受けられる`,
+      };
+    }
+  }
+  return { status: 'AVAILABLE' };
+}
+
+function definitionQuestChainFor(
+  s: NecromanceSave,
+  history: OpeningBoardHistory,
+  quest: QuestDefinition,
+  regionQuests: readonly QuestDefinition[],
+): OpeningRequestChain | undefined {
+  const prevDef = quest.requires.previousRequest
+    ? regionQuests.find(q => q.id === quest.requires.previousRequest)
+    : undefined;
+  const rawNextDef = regionQuests.find(q => q.requires.previousRequest === quest.id);
+  const nextDef = rawNextDef && isDefinitionAreaEnabledForVersion(rawNextDef.areaId, s.rules.rulesetVersion)
+    ? rawNextDef
+    : undefined;
+  if (!prevDef && !nextDef) return undefined;
+
+  let previous: OpeningRequestChainLink | undefined;
+  if (prevDef) {
+    const prevEval = evaluateDefinitionQuestState(s, history, prevDef);
+    previous = {
+      id: prevDef.id,
+      title: prevDef.title,
+      status: prevEval?.status ?? 'HIDDEN',
+    };
+  }
+
+  let next: OpeningRequestChainLink | undefined;
+  if (nextDef) {
+    const nextEval = evaluateDefinitionQuestState(s, history, nextDef);
+    let unlockConditionText = nextEval?.unlockConditionText;
+    if (!nextEval) {
+      const nextAreaEntry = getRegisteredRegionArea(nextDef.areaId);
+      const nextAreaLabel = nextAreaEntry?.area.label ?? nextDef.areaId;
+      const remaining = nextDef.requires.minSortie !== undefined
+        ? nextDef.requires.minSortie - definitionQuestSortieForAcceptance(s, history, nextDef.areaId)
+        : 0;
+      unlockConditionText = remaining > 0
+        ? `${quest.title}を終え、${nextAreaLabel}をあと${remaining}周すると受けられる`
+        : `${quest.title}を終えると受けられる`;
+    }
+    next = {
+      id: nextDef.id,
+      title: nextDef.title,
+      status: nextEval?.status ?? 'HIDDEN',
+      ...(unlockConditionText ? { unlockConditionText } : {}),
+    };
+  }
+
+  return {
+    ...(previous ? { previous } : {}),
+    ...(next ? { next } : {}),
+    isChainEnd: Boolean(prevDef && !nextDef),
+  };
+}
+
 export function getNecromanceOpeningRequests(s: NecromanceSave): readonly OpeningRequestView[] {
   if (!hasNecromanceOpeningFlow(s)) return [];
   const history = openingBoardHistory(s);
@@ -1103,6 +1204,65 @@ export function getNecromanceOpeningRequests(s: NecromanceSave): readonly Openin
       ...(destinationAccess.unlockConditionText ? { destinationUnlockText: destinationAccess.unlockConditionText } : {}),
       ...(chain ? { chain } : {}),
     });
+  }
+  const allowedDefinitionQuestIds = enabledDefinitionQuestIdsForVersion(s.rules.rulesetVersion);
+  if (allowedDefinitionQuestIds.size > 0) {
+    for (const regionEntry of getRegisteredRegions()) {
+      const versionRegionQuests = regionEntry.quests.filter(q => allowedDefinitionQuestIds.has(q.id));
+      for (const quest of versionRegionQuests) {
+        const evaluated = evaluateDefinitionQuestState(s, history, quest);
+        if (!evaluated) continue;
+        const areaEntry = getRegisteredRegionArea(quest.areaId);
+        if (!areaEntry) continue;
+        const { region, skeleton, area } = areaEntry;
+        const approachLabel = area.tiles.find(t => t.id === quest.entryFrom)?.label ?? quest.entryFrom;
+        const areaStatus = getDefinitionRegionAreaStatus(s, region.regionId, area.areaId);
+        const prevAreaLabel = skeleton.requiresAreaClear
+          ? (getRegisteredRegionArea(skeleton.requiresAreaClear)?.area.label ?? skeleton.requiresAreaClear)
+          : undefined;
+        const destinationUnlockText = areaStatus.available
+          ? undefined
+          : prevAreaLabel
+            ? `${prevAreaLabel}を突破すると行ける`
+            : `${area.label}への道が開くと行ける`;
+        const enemy: OpeningRequestEnemy | undefined = quest.encounter ? (() => {
+          const speciesId = quest.encounter.speciesId ?? 'NRS_SHELL';
+          const speciesName = Foundation.species(speciesId).skeletonDefinition.nameJa;
+          return {
+            label: quest.encounter.label,
+            speciesId,
+            speciesName,
+            rank: quest.encounter.rank,
+            level: quest.encounter.level,
+          };
+        })() : undefined;
+        const chain = definitionQuestChainFor(s, history, quest, versionRegionQuests);
+        out.push({
+          id: quest.id,
+          kind: quest.kind,
+          title: quest.title,
+          brief: quest.brief,
+          objectiveText: quest.objectiveText,
+          completionText: quest.completionText,
+          areaId: quest.areaId,
+          areaLabel: area.label,
+          tileLabel: quest.tile.label,
+          approachLabel,
+          status: evaluated.status,
+          recommendedLevel: quest.recommendedLevel,
+          reward: {
+            xp: quest.rewardXp,
+            xpSource: 'COMPLETION',
+            ...(quest.supply ? { supply: { item: quest.supply.item, quantity: quest.supply.quantity } } : {}),
+          },
+          ...(enemy ? { enemy } : {}),
+          ...(evaluated.unlockConditionText ? { unlockConditionText: evaluated.unlockConditionText } : {}),
+          destinationAvailable: areaStatus.available,
+          ...(destinationUnlockText ? { destinationUnlockText } : {}),
+          ...(chain ? { chain } : {}),
+        });
+      }
+    }
   }
   return out;
 }
@@ -1375,9 +1535,24 @@ function isStandardTileUnlocked(
   if (cond.kind === 'CLUES') return heldClues.size >= cond.count;
   return true;
 }
-function activeStandardAreaRequests(rulesId: StandardAreaRules['id'], boardVersion: string, history?: OpeningBoardHistory) {
+function activeStandardAreaRequests(
+  rulesId: StandardAreaRules['id'],
+  boardVersion: string,
+  history?: OpeningBoardHistory,
+  rulesetVersion?: string,
+): readonly (OpeningBoardRequest | QuestDefinition)[] {
   if (!history) return [];
   const curMajor = parseBoardMajor(boardVersion);
+  if (isRegisteredDefinitionAreaId(rulesId)) {
+    if (!rulesetVersion) return [];
+    const areaPath = history.definitionAreas[rulesId]?.path ?? [];
+    return getRegisteredRegionQuests(undefined, rulesetVersion).filter(quest =>
+      quest.areaId === rulesId &&
+      curMajor >= parseBoardMajor(quest.areaBoardVersion) &&
+      history.accepted.has(quest.id) &&
+      (!history.completed.has(quest.id) || areaPath.includes(quest.tileId)),
+    );
+  }
   return openingBoardRequests.filter(request =>
     request.areaId === rulesId &&
     curMajor >= parseBoardMajor(request.boardVersion) &&
@@ -1386,15 +1561,16 @@ function activeStandardAreaRequests(rulesId: StandardAreaRules['id'], boardVersi
 }
 function effectiveStandardAreaTiles(
   rules: StandardAreaRules,
-  activeRequests: readonly OpeningBoardRequest[],
+  activeRequests: readonly (OpeningBoardRequest | QuestDefinition)[],
+  rulesetVersion?: string,
 ): StandardAreaTileMap {
   const activeRequestIds = new Set(activeRequests.map(req => req.id));
   const merged: Record<string, StandardAreaTile> = {};
   for (const [id, tile] of Object.entries(rules.tiles)) {
-    const reqForTile = requestByTile.get(id);
+    const reqForTile = requestByTile.get(id) ?? getRegisteredQuestByTile(id, rulesetVersion);
     if (reqForTile && !activeRequestIds.has(reqForTile.id)) continue;
     const filteredNext = tile.next.filter(nextId => {
-      const nextReq = requestByTile.get(nextId);
+      const nextReq = requestByTile.get(nextId) ?? getRegisteredQuestByTile(nextId, rulesetVersion);
       return !nextReq || activeRequestIds.has(nextReq.id);
     });
     const addedNext = activeRequests
@@ -1408,7 +1584,7 @@ function effectiveStandardAreaTiles(
     if (!Object.hasOwn(merged, req.tileId)) {
       merged[req.tileId] = req.tile as StandardAreaTile;
     }
-    if ('treasureTileId' in req && !Object.hasOwn(merged, req.treasureTileId)) {
+    if ('treasureTileId' in req && req.treasureTileId && req.treasureTile && !Object.hasOwn(merged, req.treasureTileId)) {
       merged[req.treasureTileId] = req.treasureTile as StandardAreaTile;
     }
   }
@@ -1584,7 +1760,11 @@ export function getNecromanceExecutionHallStatus(s: NecromanceSave) {
   };
 }
 
-function definitionAreaToStandardRules(area: AreaDefinition): StandardAreaRules {
+function definitionAreaToStandardRules(
+  area: AreaDefinition,
+  rulesetVersion?: string,
+  boardVersion: string = area.boardVersion,
+): StandardAreaRules {
   const tilesMap: Record<string, StandardAreaTile> = {};
   const eventsMap: Record<string, OpeningDistrictEvent> = {};
   const suppliesMap: Record<string, { readonly item: 'REMNANT' | 'MEDICINE'; readonly quantity: number }> = {};
@@ -1617,6 +1797,19 @@ function definitionAreaToStandardRules(area: AreaDefinition): StandardAreaRules 
   }
   for (const supply of area.supplies ?? []) {
     suppliesMap[supply.tileId] = { item: supply.item, quantity: supply.quantity };
+  }
+  if (rulesetVersion) {
+    const curMajor = parseBoardMajor(boardVersion);
+    for (const quest of getRegisteredRegionQuests(undefined, rulesetVersion)) {
+      if (quest.areaId !== area.areaId || curMajor < parseBoardMajor(quest.areaBoardVersion)) continue;
+      if (quest.kind === 'SIDEPATH' && quest.treasureTileId) {
+        if (quest.sidePathEvent) eventsMap[quest.tileId] = quest.sidePathEvent as OpeningDistrictEvent;
+        if (quest.treasureEvent) eventsMap[quest.treasureTileId] = quest.treasureEvent as OpeningDistrictEvent;
+        if (quest.supply) suppliesMap[quest.treasureTileId] = quest.supply;
+      } else if (quest.kind === 'ELITE_HUNT' && quest.encounter) {
+        eventsMap[quest.tileId] = { kind: 'BATTLE', encounterId: quest.encounter.id } as OpeningDistrictEvent;
+      }
+    }
   }
   return {
     id: area.areaId,
@@ -1740,8 +1933,8 @@ function enterStandardAreaTile(
   omitBoardVersionInPayload: boolean,
   history?: OpeningBoardHistory,
 ) {
-  const activeRequests = activeStandardAreaRequests(rules.id, boardVersion, history);
-  const allTiles = effectiveStandardAreaTiles(rules, activeRequests);
+  const activeRequests = activeStandardAreaRequests(rules.id, boardVersion, history, s.rules.rulesetVersion);
+  const allTiles = effectiveStandardAreaTiles(rules, activeRequests, s.rules.rulesetVersion);
   if (!available || !Object.hasOwn(allTiles, tileId)) fail('OPENING_BOARD_TILE_UNAVAILABLE');
   idle(s);
   const current = path.at(-1), id = tileId;
@@ -1772,7 +1965,7 @@ function enterStandardAreaTile(
         if (reward.item === 'REMNANT') s.inventory.wallet.researchRemnants += reward.quantity;
         emit(s, c, 'OPENING_BOARD_SUPPLY_FOUND', { tileId: id, quantity: reward.quantity, ownerId: s.identity.protagonistId, item: reward.item });
       }
-      const req = requestByTile.get(id);
+      const req = requestByTile.get(id) ?? getRegisteredQuestByTile(id, s.rules.rulesetVersion);
       if (req && 'treasureTileId' in req && id === req.treasureTileId && history && !history.completed.has(req.id)) {
         grantOpeningRequestXp(s, c, req.id, req.rewardXp);
         emit(s, c, 'OPENING_REQUEST_COMPLETED', {
@@ -1864,7 +2057,7 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     const boardVersion = areaHistory?.boardVersion ?? found.area.boardVersion;
     enterStandardAreaTile(
       s, c, beginEncounter, tileId,
-      definitionAreaToStandardRules(found.area), boardVersion, areaHistory?.path ?? [],
+      definitionAreaToStandardRules(found.area, s.rules.rulesetVersion, boardVersion), boardVersion, areaHistory?.path ?? [],
       areaHistory?.keys ?? new Set<string>(), areaHistory?.clues ?? new Set<string>(),
       hasDefinitionRegionCapability(s, found.region.regionId), false,
       history,
@@ -1979,8 +2172,8 @@ function projectStandardAreaBoard(
   previewTileId?: string,
   history?: OpeningBoardHistory,
 ) {
-  const activeRequests = activeStandardAreaRequests(rules.id, boardVersion, history);
-  const allTiles = effectiveStandardAreaTiles(rules, activeRequests);
+  const activeRequests = activeStandardAreaRequests(rules.id, boardVersion, history, s.rules.rulesetVersion);
+  const allTiles = effectiveStandardAreaTiles(rules, activeRequests, s.rules.rulesetVersion);
   const hasRow4Request = rules.id === 'OLD_SLUICE' && activeRequests.some(req => req.tile.row === 4);
   const current = areaHistory.path.at(-1);
   const blocked = s.combat && (s.combat.phase !== 'SETTLED' || s.combat.outcome === 'RETREAT') ||
@@ -1992,7 +2185,7 @@ function projectStandardAreaBoard(
   const remaining = new Set<string>(current ? [current] : []);
   for (const id of remaining) for (const neighbor of standardAreaBoardNext(rules, id, bossDefeated, heldKeys, heldClues, allTiles)) remaining.add(neighbor);
   const discovered = current ? rules.events[current] : undefined;
-  const currentRequest = current ? requestByTile.get(current) : undefined;
+  const currentRequest = current ? (requestByTile.get(current) ?? getRegisteredQuestByTile(current, s.rules.rulesetVersion)) : undefined;
   const arrival = areaHistory.arrival;
   const supply = discovered?.kind === 'SUPPLIES' ? s.events.outbox.find(e => e.causeCommandId === arrival?.causeCommandId && e.kind === 'OPENING_BOARD_SUPPLY_FOUND') : undefined;
   const treatment = discovered?.kind === 'RECOVERY' ? s.events.outbox.find(e => e.causeCommandId === arrival?.causeCommandId && e.kind === 'OPENING_BOARD_TREATED') : undefined;
@@ -2028,8 +2221,8 @@ function projectStandardAreaBoard(
     tiles: Object.entries(allTiles).map(([id, tile]) => {
       const event = rules.events[id];
       const explored = areaHistory.visited.has(id);
-      const isRequest = requestByTile.has(id);
-      const requestKind = requestTileKindFor(id);
+      const isRequest = requestByTile.has(id) || Boolean(getRegisteredQuestByTile(id, s.rules.rulesetVersion));
+      const requestKind = requestTileKindFor(id, s.rules.rulesetVersion);
       const pickupItem = (explored || requestKind === 'TREASURE') ? rules.supplies[id]?.item : undefined;
       const locked = !isStandardTileUnlocked(tile, heldKeys, heldClues);
       const tileNext = id === rules.bossTileId && bossDefeated ? [rules.exitTileId] : [...tile.next];
@@ -2079,7 +2272,7 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
     const boardVersion = areaHistory?.boardVersion ?? found.area.boardVersion;
     return projectStandardAreaBoard(
       s,
-      definitionAreaToStandardRules(found.area),
+      definitionAreaToStandardRules(found.area, s.rules.rulesetVersion, boardVersion),
       boardVersion,
       areaHistory ?? {
         sortie: 0, path: [], visited: new Set<string>(), arrival: undefined, cleared: false,
@@ -2366,7 +2559,7 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
           (value): value is string => value === defArea.area.boardVersion,
         );
         if (defArea.area.requiresFact) requireFacts(s, [defArea.area.requiresFact]);
-        const rules = definitionAreaToStandardRules(defArea.area);
+        const rules = definitionAreaToStandardRules(defArea.area, s.rules.rulesetVersion, boardVersion);
         enter(s, c, rules.entrySiteId);
         emit(s, c, 'OPENING_BOARD_ENTERED', {
           areaId: rules.id,
@@ -2432,7 +2625,7 @@ export function openingBodyEligible(s: NecromanceSave) {
   const encounter = s.story!.encounters[s.combat!.encounterId]; if (!encounter) return fail('UNQUALIFIED_OPENING_ENCOUNTER');
   const definition = isLegacyPreMonsterVarietySave(s)
     ? openingEncounterDefinitionForLegacy(encounter.definitionId)
-    : resolveNecromanceEncounterDefinition(encounter.definitionId);
+    : resolveNecromanceEncounterDefinition(encounter.definitionId, s.rules.rulesetVersion);
   return s.combat?.control?.objective !== 'RESCUE' && definition.origin === 'ECOLOGICAL_MONSTER' && enemyTargetFromEncounterRef(definition).kind === 'SPECIES';
 }
 export function observeOpeningOperation(s: NecromanceSave, c: Command) {
@@ -2446,7 +2639,7 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
   const encounter = story.encounters[story.activeEncounterId];
   const definition = isLegacyPreMonsterVarietySave(s)
     ? openingEncounterDefinitionForLegacy(encounter.definitionId)
-    : resolveNecromanceEncounterDefinition(encounter.definitionId);
+    : resolveNecromanceEncounterDefinition(encounter.definitionId, s.rules.rulesetVersion);
   if (b.encounterId !== story.activeEncounterId || !b.outcome) fail('OPENING_ENCOUNTER_MISMATCH');
   encounter.outcome = b.outcome; encounter.resultId = stableId(b.outcome === 'VICTORY' ? 'victory' : 'encounter_outcome', b.encounterId);
   encounter.opportunityId = s.ownership.opportunities.find(o => o.encounterId === b.encounterId)?.opportunityId ?? null;
@@ -2525,7 +2718,7 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
         emit(s, c, 'OPENING_AREA_CLEARED', { areaId: activeAreaDef.areaId, causeResultId: encounter.resultId, ownerId: s.identity.protagonistId });
       }
     }
-    const request = requestByEncounter.get(definition.id);
+    const request = requestByEncounter.get(definition.id) ?? getRegisteredQuestByEncounter(definition.id, s.rules.rulesetVersion)?.quest;
     if (request) {
       if ('rewardXp' in request && !boardHistory.completed.has(request.id)) {
         grantOpeningRequestXp(s, c, request.id, request.rewardXp);
@@ -2535,7 +2728,7 @@ export function observeOpeningOperation(s: NecromanceSave, c: Command) {
       });
     }
   } else if (b.outcome === 'DEFEAT') {
-    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id) || isBellTowerRuinsEncounterId(definition.id) || isCollapsedBarracksEncounterId(definition.id) || isInnerOssuaryEncounterId(definition.id) || isExecutionHallEncounterId(definition.id) || isBellTowerMidbossEncounterId(definition.id) || isRegisteredDefinitionEncounterId(definition.id);
+    const inStandardArea = isOldSluiceEncounterId(definition.id) || isOldTownGuardhouseEncounterId(definition.id) || isBellTowerRuinsEncounterId(definition.id) || isCollapsedBarracksEncounterId(definition.id) || isInnerOssuaryEncounterId(definition.id) || isExecutionHallEncounterId(definition.id) || isBellTowerMidbossEncounterId(definition.id) || isRegisteredDefinitionEncounterId(definition.id, s.rules.rulesetVersion);
     s.expedition.siteId = !inStandardArea && s.expedition.registeredSafeSiteIds!.includes('D1_SAFE') ? 'D1_SAFE' : 'B0';
     emit(s, c, 'ROUTE_RETREATED', { ownerId: s.identity.protagonistId, destinationId: s.expedition.siteId, causeResultId: encounter.resultId });
   }

@@ -1,4 +1,7 @@
-import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+import {
+  NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
+  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
@@ -12,7 +15,7 @@ import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceO
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
-import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
+import { abilityName, bindBattleTimelinePreview, restoreFocusWithoutTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
@@ -431,7 +434,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       roster.querySelector<HTMLElement>('[data-select="rosterCategory"]');
   }
   const allocationFallback = focusId === 'allocate-link' ? root.querySelector<HTMLElement>('[data-select="linkPreset"]') : null;
-  if (preserveFocus) (replacement ?? rosterFallback ?? allocationFallback ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+  if (preserveFocus) restoreFocusWithoutTimelinePreview(root, replacement ?? rosterFallback ?? allocationFallback ?? root.querySelector<HTMLElement>('h1'), { preventScroll: true });
 }
 
 function paintBattleTarget(id: string, candidates: readonly string[]) {
@@ -463,7 +466,7 @@ function refreshBattleControls(focusSelector?: string, resetScroll = false) {
     const stage = battle.closest('[data-opening-stage]');
     if (stage) stage.scrollTop = 0;
   }
-  if (focusSelector) controls.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+  if (focusSelector) restoreFocusWithoutTimelinePreview(root, controls.querySelector<HTMLElement>(focusSelector), { preventScroll: true });
 }
 
 function closeBattleControls() {
@@ -481,6 +484,12 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
+  if (version === NECROMANCE_OPENING_RTR_QUESTS_VERSION) return NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION;
+  if (version === NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION) return NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION;
+  if (version === NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION) return NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION;
+  if (version === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION) return NECROMANCE_OPENING_RTR_QUESTS_VERSION;
+  if (version === NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION) return NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION;
+  if (version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION) return NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION;
   if (version === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION) return NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION;
   if (version === NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION) return NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION;
   if (version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION) return NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION;
