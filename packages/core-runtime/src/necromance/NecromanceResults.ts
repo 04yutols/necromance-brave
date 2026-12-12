@@ -1,5 +1,7 @@
 import {
   NecromanceOpeningRules,
+  getRegisteredQuest,
+  hasNecromanceRtrQuests,
   isRegisteredDefinitionBossEncounterId,
   necromanceBellTowerMidbossRules,
   necromanceCollapsedBarracksAreaRules,
@@ -160,8 +162,13 @@ export class NecromanceResultsProjector {
     let boardRemnants = 0, boardCol = 0;
     for (const event of events) {
       if (event.kind === 'OPENING_REQUEST_COMPLETED') {
-        const request = openingBoardRequests.find(candidate => candidate.id === event.payload.requestId);
-        if (request) (journey.completedRequests ??= []).push(request.title);
+        const requestId = typeof event.payload.requestId === 'string' ? event.payload.requestId : '';
+        const request = openingBoardRequests.find(candidate => candidate.id === requestId);
+        // Definition quests (Q8 onward) are not in openingBoardRequests; resolve
+        // their title from the registry when the applied version enables them.
+        const title = request?.title
+          ?? getRegisteredQuest(requestId, after.rules.rulesetVersion)?.quest.title;
+        if (title) (journey.completedRequests ??= []).push(title);
       } else if (event.kind === 'OPENING_AREA_CLEARED') {
         journey.areaCleared = true;
         journey.bossDefeated = true;

@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_RTR04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "暴走する試射台",
+  "areaId": "RTR_SIEGE_ENGINE_HILL",
+  "areaBoardVersion": "NB-AREA-BOARD-RTR04-1.0.0",
+  "recommendedLevel": 12,
+  "requires": {
+    "previousRequest": "NBQ_RTR03_SIDEPATH_1"
+  },
+  "entryFrom": "rtr04_upper_earthwork",
+  "tileId": "rtr04_quest_test_range",
+  "tile": {
+    "label": "試射台の射線",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 70,
+    "next": [
+      "rtr04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_RTR04_QUEST_SKELETON",
+    "label": "試射を止めぬ骸骨工兵",
+    "level": 12,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_SKELETON",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 180000,
+      "attackBps": 29000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 170,
+    "repeat": 0
+  },
+  "rewardXp": 100,
+  "brief": "攻城兵器の丘で試射を繰り返す投石機の守り手を討ち、射線を止める。",
+  "objectiveText": "砲弾の積まれた分岐から試射台の射線へ入り、骸骨工兵を撃破する。",
+  "completionText": "試射台の守り手を討伐し、暴走する試射を止めた。"
+}

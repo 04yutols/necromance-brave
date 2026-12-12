@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION,
+  NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
@@ -11,26 +15,47 @@ import {
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_LATEST_EXECUTION_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_REGION_COMPLETION_VERSION,
+  NecromanceEquipmentRules,
   getRegisteredRegion,
+  necromanceBarracksHuntRules as Hunt,
+  necromanceBellTowerRuinsAreaRules as BellTower,
+  necromanceCollapsedBarracksAreaRules as Barracks,
+  necromanceExecutionHallAreaRules as ExecutionHall,
+  necromanceInnerOssuaryAreaRules as Ossuary,
+  necromanceOldSluiceAreaRules as Sluice,
+  necromanceOldTownGuardhouseAreaRules as Guardhouse,
+  necromanceOpeningRequestRules as Rescue,
   openingBalanceRustedTriumphalRoadArea01TuningDefinition,
   openingBalanceRustedTriumphalRoadFullRegionDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
+  openingBalanceRtrQuestsDefinition,
+  openingBalanceRtrQuestsFullDefinition,
 } from '@necromance/cardinal-engine';
 import {
+  abilityUnavailable,
+  actorStats,
   applyNecromanceCommand,
   createNecromanceGame,
   decodeNecromanceSave,
+  encodeNecromanceSave,
   getDefinitionRegionAreaStatus,
   getNecromanceOpeningBoard,
+  getNecromanceOpeningRequests,
   isDefinitionRegionUnlocked,
   necromanceDeploymentLimit,
   necromanceEffectiveLevelCap,
+  getNecromanceExecutionHallStatus,
+  getNecromanceInnerOssuaryStatus,
   openingEncounterCombatRules,
+  openingShopCappedRebuildCost,
   projectNecromanceResults,
+  projectNecromanceWorld,
 } from '../index.js';
 import type { NecromanceSave, Operation } from '../index.js';
 
@@ -77,11 +102,52 @@ function makeRunner(initialSave: NecromanceSave) {
     }
     return s;
   };
+  // Reactive policy (bind/guard the telegraphed intent once, otherwise break),
+  // mirroring the measurement route policy for legitimate-history playthroughs.
+  const finishBattle = () => {
+    let actions = 0;
+    let respondedTo: string | undefined;
+    while (s.combat && s.combat.phase !== 'SETTLED') {
+      assert.ok(++actions < 10000, 'combat exceeded step guard');
+      const b = s.combat;
+      const hero = s.identity.protagonistId;
+      const enemy = b.participants.find(participant => participant.role === 'ENEMY')!;
+      const intent = b.control?.enemyIntent;
+      const loadout = s.progression.training?.loadout;
+      const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
+      const legal = (abilityId: string, targetId: string = enemy.id) =>
+        equipped.includes(abilityId) && !abilityUnavailable(s, hero, abilityId, targetId);
+      let abilityId = 'NRA_HERO_ATTACK';
+      let targetId = enemy.id;
+      if (intent && intent.resolveAt >= b.count) {
+        const key = JSON.stringify(intent);
+        if (key !== respondedTo) {
+          if (b.count >= (b.control?.interruptImmuneUntil ?? 0) && legal('NRA_BIND')) {
+            abilityId = 'NRA_BIND';
+            respondedTo = key;
+          } else if (legal('NRA_HERO_GUARD', intent.targetId)
+            && !b.control?.effects.some(effect => effect.kind === 'GUARD' && effect.targetId === intent.targetId)) {
+            abilityId = 'NRA_HERO_GUARD';
+            targetId = intent.targetId;
+            respondedTo = key;
+          }
+        }
+      }
+      if (abilityId === 'NRA_HERO_ATTACK' && legal('NRA_HERO_BREAK')) abilityId = 'NRA_HERO_BREAK';
+      send(b.phase === 'AUTO_PENDING'
+        ? { kind: 'ADVANCE' }
+        : { kind: 'ACT_TACTICAL', abilityId, targetId, directive: null, policyChanges: {} });
+    }
+    assert.equal(s.combat?.outcome, 'VICTORY', 'expected combat victory');
+    return s;
+  };
   return {
     get s() { return s; },
     set s(next: NecromanceSave) { s = next; },
     send,
     winCombat,
+    finishBattle,
+    move: (destinationId: string) => send({ kind: 'OPENING_MOVE', destinationId }),
   };
 }
 
@@ -167,13 +233,14 @@ function refillTestPartyResources(save: NecromanceSave) {
   }
 }
 
-test('new save flow, version upgrade chain, and equipment unlock work on 1.24.0 / 1.28.0 / 1.17.0 and 1.23.0 / 1.27.0 / 1.16.0', () => {
+test('new save flow, version upgrade chain, and equipment unlock work on 1.26.0 / 1.30.0 / 1.19.0 and 1.23.0 / 1.27.0 / 1.16.0', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION);
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  // Automatically transitioned to campaign 1.28.0 after NBO_RETURN
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION);
-  // Upgrade to equipment 1.17.0 (same flow as UI enable-equipment button)
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION });
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION);
+  // Automatically transitioned to campaign 1.30.0 after NBO_RETURN
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
+  // Upgrade to equipment 1.19.0 (same flow as UI enable-equipment button)
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -609,4 +676,404 @@ test('late protagonist skills equip at their own thresholds and execute against 
   assert.throws(() => use(counter, undead.id), /INVALID_TARGET/);
   use(counter, enemy.id);
   assert.ok(r.s.events.outbox.some(event => event.kind === 'ACTION_RESOLVED' && event.payload.abilityId === counter && event.payload.spCost === 14));
+});
+
+test('RTR_QUESTS stage 1: Q8 lifecycle (locked -> available right after Area 01 first clear & return -> accept -> overlay -> complete with 1-time reward)', () => {
+  // Older FULL_REGION version does not expose Q8
+  const rOld = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, 'RTR_Q8_OLD');
+  rOld.s = grantFallenCapitalClear(rOld.s);
+  assert.equal(getNecromanceOpeningRequests(rOld.s).some(q => q.id === 'NBQ_RTR01_SIDEPATH_1'), false);
+  assert.throws(() => rOld.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: 'NBQ_RTR01_SIDEPATH_1' }), /OPENING_REQUEST_UNAVAILABLE/);
+
+  // New RTR_QUESTS version
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_VERSION, 'RTR_Q8_FLOW');
+  const legacyCountBefore = getNecromanceOpeningRequests(r.s).filter(q => q.areaId === 'COLLAPSED_ROAD' || q.areaId === 'OLD_SLUICE' || q.areaId === 'OLD_TOWN_GUARDHOUSE' || q.areaId === 'BELL_TOWER_RUINS').length;
+  // Only requests whose board version has been seen are listed; at this
+  // progress (collapsed road cleared) three legacy requests are visible.
+  assert.equal(legacyCountBefore, 3, 'legacy Wangdu requests visible at this progress remain present');
+
+  // Before Fallen Capital clear, Q8 is not visible yet
+  assert.equal(getNecromanceOpeningRequests(r.s).some(q => q.id === 'NBQ_RTR01_SIDEPATH_1'), false);
+
+  // After Fallen Capital clear, Q8 is LOCKED until Area 01 first clear + return
+  r.s = boostHeroForTest(grantFallenCapitalClear(r.s), 9);
+  const q8Locked1 = getNecromanceOpeningRequests(r.s).find(q => q.id === 'NBQ_RTR01_SIDEPATH_1');
+  assert.equal(q8Locked1?.status, 'LOCKED');
+  assert.throws(() => r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: 'NBQ_RTR01_SIDEPATH_1' }), /OPENING_REQUEST_UNAVAILABLE/);
+
+  // Sortie 1: clear Area 01 and return
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+  for (const step of ['rtr01_milepost', 'rtr01_vanguard', 'rtr01_banner_post', 'rtr01_armored_lane', 'rtr01_milestone_tally', 'rtr01_gate_approach', 'rtr01_boss']) {
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: step });
+    r.winCombat();
+  }
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_exit' });
+
+  // Design: minSortie 2 means playable from the second sortie, so Q8 is
+  // AVAILABLE immediately after the first boss clear and return.
+  const q8Available = getNecromanceOpeningRequests(r.s).find(q => q.id === 'NBQ_RTR01_SIDEPATH_1');
+  assert.equal(q8Available?.status, 'AVAILABLE');
+  assert.equal(q8Available?.reward.xp, 60);
+  assert.deepEqual(q8Available?.reward.supply, { item: 'MEDICINE', quantity: 1 });
+
+  // Accept Q8 before the second sortie
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: 'NBQ_RTR01_SIDEPATH_1' });
+  assert.equal(getNecromanceOpeningRequests(r.s).find(q => q.id === 'NBQ_RTR01_SIDEPATH_1')?.status, 'ACCEPTED');
+
+  // Sortie 2: overlay tiles appear on Area 01 board
+  refillTestPartyResources(r.s);
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+  const boardWithQuest = getNecromanceOpeningBoard(r.s)!;
+  const messengerTile = boardWithQuest.tiles.find(t => t.id === 'rtr01_side_messenger');
+  const dispatchTile = boardWithQuest.tiles.find(t => t.id === 'rtr01_side_dispatch');
+  assert.equal(messengerTile?.request, true);
+  assert.equal(messengerTile?.requestKind, 'SIDEPATH');
+  assert.equal(dispatchTile?.request, true);
+  assert.equal(dispatchTile?.requestKind, 'TREASURE');
+  assert.equal(dispatchTile?.pickupItem, 'MEDICINE');
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_milepost' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_wagon_side' });
+  assert.ok(getNecromanceOpeningBoard(r.s)!.next.includes('rtr01_side_messenger'));
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_side_messenger' });
+  assert.ok(getNecromanceOpeningBoard(r.s)!.next.includes('rtr01_side_dispatch'));
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_side_dispatch' });
+  const completedBoard = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(completedBoard.supplies, true);
+  assert.deepEqual(completedBoard.pickup, { item: 'MEDICINE', quantity: 1 });
+  assert.ok(completedBoard.next.includes('rtr01_exit'));
+
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_exit' });
+  assert.equal(getNecromanceOpeningRequests(r.s).find(q => q.id === 'NBQ_RTR01_SIDEPATH_1')?.status, 'COMPLETED');
+  assert.equal(r.s.events.outbox.filter(e => e.kind === 'OPENING_REQUEST_COMPLETED' && e.payload.requestId === 'NBQ_RTR01_SIDEPATH_1').length, 1);
+
+  // The return settlement journey title is asserted in the legitimate-history
+  // replay test below (projectNecromanceResults replays commands, so it cannot
+  // run on this directly mutated save).
+
+  // Completed definition quests cannot be accepted again.
+  assert.throws(() => r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: 'NBQ_RTR01_SIDEPATH_1' }), /OPENING_REQUEST_UNAVAILABLE/);
+
+  // Sortie 3: quest tiles are no longer overlaid after completion, and the
+  // supply / XP rewards stay granted exactly once.
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+  const boardAfter = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(boardAfter.tiles.some(t => t.id === 'rtr01_side_messenger' || t.id === 'rtr01_side_dispatch'), false);
+  assert.equal(r.s.events.outbox.filter(e => e.kind === 'OPENING_BOARD_SUPPLY_FOUND' && e.payload.tileId === 'rtr01_side_dispatch').length, 1);
+  assert.equal(
+    Object.keys(r.s.progression.rewards).filter(id => id.startsWith('N_request_reward_')).length,
+    1,
+  );
+  // No decodeNecromanceSave round-trip here: this save was mutated directly
+  // (grantFallenCapitalClear / boostHeroForTest), so replay cannot reproduce it.
+});
+
+test('RTR_QUESTS stage 1: legitimate-history replay (old version route -> migration -> Q8 accept/treasure -> save replay)', () => {
+  // Full legitimate command history: start on the published full-region
+  // version, walk Fallen Capital A-G, migrate at base to the quest version,
+  // then clear RTR area 01 and complete Q8. No direct save mutation, so
+  // decodeNecromanceSave replay and projectNecromanceResults both apply.
+  const r = makeRunner(createNecromanceGame({
+    worldId: 'Q8_REPLAY_EXP',
+    seed: 136,
+    rulesetVersion: NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+  }));
+  const clearBody = (choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') => {
+    const opp = r.s.ownership.opportunities.find(o => o.choice === null);
+    if (opp) {
+      const pick = choice === 'ACQUIRE' && r.s.ownership.ownedIds.length < 3 ? 'ACQUIRE' : 'MATERIAL';
+      r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: pick });
+    }
+  };
+  const prepareBase = () => {
+    if (r.s.expedition.location === 'SAFE') {
+      for (let i = 0; i < 5; i++) {
+        try { r.send({ kind: 'WORLD_BUY_MEDICINE' }); } catch { break; }
+      }
+      const lv = r.s.progression.hero.level;
+      const skills = ['NRA_BIND', ...(lv >= 2 ? ['NRA_HERO_BREAK'] : []), ...(lv >= 3 ? ['NRA_HERO_GUARD'] : []), ...(lv >= 6 ? ['NRA_BINDING'] : [])];
+      try { r.send({ kind: 'PREPARE_TACTICS', loadout: { skills }, policies: {} }); } catch { /* loadout already matches */ }
+    }
+    if (r.s.expedition.location === 'SAFE' && r.s.ownership.deployedIds.length === 0 && r.s.ownership.ownedIds.length > 0) {
+      r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+    }
+    for (const id of r.s.ownership.deployedIds) {
+      if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+    if (r.s.expedition.location === 'SAFE') {
+      const hero = r.s.identity.protagonistId;
+      const res = r.s.inventory.resourcesByOwner[hero];
+      const stats = actorStats(r.s, hero);
+      if (res.hp < stats.maxHp || res.sp < stats.maxSp) r.send({ kind: 'RECOVER' });
+    }
+    if (r.s.rules.rulesetVersion.startsWith('NB-EQUIPMENT') && r.s.inventory.equipment) {
+      for (const slot of ['WEAPON', 'HEAD', 'BODY', 'ARM', 'ACCESSORY'] as const) {
+        const eq = r.s.inventory.equipment;
+        const current = eq.items.find(i => i.id === eq.equipped[slot]);
+        if (!current || current.equipmentClass !== 'WORN') continue;
+        const prevIds = new Set(eq.items.map(i => i.id));
+        try { r.send({ kind: 'BUY_ITEM', slot, archetype: 'BASTION' }); } catch { continue; }
+        const bought = r.s.inventory.equipment!.items.find(i => !prevIds.has(i.id));
+        if (bought) {
+          try { r.send({ kind: 'EQUIP_ITEM', itemId: bought.id }); } catch { /* keep current */ }
+        }
+      }
+      const rarityRank: Record<string, number> = { COMMON: 0, MAGIC: 1, RARE: 2, EPIC: 3, FLOOR_UNIQUE: 4 };
+      for (const slot of ['WEAPON', 'HEAD', 'BODY', 'ARM', 'ACCESSORY'] as const) {
+        const items = r.s.inventory.equipment!.items.filter(i => i.slot === slot);
+        const best = [...items].sort((a, b) => (rarityRank[b.rarity] * 10 + b.plusLevel) - (rarityRank[a.rarity] * 10 + a.plusLevel))[0];
+        if (best && r.s.inventory.equipment!.equipped[slot] !== best.id) {
+          try { r.send({ kind: 'EQUIP_ITEM', itemId: best.id }); } catch { /* keep current */ }
+        }
+      }
+      for (const item of [...r.s.inventory.equipment!.items]) {
+        if (!Object.values(r.s.inventory.equipment!.equipped).includes(item.id)) {
+          try { r.send({ kind: 'DISMANTLE_ITEM', itemId: item.id }); } catch { /* keep item */ }
+        }
+      }
+    }
+    if (r.s.rules.rulesetVersion.startsWith('NB-EQUIPMENT') && r.s.inventory.equipment) {
+      const rarityRules = NecromanceEquipmentRules.snapshot().rarityRules;
+      while (true) {
+        const eq = r.s.inventory.equipment;
+        const wallet = r.s.inventory.wallet;
+        const next = Object.values(eq.equipped)
+          .map(id => eq.items.find(i => i.id === id)!)
+          .flatMap(item => {
+            let cost;
+            try {
+              cost = item.plusLevel < rarityRules[item.rarity].maxPlus
+                ? NecromanceEquipmentRules.upgradeCost(item)
+                : openingShopCappedRebuildCost(r.s, item);
+            } catch { return []; }
+            return cost && cost.col <= wallet.col && cost.remnants <= wallet.researchRemnants ? [{ item, cost }] : [];
+          })
+          .sort((a, b) => a.cost.remnants - b.cost.remnants || a.cost.col - b.cost.col || a.item.slot.localeCompare(b.item.slot))[0];
+        if (!next) break;
+        try {
+          r.send({ kind: 'UPGRADE_ITEM', itemId: next.item.id });
+        } catch { break; }
+      }
+    }
+  };
+  const useMedicineIfNeeded = () => {
+    const contact = projectNecromanceWorld(r.s).contact;
+    let guard = 0;
+    while (guard++ < 5) {
+      const c = projectNecromanceWorld(r.s).contact;
+      if (c && c.medicine > 0 && c.treatment > 0) r.send({ kind: 'WORLD_USE_MEDICINE' });
+      else break;
+    }
+  };
+  const stepAll = (...tiles: string[]) => { for (const tileId of tiles) r.send({ kind: 'OPENING_BOARD_STEP', tileId }); };
+
+  // Area A (5 rounds to reach guardian + campaign connection)
+  r.move('D1_ENTRY');
+  stepAll('wolf'); r.finishBattle(); clearBody('ACQUIRE');
+  stepAll('refuge');
+  if (r.s.ownership.ownedIds.length) r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  r.send({ kind: 'RECOVER' });
+  stepAll('barracks'); r.finishBattle(); clearBody('ACQUIRE');
+  stepAll('bridge', 'exit');
+  for (let round = 2; round <= 12; round++) {
+    prepareBase();
+    if (round === 3) r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: Rescue.id });
+    if (round === 4) r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: Hunt.id });
+    r.move('D1_ENTRY');
+    stepAll('wolf'); r.finishBattle(); clearBody();
+    stepAll('refuge'); r.send({ kind: 'RECOVER' });
+    if (round === 3) { stepAll(Rescue.entryFrom, Rescue.tileId); r.finishBattle(); clearBody(); stepAll('exit'); }
+    else if (round === 4) { stepAll(Hunt.entryFrom); r.finishBattle(); clearBody(); stepAll(Hunt.tileId); r.finishBattle(); clearBody(); stepAll('exit'); }
+    else if (round === 5) { stepAll('wagon', 'cistern', 'deepest'); r.finishBattle(); clearBody(); stepAll('exit'); }
+    else { stepAll('wagon', 'cistern', 'exit'); }
+  }
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION);
+
+  // Area B (5 rounds)
+  for (let round = 1; round <= 12; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Sluice.id });
+    stepAll('sluice_approach_east', 'sluice_patrol'); r.finishBattle(); clearBody();
+    stepAll('sluice_drain_walk', 'sluice_cabinet', 'sluice_sluicegate');
+    if (round === 12) { useMedicineIfNeeded(); stepAll('sluice_boss'); r.finishBattle(); }
+    stepAll('sluice_exit');
+  }
+  // Area C (5 rounds)
+  for (let round = 1; round <= 12; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Guardhouse.id });
+    stepAll('guardhouse_tracks', 'guardhouse_watchpost'); r.finishBattle(); clearBody();
+    stepAll('guardhouse_courtyard');
+    if (round === 1) stepAll('guardhouse_stone_bench', 'guardhouse_aid_box');
+    else { stepAll('guardhouse_narrow_alley'); r.finishBattle(); clearBody(); stepAll('guardhouse_locked_store'); }
+    stepAll('guardhouse_front');
+    if (round === 12) { useMedicineIfNeeded(); stepAll('guardhouse_boss'); r.finishBattle(); }
+    stepAll('guardhouse_exit');
+  }
+  // Area D (5 rounds)
+  for (let round = 1; round <= 12; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: BellTower.id });
+    stepAll('c_approach', 'c_front_gate'); r.finishBattle(); clearBody();
+    if (round === 12) {
+      stepAll('c_aidbox', 'c_mid_plaza', 'c_back_entrance', 'c_back_plaque2'); r.finishBattle(); clearBody();
+      stepAll('c_back_ossuary', 'c_top_front'); useMedicineIfNeeded();
+      stepAll('c_boss'); r.finishBattle();
+    } else {
+      stepAll('c_plaque1', 'c_mid_plaza', 'c_front_landing', 'c_plaque3', 'c_front_store', 'c_top_front');
+    }
+    stepAll('c_exit');
+  }
+  // Area E (5 rounds)
+  for (let round = 1; round <= 12; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Barracks.id });
+    stepAll('barracks_survey', 'barracks_fight'); r.finishBattle(); clearBody();
+    stepAll('barracks_trace');
+    if (round === 1) stepAll('barracks_med', 'barracks_exit');
+    else if (round === 3) { stepAll('barracks_direct'); r.finishBattle(); clearBody(); stepAll('barracks_banner', 'barracks_gate', 'barracks_exit'); }
+    else {
+      stepAll('barracks_med', 'barracks_rest', 'barracks_rear'); r.finishBattle(); clearBody();
+      stepAll('barracks_gate');
+      if (round === 12) { useMedicineIfNeeded(); stepAll('barracks_boss'); r.finishBattle(); }
+      stepAll('barracks_exit');
+    }
+  }
+  // Area F (5 rounds) — verify G stays locked until F boss defeat AND return to B0
+  for (let round = 1; round <= 12; round++) {
+    prepareBase(); r.send({ kind: 'OPENING_ENTER_AREA', areaId: Ossuary.id });
+    stepAll('ossuary_survey', 'ossuary_fight'); r.finishBattle(); clearBody();
+    stepAll('ossuary_trace');
+    if (round === 1) stepAll('ossuary_med', 'ossuary_exit');
+    else if (round === 3) { stepAll('ossuary_direct'); r.finishBattle(); clearBody(); stepAll('ossuary_ward'); r.finishBattle(); clearBody(); stepAll('ossuary_banner', 'ossuary_gate', 'ossuary_exit'); }
+    else {
+      stepAll('ossuary_med', 'ossuary_rest', 'ossuary_rear'); r.finishBattle(); clearBody();
+      stepAll('ossuary_gate');
+      if (round === 12) {
+        useMedicineIfNeeded();
+        stepAll('ossuary_boss'); r.finishBattle();
+        // Defeated F boss, still inside F -> G must still be unavailable until returnedAfterClear
+        assert.equal(getNecromanceExecutionHallStatus(r.s).available, false);
+      }
+      stepAll('ossuary_exit');
+    }
+  }
+  assert.equal(getNecromanceInnerOssuaryStatus(r.s).returnedAfterClear, true);
+  assert.equal(getNecromanceExecutionHallStatus(r.s).available, true);
+
+  // 3. Enter Area G (EXECUTION_HALL), visit optional archive + medicine + recovery branches, obtain key, then fight boss
+  prepareBase();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: ExecutionHall.id });
+  const boardG = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(boardG.areaId, 'EXECUTION_HALL');
+  assert.equal(boardG.tiles.length, 12);
+  stepAll('execution_survey', 'execution_gallery', 'execution_archive', 'execution_seal', 'execution_stairs', 'execution_threshold');
+  assert.equal(getNecromanceOpeningBoard(r.s)!.tiles.find(t => t.id === 'execution_boss')?.locked, false);
+  assert.ok(getNecromanceOpeningBoard(r.s)!.next.includes('execution_boss'));
+
+  // Enter Boss Encounter (ENC_EXECUTION_HALL_BOSS -> NRE_ABYSSAL_EXECUTIONER / SKEL_DEMON)
+  stepAll('execution_boss'); r.finishBattle(); clearBody();
+  stepAll('execution_exit');
+  assert.ok(r.s.progression.regionClears?.NR_FALLEN_CAPITAL, 'capital clear recorded on return');
+
+  // Migrate at base from the published full-region equipment version.
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION);
+  assert.equal(getNecromanceOpeningRequests(r.s).find(q => q.id === 'NBQ_RTR01_SIDEPATH_1')?.status, 'LOCKED');
+
+  // Area 01 first clear and return: Q8 becomes available immediately
+  // (minSortie 2 = playable from the second sortie).
+  prepareBase();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+  for (const step of ['rtr01_milepost', 'rtr01_vanguard', 'rtr01_banner_post', 'rtr01_armored_lane', 'rtr01_milestone_tally', 'rtr01_gate_approach', 'rtr01_boss']) {
+    stepAll(step);
+    if (r.s.combat && r.s.combat.phase !== 'SETTLED') r.finishBattle();
+    clearBody();
+  }
+  stepAll('rtr01_exit');
+  assert.equal(getNecromanceOpeningRequests(r.s).find(q => q.id === 'NBQ_RTR01_SIDEPATH_1')?.status, 'AVAILABLE');
+
+  r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: 'NBQ_RTR01_SIDEPATH_1' });
+  const replayedAfterAccept = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  assert.deepEqual(replayedAfterAccept, r.s);
+  assert.equal(
+    getNecromanceOpeningRequests(replayedAfterAccept)
+      .find(q => q.id === 'NBQ_RTR01_SIDEPATH_1')?.status,
+    'ACCEPTED',
+  );
+
+  // Second sortie: treasure tile grants medicine and XP immediately, once.
+  prepareBase();
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+  stepAll('rtr01_milepost', 'rtr01_wagon_side', 'rtr01_side_messenger', 'rtr01_side_dispatch');
+  const replayedAfterTreasure = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  assert.deepEqual(replayedAfterTreasure, r.s);
+  stepAll('rtr01_exit');
+  assert.equal(getNecromanceOpeningRequests(r.s).find(q => q.id === 'NBQ_RTR01_SIDEPATH_1')?.status, 'COMPLETED');
+
+  // Return settlement journeys record both capital and definition quest titles.
+  const journeys = projectNecromanceResults(r.s).journeys;
+  assert.deepEqual(journeys.at(-1)?.completedRequests, ['帰還予定日の空白']);
+  const capitalTitles = journeys.flatMap(journey => journey.completedRequests ?? []);
+  assert.ok(capitalTitles.includes(Rescue.title), 'capital rescue title recorded');
+  assert.ok(capitalTitles.includes(Hunt.title), 'capital hunt title recorded');
+
+  // No re-acceptance, and supply/XP stay granted exactly once after replay.
+  assert.throws(
+    () => r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: 'NBQ_RTR01_SIDEPATH_1' }),
+    /OPENING_REQUEST_UNAVAILABLE/,
+  );
+  assert.equal(
+    r.s.events.outbox.filter(e => e.kind === 'OPENING_BOARD_SUPPLY_FOUND' && e.payload.tileId === 'rtr01_side_dispatch').length,
+    1,
+  );
+  assert.equal(
+    r.s.events.outbox.filter(e => e.kind === 'OPENING_REQUEST_COMPLETED' && e.payload.requestId === 'NBQ_RTR01_SIDEPATH_1').length,
+    1,
+  );
+  assert.equal(
+    Object.keys(r.s.progression.rewards).filter(id => id.startsWith('N_request_reward_')).length,
+    1,
+    'Q8 completion XP reward granted exactly once',
+  );
+});
+
+test('RTR_QUESTS stage 1 saves migrate to RTR_QUESTS_FULL at base on all three lineages', () => {
+  // Opening lineage: 1.25.0 -> 1.26.0 at B0, balance 1.12.0 values apply.
+  const rSupply = makeRunner(createNecromanceGame({ worldId: 'RTR_FULL_UPG_SUPPLY', seed: 7, rulesetVersion: NECROMANCE_OPENING_RTR_QUESTS_VERSION }));
+  assert.equal(
+    openingEncounterCombatRules(rSupply.s, 'ENC_RTR01_BOSS')?.finalHpBps,
+    openingBalanceRtrQuestsDefinition.bossHpBps.ENC_RTR01_BOSS,
+  );
+  rSupply.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rSupply.s.rules.rulesetVersion, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION);
+  assert.equal(
+    openingEncounterCombatRules(rSupply.s, 'ENC_RTR01_BOSS')?.finalHpBps,
+    openingBalanceRtrQuestsFullDefinition.bossHpBps.ENC_RTR01_BOSS,
+  );
+  assert.deepEqual(decodeNecromanceSave(rSupply.s), rSupply.s);
+  // Downgrade back to stage 1 is rejected.
+  assert.throws(
+    () => rSupply.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_RTR_QUESTS_VERSION }),
+    /UNSUPPORTED_UPGRADE/,
+  );
+
+  // Campaign lineage: opening 1.25.0 connects to campaign 1.29.0, then 1.30.0, then equipment 1.19.0.
+  const rCamp = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_VERSION, 'RTR_FULL_UPG_CAMP');
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION);
+  rCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
+  rCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  assert.ok(rCamp.s.inventory.equipment);
+  assert.deepEqual(decodeNecromanceSave(rCamp.s), rCamp.s);
+
+  // Equipment lineage: 1.18.0 -> 1.19.0 at B0.
+  const rEquip = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_VERSION, 'RTR_FULL_UPG_EQUIP');
+  rEquip.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION });
+  assert.equal(rEquip.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION);
+  rEquip.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rEquip.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  assert.ok(rEquip.s.inventory.equipment);
+  assert.deepEqual(decodeNecromanceSave(rEquip.s), rEquip.s);
 });

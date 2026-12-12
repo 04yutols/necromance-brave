@@ -58,6 +58,7 @@ import {
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+  NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_EQUIPMENT_SLOTS,
@@ -66,6 +67,7 @@ import {
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+  NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION,
@@ -73,6 +75,7 @@ import {
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
@@ -94,6 +97,7 @@ import {
   openingBalanceRustedTriumphalRoadArea01TuningDefinition,
   openingBalanceRustedTriumphalRoadFullRegionDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
+  openingBalanceRtrQuestsFullDefinition,
   openingBalanceEquipmentStage2Definition,
   resolveOpeningGrowth,
   sha256,
@@ -176,6 +180,23 @@ const DEFINITION_AREA_SPECS = getRegisteredRegions().flatMap(entry =>
       };
     }),
 );
+const DEFINITION_QUEST_SPECS = getRegisteredRegions().flatMap(entry =>
+  entry.quests
+    .filter(quest => quest.kind === 'ELITE_HUNT' && quest.encounter)
+    .map(quest => {
+      const areaSpec = DEFINITION_AREA_SPECS.find(spec => spec.areaId === quest.areaId);
+      return {
+        ...areaSpec,
+        kind: 'definition-quest',
+        tile: quest.tileId,
+        definitionId: quest.encounter.id,
+        requestId: quest.id,
+        entryFrom: quest.entryFrom,
+        quest,
+        combatRules: quest.encounter.combat,
+      };
+    }),
+);
 const ALL_AREA_SPECS = [...regionGGrowthBossMatrix, ...DEFINITION_AREA_SPECS];
 const AREA_ORDER = ALL_AREA_SPECS.map(spec => spec.area);
 const AREA_SPEC_BY_CODE = new Map(ALL_AREA_SPECS.map(spec => [spec.area, spec]));
@@ -215,7 +236,8 @@ const ELITE_REQUEST_SPECS = [
   },
 ];
 const ELITE_SPEC_BY_ENCOUNTER = new Map(ELITE_REQUEST_SPECS.map(spec => [spec.definitionId, spec]));
-const ENCOUNTER_SPEC_BY_ID = new Map([...BOSS_SPEC_BY_ENCOUNTER.entries(), ...ELITE_SPEC_BY_ENCOUNTER.entries()]);
+const DEFINITION_QUEST_SPEC_BY_ENCOUNTER = new Map(DEFINITION_QUEST_SPECS.map(spec => [spec.definitionId, spec]));
+const ENCOUNTER_SPEC_BY_ID = new Map([...BOSS_SPEC_BY_ENCOUNTER.entries(), ...ELITE_SPEC_BY_ENCOUNTER.entries(), ...DEFINITION_QUEST_SPEC_BY_ENCOUNTER.entries()]);
 const AREA_EXIT_TILE = {
   A: 'exit',
   B: 'sluice_exit',
@@ -282,6 +304,12 @@ const MEASUREMENT_RULES = {
     NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
     openingBalanceRustedTriumphalRoadFullRegionDefinition,
     NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+  ),
+  'rtr-quests-full': measurementRules(
+    NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
+    NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+    openingBalanceRtrQuestsFullDefinition,
+    NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
   ),
 };
 const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
@@ -513,7 +541,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
 
   const ruleset = raw.ruleset === undefined ? 'equipment-stage2' : raw.ruleset;
   if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULES, ruleset)) {
-    throw new Error('ruleset must be "equipment-stage2", "stage1", "stage2", "rtr-stage1", "rtr-area01-tuning", or "rtr-full-region".');
+    throw new Error('ruleset must be "equipment-stage2", "stage1", "stage2", "rtr-stage1", "rtr-area01-tuning", "rtr-full-region", or "rtr-quests-full".');
   }
   const { bindings, productionBalance } = MEASUREMENT_RULES[ruleset];
   const { bossGuard } = productionBalance;
@@ -528,6 +556,11 @@ export function normalizeCondition(raw, cliOptions = {}) {
     throw new Error(
       `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1", "rtr-area01-tuning", or "rtr-full-region" ` +
       `(the region only unlocks under those version sets; got "${ruleset}").`,
+    );
+  }
+  if (bossSpec.kind === 'definition-quest' && ruleset !== 'rtr-quests-full') {
+    throw new Error(
+      `encounterId ${encounterId} is a definition-region quest hunt and requires "ruleset": "rtr-quests-full" (got "${ruleset}").`,
     );
   }
   if (bossSpec.kind === 'definition-boss' && !isDefinitionAreaEnabledForVersion(bossSpec.areaId, bindings.rulesetVersion)) {
@@ -683,9 +716,9 @@ export function normalizeCondition(raw, cliOptions = {}) {
   }
   let standard = null;
   if (routeMode === 'standard') {
-    if (bossSpec.kind !== 'definition-boss') {
+    if (bossSpec.kind !== 'definition-boss' && bossSpec.kind !== 'definition-quest') {
       throw new Error(
-        `route.mode "standard" is only supported for definition-region bosses (got ${encounterId}).`,
+        `route.mode "standard" is only supported for definition-region bosses and quest hunts (got ${encounterId}).`,
       );
     }
     if (zeroGearMode === 'route') {
@@ -761,7 +794,10 @@ export function normalizeCondition(raw, cliOptions = {}) {
   const workers = parsePositiveInt(cliOptions.workers ?? raw.workers ?? DEFAULT_WORKERS, 'workers');
 
   const stage1Elite = productionBalance.eliteCombat?.[encounterId];
-  const canonicalElite = stage1Elite ?? CANONICAL_ELITE_COMBAT[encounterId];
+  const questCombat = bossSpec.kind === 'definition-quest' ? bossSpec.combatRules : undefined;
+  const canonicalElite = stage1Elite ?? (questCombat
+    ? { hpBps: questCombat.hpBps ?? 10000, attackBps: questCombat.attackBps ?? 10000, finalDefBps: 10000 }
+    : CANONICAL_ELITE_COMBAT[encounterId]);
   const productionBps = canonicalElite
     ? {
         bossHpBps: canonicalElite.hpBps,
@@ -1008,7 +1044,7 @@ function normalizeStandardArrival(before, condition) {
   return s;
 }
 
-function runArea(run, step, { isTarget, routeGear, bindings }) {
+function runArea(run, step, { isTarget, routeGear, bindings, targetSpec = null }) {
   const { area, rounds: targetRounds, boardVersion, questGoal } = step;
   const spec = AREA_SPEC_BY_CODE.get(area);
   let captured = null;
@@ -1285,15 +1321,36 @@ function runArea(run, step, { isTarget, routeGear, bindings }) {
       // graph, so clue/supply/recovery tiles on the way are stepped on
       // naturally, mirroring the hand-written walks of areas B-G.
       const definition = spec.definitionArea;
+      const questTarget = isTarget && final && targetSpec?.kind === 'definition-quest' ? targetSpec : null;
       run.prepare();
+      if (questTarget) {
+        // Standard-state quest measurement: the walk itself is boosted and
+        // normalized afterwards, so mark the quest accepted directly (the
+        // chain completion that would unlock it in real play is not part of
+        // the measured arrival state).
+        const seq = run.save.events.nextSeq++;
+        run.save.events.outbox.push({
+          eventId: `measure-quest-accepted-${seq}`,
+          seq,
+          causeCommandId: 'measure-quest-accept',
+          kind: 'OPENING_REQUEST_ACCEPTED',
+          payload: { requestId: questTarget.requestId, ownerId: run.save.identity.protagonistId },
+          encounterCount: null,
+        });
+      }
       run.send({
         kind: 'OPENING_ENTER_AREA',
         areaId: definition.areaId,
         boardVersion: definition.boardVersion,
       });
-      const route = planDefinitionGrowthRound(definition, round, final);
+      const route = questTarget
+        ? planDefinitionQuestRound(definition, questTarget.quest, round)
+        : planDefinitionGrowthRound(definition, round, final);
       for (const tileId of route) {
-        if (tileId === definition.bossTileId) {
+        if (questTarget && tileId === questTarget.tile) {
+          run.medicine();
+          if (handleBossTile(questTarget)) return captured;
+        } else if (tileId === definition.bossTileId) {
           run.medicine();
           if (handleBossTile()) return captured;
         } else {
@@ -1342,6 +1399,52 @@ export function planDefinitionGrowthRound(definition, round, final) {
   });
   if (final) targets.push(definition.bossTileId);
   targets.push(definition.exitTileId);
+  const route = [];
+  let from = definition.entryTileId;
+  for (const target of targets) {
+    route.push(...pathTo(from, target));
+    from = target;
+  }
+  return route;
+}
+
+export function planDefinitionQuestRound(definition, quest, round) {
+  const tiles = definition.tiles.map(tile => tile.id === quest.entryFrom
+    ? { ...tile, next: [...tile.next, quest.tileId] }
+    : tile);
+  tiles.push({ id: quest.tileId, next: quest.tile.next });
+  const tileById = new Map(tiles.map(tile => [tile.id, tile]));
+  const encounterTileById = new Map();
+  for (const tile of definition.tiles) {
+    if (tile.event?.kind === 'BATTLE' && !encounterTileById.has(tile.event.encounterId)) {
+      encounterTileById.set(tile.event.encounterId, tile.id);
+    }
+  }
+  const pathTo = (from, to) => {
+    if (from === to) return [];
+    const queue = [[from]];
+    const seen = new Set([from]);
+    while (queue.length) {
+      const path = queue.shift();
+      for (const next of tileById.get(path.at(-1))?.next ?? []) {
+        if (seen.has(next)) continue;
+        const extended = [...path, next];
+        if (next === to) return extended.slice(1);
+        seen.add(next);
+        queue.push(extended);
+      }
+    }
+    throw new Error(`No board path from ${from} to ${to} in ${definition.areaId}`);
+  };
+  const growthRuns = definition.growth.runs;
+  const encounterIds = growthRuns[Math.min(round, growthRuns.length) - 1]
+    .filter(encounterId => encounterId !== definition.boss.encounterId);
+  const targets = encounterIds.map(encounterId => {
+    const tileId = encounterTileById.get(encounterId);
+    if (!tileId) throw new Error(`Growth route encounter ${encounterId} has no battle tile in ${definition.areaId}`);
+    return tileId;
+  });
+  targets.push(quest.entryFrom, quest.tileId);
   const route = [];
   let from = definition.entryTileId;
   for (const target of targets) {
@@ -1460,7 +1563,7 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
     for (let i = startIndex; i < steps.length; i++) {
       currentArea = steps[i].area;
       const isTarget = i === steps.length - 1;
-      const result = runArea(run, steps[i], { isTarget, routeGear, bindings });
+      const result = runArea(run, steps[i], { isTarget, routeGear, bindings, targetSpec: isTarget ? ENCOUNTER_SPEC_BY_ID.get(condition.encounterId) : null });
       if (isTarget) captured = result;
     }
     if (!captured) {

@@ -1,0 +1,49 @@
+{
+  "id": "NBQ_RTR03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "号令の残響",
+  "areaId": "RTR_RUSTED_TRAINING_GROUND",
+  "areaBoardVersion": "NB-AREA-BOARD-RTR03-1.0.0",
+  "recommendedLevel": 11,
+  "requires": {
+    "previousRequest": "NBQ_RTR02_ELITE_HUNT_1",
+    "minSortie": 2
+  },
+  "entryFrom": "rtr03_drill_board",
+  "tileId": "rtr03_side_command",
+  "tile": {
+    "label": "教練台の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 4,
+    "x": 60,
+    "next": [
+      "rtr03_side_tally"
+    ]
+  },
+  "treasureTileId": "rtr03_side_tally",
+  "treasureTile": {
+    "label": "号令を刻んだ木札",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 60,
+    "next": [
+      "rtr03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "教練の日課板の裏手に、号令を刻んだ木札が残されているらしい。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "号令を刻んだ木札と研究残滓を回収した。"
+  },
+  "rewardXp": 70,
+  "brief": "錆びた練兵場の教練台の裏手で、号令を刻んだ木札と研究残滓を回収する。",
+  "objectiveText": "教練の日課板から教練台の裏手へ入り、木札と研究残滓を回収する。",
+  "completionText": "号令の木札と研究残滓を回収し、調査を終えた。"
+}
