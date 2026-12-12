@@ -15,7 +15,7 @@ import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceO
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
-import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
+import { abilityName, bindBattleTimelinePreview, restoreFocusWithoutTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
@@ -434,7 +434,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       roster.querySelector<HTMLElement>('[data-select="rosterCategory"]');
   }
   const allocationFallback = focusId === 'allocate-link' ? root.querySelector<HTMLElement>('[data-select="linkPreset"]') : null;
-  if (preserveFocus) (replacement ?? rosterFallback ?? allocationFallback ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+  if (preserveFocus) restoreFocusWithoutTimelinePreview(root, replacement ?? rosterFallback ?? allocationFallback ?? root.querySelector<HTMLElement>('h1'), { preventScroll: true });
 }
 
 function paintBattleTarget(id: string, candidates: readonly string[]) {
@@ -466,7 +466,7 @@ function refreshBattleControls(focusSelector?: string, resetScroll = false) {
     const stage = battle.closest('[data-opening-stage]');
     if (stage) stage.scrollTop = 0;
   }
-  if (focusSelector) controls.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+  if (focusSelector) restoreFocusWithoutTimelinePreview(root, controls.querySelector<HTMLElement>(focusSelector), { preventScroll: true });
 }
 
 function closeBattleControls() {

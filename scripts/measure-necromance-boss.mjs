@@ -1721,6 +1721,12 @@ function withBossOverrides(condition, fn) {
     }
   }
   const eliteSpec = ELITE_SPEC_BY_ENCOUNTER.get(encounterId);
+  // Definition quests carry combat multipliers in the quest definition
+  // itself; the balance boss tables would stack as final multipliers on
+  // top of them, so overrides rewrite the definition values directly.
+  const questCombat = DEFINITION_QUEST_SPEC_BY_ENCOUNTER.get(encounterId)?.quest.encounter?.combat;
+  const prevQuestHp = questCombat?.hpBps;
+  const prevQuestAtk = questCombat?.attackBps;
   const prevEliteHp = eliteSpec ? eliteSpec.combatRules.hpBps : undefined;
   const prevEliteAtk = eliteSpec ? eliteSpec.combatRules.attackBps : undefined;
 
@@ -1738,7 +1744,10 @@ function withBossOverrides(condition, fn) {
   const previousGuard = runtimeGuards[encounterId];
 
   try {
-    if (eliteSpec) {
+    if (questCombat) {
+      if (overrides.bossHpBps !== null) questCombat.hpBps = overrides.bossHpBps;
+      if (overrides.bossAttackBps !== null) questCombat.attackBps = overrides.bossAttackBps;
+    } else if (eliteSpec) {
       if (overrides.bossHpBps !== null) {
         eliteSpec.combatRules.hpBps = overrides.bossHpBps;
       }
@@ -1759,6 +1768,10 @@ function withBossOverrides(condition, fn) {
     if (applyGuard) runtimeGuards[encounterId] = { ...effectiveGuard };
     return fn();
   } finally {
+    if (questCombat) {
+      questCombat.hpBps = prevQuestHp;
+      questCombat.attackBps = prevQuestAtk;
+    }
     if (eliteSpec) {
       eliteSpec.combatRules.hpBps = prevEliteHp;
       eliteSpec.combatRules.attackBps = prevEliteAtk;

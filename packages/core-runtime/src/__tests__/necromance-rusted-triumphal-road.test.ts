@@ -1077,3 +1077,67 @@ test('RTR_QUESTS stage 1 saves migrate to RTR_QUESTS_FULL at base on all three l
   assert.ok(rEquip.s.inventory.equipment);
   assert.deepEqual(decodeNecromanceSave(rEquip.s), rEquip.s);
 });
+
+test('RTR_QUESTS_FULL: Q8-Q13 chain visibility, stage 1 version hides Q9-Q13', () => {
+  const chainIds = [
+    'NBQ_RTR01_SIDEPATH_1',
+    'NBQ_RTR02_ELITE_HUNT_1',
+    'NBQ_RTR03_SIDEPATH_1',
+    'NBQ_RTR04_ELITE_HUNT_1',
+    'NBQ_RTR05_SIDEPATH_1',
+    'NBQ_RTR06_ELITE_HUNT_1',
+  ];
+  const completeQuest = (save: NecromanceSave, requestId: string) => {
+    const seq = save.events.nextSeq++;
+    save.events.outbox.push({
+      eventId: `test-quest-completed-${seq}`,
+      seq,
+      causeCommandId: 'test-quest-complete',
+      kind: 'OPENING_REQUEST_COMPLETED',
+      payload: { requestId, ownerId: save.identity.protagonistId },
+      encounterCount: null,
+    });
+  };
+
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, 'RTR_Q13_CHAIN');
+  r.s = grantFallenCapitalClear(r.s);
+  const visible = () => getNecromanceOpeningRequests(r.s).filter(q => chainIds.includes(q.id));
+  // Only Q8 is visible (locked until area 01 clear); Q9-Q13 stay hidden
+  // until their previous quest completes, and Q8's chain link names Q9.
+  assert.deepEqual(visible().map(q => q.id), [chainIds[0]]);
+  assert.equal(visible()[0]?.status, 'LOCKED');
+  assert.equal(visible()[0]?.chain?.next?.id, chainIds[1]);
+
+  // Completing each quest reveals exactly the next one. Hunts (Q9/Q11/Q13)
+  // have no minSortie, so they are available immediately; sidepaths
+  // (Q10/Q12) stay locked until the second sortie of their area.
+  const expectedAfterComplete = ['AVAILABLE', 'LOCKED', 'AVAILABLE', 'LOCKED', 'AVAILABLE'];
+  for (let i = 0; i < chainIds.length - 1; i++) {
+    completeQuest(r.s, chainIds[i]);
+    const next = visible().find(q => q.id === chainIds[i + 1]);
+    assert.ok(next, `${chainIds[i + 1]} visible after completing ${chainIds[i]}`);
+    assert.equal(next.status, expectedAfterComplete[i], chainIds[i + 1]);
+    assert.equal(next.chain?.previous?.id, chainIds[i]);
+    if (i + 2 < chainIds.length) {
+      assert.equal(visible().some(q => q.id === chainIds[i + 2]), false, `${chainIds[i + 2]} still hidden`);
+    }
+  }
+  completeQuest(r.s, chainIds[5]);
+  assert.deepEqual(
+    visible().map(q => q.status),
+    ['COMPLETED', 'COMPLETED', 'COMPLETED', 'COMPLETED', 'COMPLETED', 'COMPLETED'],
+  );
+
+  // Stage 1 version set only ever exposes Q8, even with Q8 completed.
+  const rOld = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_VERSION, 'RTR_Q13_CHAIN_OLD');
+  rOld.s = grantFallenCapitalClear(rOld.s);
+  completeQuest(rOld.s, chainIds[0]);
+  assert.deepEqual(
+    getNecromanceOpeningRequests(rOld.s).filter(q => chainIds.includes(q.id)).map(q => q.id),
+    [chainIds[0]],
+  );
+  assert.throws(
+    () => rOld.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: chainIds[1] }),
+    /OPENING_REQUEST_UNAVAILABLE/,
+  );
+});
