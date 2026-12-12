@@ -27,7 +27,7 @@ jobs:
       - name: Provenance check
         run: npm run check:necromance-provenance
       - name: Region definition validation
-        run: node scripts/validate-necromance-region.mjs
+        run: node scripts/validate-necromance-region.mjs packages/cardinal-engine/src/execution/regions/rusted-triumphal-road
       - name: MVP audit byte identity
         env:
           MVP_BASELINE_SHA256: f14075a6e5731ab50437730b7be17df6e29fd6d251b981bc31fe2cdbb1edee42
