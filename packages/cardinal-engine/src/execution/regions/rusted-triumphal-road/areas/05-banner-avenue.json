@@ -1,0 +1,442 @@
+{
+  "areaId": "RTR_BANNER_AVENUE",
+  "boardVersion": "NB-AREA-BOARD-RTR05-1.0.0",
+  "label": "軍旗の並木",
+  "depth": 1,
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rtr05_entry",
+  "exitTileId": "rtr05_exit",
+  "bossTileId": "rtr05_boss",
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RTR05_ORDER": "降旗の指図書",
+    "RTR05_ROSTER": "旗手の名簿"
+  },
+  "tiles": [
+    {
+      "id": "rtr05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rtr05_avenue",
+        "rtr05_verge"
+      ]
+    },
+    {
+      "id": "rtr05_verge",
+      "label": "並木の外縁",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 20,
+      "next": [
+        "rtr05_wax",
+        "rtr05_marker"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "木の幹に帰還部隊のための目印が刻まれている。最後に刻まれた一本には、まだ布が結ばれていた。"
+      }
+    },
+    {
+      "id": "rtr05_wax",
+      "label": "旗手の道具箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "rtr05_roots"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "旗竿を補修する道具の下から、研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr05_roots",
+      "label": "張り出した根",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "rtr05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "大路の足音が届かない根元で傷を手当てした。"
+      }
+    },
+    {
+      "id": "rtr05_avenue",
+      "label": "旗竿の大路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "rtr05_wisp"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "並木の間隔は隊列の幅に揃えてある。旗の影が一列だけ石畳を進んでいく。"
+      }
+    },
+    {
+      "id": "rtr05_wisp",
+      "label": "列を離れぬ怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "rtr05_crossing"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR05_WISP"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "rtr05_crossing",
+      "label": "旗の交差路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "rtr05_wolf",
+        "rtr05_skeleton",
+        "rtr05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "先頭の旗竿だけが道の真ん中に倒れている。左右の脇道には旗手の足跡が残る。"
+      }
+    },
+    {
+      "id": "rtr05_wolf",
+      "label": "旗縄を引く狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 74,
+      "next": [
+        "rtr05_order",
+        "rtr05_satchel"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR05_WOLF"
+      }
+    },
+    {
+      "id": "rtr05_skeleton",
+      "label": "最後尾の骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 39,
+      "next": [
+        "rtr05_order",
+        "rtr05_wall"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR05_SKELETON"
+      }
+    },
+    {
+      "id": "rtr05_satchel",
+      "label": "旗手の薬包",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 87,
+      "next": [
+        "rtr05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "旗縄を結び直す際の手当てに使った薬包が残っていた。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr05_wall",
+      "label": "並木番の控え",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "rtr05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "控えの壁には、先に帰った者から名札を外す決まりが書いてあった。名札は一枚も外されていない。"
+      }
+    },
+    {
+      "id": "rtr05_order",
+      "label": "旗を下ろす合図",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "rtr05_roster"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "横道の指図書に、帰還時は先頭の旗を下げるよう記されていた。"
+      },
+      "grantsClue": "RTR05_ORDER"
+    },
+    {
+      "id": "rtr05_roster",
+      "label": "旗手の名簿",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "rtr05_boss",
+        "rtr05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "旗手の名簿は、最後の者まで欠けずに門をくぐることを誓っていた。"
+      },
+      "grantsClue": "RTR05_ROSTER"
+    },
+    {
+      "id": "rtr05_marker",
+      "label": "待ち人の刻み",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 32,
+      "next": [
+        "rtr05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "幹に刻まれた日にちが途中で途切れている。待ち人はそれでも道を掃き清めていたらしい。"
+      }
+    },
+    {
+      "id": "rtr05_boss",
+      "label": "翻らない軍旗",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "rtr05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR05_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "rtr05_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RTR05_WISP",
+      "label": "列を離れぬ怨霊",
+      "level": 12,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 13000,
+        "attackBps": 12500
+      }
+    },
+    {
+      "id": "ENC_RTR05_WOLF",
+      "label": "旗縄を引く狼",
+      "level": 12,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 13000,
+        "attackBps": 12500
+      }
+    },
+    {
+      "id": "ENC_RTR05_SKELETON",
+      "label": "最後尾の骸骨",
+      "level": 12,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 13000,
+        "attackBps": 12500
+      }
+    },
+    {
+      "id": "ENC_RTR05_BOSS",
+      "label": "翻らない軍旗",
+      "level": 13,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "残旗の号令"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RTR05_BOSS",
+    "name": "翻らない軍旗",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "残旗の号令"
+    }
+  },
+  "supplies": [
+    {
+      "tileId": "rtr05_wax",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr05_satchel",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ],
+  "texts": {
+    "description": "凱旋を迎えるために植えられた並木。大路を行進する怨霊を越え、脇道の記録から軍旗を下ろす合図を探す。",
+    "status": {
+      "unvisited": "探索可能",
+      "cleared": "突破済み"
+    },
+    "bossCleared": "翻らない軍旗を退けた。旗が下がると、並木の向こうに凱旋門の前庭が見えた。",
+    "tileEvents": {
+      "rtr05_verge": "木の幹に帰還部隊のための目印が刻まれている。最後に刻まれた一本には、まだ布が結ばれていた。",
+      "rtr05_wax": "旗竿を補修する道具の下から、研究残滓を拾った。",
+      "rtr05_roots": "大路の足音が届かない根元で傷を手当てした。",
+      "rtr05_avenue": "並木の間隔は隊列の幅に揃えてある。旗の影が一列だけ石畳を進んでいく。",
+      "rtr05_crossing": "先頭の旗竿だけが道の真ん中に倒れている。左右の脇道には旗手の足跡が残る。",
+      "rtr05_satchel": "旗縄を結び直す際の手当てに使った薬包が残っていた。",
+      "rtr05_wall": "控えの壁には、先に帰った者から名札を外す決まりが書いてあった。名札は一枚も外されていない。",
+      "rtr05_order": "横道の指図書に、帰還時は先頭の旗を下げるよう記されていた。",
+      "rtr05_roster": "旗手の名簿は、最後の者まで欠けずに門をくぐることを誓っていた。",
+      "rtr05_marker": "幹に刻まれた日にちが途中で途切れている。待ち人はそれでも道を掃き清めていたらしい。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_RTR_BANNER_AVENUE",
+    "targetRuns": 5,
+    "rewards": {
+      "ENC_RTR05_WISP": {
+        "kind": "ROUTE",
+        "first": 116,
+        "repeat": 116
+      },
+      "ENC_RTR05_WOLF": {
+        "kind": "ROUTE",
+        "first": 105,
+        "repeat": 105
+      },
+      "ENC_RTR05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 105,
+        "repeat": 105
+      },
+      "ENC_RTR05_BOSS": {
+        "kind": "BOSS",
+        "first": 200,
+        "repeat": 140
+      }
+    },
+    "runs": [
+      [
+        "ENC_RTR05_WISP"
+      ],
+      [
+        "ENC_RTR05_WISP",
+        "ENC_RTR05_WOLF"
+      ],
+      [
+        "ENC_RTR05_WISP",
+        "ENC_RTR05_SKELETON"
+      ],
+      [
+        "ENC_RTR05_WISP",
+        "ENC_RTR05_WOLF"
+      ],
+      [
+        "ENC_RTR05_WISP",
+        "ENC_RTR05_SKELETON",
+        "ENC_RTR05_BOSS"
+      ]
+    ]
+  }
+}

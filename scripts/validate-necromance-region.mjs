@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
+  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   areaBoardValidationProfileForKind,
   containsEmoji,
   forbiddenMatches,
@@ -19,7 +19,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 function parseArgs(argv) {
   let regionDir = '';
   let json = false;
-  let rulesetVersion = NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION;
+  let rulesetVersion = NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--json') {
@@ -54,7 +54,7 @@ function collectTextViolations(value, path, out) {
   }
 }
 
-export function validateRegionDirectory(regionDir, rulesetVersion = NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION) {
+export function validateRegionDirectory(regionDir, rulesetVersion = NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION) {
   const checks = [];
   const addCheck = (id, label, passed, details = []) => {
     checks.push({ id, label, status: passed ? 'PASS' : 'FAIL', details });

@@ -9,6 +9,7 @@ import {
   actorStats18,
 } from '@necromance/core-runtime';
 import {
+  hasNecromanceRustedTriumphalRoadAreas0204, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   hasNecromanceRustedTriumphalRoadArea01Tuning, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   hasNecromanceRustedTriumphalRoadStage1, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   hasNecromanceBattleRedesignStage2, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
@@ -204,7 +205,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 }
 
 function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
-  return hasNecromanceRustedTriumphalRoadArea01Tuning(rulesetVersion)
+  return hasNecromanceRustedTriumphalRoadAreas0204(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION
+    : hasNecromanceRustedTriumphalRoadArea01Tuning(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION
     : hasNecromanceRustedTriumphalRoadStage1(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION

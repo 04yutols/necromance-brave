@@ -1,0 +1,350 @@
+{
+  "areaId": "RTR_TRIUMPHAL_GATE",
+  "boardVersion": "NB-AREA-BOARD-RTR07-1.0.0",
+  "label": "凱旋門",
+  "depth": 1,
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rtr07_entry",
+  "exitTileId": "rtr07_exit",
+  "bossTileId": "rtr07_boss",
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RTR07_INSCRIPTION": "門の銘",
+    "RTR07_BANNER": "軍旗の残骸"
+  },
+  "tiles": [
+    {
+      "id": "rtr07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rtr07_paving",
+        "rtr07_alcove"
+      ]
+    },
+    {
+      "id": "rtr07_alcove",
+      "label": "門前の納め棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "rtr07_rest"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "帰還兵が装具を預ける棚から、研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr07_rest",
+      "label": "門柱の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "rtr07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "門柱の陰で呼吸を整え、行進の音が止むのを待った。"
+      }
+    },
+    {
+      "id": "rtr07_paving",
+      "label": "凱旋の石畳",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "rtr07_armor"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "荷車の轍が石畳の中央で切れている。門へ続いているのは徒歩の足跡ばかりだった。"
+      }
+    },
+    {
+      "id": "rtr07_armor",
+      "label": "門下の鎧兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "rtr07_inscription",
+        "rtr07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR07_ARMOR"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "rtr07_inscription",
+      "label": "門の銘",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "rtr07_wisp",
+        "rtr07_banner",
+        "rtr07_medicine"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "銘には、勝敗を問わず帰った者すべてに門を開くと刻まれている。"
+      },
+      "grantsClue": "RTR07_INSCRIPTION"
+    },
+    {
+      "id": "rtr07_wisp",
+      "label": "凱旋を待つ怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "rtr07_banner"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR07_WISP"
+      }
+    },
+    {
+      "id": "rtr07_medicine",
+      "label": "門番の救護袋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "rtr07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "門番が帰還兵を迎えるために備えていた携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr07_banner",
+      "label": "軍旗の残骸",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "rtr07_threshold"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "旗竿には軍旗の端だけが残っていた。名簿と同じ隊の紋が、裂け目の際に見える。"
+      },
+      "grantsClue": "RTR07_BANNER"
+    },
+    {
+      "id": "rtr07_threshold",
+      "label": "閉ざされた門の敷居",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "rtr07_boss",
+        "rtr07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "門の向こうへ号令を送る鎧が立っている。返答を待つ間だけ、鎧の足が止まる。"
+      }
+    },
+    {
+      "id": "rtr07_boss",
+      "label": "敗軍の凱旋者",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "rtr07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR07_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "rtr07_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RTR07_ARMOR",
+      "label": "門下の鎧兵",
+      "level": 14,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 14000,
+        "attackBps": 13500
+      }
+    },
+    {
+      "id": "ENC_RTR07_WISP",
+      "label": "凱旋を待つ怨霊",
+      "level": 14,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 14000,
+        "attackBps": 13500
+      }
+    },
+    {
+      "id": "ENC_RTR07_BOSS",
+      "label": "敗軍の凱旋者",
+      "level": 15,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "intentLabel": "敗軍招集"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RTR07_BOSS",
+    "name": "敗軍の凱旋者",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": true,
+      "intentLabel": "敗軍招集"
+    }
+  },
+  "supplies": [
+    {
+      "tileId": "rtr07_alcove",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr07_medicine",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ],
+  "texts": {
+    "description": "門前の石畳をまっすぐ進み、門の銘と軍旗の残骸を確かめる。帰還の号令を待つ敗軍の凱旋者が門下に立つ。",
+    "status": {
+      "unvisited": "探索可能",
+      "cleared": "突破済み"
+    },
+    "bossCleared": "敗軍の凱旋者を退けた。裂けた軍旗を門の内側に置くと、石畳に響き続けていた行進が止んだ。帰れなかった軍の道を、凱旋門まで辿り切った。",
+    "tileEvents": {
+      "rtr07_alcove": "帰還兵が装具を預ける棚から、研究残滓を回収した。",
+      "rtr07_rest": "門柱の陰で呼吸を整え、行進の音が止むのを待った。",
+      "rtr07_paving": "荷車の轍が石畳の中央で切れている。門へ続いているのは徒歩の足跡ばかりだった。",
+      "rtr07_inscription": "銘には、勝敗を問わず帰った者すべてに門を開くと刻まれている。",
+      "rtr07_medicine": "門番が帰還兵を迎えるために備えていた携行薬を回収した。",
+      "rtr07_banner": "旗竿には軍旗の端だけが残っていた。名簿と同じ隊の紋が、裂け目の際に見える。",
+      "rtr07_threshold": "門の向こうへ号令を送る鎧が立っている。返答を待つ間だけ、鎧の足が止まる。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_RTR_TRIUMPHAL_GATE",
+    "targetRuns": 5,
+    "rewards": {
+      "ENC_RTR07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 132,
+        "repeat": 132
+      },
+      "ENC_RTR07_WISP": {
+        "kind": "ROUTE",
+        "first": 125,
+        "repeat": 125
+      },
+      "ENC_RTR07_BOSS": {
+        "kind": "BOSS",
+        "first": 240,
+        "repeat": 170
+      }
+    },
+    "runs": [
+      [
+        "ENC_RTR07_ARMOR"
+      ],
+      [
+        "ENC_RTR07_ARMOR",
+        "ENC_RTR07_WISP"
+      ],
+      [
+        "ENC_RTR07_ARMOR",
+        "ENC_RTR07_WISP"
+      ],
+      [
+        "ENC_RTR07_ARMOR",
+        "ENC_RTR07_WISP"
+      ],
+      [
+        "ENC_RTR07_ARMOR",
+        "ENC_RTR07_WISP",
+        "ENC_RTR07_BOSS"
+      ]
+    ]
+  }
+}

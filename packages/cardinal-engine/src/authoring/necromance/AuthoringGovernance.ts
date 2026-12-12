@@ -1,6 +1,6 @@
-import { NecromanceRules, necromanceFail } from '../../necromance/NecromanceRules.js';
+import { necromanceFail } from '../../necromance/NecromanceRules.js';
 import { TEXT_VARIABLES } from '../../text/NarrativeGovernance.js';
-import { authoringCatalog as C, authoringBindings as B, authoringFact, authoringText, validateAuthoringCatalog } from './AuthoringCatalog.js';
+import { authoringCatalog as C, authoringPresentation, authoringBindings as B, authoringFact, authoringText, validateAuthoringCatalog } from './AuthoringCatalog.js';
 import type { NecromanceAuthoringIntent } from './AuthoringTypes.js';
 
 export function validateAuthoringIntent(intent: NecromanceAuthoringIntent) {
@@ -12,7 +12,11 @@ export function validateAuthoringIntent(intent: NecromanceAuthoringIntent) {
   const allIds = [intent.id, intent.foundation.protagonistId, ...intent.foundation.undead.map(u => u.individualId), ...intent.events.map(e => e.id), ...intent.terms.map(t => t.id), ...intent.narrative.map(n => n.id), ...intent.factions.flatMap(f => [f.id, ...f.members.map(m => m.id)])];
   if (new Set(allIds).size !== allIds.length) necromanceFail('DUPLICATE_ID', '$', 'AUTH-01', 'Actor and content reference IDs must be unambiguous');
   if (!intent.abilityIds.length) necromanceFail('UNKNOWN_ABILITY', '$.abilityIds', 'SKILL-03', 'Declare at least one canonical ability');
-  for (const id of intent.abilityIds) NecromanceRules.ability(id);
+  for (const id of intent.abilityIds) {
+    if (!authoringPresentation.entries.some(entry => entry.abilityId === id)) {
+      necromanceFail('UNKNOWN_ABILITY', '$.abilityIds', 'SKILL-03', 'Unknown foundation authoring ability');
+    }
+  }
   const factAvailable = (id: string) => {
     const fact = authoringFact(id), origin = C.chapters.find(c => c.id === fact.chapterId)!;
     if (origin.order > chapter.order) necromanceFail('PREMATURE_STORY_FACT', '$.facts', 'EVENT-03', 'Knowledge from a later chapter cannot be used here');

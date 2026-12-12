@@ -54,6 +54,11 @@ const abilities: NecromanceAbility[] = [
   action('NRA_DEMON_GUARD', 'DEMON_FORM', 'GUARD', 20, 18, 8000, 'ALLY'),
   action('NRA_DEMON_SUPPORT', 'DEMON_FORM', 'SUPPORT', 20, 18, 14000, 'DEPLOYED_UNDEAD'),
 ];
+const heroSkillsLv10To13 = [
+  action('NRA_COUNTER_ORDER', 'NECROMANCY', 'INTERRUPT', 14, 16, 11000),
+  action('NRA_TRIUMPH_ORDER', 'NECROMANCY', 'SUPPORT', 16, 18, 15000, 'DEPLOYED_UNDEAD'),
+];
+
 export function necromanceFail(code: string, path: string, ruleId: string, message: string): never {
   throw new NecromanceContractError({ code, severity: 'ERROR', path, ruleId, relatedIds: [], message, repairHint: 'Use the foundation contract and canonical catalog; do not coerce legacy data.' });
 }
@@ -76,7 +81,12 @@ const derive = (level: number, gains: GrowthStats): NecromanceStats => {
 
 export class NecromanceRules {
   static readonly version = NECROMANCE_FOUNDATION_VERSION;
-  static snapshot() { return structuredClone({ foundationVersion: this.version, tuning, species, abilities }); }
+  static snapshot(includeHeroSkillsLv10To13 = false) {
+    return structuredClone({
+      foundationVersion: this.version, tuning, species,
+      abilities: includeHeroSkillsLv10To13 ? [...abilities, ...heroSkillsLv10To13] : abilities,
+    });
+  }
   static species(id: string) {
     const found = species.find(s => s.id === id);
     if (!found) necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species has no explicit ecological eligibility');
@@ -84,7 +94,7 @@ export class NecromanceRules {
     return { ...structuredClone(found), skeletonDefinition: structuredClone(skeleton) };
   }
   static ability(id: string): NecromanceAbility {
-    const found = abilities.find(a => a.id === id);
+    const found = abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id);
     if (!found) necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Unknown foundation ability');
     return structuredClone(found);
   }
@@ -142,7 +152,7 @@ export class NecromanceRules {
       sourceLevel = ability.source === 'RESONANCE' ? Math.min(growth.hero.level, growth.necromancy.level) : growth.hero.level;
       basis = this.heroStats(sourceLevel, depth);
     }
-    const basisStat = ability.effect === 'GUARD' ? 'def' : ability.effect === 'BIND' || ability.effect === 'SUPPORT' ? 'dex' : 'atk';
+    const basisStat = ability.effect === 'GUARD' ? 'def' : ability.effect === 'BIND' || ability.effect === 'SUPPORT' || ability.id === 'NRA_COUNTER_ORDER' ? 'dex' : 'atk';
     return { ...ability, resourceOwner: ability.user, sourceLevel, basisStat, rawPower: Math.floor(basis[basisStat] * ability.potencyBps / 10000) };
   }
   static validateFormState(value: NecromanceFormState) {
@@ -154,7 +164,8 @@ export class NecromanceRules {
     if (value.kind === 'RECOVERING') necromanceInteger(value.remainingNormalActions, 1, tuning.form.recoveryNormalActions, 'form.remainingNormalActions');
     return structuredClone(value);
   }
-  static validate() {
+  static validate(includeHeroSkillsLv10To13 = false) {
+    const { abilities } = this.snapshot(includeHeroSkillsLv10To13);
     for (const s of species) { this.species(s.id); if (this.ability(s.abilityId).user !== 'UNDEAD') throw new Error('Invalid species ability'); }
     if (new Set(abilities.map(a => a.id)).size !== abilities.length) throw new Error('Duplicate foundation ability');
     for (const a of abilities) {

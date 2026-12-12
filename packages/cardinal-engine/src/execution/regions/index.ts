@@ -1,5 +1,11 @@
 import rustedTriumphalRoadRegionJson from './rusted-triumphal-road/region.json' with { type: 'json' };
 import rtrArea01Json from './rusted-triumphal-road/areas/01-military-road-entrance.json' with { type: 'json' };
+import rtrArea02Json from './rusted-triumphal-road/areas/02-supply-depot-ruins.json' with { type: 'json' };
+import rtrArea03Json from './rusted-triumphal-road/areas/03-rusted-training-ground.json' with { type: 'json' };
+import rtrArea04Json from './rusted-triumphal-road/areas/04-siege-engine-hill.json' with { type: 'json' };
+import rtrArea05Json from './rusted-triumphal-road/areas/05-banner-avenue.json' with { type: 'json' };
+import rtrArea06Json from './rusted-triumphal-road/areas/06-triumphal-gate-forecourt.json' with { type: 'json' };
+import rtrArea07Json from './rusted-triumphal-road/areas/07-triumphal-gate.json' with { type: 'json' };
 import { openingEncounterDefinition } from '../NecromanceOpeningBoardRules.js';
 import {
   validateNecromanceAreaBoard,
@@ -8,7 +14,12 @@ import {
   type AreaBoardValidationProfile,
   type AreaBoardValidationReport,
 } from '../NecromanceAreaBoardRules.js';
+import { hasNecromanceRustedTriumphalRoadAreas0507 } from '../NecromanceExecutionRules.js';
 import { containsEmoji, forbiddenMatches } from '../../text/NarrativeGovernance.js';
+import {
+  hasNecromanceRustedTriumphalRoadAreas0204,
+  hasNecromanceRustedTriumphalRoadStage1,
+} from '../../world/NecromanceWorldRules.js';
 import type {
   AreaDefinition,
   AreaEncounterDefinition,
@@ -46,11 +57,13 @@ export function toAreaBoardDefinition(region: RegionDefinition, area: AreaDefini
       ...(encounter.speciesId ? { speciesId: encounter.speciesId } : {}),
       ...(encounter.enemyTarget ? { enemyTarget: encounter.enemyTarget } : {}),
       rank: encounter.rank,
-      combat: {
-        hpBps: encounter.combat.hpBps,
-        attackBps: encounter.combat.attackBps,
-        ...(encounter.combat.firstAttackWindup !== undefined ? { firstAttackWindup: encounter.combat.firstAttackWindup } : {}),
-      },
+      ...(encounter.combat.hpBps !== undefined && encounter.combat.attackBps !== undefined ? {
+        combat: {
+          hpBps: encounter.combat.hpBps,
+          attackBps: encounter.combat.attackBps,
+          ...(encounter.combat.firstAttackWindup !== undefined ? { firstAttackWindup: encounter.combat.firstAttackWindup } : {}),
+        },
+      } : {}),
     };
   }
   return {
@@ -323,6 +336,12 @@ export function validateAreaDefinitionShape(
         errors.push(`encounters[${i}] must have non-empty id and label.`);
         continue;
       }
+      const combat = enc.combat;
+      const isBoss = isObject(raw.boss) && enc.id === raw.boss.encounterId;
+      if (!isObject(combat) || ((!isBoss || combat.hpBps !== undefined || combat.attackBps !== undefined) &&
+        [combat.hpBps, combat.attackBps].some(bps => typeof bps !== 'number' || !Number.isFinite(bps) || bps <= 0))) {
+        errors.push(`encounters[${i}].combat must declare positive HP and attack multipliers together, or omit both for a boss.`);
+      }
       if (encounterIds.has(enc.id)) errors.push(`Duplicate encounter id: ${enc.id}`);
       encounterIds.add(enc.id);
     }
@@ -400,7 +419,7 @@ function buildRegisteredEntry(
 
 const rustedTriumphalRoadEntry = buildRegisteredEntry(
   rustedTriumphalRoadRegionJson,
-  [rtrArea01Json],
+  [rtrArea01Json, rtrArea02Json, rtrArea03Json, rtrArea04Json, rtrArea05Json, rtrArea06Json, rtrArea07Json],
 );
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
@@ -460,13 +479,49 @@ export function resolveNecromanceEncounterDefinition(encounterId: string) {
   return openingEncounterDefinition(encounterId);
 }
 
-export function getRegisteredDefinitionRegionsSnapshot() {
+export const RTR_STAGE1_AREA_IDS: ReadonlySet<string> = new Set([
+  'RTR_MILITARY_ROAD_ENTRANCE',
+]);
+
+export const RTR_AREAS_02_04_IDS: ReadonlySet<string> = new Set([
+  'RTR_SUPPLY_DEPOT_RUINS',
+  'RTR_RUSTED_TRAINING_GROUND',
+  'RTR_SIEGE_ENGINE_HILL',
+]);
+
+const RTR_AREAS_05_07_IDS = [
+  'RTR_BANNER_AVENUE',
+  'RTR_TRIUMPHAL_GATE_FORECOURT',
+  'RTR_TRIUMPHAL_GATE',
+] as const;
+
+export function enabledDefinitionAreaIdsForVersion(rulesetVersion: string): ReadonlySet<string> {
+  const allowed = new Set<string>();
+  if (hasNecromanceRustedTriumphalRoadStage1(rulesetVersion)) {
+    for (const id of RTR_STAGE1_AREA_IDS) allowed.add(id);
+  }
+  if (hasNecromanceRustedTriumphalRoadAreas0204(rulesetVersion)) {
+    for (const id of RTR_AREAS_02_04_IDS) allowed.add(id);
+  }
+  if (hasNecromanceRustedTriumphalRoadAreas0507(rulesetVersion)) {
+    for (const id of RTR_AREAS_05_07_IDS) allowed.add(id);
+  }
+  return allowed;
+}
+
+export function isDefinitionAreaEnabledForVersion(areaId: string, rulesetVersion: string): boolean {
+  return enabledDefinitionAreaIdsForVersion(rulesetVersion).has(areaId);
+}
+
+export function getRegisteredDefinitionRegionsSnapshot(allowedAreaIds?: ReadonlySet<string>) {
   return Object.fromEntries(
     Object.values(NECROMANCE_REGION_REGISTRY).map(entry => [
       entry.region.regionId,
       {
         region: entry.region,
-        areas: entry.implementedAreaIds.map(id => entry.areasById[id]),
+        areas: entry.implementedAreaIds
+          .filter(id => !allowedAreaIds || allowedAreaIds.has(id))
+          .map(id => entry.areasById[id]),
       },
     ]),
   );

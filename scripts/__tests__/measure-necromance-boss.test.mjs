@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { getRegisteredRegion } from '@necromance/cardinal-engine';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -9,6 +10,7 @@ import {
   DEFAULT_WORKERS,
   buildCheckpointIdentity,
   normalizeCondition,
+  planDefinitionGrowthRound,
   runMeasurement,
 } from '../measure-necromance-boss.mjs';
 
@@ -449,6 +451,58 @@ test('normalizeCondition supports definition-region boss ENC_RTR01_BOSS under rt
   assert.equal(condRounds1.route.steps.at(-1).rounds, 1);
 });
 
+test('normalizeCondition supports areas 02-04 bosses under rtr-full-region and rejects them under legacy rtr rulesets', () => {
+  const cond04 = normalizeCondition({
+    ruleset: 'rtr-full-region',
+    encounterId: 'ENC_RTR04_BOSS',
+    seeds: [132],
+    outputDir: 'dist/tmp-rtr04',
+  });
+  assert.equal(cond04.ruleset, 'rtr-full-region');
+  assert.equal(cond04.target.areaId, 'RTR_SIEGE_ENGINE_HILL');
+  assert.deepEqual(cond04.tuning.productionBps, {
+    bossHpBps: 255000,
+    bossAttackBps: 33500,
+    bossDefBps: 89000,
+  });
+  assert.deepEqual(cond04.tuning.productionGuard, {
+    reductionBps: 4000,
+    durationCounts: 90,
+    intervalActions: 3,
+    guardWait: 24,
+  });
+  assert.deepEqual(cond04.route.steps.map(s => [s.area, s.rounds]), [
+    ['A', 5], ['B', 5], ['C', 5], ['D', 5], ['E', 5], ['F', 5], ['G', 1],
+    ['RTR_MILITARY_ROAD_ENTRANCE', 5],
+    ['RTR_SUPPLY_DEPOT_RUINS', 5],
+    ['RTR_RUSTED_TRAINING_GROUND', 5],
+    ['RTR_SIEGE_ENGINE_HILL', 5],
+  ]);
+
+  for (const [encounterId, [bossHpBps, bossAttackBps, bossDefBps]] of [
+    ['ENC_RTR02_BOSS', [227500, 30250, 73500]],
+    ['ENC_RTR03_BOSS', [224000, 30550, 80000]],
+  ]) {
+    const condition = normalizeCondition({
+      ruleset: 'rtr-full-region',
+      encounterId,
+      seeds: [132],
+      outputDir: 'dist/tmp-rtr02-03',
+    });
+    assert.deepEqual(condition.tuning.productionBps, { bossHpBps, bossAttackBps, bossDefBps });
+    assert.equal(condition.tuning.productionGuard, null);
+  }
+
+  for (const oldRuleset of ['rtr-stage1', 'rtr-area01-tuning']) {
+    assert.throws(() => normalizeCondition({
+      ruleset: oldRuleset,
+      encounterId: 'ENC_RTR02_BOSS',
+      seeds: [132],
+      outputDir: 'dist/tmp-rtr02-old',
+    }), /is not unlocked under ruleset/);
+  }
+});
+
 test('runMeasurement reaches ENC_RTR01_BOSS through the Fallen Capital route', async () => {
   const workDir = mkdtempSync(join(tmpdir(), 'nb-measure-cli-rtr01-'));
   try {
@@ -816,5 +870,145 @@ test('runMeasurement measures Q2 and Q3 elites across budget-max/zero and 3 poli
     assert.ok(runQ3Over.summary.tuning.enemy.def > runQ3Scratch.summary.tuning.enemy.def);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
+  }
+});
+
+test('normalizeCondition resolves the standard-state mode for definition bosses and rejects misuse', () => {
+  const cond01 = normalizeCondition({
+    ruleset: 'rtr-area01-tuning',
+    encounterId: 'ENC_RTR01_BOSS',
+    route: { mode: 'standard', gears: ['budget-max', 'zero'] },
+    seeds: [132],
+    outputDir: 'dist/tmp-rtr01-standard',
+  });
+  assert.equal(cond01.route.mode, 'standard');
+  assert.equal(cond01.route.singleUndead, false);
+  assert.deepEqual(cond01.route.standard, {
+    version: '1.1.0',
+    level: 10,
+    undeadSpecies: ['NRS_WOLF'],
+    undeadLevel: 10,
+    linkAllocation: { hpPoints: 5, atkPoints: 5, defPoints: 5 },
+    loadout: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND'],
+    gear: 'fixed-normal-max',
+  });
+
+  const cond07 = normalizeCondition({
+    ruleset: 'rtr-full-region',
+    encounterId: 'ENC_RTR07_BOSS',
+    route: { mode: 'standard' },
+    seeds: [132],
+    outputDir: 'dist/tmp-rtr07-standard',
+  });
+  assert.equal(cond07.route.standard.level, 15);
+  assert.deepEqual(cond07.route.standard.undeadSpecies, ['NRS_WOLF', 'NRS_SKELETON']);
+  assert.deepEqual(cond07.route.standard.loadout, [
+    'NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND', 'NRA_COUNTER_ORDER',
+  ]);
+
+  assert.throws(() => normalizeCondition({
+    encounterId: 'ENC_BARRACKS_BOSS',
+    route: { mode: 'standard' },
+    seeds: [132],
+    outputDir: 'dist/tmp-standard-bad',
+  }), /only supported for definition-region bosses/);
+  assert.throws(() => normalizeCondition({
+    ruleset: 'rtr-full-region',
+    encounterId: 'ENC_RTR02_BOSS',
+    route: { mode: 'standard', gears: ['zero'], zeroGearMode: 'route' },
+    seeds: [132],
+    outputDir: 'dist/tmp-standard-bad-zero',
+  }), /does not support route.zeroGearMode/);
+  assert.throws(() => normalizeCondition({
+    ruleset: 'rtr-full-region',
+    encounterId: 'ENC_RTR02_BOSS',
+    route: { mode: 'teleport' },
+    seeds: [132],
+    outputDir: 'dist/tmp-standard-bad-mode',
+  }), /Unknown route.mode/);
+
+  // Standard checkpoints must not collide with conventional route checkpoints.
+  const routeKey = buildCheckpointIdentity({
+    area: cond01.target.area,
+    encounterId: cond01.encounterId,
+    stepIndex: cond01.route.steps.length - 1,
+    steps: cond01.route.steps,
+    routeGear: 'budget-max',
+    singleUndead: false,
+  });
+  const standardKey = buildCheckpointIdentity({
+    area: cond01.target.area,
+    encounterId: cond01.encounterId,
+    stepIndex: cond01.route.steps.length - 1,
+    steps: cond01.route.steps,
+    routeGear: 'budget-max',
+    singleUndead: false,
+    arrivalMode: 'standard',
+    standardState: cond01.route.standard,
+  });
+  assert.notEqual(routeKey.dirName, standardKey.dirName);
+});
+
+test('runMeasurement standard mode arrives with the fixed standard state', async () => {
+  const workDir = mkdtempSync(join(tmpdir(), 'nb-measure-cli-rtr01-standard-'));
+  try {
+    const cond = normalizeCondition({
+      ruleset: 'rtr-area01-tuning',
+      encounterId: 'ENC_RTR01_BOSS',
+      route: { mode: 'standard', gears: ['budget-max', 'zero'] },
+      seeds: [132],
+      policies: ['skill', 'reactive'],
+      outputDir: join(workDir, 'out-rtr01-standard'),
+      checkpointDir: join(workDir, 'checkpoints'),
+      workers: 1,
+    });
+    const run = await runMeasurement(cond);
+    assert.equal(run.summary.byGear['budget-max'].reached, 1);
+    assert.equal(run.summary.byGear.zero.reached, 1);
+    const arrival = run.rows[0].byGear['budget-max'].arrival;
+    assert.equal(arrival.level, 10);
+    assert.equal(arrival.xpInLevel, 0);
+    assert.equal(arrival.undead.length, 1);
+    assert.equal(arrival.undead[0].speciesId, 'NRS_WOLF');
+    assert.equal(arrival.undead[0].level, 10);
+    // Link allocation must match the conventional route arrival (wolf
+    // maxHp 819 / atk 114 / def 25 at Lv.10), not the unlinked base stats.
+    assert.equal(arrival.undead[0].maxHp, 819);
+    assert.equal(arrival.undead[0].atk, 114);
+    assert.equal(arrival.undead[0].def, 25);
+    assert.equal(arrival.heroHpAtStart, arrival.heroStats.maxHp);
+    assert.equal(arrival.equipped.length, 5);
+    for (const item of arrival.equipped) {
+      assert.equal(item.archetype, 'BASTION');
+      assert.equal(item.rarity, 'COMMON');
+      assert.equal(item.plusLevel, 5);
+    }
+    for (const policy of ['skill', 'reactive']) {
+      const p = run.rows[0].byGear['budget-max'].byPolicy[policy];
+      assert.ok(p.outcome === 'VICTORY' || p.outcome === 'DEFEAT', `${policy} must terminate cleanly`);
+      assert.equal(p.error, undefined, `${policy} must not error`);
+    }
+  } finally {
+    rmSync(workDir, { recursive: true, force: true });
+  }
+});
+
+test('definition growth routes traverse the budgeted battles and gather clues before the boss', () => {
+  const { areasById } = getRegisteredRegion('NR_RUSTED_TRIUMPHAL_ROAD');
+  for (const area of Object.values(areasById)) {
+    const tiles = new Map(area.tiles.map(tile => [tile.id, tile]));
+    const clues = new Set();
+    for (const [index, encounters] of area.growth.runs.entries()) {
+      const route = planDefinitionGrowthRound(area, index + 1, index + 1 === area.growth.targetRuns);
+      const battles = [];
+      for (const tileId of route) {
+        const tile = tiles.get(tileId);
+        if (tile.grantsClue) clues.add(tile.grantsClue);
+        if (tile.event?.kind === 'BATTLE') battles.push(tile.event.encounterId);
+        if (tileId === area.bossTileId) assert.equal(clues.size, area.requiredClues, area.areaId);
+      }
+      assert.deepEqual(battles, encounters, `${area.areaId} round ${index + 1}`);
+      assert.equal(route.at(-1), area.exitTileId);
+    }
   }
 });

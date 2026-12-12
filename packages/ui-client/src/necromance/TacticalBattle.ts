@@ -14,8 +14,10 @@ import { ActionDeckComponent } from './components/index.js';
 import type { ActionCardItem, ActionCardKind } from './components/index.js';
 
 const formTuning = Rules.snapshot().tuning.form;
-const labels = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.name]));
-const descriptions = new Map(NecromanceAuthoring.resources().abilities.entries.map(entry => [entry.abilityId, entry.description]));
+const presentation = NecromanceAuthoring.resources().abilities;
+const abilityPresentation = [...presentation.entries, ...presentation.heroSkillsLv10To13];
+const labels = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.name]));
+const descriptions = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.description]));
 export const abilityName = (id: string) => labels.get(id) ?? id;
 export const abilityDescription = (id: string) => descriptions.get(id) ?? '';
 export const policyNames = { ASSAULT: '攻勢', GUARD: '防護', DISRUPT: '妨害' };

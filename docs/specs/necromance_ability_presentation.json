@@ -130,5 +130,19 @@
       "name": "残響指揮",
       "description": "魔神化した主人公が出撃死霊一体へ有限の支援を置く。"
     }
+  ],
+  "heroSkillsLv10To13": [
+    {
+      "abilityId": "NRA_COUNTER_ORDER",
+      "source": "NECROMANCY",
+      "name": "号令返し",
+      "description": "敵の号令と予兆を読み違えさせ、行動の構えを乱す。"
+    },
+    {
+      "abilityId": "NRA_TRIUMPH_ORDER",
+      "source": "NECROMANCY",
+      "name": "凱旋の号令",
+      "description": "凱旋路の軍旗に誓い、出撃死霊一体の働きを大きく支える。"
+    }
   ]
 }

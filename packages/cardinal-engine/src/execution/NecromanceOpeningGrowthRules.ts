@@ -3,7 +3,7 @@ import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
 import { openingBoardTiles, openingBoardRequests, openingEncounterDefinition } from './NecromanceOpeningBoardRules.js';
 import type { BossGuardTuning } from './NecromanceOpeningBoardRules.js';
-import { getRegisteredRegions } from './regions/index.js';
+import { enabledDefinitionAreaIdsForVersion, getRegisteredRegions } from './regions/index.js';
 import type { AreaDefinition, RegionDefinition } from './regions/types.js';
 
 type GrowthDefaults = {
@@ -464,6 +464,62 @@ export const openingBalanceRustedTriumphalRoadArea01TuningDefinition = {
   ) as Record<string, BossGuardTuning>,
 } as const;
 
+// Boss multipliers for Rusted Triumphal Road Areas 02-07 from the 2026-12-12
+// standard-state measurement (skill policy 65.2-73.0%, pass bands 65-75%
+// and 55-75% for the midboss). Existing bosses (Fallen Capital A-G and
+// Area 01 measured values) remain unchanged.
+export const openingBalanceRustedTriumphalRoadFullRegionDefinition = {
+  ...openingBalanceRustedTriumphalRoadArea01TuningDefinition,
+  version: 'NB-OPENING-BALANCE-1.10.0',
+  bossHpBps: {
+    ...openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossHpBps,
+    ENC_RTR02_BOSS: 227500,
+    ENC_RTR03_BOSS: 224000,
+    ENC_RTR04_BOSS: 255000,
+    ENC_RTR05_BOSS: 278500,
+    ENC_RTR06_BOSS: 265200,
+    ENC_RTR07_BOSS: 243700,
+  } as Record<string, number>,
+  bossAttackBps: {
+    ...openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossAttackBps,
+    ENC_RTR02_BOSS: 30250,
+    ENC_RTR03_BOSS: 30550,
+    ENC_RTR04_BOSS: 33500,
+    ENC_RTR05_BOSS: 35550,
+    ENC_RTR06_BOSS: 34750,
+    ENC_RTR07_BOSS: 32700,
+  } as Record<string, number>,
+  bossDefBps: {
+    ...openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossDefBps,
+    ENC_RTR02_BOSS: 73500,
+    ENC_RTR03_BOSS: 80000,
+    ENC_RTR04_BOSS: 89000,
+    ENC_RTR05_BOSS: 80100,
+    ENC_RTR06_BOSS: 96900,
+    ENC_RTR07_BOSS: 80500,
+  } as Record<string, number>,
+  eliteCombat: {
+    ...openingBalanceRustedTriumphalRoadArea01TuningDefinition.eliteCombat,
+  } as Record<string, { hpBps: number; attackBps: number; finalDefBps: number }>,
+  bossGuard: {
+    ...Object.fromEntries(
+      Object.entries(openingBalanceRustedTriumphalRoadArea01TuningDefinition.bossGuard).map(([id, guard]) => [id, { ...guard }]),
+    ),
+    ENC_RTR07_BOSS: {
+      reductionBps: 5000,
+      durationCounts: 90,
+      intervalActions: 3,
+      guardWait: 24,
+    },
+    ENC_RTR04_BOSS: {
+      reductionBps: 4000,
+      durationCounts: 90,
+      intervalActions: 3,
+      guardWait: 24,
+    },
+  } as Record<string, BossGuardTuning>,
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {
@@ -476,7 +532,7 @@ const stage4EliteBattleRewards: Readonly<Record<string, Reward>> = {
   NBO_ENCOUNTER_ROAD_ELITE: route(140, 100),
 };
 
-export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: boolean) {
+export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: boolean, rulesetVersion?: string) {
   for (const area of Object.keys(regionEfAreas) as GrowthArea[]) {
     const rewards: Record<string, Reward> = resolveOpeningGrowth(area).rewards;
     if (!Object.hasOwn(rewards, encounterId)) continue;
@@ -491,8 +547,10 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
     const reward = stage4EliteBattleRewards[encounterId];
     return previouslyWon ? reward.repeat : reward.first;
   }
+  const allowedAreas = rulesetVersion !== undefined ? enabledDefinitionAreaIdsForVersion(rulesetVersion) : undefined;
   for (const entry of getRegisteredRegions()) {
     for (const areaId of entry.implementedAreaIds) {
+      if (allowedAreas && !allowedAreas.has(areaId)) continue;
       const rewards = entry.areasById[areaId].growth.rewards;
       if (Object.hasOwn(rewards, encounterId)) {
         const reward = rewards[encounterId];

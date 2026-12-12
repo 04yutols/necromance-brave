@@ -1,0 +1,470 @@
+{
+  "areaId": "RTR_SIEGE_ENGINE_HILL",
+  "boardVersion": "NB-AREA-BOARD-RTR04-1.0.0",
+  "label": "攻城兵器の丘",
+  "depth": 1,
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rtr04_entry",
+  "exitTileId": "rtr04_exit",
+  "bossTileId": "rtr04_boss",
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "RTR04_CATAPULT_PLATE": "投石機の整備銘板",
+    "RTR04_BALLISTA_MARK": "弩砲の射程刻み",
+    "RTR04_SAPPER_TAG": "工兵の作業札"
+  },
+  "tiles": [
+    {
+      "id": "rtr04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rtr04_hill_foot"
+      ]
+    },
+    {
+      "id": "rtr04_hill_foot",
+      "label": "丘の麓の土塁",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "rtr04_timber_stack",
+        "rtr04_ramp_armor"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "切り開かれた丘の斜面に巨大な木組の残骸がそびえている。左の資材置き場か、右の登坂路へ進める。"
+      }
+    },
+    {
+      "id": "rtr04_timber_stack",
+      "label": "組まれぬ角材置き場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "rtr04_iron_parts"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "番号を振られた角材が雨風に晒され、組み立てられる日を待ったまま朽ちている。"
+      }
+    },
+    {
+      "id": "rtr04_iron_parts",
+      "label": "金具の残骸箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "rtr04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "攻城兵器の予備金具に混じっていた研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr04_ramp_armor",
+      "label": "斜面の重装鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "rtr04_fork_boulder"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR04_ARMOR"
+      }
+    },
+    {
+      "id": "rtr04_fork_boulder",
+      "label": "砲弾の積まれた分岐",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "rtr04_west_trench",
+        "rtr04_east_crag",
+        "rtr04_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "丸く削られた石弾の山で斜面が左右に分かれる。西には折れた投石機、東には錆びた弩砲台が見える。"
+      }
+    },
+    {
+      "id": "rtr04_west_trench",
+      "label": "西斜面の骸骨工兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "rtr04_field_meds",
+        "rtr04_catapult_frame"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR04_SKELETON"
+      }
+    },
+    {
+      "id": "rtr04_field_meds",
+      "label": "工兵の薬嚢",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "rtr04_dugout_rest"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "塹壕の支柱に掛けられた革袋から、携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr04_dugout_rest",
+      "label": "掩体壕の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "rtr04_upper_earthwork"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "分厚い土嚢を積んだ掩体壕の内側で息を継ぎ、傷を手当てした。"
+      }
+    },
+    {
+      "id": "rtr04_catapult_frame",
+      "label": "折れた投石機",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "rtr04_upper_earthwork"
+      ],
+      "grantsClue": "RTR04_CATAPULT_PLATE",
+      "event": {
+        "kind": "RECORD",
+        "label": "投石機の支柱に打たれた整備銘板を確かめた。反動を抑える歯車の弱点が細かく記されている。"
+      }
+    },
+    {
+      "id": "rtr04_east_crag",
+      "label": "東斜面の硬殻獣",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "rtr04_ballista_ridge",
+        "rtr04_ammo_crate"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR04_SHELL"
+      }
+    },
+    {
+      "id": "rtr04_ammo_crate",
+      "label": "放置された部品箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "rtr04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "岩陰に積まれた部品箱から、状態の良い研究残滓を拾い集めた。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr04_ballista_ridge",
+      "label": "錆びた弩砲台",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "rtr04_ridge_guard",
+        "rtr04_upper_earthwork"
+      ],
+      "grantsClue": "RTR04_BALLISTA_MARK",
+      "event": {
+        "kind": "RECORD",
+        "label": "弩砲台の台座に射程の刻みが残っている。王都へ帰還する進路を援護するための角度が記されていた。"
+      }
+    },
+    {
+      "id": "rtr04_ridge_guard",
+      "label": "稜線の鎧兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "rtr04_upper_earthwork"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR04_ARMOR"
+      }
+    },
+    {
+      "id": "rtr04_upper_earthwork",
+      "label": "山頂の工兵陣地",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "rtr04_boss",
+        "rtr04_exit"
+      ],
+      "grantsClue": "RTR04_SAPPER_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "陣地の杭に結ばれた工兵の作業札を読み取った。撤収命令を待ち続ける工兵長が、頂上で重機を守っている。"
+      }
+    },
+    {
+      "id": "rtr04_boss",
+      "label": "帰還を待つ工兵長",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "rtr04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR04_BOSS"
+      }
+    },
+    {
+      "id": "rtr04_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RTR04_ARMOR",
+      "label": "斜面の重装鎧",
+      "level": 11,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 12500,
+        "attackBps": 12000
+      }
+    },
+    {
+      "id": "ENC_RTR04_SKELETON",
+      "label": "西斜面の骸骨工兵",
+      "level": 11,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 12500,
+        "attackBps": 12000
+      }
+    },
+    {
+      "id": "ENC_RTR04_SHELL",
+      "label": "東斜面の硬殻獣",
+      "level": 11,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 12500,
+        "attackBps": 12000
+      }
+    },
+    {
+      "id": "ENC_RTR04_BOSS",
+      "label": "帰還を待つ工兵長",
+      "level": 12,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000,
+        "firstAttackWindup": true,
+        "intentLabel": "攻城投撃"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RTR04_BOSS",
+    "name": "帰還を待つ工兵長",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "攻城投撃"
+    }
+  },
+  "supplies": [
+    {
+      "tileId": "rtr04_iron_parts",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr04_field_meds",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr04_ammo_crate",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ],
+  "texts": {
+    "description": "使われぬまま朽ちた攻城兵器が並ぶ丘。東西の斜面から整備銘板・射程刻み・作業札の三つの手掛かりを集め、頂上の工兵長へ挑める。",
+    "status": {
+      "unvisited": "探索可能",
+      "cleared": "突破済み"
+    },
+    "bossCleared": "帰還を待つ工兵長を退けた。攻城兵器の丘を越えた先に、軍旗の並木へ続く石畳が見えている。帰還口から拠点へ戻ろう。",
+    "tileEvents": {
+      "rtr04_hill_foot": "切り開かれた丘の斜面に巨大な木組の残骸がそびえている。左の資材置き場か、右の登坂路へ進める。",
+      "rtr04_timber_stack": "番号を振られた角材が雨風に晒され、組み立てられる日を待ったまま朽ちている。",
+      "rtr04_iron_parts": "攻城兵器の予備金具に混じっていた研究残滓を回収した。",
+      "rtr04_fork_boulder": "丸く削られた石弾の山で斜面が左右に分かれる。西には折れた投石機、東には錆びた弩砲台が見える。",
+      "rtr04_field_meds": "塹壕の支柱に掛けられた革袋から、携行薬を回収した。",
+      "rtr04_dugout_rest": "分厚い土嚢を積んだ掩体壕の内側で息を継ぎ、傷を手当てした。",
+      "rtr04_catapult_frame": "投石機の支柱に打たれた整備銘板を確かめた。反動を抑える歯車の弱点が細かく記されている。",
+      "rtr04_ammo_crate": "岩陰に積まれた部品箱から、状態の良い研究残滓を拾い集めた。",
+      "rtr04_ballista_ridge": "弩砲台の台座に射程の刻みが残っている。王都へ帰還する進路を援護するための角度が記されていた。",
+      "rtr04_upper_earthwork": "陣地の杭に結ばれた工兵の作業札を読み取った。撤収命令を待ち続ける工兵長が、頂上で重機を守っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_RTR_SIEGE_ENGINE_HILL",
+    "targetRuns": 5,
+    "rewards": {
+      "ENC_RTR04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 110,
+        "repeat": 110
+      },
+      "ENC_RTR04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 90,
+        "repeat": 90
+      },
+      "ENC_RTR04_SHELL": {
+        "kind": "ROUTE",
+        "first": 90,
+        "repeat": 90
+      },
+      "ENC_RTR04_BOSS": {
+        "kind": "BOSS",
+        "first": 190,
+        "repeat": 135
+      }
+    },
+    "runs": [
+      [
+        "ENC_RTR04_ARMOR"
+      ],
+      [
+        "ENC_RTR04_ARMOR",
+        "ENC_RTR04_SKELETON"
+      ],
+      [
+        "ENC_RTR04_ARMOR",
+        "ENC_RTR04_SHELL"
+      ],
+      [
+        "ENC_RTR04_ARMOR",
+        "ENC_RTR04_SKELETON"
+      ],
+      [
+        "ENC_RTR04_ARMOR",
+        "ENC_RTR04_SHELL",
+        "ENC_RTR04_BOSS"
+      ]
+    ]
+  }
+}
