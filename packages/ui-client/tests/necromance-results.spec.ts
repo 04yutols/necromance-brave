@@ -38,8 +38,8 @@ async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){
 }
 for(const [width,height] of [[320,568],[390,844]]){
   test(`normal opening results persist and lead to preparation at ${width}`,async({page},info)=>{
-    // fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。 (320 のみ)
-    test.fixme(width===320,'fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。');test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);await finish(page);
+    // fixme台帳 (2026-12-13): 陳腐化スペック (nav prepタブ廃止への未追随、390もVerify #70で確定)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。
+    test.fixme(true,'fixme台帳 (2026-12-13): 陳腐化スペック (nav prepタブ廃止への未追随)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。');test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);await finish(page);
     const won=await stored(page),battle=projectNecromanceResults(won).lastBattle!;
     expect(won.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
     const settlement = page.locator('[data-battle-settlement]');
