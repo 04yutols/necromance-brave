@@ -64,6 +64,7 @@
         "packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/areas/05-banner-avenue.json",
         "packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/areas/06-triumphal-gate-forecourt.json",
         "packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/areas/07-triumphal-gate.json",
+        "packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/quests/q08-blank-return-date.json",
         "packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/region.json",
         "packages/cardinal-engine/src/execution/regions/types.ts",
         "packages/cardinal-engine/src/experience/QuestExperienceAnalyzer.ts",

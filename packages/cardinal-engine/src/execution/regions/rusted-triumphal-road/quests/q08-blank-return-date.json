@@ -1,0 +1,49 @@
+{
+  "id": "NBQ_RTR01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "帰還予定日の空白",
+  "areaId": "RTR_MILITARY_ROAD_ENTRANCE",
+  "areaBoardVersion": "NB-AREA-BOARD-RTR01-1.0.0",
+  "recommendedLevel": 9,
+  "requires": {
+    "afterAreaClear": "RTR_MILITARY_ROAD_ENTRANCE",
+    "minSortie": 2
+  },
+  "entryFrom": "rtr01_wagon_side",
+  "tileId": "rtr01_side_messenger",
+  "tile": {
+    "label": "伝令の脇道",
+    "siteId": "D1_ENTRY",
+    "row": 3,
+    "x": 8,
+    "next": [
+      "rtr01_side_dispatch"
+    ]
+  },
+  "treasureTileId": "rtr01_side_dispatch",
+  "treasureTile": {
+    "label": "空白の帰還命令",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 8,
+    "next": [
+      "rtr01_exit"
+    ]
+  },
+  "supply": {
+    "item": "MEDICINE",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "置き去りの輜重車の陰に、伝令が駆け込んだらしい細い脇道が隠れている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "帰還予定日が空白のまま残された命令書の写しと、携行薬を回収した。"
+  },
+  "rewardXp": 60,
+  "brief": "軍道の入口脇に残る伝令の脇道を調べ、届かなかった帰還命令の写しと物資を回収する。",
+  "objectiveText": "置き去りの輜重から伝令の脇道へ入り、帰還命令の写しと携行薬を回収する。",
+  "completionText": "帰還予定日が空白のままの命令書と携行薬を回収し、調査を終えた。"
+}
