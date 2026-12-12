@@ -28,7 +28,7 @@ const args = process.argv.slice(2);
 if (args.length && (args.length !== 2 || args[0] !== '--output' || !args[1])) throw new Error('Use --output FILE to preserve an earlier report');
 const output = resolve(root, args[1] ?? '.local/build-artifacts.json');
 const sourceFingerprint = async () => {
-  const listed = spawnSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' });
+  const listed = spawnSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', 'packages/', 'scripts/', 'docs/specs/', '.agents/skills/', 'AGENTS.md', 'package.json', 'package-lock.json', 'tsconfig.base.json'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (listed.status !== 0) throw new Error('Cannot enumerate build inputs');
   const paths = [...new Set(listed.stdout.split('\0').filter(p => p && !p.startsWith('docs/design/necromance-reframe/evidence/') && (p.startsWith('packages/') || p.startsWith('scripts/') || p.startsWith('docs/specs/') || p.startsWith('.agents/skills/') || ['AGENTS.md', 'package.json', 'package-lock.json', 'tsconfig.base.json'].includes(p))))].sort();
   return hash(JSON.stringify(await Promise.all(paths.map(async p => [p, hash(await readFile(resolve(root, p)))]))));

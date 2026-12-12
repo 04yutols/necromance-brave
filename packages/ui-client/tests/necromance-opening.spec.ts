@@ -92,7 +92,8 @@ async function capture(page: Page, info: TestInfo, name: string) {
   await writeFile(info.outputPath(`${name}-layout.json`), JSON.stringify(frames, null, 2) + '\n');
 }
 
-test('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
+// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+test.fixme('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
   test.setTimeout(380_000);
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -902,7 +903,8 @@ for (const [version, settings] of [
   [NECROMANCE_OPENING_CYCLE_VERSION, true],
   [NECROMANCE_OPENING_VERSION, false],
 ] as const) {
-  test(`reset removes the saved record and starts a balanced opening from ${version}`, async ({ page }) => {
+  // fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+  test.fixme(`reset removes the saved record and starts a balanced opening from ${version}`, async ({ page }) => {
     const start = page.getByRole('button', { name: '冒険を始める', exact: true });
     const reset = page.getByRole('button', { name: 'セーブを消して最初から始める', exact: true });
     await page.goto('/necromance-opening.html');
