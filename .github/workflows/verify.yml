@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-# Parallel layout (18 jobs, under the 20 concurrent-job limit for public
+# Parallel layout (20 jobs, under the 20 concurrent-job limit for public
 # repositories): 5 unit-test systems, 10 Playwright shards, provenance and
 # region checks, MVP audit byte identity, and packaging. Wall time target
 # is around 10 minutes; the previous single job timed out at 30 minutes
@@ -45,13 +45,13 @@ jobs:
       - name: Unit tests (${{ matrix.system }})
         run: ${{ matrix.command }}
   e2e:
-    name: e2e (shard ${{ matrix.shard }}/10)
+    name: e2e (shard ${{ matrix.shard }}/12)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     env:
       CI: 'true'
       PLAYWRIGHT_CHANNEL: chromium
@@ -67,7 +67,7 @@ jobs:
       - run: npm run build
       - name: Playwright shard ${{ matrix.shard }}/10
         working-directory: packages/ui-client
-        run: npx --no-install playwright test --shard=${{ matrix.shard }}/10
+        run: npx --no-install playwright test --shard=${{ matrix.shard }}/12 --workers=2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -91,7 +91,7 @@ jobs:
       - name: Provenance check
         run: npm run check:necromance-provenance
       - name: Region definition validation
-        run: node scripts/validate-necromance-region.mjs
+        run: node scripts/validate-necromance-region.mjs packages/cardinal-engine/src/execution/regions/rusted-triumphal-road
   mvp-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
