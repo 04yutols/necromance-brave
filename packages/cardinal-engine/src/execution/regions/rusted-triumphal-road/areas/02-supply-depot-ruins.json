@@ -1,0 +1,441 @@
+{
+  "areaId": "RTR_SUPPLY_DEPOT_RUINS",
+  "boardVersion": "NB-AREA-BOARD-RTR02-1.0.0",
+  "label": "兵站の跡",
+  "depth": 1,
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rtr02_entry",
+  "exitTileId": "rtr02_exit",
+  "bossTileId": "rtr02_boss",
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RTR02_RATION_LEDGER": "糧秣の配給台帳",
+    "RTR02_STOREROOM_SEAL": "貯蔵庫の検印"
+  },
+  "tiles": [
+    {
+      "id": "rtr02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rtr02_cart_yard"
+      ]
+    },
+    {
+      "id": "rtr02_cart_yard",
+      "label": "荷車溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "rtr02_grain_wagons",
+        "rtr02_slime_lane"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "行軍を止めた輜重隊の荷車が二列に並んでいる。左の列には資材箱が残り、右の本道では湿った粘液が荷台を覆っている。"
+      }
+    },
+    {
+      "id": "rtr02_grain_wagons",
+      "label": "傾いた糧秣車",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "rtr02_spare_crates"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "朽ちた幌の隙間から干した麦袋がこぼれている。兵たちが急いで離れた気配だけが残る。"
+      }
+    },
+    {
+      "id": "rtr02_spare_crates",
+      "label": "積荷の資材箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "rtr02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "荷車の下に括られた木箱から、整備用の研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr02_slime_lane",
+      "label": "荷台に這う粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "rtr02_quartermaster_desk"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR02_SLIME"
+      }
+    },
+    {
+      "id": "rtr02_quartermaster_desk",
+      "label": "主計の机跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "rtr02_field_kitchen",
+        "rtr02_wolf_pens"
+      ],
+      "grantsClue": "RTR02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "倒れた折り机から糧秣の配給台帳を拾い上げた。帰還予定日の欄だけが空白のままになっている。"
+      }
+    },
+    {
+      "id": "rtr02_field_kitchen",
+      "label": "野戦炊事の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "rtr02_tarpaulin_rest",
+        "rtr02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "冷え切った竈の脇に並べられた薬瓶から、携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr02_tarpaulin_rest",
+      "label": "天幕の仮寝所",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "rtr02_medic_chest",
+        "rtr02_sentry_aisle"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "破れ残った天幕の陰で息を整え、消耗した傷を手当てした。"
+      }
+    },
+    {
+      "id": "rtr02_medic_chest",
+      "label": "軍医の予備箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "rtr02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "布で包まれた予備の薬箱を開け、携行薬を手に入れた。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr02_sentry_aisle",
+      "label": "倉庫脇の骸骨兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "rtr02_storehouse_door"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR02_SKELETON"
+      }
+    },
+    {
+      "id": "rtr02_wolf_pens",
+      "label": "荷馬舎の魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "rtr02_iron_barrel",
+        "rtr02_storehouse_door"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR02_WOLF"
+      }
+    },
+    {
+      "id": "rtr02_iron_barrel",
+      "label": "錆びた釘樽",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "rtr02_storehouse_door"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "箍の外れた釘樽の底から、変質していない研究残滓を集めた。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr02_storehouse_door",
+      "label": "糧秣庫の重い扉",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "rtr02_boss",
+        "rtr02_exit"
+      ],
+      "grantsClue": "RTR02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "扉の閂に貯蔵庫の検印が押されている。奥から袋ごと食料を呑み込む重い粘体のうねりが響く。"
+      }
+    },
+    {
+      "id": "rtr02_boss",
+      "label": "糧秣を呑む粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "rtr02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR02_BOSS"
+      }
+    },
+    {
+      "id": "rtr02_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RTR02_SLIME",
+      "label": "荷台に這う粘体",
+      "level": 9,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 11500,
+        "attackBps": 11000
+      }
+    },
+    {
+      "id": "ENC_RTR02_WOLF",
+      "label": "荷馬舎の魔狼",
+      "level": 9,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 11500,
+        "attackBps": 11000
+      }
+    },
+    {
+      "id": "ENC_RTR02_SKELETON",
+      "label": "倉庫脇の骸骨兵",
+      "level": 9,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 11500,
+        "attackBps": 11000
+      }
+    },
+    {
+      "id": "ENC_RTR02_BOSS",
+      "label": "糧秣を呑む粘体",
+      "level": 10,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RTR02_BOSS",
+    "name": "糧秣を呑む粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "supplies": [
+    {
+      "tileId": "rtr02_spare_crates",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr02_field_kitchen",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr02_medic_chest",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr02_iron_barrel",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ],
+  "texts": {
+    "description": "帰らぬ軍の荷車と野戦炊事の跡が残る兵站地。物資と休息の寄り道が多く、台帳と検印を集めて貯蔵庫の粘体へ挑める。",
+    "status": {
+      "unvisited": "探索可能",
+      "cleared": "突破済み"
+    },
+    "bossCleared": "糧秣を呑む粘体を退けた。兵站の跡を抜けた先、錆びた練兵場への道が開けている。帰還口から拠点へ戻って備えよう。",
+    "tileEvents": {
+      "rtr02_cart_yard": "行軍を止めた輜重隊の荷車が二列に並んでいる。左の列には資材箱が残り、右の本道では湿った粘液が荷台を覆っている。",
+      "rtr02_grain_wagons": "朽ちた幌の隙間から干した麦袋がこぼれている。兵たちが急いで離れた気配だけが残る。",
+      "rtr02_spare_crates": "荷車の下に括られた木箱から、整備用の研究残滓を回収した。",
+      "rtr02_quartermaster_desk": "倒れた折り机から糧秣の配給台帳を拾い上げた。帰還予定日の欄だけが空白のままになっている。",
+      "rtr02_field_kitchen": "冷え切った竈の脇に並べられた薬瓶から、携行薬を回収した。",
+      "rtr02_tarpaulin_rest": "破れ残った天幕の陰で息を整え、消耗した傷を手当てした。",
+      "rtr02_medic_chest": "布で包まれた予備の薬箱を開け、携行薬を手に入れた。",
+      "rtr02_iron_barrel": "箍の外れた釘樽の底から、変質していない研究残滓を集めた。",
+      "rtr02_storehouse_door": "扉の閂に貯蔵庫の検印が押されている。奥から袋ごと食料を呑み込む重い粘体のうねりが響く。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_RTR_SUPPLY_DEPOT_RUINS",
+    "targetRuns": 5,
+    "rewards": {
+      "ENC_RTR02_SLIME": {
+        "kind": "ROUTE",
+        "first": 90,
+        "repeat": 90
+      },
+      "ENC_RTR02_WOLF": {
+        "kind": "ROUTE",
+        "first": 75,
+        "repeat": 75
+      },
+      "ENC_RTR02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 70,
+        "repeat": 70
+      },
+      "ENC_RTR02_BOSS": {
+        "kind": "BOSS",
+        "first": 160,
+        "repeat": 110
+      }
+    },
+    "runs": [
+      [
+        "ENC_RTR02_SLIME"
+      ],
+      [
+        "ENC_RTR02_SLIME",
+        "ENC_RTR02_WOLF"
+      ],
+      [
+        "ENC_RTR02_SLIME",
+        "ENC_RTR02_SKELETON"
+      ],
+      [
+        "ENC_RTR02_SLIME",
+        "ENC_RTR02_WOLF"
+      ],
+      [
+        "ENC_RTR02_SLIME",
+        "ENC_RTR02_SKELETON",
+        "ENC_RTR02_BOSS"
+      ]
+    ]
+  }
+}

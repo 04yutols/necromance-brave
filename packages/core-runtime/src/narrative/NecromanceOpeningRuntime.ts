@@ -1,5 +1,5 @@
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
-import { hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
+import { hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
 import type { AreaDefinition } from '@necromance/cardinal-engine';
 import { openingBalanceCandidateFor, type OpeningBalanceCandidate } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
@@ -120,6 +120,7 @@ function enter(s: NecromanceSave, c: Command, destinationId: OpeningSiteId) {
     for (const entry of getRegisteredRegions()) {
       const region = entry.region;
       if (s.progression.regionClears?.[region.regionId]) continue;
+      if (!isDefinitionAreaEnabledForVersion(region.clearAreaId, s.rules.rulesetVersion)) continue;
       const clearArea = entry.areasById[region.clearAreaId];
       const clearHistory = history.definitionAreas[region.clearAreaId];
       if (!clearArea || !clearHistory?.cleared) continue;
@@ -160,7 +161,7 @@ function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: Be
   const rewardXp = hasNecromanceOpeningGrowth(s.rules.rulesetVersion)
     ? resolveOpeningGrowthReward(definitionId, Object.values(s.story!.encounters).some(
       encounter => encounter.definitionId === definitionId && encounter.outcome === 'VICTORY',
-    ))
+    ), s.rules.rulesetVersion)
     : undefined;
   beginEncounter(s, c, { kind: 'TACTICAL_ENCOUNTER', speciesId: enemyTarget.kind === 'SPECIES' ? enemyTarget.speciesId : enemyTarget.enemyId, rank: definition.rank,
     objective: definition.objective, hazard: definition.hazard, enemyInitiative }, openingEncounterCombatRules(s, definitionId), rewardXp, enemyTarget);
@@ -246,7 +247,10 @@ const baselineOpeningEncounterCombatRules = (s: NecromanceSave, definitionId: st
     return BellTowerMidboss.encounter.combat;
   }
   if (definitionId && isRegisteredDefinitionEncounterId(definitionId)) {
-    return getRegisteredDefinitionEncounter(definitionId)!.encounter.combat;
+    const { area, encounter } = getRegisteredDefinitionEncounter(definitionId)!;
+    if (!isDefinitionAreaEnabledForVersion(area.areaId, s.rules.rulesetVersion)) return undefined;
+    const { hpBps = 10000, attackBps = 10000, ...pattern } = encounter.combat;
+    return { hpBps, attackBps, ...pattern };
   }
   return openingRescueCombatRules(s, definitionId);
 };
@@ -254,23 +258,24 @@ export function openingEncounterCombatRules(s: NecromanceSave, definitionId: str
   const baseline = baselineOpeningEncounterCombatRules(s, definitionId);
   const diff = openingBalanceCandidateFor(s)?.diff;
   const adopted = definitionId && hasNecromanceOpeningBalance(s.rules.rulesetVersion);
+  const isRtrAreas0204 = hasNecromanceRustedTriumphalRoadAreas0204(s.rules.rulesetVersion);
   const isRtrArea01Tuning = hasNecromanceRustedTriumphalRoadArea01Tuning(s.rules.rulesetVersion);
   const isRtrStage1 = hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion);
   const isBattleRedesignStage2 = hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion);
   const isBattleRedesignStage1 = hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
   const eliteCombat = isBattleRedesignStage1 && definitionId
-    ? (isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : openingBalanceBattleRedesignStage1Definition).eliteCombat[definitionId]
+    ? (isRtrAreas0204 ? openingBalanceRustedTriumphalRoadFullRegionDefinition : isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : openingBalanceBattleRedesignStage1Definition).eliteCombat[definitionId]
     : undefined;
   if (eliteCombat) return { ...baseline, ...eliteCombat };
   const isEquipmentStage2 = hasNecromanceEquipmentStage2(s.rules.rulesetVersion);
   const isEquipmentStage1 = hasNecromanceEquipmentStage1(s.rules.rulesetVersion);
   const isRegionG = hasNecromanceRegionG(s.rules.rulesetVersion);
   const isRegionEf = hasNecromanceRegionEf(s.rules.rulesetVersion);
-  const balanceDef = isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : isBattleRedesignStage1 ? openingBalanceBattleRedesignStage1Definition : isEquipmentStage2 ? openingBalanceEquipmentStage2Definition : isEquipmentStage1 ? openingBalanceEquipmentStage1Definition : isRegionG ? openingBalanceRegionGDefinition : isRegionEf ? openingBalanceRegionEfDefinition : openingBalanceDefinition;
+  const balanceDef = isRtrAreas0204 ? openingBalanceRustedTriumphalRoadFullRegionDefinition : isRtrArea01Tuning ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : isRtrStage1 ? openingBalanceRustedTriumphalRoadStage1Definition : isBattleRedesignStage2 ? openingBalanceBattleRedesignStage2Definition : isBattleRedesignStage1 ? openingBalanceBattleRedesignStage1Definition : isEquipmentStage2 ? openingBalanceEquipmentStage2Definition : isEquipmentStage1 ? openingBalanceEquipmentStage1Definition : isRegionG ? openingBalanceRegionGDefinition : isRegionEf ? openingBalanceRegionEfDefinition : openingBalanceDefinition;
   const finalHpBps = adopted ? balanceDef.bossHpBps[definitionId] : undefined;
   const finalAttackBps = adopted && 'bossAttackBps' in balanceDef ? balanceDef.bossAttackBps[definitionId] : undefined;
   const finalDefBps = adopted && 'bossDefBps' in balanceDef ? balanceDef.bossDefBps[definitionId] : undefined;
-  const enemyGuard = adopted && isRegionG ? (isEquipmentStage2 ? openingBalanceEquipmentStage2Definition : isEquipmentStage1 ? openingBalanceEquipmentStage1Definition : openingBalanceRegionGDefinition).bossGuard[definitionId] : undefined;
+  const enemyGuard = adopted && isRegionG && 'bossGuard' in balanceDef ? balanceDef.bossGuard[definitionId] : undefined;
   if (finalHpBps !== undefined || finalAttackBps !== undefined || finalDefBps !== undefined || enemyGuard !== undefined) return {
     hpBps: 10000, attackBps: 10000, ...baseline,
     ...(finalHpBps !== undefined ? { finalHpBps } : {}),
@@ -1647,7 +1652,8 @@ export function isDefinitionRegionUnlocked(s: NecromanceSave, regionId: string):
 export function getDefinitionRegionAreaStatus(s: NecromanceSave, regionId: string, areaId: string) {
   const entry = getRegisteredRegion(regionId);
   const skeleton = entry?.region.areas.find(a => a.areaId === areaId);
-  const areaDef = entry?.areasById[areaId];
+  const enabledForVersion = isDefinitionAreaEnabledForVersion(areaId, s.rules.rulesetVersion);
+  const areaDef = enabledForVersion ? entry?.areasById[areaId] : undefined;
   const implemented = Boolean(areaDef);
   const totalCount = areaDef ? areaDef.tiles.length : 0;
   const requiredClues = areaDef?.requiredClues ?? 0;

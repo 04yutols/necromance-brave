@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, necromanceSkillRefreshRules, necromanceGuardMembraneRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceNextSkillUnlocks, necromanceNewlyLearnedSkills, necromanceSkillSlotLimit, necromanceNextSkillSlotUnlock, necromancePotencyTierLabel, necromanceSpeedLabel, necromanceSkillBasisLabel } from '../index.js';
+import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, necromanceSkillRefreshRules, necromanceGuardMembraneRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceNextSkillUnlocks, necromanceNewlyLearnedSkills, necromanceSkillSlotLimit, necromanceNextSkillSlotUnlock, necromancePotencyTierLabel, necromanceSpeedLabel, necromanceSkillBasisLabel } from '../index.js';
 import { NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, openingBalanceBattleRedesignStage1Definition, necromanceBattleRedesignStage1Rules, necromanceCombatTuning, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION, openingBalanceEquipmentStage2Definition, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION, openingBalanceEquipmentStage1Definition, NecromanceEquipmentRules, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_ENEMY_CATALOG_V1_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NecromanceEnemyCatalog, resolveNecromanceEnemyTarget, openingGrowthRegionGDefinition, openingBalanceRegionGDefinition, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, openingGrowthRegionEfDefinition, openingBalanceRegionEfDefinition } from '../index.js';
 import { canUpgradeNecromanceCampaign, resolveOpeningGrowthReward, verifyOpeningGrowthBudgets, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../index.js';
 import test from 'node:test';
@@ -303,6 +303,7 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     assert.equal(binding.rulesDigest, expectedRulesDigest, `${version} rulesDigest`);
   }
   const newVersions = [
+    NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
     NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
     NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
     NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
@@ -319,7 +320,15 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
     NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION,
   ];
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION);
+  const newRegionRulesDigests: Readonly<Record<string, string>> = {
+    [NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION]: '7d2906ff9a8128c679365c7cc95f6a88dd20d0b3f9b596ece0be790487759906',
+    [NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION]: 'b780a9a3c415a101883117858a248f7a9ef94c1f3bb422015a503808cc518ec4',
+    [NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION]: 'ac477b9e9ed61506e91a0f85254a4ff6316b58751583a7a6a7d794a389b5f2ab',
+  };
+  for (const [version, expectedRulesDigest] of Object.entries(newRegionRulesDigests)) {
+    assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedRulesDigest, version);
+  }
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION);
   assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).length, Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {
     const binding = NecromanceExecutionRules.binding(version);
@@ -346,6 +355,7 @@ test('version-gated species and ability validation aligns with foundationSnapsho
     NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
     NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
     NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+    NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
     NECROMANCE_OPENING_MONSTER_VARIETY_VERSION,
     NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
@@ -882,4 +892,34 @@ test('battle redesign stage 2 guard membrane refresh rules convert ARM guardBps,
   assert.equal(legacyAegisHero.guardBps, 10000 + aegisArm.stats.guardBps + 500);
   assert.equal(stage2AegisHero.pdef, legacyAegisHero.pdef + Math.floor(aegisArm.stats.guardBps / 200));
   assert.equal(stage2AegisHero.mdef, legacyAegisHero.mdef + Math.floor(aegisArm.stats.guardBps / 400));
+});
+
+
+test('late hero skills extend the learned, equippable, unlock and result lists only in the full region versions', () => {
+  const counter = 'NRA_COUNTER_ORDER', triumph = 'NRA_TRIUMPH_ORDER';
+  const legacy = NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION;
+  assert.equal(necromanceNextSkillUnlocks(7, legacy), null);
+  assert.deepEqual(necromanceNewlyLearnedSkills(7, 15, legacy), []);
+  assert.throws(() => NecromanceExecutionRules.assertAbilityForVersion(legacy, counter));
+  assert.throws(() => NecromanceExecutionRules.assertAbilityForVersion(legacy, triumph));
+  for (const version of [
+    NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+    NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+    NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+  ]) {
+    assert.deepEqual(necromanceNextSkillUnlocks(9, version), { level: 10, abilityIds: [counter] });
+    assert.deepEqual(necromanceNextSkillUnlocks(12, version), { level: 13, abilityIds: [triumph] });
+    assert.equal(necromanceNextSkillUnlocks(13, version), null);
+    assert.ok(!necromanceLearnedAbilitiesForLevel(9, version).includes(counter));
+    assert.ok(necromanceEquippableAbilitiesForLevel(10, version).includes(counter));
+    assert.ok(!necromanceEquippableAbilitiesForLevel(12, version).includes(triumph));
+    assert.ok(necromanceEquippableAbilitiesForLevel(13, version).includes(triumph));
+    assert.deepEqual(necromanceNewlyLearnedSkills(9, 13, version), [counter, triumph]);
+    assert.equal(necromanceSkillSlotLimit(13), 4);
+  }
+  for (const [id, tier] of [[counter, '妨害 小'], [triumph, '支援 大']] as const) {
+    const a = R.ability(id);
+    assert.equal(necromancePotencyTierLabel(a.effect, a.potencyBps), tier);
+    assert.equal(necromanceSkillBasisLabel(a, true), '器用さをもとに');
+  }
 });

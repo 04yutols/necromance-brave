@@ -1,3 +1,4 @@
+import { hasNecromanceHeroSkillsLv10To13 } from './NecromanceExecutionRules.js';
 /** Shared, versioned execution coefficients; no UI/MCP calculation copies. */
 export const necromanceCombatTuning = {
   guardPowerScale: 10, supportPowerScale: 2, bindDelay: 12, interruptImmunityCounts: 48,
@@ -118,24 +119,35 @@ export const necromanceSkillRefreshRules = {
   },
 } as const;
 
-export function necromanceLearnedAbilitiesForLevel(heroLevel: number): string[] {
-  return necromanceSkillRefreshRules.learnSchedule
+const heroSkillsLv10To13Schedule = [
+  { level: 10, abilityId: 'NRA_COUNTER_ORDER', alwaysAvailable: false },
+  { level: 13, abilityId: 'NRA_TRIUMPH_ORDER', alwaysAvailable: false },
+] as const;
+
+export function necromanceSkillLearnSchedule(rulesetVersion?: string) {
+  return rulesetVersion && hasNecromanceHeroSkillsLv10To13(rulesetVersion)
+    ? [...necromanceSkillRefreshRules.learnSchedule, ...heroSkillsLv10To13Schedule]
+    : necromanceSkillRefreshRules.learnSchedule;
+}
+
+export function necromanceLearnedAbilitiesForLevel(heroLevel: number, rulesetVersion?: string): string[] {
+  return necromanceSkillLearnSchedule(rulesetVersion)
     .filter(entry => entry.level <= heroLevel)
     .map(entry => entry.abilityId);
 }
 
-export function necromanceEquippableAbilitiesForLevel(heroLevel: number): string[] {
-  return necromanceSkillRefreshRules.learnSchedule
+export function necromanceEquippableAbilitiesForLevel(heroLevel: number, rulesetVersion?: string): string[] {
+  return necromanceSkillLearnSchedule(rulesetVersion)
     .filter(entry => !entry.alwaysAvailable && entry.level <= heroLevel)
     .map(entry => entry.abilityId);
 }
 
-export function necromanceSkillLearnLevel(abilityId: string): number | null {
-  return necromanceSkillRefreshRules.learnSchedule.find(entry => entry.abilityId === abilityId)?.level ?? null;
+export function necromanceSkillLearnLevel(abilityId: string, rulesetVersion?: string): number | null {
+  return necromanceSkillLearnSchedule(rulesetVersion).find(entry => entry.abilityId === abilityId)?.level ?? null;
 }
 
-export function necromanceNextSkillUnlocks(heroLevel: number): { level: number; abilityIds: string[] } | null {
-  const upcoming = necromanceSkillRefreshRules.learnSchedule.filter(entry => !entry.alwaysAvailable && entry.level > heroLevel);
+export function necromanceNextSkillUnlocks(heroLevel: number, rulesetVersion?: string): { level: number; abilityIds: string[] } | null {
+  const upcoming = necromanceSkillLearnSchedule(rulesetVersion).filter(entry => !entry.alwaysAvailable && entry.level > heroLevel);
   if (!upcoming.length) return null;
   const nextLevel = Math.min(...upcoming.map(entry => entry.level));
   return {
@@ -144,11 +156,15 @@ export function necromanceNextSkillUnlocks(heroLevel: number): { level: number; 
   };
 }
 
-export function necromanceNewlyLearnedSkills(beforeLevel: number, afterLevel: number): string[] {
+export function necromanceNewlyLearnedSkills(beforeLevel: number, afterLevel: number, rulesetVersion?: string): string[] {
   if (afterLevel <= beforeLevel) return [];
-  return necromanceSkillRefreshRules.learnSchedule
+  return necromanceSkillLearnSchedule(rulesetVersion)
     .filter(entry => !entry.alwaysAvailable && entry.level > beforeLevel && entry.level <= afterLevel)
     .map(entry => entry.abilityId);
+}
+
+export function necromanceInterruptDelay(baseCounts: number, potencyBps: number): number {
+  return Math.floor(baseCounts * potencyBps / 10000);
 }
 
 export function necromanceSkillSlotLimit(heroLevel: number): number {

@@ -1,4 +1,4 @@
-import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isRegisteredDefinitionAreaId, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOption, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
+import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOption, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules as Equipment, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
@@ -379,7 +379,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     const learnedAll = learnedHeroAbilities(save);
     const equippableLearned = learnedAll.filter(id => !necromanceSkillRefreshRules.alwaysAvailable.includes(id));
     const emptySlots = Math.max(0, slotLimit - equipped.length);
-    const nextSkills = necromanceNextSkillUnlocks(heroLevel);
+    const nextSkills = necromanceNextSkillUnlocks(heroLevel, save.rules.rulesetVersion);
     const nextSlot = necromanceNextSkillSlotUnlock(heroLevel);
     const describeSkill = (id: string) => {
       const a = NecromanceRules.ability(id);
@@ -1050,7 +1050,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   const definitionRegion = getRegisteredRegion(region.id);
   const destinations = choices.filter(choice => isDepartureDestination(choice) && (
     definitionRegion
-      ? definitionRegion.implementedAreaIds.includes(choice.id)
+      ? definitionRegion.implementedAreaIds.includes(choice.id) && isDefinitionAreaEnabledForVersion(choice.id, save.rules.rulesetVersion)
       : (choice.id === 'campaign-enter' ? continuation?.id === region.id : openingRegion && !isRegisteredDefinitionAreaId(choice.id))
   ));
   const selected = values.mapDestination ? destinations.find(choice => choice.id === values.mapDestination) :

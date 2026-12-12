@@ -1,4 +1,4 @@
-import { NecromanceOpeningRules, NecromanceRegionalRules, getRegisteredRegion, getRegisteredRegions, necromanceOldSluiceAreaRules, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules } from '@necromance/cardinal-engine';
+import { NecromanceOpeningRules, NecromanceRegionalRules, getRegisteredRegion, getRegisteredRegions, isDefinitionAreaEnabledForVersion, necromanceOldSluiceAreaRules, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules } from '@necromance/cardinal-engine';
 import { getDefinitionRegionAreaStatus, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceRegionClear, hasNecromanceOpeningFlow, isDefinitionRegionUnlocked } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -64,7 +64,7 @@ export function worldTerrainMap(regions: ReturnType<typeof departureRegions>) {
         const pinX = region.pin ? Math.round(region.pin.x * 100) : (index ? 74 : regions.length > 1 ? 26 : 49);
         const pinY = region.pin ? Math.round(region.pin.y * 100) : (index ? 32 : 43);
         return `<li style="--nc-pin-x:${pinX}%;--nc-pin-y:${pinY}%">
-        <button type="button" class="nc-terrain-pin" data-map-region="${esc(region.id)}"${region.cleared ? ' data-region-cleared="true"' : ''}><span class="nc-terrain-mark" aria-hidden="true"></span><strong>${esc(region.label)}${region.cleared ? '（制覇済み）' : ''}</strong></button></li>`;
+        <button type="button" class="nc-terrain-pin" data-map-region="${esc(region.id)}"${region.cleared ? ' data-region-cleared="true"' : ''}><span class="nc-terrain-mark" aria-hidden="true"></span><strong>${esc(region.label)}${region.cleared ? (region.pin ? '（地域制覇済み）' : '（制覇済み）') : ''}</strong></button></li>`;
       }).join('')}
       <li style="--nc-pin-x:33%;--nc-pin-y:80%"><div class="nc-terrain-pin" aria-current="location"><span class="nc-terrain-mark" aria-hidden="true"></span><strong>縁辺の拠点</strong></div></li>
     </ul>
@@ -175,6 +175,7 @@ export function definitionRegionTerrainMap(
     { id: 'B0', label: progress.location.label, status: '現在地 · 安全点', caption: '現在地' },
   ];
   for (const areaId of entry.implementedAreaIds) {
+    if (!isDefinitionAreaEnabledForVersion(areaId, save.rules.rulesetVersion)) continue;
     const dest = destById.get(areaId);
     if (!dest) continue;
     const status = getDefinitionRegionAreaStatus(save, regionId, areaId);

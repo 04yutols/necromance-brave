@@ -1,0 +1,405 @@
+{
+  "areaId": "RTR_RUSTED_TRAINING_GROUND",
+  "boardVersion": "NB-AREA-BOARD-RTR03-1.0.0",
+  "label": "錆びた練兵場",
+  "depth": 1,
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rtr03_entry",
+  "exitTileId": "rtr03_exit",
+  "bossTileId": "rtr03_boss",
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RTR03_DRILL_BOARD": "教練の日課板",
+    "RTR03_FORMATION_MARKER": "隊列の立ち位置印"
+  },
+  "tiles": [
+    {
+      "id": "rtr03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rtr03_archway"
+      ]
+    },
+    {
+      "id": "rtr03_archway",
+      "label": "練兵場の門柱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "rtr03_dummy_row",
+        "rtr03_vanguard_drill"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "赤錆びた鉄門の先に広い練兵場が伸びている。左の脇道には打ち込まれた木人が並び、正面の広場では骸骨兵が隊列を組んでいる。"
+      }
+    },
+    {
+      "id": "rtr03_dummy_row",
+      "label": "打ち込まれた木人列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "rtr03_broken_spears"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "無数の刃傷が残る木人が一列に立ち並んでいる。訓練の号令はもう聞こえない。"
+      }
+    },
+    {
+      "id": "rtr03_broken_spears",
+      "label": "折れた槍架",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "rtr03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "倒れた槍架の金具から、使える研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr03_vanguard_drill",
+      "label": "前衛の骸骨隊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 60,
+      "next": [
+        "rtr03_drill_board"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR03_SKELETON"
+      }
+    },
+    {
+      "id": "rtr03_drill_board",
+      "label": "教練の日課板",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 60,
+      "next": [
+        "rtr03_medic_bench",
+        "rtr03_armor_square"
+      ],
+      "grantsClue": "RTR03_DRILL_BOARD",
+      "event": {
+        "kind": "RECORD",
+        "label": "木製の日課板に、凱旋式へ向けた隊列訓練の予定が白墨で残っている。奥の方陣へ続く順番を読み取った。"
+      }
+    },
+    {
+      "id": "rtr03_medic_bench",
+      "label": "救護の腰掛け",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "rtr03_water_trough",
+        "rtr03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "負傷兵用の腰掛けの下から、携行薬を見つけ出した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr03_water_trough",
+      "label": "水桶の隅",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "rtr03_wolf_pit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "練習場の隅に残った石造りの水場で顔を洗い、傷を癒やした。"
+      }
+    },
+    {
+      "id": "rtr03_wolf_pit",
+      "label": "駆足の魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 32,
+      "next": [
+        "rtr03_review_stand"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR03_WOLF"
+      }
+    },
+    {
+      "id": "rtr03_armor_square",
+      "label": "重装の方陣跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 72,
+      "next": [
+        "rtr03_sparring_ring",
+        "rtr03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR03_ARMOR"
+      }
+    },
+    {
+      "id": "rtr03_sparring_ring",
+      "label": "模擬戦の円陣",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 72,
+      "next": [
+        "rtr03_review_stand"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR03_SKELETON"
+      }
+    },
+    {
+      "id": "rtr03_review_stand",
+      "label": "閲兵台の石段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "rtr03_boss",
+        "rtr03_exit"
+      ],
+      "grantsClue": "RTR03_FORMATION_MARKER",
+      "event": {
+        "kind": "RECORD",
+        "label": "石段の前に隊列の立ち位置印が刻まれている。壇上では号令を待ち続ける教練長が剣を構えている。"
+      }
+    },
+    {
+      "id": "rtr03_boss",
+      "label": "号令なき教練長",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "rtr03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR03_BOSS"
+      }
+    },
+    {
+      "id": "rtr03_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RTR03_SKELETON",
+      "label": "前衛の骸骨隊",
+      "level": 10,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 12000,
+        "attackBps": 11500
+      }
+    },
+    {
+      "id": "ENC_RTR03_ARMOR",
+      "label": "重装の教練鎧",
+      "level": 10,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 12000,
+        "attackBps": 11500
+      }
+    },
+    {
+      "id": "ENC_RTR03_WOLF",
+      "label": "駆足の魔狼",
+      "level": 10,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 12000,
+        "attackBps": 11500
+      }
+    },
+    {
+      "id": "ENC_RTR03_BOSS",
+      "label": "号令なき教練長",
+      "level": 11,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RTR03_BOSS",
+    "name": "号令なき教練長",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "supplies": [
+    {
+      "tileId": "rtr03_broken_spears",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr03_medic_bench",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ],
+  "texts": {
+    "description": "凱旋式の隊列を練習し続けた練兵場。連戦が続く一本道寄りの配置で、二体の死霊編成を試す壁となる。",
+    "status": {
+      "unvisited": "探索可能",
+      "cleared": "突破済み"
+    },
+    "bossCleared": "号令なき教練長を打ち破った。練兵場の奥から、攻城兵器が並ぶ丘の斜面が望める。帰還口から拠点へ戻ろう。",
+    "tileEvents": {
+      "rtr03_archway": "赤錆びた鉄門の先に広い練兵場が伸びている。左の脇道には打ち込まれた木人が並び、正面の広場では骸骨兵が隊列を組んでいる。",
+      "rtr03_dummy_row": "無数の刃傷が残る木人が一列に立ち並んでいる。訓練の号令はもう聞こえない。",
+      "rtr03_broken_spears": "倒れた槍架の金具から、使える研究残滓を回収した。",
+      "rtr03_drill_board": "木製の日課板に、凱旋式へ向けた隊列訓練の予定が白墨で残っている。奥の方陣へ続く順番を読み取った。",
+      "rtr03_medic_bench": "負傷兵用の腰掛けの下から、携行薬を見つけ出した。",
+      "rtr03_water_trough": "練習場の隅に残った石造りの水場で顔を洗い、傷を癒やした。",
+      "rtr03_review_stand": "石段の前に隊列の立ち位置印が刻まれている。壇上では号令を待ち続ける教練長が剣を構えている。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_RTR_RUSTED_TRAINING_GROUND",
+    "targetRuns": 5,
+    "rewards": {
+      "ENC_RTR03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 100,
+        "repeat": 100
+      },
+      "ENC_RTR03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 85,
+        "repeat": 85
+      },
+      "ENC_RTR03_WOLF": {
+        "kind": "ROUTE",
+        "first": 75,
+        "repeat": 75
+      },
+      "ENC_RTR03_BOSS": {
+        "kind": "BOSS",
+        "first": 180,
+        "repeat": 125
+      }
+    },
+    "runs": [
+      [
+        "ENC_RTR03_SKELETON"
+      ],
+      [
+        "ENC_RTR03_SKELETON",
+        "ENC_RTR03_ARMOR"
+      ],
+      [
+        "ENC_RTR03_SKELETON",
+        "ENC_RTR03_WOLF"
+      ],
+      [
+        "ENC_RTR03_SKELETON",
+        "ENC_RTR03_ARMOR"
+      ],
+      [
+        "ENC_RTR03_SKELETON",
+        "ENC_RTR03_WOLF",
+        "ENC_RTR03_BOSS"
+      ]
+    ]
+  }
+}

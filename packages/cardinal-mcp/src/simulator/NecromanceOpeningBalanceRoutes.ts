@@ -65,7 +65,7 @@ export class OpeningBalanceRun {
   syncStage2Loadout() {
     if (!hasNecromanceBattleRedesignStage2(this.save.rules.rulesetVersion) || !this.save.progression.training) return;
     const heroLevel = this.save.progression.hero.level;
-    const available = new Set(necromanceEquippableAbilitiesForLevel(heroLevel));
+    const available = new Set(necromanceEquippableAbilitiesForLevel(heroLevel, this.save.rules.rulesetVersion));
     const desired = ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND']
       .filter(id => available.has(id))
       .slice(0, necromanceSkillSlotLimit(heroLevel));

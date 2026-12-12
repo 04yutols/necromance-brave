@@ -69,8 +69,8 @@ export interface RegionDefinition {
 }
 
 export interface AreaEncounterCombatRef {
-  readonly hpBps: number;
-  readonly attackBps: number;
+  readonly hpBps?: number;
+  readonly attackBps?: number;
   readonly firstAttackWindup?: boolean;
   readonly intentLabel?: string;
   readonly enemyGuard?: BossGuardTuning;

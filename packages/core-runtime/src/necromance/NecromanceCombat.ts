@@ -2,7 +2,7 @@ import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalance
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
   necromanceBattleRedesignStage1Rules as BR1, hasNecromanceBattleRedesignStage1,
-  hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
+  hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { BossGuardTuning } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
@@ -22,14 +22,14 @@ export function equippedHeroAbilities(loadout: Loadout): string[] {
 }
 export function learnedHeroAbilities(s: NecromanceSave): string[] {
   return hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)
-    ? necromanceLearnedAbilitiesForLevel(s.progression.hero.level)
+    ? necromanceLearnedAbilitiesForLevel(s.progression.hero.level, s.rules.rulesetVersion)
     : [...(s.progression.training?.learned ?? [])];
 }
-export function migrateLoadoutToStage2(loadout: Loadout, heroLevel: number): FreeSlotLoadout {
+export function migrateLoadoutToStage2(loadout: Loadout, heroLevel: number, rulesetVersion?: string): FreeSlotLoadout {
   const ordered = isFreeSlotLoadout(loadout)
     ? loadout.skills
     : [...loadout.hero, loadout.necromancy, loadout.free].filter((id): id is string => id !== null);
-  const allowed = new Set(necromanceEquippableAbilitiesForLevel(heroLevel));
+  const allowed = new Set(necromanceEquippableAbilitiesForLevel(heroLevel, rulesetVersion));
   const unique = [...new Set(ordered.filter(id => allowed.has(id)))];
   return { skills: unique.slice(0, necromanceSkillSlotLimit(heroLevel)) };
 }
@@ -268,7 +268,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
   const speciesAction = u && abilityId === F.species(u.origin.speciesId).abilityId;
   const supportBonus = speciesAction ? oneUseSupport?.power ?? 0 : 0;
   const resource = s.inventory.resourcesByOwner[actor.id]; resource.sp -= a.spCost; ctrl.metrics.spSpent += a.spCost;
-  const isMagic = ['NRA_RESONANCE', 'NRA_BIND', 'NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD', 'NRA_DISRUPT', 'NRA_DEMON_SUPPORT'].includes(abilityId);
+  const isMagic = ['NRA_RESONANCE', 'NRA_BIND', 'NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD', 'NRA_DISRUPT', 'NRA_DEMON_SUPPORT', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER'].includes(abilityId);
   const equipActive = hasEquipmentStats(s) && Boolean(actor.stats18);
   let effective = false, damage = 0;
   if (a.effect === 'DAMAGE') {
@@ -304,20 +304,21 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
         power, expiresAtOpportunity: actor.opportunitySeq + duration, scope: 'SKILL_DEADLINE', ...(abilityId === 'NRA_DEMON_SUPPORT' ? { consumable: true } : {}), ...(abilityId === 'NRA_DEMON_GUARD' ? { remainingPool: power } : {}) }); effective = true;
     }
   } else if ((a.effect === 'INTERRUPT' || a.effect === 'BIND') && b.count >= ctrl.interruptImmuneUntil && (a.effect === 'BIND' || ctrl.enemyIntent)) {
-    const dexBonus = equipActive
-      ? Math.min(12, Math.floor(actor.stats18!.dex / Math.max(10, target.stats18?.poise ?? 20) * 4))
-      : 0;
-    if (hasBattleRedesignStage1(s) && isBossOrElite(b)) {
-      const delayBase = BR1.intentBindDelayCounts + dexBonus + supportBonus;
+    const interruptDex = equipActive ? actor.stats18!.dex : abilityId === 'NRA_COUNTER_ORDER' ? actor.stats.dex : 0;
+    const dexBonus = Math.min(12, Math.floor(interruptDex / Math.max(10, target.stats18?.poise ?? 20) * 4));
+    const bossOrElite = hasBattleRedesignStage1(s) && isBossOrElite(b);
+    const baseCounts = bossOrElite ? BR1.intentBindDelayCounts : C.bindDelay;
+    const delay = (a.effect === 'INTERRUPT' ? necromanceInterruptDelay(baseCounts, a.potencyBps) : baseCounts) + dexBonus + supportBonus;
+    if (bossOrElite) {
       if (ctrl.enemyIntent !== null && (ctrl.intentCrushes ?? 0) >= BR1.intentCrushCap) {
-        const nextAt = target.nextAt + delayBase;
+        const nextAt = target.nextAt + delay;
         target.nextAt = nextAt;
         ctrl.enemyIntent.resolveAt = nextAt;
         ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
         if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
         effective = true;
       } else {
-        const nextAt = Math.max(target.nextAt, b.count + delayBase);
+        const nextAt = Math.max(target.nextAt, b.count + delay);
         const hadIntent = ctrl.enemyIntent !== null;
         const changesResult = hadIntent || nextAt > target.nextAt;
         if (!hasAuditedCombat(s) || changesResult) {
@@ -333,7 +334,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
         }
       }
     } else {
-      const nextAt = Math.max(target.nextAt, b.count + C.bindDelay + dexBonus + supportBonus);
+      const nextAt = Math.max(target.nextAt, b.count + delay);
       const changesResult = ctrl.enemyIntent !== null || nextAt > target.nextAt;
       if (!hasAuditedCombat(s) || changesResult) {
         target.nextAt = nextAt; ctrl.enemyIntent = null; ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;

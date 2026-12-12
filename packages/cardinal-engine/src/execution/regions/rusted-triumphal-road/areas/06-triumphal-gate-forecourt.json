@@ -1,0 +1,471 @@
+{
+  "areaId": "RTR_TRIUMPHAL_GATE_FORECOURT",
+  "boardVersion": "NB-AREA-BOARD-RTR06-1.0.0",
+  "label": "凱旋門の前庭",
+  "depth": 1,
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rtr06_entry",
+  "exitTileId": "rtr06_exit",
+  "bossTileId": "rtr06_boss",
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RTR06_ROLL": "回廊の点呼札",
+    "RTR06_HINGE": "開門番の記録"
+  },
+  "tiles": [
+    {
+      "id": "rtr06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rtr06_arcade",
+        "rtr06_plaza"
+      ]
+    },
+    {
+      "id": "rtr06_arcade",
+      "label": "西回廊の倉前",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 20,
+      "next": [
+        "rtr06_store",
+        "rtr06_bench"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "帰還する兵に水を渡すため、石鉢が回廊に沿って並べられていた。"
+      }
+    },
+    {
+      "id": "rtr06_store",
+      "label": "回廊の保管棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 10,
+      "next": [
+        "rtr06_bench"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "空の水差しをどけ、保管棚から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "rtr06_bench",
+      "label": "水場の腰掛け",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 12,
+      "next": [
+        "rtr06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "石の腰掛けで休み、門前へ進む備えを整えた。"
+      }
+    },
+    {
+      "id": "rtr06_plaza",
+      "label": "前庭の石畳",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 52,
+      "next": [
+        "rtr06_shell"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "広い石畳に点呼の列を示す線が彫られている。門に近づくほど線は細くなる。"
+      }
+    },
+    {
+      "id": "rtr06_shell",
+      "label": "前庭の硬殻獣",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 52,
+      "next": [
+        "rtr06_fountain"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR06_SHELL"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "rtr06_fountain",
+      "label": "涸れた泉の分岐",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 52,
+      "next": [
+        "rtr06_armor",
+        "rtr06_wisp",
+        "rtr06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "泉を挟んで両側が回廊へ通じている。右には救護所の札、左には詰所の庇が見える。"
+      }
+    },
+    {
+      "id": "rtr06_armor",
+      "label": "回廊の鎧兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 28,
+      "next": [
+        "rtr06_roll",
+        "rtr06_spare"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR06_ARMOR"
+      }
+    },
+    {
+      "id": "rtr06_wisp",
+      "label": "点呼を待つ怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "rtr06_roll",
+        "rtr06_medicine"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR06_WISP"
+      }
+    },
+    {
+      "id": "rtr06_spare",
+      "label": "詰所の予備箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "rtr06_shelter"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "帰還隊用の予備箱から、封を解かれていない携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr06_shelter",
+      "label": "衛兵詰所の庇",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 17,
+      "next": [
+        "rtr06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "回廊を抜ける風を庇で避け、短く休んだ。"
+      }
+    },
+    {
+      "id": "rtr06_medicine",
+      "label": "救護所の薬棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 90,
+      "next": [
+        "rtr06_last_crate"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "救護所の棚から、帰還する負傷兵のために取り置かれた携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "rtr06_last_crate",
+      "label": "門前最後の木箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 90,
+      "next": [
+        "rtr06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "配り手の名が記された木箱から、研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rtr06_roll",
+      "label": "回廊の点呼札",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 52,
+      "next": [
+        "rtr06_hinge"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "点呼札には最後尾の兵まで列に戻るよう、繰り返し呼びかけた跡がある。"
+      },
+      "grantsClue": "RTR06_ROLL"
+    },
+    {
+      "id": "rtr06_hinge",
+      "label": "開門番の記録",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 52,
+      "next": [
+        "rtr06_boss",
+        "rtr06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "開門番は、外から応答が届くまで閂を上げる手順を記していた。"
+      },
+      "grantsClue": "RTR06_HINGE"
+    },
+    {
+      "id": "rtr06_boss",
+      "label": "門前を塞ぐ重殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "rtr06_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RTR06_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "rtr06_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RTR06_SHELL",
+      "label": "前庭の硬殻獣",
+      "level": 13,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 13500,
+        "attackBps": 13000
+      }
+    },
+    {
+      "id": "ENC_RTR06_ARMOR",
+      "label": "回廊の鎧兵",
+      "level": 13,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 13500,
+        "attackBps": 13000
+      }
+    },
+    {
+      "id": "ENC_RTR06_WISP",
+      "label": "点呼を待つ怨霊",
+      "level": 13,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 13500,
+        "attackBps": 13000
+      }
+    },
+    {
+      "id": "ENC_RTR06_BOSS",
+      "label": "門前を塞ぐ重殻",
+      "level": 14,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {}
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RTR06_BOSS",
+    "name": "門前を塞ぐ重殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "supplies": [
+    {
+      "tileId": "rtr06_store",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "rtr06_spare",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "rtr06_medicine",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "rtr06_last_crate",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ],
+  "texts": {
+    "description": "凱旋門の手前に広がる前庭。左右の回廊に残った補給を拾い、点呼札と開門の記録を探す。",
+    "status": {
+      "unvisited": "探索可能",
+      "cleared": "突破済み"
+    },
+    "bossCleared": "門前を塞ぐ重殻が崩れた。長く閉じていた回廊の先に、凱旋門へ向かう石畳が現れた。",
+    "tileEvents": {
+      "rtr06_arcade": "帰還する兵に水を渡すため、石鉢が回廊に沿って並べられていた。",
+      "rtr06_store": "空の水差しをどけ、保管棚から研究残滓を回収した。",
+      "rtr06_bench": "石の腰掛けで休み、門前へ進む備えを整えた。",
+      "rtr06_plaza": "広い石畳に点呼の列を示す線が彫られている。門に近づくほど線は細くなる。",
+      "rtr06_fountain": "泉を挟んで両側が回廊へ通じている。右には救護所の札、左には詰所の庇が見える。",
+      "rtr06_spare": "帰還隊用の予備箱から、封を解かれていない携行薬を回収した。",
+      "rtr06_shelter": "回廊を抜ける風を庇で避け、短く休んだ。",
+      "rtr06_medicine": "救護所の棚から、帰還する負傷兵のために取り置かれた携行薬を回収した。",
+      "rtr06_last_crate": "配り手の名が記された木箱から、研究残滓を回収した。",
+      "rtr06_roll": "点呼札には最後尾の兵まで列に戻るよう、繰り返し呼びかけた跡がある。",
+      "rtr06_hinge": "開門番は、外から応答が届くまで閂を上げる手順を記していた。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_RTR_TRIUMPHAL_GATE_FORECOURT",
+    "targetRuns": 5,
+    "rewards": {
+      "ENC_RTR06_SHELL": {
+        "kind": "ROUTE",
+        "first": 124,
+        "repeat": 124
+      },
+      "ENC_RTR06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 115,
+        "repeat": 115
+      },
+      "ENC_RTR06_WISP": {
+        "kind": "ROUTE",
+        "first": 115,
+        "repeat": 115
+      },
+      "ENC_RTR06_BOSS": {
+        "kind": "BOSS",
+        "first": 220,
+        "repeat": 155
+      }
+    },
+    "runs": [
+      [
+        "ENC_RTR06_SHELL"
+      ],
+      [
+        "ENC_RTR06_SHELL",
+        "ENC_RTR06_ARMOR"
+      ],
+      [
+        "ENC_RTR06_SHELL",
+        "ENC_RTR06_WISP"
+      ],
+      [
+        "ENC_RTR06_SHELL",
+        "ENC_RTR06_ARMOR"
+      ],
+      [
+        "ENC_RTR06_SHELL",
+        "ENC_RTR06_WISP",
+        "ENC_RTR06_BOSS"
+      ]
+    ]
+  }
+}

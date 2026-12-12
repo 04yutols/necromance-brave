@@ -9,7 +9,7 @@ import { validateRegionDirectory } from '../validate-necromance-region.mjs';
 const RTR_DIR = resolve('packages/cardinal-engine/src/execution/regions/rusted-triumphal-road');
 const CLI_PATH = resolve('scripts/validate-necromance-region.mjs');
 
-test('validate-necromance-region passes all 7 checks on rusted-triumphal-road and reports 6 unimplemented areas', () => {
+test('validate-necromance-region passes all 7 checks on rusted-triumphal-road and reports all seven areas implemented', () => {
   const result = validateRegionDirectory(RTR_DIR);
   assert.equal(result.valid, true, JSON.stringify(result.checks, null, 2));
   assert.equal(result.regionId, 'NR_RUSTED_TRIUMPHAL_ROAD');
@@ -17,16 +17,23 @@ test('validate-necromance-region passes all 7 checks on rusted-triumphal-road an
   for (const check of result.checks) {
     assert.equal(check.status, 'PASS', `${check.id}: ${check.details.join('; ')}`);
   }
-  assert.equal(result.implementedAreas.length, 1);
-  assert.equal(result.implementedAreas[0].areaId, 'RTR_MILITARY_ROAD_ENTRANCE');
-  assert.equal(result.unimplementedAreas.length, 6);
-  assert.ok(result.unimplementedAreas.every(a => a.status === '未実装'));
+  assert.deepEqual(result.implementedAreas.map(a => a.areaId), [
+    'RTR_MILITARY_ROAD_ENTRANCE',
+    'RTR_SUPPLY_DEPOT_RUINS',
+    'RTR_RUSTED_TRAINING_GROUND',
+    'RTR_SIEGE_ENGINE_HILL',
+    'RTR_BANNER_AVENUE',
+    'RTR_TRIUMPHAL_GATE_FORECOURT',
+    'RTR_TRIUMPHAL_GATE',
+  ]);
+  assert.deepEqual(result.unimplementedAreas, []);
 
   const cli = spawnSync(process.execPath, [CLI_PATH, RTR_DIR, '--json'], { encoding: 'utf8' });
   assert.equal(cli.status, 0, cli.stderr);
   const parsed = JSON.parse(cli.stdout);
   assert.equal(parsed.valid, true);
-  assert.equal(parsed.unimplementedAreas.length, 6);
+  assert.equal(parsed.implementedAreas.length, 7);
+  assert.equal(parsed.unimplementedAreas.length, 0);
 });
 
 test('validate-necromance-region detects forbidden text, missing art references, and broken unlock chains', () => {

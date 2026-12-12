@@ -1,4 +1,4 @@
-import {NecromanceRules,getRegisteredRegionArea,hasNecromanceBattleRedesignStage2,necromanceNewlyLearnedSkills,necromanceSkillSlotLimit} from '@necromance/cardinal-engine';
+import {NecromanceRules,getRegisteredRegion,getRegisteredRegionArea,hasNecromanceBattleRedesignStage2,necromanceNewlyLearnedSkills,necromanceSkillSlotLimit} from '@necromance/cardinal-engine';
 import type {NecromanceBattleResult,NecromanceJourneyResult,NecromanceResults,NecromanceSave} from '@necromance/core-runtime';
 import {uiEscape as esc} from '../UIPrimitives.js';
 import {ItemComparisonComponent} from './components/ItemComparisonComponent.js';
@@ -29,7 +29,7 @@ function skillGrowthNotices(battles:NecromanceBattleResult[],save:NecromanceSave
     afterLevel=g.after.level;
   }
   if(beforeLevel===undefined||afterLevel===undefined||afterLevel<=beforeLevel)return '';
-  const learned=necromanceNewlyLearnedSkills(beforeLevel,afterLevel);
+  const learned=necromanceNewlyLearnedSkills(beforeLevel,afterLevel,save.rules.rulesetVersion);
   const nextSlots=necromanceSkillSlotLimit(afterLevel);
   const slotGrew=nextSlots>necromanceSkillSlotLimit(beforeLevel);
   if(!learned.length&&!slotGrew)return '';
@@ -132,6 +132,9 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
   const areaLabel=journey.areaLabel??(journey.areaId==='OLD_SLUICE'?'旧水門跡':journey.areaId==='OLD_TOWN_GUARDHOUSE'?'旧市街の番所（仮）':journey.areaId==='BELL_TOWER_RUINS'?'鐘楼跡（仮）':journey.areaId==='COLLAPSED_BARRACKS'?'崩れた兵舎':journey.areaId==='INNER_OSSUARY'?'王都内郭の納骨路':journey.areaId==='EXECUTION_HALL'?'執行の間':(journey.areaId?getRegisteredRegionArea(journey.areaId)?.area.label:undefined)??journey.location);
   const bossDefeated=Boolean(journey.areaCleared||journey.bossDefeated);
   const regionCleared=journey.regionCleared;
+  const definitionRegion=regionCleared&&getRegisteredRegion(regionCleared.regionId);
+  const clearArea=definitionRegion&&definitionRegion.areasById[definitionRegion.region.clearAreaId];
+  const regionClearText=clearArea?.texts.bossCleared;
   const remFound=journey.remnantsGained,remUsed=journey.remnantsSpent,remNet=remFound-remUsed,remCarried=Math.max(0,remNet);
   const remBoard=journey.remnantsFromBoard??0,remBattle=journey.remnantsFromBattle??Math.max(0,remFound-remBoard);
   const medFound=journey.medicineFound??0,medUsed=journey.medicineUsed,medNet=medFound-medUsed,medCarried=Math.max(0,medNet);
@@ -195,7 +198,7 @@ export function resultHistoryView(save:NecromanceSave,results:NecromanceResults,
       <h2>${heading}</h2>
       <p class="nc-settlement-lead">${esc(headline)}</p>
       ${justClearedOpening?'<p class="nc-settlement-opening" data-result-opening>崩落街道を突破しました。次のエリアに出発できます。</p>':''}
-      ${regionCleared?`<p class="nc-settlement-region-clear" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。深淵執行者を退け、この地域の踏破を記録しています。</p>`:''}
+      ${regionCleared?`<p class="nc-settlement-region-clear" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。${esc(regionClearText??'深淵執行者を退け、この地域の踏破を記録しています。')}</p>`:''}
       ${!inProgress&&journey.deploymentUnlocked?`<p class="nc-settlement-deployment-unlock" data-result-deployment-unlock="${journey.deploymentUnlocked}" role="status">隊を率いる資格を得た。死霊の編成枠が${journey.deploymentUnlocked}体になった。編成で次の死霊を置ける。</p>`:''}
       ${skillGrowthNotices(journey.battles,save)}
       ${journey.completedRequests?.map(title=>`<p class="nc-settlement-request" data-result-request>依頼完了「${esc(title)}」</p>`).join('')??''}

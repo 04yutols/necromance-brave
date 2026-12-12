@@ -56,6 +56,7 @@ import {
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+  NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
@@ -63,19 +64,26 @@ import {
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+  NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
+  NecromanceRules,
   canonicalJson,
   getRegisteredRegions,
+  isDefinitionAreaEnabledForVersion,
   hasNecromanceBattleRedesignStage2,
+  necromanceEquippableAbilitiesForLevel,
+  necromanceSkillSlotLimit,
+  necromanceTacticPreset,
   necromanceBarracksHuntRules,
   necromanceOpeningRequestRules,
   necromanceRoadEliteHuntRules,
@@ -84,6 +92,7 @@ import {
   openingBalanceBattleRedesignStage1Definition,
   openingBalanceBattleRedesignStage2Definition,
   openingBalanceRustedTriumphalRoadArea01TuningDefinition,
+  openingBalanceRustedTriumphalRoadFullRegionDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
   openingBalanceEquipmentStage2Definition,
   resolveOpeningGrowth,
@@ -94,6 +103,7 @@ import {
   applyNecromanceCommand,
   createNecromanceGame,
   getNecromanceOpeningBoard,
+  necromanceDeploymentLimit,
 } from '../packages/core-runtime/dist/index.js';
 import {
   evaluateOpeningBalanceBattle,
@@ -118,6 +128,23 @@ export const SUPPORTED_POLICIES = ['skill', 'spam', 'reactive'];
 export const SUPPORTED_GEARS = ['budget-max', 'zero', 'fixed-normal-max', 'passive-ref'];
 export const SUPPORTED_ZERO_GEAR_MODES = ['paired', 'route'];
 export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
+export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
+
+// Standard-state measurement (design doc section 7.1): the route is still
+// walked so every runtime unlock/board state is legitimate, but the party is
+// boosted during the walk so arrival does not depend on route survival, and
+// the captured arrival state is normalized to a fixed standard state before
+// the boss battle: hero level = skeleton targetLevel + 1 (capped at the
+// region level cap 15), budget-max gear (COMMON max-plus BASTION in every
+// slot, the fixed-normal-max loadout), undead species fixed to wolf +
+// skeleton at the hero level (only wolf for area 01, where deployment slot 2
+// is not unlocked yet), link allocation matching the conventional arrival
+// (each axis = level - 5, observed on route checkpoints from Lv.6 up),
+// standard skill loadout, full HP/SP.
+export const STANDARD_STATE_VERSION = '1.1.0';
+const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON'];
+const STANDARD_LEVEL_CAP = 15;
+const STANDARD_WALK_LEVEL = 15;
 
 // Definition-driven region areas (region definition files) are appended after the
 // Fallen Capital areas A-G, in registry order. The measurement route therefore
@@ -132,11 +159,15 @@ const DEFINITION_AREA_SPECS = getRegisteredRegions().flatMap(entry =>
       entry.region.areas.find(s => s.areaId === b).order)
     .map(areaId => {
       const definitionArea = entry.areasById[areaId];
+      const skeleton = entry.region.areas.find(s => s.areaId === areaId);
       return {
         kind: 'definition-boss',
         area: areaId,
         areaId,
         regionId: entry.region.regionId,
+        order: skeleton.order,
+        entryLevel: skeleton.entryLevel,
+        targetLevel: skeleton.targetLevel,
         boardVersion: definitionArea.boardVersion,
         tile: definitionArea.bossTileId,
         definitionId: definitionArea.boss.encounterId,
@@ -245,6 +276,12 @@ const MEASUREMENT_RULES = {
     NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
     openingBalanceRustedTriumphalRoadArea01TuningDefinition,
     NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
+  ),
+  'rtr-full-region': measurementRules(
+    NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+    NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+    openingBalanceRustedTriumphalRoadFullRegionDefinition,
+    NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   ),
 };
 const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
@@ -442,6 +479,33 @@ function parseSeeds(rawSeeds) {
   throw new Error('seeds must be an object { "start": <int>, "count": <int> } or a non-empty array of integers.');
 }
 
+// Fixed standard arrival state for a definition-region boss (see
+// STANDARD_STATE_VERSION note above). The skill loadout keeps the existing
+// measurement standard (break / guard / bind) and fills the fourth slot with
+// the late hero skills once learned: counter order from Lv.10, triumph order
+// from Lv.13. The measurement policies only drive break/bind/guard, so the
+// fourth slot documents the intended loadout without changing policy play.
+export function standardStateFor(bossSpec, rulesetVersion) {
+  const level = Math.min(STANDARD_LEVEL_CAP, bossSpec.targetLevel + 1);
+  const undeadSpecies = STANDARD_UNDEAD_SPECIES.slice(0, bossSpec.order === 1 ? 1 : 2);
+  const equippable = new Set(necromanceEquippableAbilitiesForLevel(level, rulesetVersion));
+  const loadout = ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND']
+    .filter(id => equippable.has(id));
+  for (const id of ['NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
+    if (equippable.has(id) && loadout.length < necromanceSkillSlotLimit(level)) loadout.push(id);
+  }
+  const linkPoints = Math.max(0, level - 5);
+  return {
+    version: STANDARD_STATE_VERSION,
+    level,
+    undeadSpecies,
+    undeadLevel: level,
+    linkAllocation: { hpPoints: linkPoints, atkPoints: linkPoints, defPoints: linkPoints },
+    loadout,
+    gear: 'fixed-normal-max',
+  };
+}
+
 export function normalizeCondition(raw, cliOptions = {}) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     throw new Error('Condition file must contain a JSON object.');
@@ -449,7 +513,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
 
   const ruleset = raw.ruleset === undefined ? 'equipment-stage2' : raw.ruleset;
   if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULES, ruleset)) {
-    throw new Error('ruleset must be "equipment-stage2", "stage1", "stage2", "rtr-stage1", or "rtr-area01-tuning".');
+    throw new Error('ruleset must be "equipment-stage2", "stage1", "stage2", "rtr-stage1", "rtr-area01-tuning", or "rtr-full-region".');
   }
   const { bindings, productionBalance } = MEASUREMENT_RULES[ruleset];
   const { bossGuard } = productionBalance;
@@ -460,10 +524,15 @@ export function normalizeCondition(raw, cliOptions = {}) {
     );
   }
   const bossSpec = ENCOUNTER_SPEC_BY_ID.get(encounterId);
-  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning') {
+  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning' && ruleset !== 'rtr-full-region') {
     throw new Error(
-      `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1" or "rtr-area01-tuning" ` +
+      `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1", "rtr-area01-tuning", or "rtr-full-region" ` +
       `(the region only unlocks under those version sets; got "${ruleset}").`,
+    );
+  }
+  if (bossSpec.kind === 'definition-boss' && !isDefinitionAreaEnabledForVersion(bossSpec.areaId, bindings.rulesetVersion)) {
+    throw new Error(
+      `encounterId ${encounterId} (${bossSpec.areaId}) is not unlocked under ruleset "${ruleset}" (${bindings.rulesetVersion}); use "ruleset": "rtr-full-region".`,
     );
   }
 
@@ -608,7 +677,24 @@ export function normalizeCondition(raw, cliOptions = {}) {
     throw new Error(`Unknown route.zeroGearMode "${zeroGearMode}". Supported: ${SUPPORTED_ZERO_GEAR_MODES.join(', ')}.`);
   }
 
-  const singleUndead = rawRoute.singleUndead ?? true;
+  const routeMode = rawRoute.mode ?? 'route';
+  if (!SUPPORTED_ROUTE_MODES.includes(routeMode)) {
+    throw new Error(`Unknown route.mode "${routeMode}". Supported: ${SUPPORTED_ROUTE_MODES.join(', ')}.`);
+  }
+  let standard = null;
+  if (routeMode === 'standard') {
+    if (bossSpec.kind !== 'definition-boss') {
+      throw new Error(
+        `route.mode "standard" is only supported for definition-region bosses (got ${encounterId}).`,
+      );
+    }
+    if (zeroGearMode === 'route') {
+      throw new Error('route.mode "standard" does not support route.zeroGearMode "route"; use "paired".');
+    }
+    standard = standardStateFor(bossSpec, bindings.rulesetVersion);
+  }
+
+  const singleUndead = routeMode === 'standard' ? false : (rawRoute.singleUndead ?? true);
   if (typeof singleUndead !== 'boolean') {
     throw new Error('route.singleUndead must be a boolean.');
   }
@@ -717,6 +803,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       gears,
       zeroGearMode,
       singleUndead,
+      ...(routeMode === 'standard' ? { mode: routeMode, standard } : {}),
       ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
@@ -747,6 +834,8 @@ export function buildCheckpointIdentity({
   singleUndead,
   bindings = CANONICAL_BINDINGS,
   arrivalConstructionVersion = ARRIVAL_CONSTRUCTION_VERSION,
+  arrivalMode = 'route',
+  standardState = null,
 }) {
   const areaSpec = AREA_SPEC_BY_CODE.get(area);
   if (!areaSpec) throw new Error(`Unknown area code: ${area}`);
@@ -782,6 +871,10 @@ export function buildCheckpointIdentity({
     boardVersion: spec.boardVersion,
     routeGear,
     singleUndead,
+    // Standard-state checkpoints carry their mode and fixed state so they can
+    // never be confused with conventional route checkpoints. Route-mode
+    // identities are unchanged, keeping existing checkpoint keys stable.
+    ...(arrivalMode === 'standard' ? { arrivalMode, standardState } : {}),
     routeSteps: prefixSteps,
   };
   const hash = sha256(canonicalJson(identity)).slice(0, 16);
@@ -833,6 +926,86 @@ function writeCheckpoint(checkpointDir, descriptor, seed, checkpoint) {
 
 function buyBudgetMaxUpgrades(run) {
   applyBudgetMaxEquipment(run, undefined);
+}
+
+const SPECIES_ABILITY_BY_ID = new Map(
+  NecromanceRules.snapshot().species.map(species => [species.id, species.abilityId]),
+);
+
+// Route walk for standard-state measurement: the party is boosted to the
+// level cap and given a full wallet so route survival does not filter the
+// sample, and deployment follows the runtime limit (slot 2 opens after the
+// area 01 clear) capped at the standard pair. The captured arrival state is
+// normalized afterwards, so the boost only affects which seeds arrive (all
+// of them) and the combat RNG stream, never the measured party strength.
+class StandardOpeningBalanceRun extends OpeningBalanceRun {
+  boostParty() {
+    const s = this.save;
+    s.progression.hero = { level: STANDARD_WALK_LEVEL, xp: 0 };
+    s.progression.necromancy = { level: STANDARD_WALK_LEVEL, xp: 0 };
+    for (const id of s.ownership.ownedIds) {
+      s.actors.undeadById[id].growth = { level: STANDARD_WALK_LEVEL, xp: 0 };
+    }
+    for (const id of [s.identity.protagonistId, ...s.ownership.ownedIds]) {
+      if (s.actors.undeadById[id]?.dispersedExpeditionId) continue;
+      const stats = actorStats(s, id);
+      s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
+    }
+  }
+
+  prepare(withoutUndead = false) {
+    for (const id of this.save.ownership.ownedIds) {
+      if (this.save.actors.undeadById[id].dispersedExpeditionId !== null) {
+        this.send({ kind: 'RECONSTRUCT', individualId: id });
+      }
+    }
+    this.boostParty();
+    this.syncStage2Loadout();
+    const limit = Math.min(2, necromanceDeploymentLimit(this.save));
+    this.send({
+      kind: 'PREPARE',
+      deployedIds: withoutUndead ? [] : this.save.ownership.ownedIds.slice(0, limit),
+      core: 'DOMINION',
+    });
+    this.send({ kind: 'RECOVER' });
+  }
+}
+
+// Rewrite a captured arrival save into the fixed standard state. Only the
+// party side is normalized; board position, unlock history, and the entry
+// command stay exactly as walked, so the boss battle starts through the
+// normal runtime path.
+function normalizeStandardArrival(before, condition) {
+  const standard = condition.route.standard;
+  let s = structuredClone(before);
+  s.progression.hero = { level: standard.level, xp: 0 };
+  s.progression.necromancy = { level: standard.level, xp: 0 };
+  s.progression.linkAllocation = { ...standard.linkAllocation };
+  const deployed = s.ownership.deployedIds.slice(0, standard.undeadSpecies.length);
+  if (deployed.length < standard.undeadSpecies.length) {
+    throw new Error(
+      `Standard state needs ${standard.undeadSpecies.length} deployed undead, arrival has ${deployed.length}`,
+    );
+  }
+  deployed.forEach((id, index) => {
+    const undead = s.actors.undeadById[id];
+    const speciesId = standard.undeadSpecies[index];
+    undead.origin = { ...undead.origin, speciesId };
+    undead.growth = { level: standard.undeadLevel, xp: 0 };
+    undead.policy = 'ASSAULT';
+    undead.tactics = necromanceTacticPreset(SPECIES_ABILITY_BY_ID.get(speciesId));
+    undead.dispersedExpeditionId = null;
+  });
+  s.ownership.deployedIds = deployed;
+  if (s.progression.training) {
+    s.progression.training.loadout = { skills: [...standard.loadout] };
+  }
+  s = applyFixedNormalMaxGear(s, condition);
+  for (const id of [s.identity.protagonistId, ...deployed]) {
+    const stats = actorStats(s, id);
+    s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
+  }
+  return s;
 }
 
 function runArea(run, step, { isTarget, routeGear, bindings }) {
@@ -1112,65 +1285,22 @@ function runArea(run, step, { isTarget, routeGear, bindings }) {
       // graph, so clue/supply/recovery tiles on the way are stepped on
       // naturally, mirroring the hand-written walks of areas B-G.
       const definition = spec.definitionArea;
-      const tileById = new Map(definition.tiles.map(tile => [tile.id, tile]));
-      const encounterTileById = new Map();
-      for (const tile of definition.tiles) {
-        if (tile.event?.kind === 'BATTLE') encounterTileById.set(tile.event.encounterId, tile.id);
-      }
-      const pathTo = (from, to) => {
-        if (from === to) return [];
-        const queue = [[from]];
-        const seen = new Set([from]);
-        while (queue.length) {
-          const path = queue.shift();
-          for (const next of tileById.get(path.at(-1))?.next ?? []) {
-            if (seen.has(next)) continue;
-            const extended = [...path, next];
-            if (next === to) return extended.slice(1);
-            seen.add(next);
-            queue.push(extended);
-          }
-        }
-        throw new Error(`No board path from ${from} to ${to} in ${definition.areaId}`);
-      };
-
       run.prepare();
       run.send({
         kind: 'OPENING_ENTER_AREA',
         areaId: definition.areaId,
         boardVersion: definition.boardVersion,
       });
-      let current = definition.entryTileId;
-      const moveTo = (tileId) => {
-        for (const stepTile of pathTo(current, tileId)) {
-          run.step(stepTile);
-          current = stepTile;
+      const route = planDefinitionGrowthRound(definition, round, final);
+      for (const tileId of route) {
+        if (tileId === definition.bossTileId) {
+          run.medicine();
+          if (handleBossTile()) return captured;
+        } else {
+          run.step(tileId);
           if (run.save.combat && run.save.combat.phase !== 'SETTLED') run.clear();
         }
-      };
-
-      const growthRuns = definition.growth.runs;
-      const roundEncounters = growthRuns[Math.min(round, growthRuns.length) - 1]
-        .filter(encounterId => encounterId !== definition.boss.encounterId);
-      for (const encounterId of roundEncounters) {
-        const tileId = encounterTileById.get(encounterId);
-        if (!tileId) {
-          throw new Error(`Growth route encounter ${encounterId} has no battle tile in ${definition.areaId}`);
-        }
-        moveTo(tileId);
       }
-
-      if (final) {
-        for (const stepTile of pathTo(current, definition.bossTileId).slice(0, -1)) {
-          run.step(stepTile);
-          current = stepTile;
-          if (run.save.combat && run.save.combat.phase !== 'SETTLED') run.clear();
-        }
-        run.medicine();
-        if (handleBossTile()) return captured;
-        current = definition.bossTileId;
-      }
-      moveTo(definition.exitTileId);
     } else {
       throw new Error(`Unsupported area: ${area}`);
     }
@@ -1178,8 +1308,52 @@ function runArea(run, step, { isTarget, routeGear, bindings }) {
   return captured;
 }
 
+export function planDefinitionGrowthRound(definition, round, final) {
+  const tileById = new Map(definition.tiles.map(tile => [tile.id, tile]));
+  const encounterTileById = new Map();
+  for (const tile of definition.tiles) {
+    if (tile.event?.kind === 'BATTLE' && !encounterTileById.has(tile.event.encounterId)) {
+      encounterTileById.set(tile.event.encounterId, tile.id);
+    }
+  }
+  const pathTo = (from, to) => {
+    if (from === to) return [];
+    const queue = [[from]];
+    const seen = new Set([from]);
+    while (queue.length) {
+      const path = queue.shift();
+      for (const next of tileById.get(path.at(-1))?.next ?? []) {
+        if (seen.has(next)) continue;
+        const extended = [...path, next];
+        if (next === to) return extended.slice(1);
+        seen.add(next);
+        queue.push(extended);
+      }
+    }
+    throw new Error(`No board path from ${from} to ${to} in ${definition.areaId}`);
+  };
+  const growthRuns = definition.growth.runs;
+  const encounterIds = growthRuns[Math.min(round, growthRuns.length) - 1]
+    .filter(encounterId => encounterId !== definition.boss.encounterId);
+  const targets = encounterIds.map(encounterId => {
+    const tileId = encounterTileById.get(encounterId);
+    if (!tileId) throw new Error(`Growth route encounter ${encounterId} has no battle tile in ${definition.areaId}`);
+    return tileId;
+  });
+  if (final) targets.push(definition.bossTileId);
+  targets.push(definition.exitTileId);
+  const route = [];
+  let from = definition.entryTileId;
+  for (const target of targets) {
+    route.push(...pathTo(from, target));
+    from = target;
+  }
+  return route;
+}
+
 function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
   const { steps, targetArea, singleUndead } = condition.route;
+  const standardMode = condition.route.mode === 'standard';
   const { bindings } = MEASUREMENT_RULES[condition.ruleset];
   const { enabled, dir } = condition.checkpoints;
   const targetDesc = buildCheckpointIdentity({
@@ -1190,6 +1364,7 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
     routeGear,
     singleUndead,
     bindings,
+    ...(standardMode ? { arrivalMode: 'standard', standardState: condition.route.standard } : {}),
   });
 
   if (enabled) {
@@ -1202,6 +1377,9 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
   }
 
   // Try resuming from the deepest existing prefix area/quest checkpoint with matching version & route.
+  // Standard-state walks only resume from standard-state prefix checkpoints
+  // of earlier definition areas (never conventional ones), re-boosting the
+  // party before clearing the prefix boss.
   let startIndex = 0;
   let run = null;
   let source = 'walked';
@@ -1210,9 +1388,11 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
       const prefixStep = steps[idx];
       const prefixArea = prefixStep.area;
       if (prefixStep.questGoal === 'Q1_AND_CLEAR_A') continue;
+      const prefixSpec = AREA_SPEC_BY_CODE.get(prefixArea);
+      if (standardMode && prefixSpec.kind !== 'definition-boss') continue;
       const prefixEncounterId = prefixStep.questGoal === 'Q2_SLUICE_ELITE'
         ? necromanceSluiceEliteHuntRules.encounter.id
-        : AREA_SPEC_BY_CODE.get(prefixArea).definitionId;
+        : prefixSpec.definitionId;
       const prefixDesc = buildCheckpointIdentity({
         area: prefixArea,
         encounterId: prefixEncounterId,
@@ -1221,13 +1401,27 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
         routeGear,
         singleUndead,
         bindings,
+        ...(standardMode
+          ? { arrivalMode: 'standard', standardState: standardStateFor(prefixSpec, bindings.rulesetVersion) }
+          : {}),
       });
       const prefixCp = readCheckpoint(dir, prefixDesc, seed);
       if (prefixCp) {
         const prefixLabel = prefixStep.questGoal === 'Q2_SLUICE_ELITE' ? 'Q2' : prefixArea;
         try {
-          const entered = applyNecromanceCommand(prefixCp.before, prefixCp.entry).save;
-          run = new OpeningBalanceRun(entered, undefined, singleUndead);
+          if (standardMode) {
+            // Boost before entering the prefix boss battle so participant
+            // stats are built from the boosted party.
+            const boostedBefore = structuredClone(prefixCp.before);
+            const boostRun = new StandardOpeningBalanceRun(boostedBefore, undefined, false);
+            boostRun.boostParty();
+            boostRun.save.inventory.wallet = { col: 10000000, researchRemnants: 100000 };
+            const entered = applyNecromanceCommand(boostRun.save, prefixCp.entry).save;
+            run = new StandardOpeningBalanceRun(entered, undefined, false);
+          } else {
+            const entered = applyNecromanceCommand(prefixCp.before, prefixCp.entry).save;
+            run = new OpeningBalanceRun(entered, undefined, singleUndead);
+          }
           run.clear();
           run.step(AREA_EXIT_TILE[prefixArea]);
           startIndex = idx + 1;
@@ -1246,15 +1440,18 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
   }
 
   if (!run) {
-    run = new OpeningBalanceRun(
-      createNecromanceGame({
-        seed,
-        worldId: 'OPENING_GROWTH_' + seed,
-        rulesetVersion: bindings.rulesetVersion,
-      }),
-      undefined,
-      singleUndead,
-    );
+    const initialSave = createNecromanceGame({
+      seed,
+      worldId: 'OPENING_GROWTH_' + seed,
+      rulesetVersion: bindings.rulesetVersion,
+    });
+    if (standardMode) {
+      run = new StandardOpeningBalanceRun(initialSave, undefined, false);
+      run.boostParty();
+      run.save.inventory.wallet = { col: 10000000, researchRemnants: 100000 };
+    } else {
+      run = new OpeningBalanceRun(initialSave, undefined, singleUndead);
+    }
   }
 
   let currentArea = steps[startIndex]?.area ?? targetArea;
@@ -1268,6 +1465,9 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
     }
     if (!captured) {
       throw new Error(`Route completed without capturing boss checkpoint ${condition.encounterId}`);
+    }
+    if (standardMode) {
+      captured = { before: normalizeStandardArrival(captured.before, condition), entry: captured.entry };
     }
     if (enabled) {
       writeCheckpoint(dir, targetDesc, seed, captured);
@@ -1724,6 +1924,9 @@ function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs
       routeGear,
       singleUndead: condition.route.singleUndead,
       bindings,
+      ...(condition.route.mode === 'standard'
+        ? { arrivalMode: 'standard', standardState: condition.route.standard }
+        : {}),
     });
     byRouteGear[routeGear] = {
       cacheKey: desc.dirName,
@@ -1869,9 +2072,13 @@ Supported encounterId values:
 
 Set "ruleset": "stage1" or "stage2" in the condition file to measure Battle Redesign Stage 1 or Stage 2.
 Omit ruleset or use "equipment-stage2" for the default rules.
-Definition-region bosses (e.g. ENC_RTR01_BOSS) require "ruleset": "rtr-stage1" or
-"rtr-area01-tuning" (measured Area 01 boss values); the route then
+Definition-region bosses (e.g. ENC_RTR01_BOSS..ENC_RTR04_BOSS) require "ruleset": "rtr-stage1",
+"rtr-area01-tuning" (measured Area 01 boss values), or "rtr-full-region" (Areas 01-07); the route then
 walks areas A-G (clearing the Fallen Capital) and the definition areas in registry order.
+With "route": { "mode": "standard" } (definition-region bosses only), the walk uses a boosted
+party so every seed arrives, and the arrival state is normalized to the fixed standard state
+(hero level = targetLevel + 1 capped at 15, budget-max gear, wolf + skeleton undead at hero
+level, standard skill loadout, full HP/SP) before the boss battle.
 
 Example condition.json:
 {
