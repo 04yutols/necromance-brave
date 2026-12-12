@@ -6,6 +6,7 @@ import rtrArea04Json from './rusted-triumphal-road/areas/04-siege-engine-hill.js
 import rtrArea05Json from './rusted-triumphal-road/areas/05-banner-avenue.json' with { type: 'json' };
 import rtrArea06Json from './rusted-triumphal-road/areas/06-triumphal-gate-forecourt.json' with { type: 'json' };
 import rtrArea07Json from './rusted-triumphal-road/areas/07-triumphal-gate.json' with { type: 'json' };
+import rtrQ08Json from './rusted-triumphal-road/quests/q08-blank-return-date.json' with { type: 'json' };
 import { openingEncounterDefinition } from '../NecromanceOpeningBoardRules.js';
 import {
   validateNecromanceAreaBoard,
@@ -23,6 +24,7 @@ import {
 import type {
   AreaDefinition,
   AreaEncounterDefinition,
+  QuestDefinition,
   RegionAreaKind,
   RegionAreaSkeleton,
   RegionDefinition,
@@ -388,9 +390,120 @@ export function validateAreaDefinitionShape(
     : { valid: false, errors, boardReport };
 }
 
+export function overlayQuestTilesOnAreaBoard(
+  region: RegionDefinition,
+  area: AreaDefinition,
+  activeQuests: readonly QuestDefinition[],
+): AreaBoardDefinition {
+  const base = toAreaBoardDefinition(region, area);
+  const questsForArea = activeQuests.filter(q => q.areaId === area.areaId);
+  if (questsForArea.length === 0) return base;
+  const activeByEntry = new Map<string, string[]>();
+  for (const q of questsForArea) {
+    const list = activeByEntry.get(q.entryFrom) ?? [];
+    list.push(q.tileId);
+    activeByEntry.set(q.entryFrom, list);
+  }
+  const tiles = base.tiles.map(t => {
+    const added = activeByEntry.get(t.id);
+    return added ? { ...t, next: [...t.next, ...added] } : t;
+  });
+  const encounters = { ...base.encounters };
+  for (const q of questsForArea) {
+    if (q.kind === 'SIDEPATH' && q.treasureTileId && q.treasureTile) {
+      tiles.push({
+        id: q.tileId,
+        label: q.tile.label,
+        role: 'REQUEST',
+        siteId: q.tile.siteId,
+        row: q.tile.row,
+        x: q.tile.x,
+        next: [...q.tile.next],
+        unlockCondition: { kind: 'REQUEST', requestId: q.id },
+        ...(q.sidePathEvent ? { event: q.sidePathEvent } : {}),
+      });
+      tiles.push({
+        id: q.treasureTileId,
+        label: q.treasureTile.label,
+        role: 'REQUEST',
+        siteId: q.treasureTile.siteId,
+        row: q.treasureTile.row,
+        x: q.treasureTile.x,
+        next: [...q.treasureTile.next],
+        unlockCondition: { kind: 'REQUEST', requestId: q.id },
+        ...(q.treasureEvent ? {
+          event: {
+            ...q.treasureEvent,
+            ...(q.supply ? { rewardRef: q.supply } : {}),
+          },
+        } : {}),
+      });
+    } else if (q.kind === 'ELITE_HUNT' && q.encounter) {
+      tiles.push({
+        id: q.tileId,
+        label: q.tile.label,
+        role: 'REQUEST',
+        siteId: q.tile.siteId,
+        row: q.tile.row,
+        x: q.tile.x,
+        next: [...q.tile.next],
+        unlockCondition: { kind: 'REQUEST', requestId: q.id },
+        event: { kind: 'BATTLE', encounterId: q.encounter.id },
+      });
+      encounters[q.encounter.id] = {
+        id: q.encounter.id,
+        label: q.encounter.label,
+        level: q.encounter.level,
+        ...(q.encounter.speciesId ? { speciesId: q.encounter.speciesId } : {}),
+        ...(q.encounter.enemyTarget ? { enemyTarget: q.encounter.enemyTarget } : {}),
+        rank: q.encounter.rank,
+        ...(q.encounter.combat.hpBps !== undefined && q.encounter.combat.attackBps !== undefined ? {
+          combat: {
+            hpBps: q.encounter.combat.hpBps,
+            attackBps: q.encounter.combat.attackBps,
+            ...(q.encounter.combat.firstAttackWindup !== undefined ? { firstAttackWindup: q.encounter.combat.firstAttackWindup } : {}),
+          },
+        } : {}),
+      };
+    }
+  }
+  return { ...base, tiles, encounters };
+}
+
+function validateQuestDefinitionShape(
+  raw: unknown,
+  areasById: Readonly<Record<string, AreaDefinition>>,
+): { readonly valid: boolean; readonly errors: readonly string[]; readonly quest?: QuestDefinition } {
+  const errors: string[] = [];
+  if (!isObject(raw)) {
+    return { valid: false, errors: ['quest must be an object'] };
+  }
+  if (!isNonEmptyString(raw.id)) errors.push('quest.id must be a non-empty string');
+  if (raw.kind !== 'SIDEPATH' && raw.kind !== 'ELITE_HUNT') errors.push('quest.kind must be SIDEPATH or ELITE_HUNT');
+  if (!isNonEmptyString(raw.title)) errors.push('quest.title must be a non-empty string');
+  if (!isNonEmptyString(raw.areaId) || !Object.hasOwn(areasById, raw.areaId)) {
+    errors.push(`quest.areaId unknown: ${String(raw.areaId)}`);
+  }
+  if (!isNonEmptyString(raw.areaBoardVersion)) errors.push('quest.areaBoardVersion must be a non-empty string');
+  if (!isNonEmptyString(raw.entryFrom)) errors.push('quest.entryFrom must be a non-empty string');
+  if (!isNonEmptyString(raw.tileId)) errors.push('quest.tileId must be a non-empty string');
+  if (!isObject(raw.tile)) errors.push('quest.tile must be an object');
+  if (typeof raw.rewardXp !== 'number' || !Number.isFinite(raw.rewardXp) || raw.rewardXp < 0) {
+    errors.push('quest.rewardXp must be a non-negative number');
+  }
+  if (!isNonEmptyString(raw.brief)) errors.push('quest.brief must be a non-empty string');
+  if (!isNonEmptyString(raw.objectiveText)) errors.push('quest.objectiveText must be a non-empty string');
+  if (!isNonEmptyString(raw.completionText)) errors.push('quest.completionText must be a non-empty string');
+  checkTextPolicy(raw, 'quest', errors);
+  return errors.length === 0
+    ? { valid: true, errors, quest: raw as unknown as QuestDefinition }
+    : { valid: false, errors };
+}
+
 function buildRegisteredEntry(
   rawRegion: unknown,
   rawAreas: readonly unknown[],
+  rawQuests: readonly unknown[] = [],
 ): RegisteredRegionEntry {
   const regionCheck = validateRegionDefinitionShape(rawRegion);
   if (!regionCheck.valid || !regionCheck.region) {
@@ -410,16 +523,31 @@ function buildRegisteredEntry(
     areasById[areaCheck.area.areaId] = areaCheck.area;
     implementedAreaIds.push(areaCheck.area.areaId);
   }
+  const quests: QuestDefinition[] = [];
+  const questIds = new Set<string>();
+  for (const rawQuest of rawQuests) {
+    const questCheck = validateQuestDefinitionShape(rawQuest, areasById);
+    if (!questCheck.valid || !questCheck.quest) {
+      throw new Error(`Invalid quest definition in region ${region.regionId}: ${questCheck.errors.join('; ')}`);
+    }
+    if (questIds.has(questCheck.quest.id)) {
+      throw new Error(`Duplicate registered quest definition: ${questCheck.quest.id}`);
+    }
+    questIds.add(questCheck.quest.id);
+    quests.push(questCheck.quest);
+  }
   return Object.freeze({
     region,
     areasById: Object.freeze(areasById),
     implementedAreaIds: Object.freeze(implementedAreaIds),
+    quests: Object.freeze(quests),
   });
 }
 
 const rustedTriumphalRoadEntry = buildRegisteredEntry(
   rustedTriumphalRoadRegionJson,
   [rtrArea01Json, rtrArea02Json, rtrArea03Json, rtrArea04Json, rtrArea05Json, rtrArea06Json, rtrArea07Json],
+  [rtrQ08Json],
 );
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
@@ -429,6 +557,9 @@ export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegio
 const areaLookup = new Map<string, { readonly region: RegionDefinition; readonly skeleton: RegionAreaSkeleton; readonly area: AreaDefinition }>();
 const encounterLookup = new Map<string, { readonly region: RegionDefinition; readonly area: AreaDefinition; readonly encounter: AreaEncounterDefinition }>();
 const bossEncounterIds = new Set<string>();
+const questLookup = new Map<string, { readonly region: RegionDefinition; readonly area: AreaDefinition; readonly quest: QuestDefinition }>();
+const questTileLookup = new Map<string, QuestDefinition>();
+const questEncounterLookup = new Map<string, { readonly region: RegionDefinition; readonly area: AreaDefinition; readonly quest: QuestDefinition }>();
 
 for (const entry of Object.values(NECROMANCE_REGION_REGISTRY)) {
   for (const areaId of entry.implementedAreaIds) {
@@ -441,6 +572,21 @@ for (const entry of Object.values(NECROMANCE_REGION_REGISTRY)) {
         throw new Error(`Duplicate encounter id across regions: ${encounter.id}`);
       }
       encounterLookup.set(encounter.id, { region: entry.region, area, encounter });
+    }
+  }
+  for (const quest of entry.quests) {
+    const area = entry.areasById[quest.areaId];
+    if (!area) continue;
+    questLookup.set(quest.id, { region: entry.region, area, quest });
+    questTileLookup.set(quest.tileId, quest);
+    if (quest.treasureTileId) {
+      questTileLookup.set(quest.treasureTileId, quest);
+    }
+    if (quest.encounter) {
+      if (encounterLookup.has(quest.encounter.id) || questEncounterLookup.has(quest.encounter.id)) {
+        throw new Error(`Duplicate encounter id across regions/quests: ${quest.encounter.id}`);
+      }
+      questEncounterLookup.set(quest.encounter.id, { region: entry.region, area, quest });
     }
   }
 }
@@ -457,16 +603,38 @@ export function getRegisteredRegionArea(areaId: string) {
   return areaLookup.get(areaId);
 }
 
+export function getRegisteredRegionQuests(regionId?: string): readonly QuestDefinition[] {
+  if (regionId) {
+    return getRegisteredRegion(regionId)?.quests ?? [];
+  }
+  return Object.values(NECROMANCE_REGION_REGISTRY).flatMap(entry => entry.quests);
+}
+
+export function getRegisteredQuest(questId: string) {
+  return questLookup.get(questId);
+}
+
+export function getRegisteredQuestByTile(tileId: string): QuestDefinition | undefined {
+  return questTileLookup.get(tileId);
+}
+
+export function getRegisteredQuestByEncounter(encounterId: string) {
+  return questEncounterLookup.get(encounterId);
+}
+
 export function isRegisteredDefinitionAreaId(areaId: string): boolean {
   return areaLookup.has(areaId);
 }
 
 export function isRegisteredDefinitionEncounterId(encounterId: string): boolean {
-  return encounterLookup.has(encounterId);
+  return encounterLookup.has(encounterId) || questEncounterLookup.has(encounterId);
 }
 
 export function getRegisteredDefinitionEncounter(encounterId: string) {
-  return encounterLookup.get(encounterId);
+  return encounterLookup.get(encounterId) ?? (() => {
+    const q = questEncounterLookup.get(encounterId);
+    return q?.quest.encounter ? { region: q.region, area: q.area, encounter: q.quest.encounter } : undefined;
+  })();
 }
 
 export function isRegisteredDefinitionBossEncounterId(encounterId: string): boolean {
@@ -476,6 +644,8 @@ export function isRegisteredDefinitionBossEncounterId(encounterId: string): bool
 export function resolveNecromanceEncounterDefinition(encounterId: string) {
   const found = encounterLookup.get(encounterId);
   if (found) return structuredClone(found.encounter);
+  const questFound = questEncounterLookup.get(encounterId);
+  if (questFound?.quest.encounter) return structuredClone(questFound.quest.encounter);
   return openingEncounterDefinition(encounterId);
 }
 
@@ -513,7 +683,7 @@ export function isDefinitionAreaEnabledForVersion(areaId: string, rulesetVersion
   return enabledDefinitionAreaIdsForVersion(rulesetVersion).has(areaId);
 }
 
-export function getRegisteredDefinitionRegionsSnapshot(allowedAreaIds?: ReadonlySet<string>) {
+export function getRegisteredDefinitionRegionsSnapshot(allowedAreaIds?: ReadonlySet<string>, includeQuests = false) {
   return Object.fromEntries(
     Object.values(NECROMANCE_REGION_REGISTRY).map(entry => [
       entry.region.regionId,
@@ -522,6 +692,9 @@ export function getRegisteredDefinitionRegionsSnapshot(allowedAreaIds?: Readonly
         areas: entry.implementedAreaIds
           .filter(id => !allowedAreaIds || allowedAreaIds.has(id))
           .map(id => entry.areasById[id]),
+        ...(includeQuests ? {
+          quests: entry.quests.filter(q => !allowedAreaIds || allowedAreaIds.has(q.areaId)),
+        } : {}),
       },
     ]),
   );

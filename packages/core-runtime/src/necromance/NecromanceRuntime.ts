@@ -1,4 +1,5 @@
-import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
+import { NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, hasNecromanceRtrQuests,
+  NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   hasNecromanceRustedTriumphalRoadAreas0204, hasNecromanceRustedTriumphalRoadArea01Tuning, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap,
@@ -264,7 +265,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION
+    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_RTR_QUESTS_VERSION
+      ? NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION
+      : s.rules.rulesetVersion === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION
       ? NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION
       ? NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION
@@ -355,6 +358,16 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      if (hasNecromanceRtrQuests(from) !== hasNecromanceRtrQuests(op.rulesetVersion)) {
+        const entering = op.rulesetVersion === NECROMANCE_OPENING_RTR_QUESTS_VERSION && from === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION ||
+          hasNecromanceRtrQuests(op.rulesetVersion) && canUpgradeNecromanceCampaign(from, op.rulesetVersion);
+        if (!entering) fail('UNSUPPORTED_UPGRADE');
+        safe(s); noPending(s);
+        if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
+        if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+        s.rules = Rules.binding(op.rulesetVersion);
+        break;
+      }
       if (hasNecromanceRustedTriumphalRoadAreas0204(from) !== hasNecromanceRustedTriumphalRoadAreas0204(op.rulesetVersion)) {
         const entering = op.rulesetVersion === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION && from === NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION ||
           hasNecromanceRustedTriumphalRoadAreas0204(op.rulesetVersion) && canUpgradeNecromanceCampaign(from, op.rulesetVersion);

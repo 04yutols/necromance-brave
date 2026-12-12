@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import {canonicalJson} from '@necromance/cardinal-engine';
 import {decodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,projectNecromanceResults,NecromanceResultsProjector} from '../index.js';
 import type {NecromanceSave,Operation} from '../index.js';
-const directory='docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/';
-const fixture=(name:string)=>decodeNecromanceSave(JSON.parse(readFileSync(directory+name+'.json','utf8')));
+const directory='../../../../docs/design/necromance-reframe/evidence/game-cycle-review-2026-11-12/preparation-fixtures-02/';
+const fixture=(name:string)=>decodeNecromanceSave(JSON.parse(readFileSync(new URL(directory+name+'.json',import.meta.url),'utf8')));
 function apply(s:NecromanceSave,operation:Operation){const seq=(s.receipts.byProducer.RESULTS_TEST?.highWater??0)+1;
   return applyNecromanceCommand(s,{producerId:'RESULTS_TEST',actionSeq:seq,commandId:'RESULTS_TEST_'+seq,expectedRevision:s.revision,operation}).save;}
 
