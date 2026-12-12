@@ -6,8 +6,126 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Parallel layout (18 jobs, under the 20 concurrent-job limit for public
+# repositories): 5 unit-test systems, 10 Playwright shards, provenance and
+# region checks, MVP audit byte identity, and packaging. Wall time target
+# is around 10 minutes; the previous single job timed out at 30 minutes
+# inside the 610-test Playwright suite.
 jobs:
-  verify:
+  unit:
+    name: unit (${{ matrix.system }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: cardinal-engine
+            command: npm run test --workspace=@necromance/cardinal-engine
+          - system: core-runtime
+            command: npm run test --workspace=@necromance/core-runtime
+          - system: sync-server
+            command: npm run test --workspace=@necromance/sync-server
+          - system: cardinal-mcp
+            command: npm run test --workspace=@necromance/cardinal-mcp
+          - system: scripts
+            command: node --test scripts/__tests__/*.test.mjs
+    env:
+      CI: 'true'
+      PLAYWRIGHT_CHANNEL: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@10.9.4
+      - run: npm ci
+      - run: npm run build
+      - name: Unit tests (${{ matrix.system }})
+        run: ${{ matrix.command }}
+  e2e:
+    name: e2e (shard ${{ matrix.shard }}/10)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    env:
+      CI: 'true'
+      PLAYWRIGHT_CHANNEL: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@10.9.4
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run build
+      - name: Playwright shard ${{ matrix.shard }}/10
+        working-directory: packages/ui-client
+        run: npx --no-install playwright test --shard=${{ matrix.shard }}/10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-test-results-${{ matrix.shard }}
+          path: packages/ui-client/test-results
+          retention-days: 14
+  provenance-region:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@10.9.4
+      - run: npm ci
+      - run: npm run build
+      - name: Provenance check
+        run: npm run check:necromance-provenance
+      - name: Region definition validation
+        run: node scripts/validate-necromance-region.mjs
+  mvp-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@10.9.4
+      - run: npm ci
+      - run: npm run build
+      - name: MVP audit byte identity
+        env:
+          MVP_BASELINE_SHA256: f14075a6e5731ab50437730b7be17df6e29fd6d251b981bc31fe2cdbb1edee42
+        run: |
+          node scripts/audit-necromance-opening-balance.mjs --output mvp-audit-out
+          actual="$(sha256sum mvp-audit-out/replays.jsonl | cut -d' ' -f1)"
+          echo "replays.jsonl sha256: $actual"
+          echo "baseline sha256:      $MVP_BASELINE_SHA256"
+          if [ "$actual" != "$MVP_BASELINE_SHA256" ]; then
+            echo "MVP audit replays differ from baseline (old-save compatibility broken)"
+            exit 1
+          fi
+          echo "MVP audit byte identity: PASS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mvp-audit
+          path: mvp-audit-out
+          retention-days: 14
+  package:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -21,8 +139,7 @@ jobs:
           cache: npm
       - run: npm install --global npm@10.9.4
       - run: npm ci
-      - run: npx --no-install playwright install --with-deps chromium
-      - run: npm run verify
+      - run: npm run build
       - run: npm run check:reproducible
       - run: npm run package:preview
       - run: git diff --exit-code
@@ -34,5 +151,4 @@ jobs:
           path: |
             .local/build-artifacts.json
             dist/release/necromance-brave-ui-preview.tar.gz
-            packages/ui-client/test-results
           retention-days: 14
