@@ -38,8 +38,8 @@ async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){
 }
 for(const [width,height] of [[320,568],[390,844]]){
   test(`normal opening results persist and lead to preparation at ${width}`,async({page},info)=>{
-    // fixme台帳 (2026-12-13): 陳腐化スペック (nav prepタブ廃止への未追随、390もVerify #70で確定)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。
-    test.fixme(true,'fixme台帳 (2026-12-13): 陳腐化スペック (nav prepタブ廃止への未追随)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。');test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);await finish(page);
+    // fixme台帳 (2026-12-13): 実UIバグ確認済み。武具画面の「冒険の成果へ戻る」(primary-results, tab:'quests')押下時に OpeningApp.ts:1519 が無条件で values.questCategory='journal' へ上書きし、帰還精算(data-journey-result)へ戻らない(320/390共通)。また320x568では拠点施設カード7番目(formation)が縦スクロール領域のfold外(viewport ratio 0.077)。
+    test.fixme(true,'実UIバグ: OpeningApp.ts:1519 で「冒険の成果へ戻る」押下時に questCategory が journal へ上書きされる(320/390共通)。');test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);await finish(page);
     const won=await stored(page),battle=projectNecromanceResults(won).lastBattle!;
     expect(won.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
     const settlement = page.locator('[data-battle-settlement]');
@@ -57,7 +57,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('[data-battle-result] summary').click();await expect(page.locator('[data-battle-result]')).toContainText('待機中');
     await page.locator('[data-result-go="individual"]').click();expect((await stored(page)).revision).toBe(acquired.revision);
     await expect(page.locator('[data-screen="roster"]')).toContainText(acquired.actors.undeadById[id].name);
-    await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_SAFE');await page.locator('nav [data-tab="prep"]').click();
+    await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_SAFE');
     await openFacility(page, 'recovery');await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
     await openFacility(page, 'training');await click(page,'[data-run="train-hero"]');await click(page,'[data-run="equip-hero"]');
     await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_STREET');await route(page,'SURVEY_STREET');await route(page,'D1_GATE');await route(page,'NBO_ENCOUNTER_GUARDIAN');await finish(page);

@@ -3,7 +3,7 @@ import { resumeLegacyOpening, battleCommandSelector, routeCommitSelector, openFa
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { canonicalJson, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { canonicalJson, NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import type { LegacyLoadout, NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
@@ -82,7 +82,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
     });
     expect(frame.height).toBe(height);
     expect(frame.documentHeight).toBe(height);
-    expect(frame.navTargets).toBe(5);
+    expect(frame.navTargets).toBe(4);
     expect(frame.width).toBeLessThanOrEqual(width);
     expect(frame.noHorizontalOverflow).toBe(true);
     expect(accessibility.scrollable).toBe(true);
@@ -92,8 +92,9 @@ async function capture(page: Page, info: TestInfo, name: string) {
   await writeFile(info.outputPath(`${name}-layout.json`), JSON.stringify(frames, null, 2) + '\n');
 }
 
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-test.fixme('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
+test('normal opening keeps a real roster, battle, story cursor and return in IndexedDB', async ({ page }, info) => {
+  // fixme台帳 (2026-12-13): navTargets(5->4)と回復/拠点導線の更新後、quests画面のvisibleLayout検証(visible-layout.ts:17)でボタン高さ40px(<44px)となり失敗。UIタップ領域の仕様確認が必要。
+  test.fixme(true, 'fixme台帳 (2026-12-13): quests画面のvisibleLayout検証でボタン高さ40px(<44px)、UI仕様確認が必要。');
   test.setTimeout(380_000);
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -162,7 +163,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
   await select(page, '個体の方針').selectOption('GUARD');
   await run(page, 'policy').click();
   await expect.poll(async () => (await stored(page)).actors.undeadById[first].policy).toBe('GUARD');
-  await tab(page, 'prep').click();
   await openFacility(page, 'formation');
   await select(page, '変更する中核').selectOption('WARD');
   await run(page, 'core').click();
@@ -174,7 +174,7 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
   await expect.poll(async () => ((await stored(page)).progression.training!.loadout as LegacyLoadout).hero)
     .toEqual(['NRA_HERO_BREAK', 'NRA_HERO_GUARD']);
   await openFacility(page, 'recovery');
-  await run(page, 'recover').click();
+  await page.locator('.nb-frame-footer [data-primary-action="primary-recover"]').click();
   await tab(page, 'explore').click();
   await move(page, 'D1_STREET');
   await inspect(page, 'SURVEY_STREET', 'NBO_SURVEY');
@@ -229,7 +229,7 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
   await select(page, '一覧のカテゴリ').selectOption('deployed');
   await expect(page.locator(`[data-roster-card="${first}"]`)).toHaveAttribute('data-selected', 'true');
   await select(page, '比較対象').selectOption(second);
-  await tab(page,'prep').click();
+  await tab(page, 'home').click();
   await tab(page, 'roster').click();
   await expect(select(page, '一覧のカテゴリ')).toHaveValue('deployed');
   await expect(page.locator(`[data-roster-card="${first}"]`)).toHaveAttribute('data-selected', 'true');
@@ -237,9 +237,8 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
   await capture(page, info, 'roster');
   await page.locator(`[data-roster-action="remove"][data-actor-id="${first}"]`).click();
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([]);
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
-  await run(page, 'recover').click();
+  await page.locator('.nb-frame-footer [data-primary-action="primary-recover"]').click();
   await tab(page, 'explore').click();
   await move(page, 'D1_STREET');
   await move(page, 'D1_GATE');
@@ -264,11 +263,9 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
   await expect(run(page, 'close-story')).toBeVisible();
   expect(await stored(page)).toEqual(storyCheckpoint);
   await run(page, 'close-story').click();
-  await tab(page, 'prep').click();
   await openFacility(page, 'training');
   await select(page, '訓練の種類').selectOption('WEAPON');
   await run(page, 'train-hero').click();
-  await tab(page, 'prep').click();
   await openFacility(page, 'loadout');
   await select(page, '技の装着枠').selectOption('free');
   await select(page, '比較する技').selectOption('NRA_HERO_GUARD');
@@ -300,7 +297,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
   await tab(page,'explore').click();
   await openMapRegion(page);
   await expect(run(page, 'campaign-enable')).toBeEnabled();
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
@@ -400,7 +396,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
@@ -491,7 +486,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
     await run(page, 'catch-up').click();
     if (!state.ownership.deployedIds.includes(id)) await page.locator(`[data-roster-action="add"][data-actor-id="${id}"]`).click();
   }
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
@@ -639,7 +633,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
@@ -702,7 +695,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
@@ -773,7 +765,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
@@ -811,7 +802,6 @@ test.fixme('normal opening keeps a real roster, battle, story cursor and return 
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
   }
-  await tab(page, 'prep').click();
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
   await tab(page, 'explore').click();
@@ -903,8 +893,7 @@ for (const [version, settings] of [
   [NECROMANCE_OPENING_CYCLE_VERSION, true],
   [NECROMANCE_OPENING_VERSION, false],
 ] as const) {
-  // fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-  test.fixme(`reset removes the saved record and starts a balanced opening from ${version}`, async ({ page }) => {
+  test(`reset removes the saved record and starts a balanced opening from ${version}`, async ({ page }) => {
     const start = page.getByRole('button', { name: '冒険を始める', exact: true });
     const reset = page.getByRole('button', { name: 'セーブを消して最初から始める', exact: true });
     await page.goto('/necromance-opening.html');
@@ -934,7 +923,7 @@ for (const [version, settings] of [
     await start.click();
     await expect(screen(page, 'home')).toBeVisible();
     const fresh = await stored(page);
-    expect(fresh.rules.rulesetVersion).toBe(NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION);
+    expect(fresh.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
     expect(fresh.worldId).not.toBe(worldId);
     expect(fresh.revision).toBe(0);
   });

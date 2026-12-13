@@ -84,8 +84,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect((await stored(page)).revision).toBe(durable);
     await proof(page,info,{operations:ops,reloadedRevision:durable});
   });
-  // fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-  test.fixme(`viewing the base and returning with automatic recovery remain distinct at ${width}`,async({page},info)=>{
+  test(`viewing the base and returning with automatic recovery remain distinct at ${width}`,async({page},info)=>{
     await begin(page,width,height);await entry(page);
     const field=await stored(page);await page.locator('nav [data-tab="home"]').click();
     await expect(page.getByRole('heading',{name:'現在は遠征中です'})).toBeVisible();
@@ -107,18 +106,17 @@ for(const [width,height] of [[320,568],[390,844]]){
     await page.locator('nav [data-tab="home"]').click();
     await page.locator('.nb-frame-footer [data-primary-action="primary-return-home"]').click();
     await expect.poll(async()=>(await stored(page)).expedition.siteId).toBe('B0');
-    await page.locator('nav [data-tab="prep"]').click();
     await openFacility(page, 'recovery');
     const arrived=await stored(page),hp=arrived.inventory.resourcesByOwner[heroId].hp;
     expect(hp).toBeGreaterThan(inField.inventory.resourcesByOwner[heroId].hp);
     expect(arrived.events.outbox.slice(inField.events.outbox.length).some(event=>event.kind==='BASE_RECOVERED')).toBe(true);
-    const hpDisplay=page.locator('[data-screen="prep"] .no-stats dd').first();
-    await expect(hpDisplay).toHaveText(new RegExp('^'+hp+'/'));
+    const hpDisplay=page.locator('[data-screen="prep"] [data-recovery-actor="hero"] .nc-recovery-vitals');
+    await expect(hpDisplay).toHaveText(new RegExp('^HP '+hp+' / '));
     await expect(hpDisplay).toBeInViewport();
     expect(await hpDisplay.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     expect(await hpDisplay.evaluate(e=>{const b=e.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return hit===e||Boolean(hit&&e.contains(hit));})).toBe(true);
     await page.screenshot({path:info.outputPath('returned-screen.png')});
-    await page.reload();await page.locator('nav [data-tab="prep"]').click();
+    await page.reload();
     await openFacility(page, 'recovery');
     expect((await stored(page)).inventory.resourcesByOwner[heroId].hp).toBe(hp);
     await page.locator('.nb-frame-footer [data-primary-action="primary-recover"]').click();

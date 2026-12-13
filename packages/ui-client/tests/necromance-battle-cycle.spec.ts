@@ -19,10 +19,10 @@ async function dispatch(page:Page,selector:string){const b=await stored(page);aw
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(b.revision);return stored(page);}
 const route=async(page:Page,id:string)=>dispatch(page,await routeCommitSelector(page,id));
 async function hero(page:Page){await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');}
-async function start(page:Page,width=390,height=844){
+async function start(page:Page,width=390,height=844,worldId?:string){
   await page.setViewportSize({width,height});await page.addInitScript(()=>{const get=crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return get(a);};});
-  await startLegacyOpening(page);
+  await startLegacyOpening(page,42,worldId);
   await page.locator('nav [data-tab="explore"]').click();await route(page,'begin');await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_FIRST');await hero(page);
 }
 async function win(page:Page){
@@ -128,14 +128,13 @@ test('the normal field reports the confirmed target and amount of a guarded hit'
   expect(reaction.notice).toContain(`防護で ${prevented} 軽減`);
   await writeFile(info.outputPath('guarded-contact.json'), JSON.stringify({reaction, prevented, hit:hit.payload}, null, 2) + '\n');
 });
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+// fixme台帳 (2026-12-13): 実UI見切れ確認済み。320x568で cycle-presentation.css:831 の --ally-feet(残36px) に対し .nc-actor-status(44.4px) が約8.4pxはみ出し、HP/SP数値下端が物理的に見切れる（button[data-arena-target] ratio 0.911）。本体CSS修正が必要。
 test.fixme('normal battle keeps explicit ally targeting and an optional order on the same field',async({page},info)=>{
   test.setTimeout(120000);
   await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;
   await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
   await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
-  await page.locator('nav [data-tab="prep"]').click();
   await openFacility(page, 'training');await dispatch(page,'[data-run="train-hero"]');await dispatch(page,'[data-run="equip-hero"]');
   await openFacility(page, 'recovery');
   await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
@@ -218,7 +217,7 @@ test('defeat returns to base with recovery and permits a new attempt without gra
   expect((await stored(page)).combat!.encounterId).not.toBe(down.combat!.encounterId);
   await proof(page,info,{defeatedRevision:revision,healedRevision:down.revision,noRewardGranted:true});
 });
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+// fixme台帳 (2026-12-13): 実UI見切れ確認済み。320x568で cycle-presentation.css:850 の --ally-feet(clamp下限87cqh=残36.5px) に対し .nc-actor-status(44.6px) が約8.1pxはみ出し、4体全てのSP数値下端が物理的に見切れる（unit ratio 0.931 / status ratio 0.819）。本体CSS修正が必要。
 test.fixme('the portrait field keeps all three acquired undead visible with the live commands', async ({page}, info) => {
   test.setTimeout(150000);
   await start(page,320,568);
@@ -230,7 +229,6 @@ test.fixme('the portrait field keeps all three acquired undead visible with the 
     await route(page,'D1_SAFE');
     await page.locator('nav [data-tab="roster"]').click();
     await dispatch(page,`[data-roster-action="add"][data-actor-id="${id}"]`);
-    await page.locator('nav [data-tab="prep"]').click();
     await openFacility(page, 'recovery');
     await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
     await page.locator('nav [data-tab="explore"]').click();
@@ -262,8 +260,7 @@ test.fixme('the portrait field keeps all three acquired undead visible with the 
   expect(after.receipts.commands.slice(before.receipts.commands.length).filter(c => c.operation.kind.startsWith('ACT'))).toHaveLength(1);
   await proof(page,info,{deployedIds:before.ownership.deployedIds,beforeRevision:before.revision,afterRevision:after.revision});
 });
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-test.fixme('normal city rescue protects the marked evacuee and resumes one saved order', async ({page}, info) => {
+test('normal city rescue protects the marked evacuee and resumes one saved order', async ({page}, info) => {
   test.setTimeout(150000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -280,11 +277,10 @@ test.fixme('normal city rescue protects the marked evacuee and resumes one saved
       document.dispatchEvent(new Event('visibilitychange'));
     }).observe(document, {childList:true, subtree:true});
   });
-  await start(page,320,568);
+  await start(page,320,568,'e05376de-6e9d-4a02-9d0a-4326fbe5a914');
   const tab = (id: string) => page.locator(`nav [data-tab="${id}"]`);
   const run = (id: string) => dispatch(page,`[data-run="${id}"]`);
   const recover = async () => {
-    await tab('prep').click();
     await openFacility(page, 'recovery');
     await dispatch(page,'[data-primary-action="primary-recover"]');
     await tab('explore').click();
@@ -297,7 +293,6 @@ test.fixme('normal city rescue protects the marked evacuee and resumes one saved
     await tab('roster').click();
     await dispatch(page,`[data-roster-action="add"][data-actor-id="${acquired.ownership.ownedIds.at(-1)}"]`);
     if (i === 0) {
-      await tab('prep').click();
       await openFacility(page, 'training');
       await run('train-hero');
       await run('equip-hero');
@@ -338,19 +333,19 @@ test.fixme('normal city rescue protects the marked evacuee and resumes one saved
   const enemy = encounter.participants.find(actor => actor.role === 'ENEMY')!.id;
   const ally = page.locator(`[data-art-actor="${rescue}"]`);
   const partyBelowArena = () => page.locator('[data-rescue-battle]').evaluate(arena => {
-    const status = arena.nextElementSibling;
-    return Boolean(status?.matches('.nc-party-status') &&
-      arena.getBoundingClientRect().bottom <= status.getBoundingClientRect().top);
+    const controls = arena.nextElementSibling;
+    return Boolean(controls?.matches('[data-battle-controls]') &&
+      arena.getBoundingClientRect().bottom <= controls.getBoundingClientRect().top + 1);
   });
   await expect(page.locator('[data-rescue-objective]')).toBeInViewport({ratio:1});
   await expect(page.locator(`[data-status-actor="${rescue}"] [data-companion-vitals]`))
     .toHaveText('HP '+before.inventory.resourcesByOwner[rescue].hp);
   await expect(page.locator(`.nb-order [data-actor-id="${rescue}"]`)).toHaveCount(0);
   expect(before.actors.undeadById[first].name).toBe(before.actors.undeadById[second].name);
-  await expect(page.locator(`[data-art-actor="${first}"] figcaption`)).toHaveText('#01 '+before.actors.undeadById[first].name);
-  await expect(page.locator(`[data-art-actor="${second}"] figcaption`)).toHaveText('#02 '+before.actors.undeadById[second].name);
+  await expect(page.locator(`[data-art-actor="${first}"] figcaption strong`)).toHaveText('#01 '+before.actors.undeadById[first].name);
+  await expect(page.locator(`[data-art-actor="${second}"] figcaption strong`)).toHaveText('#02 '+before.actors.undeadById[second].name);
   for (const [id, number] of [[first,'#01'],[second,'#02']]) {
-    const badge = page.locator(`.nb-order [data-actor-id="${id}"] b`);
+    const badge = page.locator(`.nb-order [data-actor-id="${id}"]:not([data-repeat]) b`);
     await expect(badge).toHaveText(number);
     expect(await badge.evaluate(label => label.clientWidth >= label.scrollWidth)).toBe(true);
   }
@@ -427,12 +422,11 @@ test.fixme('normal city rescue protects the marked evacuee and resumes one saved
   await proof(page,info,{seed:before.identity.seed,rescue,order,executed,guardPrevented:resumed.combat!.control!.metrics.prevented,
     initialHp:before.inventory.resourcesByOwner[rescue].hp,rescuedHp:won.inventory.resourcesByOwner[rescue].hp,reservedRevision:reserved.revision,settledRevision:won.revision,errors});
 });
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-test.fixme('retreat preserves the acquired individual and recovers on arrival at base',async({page},info)=>{
+test('retreat preserves the acquired individual and recovers on arrival at base',async({page},info)=>{
   test.setTimeout(120000);await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
   await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
-  await page.locator('nav [data-tab="prep"]').click();await openFacility(page, 'recovery');
+  await openFacility(page, 'recovery');
   await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');await page.locator('nav [data-tab="explore"]').click();
   await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
   await dispatch(page,'[data-command="NRA_HERO_DEFEND"]');await hero(page);
@@ -460,7 +454,7 @@ test.fixme('retreat preserves the acquired individual and recovers on arrival at
   await page.screenshot({path:info.outputPath('retreated.png')});await page.reload();expect((await stored(page)).revision).toBe(retreated.revision);
   await dispatch(page,'[data-run="recovery-return"]');const returned=await stored(page);expect(returned.expedition.location).toBe('SAFE');
   expect(returned.inventory.resourcesByOwner[returned.identity.protagonistId].hp).toBe(actorStats(returned,returned.identity.protagonistId).maxHp);
-  await page.locator('[data-recovery-go="recovery"]').click();
+  await openFacility(page, 'recovery');
   const recovered=await stored(page);expect(recovered).toEqual(returned);expect(recovered.ownership.ownedIds).toEqual(fighting.ownership.ownedIds);
   for(const id of fighting.ownership.ownedIds)expect(recovered.actors.undeadById[id].coreId).toBe(fighting.actors.undeadById[id].coreId);
   expect(recovered.inventory.resourcesByOwner[owned].hp).toBe(0);
@@ -482,8 +476,7 @@ async function studyProof(page:Page,info:TestInfo,data:unknown){
   expect(await page.evaluate(()=>indexedDB.databases())).toEqual([]);await page.screenshot({path:info.outputPath('screen.png')});
   await writeFile(info.outputPath('proof.json'),JSON.stringify({scope:'ISOLATED_EXISTING_AUDIT_REPLAY_NOT_NORMAL_PROGRESS',data,digest:await page.locator('#nb-opening').getAttribute('data-audit-digest')},null,2)+'\n');
 }
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-test.fixme('a directive is a draft until a hero action and survives identical codec resume',async({page},info)=>{
+test('a directive is a draft until a hero action and survives identical codec resume',async({page},info)=>{
   await page.goto('/necromance-tactics.html');await studyHero(page);const root=page.locator('#nb-opening'),before=await root.getAttribute('data-audit-digest');
   await panel(page,'directive').click();const receivers=await select(page,'任意指示').locator('option').evaluateAll(os=>os.map(o=>(o as HTMLOptionElement).value).filter(v=>!['keep','cancel'].includes(v)));
   let receiver='';for(const id of receivers){await select(page,'任意指示').selectOption(id);if(await select(page,'指示する技').locator('option[value="NRA_CARAPACE"]').count()){receiver=id;break;}}

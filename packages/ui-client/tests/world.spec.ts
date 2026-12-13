@@ -5,6 +5,8 @@ async function put(page:Page,name:string,save:unknown){await page.evaluate(async
 async function read(page:Page,name='necromance-brave-world'):Promise<any>{return page.evaluate(async name=>new Promise((resolve,reject)=>{const r=indexedDB.open(name,1);r.onsuccess=()=>{const db=r.result,tx=db.transaction('save','readonly'),get=tx.objectStore('save').get('current');get.onsuccess=()=>{resolve(get.result);db.close();};get.onerror=()=>reject(get.error);};r.onerror=()=>reject(r.error);}),name);}
 
 test('competitive world starts separately, accepts personal quests and pauses while reading or manually stopped',async({page})=>{
+  // 並行Verifyの負荷下では既定30秒を超えるため延長 (Verify #77で35.0秒タイムアウト)。
+  test.setTimeout(90000);
   await page.goto('/');await page.getByText('競争世界について',{exact:true}).click();await expect(page.locator('[data-action="world-open"]')).toBeVisible();
   await put(page,'necromance-brave',createGameSave(44001,undefined,{campaign:true}));await page.reload();
   await expect(page.locator('[data-action="world-open"]')).toBeVisible();const legacy=await read(page,'necromance-brave');
