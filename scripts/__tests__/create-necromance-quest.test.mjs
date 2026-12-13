@@ -1152,6 +1152,12 @@ test('definition-area metadata, Q8 zero-diff regeneration, validation, standard-
     assert.ok(dryJson.targetFiles.includes('packages/cardinal-engine/src/execution/regions/index.ts'));
     assert.ok(dryJson.targetFiles.includes('docs/specs/necromance_provenance_registry.json'));
     assert.ok(!dryJson.targetFiles.some(f => f.includes('NecromanceOpeningBoardRules.ts')));
+    // Definition registration alone does not enable the quest: the result
+    // must say so explicitly instead of implying it is playable.
+    assert.equal(dryJson.activation.activation, 'PENDING_VERSION_SET');
+    assert.equal(dryJson.activation.enabledInLatestVersion, false);
+    assert.equal(dryJson.activation.inLatestSnapshot, false);
+    assert.equal(dryJson.activation.targetVersion, engine.NECROMANCE_LATEST_EXECUTION_VERSION);
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }

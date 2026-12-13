@@ -12,7 +12,18 @@ import rtrQ10Json from './rusted-triumphal-road/quests/q10-rtr03-sidepath-1.json
 import rtrQ11Json from './rusted-triumphal-road/quests/q11-rtr04-elite-hunt-1.json' with { type: 'json' };
 import rtrQ12Json from './rusted-triumphal-road/quests/q12-rtr05-sidepath-1.json' with { type: 'json' };
 import rtrQ13Json from './rusted-triumphal-road/quests/q13-rtr06-elite-hunt-1.json' with { type: 'json' };
-import { openingEncounterDefinition } from '../NecromanceOpeningBoardRules.js';
+import {
+  necromanceBarracksHuntRules,
+  necromanceBellTowerSidepath1Rules,
+  necromanceGuardhouseEliteHunt1Rules,
+  necromanceGuardhouseSidepath1Rules,
+  necromanceOpeningRequestRules,
+  necromanceRoadEliteHuntRules,
+  necromanceRoadSidepathRules,
+  necromanceSluiceEliteHuntRules,
+  necromanceSluiceSidepathRules,
+  openingEncounterDefinition,
+} from '../NecromanceOpeningBoardRules.js';
 import {
   validateNecromanceAreaBoard,
   type AreaBoardDefinition,
@@ -567,6 +578,32 @@ export function validateQuestDefinitionShape(
     : { valid: false, errors };
 }
 
+// Legacy (Fallen Capital) quest tile / encounter IDs are reserved: a
+// definition quest registered directly must not reuse them, because reward
+// and board resolution would silently resolve to the legacy quest.
+const legacyQuestRules = [
+  necromanceOpeningRequestRules,
+  necromanceBarracksHuntRules,
+  necromanceRoadSidepathRules,
+  necromanceSluiceEliteHuntRules,
+  necromanceRoadEliteHuntRules,
+  necromanceSluiceSidepathRules,
+  necromanceGuardhouseSidepath1Rules,
+  necromanceGuardhouseEliteHunt1Rules,
+  necromanceBellTowerSidepath1Rules,
+] as const;
+
+export const LEGACY_QUEST_TILE_IDS: ReadonlySet<string> = new Set(
+  legacyQuestRules.flatMap(rules => [
+    rules.tileId,
+    ...('treasureTileId' in rules ? [rules.treasureTileId] : []),
+  ]),
+);
+
+export const LEGACY_QUEST_ENCOUNTER_IDS: ReadonlySet<string> = new Set(
+  legacyQuestRules.flatMap(rules => ('encounter' in rules ? [rules.encounter.id] : [])),
+);
+
 export function buildRegisteredRegionEntry(
   rawRegion: unknown,
   rawAreas: readonly unknown[],
@@ -579,8 +616,8 @@ export function buildRegisteredRegionEntry(
   const region = regionCheck.region;
   const areasById: Record<string, AreaDefinition> = {};
   const implementedAreaIds: string[] = [];
-  const usedTileIds = new Set<string>();
-  const usedEncounterIds = new Set<string>();
+  const usedTileIds = new Set<string>(LEGACY_QUEST_TILE_IDS);
+  const usedEncounterIds = new Set<string>(LEGACY_QUEST_ENCOUNTER_IDS);
   for (const rawArea of rawAreas) {
     const areaCheck = validateAreaDefinitionShape(rawArea, region);
     if (!areaCheck.valid || !areaCheck.area) {
@@ -609,17 +646,26 @@ export function buildRegisteredRegionEntry(
     if (questIds.has(quest.id)) {
       throw new Error(`Duplicate registered quest definition: ${quest.id}`);
     }
+    if (LEGACY_QUEST_TILE_IDS.has(quest.tileId)) {
+      throw new Error(`Quest tile id is reserved by a legacy quest: ${quest.tileId}`);
+    }
     if (usedTileIds.has(quest.tileId)) {
       throw new Error(`Duplicate tile id in region ${region.regionId}: ${quest.tileId}`);
     }
     usedTileIds.add(quest.tileId);
     if (quest.treasureTileId) {
+      if (LEGACY_QUEST_TILE_IDS.has(quest.treasureTileId)) {
+        throw new Error(`Quest treasure tile id is reserved by a legacy quest: ${quest.treasureTileId}`);
+      }
       if (usedTileIds.has(quest.treasureTileId)) {
         throw new Error(`Duplicate tile id in region ${region.regionId}: ${quest.treasureTileId}`);
       }
       usedTileIds.add(quest.treasureTileId);
     }
     if (quest.encounter) {
+      if (LEGACY_QUEST_ENCOUNTER_IDS.has(quest.encounter.id)) {
+        throw new Error(`Quest encounter id is reserved by a legacy quest: ${quest.encounter.id}`);
+      }
       if (usedEncounterIds.has(quest.encounter.id)) {
         throw new Error(`Duplicate encounter id in region ${region.regionId}: ${quest.encounter.id}`);
       }

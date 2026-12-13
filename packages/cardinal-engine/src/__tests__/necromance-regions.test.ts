@@ -697,6 +697,31 @@ test('region quest registration rejects tile ID collisions and ELITE_HUNT missin
     ]),
     /battleReward/,
   );
+
+  // 4. Direct registration reusing a legacy (Fallen Capital) quest tile ID
+  const q9 = entry.quests.find(q => q.id === 'NBQ_RTR02_ELITE_HUNT_1')!;
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      { ...q9, tileId: 'sluice_elite_nest' },
+    ]),
+    /reserved by a legacy quest/,
+  );
+
+  // 5. Direct registration reusing a legacy quest encounter ID
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      { ...q9, encounter: { ...q9.encounter!, id: 'NBO_ENCOUNTER_SLUICE_ELITE' } },
+    ]),
+    /reserved by a legacy quest/,
+  );
+
+  // 6. Legacy sidepath treasure tile IDs are reserved as well
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      { ...q8, treasureTileId: 'road_side_treasure' },
+    ]),
+    /reserved by a legacy quest/,
+  );
 });
 
 test('RTR_QUESTS_FULL version set (1.26.0 / 1.30.0 / 1.19.0), capability, balance 1.12.0, quest set, and pinned digests', () => {

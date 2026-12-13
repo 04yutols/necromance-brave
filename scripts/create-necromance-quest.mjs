@@ -4386,6 +4386,37 @@ export function patchProvenanceRegistryJson(source, questRelPath) {
   return formatJson(parsed);
 }
 
+
+// A definition quest is only live in game when its ID is registered in the
+// version-pinned quest ID set for the target (latest) execution version and
+// therefore appears in that version's regions snapshot. Registering the
+// definition alone (--integrate) does not enable it; surface that explicitly
+// so integrated:true is never mistaken for "playable".
+export function definitionQuestActivation(quest, engine) {
+  const targetVersion = engine?.NECROMANCE_LATEST_EXECUTION_VERSION ?? null;
+  if (!targetVersion || typeof engine?.isDefinitionQuestEnabledForVersion !== 'function') {
+    return { targetVersion, enabledInLatestVersion: false, inLatestSnapshot: false, activation: 'PENDING_VERSION_SET' };
+  }
+  const enabledInLatestVersion = engine.isDefinitionQuestEnabledForVersion(quest.id, targetVersion);
+  let inLatestSnapshot = false;
+  if (typeof engine.getRegisteredDefinitionRegionsSnapshot === 'function'
+    && typeof engine.enabledDefinitionAreaIdsForVersion === 'function'
+    && typeof engine.enabledDefinitionQuestIdsForVersion === 'function') {
+    const snapshot = engine.getRegisteredDefinitionRegionsSnapshot(
+      engine.enabledDefinitionAreaIdsForVersion(targetVersion),
+      engine.enabledDefinitionQuestIdsForVersion(targetVersion),
+    );
+    inLatestSnapshot = Object.values(snapshot).some(entry =>
+      (entry.quests ?? []).some(q => q.id === quest.id));
+  }
+  return {
+    targetVersion,
+    enabledInLatestVersion,
+    inLatestSnapshot,
+    activation: enabledInLatestVersion && inLatestSnapshot ? 'ENABLED' : 'PENDING_VERSION_SET',
+  };
+}
+
 async function verifyIntegratedModuleMatchesCandidate(quest, validation) {
   if (validation?.isDefinitionArea) {
     const expectedNorm = normalizeBoardForComparison(validation.candidateBoardInfo.board);
@@ -4454,7 +4485,35 @@ async function verifyIntegratedModuleMatchesCandidate(quest, validation) {
       if (JSON.stringify(actualNorm) !== JSON.stringify(expectedNorm)) {
         throw new Error('Overlaid definition board differs from candidate: expected=' + JSON.stringify(expectedNorm) + ' actual=' + JSON.stringify(actualNorm));
       }
-      console.log(JSON.stringify({ verified: true, areaId: quest.areaId, boardVersion: quest.areaBoardVersion, tileCount: overlaidBoard.tiles.length }));
+      const targetVersion = loadedEngine.NECROMANCE_LATEST_EXECUTION_VERSION;
+      const enabledInLatestVersion = typeof loadedEngine.isDefinitionQuestEnabledForVersion === 'function'
+        ? loadedEngine.isDefinitionQuestEnabledForVersion(quest.id, targetVersion)
+        : false;
+      const versionedQuest = typeof loadedEngine.getRegisteredQuest === 'function'
+        ? loadedEngine.getRegisteredQuest(quest.id, targetVersion)
+        : undefined;
+      let inLatestSnapshot = false;
+      if (typeof loadedEngine.getRegisteredDefinitionRegionsSnapshot === 'function') {
+        const snapshot = loadedEngine.getRegisteredDefinitionRegionsSnapshot(
+          loadedEngine.enabledDefinitionAreaIdsForVersion(targetVersion),
+          loadedEngine.enabledDefinitionQuestIdsForVersion(targetVersion),
+        );
+        inLatestSnapshot = Object.values(snapshot).some(entry =>
+          (entry.quests ?? []).some(q => q.id === quest.id));
+      }
+      console.log(JSON.stringify({
+        verified: true,
+        areaId: quest.areaId,
+        boardVersion: quest.areaBoardVersion,
+        tileCount: overlaidBoard.tiles.length,
+        activation: {
+          targetVersion,
+          enabledInLatestVersion,
+          resolvedForTargetVersion: Boolean(versionedQuest),
+          inLatestSnapshot,
+          activation: enabledInLatestVersion && inLatestSnapshot ? 'ENABLED' : 'PENDING_VERSION_SET',
+        },
+      }));
     `;
     const res = spawnSync(process.execPath, [
       '--input-type=module',
@@ -4878,6 +4937,7 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
         inputHash: currentInputHash,
         plannedAfterHashes: regeneratedHashes,
         compatibilityChecklist: validation.compatibilityChecklist,
+        ...(isDefArea ? { activation: definitionQuestActivation(quest, engine) } : {}),
       };
     }
   } else {
@@ -4945,6 +5005,7 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
         targetFiles: targetPaths,
         ...(isDefArea ? { areaBoardVersion: quest.areaBoardVersion } : { boardVersion: quest.boardVersion }),
         compatibilityChecklist: validation.compatibilityChecklist,
+        ...(isDefArea ? { activation: definitionQuestActivation(quest, engine) } : {}),
       };
     }
 
@@ -5002,6 +5063,7 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
       elapsedMs: Math.round(performance.now() - verifyStart),
       tileCount: moduleCheck.tileCount,
       runtimeCheck: moduleCheck.runtimeCheck,
+      ...(moduleCheck.activation ? { activation: moduleCheck.activation } : {}),
     });
 
     // 2. Provenance check (§6.3)
@@ -5079,10 +5141,12 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
     };
     writeAtomic(statePath, formatJson(state));
 
+    const activationStep = steps.find(step => step.activation);
     return {
       valid: true,
       integrated: true,
       questId: quest.id,
+      ...(activationStep ? { activation: activationStep.activation } : {}),
       modifiedFiles: targetPaths,
       statePath: relative(REPO_ROOT, statePath),
       steps: steps.map(s => ({
@@ -5376,8 +5440,14 @@ async function main() {
       console.error(formatDiagnostics(result.diagnostics, false));
     } else if (result.dryRun) {
       console.log(`Dry-run OK for ${result.questId}. Target files: ${result.targetFiles.join(', ')}`);
+      if (result.activation && result.activation.activation !== 'ENABLED') {
+        console.log(`  Note: quest ID is not in the version-pinned set for ${result.activation.targetVersion}; integration alone will not enable it in game (activation=${result.activation.activation}).`);
+      }
     } else if (result.integrated) {
       console.log(`Integrated ${result.questId} successfully.`);
+      if (result.activation && result.activation.activation !== 'ENABLED') {
+        console.log(`  Note: definition registered but NOT enabled in ${result.activation.targetVersion} (activation=${result.activation.activation}). Add the quest ID to a new version set to make it playable.`);
+      }
       for (const s of result.steps) {
         console.log(`  [PASS] ${s.label}${s.elapsedMs !== undefined ? ` (${s.elapsedMs}ms)` : ''}`);
       }
