@@ -12,6 +12,9 @@ import {
   NECROMANCE_EXECUTION_REGISTRY,
   NECROMANCE_LATEST_EXECUTION_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION,
   NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
   NECROMANCE_OPENING_RTR_QUESTS_VERSION,
@@ -21,27 +24,37 @@ import {
   NecromanceExecutionRules,
   NecromanceRules,
   areaBoardValidationProfileForKind,
+  buildDefinitionRegionsSnapshot,
+  buildRegisteredRegionEntry,
   campaignCycleVersionFor,
   canUpgradeNecromanceCampaign,
   enabledDefinitionAreaIdsForVersion,
+  enabledDefinitionQuestIdsForVersion,
   getRegisteredDefinitionRegionsSnapshot,
   getRegisteredRegion,
   getRegisteredRegionArea,
   getRegisteredRegionQuests,
   getRegisteredQuest,
+  getRegisteredQuestByTile,
   grantNecromanceGrowthWithMinCap,
   hasNecromanceBattleRedesignStage2,
   hasNecromanceEquipmentStage2,
   hasNecromanceEquipmentSystem,
   hasNecromanceRtrQuests,
+  hasNecromanceRtrQuestsFull,
   hasNecromanceRustedTriumphalRoadArea01Tuning,
   hasNecromanceRustedTriumphalRoadAreas0204,
   hasNecromanceRustedTriumphalRoadStage1,
   isDefinitionAreaEnabledForVersion,
+  isDefinitionQuestEnabledForVersion,
   openingBalanceBattleRedesignStage2Definition,
   openingBalanceRustedTriumphalRoadArea01TuningDefinition,
   openingBalanceRustedTriumphalRoadFullRegionDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
+  openingBalanceRtrQuestsDefinition,
+  openingBalanceRtrQuestsFullDefinition,
+  RTR_QUESTS_FULL_IDS,
+  RTR_QUESTS_STAGE1_IDS,
   openingGrowthDefinition,
   openingGrowthRegionEfDefinition,
   openingGrowthRegionGDefinition,
@@ -114,7 +127,7 @@ test('rusted triumphal road stage 1 version set, capabilities, balance 1.8.0, an
   assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.26.0');
   assert.equal(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-EQUIPMENT-1.15.0');
   assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.version, 'NB-OPENING-BALANCE-1.8.0');
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RTR_QUESTS_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION);
 
   for (const v of newVersions) {
     assert.equal(hasNecromanceRustedTriumphalRoadStage1(v), true, v);
@@ -529,7 +542,7 @@ test('RTR_QUESTS stage 1 registers Q8, gates definition snapshot, and overlays o
   assert.equal(hasNecromanceRtrQuests(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION), false);
 
   const quests = getRegisteredRegionQuests('NR_RUSTED_TRIUMPHAL_ROAD');
-  assert.deepEqual(quests.map(q => q.id), ['NBQ_RTR01_SIDEPATH_1']);
+  assert.deepEqual(quests.map(q => q.id), ['NBQ_RTR01_SIDEPATH_1', 'NBQ_RTR02_ELITE_HUNT_1', 'NBQ_RTR03_SIDEPATH_1', 'NBQ_RTR04_ELITE_HUNT_1', 'NBQ_RTR05_SIDEPATH_1', 'NBQ_RTR06_ELITE_HUNT_1']);
   const foundQ8 = getRegisteredQuest('NBQ_RTR01_SIDEPATH_1');
   assert.ok(foundQ8);
   const q8 = foundQ8.quest;
@@ -542,11 +555,249 @@ test('RTR_QUESTS stage 1 registers Q8, gates definition snapshot, and overlays o
   const snapshotWithoutQuests = getRegisteredDefinitionRegionsSnapshot(undefined, false);
   const snapshotWithQuests = getRegisteredDefinitionRegionsSnapshot(undefined, true);
   assert.equal('quests' in snapshotWithoutQuests.NR_RUSTED_TRIUMPHAL_ROAD, false);
-  assert.equal(snapshotWithQuests.NR_RUSTED_TRIUMPHAL_ROAD.quests?.length, 1);
+  assert.equal(snapshotWithQuests.NR_RUSTED_TRIUMPHAL_ROAD.quests?.length, 6);
 
   const { region, area: area01 } = getRegisteredRegionArea('RTR_MILITARY_ROAD_ENTRANCE')!;
   const overlaid = overlayQuestTilesOnAreaBoard(region, area01, [q8]);
   assert.equal(Object.keys(overlaid.tiles).length, area01.tiles.length + 2);
   const report = validateNecromanceAreaBoard(overlaid, 'STANDARD_AREA', NECROMANCE_OPENING_RTR_QUESTS_VERSION);
   assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
+});
+
+test('RTR_QUESTS stage 1 rulesDigests (1.25.0 / 1.29.0 / 1.18.0) are pinned and immune to registering additional quests', () => {
+  const pinnedStage1QuestDigests: Readonly<Record<string, string>> = {
+    [NECROMANCE_OPENING_RTR_QUESTS_VERSION]: '9f3a8549cc3a7edd0c7b24ec60fed312c62e90ed9e2c315e1f250a78e179aefa',
+    [NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION]: 'e9c21b177e57b538dab677c529ed5625eeb54a4691e565d1482f29b0d055962f',
+    [NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION]: '2ecb57da085fd41c87c938e79aef6388c55538c4e5488a82b5624c1343647143',
+  };
+
+  assert.equal(enabledDefinitionQuestIdsForVersion(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION).size, 0);
+  assert.equal(getRegisteredRegionQuests('NR_RUSTED_TRIUMPHAL_ROAD', NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION).length, 0);
+  assert.equal(getRegisteredQuest('NBQ_RTR01_SIDEPATH_1', NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION), undefined);
+  assert.equal(getRegisteredQuestByTile('rtr01_side_messenger', NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION), undefined);
+
+  const entry = getRegisteredRegion('NR_RUSTED_TRIUMPHAL_ROAD')!;
+  const area02 = entry.areasById.RTR_SUPPLY_DEPOT_RUINS;
+  const syntheticQ9 = {
+    id: 'NBQ_RTR02_SYNTHETIC_EXTRA',
+    kind: 'ELITE_HUNT' as const,
+    title: '糧秣庫を塞ぐ大粘体',
+    areaId: area02.areaId,
+    areaBoardVersion: area02.boardVersion,
+    recommendedLevel: 10,
+    requires: { previousRequest: 'NBQ_RTR01_SIDEPATH_1' },
+    entryFrom: area02.entryTileId,
+    tileId: 'rtr02_elite_depot_slime',
+    tile: { label: '糧秣庫の奥', siteId: area02.entrySiteId, row: 2, x: 85, next: [area02.exitTileId] },
+    encounter: {
+      id: 'NBE_RTR02_ELITE_SLIME',
+      label: '糧秣庫の大粘体',
+      level: 10,
+      siteId: area02.entrySiteId,
+      speciesId: 'NRS_SLIME',
+      rank: 'ELITE' as const,
+      origin: 'ECOLOGICAL_MONSTER' as const,
+      eventId: null,
+      once: false,
+      requires: ['NBO_FIRST_LOOP_RETURNED'],
+      objective: 'DEFEAT' as const,
+      hazard: 'NONE' as const,
+      combat: { hpBps: 70000, attackBps: 18500, firstAttackWindup: true },
+    },
+    battleReward: { first: 160, repeat: 0 },
+    rewardXp: 100,
+    brief: '兵站の跡の貯蔵庫を塞ぐ大粘体を討つ。',
+    objectiveText: '糧秣庫の奥に潜む大粘体を討伐する。',
+    completionText: '糧秣庫を塞いでいた大粘体を討伐した。',
+  };
+
+  const entryWithExtraQuest = buildRegisteredRegionEntry(
+    entry.region,
+    entry.implementedAreaIds.map(id => entry.areasById[id]),
+    [...entry.quests, syntheticQ9],
+  );
+  assert.equal(entryWithExtraQuest.quests.length, 7);
+
+  for (const [version, expectedDigest] of Object.entries(pinnedStage1QuestDigests)) {
+    assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedDigest, version);
+    const allowedAreas = enabledDefinitionAreaIdsForVersion(version);
+    const allowedQuests = enabledDefinitionQuestIdsForVersion(version);
+    assert.deepEqual([...allowedQuests], ['NBQ_RTR01_SIDEPATH_1']);
+    assert.equal(isDefinitionQuestEnabledForVersion('NBQ_RTR01_SIDEPATH_1', version), true);
+    assert.equal(isDefinitionQuestEnabledForVersion('NBQ_RTR02_ELITE_HUNT_1', version), false);
+    assert.equal(getRegisteredQuest('NBQ_RTR01_SIDEPATH_1', version)?.quest.id, 'NBQ_RTR01_SIDEPATH_1');
+    assert.equal(getRegisteredQuestByTile('rtr01_side_messenger', version)?.id, 'NBQ_RTR01_SIDEPATH_1');
+
+    const baselineSnap = getRegisteredDefinitionRegionsSnapshot(allowedAreas, allowedQuests);
+    const withExtraQuestSnap = buildDefinitionRegionsSnapshot([entryWithExtraQuest], allowedAreas, allowedQuests);
+    assert.equal(JSON.stringify(withExtraQuestSnap), JSON.stringify(baselineSnap), `snapshot drift on ${version}`);
+    assert.deepEqual(withExtraQuestSnap.NR_RUSTED_TRIUMPHAL_ROAD.quests?.map(q => q.id), ['NBQ_RTR01_SIDEPATH_1']);
+  }
+});
+
+test('region quest registration rejects tile ID collisions and ELITE_HUNT missing battleReward', () => {
+  const entry = getRegisteredRegion('NR_RUSTED_TRIUMPHAL_ROAD')!;
+  const areas = entry.implementedAreaIds.map(id => entry.areasById[id]);
+  const q8 = entry.quests[0];
+  const area02 = entry.areasById.RTR_SUPPLY_DEPOT_RUINS;
+
+  // 1. Tile ID colliding with a base area tile
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      q8,
+      { ...q8, id: 'NBQ_RTR01_COLLIDE_AREA', tileId: 'rtr01_wagon_side', treasureTileId: 'rtr01_unique_treasure' },
+    ]),
+    /collides with an existing area tile/,
+  );
+
+  // 2. Tile ID colliding with another quest's tile
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      q8,
+      { ...q8, id: 'NBQ_RTR01_COLLIDE_QUEST', tileId: q8.tileId, treasureTileId: 'rtr01_unique_treasure_2' },
+    ]),
+    /Duplicate tile id/,
+  );
+
+  // 3. ELITE_HUNT missing battleReward
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      q8,
+      {
+        id: 'NBQ_RTR02_MISSING_REWARD',
+        kind: 'ELITE_HUNT',
+        title: '報酬欠落テスト',
+        areaId: area02.areaId,
+        areaBoardVersion: area02.boardVersion,
+        recommendedLevel: 10,
+        requires: { previousRequest: 'NBQ_RTR01_SIDEPATH_1' },
+        entryFrom: area02.entryTileId,
+        tileId: 'rtr02_missing_reward_tile',
+        tile: { label: '試作地点', siteId: area02.entrySiteId, row: 2, x: 85, next: [area02.exitTileId] },
+        encounter: {
+          id: 'NBE_RTR02_MISSING_REWARD',
+          label: '報酬欠落敵',
+          level: 10,
+          siteId: area02.entrySiteId,
+          speciesId: 'NRS_SLIME',
+          rank: 'ELITE',
+          origin: 'ECOLOGICAL_MONSTER',
+          eventId: null,
+          once: false,
+          requires: ['NBO_FIRST_LOOP_RETURNED'],
+          objective: 'DEFEAT',
+          hazard: 'NONE',
+          combat: { hpBps: 70000, attackBps: 18500, firstAttackWindup: true },
+        },
+        rewardXp: 100,
+        brief: '討伐の報酬欠落を検証する。',
+        objectiveText: '対象を討伐する。',
+        completionText: '討伐を終えた。',
+      },
+    ]),
+    /battleReward/,
+  );
+
+  // 4. Direct registration reusing a legacy (Fallen Capital) quest tile ID
+  const q9 = entry.quests.find(q => q.id === 'NBQ_RTR02_ELITE_HUNT_1')!;
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      { ...q9, tileId: 'sluice_elite_nest' },
+    ]),
+    /reserved by a legacy quest/,
+  );
+
+  // 5. Direct registration reusing a legacy quest encounter ID
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      { ...q9, encounter: { ...q9.encounter!, id: 'NBO_ENCOUNTER_SLUICE_ELITE' } },
+    ]),
+    /reserved by a legacy quest/,
+  );
+
+  // 6. Legacy sidepath treasure tile IDs are reserved as well
+  assert.throws(
+    () => buildRegisteredRegionEntry(entry.region, areas, [
+      { ...q8, treasureTileId: 'road_side_treasure' },
+    ]),
+    /reserved by a legacy quest/,
+  );
+});
+
+test('RTR_QUESTS_FULL version set (1.26.0 / 1.30.0 / 1.19.0), capability, balance 1.12.0, quest set, and pinned digests', () => {
+  assert.equal(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, 'NB-SUPPLY-CONTACT-1.26.0');
+  assert.equal(NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, 'NB-CAMPAIGN-ENTRY-1.30.0');
+  assert.equal(NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION, 'NB-EQUIPMENT-1.19.0');
+  assert.equal(openingBalanceRtrQuestsFullDefinition.version, 'NB-OPENING-BALANCE-1.12.0');
+  // Balance 1.12.0 inherits every 1.11.0 combat value verbatim; only the version differs.
+  assert.deepEqual(
+    { ...openingBalanceRtrQuestsFullDefinition, version: openingBalanceRtrQuestsDefinition.version },
+    openingBalanceRtrQuestsDefinition,
+  );
+
+  const fullVersions = [
+    NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
+    NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+    NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+  ] as const;
+  const stage1Versions = [
+    NECROMANCE_OPENING_RTR_QUESTS_VERSION,
+    NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION,
+    NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
+  ] as const;
+  const fullQuestIds = [
+    'NBQ_RTR01_SIDEPATH_1',
+    'NBQ_RTR02_ELITE_HUNT_1',
+    'NBQ_RTR03_SIDEPATH_1',
+    'NBQ_RTR04_ELITE_HUNT_1',
+    'NBQ_RTR05_SIDEPATH_1',
+    'NBQ_RTR06_ELITE_HUNT_1',
+  ];
+  assert.deepEqual([...RTR_QUESTS_FULL_IDS], fullQuestIds);
+  assert.deepEqual([...RTR_QUESTS_STAGE1_IDS], ['NBQ_RTR01_SIDEPATH_1']);
+
+  for (const v of fullVersions) {
+    assert.equal(hasNecromanceRtrQuestsFull(v), true, v);
+    assert.equal(hasNecromanceRtrQuests(v), true, v);
+    assert.equal(hasNecromanceRustedTriumphalRoadAreas0204(v), true, v);
+    const caps = NECROMANCE_EXECUTION_REGISTRY[v] as readonly string[];
+    assert.ok(caps.includes('RTR_QUESTS_FULL'), `${v} missing RTR_QUESTS_FULL`);
+    assert.ok(caps.includes('RTR_QUESTS'), `${v} missing RTR_QUESTS`);
+    assert.deepEqual([...enabledDefinitionQuestIdsForVersion(v)], fullQuestIds, v);
+    for (const id of fullQuestIds) assert.equal(isDefinitionQuestEnabledForVersion(id, v), true, `${v}:${id}`);
+    // Unregistered quest definitions are filtered out of the snapshot, not an error.
+    const snap = getRegisteredDefinitionRegionsSnapshot(enabledDefinitionAreaIdsForVersion(v), enabledDefinitionQuestIdsForVersion(v));
+    assert.deepEqual(
+      snap.NR_RUSTED_TRIUMPHAL_ROAD.quests?.map(q => q.id),
+      getRegisteredRegionQuests('NR_RUSTED_TRIUMPHAL_ROAD', v).map(q => q.id),
+      v,
+    );
+  }
+  for (const v of stage1Versions) {
+    assert.equal(hasNecromanceRtrQuestsFull(v), false, v);
+    assert.equal(hasNecromanceRtrQuests(v), true, v);
+    const caps = NECROMANCE_EXECUTION_REGISTRY[v] as readonly string[];
+    assert.equal(caps.includes('RTR_QUESTS_FULL'), false, v);
+    assert.deepEqual([...enabledDefinitionQuestIdsForVersion(v)], ['NBQ_RTR01_SIDEPATH_1'], v);
+  }
+  assert.equal(hasNecromanceRtrQuestsFull(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION), false);
+
+  assert.equal(hasNecromanceEquipmentSystem(NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION), true);
+  assert.equal(campaignCycleVersionFor(NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION), NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
+  assert.equal(campaignCycleVersionFor(NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION), NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION), true);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION), false);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION), false);
+  assert.equal(canUpgradeNecromanceCampaign(NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION), false);
+
+  const pinnedFullQuestDigests: Readonly<Record<string, string>> = {
+    [NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION]: '1b39760efb9188a9f01b8d6e6dc65cf00cb70e76e6bef75d3e22800f5a2d3be6',
+    [NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION]: 'e53d6d925f5e5f96f6e44a2bb5d62b418b4e8671b100db59807435131c8b2855',
+    [NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION]: '3c4d281c0760f96dfc4b43f08edd95e2da926ca35e4008f0426a706777ede577',
+  };
+  for (const [version, expectedDigest] of Object.entries(pinnedFullQuestDigests)) {
+    assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedDigest, version);
+  }
 });

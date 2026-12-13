@@ -3,7 +3,7 @@ import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
 import { openingBoardTiles, openingBoardRequests, openingEncounterDefinition } from './NecromanceOpeningBoardRules.js';
 import type { BossGuardTuning } from './NecromanceOpeningBoardRules.js';
-import { enabledDefinitionAreaIdsForVersion, getRegisteredRegions } from './regions/index.js';
+import { enabledDefinitionAreaIdsForVersion, enabledDefinitionQuestIdsForVersion, getRegisteredRegions } from './regions/index.js';
 import type { AreaDefinition, RegionDefinition } from './regions/types.js';
 
 type GrowthDefaults = {
@@ -525,6 +525,11 @@ export const openingBalanceRtrQuestsDefinition = {
   version: 'NB-OPENING-BALANCE-1.11.0',
 } as const;
 
+export const openingBalanceRtrQuestsFullDefinition = {
+  ...openingBalanceRtrQuestsDefinition,
+  version: 'NB-OPENING-BALANCE-1.12.0',
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {
@@ -553,6 +558,7 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
     return previouslyWon ? reward.repeat : reward.first;
   }
   const allowedAreas = rulesetVersion !== undefined ? enabledDefinitionAreaIdsForVersion(rulesetVersion) : undefined;
+  const allowedQuests = rulesetVersion !== undefined ? enabledDefinitionQuestIdsForVersion(rulesetVersion) : undefined;
   for (const entry of getRegisteredRegions()) {
     for (const areaId of entry.implementedAreaIds) {
       if (allowedAreas && !allowedAreas.has(areaId)) continue;
@@ -564,6 +570,7 @@ export function resolveOpeningGrowthReward(encounterId: string, previouslyWon: b
     }
     for (const quest of entry.quests) {
       if (allowedAreas && !allowedAreas.has(quest.areaId)) continue;
+      if (allowedQuests && !allowedQuests.has(quest.id)) continue;
       if (quest.encounter?.id === encounterId && quest.battleReward) {
         return previouslyWon ? quest.battleReward.repeat : quest.battleReward.first;
       }

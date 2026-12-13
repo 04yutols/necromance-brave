@@ -167,9 +167,7 @@ export class NecromanceResultsProjector {
         // Definition quests (Q8 onward) are not in openingBoardRequests; resolve
         // their title from the registry when the applied version enables them.
         const title = request?.title
-          ?? (hasNecromanceRtrQuests(after.rules.rulesetVersion)
-            ? getRegisteredQuest(requestId)?.quest.title
-            : undefined);
+          ?? getRegisteredQuest(requestId, after.rules.rulesetVersion)?.quest.title;
         if (title) (journey.completedRequests ??= []).push(title);
       } else if (event.kind === 'OPENING_AREA_CLEARED') {
         journey.areaCleared = true;

@@ -27,6 +27,9 @@ const MVP_BASELINE_DIR = 'dist/necromance-verification/opening-balance-mvp-revie
 const BOARD_RULES_PATH = 'packages/cardinal-engine/src/execution/NecromanceOpeningBoardRules.ts';
 const AREA_BOARD_RULES_PATH = 'packages/cardinal-engine/src/execution/NecromanceAreaBoardRules.ts';
 const GROWTH_RULES_PATH = 'packages/cardinal-engine/src/execution/NecromanceOpeningGrowthRules.ts';
+const REGIONS_DIR_REL = 'packages/cardinal-engine/src/execution/regions';
+const REGIONS_INDEX_PATH = `${REGIONS_DIR_REL}/index.ts`;
+const PROVENANCE_REGISTRY_PATH = 'docs/specs/necromance_provenance_registry.json';
 const CHOICES_PATH = 'packages/ui-client/src/necromance/OpeningChoices.ts';
 const PROVENANCE_SRC_GOVERNANCE_DIR = 'packages/cardinal-engine/src/generated/necromance/governance';
 const PROVENANCE_DIST_GOVERNANCE_DIR = 'packages/cardinal-engine/dist/generated/necromance/governance';
@@ -34,10 +37,10 @@ const INTEGRATION_LOCK_REL = `${AUTHORING_BASE_DIR}/.integration.lock`;
 
 const USAGE = [
   'Usage:',
-  '  node scripts/create-necromance-quest.mjs <quest.json> [--json]',
+  '  node scripts/create-necromance-quest.mjs <quest.json> [--json] [--output-dir <DIR>] [--allow-existing]',
   '  node scripts/create-necromance-quest.mjs --audit [<quest.json|quest-id>] [--json]',
   '  node scripts/create-necromance-quest.mjs --measure <quest-id|quest.json> [--json] [--workers <N>] [--seeds <N>] [--no-auto-tune] [--candidates <hp:atk,...>] [--output-dir <DIR>]',
-  '  node scripts/create-necromance-quest.mjs --integrate <quest-id|quest.json> [--json] [--dry-run] [--skip-audit] [--resume]',
+  '  node scripts/create-necromance-quest.mjs --integrate <quest-id|quest.json> [--json] [--dry-run] [--skip-audit] [--resume] [--quest-file <NAME>]',
   '  node scripts/create-necromance-quest.mjs --revert <quest-id> [--json] [--force]',
 ].join('\n');
 
@@ -60,7 +63,7 @@ const HARDCODED_STAT_KEYS = new Set(['hp', 'maxHp', 'atk', 'attack', 'def', 'def
 const OVERWRITE_REWARD_KEYS = new Set(['overrideBattleReward', 'replaceBattleReward', 'rewardMode', 'extraSupplies', 'supplies']);
 
 const ALLOWED_ROOT_KEYS_COMMON = new Set([
-  'id', 'areaId', 'boardVersion', 'kind', 'title', 'recommendedLevel', 'requires',
+  'id', 'areaId', 'boardVersion', 'areaBoardVersion', 'kind', 'title', 'recommendedLevel', 'requires',
   'entryFrom', 'tileId', 'tile', 'rewardXp', 'brief', 'objectiveText', 'completionText', 'legacyCompatReason',
 ]);
 const ALLOWED_ROOT_KEYS_BY_KIND = {
@@ -71,7 +74,7 @@ const ALLOWED_TILE_KEYS = new Set(['id', 'label', 'siteId', 'row', 'x', 'next'])
 const ALLOWED_SUPPLY_KEYS = new Set(['item', 'quantity']);
 const ALLOWED_EVENT_KEYS = new Set(['kind', 'label']);
 const ALLOWED_ENCOUNTER_KEYS = new Set([
-  'id', 'label', 'level', 'siteId', 'speciesId', 'rank', 'origin', 'eventId', 'once', 'requires', 'objective', 'hazard',
+  'id', 'label', 'level', 'siteId', 'speciesId', 'rank', 'origin', 'eventId', 'once', 'requires', 'objective', 'hazard', 'combat',
 ]);
 const ALLOWED_COMBAT_KEYS = new Set(['hpBps', 'attackBps', 'firstAttackWindup']);
 const ALLOWED_BATTLE_REWARD_KEYS = new Set(['first', 'repeat', 'kind', 'requestId']);
@@ -313,7 +316,201 @@ function getLatestBoardForArea(areaBoards, areaId) {
   }, matches[0]);
 }
 
-function getAllTileIdsAcrossBoards(areaBoards) {
+function resolveRegionDirName(regionId) {
+  const regionsRoot = resolve(REPO_ROOT, REGIONS_DIR_REL);
+  if (!existsSync(regionsRoot)) return null;
+  for (const entry of readdirSync(regionsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const regionJsonPath = join(regionsRoot, entry.name, 'region.json');
+    if (!existsSync(regionJsonPath)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(regionJsonPath, 'utf8'));
+      if (parsed?.regionId === regionId) return entry.name;
+    } catch {
+      // Ignore invalid subdirectories
+    }
+  }
+  return null;
+}
+
+export function getAreaMetadata(areaId, engine = null) {
+  if (typeof areaId !== 'string' || !areaId) return undefined;
+  if (Object.hasOwn(AREA_METADATA, areaId)) {
+    return { ...AREA_METADATA[areaId], isDefinitionArea: false };
+  }
+  if (!engine || typeof engine.getRegisteredRegionArea !== 'function') return undefined;
+  const resolved = engine.getRegisteredRegionArea(areaId);
+  if (!resolved) return undefined;
+  const { region, area, skeleton } = resolved;
+  const entryTileId = area.tiles.find(t => t.role === 'ENTRY')?.id ?? null;
+  const exitTileId = area.tiles.find(t => t.role === 'EXIT')?.id ?? null;
+  const bossTileId = area.tiles.find(t => t.role === 'BOSS')?.id ?? null;
+  const defaultProfile = typeof engine.areaBoardValidationProfileForKind === 'function'
+    ? engine.areaBoardValidationProfileForKind(skeleton.kind)
+    : skeleton.kind === 'MIDBOSS'
+      ? 'MIDBOSS_AREA'
+      : skeleton.kind === 'REGION_BOSS'
+        ? 'REGION_BOSS_AREA'
+        : 'STANDARD_AREA';
+  const targetRuns = area.growth?.targetRuns ?? (skeleton.kind === 'REGION_BOSS' ? 1 : 5);
+  const order = region.areas.findIndex(a => a.areaId === areaId);
+  return {
+    code: areaId,
+    order: order >= 0 ? order : 0,
+    areaId,
+    label: area.label,
+    isDefinitionArea: true,
+    regionId: region.regionId,
+    regionDir: resolveRegionDirName(region.regionId),
+    areaKind: skeleton.kind,
+    boardVersion: area.boardVersion,
+    entryTileId,
+    exitTileId,
+    bossTileId,
+    defaultProfile,
+    legacyExceptionReason: null,
+    targetRuns,
+    requiresClearedAreaId: skeleton.unlockAfter ?? null,
+    area,
+    region,
+    skeleton,
+  };
+}
+
+export function isDefinitionAreaId(areaId, engine = null) {
+  return Boolean(getAreaMetadata(areaId, engine)?.isDefinitionArea);
+}
+
+function getAllSupportedAreaIds(engine = null) {
+  const ids = [...Object.keys(AREA_METADATA)];
+  if (engine && typeof engine.getRegisteredRegions === 'function') {
+    for (const entry of engine.getRegisteredRegions()) {
+      for (const areaId of entry.implementedAreaIds) {
+        if (!ids.includes(areaId)) ids.push(areaId);
+      }
+    }
+  }
+  return ids;
+}
+
+function getAllRegisteredDefinitionQuests(engine = null) {
+  if (!engine || typeof engine.getRegisteredRegions !== 'function') return [];
+  const quests = [];
+  for (const entry of engine.getRegisteredRegions()) {
+    for (const q of entry.quests ?? []) quests.push(q);
+  }
+  return quests;
+}
+
+export function serializeDefinitionQuestJson(quest) {
+  const requires = {};
+  if (quest.requires?.afterAreaClear !== undefined) requires.afterAreaClear = quest.requires.afterAreaClear;
+  if (quest.requires?.previousRequest !== undefined) requires.previousRequest = quest.requires.previousRequest;
+  if (quest.requires?.minSortie !== undefined) requires.minSortie = quest.requires.minSortie;
+
+  const cleanTile = t => ({
+    label: t.label,
+    siteId: t.siteId,
+    row: t.row,
+    x: t.x,
+    next: [...t.next],
+  });
+
+  const out = {
+    id: quest.id,
+    kind: quest.kind,
+    title: quest.title,
+    areaId: quest.areaId,
+    areaBoardVersion: quest.areaBoardVersion,
+    recommendedLevel: quest.recommendedLevel,
+    requires,
+    entryFrom: quest.entryFrom,
+    tileId: quest.tileId,
+    tile: cleanTile(quest.tile),
+  };
+
+  if (quest.kind === 'SIDEPATH') {
+    out.treasureTileId = quest.treasureTileId;
+    out.treasureTile = cleanTile(quest.treasureTile);
+    out.supply = { item: quest.supply.item, quantity: quest.supply.quantity };
+    out.sidePathEvent = { kind: quest.sidePathEvent.kind, label: quest.sidePathEvent.label };
+    out.treasureEvent = { kind: quest.treasureEvent.kind, label: quest.treasureEvent.label };
+  } else if (quest.kind === 'ELITE_HUNT') {
+    const enc = quest.encounter;
+    const combat = enc.combat ?? quest.combat ?? { hpBps: 10000, attackBps: 10000, firstAttackWindup: true };
+    out.encounter = {
+      id: enc.id,
+      label: enc.label,
+      level: enc.level,
+      siteId: enc.siteId,
+      speciesId: enc.speciesId,
+      rank: enc.rank,
+      origin: enc.origin ?? 'ECOLOGICAL_MONSTER',
+      eventId: enc.eventId ?? null,
+      once: enc.once === true,
+      requires: [...enc.requires],
+      objective: enc.objective,
+      hazard: enc.hazard ?? 'NONE',
+      combat: {
+        hpBps: combat.hpBps,
+        attackBps: combat.attackBps,
+        firstAttackWindup: combat.firstAttackWindup !== false,
+      },
+    };
+    if (quest.battleReward) {
+      out.battleReward = {
+        first: quest.battleReward.first,
+        repeat: quest.battleReward.repeat,
+      };
+    }
+    if (quest.supply) {
+      out.supply = { item: quest.supply.item, quantity: quest.supply.quantity };
+    }
+  }
+
+  out.rewardXp = quest.rewardXp ?? 0;
+  out.brief = quest.brief;
+  out.objectiveText = quest.objectiveText;
+  out.completionText = quest.completionText;
+  return out;
+}
+
+function deriveQuestJsonFileName(quest, regionDir) {
+  const questsDir = resolve(REPO_ROOT, REGIONS_DIR_REL, regionDir, 'quests');
+  let maxNum = 7;
+  if (existsSync(questsDir)) {
+    for (const name of readdirSync(questsDir)) {
+      const m = /^q(\d+)-.*\.json$/i.exec(name);
+      if (m) maxNum = Math.max(maxNum, Number.parseInt(m[1], 10));
+    }
+  }
+  const nextNum = String(maxNum + 1).padStart(2, '0');
+  const slug = quest.id
+    .replace(/^NBQ_/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `q${nextNum}-${slug}.json`;
+}
+
+function deriveQuestImportVarName(fileName, regionDir) {
+  const stem = fileName.replace(/\.json$/i, '');
+  const qMatch = /^q(\d+)-/i.exec(stem);
+  const regionPrefix = regionDir === 'rusted-triumphal-road'
+    ? 'rtr'
+    : regionDir.split('-').map(p => p[0] ?? '').join('').toLowerCase() || 'reg';
+  if (qMatch) {
+    return `${regionPrefix}Q${qMatch[1]}Json`;
+  }
+  const camel = stem
+    .split(/[^a-zA-Z0-9]+/)
+    .filter(Boolean)
+    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
+    .join('');
+  return `${regionPrefix}${camel}Json`;
+}
+
+function getAllTileIdsAcrossBoards(areaBoards, engine = null) {
   const byArea = new Map();
   const globalSet = new Set();
   for (const board of areaBoards) {
@@ -327,11 +524,51 @@ function getAllTileIdsAcrossBoards(areaBoards) {
       globalSet.add(tile.id);
     }
   }
+  if (engine && typeof engine.getRegisteredRegions === 'function') {
+    for (const entry of engine.getRegisteredRegions()) {
+      for (const area of Object.values(entry.areasById)) {
+        let areaSet = byArea.get(area.areaId);
+        if (!areaSet) {
+          areaSet = new Set();
+          byArea.set(area.areaId, areaSet);
+        }
+        for (const tile of area.tiles) {
+          areaSet.add(tile.id);
+          globalSet.add(tile.id);
+        }
+      }
+      for (const q of entry.quests ?? []) {
+        let areaSet = byArea.get(q.areaId);
+        if (!areaSet) {
+          areaSet = new Set();
+          byArea.set(q.areaId, areaSet);
+        }
+        if (q.tileId) {
+          areaSet.add(q.tileId);
+          globalSet.add(q.tileId);
+        }
+        if (q.treasureTileId) {
+          areaSet.add(q.treasureTileId);
+          globalSet.add(q.treasureTileId);
+        }
+      }
+    }
+  }
   return { byArea, globalSet };
 }
 
 function getAreaEcologicalSpecies(areaBoards, areaId, engine) {
   const speciesSet = new Set();
+  const resolved = engine && typeof engine.getRegisteredRegionArea === 'function'
+    ? engine.getRegisteredRegionArea(areaId)
+    : null;
+  if (resolved) {
+    for (const enc of resolved.area.encounters ?? []) {
+      if (enc?.speciesId) speciesSet.add(enc.speciesId);
+      if (enc?.enemyTarget?.kind === 'SPECIES') speciesSet.add(enc.enemyTarget.speciesId);
+    }
+    return speciesSet;
+  }
   const latest = getLatestBoardForArea(areaBoards, areaId);
   if (latest?.encounters) {
     for (const enc of Object.values(latest.encounters)) {
@@ -363,10 +600,35 @@ function getAllExistingEncounterIds(areaBoards, existingRequests, engine) {
   if (engine.necromanceBellTowerMidbossRules?.encounter?.id) {
     ids.add(engine.necromanceBellTowerMidbossRules.encounter.id);
   }
+  if (typeof engine.getRegisteredRegions === 'function') {
+    for (const entry of engine.getRegisteredRegions()) {
+      for (const area of Object.values(entry.areasById)) {
+        for (const enc of area.encounters ?? []) {
+          if (enc?.id) ids.add(enc.id);
+        }
+      }
+      for (const q of entry.quests ?? []) {
+        if (q.encounter?.id) ids.add(q.encounter.id);
+      }
+    }
+  }
   return ids;
 }
 
 function getAreaLevelRange(areaId, engine) {
+  const resolved = engine && typeof engine.getRegisteredRegionArea === 'function'
+    ? engine.getRegisteredRegionArea(areaId)
+    : null;
+  if (resolved) {
+    const depth = resolved.area.depth ?? resolved.region.depth ?? 1;
+    const cap = engine.NecromanceRules.levelCap(depth);
+    return {
+      entryLevel: resolved.skeleton?.entryLevel ?? resolved.region.levelBand?.entryLevel ?? 1,
+      targetLevel: resolved.skeleton?.targetLevel ?? resolved.region.levelBand?.levelCap ?? cap,
+      budget: resolved.skeleton?.xpBudget ?? null,
+      targetRuns: resolved.area.growth?.targetRuns ?? 1,
+    };
+  }
   const cap = engine.NecromanceRules.levelCap(1);
   if (areaId === 'EXECUTION_HALL') {
     return { entryLevel: 9, targetLevel: cap, budget: null, targetRuns: 1 };
@@ -401,8 +663,10 @@ export function proposeInitialCombat(quest, engine) {
     throw new Error('encounter.speciesId is required to propose initial combat tuning.');
   }
   const latestVersion = engine.NECROMANCE_LATEST_EXECUTION_VERSION;
-  const normalStats = engine.NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, latestVersion);
-  const eliteBaseStats = engine.NecromanceExecutionRules.encounter(1, speciesId, 'ELITE', { hpBps: 10000, attackBps: 10000 }, latestVersion);
+  const areaMeta = getAreaMetadata(quest.areaId, engine);
+  const depth = areaMeta?.isDefinitionArea ? (areaMeta.area.depth ?? areaMeta.region.depth ?? 1) : 1;
+  const normalStats = engine.NecromanceExecutionRules.encounter(depth, speciesId, 'NORMAL', undefined, latestVersion);
+  const eliteBaseStats = engine.NecromanceExecutionRules.encounter(depth, speciesId, 'ELITE', { hpBps: 10000, attackBps: 10000 }, latestVersion);
   return {
     hpBps: 10000,
     attackBps: 10000,
@@ -424,6 +688,20 @@ export function proposeInitialCombat(quest, engine) {
 }
 
 export function buildCandidateAreaBoard(quest, engine, options = {}) {
+  const areaMeta = getAreaMetadata(quest.areaId, engine);
+  if (areaMeta?.isDefinitionArea) {
+    const baseBoard = engine.toAreaBoardDefinition(areaMeta.region, areaMeta.area);
+    const questDef = serializeDefinitionQuestJson(quest);
+    const board = engine.overlayQuestTilesOnAreaBoard(areaMeta.region, areaMeta.area, [questDef]);
+    return {
+      board,
+      baseBoard,
+      latestBoardVersion: baseBoard.boardVersion,
+      nextBoardVersion: baseBoard.boardVersion,
+      isNewBoardVersion: false,
+      isDefinitionArea: true,
+    };
+  }
   const areaBoards = options.areaBoards ?? engine.getRegisteredAreaBoardDefinitions();
   const exactBoard = options.allowExistingId && quest.boardVersion
     ? areaBoards.find(b => b.areaId === quest.areaId && b.boardVersion === quest.boardVersion)
@@ -533,6 +811,10 @@ export async function validateQuestInput(rawInput, options = {}) {
 
   const quest = normalizeQuestShape(rawInput);
   const existingRequests = options.existingRequests ?? engine.openingBoardRequests;
+  const registeredDefQuests = getAllRegisteredDefinitionQuests(engine);
+  const allExistingRequests = options.existingRequests
+    ? existingRequests
+    : [...existingRequests, ...registeredDefQuests];
   const areaBoards = options.areaBoards ?? engine.getRegisteredAreaBoardDefinitions();
   const allowMissingCombat = Boolean(options.allowMissingCombat);
   const allowExistingId = Boolean(options.allowExistingId);
@@ -556,7 +838,7 @@ export async function validateQuestInput(rawInput, options = {}) {
     if (!REQUEST_ID_PATTERN.test(quest.id)) {
       addDiag('INVALID_REQUEST_ID', `Request id "${quest.id}" must start with NBQ_ and use only uppercase ASCII letters, digits, and underscores.`, 'id');
     }
-    if (!allowExistingId && existingRequests.some(req => req.id === quest.id)) {
+    if (!allowExistingId && allExistingRequests.some(req => req.id === quest.id)) {
       addDiag('DUPLICATE_REQUEST_ID', `Request id ${quest.id} already exists.`, 'id');
     }
   }
@@ -579,17 +861,36 @@ export async function validateQuestInput(rawInput, options = {}) {
     }
   }
 
-  const areaMeta = typeof quest.areaId === 'string' ? AREA_METADATA[quest.areaId] : undefined;
+  const areaMeta = typeof quest.areaId === 'string' ? getAreaMetadata(quest.areaId, engine) : undefined;
+  const isDefArea = Boolean(areaMeta?.isDefinitionArea);
   if (!nonEmpty(quest.areaId)) {
     addDiag('MISSING_REQUIRED_FIELD', 'Missing required field: areaId.', 'areaId');
   } else if (!areaMeta) {
-    addDiag('INVALID_AREA_ID', `Unknown areaId "${quest.areaId}". Supported: ${Object.keys(AREA_METADATA).join(', ')}.`, 'areaId');
+    addDiag('INVALID_AREA_ID', `Unknown areaId "${quest.areaId}". Supported: ${getAllSupportedAreaIds(engine).join(', ')}.`, 'areaId');
   }
 
-  if (!nonEmpty(quest.boardVersion)) {
-    addDiag('MISSING_REQUIRED_FIELD', 'Missing required field: boardVersion.', 'boardVersion');
-  } else if (parseMajorVersion(quest.boardVersion) === null) {
-    addDiag('INVALID_BOARD_VERSION', `boardVersion "${quest.boardVersion}" must match NB-AREA-BOARD-<N>.0.0.`, 'boardVersion');
+  if (isDefArea) {
+    if (quest.boardVersion !== undefined) {
+      addDiag('UNKNOWN_FIELD', 'Definition-area quests use areaBoardVersion instead of boardVersion.', 'boardVersion');
+    }
+    if (!nonEmpty(quest.areaBoardVersion)) {
+      addDiag('MISSING_REQUIRED_FIELD', 'Missing required field: areaBoardVersion.', 'areaBoardVersion');
+    } else if (quest.areaBoardVersion !== areaMeta.boardVersion) {
+      addDiag(
+        'BOARD_VERSION_MISMATCH',
+        `areaBoardVersion "${quest.areaBoardVersion}" must match ${quest.areaId} base boardVersion "${areaMeta.boardVersion}".`,
+        'areaBoardVersion',
+      );
+    }
+  } else {
+    if (quest.areaBoardVersion !== undefined) {
+      addDiag('UNKNOWN_FIELD', 'Legacy King\'s Capital quests use boardVersion instead of areaBoardVersion.', 'areaBoardVersion');
+    }
+    if (!nonEmpty(quest.boardVersion)) {
+      addDiag('MISSING_REQUIRED_FIELD', 'Missing required field: boardVersion.', 'boardVersion');
+    } else if (parseMajorVersion(quest.boardVersion) === null) {
+      addDiag('INVALID_BOARD_VERSION', `boardVersion "${quest.boardVersion}" must match NB-AREA-BOARD-<N>.0.0.`, 'boardVersion');
+    }
   }
 
   if (!nonEmpty(quest.entryFrom)) {
@@ -663,16 +964,36 @@ export async function validateQuestInput(rawInput, options = {}) {
   if (!quest.requires || typeof quest.requires !== 'object' || Array.isArray(quest.requires)) {
     addDiag('MISSING_REQUIRED_FIELD', 'Missing required object: requires.', 'requires');
   } else {
-    const allowedReqKeys = new Set(['minSortie', 'previousRequest']);
+    const allowedReqKeys = isDefArea
+      ? new Set(['afterAreaClear', 'minSortie', 'previousRequest'])
+      : new Set(['minSortie', 'previousRequest']);
     for (const key of Object.keys(quest.requires)) {
       if (!allowedReqKeys.has(key)) {
-        addDiag('UNSUPPORTED_REQUIREMENT_KIND', `Unsupported requires key "${key}". Only minSortie and previousRequest are supported.`, `requires.${key}`);
+        addDiag(
+          'UNSUPPORTED_REQUIREMENT_KIND',
+          `Unsupported requires key "${key}". Only ${[...allowedReqKeys].join(', ')} are supported.`,
+          `requires.${key}`,
+        );
       }
     }
+    const hasAfterAreaClear = isDefArea && quest.requires.afterAreaClear !== undefined;
     const hasMinSortie = quest.requires.minSortie !== undefined;
     const hasPrev = quest.requires.previousRequest !== undefined;
-    if (!hasMinSortie && !hasPrev) {
-      addDiag('INVALID_REQUIRES', 'requires must specify at least one of minSortie or previousRequest.', 'requires');
+    if (!hasMinSortie && !hasPrev && !hasAfterAreaClear) {
+      addDiag(
+        'INVALID_REQUIRES',
+        isDefArea
+          ? 'requires must specify at least one of afterAreaClear, minSortie, or previousRequest.'
+          : 'requires must specify at least one of minSortie or previousRequest.',
+        'requires',
+      );
+    }
+    if (hasAfterAreaClear) {
+      if (!nonEmpty(quest.requires.afterAreaClear)) {
+        addDiag('INVALID_REQUIRES', 'requires.afterAreaClear must be a non-empty area ID.', 'requires.afterAreaClear');
+      } else if (!getAreaMetadata(quest.requires.afterAreaClear, engine)) {
+        addDiag('INVALID_REQUIRES', `requires.afterAreaClear "${quest.requires.afterAreaClear}" is not a registered area ID.`, 'requires.afterAreaClear');
+      }
     }
     if (hasMinSortie) {
       if (!Number.isSafeInteger(quest.requires.minSortie) || quest.requires.minSortie < 1 || quest.requires.minSortie > 5) {
@@ -831,28 +1152,32 @@ export async function validateQuestInput(rawInput, options = {}) {
       }
     }
 
-    if (quest.combat === undefined || quest.combat === null) {
+    const effectiveCombatObj = isDefArea
+      ? (quest.encounter?.combat ?? quest.combat)
+      : quest.combat;
+    const combatPathPrefix = isDefArea && quest.encounter?.combat !== undefined ? 'encounter.combat' : 'combat';
+    if (effectiveCombatObj === undefined || effectiveCombatObj === null) {
       if (!allowMissingCombat) {
-        addDiag('MISSING_REQUIRED_FIELD', 'ELITE_HUNT quests require combat ({ hpBps, attackBps, firstAttackWindup }).', 'combat');
+        addDiag('MISSING_REQUIRED_FIELD', `ELITE_HUNT quests require ${combatPathPrefix} ({ hpBps, attackBps, firstAttackWindup }).`, combatPathPrefix);
       }
-    } else if (typeof quest.combat !== 'object' || Array.isArray(quest.combat)) {
-      addDiag('INVALID_COMBAT_BPS', 'combat must be an object.', 'combat');
+    } else if (typeof effectiveCombatObj !== 'object' || Array.isArray(effectiveCombatObj)) {
+      addDiag('INVALID_COMBAT_BPS', `${combatPathPrefix} must be an object.`, combatPathPrefix);
     } else {
-      for (const key of Object.keys(quest.combat)) {
+      for (const key of Object.keys(effectiveCombatObj)) {
         if (HARDCODED_STAT_KEYS.has(key)) {
-          addDiag('HARDCODED_ENEMY_STATS', `Hardcoded stat "${key}" is forbidden in combat; use hpBps and attackBps multipliers.`, `combat.${key}`);
+          addDiag('HARDCODED_ENEMY_STATS', `Hardcoded stat "${key}" is forbidden in ${combatPathPrefix}; use hpBps and attackBps multipliers.`, `${combatPathPrefix}.${key}`);
         } else if (!ALLOWED_COMBAT_KEYS.has(key)) {
-          addDiag('UNKNOWN_FIELD', `Unknown field "${key}" is not allowed in combat. Allowed: ${[...ALLOWED_COMBAT_KEYS].join(', ')}.`, `combat.${key}`);
+          addDiag('UNKNOWN_FIELD', `Unknown field "${key}" is not allowed in ${combatPathPrefix}. Allowed: ${[...ALLOWED_COMBAT_KEYS].join(', ')}.`, `${combatPathPrefix}.${key}`);
         }
       }
-      if (!Number.isSafeInteger(quest.combat.hpBps) || quest.combat.hpBps <= 0) {
-        addDiag('INVALID_NUMBER_RANGE', 'combat.hpBps must be a positive integer.', 'combat.hpBps');
+      if (!Number.isSafeInteger(effectiveCombatObj.hpBps) || effectiveCombatObj.hpBps <= 0) {
+        addDiag('INVALID_NUMBER_RANGE', `${combatPathPrefix}.hpBps must be a positive integer.`, `${combatPathPrefix}.hpBps`);
       }
-      if (!Number.isSafeInteger(quest.combat.attackBps) || quest.combat.attackBps <= 0) {
-        addDiag('INVALID_NUMBER_RANGE', 'combat.attackBps must be a positive integer.', 'combat.attackBps');
+      if (!Number.isSafeInteger(effectiveCombatObj.attackBps) || effectiveCombatObj.attackBps <= 0) {
+        addDiag('INVALID_NUMBER_RANGE', `${combatPathPrefix}.attackBps must be a positive integer.`, `${combatPathPrefix}.attackBps`);
       }
-      if (quest.combat.firstAttackWindup !== undefined && typeof quest.combat.firstAttackWindup !== 'boolean') {
-        addDiag('INVALID_COMBAT_BPS', 'combat.firstAttackWindup must be a boolean.', 'combat.firstAttackWindup');
+      if (effectiveCombatObj.firstAttackWindup !== undefined && typeof effectiveCombatObj.firstAttackWindup !== 'boolean') {
+        addDiag('INVALID_COMBAT_BPS', `${combatPathPrefix}.firstAttackWindup must be a boolean.`, `${combatPathPrefix}.firstAttackWindup`);
       }
     }
   }
@@ -879,7 +1204,7 @@ export async function validateQuestInput(rawInput, options = {}) {
   checkVocabulary(quest);
 
   // === 3.5 Chain, duplicate elite, rewards & growth budgets ===
-  const requestMap = new Map(existingRequests.map(req => [req.id, req]));
+  const requestMap = new Map(allExistingRequests.map(req => [req.id, req]));
   if (quest.requires && typeof quest.requires === 'object' && nonEmpty(quest.requires.previousRequest)) {
     const prevId = quest.requires.previousRequest;
     if (prevId === quest.id) {
@@ -888,7 +1213,7 @@ export async function validateQuestInput(rawInput, options = {}) {
       addDiag('UNKNOWN_PREVIOUS_REQUEST', `previousRequest "${prevId}" does not exist in registered requests.`, 'requires.previousRequest');
     } else {
       // Enforce linear chain: reject adding a second successor to a request that already has one (§8.3)
-      const existingSuccessor = existingRequests.find(
+      const existingSuccessor = allExistingRequests.find(
         req => req.id !== quest.id && 'requires' in req && req.requires?.previousRequest === prevId,
       );
       if (existingSuccessor) {
@@ -914,7 +1239,7 @@ export async function validateQuestInput(rawInput, options = {}) {
   }
 
   if (quest.kind === 'ELITE_HUNT' && areaMeta) {
-    const sameAreaElite = existingRequests.find(
+    const sameAreaElite = allExistingRequests.find(
       req => req.areaId === quest.areaId && 'kind' in req && req.kind === 'ELITE_HUNT' && (!allowExistingId || req.id !== quest.id),
     );
     if (sameAreaElite) {
@@ -987,7 +1312,10 @@ export async function validateQuestInput(rawInput, options = {}) {
       };
     }
   } else if (quest.kind === 'ELITE_HUNT' && areaMeta) {
-    if (allowExistingId && quest.encounter?.id) {
+    if (isDefArea) {
+      battleRewardShapeOk = false;
+      addDiag('MISSING_REQUIRED_FIELD', 'Definition-area ELITE_HUNT quests require battleReward ({ first, repeat }).', 'battleReward');
+    } else if (allowExistingId && quest.encounter?.id) {
       try {
         resolvedBattleReward = {
           kind: 'ROUTE',
@@ -1004,73 +1332,84 @@ export async function validateQuestInput(rawInput, options = {}) {
     }
   }
 
-  try {
-    engine.verifyOpeningGrowthBudgets(engine.openingGrowthDefinition);
-  } catch (error) {
-    addDiag('GROWTH_BUDGET_VIOLATION', `Existing opening growth budgets failed verification: ${error.message}`, 'battleReward');
-  }
-
-  if (areaMeta && SUPPORTED_QUEST_KINDS.includes(quest.kind) && battleRewardShapeOk) {
-    const completionXp = Number.isSafeInteger(quest.rewardXp) && quest.rewardXp >= 0 ? quest.rewardXp : 0;
-    const candidateQuests = [];
-    const extraEncounterIds = new Set();
-    const extraRequests = [];
-
-    // Include existing quests in the same area so cumulative per-area sortie rewards are verified together
-    const sameAreaExisting = existingRequests.filter(
-      req => req.areaId === quest.areaId && 'kind' in req && (!allowExistingId || req.id !== quest.id),
-    );
-    for (const req of sameAreaExisting) {
-      const existingEntry = {
-        areaId: req.areaId,
-        requestId: req.id,
-        completionXp: 'rewardXp' in req && Number.isSafeInteger(req.rewardXp) ? req.rewardXp : 0,
-        minSortie: 'requires' in req && Number.isSafeInteger(req.requires?.minSortie) ? req.requires.minSortie : 0,
-        allowExistingEncounter: true,
-      };
-      if (req.kind === 'ELITE_HUNT' && 'encounter' in req && req.encounter?.id) {
-        try {
-          existingEntry.encounterId = req.encounter.id;
-          existingEntry.battleReward = {
-            kind: 'ROUTE',
-            first: engine.resolveOpeningGrowthReward(req.encounter.id, false),
-            repeat: engine.resolveOpeningGrowthReward(req.encounter.id, true),
-          };
-          extraEncounterIds.add(req.encounter.id);
-        } catch {
-          // Existing request fixture without registered growth reward
-        }
-      }
-      candidateQuests.push(existingEntry);
-    }
-
-    const candidateEntry = {
-      areaId: quest.areaId,
-      requestId: quest.id,
-      completionXp,
-      minSortie: Number.isSafeInteger(quest.requires?.minSortie) ? quest.requires.minSortie : 0,
-      allowExistingEncounter: allowExistingId,
-    };
-    if (quest.kind === 'ELITE_HUNT' && resolvedBattleReward && quest.encounter && nonEmpty(quest.encounter.id)) {
-      candidateEntry.encounterId = quest.encounter.id;
-      candidateEntry.battleReward = resolvedBattleReward;
-      extraEncounterIds.add(quest.encounter.id);
-      extraRequests.push({ id: quest.id, encounter: { id: quest.encounter.id } });
-    }
-    candidateQuests.push(candidateEntry);
-
+  if (isDefArea && areaMeta) {
     try {
-      engine.verifyOpeningGrowthBudgets(engine.openingGrowthRegionGDefinition, {
-        candidateQuests,
-        extraEncounterIds,
-        extraRequests,
-      });
+      const regEntry = engine.NECROMANCE_REGION_REGISTRY?.[areaMeta.regionId];
+      if (regEntry && typeof engine.verifyDefinitionRegionGrowthBudgets === 'function') {
+        engine.verifyDefinitionRegionGrowthBudgets(regEntry.region, regEntry.areasById);
+      }
     } catch (error) {
-      addDiag(
-        'GROWTH_BUDGET_VIOLATION',
-        `Engine verifyOpeningGrowthBudgets rejected candidate rewards: ${error.message}`,
-        resolvedBattleReward ? 'battleReward' : 'rewardXp',
+      addDiag('GROWTH_BUDGET_VIOLATION', `Definition region growth budgets failed verification: ${error.message}`, 'battleReward');
+    }
+  } else {
+    try {
+      engine.verifyOpeningGrowthBudgets(engine.openingGrowthDefinition);
+    } catch (error) {
+      addDiag('GROWTH_BUDGET_VIOLATION', `Existing opening growth budgets failed verification: ${error.message}`, 'battleReward');
+    }
+
+    if (areaMeta && SUPPORTED_QUEST_KINDS.includes(quest.kind) && battleRewardShapeOk) {
+      const completionXp = Number.isSafeInteger(quest.rewardXp) && quest.rewardXp >= 0 ? quest.rewardXp : 0;
+      const candidateQuests = [];
+      const extraEncounterIds = new Set();
+      const extraRequests = [];
+
+      // Include existing quests in the same area so cumulative per-area sortie rewards are verified together
+      const sameAreaExisting = existingRequests.filter(
+        req => req.areaId === quest.areaId && 'kind' in req && (!allowExistingId || req.id !== quest.id),
       );
+      for (const req of sameAreaExisting) {
+        const existingEntry = {
+          areaId: req.areaId,
+          requestId: req.id,
+          completionXp: 'rewardXp' in req && Number.isSafeInteger(req.rewardXp) ? req.rewardXp : 0,
+          minSortie: 'requires' in req && Number.isSafeInteger(req.requires?.minSortie) ? req.requires.minSortie : 0,
+          allowExistingEncounter: true,
+        };
+        if (req.kind === 'ELITE_HUNT' && 'encounter' in req && req.encounter?.id) {
+          try {
+            existingEntry.encounterId = req.encounter.id;
+            existingEntry.battleReward = {
+              kind: 'ROUTE',
+              first: engine.resolveOpeningGrowthReward(req.encounter.id, false),
+              repeat: engine.resolveOpeningGrowthReward(req.encounter.id, true),
+            };
+            extraEncounterIds.add(req.encounter.id);
+          } catch {
+            // Existing request fixture without registered growth reward
+          }
+        }
+        candidateQuests.push(existingEntry);
+      }
+
+      const candidateEntry = {
+        areaId: quest.areaId,
+        requestId: quest.id,
+        completionXp,
+        minSortie: Number.isSafeInteger(quest.requires?.minSortie) ? quest.requires.minSortie : 0,
+        allowExistingEncounter: allowExistingId,
+      };
+      if (quest.kind === 'ELITE_HUNT' && resolvedBattleReward && quest.encounter && nonEmpty(quest.encounter.id)) {
+        candidateEntry.encounterId = quest.encounter.id;
+        candidateEntry.battleReward = resolvedBattleReward;
+        extraEncounterIds.add(quest.encounter.id);
+        extraRequests.push({ id: quest.id, encounter: { id: quest.encounter.id } });
+      }
+      candidateQuests.push(candidateEntry);
+
+      try {
+        engine.verifyOpeningGrowthBudgets(engine.openingGrowthRegionGDefinition, {
+          candidateQuests,
+          extraEncounterIds,
+          extraRequests,
+        });
+      } catch (error) {
+        addDiag(
+          'GROWTH_BUDGET_VIOLATION',
+          `Engine verifyOpeningGrowthBudgets rejected candidate rewards: ${error.message}`,
+          resolvedBattleReward ? 'battleReward' : 'rewardXp',
+        );
+      }
     }
   }
 
@@ -1081,22 +1420,38 @@ export async function validateQuestInput(rawInput, options = {}) {
   let candidateBoardInfo = null;
 
   if (areaMeta) {
-    const latestBoard = getLatestBoardForArea(areaBoards, quest.areaId);
-    const { byArea, globalSet } = getAllTileIdsAcrossBoards(areaBoards);
+    const latestBoard = isDefArea
+      ? engine.toAreaBoardDefinition(areaMeta.region, areaMeta.area)
+      : getLatestBoardForArea(areaBoards, quest.areaId);
+    const { byArea, globalSet } = getAllTileIdsAcrossBoards(areaBoards, engine);
     const areaTiles = byArea.get(quest.areaId) ?? new Set();
 
-    // Check tile ID reuse across ALL historical board versions (§3.6)
+    // Check tile ID reuse across ALL historical board versions and definition areas/quests (§3.6)
     const newTileIds = [quest.tileId, ...(quest.kind === 'SIDEPATH' ? [quest.treasureTileId] : [])].filter(nonEmpty);
     if (!allowExistingId) {
       for (const tid of newTileIds) {
         if (areaTiles.has(tid) || globalSet.has(tid)) {
-          addDiag('TILE_ID_REUSED', `Tile id "${tid}" is already used by an existing board version; reusing tile IDs breaks old-save compatibility.`, tid);
+          addDiag('TILE_ID_REUSED', `Tile id "${tid}" is already used by an existing board or quest; reusing tile IDs breaks old-save compatibility.`, tid);
+        }
+      }
+    } else if (isDefArea) {
+      // Even when auditing an existing definition quest, verify it never collides with base area tiles or other quests
+      const baseAreaTileIds = new Set(areaMeta.area.tiles.map(t => t.id));
+      const otherQuestTileIds = new Set();
+      for (const other of registeredDefQuests) {
+        if (other.id === quest.id) continue;
+        if (other.tileId) otherQuestTileIds.add(other.tileId);
+        if (other.treasureTileId) otherQuestTileIds.add(other.treasureTileId);
+      }
+      for (const tid of newTileIds) {
+        if (baseAreaTileIds.has(tid) || otherQuestTileIds.has(tid)) {
+          addDiag('TILE_ID_REUSED', `Tile id "${tid}" collides with base area tiles or another registered quest.`, tid);
         }
       }
     }
 
-    // Check boardVersion increment (§4.2, §3.6)
-    if (latestBoard && nonEmpty(quest.boardVersion)) {
+    // Check boardVersion increment (legacy only; definition areas pin areaBoardVersion === area.boardVersion)
+    if (!isDefArea && latestBoard && nonEmpty(quest.boardVersion)) {
       const latestMajor = parseMajorVersion(latestBoard.boardVersion);
       const reqMajor = parseMajorVersion(quest.boardVersion);
       if (latestMajor !== null && reqMajor !== null) {
@@ -1125,9 +1480,11 @@ export async function validateQuestInput(rawInput, options = {}) {
     }
 
     // Check entryFrom exists in target base board and is not a terminal or conditional REQUEST tile
-    const targetBaseBoard = (allowExistingId && quest.boardVersion
-      ? areaBoards.find(b => b.areaId === quest.areaId && b.boardVersion === quest.boardVersion)
-      : null) ?? latestBoard;
+    const targetBaseBoard = isDefArea
+      ? latestBoard
+      : ((allowExistingId && quest.boardVersion
+        ? areaBoards.find(b => b.areaId === quest.areaId && b.boardVersion === quest.boardVersion)
+        : null) ?? latestBoard);
     if (targetBaseBoard && nonEmpty(quest.entryFrom)) {
       const entryTile = targetBaseBoard.tiles.find(t => t.id === quest.entryFrom);
       if (!entryTile) {
@@ -1150,11 +1507,13 @@ export async function validateQuestInput(rawInput, options = {}) {
         Array.isArray(t.next) && t.next.length > 0 && t.next.every(nonEmpty));
     const isValidEventObj = ev => Boolean(ev && typeof ev === 'object' && !Array.isArray(ev) && nonEmpty(ev.kind) && nonEmpty(ev.label));
     const isValidSupplyObj = sp => Boolean(sp && typeof sp === 'object' && !Array.isArray(sp) && SUPPORTED_SUPPLY_ITEMS.includes(sp.item) && Number.isSafeInteger(sp.quantity) && sp.quantity >= 1);
+    const effectiveCombatForBoard = isDefArea ? (quest.encounter?.combat ?? quest.combat) : quest.combat;
     const isValidCombatObj = c => c === undefined || c === null
       ? allowMissingCombat
       : Boolean(typeof c === 'object' && !Array.isArray(c) && Number.isSafeInteger(c.hpBps) && c.hpBps > 0 && Number.isSafeInteger(c.attackBps) && c.attackBps > 0);
     const canBuildBoard = Boolean(
       latestBoard &&
+      !diagnostics.some(d => d.code === 'TILE_ID_REUSED') &&
       SUPPORTED_QUEST_KINDS.includes(quest.kind) &&
       nonEmpty(quest.tileId) &&
       isValidTileObj(quest.tile) &&
@@ -1168,11 +1527,22 @@ export async function validateQuestInput(rawInput, options = {}) {
       (quest.kind !== 'ELITE_HUNT' || (
         quest.encounter && typeof quest.encounter === 'object' && !Array.isArray(quest.encounter) &&
         nonEmpty(quest.encounter.id) && nonEmpty(quest.encounter.speciesId) &&
-        isValidCombatObj(quest.combat)
+        isValidCombatObj(effectiveCombatForBoard)
       )),
     );
 
     if (canBuildBoard) {
+      if (isDefArea && typeof engine.validateQuestDefinitionShape === 'function') {
+        const serializedForEngine = serializeDefinitionQuestJson(quest);
+        const areasById = engine.NECROMANCE_REGION_REGISTRY?.[areaMeta.regionId]?.areasById
+          ?? { [areaMeta.area.areaId]: areaMeta.area };
+        const shapeCheck = engine.validateQuestDefinitionShape(serializedForEngine, areasById);
+        if (!shapeCheck.valid) {
+          for (const err of shapeCheck.errors) {
+            addDiag('QUEST_DEFINITION_INVALID', err, quest.id);
+          }
+        }
+      }
       candidateBoardInfo = buildCandidateAreaBoard(quest, engine, { areaBoards, allowExistingId });
       const latestExecVersion = engine.NECROMANCE_LATEST_EXECUTION_VERSION;
 
@@ -1283,11 +1653,12 @@ export async function validateQuestInput(rawInput, options = {}) {
   if (quest.kind === 'ELITE_HUNT' && quest.encounter?.speciesId) {
     try {
       initialCombatProposal = proposeInitialCombat(quest, engine);
-      const effectiveCombat = quest.combat ?? { hpBps: 10000, attackBps: 10000, firstAttackWindup: true };
+      const effectiveCombat = (isDefArea ? (quest.encounter?.combat ?? quest.combat) : quest.combat) ?? { hpBps: 10000, attackBps: 10000, firstAttackWindup: true };
+      const depth = isDefArea ? (areaMeta.area.depth ?? areaMeta.region.depth ?? 1) : 1;
       if (Number.isSafeInteger(effectiveCombat.hpBps) && effectiveCombat.hpBps > 0 &&
           Number.isSafeInteger(effectiveCombat.attackBps) && effectiveCombat.attackBps > 0) {
         enemyPreview = engine.NecromanceExecutionRules.encounter(
-          1,
+          depth,
           quest.encounter.speciesId,
           quest.encounter.rank === 'NORMAL' ? 'NORMAL' : 'ELITE',
           { hpBps: effectiveCombat.hpBps, attackBps: effectiveCombat.attackBps },
@@ -1299,13 +1670,15 @@ export async function validateQuestInput(rawInput, options = {}) {
     }
   }
 
-  const compatibilityChecklist = buildCompatibilityChecklist(quest, candidateBoardInfo, boardProfile, boardExceptionReason);
+  const compatibilityChecklist = buildCompatibilityChecklist(quest, candidateBoardInfo, boardProfile, boardExceptionReason, isDefArea);
   const valid = diagnostics.every(d => d.severity !== 'ERROR');
 
   return {
     valid,
     diagnostics,
     normalized: quest,
+    isDefinitionArea: isDefArea,
+    areaMeta: areaMeta ?? null,
     boardReport,
     boardProfile,
     boardExceptionReason,
@@ -1316,7 +1689,20 @@ export async function validateQuestInput(rawInput, options = {}) {
   };
 }
 
-function buildCompatibilityChecklist(quest, candidateBoardInfo, boardProfile, boardExceptionReason) {
+function buildCompatibilityChecklist(quest, candidateBoardInfo, boardProfile, boardExceptionReason, isDefArea = false) {
+  if (isDefArea) {
+    const items = [
+      `Base area definition ${quest.areaId ?? 'UNKNOWN'} (${quest.areaBoardVersion ?? 'TBD'}) remains immutable; quest tiles are overlaid as a separate quests/*.json file.`,
+      `New tile IDs (${[quest.tileId, quest.treasureTileId].filter(Boolean).join(', ') || 'none'}) do not collide with base area tiles or any other registered quest.`,
+      'Version-pinned quest ID sets (enabledDefinitionQuestIdsForVersion) ensure existing published rulesDigests remain unchanged when registering new quests.',
+      'Quest tiles appear only while the request is ACCEPTED and disappear once COMPLETED (never permanent shortcuts).',
+      'Execution version decision: Enabling a newly registered quest in production requires adding its ID to a new version set rather than mutating historical version sets.',
+    ];
+    if (candidateBoardInfo) {
+      items.push(`Base board immutable: ${candidateBoardInfo.baseBoard.areaId} ${candidateBoardInfo.latestBoardVersion} (overlaid tiles: ${candidateBoardInfo.board.tiles.length}).`);
+    }
+    return items;
+  }
   const items = [
     `Old board definitions and digests for ${quest.areaId ?? 'UNKNOWN'} remain untouched; new board is added as a separate constant (${quest.boardVersion ?? 'TBD'}).`,
     `New tile IDs (${[quest.tileId, quest.treasureTileId].filter(Boolean).join(', ') || 'none'}) do not collide with any historical board version.`,
@@ -1451,6 +1837,40 @@ export function buildMeasureConditions(quest, engine, options = {}) {
   const newStart = Math.max(228, fixedStart + seedCount);
   if (fixedStart + seedCount > newStart) {
     throw new Error(`Fixed seed range [${fixedStart}, ${fixedStart + seedCount - 1}] overlaps new seed range [${newStart}, ${newStart + seedCount - 1}].`);
+  }
+
+  const areaMeta = getAreaMetadata(quest.areaId, engine);
+  if (areaMeta?.isDefinitionArea) {
+    const combat = quest.encounter?.combat ?? quest.combat ?? { hpBps: 10000, attackBps: 10000, firstAttackWindup: true };
+    const outputBase = options.outputDir ?? `${MEASURE_BASE_DIR}/${quest.id}`;
+    const makeStandardCondition = (seeds, suffix) => ({
+      encounterId: quest.encounter.id,
+      ruleset: 'rtr-quests-full',
+      route: {
+        mode: 'standard',
+        targetArea: quest.areaId,
+        gears: ['budget-max', 'zero'],
+        zeroGearMode: 'paired',
+        singleUndead: false,
+      },
+      overrides: {
+        bossHpBps: combat.hpBps,
+        bossAttackBps: combat.attackBps,
+      },
+      seeds,
+      policies: ['skill', 'spam', 'reactive'],
+      outputDir: `${outputBase}-${suffix}`,
+    });
+    const defQuests = getAllRegisteredDefinitionQuests(engine);
+    const chain = buildQuestChain(quest, [...(options.existingRequests ?? engine.openingBoardRequests), ...defQuests]);
+    return {
+      mode: 'standard',
+      questChain: chain.map(q => ({ id: q.id, areaId: q.areaId, kind: q.kind ?? 'LEGACY' })),
+      detailedLegs: [],
+      legs: [],
+      fixedCondition: makeStandardCondition({ start: fixedStart, count: seedCount }, 'fixed'),
+      newSeedsCondition: makeStandardCondition({ start: newStart, count: seedCount }, 'new'),
+    };
   }
 
   const existingRequests = options.existingRequests ?? engine.openingBoardRequests;
@@ -1746,9 +2166,7 @@ export async function generateArtifacts(quest, validation, options = {}) {
   const outDir = resolve(REPO_ROOT, options.outputDir ?? join(AUTHORING_BASE_DIR, quest.id));
   mkdirSync(outDir, { recursive: true });
 
-  const requestRuleTs = generateRequestRuleTs(quest);
-  const boardDiffTs = generateBoardDiffTs(quest, validation, engine);
-  const growthRewardTs = generateGrowthRewardTs(quest);
+  const isDefArea = isDefinitionAreaId(quest.areaId, engine);
   const checklistMd = [
     `# Compatibility Checklist: ${quest.id}`,
     '',
@@ -1758,16 +2176,28 @@ export async function generateArtifacts(quest, validation, options = {}) {
 
   const files = {
     questJson: join(outDir, 'quest.json'),
-    requestRuleTs: join(outDir, 'request-rule.ts'),
-    boardDiffTs: join(outDir, 'board-diff.ts'),
     boardDefinitionJson: join(outDir, 'board-definition.json'),
     compatibilityChecklistMd: join(outDir, 'compatibility-checklist.md'),
     manifestJson: join(outDir, 'manifest.json'),
   };
 
-  writeAtomic(files.questJson, formatJson(quest));
-  writeAtomic(files.requestRuleTs, requestRuleTs);
-  writeAtomic(files.boardDiffTs, boardDiffTs);
+  if (isDefArea) {
+    writeAtomic(files.questJson, formatJson(serializeDefinitionQuestJson(quest)));
+  } else {
+    const requestRuleTs = generateRequestRuleTs(quest);
+    const boardDiffTs = generateBoardDiffTs(quest, validation, engine);
+    const growthRewardTs = generateGrowthRewardTs(quest);
+    files.requestRuleTs = join(outDir, 'request-rule.ts');
+    files.boardDiffTs = join(outDir, 'board-diff.ts');
+    writeAtomic(files.questJson, formatJson(quest));
+    writeAtomic(files.requestRuleTs, requestRuleTs);
+    writeAtomic(files.boardDiffTs, boardDiffTs);
+    if (growthRewardTs) {
+      files.growthRewardTs = join(outDir, 'growth-reward.ts');
+      writeAtomic(files.growthRewardTs, growthRewardTs);
+    }
+  }
+
   writeAtomic(files.boardDefinitionJson, formatJson({
     profile: validation.boardProfile,
     exceptionReason: validation.boardExceptionReason,
@@ -1775,11 +2205,6 @@ export async function generateArtifacts(quest, validation, options = {}) {
     report: validation.boardReport,
   }));
   writeAtomic(files.compatibilityChecklistMd, checklistMd);
-
-  if (growthRewardTs) {
-    files.growthRewardTs = join(outDir, 'growth-reward.ts');
-    writeAtomic(files.growthRewardTs, growthRewardTs);
-  }
 
   let measureConditions = null;
   if (quest.kind === 'ELITE_HUNT') {
@@ -1795,7 +2220,7 @@ export async function generateArtifacts(quest, validation, options = {}) {
     questId: quest.id,
     kind: quest.kind,
     areaId: quest.areaId,
-    boardVersion: quest.boardVersion,
+    ...(isDefArea ? { areaBoardVersion: quest.areaBoardVersion, isDefinitionArea: true } : { boardVersion: quest.boardVersion }),
     sourcePath: options.sourcePath ? resolve(options.sourcePath) : null,
     boardProfile: validation.boardProfile,
     boardExceptionReason: validation.boardExceptionReason,
@@ -1810,6 +2235,12 @@ export async function generateArtifacts(quest, validation, options = {}) {
 }
 
 function resolveQuestInputSource(idOrPath, engine = null) {
+  const isRegisteredInEngine = (questId) => Boolean(
+    engine && (
+      engine.openingBoardRequests.some(r => r.id === questId) ||
+      (typeof engine.getRegisteredQuest === 'function' && engine.getRegisteredQuest(questId))
+    ),
+  );
   if (existsSync(resolve(idOrPath))) {
     const abs = resolve(idOrPath);
     const raw = JSON.parse(readFileSync(abs, 'utf8'));
@@ -1817,7 +2248,7 @@ function resolveQuestInputSource(idOrPath, engine = null) {
     const authoringDir = resolve(REPO_ROOT, AUTHORING_BASE_DIR, normalized?.id ?? '');
     const manifestPath = join(authoringDir, 'manifest.json');
     const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null;
-    const isRegistered = Boolean(engine && engine.openingBoardRequests.some(r => r.id === normalized?.id));
+    const isRegistered = isRegisteredInEngine(normalized?.id);
     return { quest: normalized, sourcePath: abs, authoringDir, manifest, isRegistered };
   }
   const authoringDir = resolve(REPO_ROOT, AUTHORING_BASE_DIR, idOrPath);
@@ -1826,7 +2257,7 @@ function resolveQuestInputSource(idOrPath, engine = null) {
   if (existsSync(questPath)) {
     const quest = normalizeQuestShape(JSON.parse(readFileSync(questPath, 'utf8')));
     const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null;
-    const isRegistered = Boolean(engine && engine.openingBoardRequests.some(r => r.id === quest?.id));
+    const isRegistered = isRegisteredInEngine(quest?.id);
     return {
       quest,
       sourcePath: manifest?.sourcePath && existsSync(manifest.sourcePath) ? manifest.sourcePath : questPath,
@@ -1846,8 +2277,20 @@ function resolveQuestInputSource(idOrPath, engine = null) {
         isRegistered: true,
       };
     }
+    if (typeof engine.getRegisteredQuest === 'function') {
+      const defReg = engine.getRegisteredQuest(idOrPath);
+      if (defReg?.quest) {
+        return {
+          quest: normalizeQuestShape(structuredClone(defReg.quest)),
+          sourcePath: null,
+          authoringDir,
+          manifest: null,
+          isRegistered: true,
+        };
+      }
+    }
   }
-  throw new Error(`Quest "${idOrPath}" not found as a file path, in ${relative(REPO_ROOT, authoringDir)}, or in engine openingBoardRequests.`);
+  throw new Error(`Quest "${idOrPath}" not found as a file path, in ${relative(REPO_ROOT, authoringDir)}, or in engine registered quests.`);
 }
 
 // === Section 5: Measurement & Tuning ===
@@ -3871,7 +4314,219 @@ export async function verifyQuestRuntimePlaythrough(quest, options = {}) {
   throw lastError ?? new Error(`Runtime playthrough verification failed for ${quest.id}.`);
 }
 
+export function patchRegionsIndexTs(source, { regionDir, questFileName, importVarName }) {
+  const importPath = `./${regionDir}/quests/${questFileName}`;
+  if (source.includes(importPath) || source.includes(`import ${importVarName} `)) {
+    throw new Error(`regions/index.ts already references ${importPath} or ${importVarName}.`);
+  }
+
+  const importLine = `import ${importVarName} from '${importPath}' with { type: 'json' };`;
+  const lines = source.split('\n');
+  let lastRegionImportIdx = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith('import ') && lines[i].includes(`'./${regionDir}/`)) {
+      lastRegionImportIdx = i;
+    }
+  }
+  if (lastRegionImportIdx < 0) {
+    throw new Error(`Could not locate imports for region directory "${regionDir}" in regions/index.ts.`);
+  }
+  lines.splice(lastRegionImportIdx + 1, 0, importLine);
+  let patched = lines.join('\n');
+
+  // Insert importVarName into the 3rd array argument of buildRegisteredRegionEntry for this region
+  const regionJsonImportRe = new RegExp(`import\\s+(\\w+)\\s+from\\s+'\\./${regionDir.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}/region\\.json'`);
+  const regionVarMatch = regionJsonImportRe.exec(patched);
+  if (!regionVarMatch) {
+    throw new Error(`Could not locate region.json import variable for "${regionDir}" in regions/index.ts.`);
+  }
+  const regionVar = regionVarMatch[1];
+  const entryCallRe = new RegExp(
+    `(buildRegisteredRegionEntry\\(\\s*${regionVar}\\s*,\\s*\\[[\\s\\S]*?\\]\\s*,\\s*\\[)([\\s\\S]*?)(\\]\\s*,?\\s*\\))`,
+  );
+  const match = entryCallRe.exec(patched);
+  if (!match) {
+    throw new Error(`Could not locate buildRegisteredRegionEntry(${regionVar}, [...], [...]) in regions/index.ts.`);
+  }
+  const existingList = match[2].trim();
+  const replacementInner = existingList.length === 0
+    ? importVarName
+    : `${existingList.replace(/,\s*$/, '')}, ${importVarName}`;
+  patched = patched.slice(0, match.index) + match[1] + replacementInner + match[3] + patched.slice(match.index + match[0].length);
+  return patched;
+}
+
+export function patchProvenanceRegistryJson(source, questRelPath) {
+  const parsed = JSON.parse(source);
+  const findSourcesArray = (node) => {
+    if (Array.isArray(node)) {
+      if (node.includes(REGIONS_INDEX_PATH)) return node;
+      for (const item of node) {
+        const found = findSourcesArray(item);
+        if (found) return found;
+      }
+      return null;
+    }
+    if (node && typeof node === 'object') {
+      for (const val of Object.values(node)) {
+        const found = findSourcesArray(val);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+  const targetArr = findSourcesArray(parsed);
+  if (!targetArr) {
+    throw new Error(`Could not locate authoritative source list containing ${REGIONS_INDEX_PATH} in ${PROVENANCE_REGISTRY_PATH}.`);
+  }
+  if (!targetArr.includes(questRelPath)) {
+    targetArr.push(questRelPath);
+    targetArr.sort();
+  }
+  return formatJson(parsed);
+}
+
+
+// A definition quest is only live in game when its ID is registered in the
+// version-pinned quest ID set for the target (latest) execution version and
+// therefore appears in that version's regions snapshot. Registering the
+// definition alone (--integrate) does not enable it; surface that explicitly
+// so integrated:true is never mistaken for "playable".
+export function definitionQuestActivation(quest, engine) {
+  const targetVersion = engine?.NECROMANCE_LATEST_EXECUTION_VERSION ?? null;
+  if (!targetVersion || typeof engine?.isDefinitionQuestEnabledForVersion !== 'function') {
+    return { targetVersion, enabledInLatestVersion: false, inLatestSnapshot: false, activation: 'PENDING_VERSION_SET' };
+  }
+  const enabledInLatestVersion = engine.isDefinitionQuestEnabledForVersion(quest.id, targetVersion);
+  let inLatestSnapshot = false;
+  if (typeof engine.getRegisteredDefinitionRegionsSnapshot === 'function'
+    && typeof engine.enabledDefinitionAreaIdsForVersion === 'function'
+    && typeof engine.enabledDefinitionQuestIdsForVersion === 'function') {
+    const snapshot = engine.getRegisteredDefinitionRegionsSnapshot(
+      engine.enabledDefinitionAreaIdsForVersion(targetVersion),
+      engine.enabledDefinitionQuestIdsForVersion(targetVersion),
+    );
+    inLatestSnapshot = Object.values(snapshot).some(entry =>
+      (entry.quests ?? []).some(q => q.id === quest.id));
+  }
+  return {
+    targetVersion,
+    enabledInLatestVersion,
+    inLatestSnapshot,
+    activation: enabledInLatestVersion && inLatestSnapshot ? 'ENABLED' : 'PENDING_VERSION_SET',
+  };
+}
+
 async function verifyIntegratedModuleMatchesCandidate(quest, validation) {
+  if (validation?.isDefinitionArea) {
+    const expectedNorm = normalizeBoardForComparison(validation.candidateBoardInfo.board);
+    const verifyDefScript = `
+      import * as loadedEngine from './packages/cardinal-engine/dist/index.js';
+      const payload = JSON.parse(process.argv[1]);
+      const { quest, expectedNorm, boardProfile } = payload;
+
+      const reg = loadedEngine.getRegisteredQuest(quest.id);
+      if (!reg) throw new Error('Missing from registered region quests: ' + quest.id);
+
+      const eq = (a, b, label) => {
+        if (JSON.stringify(a) !== JSON.stringify(b)) {
+          throw new Error('Definition quest field mismatch (' + label + '): expected=' + JSON.stringify(a) + ' actual=' + JSON.stringify(b));
+        }
+      };
+      eq(quest.areaId, reg.quest.areaId, 'areaId');
+      eq(quest.areaBoardVersion, reg.quest.areaBoardVersion, 'areaBoardVersion');
+      eq(quest.kind, reg.quest.kind, 'kind');
+      eq(quest.title, reg.quest.title, 'title');
+      eq(quest.entryFrom, reg.quest.entryFrom, 'entryFrom');
+      eq(quest.tileId, reg.quest.tileId, 'tileId');
+      eq(quest.rewardXp ?? 0, reg.quest.rewardXp ?? 0, 'rewardXp');
+
+      const areaResolved = loadedEngine.getRegisteredRegionArea(quest.areaId);
+      if (!areaResolved) throw new Error('Missing area in region registry: ' + quest.areaId);
+      if (areaResolved.area.tiles.some(t => t.id === quest.tileId)) {
+        throw new Error('Base area tiles were mutated with quest tile: ' + quest.tileId);
+      }
+
+      const baseBoard = loadedEngine.toAreaBoardDefinition(areaResolved.region, areaResolved.area);
+      const overlaidBoard = loadedEngine.overlayQuestTilesOnAreaBoard(areaResolved.region, areaResolved.area, [reg.quest]);
+      const report = loadedEngine.validateNecromanceAreaBoard(
+        overlaidBoard,
+        boardProfile,
+        loadedEngine.NECROMANCE_LATEST_EXECUTION_VERSION,
+      );
+      if (!report.valid) {
+        throw new Error('Overlaid definition board failed validation: ' + JSON.stringify(report.diagnostics));
+      }
+
+      const norm = (board) => ({
+        areaId: board.areaId,
+        boardVersion: board.boardVersion,
+        label: board.label,
+        depth: board.depth,
+        entrySiteId: board.entrySiteId,
+        requiresFact: board.requiresFact ?? null,
+        requiredClues: board.requiredClues ?? 0,
+        bossDefeatReturnsToExit: Boolean(board.bossDefeatReturnsToExit),
+        tiles: [...board.tiles].sort((a, b) => a.id.localeCompare(b.id)).map(t => ({
+          id: t.id, label: t.label, role: t.role, siteId: t.siteId, row: t.row, x: t.x,
+          next: [...t.next].sort(), unlockCondition: t.unlockCondition ?? null,
+          grantsClue: t.grantsClue ?? null, grantsKey: t.grantsKey ?? null,
+          requiredBattle: Boolean(t.requiredBattle), event: t.event ?? null,
+        })),
+        encounters: board.encounters ? Object.fromEntries(
+          Object.entries(board.encounters).sort(([a], [b]) => a.localeCompare(b)).map(([id, enc]) => [id, {
+            id: enc.id, label: enc.label ?? null, level: enc.level ?? null,
+            speciesId: enc.speciesId ?? null, enemyTarget: enc.enemyTarget ?? null, rank: enc.rank,
+            combat: enc.combat ? { hpBps: enc.combat.hpBps, attackBps: enc.combat.attackBps, firstAttackWindup: enc.combat.firstAttackWindup ?? null } : null,
+          }]),
+        ) : null,
+      });
+      const actualNorm = norm(overlaidBoard);
+      if (JSON.stringify(actualNorm) !== JSON.stringify(expectedNorm)) {
+        throw new Error('Overlaid definition board differs from candidate: expected=' + JSON.stringify(expectedNorm) + ' actual=' + JSON.stringify(actualNorm));
+      }
+      const targetVersion = loadedEngine.NECROMANCE_LATEST_EXECUTION_VERSION;
+      const enabledInLatestVersion = typeof loadedEngine.isDefinitionQuestEnabledForVersion === 'function'
+        ? loadedEngine.isDefinitionQuestEnabledForVersion(quest.id, targetVersion)
+        : false;
+      const versionedQuest = typeof loadedEngine.getRegisteredQuest === 'function'
+        ? loadedEngine.getRegisteredQuest(quest.id, targetVersion)
+        : undefined;
+      let inLatestSnapshot = false;
+      if (typeof loadedEngine.getRegisteredDefinitionRegionsSnapshot === 'function') {
+        const snapshot = loadedEngine.getRegisteredDefinitionRegionsSnapshot(
+          loadedEngine.enabledDefinitionAreaIdsForVersion(targetVersion),
+          loadedEngine.enabledDefinitionQuestIdsForVersion(targetVersion),
+        );
+        inLatestSnapshot = Object.values(snapshot).some(entry =>
+          (entry.quests ?? []).some(q => q.id === quest.id));
+      }
+      console.log(JSON.stringify({
+        verified: true,
+        areaId: quest.areaId,
+        boardVersion: quest.areaBoardVersion,
+        tileCount: overlaidBoard.tiles.length,
+        activation: {
+          targetVersion,
+          enabledInLatestVersion,
+          resolvedForTargetVersion: Boolean(versionedQuest),
+          inLatestSnapshot,
+          activation: enabledInLatestVersion && inLatestSnapshot ? 'ENABLED' : 'PENDING_VERSION_SET',
+        },
+      }));
+    `;
+    const res = spawnSync(process.execPath, [
+      '--input-type=module',
+      '-e',
+      verifyDefScript,
+      JSON.stringify({ quest, expectedNorm, boardProfile: validation.boardProfile }),
+    ], { cwd: REPO_ROOT, encoding: 'utf8' });
+    if (res.error || res.status !== 0) {
+      throw new Error(`Integrated definition-quest verification failed: ${(res.stderr || res.stdout || res.error?.message || '').trim()}`);
+    }
+    return JSON.parse(res.stdout.trim());
+  }
+
   const expectedNorm = normalizeBoardForComparison(validation.candidateBoardInfo.board);
   const meta = AREA_METADATA[quest.areaId];
   const major = parseMajorVersion(quest.boardVersion);
@@ -4184,6 +4839,8 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
   let state;
   const backupDir = join(authoringDir, '.integration-backup');
 
+  const isDefArea = isDefinitionAreaId(quest.areaId, engine);
+
   if (isResuming) {
     state = existingSelfState;
     targetPaths = state.targetPaths;
@@ -4209,9 +4866,9 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
     }
 
     // 3. Re-validate and regenerate plan from verified pre-integration backups
-    const origBoardRules = readFileSync(join(backupDir, BOARD_RULES_PATH), 'utf8');
-    const origAreaBoardRules = readFileSync(join(backupDir, AREA_BOARD_RULES_PATH), 'utf8');
-    const alreadyInDist = engine.openingBoardRequests.some(r => r.id === quest.id);
+    const alreadyInDist = isDefArea
+      ? Boolean(typeof engine.getRegisteredQuest === 'function' && engine.getRegisteredQuest(quest.id))
+      : engine.openingBoardRequests.some(r => r.id === quest.id);
     validation = await validateQuestInput(quest, {
       engine,
       allowExistingId: alreadyInDist,
@@ -4220,15 +4877,35 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
     if (!validation.valid) {
       throw new Error(`Cannot resume ${quest.id}: quest validation failed (${formatDiagnostics(validation.diagnostics, false)}).`);
     }
-    nextContents = {
-      [BOARD_RULES_PATH]: patchBoardRulesTs(origBoardRules, quest, validation, engine),
-      [AREA_BOARD_RULES_PATH]: patchAreaBoardRulesTs(origAreaBoardRules, quest),
-    };
-    if (targetPaths.includes(GROWTH_RULES_PATH)) {
-      nextContents[GROWTH_RULES_PATH] = patchGrowthRulesTs(readFileSync(join(backupDir, GROWTH_RULES_PATH), 'utf8'), quest);
-    }
-    if (targetPaths.includes(CHOICES_PATH)) {
-      nextContents[CHOICES_PATH] = patchChoicesBoardVersionTs(readFileSync(join(backupDir, CHOICES_PATH), 'utf8'), quest);
+    if (isDefArea) {
+      const areaMeta = validation.areaMeta;
+      const questRelPath = targetPaths.find(p => p.endsWith('.json') && p !== PROVENANCE_REGISTRY_PATH);
+      const questFileName = questRelPath.split('/').pop();
+      const importVarName = deriveQuestImportVarName(questFileName, areaMeta.regionDir);
+      const origRegionsIndex = readFileSync(join(backupDir, REGIONS_INDEX_PATH), 'utf8');
+      const origProvenance = readFileSync(join(backupDir, PROVENANCE_REGISTRY_PATH), 'utf8');
+      nextContents = {
+        [questRelPath]: formatJson(serializeDefinitionQuestJson(quest)),
+        [REGIONS_INDEX_PATH]: patchRegionsIndexTs(origRegionsIndex, {
+          regionDir: areaMeta.regionDir,
+          questFileName,
+          importVarName,
+        }),
+        [PROVENANCE_REGISTRY_PATH]: patchProvenanceRegistryJson(origProvenance, questRelPath),
+      };
+    } else {
+      const origBoardRules = readFileSync(join(backupDir, BOARD_RULES_PATH), 'utf8');
+      const origAreaBoardRules = readFileSync(join(backupDir, AREA_BOARD_RULES_PATH), 'utf8');
+      nextContents = {
+        [BOARD_RULES_PATH]: patchBoardRulesTs(origBoardRules, quest, validation, engine),
+        [AREA_BOARD_RULES_PATH]: patchAreaBoardRulesTs(origAreaBoardRules, quest),
+      };
+      if (targetPaths.includes(GROWTH_RULES_PATH)) {
+        nextContents[GROWTH_RULES_PATH] = patchGrowthRulesTs(readFileSync(join(backupDir, GROWTH_RULES_PATH), 'utf8'), quest);
+      }
+      if (targetPaths.includes(CHOICES_PATH)) {
+        nextContents[CHOICES_PATH] = patchChoicesBoardVersionTs(readFileSync(join(backupDir, CHOICES_PATH), 'utf8'), quest);
+      }
     }
 
     // 4. Pin regenerated plan against initial plannedAfterHashes (exact key set and SHA-256 match)
@@ -4256,10 +4933,11 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
         resumed: true,
         questId: quest.id,
         targetFiles: targetPaths,
-        boardVersion: quest.boardVersion,
+        ...(isDefArea ? { areaBoardVersion: quest.areaBoardVersion } : { boardVersion: quest.boardVersion }),
         inputHash: currentInputHash,
         plannedAfterHashes: regeneratedHashes,
         compatibilityChecklist: validation.compatibilityChecklist,
+        ...(isDefArea ? { activation: definitionQuestActivation(quest, engine) } : {}),
       };
     }
   } else {
@@ -4268,27 +4946,55 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
       return { valid: false, integrated: false, diagnostics: validation.diagnostics, questId: quest.id };
     }
 
-    targetPaths = [BOARD_RULES_PATH, AREA_BOARD_RULES_PATH];
-    if (quest.kind === 'ELITE_HUNT') targetPaths.push(GROWTH_RULES_PATH);
-    const choicesOriginal = readOptional(resolve(REPO_ROOT, CHOICES_PATH));
-    const choicesPatched = choicesOriginal ? patchChoicesBoardVersionTs(choicesOriginal, quest) : null;
-    if (choicesOriginal && choicesPatched !== choicesOriginal) {
-      targetPaths.push(CHOICES_PATH);
-    }
+    if (isDefArea) {
+      const areaMeta = validation.areaMeta;
+      if (!areaMeta?.regionDir) {
+        throw new Error(`Could not resolve region directory for ${quest.areaId} (${areaMeta?.regionId ?? 'unknown'}).`);
+      }
+      const questFileName = options.questFile ?? deriveQuestJsonFileName(quest, areaMeta.regionDir);
+      const questRelPath = `${REGIONS_DIR_REL}/${areaMeta.regionDir}/quests/${questFileName}`;
+      if (existsSync(resolve(REPO_ROOT, questRelPath))) {
+        throw new Error(`Quest file already exists at ${questRelPath}. Pass --quest-file <name> to choose a different filename.`);
+      }
+      const importVarName = deriveQuestImportVarName(questFileName, areaMeta.regionDir);
+      targetPaths = [questRelPath, REGIONS_INDEX_PATH, PROVENANCE_REGISTRY_PATH];
+      const origRegionsIndex = readOptional(resolve(REPO_ROOT, REGIONS_INDEX_PATH));
+      const origProvenance = readOptional(resolve(REPO_ROOT, PROVENANCE_REGISTRY_PATH));
+      if (!origRegionsIndex || !origProvenance) {
+        throw new Error(`Missing ${REGIONS_INDEX_PATH} or ${PROVENANCE_REGISTRY_PATH}.`);
+      }
+      nextContents = {
+        [questRelPath]: formatJson(serializeDefinitionQuestJson(quest)),
+        [REGIONS_INDEX_PATH]: patchRegionsIndexTs(origRegionsIndex, {
+          regionDir: areaMeta.regionDir,
+          questFileName,
+          importVarName,
+        }),
+        [PROVENANCE_REGISTRY_PATH]: patchProvenanceRegistryJson(origProvenance, questRelPath),
+      };
+    } else {
+      targetPaths = [BOARD_RULES_PATH, AREA_BOARD_RULES_PATH];
+      if (quest.kind === 'ELITE_HUNT') targetPaths.push(GROWTH_RULES_PATH);
+      const choicesOriginal = readOptional(resolve(REPO_ROOT, CHOICES_PATH));
+      const choicesPatched = choicesOriginal ? patchChoicesBoardVersionTs(choicesOriginal, quest) : null;
+      if (choicesOriginal && choicesPatched !== choicesOriginal) {
+        targetPaths.push(CHOICES_PATH);
+      }
 
-    const origContents = {};
-    for (const rel of targetPaths) {
-      origContents[rel] = readOptional(resolve(REPO_ROOT, rel));
-    }
+      const origContents = {};
+      for (const rel of targetPaths) {
+        origContents[rel] = readOptional(resolve(REPO_ROOT, rel));
+      }
 
-    nextContents = {};
-    nextContents[BOARD_RULES_PATH] = patchBoardRulesTs(origContents[BOARD_RULES_PATH], quest, validation, engine);
-    nextContents[AREA_BOARD_RULES_PATH] = patchAreaBoardRulesTs(origContents[AREA_BOARD_RULES_PATH], quest);
-    if (quest.kind === 'ELITE_HUNT') {
-      nextContents[GROWTH_RULES_PATH] = patchGrowthRulesTs(origContents[GROWTH_RULES_PATH], quest);
-    }
-    if (targetPaths.includes(CHOICES_PATH)) {
-      nextContents[CHOICES_PATH] = choicesPatched;
+      nextContents = {};
+      nextContents[BOARD_RULES_PATH] = patchBoardRulesTs(origContents[BOARD_RULES_PATH], quest, validation, engine);
+      nextContents[AREA_BOARD_RULES_PATH] = patchAreaBoardRulesTs(origContents[AREA_BOARD_RULES_PATH], quest);
+      if (quest.kind === 'ELITE_HUNT') {
+        nextContents[GROWTH_RULES_PATH] = patchGrowthRulesTs(origContents[GROWTH_RULES_PATH], quest);
+      }
+      if (targetPaths.includes(CHOICES_PATH)) {
+        nextContents[CHOICES_PATH] = choicesPatched;
+      }
     }
 
     if (options.dryRun) {
@@ -4297,8 +5003,9 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
         dryRun: true,
         questId: quest.id,
         targetFiles: targetPaths,
-        boardVersion: quest.boardVersion,
+        ...(isDefArea ? { areaBoardVersion: quest.areaBoardVersion } : { boardVersion: quest.boardVersion }),
         compatibilityChecklist: validation.compatibilityChecklist,
+        ...(isDefArea ? { activation: definitionQuestActivation(quest, engine) } : {}),
       };
     }
 
@@ -4356,6 +5063,7 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
       elapsedMs: Math.round(performance.now() - verifyStart),
       tileCount: moduleCheck.tileCount,
       runtimeCheck: moduleCheck.runtimeCheck,
+      ...(moduleCheck.activation ? { activation: moduleCheck.activation } : {}),
     });
 
     // 2. Provenance check (§6.3)
@@ -4433,10 +5141,12 @@ async function runIntegrateQuestInner(idOrPath, options = {}) {
     };
     writeAtomic(statePath, formatJson(state));
 
+    const activationStep = steps.find(step => step.activation);
     return {
       valid: true,
       integrated: true,
       questId: quest.id,
+      ...(activationStep ? { activation: activationStep.activation } : {}),
       modifiedFiles: targetPaths,
       statePath: relative(REPO_ROOT, statePath),
       steps: steps.map(s => ({
@@ -4496,6 +5206,8 @@ function parseCliArgs(argv) {
     noAutoTune: false,
     candidates: null,
     outputDir: null,
+    questFile: null,
+    allowExisting: false,
     dryRun: false,
     skipAudit: false,
     resume: false,
@@ -4526,6 +5238,9 @@ function parseCliArgs(argv) {
     } else if (arg === '--no-auto-tune') {
       opts.noAutoTune = true;
       i++;
+    } else if (arg === '--allow-existing') {
+      opts.allowExisting = true;
+      i++;
     } else if (arg === '--dry-run') {
       opts.dryRun = true;
       i++;
@@ -4550,6 +5265,9 @@ function parseCliArgs(argv) {
     } else if (arg === '--output-dir') {
       opts.outputDir = args[++i];
       i++;
+    } else if (arg === '--quest-file') {
+      opts.questFile = args[++i];
+      i++;
     } else if (arg.startsWith('-')) {
       throw new Error(`Unknown option: ${arg}\n${USAGE}`);
     } else if (!opts.target) {
@@ -4564,8 +5282,9 @@ function parseCliArgs(argv) {
 
 async function auditExistingStage4(engine) {
   const stage4 = engine.openingBoardRequests.filter(req => 'kind' in req);
+  const defQuests = getAllRegisteredDefinitionQuests(engine);
   const reports = [];
-  for (const req of stage4) {
+  for (const req of [...stage4, ...defQuests]) {
     const res = await validateQuestInput(req, { engine, allowExistingId: true, allowSameBoardVersion: true });
     reports.push({
       questId: req.id,
@@ -4633,7 +5352,11 @@ async function main() {
     if (!opts.target) throw new Error(`Missing <quest.json>.\n${USAGE}`);
     const abs = resolve(opts.target);
     const raw = JSON.parse(readFileSync(abs, 'utf8'));
-    const res = await validateQuestInput(raw, { engine });
+    const res = await validateQuestInput(raw, {
+      engine,
+      allowExistingId: opts.allowExisting,
+      allowSameBoardVersion: opts.allowExisting,
+    });
     if (!res.valid) {
       if (opts.json) {
         console.log(formatJson({ valid: false, diagnostics: res.diagnostics }));
@@ -4709,6 +5432,7 @@ async function main() {
       dryRun: opts.dryRun,
       skipAudit: opts.skipAudit,
       resume: opts.resume,
+      questFile: opts.questFile ?? undefined,
     });
     if (opts.json) {
       console.log(formatJson(result));
@@ -4716,8 +5440,14 @@ async function main() {
       console.error(formatDiagnostics(result.diagnostics, false));
     } else if (result.dryRun) {
       console.log(`Dry-run OK for ${result.questId}. Target files: ${result.targetFiles.join(', ')}`);
+      if (result.activation && result.activation.activation !== 'ENABLED') {
+        console.log(`  Note: quest ID is not in the version-pinned set for ${result.activation.targetVersion}; integration alone will not enable it in game (activation=${result.activation.activation}).`);
+      }
     } else if (result.integrated) {
       console.log(`Integrated ${result.questId} successfully.`);
+      if (result.activation && result.activation.activation !== 'ENABLED') {
+        console.log(`  Note: definition registered but NOT enabled in ${result.activation.targetVersion} (activation=${result.activation.activation}). Add the quest ID to a new version set to make it playable.`);
+      }
       for (const s of result.steps) {
         console.log(`  [PASS] ${s.label}${s.elapsedMs !== undefined ? ` (${s.elapsedMs}ms)` : ''}`);
       }

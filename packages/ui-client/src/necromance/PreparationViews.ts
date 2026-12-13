@@ -9,6 +9,7 @@ import {
   actorStats18,
 } from '@necromance/core-runtime';
 import {
+  hasNecromanceRtrQuestsFull, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
   hasNecromanceRtrQuests, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
   hasNecromanceRustedTriumphalRoadAreas0204, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   hasNecromanceRustedTriumphalRoadArea01Tuning, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
@@ -206,7 +207,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 }
 
 function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
-  return hasNecromanceRtrQuests(rulesetVersion)
+  return hasNecromanceRtrQuestsFull(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION
+    : hasNecromanceRtrQuests(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION
     : hasNecromanceRustedTriumphalRoadAreas0204(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION

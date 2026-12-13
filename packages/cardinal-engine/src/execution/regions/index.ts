@@ -7,7 +7,23 @@ import rtrArea05Json from './rusted-triumphal-road/areas/05-banner-avenue.json' 
 import rtrArea06Json from './rusted-triumphal-road/areas/06-triumphal-gate-forecourt.json' with { type: 'json' };
 import rtrArea07Json from './rusted-triumphal-road/areas/07-triumphal-gate.json' with { type: 'json' };
 import rtrQ08Json from './rusted-triumphal-road/quests/q08-blank-return-date.json' with { type: 'json' };
-import { openingEncounterDefinition } from '../NecromanceOpeningBoardRules.js';
+import rtrQ09Json from './rusted-triumphal-road/quests/q09-rtr02-elite-hunt-1.json' with { type: 'json' };
+import rtrQ10Json from './rusted-triumphal-road/quests/q10-rtr03-sidepath-1.json' with { type: 'json' };
+import rtrQ11Json from './rusted-triumphal-road/quests/q11-rtr04-elite-hunt-1.json' with { type: 'json' };
+import rtrQ12Json from './rusted-triumphal-road/quests/q12-rtr05-sidepath-1.json' with { type: 'json' };
+import rtrQ13Json from './rusted-triumphal-road/quests/q13-rtr06-elite-hunt-1.json' with { type: 'json' };
+import {
+  necromanceBarracksHuntRules,
+  necromanceBellTowerSidepath1Rules,
+  necromanceGuardhouseEliteHunt1Rules,
+  necromanceGuardhouseSidepath1Rules,
+  necromanceOpeningRequestRules,
+  necromanceRoadEliteHuntRules,
+  necromanceRoadSidepathRules,
+  necromanceSluiceEliteHuntRules,
+  necromanceSluiceSidepathRules,
+  openingEncounterDefinition,
+} from '../NecromanceOpeningBoardRules.js';
 import {
   validateNecromanceAreaBoard,
   type AreaBoardDefinition,
@@ -18,6 +34,8 @@ import {
 import { hasNecromanceRustedTriumphalRoadAreas0507 } from '../NecromanceExecutionRules.js';
 import { containsEmoji, forbiddenMatches } from '../../text/NarrativeGovernance.js';
 import {
+  hasNecromanceRtrQuests,
+  hasNecromanceRtrQuestsFull,
   hasNecromanceRustedTriumphalRoadAreas0204,
   hasNecromanceRustedTriumphalRoadStage1,
 } from '../../world/NecromanceWorldRules.js';
@@ -470,7 +488,7 @@ export function overlayQuestTilesOnAreaBoard(
   return { ...base, tiles, encounters };
 }
 
-function validateQuestDefinitionShape(
+export function validateQuestDefinitionShape(
   raw: unknown,
   areasById: Readonly<Record<string, AreaDefinition>>,
 ): { readonly valid: boolean; readonly errors: readonly string[]; readonly quest?: QuestDefinition } {
@@ -481,11 +499,18 @@ function validateQuestDefinitionShape(
   if (!isNonEmptyString(raw.id)) errors.push('quest.id must be a non-empty string');
   if (raw.kind !== 'SIDEPATH' && raw.kind !== 'ELITE_HUNT') errors.push('quest.kind must be SIDEPATH or ELITE_HUNT');
   if (!isNonEmptyString(raw.title)) errors.push('quest.title must be a non-empty string');
-  if (!isNonEmptyString(raw.areaId) || !Object.hasOwn(areasById, raw.areaId)) {
+  const targetArea = isNonEmptyString(raw.areaId) && Object.hasOwn(areasById, raw.areaId)
+    ? areasById[raw.areaId]
+    : undefined;
+  if (!targetArea) {
     errors.push(`quest.areaId unknown: ${String(raw.areaId)}`);
   }
   if (!isNonEmptyString(raw.areaBoardVersion)) errors.push('quest.areaBoardVersion must be a non-empty string');
-  if (!isNonEmptyString(raw.entryFrom)) errors.push('quest.entryFrom must be a non-empty string');
+  if (!isNonEmptyString(raw.entryFrom)) {
+    errors.push('quest.entryFrom must be a non-empty string');
+  } else if (targetArea && !targetArea.tiles.some(t => t.id === raw.entryFrom)) {
+    errors.push(`quest.entryFrom "${raw.entryFrom}" not found in area ${targetArea.areaId} tiles`);
+  }
   if (!isNonEmptyString(raw.tileId)) errors.push('quest.tileId must be a non-empty string');
   if (!isObject(raw.tile)) errors.push('quest.tile must be an object');
   if (typeof raw.rewardXp !== 'number' || !Number.isFinite(raw.rewardXp) || raw.rewardXp < 0) {
@@ -494,13 +519,92 @@ function validateQuestDefinitionShape(
   if (!isNonEmptyString(raw.brief)) errors.push('quest.brief must be a non-empty string');
   if (!isNonEmptyString(raw.objectiveText)) errors.push('quest.objectiveText must be a non-empty string');
   if (!isNonEmptyString(raw.completionText)) errors.push('quest.completionText must be a non-empty string');
+
+  const allAreaTileIds = new Set<string>();
+  for (const area of Object.values(areasById)) {
+    for (const tile of area.tiles) {
+      allAreaTileIds.add(tile.id);
+    }
+  }
+  if (isNonEmptyString(raw.tileId) && allAreaTileIds.has(raw.tileId)) {
+    errors.push(`quest.tileId "${raw.tileId}" collides with an existing area tile`);
+  }
+
+  if (raw.kind === 'SIDEPATH') {
+    if (!isNonEmptyString(raw.treasureTileId)) {
+      errors.push('SIDEPATH quest must specify non-empty treasureTileId');
+    } else {
+      if (isNonEmptyString(raw.tileId) && raw.treasureTileId === raw.tileId) {
+        errors.push(`quest.treasureTileId "${raw.treasureTileId}" collides with quest.tileId`);
+      }
+      if (allAreaTileIds.has(raw.treasureTileId)) {
+        errors.push(`quest.treasureTileId "${raw.treasureTileId}" collides with an existing area tile`);
+      }
+    }
+    if (!isObject(raw.treasureTile)) {
+      errors.push('SIDEPATH quest must specify treasureTile');
+    }
+  } else if (raw.kind === 'ELITE_HUNT') {
+    if (!isObject(raw.encounter) || !isNonEmptyString(raw.encounter.id) || !isNonEmptyString(raw.encounter.label)) {
+      errors.push('ELITE_HUNT quest must specify encounter with non-empty id and label');
+    } else if (
+      !isObject(raw.encounter.combat) ||
+      typeof raw.encounter.combat.hpBps !== 'number' ||
+      !Number.isFinite(raw.encounter.combat.hpBps) ||
+      raw.encounter.combat.hpBps <= 0 ||
+      typeof raw.encounter.combat.attackBps !== 'number' ||
+      !Number.isFinite(raw.encounter.combat.attackBps) ||
+      raw.encounter.combat.attackBps <= 0
+    ) {
+      errors.push('ELITE_HUNT quest encounter.combat must declare positive hpBps and attackBps');
+    }
+    if (
+      !isObject(raw.battleReward) ||
+      typeof raw.battleReward.first !== 'number' ||
+      !Number.isSafeInteger(raw.battleReward.first) ||
+      raw.battleReward.first < 0 ||
+      typeof raw.battleReward.repeat !== 'number' ||
+      !Number.isSafeInteger(raw.battleReward.repeat) ||
+      raw.battleReward.repeat < 0 ||
+      raw.battleReward.repeat > raw.battleReward.first
+    ) {
+      errors.push('ELITE_HUNT quest must specify battleReward with non-negative integer first and repeat (repeat <= first)');
+    }
+  }
+
   checkTextPolicy(raw, 'quest', errors);
   return errors.length === 0
     ? { valid: true, errors, quest: raw as unknown as QuestDefinition }
     : { valid: false, errors };
 }
 
-function buildRegisteredEntry(
+// Legacy (Fallen Capital) quest tile / encounter IDs are reserved: a
+// definition quest registered directly must not reuse them, because reward
+// and board resolution would silently resolve to the legacy quest.
+const legacyQuestRules = [
+  necromanceOpeningRequestRules,
+  necromanceBarracksHuntRules,
+  necromanceRoadSidepathRules,
+  necromanceSluiceEliteHuntRules,
+  necromanceRoadEliteHuntRules,
+  necromanceSluiceSidepathRules,
+  necromanceGuardhouseSidepath1Rules,
+  necromanceGuardhouseEliteHunt1Rules,
+  necromanceBellTowerSidepath1Rules,
+] as const;
+
+export const LEGACY_QUEST_TILE_IDS: ReadonlySet<string> = new Set(
+  legacyQuestRules.flatMap(rules => [
+    rules.tileId,
+    ...('treasureTileId' in rules ? [rules.treasureTileId] : []),
+  ]),
+);
+
+export const LEGACY_QUEST_ENCOUNTER_IDS: ReadonlySet<string> = new Set(
+  legacyQuestRules.flatMap(rules => ('encounter' in rules ? [rules.encounter.id] : [])),
+);
+
+export function buildRegisteredRegionEntry(
   rawRegion: unknown,
   rawAreas: readonly unknown[],
   rawQuests: readonly unknown[] = [],
@@ -512,6 +616,8 @@ function buildRegisteredEntry(
   const region = regionCheck.region;
   const areasById: Record<string, AreaDefinition> = {};
   const implementedAreaIds: string[] = [];
+  const usedTileIds = new Set<string>(LEGACY_QUEST_TILE_IDS);
+  const usedEncounterIds = new Set<string>(LEGACY_QUEST_ENCOUNTER_IDS);
   for (const rawArea of rawAreas) {
     const areaCheck = validateAreaDefinitionShape(rawArea, region);
     if (!areaCheck.valid || !areaCheck.area) {
@@ -522,6 +628,12 @@ function buildRegisteredEntry(
     }
     areasById[areaCheck.area.areaId] = areaCheck.area;
     implementedAreaIds.push(areaCheck.area.areaId);
+    for (const tile of areaCheck.area.tiles) {
+      usedTileIds.add(tile.id);
+    }
+    for (const encounter of areaCheck.area.encounters) {
+      usedEncounterIds.add(encounter.id);
+    }
   }
   const quests: QuestDefinition[] = [];
   const questIds = new Set<string>();
@@ -530,11 +642,37 @@ function buildRegisteredEntry(
     if (!questCheck.valid || !questCheck.quest) {
       throw new Error(`Invalid quest definition in region ${region.regionId}: ${questCheck.errors.join('; ')}`);
     }
-    if (questIds.has(questCheck.quest.id)) {
-      throw new Error(`Duplicate registered quest definition: ${questCheck.quest.id}`);
+    const quest = questCheck.quest;
+    if (questIds.has(quest.id)) {
+      throw new Error(`Duplicate registered quest definition: ${quest.id}`);
     }
-    questIds.add(questCheck.quest.id);
-    quests.push(questCheck.quest);
+    if (LEGACY_QUEST_TILE_IDS.has(quest.tileId)) {
+      throw new Error(`Quest tile id is reserved by a legacy quest: ${quest.tileId}`);
+    }
+    if (usedTileIds.has(quest.tileId)) {
+      throw new Error(`Duplicate tile id in region ${region.regionId}: ${quest.tileId}`);
+    }
+    usedTileIds.add(quest.tileId);
+    if (quest.treasureTileId) {
+      if (LEGACY_QUEST_TILE_IDS.has(quest.treasureTileId)) {
+        throw new Error(`Quest treasure tile id is reserved by a legacy quest: ${quest.treasureTileId}`);
+      }
+      if (usedTileIds.has(quest.treasureTileId)) {
+        throw new Error(`Duplicate tile id in region ${region.regionId}: ${quest.treasureTileId}`);
+      }
+      usedTileIds.add(quest.treasureTileId);
+    }
+    if (quest.encounter) {
+      if (LEGACY_QUEST_ENCOUNTER_IDS.has(quest.encounter.id)) {
+        throw new Error(`Quest encounter id is reserved by a legacy quest: ${quest.encounter.id}`);
+      }
+      if (usedEncounterIds.has(quest.encounter.id)) {
+        throw new Error(`Duplicate encounter id in region ${region.regionId}: ${quest.encounter.id}`);
+      }
+      usedEncounterIds.add(quest.encounter.id);
+    }
+    questIds.add(quest.id);
+    quests.push(quest);
   }
   return Object.freeze({
     region,
@@ -544,10 +682,10 @@ function buildRegisteredEntry(
   });
 }
 
-const rustedTriumphalRoadEntry = buildRegisteredEntry(
+const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
   rustedTriumphalRoadRegionJson,
   [rtrArea01Json, rtrArea02Json, rtrArea03Json, rtrArea04Json, rtrArea05Json, rtrArea06Json, rtrArea07Json],
-  [rtrQ08Json],
+  [rtrQ08Json, rtrQ09Json, rtrQ10Json, rtrQ11Json, rtrQ12Json, rtrQ13Json],
 );
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
@@ -561,12 +699,16 @@ const questLookup = new Map<string, { readonly region: RegionDefinition; readonl
 const questTileLookup = new Map<string, QuestDefinition>();
 const questEncounterLookup = new Map<string, { readonly region: RegionDefinition; readonly area: AreaDefinition; readonly quest: QuestDefinition }>();
 
+const allRegisteredAreaTileIds = new Set<string>();
 for (const entry of Object.values(NECROMANCE_REGION_REGISTRY)) {
   for (const areaId of entry.implementedAreaIds) {
     const area = entry.areasById[areaId];
     const skeleton = entry.region.areas.find(s => s.areaId === areaId)!;
     areaLookup.set(areaId, { region: entry.region, skeleton, area });
     bossEncounterIds.add(area.boss.encounterId);
+    for (const tile of area.tiles) {
+      allRegisteredAreaTileIds.add(tile.id);
+    }
     for (const encounter of area.encounters) {
       if (encounterLookup.has(encounter.id)) {
         throw new Error(`Duplicate encounter id across regions: ${encounter.id}`);
@@ -574,12 +716,24 @@ for (const entry of Object.values(NECROMANCE_REGION_REGISTRY)) {
       encounterLookup.set(encounter.id, { region: entry.region, area, encounter });
     }
   }
+}
+
+for (const entry of Object.values(NECROMANCE_REGION_REGISTRY)) {
   for (const quest of entry.quests) {
     const area = entry.areasById[quest.areaId];
     if (!area) continue;
+    if (questLookup.has(quest.id)) {
+      throw new Error(`Duplicate quest id across regions: ${quest.id}`);
+    }
+    if (allRegisteredAreaTileIds.has(quest.tileId) || questTileLookup.has(quest.tileId)) {
+      throw new Error(`Duplicate quest tile id across regions: ${quest.tileId}`);
+    }
     questLookup.set(quest.id, { region: entry.region, area, quest });
     questTileLookup.set(quest.tileId, quest);
     if (quest.treasureTileId) {
+      if (allRegisteredAreaTileIds.has(quest.treasureTileId) || questTileLookup.has(quest.treasureTileId)) {
+        throw new Error(`Duplicate quest tile id across regions: ${quest.treasureTileId}`);
+      }
       questTileLookup.set(quest.treasureTileId, quest);
     }
     if (quest.encounter) {
@@ -603,36 +757,56 @@ export function getRegisteredRegionArea(areaId: string) {
   return areaLookup.get(areaId);
 }
 
-export function getRegisteredRegionQuests(regionId?: string): readonly QuestDefinition[] {
-  if (regionId) {
-    return getRegisteredRegion(regionId)?.quests ?? [];
+export function getRegisteredRegionQuests(regionId?: string, rulesetVersion?: string): readonly QuestDefinition[] {
+  const quests = regionId
+    ? (getRegisteredRegion(regionId)?.quests ?? [])
+    : Object.values(NECROMANCE_REGION_REGISTRY).flatMap(entry => entry.quests);
+  if (rulesetVersion === undefined) return quests;
+  const allowed = enabledDefinitionQuestIdsForVersion(rulesetVersion);
+  return quests.filter(q => allowed.has(q.id));
+}
+
+export function getRegisteredQuest(questId: string, rulesetVersion?: string) {
+  const found = questLookup.get(questId);
+  if (!found) return undefined;
+  if (rulesetVersion !== undefined && !isDefinitionQuestEnabledForVersion(questId, rulesetVersion)) {
+    return undefined;
   }
-  return Object.values(NECROMANCE_REGION_REGISTRY).flatMap(entry => entry.quests);
+  return found;
 }
 
-export function getRegisteredQuest(questId: string) {
-  return questLookup.get(questId);
+export function getRegisteredQuestByTile(tileId: string, rulesetVersion?: string): QuestDefinition | undefined {
+  const found = questTileLookup.get(tileId);
+  if (!found) return undefined;
+  if (rulesetVersion !== undefined && !isDefinitionQuestEnabledForVersion(found.id, rulesetVersion)) {
+    return undefined;
+  }
+  return found;
 }
 
-export function getRegisteredQuestByTile(tileId: string): QuestDefinition | undefined {
-  return questTileLookup.get(tileId);
-}
-
-export function getRegisteredQuestByEncounter(encounterId: string) {
-  return questEncounterLookup.get(encounterId);
+export function getRegisteredQuestByEncounter(encounterId: string, rulesetVersion?: string) {
+  const found = questEncounterLookup.get(encounterId);
+  if (!found) return undefined;
+  if (rulesetVersion !== undefined && !isDefinitionQuestEnabledForVersion(found.quest.id, rulesetVersion)) {
+    return undefined;
+  }
+  return found;
 }
 
 export function isRegisteredDefinitionAreaId(areaId: string): boolean {
   return areaLookup.has(areaId);
 }
 
-export function isRegisteredDefinitionEncounterId(encounterId: string): boolean {
-  return encounterLookup.has(encounterId) || questEncounterLookup.has(encounterId);
+export function isRegisteredDefinitionEncounterId(encounterId: string, rulesetVersion?: string): boolean {
+  if (encounterLookup.has(encounterId)) return true;
+  const q = questEncounterLookup.get(encounterId);
+  if (!q) return false;
+  return rulesetVersion === undefined || isDefinitionQuestEnabledForVersion(q.quest.id, rulesetVersion);
 }
 
-export function getRegisteredDefinitionEncounter(encounterId: string) {
+export function getRegisteredDefinitionEncounter(encounterId: string, rulesetVersion?: string) {
   return encounterLookup.get(encounterId) ?? (() => {
-    const q = questEncounterLookup.get(encounterId);
+    const q = getRegisteredQuestByEncounter(encounterId, rulesetVersion);
     return q?.quest.encounter ? { region: q.region, area: q.area, encounter: q.quest.encounter } : undefined;
   })();
 }
@@ -641,10 +815,10 @@ export function isRegisteredDefinitionBossEncounterId(encounterId: string): bool
   return bossEncounterIds.has(encounterId);
 }
 
-export function resolveNecromanceEncounterDefinition(encounterId: string) {
+export function resolveNecromanceEncounterDefinition(encounterId: string, rulesetVersion?: string) {
   const found = encounterLookup.get(encounterId);
   if (found) return structuredClone(found.encounter);
-  const questFound = questEncounterLookup.get(encounterId);
+  const questFound = getRegisteredQuestByEncounter(encounterId, rulesetVersion);
   if (questFound?.quest.encounter) return structuredClone(questFound.quest.encounter);
   return openingEncounterDefinition(encounterId);
 }
@@ -665,6 +839,19 @@ const RTR_AREAS_05_07_IDS = [
   'RTR_TRIUMPHAL_GATE',
 ] as const;
 
+export const RTR_QUESTS_STAGE1_IDS: ReadonlySet<string> = new Set([
+  'NBQ_RTR01_SIDEPATH_1',
+]);
+
+export const RTR_QUESTS_FULL_IDS: ReadonlySet<string> = new Set([
+  'NBQ_RTR01_SIDEPATH_1',
+  'NBQ_RTR02_ELITE_HUNT_1',
+  'NBQ_RTR03_SIDEPATH_1',
+  'NBQ_RTR04_ELITE_HUNT_1',
+  'NBQ_RTR05_SIDEPATH_1',
+  'NBQ_RTR06_ELITE_HUNT_1',
+]);
+
 export function enabledDefinitionAreaIdsForVersion(rulesetVersion: string): ReadonlySet<string> {
   const allowed = new Set<string>();
   if (hasNecromanceRustedTriumphalRoadStage1(rulesetVersion)) {
@@ -683,9 +870,31 @@ export function isDefinitionAreaEnabledForVersion(areaId: string, rulesetVersion
   return enabledDefinitionAreaIdsForVersion(rulesetVersion).has(areaId);
 }
 
-export function getRegisteredDefinitionRegionsSnapshot(allowedAreaIds?: ReadonlySet<string>, includeQuests = false) {
+export function enabledDefinitionQuestIdsForVersion(rulesetVersion: string): ReadonlySet<string> {
+  const allowed = new Set<string>();
+  if (hasNecromanceRtrQuestsFull(rulesetVersion)) {
+    for (const id of RTR_QUESTS_FULL_IDS) allowed.add(id);
+  } else if (hasNecromanceRtrQuests(rulesetVersion)) {
+    for (const id of RTR_QUESTS_STAGE1_IDS) allowed.add(id);
+  }
+  return allowed;
+}
+
+export function isDefinitionQuestEnabledForVersion(questId: string, rulesetVersion: string): boolean {
+  return enabledDefinitionQuestIdsForVersion(rulesetVersion).has(questId);
+}
+
+export function buildDefinitionRegionsSnapshot(
+  entries: readonly RegisteredRegionEntry[],
+  allowedAreaIds?: ReadonlySet<string>,
+  allowedQuestIds: ReadonlySet<string> | boolean = false,
+) {
+  const includeQuests = typeof allowedQuestIds === 'boolean'
+    ? allowedQuestIds
+    : allowedQuestIds.size > 0;
+  const questSet = typeof allowedQuestIds === 'boolean' ? undefined : allowedQuestIds;
   return Object.fromEntries(
-    Object.values(NECROMANCE_REGION_REGISTRY).map(entry => [
+    entries.map(entry => [
       entry.region.regionId,
       {
         region: entry.region,
@@ -693,9 +902,19 @@ export function getRegisteredDefinitionRegionsSnapshot(allowedAreaIds?: Readonly
           .filter(id => !allowedAreaIds || allowedAreaIds.has(id))
           .map(id => entry.areasById[id]),
         ...(includeQuests ? {
-          quests: entry.quests.filter(q => !allowedAreaIds || allowedAreaIds.has(q.areaId)),
+          quests: entry.quests.filter(q =>
+            (!allowedAreaIds || allowedAreaIds.has(q.areaId)) &&
+            (!questSet || questSet.has(q.id)),
+          ),
         } : {}),
       },
     ]),
   );
+}
+
+export function getRegisteredDefinitionRegionsSnapshot(
+  allowedAreaIds?: ReadonlySet<string>,
+  allowedQuestIds: ReadonlySet<string> | boolean = false,
+) {
+  return buildDefinitionRegionsSnapshot(Object.values(NECROMANCE_REGION_REGISTRY), allowedAreaIds, allowedQuestIds);
 }
