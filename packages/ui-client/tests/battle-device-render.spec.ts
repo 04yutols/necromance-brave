@@ -21,9 +21,9 @@ for(const enemy of ['SKEL_WRAITH','SKEL_WYVERN','SKEL_DEMON'])test(`render CPU d
  await writeFile(`${root}${stage}/${browserName}-${enemy}-cpu.json`,JSON.stringify(report,null,2)+'\n');
 });
 
-// 固定レンダーのbaseline比較。CI(フォント環境差)では全フレームのy座標が一律約-2.375pxずれ、
-// 文字高さ由来の矩形高さが113.46→107.52(約5.94px)変わるため、座標は±3px、寸法(rects/labelsの
-// 幅・高さとlightのradius)は±7pxまで許容する。時刻・倍率・不透明度などのロジック値は厳密に比べ、
+// 固定レンダーのbaseline比較。CI(フォント環境差)では全フレームのy座標が一律約-3.13pxずれ、
+// 文字高さ由来の矩形高さが約7.25px変わるため(Verify #77実測)、座標は±4px、寸法(rects/labelsの
+// 幅・高さとlightのradius)は±8pxまで許容する。時刻・倍率・不透明度などのロジック値は厳密に比べ、
 // PNGのsha256はピクセル単位で環境差を受けるため比較対象から外し、形式だけ確認する。
 const exactKeys=new Set(['time','duration','impactAt','stop','scale','opacity','strength']);
 function expectFrameClose(actual:any,expected:any,path:string):void{
@@ -31,7 +31,7 @@ function expectFrameClose(actual:any,expected:any,path:string):void{
  if(typeof actual==='number'&&typeof expected==='number'){
   const key=path.split('.').pop()!.replace(/\[\d+\]$/,'');
   const size=/(^|\.)(rects|labels)\[\d+\]\[[23]\]$/.test(path)||/(^|\.)radius\[\d+\]$/.test(path);
-  const tolerance=exactKeys.has(key)?0:size?7:3;
+  const tolerance=exactKeys.has(key)?0:size?8:4;
   expect(Math.abs(actual-expected),`${path}: ${actual} vs baseline ${expected}`).toBeLessThanOrEqual(tolerance);return;
  }
  if(Array.isArray(actual)&&Array.isArray(expected)){expect(actual.length,path).toBe(expected.length);actual.forEach((value,index)=>expectFrameClose(value,expected[index],`${path}[${index}]`));return;}
