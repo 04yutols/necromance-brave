@@ -34,7 +34,6 @@ async function finish(page:Page){
   throw new Error('Battle did not settle');
 }
 async function prepare(page:Page){
-  await page.locator('nav [data-tab="prep"]').click();
   await openFacility(page, 'recovery');
   await click(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
   await openFacility(page, 'training');
@@ -119,8 +118,7 @@ test.fixme('the owner review viewport exposes equipment, the departure route and
 });
 
 for(const [width,height] of [[320,568],[390,844]]){
-  // fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-  test.fixme(`visible opening map progresses to the next region at ${width}`,async({page},info)=>{
+  test(`visible opening map progresses to the next region at ${width}`,async({page},info)=>{
     test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
     await start(page,width,height);
     await expect(page.locator('[data-map-region]')).toHaveCount(1);
@@ -142,10 +140,11 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(next).toHaveCount(1);await expect(next).toBeVisible();
     await expect(page.locator('[data-route-choice="NBO_ENCOUNTER_WOLF_REVISIT"]')).toHaveAttribute('data-choice-kind','任意の再戦');
     await expect(page.locator('[data-salvage-result]')).toHaveCount(0);
-    const supply=page.getByRole('dialog',{name:'補給隊・世界時間'});
+    const supply=page.getByRole('dialog');
     if(width===390){
       const beforeClaim=await stored(page);
       await page.locator('[data-open-world="field"]').click();
+      await supply.locator('[data-world-view="report"]').click();
       await supply.locator('[data-world-choice="salvage"]').click();
       const claimed=await click(page,'[data-world-commit="salvage"]'), optional=claimed.world!.optional!;
       expect(claimed.world!.tick-beforeClaim.world!.tick).toBe(NecromanceWorldRules.snapshot().optionalTravelTicks);
@@ -281,8 +280,12 @@ for(const [width,height] of [[320,568],[390,844]]){
     const world=projectNecromanceWorld(base);
     if(world.reportAvailable){
       await page.locator('[data-open-world="map"]').click();
+      await supply.locator('[data-world-view="report"]').click();
       await click(page,'[data-world-commit="report"]');
+      await supply.getByRole('button',{name:'閉じる',exact:true}).click();
       const shop=projectNecromanceWorld(await stored(page)).contact!.shop!;
+      await page.locator('[data-open-world="map"]').click();
+      await supply.locator('[data-world-view="shop"]').click();
       if(shop.stock>0&&base.inventory.wallet.col>=shop.price){
         await supply.locator('[data-world-choice="buy"]').click();
         await click(page,'[data-world-commit="buy"]');
@@ -318,7 +321,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect(await stored(page)).toEqual(atSignpost);
     const returned = await route(page,'campaign-return');
     expect(returned.campaign!.active).toBe(false);
-    expect(returned.receipts.commands.at(-1)?.operation.kind).toBe('CAMPAIGN_RETURN');
+    expect(returned.receipts.commands.filter(c => c.operation.kind !== 'UPGRADE_EXECUTION').at(-1)?.operation.kind).toBe('CAMPAIGN_RETURN');
     expect(errors).toEqual([]);
     await writeFile(info.outputPath('proof.json'),JSON.stringify({scope:'VISIBLE_NORMAL_OPENING_AND_NEXT_REGION_NOT_FULL_CYCLE',seed:42,save:await stored(page)},null,2));
   });

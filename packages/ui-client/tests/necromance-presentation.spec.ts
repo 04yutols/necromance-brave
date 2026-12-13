@@ -41,8 +41,7 @@ test('registered cues keep one recorded damage value and suppress invented effec
   expect(necromanceSilhouette('ENEMY', undefined)).toBe('guardian');
 });
 
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-test.fixme('the normal battle plays only fresh durable events and remains legible without sound and motion', async ({ page }, info) => {
+test('the normal battle plays only fresh durable events and remains legible without sound and motion', async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     const counts = { motion: 0, audio: 0, haptics: 0 };
@@ -100,7 +99,7 @@ test.fixme('the normal battle plays only fresh durable events and remains legibl
   await expect(result(page)).toHaveCount(0);
   expect(await readCounts()).toEqual({ motion: 0, audio: 0, haptics: 0 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await command(page, 'NRA_HERO_DEFEND').click();
+  await command(page, 'NRA_HERO_ATTACK').click();
   await expect.poll(async () => (await readCounts()).motion).toBeGreaterThan(0);
   await expect(phase).toHaveAttribute('data-phase', 'WAITING_INPUT');
   const motionCalls = (await readCounts()).motion;
@@ -113,8 +112,7 @@ test.fixme('the normal battle plays only fresh durable events and remains legibl
   }, null, 2) + '\n');
 });
 
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-test.fixme('form and rescue scenes retain distinct silhouettes and fit all portrait sizes', async ({ page }, info) => {
+test('form and rescue scenes retain distinct silhouettes and fit all portrait sizes', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   const frames = [];

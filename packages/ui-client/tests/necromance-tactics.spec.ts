@@ -36,8 +36,6 @@ async function advanceToHero(page: Page) {
 }
 
 test('the form study displays costs, activation, dismissal and identical codec resume without a normal save', async ({ page }, info) => {
-  // fixme台帳 (2026-12-13): 陳腐化スペック ([data-intent]二重化でstrict mode違反、分類Bと同系統。要目視確認)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。
-  test.fixme(true, 'fixme台帳 (2026-12-13): 陳腐化スペック (予兆要素二重化)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。');
   test.setTimeout(60000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

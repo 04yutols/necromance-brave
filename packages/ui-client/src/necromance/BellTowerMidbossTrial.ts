@@ -16,7 +16,7 @@ import {
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { BattlePlayback } from './BattlePlayback.js';
 import { openingCommand, openingError } from './OpeningChoices.js';
-import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
+import { abilityName, bindBattleTimelinePreview, restoreFocusWithoutTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import './display.css';
@@ -328,7 +328,7 @@ function render(focus?: HTMLElement) {
   const attrs = ['data-select', 'data-command', 'data-battle-panel', 'data-trial-reset', 'data-trial-save', 'data-trial-resume', 'data-trial-mode'];
   const attr = attrs.find(key => focus.hasAttribute(key));
   const match = attr && root.querySelector<HTMLElement>(`[${attr}="${CSS.escape(focus.getAttribute(attr)!)}"]:not(:disabled)`);
-  (match || root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+  restoreFocusWithoutTimelinePreview(root, match || root.querySelector<HTMLElement>('h1'), { preventScroll: true });
 }
 
 // Inline minimal trial styles scoped cleanly to trial elements.

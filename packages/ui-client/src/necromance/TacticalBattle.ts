@@ -81,10 +81,27 @@ export function timelinePreviewSkill(element: EventTarget | null): string | unde
   return id && id !== 'retreat' && id !== 'advance' && id !== 'world-pause' ? id : undefined;
 }
 
+const suppressedFocusRoots = new WeakSet<HTMLElement>();
+
+export function restoreFocusWithoutTimelinePreview(
+  root: HTMLElement,
+  element: HTMLElement | null | undefined,
+  options?: FocusOptions,
+) {
+  if (!element) return;
+  suppressedFocusRoots.add(root);
+  try {
+    element.focus(options);
+  } finally {
+    suppressedFocusRoots.delete(root);
+  }
+}
+
 export function bindBattleTimelinePreview(
   root: HTMLElement,
   getState: () => { save: NecromanceSave | undefined; choice: BattleChoices; resumed: boolean; playback: BattlePlayback; automatic: boolean; active: boolean },
 ) {
+  let suppressedClickPos: { x: number; y: number } | null = null;
   const refresh = () => {
     const state = getState();
     if (!state.active || !state.save) return;
@@ -101,7 +118,25 @@ export function bindBattleTimelinePreview(
     else delete state.choice.battlePreviewSkill;
     refresh();
   };
+  root.addEventListener('click', event => {
+    if (event.detail > 0 && timelinePreviewSkill(event.target)) {
+      suppressedClickPos = { x: event.clientX, y: event.clientY };
+    } else {
+      suppressedClickPos = null;
+    }
+  }, true);
+  root.addEventListener('mousemove', event => {
+    if (!suppressedClickPos) return;
+    if (event.clientX === suppressedClickPos.x && event.clientY === suppressedClickPos.y) return;
+    suppressedClickPos = null;
+    const nextSkill = timelinePreviewSkill(event.target);
+    if (nextSkill) setPreview(nextSkill);
+  });
   root.addEventListener('mouseover', event => {
+    if (suppressedClickPos) {
+      if (event.clientX === suppressedClickPos.x && event.clientY === suppressedClickPos.y) return;
+      suppressedClickPos = null;
+    }
     const nextSkill = timelinePreviewSkill(event.target);
     if (nextSkill) setPreview(nextSkill);
   });
@@ -115,6 +150,7 @@ export function bindBattleTimelinePreview(
     setPreview(timelinePreviewSkill(event.relatedTarget));
   });
   root.addEventListener('focusin', event => {
+    if (suppressedFocusRoots.has(root)) return;
     const nextSkill = timelinePreviewSkill(event.target);
     if (nextSkill) setPreview(nextSkill);
   });
@@ -306,7 +342,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       ${hasTactics ? '' : forecast && forecastActor ? `<p>現時点の見通し　${esc(actorLabel(forecastActor))}・${policyNames[ctrl.policies[forecastActor.id]]}。
       ${esc(abilityName(forecast.abilityId))} → ${esc(name(forecast.targetId))}${forecast.fallbackReason ? '（' + esc(reasons[forecast.fallbackReason] ?? '自律行動') + '）' : ''}。</p>` : '<p>行動を予測できる死霊はいません。</p>'}
       ${showPolicies && undead.length ? '<p>方針は主人公の行動に添えて変更します。</p>' : (receiver || interruptReceiver) ? '' : '<p>指示は編成で一件。主人公の行動に添えて確定します。</p>'}`,
-    status: `${monarchBattle && !automatic ? allyTarget : ''}<div class="no-controls">${selectField('battleStatus', '状態を確認する対象', statusOptions, statusId)}</div>${vital(statusActor)}
+    status: `<div class="no-controls">${selectField('battleStatus', '状態を確認する対象', statusOptions, statusId)}</div>${vital(statusActor)}
       <p>${esc([...statuses, ...effects].join('。') || '持続中の効果・状態異常はありません。')}</p>
       ${guardLimit ? `<p>${esc(guardLimit)}</p>` : ''}
       <p>${ctrl.interruptImmuneUntil > battle.count ? '敵は中断耐性中です。' : '構えには拘束や防護で対処できます。'}</p>`,
@@ -519,6 +555,6 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     get html() { return `<main class="no-stage nt-stage nc-battle"${automatic ? ` data-live-battle data-battle-sheet-open="${sheetOpen}"` : ''}${monarchBattle?' data-monarch-layout':''} data-motion-enabled="${playback.motion}" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-intent-kind="${intent?.kind??'NONE'}">
       ${automatic ? `${timeline}${art}<div data-battle-controls><div class="nc-arena-hud">${decision}${threat}</div>${cueMarkup}<div data-battle-inputs>${controlsHtml}</div></div>` :
         `<header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count="${battle.count}" hidden></span></header>
-        ${decision}${threat}${resources}${timeline}${art}<div class="nc-arena-hud">${decision}${threat}</div>${cueMarkup}${controlsHtml}`}
+        ${resources}${timeline}${art}<div class="nc-arena-hud">${decision}${threat}</div>${cueMarkup}${controlsHtml}`}
     </main>`; }};
 }

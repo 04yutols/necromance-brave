@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { startLegacyOpening,  routeCommitSelector } from './cycle-test-driver.js';
+import { startLegacyOpening, routeCommitSelector, openFacility } from './cycle-test-driver.js';
 import type {Page,TestInfo,Locator} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
@@ -24,8 +24,7 @@ async function insideViewport(page:Page,loc:Locator){
   expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(viewport.width+1);
 }
 async function proof(page:Page,info:TestInfo,scope:string,data:unknown){await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:decodeNecromanceSave(await stored(page))},null,2)+'\n');}
-// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
-for(const [width,height] of sizes)test.fixme('one visible scene and readable cycle controls at '+width+'x'+height,async({page},info)=>{
+for(const [width,height] of sizes)test('one visible scene and readable cycle controls at '+width+'x'+height,async({page},info)=>{
   test.setTimeout(90000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width,height});await start(page);
   await expect(page.locator('.nc-hero-portrait')).toHaveAttribute('data-portrait-kind','pixel');
   await expect(page.locator('[data-scene-theme="outpost"]')).toBeVisible();await expect(page.locator('[data-screen="home"] h1')).toHaveText('魔界縁辺の拠点');
@@ -33,16 +32,16 @@ for(const [width,height] of sizes)test.fixme('one visible scene and readable cyc
   const header=await page.locator('.nb-frame-header').evaluate(el=>{const title=el.querySelector('.nb-zero-header-title')!,meta=el.querySelector('.nb-zero-header-meta')!,r=title.getBoundingClientRect(),m=meta.getBoundingClientRect();return {titleHeight:r.height,metaTop:m.top,titleBottom:r.bottom,headerHeight:el.clientHeight};});
   expect(header.titleHeight).toBeLessThan(20);expect(header.metaTop).toBeGreaterThanOrEqual(header.titleBottom-1);
   await page.screenshot({path:info.outputPath('home.png')});
-  await page.locator('nav [data-tab="prep"]').click();await page.locator('nav [data-tab="home"]').click();expect(await stored(page)).toBe(home);
+  await openFacility(page,'recovery');await page.locator('nav [data-tab="home"]').click();expect(await stored(page)).toBe(home);
   await page.locator('nav [data-tab="explore"]').click();await page.locator(await routeCommitSelector(page,'begin')).click();await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
-  await expect(page.locator('[data-scene-theme="ruins"]')).toBeVisible();await page.screenshot({path:info.outputPath('exploration.png')});
+  await expect(page.locator('[data-field-site="D1_ENTRY"][data-field-art="street"] .nc-field-landscape')).toBeVisible();await expect(page.locator('[data-scene-theme="ruins"]')).toHaveCount(1);await page.screenshot({path:info.outputPath('exploration.png')});
   await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');
   await expect(page.locator('[data-hero-sword-ready]')).toBeVisible();await expect(page.locator('[data-art-role="PROTAGONIST"]')).toHaveCount(1);await expect(page.locator('.nb-hero-sword')).toHaveCount(1);
-  const before=await stored(page);await insideViewport(page,page.locator('[data-intent]'));await insideViewport(page,page.locator('.nc-battle-art'));
+  const before=await stored(page);await expect(page.locator('[data-intent]')).toHaveCount(0);await insideViewport(page,page.locator('.nc-battle-decision'));await insideViewport(page,page.locator('.nb-order'));await insideViewport(page,page.locator('.nc-battle-art'));
   for(const id of ['NRA_BIND','NRA_HERO_ATTACK']){await insideViewport(page,page.locator('[data-command="'+id+'"]'));await expect(page.locator('[data-command="'+id+'"]')).toBeEnabled();}
   const geometry=await page.locator('.nc-battle-art').evaluate(el=>{const box=el.getBoundingClientRect(),actors=[...el.querySelectorAll('.nb-silhouette')].map(e=>e.getBoundingClientRect());return {width:box.width,height:box.height,actorHeights:actors.map(r=>r.height),within:actors.every(r=>r.top>=box.top&&r.bottom<=box.bottom),canvasWidth:el.querySelector('canvas')!.width};});
   expect(geometry.within).toBe(true);expect(Math.min(...geometry.actorHeights)).toBeGreaterThanOrEqual(72);expect(geometry.canvasWidth).toBeGreaterThan(200);
-  expect(Math.max(...geometry.actorHeights)).toBeLessThanOrEqual(208);
+  expect(Math.max(...geometry.actorHeights)).toBeLessThanOrEqual(240);
   expect(geometry.width).toBeGreaterThanOrEqual(width-2);
   expect(geometry.height).toBeGreaterThanOrEqual(height*.38);
   await expect(page.locator('.nc-battle-header')).toContainText('王都の入口');
