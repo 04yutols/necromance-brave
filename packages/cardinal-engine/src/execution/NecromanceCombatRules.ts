@@ -13,6 +13,67 @@ export const necromanceBattleRedesignStage1Rules = {
   intentWeakenHitThreshold: 3,
   intentBindDelayCounts: 12,
 } as const;
+/** Boss anti-passive rules: Plan A guard fatigue, Plan B boss escalation, Plan C mixed normal attacks. */
+export const necromanceBossAntiPassiveRules = {
+  guardFatigue: {
+    maxStage: 3,
+    heavyCapStepBps: 1000,
+    heavyCapMinBps: 2000,
+    normalCapStepBps: 1000,
+    normalCapMinBps: 4000,
+    recoverCountsWithoutGuard: 72,
+    recoverHitsRequired: 3,
+  },
+  escalation: {
+    startAtTelegraphs: 5,
+    stepTelegraphs: 2,
+    maxStage: 3,
+    attackBonusBpsPerStage: 1500,
+    windupReductionCountsPerStage: 6,
+    minWindupCounts: 10,
+    uncrushableFromStage: 3,
+  },
+  defaultBossActionPattern: ['HEAVY', 'HEAVY', 'ATTACK'] as readonly ('HEAVY' | 'ATTACK')[],
+} as const;
+export function necromanceGuardFatigueCapBps(damageKind: 'PHYSICAL' | 'MAGIC' | 'HEAVY' | 'HEX', stage: number): number {
+  const cfg = necromanceBossAntiPassiveRules.guardFatigue;
+  const clamped = Math.max(0, Math.min(cfg.maxStage, Math.floor(stage)));
+  if (damageKind === 'HEAVY') {
+    return Math.max(cfg.heavyCapMinBps, necromanceBattleRedesignStage1Rules.guardAbsorbCapHeavyBps - clamped * cfg.heavyCapStepBps);
+  }
+  return Math.max(cfg.normalCapMinBps, necromanceBattleRedesignStage1Rules.guardAbsorbCapBps - clamped * cfg.normalCapStepBps);
+}
+export function necromanceBossEscalationStage(telegraphCount: number): number {
+  const cfg = necromanceBossAntiPassiveRules.escalation;
+  if (telegraphCount < cfg.startAtTelegraphs) return 0;
+  return Math.min(cfg.maxStage, 1 + Math.floor((telegraphCount - cfg.startAtTelegraphs) / cfg.stepTelegraphs));
+}
+export function necromanceBossEscalationNextThreshold(stage: number): number | null {
+  const cfg = necromanceBossAntiPassiveRules.escalation;
+  if (stage >= cfg.maxStage) return null;
+  if (stage <= 0) return cfg.startAtTelegraphs;
+  return cfg.startAtTelegraphs + stage * cfg.stepTelegraphs;
+}
+export function necromanceBossEscalationEffects(stage: number): {
+  readonly stage: number;
+  readonly attackMultBps: number;
+  readonly windupReductionCounts: number;
+  readonly uncrushable: boolean;
+} {
+  const cfg = necromanceBossAntiPassiveRules.escalation;
+  const clamped = Math.max(0, Math.min(cfg.maxStage, Math.floor(stage)));
+  return {
+    stage: clamped,
+    attackMultBps: 10000 + clamped * cfg.attackBonusBpsPerStage,
+    windupReductionCounts: clamped * cfg.windupReductionCountsPerStage,
+    uncrushable: clamped >= cfg.uncrushableFromStage,
+  };
+}
+export function necromanceBossEscalationWindup(baseWindup: number, stage: number): number {
+  const cfg = necromanceBossAntiPassiveRules.escalation;
+  const { windupReductionCounts } = necromanceBossEscalationEffects(stage);
+  return Math.max(Math.min(baseWindup, cfg.minWindupCounts), baseWindup - windupReductionCounts);
+}
 export interface AutonomyView {
   actorId: string; speciesAbility: string; policy: 'ASSAULT' | 'GUARD' | 'DISRUPT'; sp: number;
   abilityCost: number; enemyId: string; intentTargetId: string | null; interruptible: boolean;

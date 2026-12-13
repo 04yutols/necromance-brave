@@ -116,6 +116,15 @@ export interface EnemyGuardState {
   expiresAtCount: number;
   sourceActionId: string;
 }
+export interface GuardFatigueState {
+  stage: number;
+  lastGuardCount: number;
+  recoveryHits: number;
+}
+export interface BossEscalationState {
+  telegraphCount: number;
+  stage: number;
+}
 export interface NecromanceSave {
   kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0' | '1.4.0' | '1.5.0' | '1.6.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
@@ -159,6 +168,9 @@ export interface CombatControl {
   enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; hitCount?: number; weakened?: boolean } | null;
   intentCrushes?: number;
   enemyGuard?: { active: EnemyGuardState | null; nextActionStep: number };
+  guardFatigue?: Record<string, GuardFatigueState>;
+  bossEscalation?: BossEscalationState;
+  enemyActionStep?: number;
   interruptImmuneUntil: number; effects: CombatEffect[]; statuses: CombatStatus[]; skipActorId: string | null;
   metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; enemyGuardPrevented?: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
 }
