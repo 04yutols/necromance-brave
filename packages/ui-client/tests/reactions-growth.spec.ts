@@ -17,10 +17,19 @@ test('reaction availability explains actual windows without advancing timeline, 
  c.enemy.charging=c.enemy.definition.behaviorNodes.find(n=>n.isTelegraphedSkill)!;c.enemy.waitCount=6;expect(battleReactions(c).parry.code).toBe('EARLY');c.enemy.waitCount=5;expect(battleReactions(c).parry.enabled).toBe(c.canPlayerParry);p.parryRemaining=6;expect(battleReactions(c).parry.code).toBe('STANCED');p.parryRemaining=0;p.sp=9;expect(battleReactions(c).parry.code).toBe('SP');
 });
 
-test('normal attack has no player switch delay; a real skill opens a usable switch and saves it once',async({page,browserName})=>{
+// Split into two tests: the combined flow installed a save twice and ran ~23s even when
+// passing, so parallel CI load pushed it past the 30s test timeout. Each half now has
+// its own timeout budget without weakening any assertion.
+test('normal attack has no player switch delay',async({page})=>{
  const g=fixture();await install(page,g);await expect(page.locator('.dock-switch')).toBeDisabled();await expect(page.locator('.dock-switch')).toContainText('スキル後に交代');await expect(page.locator('.dock-parry')).toContainText('予兆を待つ');
  await page.locator('[data-action="act"][data-value="NORMAL"]').click();await expect(page.locator('#zone-stage')).toHaveAttribute('aria-busy','false');await expect(page.locator('.dock-switch')).toBeDisabled();
- const next=fixture();next.party[0].proficiency=50;next.save.profile.proficiencyMap[next.party[0].weaponType]=50;next.combat!.enemy.hp=next.combat!.enemy.maxHp;await install(page,next);await page.locator('[data-quick-cast]').first().click();await expect(page.locator('#zone-stage')).toHaveAttribute('aria-busy','false');await expect(page.locator('.dock-switch')).toBeEnabled();await shot(page,`${browserName}-switch-ready`);const before=await saved(page);await page.locator('.dock-switch').click();await expect(page.locator('#zone-stage')).toHaveAttribute('aria-busy','false');const after=await saved(page);expect(after.run.combatSnapshot.switchCount).toBe(before.run.combatSnapshot.switchCount+1);expect(after.run.combatSnapshot.slots).not.toEqual(before.run.combatSnapshot.slots);await page.reload();expect(JSON.stringify(await saved(page))).toBe(JSON.stringify(after));
+});
+
+test('a real skill opens a usable switch and saves it once',async({page,browserName})=>{
+ // Even split, save install plus skill/switch animations run close to the 30s budget
+ // under parallel CI load, so this half gets the slow() budget instead of fixme.
+ test.slow();
+ const next=fixture();next.party[0].proficiency=50;next.save.profile.proficiencyMap[next.party[0].weaponType]=50;next.combat!.enemy.hp=next.combat!.enemy.maxHp;await install(page,next);await expect(page.locator('[data-quick-cast]').first()).toBeVisible();await page.locator('[data-quick-cast]').first().click();await expect(page.locator('#zone-stage')).toHaveAttribute('aria-busy','false');await expect(page.locator('.dock-switch')).toBeEnabled();await shot(page,`${browserName}-switch-ready`);const before=await saved(page);await page.locator('.dock-switch').click();await expect(page.locator('#zone-stage')).toHaveAttribute('aria-busy','false');const after=await saved(page);expect(after.run.combatSnapshot.switchCount).toBe(before.run.combatSnapshot.switchCount+1);expect(after.run.combatSnapshot.slots).not.toEqual(before.run.combatSnapshot.slots);await page.reload();expect(JSON.stringify(await saved(page))).toBe(JSON.stringify(after));
 });
 
 for(const target of ['SELF','ALLY'] as const)test(`parry ${target} uses resolved targets and matches the headless save`,async({page,browserName})=>{

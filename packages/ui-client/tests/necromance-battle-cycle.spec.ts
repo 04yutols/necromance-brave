@@ -128,8 +128,7 @@ test('the normal field reports the confirmed target and amount of a guarded hit'
   expect(reaction.notice).toContain(`防護で ${prevented} 軽減`);
   await writeFile(info.outputPath('guarded-contact.json'), JSON.stringify({reaction, prevented, hit:hit.payload}, null, 2) + '\n');
 });
-// fixme台帳 (2026-12-13): 実UI見切れ確認済み。320x568で cycle-presentation.css:831 の --ally-feet(残36px) に対し .nc-actor-status(44.4px) が約8.4pxはみ出し、HP/SP数値下端が物理的に見切れる（button[data-arena-target] ratio 0.911）。本体CSS修正が必要。
-test.fixme('normal battle keeps explicit ally targeting and an optional order on the same field',async({page},info)=>{
+test('normal battle keeps explicit ally targeting and an optional order on the same field',async({page},info)=>{
   test.setTimeout(120000);
   await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;
@@ -217,8 +216,7 @@ test('defeat returns to base with recovery and permits a new attempt without gra
   expect((await stored(page)).combat!.encounterId).not.toBe(down.combat!.encounterId);
   await proof(page,info,{defeatedRevision:revision,healedRevision:down.revision,noRewardGranted:true});
 });
-// fixme台帳 (2026-12-13): 実UI見切れ確認済み。320x568で cycle-presentation.css:850 の --ally-feet(clamp下限87cqh=残36.5px) に対し .nc-actor-status(44.6px) が約8.1pxはみ出し、4体全てのSP数値下端が物理的に見切れる（unit ratio 0.931 / status ratio 0.819）。本体CSS修正が必要。
-test.fixme('the portrait field keeps all three acquired undead visible with the live commands', async ({page}, info) => {
+test('the portrait field keeps all three acquired undead visible with the live commands', async ({page}, info) => {
   test.setTimeout(150000);
   await start(page,320,568);
   for (let slot = 0; slot < 3; slot++) {

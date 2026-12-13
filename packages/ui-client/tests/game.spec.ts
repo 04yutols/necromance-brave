@@ -123,6 +123,10 @@ test('earned XP and its floor cap are visible and survive IndexedDB reload', asy
   await page.reload(); await expect(page.locator('.experience')).toHaveText('XP 75 / 100 ・ Lv上限 8');
 });
 for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, effect: '凍結' }]) test(`chest choice and ${effect} survive reload without duplicate loot or a frozen UI`, async ({ page }) => {
+  // Seed search plus four IndexedDB reloads is inherently long; under parallel CI load it
+  // exceeded the default 30s test timeout while passing locally. slow() triples the budget
+  // for this test only, without weakening assertions or hiding it behind fixme.
+  test.slow();
   let fixture: { save: ReturnType<typeof createGameSave>; nextLane: number } | undefined;
   for (let seed = 0; seed < 200; seed++) {
     const rows = CardinalDungeonDAGGenerator.generate(floor, 'SPOT_02_FIELD', seed);
@@ -140,12 +144,12 @@ for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, e
   expect(fixture).toBeDefined();
   await page.goto('/');
   await page.evaluate(async save => {
-    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
+    const db = await new Promise<IDBDatabase>((resolve, reject) => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); r.onblocked = () => reject(new Error('IndexedDB open blocked')); });
     await new Promise<void>((resolve, reject) => { const t = db.transaction('save', 'readwrite'); t.objectStore('save').put(save, 'current'); t.objectStore('save').delete('local-meta'); t.objectStore('save').delete('local-backups'); t.oncomplete = () => resolve(); t.onerror = () => reject(t.error); }); db.close();
   }, fixture!.save);
   const read = () => page.evaluate(async () => {
-    const db = await new Promise<IDBDatabase>(resolve => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); });
-    try { return await new Promise<any>(resolve => { const r = db.transaction('save').objectStore('save').get('current'); r.onsuccess = () => resolve(r.result); }); } finally { db.close(); }
+    const db = await new Promise<IDBDatabase>((resolve, reject) => { const r = indexedDB.open('necromance-brave', 1); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); r.onblocked = () => reject(new Error('IndexedDB open blocked')); });
+    try { return await new Promise<any>((resolve, reject) => { const r = db.transaction('save').objectStore('save').get('current'); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); }); } finally { db.close(); }
   });
   await page.reload(); await expect(page.getByRole('heading', { name: '封印された宝箱', exact: true })).toBeVisible();
   expect((await read()).run.unappraisedLoot).toHaveLength(0);
