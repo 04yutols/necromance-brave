@@ -828,7 +828,7 @@
 #nb-opening [data-live-battle] .nc-arena-allies {
   position:absolute;
   /* Keep space for the status plates on short viewports and in open sheets. */
-  --ally-feet:min(90cqh, calc(100cqh - 2.25rem));
+  --ally-feet:min(90cqh, calc(100cqh - 3rem));
   inset:calc(var(--ally-feet) - 33cqh) 2% auto;
   display:flex;
   justify-content:space-evenly;
@@ -847,7 +847,7 @@
 #nb-opening [data-live-battle] .nc-arena-allies[data-party-size="1"] { inset-inline-end:24%; }
 #nb-opening [data-live-battle] :is([data-boss-arena] .nc-arena-allies, .nc-arena-allies[data-party-size="4"]) {
   /* Anchor the art above the status band independently of text wrapping. */
-  --ally-feet:clamp(87cqh, calc(100cqh - 2.75rem), 90cqh);
+  --ally-feet:min(90cqh, calc(100cqh - 3rem));
 }
 #nb-opening [data-live-battle] .nb-tableau :is([data-boss-arena] .nc-arena-allies, .nc-arena-allies[data-party-size="4"]) .nb-unit {
   align-self:flex-start;

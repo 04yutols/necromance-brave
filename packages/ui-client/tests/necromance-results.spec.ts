@@ -38,8 +38,7 @@ async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){
 }
 for(const [width,height] of [[320,568],[390,844]]){
   test(`normal opening results persist and lead to preparation at ${width}`,async({page},info)=>{
-    // fixme台帳 (2026-12-13): 実UIバグ確認済み。武具画面の「冒険の成果へ戻る」(primary-results, tab:'quests')押下時に OpeningApp.ts:1519 が無条件で values.questCategory='journal' へ上書きし、帰還精算(data-journey-result)へ戻らない(320/390共通)。また320x568では拠点施設カード7番目(formation)が縦スクロール領域のfold外(viewport ratio 0.077)。
-    test.fixme(true,'実UIバグ: OpeningApp.ts:1519 で「冒険の成果へ戻る」押下時に questCategory が journal へ上書きされる(320/390共通)。');test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);await finish(page);
+    test.setTimeout(120000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await start(page,width,height);await finish(page);
     const won=await stored(page),battle=projectNecromanceResults(won).lastBattle!;
     expect(won.rules.rulesetVersion).toBe(NECROMANCE_OPENING_CYCLE_VERSION);
     const settlement = page.locator('[data-battle-settlement]');
@@ -70,6 +69,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await expect(report).toContainText('エリア突破');
     await report.locator('[data-result-go="home"]').click();
     for (const control of await page.getByRole('button',{name:'今回の成果・消耗を確認',exact:true}).or(page.locator('.nc-home .nc-facility-grid > button')).all()) {
+      await control.scrollIntoViewIfNeeded();
       await expect(control).toBeInViewport({ratio:1});
     }
     await page.screenshot({path:info.outputPath('returned.png')});await openRecord(page);

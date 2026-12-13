@@ -1517,7 +1517,7 @@ root.addEventListener('click', event => {
         delete values.prepReturnToResult;
       }
       if (tab === 'quests' && previousTab !== 'quests') {
-        values.questCategory = 'journal';
+        values.questCategory = target.dataset.primaryAction === 'primary-results' ? 'results' : 'journal';
         delete values.selectedRequestId;
       }
       if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
