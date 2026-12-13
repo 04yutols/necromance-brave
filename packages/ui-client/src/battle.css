@@ -205,7 +205,8 @@
 .enemy-info{top:-3px;right:-3px}
 .battle-screen[data-caster="true"] .battle-enemy{min-height:82px}
 .battle-screen[data-boss="true"] .battle-enemy{min-height:90px}
-.battle-party,.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party,.battle-screen[data-targets="true"] .battle-party{left:var(--battle-edge);right:var(--battle-edge);bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 56px);width:auto;display:flex;flex-direction:row;gap:7px}
+.battle-party,.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party{left:var(--battle-edge);right:var(--battle-edge);bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 56px);width:auto;display:flex;flex-direction:row;gap:7px}
+.battle-screen[data-targets="true"] .battle-party{bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 64px)}
 .battle-party .actor-card{flex:1;min-width:0;min-height:40px;padding:3px 0 4px 5px}
 .battle-party .ally-name{font-size:11px}
 .battle-party .party-hp{font-size:13px}
@@ -287,6 +288,7 @@
  .battle-enemy{top:74px;padding-bottom:3px}
  .battle-screen:is([data-boss="true"],[data-caster="true"]) .break-vitals{margin-top:1px}
  .boss-telegraph{margin-top:3px;padding-top:2px;gap:1px}
- .battle-party,.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party,.battle-screen[data-targets="true"] .battle-party{bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 50px)}
+ .battle-party,.battle-screen:is([data-boss="true"],[data-caster="true"]) .battle-party{bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 50px)}
+ .battle-screen[data-targets="true"] .battle-party{bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 60px)}
  .battle-party .progress-track{margin-top:4px}
 }

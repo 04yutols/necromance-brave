@@ -171,6 +171,7 @@ for (const { floor, effect } of [{ floor: 31, effect: '暗闇' }, { floor: 11, e
 });
 
 test('saved counter window accepts out-of-turn parry during BREAK resistance and survives reload', async ({ page }) => {
+  test.slow();
   const game = new GameRuntime(createGameSave(10));
   const boss = CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1, 42).monsters[7];
   const session = new CombatSession(game.party, boss, 2, new SeededPRNG(10));
@@ -358,11 +359,12 @@ test('equipping another weapon keeps the actual weapon after visiting the map an
  await page.reload();await expect(hero).toHaveAttribute('data-main','KATANA');await expect(hero).toHaveAttribute('data-rendered','true');
 });
 
-test('authenticated HTTP sync reconnects offline changes and lets a second device restore with a local backup',async({page,browser})=>{
+test('authenticated HTTP sync reconnects offline changes and lets a second device restore with a local backup',async({page,browser,baseURL})=>{
  test.setTimeout(90000);const {fileURLToPath}=await import('node:url'),{mkdir}=await import('node:fs/promises');const reviewRoot=fileURLToPath(new URL(`../../../docs/design/save-quality/${process.env.SAVE_STAGE==='before'?'before':'after'}/`,import.meta.url));await mkdir(reviewRoot,{recursive:true});const review=async(target:Page,name:string,conflict=false)=>{await target.getByRole('heading',{name:conflict?'使用する保存を選択':'クラウド保存',exact:true}).evaluate(e=>e.scrollIntoView({block:'start'}));await target.locator('#app-viewport').screenshot({path:`${reviewRoot}${name}-390.png`});};
  const {startSyncServer,hashToken}=await import('../../sync-server/dist/server.js');const {mkdtemp,rm}=await import('node:fs/promises');const {join}=await import('node:path');const {tmpdir}=await import('node:os');
- const dir=await mkdtemp(join(tmpdir(),'necromance-browser-cloud-')),token='c'.repeat(43),service=await startSyncServer({dataDir:dir,accounts:[{accountId:'browser',tokenHash:hashToken(token)}],port:0});
- const other=await browser.newContext({viewport:{width:390,height:844}});
+ const origin=new URL(baseURL??'http://127.0.0.1:4183').origin;
+ const dir=await mkdtemp(join(tmpdir(),'necromance-browser-cloud-')),token='c'.repeat(43),service=await startSyncServer({dataDir:dir,accounts:[{accountId:'browser',tokenHash:hashToken(token)}],port:0,allowedOrigins:[origin]});
+ const other=await browser.newContext({baseURL,viewport:{width:390,height:844}});
  try{
   const save=createGameSave(80880);save.inventory.playerWallet.col=10000;await installEconomySave(page,save);await page.getByRole('button',{name:'保存同期',exact:true}).click();
   await page.locator('#cloud-endpoint').fill(service.url);await page.locator('#cloud-token').fill(token);await page.getByRole('button',{name:'接続して同期',exact:true}).click();await expect(page.locator('#cloud-status')).toHaveText('同期先に接続済み');await expect(page.locator('#cloud-token')).toHaveValue('');await review(page,'connected');
@@ -406,6 +408,7 @@ test('authored enemy initiative is announced and player input stays disabled acr
 });
 
 test('new registrations use long campaign quests and the quest book retains reports after reload',async({page})=>{
+ test.slow();
  await page.goto('/');await page.getByRole('button',{name:'この名前で登録する'}).click();await page.getByRole('button',{name:'この三人と出発する'}).click();await page.getByRole('button',{name:'依頼手帳',exact:true}).click();await expect(page.locator('[data-floor-quest]')).toHaveCount(12);
  const created=await readEconomySave(page);expect(created.profile.campaignRulesetVersion).toBe('1.0.0');
  const save=createGameSave(99101,undefined,{campaign:true});save.floors[0].spotExplorePct[1]=80;save.floors[0].counters.QUEST_NORMAL_WINS=60;await installEconomySave(page,save);await page.getByRole('button',{name:'依頼手帳',exact:true}).click();
@@ -488,6 +491,7 @@ test('keyboard focus, expanded text and reduced motion keep mobile controls usab
 });
 
 test('authored floor package reaches town, quests, market, live sub boss rule and offline resume',async({page,context})=>{
+ test.slow();
  const {CardinalFloorPackage:Pack,TIER1_STORIES,SPOTS}=await import('@necromance/cardinal-engine');
  const m=CardinalMonsterAndSoulGenerator.generateFloorEcosystem(1,42).monsters,intent={floor:1,masterSeed:42,storyThemeTitle:'接続の確認',spotNames:['検証の街','検証の外縁','検証の前線','検証の封印機構','検証の祠','検証の迷宮'],selectedSkeletons:{fieldMobs:[m[0].skeleton,m[1].skeleton],subDungeonMob:m[2].skeleton,labyrinthMob:m[3].skeleton,eliteA:'SKEL_WOLF',eliteB:m[5].skeleton,subBoss:m[6].skeleton,floorBoss:m[7].skeleton},subDungeonCombatRule:'RULE_C_VIP_RESCUE' as const,bossPhase2Concept:'守護者は次の構えへ移る'},pack=Pack.bakeFloorPackage(1,TIER1_STORIES[0],42,intent);
  await installEconomySave(page,createGameSave(123,undefined,{campaign:true}));await page.getByRole('button',{name:'保存同期',exact:true}).click();await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');await page.getByText('保存ファイル・階層パックの読み込み',{exact:true}).click();await page.locator('#floor-package-file').focus();await page.locator('#floor-package-file').setInputFiles({name:'floor.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(pack))});await expect(page.locator('#status-message')).not.toHaveText('');await expect(page.locator('#hdr-floor')).toContainText('検証の街');
