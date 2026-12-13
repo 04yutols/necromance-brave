@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
-import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_STAGE2_VERSION,NECROMANCE_OPENING_CYCLE_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
+import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_STAGE2_VERSION,NECROMANCE_OPENING_CYCLE_VERSION,NECROMANCE_LATEST_EXECUTION_VERSION,NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
 import type {NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {decodeNecromanceSave,encodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,NECROMANCE_DATABASE,projectNecromanceResults,necromanceEquipmentUpgrade} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
@@ -765,5 +765,151 @@ test('stage2 gear shows percentage passives, clears equip flash subtitle, caps u
   await expect(page.locator('[data-gear-slot="WEAPON"]')).toBeVisible();
   await expect(gearCard(page, boughtItem.id)).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-run="equip-item"]')).toBeEnabled();
+  expect(errors).toEqual([]);
+});
+
+test('latest version supports tactics condition editing, battle bias persistence, skill names in cues, and equipment unlock through equip', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+
+  let save = createNecromanceGame({ worldId: 'LATEST_FLOW_CHECK', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  const send = (operation: Operation) => {
+    const seq = (save.receipts.byProducer.LATEST_UI_FIXTURE?.highWater ?? 0) + 1;
+    save = applyNecromanceCommand(save, {
+      producerId: 'LATEST_UI_FIXTURE',
+      actionSeq: seq,
+      commandId: 'LATEST_UI_FIXTURE_' + seq,
+      expectedRevision: save.revision,
+      operation,
+    }).save;
+  };
+  const winCombat = (preferAcquire = false) => {
+    let steps = 0;
+    for (; steps < 200 && save.combat && save.combat.phase !== 'SETTLED'; steps++) {
+      if (save.combat.phase === 'AUTO_PENDING') {
+        send({ kind: 'ADVANCE' });
+      } else {
+        const enemy = save.combat.participants.find(p => p.role === 'ENEMY')!;
+        const heroRes = save.inventory.resourcesByOwner[save.identity.protagonistId];
+        const loadout = save.progression.training?.loadout;
+        const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
+        const abilityId = save.combat.control?.enemyIntent && equipped.includes('NRA_HERO_BREAK') && heroRes.sp >= 15
+          ? 'NRA_HERO_BREAK' : 'NRA_HERO_ATTACK';
+        send({ kind: 'ACT_TACTICAL', abilityId, targetId: enemy.id, directive: null, policyChanges: {} });
+      }
+    }
+    if (steps > 0) expect(save.combat?.outcome).toBe('VICTORY');
+    for (const opp of save.ownership.opportunities.filter(o => o.choice === null)) {
+      const canAcquire = preferAcquire && save.ownership.ownedIds.length === 0;
+      send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: canAcquire ? 'ACQUIRE' : 'MATERIAL' });
+    }
+  };
+
+  // Clear Collapsed Road on the latest version via canonical sorties (acquiring a wolf and unlocking campaign edition).
+  send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winCombat(true);
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  winCombat();
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  const wolfId = save.ownership.ownedIds[0];
+  expect(wolfId).toBeTruthy();
+  send({ kind: 'PREPARE', deployedIds: [wolfId], core: 'DOMINION' });
+
+  send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winCombat();
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+  winCombat();
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  for (let i = 0; i < 3; i++) {
+    send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    winCombat();
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+    winCombat();
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  }
+
+  send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winCombat();
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  winCombat();
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+  winCombat();
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  expect(save.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
+  expect(save.inventory.equipment?.items).toHaveLength(5);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await inject(page, decodeNecromanceSave(encodeNecromanceSave(save)));
+
+  // 1. Tactics condition editing: offensive skill has ALWAYS only; switching to guard exposes 2 options and saves.
+  await page.locator('nav [data-tab="roster"]').click();
+  await page.locator('[data-tab="tactics"]').click();
+  const skillSelect = page.locator(`[data-select="tacticRow-${wolfId}-0-skill"]`);
+  const condSelect = page.locator(`[data-select="tacticRow-${wolfId}-0-condition"]`);
+  await expect(condSelect.locator('option')).toHaveText(['いつも']);
+  await skillSelect.selectOption('NRA_UNDEAD_GUARD');
+  await expect(condSelect.locator('option')).toHaveText(['いつも', '自分のHPが半分以下のとき']);
+  await condSelect.selectOption('SELF_HALF_HP');
+  await click(page, '[data-run="tactic-edit-0"]');
+  expect((await stored(page)).actors.undeadById[wolfId].tactics).toEqual([
+    { abilityId: 'NRA_UNDEAD_GUARD', condition: 'SELF_HALF_HP' },
+  ]);
+  await click(page, '[data-run="tactic-reset"]');
+  expect((await stored(page)).actors.undeadById[wolfId].tactics).toEqual([
+    { abilityId: 'NRA_PURSUIT', condition: 'ALWAYS' },
+  ]);
+
+  // 2. Equipment unlock on latest version (where inventory.equipment already exists) shows notice, silhouette, shop buy and equip.
+  await page.locator('nav [data-tab="home"]').click();
+  await openFacility(page, 'equipment');
+  await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
+  await click(page, '[data-run="enable-equipment"]');
+  const unlocked = await stored(page);
+  expect(unlocked.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  await expect(page.locator('.no-notice')).toContainText('切替前の保存を保管し、武具・鍛冶を利用できるようにしました。');
+  await expect(page.locator('[data-gear-screen-mode="equip"][data-gear-screen-view="silhouette"]')).toBeVisible();
+  await gearMode(page, 'shop').click();
+  await click(page, '[data-run="buy-item-EXECUTIONER"]');
+  const afterBuy = await stored(page);
+  const bought = afterBuy.inventory.equipment!.items.at(-1)!;
+  await page.locator(`[data-gear-goto-equip="${bought.id}"][data-gear-goto-slot="WEAPON"]`).click();
+  await expect(page.locator('[data-gear-screen-mode="equip"][data-gear-screen-view="slot"]')).toBeVisible();
+  await click(page, '[data-run="equip-item"]');
+  const afterEquip = await stored(page);
+  expect(afterEquip.inventory.equipment!.equipped.WEAPON).toBe(bought.id);
+  await expect(page.locator('[data-gear-screen-view="silhouette"]')).toBeVisible();
+
+  // 3. Battle tactic bias persists across reload, and hit cues include skill names.
+  await page.locator('nav [data-tab="explore"]').click();
+  await route(page, 'D1_ENTRY');
+  await route(page, 'board-wolf');
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  await page.locator('[data-battle-panel="directive"]').click();
+  await click(page, '[data-command="tactic-bias-OFFENSE"]');
+  expect((await stored(page)).combat!.control!.tacticBias).toBe('OFFENSE');
+  await expect(page.locator('[data-command="tactic-bias-OFFENSE"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  expect((await stored(page)).combat!.control!.tacticBias).toBe('OFFENSE');
+  await page.locator('[data-battle-panel="directive"]').click();
+  await expect(page.locator('[data-command="tactic-bias-OFFENSE"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-battle-close]').click();
+  await click(page, '[data-command="NRA_HERO_ATTACK"]');
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  await expect(page.locator('[data-cue-id]').first()).toContainText(/（(武器攻撃|骨牙の追撃|死霊の一撃|敵の攻撃|強撃|呪詛)）/);
   expect(errors).toEqual([]);
 });
