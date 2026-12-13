@@ -1,0 +1,49 @@
+{
+  "id": "NBQ_RTR05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "翻らない軍旗の並木",
+  "areaId": "RTR_BANNER_AVENUE",
+  "areaBoardVersion": "NB-AREA-BOARD-RTR05-1.0.0",
+  "recommendedLevel": 13,
+  "requires": {
+    "previousRequest": "NBQ_RTR04_ELITE_HUNT_1",
+    "minSortie": 2
+  },
+  "entryFrom": "rtr05_crossing",
+  "tileId": "rtr05_side_banner",
+  "tile": {
+    "label": "揺れる旗の下",
+    "siteId": "D1_ENTRY",
+    "row": 4,
+    "x": 55,
+    "next": [
+      "rtr05_side_cache"
+    ]
+  },
+  "treasureTileId": "rtr05_side_cache",
+  "treasureTile": {
+    "label": "旗の下の埋蔵箱",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 40,
+    "next": [
+      "rtr05_exit"
+    ]
+  },
+  "supply": {
+    "item": "MEDICINE",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "旗の交差路の奥に、風のない日にだけ揺れる旗があるらしい。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "揺れる旗の下に埋められた携行薬を回収した。"
+  },
+  "rewardXp": 80,
+  "brief": "軍旗の並木の奥で、揺れる旗の下に埋められた携行薬を回収する。",
+  "objectiveText": "旗の交差路から揺れる旗の下へ入り、埋蔵箱の携行薬を回収する。",
+  "completionText": "旗の下の携行薬を回収し、調査を終えた。"
+}

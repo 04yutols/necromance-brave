@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CardinalProgressionRules,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION,
   NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
@@ -13,6 +16,7 @@ import {
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_LATEST_EXECUTION_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_OPENING_RTR_QUESTS_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
@@ -31,6 +35,8 @@ import {
   openingBalanceRustedTriumphalRoadArea01TuningDefinition,
   openingBalanceRustedTriumphalRoadFullRegionDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
+  openingBalanceRtrQuestsDefinition,
+  openingBalanceRtrQuestsFullDefinition,
 } from '@necromance/cardinal-engine';
 import {
   abilityUnavailable,
@@ -228,13 +234,14 @@ function refillTestPartyResources(save: NecromanceSave) {
   }
 }
 
-test('new save flow, version upgrade chain, and equipment unlock work on 1.25.0 / 1.29.0 / 1.18.0 and 1.23.0 / 1.27.0 / 1.16.0', () => {
+test('new save flow, version upgrade chain, and equipment unlock work on 1.26.0 / 1.30.0 / 1.19.0 and 1.23.0 / 1.27.0 / 1.16.0', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION);
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  // Automatically transitioned to campaign 1.29.0 after NBO_RETURN
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION);
-  // Upgrade to equipment 1.18.0 (same flow as UI enable-equipment button)
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION });
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION);
+  // Automatically transitioned to campaign 1.30.0 after NBO_RETURN
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
+  // Upgrade to equipment 1.19.0 (same flow as UI enable-equipment button)
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -1029,5 +1036,229 @@ test('RTR_QUESTS stage 1: legitimate-history replay (old version route -> migrat
     Object.keys(r.s.progression.rewards).filter(id => id.startsWith('N_request_reward_')).length,
     1,
     'Q8 completion XP reward granted exactly once',
+  );
+});
+
+test('RTR_QUESTS stage 1 saves migrate to RTR_QUESTS_FULL at base on all three lineages', () => {
+  // Opening lineage: 1.25.0 -> 1.26.0 at B0, balance 1.12.0 values apply.
+  const rSupply = makeRunner(createNecromanceGame({ worldId: 'RTR_FULL_UPG_SUPPLY', seed: 7, rulesetVersion: NECROMANCE_OPENING_RTR_QUESTS_VERSION }));
+  assert.equal(
+    openingEncounterCombatRules(rSupply.s, 'ENC_RTR01_BOSS')?.finalHpBps,
+    openingBalanceRtrQuestsDefinition.bossHpBps.ENC_RTR01_BOSS,
+  );
+  rSupply.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rSupply.s.rules.rulesetVersion, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION);
+  assert.equal(
+    openingEncounterCombatRules(rSupply.s, 'ENC_RTR01_BOSS')?.finalHpBps,
+    openingBalanceRtrQuestsFullDefinition.bossHpBps.ENC_RTR01_BOSS,
+  );
+  assert.deepEqual(decodeNecromanceSave(rSupply.s), rSupply.s);
+  // Downgrade back to stage 1 is rejected.
+  assert.throws(
+    () => rSupply.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_RTR_QUESTS_VERSION }),
+    /UNSUPPORTED_UPGRADE/,
+  );
+
+  // Campaign lineage: opening 1.25.0 connects to campaign 1.29.0, then 1.30.0, then equipment 1.19.0.
+  const rCamp = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_VERSION, 'RTR_FULL_UPG_CAMP');
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION);
+  rCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
+  rCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  assert.ok(rCamp.s.inventory.equipment);
+  assert.deepEqual(decodeNecromanceSave(rCamp.s), rCamp.s);
+
+  // Equipment lineage: 1.18.0 -> 1.19.0 at B0.
+  const rEquip = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_VERSION, 'RTR_FULL_UPG_EQUIP');
+  rEquip.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION });
+  assert.equal(rEquip.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION);
+  rEquip.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  assert.equal(rEquip.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  assert.ok(rEquip.s.inventory.equipment);
+  assert.deepEqual(decodeNecromanceSave(rEquip.s), rEquip.s);
+});
+
+test('RTR_QUESTS_FULL: Q8-Q13 chain visibility, stage 1 version hides Q9-Q13', () => {
+  const chainIds = [
+    'NBQ_RTR01_SIDEPATH_1',
+    'NBQ_RTR02_ELITE_HUNT_1',
+    'NBQ_RTR03_SIDEPATH_1',
+    'NBQ_RTR04_ELITE_HUNT_1',
+    'NBQ_RTR05_SIDEPATH_1',
+    'NBQ_RTR06_ELITE_HUNT_1',
+  ];
+  const completeQuest = (save: NecromanceSave, requestId: string) => {
+    const seq = save.events.nextSeq++;
+    save.events.outbox.push({
+      eventId: `test-quest-completed-${seq}`,
+      seq,
+      causeCommandId: 'test-quest-complete',
+      kind: 'OPENING_REQUEST_COMPLETED',
+      payload: { requestId, ownerId: save.identity.protagonistId },
+      encounterCount: null,
+    });
+  };
+
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, 'RTR_Q13_CHAIN');
+  r.s = grantFallenCapitalClear(r.s);
+  const visible = () => getNecromanceOpeningRequests(r.s).filter(q => chainIds.includes(q.id));
+  // Only Q8 is visible (locked until area 01 clear); Q9-Q13 stay hidden
+  // until their previous quest completes, and Q8's chain link names Q9.
+  assert.deepEqual(visible().map(q => q.id), [chainIds[0]]);
+  assert.equal(visible()[0]?.status, 'LOCKED');
+  assert.equal(visible()[0]?.chain?.next?.id, chainIds[1]);
+
+  // Completing each quest reveals exactly the next one. Hunts (Q9/Q11/Q13)
+  // have no minSortie, so they are available immediately; sidepaths
+  // (Q10/Q12) stay locked until the second sortie of their area.
+  const expectedAfterComplete = ['AVAILABLE', 'LOCKED', 'AVAILABLE', 'LOCKED', 'AVAILABLE'];
+  for (let i = 0; i < chainIds.length - 1; i++) {
+    completeQuest(r.s, chainIds[i]);
+    const next = visible().find(q => q.id === chainIds[i + 1]);
+    assert.ok(next, `${chainIds[i + 1]} visible after completing ${chainIds[i]}`);
+    assert.equal(next.status, expectedAfterComplete[i], chainIds[i + 1]);
+    assert.equal(next.chain?.previous?.id, chainIds[i]);
+    if (i + 2 < chainIds.length) {
+      assert.equal(visible().some(q => q.id === chainIds[i + 2]), false, `${chainIds[i + 2]} still hidden`);
+    }
+  }
+  completeQuest(r.s, chainIds[5]);
+  assert.deepEqual(
+    visible().map(q => q.status),
+    ['COMPLETED', 'COMPLETED', 'COMPLETED', 'COMPLETED', 'COMPLETED', 'COMPLETED'],
+  );
+
+  // Stage 1 version set only ever exposes Q8, even with Q8 completed.
+  const rOld = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_VERSION, 'RTR_Q13_CHAIN_OLD');
+  rOld.s = grantFallenCapitalClear(rOld.s);
+  completeQuest(rOld.s, chainIds[0]);
+  assert.deepEqual(
+    getNecromanceOpeningRequests(rOld.s).filter(q => chainIds.includes(q.id)).map(q => q.id),
+    [chainIds[0]],
+  );
+  assert.throws(
+    () => rOld.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: chainIds[1] }),
+    /OPENING_REQUEST_UNAVAILABLE/,
+  );
+});
+
+test('RTR_QUESTS_FULL: Q8-Q13 official-command playthrough, one-time rewards, no re-obtain on re-sortie', () => {
+  // Boosted fixture party (capital clear granted directly, as in the Q8
+  // lifecycle test) so boss/hunt fights are deterministic; every quest step
+  // itself goes through official commands: accept at base, walk the overlaid
+  // board, complete, return, and re-sortie to confirm nothing re-grants.
+  // Save encode/decode replay of a legitimate history is covered by the
+  // stage 1 replay test and the stage1 -> full migration test above.
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, 'RTR_Q13_PLAY');
+  r.s = boostHeroForTest(grantFallenCapitalClear(r.s), 15);
+  const step = (tileId: string) => {
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+    r.winCombat();
+  };
+  const walk = (areaId: string, tiles: readonly string[]) => {
+    refillTestPartyResources(r.s);
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId });
+    for (const tileId of tiles) step(tileId);
+  };
+  const status = (id: string) => getNecromanceOpeningRequests(r.s).find(q => q.id === id)?.status;
+  const completedCount = (id: string) =>
+    r.s.events.outbox.filter(e => e.kind === 'OPENING_REQUEST_COMPLETED' && e.payload.requestId === id).length;
+  const requestRewardCount = () =>
+    Object.keys(r.s.progression.rewards).filter(id => id.startsWith('N_request_reward_')).length;
+  const supplyCount = (tileId: string) =>
+    r.s.events.outbox.filter(e => e.kind === 'OPENING_BOARD_SUPPLY_FOUND' && e.payload.tileId === tileId).length;
+
+  const quests = [
+    {
+      id: 'NBQ_RTR01_SIDEPATH_1', areaId: 'RTR_MILITARY_ROAD_ENTRANCE',
+      clear: ['rtr01_milepost', 'rtr01_vanguard', 'rtr01_banner_post', 'rtr01_armored_lane', 'rtr01_milestone_tally', 'rtr01_gate_approach', 'rtr01_boss', 'rtr01_exit'],
+      quest: ['rtr01_milepost', 'rtr01_wagon_side', 'rtr01_side_messenger', 'rtr01_side_dispatch', 'rtr01_exit'],
+      questTiles: ['rtr01_side_messenger', 'rtr01_side_dispatch'], supplyTile: 'rtr01_side_dispatch',
+    },
+    {
+      id: 'NBQ_RTR02_ELITE_HUNT_1', areaId: 'RTR_SUPPLY_DEPOT_RUINS',
+      clear: ['rtr02_cart_yard', 'rtr02_slime_lane', 'rtr02_quartermaster_desk', 'rtr02_wolf_pens', 'rtr02_storehouse_door', 'rtr02_boss', 'rtr02_exit'],
+      quest: ['rtr02_cart_yard', 'rtr02_slime_lane', 'rtr02_quartermaster_desk', 'rtr02_wolf_pens', 'rtr02_storehouse_door', 'rtr02_quest_storeroom', 'rtr02_exit'],
+      questTiles: ['rtr02_quest_storeroom'], supplyTile: null,
+    },
+    {
+      id: 'NBQ_RTR03_SIDEPATH_1', areaId: 'RTR_RUSTED_TRAINING_GROUND',
+      clear: ['rtr03_archway', 'rtr03_vanguard_drill', 'rtr03_drill_board', 'rtr03_armor_square', 'rtr03_sparring_ring', 'rtr03_review_stand', 'rtr03_boss', 'rtr03_exit'],
+      quest: ['rtr03_archway', 'rtr03_vanguard_drill', 'rtr03_drill_board', 'rtr03_side_command', 'rtr03_side_tally', 'rtr03_exit'],
+      questTiles: ['rtr03_side_command', 'rtr03_side_tally'], supplyTile: 'rtr03_side_tally',
+    },
+    {
+      id: 'NBQ_RTR04_ELITE_HUNT_1', areaId: 'RTR_SIEGE_ENGINE_HILL',
+      clear: null, // two-sortie clue route below
+      quest: ['rtr04_hill_foot', 'rtr04_ramp_armor', 'rtr04_fork_boulder', 'rtr04_west_trench', 'rtr04_catapult_frame', 'rtr04_upper_earthwork', 'rtr04_quest_test_range', 'rtr04_exit'],
+      questTiles: ['rtr04_quest_test_range'], supplyTile: null,
+    },
+    {
+      id: 'NBQ_RTR05_SIDEPATH_1', areaId: 'RTR_BANNER_AVENUE',
+      clear: ['rtr05_avenue', 'rtr05_wisp', 'rtr05_crossing', 'rtr05_skeleton', 'rtr05_order', 'rtr05_roster', 'rtr05_boss', 'rtr05_exit'],
+      quest: ['rtr05_avenue', 'rtr05_wisp', 'rtr05_crossing', 'rtr05_side_banner', 'rtr05_side_cache', 'rtr05_exit'],
+      questTiles: ['rtr05_side_banner', 'rtr05_side_cache'], supplyTile: 'rtr05_side_cache',
+    },
+    {
+      id: 'NBQ_RTR06_ELITE_HUNT_1', areaId: 'RTR_TRIUMPHAL_GATE_FORECOURT',
+      clear: ['rtr06_plaza', 'rtr06_shell', 'rtr06_fountain', 'rtr06_wisp', 'rtr06_roll', 'rtr06_hinge', 'rtr06_boss', 'rtr06_exit'],
+      quest: ['rtr06_plaza', 'rtr06_shell', 'rtr06_fountain', 'rtr06_wisp', 'rtr06_roll', 'rtr06_hinge', 'rtr06_quest_shell_nest', 'rtr06_exit'],
+      questTiles: ['rtr06_quest_shell_nest'], supplyTile: null,
+    },
+  ] as const;
+
+  for (const quest of quests) {
+    if (quest.clear) {
+      walk(quest.areaId, quest.clear);
+    } else {
+      walk(quest.areaId, ['rtr04_hill_foot', 'rtr04_ramp_armor', 'rtr04_fork_boulder', 'rtr04_west_trench', 'rtr04_catapult_frame', 'rtr04_upper_earthwork', 'rtr04_exit']);
+      walk(quest.areaId, ['rtr04_hill_foot', 'rtr04_ramp_armor', 'rtr04_fork_boulder', 'rtr04_east_crag', 'rtr04_ballista_ridge', 'rtr04_ridge_guard', 'rtr04_upper_earthwork', 'rtr04_boss', 'rtr04_exit']);
+    }
+    assert.equal(status(quest.id), 'AVAILABLE', `${quest.id} available after area clear and return`);
+    const rewardsBefore = requestRewardCount();
+    r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: quest.id });
+    assert.equal(status(quest.id), 'ACCEPTED', quest.id);
+    walk(quest.areaId, quest.quest);
+    assert.equal(status(quest.id), 'COMPLETED', quest.id);
+    assert.equal(completedCount(quest.id), 1, `${quest.id} completed exactly once`);
+    assert.equal(requestRewardCount(), rewardsBefore + 1, `${quest.id} completion XP granted exactly once`);
+    if (quest.supplyTile) assert.equal(supplyCount(quest.supplyTile), 1, `${quest.id} supply granted exactly once`);
+    assert.throws(
+      () => r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: quest.id }),
+      /OPENING_REQUEST_UNAVAILABLE/,
+      `${quest.id} cannot be re-accepted`,
+    );
+    // Re-sortie: quest tiles are gone and nothing re-grants.
+    refillTestPartyResources(r.s);
+    r.send({ kind: 'OPENING_ENTER_AREA', areaId: quest.areaId });
+    const board = getNecromanceOpeningBoard(r.s)!;
+    for (const tileId of quest.questTiles) {
+      assert.equal(board.tiles.some(t => t.id === tileId), false, `${tileId} not overlaid after completion`);
+    }
+    const reSortieRoute = quest.clear ?? quest.quest.filter(t => !quest.questTiles.includes(t as never));
+    for (const tileId of reSortieRoute) step(tileId);
+    assert.equal(completedCount(quest.id), 1, `${quest.id} still completed exactly once after re-sortie`);
+    assert.equal(requestRewardCount(), rewardsBefore + 1, `${quest.id} reward still granted exactly once after re-sortie`);
+    if (quest.supplyTile) assert.equal(supplyCount(quest.supplyTile), 1, `${quest.id} supply still once after re-sortie`);
+  }
+
+  // Arrival-level check (design section 3.3): total quest XP (completion +
+  // first battle rewards) on top of the region XP budgets must not push the
+  // arrival level past the standard-state target (level cap 15 at region end).
+  const registered = getRegisteredRegion('NR_RUSTED_TRIUMPHAL_ROAD')!;
+  const questXp = registered.quests.reduce(
+    (sum, q) => sum + (q.rewardXp ?? 0) + (q.battleReward?.first ?? 0),
+    0,
+  );
+  const budgetXp = registered.region.areas
+    .filter(area => area.order <= 6)
+    .reduce((sum, area) => sum + area.xpBudget, 0);
+  const entryXp = CardinalProgressionRules.cumulativeXp(registered.region.levelBand.entryLevel);
+  const capXp = CardinalProgressionRules.cumulativeXp(registered.region.levelBand.levelCap);
+  assert.equal(questXp, 1020);
+  assert.ok(
+    entryXp + budgetXp + questXp < capXp,
+    `arrival XP ${entryXp + budgetXp + questXp} stays below level cap XP ${capXp}`,
   );
 });

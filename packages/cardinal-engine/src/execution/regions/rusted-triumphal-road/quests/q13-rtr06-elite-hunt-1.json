@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_RTR06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "門前の重殻群",
+  "areaId": "RTR_TRIUMPHAL_GATE_FORECOURT",
+  "areaBoardVersion": "NB-AREA-BOARD-RTR06-1.0.0",
+  "recommendedLevel": 14,
+  "requires": {
+    "previousRequest": "NBQ_RTR05_SIDEPATH_1"
+  },
+  "entryFrom": "rtr06_hinge",
+  "tileId": "rtr06_quest_shell_nest",
+  "tile": {
+    "label": "重殻の巣窟",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 74,
+    "next": [
+      "rtr06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_RTR06_QUEST_SHELL",
+    "label": "門前を塞ぐ重殻の核",
+    "level": 14,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_SHELL",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 300000,
+      "attackBps": 62000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 190,
+    "repeat": 0
+  },
+  "rewardXp": 100,
+  "brief": "凱旋門の前庭を塞ぐ重殻の群れの核を討ち、門への道を清める。",
+  "objectiveText": "涸れた泉の分岐から重殻の巣窟へ入り、重殻の核を撃破する。",
+  "completionText": "重殻の核を討伐し、門前を塞いでいた群れを散らした。"
+}
