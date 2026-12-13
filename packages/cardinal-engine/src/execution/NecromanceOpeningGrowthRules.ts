@@ -530,6 +530,11 @@ export const openingBalanceRtrQuestsFullDefinition = {
   version: 'NB-OPENING-BALANCE-1.12.0',
 } as const;
 
+export const openingBalanceAntiPassiveDefinition = {
+  ...openingBalanceRtrQuestsFullDefinition,
+  version: 'NB-OPENING-BALANCE-1.13.0',
+} as const;
+
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;
 export function resolveOpeningGrowth(area: GrowthArea) {

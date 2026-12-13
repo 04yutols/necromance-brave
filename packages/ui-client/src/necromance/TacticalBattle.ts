@@ -1,7 +1,7 @@
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticBias } from '@necromance/cardinal-engine';
 import {openingScene} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceAntiPassive, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, necromanceBossAntiPassiveRules, necromanceGuardFatigueCapBps, necromanceBossEscalationEffects, necromanceBossEscalationNextThreshold, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, equippedHeroAbilities, formActionUnavailable, formAllowsDemon,
   hasEquipmentStats, hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, previewNecromanceCombatOrder } from '@necromance/core-runtime';
@@ -293,6 +293,29 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (activeEnemyGuard && statusId === enemy.id) {
     effects.push(`自己防護（被ダメージ ${Math.round(activeEnemyGuard.reductionBps / 100)}% 軽減）`);
   }
+  const hasAntiPassiveUi = hasNecromanceAntiPassive(save.rules.rulesetVersion);
+  const bossEscalation = battle.phase !== 'SETTLED' && hasAntiPassiveUi ? ctrl.bossEscalation ?? null : null;
+  const escalationStage = bossEscalation?.stage ?? 0;
+  const escalationMax = necromanceBossAntiPassiveRules.escalation.maxStage;
+  const escalationEffects = necromanceBossEscalationEffects(escalationStage);
+  const escalationNextAt = bossEscalation ? necromanceBossEscalationNextThreshold(escalationStage) : null;
+  const escalationRemaining = bossEscalation && escalationNextAt !== null ? Math.max(0, escalationNextAt - bossEscalation.telegraphCount) : null;
+  const escalationUncrushable = Boolean(bossEscalation && escalationEffects.uncrushable);
+  if (bossEscalation && statusId === enemy.id) {
+    const atkPct = Math.round((escalationEffects.attackMultBps - 10000) / 100);
+    if (escalationStage > 0) {
+      effects.push(`高揚 段階 ${escalationStage}/${escalationMax}（攻撃+${atkPct}%・溜め短縮${escalationEffects.uncrushable ? '・予兆は崩せない' : ''}）`);
+    }
+    if (escalationRemaining !== null) {
+      effects.push(`次の高揚（段階 ${escalationStage + 1}）まであと ${escalationRemaining} 予兆`);
+    }
+  }
+  const statusFatigue = hasAntiPassiveUi && statusActor.role !== 'ENEMY' ? ctrl.guardFatigue?.[statusId] ?? null : null;
+  if (statusFatigue && statusFatigue.stage > 0) {
+    const fNormal = Math.round(necromanceGuardFatigueCapBps('PHYSICAL', statusFatigue.stage) / 100);
+    const fHeavy = Math.round(necromanceGuardFatigueCapBps('HEAVY', statusFatigue.stage) / 100);
+    effects.push(`膜疲労 段階 ${statusFatigue.stage}/${necromanceBossAntiPassiveRules.guardFatigue.maxStage}（軽減上限：通常 ${fNormal}%／大技 ${fHeavy}%・護らずに過ごすか攻撃を重ねると回復）`);
+  }
   if (ctrl.binding?.targetId === statusId) effects.push('拘束中');
   const form = ctrl.form?.state;
   const modeOptions: Option[] = [['NONE', '形態を維持']];
@@ -330,8 +353,14 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         return `<button type="button" data-command="${id}" aria-pressed="${current}" ${current ? 'disabled' : ''}>${label}</button>`;
       }).join('') + '</div>' : '';
   const guardCaps = necromanceBattleRedesignStage1Rules;
+  const effectiveNormalCapPct = statusFatigue
+    ? Math.round(necromanceGuardFatigueCapBps('PHYSICAL', statusFatigue.stage) / 100)
+    : guardCaps.guardAbsorbCapBps / 100;
+  const effectiveHeavyCapPct = statusFatigue
+    ? Math.round(necromanceGuardFatigueCapBps('HEAVY', statusFatigue.stage) / 100)
+    : guardCaps.guardAbsorbCapHeavyBps / 100;
   const guardLimit = hasHeroInterrupt
-    ? `防護の軽減上限：通常 ${guardCaps.guardAbsorbCapBps / 100}%／大技 ${guardCaps.guardAbsorbCapHeavyBps / 100}%` : '';
+    ? `防護の軽減上限：通常 ${effectiveNormalCapPct}%／大技 ${effectiveHeavyCapPct}%` : '';
   const panels: Record<string, string> = {
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
       ${biasControls}
@@ -457,6 +486,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       : hasHeroInterrupt ? `${name(intent.targetId)}への防護は間に合わない` : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
   const countermeasure = tunedRescue && intent ?
     !abilityUnavailable(save, hero, 'NRA_HERO_GUARD', intent.targetId) ? '強撃が来る直前に避難者を防護。' : '' :
+    escalationUncrushable && intent ?
+    `高揚により構えを崩せない・${intentLabel ? bellDefenseHint : '防護または攻勢で対処'}` :
     interruptible && equippedInterrupt && !interruptUnavailable ?
     abilityName(equippedInterrupt)+'で構えを崩せます。' :
     interruptImmune ? `中断耐性中・${intentLabel ? bellDefenseHint : '防護が有効'}` :
@@ -516,13 +547,29 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const enemyGuardBanner = activeEnemyGuard
     ? `<p data-enemy-guard="true" data-enemy-guard-remaining="${enemyGuardRemaining}" data-enemy-guard-expires="${activeEnemyGuard.expiresAtCount}"><strong>敵が防護中（被ダメージ ${enemyGuardPct}% 軽減）</strong></p>`
     : '';
+  let escalationBanner = '';
+  if (bossEscalation) {
+    const atkPct = Math.round((escalationEffects.attackMultBps - 10000) / 100);
+    const nextEffects = escalationStage < escalationMax ? necromanceBossEscalationEffects(escalationStage + 1) : null;
+    const nextAtkPct = nextEffects ? Math.round((nextEffects.attackMultBps - 10000) / 100) : 0;
+    const warning = escalationRemaining !== null && escalationRemaining <= 1;
+    const text = escalationStage === 0
+      ? (warning && nextEffects
+        ? `高揚予告：次の予兆で段階 1（攻撃+${nextAtkPct}%・溜め短縮）`
+        : `高揚 段階 0（あと ${escalationRemaining} 予兆で段階 1）`)
+      : escalationRemaining !== null && nextEffects
+        ? `高揚 段階 ${escalationStage}/${escalationMax}（攻撃+${atkPct}%・溜め短縮／あと ${escalationRemaining} 予兆で段階 ${escalationStage + 1}${nextEffects.uncrushable ? '・崩し不可' : ''}）`
+        : `高揚 段階 ${escalationStage}/${escalationMax}（攻撃+${atkPct}%・溜め短縮・予兆は崩せない）`;
+    escalationBanner = `<p class="nc-escalation-banner" data-boss-escalation="${escalationStage}" data-boss-escalation-next="${escalationRemaining ?? ''}" data-boss-escalation-warning="${warning}" data-boss-escalation-uncrushable="${escalationEffects.uncrushable}"><strong>${esc(text)}</strong></p>`;
+  }
   const intentIcon = `<svg class="nc-intent-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${intent?.weakened ? 'M4 6l6 6 6-6m-9 7 3 3 3-3' : intent?.kind === 'HEX' ? 'M10 2l7 8-7 8-7-8zM10 6v5m0 2v1' : 'M5 15L15 5l2-2-1 6-8 8M4 12l5 5m-5 0-2 2'}"/></svg>`;
-  const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>
+  const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}${escalationUncrushable ? ' data-intent-uncrushable="true"' : ''}>
     ${intentIcon}<strong>${esc(intent.weakened ? threatTitle + 'が弱まった' : threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong>
-    ${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}</p>` : '';
+    ${escalationUncrushable ? '<span class="nc-intent-uncrushable" data-intent-uncrushable="true">崩し不可</span>' : ''}${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}</p>` : '';
   const threatDetails = `
         ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣の構えには、防護や妨害を使える。</p>' : ''}
         ${enemyGuardBanner}
+        ${escalationBanner}
         ${automatic ? '' : tell}
         ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : activeEnemyGuard && ready ? '<p data-enemy-guard-hint>防護中も削りは通ります。通常攻撃でSPを温存できます。</p>' : ''}${duelProgress}
       `.trim();

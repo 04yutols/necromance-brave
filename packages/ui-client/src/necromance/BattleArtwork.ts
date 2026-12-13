@@ -1,4 +1,4 @@
-import { campaignCommanderRules, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette, necromanceBossAntiPassiveRules, necromanceGuardFatigueCapBps } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -132,10 +132,20 @@ function resourceBar(label: 'HP' | 'SP', current: number, max: number, name: str
     aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${current}"><i style="width:${ratio}%"></i></span>`;
 }
 
+function guardFatigueBadge(save: NecromanceSave, actor: Participant) {
+  if (actor.role === 'ENEMY') return '';
+  const stage = save.combat?.control?.guardFatigue?.[actor.id]?.stage ?? 0;
+  if (stage <= 0) return '';
+  const maxStage = necromanceBossAntiPassiveRules.guardFatigue.maxStage;
+  const heavyPct = Math.round(necromanceGuardFatigueCapBps('HEAVY', stage) / 100);
+  return `<span class="nc-fatigue-badge" data-guard-fatigue="${stage}" data-guard-fatigue-heavy-pct="${heavyPct}">膜疲労 ${stage}/${maxStage}（大技${heavyPct}%）</span>`;
+}
+
 function battleActorStatus(save: NecromanceSave, actor: Participant, label: string) {
   const { hp, sp } = save.inventory.resourcesByOwner[actor.id];
   const { maxHp, maxSp } = actor.stats;
   const down = hp === 0 ? actor.role === 'UNDEAD' ? '離散' : '戦闘不能' : '';
+  const fatigue = guardFatigueBadge(save, actor);
   return `<div class="nc-actor-status" data-status-actor="${esc(actor.id)}" data-status-role="${actor.role}" title="${esc(label)}">
     <strong>${esc(label)}</strong>
     ${resourceBar('HP', hp, maxHp, label)}
@@ -143,7 +153,7 @@ function battleActorStatus(save: NecromanceSave, actor: Participant, label: stri
     <div class="nc-status-values" ${actor.role === 'PROTAGONIST' ? 'data-primary-vitals' : 'data-companion-vitals'}>
       <span>HP ${hp}${actor.role === 'PROTAGONIST' ? '/' + maxHp : ''}</span>
       ${down ? `<b>${down}</b>` : actor.role === 'RESCUE' ? '' : `<span>SP ${sp}${actor.role === 'PROTAGONIST' ? '/' + maxSp : ''}</span>`}
-    </div></div>`;
+    </div>${fatigue}</div>`;
 }
 
 export function battleArtwork(save: NecromanceSave, name: (id: string) => string, stage = false, tell = '', abyss = false) {
@@ -160,9 +170,11 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const enemyTell = actor.role === 'ENEMY' && !!control?.enemyIntent;
       const enemyTellWeakened = enemyTell && Boolean(control?.enemyIntent?.weakened);
       const enemyGuarding = actor.role === 'ENEMY' && Boolean(control?.enemyGuard?.active);
+      const fatigueStage = actor.role !== 'ENEMY' ? (control?.guardFatigue?.[actor.id]?.stage ?? 0) : 0;
+      const escalationStage = actor.role === 'ENEMY' ? (control?.bossEscalation?.stage ?? 0) : 0;
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
         data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"
-        data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
+        data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"${fatigueStage > 0 ? ` data-guard-fatigue-stage="${fatigueStage}"` : ''}${escalationStage > 0 ? ` data-escalation-stage="${escalationStage}"` : ''}
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}">
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
@@ -190,7 +202,8 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
         ${!stage && companion ? `<div class="nc-actor-resources" data-companion-vitals>
           <span>HP ${resource.hp}</span>
           ${dispersed ? '<strong>離散</strong>' : actor.role === 'UNDEAD' ? `<span>SP ${resource.sp}</span>` : resource.hp === 0 ? '<strong>戦闘不能</strong>' : ''}
-        </div>` : stage && actor.role === 'ENEMY' ? `<div class="nc-actor-resources" data-primary-vitals><span>HP ${resource.hp}/${actor.stats.maxHp}</span></div>` : ''}
+          ${guardFatigueBadge(save, actor)}
+        </div>` : !stage && actor.role === 'PROTAGONIST' && fatigueStage > 0 ? `<div class="nc-actor-resources">${guardFatigueBadge(save, actor)}</div>` : stage && actor.role === 'ENEMY' ? `<div class="nc-actor-resources" data-primary-vitals><span>HP ${resource.hp}/${actor.stats.maxHp}</span></div>` : ''}
         ${stage && enemyTargetHit ? '<span class="nc-target-seep" aria-hidden="true"></span>' : ''}
         ${stage ? `<button type="button" class="nc-arena-target" data-arena-target="${esc(actor.id)}"
           aria-label="${esc(name(actor.id))}を対象に選ぶ" hidden></button>` : ''}

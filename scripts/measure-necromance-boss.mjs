@@ -59,6 +59,7 @@ import {
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_CAMPAIGN_ANTI_PASSIVE_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_EQUIPMENT_SLOTS,
@@ -68,6 +69,7 @@ import {
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_EQUIPMENT_ANTI_PASSIVE_VERSION,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION,
@@ -76,6 +78,7 @@ import {
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_OPENING_ANTI_PASSIVE_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
@@ -98,6 +101,7 @@ import {
   openingBalanceRustedTriumphalRoadFullRegionDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
   openingBalanceRtrQuestsFullDefinition,
+  openingBalanceAntiPassiveDefinition,
   openingBalanceEquipmentStage2Definition,
   resolveOpeningGrowth,
   sha256,
@@ -310,6 +314,12 @@ const MEASUREMENT_RULES = {
     NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
     openingBalanceRtrQuestsFullDefinition,
     NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  ),
+  'anti-passive': measurementRules(
+    NECROMANCE_OPENING_ANTI_PASSIVE_VERSION,
+    NECROMANCE_EQUIPMENT_ANTI_PASSIVE_VERSION,
+    openingBalanceAntiPassiveDefinition,
+    NECROMANCE_CAMPAIGN_ANTI_PASSIVE_VERSION,
   ),
 };
 const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
@@ -552,15 +562,15 @@ export function normalizeCondition(raw, cliOptions = {}) {
     );
   }
   const bossSpec = ENCOUNTER_SPEC_BY_ID.get(encounterId);
-  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning' && ruleset !== 'rtr-full-region') {
+  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning' && ruleset !== 'rtr-full-region' && ruleset !== 'rtr-quests-full' && ruleset !== 'anti-passive') {
     throw new Error(
-      `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1", "rtr-area01-tuning", or "rtr-full-region" ` +
+      `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1", "rtr-area01-tuning", "rtr-full-region", "rtr-quests-full", or "anti-passive" ` +
       `(the region only unlocks under those version sets; got "${ruleset}").`,
     );
   }
-  if (bossSpec.kind === 'definition-quest' && ruleset !== 'rtr-quests-full') {
+  if (bossSpec.kind === 'definition-quest' && ruleset !== 'rtr-quests-full' && ruleset !== 'anti-passive') {
     throw new Error(
-      `encounterId ${encounterId} is a definition-region quest hunt and requires "ruleset": "rtr-quests-full" (got "${ruleset}").`,
+      `encounterId ${encounterId} is a definition-region quest hunt and requires "ruleset": "rtr-quests-full" or "anti-passive" (got "${ruleset}").`,
     );
   }
   if (bossSpec.kind === 'definition-boss' && !isDefinitionAreaEnabledForVersion(bossSpec.areaId, bindings.rulesetVersion)) {

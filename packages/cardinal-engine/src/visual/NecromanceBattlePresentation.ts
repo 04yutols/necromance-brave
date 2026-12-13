@@ -46,6 +46,8 @@ export function necromanceBattleCues(events: readonly RecordedEvent[], heroId: s
     }
     if (event.kind === 'STATUS_RESOLVED') return [{ ...cue, kind: 'status', detail: p.kind === 'STUN' ? 'STUN' : 'POISON' }];
     if (event.kind === 'ENEMY_GUARD_EXPIRED') return [{ ...cue, abilityId: 'ENEMY_GUARD', kind: 'status', detail: 'ENEMY_GUARD_EXPIRED' }];
+    if (event.kind === 'BOSS_ESCALATION_CHANGED') return [{ ...cue, kind: 'status', detail: `BOSS_ESCALATION:${typeof p.stage === 'number' ? p.stage : 0}` }];
+    if (event.kind === 'GUARD_FATIGUE_CHANGED') return [{ ...cue, targetId: string(p.actorId), kind: 'status', detail: `GUARD_FATIGUE:${typeof p.stage === 'number' ? p.stage : 0}:${typeof p.reason === 'string' ? p.reason : ''}` }];
     if (event.kind !== 'ACTION_RESOLVED') return [];
     if (cue.abilityId === 'SKIP') return [{ ...cue, kind: 'skip' }];
     if (cue.abilityId === 'ENEMY_GUARD' && p.effective === true) return [{ ...cue, kind: 'guard', detail: 'ENEMY_GUARD' }];

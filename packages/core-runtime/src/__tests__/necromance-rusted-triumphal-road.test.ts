@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {
   CardinalProgressionRules,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_ANTI_PASSIVE_VERSION,
+  NECROMANCE_EQUIPMENT_ANTI_PASSIVE_VERSION,
+  NECROMANCE_OPENING_ANTI_PASSIVE_VERSION,
   NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION,
@@ -235,13 +238,13 @@ function refillTestPartyResources(save: NecromanceSave) {
 }
 
 test('new save flow, version upgrade chain, and equipment unlock work on 1.26.0 / 1.30.0 / 1.19.0 and 1.23.0 / 1.27.0 / 1.16.0', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_ANTI_PASSIVE_VERSION);
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  // Automatically transitioned to campaign 1.30.0 after NBO_RETURN
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
-  // Upgrade to equipment 1.19.0 (same flow as UI enable-equipment button)
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  // Automatically transitioned to campaign 1.31.0 after NBO_RETURN
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_ANTI_PASSIVE_VERSION);
+  // Upgrade to equipment 1.20.0 (same flow as UI enable-equipment button)
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_ANTI_PASSIVE_VERSION });
+  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_ANTI_PASSIVE_VERSION);
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
