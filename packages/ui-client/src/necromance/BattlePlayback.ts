@@ -14,11 +14,14 @@ function committedBattleCues(before: NecromanceSave, after: NecromanceSave, resu
 const enemySkills: Record<string, string> = { ENEMY_ATTACK: '敵の攻撃', ENEMY_GUARD: '深淵の守り', HEAVY: '強撃', HEX: '呪詛' };
 const cueLabels = { guard: '防護を展開', support: '支援を付与', bind: '拘束が有効', interrupt: '妨害が有効', status: '状態が作用',
   tell: '構え', form: '魔神化', contribution: '準備の印が成立', ineffective: '効果なし', skip: '行動不能', hit: '被害' };
-function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string, intentLabel?: string) {
+export function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string, intentLabel?: string) {
   const source = cue.actorId ? actor(cue.actorId) : '';
   const target = cue.targetId ? actor(cue.targetId) : '';
+  const skillName = cue.abilityId
+    ? (cue.abilityId === 'HEAVY' && intentLabel ? intentLabel : enemySkills[cue.abilityId]) ?? ability(cue.abilityId)
+    : '';
   if (cue.kind === 'hit') {
-    const label = cue.abilityId === 'HEAVY' && intentLabel ? `（${intentLabel}）` : '';
+    const label = skillName ? `（${skillName}）` : '';
     return `${source}${label} → ${target}　被害 ${cue.damage}`;
   }
   if (cue.kind === 'tell') return `${cue.detail === 'HEX' ? '呪詛' : intentLabel ?? '強撃'}の構え → ${target}`;
@@ -28,7 +31,7 @@ function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ab
   if (cue.kind === 'status') return cue.detail === 'ENEMY_GUARD_EXPIRED' ? `${source || '敵'}の防護が解けた` : cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';
   if (cue.kind === 'guard' && cue.detail === 'ENEMY_GUARD') return `${source || '敵'}が身を守った`;
   if (cue.kind === 'skip') return source + '　行動不能';
-  const skill = cue.abilityId ? (cue.abilityId === 'HEAVY' && intentLabel ? intentLabel : enemySkills[cue.abilityId]) ?? ability(cue.abilityId) : source;
+  const skill = skillName || source;
   return skill + '　' + cueLabels[cue.kind] + (target && target !== source ? ' → ' + target : '');
 }
 

@@ -1851,6 +1851,36 @@ test('battle redesign stage 2 executes the first eligible row and prioritizes a 
   assert.equal(reserved.reason, 'RESERVATION');
 });
 
+test('battle redesign stage 2 persists tacticBias across save/reload within a battle and resets to LIST on next battle', () => {
+  let s = tacticsWolf();
+  const individualId = s.ownership.ownedIds[0];
+  s = send(s, { kind: 'PREPARE', deployedIds: [individualId], core: 'DOMINION' });
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = send(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  assert.equal(s.combat!.control!.tacticBias, 'LIST');
+  s = send(s, { kind: 'SET_TACTIC_BIAS', bias: 'OFFENSE' });
+  assert.equal(s.combat!.control!.tacticBias, 'OFFENSE');
+  const restored = decodeNecromanceSave(encodeNecromanceSave(s));
+  assert.equal(restored.combat!.control!.tacticBias, 'OFFENSE');
+
+  // Settle the battle and start a new battle: tacticBias stays OFFENSE during the battle, then resets to LIST.
+  for (let steps = 0; steps < 40 && s.combat!.phase !== 'SETTLED'; steps++) {
+    assert.equal(s.combat!.control!.tacticBias, 'OFFENSE');
+    const enemy = s.combat!.participants.find(p => p.role === 'ENEMY')!;
+    s = send(s, s.combat!.phase === 'WAITING_INPUT'
+      ? { kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id, directive: null, policyChanges: {} }
+      : { kind: 'ADVANCE' });
+  }
+  assert.equal(s.combat!.phase, 'SETTLED');
+  const opp = s.ownership.opportunities.find(o => o.choice === null);
+  if (opp) s = send(s, { kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+  s = send(s, { kind: 'RETURN' });
+  s = send(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = send(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  assert.equal(s.combat!.control!.tacticBias, 'LIST');
+  assert.equal(decodeNecromanceSave(encodeNecromanceSave(s)).combat!.control!.tacticBias, 'LIST');
+});
+
 test('battle redesign stage 2 first return and equipment unlock keep the battle edition', () => {
   let s = createNecromanceGame({ worldId: 'TACTICS_EQUIPMENT', seed: 42, rulesetVersion: NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION });
   s.story!.results.NBO_RETURN = {

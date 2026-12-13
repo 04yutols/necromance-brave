@@ -4,6 +4,7 @@ import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { NECROMANCE_BATTLE_PRESENTATION_VERSION, necromanceBattleCues, necromanceSilhouette } from '@necromance/cardinal-engine';
+import { describeBattleCue } from '../src/necromance/BattlePlayback.js';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
@@ -36,6 +37,13 @@ test('registered cues keep one recorded damage value and suppress invented effec
   const cues = necromanceBattleCues(input, 'hero');
   expect(cues.map(cue => cue.kind)).toEqual(['ineffective', 'guard', 'hit', 'form']);
   expect(cues.map(cue => cue.damage)).toEqual([undefined, undefined, 37, undefined]);
+  const actor = (id: string) => ({ hero: '主人公', wolf: '灰狼1', enemy: '敵' }[id] ?? id);
+  const ability = (id: string) => ({ NRA_HERO_ATTACK: '武器攻撃', NRA_PURSUIT: '骨牙の追撃', NRA_UNDEAD_ATTACK: '死霊の一撃' }[id] ?? id);
+  expect(describeBattleCue({ eventId: 'e1', actorId: 'hero', targetId: 'enemy', abilityId: 'NRA_HERO_ATTACK', kind: 'hit', damage: 18 }, actor, ability)).toBe('主人公（武器攻撃） → 敵　被害 18');
+  expect(describeBattleCue({ eventId: 'e2', actorId: 'wolf', targetId: 'enemy', abilityId: 'NRA_PURSUIT', kind: 'hit', damage: 22 }, actor, ability)).toBe('灰狼1（骨牙の追撃） → 敵　被害 22');
+  expect(describeBattleCue({ eventId: 'e3', actorId: 'wolf', targetId: 'enemy', abilityId: 'NRA_UNDEAD_ATTACK', kind: 'hit', damage: 11 }, actor, ability)).toBe('灰狼1（死霊の一撃） → 敵　被害 11');
+  expect(describeBattleCue({ eventId: 'e4', actorId: 'enemy', targetId: 'hero', abilityId: 'HEAVY', kind: 'hit', damage: 37 }, actor, ability)).toBe('敵（強撃） → 主人公　被害 37');
+  expect(describeBattleCue({ eventId: 'e5', actorId: 'enemy', targetId: 'hero', abilityId: 'HEAVY', kind: 'hit', damage: 37 }, actor, ability, '鐘楼の叩きつけ')).toBe('敵（鐘楼の叩きつけ） → 主人公　被害 37');
   expect(input).toEqual(copy);
   expect(['NRS_WOLF','NRS_SHELL','NRS_WISP','NRS_SLIME','NRS_SKELETON','NRS_ARMOR'].map(id => necromanceSilhouette('UNDEAD', id))).toEqual(['wolf','shell','wisp','slime','skeleton','armor']);
   expect(necromanceSilhouette('ENEMY', undefined)).toBe('guardian');
@@ -80,6 +88,8 @@ test('the normal battle plays only fresh durable events and remains legible with
   const eventId = await result(page).getAttribute('data-cue-id');
   const hit = after.events.outbox.find(event => event.eventId === eventId)!;
   expect(hit.kind).toBe('ACTION_RESOLVED');
+  const expectedSkill = hit.payload.abilityId === 'ENEMY_ATTACK' ? '敵の攻撃' : '武器攻撃';
+  await expect(result(page)).toContainText(`（${expectedSkill}）`);
   await expect(result(page)).toContainText('被害 ' + hit.payload.damage);
   expect(await readCounts()).toEqual({ motion: 0, audio: 0, haptics: 0 });
   await panel(page, 'more').click();

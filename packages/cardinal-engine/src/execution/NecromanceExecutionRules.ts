@@ -151,6 +151,29 @@ const foundationSnapshotForVersion = (version: string) => {
   };
 };
 
+// Published Stage 2 through RTR Quests Full editions hashed the original guard wording in rulesDigest.
+// Preserve their pinned rulesDigests bit-identically while NecromanceCombatRules carries the defense-only text.
+const legacyGuardDigestText = (text: string) => text.replace('物理防御をもとに', '物理防御や物理攻撃をもとに');
+const undeadTacticsForDigest = {
+  ...necromanceUndeadTacticsRules,
+  options: {
+    ...necromanceUndeadTacticsRules.options,
+    NRA_UNDEAD_GUARD: { ...necromanceUndeadTacticsRules.options.NRA_UNDEAD_GUARD, description: legacyGuardDigestText(necromanceUndeadTacticsRules.options.NRA_UNDEAD_GUARD.description) },
+    NRA_CARAPACE: { ...necromanceUndeadTacticsRules.options.NRA_CARAPACE, description: legacyGuardDigestText(necromanceUndeadTacticsRules.options.NRA_CARAPACE.description) },
+    NRA_AEGIS: { ...necromanceUndeadTacticsRules.options.NRA_AEGIS, description: legacyGuardDigestText(necromanceUndeadTacticsRules.options.NRA_AEGIS.description) },
+  },
+};
+const skillRefreshForDigest = {
+  ...necromanceSkillRefreshRules,
+  basisLabels: {
+    ...necromanceSkillRefreshRules.basisLabels,
+    equipped: {
+      ...necromanceSkillRefreshRules.basisLabels.equipped,
+      physicalGuard: legacyGuardDigestText(necromanceSkillRefreshRules.basisLabels.equipped.physicalGuard),
+    },
+  },
+};
+
 export class NecromanceExecutionRules {
   static binding(version = NECROMANCE_EXECUTION_VERSION): {
     family: string; rulesetVersion: string; foundationVersion: string; foundationDigest: string;
@@ -166,7 +189,7 @@ export class NecromanceExecutionRules {
         ...(hasNecromanceOpeningGrowth(version) ? { openingGrowth: hasNecromanceRegionG(version) ? openingGrowthRegionGDefinition : hasNecromanceRegionEf(version) ? openingGrowthRegionEfDefinition : openingGrowthDefinition } : {}),
         ...(hasNecromanceRustedTriumphalRoadStage1(version) ? { regions: getRegisteredDefinitionRegionsSnapshot(enabledDefinitionAreaIdsForVersion(version), enabledDefinitionQuestIdsForVersion(version)) } : {}),
         ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }),
-        ...(hasNecromanceBattleRedesignStage2(version) ? { undeadTactics: necromanceUndeadTacticsRules, skillRefresh: { ...necromanceSkillRefreshRules, learnSchedule: necromanceSkillLearnSchedule(version) }, guardMembraneRefresh: necromanceGuardMembraneRefreshRules } : {}),
+        ...(hasNecromanceBattleRedesignStage2(version) ? { undeadTactics: undeadTacticsForDigest, skillRefresh: { ...skillRefreshForDigest, learnSchedule: necromanceSkillLearnSchedule(version) }, guardMembraneRefresh: necromanceGuardMembraneRefreshRules } : {}),
         ...(hasNecromanceBattleRedesignStage1(version) ? { battleRedesignStage1: necromanceBattleRedesignStage1Rules } : {}),
         ...(['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION].includes(version) || isNecromanceWorldVersion(version) ? { formTuning: necromanceFormTuning } : {}),
         ...(version === 'NB-AUDIT-1.0.0' ? { auditProfiles: necromanceAuditProfiles, auditedCombat: necromanceAuditedCombatTuning } : {}),

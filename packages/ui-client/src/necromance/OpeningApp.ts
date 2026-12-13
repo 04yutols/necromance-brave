@@ -693,7 +693,7 @@ async function commit(operation?: Operation) {
         values.journeyResult = journey?.id ?? '';
       } else if (returned) tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
-      if (operation.kind === 'UPGRADE_EXECUTION' && hasNecromanceEquipmentSystem(operation.rulesetVersion) && !before.inventory.equipment) {
+      if (operation.kind === 'UPGRADE_EXECUTION' && hasNecromanceEquipmentSystem(operation.rulesetVersion) && !hasNecromanceEquipmentSystem(before.rules.rulesetVersion)) {
         tab = 'prep';
         values.prepCategory = 'equipment';
         values.gearMode = values.gearMode === 'forge' || values.gearMode === 'shop' ? values.gearMode : 'equip';

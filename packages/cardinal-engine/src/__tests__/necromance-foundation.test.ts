@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, necromanceSkillRefreshRules, necromanceGuardMembraneRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceNextSkillUnlocks, necromanceNewlyLearnedSkills, necromanceSkillSlotLimit, necromanceNextSkillSlotUnlock, necromancePotencyTierLabel, necromanceSpeedLabel, necromanceSkillBasisLabel } from '../index.js';
+import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, necromanceSkillRefreshRules, necromanceGuardMembraneRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceNextSkillUnlocks, necromanceNewlyLearnedSkills, necromanceSkillSlotLimit, necromanceNextSkillSlotUnlock, necromancePotencyTierLabel, necromanceSpeedLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '../index.js';
 import {
   NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
   NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
@@ -826,7 +826,10 @@ test('battle redesign stage 2 skill refresh rules define level schedule, slot li
   assert.equal(necromanceSkillBasisLabel(R.ability('NRA_RESONANCE'), true), '術攻撃をもとに');
   assert.equal(necromanceSkillBasisLabel(R.ability('NRA_WARD'), false), '防御をもとに味方を護る');
   assert.equal(necromanceSkillBasisLabel(R.ability('NRA_WARD'), true), '術防御をもとに味方を護る');
-  assert.equal(necromanceSkillBasisLabel(R.ability('NRA_HERO_GUARD'), true), '物理防御や物理攻撃をもとに味方を護る');
+  assert.equal(necromanceSkillBasisLabel(R.ability('NRA_HERO_GUARD'), true), '物理防御をもとに味方を護る');
+  assert.equal(necromanceUndeadTacticsRules.options.NRA_UNDEAD_GUARD.description, '防護・小。物理防御をもとに、自分を護る。');
+  assert.equal(necromanceUndeadTacticsRules.options.NRA_CARAPACE.description, '防護・中。物理防御をもとに、味方一人を護る。');
+  assert.equal(necromanceUndeadTacticsRules.options.NRA_AEGIS.description, '防護・大。物理防御をもとに、味方一人を護る。');
 });
 
 test('battle redesign stage 2 guard membrane refresh rules convert ARM guardBps, preserve legacy versions, and register capability', () => {
