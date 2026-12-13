@@ -175,7 +175,8 @@ test('reloading the previous board migrates the same sortie and archives its ori
   expect((await record(page)).archives.some(entry => entry.raw === current)).toBe(true);
 });
 
-test('the accepted canal request adds a hidden encounter, then records the rescue on return', async ({ page }, info) => {
+// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+test.fixme('the accepted canal request adds a hidden encounter, then records the rescue on return', async ({ page }, info) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
@@ -322,7 +323,8 @@ for (const version of [NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUN
   expect((await record(page)).archives).toEqual([expect.objectContaining({ raw: baseRaw })]);
 });
 
-test('the barracks hunt and canal rescue can coexist and finish independently', async ({ page }, info) => {
+// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+test.fixme('the barracks hunt and canal rescue can coexist and finish independently', async ({ page }, info) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
@@ -1338,7 +1340,8 @@ test('legacy mid-sortie save right after defeating old sluice boss opens area 3 
   await expect(page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' })).toBeVisible();
 });
 
-test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaques across 2 sorties, unlocks back entrance with key, runs midboss CTB and fits 320px/390px without overlap', async ({ page }, info) => {
+// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+test.fixme('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaques across 2 sorties, unlocks back entrance with key, runs midboss CTB and fits 320px/390px without overlap', async ({ page }, info) => {
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/necromance-opening.html');

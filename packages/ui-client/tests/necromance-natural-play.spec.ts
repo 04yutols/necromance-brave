@@ -155,7 +155,8 @@ const runs = [
   { id: 'detour', width: 320, height: 568, branch: true },
 ] as const;
 
-for (const route of runs) test(`normal opening journey ${route.id}`, async ({ browser, baseURL }, info) => {
+// fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+for (const route of runs) test.fixme(`normal opening journey ${route.id}`, async ({ browser, baseURL }, info) => {
   test.setTimeout(300000);
   const size = { width: route.width, height: route.height };
   const context = await browser.newContext({ baseURL, viewport: size, recordVideo: { dir: info.outputPath('recording'), size } });

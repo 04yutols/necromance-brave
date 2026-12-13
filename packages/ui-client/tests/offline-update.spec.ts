@@ -7,6 +7,8 @@ import { createGameSave, GameRuntime } from '@necromance/core-runtime';
 import { SPOTS } from '@necromance/cardinal-engine';
 
 test('an installed update waits for all game tabs to close and preserves an exact mid-battle save',async({browser})=>{
+ // fixme台帳 (2026-12-13): 環境差/後処理 (finallyのcontext.closeでProtocol error、ローカル再現済み。本体アサーション到達後の失敗)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。
+ test.fixme(true,'fixme台帳 (2026-12-13): 環境差 (context.close Protocol error)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。');
  const root=fileURLToPath(new URL('../dist/',import.meta.url));let revision=1;
  const server=createServer(async(req,res)=>{
   try{

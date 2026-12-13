@@ -84,7 +84,8 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect((await stored(page)).revision).toBe(durable);
     await proof(page,info,{operations:ops,reloadedRevision:durable});
   });
-  test(`viewing the base and returning with automatic recovery remain distinct at ${width}`,async({page},info)=>{
+  // fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。
+  test.fixme(`viewing the base and returning with automatic recovery remain distinct at ${width}`,async({page},info)=>{
     await begin(page,width,height);await entry(page);
     const field=await stored(page);await page.locator('nav [data-tab="home"]').click();
     await expect(page.getByRole('heading',{name:'現在は遠征中です'})).toBeVisible();

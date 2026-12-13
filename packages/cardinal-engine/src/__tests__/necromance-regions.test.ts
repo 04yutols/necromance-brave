@@ -12,6 +12,9 @@ import {
   NECROMANCE_EXECUTION_REGISTRY,
   NECROMANCE_LATEST_EXECUTION_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
+  NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION,
+  NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
@@ -24,10 +27,13 @@ import {
   getRegisteredDefinitionRegionsSnapshot,
   getRegisteredRegion,
   getRegisteredRegionArea,
+  getRegisteredRegionQuests,
+  getRegisteredQuest,
   grantNecromanceGrowthWithMinCap,
   hasNecromanceBattleRedesignStage2,
   hasNecromanceEquipmentStage2,
   hasNecromanceEquipmentSystem,
+  hasNecromanceRtrQuests,
   hasNecromanceRustedTriumphalRoadArea01Tuning,
   hasNecromanceRustedTriumphalRoadAreas0204,
   hasNecromanceRustedTriumphalRoadStage1,
@@ -39,6 +45,7 @@ import {
   openingGrowthDefinition,
   openingGrowthRegionEfDefinition,
   openingGrowthRegionGDefinition,
+  overlayQuestTilesOnAreaBoard,
   resolveOpeningGrowthReward,
   toAreaBoardDefinition,
   validateAreaDefinitionShape,
@@ -107,7 +114,7 @@ test('rusted triumphal road stage 1 version set, capabilities, balance 1.8.0, an
   assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.26.0');
   assert.equal(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-EQUIPMENT-1.15.0');
   assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.version, 'NB-OPENING-BALANCE-1.8.0');
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_RTR_QUESTS_VERSION);
 
   for (const v of newVersions) {
     assert.equal(hasNecromanceRustedTriumphalRoadStage1(v), true, v);
@@ -361,6 +368,23 @@ test('published stage 1 and area 01 tuning rulesDigests remain bit-identical aft
   );
 });
 
+test('published full region rulesDigests (1.24.0 / 1.28.0 / 1.17.0) remain bit-identical after adding RTR quests', () => {
+  const pinnedFullRegionDigests: Readonly<Record<string, string>> = {
+    [NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION]: '7d2906ff9a8128c679365c7cc95f6a88dd20d0b3f9b596ece0be790487759906',
+    [NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION]: 'b780a9a3c415a101883117858a248f7a9ef94c1f3bb422015a503808cc518ec4',
+    [NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION]: 'ac477b9e9ed61506e91a0f85254a4ff6316b58751583a7a6a7d794a389b5f2ab',
+  };
+  for (const [version, expectedDigest] of Object.entries(pinnedFullRegionDigests)) {
+    assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedDigest, version);
+    // The quest snapshot must not leak into the published full region versions.
+    const snap = getRegisteredDefinitionRegionsSnapshot(
+      enabledDefinitionAreaIdsForVersion(version),
+      hasNecromanceRtrQuests(version),
+    );
+    assert.equal('quests' in snap.NR_RUSTED_TRIUMPHAL_ROAD, false, version);
+  }
+});
+
 test('full region version set (1.24.0 / 1.28.0 / 1.17.0), capability RTR_AREAS_02_04, balance 1.10.0, and version-gated growth', () => {
   assert.equal(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, 'NB-SUPPLY-CONTACT-1.24.0');
   assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, 'NB-CAMPAIGN-ENTRY-1.28.0');
@@ -488,4 +512,41 @@ test('areas 05–07 resolve only in the full region versions and use the prescri
     assert.equal(xp, budget);
     assert.equal(xp, skeleton.xpBudget);
   }
+});
+
+test('RTR_QUESTS stage 1 registers Q8, gates definition snapshot, and overlays onto Area 01 board cleanly', () => {
+  const questVersions = [
+    NECROMANCE_OPENING_RTR_QUESTS_VERSION,
+    NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION,
+    NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
+  ] as const;
+  for (const v of questVersions) {
+    assert.equal(hasNecromanceRtrQuests(v), true, v);
+    const caps = NECROMANCE_EXECUTION_REGISTRY[v] as readonly string[];
+    assert.ok(caps.includes('RTR_QUESTS'), `${v} missing RTR_QUESTS`);
+    assert.ok(caps.includes('RTR_AREAS_02_04'), `${v} missing RTR_AREAS_02_04`);
+  }
+  assert.equal(hasNecromanceRtrQuests(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION), false);
+
+  const quests = getRegisteredRegionQuests('NR_RUSTED_TRIUMPHAL_ROAD');
+  assert.deepEqual(quests.map(q => q.id), ['NBQ_RTR01_SIDEPATH_1']);
+  const foundQ8 = getRegisteredQuest('NBQ_RTR01_SIDEPATH_1');
+  assert.ok(foundQ8);
+  const q8 = foundQ8.quest;
+  assert.equal(q8.areaId, 'RTR_MILITARY_ROAD_ENTRANCE');
+  assert.equal(q8.kind, 'SIDEPATH');
+  assert.equal(q8.rewardXp, 60);
+  assert.deepEqual(q8.supply, { item: 'MEDICINE', quantity: 1 });
+  assert.deepEqual(q8.requires, { afterAreaClear: 'RTR_MILITARY_ROAD_ENTRANCE', minSortie: 2 });
+
+  const snapshotWithoutQuests = getRegisteredDefinitionRegionsSnapshot(undefined, false);
+  const snapshotWithQuests = getRegisteredDefinitionRegionsSnapshot(undefined, true);
+  assert.equal('quests' in snapshotWithoutQuests.NR_RUSTED_TRIUMPHAL_ROAD, false);
+  assert.equal(snapshotWithQuests.NR_RUSTED_TRIUMPHAL_ROAD.quests?.length, 1);
+
+  const { region, area: area01 } = getRegisteredRegionArea('RTR_MILITARY_ROAD_ENTRANCE')!;
+  const overlaid = overlayQuestTilesOnAreaBoard(region, area01, [q8]);
+  assert.equal(Object.keys(overlaid.tiles).length, area01.tiles.length + 2);
+  const report = validateNecromanceAreaBoard(overlaid, 'STANDARD_AREA', NECROMANCE_OPENING_RTR_QUESTS_VERSION);
+  assert.equal(report.valid, true, JSON.stringify(report.diagnostics));
 });

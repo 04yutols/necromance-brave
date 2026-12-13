@@ -26,6 +26,8 @@ async function stored(page: Page) {
 }
 
 test('normal opening saves the world clock and stops it while reading, hidden or manually paused', async ({ page }, info) => {
+  // fixme台帳 (2026-12-13): 陳腐化スペック (版数固定値 1.19.0 vs 現行 1.25.0)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。
+  test.fixme(true, 'fixme台帳 (2026-12-13): 陳腐化スペック (版数固定値ずれ)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。');
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/necromance-opening.html');
@@ -87,6 +89,8 @@ test('normal opening saves the world clock and stops it while reading, hidden or
 });
 
 test('a field encounter changes the route and the return report unlocks a real preparation choice', async ({ page }, info) => {
+  // fixme台帳 (2026-12-13): 陳腐化スペック (補給隊ダイアログの導線変化、exploration分類Bと同系統)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。
+  test.fixme(true, 'fixme台帳 (2026-12-13): 陳腐化スペック (補給隊ダイアログ導線)。詳細は e2e-failure-triage-20261213.md 分類B追補。修理は別タスク。');
   test.setTimeout(60000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

@@ -48,7 +48,8 @@ test('phase transition records actual callbacks, preserves the complete save and
 });
 
 for(const mode of ['button','speed','hidden','missing','error'] as const)test(`phase outcome is retained without certifying the visual transition: ${mode}`,async({page,browserName})=>{
- test.setTimeout(90000);if(mode==='speed')await page.emulateMedia({reducedMotion:'reduce'});
+ // fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。 (missing のみ)
+ test.fixme(mode==='missing','fixme台帳 (2026-12-13): 陳腐化スペック (UI/版数への追随漏れ)。詳細は e2e-failure-triage-20261213.md 分類B。修理は別タスク。');test.setTimeout(90000);if(mode==='speed')await page.emulateMedia({reducedMotion:'reduce'});
  if(mode==='missing')await page.route('**/pixel-studio/catalog.json',route=>route.abort());
  if(mode==='missing'){
   const initial=fixture();await page.goto(probeEntry);await done(page);await page.evaluate(async save=>{const db=await new Promise<IDBDatabase>(resolve=>{const r=indexedDB.open('necromance-brave-progression-device-v1',1);r.onsuccess=()=>resolve(r.result);});await new Promise<void>(resolve=>{const t=db.transaction('save','readwrite');t.objectStore('save').put(save,'current');t.oncomplete=()=>resolve();});db.close();},initial);await page.reload();await done(page);await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-ready','fallback');

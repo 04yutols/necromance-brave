@@ -1,0 +1,49 @@
+# Extra Necromance checks that the Verify workflow does not cover:
+# provenance registry, region definition validation, and the MVP audit
+# byte-identity check (old-save compatibility).
+# Manual run only: pick the branch to check from the Actions tab.
+name: verify-necromance-extra
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extra-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@10.9.4
+      - run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Provenance check
+        run: npm run check:necromance-provenance
+      - name: Region definition validation
+        run: node scripts/validate-necromance-region.mjs packages/cardinal-engine/src/execution/regions/rusted-triumphal-road
+      - name: MVP audit byte identity
+        env:
+          MVP_BASELINE_SHA256: f14075a6e5731ab50437730b7be17df6e29fd6d251b981bc31fe2cdbb1edee42
+        run: |
+          node scripts/audit-necromance-opening-balance.mjs --output mvp-audit-out
+          actual="$(sha256sum mvp-audit-out/replays.jsonl | cut -d' ' -f1)"
+          echo "replays.jsonl sha256: $actual"
+          echo "baseline sha256:      $MVP_BASELINE_SHA256"
+          if [ "$actual" != "$MVP_BASELINE_SHA256" ]; then
+            echo "MVP audit replays differ from baseline (old-save compatibility broken)"
+            exit 1
+          fi
+          echo "MVP audit byte identity: PASS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mvp-audit
+          path: mvp-audit-out
+          retention-days: 14
