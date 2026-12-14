@@ -116,6 +116,9 @@ export class OpeningBattleInstrumentation {
         this.telegraphs.push(this.pending);
       }
       if (e.kind === 'COMBAT_SETTLED') settlement = e;
+      if (e.kind === 'BOSS_INTENT_BROKEN' && this.pending) {
+        this.end('interrupted', ctb, e);
+      }
       const pending = this.pending;
       if (e.kind === 'STATUS_RESOLVED' && pending) {
         const status = before.combat!.control!.statuses.find(s => s.id === p.statusId) ??
@@ -186,6 +189,10 @@ export function evaluateOpeningBalanceBattle(start: NecromanceSave, policy: Open
       if (event.kind === 'ENEMY_PREPARED') {
         pending = { start: event.encounterCount!, due: Number(event.payload.resolveAt), resolved: null, interrupted: null, responses: 0 };
         telegraphs.push(pending);
+      }
+      if (pending && event.kind === 'BOSS_INTENT_BROKEN') {
+        pending.interrupted = event.encounterCount ?? battle.count;
+        pending = undefined;
       }
       if (pending && event.kind === 'ACTION_RESOLVED' && (event.payload.abilityId === 'HEAVY' || event.payload.abilityId === 'HEX' || (event.payload.abilityId === 'ENEMY_ATTACK' && (event.payload.weakenedFrom === 'HEAVY' || event.payload.weakenedFrom === 'HEX')))) {
         pending.resolved = event.encounterCount!;
