@@ -2012,4 +2012,55 @@
 #nb-opening .nc-supply-report-entry .nc-world-entry {
   width: 100%;
 }
+#nb-opening .nc-break-gauge {
+  margin: 3px 0;
+  padding: 4px 7px;
+  border-left: 2px solid #c98f56;
+  border-radius: 4px;
+  background: rgba(34, 26, 24, 0.88);
+  color: #f0d7b4;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="NEAR"] {
+  border-left-color: #e2b857;
+  background: rgba(46, 36, 20, 0.92);
+  color: #fae3a2;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] {
+  border-left-color: #6bbf8a;
+  background: rgba(20, 44, 34, 0.92);
+  color: #c5f2d6;
+}
+#nb-opening .nc-break-gauge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+#nb-opening .nc-break-gauge-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+#nb-opening .nc-break-gauge-bar > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #c98f56, #e5b869);
+  transition: width 180ms ease-out;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-bar > i {
+  background: linear-gradient(90deg, #56b37f, #8be0ab);
+}
+#nb-opening .nc-intent-broken {
+  margin-left: 4px;
+  padding: 1px 5px;
+  border: 1px solid #6bbf8a;
+  border-radius: 4px;
+  background: rgba(22, 56, 38, 0.92);
+  color: #c5f2d6;
+  font-size: 0.68rem;
+}
 

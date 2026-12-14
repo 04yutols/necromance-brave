@@ -1,4 +1,4 @@
-import { hasNecromanceBattleRedesignStage1, necromanceBattleRedesignStage1Rules, necromanceBattleCues } from '@necromance/cardinal-engine';
+import { hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceBattleCues } from '@necromance/cardinal-engine';
 import type { NecromanceCue } from '@necromance/cardinal-engine';
 import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
 import { HeroSwordPlayback, mapProtagonistSkill } from './HeroSwordPlayback.js';
@@ -26,11 +26,14 @@ export function describeBattleCue(cue: NecromanceCue, actor: (id: string) => str
   }
   if (cue.kind === 'tell') return `${cue.detail === 'HEX' ? '呪詛' : intentLabel ?? '強撃'}の構え → ${target}`;
   if (cue.detail === 'COMMANDER_INTERVENTION') return '軍団長が割って入り、先代団長の攻撃を遅らせました。';
+  if (cue.detail === 'BOSS_INTENT_BROKEN') return `${target || '敵'}の大技をブレイクした`;
   if (cue.kind === 'form') return cue.detail === 'ACTIVE' ? '主人公が魔神化' : '主人公が魔神化を終了';
   if (cue.kind === 'contribution') return (cue.detail === 'HERO' ? '勇者' : '死霊術') + 'の準備の印が成立';
-  if (cue.kind === 'status') return cue.detail === 'ENEMY_GUARD_EXPIRED' ? `${source || '敵'}の防護が解けた` : cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';
+  if (cue.kind === 'status') {
+    return cue.detail === 'ENEMY_GUARD_EXPIRED' ? `${source || '敵'}の防護が解けた` : cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';
+  }
   if (cue.kind === 'guard' && cue.detail === 'ENEMY_GUARD') return `${source || '敵'}が身を守った`;
-  if (cue.kind === 'skip') return source + '　行動不能';
+  if (cue.kind === 'skip') return cue.detail === 'BOSS_BROKEN' ? `${source}は大技を止められ、体勢を立て直している` : source + '　行動不能';
   const skill = skillName || source;
   return skill + '　' + cueLabels[cue.kind] + (target && target !== source ? ' → ' + target : '');
 }
@@ -124,8 +127,9 @@ export class BattlePlayback {
     const [hit] = hits;
     const target = after.combat?.participants.find(actor => actor.id === hit.targetId);
     const targetHp = target ? after.inventory.resourcesByOwner[target.id]?.hp ?? 0 : 0;
-    const capBps = hit.abilityId === 'HEAVY' ? necromanceBattleRedesignStage1Rules.guardAbsorbCapHeavyBps :
-      necromanceBattleRedesignStage1Rules.guardAbsorbCapBps;
+    const capBps = hasNecromanceBossBreak(after.rules.rulesetVersion)
+      ? (hit.abilityId === 'HEAVY' ? necromanceBossBreakRules.guardAbsorbCapHeavyBps : necromanceBossBreakRules.guardAbsorbCapBps)
+      : (hit.abilityId === 'HEAVY' ? necromanceBattleRedesignStage1Rules.guardAbsorbCapHeavyBps : necromanceBattleRedesignStage1Rules.guardAbsorbCapBps);
     // A lethal hit reports HP lost, so only surviving targets reveal the full incoming damage.
     const capped = hasNecromanceBattleRedesignStage1(after.rules.rulesetVersion) &&
       target?.role !== 'ENEMY' && targetHp > 0 && hit.damage !== undefined &&
@@ -250,9 +254,10 @@ export class BattlePlayback {
       } else if (cue.kind === 'guard') {
         spawnPopup(target ?? actor, cue, '防護', 'nb-pop-guard');
       } else if (cue.kind === 'interrupt') {
-        spawnPopup(target ?? actor, cue, '妨害', 'nb-pop-interrupt');
+        spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {
-        spawnPopup(target ?? actor, cue, cue.detail === 'ENEMY_GUARD_EXPIRED' ? '防護解除' : cue.detail === 'STUN' ? '行動阻害' : '毒', 'nb-pop-status');
+        const label = cue.detail === 'ENEMY_GUARD_EXPIRED' ? '防護解除' : cue.detail === 'STUN' ? '行動阻害' : '毒';
+        spawnPopup(target ?? actor, cue, label, 'nb-pop-status');
       } else if (cue.kind === 'form') {
         spawnPopup(actor, cue, cue.detail === 'ACTIVE' ? '魔神化' : '魔神化解除', 'nb-pop-form');
       }
