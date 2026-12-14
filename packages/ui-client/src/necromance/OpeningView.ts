@@ -16,6 +16,7 @@ import { abilityDescription, abilityName, coreNames, effectNames, policyNames, s
 import { atDepartureHub, departureDestinationTitle, explorationChoices, explorationKind, isDepartureDestination,
   openingAreaName, openingAreaProgress, openingArrival, openingReturnStops, recommendedExplorationChoice, objective, streetFootprint, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
+import { resolveAdoptedArtForEncounter } from './EnemyArtCatalog.js';
 import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
 import { worldEntry, worldWaitTicks } from './WorldPanel.js';
@@ -1267,10 +1268,13 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
       const encounter = NecromanceOpeningRules.encounter(item.operation.definitionId);
       const speciesId = encounter.origin === 'UNKNOWN' ? undefined : encounter.speciesId;
       const shape = necromanceSilhouette('ENEMY', speciesId);
+      const adopted = resolveAdoptedArtForEncounter(encounter.id, encounter.speciesId);
       route.marker = 'encounter';
       route.label = item.title + 'と戦う';
       route.discovery = route.kind === '任意の再戦' ? '任意の再戦' : encounter.rank === 'ELITE' ? '強敵' : '';
-      route.art = '<svg class="nc-field-enemy" viewBox="0 0 72 68" aria-hidden="true">' + shapes[shape] + '</svg>';
+      route.art = adopted
+        ? '<img class="nc-field-enemy nc-field-enemy-img" data-adopted-art="' + adopted.key + '" src="' + adopted.url + '" alt="" aria-hidden="true" decoding="async">'
+        : '<svg class="nc-field-enemy" viewBox="0 0 72 68" aria-hidden="true">' + shapes[shape] + '</svg>';
     }
     return route;
   });

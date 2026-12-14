@@ -2,6 +2,7 @@ import { campaignCommanderRules, isRegisteredDefinitionEncounterId, resolveNecro
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
+import { adoptedArtFacePosition, resolveAdoptedArtForBattleActor, resolveAdoptedArtForSpecies } from './EnemyArtCatalog.js';
 
 export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch' | 'commander', string> = {
   commander: `<path class="art-cloth" d="M22 18l-8 11-3 23 10-4 8 14 15-4 7-26-9-13z"/>
@@ -71,6 +72,13 @@ export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-pred
 };
 
 export function undeadArtworkSvg(speciesId: string, state: 'deployed' | 'reserve' | 'dispersed'): string {
+  const adopted = resolveAdoptedArtForSpecies(speciesId);
+  if (adopted) {
+    return `<svg class="nb-undead-art-svg" viewBox="0 0 72 68" data-adopted-art="${adopted.key}" data-art-state="${state}" aria-hidden="true">
+    <ellipse cx="35" cy="62" rx="24" ry="3.8" class="art-shadow"/>
+    <image class="art-adopted-image" href="${adopted.url}" x="3" y="2" width="66" height="62" preserveAspectRatio="xMidYMax meet"/>
+  </svg>`;
+  }
   const shape = necromanceSilhouette('UNDEAD', speciesId);
   return `<svg class="nb-undead-art-svg" viewBox="0 0 72 68" aria-hidden="true">
     <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
@@ -108,6 +116,10 @@ const faceCrop: Partial<Record<keyof typeof shapes, string>> = {
 };
 
 export function battleFace(save: NecromanceSave, actor: Participant) {
+  const adopted = resolveAdoptedArtForBattleActor(save, actor);
+  if (adopted) {
+    return `<img class="nc-order-face nc-order-face-img" data-adopted-art="${adopted.key}" src="${adopted.url}" alt="" aria-hidden="true" style="object-position:${adoptedArtFacePosition(adopted.key)}" decoding="async">`;
+  }
   const shape = battleActorShape(save, actor);
   return `<svg class="nc-order-face" viewBox="${faceCrop[shape] ?? '17 1 33 33'}" aria-hidden="true">${shapes[shape]}</svg>`;
 }
@@ -152,6 +164,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
   const order = [...battle.participants.filter(actor => actor.role !== 'ENEMY'), ...battle.participants.filter(actor => actor.role === 'ENEMY')];
   const unit = (actor: (typeof order)[number]) => {
       const shape = battleActorShape(save, actor);
+      const adopted = resolveAdoptedArtForBattleActor(save, actor);
       const resource = save.inventory.resourcesByOwner[actor.id];
       const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
       const companion = actor.role === 'UNDEAD' || actor.role === 'RESCUE';
@@ -162,7 +175,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const enemyTellWeakened = enemyTell && Boolean(control?.enemyIntent?.weakened);
       const enemyGuarding = actor.role === 'ENEMY' && Boolean(control?.enemyGuard?.active);
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
-        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"
+        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${adopted.key}"` : ''}
         data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-tell-broken="${enemyTellBroken}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}">
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">
@@ -175,7 +188,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
           ${actor.role === 'ENEMY' ? `<g class="art-enemy-aura" aria-hidden="true">
             <path class="art-dread-wave" d="M9 58Q5 32 24 16Q35 6 48 12Q64 20 65 58"/>
           </g>` : ''}
-          <g class="art-unit-shape">${shapes[shape]}</g>
+          <g class="art-unit-shape">${adopted ? (actor.role === 'UNDEAD' ? `<g transform="translate(72 0) scale(-1 1)"><image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/></g>` : `<image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/>`) : shapes[shape]}</g>
           <g class="art-sigil">
             <circle cx="35" cy="39" r="26" class="art-sigil-outer"/>
             <ellipse cx="35" cy="39" rx="25" ry="23"/>
