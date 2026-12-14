@@ -2,15 +2,29 @@ import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalance
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
   necromanceBattleRedesignStage1Rules as BR1, hasNecromanceBattleRedesignStage1,
+  hasNecromanceBossBreak, openingBalanceBossBreakDefinition,
+  necromanceBossBreakThreshold, necromanceBindBreakGaugeAdvance,
+  necromanceGuardAttackPower, necromanceGuardAttackBreakGaugeBonus,
+  necromanceEffectiveAbilityTarget,
   hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
-import type { BossGuardTuning } from '@necromance/cardinal-engine';
+import type { BossBreakTuning, BossGuardTuning } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory, hasEquipmentStats, actorStats18 } from './NecromanceRuntime.js';
 import { openingEncounterCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
 const hasAuditedCombat = (s: NecromanceSave) => ['NB-AUDIT-1.0.0', 'NB-OPENING-1.0.0', 'NB-NARRATIVE-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(s.rules.rulesetVersion) || isNecromanceWorldVersion(s.rules.rulesetVersion);
 const hasBattleRedesignStage1 = (s: NecromanceSave) => hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
+const hasBossBreak = (s: NecromanceSave) => hasNecromanceBossBreak(s.rules.rulesetVersion);
 const isBossOrElite = (b: Battle) => b.definition.rank === 'ELITE' || Boolean(b.storyActor);
+function bossBreakConfig(s: NecromanceSave, b: Battle): BossBreakTuning | undefined {
+  if (!hasBossBreak(s)) return undefined;
+  const defId = s.story?.encounters[b.encounterId]?.definitionId;
+  const tuning = openingEncounterCombatRules(s, defId);
+  if (tuning?.bossBreak) return tuning.bossBreak;
+  if (b.storyActor) return openingBalanceBossBreakDefinition.bossBreak;
+  if (!defId && b.definition.rank === 'ELITE') return openingBalanceBossBreakDefinition.bossBreak;
+  return undefined;
+}
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
 export function isFreeSlotLoadout(loadout: Loadout): loadout is FreeSlotLoadout {
   return Boolean(loadout && typeof loadout === 'object' && 'skills' in loadout);
@@ -114,6 +128,34 @@ export function beginTacticalEncounter(s: NecromanceSave, options?: Extract<Oper
   }
   if (options?.enemyInitiative) for (const p of b.participants) if (p.role !== 'ENEMY' && p.role !== 'RESCUE') p.nextAt = R.wait(F.ability(p.role === 'PROTAGONIST' ? 'NRA_HERO_ATTACK' : 'NRA_UNDEAD_ATTACK').nextWait, p.stats.agi);
 }
+function advanceBossBreakGauge(
+  s: NecromanceSave,
+  c: Command,
+  actor: Participant,
+  enemy: Participant,
+  abilityId: string,
+  amount: number,
+) {
+  const ctrl = s.combat!.control!;
+  const intent = ctrl.enemyIntent;
+  if (!intent || intent.broken || intent.breakThreshold === undefined || amount <= 0) return;
+  const previous = intent.breakGauge ?? 0;
+  const threshold = intent.breakThreshold;
+  const next = Math.min(threshold, previous + amount);
+  intent.breakGauge = next;
+  if (next >= threshold) {
+    intent.broken = true;
+    ctrl.metrics.interrupts++;
+    emit(s, c, 'BOSS_INTENT_BROKEN', {
+      actorId: enemy.id,
+      sourceActorId: actor.id,
+      abilityId,
+      intentKind: intent.kind,
+      breakGauge: next,
+      breakThreshold: threshold,
+    });
+  }
+}
 function alive(s: NecromanceSave, id: string) { return (s.inventory.resourcesByOwner[id]?.hp ?? 0) > 0; }
 export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId: string, targetId: string, checkCost = true, formOverride = false, candidate = openingBalanceCandidateFor(s)): string | null {
   const b = s.combat!, p = b.participants.find(p => p.id === actorId), target = b.participants.find(p => p.id === targetId);
@@ -136,7 +178,8 @@ export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId
   }
   if (checkCost && s.inventory.resourcesByOwner[actorId].sp < a.spCost) return 'INSUFFICIENT_OWN_SP';
   if (!target || !alive(s, targetId)) return 'TARGET_UNAVAILABLE';
-  if (a.target === 'SELF' && targetId !== actorId || a.target === 'ENEMY' && target.role !== 'ENEMY' || a.target === 'ALLY' && target.role === 'ENEMY' || a.target === 'DEPLOYED_UNDEAD' && target.role !== 'UNDEAD') return 'INVALID_TARGET';
+  const effectiveTarget = necromanceEffectiveAbilityTarget(a, s.rules.rulesetVersion);
+  if (effectiveTarget === 'SELF' && targetId !== actorId || effectiveTarget === 'ENEMY' && target.role !== 'ENEMY' || effectiveTarget === 'ALLY' && target.role === 'ENEMY' || effectiveTarget === 'DEPLOYED_UNDEAD' && target.role !== 'UNDEAD') return 'INVALID_TARGET';
   return null;
 }
 export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
@@ -157,15 +200,21 @@ export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
     const weakest = allies.filter(half).sort((a, b) =>
       hp(a) * b.stats.maxHp - hp(b) * a.stats.maxHp || a.tieKey - b.tieKey)[0];
     const intent = b.control.enemyIntent;
+    const bossBreak = hasBossBreak(s);
+    const activeIntent = bossBreak ? (intent && !intent.broken ? intent : null) : intent;
     for (const row of ordered) {
-      const target = row.abilityId === 'NRA_UNDEAD_GUARD' ? actorId
+      const rowAbility = F.ability(row.abilityId);
+      const effectiveTarget = necromanceEffectiveAbilityTarget(rowAbility, s.rules.rulesetVersion);
+      const target = effectiveTarget === 'ENEMY' ? enemyId
+        : row.abilityId === 'NRA_UNDEAD_GUARD' ? actorId
         : ability.target === 'ALLY' ? s.identity.protagonistId : enemyId;
+      const targetedAlly = activeIntent ? allies.find(p => p.id === activeIntent.targetId) : undefined;
       const targets = {
         ALWAYS: target,
-        INTENT: intent ? enemyId : null,
-        ALLY_TARGETED: allies.find(p => p.id === intent?.targetId)?.id,
-        ALLY_HALF_HP: weakest?.id,
-        SELF_HALF_HP: half(actor) ? actorId : null,
+        INTENT: activeIntent ? enemyId : null,
+        ALLY_TARGETED: targetedAlly ? (effectiveTarget === 'ENEMY' ? enemyId : targetedAlly.id) : null,
+        ALLY_HALF_HP: weakest ? (effectiveTarget === 'ENEMY' ? enemyId : weakest.id) : null,
+        SELF_HALF_HP: half(actor) ? (effectiveTarget === 'ENEMY' ? enemyId : actorId) : null,
       };
       const targetId = targets[row.condition];
       if (targetId && !abilityUnavailable(s, actorId, row.abilityId, targetId)) {
@@ -279,8 +328,22 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       ? Math.floor((isMagic ? actor.stats18!.matk : actor.stats18!.patk) * a.potencyBps / 10000)
       : a.rawPower;
     const damageKind: 'PHYSICAL' | 'MAGIC' = isMagic ? 'MAGIC' : 'PHYSICAL';
-    damage = hit(s, c, actor, target, Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released, damageKind);
+    damage = hit(s, c, actor, target, Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released, damageKind, abilityId);
     effective = damage > 0;
+  } else if (a.effect === 'GUARD' && hasBossBreak(s)) {
+    const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
+    const defenseStat = equipActive
+      ? (abilityId === 'NRA_WARD' ? actor.stats18!.mdef : actor.stats18!.pdef)
+      : actor.stats.def;
+    const basePower = necromanceGuardAttackPower(defenseStat, a.potencyBps);
+    const damageKind: 'PHYSICAL' | 'MAGIC' = isMagic ? 'MAGIC' : 'PHYSICAL';
+    damage = hit(s, c, actor, target, basePower + support + supportBonus, false, damageKind, abilityId);
+    effective = damage > 0;
+    const breakCfg = target.role === 'ENEMY' ? bossBreakConfig(s, b) : undefined;
+    if (breakCfg && ctrl.enemyIntent && !ctrl.enemyIntent.broken && ctrl.enemyIntent.breakThreshold !== undefined && alive(s, target.id)) {
+      const bonus = necromanceGuardAttackBreakGaugeBonus(ctrl.enemyIntent.breakThreshold, a.potencyBps, a.spCost, breakCfg.guardAttackGaugeBonusBps);
+      if (bonus > 0) advanceBossBreakGauge(s, c, actor, target, abilityId, bonus);
+    }
   } else if (a.effect === 'GUARD' || a.effect === 'SUPPORT') {
     const kind = a.effect;
     let power: number;
@@ -306,10 +369,32 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
   } else if ((a.effect === 'INTERRUPT' || a.effect === 'BIND') && b.count >= ctrl.interruptImmuneUntil && (a.effect === 'BIND' || ctrl.enemyIntent)) {
     const interruptDex = equipActive ? actor.stats18!.dex : abilityId === 'NRA_COUNTER_ORDER' ? actor.stats.dex : 0;
     const dexBonus = Math.min(12, Math.floor(interruptDex / Math.max(10, target.stats18?.poise ?? 20) * 4));
+    const breakCfg = target.role === 'ENEMY' ? bossBreakConfig(s, b) : undefined;
     const bossOrElite = hasBattleRedesignStage1(s) && isBossOrElite(b);
     const baseCounts = bossOrElite ? BR1.intentBindDelayCounts : C.bindDelay;
-    const delay = (a.effect === 'INTERRUPT' ? necromanceInterruptDelay(baseCounts, a.potencyBps) : baseCounts) + dexBonus + supportBonus;
-    if (bossOrElite) {
+    const delay = (a.effect === 'INTERRUPT' || breakCfg ? necromanceInterruptDelay(baseCounts, a.potencyBps) : baseCounts) + dexBonus + supportBonus;
+    if (breakCfg) {
+      if (ctrl.enemyIntent !== null) {
+        const nextAt = target.nextAt + delay;
+        target.nextAt = nextAt;
+        ctrl.enemyIntent.resolveAt = nextAt;
+        ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+        if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
+        if (!ctrl.enemyIntent.broken && ctrl.enemyIntent.breakThreshold !== undefined) {
+          const gaugeAdvance = necromanceBindBreakGaugeAdvance(ctrl.enemyIntent.breakThreshold, a.potencyBps, breakCfg.bindGaugeRatioBps);
+          if (gaugeAdvance > 0) advanceBossBreakGauge(s, c, actor, target, abilityId, gaugeAdvance);
+        }
+        effective = true;
+      } else {
+        const nextAt = Math.max(target.nextAt, b.count + delay);
+        if (!hasAuditedCombat(s) || nextAt > target.nextAt) {
+          target.nextAt = nextAt;
+          ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+          if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
+          effective = true;
+        }
+      }
+    } else if (bossOrElite) {
       if (ctrl.enemyIntent !== null && (ctrl.intentCrushes ?? 0) >= BR1.intentCrushCap) {
         const nextAt = target.nextAt + delay;
         target.nextAt = nextAt;
@@ -343,7 +428,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       }
     }
   }
-  if (effective && ['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect)) acceptFormContribution(s, c, c.commandId);
+  if (effective && (['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect) || (hasBossBreak(s) && a.effect === 'GUARD'))) acceptFormContribution(s, c, c.commandId);
   if (supportBonus > 0 && effective && oneUseSupport) acceptFormContribution(s, c, oneUseSupport.sourceActionId);
   if (u) ctrl.effects = ctrl.effects.filter(e => !(e.consumable && e.targetId === actor.id));
   if (a.spCost === 0) {
@@ -362,7 +447,7 @@ export function resolveNecromanceHitDamage(power: number, defense: number, roll:
   return R.damage(power, defense, roll);
 }
 
-function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number, ignoreDefense = false, damageKind: 'PHYSICAL' | 'MAGIC' | 'HEAVY' | 'HEX' = 'PHYSICAL') {
+function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number, ignoreDefense = false, damageKind: 'PHYSICAL' | 'MAGIC' | 'HEAVY' | 'HEX' = 'PHYSICAL', abilityId?: string) {
   const b = s.combat!, ctrl = b.control!, rng = new SeededPRNG(s.identity.prngStates.combat);
   const roll = rng.nextInt(T.damageMinBps, T.damageMaxBps); s.identity.prngStates.combat = rng.getState();
   let raw: number;
@@ -399,10 +484,16 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   const support = ctrl.effects.find(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id);
   if (support) acceptFormContribution(s, c, support.sourceActionId);
   resource.hp -= actual;
-  if (hasBattleRedesignStage1(s) && isBossOrElite(b) && target.role === 'ENEMY' && ctrl.enemyIntent && actual > 0) {
-    ctrl.enemyIntent.hitCount = (ctrl.enemyIntent.hitCount ?? 0) + 1;
-    if (!ctrl.enemyIntent.weakened && ctrl.enemyIntent.hitCount >= BR1.intentWeakenHitThreshold) {
-      ctrl.enemyIntent.weakened = true;
+  if (hasBattleRedesignStage1(s) && target.role === 'ENEMY' && ctrl.enemyIntent && actual > 0) {
+    if (bossBreakConfig(s, b) && ctrl.enemyIntent.breakThreshold !== undefined) {
+      if (resource.hp > 0 && !ctrl.enemyIntent.broken) {
+        advanceBossBreakGauge(s, c, actor, target, abilityId ?? 'ATTACK', actual);
+      }
+    } else if (isBossOrElite(b)) {
+      ctrl.enemyIntent.hitCount = (ctrl.enemyIntent.hitCount ?? 0) + 1;
+      if (!ctrl.enemyIntent.weakened && ctrl.enemyIntent.hitCount >= BR1.intentWeakenHitThreshold) {
+        ctrl.enemyIntent.weakened = true;
+      }
     }
   }
   if (actor.role === 'PROTAGONIST') ctrl.metrics.heroDamage += actual; else if (actor.role === 'UNDEAD') ctrl.metrics.undeadDamage += actual; else ctrl.metrics.enemyDamage += actual;
@@ -411,6 +502,7 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
 }
 function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
   const b = s.combat!, ctrl = b.control!;
+  const enemyAtk = actor.stats.atk;
   if (!ctrl.enemyIntent) {
     const tuning = openingEncounterCombatRules(s, s.story?.encounters[b.encounterId]?.definitionId);
     const guardCfg = tuning?.enemyGuard;
@@ -451,7 +543,8 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
     const target = rescue ?? firstHero ?? targets[rng.nextInt(0, targets.length - 1)];
     const openingWindup = actor.opportunitySeq === 1 && tuning?.firstAttackWindup;
     const patternAction = tuning?.actionPattern?.length
-      ? tuning.actionPattern[(actor.opportunitySeq - 1) % tuning.actionPattern.length] : undefined;
+      ? tuning.actionPattern[(actor.opportunitySeq - 1) % tuning.actionPattern.length]
+      : undefined;
     const heavy = guardCycleHeavy !== undefined
       ? guardCycleHeavy
       : patternAction ? patternAction === 'HEAVY' : (openingWindup || b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0);
@@ -461,7 +554,15 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
       const commanderIntervenes = b.storyActor?.commanderIntervened === false;
       const windup = tuning?.windupCounts ?? C.windupCounts;
       const resolveAt = b.count + windup + (commanderIntervenes ? C.bindDelay : 0);
-      ctrl.enemyIntent = { kind, targetId: target.id, resolveAt }; actor.nextAt = resolveAt;
+      const breakCfg = bossBreakConfig(s, b);
+      const breakThreshold = breakCfg ? necromanceBossBreakThreshold(actor.stats.maxHp, breakCfg.thresholdMaxHpBps) : undefined;
+      ctrl.enemyIntent = {
+        kind,
+        targetId: target.id,
+        resolveAt,
+        ...(breakThreshold !== undefined ? { breakGauge: 0, breakThreshold, broken: false } : {}),
+      };
+      actor.nextAt = resolveAt;
       emit(s, c, 'ENEMY_PREPARED', { actorId: actor.id, ...ctrl.enemyIntent });
       if (commanderIntervenes) {
         b.storyActor!.commanderIntervened = true;
@@ -471,17 +572,28 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
       }
       b.actionCount++; selectTacticalNext(s, c); return;
     }
-    const damage = hit(s, c, actor, target, actor.stats.atk, false, 'PHYSICAL');
+    const damage = hit(s, c, actor, target, enemyAtk, false, 'PHYSICAL');
     emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0 });
   } else {
     const intent = ctrl.enemyIntent; ctrl.enemyIntent = null;
+    if (intent.broken) {
+      emit(s, c, 'ACTION_RESOLVED', {
+        actorId: actor.id,
+        abilityId: 'SKIP',
+        opportunitySeq: actor.opportunitySeq,
+        effective: false,
+        brokenFrom: intent.kind,
+      });
+      endOpportunity(s, c, actor, T.enemyWait);
+      return;
+    }
     const target = b.participants.find(p => p.id === intent.targetId);
     if (target && alive(s, target.id)) {
       if (intent.weakened) {
-        const damage = hit(s, c, actor, target, actor.stats.atk, false, 'PHYSICAL');
+        const damage = hit(s, c, actor, target, enemyAtk, false, 'PHYSICAL');
         emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0, weakenedFrom: intent.kind });
       } else {
-        const damage = hit(s, c, actor, target, Math.floor(actor.stats.atk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000), false, intent.kind);
+        const damage = hit(s, c, actor, target, Math.floor(enemyAtk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000), false, intent.kind);
         if (intent.kind === 'HEX') {
           const kind = ctrl.hazard === 'STUN' ? 'STUN' : 'POISON';
           const resistedStun = hasEquipmentStats(s) && target.stats18 && kind === 'STUN' &&

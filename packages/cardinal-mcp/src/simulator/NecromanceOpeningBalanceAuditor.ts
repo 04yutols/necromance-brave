@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import { canonicalJson, hasNecromanceBattleRedesignStage1, NecromanceExecutionRules, NecromanceRules, MASTER_PROVENANCE, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
+import { canonicalJson, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, NecromanceExecutionRules, NecromanceRules, MASTER_PROVENANCE, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { abilityUnavailable, applyNecromanceCommand, createNecromanceGame, encodeNecromanceSave, equippedHeroAbilities, createOpeningBalanceSaveVerifier, openingBalanceBaseline } from '@necromance/core-runtime';
 import type { NecromanceSave, OpeningBalanceCandidate, Operation } from '@necromance/core-runtime';
 import { openingBalancePolicies, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
@@ -36,16 +36,17 @@ function responseOperations(save: NecromanceSave, telegraph: Telegraph, candidat
     .flatMap(abilityId => {
       if (!abilityId) return [];
       const ability = NecromanceRules.ability(abilityId);
+      const bossBreak = hasNecromanceBossBreak(save.rules.rulesetVersion);
       const interrupts = ability.effect === 'BIND' || ability.effect === 'INTERRUPT';
       if (!interrupts && ability.effect !== 'GUARD') return [];
-      const targetId = interrupts ? preparer.id : telegraph.targetId;
+      const targetId = interrupts || (bossBreak && ability.effect === 'GUARD') ? preparer.id : telegraph.targetId;
       if (abilityUnavailable(save, heroId, abilityId, targetId, true, false, candidate)) return [];
       const nextHeroAt = battle.count + NecromanceExecutionRules.wait(ability.nextWait, hero.stats.agi);
       const coversDeadline = nextHeroAt > telegraph.dueCtb ||
         (nextHeroAt === telegraph.dueCtb && preparer.tieKey < hero.tieKey);
       return [{ abilityId, targetId, canAddressIntent: interrupts
         ? battle.count >= battle.control!.interruptImmuneUntil
-        : coversDeadline }];
+        : bossBreak ? true : coversDeadline }];
     });
 }
 
@@ -116,6 +117,9 @@ export class OpeningBattleInstrumentation {
         this.telegraphs.push(this.pending);
       }
       if (e.kind === 'COMBAT_SETTLED') settlement = e;
+      if (e.kind === 'BOSS_INTENT_BROKEN' && this.pending) {
+        this.end('interrupted', ctb, e);
+      }
       const pending = this.pending;
       if (e.kind === 'STATUS_RESOLVED' && pending) {
         const status = before.combat!.control!.statuses.find(s => s.id === p.statusId) ??
@@ -186,6 +190,10 @@ export function evaluateOpeningBalanceBattle(start: NecromanceSave, policy: Open
       if (event.kind === 'ENEMY_PREPARED') {
         pending = { start: event.encounterCount!, due: Number(event.payload.resolveAt), resolved: null, interrupted: null, responses: 0 };
         telegraphs.push(pending);
+      }
+      if (pending && event.kind === 'BOSS_INTENT_BROKEN') {
+        pending.interrupted = event.encounterCount ?? battle.count;
+        pending = undefined;
       }
       if (pending && event.kind === 'ACTION_RESOLVED' && (event.payload.abilityId === 'HEAVY' || event.payload.abilityId === 'HEX' || (event.payload.abilityId === 'ENEMY_ATTACK' && (event.payload.weakenedFrom === 'HEAVY' || event.payload.weakenedFrom === 'HEX')))) {
         pending.resolved = event.encounterCount!;

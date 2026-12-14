@@ -441,6 +441,11 @@ export type BossGuardTuning = {
   readonly intervalActions: number;
   readonly guardWait: number;
 };
+export type BossBreakTuning = {
+  readonly thresholdMaxHpBps: number;
+  readonly bindGaugeRatioBps: number;
+  readonly guardAttackGaugeBonusBps: number;
+};
 export type OpeningEncounterTuning = {
   readonly hpBps: number;
   readonly attackBps: number;
@@ -453,6 +458,7 @@ export type OpeningEncounterTuning = {
   readonly actionPattern?: readonly ('HEAVY' | 'ATTACK')[];
   readonly intentLabel?: string;
   readonly enemyGuard?: BossGuardTuning;
+  readonly bossBreak?: BossBreakTuning;
 };
 
 export const openingBoardTiles: Readonly<Record<OpeningBoardTileId, Tile>> = {
