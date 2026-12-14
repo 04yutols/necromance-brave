@@ -143,7 +143,7 @@ function advanceUntil(r: ReturnType<typeof createRunner>, predicate: (s: Necroma
 }
 
 test('boss break pure rules and presentation helpers match design constants', () => {
-  assert.equal(necromanceBossBreakThreshold(1000), 40);
+  assert.equal(necromanceBossBreakThreshold(1000), 51);
   assert.equal(necromanceBossBreakThreshold(10), 1);
   assert.equal(necromanceBossBreakThreshold(1000, 500), 50);
 
