@@ -1636,6 +1636,11 @@
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
 }
 
+.nb-undead-art-svg[data-art-state="dispersed"] .art-adopted-image {
+  opacity: 0.42;
+  filter: grayscale(0.85);
+}
+
 .nb-roster-frame-glimmer {
   position: absolute;
   inset: 0;

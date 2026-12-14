@@ -389,6 +389,7 @@
 #nb-opening .nc-field-marker button[data-field-next] { box-shadow:inset 0 0 0 1px #edcf96; }
 #nb-opening .nc-field-marker .nc-choice:has(.nc-field-enemy) { grid-template-columns:2rem minmax(0,1fr); column-gap:5px; }
 #nb-opening .nc-field-enemy { grid-row:1 / span 2; width:100%; height:28px; align-self:center; fill:#c38d83; }
+#nb-opening .nc-field-enemy-img { object-fit:contain; filter:drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75)); }
 #nb-opening .nc-field-enemy .art-metal { fill:#f6c2a1; }
 #nb-opening .nc-field-enemy .art-line, #nb-opening .nc-field-enemy .art-rib, #nb-opening .nc-field-enemy .art-light { fill:none; stroke:#2b2428; stroke-width:2; }
 #nb-opening .nc-return-controls { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; }
@@ -668,6 +669,7 @@
 }
 
 #nb-opening .nc-order-face { width:auto; max-width:100%; height:100%; }
+#nb-opening .nc-order-face-img { aspect-ratio:1 / 1; object-fit:cover; border-radius:2px; }
 #nb-opening .nc-order-reserved,
 #nb-opening .nc-order-portrait .nc-intent-icon {
   position:absolute;

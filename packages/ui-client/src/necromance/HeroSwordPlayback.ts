@@ -15,6 +15,7 @@ import {
 } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { loadCombatMaterials } from '../renderer/CombatMaterials.js';
+import { resolveAdoptedArtForBattleActor, type AdoptedEnemyArtAsset, type AdoptedEnemyArtKey } from './EnemyArtCatalog.js';
 
 type Geometry = ReturnType<CardinalCharacterPresentation['renderActorPose']>['geometry'];
 type Pose = { time: number; image: HTMLCanvasElement; geometry: Geometry };
@@ -138,6 +139,8 @@ export class HeroSwordPlayback {
   private resize?: ResizeObserver;
   private materials?: Awaited<ReturnType<typeof loadCombatMaterials>>;
   private readonly unitFrameCache = new Map<string, { canvas: HTMLCanvasElement; bounds: { left: number; top: number; right: number; bottom: number } }>();
+  private readonly adoptedArtCache = new Map<AdoptedEnemyArtKey, HTMLCanvasElement>();
+  private readonly adoptedArtPending = new Map<AdoptedEnemyArtKey, Promise<HTMLCanvasElement | undefined>>();
   private readonly motionCache = new Map<string, Motion>();
   private flashTarget?: HTMLElement;
   private flashTimer?: ReturnType<typeof setTimeout>;
@@ -197,6 +200,8 @@ export class HeroSwordPlayback {
       tableau?.querySelector<HTMLElement>('[data-shape="hero"], [data-shape="demon"]');
     if (!tableau || !hero) return;
 
+    this.preloadBattleAdoptedArt(save);
+
     const isDemon = save.combat?.control?.form?.state.kind === 'ACTIVE' ||
       hero.dataset.shape === 'demon';
     if (isDemon) {
@@ -251,6 +256,53 @@ export class HeroSwordPlayback {
         mount();
       }
     }).catch(() => {});
+  }
+
+  private preloadBattleAdoptedArt(save: NecromanceSave) {
+    const participants = save.combat?.participants ?? [];
+    for (const actor of participants) {
+      const adopted = resolveAdoptedArtForBattleActor(save, actor);
+      if (adopted) void this.loadAdoptedArtCanvas(adopted);
+    }
+  }
+
+  private loadAdoptedArtCanvas(asset: AdoptedEnemyArtAsset): Promise<HTMLCanvasElement | undefined> {
+    const cached = this.adoptedArtCache.get(asset.key);
+    if (cached) return Promise.resolve(cached);
+    const pending = this.adoptedArtPending.get(asset.key);
+    if (pending) return pending;
+    const work = new Promise<HTMLCanvasElement | undefined>((resolve) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        const w = img.naturalWidth || asset.width;
+        const h = img.naturalHeight || asset.height;
+        if (w <= 0 || h <= 0) {
+          resolve(undefined);
+          return;
+        }
+        const offscreen = document.createElement('canvas');
+        offscreen.width = w;
+        offscreen.height = h;
+        const octx = offscreen.getContext('2d');
+        if (!octx) {
+          resolve(undefined);
+          return;
+        }
+        octx.drawImage(img, 0, 0, w, h);
+        this.adoptedArtCache.set(asset.key, offscreen);
+        resolve(offscreen);
+        if (this.tableau?.isConnected && this.motion && this.canvas && this.raf === undefined) {
+          this.draw(this.motion.poses[0], null, 0, false);
+        }
+      };
+      img.onerror = () => resolve(undefined);
+      img.src = asset.url;
+    }).finally(() => {
+      this.adoptedArtPending.delete(asset.key);
+    });
+    this.adoptedArtPending.set(asset.key, work);
+    return work;
   }
 
   private pendingPrepares = new Map<string, Promise<Motion | undefined>>();
@@ -358,6 +410,49 @@ export class HeroSwordPlayback {
       const role = unit.dataset.artRole;
       const shape = unit.dataset.shape;
       if (!actorId || role === 'PROTAGONIST' || shape === 'hero' || shape === 'demon' || role === 'RESCUE' || shape === 'living') {
+        continue;
+      }
+
+      const actor = save.combat?.participants.find(candidate => candidate.id === actorId);
+      const adopted = actor ? resolveAdoptedArtForBattleActor(save, actor) : undefined;
+      if (adopted) {
+        const adoptedCanvas = this.adoptedArtCache.get(adopted.key);
+        if (!adoptedCanvas) {
+          void this.loadAdoptedArtCanvas(adopted);
+          continue;
+        }
+        const sil = unit.querySelector('.nb-silhouette') as HTMLElement | null;
+        if (!sil) continue;
+        const uRect = sil.getBoundingClientRect();
+        const destX = uRect.left - area.left;
+        const destY = uRect.top - area.top;
+        const destW = uRect.width;
+        const destH = uRect.height;
+        const sw = adoptedCanvas.width;
+        const sh = adoptedCanvas.height;
+        if (sw <= 0 || sh <= 0 || destW <= 0 || destH <= 0) continue;
+
+        const fitScale = Math.min(destW / sw, destH / sh);
+        const renderW = sw * fitScale;
+        const renderH = sh * fitScale;
+        const isTargetHit = unit === targetUnit && contacted;
+        const knockX = isTargetHit ? (role === 'UNDEAD' ? -3 : 3) : 0;
+        const renderX = destX + (destW - renderW) / 2 + knockX;
+        const renderY = destY + (destH - renderH);
+        const sprite = unit === this.flashTarget ? this.whiteFlashImage(adoptedCanvas) : adoptedCanvas;
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        if (role === 'UNDEAD') {
+          ctx.translate(Math.round(destX + destW / 2), 0);
+          ctx.scale(-1, 1);
+          ctx.translate(-Math.round(destX + destW / 2), 0);
+        }
+        ctx.drawImage(sprite, 0, 0, sw, sh, Math.round(renderX), Math.round(renderY), Math.round(renderW), Math.round(renderH));
+        ctx.restore();
+        unit.dataset.adoptedArt = adopted.key;
+        unit.dataset.pixelRendered = 'true';
         continue;
       }
 
