@@ -14,13 +14,16 @@ export const necromanceBattleRedesignStage1Rules = {
   intentWeakenHitThreshold: 3,
   intentBindDelayCounts: 12,
 } as const;
-/** Boss Break Redesign rules: abolishes guard membrane, replaces boss telegraphs with damage-based break gauge. */
+/** Boss Break Redesign rules: damage-based break gauge on boss telegraphs, tight defensive guard attenuation (no gauge advance), and non-proportional DEX-scaled bind nudge. */
 export const necromanceBossBreakRules = {
-  thresholdMaxHpBps: 400,
-  bindGaugeRatioBps: 3000,
-  guardAttackPowerScaleBps: 16000,
-  guardAttackGaugeBonusBps: 1500,
-  guardAttackFreeGaugeBonusBps: 500,
+  thresholdMaxHpBps: 518,
+  bindGaugeRatioBps: 0,
+  bindGaugeDexScaleBps: 10000,
+  bindDelayBaseCounts: 8,
+  bindDelayDexBonusMax: 4,
+  guardAbsorbCapBps: 3000,
+  guardAbsorbCapHeavyBps: 2000,
+  guardPowerScale: 6,
   soulAegisDefBonusBps: 500,
   openingBossEncounterIds: [
     'NBO_ENCOUNTER_GUARDIAN',
@@ -37,27 +40,34 @@ export function necromanceBossBreakThreshold(bossMaxHp: number, thresholdMaxHpBp
   const bps = thresholdMaxHpBps ?? necromanceBossBreakRules.thresholdMaxHpBps;
   return Math.max(1, Math.floor(bossMaxHp * bps / 10000));
 }
-export function necromanceBindBreakGaugeAdvance(threshold: number, potencyBps: number, bindGaugeRatioBps?: number): number {
-  const ratio = bindGaugeRatioBps ?? necromanceBossBreakRules.bindGaugeRatioBps;
-  if (ratio <= 0) return 0;
-  return Math.max(1, Math.floor(threshold * ratio * potencyBps / (10000 * 10000)));
-}
-export function necromanceGuardAttackPower(defenseStat: number, potencyBps: number): number {
-  return Math.max(1, Math.floor(defenseStat * potencyBps * necromanceBossBreakRules.guardAttackPowerScaleBps / (10000 * 10000)));
-}
-export function necromanceGuardAttackBreakGaugeBonus(
+export function necromanceBindBreakGaugeAdvance(
   threshold: number,
   potencyBps: number,
-  spCost: number,
-  guardAttackGaugeBonusBps?: number,
+  bindGaugeRatioBps?: number,
+  actorDex = 0,
+  bindGaugeDexScaleBps?: number,
 ): number {
-  if (spCost === 0) {
-    const freeBps = necromanceBossBreakRules.guardAttackFreeGaugeBonusBps;
-    return freeBps <= 0 ? 0 : Math.max(1, Math.floor(threshold * freeBps / 10000));
-  }
-  const bonusBps = guardAttackGaugeBonusBps ?? necromanceBossBreakRules.guardAttackGaugeBonusBps;
-  if (bonusBps <= 0) return 0;
-  return Math.max(1, Math.floor(threshold * bonusBps * potencyBps / (5000 * 10000)));
+  const ratio = bindGaugeRatioBps ?? necromanceBossBreakRules.bindGaugeRatioBps;
+  const dexScale = bindGaugeDexScaleBps ?? necromanceBossBreakRules.bindGaugeDexScaleBps;
+  const proportional = ratio > 0 ? Math.max(1, Math.floor(threshold * ratio * potencyBps / (10000 * 10000))) : 0;
+  const dexBased = dexScale > 0 && actorDex > 0
+    ? Math.max(1, Math.floor(actorDex * dexScale * potencyBps / (10000 * 10000)))
+    : 0;
+  return proportional + dexBased;
+}
+export function necromanceBossBreakBindDelay(
+  potencyBps: number,
+  interruptDex: number,
+  targetPoise: number,
+  supportBonus = 0,
+  baseCounts?: number,
+): number {
+  const base = baseCounts ?? necromanceBossBreakRules.bindDelayBaseCounts;
+  const dexBonus = Math.min(
+    necromanceBossBreakRules.bindDelayDexBonusMax,
+    Math.floor(interruptDex / Math.max(10, targetPoise) * 4),
+  );
+  return necromanceInterruptDelay(base, potencyBps) + dexBonus + supportBonus;
 }
 export function necromanceBreakGaugeStage(current: number, threshold: number): NecromanceBreakGaugeStage {
   if (threshold <= 0 || current >= threshold) return 'BROKEN';
@@ -75,35 +85,33 @@ export function necromanceBreakGaugeStageLabel(stage: NecromanceBreakGaugeStage)
 }
 export function necromanceEffectiveAbilityTarget(
   ability: { effect: string; target: string },
-  rulesetVersion?: string,
+  _rulesetVersion?: string,
 ): string {
-  return rulesetVersion && hasNecromanceBossBreak(rulesetVersion) && ability.effect === 'GUARD'
-    ? 'ENEMY'
-    : ability.target;
+  return ability.target;
 }
 const bossBreakAbilityDescriptions: Readonly<Record<string, string>> = {
-  NRA_HERO_GUARD: '物理防御をもとに敵一体を攻撃し、ボスの予兆ゲージを追加で進める。',
-  NRA_WARD: '術防御をもとに敵一体へ術攻撃を行い、ボスの予兆ゲージを追加で進める。',
-  NRA_UNDEAD_GUARD: '死霊が物理防御をもとに敵一体を打ち、ボスの予兆ゲージを少し進める。',
-  NRA_CARAPACE: '甲殻型の死霊が物理防御をもとに敵一体を強打し、ボスの予兆ゲージを進める。',
-  NRA_AEGIS: '重装鎧の死霊が物理防御をもとに敵一体を強打し、ボスの予兆ゲージを大きく進める。',
-  NRA_DEMON_GUARD: '魔神化した主人公が物理防御をもとに敵一体を強打し、ボスの予兆ゲージを進める。',
-  NRA_BIND: '術式の楔で敵の着弾を遅らせ、ボスの予兆ゲージを大きく進める。',
-  NRA_BINDING: '呪縛の重楔で敵の着弾を大きく遅らせ、ボスの予兆ゲージを大きく進める。',
-  NRA_COUNTER_ORDER: '敵の予兆の着弾を遅らせ、ボスの予兆ゲージを大きく進める。',
-  NRA_DISRUPT: '浮遊霊型の死霊が敵の着弾を遅らせ、ボスの予兆ゲージを大きく進める。',
-  NRA_ADHERE: '粘体型の死霊が敵の着弾を遅らせ、ボスの予兆ゲージを大きく進める。',
+  NRA_HERO_GUARD: '物理防御をもとに味方一体を護り、削りきれない大技の被害を少し抑える（ブレイクゲージは進まない）。',
+  NRA_WARD: '術防御をもとに味方一体へ防護を置き、削りきれない大技の被害を少し抑える（ブレイクゲージは進まない）。',
+  NRA_UNDEAD_GUARD: '物理防御をもとに自分への攻撃に備え、被ダメージを少し抑える（ブレイクゲージは進まない）。',
+  NRA_CARAPACE: '甲殻型の死霊が物理防御をもとに味方一体を護り、被ダメージを少し抑える（ブレイクゲージは進まない）。',
+  NRA_AEGIS: '重装鎧の死霊が物理防御をもとに味方一体を護り、被ダメージを少し抑える（ブレイクゲージは進まない）。',
+  NRA_DEMON_GUARD: '魔神化した主人公が味方一体へ有限の防護を置き、被ダメージを少し抑える（ブレイクゲージは進まない）。',
+  NRA_BIND: '術式の楔で敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
+  NRA_BINDING: '呪縛の重楔で敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
+  NRA_COUNTER_ORDER: '敵の予兆の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
+  NRA_DISRUPT: '浮遊霊型の死霊が敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
+  NRA_ADHERE: '粘体型の死霊が敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
 };
 export function necromanceAbilityDescriptionOverride(abilityId: string, rulesetVersion?: string): string | undefined {
   if (!rulesetVersion || !hasNecromanceBossBreak(rulesetVersion)) return undefined;
   return Object.hasOwn(bossBreakAbilityDescriptions, abilityId) ? bossBreakAbilityDescriptions[abilityId] : undefined;
 }
 const bossBreakTacticDescriptions: Readonly<Record<string, string>> = {
-  NRA_UNDEAD_GUARD: '崩撃・小。物理防御をもとに敵を攻撃し、ボスのブレイクゲージを少し進める。',
-  NRA_CARAPACE: '崩撃・中。物理防御をもとに敵を攻撃し、ボスのブレイクゲージを進める。',
-  NRA_AEGIS: '崩撃・大。物理防御をもとに敵を攻撃し、ボスのブレイクゲージを大きく進める。',
-  NRA_DISRUPT: '妨害。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを大きく進める。',
-  NRA_ADHERE: '拘束。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを大きく進める。',
+  NRA_UNDEAD_GUARD: '防護・小。物理防御をもとに自分を護り、被ダメージを少し抑える。',
+  NRA_CARAPACE: '防護・中。物理防御をもとに味方一人を護り、被ダメージを少し抑える。',
+  NRA_AEGIS: '防護・大。物理防御をもとに味方一人を護り、被ダメージを少し抑える。',
+  NRA_DISRUPT: '妨害。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを少し進める。',
+  NRA_ADHERE: '拘束。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを少し進める。',
 };
 export function necromanceTacticOptionForVersion(abilityId: string, rulesetVersion?: string) {
   const option = necromanceTacticOption(abilityId);
@@ -283,11 +291,10 @@ export function necromanceNextSkillSlotUnlock(heroLevel: number): { minLevel: nu
 export function necromancePotencyTierLabel(
   effect: keyof typeof necromanceSkillRefreshRules.potencyTiers.effectPrefixes,
   potencyBps: number,
-  rulesetVersion?: string,
+  _rulesetVersion?: string,
 ): string {
   const { standard, guard, effectPrefixes } = necromanceSkillRefreshRules.potencyTiers;
-  const bossBreak = Boolean(rulesetVersion && hasNecromanceBossBreak(rulesetVersion));
-  const prefix = bossBreak && effect === 'GUARD' ? '崩撃' : effectPrefixes[effect];
+  const prefix = effectPrefixes[effect];
   if (effect === 'GUARD') {
     return `${prefix} ${potencyBps <= guard.mediumMaxBps ? '中' : '大'}`;
   }
@@ -305,17 +312,15 @@ export function necromanceSpeedLabel(nextWait: number): string {
 export function necromanceSkillBasisLabel(
   ability: { id: string; effect: 'DAMAGE' | 'GUARD' | 'BIND' | 'SUPPORT' | 'INTERRUPT' },
   equipActive: boolean,
-  rulesetVersion?: string,
+  _rulesetVersion?: string,
 ): string {
   const { bare, equipped } = necromanceSkillRefreshRules.basisLabels;
-  const bossBreak = Boolean(rulesetVersion && hasNecromanceBossBreak(rulesetVersion));
   if (!equipActive) {
-    if (ability.effect === 'GUARD') return bossBreak ? '防御をもとに攻撃＋ブレイク進行' : bare.guard;
+    if (ability.effect === 'GUARD') return bare.guard;
     if (ability.effect === 'BIND' || ability.effect === 'SUPPORT' || ability.effect === 'INTERRUPT') return bare.dexterity;
     return bare.attack;
   }
   if (ability.effect === 'GUARD') {
-    if (bossBreak) return ability.id === 'NRA_WARD' ? '術防御をもとに攻撃＋ブレイク進行' : '物理防御をもとに攻撃＋ブレイク進行';
     return ability.id === 'NRA_WARD' ? equipped.magicGuard : equipped.physicalGuard;
   }
   if (ability.effect === 'BIND' || ability.effect === 'SUPPORT' || ability.effect === 'INTERRUPT') return equipped.dexterity;

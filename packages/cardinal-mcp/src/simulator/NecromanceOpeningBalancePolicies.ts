@@ -60,8 +60,11 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
         if (battle.count >= control.interruptImmuneUntil && legal('NRA_BIND')) {
           return act('NRA_BIND');
         }
-        if (legal('NRA_HERO_GUARD', enemy.id)) {
-          return act('NRA_HERO_GUARD', enemy.id);
+        const nextHeroAt = battle.count + R.wait(F.ability('NRA_HERO_GUARD').nextWait, hero.stats.agi);
+        const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
+        if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
+            !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal('NRA_HERO_GUARD', intent.targetId)) {
+          return act('NRA_HERO_GUARD', intent.targetId);
         }
       } else {
         const key = JSON.stringify(intent);

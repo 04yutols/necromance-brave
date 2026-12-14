@@ -444,7 +444,11 @@ export type BossGuardTuning = {
 export type BossBreakTuning = {
   readonly thresholdMaxHpBps: number;
   readonly bindGaugeRatioBps: number;
-  readonly guardAttackGaugeBonusBps: number;
+  readonly bindGaugeDexScaleBps: number;
+  readonly bindDelayBaseCounts: number;
+  readonly guardAbsorbCapBps: number;
+  readonly guardAbsorbCapHeavyBps: number;
+  readonly guardPowerScale: number;
 };
 export type OpeningEncounterTuning = {
   readonly hpBps: number;

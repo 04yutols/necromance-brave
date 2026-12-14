@@ -534,9 +534,13 @@ export const openingBalanceBossBreakDefinition = {
   ...openingBalanceRtrQuestsFullDefinition,
   version: 'NB-OPENING-BALANCE-1.13.0',
   bossBreak: {
-    thresholdMaxHpBps: 400,
-    bindGaugeRatioBps: 3000,
-    guardAttackGaugeBonusBps: 1500,
+    thresholdMaxHpBps: 518,
+    bindGaugeRatioBps: 0,
+    bindGaugeDexScaleBps: 10000,
+    bindDelayBaseCounts: 8,
+    guardAbsorbCapBps: 3000,
+    guardAbsorbCapHeavyBps: 2000,
+    guardPowerScale: 6,
   },
 };
 

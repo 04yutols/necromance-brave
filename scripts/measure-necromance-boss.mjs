@@ -755,6 +755,8 @@ export function normalizeCondition(raw, cliOptions = {}) {
   const allowedOverrideKeys = new Set([
     'bossHpBps', 'bossAttackBps', 'bossDefBps',
     'guardReductionBps', 'guardDurationCounts', 'guardIntervalActions', 'guardWait',
+    'breakThresholdMaxHpBps', 'breakBindGaugeRatioBps', 'breakBindGaugeDexScaleBps',
+    'breakBindDelayBaseCounts', 'breakGuardAbsorbCapBps', 'breakGuardAbsorbCapHeavyBps', 'breakGuardPowerScale',
   ]);
   for (const key of Object.keys(rawOverrides)) {
     if (!allowedOverrideKeys.has(key)) {
@@ -769,7 +771,21 @@ export function normalizeCondition(raw, cliOptions = {}) {
     guardDurationCounts: parseOptionalBoundedInt(rawOverrides.guardDurationCounts, 'overrides.guardDurationCounts', 1, 10000),
     guardIntervalActions: parseOptionalBoundedInt(rawOverrides.guardIntervalActions, 'overrides.guardIntervalActions', 2, 100),
     guardWait: parseOptionalBoundedInt(rawOverrides.guardWait, 'overrides.guardWait', 1, 1000),
+    breakThresholdMaxHpBps: parseOptionalBoundedInt(rawOverrides.breakThresholdMaxHpBps, 'overrides.breakThresholdMaxHpBps', 1, 10000),
+    breakBindGaugeRatioBps: parseOptionalBoundedInt(rawOverrides.breakBindGaugeRatioBps, 'overrides.breakBindGaugeRatioBps', 0, 10000),
+    breakBindGaugeDexScaleBps: parseOptionalBoundedInt(rawOverrides.breakBindGaugeDexScaleBps, 'overrides.breakBindGaugeDexScaleBps', 0, 100000),
+    breakBindDelayBaseCounts: parseOptionalBoundedInt(rawOverrides.breakBindDelayBaseCounts, 'overrides.breakBindDelayBaseCounts', 0, 100),
+    breakGuardAbsorbCapBps: parseOptionalBoundedInt(rawOverrides.breakGuardAbsorbCapBps, 'overrides.breakGuardAbsorbCapBps', 1, 10000),
+    breakGuardAbsorbCapHeavyBps: parseOptionalBoundedInt(rawOverrides.breakGuardAbsorbCapHeavyBps, 'overrides.breakGuardAbsorbCapHeavyBps', 1, 10000),
+    breakGuardPowerScale: parseOptionalBoundedInt(rawOverrides.breakGuardPowerScale, 'overrides.breakGuardPowerScale', 1, 100),
   };
+  const hasBreakOverrides = overrides.breakThresholdMaxHpBps !== null ||
+    overrides.breakBindGaugeRatioBps !== null || overrides.breakBindGaugeDexScaleBps !== null ||
+    overrides.breakBindDelayBaseCounts !== null || overrides.breakGuardAbsorbCapBps !== null ||
+    overrides.breakGuardAbsorbCapHeavyBps !== null || overrides.breakGuardPowerScale !== null;
+  if (hasBreakOverrides && ruleset !== 'boss-break') {
+    throw new Error(`Break overrides are only supported for ruleset "boss-break" (got "${ruleset}").`);
+  }
   const hasGuardOverrides = overrides.guardReductionBps !== null || overrides.guardDurationCounts !== null ||
     overrides.guardIntervalActions !== null || overrides.guardWait !== null;
   if (hasGuardOverrides && !bossGuard[encounterId]) {
@@ -831,6 +847,16 @@ export function normalizeCondition(raw, cliOptions = {}) {
     intervalActions: overrides.guardIntervalActions ?? productionGuard.intervalActions,
     guardWait: overrides.guardWait ?? productionGuard.guardWait,
   } : null;
+  const productionBreak = productionBalance.bossBreak ? { ...productionBalance.bossBreak } : null;
+  const effectiveBreak = productionBreak ? {
+    thresholdMaxHpBps: overrides.breakThresholdMaxHpBps ?? productionBreak.thresholdMaxHpBps,
+    bindGaugeRatioBps: overrides.breakBindGaugeRatioBps ?? productionBreak.bindGaugeRatioBps,
+    bindGaugeDexScaleBps: overrides.breakBindGaugeDexScaleBps ?? productionBreak.bindGaugeDexScaleBps,
+    bindDelayBaseCounts: overrides.breakBindDelayBaseCounts ?? productionBreak.bindDelayBaseCounts,
+    guardAbsorbCapBps: overrides.breakGuardAbsorbCapBps ?? productionBreak.guardAbsorbCapBps,
+    guardAbsorbCapHeavyBps: overrides.breakGuardAbsorbCapHeavyBps ?? productionBreak.guardAbsorbCapHeavyBps,
+    guardPowerScale: overrides.breakGuardPowerScale ?? productionBreak.guardPowerScale,
+  } : null;
 
   return {
     ruleset,
@@ -853,12 +879,14 @@ export function normalizeCondition(raw, cliOptions = {}) {
       ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
-      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides,
+      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides,
       productionBps,
       overrides,
       effectiveBps,
       productionGuard,
       effectiveGuard,
+      productionBreak,
+      effectiveBreak,
     },
     seeds,
     policies,
@@ -1713,6 +1741,26 @@ function applyPassiveRefGear(before, condition) {
 }
 
 function withBossOverrides(condition, fn) {
+  const { ruleset, tuning } = condition;
+  const { balance } = MEASUREMENT_RULES[ruleset];
+  const previousBreak = balance.bossBreak ? { ...balance.bossBreak } : null;
+  if (previousBreak && tuning.effectiveBreak) {
+    balance.bossBreak.thresholdMaxHpBps = tuning.effectiveBreak.thresholdMaxHpBps;
+    balance.bossBreak.bindGaugeRatioBps = tuning.effectiveBreak.bindGaugeRatioBps;
+    balance.bossBreak.bindGaugeDexScaleBps = tuning.effectiveBreak.bindGaugeDexScaleBps;
+    balance.bossBreak.bindDelayBaseCounts = tuning.effectiveBreak.bindDelayBaseCounts;
+    balance.bossBreak.guardAbsorbCapBps = tuning.effectiveBreak.guardAbsorbCapBps;
+    balance.bossBreak.guardAbsorbCapHeavyBps = tuning.effectiveBreak.guardAbsorbCapHeavyBps;
+    balance.bossBreak.guardPowerScale = tuning.effectiveBreak.guardPowerScale;
+  }
+  try {
+    return withBossStatOverrides(condition, fn);
+  } finally {
+    if (previousBreak) Object.assign(balance.bossBreak, previousBreak);
+  }
+}
+
+function withBossStatOverrides(condition, fn) {
   const { encounterId, ruleset, tuning } = condition;
   const { overrides, effectiveGuard } = tuning;
   const { balance } = MEASUREMENT_RULES[ruleset];

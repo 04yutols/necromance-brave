@@ -1,4 +1,4 @@
-import { hasNecromanceBattleRedesignStage1, necromanceBattleRedesignStage1Rules, necromanceBattleCues } from '@necromance/cardinal-engine';
+import { hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceBattleCues } from '@necromance/cardinal-engine';
 import type { NecromanceCue } from '@necromance/cardinal-engine';
 import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
 import { HeroSwordPlayback, mapProtagonistSkill } from './HeroSwordPlayback.js';
@@ -69,10 +69,7 @@ function hitEffect(cue: NecromanceCue, actor: HTMLElement | null): HitEffect | u
     case 'NRA_WEAPON_APPLICATION':
     case 'NRA_BONE_STRIKE': return 'slash';
     case 'NRA_PURSUIT': return 'claw';
-    case 'NRA_UNDEAD_ATTACK':
-    case 'NRA_UNDEAD_GUARD':
-    case 'NRA_CARAPACE':
-    case 'NRA_AEGIS': return 'blunt';
+    case 'NRA_UNDEAD_ATTACK': return 'blunt';
     case 'ENEMY_ATTACK': return actor?.dataset.shape === 'wolf' ? 'claw' : 'blunt';
     default:
       return actor?.dataset.artRole === 'PROTAGONIST' && cue.abilityId
@@ -130,8 +127,9 @@ export class BattlePlayback {
     const [hit] = hits;
     const target = after.combat?.participants.find(actor => actor.id === hit.targetId);
     const targetHp = target ? after.inventory.resourcesByOwner[target.id]?.hp ?? 0 : 0;
-    const capBps = hit.abilityId === 'HEAVY' ? necromanceBattleRedesignStage1Rules.guardAbsorbCapHeavyBps :
-      necromanceBattleRedesignStage1Rules.guardAbsorbCapBps;
+    const capBps = hasNecromanceBossBreak(after.rules.rulesetVersion)
+      ? (hit.abilityId === 'HEAVY' ? necromanceBossBreakRules.guardAbsorbCapHeavyBps : necromanceBossBreakRules.guardAbsorbCapBps)
+      : (hit.abilityId === 'HEAVY' ? necromanceBattleRedesignStage1Rules.guardAbsorbCapHeavyBps : necromanceBattleRedesignStage1Rules.guardAbsorbCapBps);
     // A lethal hit reports HP lost, so only surviving targets reveal the full incoming damage.
     const capped = hasNecromanceBattleRedesignStage1(after.rules.rulesetVersion) &&
       target?.role !== 'ENEMY' && targetHp > 0 && hit.damage !== undefined &&

@@ -2,9 +2,9 @@ import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalance
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
   necromanceBattleRedesignStage1Rules as BR1, hasNecromanceBattleRedesignStage1,
-  hasNecromanceBossBreak, openingBalanceBossBreakDefinition,
+  hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules,
   necromanceBossBreakThreshold, necromanceBindBreakGaugeAdvance,
-  necromanceGuardAttackPower, necromanceGuardAttackBreakGaugeBonus,
+  necromanceBossBreakBindDelay,
   necromanceEffectiveAbilityTarget,
   hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { BossBreakTuning, BossGuardTuning } from '@necromance/cardinal-engine';
@@ -330,22 +330,12 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     const damageKind: 'PHYSICAL' | 'MAGIC' = isMagic ? 'MAGIC' : 'PHYSICAL';
     damage = hit(s, c, actor, target, Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released, damageKind, abilityId);
     effective = damage > 0;
-  } else if (a.effect === 'GUARD' && hasBossBreak(s)) {
-    const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
-    const defenseStat = equipActive
-      ? (abilityId === 'NRA_WARD' ? actor.stats18!.mdef : actor.stats18!.pdef)
-      : actor.stats.def;
-    const basePower = necromanceGuardAttackPower(defenseStat, a.potencyBps);
-    const damageKind: 'PHYSICAL' | 'MAGIC' = isMagic ? 'MAGIC' : 'PHYSICAL';
-    damage = hit(s, c, actor, target, basePower + support + supportBonus, false, damageKind, abilityId);
-    effective = damage > 0;
-    const breakCfg = target.role === 'ENEMY' ? bossBreakConfig(s, b) : undefined;
-    if (breakCfg && ctrl.enemyIntent && !ctrl.enemyIntent.broken && ctrl.enemyIntent.breakThreshold !== undefined && alive(s, target.id)) {
-      const bonus = necromanceGuardAttackBreakGaugeBonus(ctrl.enemyIntent.breakThreshold, a.potencyBps, a.spCost, breakCfg.guardAttackGaugeBonusBps);
-      if (bonus > 0) advanceBossBreakGauge(s, c, actor, target, abilityId, bonus);
-    }
   } else if (a.effect === 'GUARD' || a.effect === 'SUPPORT') {
     const kind = a.effect;
+    const breakCfg = hasBossBreak(s) ? bossBreakConfig(s, b) : undefined;
+    const guardScale = hasBossBreak(s)
+      ? (breakCfg?.guardPowerScale ?? necromanceBossBreakRules.guardPowerScale)
+      : (hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale);
     let power: number;
     if (equipActive && kind === 'GUARD') {
       const guardStat = abilityId === 'NRA_WARD'
@@ -354,9 +344,9 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
           ? actor.stats18!.pdef
           : Math.max(actor.stats18!.pdef, Math.floor(actor.stats18!.patk * 0.6));
       const rawGuard = Math.floor(guardStat * a.potencyBps / 10000);
-      power = Math.floor(rawGuard * (hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale) * actor.stats18!.guardBps / 10000) + supportBonus;
+      power = Math.floor(rawGuard * guardScale * actor.stats18!.guardBps / 10000) + supportBonus;
     } else {
-      power = a.rawPower * (kind === 'GUARD' ? hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale : C.supportPowerScale) + supportBonus;
+      power = a.rawPower * (kind === 'GUARD' ? guardScale : C.supportPowerScale) + supportBonus;
     }
     if (abilityId === 'NRA_DEMON_SUPPORT') ctrl.effects = ctrl.effects.filter(e => e.sourceAbilityId !== abilityId);
     const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === targetId);
@@ -368,11 +358,14 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     }
   } else if ((a.effect === 'INTERRUPT' || a.effect === 'BIND') && b.count >= ctrl.interruptImmuneUntil && (a.effect === 'BIND' || ctrl.enemyIntent)) {
     const interruptDex = equipActive ? actor.stats18!.dex : abilityId === 'NRA_COUNTER_ORDER' ? actor.stats.dex : 0;
+    const actorDex = equipActive ? actor.stats18!.dex : actor.stats.dex;
     const dexBonus = Math.min(12, Math.floor(interruptDex / Math.max(10, target.stats18?.poise ?? 20) * 4));
     const breakCfg = target.role === 'ENEMY' ? bossBreakConfig(s, b) : undefined;
     const bossOrElite = hasBattleRedesignStage1(s) && isBossOrElite(b);
     const baseCounts = bossOrElite ? BR1.intentBindDelayCounts : C.bindDelay;
-    const delay = (a.effect === 'INTERRUPT' || breakCfg ? necromanceInterruptDelay(baseCounts, a.potencyBps) : baseCounts) + dexBonus + supportBonus;
+    const delay = breakCfg
+      ? necromanceBossBreakBindDelay(a.potencyBps, interruptDex, target.stats18?.poise ?? 20, supportBonus, breakCfg.bindDelayBaseCounts)
+      : (a.effect === 'INTERRUPT' ? necromanceInterruptDelay(baseCounts, a.potencyBps) : baseCounts) + dexBonus + supportBonus;
     if (breakCfg) {
       if (ctrl.enemyIntent !== null) {
         const nextAt = target.nextAt + delay;
@@ -381,7 +374,13 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
         ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
         if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
         if (!ctrl.enemyIntent.broken && ctrl.enemyIntent.breakThreshold !== undefined) {
-          const gaugeAdvance = necromanceBindBreakGaugeAdvance(ctrl.enemyIntent.breakThreshold, a.potencyBps, breakCfg.bindGaugeRatioBps);
+          const gaugeAdvance = necromanceBindBreakGaugeAdvance(
+            ctrl.enemyIntent.breakThreshold,
+            a.potencyBps,
+            breakCfg.bindGaugeRatioBps,
+            actorDex,
+            breakCfg.bindGaugeDexScaleBps,
+          );
           if (gaugeAdvance > 0) advanceBossBreakGauge(s, c, actor, target, abilityId, gaugeAdvance);
         }
         effective = true;
@@ -428,7 +427,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       }
     }
   }
-  if (effective && (['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect) || (hasBossBreak(s) && a.effect === 'GUARD'))) acceptFormContribution(s, c, c.commandId);
+  if (effective && ['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect)) acceptFormContribution(s, c, c.commandId);
   if (supportBonus > 0 && effective && oneUseSupport) acceptFormContribution(s, c, oneUseSupport.sourceActionId);
   if (u) ctrl.effects = ctrl.effects.filter(e => !(e.consumable && e.targetId === actor.id));
   if (a.spCost === 0) {
@@ -471,7 +470,12 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   }
   const guard = ctrl.effects.filter(e => e.kind === 'GUARD' && e.targetId === target.id).sort((a, z) => (z.remainingPool ?? z.power) - (a.remainingPool ?? a.power) || a.id.localeCompare(z.id))[0];
   const guardPool = guard?.remainingPool ?? guard?.power ?? 0;
-  const capBps = damageKind === 'HEAVY' ? BR1.guardAbsorbCapHeavyBps : BR1.guardAbsorbCapBps;
+  const breakCfgForCap = hasBossBreak(s) ? bossBreakConfig(s, b) : undefined;
+  const capBps = hasBossBreak(s)
+    ? (damageKind === 'HEAVY'
+      ? (breakCfgForCap?.guardAbsorbCapHeavyBps ?? necromanceBossBreakRules.guardAbsorbCapHeavyBps)
+      : (breakCfgForCap?.guardAbsorbCapBps ?? necromanceBossBreakRules.guardAbsorbCapBps))
+    : (damageKind === 'HEAVY' ? BR1.guardAbsorbCapHeavyBps : BR1.guardAbsorbCapBps);
   const maxAbsorb = hasBattleRedesignStage1(s)
     ? Math.min(guardPool, Math.floor(afterEnemyGuard * capBps / 10000))
     : guardPool;
