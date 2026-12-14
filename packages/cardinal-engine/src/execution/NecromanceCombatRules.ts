@@ -79,8 +79,8 @@ export function necromanceBreakGaugeStageLabel(stage: NecromanceBreakGaugeStage)
   switch (stage) {
     case 'BROKEN': return '大技を止めた';
     case 'NEAR': return 'あと少しで止まる';
-    case 'HALF': return '半分以上進んだ';
-    case 'LOW': return '攻撃で溜めて止める';
+    case 'HALF': return '半分以上削った';
+    case 'LOW': return '攻撃で削って止める';
   }
 }
 export function necromanceEffectiveAbilityTarget(
@@ -90,17 +90,17 @@ export function necromanceEffectiveAbilityTarget(
   return ability.target;
 }
 const bossBreakAbilityDescriptions: Readonly<Record<string, string>> = {
-  NRA_HERO_GUARD: '物理防御をもとに味方一体を護り、削りきれない大技の被害を少し抑える（ブレイクゲージは進まない）。',
-  NRA_WARD: '術防御をもとに味方一体へ防護を置き、削りきれない大技の被害を少し抑える（ブレイクゲージは進まない）。',
-  NRA_UNDEAD_GUARD: '物理防御をもとに自分への攻撃に備え、被ダメージを少し抑える（ブレイクゲージは進まない）。',
-  NRA_CARAPACE: '甲殻型の死霊が物理防御をもとに味方一体を護り、被ダメージを少し抑える（ブレイクゲージは進まない）。',
-  NRA_AEGIS: '重装鎧の死霊が物理防御をもとに味方一体を護り、被ダメージを少し抑える（ブレイクゲージは進まない）。',
-  NRA_DEMON_GUARD: '魔神化した主人公が味方一体へ有限の防護を置き、被ダメージを少し抑える（ブレイクゲージは進まない）。',
-  NRA_BIND: '術式の楔で敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
-  NRA_BINDING: '呪縛の重楔で敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
-  NRA_COUNTER_ORDER: '敵の予兆の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
-  NRA_DISRUPT: '浮遊霊型の死霊が敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
-  NRA_ADHERE: '粘体型の死霊が敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し進める。',
+  NRA_HERO_GUARD: '物理防御をもとに味方一体を護り、削りきれない大技の被害を少し抑える（ブレイクゲージは削れない）。',
+  NRA_WARD: '術防御をもとに味方一体へ防護を置き、削りきれない大技の被害を少し抑える（ブレイクゲージは削れない）。',
+  NRA_UNDEAD_GUARD: '物理防御をもとに自分への攻撃に備え、被ダメージを少し抑える（ブレイクゲージは削れない）。',
+  NRA_CARAPACE: '甲殻型の死霊が物理防御をもとに味方一体を護り、被ダメージを少し抑える（ブレイクゲージは削れない）。',
+  NRA_AEGIS: '重装鎧の死霊が物理防御をもとに味方一体を護り、被ダメージを少し抑える（ブレイクゲージは削れない）。',
+  NRA_DEMON_GUARD: '魔神化した主人公が味方一体へ有限の防護を置き、被ダメージを少し抑える（ブレイクゲージは削れない）。',
+  NRA_BIND: '術式の楔で敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し削る。',
+  NRA_BINDING: '呪縛の重楔で敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し削る。',
+  NRA_COUNTER_ORDER: '敵の予兆の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し削る。',
+  NRA_DISRUPT: '浮遊霊型の死霊が敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し削る。',
+  NRA_ADHERE: '粘体型の死霊が敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを少し削る。',
 };
 export function necromanceAbilityDescriptionOverride(abilityId: string, rulesetVersion?: string): string | undefined {
   if (!rulesetVersion || !hasNecromanceBossBreak(rulesetVersion)) return undefined;
@@ -110,8 +110,8 @@ const bossBreakTacticDescriptions: Readonly<Record<string, string>> = {
   NRA_UNDEAD_GUARD: '防護・小。物理防御をもとに自分を護り、被ダメージを少し抑える。',
   NRA_CARAPACE: '防護・中。物理防御をもとに味方一人を護り、被ダメージを少し抑える。',
   NRA_AEGIS: '防護・大。物理防御をもとに味方一人を護り、被ダメージを少し抑える。',
-  NRA_DISRUPT: '妨害。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを少し進める。',
-  NRA_ADHERE: '拘束。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを少し進める。',
+  NRA_DISRUPT: '妨害。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを少し削る。',
+  NRA_ADHERE: '拘束。器用さをもとに敵の着弾を遅らせ、ボスのブレイクゲージを少し削る。',
 };
 export function necromanceTacticOptionForVersion(abilityId: string, rulesetVersion?: string) {
   const option = necromanceTacticOption(abilityId);

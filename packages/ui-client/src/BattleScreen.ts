@@ -26,7 +26,8 @@ export function battleScreen(g:GameRuntime,options:BattleOptions){
  const bossTell=bossTelegraph(c),tell=battleThreat({hp:e.hp,intent:e.charging?{node:e.charging,remainingCounts:e.waitCount}:undefined,breakRemaining:e.breakRemaining,activePostDelay:e.activePostDelay,parryRemaining:e.parryRemaining,parryReady:canParry});
  const {heading:decision,detail:threat}=battleSituation(c),target=battleTarget(c),hasTargets=!!c.rules?.state.targets.some(t=>t.hp>0);
  const available=SwordRules.all(c.skillRulesetVersion).filter(s=>s.weaponType===p.weaponType&&s.unlockProf<=p.proficiency&&(!options.tier||s.tier===options.tier));
- const breakStatus=e.breakRemaining>0?`体勢崩し ${e.breakRemaining}カウント`:e.breakRecoveryRemaining>0?`崩し耐性 ${e.breakRecoveryRemaining}カウント`:`${Math.floor(e.breakGauge)} / ${e.maxBreak}`;
+ const breakLeft=e.breakRemaining>0?0:Math.max(0,e.maxBreak-e.breakGauge);
+ const breakStatus=e.breakRemaining>0?`体勢崩し ${e.breakRemaining}カウント`:e.breakRecoveryRemaining>0?`崩し耐性 ${e.breakRecoveryRemaining}カウント`:`${Math.ceil(breakLeft)} / ${e.maxBreak}`;
 
  const hazardLabels={POISON:'毒',PARALYSIS:'麻痺',FREEZE:'凍結',DARKNESS:'暗闇'};
  const order=[...c.party,e].filter(a=>a.hp>0).sort((a,b)=>a.waitCount-b.waitCount);
@@ -42,7 +43,7 @@ export function battleScreen(g:GameRuntime,options:BattleOptions){
    <div class="battle-eyeline" data-opening-initiative="${initiative}"><span>${battleIcon('sword')} ${initiative?'敵が先制':g.isAuthorityTrial?'権能の試練':e.definition.rank==='FLOOR_BOSS'?'階層主':'交戦中'}</span>${g.save.run.isAntiCrystalLocked?`<span data-battle-return-lock>帰還封鎖 / 残り${g.save.run.antiCrystalWaves}戦</span>`:''}${e.phase2?'<span>第2段階</span>':''}</div>
    <div class="battle-enemy-name"><h1 title="${esc(e.name)}">${e.name.split('・').slice(-2).map((part,i)=>`<span>${i?'・':''}${esc(part)}</span>`).join('')}</h1><span class="battle-rank">${({NORMAL:'通常',ELITE:'精鋭',SUB_BOSS:'中ボス',FLOOR_BOSS:'階層主'} as const)[e.definition.rank]}</span></div>
    <div class="enemy-vitals"><span class="gauge-label">HP</span><div data-enemy-hpbar>${bar(e.hp,e.maxHp,'hp')}</div><span data-enemy-hp>${e.hp} / ${e.maxHp}</span></div>
-   <div class="enemy-vitals break-vitals"><span class="gauge-label">体幹</span><div data-enemy-breakbar>${bar(e.breakGauge,e.maxBreak,'break')}</div><span data-enemy-break>${esc(breakStatus)}</span></div>
+   <div class="enemy-vitals break-vitals"><span class="gauge-label">体幹</span><div data-enemy-breakbar>${bar(breakLeft,e.maxBreak,'break')}</div><span data-enemy-break>${esc(breakStatus)}</span></div>
    ${(e.openingBreakResistanceRemaining??0)>0?`<div class="battle-mechanic"><span>体幹を守っている<wbr>（あと${e.openingBreakResistanceRemaining}カウント）</span>${e.breakRecoveryRemaining>0?'':'<small>3段連携で体勢を崩せる</small>'}</div>`:''}
    ${bossTell||(`<div class="enemy-intent" data-enemy-intent ${tell.visible||c.rules?.state.rule==='RULE_D_TREASURE_HUNT'?'':'hidden'}><span>${esc(tell.label||'逃走まで')}</span><strong>${esc(c.rules?.state.rule==='RULE_D_TREASURE_HUNT'?threat:tell.detail)}</strong><small data-threat-hint ${tell.hint?'':'hidden'}>${esc(tell.hint)}</small></div>`)}
    ${CardinalBossPresentation.profile(e.definition)&&!c.mirrorMode?'<div class="boss-action" data-boss-action hidden><div><span data-boss-action-scope></span><strong data-boss-action-name></strong></div><small data-boss-action-state></small></div>':''}
@@ -81,7 +82,7 @@ export function battleQuickEditor(g:GameRuntime,prefs:BattleQuickSkills,active:n
 
 export function battleInspector(g:GameRuntime,id:string){
  const c=g.combat!;if(id==='order')return{title:'行動順',html:`<section class="battle-detail battle-sheet-extra"><ol class="battle-order-full">${[...c.party,c.enemy].filter(a=>a.hp>0).sort((a,b)=>a.waitCount-b.waitCount).map(a=>`<li><strong>${esc(a.name)}</strong><span>あと${a.waitCount}カウント</span></li>`).join('')}</ol></section>`};
- if(id==='enemy')return{title:'敵の情報',html:`<section class="battle-detail battle-sheet-extra"><h3>${esc(c.enemy.name)}</h3><p>HP ${c.enemy.hp} / ${c.enemy.maxHp}</p><p>体幹 ${Math.floor(c.enemy.breakGauge)} / ${c.enemy.maxBreak}</p>${c.enemy.openingBreakResistanceRemaining?`<p>体幹を守っている（あと${c.enemy.openingBreakResistanceRemaining}カウント）</p>`:''}${c.enemy.breakRecoveryRemaining?`<p>崩し耐性 ${c.enemy.breakRecoveryRemaining}カウント</p>`:''}<p>${esc(battleSituation(c).detail)}</p></section>`};
+ if(id==='enemy')return{title:'敵の情報',html:`<section class="battle-detail battle-sheet-extra"><h3>${esc(c.enemy.name)}</h3><p>HP ${c.enemy.hp} / ${c.enemy.maxHp}</p><p>体幹 ${c.enemy.breakRemaining>0?0:Math.ceil(Math.max(0,c.enemy.maxBreak-c.enemy.breakGauge))} / ${c.enemy.maxBreak}</p>${c.enemy.openingBreakResistanceRemaining?`<p>体幹を守っている（あと${c.enemy.openingBreakResistanceRemaining}カウント）</p>`:''}${c.enemy.breakRecoveryRemaining?`<p>崩し耐性 ${c.enemy.breakRecoveryRemaining}カウント</p>`:''}<p>${esc(battleSituation(c).detail)}</p></section>`};
  const a=c.party.find(a=>a.id===id);if(!a)return;const names:Record<string,string>={AIL_01_POISON:'毒',AIL_02_BURN:'火傷',AIL_03_BLEED:'出血',AIL_04_PARALYSIS:'麻痺',AIL_05_FREEZE:'凍結',AIL_06_CURSE:'呪い'};
  return{title:a.name+'の状態',html:`<section class="battle-detail battle-sheet-extra"><h3>${esc(a.name)}</h3><p>${c.formation.isFront(a)?'前衛':'後衛'}</p><p>HP ${a.hp} / ${a.maxHp}</p><p>SP ${a.sp} / ${a.maxSp}</p><p>${Object.keys(a.ailments).map(key=>esc(names[key]??'状態異常')).join('・')||'状態異常なし'}</p></section>`};
 }
