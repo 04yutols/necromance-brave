@@ -1,7 +1,7 @@
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticBias } from '@necromance/cardinal-engine';
 import {openingScene} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceAbilityDescriptionOverride, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, necromanceBreakGaugeStage, necromanceBreakGaugeStageLabel, necromanceEffectiveAbilityTarget, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, equippedHeroAbilities, formActionUnavailable, formAllowsDemon,
   hasEquipmentStats, hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, previewNecromanceCombatOrder } from '@necromance/core-runtime';
@@ -19,7 +19,7 @@ const abilityPresentation = [...presentation.entries, ...presentation.heroSkills
 const labels = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.name]));
 const descriptions = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.description]));
 export const abilityName = (id: string) => labels.get(id) ?? id;
-export const abilityDescription = (id: string) => descriptions.get(id) ?? '';
+export const abilityDescription = (id: string, rulesetVersion?: string) => necromanceAbilityDescriptionOverride(id, rulesetVersion) ?? descriptions.get(id) ?? '';
 export const policyNames = { ASSAULT: '攻勢', GUARD: '防護', DISRUPT: '妨害' };
 export const sourceNames = { HERO: '勇者', NECROMANCY: '死霊術', WEAPON: '武器', RESONANCE: '共鳴', DEMON_FORM: '魔神化', UNDEAD: '死霊' };
 export const effectNames = { DAMAGE: '攻撃', GUARD: '防護', INTERRUPT: '妨害', BIND: '拘束', SUPPORT: '支援' };
@@ -293,6 +293,14 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (activeEnemyGuard && statusId === enemy.id) {
     effects.push(`自己防護（被ダメージ ${Math.round(activeEnemyGuard.reductionBps / 100)}% 軽減）`);
   }
+  const hasBossBreakUi = hasNecromanceBossBreak(save.rules.rulesetVersion);
+  const breakIntent = battle.phase !== 'SETTLED' && hasBossBreakUi && intent?.breakThreshold !== undefined ? intent : null;
+  if (breakIntent && statusId === enemy.id) {
+    const current = breakIntent.breakGauge ?? 0;
+    const threshold = breakIntent.breakThreshold!;
+    const stage = necromanceBreakGaugeStage(current, threshold);
+    effects.push(`ブレイクゲージ ${current}/${threshold}（${necromanceBreakGaugeStageLabel(stage)}）`);
+  }
   if (ctrl.binding?.targetId === statusId) effects.push('拘束中');
   const form = ctrl.form?.state;
   const modeOptions: Option[] = [['NONE', '形態を維持']];
@@ -306,7 +314,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const heroBasicAbilities = hasHeroInterrupt ? ['NRA_HERO_ATTACK'] : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'];
   const skillIds = [...new Set([equippedInterrupt ?? null, ...heroBasicAbilities, ...equipped,
     ...(demon ? ['NRA_DEMON_STRIKE', 'NRA_DEMON_GUARD', 'NRA_DEMON_SUPPORT'] : [])].filter((id): id is string => id !== null))];
-  const canChooseAllies = skillIds.some(id => ['ALLY', 'DEPLOYED_UNDEAD'].includes(Rules.ability(id).target));
+  const canChooseAllies = skillIds.some(id => ['ALLY', 'DEPLOYED_UNDEAD'].includes(necromanceEffectiveAbilityTarget(Rules.ability(id), save.rules.rulesetVersion)));
   const allyOptions: Option[] = alive.filter(actor => actor.role !== 'ENEMY').map(actor => [actor.id, actorLabel(actor)]);
   const ally = selectedValue(allyOptions, choice.battleAlly ?? (monarchBattle ? intent?.targetId : undefined) ?? hero);
   const bindingTarget = ctrl.binding?.targetId ?? '';
@@ -330,7 +338,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         return `<button type="button" data-command="${id}" aria-pressed="${current}" ${current ? 'disabled' : ''}>${label}</button>`;
       }).join('') + '</div>' : '';
   const guardCaps = necromanceBattleRedesignStage1Rules;
-  const guardLimit = hasHeroInterrupt
+  const guardLimit = hasHeroInterrupt && !hasBossBreakUi
     ? `防護の軽減上限：通常 ${guardCaps.guardAbsorbCapBps / 100}%／大技 ${guardCaps.guardAbsorbCapHeavyBps / 100}%` : '';
   const panels: Record<string, string> = {
     directive: `<p>実行待ち　${esc(pendingLabel)}</p>
@@ -345,7 +353,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     status: `<div class="no-controls">${selectField('battleStatus', '状態を確認する対象', statusOptions, statusId)}</div>${vital(statusActor)}
       <p>${esc([...statuses, ...effects].join('。') || '持続中の効果・状態異常はありません。')}</p>
       ${guardLimit ? `<p>${esc(guardLimit)}</p>` : ''}
-      <p>${ctrl.interruptImmuneUntil > battle.count ? '敵は中断耐性中です。' : '構えには拘束や防護で対処できます。'}</p>`,
+      <p>${ctrl.interruptImmuneUntil > battle.count ? '敵は中断耐性中です。' : hasBossBreakUi ? 'ボスの構えは攻撃や拘束でゲージを溜めて止められます。' : '構えには拘束や防護で対処できます。'}</p>`,
     media: `${preference('motion', '動き')}${preference('sound', '効果音')}${preference('haptics', '振動')}
       ${save.world && !paused ? '<div class="no-controls"><button type="button" data-command="world-pause">世界時間を停止</button></div>' : ''}
       <p>消音時も結果は文字で確認できます。端末の動きを減らす設定を優先します。</p>`,
@@ -383,15 +391,16 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       {kind:'ACT_TACTICAL',abilityId:id,targetId,directive,policyChanges});
     const cost = a.spCost + (mode === 'ACTIVATE' ? formTuning.activationSp : 0);
     const waitLabel = '選択時に手番の並びを予告';
-    const tierLabel = hasTactics ? necromancePotencyTierLabel(a.effect, a.potencyBps) : undefined;
-    const basisLabel = hasTactics ? necromanceSkillBasisLabel(a, hasEquipmentStats(save)) : undefined;
+    const tierLabel = hasTactics ? necromancePotencyTierLabel(a.effect, a.potencyBps, save.rules.rulesetVersion) : undefined;
+    const basisLabel = hasTactics ? necromanceSkillBasisLabel(a, hasEquipmentStats(save), save.rules.rulesetVersion) : undefined;
+    const skillDesc = abilityDescription(id, save.rules.rulesetVersion);
     if (field === 'skills' && skillId === id) {
       highlightedTarget = targetId;
       skillNeedsTarget = chooseTarget;
       if (ready && chooseTarget) targetCandidates = possible.map(([id]) => id);
       skillCost = `${cost} SP · ${waitLabel}${directive === 'CANCEL' ? ' · 指示を取消' : directive ? ' · 指示あり' : ''}`;
       const targetPicker = chooseTarget ? selectField(targetKey,'技の対象',[['','一覧から対象を選ぶ'],...possible],targetId) : '';
-      skillPanel = `${targetPicker}${tierLabel ? `<p data-skill-detail-tier>${esc(tierLabel)} · ${esc(basisLabel ?? '')}</p>` : ''}<p>${esc(descriptions.get(id) ?? effectNames[a.effect])}</p>
+      skillPanel = `${targetPicker}${tierLabel ? `<p data-skill-detail-tier>${esc(tierLabel)} · ${esc(basisLabel ?? '')}</p>` : ''}<p>${esc(skillDesc || (hasBossBreakUi && a.effect === 'GUARD' ? '崩撃' : effectNames[a.effect]))}</p>
         ${chooseTarget ? '' : `<p>対象　${esc(targetId ? name(targetId) : 'なし')}</p>`}
         ${reason ? `<p>${esc(reason)}</p>` : ''}
         <label>技${selectField('battleSkill','効果を読む技',skillIds.map(key=>[key,abilityName(key)]),skillId)}</label>`;
@@ -408,9 +417,11 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       kind,
       tierLabel,
       basisLabel,
-      description:descriptions.get(id),
+      description: skillDesc,
       shortDescription: id === 'NRA_HERO_ATTACK' ? '標準の速さ' :
         id === 'NRA_HERO_DEFEND' ? guardLimit ? '軽減は最大七割' : '自分への攻撃に備える' :
+        hasBossBreakUi && a.effect === 'GUARD' ? '防御で崩撃＋ゲージ進行' :
+        hasBossBreakUi && (a.effect === 'BIND' || a.effect === 'INTERRUPT') ? '着弾遅延＋ゲージ大進行' :
         id === 'NRA_BIND' && hasHeroInterrupt ? '敵の構えを崩す' : {
           DAMAGE: '敵を攻める', GUARD: '味方を護る', INTERRUPT: '敵の行動を妨げる',
           BIND: '敵の動きを拘束する', SUPPORT: '味方の働きを支える',
@@ -436,7 +447,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const targetActor = intent ? battle.participants.find(actor => actor.id === intent.targetId) : undefined;
   const heroDefendWait = NecromanceExecutionRules.wait(Rules.ability('NRA_HERO_DEFEND').nextWait, protagonist.stats.agi);
   const heroDefendCovers = Boolean(!hasHeroInterrupt && intent && intent.targetId === hero && battle.count + heroDefendWait > intent.resolveAt);
-  const allyGuardId = intent && (hasHeroInterrupt || intent.targetId !== hero)
+  const allyGuardId = !hasBossBreakUi && intent && (hasHeroInterrupt || intent.targetId !== hero)
     ? skillIds.find(id => {
         const a = Rules.ability(id);
         return a.effect === 'GUARD' && (a.target === 'ALLY' || a.target === 'DEPLOYED_UNDEAD') &&
@@ -445,24 +456,33 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       })
     : undefined;
   const targetCanSelfGuard = Boolean(
-    intent && targetActor && targetActor.role === 'UNDEAD' &&
+    !hasBossBreakUi && intent && targetActor && targetActor.role === 'UNDEAD' &&
     (targetActor.nextAt < intent.resolveAt || (targetActor.nextAt === intent.resolveAt && targetActor.tieKey < enemy.tieKey)) &&
     targetActor.nextAt + NecromanceExecutionRules.wait(Rules.ability('NRA_UNDEAD_GUARD').nextWait, targetActor.stats.agi) > intent.resolveAt
   );
-  const bellDefenseHint = !intent ? '' :
+  const bellDefenseHint = !intent || hasBossBreakUi ? '' :
     !hasHeroInterrupt && intent.targetId === hero
       ? (heroDefendCovers ? '身構え（0 SP）で軽減' : '発動直前の手番で身構えが有効')
       : allyGuardId ? `${abilityName(allyGuardId)}で${name(intent.targetId)}を防護`
       : targetCanSelfGuard ? `${name(intent.targetId)}へ「指示」で防御を予約可能`
       : hasHeroInterrupt ? `${name(intent.targetId)}への防護は間に合わない` : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
-  const countermeasure = tunedRescue && intent ?
+  const breakRemaining = breakIntent ? Math.max(0, breakIntent.breakThreshold! - (breakIntent.breakGauge ?? 0)) : 0;
+  const breakStage = breakIntent ? necromanceBreakGaugeStage(breakIntent.breakGauge ?? 0, breakIntent.breakThreshold!) : null;
+  const countermeasure = breakIntent ?
+    (breakIntent.broken ? '大技を止めた。追撃やSP回復の好機です。' :
+      interruptible && equippedInterrupt && !interruptUnavailable
+        ? `${abilityName(equippedInterrupt)}で着弾を遅らせゲージを大きく進められます（残り ${breakRemaining}）。`
+        : `${necromanceBreakGaugeStageLabel(breakStage!)}（残り ${breakRemaining}）。`) :
+    tunedRescue && intent ?
     !abilityUnavailable(save, hero, 'NRA_HERO_GUARD', intent.targetId) ? '強撃が来る直前に避難者を防護。' : '' :
     interruptible && equippedInterrupt && !interruptUnavailable ?
     abilityName(equippedInterrupt)+'で構えを崩せます。' :
-    interruptImmune ? `中断耐性中・${intentLabel ? bellDefenseHint : '防護が有効'}` :
-    intentLabel ? `拘束不可（${reasons[interruptUnavailable ?? ''] ?? '未装着'}）・${bellDefenseHint}` : '狙われた味方を防護';
+    interruptImmune ? `中断耐性中・${intentLabel ? bellDefenseHint : hasBossBreakUi ? '攻撃で押し切る' : '防護が有効'}` :
+    intentLabel && !hasBossBreakUi ? `拘束不可（${reasons[interruptUnavailable ?? ''] ?? '未装着'}）・${bellDefenseHint}` : hasBossBreakUi ? '攻撃や崩撃で押し切る' : '狙われた味方を防護';
   const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
-    intentLabel ? countermeasure + (interruptible && equippedInterrupt && !interruptUnavailable ? ' ' + bellDefenseHint + '。' : '') :
+    breakIntent ? (breakIntent.broken ? '大技を止めました。' : `${necromanceBreakGaugeStageLabel(breakStage!)}（ブレイク ${breakIntent.breakGauge ?? 0}/${breakIntent.breakThreshold}）。`) :
+    intentLabel ? countermeasure + (!hasBossBreakUi && interruptible && equippedInterrupt && !interruptUnavailable ? ' ' + bellDefenseHint + '。' : '') :
+    hasBossBreakUi ? countermeasure :
     countermeasure + (intent.kind==='HEX' && !intent.weakened ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
   const basicMainIds = hasHeroInterrupt ? ['NRA_HERO_ATTACK'] : ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND'];
   const mainCards = automatic ? basicMainIds.map(id => deckCards.find(card => card.id === id)!)
@@ -516,13 +536,25 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const enemyGuardBanner = activeEnemyGuard
     ? `<p data-enemy-guard="true" data-enemy-guard-remaining="${enemyGuardRemaining}" data-enemy-guard-expires="${activeEnemyGuard.expiresAtCount}"><strong>敵が防護中（被ダメージ ${enemyGuardPct}% 軽減）</strong></p>`
     : '';
-  const intentIcon = `<svg class="nc-intent-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${intent?.weakened ? 'M4 6l6 6 6-6m-9 7 3 3 3-3' : intent?.kind === 'HEX' ? 'M10 2l7 8-7 8-7-8zM10 6v5m0 2v1' : 'M5 15L15 5l2-2-1 6-8 8M4 12l5 5m-5 0-2 2'}"/></svg>`;
-  const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>
-    ${intentIcon}<strong>${esc(intent.weakened ? threatTitle + 'が弱まった' : threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong>
-    ${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}</p>` : '';
+  let breakGaugeBanner = '';
+  if (breakIntent && breakStage) {
+    const current = breakIntent.breakGauge ?? 0;
+    const threshold = breakIntent.breakThreshold!;
+    const pct = Math.min(100, Math.round(current * 100 / Math.max(1, threshold)));
+    const stageLabel = necromanceBreakGaugeStageLabel(breakStage);
+    breakGaugeBanner = `<div class="nc-break-gauge" data-break-gauge-stage="${breakStage}" data-break-gauge-current="${current}" data-break-gauge-threshold="${threshold}" data-break-gauge-pct="${pct}">
+      <div class="nc-break-gauge-head"><strong>ブレイク ${current}/${threshold}</strong><span>${esc(stageLabel)}</span></div>
+      <div class="nc-break-gauge-bar" role="progressbar" aria-label="ブレイクゲージ" aria-valuemin="0" aria-valuemax="${threshold}" aria-valuenow="${current}"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }
+  const intentIcon = `<svg class="nc-intent-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${intent?.broken || intent?.weakened ? 'M4 6l6 6 6-6m-9 7 3 3 3-3' : intent?.kind === 'HEX' ? 'M10 2l7 8-7 8-7-8zM10 6v5m0 2v1' : 'M5 15L15 5l2-2-1 6-8 8M4 12l5 5m-5 0-2 2'}"/></svg>`;
+  const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}" data-intent-broken="${Boolean(intent.broken)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>
+    ${intentIcon}<strong>${esc(intent.broken ? threatTitle + 'を止めた' : intent.weakened ? threatTitle + 'が弱まった' : threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong>
+    ${intent.broken ? '<span class="nc-intent-broken" data-intent-broken="true">ブレイク済</span>' : ''}${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}</p>` : '';
   const threatDetails = `
-        ${guardianHint ? '<p data-district-guardian-hint>街道の記録：番獣の構えには、防護や妨害を使える。</p>' : ''}
+        ${guardianHint ? `<p data-district-guardian-hint>${hasBossBreakUi ? '街道の記録：番獣の構えは攻撃や拘束でゲージを溜めて止められる。' : '街道の記録：番獣の構えには、防護や妨害を使える。'}</p>` : ''}
         ${enemyGuardBanner}
+        ${breakGaugeBanner}
         ${automatic ? '' : tell}
         ${intent && ready && (!automatic || countermeasure) ? `<p data-intent-response>${esc(automatic ? countermeasure : response)}</p>` : activeEnemyGuard && ready ? '<p data-enemy-guard-hint>防護中も削りは通ります。通常攻撃でSPを温存できます。</p>' : ''}${duelProgress}
       `.trim();

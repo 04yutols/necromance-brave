@@ -26,11 +26,14 @@ export function describeBattleCue(cue: NecromanceCue, actor: (id: string) => str
   }
   if (cue.kind === 'tell') return `${cue.detail === 'HEX' ? '呪詛' : intentLabel ?? '強撃'}の構え → ${target}`;
   if (cue.detail === 'COMMANDER_INTERVENTION') return '軍団長が割って入り、先代団長の攻撃を遅らせました。';
+  if (cue.detail === 'BOSS_INTENT_BROKEN') return `${target || '敵'}の大技をブレイクした`;
   if (cue.kind === 'form') return cue.detail === 'ACTIVE' ? '主人公が魔神化' : '主人公が魔神化を終了';
   if (cue.kind === 'contribution') return (cue.detail === 'HERO' ? '勇者' : '死霊術') + 'の準備の印が成立';
-  if (cue.kind === 'status') return cue.detail === 'ENEMY_GUARD_EXPIRED' ? `${source || '敵'}の防護が解けた` : cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';
+  if (cue.kind === 'status') {
+    return cue.detail === 'ENEMY_GUARD_EXPIRED' ? `${source || '敵'}の防護が解けた` : cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';
+  }
   if (cue.kind === 'guard' && cue.detail === 'ENEMY_GUARD') return `${source || '敵'}が身を守った`;
-  if (cue.kind === 'skip') return source + '　行動不能';
+  if (cue.kind === 'skip') return cue.detail === 'BOSS_BROKEN' ? `${source}は大技を止められ、体勢を立て直している` : source + '　行動不能';
   const skill = skillName || source;
   return skill + '　' + cueLabels[cue.kind] + (target && target !== source ? ' → ' + target : '');
 }
@@ -66,7 +69,10 @@ function hitEffect(cue: NecromanceCue, actor: HTMLElement | null): HitEffect | u
     case 'NRA_WEAPON_APPLICATION':
     case 'NRA_BONE_STRIKE': return 'slash';
     case 'NRA_PURSUIT': return 'claw';
-    case 'NRA_UNDEAD_ATTACK': return 'blunt';
+    case 'NRA_UNDEAD_ATTACK':
+    case 'NRA_UNDEAD_GUARD':
+    case 'NRA_CARAPACE':
+    case 'NRA_AEGIS': return 'blunt';
     case 'ENEMY_ATTACK': return actor?.dataset.shape === 'wolf' ? 'claw' : 'blunt';
     default:
       return actor?.dataset.artRole === 'PROTAGONIST' && cue.abilityId
@@ -250,9 +256,10 @@ export class BattlePlayback {
       } else if (cue.kind === 'guard') {
         spawnPopup(target ?? actor, cue, '防護', 'nb-pop-guard');
       } else if (cue.kind === 'interrupt') {
-        spawnPopup(target ?? actor, cue, '妨害', 'nb-pop-interrupt');
+        spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {
-        spawnPopup(target ?? actor, cue, cue.detail === 'ENEMY_GUARD_EXPIRED' ? '防護解除' : cue.detail === 'STUN' ? '行動阻害' : '毒', 'nb-pop-status');
+        const label = cue.detail === 'ENEMY_GUARD_EXPIRED' ? '防護解除' : cue.detail === 'STUN' ? '行動阻害' : '毒';
+        spawnPopup(target ?? actor, cue, label, 'nb-pop-status');
       } else if (cue.kind === 'form') {
         spawnPopup(actor, cue, cue.detail === 'ACTIVE' ? '魔神化' : '魔神化解除', 'nb-pop-form');
       }

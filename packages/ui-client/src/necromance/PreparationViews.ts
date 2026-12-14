@@ -9,6 +9,7 @@ import {
   actorStats18,
 } from '@necromance/core-runtime';
 import {
+  hasNecromanceBossBreak, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
   hasNecromanceRtrQuestsFull, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
   hasNecromanceRtrQuests, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
   hasNecromanceRustedTriumphalRoadAreas0204, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
@@ -207,7 +208,9 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 }
 
 function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
-  return hasNecromanceRtrQuestsFull(rulesetVersion)
+  return hasNecromanceBossBreak(rulesetVersion)
+    ? NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION
+    : hasNecromanceRtrQuestsFull(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION
     : hasNecromanceRtrQuests(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION

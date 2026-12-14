@@ -59,6 +59,7 @@ import {
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
   NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_EQUIPMENT_SLOTS,
@@ -68,6 +69,7 @@ import {
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
   NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION,
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION,
@@ -76,6 +78,7 @@ import {
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_OPENING_BOSS_BREAK_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
   NecromanceExecutionRules,
@@ -98,6 +101,7 @@ import {
   openingBalanceRustedTriumphalRoadFullRegionDefinition,
   openingBalanceRustedTriumphalRoadStage1Definition,
   openingBalanceRtrQuestsFullDefinition,
+  openingBalanceBossBreakDefinition,
   openingBalanceEquipmentStage2Definition,
   resolveOpeningGrowth,
   sha256,
@@ -310,6 +314,12 @@ const MEASUREMENT_RULES = {
     NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
     openingBalanceRtrQuestsFullDefinition,
     NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  ),
+  'boss-break': measurementRules(
+    NECROMANCE_OPENING_BOSS_BREAK_VERSION,
+    NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+    openingBalanceBossBreakDefinition,
+    NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
   ),
 };
 const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
@@ -552,15 +562,15 @@ export function normalizeCondition(raw, cliOptions = {}) {
     );
   }
   const bossSpec = ENCOUNTER_SPEC_BY_ID.get(encounterId);
-  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning' && ruleset !== 'rtr-full-region') {
+  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning' && ruleset !== 'rtr-full-region' && ruleset !== 'rtr-quests-full' && ruleset !== 'boss-break') {
     throw new Error(
-      `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1", "rtr-area01-tuning", or "rtr-full-region" ` +
+      `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1", "rtr-area01-tuning", "rtr-full-region", "rtr-quests-full", or "boss-break" ` +
       `(the region only unlocks under those version sets; got "${ruleset}").`,
     );
   }
-  if (bossSpec.kind === 'definition-quest' && ruleset !== 'rtr-quests-full') {
+  if (bossSpec.kind === 'definition-quest' && ruleset !== 'rtr-quests-full' && ruleset !== 'boss-break') {
     throw new Error(
-      `encounterId ${encounterId} is a definition-region quest hunt and requires "ruleset": "rtr-quests-full" (got "${ruleset}").`,
+      `encounterId ${encounterId} is a definition-region quest hunt and requires "ruleset": "rtr-quests-full" or "boss-break" (got "${ruleset}").`,
     );
   }
   if (bossSpec.kind === 'definition-boss' && !isDefinitionAreaEnabledForVersion(bossSpec.areaId, bindings.rulesetVersion)) {
@@ -745,6 +755,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
   const allowedOverrideKeys = new Set([
     'bossHpBps', 'bossAttackBps', 'bossDefBps',
     'guardReductionBps', 'guardDurationCounts', 'guardIntervalActions', 'guardWait',
+    'breakThresholdMaxHpBps', 'breakBindGaugeRatioBps', 'breakGuardAttackGaugeBonusBps',
   ]);
   for (const key of Object.keys(rawOverrides)) {
     if (!allowedOverrideKeys.has(key)) {
@@ -759,7 +770,15 @@ export function normalizeCondition(raw, cliOptions = {}) {
     guardDurationCounts: parseOptionalBoundedInt(rawOverrides.guardDurationCounts, 'overrides.guardDurationCounts', 1, 10000),
     guardIntervalActions: parseOptionalBoundedInt(rawOverrides.guardIntervalActions, 'overrides.guardIntervalActions', 2, 100),
     guardWait: parseOptionalBoundedInt(rawOverrides.guardWait, 'overrides.guardWait', 1, 1000),
+    breakThresholdMaxHpBps: parseOptionalBoundedInt(rawOverrides.breakThresholdMaxHpBps, 'overrides.breakThresholdMaxHpBps', 1, 10000),
+    breakBindGaugeRatioBps: parseOptionalBoundedInt(rawOverrides.breakBindGaugeRatioBps, 'overrides.breakBindGaugeRatioBps', 0, 10000),
+    breakGuardAttackGaugeBonusBps: parseOptionalBoundedInt(rawOverrides.breakGuardAttackGaugeBonusBps, 'overrides.breakGuardAttackGaugeBonusBps', 0, 10000),
   };
+  const hasBreakOverrides = overrides.breakThresholdMaxHpBps !== null ||
+    overrides.breakBindGaugeRatioBps !== null || overrides.breakGuardAttackGaugeBonusBps !== null;
+  if (hasBreakOverrides && ruleset !== 'boss-break') {
+    throw new Error(`Break overrides are only supported for ruleset "boss-break" (got "${ruleset}").`);
+  }
   const hasGuardOverrides = overrides.guardReductionBps !== null || overrides.guardDurationCounts !== null ||
     overrides.guardIntervalActions !== null || overrides.guardWait !== null;
   if (hasGuardOverrides && !bossGuard[encounterId]) {
@@ -821,6 +840,12 @@ export function normalizeCondition(raw, cliOptions = {}) {
     intervalActions: overrides.guardIntervalActions ?? productionGuard.intervalActions,
     guardWait: overrides.guardWait ?? productionGuard.guardWait,
   } : null;
+  const productionBreak = productionBalance.bossBreak ? { ...productionBalance.bossBreak } : null;
+  const effectiveBreak = productionBreak ? {
+    thresholdMaxHpBps: overrides.breakThresholdMaxHpBps ?? productionBreak.thresholdMaxHpBps,
+    bindGaugeRatioBps: overrides.breakBindGaugeRatioBps ?? productionBreak.bindGaugeRatioBps,
+    guardAttackGaugeBonusBps: overrides.breakGuardAttackGaugeBonusBps ?? productionBreak.guardAttackGaugeBonusBps,
+  } : null;
 
   return {
     ruleset,
@@ -843,12 +868,14 @@ export function normalizeCondition(raw, cliOptions = {}) {
       ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
-      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides,
+      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides,
       productionBps,
       overrides,
       effectiveBps,
       productionGuard,
       effectiveGuard,
+      productionBreak,
+      effectiveBreak,
     },
     seeds,
     policies,
@@ -1703,6 +1730,22 @@ function applyPassiveRefGear(before, condition) {
 }
 
 function withBossOverrides(condition, fn) {
+  const { ruleset, tuning } = condition;
+  const { balance } = MEASUREMENT_RULES[ruleset];
+  const previousBreak = balance.bossBreak ? { ...balance.bossBreak } : null;
+  if (previousBreak && tuning.effectiveBreak) {
+    balance.bossBreak.thresholdMaxHpBps = tuning.effectiveBreak.thresholdMaxHpBps;
+    balance.bossBreak.bindGaugeRatioBps = tuning.effectiveBreak.bindGaugeRatioBps;
+    balance.bossBreak.guardAttackGaugeBonusBps = tuning.effectiveBreak.guardAttackGaugeBonusBps;
+  }
+  try {
+    return withBossStatOverrides(condition, fn);
+  } finally {
+    if (previousBreak) Object.assign(balance.bossBreak, previousBreak);
+  }
+}
+
+function withBossStatOverrides(condition, fn) {
   const { encounterId, ruleset, tuning } = condition;
   const { overrides, effectiveGuard } = tuning;
   const { balance } = MEASUREMENT_RULES[ruleset];

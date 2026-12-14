@@ -3,7 +3,9 @@ import {
   NECROMANCE_EQUIPMENT_SLOTS,
   NECROMANCE_STAT_KEYS_18,
   hasNecromanceBattleRedesignStage2,
+  hasNecromanceBossBreak,
   hasNecromanceEquipmentStage1,
+  necromanceBossBreakRules,
   necromanceGuardMembraneRefreshRules,
   openingBalanceEquipmentStage1Definition,
   openingBalanceEquipmentStage2Definition,
@@ -147,9 +149,11 @@ export function equipmentPassiveEffectText(id: SignaturePassiveId, rulesetVersio
     case 'TECTONIC_CRUSH':
       return `${EQUIPMENT_STAT_LABELS.dex} +${formatPercentFromBps(fx.TECTONIC_CRUSH.dexBonusBps)}`;
     case 'SOUL_AEGIS':
-      return isGuardMembraneRefreshed(rulesetVersion)
-        ? `護りの膜 +${formatPercentFromBps(necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps)}`
-        : `${EQUIPMENT_STAT_LABELS.guardBps} +${formatPercentFromBps(fx.SOUL_AEGIS.guardBpsBonus)}`;
+      return rulesetVersion && hasNecromanceBossBreak(rulesetVersion)
+        ? `${EQUIPMENT_STAT_LABELS.pdef}・${EQUIPMENT_STAT_LABELS.mdef} +${formatPercentFromBps(necromanceBossBreakRules.soulAegisDefBonusBps)}`
+        : isGuardMembraneRefreshed(rulesetVersion)
+          ? `護りの膜 +${formatPercentFromBps(necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps)}`
+          : `${EQUIPMENT_STAT_LABELS.guardBps} +${formatPercentFromBps(fx.SOUL_AEGIS.guardBpsBonus)}`;
     case 'ABYSS_WARD':
       return fx.ABYSS_WARD.ailmentResBpsBonus === fx.ABYSS_WARD.heavyResBpsBonus
         ? `${EQUIPMENT_STAT_LABELS.ailmentResBps}・${EQUIPMENT_STAT_LABELS.heavyResBps} +${formatPercentFromBps(fx.ABYSS_WARD.ailmentResBpsBonus)}`

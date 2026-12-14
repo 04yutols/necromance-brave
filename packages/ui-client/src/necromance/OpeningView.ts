@@ -1,4 +1,4 @@
-import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOption, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
+import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOptionForVersion, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules as Equipment, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
@@ -217,7 +217,7 @@ function tacticsView(save: NecromanceSave, values: Selections, button: Button) {
   const list = rows.map((row, index) => {
     const prefix = 'tacticRow-' + individualId + '-' + index;
     const abilityId = selected(skills, values[prefix + '-skill'] ?? row.abilityId);
-    const option = necromanceTacticOption(abilityId)!;
+    const option = necromanceTacticOptionForVersion(abilityId, save.rules.rulesetVersion)!;
     const conditions = option.conditions.map(id => [id, necromanceUndeadTacticsRules.conditions[id]] as const);
     const condition = selected(conditions, values[prefix + '-condition'] ?? row.condition) as NecromanceTacticCondition;
     const edited = rows.map((item, position) => position === index ? { abilityId, condition } : item);
@@ -383,10 +383,10 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     const nextSlot = necromanceNextSkillSlotUnlock(heroLevel);
     const describeSkill = (id: string) => {
       const a = NecromanceRules.ability(id);
-      const tier = necromancePotencyTierLabel(a.effect, a.potencyBps);
-      const basis = necromanceSkillBasisLabel(a, equipActive);
+      const tier = necromancePotencyTierLabel(a.effect, a.potencyBps, save.rules.rulesetVersion);
+      const basis = necromanceSkillBasisLabel(a, equipActive, save.rules.rulesetVersion);
       const speed = necromanceSpeedLabel(a.nextWait);
-      return { name: abilityName(id), tier, basis, speed, sp: a.spCost, desc: abilityDescription(id) };
+      return { name: abilityName(id), tier, basis, speed, sp: a.spCost, desc: abilityDescription(id, save.rules.rulesetVersion) };
     };
     const slotOptions: Option[] = Array.from({ length: slotLimit }, (_, index) => ['slot' + (index + 1), '枠 ' + (index + 1)] as const);
     const slot = selected(slotOptions, values.slot);

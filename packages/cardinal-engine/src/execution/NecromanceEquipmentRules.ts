@@ -6,7 +6,8 @@ import type { NecromanceGrowth } from '../necromance/NecromanceTypes.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
 import { CardinalFloorScaler as Scaler, type WeaponRarity } from '../scaling/CardinalFloorScaler.js';
 import { NECROMANCE_EQUIPMENT_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION } from '../story/NecromanceCampaignPackage.js';
-import { hasNecromanceBattleRedesignStage2, hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2 } from '../world/NecromanceWorldRules.js';
+import { hasNecromanceBattleRedesignStage2, hasNecromanceBossBreak, hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2 } from '../world/NecromanceWorldRules.js';
+import { necromanceBossBreakRules } from './NecromanceCombatRules.js';
 
 export const NECROMANCE_EQUIPMENT_RULES_STAGE1_VERSION = 'NB-EQUIPMENT-RULES-2.0.0';
 export const NECROMANCE_EQUIPMENT_RULES_STAGE2_VERSION = 'NB-EQUIPMENT-RULES-2.1.0';
@@ -525,9 +526,14 @@ export class NecromanceEquipmentRules {
         total.dex += Math.floor(total.dex * fx.TECTONIC_CRUSH.dexBonusBps / 10000);
       }
       if (activePassives.has('SOUL_AEGIS')) {
-        total.guardBps += hasNecromanceBattleRedesignStage2(rulesetVersion)
-          ? necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps
-          : fx.SOUL_AEGIS.guardBpsBonus;
+        if (hasNecromanceBossBreak(rulesetVersion)) {
+          total.pdef += Math.floor(total.pdef * necromanceBossBreakRules.soulAegisDefBonusBps / 10000);
+          total.mdef += Math.floor(total.mdef * necromanceBossBreakRules.soulAegisDefBonusBps / 10000);
+        } else {
+          total.guardBps += hasNecromanceBattleRedesignStage2(rulesetVersion)
+            ? necromanceGuardMembraneRefreshRules.soulAegisMembraneBonusBps
+            : fx.SOUL_AEGIS.guardBpsBonus;
+        }
       }
       if (activePassives.has('ABYSS_WARD')) {
         total.ailmentResBps += fx.ABYSS_WARD.ailmentResBpsBonus;
