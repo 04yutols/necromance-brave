@@ -15,7 +15,12 @@ import {
 } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { loadCombatMaterials } from '../renderer/CombatMaterials.js';
-import { resolveAdoptedArtForBattleActor, type AdoptedEnemyArtAsset, type AdoptedEnemyArtKey } from './EnemyArtCatalog.js';
+import {
+  resolveAdoptedArtForBattleActor,
+  resolveAdoptedArtForProtagonist,
+  type AdoptedEnemyArtAsset,
+  type AdoptedEnemyArtKey,
+} from './EnemyArtCatalog.js';
 
 type Geometry = ReturnType<CardinalCharacterPresentation['renderActorPose']>['geometry'];
 type Pose = { time: number; image: HTMLCanvasElement; geometry: Geometry };
@@ -141,6 +146,7 @@ export class HeroSwordPlayback {
   private readonly unitFrameCache = new Map<string, { canvas: HTMLCanvasElement; bounds: { left: number; top: number; right: number; bottom: number } }>();
   private readonly adoptedArtCache = new Map<AdoptedEnemyArtKey, HTMLCanvasElement>();
   private readonly adoptedArtPending = new Map<AdoptedEnemyArtKey, Promise<HTMLCanvasElement | undefined>>();
+  private readonly demonAdoptedArtCache = new Map<AdoptedEnemyArtKey, HTMLCanvasElement>();
   private readonly motionCache = new Map<string, Motion>();
   private flashTarget?: HTMLElement;
   private flashTimer?: ReturnType<typeof setTimeout>;
@@ -177,6 +183,22 @@ export class HeroSwordPlayback {
     ctx.fillStyle = 'white';
     ctx.fillRect(0, 0, mask.width, mask.height);
     return mask;
+  }
+
+  private demonTintImage(key: AdoptedEnemyArtKey, image: HTMLCanvasElement): HTMLCanvasElement {
+    const cached = this.demonAdoptedArtCache.get(key);
+    if (cached && cached.width === image.width && cached.height === image.height) return cached;
+    const tinted = document.createElement('canvas');
+    tinted.width = image.width;
+    tinted.height = image.height;
+    const ctx = tinted.getContext('2d')!;
+    ctx.drawImage(image, 0, 0);
+    ctx.globalCompositeOperation = 'source-atop';
+    ctx.fillStyle = 'rgba(186, 36, 48, 0.36)';
+    ctx.fillRect(0, 0, tinted.width, tinted.height);
+    ctx.globalCompositeOperation = 'source-over';
+    this.demonAdoptedArtCache.set(key, tinted);
+    return tinted;
   }
 
   canPlay(save: NecromanceSave, cue?: NecromanceCue): boolean {
@@ -319,7 +341,10 @@ export class HeroSwordPlayback {
     }
 
     const work = (async () => {
-      const materials = await loadCombatMaterials();
+      const [materials] = await Promise.all([
+        loadCombatMaterials(),
+        this.loadAdoptedArtCanvas(resolveAdoptedArtForProtagonist()),
+      ]);
       this.materials = materials;
       const { director } = materials;
       const recipe = director.recipe({
@@ -691,12 +716,71 @@ export class HeroSwordPlayback {
       this.renderOtherUnits(ctx, tableau, this.currentSave, area, target, contacted);
     }
 
-    const sprite = hero === this.flashTarget ? this.whiteFlashImage(pose.image) : pose.image;
-    ctx.drawImage(sprite, Math.round(x), Math.round(y), frameWidth * scale, frameHeight * scale);
+    const heroActor = this.currentSave?.combat?.participants.find(candidate => candidate.role === 'PROTAGONIST');
+    const heroAdopted = this.currentSave && heroActor
+      ? resolveAdoptedArtForBattleActor(this.currentSave, heroActor)
+      : resolveAdoptedArtForProtagonist();
+    const heroAdoptedCanvas = heroAdopted ? this.adoptedArtCache.get(heroAdopted.key) : undefined;
+    if (heroAdopted && !heroAdoptedCanvas) {
+      void this.loadAdoptedArtCanvas(heroAdopted);
+    }
+
+    let tipX = Math.round(x + pose.geometry.tip[0] * scale);
+    let tipY = Math.round(y + pose.geometry.tip[1] * scale);
+
+    if (heroAdopted && heroAdoptedCanvas) {
+      const destX = resting.left - area.left;
+      const destY = resting.top - area.top;
+      const destW = resting.width;
+      const destH = resting.height;
+      const sw = heroAdoptedCanvas.width;
+      const sh = heroAdoptedCanvas.height;
+      if (sw > 0 && sh > 0 && destW > 0 && destH > 0) {
+        const fitScale = Math.min(destW / sw, destH / sh);
+        const renderW = sw * fitScale;
+        const renderH = sh * fitScale;
+        const originX = destX + (destW - renderW) / 2;
+        const originY = destY + (destH - renderH);
+        let contactX = originX;
+        let contactY = originY;
+        if (targetArt) {
+          const verticalArena = targetArt.bottom < resting.top + 8;
+          if (verticalArena) {
+            const targetCenterX = targetArt.left + targetArt.width * 0.42 - area.left;
+            contactX = originX + (targetCenterX - (originX + renderW * 0.5)) * 0.45;
+            contactY = Math.max(targetArt.bottom - area.top - renderH * 0.65, originY - renderH * 0.45);
+          } else {
+            contactX = targetArt.left + targetArt.width * 0.38 - area.left - renderW * 0.92;
+            contactY = originY;
+          }
+        }
+        const renderX = originX + (contactX - originX) * approach;
+        const renderY = originY + (contactY - originY) * approach;
+        const baseSprite = motion.isDemon
+          ? this.demonTintImage(heroAdopted.key, heroAdoptedCanvas)
+          : heroAdoptedCanvas;
+        const sprite = hero === this.flashTarget ? this.whiteFlashImage(heroAdoptedCanvas) : baseSprite;
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        if (motion.isDemon && hero !== this.flashTarget) {
+          ctx.shadowColor = 'rgba(217, 72, 59, 0.72)';
+          ctx.shadowBlur = 8;
+        }
+        ctx.drawImage(sprite, 0, 0, sw, sh, Math.round(renderX), Math.round(renderY), Math.round(renderW), Math.round(renderH));
+        ctx.restore();
+        hero.dataset.adoptedArt = heroAdopted.key;
+        hero.dataset.pixelRendered = 'true';
+        tipX = Math.round(renderX + renderW * 0.94);
+        tipY = Math.round(renderY + renderH * 0.5);
+      }
+    } else {
+      const sprite = hero === this.flashTarget ? this.whiteFlashImage(pose.image) : pose.image;
+      ctx.drawImage(sprite, Math.round(x), Math.round(y), frameWidth * scale, frameHeight * scale);
+    }
 
     if (target && pose.time === motion.impact.time) {
-      const tipX = Math.round(x + pose.geometry.tip[0] * scale);
-      const tipY = Math.round(y + pose.geometry.tip[1] * scale);
       if (motion.isDemon) {
         ctx.fillStyle = '#6f1d28';
         ctx.fillRect(tipX - 8, tipY - 2, 17, 5);

@@ -5,7 +5,20 @@ import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { NECROMANCE_BATTLE_PRESENTATION_VERSION, necromanceBattleCues, necromanceSilhouette } from '@necromance/cardinal-engine';
 import { describeBattleCue } from '../src/necromance/BattlePlayback.js';
+import { battleArtwork, battleFace } from '../src/necromance/BattleArtwork.js';
+import {
+  CAPITAL_BOSS_ART_BY_ENCOUNTER_ID,
+  HERO_ART_KEY,
+  NORMAL_ENEMY_ART_BY_SPECIES_ID,
+  RTR_BOSS_ART_BY_ENCOUNTER_ID,
+  adoptedArtByKey,
+  adoptedArtFacePosition,
+  resolveAdoptedArtForBattleActor,
+  resolveAdoptedArtForEncounter,
+  resolveAdoptedArtForProtagonist,
+} from '../src/necromance/EnemyArtCatalog.js';
 import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import type { NecromanceSave } from '@necromance/core-runtime';
 import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
 
 const command = (page: Page, id: string) => page.locator(`[data-command="${id}"]`);
@@ -49,6 +62,72 @@ test('registered cues keep one recorded damage value and suppress invented effec
   expect(necromanceSilhouette('ENEMY', undefined)).toBe('guardian');
 });
 
+test('adopted hero and Rusted Triumphal Road boss artwork resolve in catalog and battle markup', () => {
+  const rtrExpected: readonly [string, string, keyof typeof RTR_BOSS_ART_BY_ENCOUNTER_ID extends never ? never : string][] = [
+    ['ENC_RTR01_BOSS', 'NRS_ARMOR', 'rtr01-B'],
+    ['ENC_RTR02_BOSS', 'NRS_SLIME', 'rtr02-A'],
+    ['ENC_RTR03_BOSS', 'NRS_SKELETON', 'rtr03-B'],
+    ['ENC_RTR04_BOSS', 'NRS_SKELETON', 'rtr04-D'],
+    ['ENC_RTR05_BOSS', 'NRS_WISP', 'rtr05-E'],
+    ['ENC_RTR06_BOSS', 'NRS_SHELL', 'rtr06-A'],
+    ['ENC_RTR07_BOSS', 'NRS_ARMOR', 'rtr07-02'],
+  ];
+  expect(Object.keys(CAPITAL_BOSS_ART_BY_ENCOUNTER_ID)).toHaveLength(7);
+  expect(Object.keys(RTR_BOSS_ART_BY_ENCOUNTER_ID)).toHaveLength(7);
+  expect(Object.keys(NORMAL_ENEMY_ART_BY_SPECIES_ID)).toHaveLength(6);
+  expect(HERO_ART_KEY).toBe('hero-04');
+
+  const heroArt = resolveAdoptedArtForProtagonist();
+  expect(heroArt.key).toBe('hero-04');
+  expect(heroArt.url.startsWith('data:image/webp;base64,')).toBe(true);
+  expect(adoptedArtFacePosition('hero-04')).toMatch(/^\d+% \d+%$/);
+
+  for (const [encounterId, speciesId, expectedKey] of rtrExpected) {
+    const resolved = resolveAdoptedArtForEncounter(encounterId, speciesId);
+    expect(resolved?.key).toBe(expectedKey);
+    expect(resolved?.url.startsWith('data:image/webp;base64,')).toBe(true);
+    expect(adoptedArtByKey(resolved!.key).width).toBeGreaterThan(0);
+    expect(adoptedArtByKey(resolved!.key).height).toBeGreaterThan(0);
+    expect(adoptedArtFacePosition(resolved!.key)).toMatch(/^\d+% \d+%$/);
+
+    const mockSave = {
+      identity: { protagonistId: 'protagonist' },
+      actors: { undeadById: {} },
+      inventory: {
+        resourcesByOwner: {
+          protagonist: { hp: 500, sp: 100 },
+          enemy_1: { hp: 1000, sp: 50 },
+        },
+      },
+      story: {
+        encounters: {
+          enc_inst: { definitionId: encounterId },
+        },
+      },
+      combat: {
+        encounterId: 'enc_inst',
+        activeId: 'protagonist',
+        definition: { speciesId, rank: 'ELITE' },
+        participants: [
+          { id: 'protagonist', role: 'PROTAGONIST', stats: { maxHp: 500, maxSp: 100 } },
+          { id: 'enemy_1', role: 'ENEMY', stats: { maxHp: 1000, maxSp: 50 } },
+        ],
+      },
+    } as unknown as NecromanceSave;
+
+    const protagonist = mockSave.combat!.participants[0];
+    const boss = mockSave.combat!.participants[1];
+    expect(resolveAdoptedArtForBattleActor(mockSave, protagonist)?.key).toBe('hero-04');
+    expect(resolveAdoptedArtForBattleActor(mockSave, boss)?.key).toBe(expectedKey);
+    expect(battleFace(mockSave, protagonist)).toContain('data-adopted-art="hero-04"');
+    expect(battleFace(mockSave, boss)).toContain(`data-adopted-art="${expectedKey}"`);
+
+    const html = battleArtwork(mockSave, id => id, true);
+    expect(html).toContain('data-art-role="PROTAGONIST" data-shape="hero" data-adopted-art="hero-04"');
+    expect(html).toContain(`data-art-role="ENEMY" data-shape="${necromanceSilhouette('ENEMY', speciesId)}" data-adopted-art="${expectedKey}"`);
+  }
+});
+
 test('the normal battle plays only fresh durable events and remains legible without sound and motion', async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
@@ -75,7 +154,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   await route(page, 'D1_ENTRY');
   await route(page, 'board-wolf');
   await expect(page.locator('[data-shape="wolf"][data-art-role="ENEMY"]')).toBeVisible();
-  await expect(page.locator('[data-shape="hero"] .art-blade').first()).toBeVisible();
+  await expect(page.locator('[data-shape="hero"][data-adopted-art="hero-04"] .art-adopted-image').first()).toBeVisible();
   const phase = page.locator('[data-phase]');
   await expect(phase).toHaveAttribute('data-phase', 'WAITING_INPUT');
   const before = await saveOf(page);
