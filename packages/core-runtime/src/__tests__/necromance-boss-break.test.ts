@@ -174,15 +174,15 @@ test('boss break pure rules and presentation helpers match design constants', ()
   assert.equal(necromanceBreakGaugeStage(100, 100), 'BROKEN');
   assert.equal(necromanceBreakGaugeStageLabel('BROKEN'), '大技を止めた');
   assert.equal(necromanceBreakGaugeStageLabel('NEAR'), 'あと少しで止まる');
-  assert.equal(necromanceBreakGaugeStageLabel('HALF'), '半分以上進んだ');
-  assert.equal(necromanceBreakGaugeStageLabel('LOW'), '攻撃で溜めて止める');
+  assert.equal(necromanceBreakGaugeStageLabel('HALF'), '半分以上削った');
+  assert.equal(necromanceBreakGaugeStageLabel('LOW'), '攻撃で削って止める');
 
   const guardAbility = NecromanceRules.ability('NRA_HERO_GUARD');
   assert.equal(necromanceEffectiveAbilityTarget(guardAbility, NECROMANCE_OPENING_BOSS_BREAK_VERSION), 'ALLY');
   assert.equal(necromanceEffectiveAbilityTarget(guardAbility, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION), 'ALLY');
 
-  assert.ok(necromanceAbilityDescriptionOverride('NRA_HERO_GUARD', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.includes('ブレイクゲージは進まない'));
-  assert.ok(necromanceAbilityDescriptionOverride('NRA_WARD', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.includes('ブレイクゲージは進まない'));
+  assert.ok(necromanceAbilityDescriptionOverride('NRA_HERO_GUARD', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.includes('ブレイクゲージは削れない'));
+  assert.ok(necromanceAbilityDescriptionOverride('NRA_WARD', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.includes('ブレイクゲージは削れない'));
   assert.equal(necromanceAbilityDescriptionOverride('NRA_HERO_GUARD', NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION), undefined);
 
   assert.ok(necromanceTacticOptionForVersion('NRA_CARAPACE', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.description.includes('防護'));

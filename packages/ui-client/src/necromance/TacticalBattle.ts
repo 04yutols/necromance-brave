@@ -298,8 +298,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (breakIntent && statusId === enemy.id) {
     const current = breakIntent.breakGauge ?? 0;
     const threshold = breakIntent.breakThreshold!;
+    const remaining = breakIntent.broken ? 0 : Math.max(0, threshold - current);
     const stage = necromanceBreakGaugeStage(current, threshold);
-    effects.push(`ブレイクゲージ ${current}/${threshold}（${necromanceBreakGaugeStageLabel(stage)}）`);
+    effects.push(`ブレイクゲージ 残り ${remaining}/${threshold}（${necromanceBreakGaugeStageLabel(stage)}）`);
   }
   if (ctrl.binding?.targetId === statusId) effects.push('拘束中');
   const form = ctrl.form?.state;
@@ -353,7 +354,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     status: `<div class="no-controls">${selectField('battleStatus', '状態を確認する対象', statusOptions, statusId)}</div>${vital(statusActor)}
       <p>${esc([...statuses, ...effects].join('。') || '持続中の効果・状態異常はありません。')}</p>
       ${guardLimit ? `<p>${esc(guardLimit)}</p>` : ''}
-      <p>${ctrl.interruptImmuneUntil > battle.count ? '敵は中断耐性中です。' : hasBossBreakUi ? 'ボスの構えは攻撃や拘束でゲージを溜めて止められます。削りきれない時は防護で被害を抑えられます。' : '構えには拘束や防護で対処できます。'}</p>`,
+      <p>${ctrl.interruptImmuneUntil > battle.count ? '敵は中断耐性中です。' : hasBossBreakUi ? 'ボスの構えは攻撃や拘束でゲージを削りきると止められます。削りきれない時は防護で被害を抑えられます。' : '構えには拘束や防護で対処できます。'}</p>`,
     media: `${preference('motion', '動き')}${preference('sound', '効果音')}${preference('haptics', '振動')}
       ${save.world && !paused ? '<div class="no-controls"><button type="button" data-command="world-pause">世界時間を停止</button></div>' : ''}
       <p>消音時も結果は文字で確認できます。端末の動きを減らす設定を優先します。</p>`,
@@ -421,7 +422,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       shortDescription: id === 'NRA_HERO_ATTACK' ? '標準の速さ' :
         id === 'NRA_HERO_DEFEND' ? guardLimit ? '軽減は最大七割' : '自分への攻撃に備える' :
         hasBossBreakUi && a.effect === 'GUARD' ? '大技の被害を少し抑える' :
-        hasBossBreakUi && (a.effect === 'BIND' || a.effect === 'INTERRUPT') ? '着弾遅延＋ゲージ小進行' :
+        hasBossBreakUi && (a.effect === 'BIND' || a.effect === 'INTERRUPT') ? '着弾遅延＋ゲージ小削り' :
         id === 'NRA_BIND' && hasHeroInterrupt ? '敵の構えを崩す' : {
           DAMAGE: '敵を攻める', GUARD: '味方を護る', INTERRUPT: '敵の行動を妨げる',
           BIND: '敵の動きを拘束する', SUPPORT: '味方の働きを支える',
@@ -466,7 +467,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       : allyGuardId ? `${abilityName(allyGuardId)}で${name(intent.targetId)}を防護`
       : targetCanSelfGuard ? `${name(intent.targetId)}へ「指示」で防御を予約可能`
       : hasHeroInterrupt ? `${name(intent.targetId)}への防護は間に合わない` : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
-  const breakRemaining = breakIntent ? Math.max(0, breakIntent.breakThreshold! - (breakIntent.breakGauge ?? 0)) : 0;
+  const breakRemaining = breakIntent ? (breakIntent.broken ? 0 : Math.max(0, breakIntent.breakThreshold! - (breakIntent.breakGauge ?? 0))) : 0;
   const breakStage = breakIntent ? necromanceBreakGaugeStage(breakIntent.breakGauge ?? 0, breakIntent.breakThreshold!) : null;
   const countermeasure = breakIntent ?
     (breakIntent.broken ? '大技を止めた。追撃やSP回復の好機です。' :
@@ -480,7 +481,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     interruptImmune ? `中断耐性中・${intentLabel ? bellDefenseHint : '防護が有効'}` :
     intentLabel ? `拘束不可（${reasons[interruptUnavailable ?? ''] ?? '未装着'}）・${bellDefenseHint}` : '狙われた味方を防護';
   const response = !intent ? '敵の構えはまだ公開されていません。' : !ready ? '次の主人公手番で対処を選びます。' :
-    breakIntent ? (breakIntent.broken ? '大技を止めました。' : `${necromanceBreakGaugeStageLabel(breakStage!)}（ブレイク ${breakIntent.breakGauge ?? 0}/${breakIntent.breakThreshold}）。`) :
+    breakIntent ? (breakIntent.broken ? '大技を止めました。' : `${necromanceBreakGaugeStageLabel(breakStage!)}（ブレイク残り ${breakRemaining}/${breakIntent.breakThreshold}）。`) :
     intentLabel ? countermeasure + (!hasBossBreakUi && interruptible && equippedInterrupt && !interruptUnavailable ? ' ' + bellDefenseHint + '。' : '') :
     hasBossBreakUi ? countermeasure :
     countermeasure + (intent.kind==='HEX' && !intent.weakened ? ' 防護で被害を減らせます。状態異常は受けます。' : ' 防護で被害を減らせます。');
@@ -540,11 +541,12 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (breakIntent && breakStage) {
     const current = breakIntent.breakGauge ?? 0;
     const threshold = breakIntent.breakThreshold!;
-    const pct = Math.min(100, Math.round(current * 100 / Math.max(1, threshold)));
+    const remaining = breakIntent.broken ? 0 : Math.max(0, threshold - current);
+    const pct = breakIntent.broken || threshold <= 0 ? 0 : Math.max(0, Math.min(100, Math.round(remaining * 100 / threshold)));
     const stageLabel = necromanceBreakGaugeStageLabel(breakStage);
-    breakGaugeBanner = `<div class="nc-break-gauge" data-break-gauge-stage="${breakStage}" data-break-gauge-current="${current}" data-break-gauge-threshold="${threshold}" data-break-gauge-pct="${pct}">
-      <div class="nc-break-gauge-head"><strong>ブレイク ${current}/${threshold}</strong><span>${esc(stageLabel)}</span></div>
-      <div class="nc-break-gauge-bar" role="progressbar" aria-label="ブレイクゲージ" aria-valuemin="0" aria-valuemax="${threshold}" aria-valuenow="${current}"><i style="width:${pct}%"></i></div>
+    breakGaugeBanner = `<div class="nc-break-gauge" data-break-gauge-stage="${breakStage}" data-break-gauge-current="${current}" data-break-gauge-remaining="${remaining}" data-break-gauge-threshold="${threshold}" data-break-gauge-pct="${pct}">
+      <div class="nc-break-gauge-head"><strong>ブレイク ${remaining}/${threshold}</strong><span>${esc(stageLabel)}</span></div>
+      <div class="nc-break-gauge-bar" role="progressbar" aria-label="ブレイクゲージ" aria-valuemin="0" aria-valuemax="${threshold}" aria-valuenow="${remaining}"><i style="width:${pct}%"></i></div>
     </div>`;
   }
   const intentIcon = `<svg class="nc-intent-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${intent?.broken || intent?.weakened ? 'M4 6l6 6 6-6m-9 7 3 3 3-3' : intent?.kind === 'HEX' ? 'M10 2l7 8-7 8-7-8zM10 6v5m0 2v1' : 'M5 15L15 5l2-2-1 6-8 8M4 12l5 5m-5 0-2 2'}"/></svg>`;
@@ -552,7 +554,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     ${intentIcon}<strong>${esc(intent.broken ? threatTitle + 'を止めた' : intent.weakened ? threatTitle + 'が弱まった' : threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong>
     ${intent.broken ? '<span class="nc-intent-broken" data-intent-broken="true">ブレイク済</span>' : ''}${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}</p>` : '';
   const threatDetails = `
-        ${guardianHint ? `<p data-district-guardian-hint>${hasBossBreakUi ? '街道の記録：番獣の構えは攻撃や拘束でゲージを溜めて止め、間に合わない時は防護で抑えられる。' : '街道の記録：番獣の構えには、防護や妨害を使える。'}</p>` : ''}
+        ${guardianHint ? `<p data-district-guardian-hint>${hasBossBreakUi ? '街道の記録：番獣の構えは攻撃や拘束でゲージを削りきって止め、間に合わない時は防護で抑えられる。' : '街道の記録：番獣の構えには、防護や妨害を使える。'}</p>` : ''}
         ${enemyGuardBanner}
         ${breakGaugeBanner}
         ${automatic ? '' : tell}
