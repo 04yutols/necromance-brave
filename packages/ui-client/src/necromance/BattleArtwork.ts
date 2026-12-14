@@ -156,13 +156,14 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const ratio = Math.max(0, Math.min(100, resource.hp / actor.stats.maxHp * 100));
       const companion = actor.role === 'UNDEAD' || actor.role === 'RESCUE';
       const dispersed = actor.role === 'UNDEAD' && resource.hp === 0;
-      const enemyTargetHit = control?.enemyIntent?.targetId === actor.id;
       const enemyTell = actor.role === 'ENEMY' && !!control?.enemyIntent;
+      const enemyTellBroken = enemyTell && Boolean(control?.enemyIntent?.broken);
+      const enemyTargetHit = Boolean(control?.enemyIntent && !control.enemyIntent.broken && control.enemyIntent.targetId === actor.id);
       const enemyTellWeakened = enemyTell && Boolean(control?.enemyIntent?.weakened);
       const enemyGuarding = actor.role === 'ENEMY' && Boolean(control?.enemyGuard?.active);
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
         data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"
-        data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
+        data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-tell-broken="${enemyTellBroken}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}">
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>

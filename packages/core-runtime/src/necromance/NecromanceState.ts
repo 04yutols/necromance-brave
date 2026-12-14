@@ -156,7 +156,7 @@ export interface CombatControl {
   objective: 'DEFEAT' | 'RESCUE'; hazard: 'NONE' | 'POISON' | 'STUN';
   tacticBias?: NecromanceTacticBias;
   pendingDirective: (Directive & { sourceCommandId: string }) | null; policies: Record<string, NecromancePolicy>;
-  enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; hitCount?: number; weakened?: boolean } | null;
+  enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; hitCount?: number; weakened?: boolean; breakGauge?: number; breakThreshold?: number; broken?: boolean } | null;
   intentCrushes?: number;
   enemyGuard?: { active: EnemyGuardState | null; nextActionStep: number };
   interruptImmuneUntil: number; effects: CombatEffect[]; statuses: CombatStatus[]; skipActorId: string | null;

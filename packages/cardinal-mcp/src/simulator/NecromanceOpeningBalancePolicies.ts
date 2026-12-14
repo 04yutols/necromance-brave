@@ -1,4 +1,4 @@
-import { executionTuning, hasNecromanceBattleRedesignStage1, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
+import { executionTuning, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
 import { abilityUnavailable, actorStats18, hasEquipmentStats, resolveNecromanceHitDamage } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 
@@ -54,20 +54,33 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
 
     const intent = control.enemyIntent;
     const stage1 = hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
-    if (policy === 'reactive' && intent && intent.resolveAt >= battle.count) {
-      const key = JSON.stringify(intent);
-      if (key !== respondedTo) {
+    const bossBreak = hasNecromanceBossBreak(s.rules.rulesetVersion);
+    if (policy === 'reactive' && intent && !intent.broken && intent.resolveAt >= battle.count) {
+      if (bossBreak) {
         if (battle.count >= control.interruptImmuneUntil && legal('NRA_BIND')) {
-          respondedTo = key;
           return act('NRA_BIND');
         }
-        const defense = stage1 || intent.targetId !== hero.id ? 'NRA_HERO_GUARD' : 'NRA_HERO_DEFEND';
-        const nextHeroAt = battle.count + R.wait(F.ability(defense).nextWait, hero.stats.agi);
+        const nextHeroAt = battle.count + R.wait(F.ability('NRA_HERO_GUARD').nextWait, hero.stats.agi);
         const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
         if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
-            !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(defense, intent.targetId)) {
-          respondedTo = key;
-          return act(defense, intent.targetId);
+            !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal('NRA_HERO_GUARD', intent.targetId)) {
+          return act('NRA_HERO_GUARD', intent.targetId);
+        }
+      } else {
+        const key = JSON.stringify(intent);
+        if (key !== respondedTo) {
+          if (battle.count >= control.interruptImmuneUntil && legal('NRA_BIND')) {
+            respondedTo = key;
+            return act('NRA_BIND');
+          }
+          const defense = stage1 || intent.targetId !== hero.id ? 'NRA_HERO_GUARD' : 'NRA_HERO_DEFEND';
+          const nextHeroAt = battle.count + R.wait(F.ability(defense).nextWait, hero.stats.agi);
+          const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
+          if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
+              !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(defense, intent.targetId)) {
+            respondedTo = key;
+            return act(defense, intent.targetId);
+          }
         }
       }
     }

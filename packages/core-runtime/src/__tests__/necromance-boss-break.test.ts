@@ -1,0 +1,530 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
+  NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+  NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
+  NECROMANCE_EXECUTION_REGISTRY,
+  NECROMANCE_LATEST_EXECUTION_VERSION,
+  NECROMANCE_OPENING_BOSS_BREAK_VERSION,
+  NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
+  NecromanceEquipmentRules,
+  NecromanceExecutionRules,
+  NecromanceRules,
+  hasNecromanceBossBreak,
+  necromanceAbilityDescriptionOverride,
+  necromanceBattleCues,
+  necromanceBindBreakGaugeAdvance,
+  necromanceBossBreakBindDelay,
+  necromanceBossBreakRules,
+  necromanceBossBreakThreshold,
+  necromanceBreakGaugeStage,
+  necromanceBreakGaugeStageLabel,
+  necromanceEffectiveAbilityTarget,
+  necromancePotencyTierLabel,
+  necromanceSkillBasisLabel,
+  necromanceTacticOptionForVersion,
+  openingBalanceBossBreakDefinition,
+} from '@necromance/cardinal-engine';
+import {
+  abilityUnavailable,
+  applyNecromanceCommand,
+  createNecromanceGame,
+  decodeNecromanceSave,
+  encodeNecromanceSave,
+  openingEncounterCombatRules,
+  predictNecromanceAutonomy,
+} from '../index.js';
+import type { NecromanceSave, Operation } from '../index.js';
+
+function createRunner(rulesetVersion: string, worldId: string, seed = 42) {
+  let s = createNecromanceGame({ worldId, seed, rulesetVersion });
+  let seq = 0;
+  const send = (operation: Operation) => {
+    seq++;
+    const res = applyNecromanceCommand(s, {
+      producerId: 'boss_break_test',
+      actionSeq: seq,
+      commandId: `${worldId}_${seq}`,
+      expectedRevision: s.revision,
+      operation,
+    });
+    s = res.save;
+    return res;
+  };
+  return {
+    get s() { return s; },
+    set s(v: NecromanceSave) { s = v; },
+    send,
+  };
+}
+
+function clearCollapsedRoadAndReturn(rulesetVersion: string, worldId: string, seed = 42) {
+  const r = createRunner(rulesetVersion, worldId, seed);
+  const winCombat = () => {
+    if (!r.s.combat) return;
+    let guard = 0;
+    while (r.s.combat && r.s.combat.phase !== 'SETTLED' && ++guard < 250) {
+      if (r.s.combat.phase === 'AUTO_PENDING') {
+        r.send({ kind: 'ADVANCE' });
+      } else {
+        const enemy = r.s.combat.participants.find(p => p.role === 'ENEMY')!;
+        const heroId = r.s.identity.protagonistId;
+        const heroSp = r.s.inventory.resourcesByOwner[heroId].sp;
+        const loadout = r.s.progression.training?.loadout;
+        const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
+        const useBreak = equipped.includes('NRA_HERO_BREAK') && heroSp >= 15;
+        r.send({ kind: 'ACT', abilityId: useBreak ? 'NRA_HERO_BREAK' : 'NRA_HERO_ATTACK', targetId: enemy.id });
+      }
+    }
+    assert.equal(r.s.combat?.outcome, 'VICTORY', 'expected combat victory');
+    while (r.s.ownership.opportunities.some(o => o.choice === null)) {
+      const opp = r.s.ownership.opportunities.find(o => o.choice === null)!;
+      r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: r.s.ownership.ownedIds.length === 0 ? 'ACQUIRE' : 'MATERIAL' });
+    }
+  };
+  // Sortie 1: wagon clue
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  if (r.s.ownership.ownedIds.length > 0 && r.s.ownership.deployedIds.length === 0) {
+    r.send({ kind: 'PREPARE', deployedIds: [r.s.ownership.ownedIds[0]], core: 'DOMINION' });
+  }
+  // Sortie 2: barracks clue
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  // Sorties 3-5: canal clue + XP for guardian gate
+  for (let i = 0; i < 3; i++) {
+    r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    winCombat();
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+    winCombat();
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  }
+  // Sortie 6: defeat guardian boss and return
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  return r;
+}
+
+function advanceUntil(r: ReturnType<typeof createRunner>, predicate: (s: NecromanceSave) => boolean, limit = 80) {
+  let guard = 0;
+  while (r.s.combat && r.s.combat.phase !== 'SETTLED' && !predicate(r.s) && ++guard < limit) {
+    if (r.s.combat.phase === 'AUTO_PENDING') {
+      r.send({ kind: 'ADVANCE' });
+    } else {
+      const enemy = r.s.combat.participants.find(p => p.role === 'ENEMY')!;
+      r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+    }
+  }
+}
+
+test('boss break pure rules and presentation helpers match design constants', () => {
+  assert.equal(necromanceBossBreakThreshold(1000), 40);
+  assert.equal(necromanceBossBreakThreshold(10), 1);
+  assert.equal(necromanceBossBreakThreshold(1000, 500), 50);
+
+  assert.equal(necromanceBossBreakRules.bindGaugeRatioBps, 0);
+  assert.equal(necromanceBossBreakRules.guardAbsorbCapBps, 3000);
+  assert.equal(necromanceBossBreakRules.guardAbsorbCapHeavyBps, 2000);
+  assert.equal(necromanceBossBreakRules.guardPowerScale, 6);
+
+  // Default bind gauge advance is DEX-scaled and independent of break threshold (no proportional bonus)
+  assert.equal(necromanceBindBreakGaugeAdvance(100, 10000, undefined, 20), 20);
+  assert.equal(necromanceBindBreakGaugeAdvance(1000, 10000, undefined, 20), 20);
+  assert.equal(necromanceBindBreakGaugeAdvance(100, 12500, undefined, 20), 25);
+  assert.equal(necromanceBindBreakGaugeAdvance(100, 11000, undefined, 20), 22);
+  assert.equal(necromanceBindBreakGaugeAdvance(100, 10000, 0, 20, 0), 0);
+  assert.equal(necromanceBindBreakGaugeAdvance(100, 10000, 1500, 0, 0), 15);
+
+  // Tightened bind delay on Boss Break
+  assert.equal(necromanceBossBreakBindDelay(10000, 0, 20), 8);
+  assert.equal(necromanceBossBreakBindDelay(10000, 40, 20), 12);
+  assert.equal(necromanceBossBreakBindDelay(12500, 40, 20), 14);
+
+  assert.equal(necromanceBreakGaugeStage(0, 100), 'LOW');
+  assert.equal(necromanceBreakGaugeStage(49, 100), 'LOW');
+  assert.equal(necromanceBreakGaugeStage(50, 100), 'HALF');
+  assert.equal(necromanceBreakGaugeStage(74, 100), 'HALF');
+  assert.equal(necromanceBreakGaugeStage(75, 100), 'NEAR');
+  assert.equal(necromanceBreakGaugeStage(99, 100), 'NEAR');
+  assert.equal(necromanceBreakGaugeStage(100, 100), 'BROKEN');
+  assert.equal(necromanceBreakGaugeStageLabel('BROKEN'), '大技を止めた');
+  assert.equal(necromanceBreakGaugeStageLabel('NEAR'), 'あと少しで止まる');
+  assert.equal(necromanceBreakGaugeStageLabel('HALF'), '半分以上進んだ');
+  assert.equal(necromanceBreakGaugeStageLabel('LOW'), '攻撃で溜めて止める');
+
+  const guardAbility = NecromanceRules.ability('NRA_HERO_GUARD');
+  assert.equal(necromanceEffectiveAbilityTarget(guardAbility, NECROMANCE_OPENING_BOSS_BREAK_VERSION), 'ALLY');
+  assert.equal(necromanceEffectiveAbilityTarget(guardAbility, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION), 'ALLY');
+
+  assert.ok(necromanceAbilityDescriptionOverride('NRA_HERO_GUARD', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.includes('ブレイクゲージは進まない'));
+  assert.ok(necromanceAbilityDescriptionOverride('NRA_WARD', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.includes('ブレイクゲージは進まない'));
+  assert.equal(necromanceAbilityDescriptionOverride('NRA_HERO_GUARD', NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION), undefined);
+
+  assert.ok(necromanceTacticOptionForVersion('NRA_CARAPACE', NECROMANCE_OPENING_BOSS_BREAK_VERSION)?.description.includes('防護'));
+  assert.ok(necromanceTacticOptionForVersion('NRA_CARAPACE', NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION)?.description.includes('防護'));
+
+  assert.equal(necromancePotencyTierLabel('GUARD', 5000, NECROMANCE_OPENING_BOSS_BREAK_VERSION), '護り 中');
+  assert.equal(necromancePotencyTierLabel('GUARD', 6500, NECROMANCE_OPENING_BOSS_BREAK_VERSION), '護り 大');
+  assert.equal(necromancePotencyTierLabel('GUARD', 5000, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION), '護り 中');
+
+  assert.equal(necromanceSkillBasisLabel(NecromanceRules.ability('NRA_HERO_GUARD'), true, NECROMANCE_OPENING_BOSS_BREAK_VERSION), '物理防御をもとに味方を護る');
+  assert.equal(necromanceSkillBasisLabel(NecromanceRules.ability('NRA_WARD'), true, NECROMANCE_OPENING_BOSS_BREAK_VERSION), '術防御をもとに味方を護る');
+  assert.equal(necromanceSkillBasisLabel(NecromanceRules.ability('NRA_HERO_GUARD'), true, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION), '物理防御をもとに味方を護る');
+});
+
+test('boss break version registry, capabilities, upgrade chain, and boss-only combat rules', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BOSS_BREAK_VERSION);
+  assert.equal(hasNecromanceBossBreak(NECROMANCE_OPENING_BOSS_BREAK_VERSION), true);
+  assert.equal(hasNecromanceBossBreak(NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION), true);
+  assert.equal(hasNecromanceBossBreak(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION), true);
+  assert.equal(hasNecromanceBossBreak(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION), false);
+  assert.equal(hasNecromanceBossBreak(NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION), false);
+  assert.equal(hasNecromanceBossBreak(NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION), false);
+
+  for (const version of [
+    NECROMANCE_OPENING_BOSS_BREAK_VERSION,
+    NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
+    NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+  ] as const) {
+    const caps = NECROMANCE_EXECUTION_REGISTRY[version] as readonly string[];
+    assert.ok(caps.includes('BOSS_BREAK_REDESIGN'), `${version} includes BOSS_BREAK_REDESIGN`);
+    assert.ok(NecromanceExecutionRules.binding(version).rulesDigest.length === 64);
+  }
+
+  // Upgrade chain: opening 1.26.0 -> 1.27.0
+  const rOpen = createRunner(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, 'BB_UPGRADE_OPEN');
+  rOpen.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_BOSS_BREAK_VERSION });
+  assert.equal(rOpen.s.rules.rulesetVersion, NECROMANCE_OPENING_BOSS_BREAK_VERSION);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(rOpen.s)), rOpen.s);
+
+  // Upgrade chain: campaign 1.30.0 -> 1.31.0 -> equipment 1.20.0
+  const rCamp = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, 'BB_UPGRADE_CAMP');
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION);
+  rCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION });
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(rCamp.s)), rCamp.s);
+  rCamp.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION });
+  assert.equal(rCamp.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(rCamp.s)), rCamp.s);
+
+  // Boss encounters receive bossBreak tuning; non-boss elites and normal encounters do NOT
+  const bossSave = createNecromanceGame({ worldId: 'BB_RULES_CHECK', seed: 1, rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION });
+  for (const bossId of [
+    ...necromanceBossBreakRules.openingBossEncounterIds,
+    'ENC_RTR01_BOSS',
+    'ENC_RTR07_BOSS',
+  ]) {
+    assert.deepEqual(
+      openingEncounterCombatRules(bossSave, bossId)?.bossBreak,
+      openingBalanceBossBreakDefinition.bossBreak,
+      `${bossId} should have bossBreak tuning`,
+    );
+  }
+  for (const nonBossId of [
+    'NBO_ENCOUNTER_FIRST',
+    'NBO_ENCOUNTER_ROAD_ELITE',
+    'NBO_ENCOUNTER_SLUICE_ELITE',
+    'ENC_RTR02_QUEST_SLIME',
+  ]) {
+    assert.equal(
+      openingEncounterCombatRules(bossSave, nonBossId)?.bossBreak,
+      undefined,
+      `${nonBossId} should NOT have bossBreak tuning`,
+    );
+  }
+  const legacySave = createNecromanceGame({ worldId: 'BB_LEGACY_CHECK', seed: 1, rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  assert.equal(openingEncounterCombatRules(legacySave, 'NBO_ENCOUNTER_GUARDIAN')?.bossBreak, undefined);
+  assert.equal(openingEncounterCombatRules(legacySave, 'ENC_RTR01_BOSS')?.bossBreak, undefined);
+});
+
+test('SOUL_AEGIS passive shifts to +5% pdef/mdef on Boss Break and preserves +500 guardBps on legacy', () => {
+  const growth = {
+    hero: { level: 5, xp: 0 },
+    necromancy: { level: 5, xp: 0 },
+  };
+  const aegisArm = NecromanceEquipmentRules.buildItem({
+    id: 'N_test_bb_aegis_arm',
+    slot: 'ARM',
+    archetype: 'AEGIS',
+    rarity: 'RARE',
+    depth: 2,
+    plusLevel: 7,
+    rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+  });
+  assert.equal(aegisArm.signaturePassive, 'SOUL_AEGIS');
+  const armNoPassive = { ...aegisArm, signaturePassive: null };
+
+  const bbWith = NecromanceEquipmentRules.heroStats18(growth, [aegisArm], undefined, undefined, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION);
+  const bbWithout = NecromanceEquipmentRules.heroStats18(growth, [armNoPassive], undefined, undefined, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION);
+  assert.equal(bbWith.guardBps, bbWithout.guardBps, 'Boss Break SOUL_AEGIS does not boost guardBps');
+  assert.equal(bbWith.pdef, bbWithout.pdef + Math.floor(bbWithout.pdef * necromanceBossBreakRules.soulAegisDefBonusBps / 10000));
+  assert.equal(bbWith.mdef, bbWithout.mdef + Math.floor(bbWithout.mdef * necromanceBossBreakRules.soulAegisDefBonusBps / 10000));
+
+  const legWith = NecromanceEquipmentRules.heroStats18(growth, [aegisArm], undefined, undefined, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  const legWithout = NecromanceEquipmentRules.heroStats18(growth, [armNoPassive], undefined, undefined, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION);
+  assert.equal(legWith.guardBps, legWithout.guardBps + 500, 'Legacy SOUL_AEGIS preserves +500 guardBps');
+  assert.equal(legWith.pdef, legWithout.pdef);
+  assert.equal(legWith.mdef, legWithout.mdef);
+});
+
+function enterGuardianBoss(r: ReturnType<typeof createRunner>) {
+  const winCombat = () => {
+    if (!r.s.combat) return;
+    let guard = 0;
+    while (r.s.combat && r.s.combat.phase !== 'SETTLED' && ++guard < 250) {
+      if (r.s.combat.phase === 'AUTO_PENDING') {
+        r.send({ kind: 'ADVANCE' });
+      } else {
+        const enemy = r.s.combat.participants.find(p => p.role === 'ENEMY')!;
+        r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+      }
+    }
+    while (r.s.ownership.opportunities.some(o => o.choice === null)) {
+      const opp = r.s.ownership.opportunities.find(o => o.choice === null)!;
+      r.send({ kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+    }
+  };
+  r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  winCombat();
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+}
+
+test('Boss Break keeps GUARD skills as tight defensive attenuation (no gauge change), uses DEX-scaled bind nudge, and breaks boss telegraphs', () => {
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_BOSS_BREAK_VERSION, 'BB_COMBAT_LIFECYCLE', 42);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION });
+
+  // Ensure hero is at least Lv5 to equip NRA_HERO_GUARD, NRA_WARD, NRA_BIND
+  r.s.progression.hero.level = Math.max(r.s.progression.hero.level, 5);
+  r.s.progression.necromancy.level = Math.max(r.s.progression.necromancy.level, 5);
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_GUARD', 'NRA_WARD', 'NRA_BIND'] }, policies: {} });
+
+  // Enter real Guardian boss battle on Boss Break version
+  enterGuardianBoss(r);
+  const heroId = r.s.identity.protagonistId;
+  const hero = r.s.combat!.participants.find(p => p.id === heroId)!;
+  const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+
+  // Give boss plenty of HP so break threshold is meaningful (2500 -> threshold 100)
+  enemy.stats.maxHp = 2500;
+  if (enemy.stats18) enemy.stats18.maxHp = 2500;
+  r.s.inventory.resourcesByOwner[enemy.id].hp = 2500;
+  hero.stats.maxHp = Math.max(hero.stats.maxHp, 2000);
+  if (hero.stats18) hero.stats18.maxHp = hero.stats.maxHp;
+  r.s.inventory.resourcesByOwner[heroId].hp = hero.stats.maxHp;
+  r.s.inventory.resourcesByOwner[heroId].sp = hero.stats.maxSp;
+
+  // Step until boss prepares a telegraph and hero has turn
+  advanceUntil(r, s => Boolean(s.combat?.control?.enemyIntent) && s.combat?.phase === 'WAITING_INPUT');
+  const intentStart = r.s.combat!.control!.enemyIntent!;
+  assert.ok(intentStart, 'boss should prepare a telegraph');
+  assert.equal(intentStart.breakThreshold, necromanceBossBreakThreshold(2500));
+  assert.equal(intentStart.breakGauge, 0);
+  assert.equal(intentStart.broken, false);
+
+  // GUARD skills must accept ally/self targets and reject enemy target on Boss Break
+  assert.equal(abilityUnavailable(r.s, heroId, 'NRA_HERO_GUARD', heroId), null);
+  assert.equal(abilityUnavailable(r.s, heroId, 'NRA_HERO_GUARD', enemy.id), 'INVALID_TARGET');
+  assert.equal(abilityUnavailable(r.s, heroId, 'NRA_WARD', heroId), null);
+  assert.equal(abilityUnavailable(r.s, heroId, 'NRA_WARD', enemy.id), 'INVALID_TARGET');
+
+  // Undead tactics with GUARD skill (NRA_UNDEAD_GUARD) target self under Boss Break
+  const deployedUndeadId = r.s.ownership.deployedIds[0];
+  if (deployedUndeadId) {
+    r.s.actors.undeadById[deployedUndeadId].tactics = [{ abilityId: 'NRA_UNDEAD_GUARD', condition: 'ALWAYS' }];
+    const prediction = predictNecromanceAutonomy(r.s, deployedUndeadId);
+    assert.equal(prediction.abilityId, 'NRA_UNDEAD_GUARD');
+    assert.equal(prediction.targetId, deployedUndeadId);
+    delete r.s.actors.undeadById[deployedUndeadId].tactics;
+  }
+
+  // 1) Use NRA_BIND: delays resolveAt by tightened Boss Break delay and advances breakGauge by DEX-scaled non-proportional value
+  const resolveBeforeBind = intentStart.resolveAt;
+  const seqBeforeBind = r.s.events.nextSeq;
+  const heroDex = hero.stats18?.dex ?? hero.stats.dex;
+  const expectedDelay = necromanceBossBreakBindDelay(10000, heroDex, enemy.stats18?.poise ?? 20);
+  r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_BIND', targetId: enemy.id, directive: null, policyChanges: {} });
+  const afterBindIntent = r.s.combat!.control!.enemyIntent!;
+  assert.ok(afterBindIntent, 'NRA_BIND must NOT instantly clear boss telegraph');
+  assert.equal(afterBindIntent.resolveAt, resolveBeforeBind + expectedDelay, 'NRA_BIND delays boss telegraph by Boss Break delay');
+  assert.equal(afterBindIntent.breakGauge, necromanceBindBreakGaugeAdvance(intentStart.breakThreshold!, 10000, 0, heroDex));
+  assert.equal(afterBindIntent.broken, false);
+  assert.equal(r.s.events.outbox.filter(e => e.seq >= seqBeforeBind && e.kind === 'BOSS_INTENT_BROKEN').length, 0);
+
+  // Advance to next hero turn
+  advanceUntil(r, s => s.combat?.phase === 'WAITING_INPUT');
+
+  // 2) Use NRA_HERO_GUARD on hero: creates defensive GUARD effect, deals 0 damage, does NOT change breakGauge
+  const enemyHpBeforeGuard = r.s.inventory.resourcesByOwner[enemy.id].hp;
+  const gaugeBeforeGuard = r.s.combat!.control!.enemyIntent!.breakGauge!;
+  r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_GUARD', targetId: heroId, directive: null, policyChanges: {} });
+  assert.equal(r.s.inventory.resourcesByOwner[enemy.id].hp, enemyHpBeforeGuard, 'NRA_HERO_GUARD deals 0 damage to enemy');
+  const heroGuardEffect = r.s.combat!.control!.effects.find(e => e.kind === 'GUARD' && e.targetId === heroId);
+  assert.ok(heroGuardEffect, 'defensive GUARD effect created on target ally');
+  assert.equal(r.s.combat!.control!.enemyIntent!.breakGauge, gaugeBeforeGuard, 'NRA_HERO_GUARD does not add or subtract break gauge');
+
+  // 3) Advance to a fresh telegraph to verify NRA_WARD (0 damage, defensive GUARD effect, 0 break gauge change) and breaking via attacks
+  advanceUntil(r, s => s.combat?.control?.enemyIntent === null);
+  r.s.inventory.resourcesByOwner[heroId].hp = hero.stats.maxHp;
+  r.s.inventory.resourcesByOwner[heroId].sp = hero.stats.maxSp;
+  advanceUntil(r, s => Boolean(s.combat?.control?.enemyIntent) && s.combat?.phase === 'WAITING_INPUT');
+  const secondIntent = r.s.combat!.control!.enemyIntent!;
+  const gaugeBeforeWard = secondIntent.breakGauge!;
+  const enemyHpBeforeWard = r.s.inventory.resourcesByOwner[enemy.id].hp;
+  r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_WARD', targetId: heroId, directive: null, policyChanges: {} });
+  assert.equal(r.s.inventory.resourcesByOwner[enemy.id].hp, enemyHpBeforeWard, 'NRA_WARD deals 0 damage to enemy');
+  assert.ok(r.s.combat!.control!.effects.some(e => e.kind === 'GUARD' && e.targetId === heroId), 'NRA_WARD creates defensive GUARD effect');
+  assert.equal(r.s.combat!.control!.enemyIntent!.breakGauge, gaugeBeforeWard, 'NRA_WARD does not change break gauge');
+
+  // Keep attacking until the telegraph breaks
+  const seqBeforeBreak = r.s.events.nextSeq;
+  let breakEvents = r.s.events.outbox.filter(e => e.seq >= seqBeforeBreak && e.kind === 'BOSS_INTENT_BROKEN');
+  let safety = 0;
+  while (breakEvents.length === 0 && r.s.combat?.control?.enemyIntent && ++safety < 30) {
+    if (r.s.combat.phase === 'AUTO_PENDING') {
+      r.send({ kind: 'ADVANCE' });
+    } else {
+      r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id, directive: null, policyChanges: {} });
+    }
+    breakEvents = r.s.events.outbox.filter(e => e.seq >= seqBeforeBreak && e.kind === 'BOSS_INTENT_BROKEN');
+  }
+  assert.equal(breakEvents.length, 1, 'BOSS_INTENT_BROKEN event should fire once gauge fills');
+  assert.equal(r.s.combat!.control!.enemyIntent?.broken, true, 'intent is marked broken until boss turn');
+  assert.equal(r.s.combat!.control!.enemyIntent?.breakGauge, secondIntent.breakThreshold);
+  assert.ok(r.s.combat!.control!.metrics.interrupts >= 1, 'breaking boss increments interrupts metric');
+
+  const breakCues = necromanceBattleCues(breakEvents, heroId);
+  assert.equal(breakCues.length, 1);
+  assert.equal(breakCues[0].kind, 'interrupt');
+  assert.equal(breakCues[0].detail, 'BOSS_INTENT_BROKEN');
+
+  // Step until boss reaches resolveAt: broken telegraph skips with 0 damage and projects BOSS_BROKEN cue
+  const heroHpBeforeBossTurn = r.s.inventory.resourcesByOwner[heroId].hp;
+  const seqBeforeResolve = r.s.events.nextSeq;
+  let resolveSafety = 0;
+  while (r.s.combat?.control?.enemyIntent?.broken && ++resolveSafety < 40) {
+    if (r.s.combat.phase === 'AUTO_PENDING') {
+      r.send({ kind: 'ADVANCE' });
+    } else {
+      r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id, directive: null, policyChanges: {} });
+    }
+  }
+  assert.equal(r.s.combat!.control!.enemyIntent, null, 'broken intent cleared when boss turn resolves');
+  assert.equal(r.s.inventory.resourcesByOwner[heroId].hp, heroHpBeforeBossTurn, 'broken telegraph deals 0 damage');
+  const skipEvent = r.s.events.outbox.find(e => e.seq >= seqBeforeResolve && e.kind === 'ACTION_RESOLVED' && e.payload.abilityId === 'SKIP' && e.payload.brokenFrom === 'HEAVY');
+  assert.ok(skipEvent, 'boss emits SKIP action with brokenFrom when broken telegraph resolves');
+  const skipCues = necromanceBattleCues([skipEvent!], heroId);
+  assert.equal(skipCues[0].kind, 'skip');
+  assert.equal(skipCues[0].detail, 'BOSS_BROKEN');
+});
+
+test('legacy RTR_QUESTS_FULL preserves guard membrane targeting ally and does not activate Boss Break', () => {
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, 'BB_LEGACY_ISO', 42);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION });
+  r.s.progression.hero.level = Math.max(r.s.progression.hero.level, 4);
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_GUARD', 'NRA_BIND'] }, policies: {} });
+  enterGuardianBoss(r);
+
+  const heroId = r.s.identity.protagonistId;
+  const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+  r.s.inventory.resourcesByOwner[heroId].sp = r.s.combat!.participants.find(p => p.id === heroId)!.stats.maxSp;
+  advanceUntil(r, s => Boolean(s.combat?.control?.enemyIntent) && s.combat?.phase === 'WAITING_INPUT');
+
+  assert.equal(r.s.combat!.control!.enemyIntent?.breakThreshold, undefined, 'legacy has no breakThreshold');
+  assert.equal(abilityUnavailable(r.s, heroId, 'NRA_HERO_GUARD', heroId), null, 'legacy NRA_HERO_GUARD targets ally/self');
+  assert.equal(abilityUnavailable(r.s, heroId, 'NRA_HERO_GUARD', enemy.id), 'INVALID_TARGET', 'legacy NRA_HERO_GUARD rejects enemy');
+
+  r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_GUARD', targetId: heroId, directive: null, policyChanges: {} });
+  assert.equal(r.s.combat!.control!.effects.some(e => e.kind === 'GUARD' && e.targetId === heroId), true, 'legacy creates guard membrane');
+});
+
+test('Boss Break tightens defensive GUARD attenuation to 20% cap on boss HEAVY when telegraph is not broken', () => {
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_BOSS_BREAK_VERSION, 'BB_TIGHT_GUARD_CAP', 42);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION });
+  r.s.progression.hero.level = Math.max(r.s.progression.hero.level, 5);
+  r.s.progression.necromancy.level = Math.max(r.s.progression.necromancy.level, 5);
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_GUARD', 'NRA_WARD', 'NRA_BIND'] }, policies: {} });
+  enterGuardianBoss(r);
+
+  const heroId = r.s.identity.protagonistId;
+  const hero = r.s.combat!.participants.find(p => p.id === heroId)!;
+  const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+  // Make threshold unreachable during this test and give hero plenty of HP so HEAVY does not kill
+  enemy.stats.maxHp = 50000;
+  if (enemy.stats18) enemy.stats18.maxHp = 50000;
+  r.s.inventory.resourcesByOwner[enemy.id].hp = 50000;
+  hero.stats.maxHp = 5000;
+  if (hero.stats18) {
+    hero.stats18.maxHp = 5000;
+    hero.stats18.pdef = 200; // High pdef so guardPool exceeds 20% cap and tests the cap cleanly
+  }
+  r.s.inventory.resourcesByOwner[heroId].hp = 5000;
+  r.s.inventory.resourcesByOwner[heroId].sp = hero.stats.maxSp;
+
+  advanceUntil(r, s => Boolean(s.combat?.control?.enemyIntent) && s.combat?.phase === 'WAITING_INPUT');
+  const intent = r.s.combat!.control!.enemyIntent!;
+  intent.targetId = heroId;
+  intent.kind = 'HEAVY';
+
+  // Wait until hero's turn right before resolveAt, then cast NRA_HERO_GUARD and let HEAVY land
+  const preventedBefore = r.s.combat!.control!.metrics.prevented;
+  const heroHpBefore = r.s.inventory.resourcesByOwner[heroId].hp;
+  let guardCast = false;
+  let safety = 0;
+  while (r.s.combat?.control?.enemyIntent && ++safety < 60) {
+    if (r.s.combat.phase === 'AUTO_PENDING') {
+      r.send({ kind: 'ADVANCE' });
+    } else {
+      r.s.inventory.resourcesByOwner[heroId].sp = hero.stats.maxSp;
+      r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_GUARD', targetId: heroId, directive: null, policyChanges: {} });
+      guardCast = true;
+    }
+  }
+  assert.equal(guardCast, true, 'hero should have cast NRA_HERO_GUARD');
+  const prevented = r.s.combat!.control!.metrics.prevented - preventedBefore;
+  const taken = heroHpBefore - r.s.inventory.resourcesByOwner[heroId].hp;
+  assert.ok(taken > 0, 'HEAVY should deal damage');
+  assert.ok(prevented > 0, 'NRA_HERO_GUARD should attenuate HEAVY damage');
+  const rawIncoming = taken + prevented;
+  assert.equal(
+    prevented,
+    Math.floor(rawIncoming * necromanceBossBreakRules.guardAbsorbCapHeavyBps / 10000),
+    'prevented damage on boss HEAVY must be tightly capped at 20% (guardAbsorbCapHeavyBps = 2000)',
+  );
+});
+
+test('full deterministic replay (decodeNecromanceSave) succeeds across real Guardian boss encounter on BOSS_BREAK', () => {
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_BOSS_BREAK_VERSION, 'BB_REPLAY_GUARDIAN', 123);
+  const encoded = encodeNecromanceSave(r.s);
+  const decoded = decodeNecromanceSave(encoded);
+  assert.deepEqual(decoded, r.s);
+});
