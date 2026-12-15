@@ -26,7 +26,7 @@ async function insideViewport(page:Page,loc:Locator){
 async function proof(page:Page,info:TestInfo,scope:string,data:unknown){await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:decodeNecromanceSave(await stored(page))},null,2)+'\n');}
 for(const [width,height] of sizes)test('one visible scene and readable cycle controls at '+width+'x'+height,async({page},info)=>{
   test.setTimeout(90000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width,height});await start(page);
-  await expect(page.locator('.nc-hero-portrait')).toHaveAttribute('data-portrait-kind','pixel');
+  await expect(page.locator('[data-home-hero] img[data-adopted-art="hero-04"]')).toBeVisible();
   await expect(page.locator('[data-scene-theme="outpost"]')).toBeVisible();await expect(page.locator('[data-screen="home"] h1')).toHaveText('魔界縁辺の拠点');
   const home=await stored(page);await expect(page.locator('.nc-home')).not.toContainText(/黒鉄の生きた剣|魔界深度 -|第1層/);
   const header=await page.locator('.nb-frame-header').evaluate(el=>{const title=el.querySelector('.nb-zero-header-title')!,meta=el.querySelector('.nb-zero-header-meta')!,r=title.getBoundingClientRect(),m=meta.getBoundingClientRect();return {titleHeight:r.height,metaTop:m.top,titleBottom:r.bottom,headerHeight:el.clientHeight};});
@@ -68,7 +68,7 @@ test('reduced motion keeps the existing static pixel actor without creating a tu
   await page.screenshot({path:info.outputPath('screen.png')});await proof(page,info,'REDUCED_MOTION_AND_SETTING_OFF_STATIC_PIXEL_ONLY',{sameSave:true});
 });
 test('unavailable optional materials retain visible vector actors and native commands',async({page},info)=>{
-  await page.route('**/pixel-studio/**',r=>r.abort());await start(page);await expect(page.locator('.nc-hero-portrait')).toHaveAttribute('data-portrait-kind','fallback');await enterBattle(page);
+  await page.route('**/pixel-studio/**',r=>r.abort());await start(page);await expect(page.locator('[data-home-hero] img[data-adopted-art="hero-04"]')).toBeVisible();await enterBattle(page);
   await expect(page.locator('.nb-tableau')).not.toHaveAttribute('data-hero-sword-ready');
   const fallback=page.locator('[data-art-role="PROTAGONIST"] > svg');await expect(fallback).toHaveCSS('opacity','1');await expect(fallback).toBeVisible();
   const before=decodeNecromanceSave(await stored(page));await page.locator('[data-command="NRA_HERO_ATTACK"]').click();

@@ -84,11 +84,10 @@ class VisiblePlayer {
     await this.click(page.locator('main [data-prep-category="recovery"]'));
     await this.click(button(page, '回復する'));
     await this.click(tab(page,'死霊'));
-    await this.select('一覧のカテゴリ',{value:'all'});
-    const cards=this.page.locator('[data-roster-card]');
-    for(let i=0;i<await cards.count();i++){
-      const card=cards.nth(i);if(!(await card.innerText()).includes('離散'))continue;
-      await this.click(card.locator('[data-roster-inspect]'));
+    const chips=this.page.locator('[data-roster-inspect]');
+    for(let i=0;i<await chips.count();i++){
+      const chip=chips.nth(i);if(!(await chip.innerText()).includes('離散'))continue;
+      await this.click(chip);
       await this.click(run(page,'reconstruct'));
     }
     await this.click(tab(page, '探索'));
@@ -224,12 +223,14 @@ for (const route of runs) test.fixme(`normal opening journey ${route.id}`, async
 
     player.section = 'preparation';
     await player.click(tab(page, '死霊'));
-    await player.click(button(page, '出撃に加える'));
-    await player.click(tab(page, '施設'));
-    await player.click(page.locator('main [data-prep-category="training"]'));
-    await player.select('技の装着枠', { value: 'slot2' });
-    await player.select('装着する技', { value: 'NRA_HERO_BREAK' });
-    await player.click(button(page, '装着を確定'));
+    await player.click(page.locator('[data-roster-open-swap="1"]'));
+    await player.click(page.locator('[data-run="swap-commit"]'));
+    await player.click(tab(page, '拠点'));
+    await player.click(page.locator('[data-home-tile="skills"]'));
+    await player.click(page.locator('[data-skill-pick-slot="2"]'));
+    await player.click(page.locator('[data-skill-pick-candidate="NRA_HERO_BREAK"]'));
+    await player.click(page.locator('[data-skill-open-confirm="true"]'));
+    await player.click(page.locator('[data-run="equip-slot"]'));
     await player.recover();
 
     if (route.branch) {

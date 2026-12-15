@@ -21,7 +21,7 @@ import { tacticalBattle } from '../src/necromance/TacticalBattle.js';
 import { BattlePlayback } from '../src/necromance/BattlePlayback.js';
 import { openingDistrictBoard } from '../src/necromance/components/OpeningDistrictBoard.js';
 import { visibleLayout } from './visible-layout.js';
-import { commit, finish, openFacility, route, start, startLegacyOpening, state, tab } from './cycle-test-driver.js';
+import { commit, deployUndead, finish, openFacility, route, start, startLegacyOpening, state, tab } from './cycle-test-driver.js';
 
 function buildBattleSave(withBossBreak = true): NecromanceSave {
   let save = createNecromanceGame({
@@ -286,7 +286,7 @@ test('peripheral 05 target selection cards and SP after preview work in real all
   // Deploy the acquired undead and equip NRA_HERO_GUARD, then re-enter combat
   await route(page, 'D1_SAFE');
   await tab(page, 'roster').click();
-  await commit(page, `[data-roster-action="add"][data-actor-id="${allyId}"]`);
+  await deployUndead(page, allyId);
   await openFacility(page, 'training');
   await commit(page, '[data-run="train-hero"]');
   await commit(page, '[data-run="equip-hero"]');

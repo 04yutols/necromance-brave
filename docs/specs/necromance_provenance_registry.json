@@ -611,6 +611,7 @@
     "packages/ui-client/src/necromance/OpeningApp.ts",
     "packages/ui-client/src/necromance/OpeningChoices.ts",
     "packages/ui-client/src/necromance/OpeningView.ts",
+    "packages/ui-client/src/necromance/Stage2UiKit.ts",
     "packages/ui-client/src/necromance/OpeningTerrainMap.ts",
     "packages/ui-client/src/necromance/opening-district-board.css",
     "packages/ui-client/src/necromance/opening-terrain-map.css",

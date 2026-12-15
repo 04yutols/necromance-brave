@@ -63,8 +63,10 @@ import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { unavailable, diagnostic, individualNumber } from './OpeningChoices.js';
 import { openingHeroPortrait } from './OpeningScenery.js';
-import { selectField, selectedValue, policyNames, abilityName } from './TacticalBattle.js';
-import { RosterBinderComponent, rosterStateLabel } from './components/RosterBinderComponent.js';
+import { selectField, selectedValue, policyNames, abilityName, effectNames } from './TacticalBattle.js';
+import { rosterStateLabel } from './components/RosterBinderComponent.js';
+import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2UndeadArt } from './Stage2UiKit.js';
+import { atDepartureHub } from './OpeningChoices.js';
 import {
   EQUIPMENT_PASSIVE_INACTIVE_NOTE,
   EQUIPMENT_PASSIVE_NAMES,
@@ -738,86 +740,425 @@ export function rosterFormationOperation(save: NecromanceSave, id: string): Oper
     deployedIds: deployed.includes(id) ? deployed.filter(member => member !== id) : [...deployed, id] };
 }
 
-export function rosterPreparation(save: NecromanceSave, values: Values, button: Button) {
-  const limits = { ...NecromanceRules.snapshot().tuning.party, deployed: necromanceDeploymentLimit(save) };
+function undeadRoleLabel(speciesId: string): string {
+  const abilityId = NecromanceRules.species(speciesId).abilityId;
+  const effect = NecromanceRules.ability(abilityId).effect;
+  return effectNames[effect] ?? '支援';
+}
+
+function formatUndeadDisplayName(save: NecromanceSave, id: string): string {
+  const unit = save.actors.undeadById[id];
+  const sameSpeciesCount = save.ownership.ownedIds.filter(
+    other => save.actors.undeadById[other].origin.speciesId === unit.origin.speciesId,
+  ).length;
+  return sameSpeciesCount > 1 ? `${unit.name} ${individualNumber(save, id)}` : unit.name;
+}
+
+function statDeltaSpan(before: number, after: number): string {
+  const cls = after > before ? 'nc-s2-stat-up' : after < before ? 'nc-s2-stat-down' : 'nc-s2-stat-same';
+  return `<span class="${cls}">${after}</span>`;
+}
+
+function renderRosterDetailPanel(save: NecromanceSave, values: Values, button: Button, id: string): string {
   const { ownedIds, deployedIds } = save.ownership;
   const unitById = save.actors.undeadById;
-  const states = Object.fromEntries(ownedIds.map(id => [id, unitById[id].dispersedExpeditionId !== null ?
-    'DISPERSED' : deployedIds.includes(id) ? 'DEPLOYED' : 'RESERVE'] as const));
-  const number = (id: string) => individualNumber(save, id);
-  const categories = [
-    ['all', 'すべて', ownedIds],
-    ['deployed', '出撃枠', deployedIds],
-    ['reserve', '待機中', ownedIds.filter(id => states[id] === 'RESERVE')],
-    ['dispersed', '離散中', ownedIds.filter(id => states[id] === 'DISPERSED')],
-  ] as const;
-  const [category, , ids] = categories.find(([key]) => key === values.rosterCategory) ?? categories[0];
-  const options = categories.map(([key, label, members]) => [key, `${label}（${members.length}）`] as const);
-  const pages = Math.max(1, Math.ceil(ids.length / rosterPageSize));
-  const page = Math.max(0, Math.min(pages - 1, Number(values.rosterPage) || 0));
-  const visible = ids.slice(page * rosterPageSize, (page + 1) * rosterPageSize);
-  const id = visible.includes(values.rosterId) ? values.rosterId : visible[0];
-  const unit = id ? unitById[id] : undefined;
-  const emptyText = {
-    all: '所持している死霊はまだいません。',
-    deployed: '主人公のみで出撃します。',
-    reserve: '出撃枠に加えられる待機中の死霊はいません。',
-    dispersed: '離散中の死霊はいません。',
-  }[category];
+  const unit = unitById[id];
+  if (!unit) return '';
+  const state = unit.dispersedExpeditionId !== null ? 'DISPERSED' : deployedIds.includes(id) ? 'DEPLOYED' : 'RESERVE';
+  const number = (actorId: string) => individualNumber(save, actorId);
   const hasTactics = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
-  let detail = '';
-  if (unit) {
-    const field = 'policy-' + id;
-    const policy = selectedValue(Object.entries(policyNames), values[field] ?? unit.policy) as NecromancePolicy;
-    const compareOptions = [['', '比較なし'] as const, ...ownedIds.filter(other => other !== id)
-      .map(other => [other, unitById[other].name + ' ' + number(other)] as const)];
-    const other = selectedValue(compareOptions, values['compare-' + id]);
-    const base = hasNecromanceEquipmentSystem(save.rules.rulesetVersion) ?
-      Equipment.undeadStats18(unit.origin.speciesId, unit.growth.level, save.progression.necromancy.level, actorStats18(save, save.identity.protagonistId)) :
-      NecromanceRules.undeadStats(unit.origin.speciesId, unit.growth.level, save.progression.necromancy.level);
-    const stats = actorStats(save, id), resource = save.inventory.resourcesByOwner[id];
-    const statsRows = (actorId: string) => {
-      const st = actorStats(save, actorId), r = save.inventory.resourcesByOwner[actorId];
-      return `<tr><th scope="row">${esc(unitById[actorId].name)} ${number(actorId)}</th><td>${r.hp}/${st.maxHp}</td><td>${st.atk}</td><td>${st.def}</td><td>${st.agi}</td></tr>`;
-    };
-    detail = `<section class="nc-roster-detail" id="nc-roster-individual" aria-label="選択した個体">
-      <div class="nc-roster-detail-header"><h3 tabindex="-1">${esc(unit.name)} <small>${number(id)}</small></h3>
-        <button type="button" data-roster-back>一覧へ戻る</button></div>
-      <p><b data-roster-detail-state="${states[id]}">${rosterStateLabel[states[id]]}</b> · Lv.${unit.growth.level} · HP ${resource.hp}/${stats.maxHp} · SP ${resource.sp}/${stats.maxSp}</p>
-      ${states[id] === 'DISPERSED' ? `<section class="nc-roster-reconstruct" aria-label="離散した個体の再構成">
-        <p>安全点で同じ核から体を戻します。費用はかかりません。レベル・経験値・${hasTactics ? '作戦' : '方針'}を引き継ぎます。${deployedIds.includes(id) ? '出撃枠に入っています。' : '再構成すると出撃枠へ加えられます。'}</p>
-        ${button('reconstruct', '同じ核から再構成する', { kind: 'RECONSTRUCT', individualId: id })}</section>` : ''}
-      <p>固有技　${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}</p>
-      ${hasTactics ? '' : `<label class="nc-roster-field">個体の方針
-        ${selectField(field, '個体の方針', Object.entries(policyNames), policy)}</label>
-      <small class="nc-roster-policy">現在の方針　${esc(policyNames[unit.policy])}。方針に合う有効な行動がない場合は通常攻撃などを使います。</small>
-      ${button('policy', '選んだ方針を確定する', { kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [id]: policy } },
-        policy === unit.policy ? '別の方針を選ぶと確定できます。' : undefined)}`}
-      <details><summary>種・個体育成・連結の内訳</summary><p>個体 Lv.${unit.growth.level} / 経験値 ${unit.growth.xp}。術者の死霊術 Lv.${save.progression.necromancy.level}。</p>
-        <p>種と個体育成の基礎　HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
-        <p>連結後の実効　HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
-        ${equipmentActive(save) ? `<button type="button" data-tab="prep" data-prep-category="link" data-link-member="${esc(id)}">この個体で配分を比べる</button>` : ''}
-        ${button('catch-up', '追いつき育成を確認・確定する', { kind: 'CATCH_UP', individualId: id },
-          unit.growth.level >= NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth) ? '追いつき水準に到達済みです。' : undefined)}</details>
-      <label class="nc-roster-field">比較対象${selectField('compare-' + id, '比較対象', compareOptions, other)}</label>
-      ${other ? '<table class="nc-prep-table"><thead><tr><th>個体</th><th>HP</th><th>攻撃</th><th>防御</th><th>速度</th></tr></thead><tbody>' +
-        statsRows(id) + statsRows(other) + '</tbody></table>' : ''}</section>`;
+  const field = 'policy-' + id;
+  const policy = selectedValue(Object.entries(policyNames), values[field] ?? unit.policy) as NecromancePolicy;
+  const compareOptions = [['', '比較なし'] as const, ...ownedIds.filter(other => other !== id)
+    .map(other => [other, unitById[other].name + ' ' + number(other)] as const)];
+  const other = selectedValue(compareOptions, values['compare-' + id]);
+  const base = hasNecromanceEquipmentSystem(save.rules.rulesetVersion) ?
+    Equipment.undeadStats18(unit.origin.speciesId, unit.growth.level, save.progression.necromancy.level, actorStats18(save, save.identity.protagonistId)) :
+    NecromanceRules.undeadStats(unit.origin.speciesId, unit.growth.level, save.progression.necromancy.level);
+  const stats = actorStats(save, id), resource = save.inventory.resourcesByOwner[id];
+  const statsRows = (actorId: string) => {
+    const st = actorStats(save, actorId), r = save.inventory.resourcesByOwner[actorId];
+    return `<tr><th scope="row">${esc(unitById[actorId].name)} ${number(actorId)}</th><td>${r.hp}/${st.maxHp}</td><td>${st.atk}</td><td>${st.def}</td><td>${st.agi}</td></tr>`;
+  };
+  return `<section class="nc-s2-card nc-roster-detail" id="nc-roster-individual" aria-label="選択した個体">
+    <div class="nc-roster-detail-header">
+      <h3 tabindex="-1">${esc(unit.name)} <small>${number(id)}</small></h3>
+      <button type="button" class="nc-s2-sub-pill" data-roster-back>閉じる</button>
+    </div>
+    <p><b data-roster-detail-state="${state}">${rosterStateLabel[state]}</b> · Lv.${unit.growth.level} · HP ${resource.hp}/${stats.maxHp} · SP ${resource.sp}/${stats.maxSp}</p>
+    ${state === 'DISPERSED' ? `<section class="nc-roster-reconstruct" aria-label="離散した個体の再構成">
+      <p>安全点で同じ核から体を戻します。費用はかかりません。レベル・経験値・${hasTactics ? '作戦' : '方針'}を引き継ぎます。${deployedIds.includes(id) ? '出撃枠に入っています。' : '再構成すると出撃枠へ加えられます。'}</p>
+      ${button('reconstruct', '同じ核から再構成する', { kind: 'RECONSTRUCT', individualId: id })}</section>` : ''}
+    <p>固有技　${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}（${esc(undeadRoleLabel(unit.origin.speciesId))}）</p>
+    ${hasTactics ? '' : `<label class="nc-roster-field">個体の方針
+      ${selectField(field, '個体の方針', Object.entries(policyNames), policy)}</label>
+    <small class="nc-roster-policy">現在の方針　${esc(policyNames[unit.policy])}。方針に合う有効な行動がない場合は通常攻撃などを使います。</small>
+    ${button('policy', '選んだ方針を確定する', { kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [id]: policy } },
+      policy === unit.policy ? '別の方針を選ぶと確定できます。' : undefined)}`}
+    <details><summary>種・個体育成・連結の内訳</summary>
+      <p>個体 Lv.${unit.growth.level} / 経験値 ${unit.growth.xp}。術者の死霊術 Lv.${save.progression.necromancy.level}。</p>
+      <p>種と個体育成の基礎　HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
+      <p>連結後の実効　HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
+      ${equipmentActive(save) ? `<button type="button" data-tab="prep" data-prep-category="link" data-link-member="${esc(id)}">この個体で配分を比べる</button>` : ''}
+      ${button('catch-up', '追いつき育成を確認・確定する', { kind: 'CATCH_UP', individualId: id },
+        unit.growth.level >= NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth) ? '追いつき水準に到達済みです。' : undefined)}
+    </details>
+    <label class="nc-roster-field">比較対象${selectField('compare-' + id, '比較対象', compareOptions, other)}</label>
+    ${other ? '<table class="nc-prep-table"><thead><tr><th>個体</th><th>HP</th><th>攻撃</th><th>防御</th><th>速度</th></tr></thead><tbody>' +
+      statsRows(id) + statsRows(other) + '</tbody></table>' : ''}
+  </section>`;
+}
+
+function renderRosterSwapScreen(save: NecromanceSave, values: Values, button: Button): string {
+  const limit = necromanceDeploymentLimit(save);
+  const { ownedIds, deployedIds } = save.ownership;
+  const unitById = save.actors.undeadById;
+  const heroId = save.identity.protagonistId;
+  const heroStats = actorStats(save, heroId);
+  const heroRes = save.inventory.resourcesByOwner[heroId];
+  const heroLevel = save.progression.hero.level;
+  const cap = necromanceEffectiveLevelCap(save);
+
+  const requestedSlot = Number(values.swapSlot);
+  const selectedSlotNum = requestedSlot >= 1 && requestedSlot <= limit ? requestedSlot : 1;
+  const selectedSlotIdx = selectedSlotNum - 1;
+  const currentSlotActorId = deployedIds[selectedSlotIdx];
+  const currentSlotUnit = currentSlotActorId ? unitById[currentSlotActorId] : undefined;
+
+  const reserveIds = ownedIds.filter(id => !deployedIds.includes(id));
+  const selectableReserveIds = reserveIds.filter(id => unitById[id].dispersedExpeditionId === null);
+  const defaultCandidate = selectableReserveIds[0] ?? (currentSlotActorId ? '__REMOVE__' : '');
+  const selectedCandidate = values.swapCandidate !== undefined &&
+    (values.swapCandidate === '__REMOVE__' && Boolean(currentSlotActorId) || selectableReserveIds.includes(values.swapCandidate))
+    ? values.swapCandidate
+    : defaultCandidate;
+
+  const lockSummaryParts: string[] = [];
+  if (limit < 2) lockSummaryParts.push('枠2：錆びた凱旋路エリア01クリア＋帰還で解禁');
+  if (limit < 3) lockSummaryParts.push('枠3：未解禁');
+
+  const slotCardsHtml = [
+    `<div class="nc-s2-card nc-s2-swap-slot is-hero" data-swap-slot-card="hero" aria-label="${esc(save.identity.name)}（固定・入れ替え不可）">
+      <span class="nc-s2-swap-slot-top">Lv.${heroLevel} 固定</span>
+      <div class="nc-s2-swap-slot-art">${s2HeroArtImg()}</div>
+      <strong class="nc-s2-swap-slot-name">${esc(save.identity.name)}</strong>
+      <div class="nc-s2-swap-slot-nums">
+        <span><b>HP</b>${heroRes.hp}/${heroStats.maxHp}</span>
+        <span><b>SP</b>${heroRes.sp}/${heroStats.maxSp}</span>
+      </div>
+    </div>`,
+    ...([1, 2, 3] as const).map(slotNum => {
+      const unlocked = slotNum <= limit;
+      if (!unlocked) {
+        return `<button type="button" class="nc-s2-card nc-s2-swap-slot is-locked" data-swap-slot-locked="${slotNum}" disabled aria-label="枠${slotNum} 未解禁">
+          <span class="nc-s2-swap-slot-top">枠 ${slotNum}</span>
+          <div class="nc-s2-swap-slot-art">${s2Icon('lock')}</div>
+          <strong class="nc-s2-swap-slot-name">未解禁</strong>
+          <div class="nc-s2-swap-slot-nums"><span>${slotNum === 2 ? '凱旋路01' : '準備中'}</span></div>
+        </button>`;
+      }
+      const actorId = deployedIds[slotNum - 1];
+      const unit = actorId ? unitById[actorId] : undefined;
+      const isSelected = slotNum === selectedSlotNum;
+      if (!unit) {
+        return `<button type="button" class="nc-s2-card nc-s2-swap-slot${isSelected ? ' is-selected' : ''}" data-swap-slot="${slotNum}" aria-pressed="${isSelected}">
+          <span class="nc-s2-swap-slot-top">枠 ${slotNum}</span>
+          <div class="nc-s2-swap-slot-art">${s2Icon('plus')}</div>
+          <strong class="nc-s2-swap-slot-name">空き枠</strong>
+          <div class="nc-s2-swap-slot-nums"><span>未配置</span></div>
+        </button>`;
+      }
+      const st = actorStats(save, actorId);
+      const res = save.inventory.resourcesByOwner[actorId];
+      const dispersed = unit.dispersedExpeditionId !== null;
+      return `<button type="button" class="nc-s2-card nc-s2-swap-slot${isSelected ? ' is-selected' : ''}" data-swap-slot="${slotNum}" aria-pressed="${isSelected}">
+        <span class="nc-s2-swap-slot-top">枠 ${slotNum}${dispersed ? ' · 離散' : ''}</span>
+        <div class="nc-s2-swap-slot-art">${s2UndeadArt(unit.origin.speciesId, dispersed ? 'dispersed' : 'deployed', unit.name)}</div>
+        <strong class="nc-s2-swap-slot-name">${esc(formatUndeadDisplayName(save, actorId))}</strong>
+        <div class="nc-s2-swap-slot-nums">
+          <span><b>HP</b>${res.hp}/${st.maxHp}</span>
+          <span><b>SP</b>${res.sp}/${st.maxSp}</span>
+        </div>
+      </button>`;
+    }),
+  ].join('');
+
+  const reserveCardsHtml = reserveIds.map(id => {
+    const unit = unitById[id];
+    const dispersed = unit.dispersedExpeditionId !== null;
+    const st = actorStats(save, id);
+    const res = save.inventory.resourcesByOwner[id];
+    const isSelected = selectedCandidate === id;
+    const sigName = abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId);
+    const role = undeadRoleLabel(unit.origin.speciesId);
+    return `<button type="button"
+      class="nc-s2-card nc-s2-swap-candidate${isSelected ? ' is-selected' : ''}${dispersed ? ' is-locked' : ''}"
+      data-swap-candidate="${esc(id)}"
+      aria-pressed="${isSelected}"
+      ${dispersed ? 'disabled aria-description="離散中のため配置できません。編成の詳細から再構成してください。"' : ''}>
+      <span class="nc-s2-swap-candidate-art">${s2UndeadArt(unit.origin.speciesId, dispersed ? 'dispersed' : 'reserve', unit.name)}</span>
+      <span class="nc-s2-swap-candidate-main">
+        <strong>${esc(formatUndeadDisplayName(save, id))}</strong>
+        <small>Lv.${unit.growth.level} · ${esc(role)} · ${esc(sigName)}${dispersed ? ' · 離散中（再構成後に配置可）' : ''}</small>
+      </span>
+      <span class="nc-s2-swap-candidate-vitals">
+        <span><b>HP</b>${res.hp} / ${st.maxHp}</span>
+        <span><b>SP</b>${res.sp} / ${st.maxSp}</span>
+      </span>
+      <span class="nc-s2-radio-mark" aria-hidden="true">${s2Icon('check')}</span>
+    </button>`;
+  }).join('');
+
+  const removeOptionHtml = currentSlotUnit ? `<button type="button"
+    class="nc-s2-card nc-s2-swap-candidate${selectedCandidate === '__REMOVE__' ? ' is-selected' : ''}"
+    data-swap-candidate="__REMOVE__"
+    aria-pressed="${selectedCandidate === '__REMOVE__'}">
+    <span class="nc-s2-swap-candidate-art">${s2Icon('back')}</span>
+    <span class="nc-s2-swap-candidate-main">
+      <strong>枠 ${selectedSlotNum} から外す</strong>
+      <small>${esc(formatUndeadDisplayName(save, currentSlotActorId!))}を控えに戻します</small>
+    </span>
+    <span class="nc-s2-swap-candidate-vitals"><span>控えへ</span></span>
+    <span class="nc-s2-radio-mark" aria-hidden="true">${s2Icon('check')}</span>
+  </button>` : '';
+
+  let nextDeployedIds: string[] | undefined;
+  let commitLabel = '死霊を入れ替える';
+  let blockedReason: string | undefined;
+  let previewHtml = '';
+
+  if (selectedCandidate === '__REMOVE__' && currentSlotActorId && currentSlotUnit) {
+    nextDeployedIds = deployedIds.filter(id => id !== currentSlotActorId);
+    commitLabel = `枠 ${selectedSlotNum} から外す`;
+    const curName = formatUndeadDisplayName(save, currentSlotActorId);
+    previewHtml = `<article class="nc-s2-card nc-s2-swap-preview" data-swap-preview>
+      <div class="nc-s2-swap-preview-head"><small>交代内容</small><span class="nc-s2-pill-badge">控えへ戻す</span></div>
+      <div class="nc-s2-swap-preview-names"><span>${esc(curName)}</span><span class="nc-s2-skill-diff-arrow">→</span><span>空き枠</span></div>
+      <p class="nc-s2-swap-preview-note">${esc(curName)}は控えに戻ります。設定済みの作戦はそのまま保持されます。</p>
+    </article>`;
+  } else if (selectedCandidate && unitById[selectedCandidate]) {
+    const candUnit = unitById[selectedCandidate];
+    const candStats = actorStats(save, selectedCandidate);
+    const candName = formatUndeadDisplayName(save, selectedCandidate);
+    const candRole = undeadRoleLabel(candUnit.origin.speciesId);
+    if (currentSlotActorId && currentSlotUnit) {
+      nextDeployedIds = deployedIds.map((id, idx) => idx === selectedSlotIdx ? selectedCandidate : id);
+      commitLabel = '死霊を入れ替える';
+      const curStats = actorStats(save, currentSlotActorId);
+      const curName = formatUndeadDisplayName(save, currentSlotActorId);
+      previewHtml = `<article class="nc-s2-card nc-s2-swap-preview" data-swap-preview>
+        <div class="nc-s2-swap-preview-head"><small>交代内容</small><span class="nc-s2-pill-badge">${esc(candRole)}</span></div>
+        <div class="nc-s2-swap-preview-names"><span>${esc(curName)}</span><span class="nc-s2-skill-diff-arrow">→</span><span>${esc(candName)}</span></div>
+        <div class="nc-s2-swap-preview-stats">
+          <span>攻撃力 ${curStats.atk} → ${statDeltaSpan(curStats.atk, candStats.atk)}</span>
+          <span>防御力 ${curStats.def} → ${statDeltaSpan(curStats.def, candStats.def)}</span>
+        </div>
+        <p class="nc-s2-swap-preview-note">交代した${esc(curName)}は控えに戻ります。各死霊の作戦は個別に保存されたまま引き継がれます。</p>
+      </article>`;
+    } else {
+      nextDeployedIds = [...deployedIds, selectedCandidate];
+      commitLabel = `枠 ${selectedSlotNum} に配置する`;
+      previewHtml = `<article class="nc-s2-card nc-s2-swap-preview" data-swap-preview>
+        <div class="nc-s2-swap-preview-head"><small>交代内容</small><span class="nc-s2-pill-badge">${esc(candRole)}</span></div>
+        <div class="nc-s2-swap-preview-names"><span>空き枠</span><span class="nc-s2-skill-diff-arrow">→</span><span>${esc(candName)}</span></div>
+        <div class="nc-s2-swap-preview-stats">
+          <span>攻撃力 <strong>${candStats.atk}</strong></span>
+          <span>防御力 <strong>${candStats.def}</strong></span>
+        </div>
+        <p class="nc-s2-swap-preview-note">${esc(candName)}を枠${selectedSlotNum}に配置します。設定済みの作戦はそのまま引き継がれます。</p>
+      </article>`;
+    }
+  } else {
+    blockedReason = '入れ替える死霊を選んでください。';
+    previewHtml = `<article class="nc-s2-card nc-s2-swap-preview" data-swap-preview>
+      <div class="nc-s2-swap-preview-head"><small>交代内容</small></div>
+      <p class="nc-s2-swap-preview-note">配置できる控えの死霊がいません。探索で魔物を死霊として迎えると入れ替えられます。</p>
+    </article>`;
   }
-  return RosterBinderComponent.render({
-    count: ownedIds.length, max: limits.owned, deployed: deployedIds.length, limit: limits.deployed, page, pages, emptyText,
-    slots: Array.from({ length: limits.deployed }, (_, index) => {
-      const id = deployedIds[index], unit = unitById[id];
-      return unit ? { id, name: unit.name, number: number(id), dispersed: states[id] === 'DISPERSED' } : null;
-    }),
-    filtersHtml: `<div class="nc-roster-filter">${selectField('rosterCategory', '一覧のカテゴリ', options, category)}</div>`,
-    cards: visible.map(member => {
-      const unit = unitById[member];
-      return {
-        id: member, number: number(member), name: unit.name, species: NecromanceRules.species(unit.origin.speciesId).skeletonDefinition.nameJa,
-        speciesId: unit.origin.speciesId, level: unit.growth.level, policy: hasTactics ? '作戦リスト' : policyNames[unit.policy], selected: id === member,
-        state: states[member], deployed: deployedIds.includes(member), reason: unavailable(save, rosterFormationOperation(save, member)!),
-      };
-    }),
-    detailHtml: detail,
-  });
+
+  const swapOp: Operation = {
+    kind: 'PREPARE',
+    core: save.progression.core,
+    deployedIds: nextDeployedIds ?? deployedIds,
+  };
+  const finalReason = blockedReason ?? unavailable(save, swapOp);
+
+  return `<section class="nc-roster nc-s2-screen" data-s2-screen="party-swap" aria-label="死霊の入れ替え">
+    ${s2Header({
+      eyebrow: '拠点 · 編成',
+      title: '死霊の入れ替え',
+      backAttrs: 'data-roster-view="overview"',
+      backLabel: '編成に戻る',
+      metaHtml: `<span>出撃人数</span><strong>${1 + deployedIds.length} / ${1 + limit}</strong>`,
+    })}
+    ${s2SectionHead('交代する仲間', `${save.identity.name} ${s2LevelText(heroLevel, cap)} と死霊最大3体`)}
+    <div class="nc-s2-swap-party-grid" role="group" aria-label="現在の編成">${slotCardsHtml}</div>
+    ${lockSummaryParts.length ? `<p class="nc-s2-empty-note" data-swap-lock-note>${esc(lockSummaryParts.join(' / '))}</p>` : ''}
+    ${s2SectionHead('控えの死霊', `交代先 枠${selectedSlotNum}`)}
+    <div class="nc-s2-swap-list" role="radiogroup" aria-label="控えの死霊一覧">
+      ${reserveCardsHtml || (!removeOptionHtml ? '<p class="nc-s2-card nc-s2-empty-note" data-swap-empty>控えの死霊はいません。</p>' : '')}
+      ${removeOptionHtml}
+    </div>
+    ${previewHtml}
+    <div class="nc-s2-footer-actions">
+      <button type="button" class="nc-s2-btn-secondary" data-roster-view="overview">キャンセル</button>
+      ${button('swap-commit', commitLabel, swapOp, finalReason)}
+    </div>
+  </section>`;
+}
+
+export function rosterPreparation(save: NecromanceSave, values: Values, button: Button) {
+  if (values.rosterView === 'swap') {
+    return renderRosterSwapScreen(save, values, button);
+  }
+  const limit = necromanceDeploymentLimit(save);
+  const { ownedIds, deployedIds } = save.ownership;
+  const unitById = save.actors.undeadById;
+  const heroId = save.identity.protagonistId;
+  const heroStats = actorStats(save, heroId);
+  const heroRes = save.inventory.resourcesByOwner[heroId];
+  const heroLevel = save.progression.hero.level;
+  const cap = necromanceEffectiveLevelCap(save);
+  const hasTactics = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
+  const tacticsEnabled = hasTactics && atDepartureHub(save) && ownedIds.length > 0;
+  const tacticsReason = !hasTactics
+    ? '最新版で利用できます'
+    : !atDepartureHub(save)
+      ? '拠点で作戦を設定できます'
+      : '死霊を獲得すると作戦を設定できます';
+
+  const reserveIds = ownedIds.filter(id => !deployedIds.includes(id) && unitById[id].dispersedExpeditionId === null);
+  const dispersedIds = ownedIds.filter(id => unitById[id].dispersedExpeditionId !== null);
+  const reserveAllIds = ownedIds.filter(id => !deployedIds.includes(id));
+
+  const heroCardHtml = `<article class="nc-s2-card nc-s2-unit-card is-hero" data-party-slot="hero" aria-label="${esc(save.identity.name)}（固定・入れ替え不可）">
+    <div class="nc-s2-unit-card-top">
+      <span class="nc-s2-slot-tag">固定</span>
+      <span class="nc-s2-role-tag">勇者・死霊術師</span>
+    </div>
+    <div class="nc-s2-unit-art-frame">${s2HeroArtImg()}</div>
+    <div class="nc-s2-unit-name-block">
+      <strong>${esc(save.identity.name)}</strong>
+      <small>${esc(s2LevelText(heroLevel, cap))}</small>
+    </div>
+    <div class="nc-s2-unit-meters">
+      ${s2Meter('hp', heroRes.hp, heroStats.maxHp, '主人公のHP')}
+      ${s2Meter('sp', heroRes.sp, heroStats.maxSp, '主人公のSP')}
+    </div>
+    <span class="nc-s2-unit-foot">主人公は入れ替え不可</span>
+  </article>`;
+
+  const undeadSlotCardsHtml = ([1, 2, 3] as const).map(slotNum => {
+    const unlocked = slotNum <= limit;
+    if (!unlocked) {
+      const reason = slotNum === 2 ? '錆びた凱旋路エリア01クリア＋帰還で解禁' : '未解禁';
+      return `<article class="nc-s2-card nc-s2-unit-card is-locked" data-party-slot="${slotNum}" data-slot-locked="true" aria-label="死霊枠${slotNum} ${esc(reason)}">
+        <div class="nc-s2-unit-card-top">
+          <span class="nc-s2-slot-tag">枠 ${slotNum}</span>
+          <span class="nc-s2-role-tag">未解禁</span>
+        </div>
+        <div class="nc-s2-unit-art-frame">${s2Icon('lock')}</div>
+        <div class="nc-s2-unit-name-block">
+          <strong>枠 ${slotNum}</strong>
+          <small>鍵がかかっています</small>
+        </div>
+        <span class="nc-s2-unit-foot">${esc(reason)}</span>
+      </article>`;
+    }
+    const actorId = deployedIds[slotNum - 1];
+    const unit = actorId ? unitById[actorId] : undefined;
+    if (!unit) {
+      return `<button type="button" class="nc-s2-card nc-s2-unit-card is-empty" data-party-slot="${slotNum}" data-roster-open-swap="${slotNum}" data-slot-state="empty">
+        <div class="nc-s2-unit-card-top">
+          <span class="nc-s2-slot-tag">枠 ${slotNum}</span>
+          <span class="nc-s2-role-tag">空き</span>
+        </div>
+        <div class="nc-s2-unit-art-frame">${s2Icon('plus')}</div>
+        <div class="nc-s2-unit-name-block">
+          <strong>空き枠</strong>
+          <small>タップで配置</small>
+        </div>
+        <span class="nc-s2-unit-foot">控えの死霊を配置できます</span>
+      </button>`;
+    }
+    const st = actorStats(save, actorId);
+    const res = save.inventory.resourcesByOwner[actorId];
+    const dispersed = unit.dispersedExpeditionId !== null;
+    const role = undeadRoleLabel(unit.origin.speciesId);
+    return `<button type="button" class="nc-s2-card nc-s2-unit-card${dispersed ? ' is-dispersed' : ''}" data-party-slot="${slotNum}" data-roster-open-swap="${slotNum}" data-slot-state="${dispersed ? 'dispersed' : 'filled'}">
+      <div class="nc-s2-unit-card-top">
+        <span class="nc-s2-slot-tag">枠 ${slotNum}</span>
+        <span class="nc-s2-role-tag">${esc(dispersed ? '離散中' : role)}</span>
+      </div>
+      <div class="nc-s2-unit-art-frame">${s2UndeadArt(unit.origin.speciesId, dispersed ? 'dispersed' : 'deployed', unit.name)}</div>
+      <div class="nc-s2-unit-name-block">
+        <strong>${esc(formatUndeadDisplayName(save, actorId))}</strong>
+        <small>Lv.${unit.growth.level}</small>
+      </div>
+      <div class="nc-s2-unit-meters">
+        ${s2Meter('hp', res.hp, st.maxHp, `${unit.name}のHP`)}
+        ${s2Meter('sp', res.sp, st.maxSp, `${unit.name}のSP`)}
+      </div>
+      <span class="nc-s2-unit-foot">タップで入れ替え</span>
+    </button>`;
+  }).join('');
+
+  const inspectedId = values.rosterId && ownedIds.includes(values.rosterId) ? values.rosterId : '';
+  const detailHtml = inspectedId ? renderRosterDetailPanel(save, values, button, inspectedId) : '';
+
+  const reserveChipsHtml = ownedIds.length
+    ? `<div class="nc-s2-reserve-chips" aria-label="所持死霊の詳細確認">${ownedIds.map(id => {
+      const unit = unitById[id];
+      const dispersed = unit.dispersedExpeditionId !== null;
+      const deployed = deployedIds.includes(id);
+      const stateText = dispersed ? '離散中' : deployed ? '出撃中' : '控え';
+      return `<button type="button" class="nc-s2-reserve-chip" data-roster-inspect="${esc(id)}" aria-pressed="${inspectedId === id}">
+        ${s2UndeadArt(unit.origin.speciesId, dispersed ? 'dispersed' : deployed ? 'deployed' : 'reserve')}
+        <span>${esc(formatUndeadDisplayName(save, id))} <small>Lv.${unit.growth.level} · ${stateText}</small></span>
+      </button>`;
+    }).join('')}</div>`
+    : '';
+
+  const swapDisabled = ownedIds.length === 0;
+  const swapDisabledReason = '所持している死霊がいません';
+
+  return `<section class="nc-roster nc-s2-screen" data-s2-screen="party" aria-label="死霊の編成">
+    ${s2Header({
+      eyebrow: '拠点 · パーティ管理',
+      title: '編成',
+      backAttrs: 'data-tab="home"',
+      backLabel: '拠点に戻る',
+      metaHtml: `<span>出撃人数</span><strong>${1 + deployedIds.length} / ${1 + limit}</strong>`,
+    })}
+    ${s2SectionHead('隊列', `主人公＋死霊最大3体（現在${limit}枠解禁）`)}
+    <div class="nc-s2-party-grid" role="group" aria-label="出撃パーティ4枠">
+      ${heroCardHtml}
+      ${undeadSlotCardsHtml}
+    </div>
+    <section class="nc-s2-card nc-s2-reserve-card" data-roster-reserve-summary aria-label="控えの死霊">
+      <div class="nc-s2-reserve-head">
+        <strong>控えの死霊</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="nc-s2-pill-badge" data-reserve-count="${reserveIds.length}">控え ${reserveIds.length}体</span>
+          ${dispersedIds.length ? `<span class="nc-s2-pill-badge is-warn" data-dispersed-count="${dispersedIds.length}">離散中 ${dispersedIds.length}体</span>` : ''}
+        </div>
+      </div>
+      ${reserveAllIds.length === 0
+        ? '<p class="nc-s2-empty-note" data-reserve-empty>控えの死霊はいません。探索で魔物を倒すと死霊として迎えられます。</p>'
+        : '<p class="nc-s2-empty-note">死霊の枠をタップすると入れ替え画面を開きます。下の個体名から詳細・再構成を確認できます。</p>'}
+      ${dispersedIds.length ? '<p class="nc-s2-empty-note" style="color:var(--s2-danger)">離散中の死霊がいます。下の個体を選んで安全点で再構成してください。</p>' : ''}
+      ${reserveChipsHtml}
+    </section>
+    ${detailHtml}
+    <div class="nc-s2-footer-actions">
+      <div class="nc-s2-btn-wrap">
+        <button type="button" class="nc-s2-btn-secondary" data-roster-view="swap"${swapDisabled ? ` disabled aria-description="${swapDisabledReason}"` : ''}>死霊を入れ替え</button>
+        ${swapDisabled ? `<small class="nc-s2-btn-reason">${swapDisabledReason}</small>` : ''}
+      </div>
+      <div class="nc-s2-btn-wrap">
+        <button type="button" class="nc-s2-btn-primary" data-tab="tactics"${tacticsEnabled ? '' : ` disabled aria-description="${esc(tacticsReason)}"`}>作戦を設定</button>
+        ${tacticsEnabled ? '' : `<small class="nc-s2-btn-reason">${esc(tacticsReason)}</small>`}
+      </div>
+    </div>
+  </section>`;
 }

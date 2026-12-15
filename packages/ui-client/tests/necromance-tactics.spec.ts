@@ -137,10 +137,10 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await expect(page.locator('[data-learned-skill="NRA_BIND"]')).toContainText('器用さをもとに');
   await expect(page.locator('[data-learned-skill="NRA_BIND"]')).toContainText('速さ：ふつう');
   await expect(page.locator('[data-prep-view="training"]')).not.toContainText('基礎 ');
-  await choice(page, '技の装着枠').selectOption('slot2');
-  const equip = page.locator('[data-run="equip-slot"]');
-  await expect(equip).toBeDisabled();
-  await expect(equip).toHaveAttribute('aria-description', '変更する技を選ぶと確定できます。');
+  await page.locator('[data-skill-pick-slot="2"]').click();
+  const openConfirm = page.locator('[data-skill-open-confirm="true"]');
+  await expect(openConfirm).toBeDisabled();
+  await expect(openConfirm).toHaveAttribute('aria-description', '変更する技を選ぶと確定できます。');
   await openFacility(page, 'weapon');
   await choice(page, '比較する武器深度').selectOption('2');
   await expect(page.getByText(new RegExp('武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(2) + ' / 本人攻撃 ' +

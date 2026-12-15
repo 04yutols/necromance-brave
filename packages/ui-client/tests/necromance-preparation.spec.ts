@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion, facilityView} from './cycle-test-driver.js';
+import { startLegacyOpening, battleCommandSelector, deployUndead, removeUndead, routeCommitSelector, openFacility, openMapRegion, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_STAGE2_VERSION,NECROMANCE_OPENING_CYCLE_VERSION,NECROMANCE_LATEST_EXECUTION_VERSION,NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
@@ -20,8 +20,6 @@ const gearCard=(page:Page,id:string)=>page.locator(`[data-gear-select-item="${id
 const forgeAction=(page:Page,kind:string)=>page.locator(`[data-forge-action="${kind}"]`);
 const forgeResources=(col:number,remnants:number)=>`${col.toLocaleString('ja-JP')} Col / 研究残滓 ${remnants}`;
 const forgeWallet=(save:NecromanceSave)=>forgeResources(save.inventory.wallet.col,save.inventory.wallet.researchRemnants);
-const rosterFilter=(page:Page)=>page.getByRole('combobox',{name:'一覧のカテゴリ'});
-const rosterCard=(page:Page,id:string)=>page.locator(`[data-roster-card="${id}"]`);
 const memberSelect=(page:Page)=>page.getByRole('combobox',{name:'確認する死霊',exact:true});
 const linkPreset=(page:Page)=>page.getByRole('combobox',{name:'配分方針',exact:true});
 const allocation=(page:Page)=>page.locator('[data-run="allocate-link"]');
@@ -287,24 +285,19 @@ for(const [width,height] of [[320,568],[390,844]]){
     const beforeFormation = await stored(page);
     await page.locator('[data-map-preparation="roster"]').click();
     await expect(page.locator('[data-primary-action="primary-back-to-map"]')).toBeVisible();
-    await expect(page.locator('.nc-roster-slots [data-slot-state="empty"]')).toHaveCount(3);
-    await page.locator('[data-roster-pick="1"]').click();
-    await expect(rosterFilter(page)).toHaveValue('reserve');
-    await expect(rosterFilter(page)).toBeFocused();
-    await rosterCard(page,undeadId).locator('[data-roster-inspect]').click();
+    await expect(page.locator('[data-party-slot][data-slot-state="empty"]')).toHaveCount(3);
+    await page.locator('[data-roster-inspect="'+undeadId+'"]').click();
     await expect(page.locator('.nc-roster-detail h3')).toBeFocused();
-    await expect(rosterFilter(page)).toHaveValue('reserve');
     await page.locator('[data-roster-back]').click();
-    await expect(rosterCard(page,undeadId).locator('[data-roster-inspect]')).toBeFocused();
+    await expect(page.locator('.nc-roster-detail')).toHaveCount(0);
     expect(await stored(page)).toEqual(beforeFormation);
-    const formed = await click(page,'[data-roster-action="add"][data-actor-id="'+undeadId+'"]');
+    const formed = await deployUndead(page, undeadId, 1);
     expect(formed.ownership.deployedIds).toEqual([undeadId]);
     expect(formed.progression.core).toBe(beforeFormation.progression.core);
     expect(formed.actors.undeadById[undeadId]).toEqual(beforeFormation.actors.undeadById[undeadId]);
-    await rosterFilter(page).selectOption('all');
     await page.locator('[data-opening-stage]').evaluate(el=>{el.scrollTop=0;});
     await page.screenshot({path:info.outputPath('roster-formation.png')});
-    await page.locator('[data-roster-slot="'+undeadId+'"]').click();
+    await page.locator('[data-roster-inspect="'+undeadId+'"]').click();
     await expect(page.locator('.nc-roster-detail h3')).toBeFocused();
     await expect(page.locator('.nc-roster-policy')).toContainText(nextPolicy==='GUARD'?'防護':'妨害');
     await page.locator('[data-primary-action="primary-back-to-map"]').click();
@@ -461,36 +454,24 @@ test('isolated twelve same-species individuals keep identity through migration p
   const fieldSave=await route(page,'D1_ENTRY');
   expect(fieldSave.expedition.location).toBe('FIELD');
   await page.locator('nav [data-tab="roster"]').click();
-  await rosterFilter(page).selectOption('dispersed');
-  await rosterCard(page,dispersed.individualId).locator('[data-roster-inspect]').click();
+  await page.locator('[data-roster-inspect="'+dispersed.individualId+'"]').click();
   await expect(page.locator('[data-run="reconstruct"]')).toBeDisabled();
   await expect(page.locator('.nc-roster-reconstruct')).toContainText('安全点で操作できます。');
   expect(await stored(page)).toEqual(fieldSave);
   await page.locator('nav [data-tab="explore"]').click();
   await route(page,'return');
-  await page.locator('nav [data-tab="roster"]').click();const seen:string[]=[],numbers:string[]=[];
-  await rosterFilter(page).selectOption('all');
+  await page.locator('nav [data-tab="roster"]').click();
   const checkpoint=await stored(page);
-  for(let p=0;p<4;p++){
-    const cards=page.locator('[data-roster-card]');
-    seen.push(...await cards.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.rosterCard!)));
-    numbers.push(...await cards.locator('.nc-roster-entry-text strong small').allTextContents());
-    if(p<3)await page.locator('[data-roster-page="next"]').click();
-  }
+  const chips=page.locator('[data-roster-inspect]');
+  const seen=await chips.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.rosterInspect!));
+  const numbers=await chips.allTextContents();
   expect(new Set(seen).size).toBe(12);expect(seen).toEqual(source.save.ownership.ownedIds);
   expect(new Set(numbers).size).toBe(12);
   expect(new Set(seen.map(id=>checkpoint.actors.undeadById[id].origin.speciesId)).size).toBe(1);
-  await expect(page.locator('[data-roster-page="next"]')).toBeDisabled();
-  await expect(page.locator('[data-roster-page="prev"]')).toBeFocused();
   expect(await stored(page)).toEqual(checkpoint);
-  await rosterFilter(page).selectOption('dispersed');
-  const dispersedCard=rosterCard(page,dispersed.individualId);
-  await expect(page.locator('[data-roster-card]')).toHaveCount(1);
-  await expect(dispersedCard.locator('[data-individual-state="DISPERSED"]')).toHaveText('離散中');
-  await expect(dispersedCard.locator('[data-roster-action="add"]')).toBeDisabled();
-  await dispersedCard.locator('[data-roster-inspect]').click();
-  await expect(rosterFilter(page)).toHaveValue('dispersed');
+  await page.locator('[data-roster-inspect="'+dispersed.individualId+'"]').click();
   await expect(page.locator('.nc-roster-detail h3')).toBeFocused();
+  await expect(page.locator('[data-roster-detail-state="DISPERSED"]')).toHaveText('離散中');
   await expect(page.locator('.nc-roster-reconstruct')).toContainText('費用はかかりません。');
   await page.screenshot({path:info.outputPath('roster-reconstruction.png')});
   expect(await stored(page)).toEqual(checkpoint);
@@ -506,35 +487,28 @@ test('isolated twelve same-species individuals keep identity through migration p
   await expect(page.locator('[data-roster-detail-state]')).toHaveText('待機中');
   await expect(page.locator('[data-run="reconstruct"]')).toHaveCount(0);
   await page.locator('[data-roster-back]').click();
-  await expect(dispersedCard.locator('[data-roster-inspect]')).toBeFocused();
   const firstThree=seen.slice(0,3);
-  for(const id of firstThree)await click(page,'[data-roster-action="add"][data-actor-id="'+id+'"]');
+  for(let i=0;i<firstThree.length;i++)await deployUndead(page,firstThree[i],i+1);
   const full=await stored(page);
   expect(full.ownership.deployedIds).toEqual(firstThree);
   expect(full.progression.core).toBe(checkpoint.progression.core);
   await page.locator('[data-opening-stage]').evaluate(el=>{el.scrollTop=0;});
-  for(const control of [page.locator('.nc-roster-slots'),page.locator('.nc-roster-cards'),page.locator('.nc-roster-pager')]){
-    await expect(control).toBeInViewport({ratio:1});
-  }
+  await expect(page.locator('.nc-s2-party-grid')).toBeVisible();
   await page.screenshot({path:info.outputPath('capacity-and-three-slots.png')});
   await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
-  await rosterCard(page,firstThree[2]).locator('[data-roster-action="remove"]').click({trial:true});
   expect(await page.locator('[data-opening-stage]').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
   await page.screenshot({path:info.outputPath('roster-text-200.png')});
   await page.evaluate(()=>{document.documentElement.style.fontSize='';});
-  await page.locator('[data-roster-page="next"]').click();await expect(page.locator('[data-roster-action="add"]').first()).toBeDisabled();
-  await page.locator('[data-roster-page="prev"]').click();
-  for(const id of firstThree)await click(page,'[data-roster-action="remove"][data-actor-id="'+id+'"]');
+  for(let i=0;i<firstThree.length;i++)await removeUndead(page,1);
   const empty=await stored(page);
   expect(empty.ownership.deployedIds).toEqual([]);
-  await rosterFilter(page).selectOption('deployed');
-  await expect(page.locator('.nc-roster-empty')).toHaveText('主人公のみで出撃します。');
+  await expect(page.locator('[data-party-slot][data-slot-state="empty"]')).toHaveCount(3);
   await page.reload();await page.locator('nav [data-tab="roster"]').click();
   expect(await stored(page)).toEqual(empty);
   expect(empty.actors.undeadById[dispersed.individualId]).toEqual(reconstructed.actors.undeadById[dispersed.individualId]);
   await writeFile(info.outputPath('roster-reconstruction-proof.json'),JSON.stringify({fieldSave,checkpoint,reconstructed,full,empty},null,2)+'\n');
   await evidence(page,info,'ISOLATED_CANONICAL_RUNTIME_ACQUISITIONS_NOT_VISIBLE_ROUTE_TO_12',{sourcePath,sourceSha256:source.sourceSha256,seen,numbers,dispersedId:dispersed.individualId});
-  await rosterCard(page,firstThree[1]).locator('[data-roster-inspect]').click();
+  await page.locator('[data-roster-inspect="'+firstThree[1]+'"]').click();
   await page.getByText('種・個体育成・連結の内訳',{exact:true}).click();
   await page.getByRole('button',{name:'この個体で配分を比べる'}).click();
   await expect(memberSelect(page)).toHaveValue(firstThree[1]);
@@ -855,20 +829,20 @@ test('latest version supports tactics condition editing, battle bias persistence
   await page.setViewportSize({ width: 390, height: 844 });
   await inject(page, decodeNecromanceSave(encodeNecromanceSave(save)));
 
-  // 1. Tactics condition editing: offensive skill has ALWAYS only; switching to guard exposes 2 options and saves.
+  // 1. Tactics condition editing: offensive skill has ALWAYS only; switching to guard exposes SELF_HALF_HP and saves.
   await page.locator('nav [data-tab="roster"]').click();
-  await page.locator('[data-tab="tactics"]').click();
-  const skillSelect = page.locator(`[data-select="tacticRow-${wolfId}-0-skill"]`);
-  const condSelect = page.locator(`[data-select="tacticRow-${wolfId}-0-condition"]`);
-  await expect(condSelect.locator('option')).toHaveText(['いつも']);
-  await skillSelect.selectOption('NRA_UNDEAD_GUARD');
-  await expect(condSelect.locator('option')).toHaveText(['いつも', '自分のHPが半分以下のとき']);
-  await condSelect.selectOption('SELF_HALF_HP');
-  await click(page, '[data-run="tactic-edit-0"]');
+  await page.locator('[data-s2-screen="party"] [data-tab="tactics"]').click();
+  await page.locator('[data-tactic-edit-row="0"]').click();
+  await expect(page.locator('[data-rule-condition="ALWAYS"]')).toBeEnabled();
+  await expect(page.locator('[data-rule-condition="SELF_HALF_HP"]')).toBeDisabled();
+  await page.locator('[data-rule-skill="NRA_UNDEAD_GUARD"]').click();
+  await expect(page.locator('[data-rule-condition="SELF_HALF_HP"]')).toBeEnabled();
+  await page.locator('[data-rule-condition="SELF_HALF_HP"]').click();
+  await click(page, '[data-run="tactic-rule-save"]');
   expect((await stored(page)).actors.undeadById[wolfId].tactics).toEqual([
     { abilityId: 'NRA_UNDEAD_GUARD', condition: 'SELF_HALF_HP' },
   ]);
-  await click(page, '[data-run="tactic-reset"]');
+  await click(page, '[data-tactic-preset="true"]');
   expect((await stored(page)).actors.undeadById[wolfId].tactics).toEqual([
     { abilityId: 'NRA_PURSUIT', condition: 'ALWAYS' },
   ]);

@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
+import { startLegacyOpening, battleCommandSelector, deployUndead, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {NecromanceRules,canonicalJson,sha256} from '@necromance/cardinal-engine';
@@ -135,7 +135,7 @@ test('normal battle keeps explicit ally targeting and an optional order on the s
   await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;
   await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
-  await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
+  await page.locator('nav [data-tab="roster"]').click();await deployUndead(page);
   await openFacility(page, 'training');await dispatch(page,'[data-run="train-hero"]');await dispatch(page,'[data-run="equip-hero"]');
   await openFacility(page, 'recovery');
   await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
@@ -230,7 +230,7 @@ test('the portrait field keeps all three acquired undead visible with the live c
     const id = acquired.ownership.ownedIds.at(-1)!;
     await route(page,'D1_SAFE');
     await page.locator('nav [data-tab="roster"]').click();
-    await dispatch(page,`[data-roster-action="add"][data-actor-id="${id}"]`);
+    await deployUndead(page, id);
     await openFacility(page, 'recovery');
     await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');
     await page.locator('nav [data-tab="explore"]').click();
@@ -295,7 +295,7 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
     const acquired = await route(page,body.opportunityId+'_ACQUIRE');
     await route(page,'D1_SAFE');
     await tab('roster').click();
-    await dispatch(page,`[data-roster-action="add"][data-actor-id="${acquired.ownership.ownedIds.at(-1)}"]`);
+    await deployUndead(page, acquired.ownership.ownedIds.at(-1)!);
     if (i === 0) {
       await openFacility(page, 'training');
       await run('train-hero');
@@ -438,7 +438,7 @@ test('normal city rescue protects the marked evacuee and resumes one saved order
 test('retreat preserves the acquired individual and recovers on arrival at base',async({page},info)=>{
   test.setTimeout(120000);await start(page,320,568);await win(page);
   const body=(await stored(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');
-  await page.locator('nav [data-tab="roster"]').click();await dispatch(page,'[data-roster-action="add"]');
+  await page.locator('nav [data-tab="roster"]').click();await deployUndead(page);
   await openFacility(page, 'recovery');
   await dispatch(page,'.nb-frame-footer [data-primary-action="primary-recover"]');await page.locator('nav [data-tab="explore"]').click();
   await route(page,'D1_ENTRY');await route(page,'NBO_ENCOUNTER_WOLF_REVISIT');await hero(page);
