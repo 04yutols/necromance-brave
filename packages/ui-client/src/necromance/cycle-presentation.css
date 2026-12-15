@@ -4021,6 +4021,19 @@
   opacity: 0.46;
 }
 
+/* Home away notice card */
+#nb-opening .nc-s2-away-notice {
+  display: grid;
+  gap: 2px;
+}
+#nb-opening .nc-s2-away-notice .nc-s2-away-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--s2-gold-bright);
+  line-height: 1.35;
+}
+
 /* Home deployment unlock banner */
 #nb-opening .nc-s2-unlock-banner {
   border-color: var(--s2-gold-bright);

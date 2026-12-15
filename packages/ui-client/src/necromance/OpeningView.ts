@@ -1969,8 +1969,9 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         : '';
       const homeProgress = resolveHomeProgressInfo(save, site, allowLegacyCampaign);
       const canResume = homeProgress.canResume || Boolean(save.campaign?.active);
-      const awayNotice = away ? `<section class="nc-s2-card" data-home-away-notice aria-label="遠征中の案内">
-        <p class="nc-s2-empty-note"><strong style="color:var(--s2-gold-bright)">現在は遠征中です。</strong> 帰還はまだ確定していません。${returnReason ? ' ' + esc(returnReason) : ''}</p>
+      const awayNotice = away ? `<section class="nc-s2-card nc-s2-away-notice" data-home-away-notice aria-label="遠征中の案内">
+        <h2 class="nc-s2-away-title">現在は遠征中です</h2>
+        <p class="nc-s2-empty-note">帰還はまだ確定していません。${returnReason ? ' ' + esc(returnReason) : ''}</p>
       </section>` : '';
       content = `<section class="nc-home nc-s2-screen" data-s2-screen="home" aria-label="拠点での準備">
         ${s2Header({
