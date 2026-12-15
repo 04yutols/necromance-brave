@@ -325,7 +325,7 @@ function render(focus?: HTMLElement) {
 
   if (view) void playback.attachSword(root, save);
   if (!focus) return;
-  const attrs = ['data-select', 'data-command', 'data-battle-panel', 'data-trial-reset', 'data-trial-save', 'data-trial-resume', 'data-trial-mode'];
+  const attrs = ['data-select', 'data-command', 'data-battle-panel', 'data-battle-select-skill', 'data-battle-choose-target', 'data-battle-inspect-actor', 'data-trial-reset', 'data-trial-save', 'data-trial-resume', 'data-trial-mode'];
   const attr = attrs.find(key => focus.hasAttribute(key));
   const match = attr && root.querySelector<HTMLElement>(`[${attr}="${CSS.escape(focus.getAttribute(attr)!)}"]:not(:disabled)`);
   restoreFocusWithoutTimelinePreview(root, match || root.querySelector<HTMLElement>('h1'), { preventScroll: true });
@@ -532,9 +532,24 @@ root.addEventListener('click', event => {
   let play = false;
 
   if (target.hasAttribute('data-battle-close')) {
+    delete choices.battleSkillPicked;
     choices.battlePanel = 'actions';
   } else if (target.dataset.battlePanel) {
+    delete choices.battleSkillPicked;
     choices.battlePanel = target.dataset.battlePanel;
+  } else if (target.dataset.battleSelectSkill) {
+    choices.battleSkill = target.dataset.battleSelectSkill;
+    choices.battleSkillPicked = '1';
+    choices.battlePanel = 'skills';
+  } else if (target.hasAttribute('data-battle-skill-back')) {
+    delete choices.battleSkillPicked;
+    choices.battlePanel = 'skills';
+  } else if (target.dataset.battleChooseTarget && target.dataset.battleTargetKey) {
+    choices[target.dataset.battleTargetKey] = target.dataset.battleChooseTarget;
+  } else if (target.dataset.battleInspectActor) {
+    delete choices.battleSkillPicked;
+    choices.battleStatus = target.dataset.battleInspectActor;
+    choices.battlePanel = 'status';
   } else if (target.hasAttribute('data-trial-reset')) {
     save = buildPresetInitialSave(activePreset);
     choices = {};

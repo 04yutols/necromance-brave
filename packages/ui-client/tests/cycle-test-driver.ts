@@ -72,10 +72,25 @@ export async function battleCommandSelector(page: Page, id: string, targetId: st
     else await select(page,'技の対象').selectOption(targetId);
     return command;
   }
-  await page.locator('[data-battle-panel="skills"]').click();
-  await page.locator(`[data-battle-select-skill="${id}"]`).click();
+  if (await page.locator('[data-battle-skill-back]').count()) {
+    await page.locator('[data-battle-skill-back]').click();
+  }
+  const selectSkill = page.locator(`[data-battle-select-skill="${id}"]`);
+  if (!await selectSkill.count()) {
+    if (await page.locator('[data-battle-close]').count()) {
+      await page.locator('[data-battle-close]').click();
+      if (await page.locator(command).count()) {
+        await expect(page.locator(command)).toBeVisible();
+        return command;
+      }
+    }
+    await page.locator('[data-battle-panel="skills"]').click();
+  }
+  await selectSkill.click();
   const targetCard = page.locator(`[data-battle-choose-target="${targetId}"]`);
-  if (await targetCard.count()) await targetCard.click();
+  if (await targetCard.count() && await targetCard.getAttribute('aria-pressed') !== 'true') {
+    await targetCard.click();
+  }
   await expect(page.locator(command)).toBeVisible();
   return command;
 }

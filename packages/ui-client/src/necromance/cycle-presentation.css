@@ -2559,8 +2559,10 @@
 }
 #nb-opening [data-live-battle] .nc-party-label {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
+  gap: 2px 6px;
   color: var(--battle-health);
   font-size: 0.8rem;
   font-weight: 700;
@@ -2596,6 +2598,7 @@
   border-color: #6b8167;
   color: #f1e5cd;
   text-align: left;
+  overflow: hidden;
   cursor: pointer;
 }
 #nb-opening [data-live-battle] .nc-party-unit.is-leader {
@@ -2649,8 +2652,9 @@
 }
 #nb-opening [data-live-battle] .nc-party-meter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 2px 4px;
   font-size: 0.66rem;
   line-height: 1.15;
   min-width: 0;
@@ -2718,9 +2722,10 @@
 }
 #nb-opening [data-live-battle] .nc-omen-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
+  gap: 4px 6px;
 }
 #nb-opening [data-live-battle] .nc-omen-title {
   font-size: 0.94rem;
@@ -2901,6 +2906,7 @@
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 #nb-opening [data-live-battle] .nc-battle-btn-main {
@@ -2964,6 +2970,8 @@
 #nb-opening [data-live-battle] .nc-battle-sheet {
   flex: 1 1 0;
   height: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
   padding: 6px 8px;
   border: 1px solid var(--battle-bronze);
@@ -2973,13 +2981,15 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  overflow: hidden;
 }
 #nb-opening [data-live-battle] .nc-battle-sheet > header {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px;
+  gap: 4px 8px;
   padding: 0 0 4px;
   border-bottom: 1px solid #6a583c;
   background: transparent;
@@ -2996,7 +3006,7 @@
   font-weight: 700;
   margin: 0;
   padding: 0;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 #nb-opening [data-live-battle] .nc-battle-sheet-body {
   flex: 1 1 0;
@@ -3102,6 +3112,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   min-height: 48px;
   padding: 5px 8px;
   text-align: left;
@@ -3109,6 +3120,7 @@
   border-radius: 5px;
   background: #272d26;
   color: #f1e5cd;
+  overflow: hidden;
 }
 #nb-opening .nc-target-card[aria-pressed="true"] {
   background: #453b2b;

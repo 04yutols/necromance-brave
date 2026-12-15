@@ -137,7 +137,7 @@ async function captureTrialState(page: import('@playwright/test').Page): Promise
   const decisionEl = page.locator('.nc-battle-decision');
   const headingEl = page.locator('.nc-battle-decision h2');
   const intentEl = page.locator('[data-intent]');
-  const intentImmuneEl = page.locator('[data-intent-immune]');
+  const intentImmuneEl = page.locator('[data-intent][data-interrupt-immune="true"]');
   return {
     presetAttr: await page.locator('#nb-opening').getAttribute('data-trial-preset'),
     presetSelect: await page.locator('[data-trial-preset-select]').inputValue(),
@@ -152,7 +152,7 @@ async function captureTrialState(page: import('@playwright/test').Page): Promise
     turnHeading: (await headingEl.count()) > 0 ? (await headingEl.textContent()) ?? '' : null,
     turnOrder: (await page.locator('.nb-order ol li').count()) > 0 ? await readTurnOrder(page) : [],
     intentText: (await intentEl.count()) > 0 ? (await intentEl.textContent()) ?? '' : null,
-    intentImmune: (await intentImmuneEl.count()) > 0 ? await intentImmuneEl.getAttribute('data-intent-immune') : null,
+    intentImmune: (await intentImmuneEl.count()) > 0 ? await intentImmuneEl.getAttribute('data-interrupt-immune') : null,
   };
 }
 
@@ -219,6 +219,39 @@ async function assertNoHorizontalOverflow(page: import('@playwright/test').Page)
   expect(overflow).toBeLessThanOrEqual(1);
 }
 
+async function openTrialSkills(page: import('@playwright/test').Page) {
+  if (await page.locator('[data-battle-skill-back]').count()) {
+    await page.locator('[data-battle-skill-back]').click();
+  }
+  if (!await page.locator('[data-skill-sheet-list]').count()) {
+    if (await page.locator('[data-battle-close]').count()) {
+      await page.locator('[data-battle-close]').click();
+    }
+    await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
+  }
+  await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
+}
+
+async function closeTrialSkills(page: import('@playwright/test').Page) {
+  if (await page.locator('[data-battle-skill-back]').count()) {
+    await page.locator('[data-battle-skill-back]').click();
+  }
+  if (await page.locator('[data-battle-close]').count()) {
+    await page.locator('[data-battle-close]').click();
+  }
+}
+
+async function runTrialAction(page: import('@playwright/test').Page, abilityId: 'NRA_HERO_ATTACK' | 'NRA_HERO_DEFEND' | 'NRA_BIND') {
+  if (abilityId === 'NRA_HERO_ATTACK') {
+    await closeTrialSkills(page);
+    await page.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+    return;
+  }
+  await openTrialSkills(page);
+  await page.locator(`[data-battle-select-skill="${abilityId}"]`).click();
+  await page.locator(`button[data-command="${abilityId}"]`).click();
+}
+
 test('390px: Bell Tower mid-boss telegraph, defend mitigation, reset, bind -> interrupt immunity -> save/resume -> defend', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/bell-tower-midboss-trial.html?preset=geared-solo');
@@ -231,9 +264,12 @@ test('390px: Bell Tower mid-boss telegraph, defend mitigation, reset, bind -> in
   await expect(page.locator('.nb-order ol li').first()).toHaveAttribute('data-role', 'PROTAGONIST');
   await expect(page.locator('.nb-order li[data-role="ENEMY"]:not([data-repeat]) .nc-intent-icon')).toBeVisible();
   await expect(page.locator('.nb-order')).toBeVisible();
-  await expect(page.locator('button[data-command="NRA_HERO_DEFEND"]')).toBeVisible();
-  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeVisible();
   await expect(page.locator('button[data-command="NRA_HERO_ATTACK"]')).toBeVisible();
+  await expect(page.locator('.nc-battle-actions [data-battle-panel="skills"]')).toBeVisible();
+  await openTrialSkills(page);
+  await expect(page.locator('[data-battle-select-skill="NRA_HERO_DEFEND"]')).toBeVisible();
+  await expect(page.locator('[data-battle-select-skill="NRA_BIND"]')).toBeVisible();
+  await closeTrialSkills(page);
   await assertNoHorizontalOverflow(page);
 
   if (SCREENSHOT_DIR) {
@@ -241,7 +277,7 @@ test('390px: Bell Tower mid-boss telegraph, defend mitigation, reset, bind -> in
   }
 
   // 1. Defend 1st Bell Strike and confirm prevented damage is visible
-  await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
+  await runTrialAction(page, 'NRA_HERO_DEFEND');
   await expect(page.locator('[data-trial-prevented]')).not.toHaveText('累計防護軽減: 0');
   await expect(page.locator('[data-trial-log]')).toContainText(/防護で \d+ 軽減/);
 
@@ -254,18 +290,18 @@ test('390px: Bell Tower mid-boss telegraph, defend mitigation, reset, bind -> in
   await expect(page.locator('[data-trial-prevented]')).toHaveText('累計防護軽減: 0');
   await expect(intent).toContainText('鐘撃');
 
-  await page.locator('button[data-command="NRA_BIND"]').click();
+  await runTrialAction(page, 'NRA_BIND');
   await expect(page.locator('[data-trial-interrupts]')).toHaveText('妨害: 1回');
 
   // Advance with basic attacks if Hero acts once before 2nd Bell Strike is prepared
   for (let i = 0; i < 4; i++) {
-    if (await page.locator('[data-intent-immune="true"]').count()) break;
-    await page.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+    if (await page.locator('[data-intent][data-interrupt-immune="true"]').count()) break;
+    await runTrialAction(page, 'NRA_HERO_ATTACK');
   }
 
-  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  await expect(page.locator('[data-intent][data-interrupt-immune="true"]')).toBeVisible();
   await expect(intent).toContainText('鐘撃');
-  await expect(intent).toContainText('中断耐性中');
+  await expect(page.locator('[data-omen-panel]')).toContainText('中断耐性中');
   await assertNoHorizontalOverflow(page);
 
   if (SCREENSHOT_DIR) {
@@ -276,14 +312,14 @@ test('390px: Bell Tower mid-boss telegraph, defend mitigation, reset, bind -> in
   const immuneIntentText = (await intent.textContent()) ?? '';
   await page.locator('button[data-trial-save]').click();
   await page.locator('button[data-trial-reset]').click();
-  await expect(page.locator('[data-intent-immune="true"]')).toHaveCount(0);
+  await expect(page.locator('[data-intent][data-interrupt-immune="true"]')).toHaveCount(0);
 
   await page.locator('button[data-trial-resume]').click();
-  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  await expect(page.locator('[data-intent][data-interrupt-immune="true"]')).toBeVisible();
   await expect(intent).toHaveText(immuneIntentText);
 
   // 4. Defend against 2nd Bell Strike while immune
-  await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
+  await runTrialAction(page, 'NRA_HERO_DEFEND');
   await expect(page.locator('[data-trial-prevented]')).not.toHaveText('累計防護軽減: 0');
 });
 
@@ -294,7 +330,11 @@ test('320px: readable layout and wounded/low-SP preset falls back to Defend', as
   await expect(page.locator('[data-intent]')).toContainText('鐘撃');
   await expect(page.locator('[data-intent-target]')).toHaveText('主人公');
   await expect(page.locator('.nb-order')).toBeVisible();
-  await expect(page.locator('button[data-command="NRA_HERO_DEFEND"]')).toBeVisible();
+  await expect(page.locator('button[data-command="NRA_HERO_ATTACK"]')).toBeVisible();
+  await expect(page.locator('.nc-battle-actions [data-battle-panel="skills"]')).toBeVisible();
+  await openTrialSkills(page);
+  await expect(page.locator('[data-battle-select-skill="NRA_HERO_DEFEND"]')).toBeVisible();
+  await closeTrialSkills(page);
   await assertNoHorizontalOverflow(page);
 
   if (SCREENSHOT_DIR) {
@@ -304,9 +344,10 @@ test('320px: readable layout and wounded/low-SP preset falls back to Defend', as
   // Switch to wounded / low-SP preset
   await page.locator('[data-trial-preset-select]').selectOption('wounded-lowsp');
   await expect(page.locator('[data-intent]')).toContainText('鐘撃');
-  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeDisabled();
-  await expect(page.locator('button[data-command="NRA_HERO_DEFEND"]')).toBeEnabled();
-  await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
+  await openTrialSkills(page);
+  await expect(page.locator('[data-battle-select-skill="NRA_BIND"]')).toBeDisabled();
+  await expect(page.locator('[data-battle-select-skill="NRA_HERO_DEFEND"]')).toBeEnabled();
+  await runTrialAction(page, 'NRA_HERO_DEFEND');
   await expect(page.locator('[data-trial-prevented]')).not.toHaveText('累計防護軽減: 0');
 });
 
@@ -316,29 +357,37 @@ test('undead-targeted Bell Strike never recommends Hero self-defend mitigation, 
   // Finding 3: save under geared-1 (1 undead), switch to no-bind, resume -> select & reset return to geared-1
   await page.goto('/bell-tower-midboss-trial.html?preset=geared-1');
   await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
-  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeEnabled();
+  await openTrialSkills(page);
+  await expect(page.locator('[data-battle-select-skill="NRA_BIND"]')).toBeEnabled();
+  await closeTrialSkills(page);
   await page.locator('button[data-trial-save]').click();
 
   await page.locator('[data-trial-preset-select]').selectOption('no-bind');
   await expect(page.locator('[data-trial-preset-select]')).toHaveValue('no-bind');
-  await expect(page.locator('button[data-command="NRA_BIND"]')).toHaveCount(0);
+  await openTrialSkills(page);
+  await expect(page.locator('[data-battle-select-skill="NRA_BIND"]')).toHaveCount(0);
+  await closeTrialSkills(page);
 
   await page.locator('button[data-trial-resume]').click();
   await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
   await expect(page.locator('#nb-opening')).toHaveAttribute('data-trial-preset', 'geared-1');
-  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeEnabled();
+  await openTrialSkills(page);
+  await expect(page.locator('[data-battle-select-skill="NRA_BIND"]')).toBeEnabled();
+  await closeTrialSkills(page);
 
   await page.locator('button[data-trial-reset]').click();
   await expect(page.locator('[data-trial-preset-select]')).toHaveValue('geared-1');
-  await expect(page.locator('button[data-command="NRA_BIND"]')).toBeEnabled();
+  await openTrialSkills(page);
+  await expect(page.locator('[data-battle-select-skill="NRA_BIND"]')).toBeEnabled();
+  await closeTrialSkills(page);
 
   // Finding 2: with 2 undead, bind 1st Bell Strike -> when 2nd Bell Strike targets an undead ally during immunity,
   // guidance must NOT claim Hero self-defend mitigates it.
   await page.locator('[data-trial-preset-select]').selectOption('geared-2');
-  await page.locator('button[data-command="NRA_BIND"]').click();
+  await runTrialAction(page, 'NRA_BIND');
   let sawUndeadTargetDuringImmunity = false;
   for (let i = 0; i < 6; i++) {
-    const immuneCount = await page.locator('[data-intent-immune="true"]').count();
+    const immuneCount = await page.locator('[data-intent][data-interrupt-immune="true"]').count();
     if (immuneCount > 0) {
       const targetName = (await page.locator('[data-intent-target]').textContent()) ?? '';
       if (targetName && targetName !== '主人公') {
@@ -351,7 +400,7 @@ test('undead-targeted Bell Strike never recommends Hero self-defend mitigation, 
       }
       break;
     }
-    await page.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+    await runTrialAction(page, 'NRA_HERO_ATTACK');
   }
   expect(sawUndeadTargetDuringImmunity).toBe(true);
 });
@@ -360,12 +409,12 @@ test('current fixed-version save resumes with preset, immunity, turn, CTB count 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/bell-tower-midboss-trial.html?preset=geared-1');
 
-  await page.locator('button[data-command="NRA_BIND"]').click();
+  await runTrialAction(page, 'NRA_BIND');
   for (let i = 0; i < 4; i++) {
-    if (await page.locator('[data-intent-immune="true"]').count()) break;
-    await page.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+    if (await page.locator('[data-intent][data-interrupt-immune="true"]').count()) break;
+    await runTrialAction(page, 'NRA_HERO_ATTACK');
   }
-  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  await expect(page.locator('[data-intent][data-interrupt-immune="true"]')).toBeVisible();
   await expect(page.locator('.nc-battle-decision[data-ready="true"]')).toBeVisible();
 
   const savedIntentText = (await page.locator('[data-intent]').textContent()) ?? '';
@@ -393,7 +442,7 @@ test('current fixed-version save resumes with preset, immunity, turn, CTB count 
   await expect(page.locator('[data-trial-count]')).toBeHidden();
   await expect(page.locator('.nc-battle-decision[data-ready="true"]')).toBeVisible();
   await expect(page.locator('.nc-battle-decision h2')).toHaveText(savedTurnHeading);
-  await expect(page.locator('[data-intent-immune="true"]')).toBeVisible();
+  await expect(page.locator('[data-intent][data-interrupt-immune="true"]')).toBeVisible();
   await expect(page.locator('[data-trial-immune]')).toHaveText(savedImmuneText);
   await expect(page.locator('[data-intent]')).toHaveText(savedIntentText);
   await expect(page.locator('main[data-revision]')).toHaveAttribute('data-revision', savedRevision ?? '');
@@ -401,7 +450,7 @@ test('current fixed-version save resumes with preset, immunity, turn, CTB count 
   expect(await readTurnOrder(page)).toEqual(savedOrder);
 
   // Advance 1 step after resume and verify CTB progression continues cleanly
-  await page.locator('button[data-command="NRA_HERO_DEFEND"]').click();
+  await runTrialAction(page, 'NRA_HERO_DEFEND');
   const afterCount = Number(await page.locator('[data-trial-count]').getAttribute('data-trial-count'));
   expect(afterCount).toBeGreaterThan(savedCount);
   const afterDigest = await page.locator('#nb-opening').getAttribute('data-audit-digest');
@@ -429,24 +478,24 @@ test('resumed progression after save/reload matches uninterrupted control path a
     await controlPage.goto('/bell-tower-midboss-trial.html?preset=geared-1');
 
     // 共通の前半操作列: 1回目の鐘撃を拘束し、中断耐性中の2回目鐘撃まで進める
-    await resumePage.locator('button[data-command="NRA_BIND"]').click();
-    await controlPage.locator('button[data-command="NRA_BIND"]').click();
+    await runTrialAction(resumePage, 'NRA_BIND');
+    await runTrialAction(controlPage, 'NRA_BIND');
 
     let resumeLeadAttacks = 0;
     for (let i = 0; i < 4; i++) {
-      if (await resumePage.locator('[data-intent-immune="true"]').count()) break;
-      await resumePage.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+      if (await resumePage.locator('[data-intent][data-interrupt-immune="true"]').count()) break;
+      await runTrialAction(resumePage, 'NRA_HERO_ATTACK');
       resumeLeadAttacks++;
     }
     let controlLeadAttacks = 0;
     for (let i = 0; i < 4; i++) {
-      if (await controlPage.locator('[data-intent-immune="true"]').count()) break;
-      await controlPage.locator('button[data-command="NRA_HERO_ATTACK"]').click();
+      if (await controlPage.locator('[data-intent][data-interrupt-immune="true"]').count()) break;
+      await runTrialAction(controlPage, 'NRA_HERO_ATTACK');
       controlLeadAttacks++;
     }
     expect(resumeLeadAttacks).toBe(controlLeadAttacks);
-    await expect(resumePage.locator('[data-intent-immune="true"]')).toBeVisible();
-    await expect(controlPage.locator('[data-intent-immune="true"]')).toBeVisible();
+    await expect(resumePage.locator('[data-intent][data-interrupt-immune="true"]')).toBeVisible();
+    await expect(controlPage.locator('[data-intent][data-interrupt-immune="true"]')).toBeVisible();
 
     // 経路 (a): 途中保存 -> 別プリセットへ再読込 -> 保存から再開
     // 経路 (b): 保存も再読込もせずそのまま継続
@@ -465,8 +514,8 @@ test('resumed progression after save/reload matches uninterrupted control path a
     let prevCount = stateT0Control.count;
     let executedSteps = 0;
     for (const command of followUpActions) {
-      await resumePage.locator(`button[data-command="${command}"]`).click();
-      await controlPage.locator(`button[data-command="${command}"]`).click();
+      await runTrialAction(resumePage, command);
+      await runTrialAction(controlPage, command);
       executedSteps++;
 
       const stateResume = await captureTrialState(resumePage);
@@ -606,7 +655,7 @@ test.describe('legacy 326ecb7 fixed fixtures and boundary classification', () =>
   test('boundary: double-stringified current TRIAL save (with purpose) falls back to INVALID', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/bell-tower-midboss-trial.html?preset=geared-solo');
-    await page.locator('button[data-command="NRA_BIND"]').click();
+    await runTrialAction(page, 'NRA_BIND');
     await page.locator('button[data-trial-save]').click();
     const rawEnvelope = await page.evaluate(key => sessionStorage.getItem(key), STORAGE_KEY);
     expect(rawEnvelope).toBeTruthy();
