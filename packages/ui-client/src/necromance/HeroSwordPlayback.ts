@@ -14,7 +14,7 @@ import {
   isBossAsset,
 } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
-import { loadCombatMaterials } from '../renderer/CombatMaterials.js';
+import { loadHeroSwordMaterials } from '../renderer/CombatMaterials.js';
 import {
   resolveAdoptedArtForBattleActor,
   resolveAdoptedArtForProtagonist,
@@ -142,7 +142,7 @@ export class HeroSwordPlayback {
   private raf?: number;
   private finish?: () => void;
   private resize?: ResizeObserver;
-  private materials?: Awaited<ReturnType<typeof loadCombatMaterials>>;
+  private materials?: Awaited<ReturnType<typeof loadHeroSwordMaterials>>;
   private readonly unitFrameCache = new Map<string, { canvas: HTMLCanvasElement; bounds: { left: number; top: number; right: number; bottom: number } }>();
   private readonly adoptedArtCache = new Map<AdoptedEnemyArtKey, HTMLCanvasElement>();
   private readonly adoptedArtPending = new Map<AdoptedEnemyArtKey, Promise<HTMLCanvasElement | undefined>>();
@@ -342,11 +342,11 @@ export class HeroSwordPlayback {
 
     const work = (async () => {
       const [materials] = await Promise.all([
-        loadCombatMaterials(),
+        loadHeroSwordMaterials(),
         this.loadAdoptedArtCanvas(resolveAdoptedArtForProtagonist()),
       ]);
       this.materials = materials;
-      const { director } = materials;
+      const director = materials.createDirector();
       const recipe = director.recipe({
         ...heroAppearance(save),
         actor: 'PLAYER',

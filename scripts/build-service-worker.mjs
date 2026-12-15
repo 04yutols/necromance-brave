@@ -9,7 +9,10 @@ const hash = createHash('sha256').update(JSON.stringify(entries)).update(await r
 const source = `const CACHE = 'necromance-${hash}';
 const ASSETS = ${JSON.stringify(entries)};
 const OPTIONAL = ${JSON.stringify(optional)};
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(async cache => {
+  await cache.addAll(ASSETS);
+  await Promise.allSettled(OPTIONAL.map(url => cache.add(url)));
+})));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('necromance-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
