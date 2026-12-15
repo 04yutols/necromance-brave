@@ -31,7 +31,7 @@ async function finish(page:Page,attackOnly=false){
 }
 async function openRecord(page:Page){
   await page.locator('nav [data-tab="home"]').click();await page.locator('[data-result-open]').click();
-  await expect(page.getByRole('region',{name:'帰還精算'})).toBeVisible();
+  await expect(page.getByRole('region',{name:'冒険の成果'})).toBeVisible();
 }
 async function evidence(page:Page,info:TestInfo,scope:string,data:unknown){
   await page.screenshot({path:info.outputPath('screen.png')});await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:await stored(page)},null,2)+'\n');
@@ -64,9 +64,9 @@ for(const [width,height] of [[320,568],[390,844]]){
     for(const investigation of ['OBSERVE_REMAINS','LOOK_AROUND','CONFIRM_PASSAGE'])await route(page,investigation);
     await route(page,'return');const base=await stored(page),view=projectNecromanceResults(base),journey=view.journeys.at(-1)!;
     expect(journey.battles).toHaveLength(2);expect(journey.status).toBe('RETURNED');expect(journey.openingComplete).toBe(true);
-    const report=page.getByRole('region',{name:'帰還精算'});
+    const report=page.getByRole('region',{name:'冒険の成果'});
     await expect(report).toBeVisible();
-    await expect(report).toContainText('エリア突破');
+    await expect(report).toContainText('踏破');
     await report.locator('[data-result-go="home"]').click();
     for (const control of await page.getByRole('button',{name:'今回の成果・消耗を確認',exact:true}).or(page.locator('.nc-home .nc-facility-grid > button')).all()) {
       await control.scrollIntoViewIfNeeded();
@@ -106,7 +106,7 @@ for(const treatment of ['MATERIAL','PASS'] as const){
     test.setTimeout(60000);await start(page);await finish(page);const s=await stored(page),body=s.ownership.opportunities.find(o=>o.choice===null)!;
     await route(page,body.opportunityId+'_'+treatment);await route(page,'return');await openRecord(page);
     const before=await stored(page),digest=sha256(canonicalJson(before));
-    const report=page.getByRole('region',{name:'帰還精算'});
+    const report=page.getByRole('region',{name:'冒険の成果'});
     await report.locator('[data-journey-detail] > summary').click();
     await expect(report).toContainText(treatment==='MATERIAL'?'素材採取済み':'見送り済み');
     await expect(page.locator('[data-result-opening]')).toContainText('未達');
@@ -119,7 +119,7 @@ for(const treatment of ['MATERIAL','PASS'] as const){
 test('defeat records failure and no victory reward while keeping recovery accessible',async({page},info)=>{
   await start(page);await finish(page,true);const down=await stored(page);expect(down.combat!.outcome).toBe('DEFEAT');await openRecord(page);
   const j=projectNecromanceResults(down).journeys.at(-1)!;expect(j.status).toBe('DEFEAT');expect(j.colGained).toBe(0);expect(j.battles[0].grants).toEqual([]);
-  const report=page.getByRole('region',{name:'帰還精算'});
+  const report=page.getByRole('region',{name:'冒険の成果'});
   await report.locator('[data-journey-detail] > summary').click();
   await expect(report).toContainText('最後の戦闘は敗北');
   await expect(report).toContainText('成長の付与はありません');

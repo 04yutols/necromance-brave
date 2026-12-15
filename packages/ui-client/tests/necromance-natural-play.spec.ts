@@ -318,7 +318,7 @@ for (const route of runs) test.fixme(`normal opening journey ${route.id}`, async
     const heroId = returned.identity.protagonistId;
     const heroRecovery = journey.baseRecovery?.find(entry => entry.ownerId === heroId);
     expect(heroRecovery?.after).toEqual(returned.inventory.resourcesByOwner[heroId]);
-    const result = page.getByRole('region', { name: '帰還精算' });
+    const result = page.getByRole('region', { name: '冒険の成果' });
     await expect(result).toBeVisible();
     await expect(result).toContainText('崩落街道を突破しました。');
     await expect(button(page, '次のエリアを選ぶ')).toBeVisible();

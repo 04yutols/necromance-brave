@@ -176,8 +176,8 @@ test('a field encounter changes the route and the return report unlocks a real p
   await reportDialog.getByRole('button',{name:'閉じる',exact:true}).click();
   await expect(notice).toHaveCount(0);
   await page.locator(await routeCommitSelector(page, 'return')).click();
-  await expect(page.getByRole('region', { name: '帰還精算' })).toBeVisible();
-  await page.getByRole('button', { name: '確認して拠点へ', exact: true }).click();
+  await expect(page.getByRole('region', { name: '冒険の成果' })).toBeVisible();
+  await page.getByRole('button', { name: '拠点へ帰還する', exact: true }).click();
   await expect(page.locator('[data-prep-category="supply"]')).toContainText('新着報告');
   const returned = await stored(page);
   await openFacility(page, 'supply');
