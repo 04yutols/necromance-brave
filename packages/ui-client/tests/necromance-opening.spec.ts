@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { resumeLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion, record, restoreRecord } from './cycle-test-driver.js';
+import { resumeLegacyOpening, battleCommandSelector, deployUndead, removeUndead, routeCommitSelector, openFacility, openMapRegion, record, restoreRecord } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -158,8 +158,9 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const first = (await stored(page)).ownership.ownedIds[0];
 
   await tab(page, 'roster').click();
-  await page.locator(`[data-roster-action="add"][data-actor-id="${first}"]`).click();
+  await deployUndead(page, first, 1);
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([first]);
+  await page.locator(`[data-roster-inspect="${first}"]`).click();
   await select(page, '個体の方針').selectOption('GUARD');
   await run(page, 'policy').click();
   await expect.poll(async () => (await stored(page)).actors.undeadById[first].policy).toBe('GUARD');
@@ -226,16 +227,14 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   const [, second] = (await stored(page)).ownership.ownedIds;
 
   await tab(page, 'roster').click();
-  await select(page, '一覧のカテゴリ').selectOption('deployed');
-  await expect(page.locator(`[data-roster-card="${first}"]`)).toHaveAttribute('data-selected', 'true');
+  await page.locator(`[data-roster-inspect="${first}"]`).click();
   await select(page, '比較対象').selectOption(second);
   await tab(page, 'home').click();
   await tab(page, 'roster').click();
-  await expect(select(page, '一覧のカテゴリ')).toHaveValue('deployed');
-  await expect(page.locator(`[data-roster-card="${first}"]`)).toHaveAttribute('data-selected', 'true');
+  await expect(page.locator(`[data-roster-inspect="${first}"]`)).toHaveAttribute('aria-pressed', 'true');
   await expect(select(page, '比較対象')).toHaveValue(second);
   await capture(page, info, 'roster');
-  await page.locator(`[data-roster-action="remove"][data-actor-id="${first}"]`).click();
+  await removeUndead(page, 1);
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([]);
   await openFacility(page, 'recovery');
   await page.locator('.nb-frame-footer [data-primary-action="primary-recover"]').click();
@@ -275,8 +274,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'equip-slot').click();
   await expect.poll(async () => ((await stored(page)).progression.training!.loadout as LegacyLoadout).free).toBe('NRA_WEAPON_APPLICATION');
   await tab(page, 'roster').click();
-  await page.locator(`[data-roster-inspect="${first}"]`).click();
-  await page.locator(`[data-roster-action="add"][data-actor-id="${first}"]`).click();
+  await deployUndead(page, first, 1);
   await expect.poll(async () => (await stored(page)).ownership.deployedIds).toEqual([first]);
   await tab(page, 'explore').click();
   await move(page, 'D1_ENTRY');
@@ -390,8 +388,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-refit').click();
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '一覧のカテゴリ').selectOption('all');
-    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
+    await page.locator(`[data-roster-inspect="${id}"]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
@@ -478,13 +475,12 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(34);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '一覧のカテゴリ').selectOption('all');
-    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
+    await page.locator(`[data-roster-inspect="${id}"]`).click();
     const state = await stored(page);
     if (state.actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     await run(page, 'catch-up').click();
-    if (!state.ownership.deployedIds.includes(id)) await page.locator(`[data-roster-action="add"][data-actor-id="${id}"]`).click();
+    if (!state.ownership.deployedIds.includes(id)) await deployUndead(page, id);
   }
   await openFacility(page, 'recovery');
   await run(page, 'recover').click();
@@ -627,8 +623,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(66);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '一覧のカテゴリ').selectOption('all');
-    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
+    await page.locator(`[data-roster-inspect="${id}"]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
@@ -689,8 +684,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(76);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '一覧のカテゴリ').selectOption('all');
-    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
+    await page.locator(`[data-roster-inspect="${id}"]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
@@ -759,8 +753,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await expect.poll(async () => (await stored(page)).inventory.weapon.depth).toBe(93);
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '一覧のカテゴリ').selectOption('all');
-    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
+    await page.locator(`[data-roster-inspect="${id}"]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();
@@ -796,8 +789,7 @@ test('normal opening keeps a real roster, battle, story cursor and return in Ind
   await run(page, 'campaign-refit').click();
   await tab(page, 'roster').click();
   for (const id of [first, second]) {
-    await select(page, '一覧のカテゴリ').selectOption('all');
-    await page.locator(`[data-roster-card="${id}"] [data-roster-inspect]`).click();
+    await page.locator(`[data-roster-inspect="${id}"]`).click();
     if ((await stored(page)).actors.undeadById[id].dispersedExpeditionId !== null) await run(page, 'reconstruct').click();
     await page.getByText('種・個体育成・連結の内訳', {exact:true}).click();
     if (await run(page, 'catch-up').isEnabled()) await run(page, 'catch-up').click();

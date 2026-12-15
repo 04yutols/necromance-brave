@@ -139,6 +139,37 @@ export async function first(p:Page){
   await route(p,'D1_ENTRY');
   await route(p,'NBO_ENCOUNTER_FIRST');
 }
+export async function deployUndead(page: Page, actorId?: string, slotNum?: number) {
+  if (!await page.locator('[data-s2-screen="party"], [data-s2-screen="party-swap"]').count()) {
+    await tab(page, 'roster').click();
+  }
+  if (!await page.locator('[data-s2-screen="party-swap"]').count()) {
+    if (slotNum) {
+      await page.locator(`[data-roster-open-swap="${slotNum}"]`).click();
+    } else {
+      const emptySlot = page.locator('[data-roster-open-swap][data-slot-state="empty"]').first();
+      if (await emptySlot.count()) await emptySlot.click();
+      else await page.locator('[data-roster-open-swap="1"]').click();
+    }
+    await expect(page.locator('[data-s2-screen="party-swap"]')).toBeVisible();
+  }
+  const cand = actorId
+    ? page.locator(`[data-swap-candidate="${actorId}"]`)
+    : page.locator('[data-swap-candidate]:not([data-swap-candidate="__REMOVE__"]):not(:disabled)').first();
+  if (await cand.getAttribute('aria-pressed') !== 'true') await cand.click();
+  return commit(page, '[data-run="swap-commit"]');
+}
+export async function removeUndead(page: Page, slotNum = 1) {
+  if (!await page.locator('[data-s2-screen="party"], [data-s2-screen="party-swap"]').count()) {
+    await tab(page, 'roster').click();
+  }
+  if (!await page.locator('[data-s2-screen="party-swap"]').count()) {
+    await page.locator(`[data-roster-open-swap="${slotNum}"]`).click();
+    await expect(page.locator('[data-s2-screen="party-swap"]')).toBeVisible();
+  }
+  await page.locator('[data-swap-candidate="__REMOVE__"]').click();
+  return commit(page, '[data-run="swap-commit"]');
+}
 export async function evidence(p:Page,info:TestInfo,scope:string,data:unknown){const saved=await raw(p);decodeNecromanceSave(saved);await writeFile(info.outputPath('proof.json'),JSON.stringify({scope,data,save:JSON.parse(saved)},null,2)+'\n');await p.screenshot({path:info.outputPath('screen.png')});}
 /** Deliberate isolation/fault harness only; never use for a visible-start journey. */
 export async function restoreRecord(p:Page,value:StoredNecromance){await p.evaluate(({database,value})=>new Promise<void>((resolve,reject)=>{

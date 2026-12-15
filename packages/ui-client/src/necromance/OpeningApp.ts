@@ -9,10 +9,10 @@ import {
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   getRegisteredRegionArea } from '@necromance/cardinal-engine';
-import { NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
-import type { NecromanceEquipmentSlot } from '@necromance/cardinal-engine';
+import { NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
+import type { NecromanceEquipmentSlot, NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
+import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
@@ -302,6 +302,24 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
       ${title}<span class="nb-zero-header-meta"><b data-world-tick>${clock.tick}</b> tick</span></button>` :
     title + (!inField && !save?.world ? '<span class="nb-zero-header-meta">魔界の序盤</span>' : '');
 
+  const heroStrip = save && !inField ? (() => {
+    const heroId = save.identity.protagonistId;
+    const heroMax = actorStats(save, heroId);
+    const heroRes = save.inventory.resourcesByOwner[heroId];
+    const heroLv = save.progression.hero.level;
+    const cap = necromanceEffectiveLevelCap(save);
+    const hpRatio = heroMax.maxHp > 0 ? Math.max(0, Math.min(100, (heroRes.hp / heroMax.maxHp) * 100)) : 0;
+    const spRatio = heroMax.maxSp > 0 ? Math.max(0, Math.min(100, (heroRes.sp / heroMax.maxSp) * 100)) : 0;
+    const hpState = hpRatio <= 35 ? ' is-low' : hpRatio <= 60 ? ' is-mid' : '';
+    return `<div class="nb-zero-header-status-strip" data-header-status-strip>
+      <span class="nb-zero-header-hero"><strong>${esc(save.identity.name)}</strong><span class="nb-zero-header-lv">${heroLv >= cap ? `Lv.${heroLv} 上限` : `Lv.${heroLv}`}</span></span>
+      <span class="nb-zero-header-bars">
+        <span class="nb-zero-mini-meter${hpState}"><b>HP</b><span class="nb-zero-mini-track"><i style="width:${hpRatio}%"></i></span><em>${heroRes.hp}/${heroMax.maxHp}</em></span>
+        <span class="nb-zero-mini-meter is-sp"><b>SP</b><span class="nb-zero-mini-track"><i style="width:${spRatio}%"></i></span><em>${heroRes.sp}/${heroMax.maxSp}</em></span>
+      </span>
+    </div>`;
+  })() : '';
+
   return `
     <header class="nb-frame-header nb-zero-header${inField ? ' nb-field-header' : ''}">
       <div class="nb-zero-header-left">
@@ -319,6 +337,7 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
         </div>
       </div>
       ${sessionButton}
+      ${heroStrip}
     </header>
     <div data-opening-stage class="nb-zero-stage-container">${stage}</div>
     <footer class="nb-frame-footer nb-zero-thumb-console">${footer}</footer>
@@ -746,19 +765,34 @@ async function commit(operation?: Operation) {
         for (const key of Object.keys(values)) {
           if (key.startsWith('tacticRow-' + operation.individualId + '-')) delete values[key];
         }
+        delete values.tacticsView;
+        delete values.tacticDraftJson;
+        delete values.tacticDraftUnit;
+        delete values.tacticEditIndex;
+        delete values.tacticEditSkill;
+        delete values.tacticEditCondition;
         notice = '死霊の作戦を保存しました。';
       }
       else if (tab === 'roster' && operation.kind === 'PREPARE') {
         const added = save.ownership.deployedIds.find(id => !before.ownership.deployedIds.includes(id));
         const removed = before.ownership.deployedIds.find(id => !save!.ownership.deployedIds.includes(id));
-        if (added) notice = save.actors.undeadById[added].name + 'を出撃枠に加えました。';
-        if (removed) notice = save.actors.undeadById[removed].name + 'を出撃枠から外しました。';
+        if (values.rosterView === 'swap') {
+          delete values.rosterView;
+          delete values.swapCandidate;
+        }
+        if (added && removed) {
+          notice = `${save.actors.undeadById[removed].name}と${save.actors.undeadById[added].name}を入れ替えました。`;
+        } else {
+          if (added) notice = save.actors.undeadById[added].name + 'を出撃枠に加えました。';
+          if (removed) notice = save.actors.undeadById[removed].name + 'を出撃枠から外しました。';
+        }
       } else if (tab === 'roster' && operation.kind === 'PREPARE_TACTICS') {
         notice = '個体の方針を更新しました。';
       } else if (operation.kind === 'PREPARE_TACTICS') {
         for (const key of Object.keys(values)) {
           if (key.startsWith('loadout-')) delete values[key];
         }
+        delete values.skillView;
         notice = '技の装着を更新しました。';
       } else if (tab === 'roster' && operation.kind === 'RECONSTRUCT') {
         notice = save.actors.undeadById[operation.individualId].name + 'を同じ核から再構成しました。';
@@ -1470,6 +1504,185 @@ root.addEventListener('click', event => {
     render(true);
     return;
   }
+  if (tab === 'roster' && target.dataset.rosterView) {
+    values.rosterView = target.dataset.rosterView;
+    if (values.rosterView !== 'swap') delete values.swapCandidate;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (tab === 'roster' && target.dataset.rosterOpenSwap) {
+    values.rosterView = 'swap';
+    values.swapSlot = target.dataset.rosterOpenSwap;
+    delete values.swapCandidate;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (tab === 'roster' && target.dataset.swapSlot) {
+    values.swapSlot = target.dataset.swapSlot;
+    delete values.swapCandidate;
+    render(true);
+    return;
+  }
+  if (tab === 'roster' && target.dataset.swapCandidate !== undefined) {
+    values.swapCandidate = target.dataset.swapCandidate;
+    render(true);
+    return;
+  }
+  if (tab === 'tactics' && target.dataset.tacticUnit) {
+    values.tacticUnit = target.dataset.tacticUnit;
+    delete values.tacticsView;
+    delete values.tacticDraftJson;
+    delete values.tacticDraftUnit;
+    delete values.tacticEditIndex;
+    delete values.tacticEditSkill;
+    delete values.tacticEditCondition;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (tab === 'tactics' && target.dataset.tacticsView) {
+    values.tacticsView = target.dataset.tacticsView;
+    if (values.tacticsView !== 'edit') {
+      delete values.tacticEditIndex;
+      delete values.tacticEditSkill;
+      delete values.tacticEditCondition;
+    }
+    notice = '';
+    render(true);
+    return;
+  }
+  const resolveTacticUnitId = (s: NecromanceSave) => {
+    if (values.tacticUnit && s.ownership.ownedIds.includes(values.tacticUnit)) return values.tacticUnit;
+    return s.ownership.deployedIds.find(id => s.ownership.ownedIds.includes(id)) ?? s.ownership.ownedIds[0];
+  };
+  if (tab === 'tactics' && target.dataset.tacticEditRow !== undefined) {
+    const unitId = resolveTacticUnitId(save);
+    if (unitId) {
+      const unit = save.actors.undeadById[unitId];
+      const signature = NecromanceRules.species(unit.origin.speciesId).abilityId;
+      const baseRows: NecromanceTacticRow[] = values.tacticDraftUnit === unitId && values.tacticDraftJson
+        ? JSON.parse(values.tacticDraftJson) as NecromanceTacticRow[]
+        : (unit.tactics ?? necromanceTacticPreset(signature));
+      const idx = Number(target.dataset.tacticEditRow);
+      const row = baseRows[idx];
+      if (row) {
+        values.tacticUnit = unitId;
+        values.tacticsView = 'edit';
+        values.tacticEditIndex = String(idx);
+        values.tacticEditSkill = row.abilityId;
+        values.tacticEditCondition = row.condition;
+        notice = '';
+        render(true);
+      }
+    }
+    return;
+  }
+  if (tab === 'tactics' && 'tacticAdd' in target.dataset) {
+    const unitId = resolveTacticUnitId(save);
+    if (unitId) {
+      const unit = save.actors.undeadById[unitId];
+      const signature = NecromanceRules.species(unit.origin.speciesId).abilityId;
+      const presetRow = necromanceTacticPreset(signature)[0] ?? { abilityId: signature, condition: 'ALWAYS' as NecromanceTacticCondition };
+      values.tacticUnit = unitId;
+      values.tacticsView = 'edit';
+      values.tacticEditIndex = 'new';
+      values.tacticEditSkill = presetRow.abilityId;
+      values.tacticEditCondition = presetRow.condition;
+      notice = '';
+      render(true);
+    }
+    return;
+  }
+  if (tab === 'tactics' && target.dataset.tacticMove) {
+    const [rawIdx, rawDelta] = target.dataset.tacticMove.split(':');
+    const idx = Number(rawIdx), delta = Number(rawDelta);
+    const unitId = resolveTacticUnitId(save);
+    if (unitId) {
+      const unit = save.actors.undeadById[unitId];
+      const signature = NecromanceRules.species(unit.origin.speciesId).abilityId;
+      const baseRows: NecromanceTacticRow[] = values.tacticDraftUnit === unitId && values.tacticDraftJson
+        ? JSON.parse(values.tacticDraftJson) as NecromanceTacticRow[]
+        : [...(unit.tactics ?? necromanceTacticPreset(signature))];
+      const nextIdx = idx + delta;
+      if (idx >= 0 && nextIdx >= 0 && idx < baseRows.length && nextIdx < baseRows.length) {
+        [baseRows[idx], baseRows[nextIdx]] = [baseRows[nextIdx], baseRows[idx]];
+        values.tacticUnit = unitId;
+        values.tacticDraftUnit = unitId;
+        values.tacticDraftJson = JSON.stringify(baseRows);
+        notice = '';
+        render(true);
+      }
+    }
+    return;
+  }
+  if (tab === 'tactics' && 'tacticPreset' in target.dataset) {
+    const unitId = resolveTacticUnitId(save);
+    if (unitId) {
+      const unit = save.actors.undeadById[unitId];
+      const signature = NecromanceRules.species(unit.origin.speciesId).abilityId;
+      const preset = necromanceTacticPreset(signature);
+      void commit({ kind: 'SET_UNDEAD_TACTICS', individualId: unitId, rows: preset });
+    }
+    return;
+  }
+  if (tab === 'tactics' && target.dataset.tacticDeleteRow !== undefined) {
+    const unitId = resolveTacticUnitId(save);
+    if (unitId) {
+      const unit = save.actors.undeadById[unitId];
+      const signature = NecromanceRules.species(unit.origin.speciesId).abilityId;
+      const baseRows: NecromanceTacticRow[] = values.tacticDraftUnit === unitId && values.tacticDraftJson
+        ? JSON.parse(values.tacticDraftJson) as NecromanceTacticRow[]
+        : [...(unit.tactics ?? necromanceTacticPreset(signature))];
+      const idx = Number(target.dataset.tacticDeleteRow);
+      if (idx >= 0 && idx < baseRows.length) {
+        const nextRows = baseRows.filter((_, pos) => pos !== idx);
+        void commit({ kind: 'SET_UNDEAD_TACTICS', individualId: unitId, rows: nextRows });
+      }
+    }
+    return;
+  }
+  if (tab === 'tactics' && target.dataset.ruleSkill) {
+    const nextSkill = target.dataset.ruleSkill;
+    values.tacticEditSkill = nextSkill;
+    const option = necromanceTacticOptionForVersion(nextSkill, save.rules.rulesetVersion);
+    const allowed = (option?.conditions ?? ['ALWAYS']) as readonly string[];
+    if (!values.tacticEditCondition || !allowed.includes(values.tacticEditCondition)) {
+      values.tacticEditCondition = allowed[0] ?? 'ALWAYS';
+    }
+    render(true);
+    return;
+  }
+  if (tab === 'tactics' && target.dataset.ruleCondition) {
+    values.tacticEditCondition = target.dataset.ruleCondition;
+    render(true);
+    return;
+  }
+  if (tab === 'prep' && target.dataset.skillPickSlot) {
+    values.slot = 'slot' + target.dataset.skillPickSlot;
+    delete values.skillView;
+    render(true);
+    return;
+  }
+  if (tab === 'prep' && target.dataset.skillPickCandidate !== undefined) {
+    const slotKey = values.slot && /^slot[1-4]$/.test(values.slot) ? values.slot : 'slot1';
+    values['loadout-' + slotKey] = target.dataset.skillPickCandidate;
+    render(true);
+    return;
+  }
+  if (tab === 'prep' && 'skillOpenConfirm' in target.dataset) {
+    values.skillView = 'confirm';
+    notice = '';
+    render(true);
+    return;
+  }
+  if (tab === 'prep' && target.dataset.skillView) {
+    values.skillView = target.dataset.skillView;
+    notice = '';
+    render(true);
+    return;
+  }
   const rosterId = target.dataset.rosterInspect ?? target.dataset.rosterSlot;
   if (rosterId && tab === 'roster') {
     if (selectRosterIndividual(save, rosterId, Boolean(target.dataset.rosterSlot))) {
@@ -1479,9 +1692,8 @@ root.addEventListener('click', event => {
     return;
   }
   if (tab === 'roster' && 'rosterBack' in target.dataset) {
-    const selected = root.querySelector<HTMLElement>('[data-roster-card][data-selected="true"] [data-roster-inspect]');
-    selected?.focus();
-    selected?.scrollIntoView({ block: 'nearest' });
+    delete values.rosterId;
+    render(true);
     return;
   }
   if (tab === 'roster' && target.dataset.rosterPick) {
@@ -1543,6 +1755,21 @@ root.addEventListener('click', event => {
       }
       if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
       if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
+    }
+    if (requestedTab !== 'roster') {
+      delete values.rosterView;
+      delete values.swapCandidate;
+    }
+    if (requestedTab !== 'tactics') {
+      delete values.tacticsView;
+      delete values.tacticDraftJson;
+      delete values.tacticDraftUnit;
+      delete values.tacticEditIndex;
+      delete values.tacticEditSkill;
+      delete values.tacticEditCondition;
+    }
+    if (requestedTab !== 'prep' || (requestedCategory && requestedCategory !== 'training' && requestedCategory !== 'loadout')) {
+      delete values.skillView;
     }
     clearHighlightedEquipSlot();
     notice = '';

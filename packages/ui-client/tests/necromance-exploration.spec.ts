@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
+import { startLegacyOpening, battleCommandSelector, deployUndead, routeCommitSelector, openFacility, openMapRegion} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {decodeNecromanceSave,NECROMANCE_DATABASE,getNecromanceOpeningProgress,projectNecromanceWorld} from '@necromance/core-runtime';
@@ -293,7 +293,7 @@ for(const [width,height] of [[320,568],[390,844]]){
       await expect(supply.locator('[data-world-choice="buy"]')).toHaveCount(1);
       await supply.getByRole('button',{name:'閉じる',exact:true}).click();
     }
-    await page.locator('nav [data-tab="roster"]').click();await click(page,'[data-roster-action="add"]');
+    await page.locator('nav [data-tab="roster"]').click();await deployUndead(page);
     await page.locator('nav [data-tab="explore"]').click();
     await openMapRegion(page);
     const formed=await stored(page),undeadId=formed.ownership.deployedIds[0];expect(undeadId).toBeTruthy();
