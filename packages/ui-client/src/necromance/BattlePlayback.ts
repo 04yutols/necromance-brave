@@ -3,6 +3,7 @@ import type { NecromanceCue } from '@necromance/cardinal-engine';
 import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
 import { HeroSwordPlayback, mapProtagonistSkill } from './HeroSwordPlayback.js';
 import { battleHitEffectUrls } from './art/battleHitEffectData.js';
+import { adoptedBattleEffectByKey } from './BattleEnvCatalog.js';
 
 function committedBattleCues(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
   if (result.revision !== after.revision || result.revision <= before.revision) return [];
@@ -101,6 +102,51 @@ function spawnHitEffect(target: HTMLElement, effect: HitEffect, duration: number
   animation.onfinish = animation.oncancel = () => image.remove();
 }
 
+function spawnBleedEffect(target: HTMLElement, duration: number) {
+  const art = target.querySelector('svg');
+  if (!art) return;
+  const bleed = adoptedBattleEffectByKey('bleed');
+  const image = document.createElement('img');
+  image.className = 'nb-hit-effect nb-bleed-effect';
+  image.dataset.battleEffect = 'bleed';
+  image.alt = '';
+  image.setAttribute('aria-hidden', 'true');
+  image.src = bleed.url;
+  const body = art.getBoundingClientRect();
+  const unit = target.getBoundingClientRect();
+  image.style.left = `${body.left - unit.left + body.width / 2}px`;
+  image.style.top = `${body.top - unit.top + body.height / 2}px`;
+  image.style.width = `${Math.max(44, Math.min(art.clientWidth, art.clientHeight) * 0.88)}px`;
+  target.append(image);
+  const animation = image.animate([
+    { opacity: 0, scale: '0.78', offset: 0 },
+    { opacity: 1, scale: '1.08', offset: 0.2 },
+    { opacity: 0.92, scale: '1', offset: 0.55, easing: 'ease-out' },
+    { opacity: 0, scale: '0.94' },
+  ], duration);
+  animation.onfinish = animation.oncancel = () => image.remove();
+}
+
+function shouldShowBleedSlash(cue: NecromanceCue): boolean {
+  if (cue.kind === 'status') {
+    return cue.detail !== 'ENEMY_GUARD_EXPIRED' && cue.detail !== 'STUN';
+  }
+  if (cue.kind !== 'hit' || !cue.damage || cue.damage <= 0) return false;
+  switch (cue.abilityId) {
+    case 'HEAVY':
+    case 'ENEMY_ATTACK':
+    case 'NRA_HERO_ATTACK':
+    case 'NRA_WEAPON_APPLICATION':
+    case 'NRA_BONE_STRIKE':
+    case 'NRA_PURSUIT':
+    case 'NRA_HERO_BREAK':
+    case 'NRA_DEMON_STRIKE':
+      return true;
+    default:
+      return false;
+  }
+}
+
 export class BattlePlayback {
   cues: NecromanceCue[] = [];
   motion = true;
@@ -158,7 +204,7 @@ export class BattlePlayback {
 
   attachSword(root: HTMLElement, save: NecromanceSave) {
     if (hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion) && this.showMotion) {
-      this.preloadedHitEffects ??= Object.values(battleHitEffectUrls).map(src => {
+      this.preloadedHitEffects ??= [...Object.values(battleHitEffectUrls), adoptedBattleEffectByKey('bleed').url].map(src => {
         const image = new Image();
         image.src = src;
         void image.decode().catch(() => {});
@@ -217,6 +263,9 @@ export class BattlePlayback {
             tableau.setAttribute('data-stage1-impact', '');
             spawnHitEffect(target, effect, duration);
           }
+          if (shouldShowBleedSlash(cue)) {
+            spawnBleedEffect(target, cue.abilityId === 'HEAVY' ? 440 : 320);
+          }
           this.sword.flash(target);
         }
         const prevented = this.preventedAt(cue);
@@ -257,6 +306,9 @@ export class BattlePlayback {
         spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {
         const label = cue.detail === 'ENEMY_GUARD_EXPIRED' ? '防護解除' : cue.detail === 'STUN' ? '行動阻害' : '毒';
+        if (target && shouldShowBleedSlash(cue)) {
+          spawnBleedEffect(target, 380);
+        }
         spawnPopup(target ?? actor, cue, label, 'nb-pop-status');
       } else if (cue.kind === 'form') {
         spawnPopup(actor, cue, cue.detail === 'ACTIVE' ? '魔神化' : '魔神化解除', 'nb-pop-form');

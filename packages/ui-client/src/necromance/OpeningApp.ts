@@ -1225,7 +1225,17 @@ root.addEventListener('click', event => {
     }
   }
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
-  if (!target || target.disabled || finishingHit) return;
+  if (!target) {
+    const inspectNode = rawHit?.closest<HTMLElement>('[data-battle-inspect-actor]');
+    if (inspectNode?.dataset.battleInspectActor && battleActive() && !detailSheet?.getElement().open && !finishingHit) {
+      if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = '[data-battle-panel="status"]';
+      battleChoices.battleStatus = inspectNode.dataset.battleInspectActor;
+      battleChoices.battlePanel = 'status';
+      refreshBattleControls('.nc-battle-sheet h2', true);
+    }
+    return;
+  }
+  if (target.disabled || finishingHit) return;
   if ('resetSave' in target.dataset && (!detailSheet || detailSheet.getElement().contains(target))) {
     void resetSave();
     return;
@@ -1671,6 +1681,25 @@ root.addEventListener('click', event => {
       battleChoices[picker.dataset.select] = target.dataset.arenaTarget;
       refreshBattleControls();
     }
+    return;
+  }
+  if (target.dataset.battleSelectSkill && battleActive()) {
+    battleChoices.battleSkill = target.dataset.battleSelectSkill;
+    battleChoices.battlePanel = 'skills';
+    refreshBattleControls();
+    return;
+  }
+  if (target.dataset.battleChooseTarget && target.dataset.battleTargetKey && battleActive()) {
+    battleChoices[target.dataset.battleTargetKey] = target.dataset.battleChooseTarget;
+    refreshBattleControls();
+    return;
+  }
+  if (target.dataset.battleInspectActor && battleActive()) {
+    const alreadyStatus = battleChoices.battlePanel === 'status';
+    if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = '[data-battle-panel="status"]';
+    battleChoices.battleStatus = target.dataset.battleInspectActor;
+    battleChoices.battlePanel = 'status';
+    refreshBattleControls(alreadyStatus ? undefined : '.nc-battle-sheet h2', !alreadyStatus);
     return;
   }
   if (target.dataset.battleTargetSkill && battleActive()) {

@@ -2059,10 +2059,739 @@
 #nb-opening .nc-intent-broken {
   margin-left: 4px;
   padding: 1px 5px;
-  border: 1px solid #6bbf8a;
+  border: 1px solid #96b191;
   border-radius: 4px;
-  background: rgba(22, 56, 38, 0.92);
-  color: #c5f2d6;
+  background: #28372d;
+  color: #ddf3d3;
   font-size: 0.68rem;
 }
+
+/* UI Refresh Stage 1 (Battle): Obsidian ground, gilt bronze lines, adopted backgrounds/effects, dual break gauges, 4-screen battle sheets. */
+#nb-opening .nc-battle {
+  --battle-stone: #171f1f;
+  --battle-ink: #272d26;
+  --battle-bronze: #806849;
+  --battle-gilt: #edd097;
+  --battle-gold: #d6b67e;
+  --battle-muted: #c6b69c;
+  --battle-soul: #b6d8ea;
+  --battle-health: #adcca6;
+  --battle-rose: #d29483;
+}
+#nb-opening main[data-live-battle] {
+  background: var(--battle-stone);
+  color: #f1e5cd;
+}
+#nb-opening .nc-battle-header {
+  background: #141b1b;
+  border-bottom: 1px solid #6a583c;
+}
+
+/* Order strip (05 Battle) */
+#nb-opening .nc-battle .nb-order {
+  padding: 4px 8px 5px;
+  gap: 3px;
+  background: #171f1f;
+  border-bottom: 1px solid #6a583c;
+}
+#nb-opening .nc-battle .nb-order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+#nb-opening .nc-battle .nb-order-label {
+  color: var(--battle-gilt);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+#nb-opening .nc-battle .nb-order-note {
+  color: var(--battle-muted);
+  font-size: 0.625rem;
+}
+#nb-opening .nc-battle .nb-order ol {
+  gap: 3px;
+}
+#nb-opening .nc-battle .nb-order ol li {
+  position: relative;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 4px;
+  background: #24342d;
+  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
+  padding: 1px 2px 2px;
+}
+#nb-opening .nc-battle .nb-order ol li[data-leading="true"] {
+  background: #483a26;
+  border-color: #c3a46b;
+  color: #fff0cd;
+}
+#nb-opening .nc-battle .nb-order ol li[data-role="ENEMY"] {
+  background: #3e2f34;
+  border-color: #947887;
+}
+#nb-opening .nc-battle .nb-order ol li .nc-order-tag {
+  display: block;
+  border: 0;
+  box-shadow: none;
+  font-size: 0.5625rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--battle-health);
+  background: none;
+  padding: 0;
+  white-space: nowrap;
+}
+#nb-opening .nc-battle .nb-order ol li[data-leading="true"] .nc-order-tag {
+  color: var(--battle-gilt);
+}
+#nb-opening .nc-battle .nb-order ol li[data-role="ENEMY"] .nc-order-tag {
+  color: #f4b4a6;
+}
+#nb-opening [data-live-battle] .nb-order ol li {
+  grid-template-rows: auto 1fr auto;
+  min-height: 44px;
+}
+#nb-opening [data-live-battle] .nb-order .nc-order-portrait {
+  height: 1.1rem;
+}
+
+/* Adopted 14 area battle backgrounds and 3 effect assets */
+#nb-opening .nc-battle-ground-adopted {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #171f1f;
+}
+#nb-opening .nc-battle-ground-adopted::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 22, 22, 0.34) 0%,
+    rgba(16, 22, 22, 0.14) 42%,
+    rgba(16, 22, 22, 0.54) 100%
+  );
+  pointer-events: none;
+}
+#nb-opening .nc-battle-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.84) saturate(0.94);
+  user-select: none;
+  pointer-events: none;
+}
+#nb-opening [data-live-battle] .nc-battle-floor-mark {
+  position: absolute;
+  top: calc(var(--enemy-art-height) - 1.1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88%, 14.5rem);
+  max-height: 3.4rem;
+  object-fit: contain;
+  opacity: 0.86;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+#nb-opening [data-live-battle] [data-boss-arena] .nc-battle-floor-mark {
+  width: min(92%, 16rem);
+  max-height: 3.7rem;
+  opacity: 0.92;
+}
+#nb-opening [data-live-battle] [data-battle-targeted] figcaption {
+  background: #e9cd88;
+  color: #1d1a14;
+  font-weight: 700;
+}
+#nb-opening [data-live-battle] [data-abyss-near] .nc-battle-floor-mark {
+  opacity: 0.96;
+  filter: drop-shadow(0 0 6px rgba(224, 184, 113, 0.55));
+}
+#nb-opening [data-live-battle] .nc-arena-enemy .nb-unit {
+  z-index: 1;
+}
+#nb-opening .nb-hit-effect.nb-bleed-effect {
+  z-index: 3;
+  filter: drop-shadow(0 0 6px rgba(196, 36, 44, 0.55));
+}
+#nb-opening .nc-status-bleed-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
+}
+
+/* Enemy HP + small depleting break gauge under HP */
+#nb-opening [data-live-battle] .nc-arena-enemy .nb-unit > :is(figcaption, .nb-art-hp, .nc-actor-resources, .nc-enemy-break-small) {
+  justify-self: center;
+  width: min(13.5rem, 52cqw);
+}
+#nb-opening [data-live-battle] [data-art-role="ENEMY"] .nb-art-hp {
+  height: 5px;
+  border-radius: 3px;
+  background: #151b19;
+  border: 1px solid rgba(150, 116, 102, 0.55);
+}
+#nb-opening [data-live-battle] [data-art-role="ENEMY"] .nb-art-hp span {
+  background: var(--battle-rose);
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 2px 5px;
+  border: 1px solid #967466;
+  border-radius: 4px;
+  background: rgba(34, 27, 24, 0.92);
+  font-size: 0.625rem;
+  line-height: 1.15;
+  color: #f3d8be;
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small[data-break-phase="broken"] {
+  border-color: #96b191;
+  background: rgba(32, 47, 38, 0.92);
+}
+#nb-opening [data-live-battle] .nc-enemy-break-label {
+  flex: none;
+  font-weight: 700;
+  color: var(--battle-gold);
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small .nc-break-small-bar {
+  flex: 1;
+  height: 5px;
+  min-width: 24px;
+  border-radius: 3px;
+  background: #151b19;
+  overflow: hidden;
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small .nc-break-small-bar > i {
+  display: block;
+  height: 100%;
+  background: #e0b871;
+  transition: width 200ms ease-out;
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small[data-break-phase="broken"] .nc-break-small-bar > i {
+  background: var(--battle-health);
+}
+#nb-opening [data-live-battle] .nc-enemy-break-tag {
+  flex: none;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--battle-gilt);
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small[data-break-phase="broken"] .nc-enemy-break-tag {
+  color: #ddf3d3;
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small[data-break-phase="idle"] .nc-enemy-break-tag {
+  color: var(--battle-muted);
+}
+
+/* Party status plates (up to 4 allies: protagonist + 0-3 undead) */
+#nb-opening [data-live-battle] .nc-actor-status {
+  border: 1px solid #6b8167;
+  border-radius: 4px;
+  background: rgba(34, 49, 42, 0.94);
+  color: #f1e5cd;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
+}
+#nb-opening [data-live-battle] .nc-actor-status[data-status-role="PROTAGONIST"] {
+  border-color: #c4a66d;
+  background: rgba(45, 42, 31, 0.94);
+}
+#nb-opening [data-live-battle] .nc-actor-status[data-status-role="PROTAGONIST"] strong {
+  color: var(--battle-gilt);
+}
+#nb-opening [data-live-battle] .nc-actor-status[data-status-role="UNDEAD"] strong {
+  color: #f1e5cd;
+}
+#nb-opening [data-live-battle] .nc-actor-status .nc-status-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #151b19;
+  overflow: hidden;
+}
+#nb-opening [data-live-battle] .nc-actor-status .nc-status-bar[data-resource="HP"] i {
+  background: var(--battle-health);
+}
+#nb-opening [data-live-battle] .nc-actor-status .nc-status-bar[data-resource="SP"] i {
+  background: var(--battle-soul);
+}
+
+/* Arena HUD: turn readout + large segmented omen break gauge */
+#nb-opening [data-live-battle] .nc-arena-hud {
+  padding: 4px 8px;
+  background: #171f1f;
+  border-top: 1px solid #574a38;
+}
+#nb-opening .nc-decision-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+#nb-opening .nc-decision-sp {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--battle-soul);
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening .nc-break-gauge {
+  margin: 3px 0;
+  padding: 5px 8px;
+  border: 1px solid #ad8957;
+  border-radius: 5px;
+  background: #342b20;
+  color: #ffe5b5;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.12);
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="NEAR"] {
+  border-color: #e2b857;
+  background: #3e311d;
+  color: #fff0c7;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] {
+  border-color: #96b191;
+  background: #28372d;
+  color: #ddf3d3;
+}
+#nb-opening .nc-break-gauge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+#nb-opening .nc-break-gauge-head strong {
+  color: #ffe5b5;
+  font-size: 0.78rem;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-head strong {
+  color: #ddf3d3;
+}
+#nb-opening .nc-break-gauge-head span {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #564126;
+  color: #ffdf97;
+  font-weight: 700;
+  font-size: 0.66rem;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-head span {
+  background: #405749;
+  color: #ddf3d3;
+}
+#nb-opening .nc-break-gauge-bar {
+  position: relative;
+  height: 10px;
+  padding: 1px;
+  border-radius: 3px;
+  border: 1px solid #775d39;
+  background: #171c18;
+  overflow: hidden;
+}
+#nb-opening .nc-break-gauge-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(12.5% - 1.5px),
+    #171c18 calc(12.5% - 1.5px),
+    #171c18 12.5%
+  );
+}
+#nb-opening .nc-break-gauge-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f0cf8c 0%, #dfb572 100%);
+  transition: width 200ms ease-out;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-bar {
+  border-color: #67836a;
+}
+#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-bar > i {
+  background: linear-gradient(180deg, #cde3bb 0%, #a5c997 100%);
+}
+
+/* Action cards & controls (05 Battle) */
+#nb-opening [data-live-battle] [data-battle-inputs] {
+  background: #171f1f;
+}
+#nb-opening [data-live-battle] button.nc-command-card {
+  border: 1px solid var(--battle-bronze);
+  border-radius: 5px;
+  background: #272d26;
+  color: #f1e5cd;
+  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
+}
+#nb-opening [data-live-battle] .nc-command-card[data-command="NRA_HERO_ATTACK"]:enabled {
+  border-color: #e5c48c;
+  background: #c19c65;
+}
+#nb-opening [data-live-battle] .nc-command-card[data-command="NRA_HERO_ATTACK"]:enabled :is(strong, span, .nc-command-description) {
+  color: #251d13;
+}
+#nb-opening [data-live-battle] .nc-command-card span {
+  color: var(--battle-soul);
+}
+#nb-opening [data-live-battle] .nc-command-card .nc-command-tier {
+  color: var(--battle-gilt);
+  font-weight: 700;
+}
+
+/* 05a Skill list / Peripheral 05 Target selection / Peripheral 06 Unit detail sheets */
+#nb-opening [data-live-battle] .nc-battle-sheet {
+  border: 1px solid var(--battle-bronze);
+  border-radius: 6px;
+  background: #212a25;
+  color: #f1e5cd;
+  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.09);
+  height: clamp(10.5rem, 32dvh, 16rem);
+}
+#nb-opening [data-live-battle] .nc-battle-sheet[data-battle-target-sheet="true"] {
+  height: clamp(12.5rem, 38dvh, 18rem);
+}
+#nb-opening [data-live-battle] .nc-battle-sheet[data-battle-target-sheet="true"] .nc-battle-sheet-body {
+  gap: 4px;
+  padding: 4px 6px;
+}
+#nb-opening .nc-skill-wait-note {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--battle-muted);
+}
+#nb-opening [data-live-battle] .nc-battle-sheet > header {
+  border-bottom: 1px solid #6a583c;
+  background: #1a221f;
+}
+#nb-opening [data-live-battle] .nc-battle-sheet h2 {
+  color: var(--battle-gilt);
+  font-size: 0.9rem;
+}
+#nb-opening [data-live-battle] .nc-battle-sheet .nc-battle-skill-cost {
+  color: var(--battle-soul);
+  font-weight: 700;
+}
+#nb-opening [data-live-battle] .nc-battle-sheet button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* 05a Skill list rows */
+#nb-opening .nc-skill-sheet-list {
+  display: grid;
+  gap: 5px;
+}
+#nb-opening .nc-skill-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 5px;
+  background: #272d26;
+  color: #f1e5cd;
+}
+#nb-opening .nc-skill-sheet-row[aria-pressed="true"] {
+  background: #453b2b;
+  border-color: #ddbe83;
+}
+#nb-opening .nc-skill-sheet-row[data-skill-unavailable="true"] {
+  opacity: 0.65;
+}
+#nb-opening .nc-skill-sheet-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+#nb-opening .nc-skill-sheet-main strong {
+  font-size: 0.85rem;
+  color: #f7ecd6;
+}
+#nb-opening .nc-skill-tier-pill {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid #806849;
+  border-radius: 3px;
+  font-style: normal;
+  font-size: 0.65rem;
+  color: var(--battle-gilt);
+  background: #1f241f;
+}
+#nb-opening .nc-skill-sheet-main small {
+  font-size: 0.7rem;
+  color: #d4cbb7;
+}
+#nb-opening .nc-skill-sheet-cost {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--battle-soul);
+  white-space: nowrap;
+}
+#nb-opening .nc-skill-detail-box {
+  padding: 6px 8px;
+  border: 1px solid #575043;
+  border-radius: 5px;
+  background: #1a211f;
+  display: grid;
+  gap: 3px;
+  font-size: 0.75rem;
+}
+#nb-opening .nc-skill-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+#nb-opening .nc-skill-detail-head strong {
+  color: var(--battle-gilt);
+  font-size: 0.82rem;
+}
+#nb-opening .nc-skill-detail-head b {
+  color: var(--battle-soul);
+}
+#nb-opening .nc-skill-detail-tier {
+  color: #e6d4b6;
+  font-weight: 700;
+}
+#nb-opening .nc-skill-sp-preview,
+#nb-opening .nc-sheet-footer-sp {
+  margin: 0;
+  color: var(--battle-soul);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening .nc-sheet-footer-sp {
+  text-align: center;
+  margin-bottom: 4px;
+}
+#nb-opening .nc-skill-detail-reason {
+  color: #f2bfa7;
+  font-weight: 700;
+}
+#nb-opening .nc-battle-sheet footer button:enabled {
+  background: #c19c65;
+  border-color: #e5c48c;
+  color: #251d13;
+  font-weight: 700;
+}
+
+/* Peripheral 05 Target selection cards */
+#nb-opening .nc-target-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+#nb-opening .nc-target-card:only-child {
+  grid-column: 1 / -1;
+}
+#nb-opening .nc-target-card {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  text-align: left;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 5px;
+  background: #272d26;
+  color: #f1e5cd;
+}
+#nb-opening .nc-target-card[aria-pressed="true"] {
+  background: #453b2b;
+  border-color: #ddbe83;
+}
+#nb-opening .nc-target-card-face {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #171f1f;
+}
+#nb-opening .nc-target-card-face :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#nb-opening .nc-target-card-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+#nb-opening .nc-target-card-info strong {
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening .nc-target-card-info small {
+  font-size: 0.65rem;
+  color: #d4cbb7;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening .nc-target-card-badge {
+  flex: none;
+  font-size: 0.65rem;
+  color: var(--battle-gilt);
+}
+
+/* Peripheral 06 Unit detail sheet */
+#nb-opening .nc-unit-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#nb-opening .nc-unit-chip {
+  flex: 1 1 auto;
+  padding: 4px 8px;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 4px;
+  background: #24342d;
+  color: #f1e5cd;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+#nb-opening .nc-unit-chip[data-role="ENEMY"] {
+  background: #3e2f34;
+  border-color: #947887;
+}
+#nb-opening .nc-unit-chip[aria-pressed="true"] {
+  background: #483a26;
+  border-color: #ddbe83;
+  color: #fff0cd;
+}
+#nb-opening .nc-unit-detail-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 5px;
+  background: #1a221f;
+}
+#nb-opening .nc-unit-detail-portrait {
+  width: 56px;
+  height: 56px;
+  border: 1px solid #6a583c;
+  border-radius: 5px;
+  background: #151b19;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#nb-opening .nc-unit-detail-portrait :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#nb-opening .nc-unit-detail-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+#nb-opening .nc-unit-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#nb-opening .nc-unit-detail-head strong {
+  font-size: 0.9rem;
+  color: var(--battle-gilt);
+}
+#nb-opening .nc-unit-detail-head small {
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border: 1px solid #6a583c;
+  border-radius: 3px;
+  color: var(--battle-muted);
+}
+#nb-opening .nc-unit-detail-meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening .nc-unit-detail-meter > b {
+  width: 20px;
+  flex: none;
+  color: var(--battle-health);
+}
+#nb-opening .nc-unit-detail-meter:has([data-resource="SP"]) > b {
+  color: var(--battle-soul);
+}
+#nb-opening .nc-unit-detail-meter .nc-status-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #151b19;
+  overflow: hidden;
+}
+#nb-opening .nc-unit-detail-meter .nc-status-bar[data-resource="HP"] > i {
+  background: var(--battle-health);
+}
+#nb-opening .nc-unit-detail-card[data-unit-detail-role="ENEMY"] .nc-status-bar[data-resource="HP"] > i {
+  background: var(--battle-rose);
+}
+#nb-opening .nc-unit-detail-meter .nc-status-bar[data-resource="SP"] > i {
+  background: var(--battle-soul);
+}
+#nb-opening .nc-unit-detail-meter > em {
+  flex: none;
+  font-style: normal;
+  color: #f1e5cd;
+}
+#nb-opening .nc-unit-detail-note {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #d4cbb7;
+}
+#nb-opening .nc-compat-select {
+  font-size: 0.72rem;
+  color: var(--battle-muted);
+}
+@media (max-height: 620px) {
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-art {
+    min-height: 9.25rem;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-sheet[data-battle-target-sheet="true"] {
+    height: clamp(12rem, 36dvh, 13.5rem);
+  }
+}
+
 

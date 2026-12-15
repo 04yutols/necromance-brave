@@ -1,8 +1,9 @@
-import { campaignCommanderRules, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, hasNecromanceBossBreak, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { adoptedArtFacePosition, resolveAdoptedArtForBattleActor, resolveAdoptedArtForSpecies } from './EnemyArtCatalog.js';
+import { adoptedBattleEffectByKey, type AdoptedBattleBackgroundKey, type AdoptedBattleEnvAsset } from './BattleEnvCatalog.js';
 
 export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch' | 'commander', string> = {
   commander: `<path class="art-cloth" d="M22 18l-8 11-3 23 10-4 8 14 15-4 7-26-9-13z"/>
@@ -124,7 +125,12 @@ export function battleFace(save: NecromanceSave, actor: Participant) {
   return `<svg class="nc-order-face" viewBox="${faceCrop[shape] ?? '17 1 33 33'}" aria-hidden="true">${shapes[shape]}</svg>`;
 }
 
-export function battleGround(boss: boolean) {
+export function battleGround(boss: boolean, background?: AdoptedBattleEnvAsset<AdoptedBattleBackgroundKey>) {
+  if (background) {
+    return `<div class="nc-battle-ground nc-battle-ground-adopted" data-battle-bg="${esc(background.key)}"${boss ? ' data-boss-bg="true"' : ''} aria-hidden="true">
+      <img class="nc-battle-bg-img" src="${background.url}" alt="" decoding="async">
+    </div>`;
+  }
   return `<svg class="nc-battle-ground" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#17171e" d="M0 0h400v260H0z"/>
     ${boss ? `<g opacity=".38">
@@ -148,7 +154,8 @@ function battleActorStatus(save: NecromanceSave, actor: Participant, label: stri
   const { hp, sp } = save.inventory.resourcesByOwner[actor.id];
   const { maxHp, maxSp } = actor.stats;
   const down = hp === 0 ? actor.role === 'UNDEAD' ? '離散' : '戦闘不能' : '';
-  return `<div class="nc-actor-status" data-status-actor="${esc(actor.id)}" data-status-role="${actor.role}" title="${esc(label)}">
+  const hasBleedStatus = Boolean(save.combat?.control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
+  return `<div class="nc-actor-status" data-status-actor="${esc(actor.id)}" data-status-role="${actor.role}" data-battle-inspect-actor="${esc(actor.id)}"${hasBleedStatus ? ' data-status-bleed="true"' : ''} title="${esc(label)}">
     <strong>${esc(label)}</strong>
     ${resourceBar('HP', hp, maxHp, label)}
     ${actor.role !== 'RESCUE' ? resourceBar('SP', sp, maxSp, label) : ''}
@@ -158,10 +165,32 @@ function battleActorStatus(save: NecromanceSave, actor: Participant, label: stri
     </div></div>`;
 }
 
+function enemySmallBreakGauge(save: NecromanceSave, boss: boolean): string {
+  const battle = save.combat;
+  if (!battle || !save.rules?.rulesetVersion || !hasNecromanceBossBreak(save.rules.rulesetVersion)) return '';
+  const intent = battle.control?.enemyIntent;
+  const breakIntent = battle.phase !== 'SETTLED' && intent?.breakThreshold !== undefined ? intent : null;
+  if (!boss && !breakIntent) return '';
+  const phase: 'charging' | 'broken' | 'idle' = breakIntent ? (breakIntent.broken ? 'broken' : 'charging') : 'idle';
+  const threshold = breakIntent?.breakThreshold ?? 100;
+  const current = breakIntent?.breakGauge ?? 0;
+  const remaining = breakIntent ? (breakIntent.broken ? 0 : Math.max(0, threshold - current)) : 0;
+  const pct = phase === 'charging' && threshold > 0 ? Math.max(0, Math.min(100, Math.round(remaining * 100 / threshold))) : 0;
+  const tag = phase === 'charging' ? '予兆中' : phase === 'broken' ? '阻止' : '待機';
+  return `<div class="nc-enemy-break-small" data-enemy-break-small data-break-phase="${phase}" data-break-remaining="${remaining}" data-break-threshold="${threshold}" data-break-pct="${pct}">
+    <span class="nc-enemy-break-label">ブレイク</span>
+    <span class="nc-status-bar nc-break-small-bar" data-resource="BREAK" role="meter" aria-label="敵HP下のブレイクゲージ" aria-valuemin="0" aria-valuemax="${threshold}" aria-valuenow="${remaining}"><i style="width:${pct}%"></i></span>
+    <em class="nc-enemy-break-tag">${tag}</em>
+  </div>`;
+}
+
 export function battleArtwork(save: NecromanceSave, name: (id: string) => string, stage = false, tell = '', abyss = false) {
   const battle = save.combat!, control = battle.control;
+  const boss = battle.definition.rank === 'ELITE' || Boolean(battle.storyActor);
   const roleLabels = { PROTAGONIST: '主人公', UNDEAD: '死霊', ENEMY: '敵', RESCUE: '生者' };
   const order = [...battle.participants.filter(actor => actor.role !== 'ENEMY'), ...battle.participants.filter(actor => actor.role === 'ENEMY')];
+  const bleedAsset = adoptedBattleEffectByKey('bleed');
+  const floorMarkAsset = adoptedBattleEffectByKey('floorMark');
   const unit = (actor: (typeof order)[number]) => {
       const shape = battleActorShape(save, actor);
       const adopted = resolveAdoptedArtForBattleActor(save, actor);
@@ -174,10 +203,11 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const enemyTargetHit = Boolean(control?.enemyIntent && !control.enemyIntent.broken && control.enemyIntent.targetId === actor.id);
       const enemyTellWeakened = enemyTell && Boolean(control?.enemyIntent?.weakened);
       const enemyGuarding = actor.role === 'ENEMY' && Boolean(control?.enemyGuard?.active);
+      const hasBleedStatus = Boolean(control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
         data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${adopted.key}"` : ''}
         data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-tell-broken="${enemyTellBroken}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
-        data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}">
+        data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}"${hasBleedStatus ? ' data-status-bleed="true"' : ''}>
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
           <ellipse cx="35" cy="62" rx="15" ry="2.2" class="art-shadow-core"/>
@@ -197,6 +227,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
             <circle cx="35" cy="39" r="4.5" class="art-sigil-core"/>
           </g>
         </svg>
+        ${stage && hasBleedStatus ? `<img class="nc-status-bleed-badge" data-battle-effect="bleed" src="${bleedAsset.url}" alt="" aria-hidden="true" decoding="async">` : ''}
         ${stage && actor.role !== 'ENEMY' ? `<figcaption>${battleActorStatus(save, actor, name(actor.id))}</figcaption>` :
           `<figcaption title="${esc(name(actor.id))}">${esc(name(actor.id))}</figcaption>`}
         ${!stage || actor.role === 'ENEMY' ? `<div class="nb-art-hp" role="meter" aria-label="${esc(name(actor.id))}のHP" aria-valuemin="0" aria-valuemax="${actor.stats.maxHp}" aria-valuenow="${resource.hp}">
@@ -204,7 +235,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
         ${!stage && companion ? `<div class="nc-actor-resources" data-companion-vitals>
           <span>HP ${resource.hp}</span>
           ${dispersed ? '<strong>離散</strong>' : actor.role === 'UNDEAD' ? `<span>SP ${resource.sp}</span>` : resource.hp === 0 ? '<strong>戦闘不能</strong>' : ''}
-        </div>` : stage && actor.role === 'ENEMY' ? `<div class="nc-actor-resources" data-primary-vitals><span>HP ${resource.hp}/${actor.stats.maxHp}</span></div>` : ''}
+        </div>` : stage && actor.role === 'ENEMY' ? `<div class="nc-actor-resources" data-primary-vitals><span>HP ${resource.hp}/${actor.stats.maxHp}</span></div>${enemySmallBreakGauge(save, boss)}` : ''}
         ${stage && enemyTargetHit ? '<span class="nc-target-seep" aria-hidden="true"></span>' : ''}
         ${stage ? `<button type="button" class="nc-arena-target" data-arena-target="${esc(actor.id)}"
           aria-label="${esc(name(actor.id))}を対象に選ぶ" hidden></button>` : ''}
@@ -214,7 +245,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
   const allies = order.filter(actor => actor.role !== 'ENEMY');
   const enemy = order.find(actor => actor.role === 'ENEMY')!;
   return `<div class="nb-tableau" aria-label="戦場の配置">
-    <div class="nc-arena-enemy">${abyss ? '<span class="nc-abyss-seep" aria-hidden="true"></span>' : ''}${unit(enemy)}</div>
+    <div class="nc-arena-enemy">${abyss ? '<span class="nc-abyss-seep" aria-hidden="true"></span>' : ''}<img class="nc-battle-floor-mark" data-battle-effect="floor-mark" src="${floorMarkAsset.url}" alt="" aria-hidden="true" decoding="async">${unit(enemy)}</div>
     ${tell}
     <div class="nc-arena-allies" data-party-size="${allies.length}">${allies.map(unit).join('')}</div>
   </div>`;
