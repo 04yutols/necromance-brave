@@ -2066,7 +2066,7 @@
   font-size: 0.68rem;
 }
 
-/* UI Refresh Stage 1 (Battle): Obsidian ground, gilt bronze lines, adopted backgrounds/effects, dual break gauges, 4-screen battle sheets. */
+/* UI Refresh Stage 1 (Battle): Sample-aligned vertical anatomy (UI_31 break-included edition). */
 #nb-opening .nc-battle {
   --battle-stone: #171f1f;
   --battle-ink: #272d26;
@@ -2078,21 +2078,79 @@
   --battle-health: #adcca6;
   --battle-rose: #d29483;
 }
-#nb-opening main[data-live-battle] {
-  background: var(--battle-stone);
-  color: #f1e5cd;
-}
 #nb-opening .nc-battle-header {
-  background: #141b1b;
-  border-bottom: 1px solid #6a583c;
-}
-
-/* Order strip (05 Battle) */
-#nb-opening .nc-battle .nb-order {
-  padding: 4px 8px 5px;
-  gap: 3px;
   background: #171f1f;
   border-bottom: 1px solid #6a583c;
+  padding: calc(var(--nc-safe-top) + 4px) 10px 4px;
+  align-items: center;
+}
+#nb-opening .nc-battle-header-title {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+#nb-opening .nc-battle-header-title small {
+  display: block;
+  color: #edd097;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#nb-opening .nc-battle-header h1 {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  color: #f4e8d3;
+  font-size: 1.25rem;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+#nb-opening .nc-battle-header button {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 0.74rem;
+  color: #edd097;
+  padding: 4px 8px;
+}
+#nb-opening main[data-live-battle] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px 10px 6px;
+  background: var(--battle-stone);
+  color: #f1e5cd;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared bronze-framed ink panel & corner L-brackets matching sample */
+#nb-opening [data-live-battle] .nc-ink-frame {
+  position: relative;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 5px;
+  background: var(--battle-ink);
+  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
+}
+#nb-opening [data-live-battle] .nc-ink-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  inset: 2px;
+  border-radius: inherit;
+  background:
+    linear-gradient(var(--battle-bronze), var(--battle-bronze)) left top / 7px 1px no-repeat,
+    linear-gradient(var(--battle-bronze), var(--battle-bronze)) left top / 1px 7px no-repeat,
+    linear-gradient(var(--battle-bronze), var(--battle-bronze)) right bottom / 7px 1px no-repeat,
+    linear-gradient(var(--battle-bronze), var(--battle-bronze)) right bottom / 1px 7px no-repeat;
+}
+
+/* 1. Order strip (matching .br-order) */
+#nb-opening [data-live-battle] .nb-order {
+  padding: 0;
+  gap: 3px;
+  background: transparent;
+  border: 0;
 }
 #nb-opening .nc-battle .nb-order-head {
   display: flex;
@@ -2102,60 +2160,140 @@
 }
 #nb-opening .nc-battle .nb-order-label {
   color: var(--battle-gilt);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 #nb-opening .nc-battle .nb-order-note {
   color: var(--battle-muted);
-  font-size: 0.625rem;
+  font-size: 0.65rem;
 }
-#nb-opening .nc-battle .nb-order ol {
-  gap: 3px;
+#nb-opening [data-live-battle] .nb-order ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
 }
-#nb-opening .nc-battle .nb-order ol li {
+#nb-opening [data-live-battle] .nb-order ol li {
   position: relative;
+  display: block;
+  min-width: 0;
+  max-width: none;
+  min-height: 46px;
+  padding: 3px 4px;
+  overflow: hidden;
   border: 1px solid var(--battle-bronze);
-  border-radius: 4px;
+  border-radius: 5px;
   background: #24342d;
   box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
-  padding: 1px 2px 2px;
 }
-#nb-opening .nc-battle .nb-order ol li[data-leading="true"] {
+#nb-opening [data-live-battle] .nb-order ol li[data-leading="true"] {
   background: #483a26;
   border-color: #c3a46b;
   color: #fff0cd;
 }
-#nb-opening .nc-battle .nb-order ol li[data-role="ENEMY"] {
+#nb-opening [data-live-battle] .nb-order ol li[data-role="ENEMY"] {
   background: #3e2f34;
   border-color: #947887;
 }
-#nb-opening .nc-battle .nb-order ol li .nc-order-tag {
+#nb-opening [data-live-battle] .nb-order ol li .nc-order-tag {
+  position: relative;
+  z-index: 2;
   display: block;
+  max-width: calc(100% - 18px);
   border: 0;
   box-shadow: none;
-  font-size: 0.5625rem;
+  font-size: 0.56rem;
   line-height: 1.1;
   font-weight: 700;
   color: var(--battle-health);
   background: none;
   padding: 0;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
 }
-#nb-opening .nc-battle .nb-order ol li[data-leading="true"] .nc-order-tag {
+#nb-opening [data-live-battle] .nb-order ol li[data-leading="true"] .nc-order-tag {
   color: var(--battle-gilt);
 }
-#nb-opening .nc-battle .nb-order ol li[data-role="ENEMY"] .nc-order-tag {
+#nb-opening [data-live-battle] .nb-order ol li[data-role="ENEMY"] .nc-order-tag {
   color: #f4b4a6;
 }
-#nb-opening [data-live-battle] .nb-order ol li {
-  grid-template-rows: auto 1fr auto;
-  min-height: 44px;
-}
 #nb-opening [data-live-battle] .nb-order .nc-order-portrait {
-  height: 1.1rem;
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 22px;
+  height: 24px;
+  z-index: 1;
+}
+#nb-opening [data-live-battle] .nb-order .nc-order-face,
+#nb-opening [data-live-battle] .nb-order .nc-order-face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+#nb-opening [data-live-battle] .nb-order ol li b {
+  position: absolute;
+  left: 3px;
+  right: 2px;
+  bottom: 2px;
+  z-index: 2;
+  font-size: 0.64rem;
+  line-height: 1.1;
+  color: #f4e8d3;
+  text-align: left;
+  text-shadow: 0 1px 3px #141814;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening [data-live-battle] .nb-order[data-preview-skill] ol li {
+  min-height: 46px;
+  max-width: none;
 }
 
-/* Adopted 14 area battle backgrounds and 3 effect assets */
+/* 2. Battlefield stage & overlay sheet host (matching .br-field + .field-sheet) */
+#nb-opening [data-live-battle] .nc-battle-field-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+}
+#nb-opening [data-live-battle] .nc-battle-art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
+  background: #242720;
+  --enemy-height: 76cqh;
+  --enemy-width: 100%;
+  --enemy-feet: 94cqh;
+  --enemy-art-height: 76cqh;
+}
+#nb-opening [data-live-battle] .nc-battle-art[data-boss-arena] {
+  --enemy-height: 82cqh;
+  --enemy-art-height: 82cqh;
+}
+#nb-opening [data-live-battle] .nc-battle-sheet-host {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+}
+#nb-opening [data-live-battle] .nc-battle-sheet-host:empty {
+  display: none;
+}
+
+/* Adopted area battle backgrounds & effects */
 #nb-opening .nc-battle-ground-adopted {
   position: absolute;
   inset: 0;
@@ -2172,9 +2310,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(16, 22, 22, 0.34) 0%,
-    rgba(16, 22, 22, 0.14) 42%,
-    rgba(16, 22, 22, 0.54) 100%
+    rgba(16, 22, 22, 0.24) 0%,
+    rgba(16, 22, 22, 0.08) 45%,
+    rgba(16, 22, 22, 0.42) 100%
   );
   pointer-events: none;
 }
@@ -2183,40 +2321,90 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
-  filter: brightness(0.84) saturate(0.94);
+  object-position: center 26%;
+  filter: brightness(0.88) saturate(0.95);
   user-select: none;
   pointer-events: none;
 }
+
+/* Horizontal side-by-side battlefield staging: Allies left, Enemy/Boss right (matching sample) */
+#nb-opening [data-live-battle] .nc-arena-allies {
+  position: absolute;
+  inset: auto 44% 5% 2%;
+  height: 70cqh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 2px;
+}
+#nb-opening [data-live-battle] .nc-arena-allies[data-party-size="1"] {
+  inset: auto 52% 5% 6%;
+}
+#nb-opening [data-live-battle] .nb-tableau .nc-arena-allies .nb-unit {
+  --ally-height: 54cqh;
+  flex: 1 1 0;
+  max-width: 7.5rem;
+  margin-top: 0;
+  align-self: flex-end;
+}
+#nb-opening [data-live-battle] .nb-tableau .nc-arena-allies [data-art-role="PROTAGONIST"] {
+  --ally-height: 64cqh;
+  flex: 1.3 1 0;
+}
+#nb-opening [data-live-battle] .nc-arena-allies .nb-unit > svg {
+  height: var(--ally-height);
+}
+#nb-opening [data-live-battle] .nc-arena-enemy {
+  position: absolute;
+  top: auto;
+  bottom: 5%;
+  left: auto;
+  right: 3%;
+  width: 44%;
+  transform: none;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+}
+#nb-opening [data-live-battle] [data-stage1-impact] .nc-arena-enemy {
+  left: auto;
+  right: 3%;
+  transform: none;
+}
+#nb-opening [data-live-battle] .nc-arena-enemy .nb-unit {
+  z-index: 1;
+}
+#nb-opening [data-live-battle] .nc-arena-enemy .nb-unit > svg {
+  height: var(--enemy-art-height);
+}
 #nb-opening [data-live-battle] .nc-battle-floor-mark {
   position: absolute;
-  top: calc(var(--enemy-art-height) - 1.1rem);
+  top: auto;
+  bottom: -2px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(88%, 14.5rem);
-  max-height: 3.4rem;
+  width: min(96%, 11rem);
+  max-height: 2.6rem;
   object-fit: contain;
-  opacity: 0.86;
+  opacity: 0.88;
   z-index: 0;
   pointer-events: none;
   user-select: none;
 }
 #nb-opening [data-live-battle] [data-boss-arena] .nc-battle-floor-mark {
-  width: min(92%, 16rem);
-  max-height: 3.7rem;
-  opacity: 0.92;
-}
-#nb-opening [data-live-battle] [data-battle-targeted] figcaption {
-  background: #e9cd88;
-  color: #1d1a14;
-  font-weight: 700;
+  width: min(100%, 12.5rem);
+  max-height: 3rem;
+  opacity: 0.94;
 }
 #nb-opening [data-live-battle] [data-abyss-near] .nc-battle-floor-mark {
-  opacity: 0.96;
+  opacity: 0.98;
   filter: drop-shadow(0 0 6px rgba(224, 184, 113, 0.55));
 }
-#nb-opening [data-live-battle] .nc-arena-enemy .nb-unit {
-  z-index: 1;
+#nb-opening [data-live-battle] .nb-unit[data-target="true"]::after {
+  display: none;
+}
+#nb-opening [data-live-battle] [data-battle-targeted] {
+  filter: drop-shadow(0 0 6px rgba(237, 208, 151, 0.7));
 }
 #nb-opening .nb-hit-effect.nb-bleed-effect {
   z-index: 3;
@@ -2224,75 +2412,137 @@
 }
 #nb-opening .nc-status-bleed-badge {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 18px;
-  height: 18px;
+  top: 1px;
+  right: 1px;
+  width: 15px;
+  height: 15px;
   object-fit: contain;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
 }
 
-/* Enemy HP + small depleting break gauge under HP */
-#nb-opening [data-live-battle] .nc-arena-enemy .nb-unit > :is(figcaption, .nb-art-hp, .nc-actor-resources, .nc-enemy-break-small) {
-  justify-self: center;
-  width: min(13.5rem, 52cqw);
+/* 3. Enemy / Boss HP + Small Break Card (matching .br-boss) */
+#nb-opening [data-live-battle] .nc-boss-hud {
+  flex: none;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-color: #967466;
+  background: #322925;
+  cursor: pointer;
 }
-#nb-opening [data-live-battle] [data-art-role="ENEMY"] .nb-art-hp {
-  height: 5px;
-  border-radius: 3px;
-  background: #151b19;
-  border: 1px solid rgba(150, 116, 102, 0.55);
+#nb-opening [data-live-battle] .nc-boss-portrait {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
 }
-#nb-opening [data-live-battle] [data-art-role="ENEMY"] .nb-art-hp span {
-  background: var(--battle-rose);
+#nb-opening [data-live-battle] .nc-boss-portrait .nc-order-face,
+#nb-opening [data-live-battle] .nc-boss-portrait .nc-order-face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
 }
-#nb-opening [data-live-battle] .nc-enemy-break-small {
+#nb-opening [data-live-battle] .nc-boss-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+#nb-opening [data-live-battle] .nc-boss-name {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 2px;
-  padding: 2px 5px;
-  border: 1px solid #967466;
-  border-radius: 4px;
-  background: rgba(34, 27, 24, 0.92);
-  font-size: 0.625rem;
-  line-height: 1.15;
-  color: #f3d8be;
-  font-variant-numeric: tabular-nums;
+  gap: 6px;
+  min-width: 0;
 }
-#nb-opening [data-live-battle] .nc-enemy-break-small[data-break-phase="broken"] {
-  border-color: #96b191;
-  background: rgba(32, 47, 38, 0.92);
-}
-#nb-opening [data-live-battle] .nc-enemy-break-label {
+#nb-opening [data-live-battle] .nc-boss-name small {
   flex: none;
-  font-weight: 700;
-  color: var(--battle-gold);
-}
-#nb-opening [data-live-battle] .nc-enemy-break-small .nc-break-small-bar {
-  flex: 1;
-  height: 5px;
-  min-width: 24px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #f2bfa7;
+  border: 1px solid #80665b;
+  padding: 1px 5px;
   border-radius: 3px;
+}
+#nb-opening [data-live-battle] .nc-boss-name strong {
+  font-size: 0.92rem;
+  color: #f4e8d3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#nb-opening [data-live-battle] .nc-boss-guard-pill {
+  flex: none;
+  margin-left: auto;
+  font-size: 0.62rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid #8aa69f;
+  background: #233330;
+  color: #ccebe2;
+  white-space: nowrap;
+}
+#nb-opening [data-live-battle] .nc-boss-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  min-width: 0;
+}
+#nb-opening [data-live-battle] .nc-boss-bar > b {
+  width: 3.4rem;
+  flex: none;
+  color: var(--battle-gold);
+  font-weight: 700;
+}
+#nb-opening [data-live-battle] .nc-boss-bar .nc-status-bar {
+  flex: 1;
+  height: 6px;
+  min-width: 24px;
+  border-radius: 4px;
   background: #151b19;
   overflow: hidden;
+}
+#nb-opening [data-live-battle] .nc-boss-hp-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--battle-rose);
+  border-radius: inherit;
+  transition: width 200ms ease-out;
+}
+#nb-opening [data-live-battle] .nc-boss-bar > em {
+  min-width: 4.4rem;
+  flex: none;
+  text-align: right;
+  font-style: normal;
+  color: #f3d8be;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+#nb-opening [data-live-battle] .nc-enemy-break-small {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
 }
 #nb-opening [data-live-battle] .nc-enemy-break-small .nc-break-small-bar > i {
   display: block;
   height: 100%;
   background: #e0b871;
+  border-radius: inherit;
   transition: width 200ms ease-out;
 }
 #nb-opening [data-live-battle] .nc-enemy-break-small[data-break-phase="broken"] .nc-break-small-bar > i {
   background: var(--battle-health);
 }
-#nb-opening [data-live-battle] .nc-enemy-break-tag {
-  flex: none;
-  font-style: normal;
-  font-weight: 700;
+#nb-opening [data-live-battle] .nc-enemy-break-small .nc-enemy-break-tag {
   color: var(--battle-gilt);
+  font-size: 0.68rem;
+  font-weight: 700;
 }
 #nb-opening [data-live-battle] .nc-enemy-break-small[data-break-phase="broken"] .nc-enemy-break-tag {
   color: #ddf3d3;
@@ -2301,205 +2551,469 @@
   color: var(--battle-muted);
 }
 
-/* Party status plates (up to 4 allies: protagonist + 0-3 undead) */
-#nb-opening [data-live-battle] .nc-actor-status {
-  border: 1px solid #6b8167;
-  border-radius: 4px;
-  background: rgba(34, 49, 42, 0.94);
+/* 4. Ally Party Section: label + 2x2 clickable cards (matching .party-label + .br-party) */
+#nb-opening [data-live-battle] .nc-party-hud {
+  flex: none;
+  display: grid;
+  gap: 4px;
+}
+#nb-opening [data-live-battle] .nc-party-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--battle-health);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+#nb-opening [data-live-battle] .nc-party-label strong {
+  margin-left: 4px;
+}
+#nb-opening [data-live-battle] .nc-party-label small {
+  font-size: 0.66rem;
+  font-weight: 400;
+  color: var(--battle-muted);
+}
+#nb-opening [data-live-battle] .nc-party-label small span {
+  color: var(--battle-health);
+}
+#nb-opening [data-live-battle] .nc-party-label small b {
+  color: var(--battle-soul);
+}
+#nb-opening [data-live-battle] .nc-party-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+#nb-opening [data-live-battle] .nc-party-unit {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 4px 6px;
+  background: #26362e;
+  border-color: #6b8167;
   color: #f1e5cd;
+  text-align: left;
   cursor: pointer;
-  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
 }
-#nb-opening [data-live-battle] .nc-actor-status[data-status-role="PROTAGONIST"] {
+#nb-opening [data-live-battle] .nc-party-unit.is-leader {
   border-color: #c4a66d;
-  background: rgba(45, 42, 31, 0.94);
 }
-#nb-opening [data-live-battle] .nc-actor-status[data-status-role="PROTAGONIST"] strong {
+#nb-opening [data-live-battle] .nc-party-unit.is-down {
+  opacity: 0.7;
+  border-color: #6d5858;
+  background: #262324;
+}
+#nb-opening [data-live-battle] .nc-party-unit[data-enemy-target="true"] {
+  box-shadow: inset 0 0 0 1px rgba(242, 191, 167, 0.55);
+}
+#nb-opening [data-live-battle] .nc-party-unit:active {
+  filter: brightness(1.18);
+}
+#nb-opening [data-live-battle] .nc-party-unit-face {
+  position: relative;
+  width: 32px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+#nb-opening [data-live-battle] .nc-party-unit-face .nc-order-face,
+#nb-opening [data-live-battle] .nc-party-unit-face .nc-order-face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+#nb-opening [data-live-battle] .nc-party-unit-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+#nb-opening [data-live-battle] .nc-party-unit-info > strong {
+  font-size: 0.74rem;
+  line-height: 1.15;
+  color: #f4e8d3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening [data-live-battle] .nc-party-unit.is-leader .nc-party-unit-info > strong {
   color: var(--battle-gilt);
 }
-#nb-opening [data-live-battle] .nc-actor-status[data-status-role="UNDEAD"] strong {
-  color: #f1e5cd;
+#nb-opening [data-live-battle] .nc-unit-down {
+  font-style: normal;
+  font-size: 0.62rem;
+  color: #f2bfa7;
 }
-#nb-opening [data-live-battle] .nc-actor-status .nc-status-bar {
+#nb-opening [data-live-battle] .nc-party-meter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.66rem;
+  line-height: 1.15;
+  min-width: 0;
+}
+#nb-opening [data-live-battle] .nc-party-meter > b {
+  flex: none;
+  width: 1.15rem;
+  font-size: 0.6rem;
+  color: var(--battle-health);
+}
+#nb-opening [data-live-battle] .nc-party-meter:has([data-resource="SP"]) > b {
+  color: var(--battle-soul);
+}
+#nb-opening [data-live-battle] .nc-party-meter > em {
+  flex: none;
+  font-style: normal;
+  font-size: 0.64rem;
+  color: #f1e5cd;
+  white-space: nowrap;
+}
+#nb-opening [data-live-battle] .nc-party-meter .nc-status-bar {
+  flex: 1;
+  min-width: 12px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 3px;
   background: #151b19;
   overflow: hidden;
 }
-#nb-opening [data-live-battle] .nc-actor-status .nc-status-bar[data-resource="HP"] i {
+#nb-opening [data-live-battle] .nc-party-meter .nc-status-bar[data-resource="HP"] > i {
+  display: block;
+  height: 100%;
   background: var(--battle-health);
+  border-radius: inherit;
+  transition: width 200ms ease-out;
 }
-#nb-opening [data-live-battle] .nc-actor-status .nc-status-bar[data-resource="SP"] i {
+#nb-opening [data-live-battle] .nc-party-meter .nc-status-bar[data-resource="SP"] > i {
+  display: block;
+  height: 100%;
   background: var(--battle-soul);
+  border-radius: inherit;
+  transition: width 200ms ease-out;
 }
 
-/* Arena HUD: turn readout + large segmented omen break gauge */
-#nb-opening [data-live-battle] .nc-arena-hud {
-  padding: 4px 8px;
-  background: #171f1f;
-  border-top: 1px solid #574a38;
-}
-#nb-opening .nc-decision-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-#nb-opening .nc-decision-sp {
+/* 5. Omen / Large 8-Segment Break Gauge Area (matching .br-gauge) */
+#nb-opening [data-live-battle] .nc-omen-gauge {
   flex: none;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--battle-soul);
-  font-variant-numeric: tabular-nums;
-}
-#nb-opening .nc-break-gauge {
-  margin: 3px 0;
-  padding: 5px 8px;
+  padding: 7px 10px;
   border: 1px solid #ad8957;
   border-radius: 5px;
   background: #342b20;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   color: #ffe5b5;
-  font-size: 0.72rem;
-  line-height: 1.3;
-  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.12);
 }
-#nb-opening .nc-break-gauge[data-break-gauge-stage="NEAR"] {
-  border-color: #e2b857;
-  background: #3e311d;
-  color: #fff0c7;
-}
-#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] {
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="broken"] {
   border-color: #96b191;
   background: #28372d;
   color: #ddf3d3;
 }
-#nb-opening .nc-break-gauge-head {
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="idle"] {
+  border-color: #736758;
+  background: #2c2e27;
+  color: #e6d4b6;
+}
+#nb-opening [data-live-battle] .nc-omen-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: 6px;
 }
-#nb-opening .nc-break-gauge-head strong {
+#nb-opening [data-live-battle] .nc-omen-title {
+  font-size: 0.94rem;
+  line-height: 1.2;
   color: #ffe5b5;
-  font-size: 0.78rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-head strong {
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="broken"] .nc-omen-title {
   color: #ddf3d3;
 }
-#nb-opening .nc-break-gauge-head span {
-  padding: 1px 6px;
-  border-radius: 3px;
-  background: #564126;
-  color: #ffdf97;
-  font-weight: 700;
-  font-size: 0.66rem;
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="idle"] .nc-omen-title {
+  color: #e6d4b6;
 }
-#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-head span {
+#nb-opening [data-live-battle] .nc-omen-badge {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #564126;
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: #ffdf97;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="broken"] .nc-omen-badge {
   background: #405749;
   color: #ddf3d3;
 }
-#nb-opening .nc-break-gauge-bar {
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="idle"] .nc-omen-badge {
+  background: #3d3e37;
+  color: var(--battle-muted);
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  display: grid;
+  gap: 3px;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.66rem;
+  color: #e6d4b6;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-head strong {
+  font-size: 0.68rem;
+  color: var(--battle-gilt);
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-head span {
+  padding: 0;
+  background: none;
+  color: var(--battle-muted);
+  font-weight: 400;
+  font-size: 0.66rem;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-bar {
   position: relative;
-  height: 10px;
-  padding: 1px;
-  border-radius: 3px;
+  height: 15px;
+  padding: 2px;
+  border-radius: 4px;
   border: 1px solid #775d39;
   background: #171c18;
   overflow: hidden;
 }
-#nb-opening .nc-break-gauge-bar::after {
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-bar::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 2px;
+  background: #483c2b;
+  z-index: 0;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-bar.is-idle {
+  border-color: #5c5345;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-bar.is-idle::before {
+  background: #35332b;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-bar > i {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #dfb572;
+  box-shadow: inset 0 1px #f4d79c;
+  transition: width 200ms ease-out;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-bar::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
   background: repeating-linear-gradient(
     90deg,
     transparent 0,
-    transparent calc(12.5% - 1.5px),
-    #171c18 calc(12.5% - 1.5px),
+    transparent calc(12.5% - 2.5px),
+    #171c18 calc(12.5% - 2.5px),
     #171c18 12.5%
   );
 }
-#nb-opening .nc-break-gauge-bar > i {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #f0cf8c 0%, #dfb572 100%);
-  transition: width 200ms ease-out;
-}
-#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-bar {
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="broken"] .nc-break-gauge-bar {
   border-color: #67836a;
 }
-#nb-opening .nc-break-gauge[data-break-gauge-stage="BROKEN"] .nc-break-gauge-bar > i {
-  background: linear-gradient(180deg, #cde3bb 0%, #a5c997 100%);
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="broken"] .nc-break-gauge-bar::before {
+  background: #334338;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="broken"] .nc-break-gauge-bar > i {
+  background: #b2cea4;
+  box-shadow: inset 0 1px #d1e5bf;
+}
+#nb-opening [data-live-battle] .nc-omen-hint {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #e6d4b6;
+  line-height: 1.3;
+}
+#nb-opening [data-live-battle] .nc-omen-gauge[data-omen-phase="broken"] .nc-omen-hint {
+  color: #ddf3d3;
 }
 
-/* Action cards & controls (05 Battle) */
-#nb-opening [data-live-battle] [data-battle-inputs] {
-  background: #171f1f;
+/* 6 & 7. Turn/SP Label + Primary Action Buttons + Slim Utility Strip (matching .br-action-label + .br-actions) */
+#nb-opening [data-live-battle] [data-battle-controls] {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-#nb-opening [data-live-battle] button.nc-command-card {
+#nb-opening [data-live-battle] [data-battle-inputs] {
+  padding: 0;
+  gap: 5px;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+#nb-opening [data-live-battle] .nc-battle-decision {
+  padding: 0 2px;
+  background: none;
+  border: 0;
+}
+#nb-opening [data-live-battle] .nc-decision-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+#nb-opening [data-live-battle] .nc-battle-decision h2 {
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--battle-gilt);
+  margin: 0;
+}
+#nb-opening [data-live-battle] .nc-decision-sp {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--battle-soul);
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening [data-live-battle] .nc-battle-actions {
+  display: flex;
+  gap: 8px;
+}
+#nb-opening [data-live-battle] .nc-battle-btn {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+#nb-opening [data-live-battle] .nc-battle-btn-main {
+  background: #c19c65;
+  color: #251d13;
+  border-color: #e5c48c;
+}
+#nb-opening [data-live-battle] .nc-battle-btn-soft {
+  background: #2d3229;
+  color: #f1e5cd;
+  border-color: var(--battle-bronze);
+}
+#nb-opening [data-live-battle] .nc-battle-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#nb-opening [data-live-battle] .nc-battle-btn:not(:disabled):active {
+  filter: brightness(1.18);
+}
+#nb-opening [data-live-battle] .nt-tabs {
+  display: flex;
+  gap: 4px;
+}
+#nb-opening [data-live-battle] .nt-tabs button {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  font-size: 0.72rem;
+  color: var(--battle-muted);
+  border: 1px solid #3c3a32;
+  border-radius: 4px;
+  background: #1d2423;
+}
+#nb-opening [data-live-battle] .nt-tabs button[aria-pressed="true"] {
+  border-color: #c3a46b;
+  background: #362e23;
+  color: #fff0cd;
+}
+#nb-opening [data-live-battle] .nt-cue {
+  margin: 0;
+  padding: 2px 4px;
+  font-size: 0.72rem;
+  background: transparent;
+  color: #f1dfc7;
+}
+#nb-opening [data-live-battle] .nc-order-summary {
+  margin: 0;
+  padding: 3px 6px;
+  font-size: 0.7rem;
+  border: 1px solid #5c5345;
+  border-radius: 4px;
+  background: #202624;
+  color: #e6d4b6;
+}
+#nb-opening [data-live-battle] .nc-order-summary p {
+  margin: 0;
+}
+
+/* Overlay sheets inside battlefield (05a Skill list / Target select / 06 Unit detail / Directive / More) */
+#nb-opening [data-live-battle] .nc-battle-sheet {
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  padding: 6px 8px;
   border: 1px solid var(--battle-bronze);
   border-radius: 5px;
-  background: #272d26;
+  background: rgba(33, 42, 37, 0.97);
   color: #f1e5cd;
-  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.08);
-}
-#nb-opening [data-live-battle] .nc-command-card[data-command="NRA_HERO_ATTACK"]:enabled {
-  border-color: #e5c48c;
-  background: #c19c65;
-}
-#nb-opening [data-live-battle] .nc-command-card[data-command="NRA_HERO_ATTACK"]:enabled :is(strong, span, .nc-command-description) {
-  color: #251d13;
-}
-#nb-opening [data-live-battle] .nc-command-card span {
-  color: var(--battle-soul);
-}
-#nb-opening [data-live-battle] .nc-command-card .nc-command-tier {
-  color: var(--battle-gilt);
-  font-weight: 700;
-}
-
-/* 05a Skill list / Peripheral 05 Target selection / Peripheral 06 Unit detail sheets */
-#nb-opening [data-live-battle] .nc-battle-sheet {
-  border: 1px solid var(--battle-bronze);
-  border-radius: 6px;
-  background: #212a25;
-  color: #f1e5cd;
-  box-shadow: inset 0 0 0 1px rgba(249, 210, 144, 0.09);
-  height: clamp(10.5rem, 32dvh, 16rem);
-}
-#nb-opening [data-live-battle] .nc-battle-sheet[data-battle-target-sheet="true"] {
-  height: clamp(12.5rem, 38dvh, 18rem);
-}
-#nb-opening [data-live-battle] .nc-battle-sheet[data-battle-target-sheet="true"] .nc-battle-sheet-body {
-  gap: 4px;
-  padding: 4px 6px;
-}
-#nb-opening .nc-skill-wait-note {
-  margin: 0;
-  font-size: 0.68rem;
-  color: var(--battle-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 #nb-opening [data-live-battle] .nc-battle-sheet > header {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 0 4px;
   border-bottom: 1px solid #6a583c;
-  background: #1a221f;
+  background: transparent;
 }
 #nb-opening [data-live-battle] .nc-battle-sheet h2 {
-  color: var(--battle-gilt);
-  font-size: 0.9rem;
+  color: #f4e8d3;
+  font-size: 1rem;
+  padding: 0;
+  margin: 0;
 }
 #nb-opening [data-live-battle] .nc-battle-sheet .nc-battle-skill-cost {
   color: var(--battle-soul);
+  font-size: 0.76rem;
   font-weight: 700;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+#nb-opening [data-live-battle] .nc-battle-sheet-body {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 2px 0 0;
+  gap: 5px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 #nb-opening [data-live-battle] .nc-battle-sheet button {
   min-width: 44px;
   min-height: 44px;
 }
 
-/* 05a Skill list rows */
+/* 05a Skill list rows (matching sample .field-list .skill) */
 #nb-opening .nc-skill-sheet-list {
   display: grid;
   gap: 5px;
@@ -2510,6 +3024,7 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
+  min-height: 44px;
   padding: 6px 10px;
   text-align: left;
   border: 1px solid var(--battle-bronze);
@@ -2521,8 +3036,10 @@
   background: #453b2b;
   border-color: #ddbe83;
 }
+#nb-opening .nc-skill-sheet-row:disabled,
 #nb-opening .nc-skill-sheet-row[data-skill-unavailable="true"] {
-  opacity: 0.65;
+  opacity: 0.5;
+  cursor: default;
 }
 #nb-opening .nc-skill-sheet-main {
   display: grid;
@@ -2530,7 +3047,7 @@
   min-width: 0;
 }
 #nb-opening .nc-skill-sheet-main strong {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: #f7ecd6;
 }
 #nb-opening .nc-skill-tier-pill {
@@ -2540,7 +3057,7 @@
   border: 1px solid #806849;
   border-radius: 3px;
   font-style: normal;
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   color: var(--battle-gilt);
   background: #1f241f;
 }
@@ -2550,64 +3067,33 @@
 }
 #nb-opening .nc-skill-sheet-cost {
   flex: none;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: var(--battle-soul);
   white-space: nowrap;
 }
 #nb-opening .nc-skill-detail-box {
-  padding: 6px 8px;
+  padding: 5px 8px;
   border: 1px solid #575043;
   border-radius: 5px;
   background: #1a211f;
   display: grid;
-  gap: 3px;
-  font-size: 0.75rem;
-}
-#nb-opening .nc-skill-detail-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-#nb-opening .nc-skill-detail-head strong {
-  color: var(--battle-gilt);
-  font-size: 0.82rem;
-}
-#nb-opening .nc-skill-detail-head b {
-  color: var(--battle-soul);
-}
-#nb-opening .nc-skill-detail-tier {
-  color: #e6d4b6;
-  font-weight: 700;
-}
-#nb-opening .nc-skill-sp-preview,
-#nb-opening .nc-sheet-footer-sp {
-  margin: 0;
-  color: var(--battle-soul);
+  gap: 2px;
   font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  color: #d4cbb7;
 }
-#nb-opening .nc-sheet-footer-sp {
-  text-align: center;
-  margin-bottom: 4px;
+#nb-opening .nc-skill-detail-box p {
+  margin: 0;
 }
 #nb-opening .nc-skill-detail-reason {
   color: #f2bfa7;
   font-weight: 700;
 }
-#nb-opening .nc-battle-sheet footer button:enabled {
-  background: #c19c65;
-  border-color: #e5c48c;
-  color: #251d13;
-  font-weight: 700;
-}
 
-/* Peripheral 05 Target selection cards */
+/* Target selection cards (matching sample .field-list.targets) */
 #nb-opening .nc-target-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
+  gap: 6px;
 }
 #nb-opening .nc-target-card:only-child {
   grid-column: 1 / -1;
@@ -2615,8 +3101,9 @@
 #nb-opening .nc-target-card {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 6px;
+  gap: 6px;
+  min-height: 48px;
+  padding: 5px 8px;
   text-align: left;
   border: 1px solid var(--battle-bronze);
   border-radius: 5px;
@@ -2629,18 +3116,20 @@
 }
 #nb-opening .nc-target-card-face {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 4px;
-  background: #171f1f;
+}
+#nb-opening .nc-target-card:only-child .nc-target-card-face {
+  width: 56px;
+  height: 56px;
 }
 #nb-opening .nc-target-card-face :is(img, svg) {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 #nb-opening .nc-target-card-info {
   flex: 1;
@@ -2649,66 +3138,36 @@
   gap: 1px;
 }
 #nb-opening .nc-target-card-info strong {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 #nb-opening .nc-target-card-info small {
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   color: #d4cbb7;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 #nb-opening .nc-target-card-badge {
   flex: none;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   color: var(--battle-gilt);
+  white-space: nowrap;
 }
 
-/* Peripheral 06 Unit detail sheet */
-#nb-opening .nc-unit-picker-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-#nb-opening .nc-unit-chip {
-  flex: 1 1 auto;
-  padding: 4px 8px;
-  border: 1px solid var(--battle-bronze);
-  border-radius: 4px;
-  background: #24342d;
-  color: #f1e5cd;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-#nb-opening .nc-unit-chip[data-role="ENEMY"] {
-  background: #3e2f34;
-  border-color: #947887;
-}
-#nb-opening .nc-unit-chip[aria-pressed="true"] {
-  background: #483a26;
-  border-color: #ddbe83;
-  color: #fff0cd;
-}
+/* Unit detail sheet (matching sample .unit-detail) */
 #nb-opening .nc-unit-detail-card {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 64px minmax(0, 1fr);
   gap: 10px;
   align-items: center;
-  padding: 8px;
-  border: 1px solid var(--battle-bronze);
-  border-radius: 5px;
-  background: #1a221f;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
 }
 #nb-opening .nc-unit-detail-portrait {
-  width: 56px;
-  height: 56px;
-  border: 1px solid #6a583c;
-  border-radius: 5px;
-  background: #151b19;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -2716,7 +3175,7 @@
 #nb-opening .nc-unit-detail-portrait :is(img, svg) {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 #nb-opening .nc-unit-detail-body {
   display: grid;
@@ -2730,21 +3189,30 @@
   gap: 6px;
 }
 #nb-opening .nc-unit-detail-head strong {
-  font-size: 0.9rem;
-  color: var(--battle-gilt);
+  font-size: 1rem;
+  color: #f4e8d3;
 }
 #nb-opening .nc-unit-detail-head small {
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   padding: 1px 5px;
   border: 1px solid #6a583c;
   border-radius: 3px;
   color: var(--battle-muted);
 }
+#nb-opening .nc-unit-detail-vitals {
+  display: flex;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: #f1e5cd;
+}
+#nb-opening .nc-unit-detail-vitals b {
+  color: var(--battle-soul);
+}
 #nb-opening .nc-unit-detail-meter {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
 #nb-opening .nc-unit-detail-meter > b {
@@ -2757,18 +3225,22 @@
 }
 #nb-opening .nc-unit-detail-meter .nc-status-bar {
   flex: 1;
-  height: 6px;
+  height: 5px;
   border-radius: 3px;
   background: #151b19;
   overflow: hidden;
 }
 #nb-opening .nc-unit-detail-meter .nc-status-bar[data-resource="HP"] > i {
+  display: block;
+  height: 100%;
   background: var(--battle-health);
 }
 #nb-opening .nc-unit-detail-card[data-unit-detail-role="ENEMY"] .nc-status-bar[data-resource="HP"] > i {
   background: var(--battle-rose);
 }
 #nb-opening .nc-unit-detail-meter .nc-status-bar[data-resource="SP"] > i {
+  display: block;
+  height: 100%;
   background: var(--battle-soul);
 }
 #nb-opening .nc-unit-detail-meter > em {
@@ -2776,21 +3248,139 @@
   font-style: normal;
   color: #f1e5cd;
 }
-#nb-opening .nc-unit-detail-note {
+#nb-opening .nc-unit-detail-note,
+#nb-opening .nc-status-effects,
+#nb-opening .nc-status-note {
   margin: 0;
   font-size: 0.72rem;
   color: #d4cbb7;
+  line-height: 1.3;
+}
+#nb-opening .nc-unit-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#nb-opening .nc-unit-chip {
+  flex: 1 1 auto;
+  padding: 4px 8px;
+  border: 1px solid var(--battle-bronze);
+  border-radius: 4px;
+  background: #24342d;
+  color: #f1e5cd;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+#nb-opening .nc-unit-chip[data-role="ENEMY"] {
+  background: #3e2f34;
+  border-color: #947887;
+}
+#nb-opening .nc-unit-chip[aria-pressed="true"] {
+  background: #483a26;
+  border-color: #ddbe83;
+  color: #fff0cd;
 }
 #nb-opening .nc-compat-select {
   font-size: 0.72rem;
   color: var(--battle-muted);
 }
-@media (max-height: 620px) {
-  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-art {
-    min-height: 9.25rem;
+
+/* Narrow (320px) and short (568px) mobile portrait responsiveness */
+@media (max-width: 359px) {
+  #nb-opening main[data-live-battle] {
+    padding: 4px 6px 5px;
+    gap: 4px;
   }
-  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-sheet[data-battle-target-sheet="true"] {
-    height: clamp(12rem, 36dvh, 13.5rem);
+  #nb-opening [data-live-battle] .nc-boss-hud {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 6px;
+    padding: 5px 7px;
+  }
+  #nb-opening [data-live-battle] .nc-boss-portrait {
+    width: 40px;
+    height: 40px;
+  }
+  #nb-opening [data-live-battle] .nc-boss-bar > b {
+    width: 3rem;
+    font-size: 0.66rem;
+  }
+  #nb-opening [data-live-battle] .nc-boss-bar > em {
+    min-width: 3.8rem;
+    font-size: 0.66rem;
+  }
+  #nb-opening [data-live-battle] .nc-party-unit {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 4px;
+    padding: 3px 4px;
+  }
+  #nb-opening [data-live-battle] .nc-party-unit-face {
+    width: 24px;
+    height: 28px;
+  }
+  #nb-opening [data-live-battle] .nc-party-unit-info > strong {
+    font-size: 0.68rem;
+  }
+  #nb-opening [data-live-battle] .nc-party-meter {
+    gap: 2px;
+    font-size: 0.6rem;
+  }
+  #nb-opening [data-live-battle] .nc-party-meter > b {
+    width: 1rem;
+    font-size: 0.56rem;
+  }
+  #nb-opening [data-live-battle] .nc-party-meter > em {
+    font-size: 0.58rem;
+  }
+  #nb-opening [data-live-battle] .nc-omen-gauge {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+  #nb-opening [data-live-battle] .nc-omen-title {
+    font-size: 0.82rem;
+  }
+  #nb-opening [data-live-battle] .nc-omen-hint {
+    font-size: 0.68rem;
+  }
+}
+@media (max-height: 620px) {
+  #nb-opening .nc-battle-header {
+    padding: calc(var(--nc-safe-top) + 1px) 8px 1px;
+  }
+  #nb-opening .nc-battle-header h1 {
+    font-size: 1rem;
+  }
+  #nb-opening main[data-live-battle] {
+    gap: 3px;
+    padding: 3px 6px 4px;
+  }
+  #nb-opening [data-live-battle] .nb-order ol li {
+    min-height: 38px;
+  }
+  #nb-opening [data-live-battle] .nc-battle-field-wrap {
+    min-height: 98px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-field-wrap {
+    min-height: 196px;
+  }
+  #nb-opening [data-live-battle] .nc-boss-hud {
+    padding: 4px 7px;
+  }
+  #nb-opening [data-live-battle] .nc-party-hud {
+    gap: 2px;
+  }
+  #nb-opening [data-live-battle] .nc-party-grid {
+    gap: 3px;
+  }
+  #nb-opening [data-live-battle] .nc-party-unit {
+    min-height: 44px;
+    padding: 2px 4px;
+  }
+  #nb-opening [data-live-battle] .nc-omen-gauge {
+    padding: 4px 7px;
+    gap: 3px;
+  }
+  #nb-opening [data-live-battle] .nc-omen-gauge .nc-break-gauge-bar {
+    height: 11px;
   }
 }
 

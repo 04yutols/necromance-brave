@@ -16,7 +16,7 @@ import {
   resolveBattleBackgroundByAreaId,
   resolveBattleBackgroundByEncounterId,
 } from '../src/necromance/BattleEnvCatalog.js';
-import { battleArtwork, battleGround } from '../src/necromance/BattleArtwork.js';
+import { battleArtwork, battleEnemyHud, battleGround, battlePartyHud } from '../src/necromance/BattleArtwork.js';
 import { tacticalBattle } from '../src/necromance/TacticalBattle.js';
 import { BattlePlayback } from '../src/necromance/BattlePlayback.js';
 import { openingDistrictBoard } from '../src/necromance/components/OpeningDistrictBoard.js';
@@ -89,11 +89,18 @@ test('all 14 area battle backgrounds and 3 effect assets resolve and render in b
   const save = buildBattleSave(true);
   const artHtml = battleArtwork(save, id => id, true);
   expect(artHtml).toContain('data-battle-effect="floor-mark"');
-  expect(artHtml).toContain('data-enemy-break-small');
-  expect(artHtml).toContain('data-break-phase="charging"');
-  expect(artHtml).toContain('data-break-remaining="65"');
-  expect(artHtml).toContain('data-break-pct="65"');
-  expect(artHtml).toContain('aria-label="敵HP下のブレイクゲージ"');
+  expect(artHtml).not.toContain('data-enemy-break-small');
+  const enemy = save.combat!.participants.find(p => p.role === 'ENEMY')!;
+  const enemyHudHtml = battleEnemyHud(save, enemy, '番獣', true);
+  expect(enemyHudHtml).toContain('data-enemy-break-small');
+  expect(enemyHudHtml).toContain('data-break-phase="charging"');
+  expect(enemyHudHtml).toContain('data-break-remaining="65"');
+  expect(enemyHudHtml).toContain('data-break-pct="65"');
+  expect(enemyHudHtml).toContain('aria-label="敵HP下のブレイクゲージ"');
+  const allies = save.combat!.participants.filter(p => p.role !== 'ENEMY');
+  const partyHudHtml = battlePartyHud(save, allies, () => '主人公');
+  expect(partyHudHtml).toContain('data-party-hud');
+  expect(partyHudHtml).toContain('味方 <strong>1体</strong>');
 
   // Verify sealed door effect renders on sealed boss tile of district board
   const board = getNecromanceOpeningBoard(save)!;
@@ -186,30 +193,66 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     await expect(page.locator('[data-battle-bg="COLLAPSED_ROAD"] .nc-battle-bg-img')).toBeVisible();
     await expect(page.locator('[data-battle-effect="floor-mark"]')).toBeVisible();
     await expect(page.locator('[data-command="NRA_HERO_DEFEND"]')).toHaveCount(0);
+    await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeVisible();
+    await expect(page.locator('.nc-battle-actions [data-battle-panel="skills"]')).toBeVisible();
     await expect(page.locator('[data-hero-sp-readout]')).toBeVisible();
+
+    // Sample-aligned vertical order: Turn Order -> Battlefield -> Enemy HUD -> Party HUD -> Omen Gauge -> Action Label -> Action Buttons
+    const boxes = await page.locator('[data-live-battle]').evaluate(root => {
+      const topOf = (sel: string) => root.querySelector(sel)!.getBoundingClientRect();
+      return {
+        order: topOf('.nb-order'),
+        field: topOf('.nc-battle-art'),
+        enemyHud: topOf('[data-enemy-hud]'),
+        partyHud: topOf('[data-party-hud]'),
+        omen: topOf('[data-omen-panel]'),
+        decision: topOf('.nc-battle-decision'),
+        actions: topOf('.nc-battle-actions'),
+      };
+    });
+    expect(boxes.order.bottom).toBeLessThanOrEqual(boxes.field.top + 2);
+    expect(boxes.field.bottom).toBeLessThanOrEqual(boxes.enemyHud.top + 2);
+    expect(boxes.enemyHud.bottom).toBeLessThanOrEqual(boxes.partyHud.top + 2);
+    expect(boxes.partyHud.bottom).toBeLessThanOrEqual(boxes.omen.top + 2);
+    expect(boxes.omen.bottom).toBeLessThanOrEqual(boxes.decision.top + 2);
+    expect(boxes.decision.bottom).toBeLessThanOrEqual(boxes.actions.top + 2);
+
     const layout05 = await visibleLayout(page);
     expect(layout05.minWidth).toBeGreaterThanOrEqual(44);
     expect(layout05.minHeight).toBeGreaterThanOrEqual(44);
     expect(await page.locator('.nc-battle').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`05-battle-${width}x${height}.png`), animations: 'disabled' });
 
-    // 05a Battle skills sheet
-    await page.locator('[data-battle-panel="skills"]').click();
+    // 05a Battle skills sheet (overlays battlefield while HUD/omen/actions stay below)
+    await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
     await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
+    await expect(page.locator('[data-enemy-hud]')).toBeVisible();
+    await expect(page.locator('[data-party-hud]')).toBeVisible();
+    await expect(page.locator('[data-omen-panel]')).toBeVisible();
+    await expect(page.locator('.nc-battle-actions [data-battle-close]')).toHaveText('閉じる');
     await page.screenshot({ path: info.outputPath(`05a-skills-${width}x${height}.png`), animations: 'disabled' });
     const layout05a = await visibleLayout(page);
     expect(layout05a.minWidth).toBeGreaterThanOrEqual(44);
     expect(layout05a.minHeight).toBeGreaterThanOrEqual(44);
 
-    // Select a skill via the new list button
-    await page.locator('[data-battle-select-skill="NRA_HERO_ATTACK"]').click();
-    await expect(page.locator('[data-skill-detail-box="NRA_HERO_ATTACK"]')).toBeVisible();
+    // Select a skill via the list button -> opens target/confirm step with SP after preview & Back/Cast buttons
+    await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
+    await expect(page.locator('[data-battle-target-sheet="true"]')).toBeVisible();
+    await expect(page.locator('[data-skill-detail-box="NRA_BIND"]')).toBeVisible();
+    await expect(page.locator('[data-sp-after-preview]')).toContainText('使用後 SP');
+    await expect(page.locator('[data-battle-skill-back]')).toHaveText('戻る');
+    await expect(page.locator('.nc-battle-actions [data-command="NRA_BIND"]')).toBeEnabled();
 
-    // Peripheral 06 Unit detail sheet via tapping the protagonist status plate
+    // Return from target step to skill list, then close to battle
+    await page.locator('[data-battle-skill-back]').click();
+    await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
+
+    // Peripheral 06 Unit detail sheet via tapping the protagonist party card
     await page.locator('[data-battle-close]').click();
-    await page.locator('[data-status-role="PROTAGONIST"]').click();
+    await page.locator('[data-party-hud] [data-status-role="PROTAGONIST"]').click();
     await expect(page.locator('[data-battle-detail="status"]')).toBeVisible();
     await expect(page.locator('[data-unit-detail-role="PROTAGONIST"]')).toBeVisible();
+    await expect(page.locator('.nc-battle-actions [data-battle-close]')).toHaveText('戦闘に戻る');
     await page.locator('.nc-unit-chip[data-role="ENEMY"]').click();
     await expect(page.locator('[data-unit-detail-role="ENEMY"]')).toBeVisible();
     await page.screenshot({ path: info.outputPath(`06-unit-detail-${width}x${height}.png`), animations: 'disabled' });
@@ -255,10 +298,10 @@ test('peripheral 05 target selection cards and SP after preview work in real all
   await expect(page.locator('[data-live-battle]')).toBeVisible();
   await expect(page.locator('.nc-arena-allies .nb-unit')).toHaveCount(2);
 
-  // Open target selection for NRA_HERO_GUARD
-  const multiTargetBtn = page.locator('[data-battle-target-skill="NRA_HERO_GUARD"]');
-  await expect(multiTargetBtn).toBeVisible();
-  await multiTargetBtn.click();
+  // Open skills sheet and select NRA_HERO_GUARD -> target selection cards
+  await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
+  await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
+  await page.locator('[data-battle-select-skill="NRA_HERO_GUARD"]').click();
 
   await expect(page.locator('[data-battle-target-sheet="true"]')).toBeVisible();
   await expect(page.locator('[data-target-picker-cards] .nc-target-card')).toHaveCount(2);
@@ -268,7 +311,7 @@ test('peripheral 05 target selection cards and SP after preview work in real all
   await page.locator(`[data-battle-choose-target="${allyId}"]`).click();
   await expect(page.locator(`[data-battle-choose-target="${allyId}"]`)).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator(`[data-art-actor="${allyId}"]`)).toHaveAttribute('data-battle-targeted', '');
-  await expect(page.locator('.nc-battle-sheet footer button[data-command="NRA_HERO_GUARD"]')).toBeEnabled();
+  await expect(page.locator('.nc-battle-actions button[data-command="NRA_HERO_GUARD"]')).toBeEnabled();
   await page.screenshot({ path: info.outputPath('05-target-select-390x844.png'), animations: 'disabled' });
 
   const layoutTarget = await visibleLayout(page);
@@ -277,3 +320,123 @@ test('peripheral 05 target selection cards and SP after preview work in real all
 
   expect(errors).toEqual([]);
 });
+
+for (const [width, height] of [[390, 844], [320, 568]] as const) {
+  test(`4-ally boss break omen battle matches sample layout at ${width}x${height}`, async ({ page }, info) => {
+    const errors: string[] = [];
+    page.on('pageerror', err => errors.push(err.message));
+    await page.setViewportSize({ width, height });
+    await page.goto('/necromance-opening.html');
+
+    const save = buildBattleSave(true);
+    const combat = save.combat!;
+    const allyTemplates = [
+      { id: 'U_ALLY_1', name: '骨背負い', speciesId: 'NRS_SKELETON', hp: 180, maxHp: 210, sp: 24, maxSp: 40 },
+      { id: 'U_ALLY_2', name: '布の亡霊', speciesId: 'NRS_WISP', hp: 132, maxHp: 160, sp: 36, maxSp: 48 },
+      { id: 'U_ALLY_3', name: '兜蜘蛛', speciesId: 'NRS_ARMOR', hp: 145, maxHp: 190, sp: 18, maxSp: 35 },
+    ];
+    for (let i = 0; i < allyTemplates.length; i++) {
+      const t = allyTemplates[i];
+      save.actors.undeadById[t.id] = {
+        id: t.id,
+        name: t.name,
+        coreId: 'WARD',
+        origin: {
+          speciesId: t.speciesId,
+          encounterId: combat.encounterId,
+          depth: 1,
+          acquiredAtCommand: 'TEST_SEED',
+        },
+        growth: { level: 2, xp: 0 },
+        dispersedExpeditionId: null,
+        policy: 'ASSAULT',
+      };
+      save.ownership.ownedIds.push(t.id);
+      save.ownership.deployedIds.push(t.id);
+      save.inventory.resourcesByOwner[t.id] = { hp: t.hp, sp: t.sp };
+      combat.participants.push({
+        id: t.id,
+        role: 'UNDEAD',
+        stats: {
+          maxHp: t.maxHp,
+          maxSp: t.maxSp,
+          atk: 26,
+          def: 16,
+          mag: 20,
+          res: 14,
+          agi: 14 - i,
+          hit: 95,
+          eva: 5,
+          crit: 8,
+        },
+        nextAt: combat.count + 4 + i * 2,
+        tieKey: 10 + i,
+      });
+      combat.control!.policies[t.id] = 'ASSAULT';
+    }
+    combat.definition = { ...combat.definition, rank: 'ELITE' };
+    if (save.story?.encounters[combat.encounterId]) {
+      save.story.encounters[combat.encounterId] = {
+        ...save.story.encounters[combat.encounterId],
+        definitionId: 'NBO_ENCOUNTER_GUARDIAN',
+      };
+    }
+    combat.control!.enemyIntent = {
+      kind: 'HEAVY',
+      targetId: save.identity.protagonistId,
+      resolveAt: combat.count + 18,
+      breakGauge: 35,
+      breakThreshold: 100,
+      broken: false,
+    };
+
+    const playback = new BattlePlayback();
+    const view = tacticalBattle(save, { battlePanel: 'actions' }, false, playback, true);
+    await page.evaluate(({ where, count, html }) => {
+      const root = document.getElementById('nb-opening')!;
+      root.innerHTML = `<header class="nb-frame-header nc-battle-header">
+        <div class="nc-battle-header-title"><small>${where}</small><h1 tabindex="-1">戦闘</h1></div>
+        <span data-count="${count}" hidden></span>
+        <button type="button" class="nc-session-button" data-session-settings>中断・設定</button>
+      </header><div data-opening-stage class="nb-zero-stage-container">${html}</div><footer class="nb-frame-footer"></footer>`;
+    }, { where: view.where, count: view.count, html: view.html });
+
+    await expect(page.locator('[data-live-battle]')).toBeVisible();
+    await expect(page.locator('[data-party-hud] .nc-party-unit')).toHaveCount(4);
+    await expect(page.locator('[data-party-hud] .nc-party-label')).toContainText('味方 4体');
+    await expect(page.locator('[data-enemy-hud] .nc-boss-name small')).toHaveText('BOSS');
+    await expect(page.locator('[data-enemy-hud] [data-enemy-break-small]')).toHaveAttribute('data-break-remaining', '65');
+    await expect(page.locator('[data-omen-panel]')).toHaveAttribute('data-omen-phase', 'charging');
+    await expect(page.locator('[data-omen-panel] [data-break-gauge-remaining="65"]')).toBeVisible();
+    await expect(page.locator('[data-command="NRA_HERO_DEFEND"]')).toHaveCount(0);
+    await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeVisible();
+    await expect(page.locator('.nc-battle-actions [data-battle-panel="skills"]')).toBeVisible();
+
+    const boxes = await page.locator('[data-live-battle]').evaluate(root => {
+      const r = (sel: string) => root.querySelector(sel)!.getBoundingClientRect();
+      return {
+        order: r('.nb-order'),
+        field: r('.nc-battle-art'),
+        enemyHud: r('[data-enemy-hud]'),
+        partyHud: r('[data-party-hud]'),
+        omen: r('[data-omen-panel]'),
+        decision: r('.nc-battle-decision'),
+        actions: r('.nc-battle-actions'),
+      };
+    });
+    expect(boxes.order.bottom).toBeLessThanOrEqual(boxes.field.top + 2);
+    expect(boxes.field.bottom).toBeLessThanOrEqual(boxes.enemyHud.top + 2);
+    expect(boxes.enemyHud.bottom).toBeLessThanOrEqual(boxes.partyHud.top + 2);
+    expect(boxes.partyHud.bottom).toBeLessThanOrEqual(boxes.omen.top + 2);
+    expect(boxes.omen.bottom).toBeLessThanOrEqual(boxes.decision.top + 2);
+    expect(boxes.decision.bottom).toBeLessThanOrEqual(boxes.actions.top + 2);
+    expect(await page.locator('.nc-battle').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+    const layout = await visibleLayout(page);
+    expect(layout.minWidth).toBeGreaterThanOrEqual(44);
+    expect(layout.minHeight).toBeGreaterThanOrEqual(44);
+
+    await page.screenshot({ path: info.outputPath(`boss-4ally-omen-${width}x${height}.png`), animations: 'disabled' });
+    expect(errors).toEqual([]);
+  });
+}

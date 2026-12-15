@@ -60,12 +60,23 @@ export async function routeCommitSelector(page: Page, id: string) {
 export const route = async (page: Page, id: string) => commit(page, await routeCommitSelector(page, id));
 export async function battleCommandSelector(page: Page, id: string, targetId: string) {
   const command = `[data-command="${id}"]`;
-  await expect(page.locator(`${command}, [data-battle-target-skill="${id}"]`)).toBeVisible();
+  if (await page.locator(command).count()) {
+    await expect(page.locator(command)).toBeVisible();
+    return command;
+  }
   const picker = page.locator(`[data-battle-target-skill="${id}"]`);
   if (await picker.count()) {
     await picker.click();
-    await select(page,'技の対象').selectOption(targetId);
+    const targetCard = page.locator(`[data-battle-choose-target="${targetId}"]`);
+    if (await targetCard.count()) await targetCard.click();
+    else await select(page,'技の対象').selectOption(targetId);
+    return command;
   }
+  await page.locator('[data-battle-panel="skills"]').click();
+  await page.locator(`[data-battle-select-skill="${id}"]`).click();
+  const targetCard = page.locator(`[data-battle-choose-target="${targetId}"]`);
+  if (await targetCard.count()) await targetCard.click();
+  await expect(page.locator(command)).toBeVisible();
   return command;
 }
 export const facilityView = (page: Page) => page.locator('main[data-prep-view]');
