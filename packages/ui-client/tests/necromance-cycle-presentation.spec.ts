@@ -38,18 +38,19 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   await page.locator('[data-route-choice="NBO_ENCOUNTER_FIRST"]').click();await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');
   await expect(page.locator('[data-hero-sword-ready]')).toBeVisible();await expect(page.locator('[data-art-role="PROTAGONIST"]')).toHaveCount(1);await expect(page.locator('.nb-hero-sword')).toHaveCount(1);
   const before=await stored(page);await expect(page.locator('[data-intent]')).toHaveCount(0);await insideViewport(page,page.locator('.nc-battle-decision'));await insideViewport(page,page.locator('.nb-order'));await insideViewport(page,page.locator('.nc-battle-art'));
-  for(const id of ['NRA_BIND','NRA_HERO_ATTACK']){await insideViewport(page,page.locator('[data-command="'+id+'"]'));await expect(page.locator('[data-command="'+id+'"]')).toBeEnabled();}
+  for(const selector of ['[data-command="NRA_HERO_ATTACK"]','.nc-battle-actions [data-battle-panel="skills"]']){await insideViewport(page,page.locator(selector));await expect(page.locator(selector)).toBeEnabled();}
   const geometry=await page.locator('.nc-battle-art').evaluate(el=>{const box=el.getBoundingClientRect(),actors=[...el.querySelectorAll('.nb-silhouette')].map(e=>e.getBoundingClientRect());return {width:box.width,height:box.height,actorHeights:actors.map(r=>r.height),within:actors.every(r=>r.top>=box.top&&r.bottom<=box.bottom),canvasWidth:el.querySelector('canvas')!.width};});
-  expect(geometry.within).toBe(true);expect(Math.min(...geometry.actorHeights)).toBeGreaterThanOrEqual(72);expect(geometry.canvasWidth).toBeGreaterThan(200);
-  expect(Math.max(...geometry.actorHeights)).toBeLessThanOrEqual(240);
-  expect(geometry.width).toBeGreaterThanOrEqual(width-2);
-  expect(geometry.height).toBeGreaterThanOrEqual(height*.38);
+  expect(geometry.within).toBe(true);expect(Math.min(...geometry.actorHeights)).toBeGreaterThanOrEqual(52);expect(geometry.canvasWidth).toBeGreaterThan(200);
+  expect(Math.max(...geometry.actorHeights)).toBeLessThanOrEqual(geometry.height);
+  expect(geometry.width).toBeGreaterThanOrEqual(width-24);
+  expect(geometry.height).toBeGreaterThanOrEqual(height<=600?96:Math.round(height*.20));
   await expect(page.locator('.nc-battle-header')).toContainText('王都の入口');
   await expect(page.locator('[data-world-tick], .nb-res-pill, [data-command="retreat"]')).toHaveCount(0);
   await page.screenshot({path:info.outputPath('battle.png')});
-  await page.locator('[data-battle-panel="skills"]').click();
-  await page.getByRole('combobox',{name:'効果を読む技'}).selectOption('NRA_HERO_ATTACK');
-  await expect(page.locator('.nc-battle-sheet')).toContainText('主人公が手にした武器');
+  await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
+  await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
+  await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
+  await expect(page.locator('[data-skill-detail-box="NRA_BIND"]')).toBeVisible();
   expect(await stored(page)).toBe(before);
   const accessibility=await visibleLayout(page);expect(accessibility.controlsReachable).toBeGreaterThan(5);await page.reload();expect(await stored(page)).toBe(before);expect(errors).toEqual([]);
   await proof(page,info,'VISIBLE_NEW_SAVE_SCENE_LAYOUT_AND_EXISTING_PIXEL_MATERIALS_NOT_HUMAN_REVIEW',{width,height,header,geometry,accessibility,errors});

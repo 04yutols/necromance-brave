@@ -1,6 +1,7 @@
 import { NecromanceSupplyRules, getRegisteredRegionArea, isRegisteredDefinitionAreaId } from '@necromance/cardinal-engine';
 import { uiEscape as esc } from '../../UIPrimitives.js';
 import { MIST_CLOUD_URL } from '../art/mistCloudData.js';
+import { adoptedBattleEffectByKey } from '../BattleEnvCatalog.js';
 import { isVisitedBoardTile, planDistrictAutoWalk, previewDistrictRoute } from './OpeningDistrictAutoWalk.js';
 import type { DistrictAutoWalkView, DistrictBoard, DistrictBoardTile } from './OpeningDistrictAutoWalk.js';
 
@@ -339,12 +340,17 @@ function bossDoorSvg(stage: SealStage): string {
     ? '<path class="nc-boss-arch-crack" d="M16 14 L24 20 L21 26 M124 16 L116 22 L120 29"/>'
     : '';
 
+  const adoptedSealedDoor = stage === 'sealed' || stage === 'shut' || stage === 'unsealing'
+    ? `<image class="nc-boss-door-adopted" data-battle-effect="sealed-door" href="${adoptedBattleEffectByKey('sealedDoor').url}" x="24" y="21" width="92" height="47" preserveAspectRatio="xMidYMid slice"${stage === 'unsealing' ? ' opacity="0.62"' : ''}/>`
+    : '';
+
   return `<svg class="nc-boss-door" data-door-stage="${stage}" viewBox="0 0 140 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true">` +
     // Monolithic obsidian door arch frame
     '<path class="nc-boss-arch" d="M4 69 V16 L16 6 H51 L58 1.5 H82 L89 6 H124 L136 16 V69 H116 V21 H24 V69 Z"/>' +
     '<path class="nc-boss-arch-line" d="M9 68 V17.5 L18.5 9.5 H52.5 L59 5 H81 L87.5 9.5 H121.5 L131 17.5 V68"/>' +
     archCracks +
     doorLeaves +
+    adoptedSealedDoor +
     abyssEyes +
     (showChains ? chainsAndWedge : '') +
     // Full unclipped skull crest mounted prominently in the pediment above the lintel

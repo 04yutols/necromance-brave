@@ -84,7 +84,8 @@ test('the main story awakens the form, which survives battle reload and can be d
   const formRules = NecromanceRules.snapshot().tuning.form;
   const guardCost = NecromanceRules.ability('NRA_DEMON_GUARD').spCost;
   const cost = formRules.activationSp + guardCost;
-  await expect(page.locator('[data-command="NRA_DEMON_GUARD"], [data-battle-target-skill="NRA_DEMON_GUARD"]')).toContainText(cost + ' SP');
+  await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
+  await expect(page.locator('[data-battle-select-skill="NRA_DEMON_GUARD"]')).toContainText(`SP ${cost}`);
   await act('NRA_DEMON_GUARD', hero);
   const activeRaw = await raw(page);
   const active = JSON.parse(activeRaw) as typeof checkpoint;

@@ -106,11 +106,14 @@ for (const depth of [96, 100]) {
     if (depth === 100 && !baseline) {
       await expect(page.locator('[data-monarch-layout]')).toBeVisible();
       await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeInViewport({ratio:.98});
-      for (const id of ['NRA_HERO_ATTACK', 'NRA_HERO_DEFEND', 'NRA_BIND', 'NRA_HERO_GUARD', 'NRA_HERO_BREAK', 'NRA_WEAPON_APPLICATION']) {
-        const control = page.locator(`[data-command="${id}"], [data-battle-target-skill="${id}"]`);
+      await expect(page.locator('.nc-battle-actions [data-battle-panel="skills"]')).toBeInViewport({ratio:.98});
+      await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
+      for (const id of ['NRA_HERO_DEFEND', 'NRA_BIND', 'NRA_HERO_GUARD', 'NRA_HERO_BREAK', 'NRA_WEAPON_APPLICATION']) {
+        const control = page.locator(`[data-battle-select-skill="${id}"]`);
         await control.scrollIntoViewIfNeeded();
         await expect(control).toBeInViewport({ ratio: .98 });
       }
+      await page.locator('[data-battle-close]').click();
       await page.screenshot({ path: info.outputPath('monarch-320x568.png') });
     }
     for (const command of script) {

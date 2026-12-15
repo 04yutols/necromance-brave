@@ -285,7 +285,11 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
   const sessionButton = `<button type="button" class="nc-session-button" data-session-settings aria-haspopup="dialog">${save?.world?.manualPause
     ? '中断中' : save?.world ? '中断・設定' : '表示設定'}</button>`;
   if (battle) return `<header class="nb-frame-header nc-battle-header">
-    <h1 tabindex="-1">${esc(battle.where)}</h1><span data-count="${battle.count}" hidden></span>${sessionButton}
+    <div class="nc-battle-header-title">
+      <small>${esc(battle.where)}</small>
+      <h1 tabindex="-1">戦闘</h1>
+    </div>
+    <span data-count="${battle.count}" hidden></span>${sessionButton}
   </header><div data-opening-stage class="nb-zero-stage-container">${stage}</div><footer class="nb-frame-footer"></footer>`;
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
@@ -439,12 +443,13 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
 }
 
 function paintBattleTarget(id: string, candidates: readonly string[]) {
+  const sheetCoversArena = Boolean(root.querySelector('[data-live-battle][data-battle-sheet-open="true"] [data-battle-sheet-host] .nc-battle-sheet'));
   root.querySelectorAll<HTMLElement>('[data-art-actor]').forEach(actor => {
     const selected = Boolean(id) && actor.dataset.artActor === id;
     actor.toggleAttribute('data-battle-targeted', selected);
     const marker = actor.querySelector<HTMLButtonElement>('[data-arena-target]');
     if (!marker) return;
-    marker.hidden = !candidates.includes(actor.dataset.artActor!);
+    marker.hidden = sheetCoversArena || !candidates.includes(actor.dataset.artActor!);
     marker.setAttribute('aria-pressed', String(selected));
   });
 }
@@ -452,22 +457,24 @@ function paintBattleTarget(id: string, candidates: readonly string[]) {
 function refreshBattleControls(focusSelector?: string, resetScroll = false) {
   const battle = root.querySelector<HTMLElement>('[data-live-battle]');
   const controls = battle?.querySelector<HTMLElement>('[data-battle-inputs]');
+  const sheetHost = battle?.querySelector<HTMLElement>('[data-battle-sheet-host]');
   if (!save || !battle || !controls) return;
-  const oldScroll = controls.querySelector('.nc-battle-sheet-body')?.scrollTop ?? 0;
+  const oldScroll = (sheetHost ?? controls).querySelector('.nc-battle-sheet-body')?.scrollTop ?? 0;
   const view = tacticalBattle(save, battleChoices, resumed, playback, true);
   commands = view.commands;
   const order = battle.querySelector<HTMLElement>('.nb-order');
   if (order) order.outerHTML = view.timelineHtml;
+  if (sheetHost) sheetHost.innerHTML = view.sheetHtml;
   controls.innerHTML = view.controlsHtml;
   battle.dataset.battleSheetOpen = String(view.sheetOpen);
   paintBattleTarget(view.highlightedTarget, view.targetCandidates);
-  const body = controls.querySelector('.nc-battle-sheet-body');
+  const body = (sheetHost ?? controls).querySelector('.nc-battle-sheet-body');
   if (body && !resetScroll) body.scrollTop = oldScroll;
   if (resetScroll) {
     const stage = battle.closest('[data-opening-stage]');
     if (stage) stage.scrollTop = 0;
   }
-  if (focusSelector) controls.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+  if (focusSelector) battle.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
 }
 
 function closeBattleControls() {
@@ -1225,7 +1232,17 @@ root.addEventListener('click', event => {
     }
   }
   const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
-  if (!target || target.disabled || finishingHit) return;
+  if (!target) {
+    const inspectNode = rawHit?.closest<HTMLElement>('[data-battle-inspect-actor]');
+    if (inspectNode?.dataset.battleInspectActor && battleActive() && !detailSheet?.getElement().open && !finishingHit) {
+      if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = '[data-battle-panel="status"]';
+      battleChoices.battleStatus = inspectNode.dataset.battleInspectActor;
+      battleChoices.battlePanel = 'status';
+      refreshBattleControls('.nc-battle-sheet h2', true);
+    }
+    return;
+  }
+  if (target.disabled || finishingHit) return;
   if ('resetSave' in target.dataset && (!detailSheet || detailSheet.getElement().contains(target))) {
     void resetSave();
     return;
@@ -1657,10 +1674,15 @@ root.addEventListener('click', event => {
     if (operation) void commit(operation);
     return;
   }
+  if ('battleClose' in target.dataset && battleActive()) {
+    closeBattleControls();
+    return;
+  }
   if (target.dataset.battlePanel && battleActive()) {
     const { battlePanel } = target.dataset;
     const selector = `[data-battle-panel="${CSS.escape(battlePanel)}"]`;
     if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = selector;
+    delete battleChoices.battleSkillPicked;
     battleChoices.battlePanel = battlePanel;
     refreshBattleControls(battlePanel === 'actions' ? battleControlOpener || '[data-battle-panel="skills"]' : '.nc-battle-sheet h2', true);
     return;
@@ -1673,15 +1695,39 @@ root.addEventListener('click', event => {
     }
     return;
   }
-  if (target.dataset.battleTargetSkill && battleActive()) {
-    battleChoices.battleSkill = target.dataset.battleTargetSkill;
+  if (target.dataset.battleSelectSkill && battleActive()) {
+    battleChoices.battleSkill = target.dataset.battleSelectSkill;
+    battleChoices.battleSkillPicked = '1';
     battleChoices.battlePanel = 'skills';
-    battleControlOpener = `[data-battle-target-skill="${CSS.escape(battleChoices.battleSkill)}"]`;
     refreshBattleControls('.nc-battle-sheet h2', true);
     return;
   }
-  if ('battleClose' in target.dataset && battleActive()) {
-    closeBattleControls();
+  if ('battleSkillBack' in target.dataset && battleActive()) {
+    delete battleChoices.battleSkillPicked;
+    battleChoices.battlePanel = 'skills';
+    refreshBattleControls('.nc-battle-sheet h2', true);
+    return;
+  }
+  if (target.dataset.battleChooseTarget && target.dataset.battleTargetKey && battleActive()) {
+    battleChoices[target.dataset.battleTargetKey] = target.dataset.battleChooseTarget;
+    refreshBattleControls();
+    return;
+  }
+  if (target.dataset.battleInspectActor && battleActive()) {
+    const alreadyStatus = battleChoices.battlePanel === 'status';
+    if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = '[data-battle-panel="status"]';
+    delete battleChoices.battleSkillPicked;
+    battleChoices.battleStatus = target.dataset.battleInspectActor;
+    battleChoices.battlePanel = 'status';
+    refreshBattleControls(alreadyStatus ? undefined : '.nc-battle-sheet h2', !alreadyStatus);
+    return;
+  }
+  if (target.dataset.battleTargetSkill && battleActive()) {
+    battleChoices.battleSkill = target.dataset.battleTargetSkill;
+    battleChoices.battleSkillPicked = '1';
+    battleChoices.battlePanel = 'skills';
+    battleControlOpener = `[data-battle-target-skill="${CSS.escape(battleChoices.battleSkill)}"]`;
+    refreshBattleControls('.nc-battle-sheet h2', true);
     return;
   }
 });
