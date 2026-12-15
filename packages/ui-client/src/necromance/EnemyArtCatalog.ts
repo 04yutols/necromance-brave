@@ -4,10 +4,19 @@ import {
   type AdoptedCapitalBossArtKey,
   type AdoptedEnemyArtAsset,
   type AdoptedEnemyArtKey,
+  type AdoptedHeroArtKey,
   type AdoptedNormalEnemyArtKey,
+  type AdoptedRtrBossArtKey,
 } from './art/adoptedEnemyArtData.js';
 
-export type { AdoptedCapitalBossArtKey, AdoptedEnemyArtAsset, AdoptedEnemyArtKey, AdoptedNormalEnemyArtKey };
+export type {
+  AdoptedCapitalBossArtKey,
+  AdoptedEnemyArtAsset,
+  AdoptedEnemyArtKey,
+  AdoptedHeroArtKey,
+  AdoptedNormalEnemyArtKey,
+  AdoptedRtrBossArtKey,
+};
 
 export const CAPITAL_BOSS_ART_BY_ENCOUNTER_ID: Readonly<Record<string, AdoptedCapitalBossArtKey>> = {
   NBO_ENCOUNTER_GUARDIAN: '01E',
@@ -18,6 +27,18 @@ export const CAPITAL_BOSS_ART_BY_ENCOUNTER_ID: Readonly<Record<string, AdoptedCa
   ENC_OSSUARY_BOSS: '06E',
   ENC_EXECUTION_HALL_BOSS: '07C',
 };
+
+export const RTR_BOSS_ART_BY_ENCOUNTER_ID: Readonly<Record<string, AdoptedRtrBossArtKey>> = {
+  ENC_RTR01_BOSS: 'rtr01-B',
+  ENC_RTR02_BOSS: 'rtr02-A',
+  ENC_RTR03_BOSS: 'rtr03-B',
+  ENC_RTR04_BOSS: 'rtr04-D',
+  ENC_RTR05_BOSS: 'rtr05-E',
+  ENC_RTR06_BOSS: 'rtr06-A',
+  ENC_RTR07_BOSS: 'rtr07-02',
+};
+
+export const HERO_ART_KEY: AdoptedHeroArtKey = 'hero-04';
 
 export const NORMAL_ENEMY_ART_BY_SPECIES_ID: Readonly<Record<string, AdoptedNormalEnemyArtKey>> = {
   NRS_SHELL: 'shell',
@@ -36,6 +57,14 @@ const FACE_POSITION_BY_KEY: Readonly<Record<AdoptedEnemyArtKey, string>> = {
   '05A': '50% 34%',
   '06E': '50% 34%',
   '07C': '48% 46%',
+  'rtr01-B': '57% 19%',
+  'rtr02-A': '45% 74%',
+  'rtr03-B': '50% 15%',
+  'rtr04-D': '52% 14%',
+  'rtr05-E': '50% 30%',
+  'rtr06-A': '55% 58%',
+  'rtr07-02': '54% 15%',
+  'hero-04': '40% 24%',
   shell: '30% 58%',
   wisp: '50% 36%',
   wolf: '28% 46%',
@@ -52,6 +81,10 @@ export function adoptedArtFacePosition(key: AdoptedEnemyArtKey): string {
   return FACE_POSITION_BY_KEY[key];
 }
 
+export function resolveAdoptedArtForProtagonist(): AdoptedEnemyArtAsset {
+  return adoptedEnemyArtData[HERO_ART_KEY];
+}
+
 export function resolveAdoptedArtForSpecies(speciesId?: string | null): AdoptedEnemyArtAsset | undefined {
   if (!speciesId) return undefined;
   const key = NORMAL_ENEMY_ART_BY_SPECIES_ID[speciesId];
@@ -64,7 +97,7 @@ export function resolveAdoptedArtForEncounter(
   enemyId?: string | null,
 ): AdoptedEnemyArtAsset | undefined {
   if (definitionId) {
-    const bossKey = CAPITAL_BOSS_ART_BY_ENCOUNTER_ID[definitionId];
+    const bossKey = CAPITAL_BOSS_ART_BY_ENCOUNTER_ID[definitionId] ?? RTR_BOSS_ART_BY_ENCOUNTER_ID[definitionId];
     if (bossKey) return adoptedEnemyArtData[bossKey];
   }
   if (enemyId === 'NRE_ABYSSAL_EXECUTIONER') {
@@ -79,6 +112,9 @@ export function resolveAdoptedArtForBattleActor(
 ): AdoptedEnemyArtAsset | undefined {
   const battle = save.combat;
   if (!battle) return undefined;
+  if (actor.role === 'PROTAGONIST') {
+    return resolveAdoptedArtForProtagonist();
+  }
   if (actor.role === 'UNDEAD') {
     return resolveAdoptedArtForSpecies(save.actors.undeadById[actor.id]?.origin.speciesId);
   }
