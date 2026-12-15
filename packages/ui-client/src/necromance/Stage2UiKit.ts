@@ -22,7 +22,11 @@ export type S2IconName =
   | 'skill-bind'
   | 'skill-order'
   | 'skill-guard'
-  | 'skill-resonance';
+  | 'skill-resonance'
+  | 'remnant'
+  | 'coin'
+  | 'potion'
+  | 'sparkle';
 
 export function s2Icon(name: S2IconName, cls = 'nc-s2-icon'): string {
   const open = `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`;
@@ -67,6 +71,14 @@ export function s2Icon(name: S2IconName, cls = 'nc-s2-icon'): string {
       return `${open}<path d="M12 3.5l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9v-5l7-3z"/><path d="M12 8v7"/><path d="M8.5 11.5h7"/></svg>`;
     case 'skill-resonance':
       return `${open}<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>`;
+    case 'remnant':
+      return `${open}<polygon points="12,3 19,9.5 15.5,21 8.5,21 5,9.5"/><path d="M12 3v10.5l7-4"/><path d="M12 13.5L8.5 21"/></svg>`;
+    case 'coin':
+      return `${open}<circle cx="11.5" cy="12" r="7.5"/><polygon points="11.5,8.2 14.3,12 11.5,15.8 8.7,12"/><path d="M17.2 7.5a7.5 7.5 0 0 1 0 9"/></svg>`;
+    case 'potion':
+      return `${open}<rect x="9.5" y="3" width="5" height="3" rx="1"/><path d="M10.5 6v3l-4 5.8A3.2 3.2 0 0 0 9.1 20h5.8a3.2 3.2 0 0 0 2.6-5.2L13.5 9V6"/><path d="M8.5 14.5h7"/><path d="M12 12.2v4.6M9.7 14.5h4.6"/></svg>`;
+    case 'sparkle':
+      return `${open}<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/></svg>`;
   }
 }
 

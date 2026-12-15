@@ -4,6 +4,7 @@ import {
   necromanceEquipmentUpgrade,
   isNecromanceShopSlotUnlocked,
   necromanceShopPreview,
+  projectNecromanceWorld,
   resolveNecromanceUpgradeAreaId,
   actorStats,
   actorStats18,
@@ -52,6 +53,7 @@ import {
   hasNecromanceEquipmentSystem,
 } from '@necromance/cardinal-engine';
 import type {
+  NecromanceEquipmentArchetype,
   NecromanceEquipmentSlot,
   NecromanceEquipmentItem,
   NecromanceStatKey18,
@@ -67,6 +69,7 @@ import { selectField, selectedValue, policyNames, abilityName, effectNames } fro
 import { rosterStateLabel } from './components/RosterBinderComponent.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2UndeadArt } from './Stage2UiKit.js';
 import { atDepartureHub } from './OpeningChoices.js';
+import { equipmentIconImg } from './EquipmentIconCatalog.js';
 import {
   EQUIPMENT_PASSIVE_INACTIVE_NOTE,
   EQUIPMENT_PASSIVE_NAMES,
@@ -92,13 +95,53 @@ type Button = (id: string, label: string, operation: Operation, reason?: string)
 type Values = Record<string, string>;
 export type ForgeOperation = Extract<Operation, { kind: 'UPGRADE_ITEM' | 'DISMANTLE_ITEM' }>;
 export type GearMode = 'equip' | 'forge' | 'shop';
+export type GearView = 'overview' | 'inventory' | 'compare' | 'enhance' | 'enhance-result';
+
+export interface GearUpgradeReport {
+  readonly before: NecromanceSave;
+  readonly after: NecromanceSave;
+  readonly itemId: string;
+  readonly rebuilt: boolean;
+}
 
 const amount = (key: NecromanceStatKey18, n: number) => formatEquipmentStatAmount(key, n);
+
+function primaryStatForItem(
+  item: NecromanceEquipmentItem,
+  rulesetVersion?: string,
+): { key: NecromanceStatKey18; label: string; value: number } {
+  const stats = displayEquipmentItemStats(item, rulesetVersion);
+  const priority = equipmentSlotPriorityStats(item.slot, rulesetVersion);
+  const key = priority.find(k => stats[k] !== 0) ?? priority[0] ?? 'patk';
+  return { key, label: EQUIPMENT_STAT_LABELS[key], value: stats[key] };
+}
 
 function statTable(current: NecromanceStats18, candidate: NecromanceStats18, labels = ['現在', '比較先'], rulesetVersion?: string) {
   return `<table class="nc-prep-table"><thead><tr><th>能力</th><th>${esc(labels[0])}</th><th>${esc(labels[1])}</th></tr></thead><tbody>${visibleEquipmentStatKeys(rulesetVersion).map(key =>
     `<tr><th scope="row">${EQUIPMENT_STAT_LABELS[key]}</th><td>${amount(key, current[key])}</td><td>${amount(key, candidate[key])}${candidate[key] !== current[key] ? ' (' + formatEquipmentStatDelta(key, candidate[key] - current[key]) + ')' : ''}</td></tr>`,
   ).join('')}</tbody></table>`;
+}
+
+function statDeltaRows(
+  current: NecromanceStats18,
+  candidate: NecromanceStats18,
+  slot: NecromanceEquipmentSlot,
+  rulesetVersion?: string,
+  includeUnchangedPriority = false,
+): { key: NecromanceStatKey18; label: string; before: number; after: number; delta: number }[] {
+  const priority = equipmentSlotPriorityStats(slot, rulesetVersion);
+  const ordered = [...new Set([...priority, ...visibleEquipmentStatKeys(rulesetVersion)])];
+  const changed = ordered.filter(key => current[key] !== candidate[key]);
+  const keys = includeUnchangedPriority
+    ? [...new Set([...changed, ...priority.filter(k => current[k] !== 0 || candidate[k] !== 0).slice(0, 3)])]
+    : changed;
+  return keys.map(key => ({
+    key,
+    label: EQUIPMENT_STAT_LABELS[key],
+    before: current[key],
+    after: candidate[key],
+    delta: candidate[key] - current[key],
+  }));
 }
 
 function statDeltaTable(
@@ -108,36 +151,71 @@ function statDeltaTable(
   labels: [string, string],
   limit?: number,
   rulesetVersion?: string,
+  includeUnchangedPriority = false,
 ) {
-  const ordered = [...new Set([...equipmentSlotPriorityStats(slot, rulesetVersion), ...visibleEquipmentStatKeys(rulesetVersion)])];
-  const relevant = ordered.filter(key => current[key] !== candidate[key]);
-  const shown = limit ? relevant.slice(0, limit) : relevant;
+  const rows = statDeltaRows(current, candidate, slot, rulesetVersion, includeUnchangedPriority);
+  const shown = limit ? rows.slice(0, limit) : rows;
   if (!shown.length) {
-    return '<p class="nc-gear-same-note">能力値に変化はありません。</p>';
+    return '<p class="nc-s3-muted-note">能力値に変化はありません。</p>';
   }
-  return `<table class="nc-gear-deltas" aria-label="主な能力差">
-    <thead><tr><th scope="col">能力</th><th scope="col">${esc(labels[0])}</th><th scope="col">${esc(labels[1])}</th><th scope="col">差</th></tr></thead>
-    <tbody>${shown.map(key => {
-      const delta = candidate[key] - current[key];
-      const cls = delta > 0 ? 'is-pos' : delta < 0 ? 'is-neg' : 'is-eq';
-      return `<tr data-gear-stat="${key}">
-        <th scope="row">${EQUIPMENT_STAT_LABELS[key]}</th>
-        <td>${amount(key, current[key])}</td>
-        <td>${amount(key, candidate[key])}</td>
-        <td class="${cls}" data-gear-delta="${delta}">${formatEquipmentStatDelta(key, delta)}</td>
+  return `<table class="nc-s3-delta-table nc-gear-deltas" aria-label="主な能力差">
+    <thead><tr><th scope="col">能力</th><th scope="col">${esc(labels[0])}</th><th scope="col" aria-hidden="true"></th><th scope="col">${esc(labels[1])}</th><th scope="col">差</th></tr></thead>
+    <tbody>${shown.map(row => {
+      const cls = row.delta > 0 ? 'is-pos' : row.delta < 0 ? 'is-neg' : 'is-eq';
+      return `<tr data-gear-stat="${row.key}">
+        <th scope="row">${esc(row.label)}</th>
+        <td class="is-before">${amount(row.key, row.before)}</td>
+        <td class="is-arrow" aria-hidden="true">→</td>
+        <td class="is-after ${cls}">${amount(row.key, row.after)}</td>
+        <td class="is-diff ${cls}" data-gear-delta="${row.delta}">${formatEquipmentStatDelta(row.key, row.delta)}</td>
       </tr>`;
     }).join('')}</tbody>
   </table>`;
 }
 
-function itemStatsList(item: NecromanceEquipmentItem, rulesetVersion?: string) {
-  const stats = displayEquipmentItemStats(item, rulesetVersion);
-  const ordered = [...new Set([...equipmentSlotPriorityStats(item.slot, rulesetVersion), ...visibleEquipmentStatKeys(rulesetVersion)])];
-  const rows = ordered.filter(key => stats[key] !== 0);
-  if (!rows.length) return '<p class="nc-gear-same-note">補正値はありません。</p>';
-  return `<dl class="nc-gear-stat-list">${rows.map(key =>
-    `<div><dt>${EQUIPMENT_STAT_LABELS[key]}</dt><dd>${amount(key, stats[key])}</dd></div>`,
-  ).join('')}</dl>`;
+function renderUpgradeDiffLines(
+  beforeStats: NecromanceStats18,
+  afterStats: NecromanceStats18,
+  slot: NecromanceEquipmentSlot,
+  rulesetVersion?: string,
+  limit = 4,
+): string {
+  const rows = statDeltaRows(beforeStats, afterStats, slot, rulesetVersion);
+  const shown = rows.slice(0, limit);
+  if (!shown.length) {
+    return '<p class="nc-s3-muted-note">能力値に変化はありません。</p>';
+  }
+  return `<div class="nc-s3-diff-lines">${shown.map(row => {
+    const cls = row.delta > 0 ? 'is-pos' : row.delta < 0 ? 'is-neg' : 'is-eq';
+    return `<div class="nc-s3-diff-line" data-gear-stat="${row.key}">
+      <span class="nc-s3-diff-label">${esc(row.label)}</span>
+      <span class="nc-s3-diff-values">
+        <strong>${amount(row.key, row.before)}</strong>
+        <span class="nc-s3-diff-arrow" aria-hidden="true">→</span>
+        <strong class="${cls}">${amount(row.key, row.after)}</strong>
+        <span class="nc-s3-diff-delta ${cls}" data-gear-delta="${row.delta}">(${formatEquipmentStatDelta(row.key, row.delta)})</span>
+      </span>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderPassiveRow(
+  item: NecromanceEquipmentItem,
+  save: NecromanceSave,
+  duplicate = false,
+): string {
+  if (!item.signaturePassive) return '';
+  const active = areEquipmentPassivesActive(save.rules.rulesetVersion);
+  return `<div class="nc-s3-passive-row${active ? '' : ' is-inactive'}" data-gear-passive="${item.signaturePassive}" data-gear-passive-active="${active}">
+    <span class="nc-s3-passive-tag">固有特性</span>
+    <strong>${esc(active ? formatEquipmentPassive(item.signaturePassive, save.rules.rulesetVersion) : EQUIPMENT_PASSIVE_NAMES[item.signaturePassive])}</strong>
+    ${!active ? `<small class="nc-s3-passive-note">（${EQUIPMENT_PASSIVE_INACTIVE_NOTE}）</small>` : ''}
+    ${duplicate ? '<small class="nc-s3-passive-dup">すでに発動中（重複しない）</small>' : ''}
+  </div>`;
+}
+
+function rarityBadge(rarity: NecromanceEquipmentItem['rarity']): string {
+  return `<span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="${rarity}">${EQUIPMENT_RARITY_LABELS[rarity]}</span>`;
 }
 
 const forgeResource = (col: number, remnants: number) => `${col.toLocaleString('ja-JP')} Col / 研究残滓 ${remnants}`;
@@ -176,7 +254,7 @@ export function forgeConfirmation(save: NecromanceSave, operation: ForgeOperatio
       : '';
     contentHtml = forgeTarget(item) + uniqueWarn +
       `<p>分解すると、この武具は所持品からなくなります。</p>
-      <dl><div><dt>レア度</dt><dd><span class="nc-rarity-badge" data-rarity="${item.rarity}">${EQUIPMENT_RARITY_LABELS[item.rarity]}</span></dd></div>
+      <dl><div><dt>レア度</dt><dd>${rarityBadge(item.rarity)}</dd></div>
         <div><dt>受け取る資源</dt><dd data-forge-gain>${forgeResource(gain.col, gain.remnants)}</dd></div>
         <div><dt>現在の所持</dt><dd data-forge-balance>${wallet}</dd></div></dl>`;
   }
@@ -249,7 +327,7 @@ function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
         : NECROMANCE_EQUIPMENT_CYCLE_VERSION;
 }
 
-function renderEquipmentUnlockGuidance(save: NecromanceSave, button: Button, heading: string, actionLabel: string) {
+function renderEquipmentUnlockGuidance(save: NecromanceSave, button: Button, heading: string, actionLabel: string, eyebrow = '拠点 · 装備管理') {
   const equipmentVersion = resolveEquipmentUpgradeVersion(save.rules.rulesetVersion);
   const target = { kind: 'UPGRADE_EXECUTION', rulesetVersion: equipmentVersion } as const;
   const supported = isNecromanceSupplyContactVersion(save.rules.rulesetVersion) || canUpgradeNecromanceCampaign(save.rules.rulesetVersion, equipmentVersion);
@@ -257,72 +335,30 @@ function renderEquipmentUnlockGuidance(save: NecromanceSave, button: Button, hea
   const firstReturn = Boolean(save.story?.results.NBO_RETURN);
   const weapon = actorStats(save, save.identity.protagonistId);
   const available = atBase && firstReturn && supported;
-  const status = !firstReturn ? '崩落街道の調査を終えて拠点に帰ると、武具の変更・鍛冶・店が使えるようになります。' :
-    !atBase ? '縁辺の拠点へ帰還すると、武具の変更と鍛冶を始められます。' :
+  const status = !firstReturn ? '崩落街道の調査を終えて拠点に帰ると、武具の変更・強化・店が使えるようになります。' :
+    !atBase ? '縁辺の拠点へ帰還すると、武具の変更と強化を始められます。' :
     !supported ? 'この保存では、先に拠点で冒険の最新版に切り替えてください。' :
-    save.inventory.equipment ? '手持ちの武具を使って、装備の変更と鍛冶を始められます。' : '武具を使えるようにして、最初の武具5点を受け取れます。';
-  return `<section class="nc-forge" aria-label="武具の案内">
+    save.inventory.equipment ? '手持ちの武具を使って、装備の変更と強化を始められます。' : '武具を使えるようにして、最初の武具5点を受け取れます。';
+  return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="gear-unlock" aria-label="武具の案内">
+    ${s2Header({
+      eyebrow,
+      title: heading,
+      backAttrs: atDepartureHub(save) ? 'data-tab="home"' : 'data-tab="explore"',
+      backLabel: atDepartureHub(save) ? '拠点へ戻る' : '探索へ戻る',
+      metaHtml: `<span>所持金</span><strong>${save.inventory.wallet.col.toLocaleString('ja-JP')} Col</strong>`,
+    })}
+    <article class="nc-s2-card nc-s3-unlock-card">
       <h2>${esc(heading)}</h2>
       <p>現在の武器は深度 ${save.inventory.weapon.depth}。主人公の攻撃 ${weapon.atk}。</p>
       <p>${status}</p>
-      ${available ? `<details><summary>引き継ぐ内容を確認</summary>
+      ${available ? `<details class="nc-s3-disclosure"><summary>引き継ぐ内容を確認</summary>
         <p>切替前の保存を保管し、所持個体・育成・調査の進捗を引き継ぎます。離散していない本人と死霊のHP/SPを上限へ整えます。</p>
-        </details>${button('enable-equipment', actionLabel, target)}` : ''}
-      </section>`;
-}
-
-function renderModeTabs(mode: GearMode) {
-  const modes: readonly [GearMode, string][] = [
-    ['equip', '装備'],
-    ['forge', '鍛冶'],
-    ['shop', '店'],
-  ];
-  return `<div class="nc-gear-modes" role="tablist" aria-label="武具の操作モード">${modes.map(([id, label]) =>
-    `<button type="button" role="tab" data-gear-mode="${id}" aria-selected="${mode === id}" class="${mode === id ? 'is-active' : ''}">${label}</button>`,
-  ).join('')}</div>`;
-}
-
-function renderSilhouetteSlots(
-  save: NecromanceSave,
-  mode: 'equip' | 'forge',
-  highlightedSlot?: NecromanceEquipmentSlot,
-) {
-  const eq = save.inventory.equipment!;
-  const renderSlotBtn = (slot: NecromanceEquipmentSlot, areaClass: string) => {
-    const item = eq.items.find(i => i.id === eq.equipped[slot])!;
-    const unlocked = isNecromanceShopSlotUnlocked(save, slot);
-    const unlockBoss = equipmentUnlockBossLabel(slot);
-    const justEquipped = mode === 'equip' && highlightedSlot === slot;
-    const count = eq.items.filter(i => i.slot === slot).length;
-    return `<button type="button"
-      class="nc-silhouette-slot ${areaClass}${!unlocked ? ' is-locked' : ''}${justEquipped ? ' is-just-equipped' : ''}"
-      data-gear-open-slot="${slot}"
-      data-rarity="${item.rarity}"
-      data-slot-locked="${!unlocked}"
-      ${justEquipped ? 'data-just-equipped="true"' : ''}>
-      <span class="nc-slot-head">
-        <span class="nc-slot-label">${EQUIPMENT_SLOT_LABELS[slot]}</span>
-        <span class="nc-slot-count">${count}点</span>
-      </span>
-      <strong class="nc-slot-item-name">${esc(item.name)} <span class="nc-slot-plus">+${item.plusLevel}</span></strong>
-      ${justEquipped ? '<small class="nc-slot-equipped-flash">装着しました</small>' : ''}
-      ${!unlocked
-        ? `<small class="nc-slot-lock-cond">${esc(unlockBoss)}撃破で解放</small>`
-        : `<small class="nc-slot-rarity-meta" data-rarity="${item.rarity}">${EQUIPMENT_RARITY_LABELS[item.rarity]} · ${equipmentGrowthLabel(item)}</small>`}
-    </button>`;
-  };
-
-  return `<section class="nc-silhouette-stage" aria-label="${mode === 'forge' ? '鍛冶する部位を選ぶ' : '装備スロット'}">
-    ${renderSlotBtn('HEAD', 'slot-head')}
-    ${renderSlotBtn('WEAPON', 'slot-weapon')}
-    <div class="nc-silhouette-hero" aria-hidden="true">${openingHeroPortrait(save)}</div>
-    ${renderSlotBtn('BODY', 'slot-body')}
-    ${renderSlotBtn('ARM', 'slot-arm')}
-    ${renderSlotBtn('ACCESSORY', 'slot-accessory')}
+      </details><div class="nc-s3-unlock-action">${button('enable-equipment', actionLabel, target)}</div>` : ''}
+    </article>
   </section>`;
 }
 
-function renderHeroStatsAndPassives(save: NecromanceSave) {
+function renderHeroStatsDisclosure(save: NecromanceSave): string {
   const eq = save.inventory.equipment!;
   const heroId = save.identity.protagonistId;
   const hero18 = actorStats18(save, heroId);
@@ -336,265 +372,740 @@ function renderHeroStatsAndPassives(save: NecromanceSave) {
     ['防御', summary.def],
     ['素早さ', summary.agi],
   ];
-
-  return `<section class="nc-gear-stats-panel" aria-label="${passivesActive ? '主人公の能力値と発動中の固有特性' : '主人公の能力値'}">
-    <dl class="nc-gear-summary-grid">${summaryRows.map(([label, val]) =>
+  return `<details class="nc-s3-disclosure nc-s3-hero-stats-box" data-gear-hero-stats>
+    <summary>主人公の合計能力${passivesActive && activePassives.length ? ` · 固有特性 ${activePassives.length}件` : ''}</summary>
+    <dl class="nc-s3-summary-grid">${summaryRows.map(([label, val]) =>
       `<div><dt>${label}</dt><dd>${val}</dd></div>`,
     ).join('')}</dl>
-    ${passivesActive ? `<div class="nc-gear-active-passives" aria-label="発動中の固有特性">
+    ${passivesActive ? `<div class="nc-s3-active-passives" aria-label="発動中の固有特性">
       <h3>発動中の固有特性</h3>
       ${activePassives.length
         ? `<ul>${activePassives.map(p => `<li data-active-passive="${p}">${esc(formatEquipmentPassive(p, save.rules.rulesetVersion))}</li>`).join('')}</ul>`
-        : '<p class="nc-gear-empty-passive">発動中の固有特性はありません</p>'}
+        : '<p class="nc-s3-muted-note">発動中の固有特性はありません</p>'}
     </div>` : ''}
-    <details class="nc-gear-all-stats">
-      <summary>${passivesActive ? '詳細（全能力・装備と特性込み）' : '詳細（全能力・装備込み）'}</summary>
-      <dl class="nc-gear-all-stats-grid">${visibleEquipmentStatList(save.rules.rulesetVersion).map(({ key, label }) =>
-        `<div><dt>${label}</dt><dd>${amount(key, hero18[key])}</dd></div>`,
-      ).join('')}</dl>
-    </details>
+    <dl class="nc-s3-all-stats-grid">${visibleEquipmentStatList(save.rules.rulesetVersion).map(({ key, label }) =>
+      `<div><dt>${label}</dt><dd>${amount(key, hero18[key])}</dd></div>`,
+    ).join('')}</dl>
+  </details>`;
+}
+
+function tryUpgradePreview(save: NecromanceSave, item: NecromanceEquipmentItem) {
+  try {
+    return { upgrade: necromanceEquipmentUpgrade(save, item), atMaxPlus: false };
+  } catch (error) {
+    if (diagnostic(error) === 'EQUIPMENT_MAX_PLUS') {
+      return { upgrade: undefined, atMaxPlus: true };
+    }
+    throw error;
+  }
+}
+
+/* 09 武具（装備中一覧 + 強化プレビュー） */
+function renderGearOverviewScreen(
+  save: NecromanceSave,
+  values: Values,
+  highlightedSlot?: NecromanceEquipmentSlot,
+): string {
+  const eq = save.inventory.equipment!;
+  const selectedSlot = (NECROMANCE_EQUIPMENT_SLOTS.includes(values.equipmentSlot as NecromanceEquipmentSlot)
+    ? values.equipmentSlot
+    : 'WEAPON') as NecromanceEquipmentSlot;
+  const selectedItem = eq.items.find(i => i.id === eq.equipped[selectedSlot])!;
+  const areaId = resolveNecromanceUpgradeAreaId(save);
+  const maxPlus = Equipment.maxPlusFor(selectedItem, save.rules.rulesetVersion, areaId);
+  const growth = equipmentGrowthLabel(selectedItem);
+  const heroLevel = save.progression.hero.level;
+  const levelCap = necromanceEffectiveLevelCap(save);
+  const { upgrade, atMaxPlus } = tryUpgradePreview(save, selectedItem);
+  const rebuild = Boolean(upgrade && isShopRebuild(selectedItem, upgrade.upgraded));
+  const upgradeOp: Operation = { kind: 'UPGRADE_ITEM', itemId: selectedItem.id };
+  const upgradeBlockReason = atMaxPlus
+    ? `強化上限（+${maxPlus}）に到達しています`
+    : unavailable(save, upgradeOp);
+
+  const slotRowsHtml = NECROMANCE_EQUIPMENT_SLOTS.map(slot => {
+    const item = eq.items.find(i => i.id === eq.equipped[slot])!;
+    const isSelected = slot === selectedSlot;
+    const justEquipped = highlightedSlot === slot;
+    const unlocked = isNecromanceShopSlotUnlocked(save, slot);
+    const slotMaxPlus = Equipment.maxPlusFor(item, save.rules.rulesetVersion, areaId);
+    return `<button type="button"
+      class="nc-s3-slot-row${isSelected ? ' is-selected' : ''}${justEquipped ? ' is-just-equipped' : ''}"
+      data-gear-select-slot="${slot}"
+      data-gear-open-slot="${slot}"
+      data-rarity="${item.rarity}"
+      data-slot-locked="${!unlocked}"
+      aria-pressed="${isSelected}"
+      ${justEquipped ? 'data-just-equipped="true"' : ''}>
+      <span class="nc-s3-slot-icon-frame" data-rarity="${item.rarity}">
+        ${equipmentIconImg(item, 'nc-s3-equip-icon')}
+      </span>
+      <span class="nc-s3-slot-body">
+        <span class="nc-s3-slot-top">
+          <span class="nc-s3-slot-kind">${EQUIPMENT_SLOT_LABELS[slot]}</span>
+          <span class="nc-s3-slot-plus">+${item.plusLevel}/${slotMaxPlus}</span>
+        </span>
+        <strong class="nc-s3-slot-name">${esc(item.name)}</strong>
+        ${justEquipped ? '<small class="nc-s3-slot-flash">装着しました</small>' : ''}
+      </span>
+      ${isSelected ? '<span class="nc-s3-slot-selected-tag">選択中</span>' : ''}
+    </button>`;
+  }).join('');
+
+  const curRem = save.inventory.wallet.researchRemnants;
+  const curCol = save.inventory.wallet.col;
+  const costRowHtml = atMaxPlus
+    ? `<div class="nc-s3-preview-cap" data-forge-cap-reason>強化上限（+${selectedItem.plusLevel} / 上限 +${maxPlus}）に到達しています。</div>`
+    : upgrade
+      ? `<div class="nc-s3-preview-costs">
+          <span class="nc-s3-preview-cost-label">必要素材</span>
+          <span class="nc-s3-preview-cost-vals">
+            <span class="${curRem < upgrade.cost.remnants ? 'is-short' : ''}" data-forge-cost-remnants>研究残滓 ${curRem} / ${upgrade.cost.remnants}</span>
+            <strong class="${curCol < upgrade.cost.col ? 'is-short' : ''}" data-forge-cost-col>${upgrade.cost.col.toLocaleString('ja-JP')} Col</strong>
+          </span>
+        </div>`
+      : '';
+
+  const previewStatsHtml = atMaxPlus
+    ? (() => {
+      const s = displayEquipmentItemStats(selectedItem, save.rules.rulesetVersion);
+      const keys = equipmentSlotPriorityStats(selectedItem.slot, save.rules.rulesetVersion).filter(k => s[k] !== 0).slice(0, 3);
+      return `<div class="nc-s3-diff-lines">${keys.map(k =>
+        `<div class="nc-s3-diff-line"><span class="nc-s3-diff-label">${esc(EQUIPMENT_STAT_LABELS[k])}</span><span class="nc-s3-diff-values"><strong>${amount(k, s[k])}</strong></span></div>`,
+      ).join('')}</div>`;
+    })()
+    : upgrade
+      ? renderUpgradeDiffLines(
+          displayEquipmentItemStats(selectedItem, save.rules.rulesetVersion),
+          displayEquipmentItemStats(upgrade.upgraded, save.rules.rulesetVersion),
+          selectedItem.slot,
+          save.rules.rulesetVersion,
+          3,
+        )
+      : '';
+
+  const enhanceLabel = rebuild ? '作り直す' : '強化する';
+  const enhanceDisabled = atMaxPlus;
+
+  return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="gear" data-gear-screen-mode="equip" data-gear-screen-view="overview" aria-label="武具">
+    ${s2Header({
+      eyebrow: '拠点 · 装備管理',
+      title: '武具',
+      backAttrs: atDepartureHub(save) ? 'data-tab="home"' : 'data-tab="explore"',
+      backLabel: atDepartureHub(save) ? '拠点へ戻る' : '探索へ戻る',
+      metaHtml: `<span>所持金</span><strong>${curCol.toLocaleString('ja-JP')} Col</strong>`,
+    })}
+    ${s2SectionHead('装備中', `${save.identity.name} ${s2LevelText(heroLevel, levelCap)}`)}
+    <div class="nc-s3-gear-layout">
+      <div class="nc-s2-card nc-s3-hero-card">
+        <div class="nc-s3-hero-frame">
+          ${s2HeroArtImg('nc-s3-hero-art')}
+        </div>
+        <span class="nc-s3-hero-caption">墓灯の旅人</span>
+      </div>
+      <div class="nc-s3-slot-list" role="listbox" aria-label="装備中の武具">
+        ${slotRowsHtml}
+      </div>
+    </div>
+    <article class="nc-s2-card nc-s3-preview-card" data-rarity="${selectedItem.rarity}" data-gear-preview="${esc(selectedItem.id)}" aria-label="強化プレビュー">
+      <div class="nc-s3-preview-head">
+        <div class="nc-s3-preview-title-wrap">
+          <small class="nc-s3-preview-eyebrow">${atMaxPlus ? '装備詳細 · 上限到達' : rebuild ? '作り直しプレビュー' : '強化プレビュー'}</small>
+          <h2 class="nc-s3-preview-name">${esc(selectedItem.name)}</h2>
+          <span class="nc-s3-preview-sub">強化 +${selectedItem.plusLevel} / 上限 +${maxPlus} · ${growth}</span>
+        </div>
+        ${rarityBadge(selectedItem.rarity)}
+      </div>
+      ${renderPassiveRow(selectedItem, save)}
+      <div class="nc-s3-preview-body">
+        ${previewStatsHtml}
+      </div>
+      ${costRowHtml}
+      ${!atMaxPlus && upgradeBlockReason ? `<p class="nc-s3-reason-inline" data-gear-enhance-reason>${esc(upgradeBlockReason)}</p>` : ''}
+    </article>
+    <div class="nc-s2-footer-actions nc-s3-footer-actions">
+      <button type="button" class="nc-s2-btn-secondary" data-gear-open-inventory="${selectedSlot}">付け替え</button>
+      <div class="nc-s2-btn-wrap">
+        <button type="button" class="nc-s2-btn-primary" data-gear-open-enhance="${esc(selectedItem.id)}"${enhanceDisabled ? ' disabled aria-describedby="nc-s3-enhance-cap-reason"' : ''}>${enhanceLabel}</button>
+        ${enhanceDisabled ? `<small id="nc-s3-enhance-cap-reason" class="nc-s2-btn-reason">強化上限（+${maxPlus}）に到達しています</small>` : ''}
+      </div>
+    </div>
+    ${renderHeroStatsDisclosure(save)}
   </section>`;
 }
 
-function renderItemCardList(
-  items: readonly NecromanceEquipmentItem[],
-  equippedId: string,
-  selectedId: string,
-) {
-  return `<div class="nc-gear-card-list" role="listbox" aria-label="所持武具一覧">${items.map(item => {
-    const equipped = item.id === equippedId;
-    const selected = item.id === selectedId;
-    const growth = equipmentGrowthLabel(item);
+/* 周辺08 所持品一覧 */
+function renderInventoryScreen(save: NecromanceSave, values: Values): string {
+  const eq = save.inventory.equipment!;
+  const rawFilter = values.inventoryFilter ?? values.equipmentSlot ?? 'WEAPON';
+  const filter: 'ALL' | NecromanceEquipmentSlot =
+    rawFilter === 'ALL'
+      ? 'ALL'
+      : NECROMANCE_EQUIPMENT_SLOTS.includes(rawFilter as NecromanceEquipmentSlot)
+        ? (rawFilter as NecromanceEquipmentSlot)
+        : 'WEAPON';
+
+  const equippedIds = new Set(Object.values(eq.equipped));
+  const filteredItems = filter === 'ALL'
+    ? NECROMANCE_EQUIPMENT_SLOTS.flatMap(slot => sortEquipmentSlotItems(eq.items.filter(i => i.slot === slot), eq.equipped[slot]))
+    : sortEquipmentSlotItems(eq.items.filter(i => i.slot === filter), eq.equipped[filter]);
+
+  const defaultSelected = filteredItems.find(i => !equippedIds.has(i.id)) ?? filteredItems[0];
+  const selected = filteredItems.find(i => i.id === values.gearSelectedItem) ?? defaultSelected;
+  const currentInSlot = selected ? eq.items.find(i => i.id === eq.equipped[selected.slot])! : undefined;
+  const selectedIsEquipped = Boolean(selected && currentInSlot && selected.id === currentInSlot.id);
+  const areaId = resolveNecromanceUpgradeAreaId(save);
+
+  const tabs: readonly (readonly ['ALL' | NecromanceEquipmentSlot, string])[] = [
+    ['ALL', 'すべて'],
+    ...NECROMANCE_EQUIPMENT_SLOTS.map(s => [s, EQUIPMENT_SLOT_LABELS[s]] as const),
+  ];
+
+  const tabHtml = `<div class="nc-s3-filter-tabs" role="tablist" aria-label="部位で絞り込み">${tabs.map(([id, label]) =>
+    `<button type="button" role="tab" class="nc-s3-filter-tab${filter === id ? ' is-active' : ''}" data-inventory-filter="${id}" aria-selected="${filter === id}">${label}</button>`,
+  ).join('')}</div>`;
+
+  const listHtml = filteredItems.map(item => {
+    const isEquipped = eq.equipped[item.slot] === item.id;
+    const isSelected = selected?.id === item.id;
+    const mainStat = primaryStatForItem(item, save.rules.rulesetVersion);
+    const maxPlus = Equipment.maxPlusFor(item, save.rules.rulesetVersion, areaId);
+    const subType = Equipment.archetypeLabel(item.archetype);
     return `<button type="button"
-      class="nc-gear-card${selected ? ' is-selected' : ''}${equipped ? ' is-equipped' : ''}"
+      class="nc-s3-inv-row${isSelected ? ' is-selected' : ''}${isEquipped ? ' is-equipped' : ''}"
       data-gear-select-item="${esc(item.id)}"
       data-rarity="${item.rarity}"
-      aria-pressed="${selected}">
-      <span class="nc-gear-card-top">
-        <span class="nc-rarity-badge" data-rarity="${item.rarity}">${EQUIPMENT_RARITY_LABELS[item.rarity]}</span>
-        ${equipped ? '<span class="nc-gear-equipped-tag">装着中</span>' : ''}
-        <span class="nc-gear-growth-tag">${growth}</span>
+      aria-pressed="${isSelected}">
+      <span class="nc-s3-slot-icon-frame" data-rarity="${item.rarity}">
+        ${equipmentIconImg(item, 'nc-s3-equip-icon')}
       </span>
-      <strong class="nc-gear-card-name">${esc(item.name)} <span class="nc-gear-card-plus">+${item.plusLevel}</span></strong>
+      <span class="nc-s3-inv-main">
+        <span class="nc-s3-inv-meta">
+          <span>${esc(subType)}</span>
+          <span>+${item.plusLevel}/${maxPlus}</span>
+          ${isEquipped ? '<span class="nc-s3-equipped-pill">装備中</span>' : ''}
+          ${isSelected && !isEquipped ? '<span class="nc-s3-selected-label">選択中</span>' : ''}
+        </span>
+        <strong class="nc-s3-inv-name">${esc(item.name)}</strong>
+      </span>
+      <span class="nc-s3-inv-right">
+        ${rarityBadge(item.rarity)}
+        <span class="nc-s3-inv-stat">
+          <small>${esc(mainStat.label)}</small>
+          <strong>${amount(mainStat.key, mainStat.value)}</strong>
+        </span>
+      </span>
     </button>`;
-  }).join('')}</div>`;
-}
+  }).join('');
 
-function renderEquipSlotView(save: NecromanceSave, values: Values, button: Button) {
-  const eq = save.inventory.equipment!;
-  const slot = (NECROMANCE_EQUIPMENT_SLOTS.includes(values.equipmentSlot as NecromanceEquipmentSlot)
-    ? values.equipmentSlot
-    : 'WEAPON') as NecromanceEquipmentSlot;
-  const current = eq.items.find(i => i.id === eq.equipped[slot])!;
-  const sorted = sortEquipmentSlotItems(eq.items.filter(i => i.slot === slot), current.id);
-  const selected = sorted.find(i => i.id === values.gearSelectedItem) ?? current;
-  const areaId = resolveNecromanceUpgradeAreaId(save);
-  const maxPlus = Equipment.maxPlusFor(selected, save.rules.rulesetVersion, areaId);
-  const growth = equipmentGrowthLabel(selected);
-  const passivesActive = areEquipmentPassivesActive(save.rules.rulesetVersion);
-  const duplicatePassive = isPassiveActiveInOtherSlot(eq.items, eq.equipped, slot, selected.signaturePassive, save.rules.rulesetVersion);
-  const unlocked = isNecromanceShopSlotUnlocked(save, slot);
+  const filterLabel = filter === 'ALL' ? 'すべて' : EQUIPMENT_SLOT_LABELS[filter];
+  const compareDisabled = !selected || selectedIsEquipped;
+  const compareReason = !selected ? '比較する武具がありません' : selectedIsEquipped ? '現在装備中の武具です' : '';
 
-  return `<section class="nc-gear-slot-view" data-gear-slot="${slot}" aria-label="${EQUIPMENT_SLOT_LABELS[slot]}の装備選択">
-    <div class="nc-gear-slot-header">
-      <button type="button" class="nc-gear-back" data-gear-back>シルエットへ戻る</button>
-      <h2>${EQUIPMENT_SLOT_LABELS[slot]} <small>${sorted.length}点</small></h2>
+  return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="inventory" data-gear-screen-mode="equip" data-gear-screen-view="inventory" data-gear-slot="${filter === 'ALL' ? (selected?.slot ?? 'WEAPON') : filter}" aria-label="所持品一覧">
+    ${s2Header({
+      eyebrow: '拠点 · 武具',
+      title: '所持品一覧',
+      backAttrs: 'data-gear-view="overview"',
+      backLabel: '武具へ戻る',
+      metaHtml: `<span>所持金</span><strong>${save.inventory.wallet.col.toLocaleString('ja-JP')} Col</strong>`,
+    })}
+    ${tabHtml}
+    ${s2SectionHead(`${filterLabel} ${filteredItems.length} 点`, '装備中・レア度順')}
+    <div class="nc-s3-inv-list" role="listbox" aria-label="所持武具一覧">
+      ${listHtml || '<p class="nc-s3-muted-note">該当する武具がありません。</p>'}
     </div>
-    ${!unlocked ? `<p class="nc-gear-lock-banner">未解放部位（店の解放条件：${esc(equipmentUnlockBossLabel(slot))}撃破）</p>` : ''}
-    ${renderItemCardList(sorted, current.id, selected.id)}
-    <section class="nc-gear-detail" data-rarity="${selected.rarity}" aria-label="選択した武具の詳細">
-      <header class="nc-gear-detail-head">
-        <h3>${esc(selected.name)}</h3>
-        <div class="nc-gear-detail-badges">
-          <span class="nc-rarity-badge" data-rarity="${selected.rarity}">${EQUIPMENT_RARITY_LABELS[selected.rarity]}</span>
-          <span class="nc-gear-growth-tag">${growth}</span>
-          <span class="nc-gear-plus-tag">強化 +${selected.plusLevel} / 上限 +${maxPlus}</span>
-        </div>
-      </header>
-      ${selected.signaturePassive ? `<p class="nc-gear-passive-line${passivesActive ? '' : ' is-inactive'}" data-gear-passive="${selected.signaturePassive}" data-gear-passive-active="${passivesActive}">
-        固有特性：<strong>${esc(passivesActive ? formatEquipmentPassive(selected.signaturePassive, save.rules.rulesetVersion) : EQUIPMENT_PASSIVE_NAMES[selected.signaturePassive])}</strong>
-        ${!passivesActive ? `<span class="nc-gear-passive-inactive">（${EQUIPMENT_PASSIVE_INACTIVE_NOTE}）</span>` : ''}
-        ${duplicatePassive ? '<span class="nc-gear-passive-dup">すでに発動中（重複しない）</span>' : ''}
-      </p>` : ''}
-      <div class="nc-gear-detail-block">
-        <h4>武具の能力値</h4>
-        ${itemStatsList(selected, save.rules.rulesetVersion)}
+    ${selected && currentInSlot ? `<div class="nc-s3-compare-bar" data-inventory-compare-bar>
+      <span class="nc-s3-compare-bar-label">比較する武具</span>
+      <span class="nc-s3-compare-bar-names">
+        ${selectedIsEquipped
+          ? `<strong>${esc(selected.name)}</strong>（現在装備中）`
+          : `<span>${esc(currentInSlot.name)}</span><span class="nc-s3-diff-arrow" aria-hidden="true">→</span><strong>${esc(selected.name)}</strong>`}
+      </span>
+    </div>` : ''}
+    ${selected && !selectedIsEquipped ? `<div class="nc-s3-inv-subactions">
+      <button type="button" class="nc-s2-sub-pill" data-gear-open-enhance="${esc(selected.id)}">この武具を強化</button>
+      <button type="button" class="nc-s2-sub-pill is-danger" data-forge-action="DISMANTLE_ITEM" data-forge-item="${esc(selected.id)}">この武具を分解</button>
+    </div>` : ''}
+    <div class="nc-s2-footer-actions nc-s3-footer-actions">
+      <button type="button" class="nc-s2-btn-secondary" data-gear-view="overview" data-gear-back>武具へ戻る</button>
+      <div class="nc-s2-btn-wrap">
+        <button type="button" class="nc-s2-btn-primary" data-gear-open-compare="${selected ? esc(selected.id) : ''}"${compareDisabled ? ' disabled aria-describedby="nc-s3-compare-reason"' : ''}>装備を比較する</button>
+        ${compareReason ? `<small id="nc-s3-compare-reason" class="nc-s2-btn-reason">${esc(compareReason)}</small>` : ''}
       </div>
-      <div class="nc-gear-detail-block">
-        <h4>装着中との差分</h4>
-        ${selected.id === current.id
-          ? '<p class="nc-gear-same-note">現在装着中の武具です。</p>'
-          : statDeltaTable(displayEquipmentItemStats(current, save.rules.rulesetVersion), displayEquipmentItemStats(selected, save.rules.rulesetVersion), slot, ['装着中', '選択中'], undefined, save.rules.rulesetVersion)}
-      </div>
-      <div class="nc-gear-detail-actions">
-        ${selected.id === current.id
-          ? '<button type="button" class="nc-gear-primary-btn" disabled>装着中</button>'
-          : button('equip-item', '装着する', { kind: 'EQUIP_ITEM', itemId: selected.id })}
-      </div>
-    </section>
+    </div>
   </section>`;
 }
 
-function renderForgeSlotView(save: NecromanceSave, values: Values, button: Button) {
+/* 周辺09 装備の比較 */
+function renderCompareScreen(save: NecromanceSave, values: Values, button: Button): string {
   const eq = save.inventory.equipment!;
-  const slot = (NECROMANCE_EQUIPMENT_SLOTS.includes(values.equipmentSlot as NecromanceEquipmentSlot)
+  const candidate = eq.items.find(i => i.id === values.gearSelectedItem);
+  if (!candidate) return renderInventoryScreen(save, values);
+  const current = eq.items.find(i => i.id === eq.equipped[candidate.slot])!;
+  const areaId = resolveNecromanceUpgradeAreaId(save);
+  const currentMax = Equipment.maxPlusFor(current, save.rules.rulesetVersion, areaId);
+  const candidateMax = Equipment.maxPlusFor(candidate, save.rules.rulesetVersion, areaId);
+  const curStats = displayEquipmentItemStats(current, save.rules.rulesetVersion);
+  const candStats = displayEquipmentItemStats(candidate, save.rules.rulesetVersion);
+  const heroLevel = save.progression.hero.level;
+  const levelCap = necromanceEffectiveLevelCap(save);
+  const subType = Equipment.archetypeLabel(candidate.archetype);
+  const duplicatePassive = isPassiveActiveInOtherSlot(eq.items, eq.equipped, candidate.slot, candidate.signaturePassive, save.rules.rulesetVersion);
+  const agiDrop = candStats.agi < curStats.agi;
+  const sameItem = candidate.id === current.id;
+
+  const renderPairCard = (role: 'current' | 'candidate', item: NecromanceEquipmentItem, maxPlus: number) => `
+    <article class="nc-s2-card nc-s3-compare-card${role === 'candidate' ? ' is-candidate' : ''}" data-compare-role="${role}" data-rarity="${item.rarity}">
+      <small class="nc-s3-compare-role">${role === 'current' ? '装備中' : '付け替え候補'}</small>
+      <div class="nc-s3-hex-icon" data-rarity="${item.rarity}">
+        ${equipmentIconImg(item, 'nc-s3-equip-icon-lg')}
+      </div>
+      <strong class="nc-s3-compare-name">${esc(item.name)}</strong>
+      <span class="nc-s3-compare-plus">+${item.plusLevel} / 上限 +${maxPlus} · ${equipmentGrowthLabel(item)}</span>
+      ${rarityBadge(item.rarity)}
+    </article>`;
+
+  const passivesActive = areEquipmentPassivesActive(save.rules.rulesetVersion);
+  const passiveDiffHtml = current.signaturePassive || candidate.signaturePassive
+    ? `<div class="nc-s3-compare-passives">
+        <div class="nc-s3-compare-passive-line">
+          <span>固有特性（現在）</span>
+          <strong>${current.signaturePassive ? esc(passivesActive ? formatEquipmentPassive(current.signaturePassive, save.rules.rulesetVersion) : EQUIPMENT_PASSIVE_NAMES[current.signaturePassive]) : 'なし'}</strong>
+        </div>
+        <div class="nc-s3-compare-passive-line">
+          <span>固有特性（変更後）</span>
+          <strong>${candidate.signaturePassive ? esc(passivesActive ? formatEquipmentPassive(candidate.signaturePassive, save.rules.rulesetVersion) : EQUIPMENT_PASSIVE_NAMES[candidate.signaturePassive]) : 'なし'}</strong>
+        </div>
+        ${duplicatePassive ? '<p class="nc-s3-reason-inline">同じ固有特性が他部位で発動中のため重複しません。</p>' : ''}
+      </div>`
+    : '';
+
+  return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="compare" data-gear-screen-mode="equip" data-gear-screen-view="compare" data-gear-slot="${candidate.slot}" aria-label="装備の比較">
+    ${s2Header({
+      eyebrow: '武具 · 付け替え',
+      title: '装備の比較',
+      backAttrs: 'data-gear-view="inventory"',
+      backLabel: '所持品一覧へ戻る',
+      metaHtml: `<span>${esc(save.identity.name)}</span><strong>${esc(s2LevelText(heroLevel, levelCap))}</strong>`,
+    })}
+    <div class="nc-s3-compare-pair">
+      ${renderPairCard('current', current, currentMax)}
+      ${renderPairCard('candidate', candidate, candidateMax)}
+    </div>
+    ${s2SectionHead('付け替え後の能力', `${EQUIPMENT_SLOT_LABELS[candidate.slot]} · ${subType}`)}
+    <section class="nc-s2-card nc-s3-compare-table-card" aria-label="付け替え後の能力">
+      ${statDeltaTable(curStats, candStats, candidate.slot, ['現在', '変更後'], undefined, save.rules.rulesetVersion, true)}
+      ${passiveDiffHtml}
+    </section>
+    <div class="nc-s3-compare-notes">
+      ${agiDrop ? '<p class="nc-s3-warn-note">素早さが下がると、行動順が遅くなることがあります。</p>' : ''}
+      <p class="nc-s3-muted-note">外した${esc(current.name)}は所持品に戻ります。</p>
+    </div>
+    <div class="nc-s2-footer-actions nc-s3-footer-actions">
+      <button type="button" class="nc-s2-btn-secondary" data-gear-view="inventory">選び直す</button>
+      ${sameItem
+        ? '<button type="button" class="nc-s2-btn-primary" disabled>装備中</button>'
+        : button('equip-item', `${candidate.name}に付け替える`, { kind: 'EQUIP_ITEM', itemId: candidate.id })}
+    </div>
+  </section>`;
+}
+
+/* 周辺10 強化の確認 */
+function renderEnhanceConfirmScreen(save: NecromanceSave, values: Values, button: Button): string {
+  const eq = save.inventory.equipment!;
+  const selectedSlot = (NECROMANCE_EQUIPMENT_SLOTS.includes(values.equipmentSlot as NecromanceEquipmentSlot)
     ? values.equipmentSlot
     : 'WEAPON') as NecromanceEquipmentSlot;
-  const current = eq.items.find(i => i.id === eq.equipped[slot])!;
-  const sorted = sortEquipmentSlotItems(eq.items.filter(i => i.slot === slot), current.id);
-  const selected = sorted.find(i => i.id === values.gearSelectedItem) ?? current;
+  const item = eq.items.find(i => i.id === values.gearSelectedItem)
+    ?? eq.items.find(i => i.id === eq.equipped[selectedSlot])!;
+  const isEquipped = eq.equipped[item.slot] === item.id;
   const areaId = resolveNecromanceUpgradeAreaId(save);
-  const maxPlus = Equipment.maxPlusFor(selected, save.rules.rulesetVersion, areaId);
-  const growth = equipmentGrowthLabel(selected);
-  const passivesActive = areEquipmentPassivesActive(save.rules.rulesetVersion);
-  const unlocked = isNecromanceShopSlotUnlocked(save, slot);
-  const isEquipped = selected.id === current.id;
+  const maxPlus = Equipment.maxPlusFor(item, save.rules.rulesetVersion, areaId);
+  const subType = Equipment.archetypeLabel(item.archetype);
+  const { upgrade, atMaxPlus } = tryUpgradePreview(save, item);
+  const rebuild = Boolean(upgrade && isShopRebuild(item, upgrade.upgraded));
+  const op: Operation = { kind: 'UPGRADE_ITEM', itemId: item.id };
+  const reason = atMaxPlus ? `強化上限（+${maxPlus}）に到達しています。` : unavailable(save, op);
 
-  let upgrade: ReturnType<typeof necromanceEquipmentUpgrade> | undefined;
-  let atMaxPlus = false;
-  try {
-    upgrade = necromanceEquipmentUpgrade(save, selected);
-  } catch (error) {
-    if (diagnostic(error) === 'EQUIPMENT_MAX_PLUS') atMaxPlus = true;
-    else throw error;
-  }
-  const rebuild = Boolean(upgrade && isShopRebuild(selected, upgrade.upgraded));
-  const dismantleGain = Equipment.dismantleValue(selected);
+  const curRem = save.inventory.wallet.researchRemnants;
+  const curCol = save.inventory.wallet.col;
+  const remCost = upgrade?.cost.remnants ?? 0;
+  const colCost = upgrade?.cost.col ?? 0;
+  const remAfter = curRem - remCost;
+  const colAfter = curCol - colCost;
+  const stageText = atMaxPlus
+    ? `+${item.plusLevel}（上限 +${maxPlus}）`
+    : item.plusLevel === 0
+      ? `強化なし → +${upgrade!.cost.nextPlusLevel}`
+      : `+${item.plusLevel} → +${upgrade!.cost.nextPlusLevel}`;
 
-  return `<section class="nc-gear-slot-view" data-gear-slot="${slot}" aria-label="${EQUIPMENT_SLOT_LABELS[slot]}の鍛冶">
-    <div class="nc-gear-slot-header">
-      <button type="button" class="nc-gear-back" data-gear-back>シルエットへ戻る</button>
-      <h2>${EQUIPMENT_SLOT_LABELS[slot]}の鍛冶 <small>${sorted.length}点</small></h2>
-    </div>
-    ${!unlocked ? `<p class="nc-gear-lock-banner">未解放部位（店の解放条件：${esc(equipmentUnlockBossLabel(slot))}撃破）</p>` : ''}
-    ${renderItemCardList(sorted, current.id, selected.id)}
-    <section class="nc-gear-detail nc-forge-detail" data-rarity="${selected.rarity}" aria-label="鍛冶の詳細">
-      <header class="nc-gear-detail-head">
-        <h3>${esc(selected.name)}</h3>
-        <div class="nc-gear-detail-badges">
-          <span class="nc-rarity-badge" data-rarity="${selected.rarity}">${EQUIPMENT_RARITY_LABELS[selected.rarity]}</span>
-          <span class="nc-gear-growth-tag">${growth}</span>
-          <span class="nc-gear-plus-tag">強化 +${selected.plusLevel} / 上限 +${maxPlus}</span>
+  return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="enhance" data-gear-screen-mode="forge" data-gear-screen-view="enhance" data-gear-slot="${item.slot}" aria-label="強化の確認">
+    ${s2Header({
+      eyebrow: '武具 · 強化',
+      title: rebuild ? '作り直しの確認' : '強化の確認',
+      backAttrs: 'data-gear-view="overview"',
+      backLabel: '武具へ戻る',
+      metaHtml: `<span>所持金</span><strong>${curCol.toLocaleString('ja-JP')} Col</strong>`,
+    })}
+    <article class="nc-s2-card nc-s3-enhance-hero" data-rarity="${item.rarity}">
+      <div class="nc-s3-enhance-hero-top">
+        <div class="nc-s3-hex-icon" data-rarity="${item.rarity}">
+          ${equipmentIconImg(item, 'nc-s3-equip-icon-lg')}
         </div>
-      </header>
-      ${selected.signaturePassive ? `<p class="nc-gear-passive-line${passivesActive ? '' : ' is-inactive'}" data-gear-passive="${selected.signaturePassive}" data-gear-passive-active="${passivesActive}">
-        固有特性：<strong>${esc(passivesActive ? formatEquipmentPassive(selected.signaturePassive, save.rules.rulesetVersion) : EQUIPMENT_PASSIVE_NAMES[selected.signaturePassive])}</strong>
-        ${!passivesActive ? `<span class="nc-gear-passive-inactive">（${EQUIPMENT_PASSIVE_INACTIVE_NOTE}）</span>` : ''}
-      </p>` : ''}
-      ${atMaxPlus ? `
-        <div class="nc-gear-detail-block nc-forge-cap-box">
-          <p class="nc-gear-cap-reason" data-forge-cap-reason>この地域では上限です（+${selected.plusLevel} / 上限 +${maxPlus}）。</p>
-          <button type="button" class="nc-gear-primary-btn" disabled>強化する</button>
-        </div>
-      ` : upgrade ? `
-        <div class="nc-gear-detail-block">
-          <h4>${rebuild ? '店売りの武具へ作り直す' : `強化（+${selected.plusLevel} → +${upgrade.cost.nextPlusLevel}）`}</h4>
-          ${rebuild ? `<p class="nc-forge-rebuild-target" data-forge-rebuild-target>作り直し先：<strong>${esc(upgrade.upgraded.name)} +${upgrade.upgraded.plusLevel}</strong></p>` : ''}
-          <dl class="nc-forge-cost-list">
-            <div><dt>1回の費用</dt><dd data-forge-cost>${forgeResource(upgrade.cost.col, upgrade.cost.remnants)}</dd></div>
-            <div><dt>現在の所持</dt><dd data-forge-balance>${forgeWallet(save.inventory.wallet)}</dd></div>
-          </dl>
-          ${statDeltaTable(displayEquipmentItemStats(selected, save.rules.rulesetVersion), displayEquipmentItemStats(upgrade.upgraded, save.rules.rulesetVersion), slot, ['現在', rebuild ? '作り直し後' : '強化後'], undefined, save.rules.rulesetVersion)}
-          <div class="nc-gear-detail-actions">
-            ${rebuild
-              ? `<button type="button" class="nc-gear-primary-btn" data-forge-action="UPGRADE_ITEM" data-forge-item="${esc(selected.id)}">作り直す</button>`
-              : button(
-                  'forge-upgrade',
-                  `強化する（+${upgrade.cost.nextPlusLevel}）`,
-                  { kind: 'UPGRADE_ITEM', itemId: selected.id },
-                )}
+        <div class="nc-s3-enhance-hero-info">
+          <small class="nc-s3-enhance-meta">${isEquipped ? '装備中' : '所持品'} · ${esc(subType)} · ${equipmentGrowthLabel(item)}</small>
+          <h2 class="nc-s3-enhance-name">${esc(item.name)}</h2>
+          <div class="nc-s3-enhance-badges">
+            ${rarityBadge(item.rarity)}
+            <span class="nc-s3-enhance-cap">上限 +${maxPlus}</span>
           </div>
+          <p class="nc-s3-enhance-stage" data-enhance-stage>${esc(stageText)}</p>
         </div>
-      ` : ''}
-      <div class="nc-gear-detail-block nc-forge-dismantle-box">
-        <h4>分解</h4>
-        <p class="nc-forge-dismantle-gain">分解で獲得：${forgeResource(dismantleGain.col, dismantleGain.remnants)}</p>
-        ${isEquipped
-          ? '<button type="button" class="nc-gear-dismantle-btn" disabled>分解する</button><small class="nc-gear-dismantle-note">装着中の武具は分解できません。</small>'
-          : `<button type="button" class="nc-gear-dismantle-btn" data-forge-action="DISMANTLE_ITEM" data-forge-item="${esc(selected.id)}">分解する</button>`}
       </div>
-    </section>
+      ${renderPassiveRow(item, save)}
+      <div class="nc-s3-enhance-hero-diffs">
+        ${atMaxPlus
+          ? `<p class="nc-s3-preview-cap" data-forge-cap-reason>強化上限（+${item.plusLevel} / 上限 +${maxPlus}）に到達しています。</p>`
+          : upgrade
+            ? (rebuild ? `<p class="nc-s3-rebuild-note" data-forge-rebuild-target>作り直し先：<strong>${esc(upgrade.upgraded.name)} +${upgrade.upgraded.plusLevel}</strong></p>` : '') +
+              renderUpgradeDiffLines(
+                displayEquipmentItemStats(item, save.rules.rulesetVersion),
+                displayEquipmentItemStats(upgrade.upgraded, save.rules.rulesetVersion),
+                item.slot,
+                save.rules.rulesetVersion,
+                6,
+              )
+            : ''}
+      </div>
+    </article>
+    ${!atMaxPlus && upgrade ? `
+      ${s2SectionHead('消費するもの')}
+      <section class="nc-s2-card nc-s3-cost-card" aria-label="消費するもの">
+        <div class="nc-s3-cost-row">
+          <span class="nc-s3-res-badge is-remnant">${s2Icon('remnant')}</span>
+          <span class="nc-s3-cost-name">研究残滓</span>
+          <strong class="nc-s3-cost-val${curRem < remCost ? ' is-short' : ''}" data-forge-cost-remnants>${remCost} 個</strong>
+        </div>
+        <div class="nc-s3-cost-row">
+          <span class="nc-s3-res-badge is-coin">${s2Icon('coin')}</span>
+          <span class="nc-s3-cost-name">強化費用</span>
+          <strong class="nc-s3-cost-val${curCol < colCost ? ' is-short' : ''}" data-forge-cost-col>${colCost.toLocaleString('ja-JP')} Col</strong>
+        </div>
+      </section>
+      ${s2SectionHead('強化後の残り')}
+      <section class="nc-s2-card nc-s3-remain-card" aria-label="強化後の残り">
+        <table class="nc-s3-remain-table">
+          <thead><tr><th scope="col">所持数</th><th scope="col">現在</th><th scope="col" aria-hidden="true"></th><th scope="col">強化後</th></tr></thead>
+          <tbody>
+            <tr data-enhance-remain="remnants">
+              <th scope="row">研究残滓</th>
+              <td>${curRem} 個</td>
+              <td class="is-arrow" aria-hidden="true">→</td>
+              <td class="${remAfter < 0 ? 'is-neg' : 'is-pos'}">${remAfter < 0 ? `${remAfter} 個（不足）` : `${remAfter} 個`}</td>
+            </tr>
+            <tr data-enhance-remain="col">
+              <th scope="row">所持金</th>
+              <td>${curCol.toLocaleString('ja-JP')} Col</td>
+              <td class="is-arrow" aria-hidden="true">→</td>
+              <td class="${colAfter < 0 ? 'is-neg' : 'is-pos'}">${colAfter < 0 ? `${colAfter.toLocaleString('ja-JP')} Col（不足）` : `${colAfter.toLocaleString('ja-JP')} Col`}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    ` : ''}
+    ${reason ? `<p class="nc-s3-reason-banner" data-enhance-blocked role="status">${esc(reason)}</p>` : ''}
+    <div class="nc-s2-footer-actions nc-s3-footer-actions">
+      <button type="button" class="nc-s2-btn-secondary" data-gear-view="overview" data-gear-back>キャンセル</button>
+      ${atMaxPlus
+        ? `<div class="nc-s2-btn-wrap"><button type="button" class="nc-s2-btn-primary" disabled>強化上限</button><small class="nc-s2-btn-reason">これ以上強化できません</small></div>`
+        : button('forge-upgrade', `${rebuild ? '作り直す' : '強化する'} ${colCost.toLocaleString('ja-JP')} Col`, op)}
+    </div>
   </section>`;
 }
 
-function renderShopMode(save: NecromanceSave, values: Values, button: Button) {
+/* 周辺11 強化結果 */
+function renderEnhanceResultScreen(save: NecromanceSave, report?: GearUpgradeReport): string {
+  const eq = save.inventory.equipment!;
+  const afterItem = (report ? eq.items.find(i => i.id === report.itemId) : undefined)
+    ?? eq.items.find(i => i.id === eq.equipped.WEAPON)!;
+  const beforeItem = report?.before.inventory.equipment?.items.find(i => i.id === afterItem.id) ?? afterItem;
+  const isEquipped = eq.equipped[afterItem.slot] === afterItem.id;
+  const areaId = resolveNecromanceUpgradeAreaId(save);
+  const maxPlus = Equipment.maxPlusFor(afterItem, save.rules.rulesetVersion, areaId);
+  const { atMaxPlus } = tryUpgradePreview(save, afterItem);
+  const curRem = save.inventory.wallet.researchRemnants;
+  const curCol = save.inventory.wallet.col;
+  const continueReason = atMaxPlus ? `強化上限（+${maxPlus}）に到達しました` : '';
+
+  return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="enhance-result" data-gear-screen-mode="forge" data-gear-screen-view="enhance-result" data-forge-result aria-label="強化結果">
+    ${s2Header({
+      eyebrow: '武具 · 強化',
+      title: '強化結果',
+      backAttrs: 'data-gear-view="overview"',
+      backLabel: '武具へ戻る',
+      metaHtml: `<span>所持金</span><strong>${curCol.toLocaleString('ja-JP')} Col</strong>`,
+    })}
+    <article class="nc-s2-card nc-s3-result-hero" data-rarity="${afterItem.rarity}">
+      <div class="nc-s3-result-banner" aria-hidden="true">
+        <span></span><b>${report?.rebuilt ? '作り直し完了' : '強化完了'}</b><span></span>
+      </div>
+      <div class="nc-s3-result-showcase">
+        <span class="nc-s3-sparkle is-left" aria-hidden="true">${s2Icon('sparkle')}</span>
+        <div class="nc-s3-hex-icon is-hero" data-rarity="${afterItem.rarity}">
+          ${equipmentIconImg(afterItem, 'nc-s3-equip-icon-xl')}
+        </div>
+        <span class="nc-s3-sparkle is-right" aria-hidden="true">${s2Icon('sparkle')}</span>
+      </div>
+      <h2 class="nc-s3-result-name">${esc(afterItem.name)} +${afterItem.plusLevel}</h2>
+      <div class="nc-s3-result-meta">
+        ${rarityBadge(afterItem.rarity)}
+        <span>上限 +${maxPlus} · ${equipmentGrowthLabel(afterItem)}</span>
+      </div>
+      <div class="nc-s3-result-diffs">
+        ${renderUpgradeDiffLines(
+          displayEquipmentItemStats(beforeItem, save.rules.rulesetVersion),
+          displayEquipmentItemStats(afterItem, save.rules.rulesetVersion),
+          afterItem.slot,
+          save.rules.rulesetVersion,
+          6,
+        )}
+      </div>
+    </article>
+    ${s2SectionHead('残りの素材と所持金')}
+    <section class="nc-s2-card nc-s3-result-wallet" aria-label="残りの素材と所持金">
+      <div class="nc-s3-result-wallet-item" data-result-remain="remnants">
+        <span class="nc-s3-res-badge is-remnant">${s2Icon('remnant')}</span>
+        <div><small>研究残滓</small><strong>${curRem} 個</strong></div>
+      </div>
+      <div class="nc-s3-result-wallet-item" data-result-remain="col">
+        <span class="nc-s3-res-badge is-coin">${s2Icon('coin')}</span>
+        <div><small>所持金</small><strong>${curCol.toLocaleString('ja-JP')} Col</strong></div>
+      </div>
+    </section>
+    <p class="nc-s3-result-note">${isEquipped ? '強化した武具は、そのまま装備しています。' : '強化した武具は、所持品に保管しています。'}</p>
+    <div class="nc-s2-footer-actions nc-s3-footer-actions">
+      <button type="button" class="nc-s2-btn-secondary" data-gear-view="overview" data-gear-back>武具へ戻る</button>
+      <div class="nc-s2-btn-wrap">
+        <button type="button" class="nc-s2-btn-primary" data-gear-open-enhance="${esc(afterItem.id)}"${atMaxPlus ? ' disabled aria-describedby="nc-s3-continue-reason"' : ''}>強化を続ける</button>
+        ${continueReason ? `<small id="nc-s3-continue-reason" class="nc-s2-btn-reason">${esc(continueReason)}</small>` : ''}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* 12 店（通常品のみ・店内完結） */
+export function shopPreparation(save: NecromanceSave, values: Values, button: Button): string {
+  if (!hasNecromanceEquipmentSystem(save.rules.rulesetVersion) || !save.inventory.equipment) {
+    const label = hasNecromanceEquipmentStage2(save.rules.rulesetVersion) ? '武具・強化・店を始める' : '装備・強化を始める';
+    return renderEquipmentUnlockGuidance(save, button, '武具の解放', label, '拠点 · 武具店');
+  }
   if (!hasNecromanceEquipmentStage2(save.rules.rulesetVersion)) {
-    return '<section class="nc-gear-shop-notice" aria-label="武具店"><p>この保存の実行版では店を利用できません。</p></section>';
+    return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="shop" data-gear-screen-mode="shop" aria-label="店">
+      ${s2Header({
+        eyebrow: '拠点 · 武具店',
+        title: '店',
+        backAttrs: 'data-tab="home"',
+        backLabel: '拠点へ戻る',
+        metaHtml: `<span>所持金</span><strong>${save.inventory.wallet.col.toLocaleString('ja-JP')} Col</strong>`,
+      })}
+      <article class="nc-s2-card"><p class="nc-s3-muted-note">この保存の実行版では店を利用できません。</p></article>
+    </section>`;
   }
   const atBase = save.expedition.siteId === 'B0' && !save.campaign?.active;
   if (!atBase) {
-    return '<section class="nc-gear-shop-notice" aria-label="武具店"><p>縁辺の拠点へ帰還すると、店で通常品を購入できます。</p></section>';
+    return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="shop" data-gear-screen-mode="shop" aria-label="店">
+      ${s2Header({
+        eyebrow: '拠点 · 武具店',
+        title: '店',
+        backAttrs: 'data-tab="explore"',
+        backLabel: '探索へ戻る',
+        metaHtml: `<span>所持金</span><strong>${save.inventory.wallet.col.toLocaleString('ja-JP')} Col</strong>`,
+      })}
+      <article class="nc-s2-card"><p class="nc-s3-muted-note">縁辺の拠点へ帰還すると、店で通常品を購入できます。</p></article>
+    </section>`;
   }
-  const eq = save.inventory.equipment!;
-  const slot = (NECROMANCE_EQUIPMENT_SLOTS.includes(values.shopSlot as NecromanceEquipmentSlot)
-    ? values.shopSlot
-    : 'WEAPON') as NecromanceEquipmentSlot;
+
+  const eq = save.inventory.equipment;
+  const curCol = save.inventory.wallet.col;
+  const worldContact = save.world ? projectNecromanceWorld(save).contact : undefined;
+  const medicineShop = worldContact?.shop;
+
+  const selectedTab: 'MEDICINE' | NecromanceEquipmentSlot =
+    values.shopSlot === 'MEDICINE' && medicineShop
+      ? 'MEDICINE'
+      : NECROMANCE_EQUIPMENT_SLOTS.includes(values.shopSlot as NecromanceEquipmentSlot)
+        ? (values.shopSlot as NecromanceEquipmentSlot)
+        : 'WEAPON';
+
+  const boughtItem = values.lastBoughtItemId ? eq.items.find(i => i.id === values.lastBoughtItemId) : undefined;
+  const boughtMedicine = values.lastBoughtMedicine === 'true';
+
+  const postPurchaseHtml = boughtItem
+    ? `<div class="nc-s2-card nc-s3-shop-bought" data-shop-bought role="status">
+        <div class="nc-s3-shop-bought-copy">
+          ${equipmentIconImg(boughtItem, 'nc-s3-equip-icon-sm')}
+          <p>「<strong>${esc(boughtItem.name)}</strong>」を購入し、所持品に入れました。</p>
+        </div>
+        <button type="button" class="nc-s2-sub-pill" data-gear-goto-equip="${esc(boughtItem.id)}" data-gear-goto-slot="${boughtItem.slot}">比較して装備</button>
+      </div>`
+    : boughtMedicine
+      ? `<div class="nc-s2-card nc-s3-shop-bought" data-shop-bought="medicine" role="status">
+          <p>携行薬を1個購入しました（所持 ${worldContact?.medicine ?? 0}個）。</p>
+        </div>`
+      : '';
+
+  const slotTabBtns = [
+    ...NECROMANCE_EQUIPMENT_SLOTS.map(s => {
+      const unlocked = isNecromanceShopSlotUnlocked(save, s);
+      return `<button type="button" role="tab"
+        class="nc-s3-filter-tab${selectedTab === s ? ' is-active' : ''}${!unlocked ? ' is-locked' : ''}"
+        data-shop-slot="${s}"
+        aria-selected="${selectedTab === s}"
+        data-shop-locked="${!unlocked}">
+        <span>${EQUIPMENT_SLOT_LABELS[s]}</span>
+        ${unlocked ? '' : s2Icon('lock', 'nc-s3-lock-mini')}
+      </button>`;
+    }),
+    ...(medicineShop ? [`<button type="button" role="tab"
+      class="nc-s3-filter-tab${selectedTab === 'MEDICINE' ? ' is-active' : ''}"
+      data-shop-slot="MEDICINE"
+      aria-selected="${selectedTab === 'MEDICINE'}">
+      <span>携行薬</span>
+    </button>`] : []),
+  ].join('');
+
+  if (selectedTab === 'MEDICINE' && medicineShop) {
+    const op: Operation = { kind: 'WORLD_BUY_MEDICINE' };
+    const afterCol = curCol - medicineShop.price;
+    const ownedMed = worldContact?.medicine ?? 0;
+    const medReason = unavailable(save, op);
+    return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="shop" data-gear-screen-mode="shop" aria-label="店">
+      ${s2Header({
+        eyebrow: '拠点 · 補給の商人',
+        title: '店',
+        backAttrs: 'data-tab="home"',
+        backLabel: '拠点へ戻る',
+        metaHtml: `<span>所持金</span><strong>${curCol.toLocaleString('ja-JP')} Col</strong>`,
+      })}
+      ${postPurchaseHtml}
+      <div class="nc-s3-filter-tabs is-shop" role="tablist" aria-label="商品の種類">${slotTabBtns}</div>
+      ${s2SectionHead('商品一覧', '単価')}
+      <div class="nc-s3-shop-list">
+        <div class="nc-s3-shop-row is-selected" data-shop-item="medicine">
+          <span class="nc-s3-res-badge is-potion">${s2Icon('potion')}</span>
+          <span class="nc-s3-shop-row-main">
+            <strong>携行薬</strong>
+            <small>探索中、戦闘の合間に主人公のHPを手当てする（在庫 ${medicineShop.stock}個）</small>
+          </span>
+          <strong class="nc-s3-shop-price">${medicineShop.price.toLocaleString('ja-JP')} Col</strong>
+        </div>
+      </div>
+      <article class="nc-s2-card nc-s3-purchase-card" aria-label="購入する商品">
+        <div class="nc-s3-purchase-head">
+          <div>
+            <small class="nc-s3-preview-eyebrow">購入する商品</small>
+            <h2>携行薬</h2>
+          </div>
+          <span class="nc-s3-purchase-owned">所持数 ${ownedMed} → ${ownedMed + 1}</span>
+        </div>
+        <div class="nc-s3-purchase-rows">
+          <div><span>合計</span><strong>${medicineShop.price.toLocaleString('ja-JP')} Col</strong></div>
+          <div><span>購入後の所持金</span><strong class="${afterCol < 0 ? 'is-neg' : 'is-pos'}">${afterCol < 0 ? `${afterCol.toLocaleString('ja-JP')} Col（不足）` : `${afterCol.toLocaleString('ja-JP')} Col`}</strong></div>
+        </div>
+        ${medReason ? `<p class="nc-s3-reason-inline" data-shop-reason>${esc(medReason)}</p>` : ''}
+      </article>
+      <div class="nc-s2-footer-actions nc-s3-footer-actions">
+        <button type="button" class="nc-s2-btn-secondary" data-tab="home">店を出る</button>
+        ${button('buy-medicine', `購入する（${medicineShop.price} Col）`, op)}
+      </div>
+    </section>`;
+  }
+
+  const slot = selectedTab as NecromanceEquipmentSlot;
   const areaId = resolveNecromanceUpgradeAreaId(save);
   const slotUnlocked = isNecromanceShopSlotUnlocked(save, slot);
   const unlockBoss = equipmentUnlockBossLabel(slot);
-  const full = eq.items.length >= necromanceEquipmentTuning.maxInventoryItems;
-  const boughtItem = values.lastBoughtItemId ? eq.items.find(i => i.id === values.lastBoughtItemId) : undefined;
+  const selectedArchetype = (NECROMANCE_EQUIPMENT_ARCHETYPES.includes(values.shopArchetype as NecromanceEquipmentArchetype)
+    ? values.shopArchetype
+    : NECROMANCE_EQUIPMENT_ARCHETYPES[0]) as NecromanceEquipmentArchetype;
 
-  const statusBar = `<div class="nc-gear-wallet-bar" data-shop-wallet>
-    <span>所持 <strong>${save.inventory.wallet.col.toLocaleString('ja-JP')} Col</strong></span>
-    <span>所持品 <strong>${eq.items.length} / ${necromanceEquipmentTuning.maxInventoryItems}</strong> 枠</span>
-  </div>`;
+  const previews = NECROMANCE_EQUIPMENT_ARCHETYPES.map(archetype => ({
+    archetype,
+    preview: necromanceShopPreview(save, slot, archetype),
+  }));
+  const activeEntry = previews.find(e => e.archetype === selectedArchetype) ?? previews[0];
+  const activeItem = activeEntry.preview.item;
+  const activePrice = activeEntry.preview.price;
+  const activeGrowth = equipmentGrowthLabel({ archetype: activeEntry.archetype, rarity: 'COMMON' });
+  const activeMaxPlus = Equipment.maxPlusFor({ archetype: activeEntry.archetype, rarity: 'COMMON' }, save.rules.rulesetVersion, areaId);
+  const activeStats = displayEquipmentItemStats(activeItem, save.rules.rulesetVersion);
+  const activePriority = equipmentSlotPriorityStats(slot, save.rules.rulesetVersion).filter(k => activeStats[k] !== 0).slice(0, 4);
+  const buyOp: Operation = { kind: 'BUY_ITEM', slot, archetype: activeEntry.archetype };
+  const buyReason = unavailable(save, buyOp);
+  const afterCol = curCol - activePrice;
 
-  const postPurchase = boughtItem ? `<div class="nc-shop-bought-banner" data-shop-bought>
-    <p>「${esc(boughtItem.name)}」を購入し、所持品に入れました。</p>
-    <button type="button" class="nc-shop-equip-shortcut" data-gear-goto-equip="${esc(boughtItem.id)}" data-gear-goto-slot="${boughtItem.slot}">装着する</button>
-  </div>` : '';
-
-  const slotButtons = NECROMANCE_EQUIPMENT_SLOTS.map(s => {
-    const unlocked = isNecromanceShopSlotUnlocked(save, s);
+  const rowsHtml = previews.map(({ archetype, preview }) => {
+    const isSelected = archetype === activeEntry.archetype;
+    const mainStat = primaryStatForItem(preview.item, save.rules.rulesetVersion);
+    const growth = equipmentGrowthLabel({ archetype, rarity: 'COMMON' });
+    const subType = Equipment.archetypeLabel(archetype);
     return `<button type="button"
-      class="nc-shop-slot-btn${!unlocked ? ' is-locked' : ''}"
-      data-shop-slot="${s}"
-      aria-pressed="${s === slot}"
-      data-shop-locked="${!unlocked}">
-      <span>${EQUIPMENT_SLOT_LABELS[s]}</span>
-      ${unlocked ? '' : '<small>未解放</small>'}
+      class="nc-s3-shop-row${isSelected ? ' is-selected' : ''}${!preview.unlocked ? ' is-locked' : ''}"
+      data-shop-select-archetype="${archetype}"
+      data-shop-archetype="${archetype}"
+      data-rarity="COMMON"
+      aria-pressed="${isSelected}">
+      <span class="nc-s3-slot-icon-frame" data-rarity="COMMON">
+        ${equipmentIconImg(preview.item, 'nc-s3-equip-icon')}
+      </span>
+      <span class="nc-s3-shop-row-main">
+        <strong>${esc(preview.item.name)}</strong>
+        <small>${esc(subType)} · ${growth} · ${esc(mainStat.label)} +${amount(mainStat.key, mainStat.value)}</small>
+      </span>
+      <strong class="nc-s3-shop-price" data-shop-price>${preview.price.toLocaleString('ja-JP')} Col</strong>
     </button>`;
   }).join('');
 
-  const cards = NECROMANCE_EQUIPMENT_ARCHETYPES.map(archetype => {
-    const preview = necromanceShopPreview(save, slot, archetype);
-    const growth = equipmentGrowthLabel({ archetype, rarity: 'COMMON' });
-    const maxPlus = Equipment.maxPlusFor({ archetype, rarity: 'COMMON' }, save.rules.rulesetVersion, areaId);
-    const previewStats = displayEquipmentItemStats(preview.item, save.rules.rulesetVersion);
-    const priorityStats = equipmentSlotPriorityStats(slot, save.rules.rulesetVersion)
-      .filter(key => previewStats[key] !== 0)
-      .slice(0, 4);
-    const statsPreview = priorityStats.map(key =>
-      `<span><small>${EQUIPMENT_STAT_LABELS[key]}</small> ${amount(key, previewStats[key])}</span>`,
-    ).join('');
-
-    return `<article class="nc-shop-archetype-card${!preview.unlocked ? ' is-locked' : ''}" data-rarity="COMMON" data-shop-archetype="${archetype}">
-      <header class="nc-shop-card-head">
+  return `<section class="nc-forge nc-s2-screen nc-s3-screen" data-s3-screen="shop" data-gear-screen-mode="shop" aria-label="店">
+    ${s2Header({
+      eyebrow: '拠点 · 武具店',
+      title: '店',
+      backAttrs: 'data-tab="home"',
+      backLabel: '拠点へ戻る',
+      metaHtml: `<span>所持金</span><strong>${curCol.toLocaleString('ja-JP')} Col</strong>`,
+    })}
+    ${postPurchaseHtml}
+    <div class="nc-s3-filter-tabs is-shop" role="tablist" aria-label="購入する部位">${slotTabBtns}</div>
+    ${!slotUnlocked ? `<p class="nc-s3-reason-banner" data-shop-unlock-note>未解放：${esc(unlockBoss)}を倒すと「${EQUIPMENT_SLOT_LABELS[slot]}」を購入できます。</p>` : ''}
+    ${s2SectionHead('商品一覧（通常品のみ）', '単価')}
+    <div class="nc-s3-shop-list" role="listbox" aria-label="武具店の商品一覧">
+      ${rowsHtml}
+    </div>
+    <article class="nc-s2-card nc-s3-purchase-card" data-rarity="COMMON" aria-label="購入する商品">
+      <div class="nc-s3-purchase-head">
         <div>
-          <h3>${esc(preview.item.name)}</h3>
-          <div class="nc-gear-detail-badges">
-            <span class="nc-rarity-badge" data-rarity="COMMON">${EQUIPMENT_RARITY_LABELS.COMMON}</span>
-            <span class="nc-gear-growth-tag">${growth}</span>
-            <span class="nc-gear-plus-tag">上限 +${maxPlus}</span>
-          </div>
+          <small class="nc-s3-preview-eyebrow">購入する商品</small>
+          <h2>${esc(activeItem.name)}</h2>
         </div>
-        <strong class="nc-shop-card-price" data-shop-price>${preview.price.toLocaleString('ja-JP')} Col</strong>
-      </header>
-      <div class="nc-shop-card-stats" aria-label="基礎能力の目安">${statsPreview}</div>
-      <div class="nc-shop-card-action">
-        ${button('buy-item-' + archetype, `購入する（${preview.price} Col）`, { kind: 'BUY_ITEM', slot, archetype })}
+        <div class="nc-s3-purchase-badges">
+          ${rarityBadge('COMMON')}
+          <span>${activeGrowth} · 上限 +${activeMaxPlus}</span>
+        </div>
       </div>
-    </article>`;
-  }).join('');
-
-  return `<section class="nc-gear-shop" aria-label="武具店">
-    ${statusBar}
-    ${postPurchase}
-    <div class="nc-forge-slots nc-shop-slots" role="group" aria-label="購入する部位">${slotButtons}</div>
-    ${!slotUnlocked ? `<p class="nc-shop-locked-note" data-shop-unlock-note>未解放：${esc(unlockBoss)}を倒すと「${EQUIPMENT_SLOT_LABELS[slot]}」を購入できます。</p>` : ''}
-    ${full ? `<p class="nc-shop-locked-note" data-shop-full-note>所持品が上限（${necromanceEquipmentTuning.maxInventoryItems}枠）に達しています。鍛冶で分解して空きを作ってください。</p>` : ''}
-    <div class="nc-shop-archetype-list">${cards}</div>
+      <div class="nc-s3-purchase-stats" aria-label="基礎能力の目安">
+        ${activePriority.map(k => `<span><small>${esc(EQUIPMENT_STAT_LABELS[k])}</small> <b>${amount(k, activeStats[k])}</b></span>`).join('')}
+      </div>
+      <div class="nc-s3-purchase-rows">
+        <div><span>合計</span><strong>${activePrice.toLocaleString('ja-JP')} Col</strong></div>
+        <div><span>購入後の所持金</span><strong class="${afterCol < 0 ? 'is-neg' : 'is-pos'}">${afterCol < 0 ? `${afterCol.toLocaleString('ja-JP')} Col（不足）` : `${afterCol.toLocaleString('ja-JP')} Col`}</strong></div>
+      </div>
+      ${buyReason ? `<p class="nc-s3-reason-inline" data-shop-reason>${esc(buyReason)}</p>` : ''}
+    </article>
+    <div class="nc-s2-footer-actions nc-s3-footer-actions">
+      <button type="button" class="nc-s2-btn-secondary" data-tab="home">店を出る</button>
+      ${button('buy-item-' + activeEntry.archetype, `購入する（${activePrice} Col）`, buyOp)}
+    </div>
   </section>`;
 }
 
@@ -603,36 +1114,21 @@ export function gearPreparation(
   values: Values,
   button: Button,
   highlightedSlot?: NecromanceEquipmentSlot,
+  upgradeReport?: GearUpgradeReport,
 ) {
+  if (values.gearMode === 'shop') {
+    return shopPreparation(save, values, button);
+  }
   if (!hasNecromanceEquipmentSystem(save.rules.rulesetVersion) || !save.inventory.equipment) {
-    const label = hasNecromanceEquipmentStage2(save.rules.rulesetVersion) ? '武具・鍛冶・店を始める' : '装備・鍛冶を始める';
+    const label = hasNecromanceEquipmentStage2(save.rules.rulesetVersion) ? '武具・強化・店を始める' : '装備・強化を始める';
     return renderEquipmentUnlockGuidance(save, button, '武具の解放', label);
   }
-  const mode: GearMode = values.gearMode === 'forge' || values.gearMode === 'shop' ? values.gearMode : 'equip';
-  const view = values.gearView === 'slot' ? 'slot' : 'silhouette';
-  const eq = save.inventory.equipment;
-
-  let bodyHtml: string;
-  if (mode === 'shop') {
-    bodyHtml = renderShopMode(save, values, button);
-  } else if (mode === 'forge') {
-    const walletBar = `<div class="nc-gear-wallet-bar" data-forge-wallet>
-      <span>所持 <strong>${forgeWallet(save.inventory.wallet)}</strong></span>
-      <span>所持品 <strong>${eq.items.length} / ${necromanceEquipmentTuning.maxInventoryItems}</strong> 枠</span>
-    </div>`;
-    bodyHtml = view === 'slot'
-      ? walletBar + renderForgeSlotView(save, values, button)
-      : walletBar + '<p class="nc-gear-mode-hint">強化・分解する部位を選んでください。</p>' + renderSilhouetteSlots(save, 'forge');
-  } else {
-    bodyHtml = view === 'slot'
-      ? renderEquipSlotView(save, values, button)
-      : renderSilhouetteSlots(save, 'equip', highlightedSlot) + renderHeroStatsAndPassives(save);
-  }
-
-  return `<section class="nc-forge nc-gear-screen" data-gear-screen-mode="${mode}" data-gear-screen-view="${view}" aria-label="武具">
-    ${renderModeTabs(mode)}
-    ${bodyHtml}
-  </section>`;
+  const view = values.gearView as GearView | undefined;
+  if (view === 'inventory') return renderInventoryScreen(save, values);
+  if (view === 'compare') return renderCompareScreen(save, values, button);
+  if (view === 'enhance') return renderEnhanceConfirmScreen(save, values, button);
+  if (view === 'enhance-result') return renderEnhanceResultScreen(save, upgradeReport);
+  return renderGearOverviewScreen(save, values, highlightedSlot);
 }
 
 const signed = (value: number) => value > 0 ? '+' + value : String(value);

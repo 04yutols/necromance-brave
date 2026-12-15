@@ -10,7 +10,8 @@ import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels
 import {openingHeroPortrait,openingScene,sceneryBanner} from './OpeningScenery.js';
 import { campaignMapRegion, definitionRegionTerrainMap, departureRegions, departureTerrainMap, openingRegionId, worldTerrainMap } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
-import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation} from './PreparationViews.js';
+import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation,shopPreparation} from './PreparationViews.js';
+import type {GearUpgradeReport} from './PreparationViews.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { abilityDescription, abilityName, coreNames, effectNames, policyNames, sourceNames, selectField as choice, selectedValue as selected } from './TacticalBattle.js';
 import { atDepartureHub, departureDestinationTitle, explorationChoices, explorationKind, individualNumber, isDepartureDestination,
@@ -79,7 +80,7 @@ const detail = (label: string, value: string) => `<p><small>${esc(label)}</small
 const goal = (save: NecromanceSave, allowLegacyCampaign = false) => '<div class="no-objective">' + detail('現在の目的', objective(save, allowLegacyCampaign)) + '</div>';
 const noFee = '費用なし。安全点で確定できます。';
 const facilityTitles = {
-  directory: '拠点', equipment: '武具', forge: '武具', shop: '武具', training: '技', loadout: '技の装着',
+  directory: '拠点', equipment: '武具', forge: '武具', shop: '店', training: '技', loadout: '技の装着',
   formation: '死霊術の中核', growth: '成長', link: '死霊連結', recovery: '回復',
   supply: '補給', world: '世界時間', weapon: '武器の能力',
 } as const;
@@ -604,16 +605,16 @@ function facilityNavigation(category: Facility, atHub: boolean, stage2Skills = f
   return `<div class="nc-facility-nav" role="group" aria-label="施設内の移動">${back}${nearby}</div>`;
 }
 
-function preparation(save: NecromanceSave, values: Selections, button: Button, category: Facility, highlightedSlot?: NecromanceEquipmentSlot) {
+function preparation(save: NecromanceSave, values: Selections, button: Button, category: Facility, highlightedSlot?: NecromanceEquipmentSlot, upgradeReport?: GearUpgradeReport) {
   const training = save.progression.training!;
   if (category === 'directory') {
     return facilityGrid(save);
   }
-  if (category === 'equipment' || category === 'forge' || category === 'shop') {
-    const effectiveValues = category === 'forge' || category === 'shop'
-      ? { ...values, gearMode: category }
-      : values;
-    return gearPreparation(save, effectiveValues, button, highlightedSlot);
+  if (category === 'shop') {
+    return shopPreparation(save, values, button);
+  }
+  if (category === 'equipment' || category === 'forge') {
+    return gearPreparation(save, values, button, highlightedSlot, upgradeReport);
   }
   if (category === 'growth') return growthPreparation(save);
   if (category === 'link') return linkPreparation(save, values, button);
@@ -1270,7 +1271,7 @@ function quests(save: NecromanceSave, values: Selections, button: Button, result
   const category = selected(categories, normalizedCategory);
   const top = `<div class="nc-q-tabs" role="tablist" aria-label="依頼の切り替え">${categories.map(([id, label]) =>
     `<button type="button" role="tab" class="nc-q-tab" data-quest-category="${id}" aria-selected="${category === id}">${esc(label)}</button>`).join('')}</div>`;
-  if (category === 'results') return top + resultHistoryView(save, results, values.journeyResult, allowLegacyCampaign);
+  if (category === 'results') return resultHistoryView(save, results, values.journeyResult, allowLegacyCampaign) + top;
   if (category === 'journal') {
     const allRequests = getNecromanceOpeningRequests(save);
     const selectedRequest = values.selectedRequestId
@@ -1825,7 +1826,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     contextHtml,resultHtml,storyHtml,worldHtml:worldEntry(save, 'field')});
 }
 
-export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save), allowLegacyCampaign = false, highlightedSlot?: NecromanceEquipmentSlot, districtState?: string | DistrictBoardUiState) {
+export function openingView(save: NecromanceSave, tab: Tab, values: Selections, notice: string, results=projectNecromanceResults(save), allowLegacyCampaign = false, highlightedSlot?: NecromanceEquipmentSlot, districtState?: string | DistrictBoardUiState, upgradeReport?: GearUpgradeReport) {
   const districtUi: DistrictBoardUiState | undefined = typeof districtState === 'string'
     ? { selectedTileId: districtState }
     : districtState;
@@ -1874,7 +1875,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       break;
     }
     case 'prep': {
-      content = preparation(save, values, button, facility, highlightedSlot);
+      content = preparation(save, values, button, facility, highlightedSlot, upgradeReport);
       if (facility === 'recovery') {
         primaryAction = { id: 'primary-recover', label: '主人公と死霊を全回復', operation: { kind: 'RECOVER' } };
       } else if (values.returnToMap && atDepartureHub(save)) {
@@ -2050,10 +2051,15 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   const showingJourney = Boolean(activeJourney);
   const showingInProgressJourney = activeJourney?.status === 'IN_PROGRESS';
   const usesS2Header = tab === 'home' || tab === 'roster' || tab === 'tactics' ||
+    (tab === 'quests' && values.questCategory === 'results') ||
+    (tab === 'prep' && (facility === 'equipment' || facility === 'forge' || facility === 'shop')) ||
     (tab === 'prep' && (facility === 'training' || facility === 'loadout') && hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion));
   const compactStageTitle = choosingBody;
   const returnOnHome = tab === 'home' && atDepartureHub(save) && results.journeys.length > 0 && notice.startsWith('拠点へ帰還しました。');
-  const visibleNotice = returnOnHome || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
+  const redundantStage3Notice =
+    (tab === 'prep' && facility === 'equipment' && values.gearView === 'enhance-result' && (notice.includes('強化しました') || notice.includes('作り直しました'))) ||
+    (tab === 'prep' && facility === 'shop' && Boolean(values.lastBoughtItemId || values.lastBoughtMedicine) && (notice.includes('購入しました') || notice.includes('買いました')));
+  const visibleNotice = returnOnHome || redundantStage3Notice || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
   const bindingResult = tab === 'explore' && results.lastBattle ? bindingResultView(results.lastBattle, save) : '';
 
   // primaryAction のコマンド登録

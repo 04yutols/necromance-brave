@@ -97,13 +97,8 @@ export async function battleCommandSelector(page: Page, id: string, targetId: st
 export const facilityView = (page: Page) => page.locator('main[data-prep-view]');
 export async function openFacility(page: Page, id: string) {
   const view = facilityView(page);
-  const gearMode = id === 'forge' || id === 'shop' ? id : undefined;
-  const targetView = gearMode ? 'equipment' : id;
+  const targetView = id === 'forge' ? 'equipment' : id;
   if (await view.count() && await view.getAttribute('data-prep-view') === targetView) {
-    if (gearMode) {
-      await page.locator(`[data-gear-mode="${gearMode}"]`).click();
-      await expect(page.locator('[data-gear-screen-mode]')).toHaveAttribute('data-gear-screen-mode', gearMode);
-    }
     return;
   }
   if (id === 'loadout') {
@@ -120,10 +115,6 @@ export async function openFacility(page: Page, id: string) {
   }
   await link.click();
   await expect(view).toHaveAttribute('data-prep-view', targetView);
-  if (gearMode) {
-    await page.locator(`[data-gear-mode="${gearMode}"]`).click();
-    await expect(page.locator('[data-gear-screen-mode]')).toHaveAttribute('data-gear-screen-mode', gearMode);
-  }
 }
 export async function category(p:Page,id:string){await tab(p,'home').click();await openFacility(p,id);}
 export async function recover(p:Page){await category(p,'recovery');return commit(p,'.nb-frame-footer [data-primary-action="primary-recover"]');}

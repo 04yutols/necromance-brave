@@ -671,35 +671,39 @@ test('stage2 gear shows percentage passives, clears equip flash subtitle, caps u
   await page.setViewportSize({ width: 390, height: 844 });
   await inject(page, initialSave);
 
-  // Stage 2 active passive shows percentage unit (+5%, never +500) in detail and silhouette
+  // Stage 2 active passive shows percentage unit (+5%, never +500) in gear overview and compare
   await openFacility(page, 'equipment');
+  await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
   await gearSlot(page, 'ARM').click();
-  await expect(page.locator('.nc-gear-lock-banner')).toContainText('未解放部位');
+  await page.locator('[data-gear-open-inventory="ARM"]').click();
+  await expect(page.locator('[data-s3-screen="inventory"]')).toBeVisible();
   await gearCard(page, stage2Unique.id).click();
-  const activeDetailPassive = page.locator('.nc-gear-detail [data-gear-passive="ABYSS_WARD"]');
-  await expect(activeDetailPassive).toHaveAttribute('data-gear-passive-active', 'true');
-  await expect(activeDetailPassive).toContainText('深淵の加護（状態耐性・重撃耐性 +5%）');
-  await expect(activeDetailPassive).not.toContainText('+500');
+  await page.locator(`[data-gear-open-compare="${stage2Unique.id}"]`).click();
+  await expect(page.locator('[data-s3-screen="compare"]')).toBeVisible();
+  await expect(page.locator('[data-s3-screen="compare"]')).toContainText('深淵の加護（状態耐性・重撃耐性 +5%）');
+  await expect(page.locator('[data-s3-screen="compare"]')).not.toContainText('+500');
 
   await click(page, '[data-run="equip-item"]');
-  await expect(page.locator('[data-gear-screen-view="silhouette"]')).toBeVisible();
+  await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
+  const activePreviewPassive = page.locator('[data-gear-preview] [data-gear-passive="ABYSS_WARD"]');
+  await expect(activePreviewPassive).toHaveAttribute('data-gear-passive-active', 'true');
+  await expect(activePreviewPassive).toContainText('深淵の加護（状態耐性・重撃耐性 +5%）');
+  await page.locator('[data-gear-hero-stats] > summary').click();
   await expect(page.locator('[data-active-passive="ABYSS_WARD"]')).toHaveText('深淵の加護（状態耐性・重撃耐性 +5%）');
   await expect(gearSlot(page, 'ARM')).toHaveAttribute('data-just-equipped', 'true');
-  await expect(gearSlot(page, 'ARM').locator('.nc-slot-equipped-flash')).toHaveText('装着しました');
-  // Flash timer clears "装着しました" and restores the normal unlock subtitle
-  await expect(gearSlot(page, 'ARM').locator('.nc-slot-equipped-flash')).toHaveCount(0, { timeout: 5000 });
+  await expect(gearSlot(page, 'ARM').locator('.nc-s3-slot-flash')).toHaveText('装着しました');
+  // Flash timer clears "装着しました"
+  await expect(gearSlot(page, 'ARM').locator('.nc-s3-slot-flash')).toHaveCount(0, { timeout: 5000 });
   await expect(gearSlot(page, 'ARM')).not.toHaveAttribute('data-just-equipped', 'true');
-  await expect(gearSlot(page, 'ARM').locator('.nc-slot-lock-cond')).toBeVisible();
 
-  // Re-equip starter ARM so unique can be dismantled in forge mode
-  await gearSlot(page, 'ARM').click();
+  // Re-equip starter ARM so unique can be dismantled from inventory
+  await page.locator('[data-gear-open-inventory="ARM"]').click();
   await gearCard(page, starterArmId).click();
+  await page.locator(`[data-gear-open-compare="${starterArmId}"]`).click();
   await click(page, '[data-run="equip-item"]');
 
-  // Forge mode shows unlock banner on locked slot and unique warning dialog on dismantle
-  await gearMode(page, 'forge').click();
-  await gearSlot(page, 'ARM').click();
-  await expect(page.locator('.nc-gear-lock-banner')).toContainText('未解放部位');
+  // Inventory shows unique warning dialog on dismantle
+  await page.locator('[data-gear-open-inventory="ARM"]').click();
   await gearCard(page, stage2Unique.id).click();
   const beforeUniqueDismantle = await stored(page);
   await forgeAction(page, 'DISMANTLE_ITEM').click();
@@ -714,20 +718,30 @@ test('stage2 gear shows percentage passives, clears equip flash subtitle, caps u
   await page.getByRole('dialog', { name: '分解しました' }).getByRole('button', { name: '閉じる' }).click();
   expect((await stored(page)).inventory.equipment!.items.some(i => i.id === stage2Unique.id)).toBe(false);
 
-  // Stage 2 WORN weapon upgrades directly up to +5 cap, then disables upgrade button with cap reason
+  // Stage 2 WORN weapon upgrades directly up to +5 cap via enhance confirm -> result -> continue
   await page.locator('[data-gear-back]').click();
   await gearSlot(page, 'WEAPON').click();
+  const weaponId = (await stored(page)).inventory.equipment!.equipped.WEAPON;
+  await page.locator(`[data-gear-open-enhance="${weaponId}"]`).click();
   for (let plus = 1; plus <= 5; plus++) {
-    await expect(page.locator('[data-forge-action="UPGRADE_ITEM"]')).toHaveCount(0);
+    await expect(page.locator('[data-s3-screen="enhance"]')).toBeVisible();
     await click(page, '[data-run="forge-upgrade"]');
+    await expect(page.locator('[data-s3-screen="enhance-result"]')).toBeVisible();
+    if (plus < 5) {
+      await page.locator(`[data-gear-open-enhance="${weaponId}"]`).click();
+    }
   }
-  await expect(page.locator('[data-forge-cap-reason]')).toContainText('この地域では上限です（+5 / 上限 +5）。');
-  await expect(page.locator('.nc-forge-cap-box button')).toBeDisabled();
+  await expect(page.locator(`[data-gear-open-enhance="${weaponId}"]`)).toBeDisabled();
+  await page.locator('[data-gear-back]').click();
+  await expect(page.locator('[data-forge-cap-reason]')).toContainText('強化上限（+5 / 上限 +5）に到達しています。');
+  await expect(page.locator(`[data-gear-open-enhance="${weaponId}"]`)).toBeDisabled();
 
-  // Shop purchase stays unequipped in inventory and routes to selected equip detail
-  await gearMode(page, 'shop').click();
+  // Shop purchase stays unequipped in inventory and routes to compare screen
+  await openFacility(page, 'shop');
+  await expect(page.locator('[data-s3-screen="shop"]')).toBeVisible();
   const beforeBuy = await stored(page);
   const equippedWeaponBeforeBuy = beforeBuy.inventory.equipment!.equipped.WEAPON;
+  await page.locator('[data-shop-select-archetype="EXECUTIONER"]').click();
   await click(page, '[data-run="buy-item-EXECUTIONER"]');
   const afterBuy = await stored(page);
   const boughtItem = afterBuy.inventory.equipment!.items.at(-1)!;
@@ -735,9 +749,8 @@ test('stage2 gear shows percentage passives, clears equip flash subtitle, caps u
   expect(afterBuy.inventory.equipment!.equipped.WEAPON).toBe(equippedWeaponBeforeBuy);
   await expect(page.locator('[data-shop-bought]')).toContainText(boughtItem.name);
   await page.locator('[data-gear-goto-equip="' + boughtItem.id + '"][data-gear-goto-slot="WEAPON"]').click();
-  await expect(page.locator('[data-gear-screen-mode="equip"][data-gear-screen-view="slot"]')).toBeVisible();
+  await expect(page.locator('[data-s3-screen="compare"]')).toBeVisible();
   await expect(page.locator('[data-gear-slot="WEAPON"]')).toBeVisible();
-  await expect(gearCard(page, boughtItem.id)).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-run="equip-item"]')).toBeEnabled();
   expect(errors).toEqual([]);
 });
@@ -847,25 +860,26 @@ test('latest version supports tactics condition editing, battle bias persistence
     { abilityId: 'NRA_PURSUIT', condition: 'ALWAYS' },
   ]);
 
-  // 2. Equipment unlock on latest version (where inventory.equipment already exists) shows notice, silhouette, shop buy and equip.
+  // 2. Equipment unlock on latest version (where inventory.equipment already exists) shows notice, gear overview, shop buy and equip.
   await page.locator('nav [data-tab="home"]').click();
   await openFacility(page, 'equipment');
   await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
   await click(page, '[data-run="enable-equipment"]');
   const unlocked = await stored(page);
   expect(unlocked.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION);
-  await expect(page.locator('.no-notice')).toContainText('切替前の保存を保管し、武具・鍛冶を利用できるようにしました。');
-  await expect(page.locator('[data-gear-screen-mode="equip"][data-gear-screen-view="silhouette"]')).toBeVisible();
-  await gearMode(page, 'shop').click();
+  await expect(page.locator('.no-notice')).toContainText('切替前の保存を保管し、武具・強化・店を利用できるようにしました。');
+  await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
+  await openFacility(page, 'shop');
+  await page.locator('[data-shop-select-archetype="EXECUTIONER"]').click();
   await click(page, '[data-run="buy-item-EXECUTIONER"]');
   const afterBuy = await stored(page);
   const bought = afterBuy.inventory.equipment!.items.at(-1)!;
   await page.locator(`[data-gear-goto-equip="${bought.id}"][data-gear-goto-slot="WEAPON"]`).click();
-  await expect(page.locator('[data-gear-screen-mode="equip"][data-gear-screen-view="slot"]')).toBeVisible();
+  await expect(page.locator('[data-s3-screen="compare"]')).toBeVisible();
   await click(page, '[data-run="equip-item"]');
   const afterEquip = await stored(page);
   expect(afterEquip.inventory.equipment!.equipped.WEAPON).toBe(bought.id);
-  await expect(page.locator('[data-gear-screen-view="silhouette"]')).toBeVisible();
+  await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
 
   // 3. Battle tactic bias persists across reload, and hit cues include skill names.
   await page.locator('nav [data-tab="explore"]').click();

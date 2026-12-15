@@ -9,7 +9,7 @@ import {
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   getRegisteredRegionArea } from '@necromance/cardinal-engine';
-import { NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
+import { NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot, NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
@@ -29,7 +29,7 @@ import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel, worldPanelTitle } from './WorldPanel.js';
 import type { WorldPanelView } from './WorldPanel.js';
 import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSize } from './PreparationViews.js';
-import type { ForgeOperation } from './PreparationViews.js';
+import type { ForgeOperation, GearUpgradeReport } from './PreparationViews.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
 import {battleResultText} from './ResultsView.js';
@@ -146,6 +146,8 @@ function currentAutoWalkView(current: NecromanceSave | undefined): DistrictAutoW
   };
 }
 
+let lastUpgradeReport: GearUpgradeReport | undefined;
+
 function clearHighlightedEquipSlot() {
   window.clearTimeout(highlightEquipTimer);
   highlightEquipTimer = undefined;
@@ -162,7 +164,7 @@ function flashEquippedSlot(slot: NecromanceEquipmentSlot) {
     if (el) {
       delete el.dataset.justEquipped;
       el.classList.remove('is-just-equipped');
-      el.querySelector('.nc-slot-equipped-flash')?.remove();
+      el.querySelector('.nc-slot-equipped-flash, .nc-s3-slot-flash')?.remove();
     }
   }, 2800);
 }
@@ -424,7 +426,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       fullMapOpen: districtFullMapOpen,
       fullMapSelectedId: districtFullMapSelected,
       autoWalk: currentAutoWalkView(current),
-    });
+    }, lastUpgradeReport);
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -725,41 +727,60 @@ async function commit(operation?: Operation) {
       else if (wasFighting && !battleActive()) tab = 'explore';
       if (operation.kind === 'UPGRADE_EXECUTION' && hasNecromanceEquipmentSystem(operation.rulesetVersion) && !hasNecromanceEquipmentSystem(before.rules.rulesetVersion)) {
         tab = 'prep';
-        values.prepCategory = 'equipment';
-        values.gearMode = values.gearMode === 'forge' || values.gearMode === 'shop' ? values.gearMode : 'equip';
-        values.gearView = 'silhouette';
+        if (values.prepCategory !== 'shop') values.prepCategory = 'equipment';
+        values.gearMode = values.prepCategory === 'shop' ? 'shop' : 'equip';
+        values.gearView = 'overview';
         delete values.gearSelectedItem;
-        notice = '切替前の保存を保管し、武具・鍛冶を利用できるようにしました。';
+        lastUpgradeReport = undefined;
+        notice = '切替前の保存を保管し、武具・強化・店を利用できるようにしました。';
       }
       else if (operation.kind === 'BUY_ITEM') {
         const eq = save.inventory.equipment;
         const bought = eq?.items.at(-1);
         if (bought) {
           values.lastBoughtItemId = bought.id;
-          notice = `${bought.name}を購入しました（所持品 ${eq!.items.length}/${necromanceEquipmentTuning.maxInventoryItems}枠）。`;
+          delete values.lastBoughtMedicine;
+          notice = `${bought.name}を購入しました。`;
         } else {
           notice = '武具を購入しました。';
         }
       }
-      else if (operation.kind === 'WORLD_BUY_MEDICINE') notice = '携行薬を1個買いました。';
+      else if (operation.kind === 'WORLD_BUY_MEDICINE') {
+        if (tab === 'prep' && values.prepCategory === 'shop') {
+          values.lastBoughtMedicine = 'true';
+          delete values.lastBoughtItemId;
+        }
+        notice = '携行薬を1個買いました。';
+      }
       else if (operation.kind === 'CAMPAIGN_REFIT') notice = '予備武器に持ち替えました。';
       else if (operation.kind === 'EQUIP_ITEM') {
         const equippedItem = save.inventory.equipment?.items.find(i => i.id === operation.itemId);
-        values.gearView = 'silhouette';
+        values.gearView = 'overview';
         delete values.gearSelectedItem;
-        if (equippedItem) flashEquippedSlot(equippedItem.slot);
+        lastUpgradeReport = undefined;
+        if (equippedItem) {
+          values.equipmentSlot = equippedItem.slot;
+          flashEquippedSlot(equippedItem.slot);
+        }
         notice = equippedItem ? `${equippedItem.name}を装着しました。` : '装備を変更しました。';
       }
       else if (operation.kind === 'UPGRADE_ITEM') {
         const prevItem = before.inventory.equipment?.items.find(i => i.id === operation.itemId);
         const nextItem = save.inventory.equipment?.items.find(i => i.id === operation.itemId);
         const rebuilt = prevItem?.equipmentClass === 'WORN' && nextItem?.equipmentClass === 'SHOP';
+        if (nextItem) {
+          lastUpgradeReport = { before, after: save, itemId: nextItem.id, rebuilt };
+          values.equipmentSlot = nextItem.slot;
+          values.gearSelectedItem = nextItem.id;
+          values.gearView = 'enhance-result';
+        }
         notice = nextItem
           ? (rebuilt ? `${nextItem.name}へ作り直しました。` : `${nextItem.name}を +${nextItem.plusLevel} に強化しました。`)
           : '武具を強化しました。';
       }
       else if (operation.kind === 'DISMANTLE_ITEM') {
         delete values.gearSelectedItem;
+        lastUpgradeReport = undefined;
       }
       else if (operation.kind === 'SET_UNDEAD_TACTICS') {
         for (const key of Object.keys(values)) {
@@ -1432,8 +1453,9 @@ root.addEventListener('click', event => {
         values.prepCategory = preparation === 'growth' ? 'growth' : 'equipment';
         if (values.prepCategory === 'equipment') {
           values.gearMode = 'equip';
-          values.gearView = 'silhouette';
+          values.gearView = 'overview';
           delete values.gearSelectedItem;
+          lastUpgradeReport = undefined;
         }
       }
       notice = '';
@@ -1482,18 +1504,21 @@ root.addEventListener('click', event => {
       tab='roster';values.rosterCategory='all';values.rosterPage='0';
       if(target.dataset.resultItem)selectRosterIndividual(save,target.dataset.resultItem,true);
     }else {
-      tab='prep';values.prepCategory=go === 'forge' || go === 'shop' ? 'equipment' : go;
+      tab='prep';values.prepCategory=go === 'forge' ? 'equipment' : go;
       if (go === 'equipment' || go === 'forge' || go === 'shop') {
-        values.gearMode = go === 'forge' || go === 'shop' ? go : 'equip';
+        values.gearMode = go === 'shop' ? 'shop' : 'equip';
         const item = save.inventory.equipment?.items.find(i => i.id === target.dataset.resultItem);
         if (item) {
-          values.gearView = 'slot';
           values.equipmentSlot = item.slot;
+          values.inventoryFilter = item.slot;
           values.gearSelectedItem = item.id;
+          const isEquipped = save.inventory.equipment?.equipped[item.slot] === item.id;
+          values.gearView = go === 'forge' ? 'enhance' : isEquipped ? 'overview' : 'compare';
         } else {
-          values.gearView = 'silhouette';
+          values.gearView = go === 'forge' ? 'enhance' : 'overview';
           delete values.gearSelectedItem;
         }
+        lastUpgradeReport = undefined;
       }
     }
     render(true);if(go==='individual')focusRosterDetail();return;
@@ -1728,19 +1753,27 @@ root.addEventListener('click', event => {
     } else {
       tab = requestedTab;
       if (tab === 'prep') {
-        if (requestedCategory === 'forge' || requestedCategory === 'shop') {
-          values.prepCategory = 'equipment';
-          values.gearMode = requestedCategory;
-          values.gearView = 'silhouette';
-          delete values.gearSelectedItem;
+        if (requestedCategory === 'shop') {
+          values.prepCategory = 'shop';
+          values.gearMode = 'shop';
           delete values.lastBoughtItemId;
+          delete values.lastBoughtMedicine;
+          lastUpgradeReport = undefined;
+        } else if (requestedCategory === 'forge') {
+          values.prepCategory = 'equipment';
+          values.gearMode = 'forge';
+          values.gearView = 'enhance';
+          delete values.gearSelectedItem;
+          lastUpgradeReport = undefined;
         } else if (requestedCategory === 'equipment') {
           values.prepCategory = 'equipment';
-          if (previousTab !== 'prep') {
+          if (previousTab !== 'prep' || values.gearMode === 'shop') {
             values.gearMode = 'equip';
-            values.gearView = 'silhouette';
+            values.gearView = 'overview';
             delete values.gearSelectedItem;
             delete values.lastBoughtItemId;
+            delete values.lastBoughtMedicine;
+            lastUpgradeReport = undefined;
           }
         } else {
           values.prepCategory = requestedCategory!;
@@ -1831,31 +1864,94 @@ root.addEventListener('click', event => {
   }
   if (target.dataset.gearMode) {
     const mode = target.dataset.gearMode;
-    if (mode === 'equip' || mode === 'forge' || mode === 'shop') {
-      values.gearMode = mode;
-      values.gearView = 'silhouette';
-      delete values.gearSelectedItem;
+    if (mode === 'shop') {
+      values.prepCategory = 'shop';
+      values.gearMode = 'shop';
       delete values.lastBoughtItemId;
+      delete values.lastBoughtMedicine;
+      notice = '';
+      render(true);
+    } else if (mode === 'equip' || mode === 'forge') {
+      values.prepCategory = 'equipment';
+      values.gearMode = mode;
+      values.gearView = mode === 'forge' ? 'enhance' : 'overview';
+      delete values.gearSelectedItem;
+      lastUpgradeReport = undefined;
       clearHighlightedEquipSlot();
       notice = '';
       render(true);
     }
     return;
   }
-  if (target.dataset.gearOpenSlot) {
-    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(s => s === target.dataset.gearOpenSlot);
+  if (target.dataset.gearSelectSlot) {
+    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(s => s === target.dataset.gearSelectSlot);
     if (!slot) return;
     values.equipmentSlot = slot;
-    values.gearView = 'slot';
     delete values.gearSelectedItem;
     clearHighlightedEquipSlot();
     notice = '';
     render(true);
     return;
   }
-  if ('gearBack' in target.dataset) {
-    values.gearView = 'silhouette';
+  if (target.dataset.gearOpenInventory) {
+    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(s => s === target.dataset.gearOpenInventory);
+    if (slot) {
+      values.equipmentSlot = slot;
+      values.inventoryFilter = slot;
+    }
+    values.gearView = 'inventory';
     delete values.gearSelectedItem;
+    clearHighlightedEquipSlot();
+    notice = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.inventoryFilter) {
+    const f = target.dataset.inventoryFilter;
+    if (f === 'ALL' || NECROMANCE_EQUIPMENT_SLOTS.some(s => s === f)) {
+      values.inventoryFilter = f;
+      if (f !== 'ALL') values.equipmentSlot = f;
+      delete values.gearSelectedItem;
+      notice = '';
+      render(true);
+    }
+    return;
+  }
+  if (target.dataset.gearOpenCompare) {
+    values.gearSelectedItem = target.dataset.gearOpenCompare;
+    values.gearView = 'compare';
+    notice = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.gearOpenEnhance) {
+    const itemId = target.dataset.gearOpenEnhance;
+    const item = save.inventory.equipment?.items.find(i => i.id === itemId);
+    if (item) values.equipmentSlot = item.slot;
+    values.gearSelectedItem = itemId;
+    values.gearView = 'enhance';
+    lastUpgradeReport = undefined;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.gearView) {
+    const view = target.dataset.gearView;
+    if (view === 'overview' || view === 'inventory' || view === 'compare' || view === 'enhance') {
+      values.gearView = view;
+      if (view === 'overview') {
+        delete values.gearSelectedItem;
+        lastUpgradeReport = undefined;
+      }
+      notice = '';
+      render(true);
+    }
+    return;
+  }
+  if ('gearBack' in target.dataset) {
+    values.gearView = 'overview';
+    delete values.gearSelectedItem;
+    lastUpgradeReport = undefined;
     notice = '';
     render(true);
     return;
@@ -1868,19 +1964,38 @@ root.addEventListener('click', event => {
   if (target.dataset.gearGotoEquip) {
     const itemId = target.dataset.gearGotoEquip;
     const slot = NECROMANCE_EQUIPMENT_SLOTS.find(s => s === target.dataset.gearGotoSlot);
+    tab = 'prep';
+    values.prepCategory = 'equipment';
     values.gearMode = 'equip';
-    values.gearView = 'slot';
-    if (slot) values.equipmentSlot = slot;
+    if (slot) {
+      values.equipmentSlot = slot;
+      values.inventoryFilter = slot;
+    }
     values.gearSelectedItem = itemId;
+    values.gearView = 'compare';
     delete values.lastBoughtItemId;
+    delete values.lastBoughtMedicine;
+    lastUpgradeReport = undefined;
     notice = '';
     render(true);
     return;
   }
   if (target.dataset.shopSlot) {
-    const slot = NECROMANCE_EQUIPMENT_SLOTS.find(slot => slot === target.dataset.shopSlot);
-    if (!slot || slot === values.shopSlot) return;
-    values.shopSlot = slot;
+    const raw = target.dataset.shopSlot;
+    if (raw === 'MEDICINE' || NECROMANCE_EQUIPMENT_SLOTS.some(slot => slot === raw)) {
+      if (raw === values.shopSlot) return;
+      values.shopSlot = raw;
+      delete values.lastBoughtItemId;
+      delete values.lastBoughtMedicine;
+      notice = '';
+      render(true);
+    }
+    return;
+  }
+  if (target.dataset.shopSelectArchetype) {
+    const arch = NECROMANCE_EQUIPMENT_ARCHETYPES.find(a => a === target.dataset.shopSelectArchetype);
+    if (!arch || arch === values.shopArchetype) return;
+    values.shopArchetype = arch;
     render(true);
     return;
   }

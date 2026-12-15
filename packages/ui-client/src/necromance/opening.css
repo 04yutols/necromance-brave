@@ -1874,11 +1874,11 @@
   border: 1px solid currentColor;
 }
 
-.nb-equip-rarity-badge[data-rarity="COMMON"] { color: #cbd5e1; border-color: #6e7b85; }
-.nb-equip-rarity-badge[data-rarity="MAGIC"] { color: #93c5fd; border-color: #3b82f6; }
-.nb-equip-rarity-badge[data-rarity="RARE"] { color: #fde047; border-color: #eab308; }
-.nb-equip-rarity-badge[data-rarity="EPIC"] { color: #d8b4fe; border-color: #a855f7; }
-.nb-equip-rarity-badge[data-rarity="FLOOR_UNIQUE"] { color: #fdba74; border-color: #f97316; }
+.nb-equip-rarity-badge[data-rarity="COMMON"] { color: #c8c4b8; border-color: #6f726c; }
+.nb-equip-rarity-badge[data-rarity="MAGIC"] { color: #9fd4ea; border-color: #5e9eb8; }
+.nb-equip-rarity-badge[data-rarity="RARE"] { color: #a8d4bf; border-color: #5f8c7a; }
+.nb-equip-rarity-badge[data-rarity="EPIC"] { color: #edd097; border-color: #b89354; }
+.nb-equip-rarity-badge[data-rarity="FLOOR_UNIQUE"] { color: #e0b8ff; border-color: #a972db; }
 
 .nb-equip-diff-grid {
   display: grid;

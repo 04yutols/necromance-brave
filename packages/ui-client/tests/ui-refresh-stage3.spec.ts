@@ -1,0 +1,586 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import {
+  NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+  NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  NECROMANCE_LATEST_EXECUTION_VERSION,
+  NECROMANCE_OPENING_CYCLE_VERSION,
+  NecromanceEquipmentRules,
+} from '@necromance/cardinal-engine';
+import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
+import {
+  applyNecromanceCommand,
+  createNecromanceGame,
+  encodeNecromanceSave,
+  projectNecromanceResults,
+} from '@necromance/core-runtime';
+import type { NecromanceJourneyResult, NecromanceSave, Operation } from '@necromance/core-runtime';
+import { openFacility, restoreRecord, state, tab } from './cycle-test-driver.js';
+import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
+import { openingView } from '../src/necromance/OpeningView.js';
+import {
+  ADOPTED_RETOUCH_EQUIPMENT_ICON_KEYS,
+  resolveAdoptedEquipmentIconByKey,
+  type AdoptedEquipmentIconKey,
+  type AdoptedEquipmentIconKind,
+  type AdoptedEquipmentIconRarity,
+} from '../src/necromance/EquipmentIconCatalog.js';
+
+const FORBIDDEN_PATTERN = /前衛|後衛|連携効果|霊力|再使用|18\/40|1,280 G|灯油|崩落王道|王都大門前|所持品\s+\d+\s*\/\s*\d+\s*枠/;
+const EMOJI_PATTERN = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+
+function applyOp(save: NecromanceSave, operation: Operation): NecromanceSave {
+  const seq = (save.receipts.byProducer.STAGE3_TEST?.highWater ?? 0) + 1;
+  return applyNecromanceCommand(save, {
+    producerId: 'STAGE3_TEST',
+    actionSeq: seq,
+    commandId: 'STAGE3_TEST_' + seq,
+    expectedRevision: save.revision,
+    operation,
+  }).save;
+}
+
+function winCurrentBattle(save: NecromanceSave, acquireChoice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL'): NecromanceSave {
+  let s = save;
+  for (let i = 0; i < 600 && s.combat && s.combat.phase !== 'SETTLED'; i++) {
+    if (s.combat.phase === 'AUTO_PENDING') {
+      s = applyOp(s, { kind: 'ADVANCE' });
+    } else {
+      const enemy = s.combat.participants.find(p => p.role === 'ENEMY')!;
+      const heroRes = s.inventory.resourcesByOwner[s.identity.protagonistId];
+      const loadout = s.progression.training?.loadout;
+      const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
+      const abilityId = s.combat.control?.enemyIntent && equipped.includes('NRA_HERO_BREAK') && heroRes.sp >= 15
+        ? 'NRA_HERO_BREAK' : 'NRA_HERO_ATTACK';
+      s = applyOp(s, { kind: 'ACT_TACTICAL', abilityId, targetId: enemy.id, directive: null, policyChanges: {} });
+    }
+  }
+  for (const opp of s.ownership.opportunities.filter(o => o.choice === null)) {
+    s = applyOp(s, { kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: acquireChoice });
+  }
+  return s;
+}
+
+function buildCanonicalClearedRoadSave(seed = 42): NecromanceSave {
+  let s = createNecromanceGame({
+    worldId: 'STAGE3_CANONICAL',
+    seed,
+    rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION,
+  });
+
+  // Sortie 1: acquire wolf + cistern
+  s = applyOp(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  s = winCurrentBattle(s, 'ACQUIRE');
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  s = winCurrentBattle(s, 'MATERIAL');
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  const wolfId = s.ownership.ownedIds[0];
+  s = applyOp(s, { kind: 'PREPARE', deployedIds: [wolfId], core: 'DOMINION' });
+
+  // Sortie 2: barracks + bridge
+  s = applyOp(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  s = winCurrentBattle(s, 'MATERIAL');
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+  s = winCurrentBattle(s, 'MATERIAL');
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  // Sorties 3-5: canal + chapel to grow & collect col/remnants
+  for (let i = 0; i < 3; i++) {
+    s = applyOp(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    s = winCurrentBattle(s, 'MATERIAL');
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+    s = winCurrentBattle(s, 'MATERIAL');
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+  }
+
+  // Sortie 6: clear deepest guardian
+  s = applyOp(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  s = winCurrentBattle(s, 'MATERIAL');
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+  s = winCurrentBattle(s, 'MATERIAL');
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+  s = winCurrentBattle(s, 'MATERIAL');
+  s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+
+  return s;
+}
+
+function buildEquipmentUnlockedSave(seed = 42): NecromanceSave {
+  const cleared = buildCanonicalClearedRoadSave(seed);
+  return applyOp(cleared, {
+    kind: 'UPGRADE_EXECUTION',
+    rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+  });
+}
+
+function buildMultiRarityDemoItems(rulesetVersion: string): NecromanceEquipmentItem[] {
+  return [
+    NecromanceEquipmentRules.buildItem({
+      id: 'DEMO_WEAPON_MAGIC', slot: 'WEAPON', archetype: 'GALE', rarity: 'MAGIC', depth: 1, plusLevel: 1, rulesetVersion,
+    }),
+    NecromanceEquipmentRules.buildItem({
+      id: 'DEMO_WEAPON_RARE', slot: 'WEAPON', archetype: 'BASTION', rarity: 'RARE', depth: 1, plusLevel: 2, rulesetVersion,
+    }),
+    NecromanceEquipmentRules.buildItem({
+      id: 'DEMO_WEAPON_EPIC', slot: 'WEAPON', archetype: 'EXECUTIONER', rarity: 'EPIC', depth: 1, plusLevel: 3, rulesetVersion,
+    }),
+    NecromanceEquipmentRules.buildItem({
+      id: 'DEMO_WEAPON_UNIQUE', slot: 'WEAPON', archetype: 'GALE', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 4, rulesetVersion,
+    }),
+    NecromanceEquipmentRules.buildItem({
+      id: 'DEMO_HEAD_UNIQUE', slot: 'HEAD', archetype: 'WARDEN', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 2, rulesetVersion,
+    }),
+    NecromanceEquipmentRules.buildItem({
+      id: 'DEMO_ARM_RARE', slot: 'ARM', archetype: 'AEGIS', rarity: 'RARE', depth: 1, plusLevel: 1, rulesetVersion,
+    }),
+    NecromanceEquipmentRules.buildItem({
+      id: 'DEMO_ACC_UNIQUE', slot: 'ACCESSORY', archetype: 'ASSASSIN', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 2, rulesetVersion,
+    }),
+  ];
+}
+
+async function injectSave(page: Page, save: NecromanceSave) {
+  await page.goto('/necromance-opening.html');
+  await restoreRecord(page, { current: encodeNecromanceSave(save), generation: 1, backups: [], archives: [] });
+  await page.reload();
+  await expect(tab(page, 'home')).toBeVisible();
+}
+
+async function assertCleanLayout(page: Page, label: string) {
+  const check = await page.locator('#nb-opening').evaluate(root => {
+    const stage = root.querySelector<HTMLElement>('[data-opening-stage]')!;
+    const text = root.innerText;
+    return {
+      overflow: stage.scrollWidth > stage.clientWidth + 1,
+      scrollWidth: stage.scrollWidth,
+      clientWidth: stage.clientWidth,
+      text,
+    };
+  });
+  expect(check.overflow, `${label}: horizontal overflow ${check.scrollWidth} > ${check.clientWidth}`).toBe(false);
+  expect(check.text, `${label}: forbidden sample/legacy wording`).not.toMatch(FORBIDDEN_PATTERN);
+  expect(check.text, `${label}: zero emojis`).not.toMatch(EMOJI_PATTERN);
+}
+
+async function saveShot(page: Page, name: string, outputDir?: string) {
+  if (!outputDir) return;
+  await mkdir(outputDir, { recursive: true });
+  await page.screenshot({ path: join(outputDir, name), animations: 'disabled', caret: 'hide' });
+}
+
+test('adopted 12 retouched icons and all 50 equipment icons resolve cleanly as transparent WebP', () => {
+  const kinds: readonly AdoptedEquipmentIconKind[] = [
+    'sword', 'staff', 'bow', 'axe', 'spear', 'dagger', 'head', 'body', 'arm', 'leg',
+  ];
+  const rarities: readonly AdoptedEquipmentIconRarity[] = [
+    'COMMON', 'MAGIC', 'RARE', 'EPIC', 'FLOOR_UNIQUE',
+  ];
+
+  expect(ADOPTED_RETOUCH_EQUIPMENT_ICON_KEYS).toHaveLength(12);
+  let retouchCount = 0;
+  for (const kind of kinds) {
+    for (const rarity of rarities) {
+      const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
+      const asset = resolveAdoptedEquipmentIconByKey(key);
+      expect(asset.key).toBe(key);
+      expect(asset.url.startsWith('data:image/webp;base64,')).toBe(true);
+      expect(asset.width).toBe(128);
+      expect(asset.height).toBe(128);
+      if (asset.adoptedRetouch) retouchCount++;
+    }
+  }
+  expect(retouchCount).toBe(12);
+  for (const key of ADOPTED_RETOUCH_EQUIPMENT_ICON_KEYS) {
+    expect(resolveAdoptedEquipmentIconByKey(key).adoptedRetouch).toBe(true);
+  }
+});
+
+test('all 7 screens enforce current rules: common-only shop, starter sword atk 11, unique-only purple, no capacity counter, and quest rewards', () => {
+  const save = buildEquipmentUnlockedSave(42);
+  // Starter sword attack value remains 11 (initial WORN common sword at depth 1)
+  const starterWeapon = save.inventory.equipment!.items.find(i => i.id === save.inventory.equipment!.equipped.WEAPON)!;
+  expect(starterWeapon.stats.patk).toBe(11);
+  expect(starterWeapon.rarity).toBe('COMMON');
+
+  // Synthesize rich view state with all 5 rarities, unique drop, and completed quest
+  const demoSave = structuredClone(save);
+  const demoItems = buildMultiRarityDemoItems(demoSave.rules.rulesetVersion);
+  demoSave.inventory.equipment!.items.push(...demoItems);
+  demoSave.inventory.equipment!.equipped.HEAD = 'DEMO_HEAD_UNIQUE';
+  demoSave.inventory.equipment!.equipped.ARM = 'DEMO_ARM_RARE';
+  demoSave.inventory.equipment!.equipped.ACCESSORY = 'DEMO_ACC_UNIQUE';
+
+  const baseResults = projectNecromanceResults(demoSave);
+  const lastJourney = baseResults.journeys.at(-1)!;
+  const uniqueWeapon = demoItems.find(i => i.id === 'DEMO_WEAPON_UNIQUE')!;
+  const richJourney: NecromanceJourneyResult = {
+    ...lastJourney,
+    completedRequests: ['水路の救援'],
+    battles: lastJourney.battles.map((b, idx) =>
+      idx === 0
+        ? {
+            ...b,
+            drops: [
+              ...b.drops,
+              { item: uniqueWeapon, autoDismantled: false, colGained: 0, remnantsGained: 0 },
+            ],
+          }
+        : b,
+    ),
+  };
+  const richResults = {
+    ...baseResults,
+    journeys: [...baseResults.journeys.slice(0, -1), richJourney],
+  };
+
+  const upgradedBefore = structuredClone(demoSave);
+  const upgradedAfter = applyOp(demoSave, { kind: 'UPGRADE_ITEM', itemId: starterWeapon.id });
+
+  const views = [
+    ['09-gear', openingView(demoSave, 'prep', { prepCategory: 'equipment', gearView: 'overview' }, '').html],
+    ['08-inventory', openingView(demoSave, 'prep', { prepCategory: 'equipment', gearView: 'inventory', inventoryFilter: 'WEAPON', gearSelectedItem: 'DEMO_WEAPON_UNIQUE' }, '').html],
+    ['09-compare', openingView(demoSave, 'prep', { prepCategory: 'equipment', gearView: 'compare', gearSelectedItem: 'DEMO_WEAPON_UNIQUE' }, '').html],
+    ['10-enhance', openingView(demoSave, 'prep', { prepCategory: 'equipment', gearView: 'enhance', gearSelectedItem: starterWeapon.id }, '').html],
+    ['11-enhance-result', openingView(upgradedAfter, 'prep', { prepCategory: 'equipment', gearView: 'enhance-result', gearSelectedItem: starterWeapon.id }, '', undefined, false, undefined, undefined, { before: upgradedBefore, after: upgradedAfter, itemId: starterWeapon.id, rebuilt: false }).html],
+    ['12-shop', openingView(demoSave, 'prep', { prepCategory: 'shop', shopSlot: 'WEAPON' }, '').html],
+    ['11-results', openingView(demoSave, 'quests', { questCategory: 'results', journeyResult: richJourney.id }, '', richResults).html],
+  ] as const;
+
+  for (const [name, html] of views) {
+    expect(html, `${name}: forbidden wording`).not.toMatch(FORBIDDEN_PATTERN);
+    expect(html, `${name}: zero emojis`).not.toMatch(EMOJI_PATTERN);
+  }
+
+  // Shop must contain ONLY COMMON equipment items (no MAGIC/RARE/EPIC/FLOOR_UNIQUE)
+  const shopHtml = views[5][1];
+  expect(shopHtml).toContain('data-s3-screen="shop"');
+  expect(shopHtml).toContain('通常品のみ');
+  expect(shopHtml).not.toContain('data-rarity="MAGIC"');
+  expect(shopHtml).not.toContain('data-rarity="RARE"');
+  expect(shopHtml).not.toContain('data-rarity="EPIC"');
+  expect(shopHtml).not.toContain('data-rarity="FLOOR_UNIQUE"');
+
+  // Results combines reward detail in collapsed <details>, shows unique loot with FLOOR_UNIQUE, and shows quest reward
+  const resultsHtml = views[6][1];
+  expect(resultsHtml).toContain('data-s3-screen="results"');
+  expect(resultsHtml).toContain('data-journey-detail');
+  expect(resultsHtml).toContain('data-result-loot-item="DEMO_WEAPON_UNIQUE" data-rarity="FLOOR_UNIQUE"');
+  expect(resultsHtml).toContain('依頼完了「水路の救援」');
+  expect(resultsHtml).toContain('報酬明細');
+
+  // Also test no-drop results state and insufficient resources state
+  const emptyJourney: NecromanceJourneyResult = {
+    ...lastJourney,
+    colGained: 0,
+    remnantsGained: 0,
+    medicineFound: 0,
+    battles: [],
+    completedRequests: [],
+  };
+  const emptyResultsHtml = openingView(demoSave, 'quests', { questCategory: 'results', journeyResult: emptyJourney.id }, '', {
+    ...baseResults,
+    journeys: [emptyJourney],
+  }).html;
+  expect(emptyResultsHtml).toContain('持ち帰った獲得品はありません。');
+  expect(emptyResultsHtml).not.toMatch(FORBIDDEN_PATTERN);
+
+  const brokeSave = structuredClone(demoSave);
+  brokeSave.inventory.wallet.col = 0;
+  brokeSave.inventory.wallet.researchRemnants = 0;
+  const brokeEnhanceHtml = openingView(brokeSave, 'prep', { prepCategory: 'equipment', gearView: 'enhance', gearSelectedItem: starterWeapon.id }, '').html;
+  expect(brokeEnhanceHtml).toContain('不足');
+  expect(brokeEnhanceHtml).toContain('disabled');
+  const brokeShopHtml = openingView(brokeSave, 'prep', { prepCategory: 'shop', shopSlot: 'WEAPON' }, '').html;
+  expect(brokeShopHtml).toContain('不足');
+  expect(brokeShopHtml).toContain('disabled');
+});
+
+test('interactive flow, state matrix, legacy save compatibility, purple-only-unique CSS, and 390x844/320x568 screenshots', async ({ page }) => {
+  test.setTimeout(150000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const shotDir = process.env.STAGE3_SHOT_DIR;
+
+  // 1. Legacy save compatibility (pre-equipment cycle version & Stage2 equipment version)
+  const legacyPreEquip = createNecromanceGame({
+    worldId: 'STAGE3_LEGACY_PRE',
+    seed: 19,
+    rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION,
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await injectSave(page, legacyPreEquip);
+  await expect(page.locator('[data-home-tile="gear"]')).toBeDisabled();
+  await expect(page.locator('[data-home-tile="shop"]')).toBeDisabled();
+  await assertCleanLayout(page, 'legacy-pre-equip-home-390');
+
+  const legacyStage2 = createNecromanceGame({
+    worldId: 'STAGE3_LEGACY_S2',
+    seed: 21,
+    rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  });
+  await injectSave(page, legacyStage2);
+  await openFacility(page, 'equipment');
+  await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
+  await assertCleanLayout(page, 'legacy-stage2-gear-390');
+  await openFacility(page, 'shop');
+  await expect(page.locator('[data-s3-screen="shop"]')).toBeVisible();
+  await assertCleanLayout(page, 'legacy-stage2-shop-390');
+
+  // 2. Canonical latest save: unlock equipment -> shop -> buy -> compare -> equip -> enhance -> result -> continue
+  const clearedRoad = buildCanonicalClearedRoadSave(42);
+  await injectSave(page, clearedRoad);
+
+  // Unlock equipment on latest version
+  await openFacility(page, 'equipment');
+  await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
+  const beforeUnlockRev = (await state(page)).revision;
+  await page.locator('[data-run="enable-equipment"]').click();
+  await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeUnlockRev);
+  await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
+
+  // Verify adopted equipment icons rendered with naturalWidth > 0
+  const iconCheck = await page.locator('[data-s3-screen="gear"] img[data-equipment-icon]').evaluateAll(imgs =>
+    imgs.map(img => ({
+      key: (img as HTMLImageElement).dataset.equipmentIcon,
+      ok: (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0,
+    })),
+  );
+  expect(iconCheck.length).toBe(5);
+  for (const ic of iconCheck) expect(ic.ok, `icon ${ic.key} loaded`).toBe(true);
+
+  // Shop buy -> inline banner -> compare -> equip -> enhance -> result -> continue
+  await openFacility(page, 'shop');
+  await expect(page.locator('[data-s3-screen="shop"]')).toBeVisible();
+  await expect(page.locator('[data-s3-screen="shop"] [data-rarity="COMMON"]').first()).toBeVisible();
+  await expect(page.locator('[data-s3-screen="shop"] [data-rarity="MAGIC"]')).toHaveCount(0);
+  await expect(page.locator('[data-s3-screen="shop"] [data-rarity="RARE"]')).toHaveCount(0);
+  await expect(page.locator('[data-s3-screen="shop"] [data-rarity="EPIC"]')).toHaveCount(0);
+  await expect(page.locator('[data-s3-screen="shop"] [data-rarity="FLOOR_UNIQUE"]')).toHaveCount(0);
+
+  await page.locator('[data-shop-select-archetype="EXECUTIONER"]').click();
+  const beforeBuy = await state(page);
+  await page.locator('[data-run="buy-item-EXECUTIONER"]').click();
+  await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeBuy.revision);
+  const afterBuy = await state(page);
+  const bought = afterBuy.inventory.equipment!.items.at(-1)!;
+  expect(afterBuy.inventory.wallet.col).toBeLessThan(beforeBuy.inventory.wallet.col);
+  await expect(page.locator('[data-shop-bought]')).toContainText(bought.name);
+  await saveShot(page, 'state-shop-just-bought-390.png', shotDir);
+  await assertCleanLayout(page, 'shop-just-bought-390');
+
+  // Jump from shop to compare and equip
+  await page.locator(`[data-gear-goto-equip="${bought.id}"]`).click();
+  await expect(page.locator('[data-s3-screen="compare"]')).toBeVisible();
+  await assertCleanLayout(page, 'compare-bought-390');
+  const beforeEquip = await state(page);
+  await page.locator('[data-run="equip-item"]').click();
+  await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeEquip.revision);
+  expect((await state(page)).inventory.equipment!.equipped.WEAPON).toBe(bought.id);
+  await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
+
+  // Enhance confirm -> result -> continue (verifying updated cost & remaining)
+  await page.locator(`[data-gear-open-enhance="${bought.id}"]`).click();
+  await expect(page.locator('[data-s3-screen="enhance"]')).toBeVisible();
+  const beforeEnh = await state(page);
+  await page.locator('[data-run="forge-upgrade"]').click();
+  await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeEnh.revision);
+  await expect(page.locator('[data-s3-screen="enhance-result"]')).toBeVisible();
+  const afterEnh = await state(page);
+  expect(afterEnh.inventory.equipment!.items.find(i => i.id === bought.id)!.plusLevel).toBe(1);
+  // Continue -> returns to enhance confirm with updated +1 -> +2 and remaining resources
+  await page.locator(`[data-gear-open-enhance="${bought.id}"]`).click();
+  await expect(page.locator('[data-s3-screen="enhance"]')).toBeVisible();
+  await expect(page.locator('[data-enhance-stage]')).toContainText('+1 → +2');
+
+  // 3. Verify CSS rarity colors in real browser: ONLY FLOOR_UNIQUE uses purple hue; EPIC is gold/amber
+  const rarityColors = await page.evaluate(() => {
+    const root = document.querySelector('#nb-opening')!;
+    const probe = document.createElement('div');
+    probe.className = 'nc-s3-screen';
+    probe.style.position = 'fixed';
+    probe.style.left = '-9999px';
+    const out: Record<string, { color: string; border: string }> = {};
+    for (const r of ['COMMON', 'MAGIC', 'RARE', 'EPIC', 'FLOOR_UNIQUE']) {
+      const el = document.createElement('span');
+      el.className = 'nc-s3-rarity-badge nc-rarity-badge';
+      el.dataset.rarity = r;
+      el.textContent = r;
+      probe.appendChild(el);
+    }
+    root.appendChild(probe);
+    for (const r of ['COMMON', 'MAGIC', 'RARE', 'EPIC', 'FLOOR_UNIQUE']) {
+      const el = probe.querySelector<HTMLElement>(`[data-rarity="${r}"]`)!;
+      const cs = getComputedStyle(el);
+      out[r] = { color: cs.color, border: cs.borderColor };
+    }
+    probe.remove();
+    return out;
+  });
+  const isPurple = (rgbStr: string) => {
+    const m = rgbStr.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+    if (!m) return false;
+    const [r, g, b] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    return r > g + 25 && b > g + 25;
+  };
+  expect(isPurple(rarityColors.COMMON.border)).toBe(false);
+  expect(isPurple(rarityColors.MAGIC.border)).toBe(false);
+  expect(isPurple(rarityColors.RARE.border)).toBe(false);
+  expect(isPurple(rarityColors.EPIC.border)).toBe(false);
+  expect(isPurple(rarityColors.EPIC.color)).toBe(false);
+  expect(isPurple(rarityColors.FLOOR_UNIQUE.border)).toBe(true);
+
+  // 4. Canonical save with real FLOOR_UNIQUE drop & multiple items for all-7-screen captures at 390x844 and 320x568
+  const richSave = buildEquipmentUnlockedSave(42);
+  // Also buy a second weapon & head/body items legitimately so inventory & compare are rich
+  let populated = applyOp(richSave, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'EXECUTIONER' });
+  populated = applyOp(populated, { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'GALE' });
+  await injectSave(page, populated);
+  const boughtExecId = populated.inventory.equipment!.items.at(-2)!.id;
+
+  for (const [width, height] of [[390, 844], [320, 568]] as const) {
+    const tag = `${width}x${height}`;
+    await page.setViewportSize({ width, height });
+
+    // 09 Gear
+    await openFacility(page, 'equipment');
+    await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
+    await assertCleanLayout(page, `09-gear-${tag}`);
+    await saveShot(page, `09-gear-${tag}.png`, shotDir);
+
+    // 08 Inventory
+    await page.locator('[data-gear-open-inventory="WEAPON"]').click();
+    await expect(page.locator('[data-s3-screen="inventory"]')).toBeVisible();
+    await page.locator(`[data-gear-select-item="${boughtExecId}"]`).click();
+    await assertCleanLayout(page, `08-inventory-${tag}`);
+    await saveShot(page, `08-inventory-${tag}.png`, shotDir);
+
+    // 09 Compare
+    await page.locator(`[data-gear-open-compare="${boughtExecId}"]`).click();
+    await expect(page.locator('[data-s3-screen="compare"]')).toBeVisible();
+    await assertCleanLayout(page, `09-compare-${tag}`);
+    await saveShot(page, `09-compare-${tag}.png`, shotDir);
+
+    // 10 Enhance Confirm
+    await page.locator('[data-gear-view="inventory"]').first().click();
+    await page.locator('[data-gear-view="overview"]').first().click();
+    const eqWepId = (await state(page)).inventory.equipment!.equipped.WEAPON;
+    await page.locator(`[data-gear-open-enhance="${eqWepId}"]`).click();
+    await expect(page.locator('[data-s3-screen="enhance"]')).toBeVisible();
+    await assertCleanLayout(page, `10-enhance-${tag}`);
+    await saveShot(page, `10-enhance-${tag}.png`, shotDir);
+
+    // 11 Enhance Result
+    const beforeUp = await state(page);
+    await page.locator('[data-run="forge-upgrade"]').click();
+    await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeUp.revision);
+    await expect(page.locator('[data-s3-screen="enhance-result"]')).toBeVisible();
+    await assertCleanLayout(page, `11-enhance-result-${tag}`);
+    await saveShot(page, `11-enhance-result-${tag}.png`, shotDir);
+
+    // 12 Shop
+    await openFacility(page, 'shop');
+    await expect(page.locator('[data-s3-screen="shop"]')).toBeVisible();
+    await assertCleanLayout(page, `12-shop-${tag}`);
+    await saveShot(page, `12-shop-${tag}.png`, shotDir);
+
+    // 11 Adventure Results (collapsed + expanded detail check)
+    await tab(page, 'home').click();
+    await page.locator('[data-result-open]').first().click();
+    await expect(page.locator('[data-s3-screen="results"]')).toBeVisible();
+    await assertCleanLayout(page, `11-results-${tag}`);
+    await saveShot(page, `11-results-${tag}.png`, shotDir);
+  }
+
+  // 5. Real canonical FLOOR_UNIQUE drop capture (worldId STAGE2_UNIQUE_UI_46707 drops unique ARM item in Stage2)
+  let uniqueSave = createNecromanceGame({
+    worldId: 'STAGE2_UNIQUE_UI_46707',
+    seed: 42,
+    rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  });
+  const sendU = (operation: Operation) => {
+    const seq = (uniqueSave.receipts.byProducer.STAGE3_UI_FIXTURE?.highWater ?? 0) + 1;
+    uniqueSave = applyNecromanceCommand(uniqueSave, {
+      producerId: 'STAGE3_UI_FIXTURE',
+      actionSeq: seq,
+      commandId: 'STAGE3_UI_FIXTURE_' + seq,
+      expectedRevision: uniqueSave.revision,
+      operation,
+    }).save;
+  };
+  const fightU = (definitionId: string) => {
+    sendU({ kind: 'OPENING_ENCOUNTER', definitionId });
+    for (let i = 0; i < 300 && uniqueSave.combat && uniqueSave.combat.phase !== 'SETTLED'; i++) {
+      sendU(uniqueSave.combat.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } : chooseOpeningAuditInput(uniqueSave));
+    }
+    expect(uniqueSave.combat?.outcome).toBe('VICTORY');
+  };
+  sendU({ kind: 'OPENING_BEGIN' });
+  sendU({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  fightU('NBO_ENCOUNTER_FIRST');
+  sendU({ kind: 'ACQUIRE', opportunityId: uniqueSave.ownership.opportunities.find(o => o.choice === null)!.opportunityId, choice: 'ACQUIRE' });
+  sendU({ kind: 'OPENING_MOVE', destinationId: 'D1_SAFE' });
+  sendU({ kind: 'RECOVER' });
+  sendU({ kind: 'TRAIN', lessonId: 'HERO' });
+  sendU({ kind: 'PREPARE_TACTICS', policies: {}, loadout: { hero: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD'], necromancy: 'NRA_BIND', free: null } });
+  sendU({ kind: 'OPENING_MOVE', destinationId: 'D1_STREET' });
+  sendU({ kind: 'OPENING_INVESTIGATE', investigationId: 'SURVEY_STREET' });
+  sendU({ kind: 'OPENING_MOVE', destinationId: 'D1_GATE' });
+  fightU('NBO_ENCOUNTER_GUARDIAN');
+  for (const id of ['OBSERVE_REMAINS', 'LOOK_AROUND', 'CONFIRM_PASSAGE']) {
+    sendU({ kind: 'OPENING_INVESTIGATE', investigationId: id });
+  }
+  sendU({ kind: 'RETURN' });
+  for (let i = 0; i < 6; i++) {
+    sendU({ kind: 'RECOVER' });
+    sendU({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    fightU('NBO_ENCOUNTER_WOLF_REVISIT');
+    sendU({ kind: 'ACQUIRE', opportunityId: uniqueSave.ownership.opportunities.find(o => o.choice === null)!.opportunityId, choice: 'MATERIAL' });
+    sendU({ kind: 'RETURN' });
+  }
+  const realUnique = uniqueSave.inventory.equipment!.items.find(i => i.rarity === 'FLOOR_UNIQUE');
+  expect(realUnique).toBeTruthy();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await injectSave(page, uniqueSave);
+  await openFacility(page, 'equipment');
+  await page.locator(`[data-gear-select-slot="${realUnique!.slot}"]`).click();
+  await page.locator(`[data-gear-open-inventory="${realUnique!.slot}"]`).click();
+  await page.locator(`[data-gear-select-item="${realUnique!.id}"]`).click();
+  await assertCleanLayout(page, 'state-unique-inventory-390');
+  await saveShot(page, 'state-unique-inventory-390.png', shotDir);
+  await page.locator(`[data-gear-open-compare="${realUnique!.id}"]`).click();
+  await assertCleanLayout(page, 'state-unique-compare-390');
+  await saveShot(page, 'state-unique-compare-390.png', shotDir);
+
+  // Also capture results screen containing the real FLOOR_UNIQUE drop
+  const uniqueJourney = projectNecromanceResults(uniqueSave).journeys.find(j =>
+    j.battles.some(b => b.drops.some(d => d.item.rarity === 'FLOOR_UNIQUE')),
+  );
+  if (uniqueJourney) {
+    await tab(page, 'home').click();
+    await page.locator('[data-result-open]').first().click();
+    const pastBtn = page.locator(`[data-result-open="${uniqueJourney.id}"]`);
+    if (await pastBtn.count()) {
+      await page.locator('details:has([data-result-open]) > summary').first().click();
+      await pastBtn.click();
+    }
+    await expect(page.locator(`[data-result-loot-item="${realUnique!.id}"][data-rarity="FLOOR_UNIQUE"]`)).toBeVisible();
+    await assertCleanLayout(page, 'state-results-unique-390');
+    await saveShot(page, 'state-results-unique-390.png', shotDir);
+  }
+
+  expect(errors).toEqual([]);
+});
