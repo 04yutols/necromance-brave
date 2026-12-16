@@ -1,3 +1,4 @@
+import { registeredBossArt } from './MapArtCatalog.js';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import {
   adoptedEnemyArtData,
@@ -77,8 +78,8 @@ export function adoptedArtByKey(key: AdoptedEnemyArtKey): AdoptedEnemyArtAsset {
   return adoptedEnemyArtData[key];
 }
 
-export function adoptedArtFacePosition(key: AdoptedEnemyArtKey): string {
-  return FACE_POSITION_BY_KEY[key];
+export function adoptedArtFacePosition(key: string): string {
+  return Object.hasOwn(FACE_POSITION_BY_KEY, key) ? FACE_POSITION_BY_KEY[key as AdoptedEnemyArtKey] : '50% 50%';
 }
 
 export function resolveAdoptedArtForProtagonist(): AdoptedEnemyArtAsset {
@@ -97,6 +98,8 @@ export function resolveAdoptedArtForEncounter(
   enemyId?: string | null,
 ): AdoptedEnemyArtAsset | undefined {
   if (definitionId) {
+    const registered = registeredBossArt(definitionId);
+    if (registered) return registered;
     const bossKey = CAPITAL_BOSS_ART_BY_ENCOUNTER_ID[definitionId] ?? RTR_BOSS_ART_BY_ENCOUNTER_ID[definitionId];
     if (bossKey) return adoptedEnemyArtData[bossKey];
   }

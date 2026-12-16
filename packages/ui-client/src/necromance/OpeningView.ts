@@ -1,4 +1,4 @@
-import { getRegisteredRegionQuests, openingBoardRequests } from '@necromance/cardinal-engine';
+import { getRegisteredRegionQuests, getRegisteredRegions, openingBoardRequests } from '@necromance/cardinal-engine';
 import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, resolveOpeningGrowth, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOptionForVersion, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
@@ -9,7 +9,7 @@ import { necromanceDeploymentLimit, necromanceEffectiveLevelCap, actorStats, equ
 import type { LegacyLoadout, Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,openingScene,sceneryBanner} from './OpeningScenery.js';
-import { campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
+import { campaignMapRegion, definitionRegionUnlockText, departureRegions, lockedMapRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
 import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation,shopPreparation} from './PreparationViews.js';
 import type {GearUpgradeReport} from './PreparationViews.js';
@@ -18,7 +18,7 @@ import { abilityDescription, abilityName, coreNames, effectNames, policyNames, s
 import { atDepartureHub, departureDestinationTitle, explorationChoices, explorationKind, individualNumber, isDepartureDestination,
   openingAreaName, openingAreaProgress, openingArrival, openingReturnStops, recommendedExplorationChoice, objective, streetFootprint, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
-import { areaSceneryArt, mapLayerArt, regionEmblemArt } from './MapArtCatalog.js';
+import { areaSceneryArt, mapLayerArt, regionEmblemArt, registeredRegionArt } from './MapArtCatalog.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { resolveAdoptedArtForEncounter } from './EnemyArtCatalog.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2SkillIconName, s2UndeadArt } from './Stage2UiKit.js';
@@ -109,20 +109,16 @@ function resolveHomeProgressInfo(save: NecromanceSave, site: string, allowLegacy
       canResume: true,
     };
   }
-  // Check Rusted Triumphal Road latest unlocked area first, then Collapsed Capital
-  const rtrRegion = getRegisteredRegion('NR_RUSTED_TRIUMPHAL_ROAD');
-  if (rtrRegion) {
-    const rtrAreaIds = rtrRegion.region.areas.map(area => area.areaId).reverse();
-    for (const areaId of rtrAreaIds) {
+  for (const { region } of [...getRegisteredRegions()].reverse()) {
+    for (const { areaId, label } of [...region.areas].reverse()) {
       if (!isDefinitionAreaEnabledForVersion(areaId, save.rules.rulesetVersion)) continue;
-      const st = getDefinitionRegionAreaStatus(save, 'NR_RUSTED_TRIUMPHAL_ROAD', areaId);
+      const st = getDefinitionRegionAreaStatus(save, region.regionId, areaId);
       if (st?.available) {
-        const regArea = getRegisteredRegionArea(areaId);
         return {
-          eyebrow: `現在の到達 · ${rtrRegion.region.label}`,
-          title: regArea?.area.label ?? areaId,
+          eyebrow: `現在の到達 · ${region.label}`,
+          title: label,
           desc: objective(save, allowLegacyCampaign),
-          bg: resolveBattleBackgroundByAreaId(areaId) ?? adoptedBattleBackgroundByKey('RTR_MILITARY_ROAD_ENTRANCE'),
+          bg: resolveBattleBackgroundByAreaId(areaId) ?? adoptedBattleBackgroundByKey('COLLAPSED_ROAD'),
           canResume: false,
         };
       }
@@ -1514,8 +1510,11 @@ const capitalAreas = [
   { id: 'EXECUTION_HALL', name: '執行の間', boss: '深淵執行者', description: '王都内郭の納骨路の先にある執行の間。', status: getNecromanceExecutionHallStatus },
 ] as const;
 
-const rustedRegionId = 'NR_RUSTED_TRIUMPHAL_ROAD';
-const rustedUnlockText = '陥没した王都を制覇すると解禁';
+// Positions for the existing hand-composed world artwork.
+const legacyWorldPins: Readonly<Record<string, { x: number; y: number }>> = {
+  [openingRegionId]: { x: 0.34, y: 0.14 },
+  NR_RUSTED_TRIUMPHAL_ROAD: { x: 0.66, y: 0.49 },
+};
 
 function stage4Scenery(id: string) {
   const art = areaSceneryArt(id);
@@ -1556,7 +1555,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
         description: definition.texts.description,
         cleared: getDefinitionRegionAreaStatus(save, region.id, area.areaId).cleared,
         choice: departureChoice(area.areaId),
-        locked: previous ? `${previous.label}をクリアして拠点へ帰還すると解禁` : rustedUnlockText,
+        locked: previous ? `${previous.label}をクリアして拠点へ帰還すると解禁` : definitionRegionUnlockText(registered.region.unlock.requiresRegionClear),
       };
     }) : capital ? capitalAreas.map((area, index) => {
       const choice = index === 0 ? departureChoice('D1_ENTRY') ?? begin : departureChoice(area.id);
@@ -1585,37 +1584,49 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   });
   const region = regionViews.find(item => item.id === values.mapRegion);
   const section = (level: string, html: string) => `<section class="nc-s4 nc-departure-map" aria-label="マップ" data-map-level="${level}">${html}</section>`;
-  const pinArt = (state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') =>
-    `<img class="nc-s4-pin-art" src="${mapLayerArt(state)}" alt="" decoding="async">`;
+  const pinArt = (regionId: string, state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') =>
+    `<img class="nc-s4-pin-art" src="${registeredRegionArt(regionId)?.pinIcons[state] ?? mapLayerArt(state)}" alt="" decoding="async">`;
+  const pinPosition = (item: { id: string; pin?: { readonly x: number; readonly y: number } }) => {
+    const point = registeredRegionArt(item.id)?.pin ?? legacyWorldPins[item.id] ?? item.pin;
+    return point ? ` style="left:${point.x * 100}%;top:${point.y * 100}%"` : ' data-map-pin-legacy';
+  };
   const regionButton = (item: typeof regionViews[number], selected: boolean) =>
-    `<button type="button" class="nc-s4-pin" data-map-region="${esc(item.id)}"${selected ? ' data-current-region' : ''}>
-      ${pinArt(item.cleared ? 'clearedPin' : selected ? 'currentPin' : 'unlockedPin')}<strong>${esc(item.label)}</strong>
+    `<button type="button" class="nc-s4-pin" data-map-region="${esc(item.id)}"${pinPosition(item)}${selected ? ' data-current-region' : ''}>
+      ${pinArt(item.id, item.cleared ? 'clearedPin' : selected ? 'currentPin' : 'unlockedPin')}<strong>${esc(item.label)}</strong>
     </button>`;
   const mapLocation = `<small class="nc-location">現在地 <strong data-exploration-location>${esc(progress.location.label)}</strong> · 拠点 / 安全点</small>`;
   if (!region) {
     const current = regionViews.find(item => item.id === values.mapLastRegion) ?? regionViews.at(-1)!;
-    const rusted = getRegisteredRegion(rustedRegionId);
-    const rustedEnabled = rusted?.implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion));
-    const rustedLocked = rustedEnabled && !regionViews.some(item => item.id === rustedRegionId);
+    const locked = lockedMapRegions(save);
+    const mapRegions = [...regionViews, ...locked];
+    const road = mapRegions.find(item => item.id === 'NR_RUSTED_TRIUMPHAL_ROAD');
+    const legacyRoad = road && !registeredRegionArt(road.id);
     const layer = (id: Parameters<typeof mapLayerArt>[0]) =>
       `<img class="nc-s4-map-layer" data-map-layer="${id}" src="${mapLayerArt(id)}" alt="" decoding="async">`;
+    const territoryLayers = mapRegions.map(item => {
+      const territory = registeredRegionArt(item.id)?.territory;
+      return territory ? `<img class="nc-s4-map-layer nc-s4-territory" data-map-territory="${esc(item.id)}"
+        src="${territory.url}" alt="" decoding="async"
+        style="left:${territory.x * 100}%;top:${territory.y * 100}%;width:${territory.width * 100}%">` : '';
+    }).join('');
     return { html: section('world', `
       ${stage4Heading('魔界の地図', '出発 · 深度1', 'data-tab="home"')}
       <div class="nc-s4-map-board" aria-label="地域間の道">
         ${layer('base')}
-        ${rustedEnabled ? layer('route') : ''}
+        ${road ? layer('route') : ''}
         ${layer('capitalTerritory')}
-        ${rustedEnabled ? layer('roadTerritory') : ''}
+        ${legacyRoad ? layer('roadTerritory') : ''}
         ${layer('unexplored')}
-        ${rustedLocked ? layer('fog') : ''}
+        ${territoryLayers}
+        ${legacyRoad && locked.some(item => item.id === road.id) ? layer('fog') : ''}
         <div class="nc-s4-pins">
           ${regionViews.map(item => regionButton(item, item.id === current.id)).join('')}
-          ${rustedLocked ? `<span class="nc-s4-pin" data-map-region-locked="${rustedRegionId}">${pinArt('lockedPin')}<strong>錆びた凱旋路</strong></span>` : ''}
+          ${locked.map(item => `<span class="nc-s4-pin" data-map-region-locked="${esc(item.id)}"${pinPosition(item)}>${pinArt(item.id, 'lockedPin')}<strong>${esc(item.label)}</strong></span>`).join('')}
         </div>
       </div>
       <div class="nc-s2-card nc-s4-summary"><small>選択中の地域 · ${esc(current.level)}</small>
         <h2>${esc(current.label)}</h2><p>踏破 ${current.count} ${current.cleared ? ' · 地域制覇済み' : ''}</p>${mapLocation}
-        ${rustedLocked ? `<p class="nc-s4-lock-line">${questLockIconSvg()}錆びた凱旋路 · ${rustedUnlockText}</p>` : ''}
+        ${locked.map(item => `<p class="nc-s4-lock-line">${questLockIconSvg()}${esc(item.label)} · ${esc(item.unlockText)}</p>`).join('')}
       </div>
       <div class="nc-s4-actions"><button type="button" class="nc-s2-btn-primary" data-map-summary-open="${esc(current.id)}">地域詳細へ</button></div>
       ${worldEntry(save, 'map')}`), primaryAction: undefined };
@@ -1801,7 +1812,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
       route.label = item.title + 'と戦う';
       route.discovery = route.kind === '任意の再戦' ? '任意の再戦' : encounter.rank === 'ELITE' ? '強敵' : '';
       route.art = adopted
-        ? '<img class="nc-field-enemy nc-field-enemy-img" data-adopted-art="' + adopted.key + '" src="' + adopted.url + '" alt="" aria-hidden="true" decoding="async">'
+        ? '<img class="nc-field-enemy nc-field-enemy-img" data-adopted-art="' + esc(adopted.key) + '" src="' + adopted.url + '" alt="" aria-hidden="true" decoding="async">'
         : '<svg class="nc-field-enemy" viewBox="0 0 72 68" aria-hidden="true">' + shapes[shape] + '</svg>';
     }
     return route;

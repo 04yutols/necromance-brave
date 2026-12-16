@@ -1,4 +1,4 @@
-import { NecromanceOpeningRules, NecromanceRegionalRules, getRegisteredRegions } from '@necromance/cardinal-engine';
+import { NecromanceOpeningRules, NecromanceRegionalRules, getRegisteredRegion, getRegisteredRegions, isDefinitionAreaEnabledForVersion } from '@necromance/cardinal-engine';
 import { getNecromanceRegionClear, isDefinitionRegionUnlocked } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { explorationChoices } from './OpeningChoices.js';
@@ -16,6 +16,20 @@ export const openingRegionId = chapters.find(chapter => chapter.minDepth <= open
 export function campaignMapRegion(depth: number) {
   const id = chapters.find(chapter => chapter.minDepth <= depth && depth <= chapter.maxDepth)?.regionId;
   return id ? { id, label: regionLabels[id] ?? '確保済みの連絡路' } : undefined;
+}
+
+export function definitionRegionUnlockText(prerequisiteId: string): string {
+  const label = getRegisteredRegion(prerequisiteId)?.region.label ?? regionLabels[prerequisiteId] ?? prerequisiteId;
+  return `${label}を制覇すると解禁`;
+}
+
+export function lockedMapRegions(save: NecromanceSave) {
+  return getRegisteredRegions().flatMap(({ region, implementedAreaIds }) =>
+    implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion)) &&
+    !isDefinitionRegionUnlocked(save, region.regionId) ? [{
+      id: region.regionId, label: region.label, pin: region.map.regionPin,
+      unlockText: definitionRegionUnlockText(region.unlock.requiresRegionClear),
+    }] : []);
 }
 
 export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false): { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] {

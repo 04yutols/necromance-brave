@@ -131,8 +131,6 @@
 
 #nb-opening .nc-s4-pin {
   position: absolute;
-  top: 14%;
-  left: 34%;
   transform: translateX(-50%);
   display: grid;
   gap: 2px;
@@ -149,12 +147,11 @@
   pointer-events: auto;
 }
 
-#nb-opening .nc-s4-pin:is([data-map-region="NR_RUSTED_TRIUMPHAL_ROAD"], [data-map-region-locked]) {
-  top: 49%;
-  left: 66%;
+#nb-opening .nc-s4-territory {
+  transform: translate(-50%, -50%);
 }
 
-#nb-opening .nc-s4-pin[data-map-region]:not([data-map-region="NR_FALLEN_CAPITAL"], [data-map-region="NR_RUSTED_TRIUMPHAL_ROAD"]) {
+#nb-opening .nc-s4-pin[data-map-pin-legacy] {
   top: auto;
   bottom: 2%;
   left: 26%;

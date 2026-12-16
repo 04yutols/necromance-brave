@@ -1,3 +1,36 @@
+import registeredArt from './art/registeredRegionArt.json' with { type: 'json' };
+import type { AdoptedBattleEnvAsset } from './art/adoptedBattleEnvData.js';
+
+type PinState = 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin';
+type Point = Readonly<{ x: number; y: number }>;
+type RegionArt = Readonly<{
+  pin: Point;
+  territory: Point & { readonly width: number; readonly url: string };
+  pinIcons: Partial<Record<PinState, string>>;
+  emblem: string;
+  areas: Record<string, {
+    scenery: string;
+    boss: AdoptedBattleEnvAsset;
+    background: AdoptedBattleEnvAsset;
+  }>;
+}>;
+
+const regions: Readonly<Record<string, RegionArt>> = registeredArt;
+const areas = new Map(Object.values(regions).flatMap(region => Object.entries(region.areas)));
+const bossArt = new Map([...areas.values()].map(area => [area.boss.key, area.boss]));
+
+export function registeredRegionArt(regionId: string): RegionArt | undefined {
+  return Object.hasOwn(regions, regionId) ? regions[regionId] : undefined;
+}
+
+export function registeredAreaBackground(areaId: string) {
+  return areas.get(areaId)?.background;
+}
+
+export function registeredBossArt(encounterId: string) {
+  return bossArt.get(encounterId);
+}
+
 import {
   adoptedAreaSceneryData,
   adoptedMapLayerData,
@@ -12,10 +45,10 @@ export function mapLayerArt(layer: MapLayer): string {
 
 export function areaSceneryArt(areaId: string): string | undefined {
   const scenery: Readonly<Partial<Record<string, string>>> = adoptedAreaSceneryData;
-  return scenery[areaId];
+  return areas.get(areaId)?.scenery ?? scenery[areaId];
 }
 
 export function regionEmblemArt(regionId: string): string | undefined {
   const emblems: Readonly<Partial<Record<string, string>>> = adoptedRegionEmblemData;
-  return emblems[regionId];
+  return registeredRegionArt(regionId)?.emblem ?? emblems[regionId];
 }

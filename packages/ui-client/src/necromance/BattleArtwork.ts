@@ -3,7 +3,7 @@ import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { adoptedArtFacePosition, resolveAdoptedArtForBattleActor, resolveAdoptedArtForSpecies } from './EnemyArtCatalog.js';
-import { adoptedBattleEffectByKey, type AdoptedBattleBackgroundKey, type AdoptedBattleEnvAsset } from './BattleEnvCatalog.js';
+import { adoptedBattleEffectByKey, type AdoptedBattleEnvAsset } from './BattleEnvCatalog.js';
 
 export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-predecessor' | 'monarch' | 'commander', string> = {
   commander: `<path class="art-cloth" d="M22 18l-8 11-3 23 10-4 8 14 15-4 7-26-9-13z"/>
@@ -75,7 +75,7 @@ export const shapes: Record<NecromanceSilhouette | 'cursed-knight' | 'bound-pred
 export function undeadArtworkSvg(speciesId: string, state: 'deployed' | 'reserve' | 'dispersed'): string {
   const adopted = resolveAdoptedArtForSpecies(speciesId);
   if (adopted) {
-    return `<svg class="nb-undead-art-svg" viewBox="0 0 72 68" data-adopted-art="${adopted.key}" data-art-state="${state}" aria-hidden="true">
+    return `<svg class="nb-undead-art-svg" viewBox="0 0 72 68" data-adopted-art="${esc(adopted.key)}" data-art-state="${state}" aria-hidden="true">
     <ellipse cx="35" cy="62" rx="24" ry="3.8" class="art-shadow"/>
     <image class="art-adopted-image" href="${adopted.url}" x="3" y="2" width="66" height="62" preserveAspectRatio="xMidYMax meet"/>
   </svg>`;
@@ -119,13 +119,13 @@ const faceCrop: Partial<Record<keyof typeof shapes, string>> = {
 export function battleFace(save: NecromanceSave, actor: Participant) {
   const adopted = resolveAdoptedArtForBattleActor(save, actor);
   if (adopted) {
-    return `<img class="nc-order-face nc-order-face-img" data-adopted-art="${adopted.key}" src="${adopted.url}" alt="" aria-hidden="true" style="object-position:${adoptedArtFacePosition(adopted.key)}" decoding="async">`;
+    return `<img class="nc-order-face nc-order-face-img" data-adopted-art="${esc(adopted.key)}" src="${adopted.url}" alt="" aria-hidden="true" style="object-position:${adoptedArtFacePosition(adopted.key)}" decoding="async">`;
   }
   const shape = battleActorShape(save, actor);
   return `<svg class="nc-order-face" viewBox="${faceCrop[shape] ?? '17 1 33 33'}" aria-hidden="true">${shapes[shape]}</svg>`;
 }
 
-export function battleGround(boss: boolean, background?: AdoptedBattleEnvAsset<AdoptedBattleBackgroundKey>) {
+export function battleGround(boss: boolean, background?: AdoptedBattleEnvAsset) {
   if (background) {
     return `<div class="nc-battle-ground nc-battle-ground-adopted" data-battle-bg="${esc(background.key)}"${boss ? ' data-boss-bg="true"' : ''} aria-hidden="true">
       <img class="nc-battle-bg-img" src="${background.url}" alt="" decoding="async">
@@ -247,7 +247,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const enemyGuarding = actor.role === 'ENEMY' && Boolean(control?.enemyGuard?.active);
       const hasBleedStatus = Boolean(control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
-        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${adopted.key}"` : ''}
+        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${esc(adopted.key)}"` : ''}
         data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-tell-broken="${enemyTellBroken}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}"${hasBleedStatus ? ' data-status-bleed="true"' : ''}>
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">

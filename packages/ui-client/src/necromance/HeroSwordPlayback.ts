@@ -19,7 +19,6 @@ import {
   resolveAdoptedArtForBattleActor,
   resolveAdoptedArtForProtagonist,
   type AdoptedEnemyArtAsset,
-  type AdoptedEnemyArtKey,
 } from './EnemyArtCatalog.js';
 
 type Geometry = ReturnType<CardinalCharacterPresentation['renderActorPose']>['geometry'];
@@ -144,9 +143,9 @@ export class HeroSwordPlayback {
   private resize?: ResizeObserver;
   private materials?: Awaited<ReturnType<typeof loadHeroSwordMaterials>>;
   private readonly unitFrameCache = new Map<string, { canvas: HTMLCanvasElement; bounds: { left: number; top: number; right: number; bottom: number } }>();
-  private readonly adoptedArtCache = new Map<AdoptedEnemyArtKey, HTMLCanvasElement>();
-  private readonly adoptedArtPending = new Map<AdoptedEnemyArtKey, Promise<HTMLCanvasElement | undefined>>();
-  private readonly demonAdoptedArtCache = new Map<AdoptedEnemyArtKey, HTMLCanvasElement>();
+  private readonly adoptedArtCache = new Map<string, HTMLCanvasElement>();
+  private readonly adoptedArtPending = new Map<string, Promise<HTMLCanvasElement | undefined>>();
+  private readonly demonAdoptedArtCache = new Map<string, HTMLCanvasElement>();
   private readonly motionCache = new Map<string, Motion>();
   private flashTarget?: HTMLElement;
   private flashTimer?: ReturnType<typeof setTimeout>;
@@ -185,7 +184,7 @@ export class HeroSwordPlayback {
     return mask;
   }
 
-  private demonTintImage(key: AdoptedEnemyArtKey, image: HTMLCanvasElement): HTMLCanvasElement {
+  private demonTintImage(key: string, image: HTMLCanvasElement): HTMLCanvasElement {
     const cached = this.demonAdoptedArtCache.get(key);
     if (cached && cached.width === image.width && cached.height === image.height) return cached;
     const tinted = document.createElement('canvas');
