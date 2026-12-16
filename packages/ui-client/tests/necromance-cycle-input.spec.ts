@@ -26,6 +26,7 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
   const activate = async (target: ReturnType<Page['locator']>) => key ? target.press(key) : target.click();
   const regions = page.locator('[data-map-level="world"] [data-map-region]');
   if (await regions.count()) await activate(regions.first());
+  if (await page.locator('[data-map-areas]').count()) await activate(page.locator('[data-map-areas]'));
   const target=page.locator('[data-route-choice="'+id+'"]').first();
   await expect(target).toHaveJSProperty('tagName','BUTTON');
   const fromMap = await target.getAttribute('data-map-destination');
@@ -35,9 +36,8 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
     await activate(page.locator(`[data-district-confirm="${id}"]`));
   }
   if (fromMap) {
-    const departure = page.getByRole('button', { name: 'エリアに入る', exact: true });
-    if (key) await departure.press(key);
-    else await departure.click();
+    await activate(page.locator('[data-map-confirm]'));
+    await activate(page.getByRole('button', { name: '出発する', exact: true }));
   }
   if(id === 'return'){
     expect(await stored(page)).toEqual(before);
@@ -56,8 +56,8 @@ for(const [width,height] of [[320,568],[390,844]]){
   test(`visible routes and keyboard keep their exact destination at ${width}`,async({page},info)=>{
     await begin(page,width,height);
     const before=await stored(page);
-    await page.locator('.nb-stage-title').click();
-    const title=await page.locator('.nb-stage-title').boundingBox();
+    await page.locator('.nc-s4-heading h1').click();
+    const title=await page.locator('.nc-s4-heading h1').boundingBox();
     await page.mouse.move(title!.x+8,title!.y+8);await page.mouse.down();await page.waitForTimeout(750);await page.mouse.up();
     expect((await stored(page)).revision).toBe(before.revision);
     await page.locator('[data-map-region]').first().press('Enter');

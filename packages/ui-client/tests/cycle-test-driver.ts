@@ -32,11 +32,13 @@ export const mapDeparture = '[data-primary-action="depart-map"]';
 export async function openMapRegion(page: Page, continuation = false) {
   const regions = page.locator('[data-map-level="world"] [data-map-region]');
   if (await regions.count()) await (continuation ? regions.last() : regions.first()).click();
+  if (await page.locator('[data-map-areas]').count()) await page.locator('[data-map-areas]').click();
 }
 export async function routeCommitSelector(page: Page, id: string) {
   await openMapRegion(page, id === 'campaign-enter' || id === 'campaign-update');
   if (id === 'begin') {
     await page.locator('[data-map-area-intro]').click();
+    await page.locator('[data-map-confirm]').click();
     return '[data-primary-action="begin"]';
   }
   if (id === 'return' || id === 'campaign-return') {
@@ -53,6 +55,7 @@ export async function routeCommitSelector(page: Page, id: string) {
   }
   if (await target.getAttribute('data-map-destination')) {
     await target.click();
+    await page.locator('[data-map-confirm]').click();
     return mapDeparture;
   }
   return selector;

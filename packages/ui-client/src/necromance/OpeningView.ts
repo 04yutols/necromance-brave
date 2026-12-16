@@ -1,4 +1,4 @@
-import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOptionForVersion, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
+import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, resolveOpeningGrowth, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOptionForVersion, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
   necromanceSilhouette, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules as Equipment, NecromanceOpeningRules, canUpgradeNecromanceCampaign } from '@necromance/cardinal-engine';
@@ -8,7 +8,7 @@ import { necromanceDeploymentLimit, necromanceEffectiveLevelCap, actorStats, equ
 import type { LegacyLoadout, Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,openingScene,sceneryBanner} from './OpeningScenery.js';
-import { campaignMapRegion, definitionRegionTerrainMap, departureRegions, departureTerrainMap, openingRegionId, worldTerrainMap } from './OpeningTerrainMap.js';
+import { campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
 import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation,shopPreparation} from './PreparationViews.js';
 import type {GearUpgradeReport} from './PreparationViews.js';
@@ -17,6 +17,7 @@ import { abilityDescription, abilityName, coreNames, effectNames, policyNames, s
 import { atDepartureHub, departureDestinationTitle, explorationChoices, explorationKind, individualNumber, isDepartureDestination,
   openingAreaName, openingAreaProgress, openingArrival, openingReturnStops, recommendedExplorationChoice, objective, streetFootprint, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
+import { areaSceneryArt, mapLayerArt, regionEmblemArt } from './MapArtCatalog.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { resolveAdoptedArtForEncounter } from './EnemyArtCatalog.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2SkillIconName, s2UndeadArt } from './Stage2UiKit.js';
@@ -1076,30 +1077,6 @@ function questLockIconSvg(): string {
   '</svg>';
 }
 
-function questSealIconSvg(): string {
-  return '<svg class="nc-q-icon nc-q-icon-seal" viewBox="0 0 24 24" aria-hidden="true">' +
-    '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
-    '<path d="M8.5 12.2L10.9 14.6L15.8 9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
-  '</svg>';
-}
-
-function questGoldCrackSvg(): string {
-  return '<svg class="nc-q-gold-crack" viewBox="0 0 18 64" preserveAspectRatio="none" aria-hidden="true">' +
-    '<path d="M2 0 L6 14 L3 26 L8 39 L4 52 L6 64 M6 14 L12 18 M8 39 L14 43" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-  '</svg>';
-}
-
-function formatRewardShort(reward: OpeningRequestView['reward']): string {
-  const parts: string[] = [];
-  if (reward.xp !== null) parts.push(`経験値${reward.xp}`);
-  else parts.push('経験値（戦闘の勝利分）');
-  if (reward.supply) {
-    const itemName = reward.supply.item === 'MEDICINE' ? '薬' : '残滓';
-    parts.push(`${itemName}×${reward.supply.quantity}`);
-  }
-  return parts.join('・');
-}
-
 function formatRewardFull(reward: OpeningRequestView['reward']): string {
   const parts: string[] = [];
   if (reward.xp !== null) {
@@ -1125,56 +1102,32 @@ function questChainStatusText(link: NonNullable<NonNullable<OpeningRequestView['
   return link.unlockConditionText ?? 'まだ受けられない';
 }
 
-function openingRequestRow(request: OpeningRequestView): string {
-  if (request.status === 'LOCKED') {
-    return `<div class="nc-q-row is-locked" data-opening-request="LOCKED" data-request-id="${esc(request.id)}" aria-label="${esc(request.title)}（まだ受けられない）">
-      <div class="nc-q-row-body">
-        <div class="nc-q-row-head">
-          ${questLockIconSvg()}
-          <strong class="nc-q-title">${esc(request.title)}</strong>
-        </div>
-        <p class="nc-q-unlock-cond">${esc(request.unlockConditionText ?? '条件を満たすと受けられる')}</p>
-      </div>
-    </div>`;
-  }
-  const stateClass = request.status === 'AVAILABLE' ? 'is-available' : request.status === 'ACCEPTED' ? 'is-accepted' : 'is-completed';
-  const statusBadge = request.status === 'AVAILABLE'
-    ? '<span class="nc-q-badge is-available"><span class="nc-q-new-bang" aria-hidden="true">!</span><span class="nc-q-new-dot" aria-hidden="true"></span>受けられる</span>'
-    : request.status === 'ACCEPTED'
-      ? '<span class="nc-q-badge is-accepted">進行中</span>'
-      : `<span class="nc-q-badge is-completed">${questSealIconSvg()}完了</span>`;
-  const kindIcon = request.status === 'COMPLETED' && request.kind !== 'ELITE_HUNT'
-    ? ''
-    : questKindIconSvg(request.kind);
-  const metaParts = request.status === 'COMPLETED'
-    ? [formatRewardShort(request.reward)]
-    : [request.areaLabel, formatRewardShort(request.reward)];
-  return `<button type="button" class="nc-q-row ${stateClass}" data-opening-request="${request.status}" data-request-id="${esc(request.id)}" data-quest-open="${esc(request.id)}">
-    ${request.status === 'AVAILABLE' ? questGoldCrackSvg() : ''}
-    <span class="nc-q-row-body">
-      <span class="nc-q-row-head">
-        ${kindIcon}
-        <strong class="nc-q-title">${esc(request.title)}</strong>
-        ${statusBadge}
-      </span>
-      <span class="nc-q-row-meta">
-        ${metaParts.map((part, index) => `<span class="${index === metaParts.length - 1 ? 'nc-q-meta-reward' : 'nc-q-meta-area'}">${esc(part)}</span>`).join('<span class="nc-q-meta-sep" aria-hidden="true">·</span>')}
-      </span>
-    </span>
-    <span class="nc-q-row-chevron" aria-hidden="true">&gt;</span>
+const questStatusLabels = { LOCKED: '条件未達', AVAILABLE: '受注可能', ACCEPTED: '受注中', COMPLETED: '完了' } as const;
+
+function questKindLabel(kind: OpeningRequestView['kind']) {
+  return kind === 'SIDEPATH' ? '横道調査' : kind === 'RESCUE' ? '救援' : '強敵討伐';
+}
+
+function questAddress(request: OpeningRequestView) {
+  const definition = getRegisteredRegionArea(request.areaId);
+  return `${definition?.region.label ?? '陥没した王都'} · ${request.areaLabel}`;
+}
+
+function openingRequestRow(request: OpeningRequestView, selected: boolean): string {
+  return `<button type="button" class="nc-s2-card nc-s4-quest-row" data-opening-request="${request.status}"
+    data-request-id="${esc(request.id)}" data-quest-select="${esc(request.id)}" aria-pressed="${selected}" data-locked="${request.status === 'LOCKED'}">
+    ${questKindIconSvg(request.kind)}
+    <span><small>${esc(questAddress(request))}</small><strong>${esc(request.title)}</strong>
+      <small>${questKindLabel(request.kind)} · ${stage4Level(request.recommendedLevel)}</small></span>
+    <span class="nc-s4-area-state" data-cleared="${request.status === 'COMPLETED'}">${request.status === 'LOCKED' ? questLockIconSvg() : ''}${questStatusLabels[request.status]}</span>
   </button>`;
 }
 
-function openingRequestDetail(save: NecromanceSave, button: Button, request: OpeningRequestView, allowLegacyCampaign = false): string {
+function openingRequestDetail(save: NecromanceSave, button: Button, request: OpeningRequestView, tabsHtml: string, allowLegacyCampaign = false): string {
   const available = request.status === 'AVAILABLE';
   const accepted = request.status === 'ACCEPTED';
   const completed = request.status === 'COMPLETED';
-  const statusLabel = available ? '受注可能' : completed ? '完了' : '受注済み';
-  const stateClass = available ? 'is-available' : accepted ? 'is-accepted' : 'is-completed';
-  const heroLevel = save.progression.hero.level;
-  const levelCompare = heroLevel >= request.recommendedLevel
-    ? `現在 勇者Lv${heroLevel}`
-    : `現在 勇者Lv${heroLevel}（推奨より低め）`;
+  const statusLabel = questStatusLabels[request.status];
   const enemyLine = request.enemy
     ? (() => {
       const attrs: string[] = [];
@@ -1189,7 +1142,7 @@ function openingRequestDetail(save: NecromanceSave, button: Button, request: Ope
   const canOpenMap = atHub && request.destinationAvailable &&
     explorationChoices(save, allowLegacyCampaign).some(choice => choice.id === destId && isDepartureDestination(choice));
   const destBlockedText = request.destinationUnlockText ?? `${request.areaLabel}への道が開くと行ける`;
-  const destMapControl = !completed && atHub
+  const destMapControl = available && atHub
     ? (canOpenMap
       ? `<button type="button" class="nc-q-map-btn" data-request-map="${esc(destId)}">行き先をマップで見る</button>`
       : `<p class="nc-q-map-blocked" data-request-map-blocked="${esc(request.id)}">${esc(destBlockedText)}</p>`)
@@ -1197,7 +1150,7 @@ function openingRequestDetail(save: NecromanceSave, button: Button, request: Ope
   let chainHtml = '';
   if (request.chain) {
     const lines: string[] = [];
-    if (request.chain.previous && request.chain.previous.status === 'COMPLETED') {
+    if (request.chain.previous?.status === 'COMPLETED') {
       lines.push(`<p class="nc-q-chain-line">前：<button type="button" class="nc-q-chain-link" data-quest-open="${esc(request.chain.previous.id)}">${esc(request.chain.previous.title)}</button>（完了）</p>`);
     }
     if (request.chain.next) {
@@ -1223,43 +1176,26 @@ function openingRequestDetail(save: NecromanceSave, button: Button, request: Ope
           : `<p class="nc-q-map-blocked is-primary" data-request-map-blocked="${esc(request.id)}">${esc(destBlockedText)}</p>`)
         : '<button type="button" class="nc-q-primary-map" data-tab="explore">探索に戻る</button>'}</div>`
       : '';
-  return `<section class="no-panel nc-opening-request nc-q-detail ${stateClass}" data-opening-request="${request.status}" data-request-id="${esc(request.id)}" aria-label="${esc(request.title)}">
-    ${available ? questGoldCrackSvg() : ''}
-    <header class="nc-q-detail-head">
-      <div class="nc-q-detail-status">
-        ${available ? '<span class="nc-q-new-bang" aria-hidden="true">!</span><span class="nc-q-new-dot" aria-hidden="true"></span>' : ''}
-        ${completed ? questSealIconSvg() : ''}
-        <small>${statusLabel}</small>
-      </div>
-      <div class="nc-q-detail-title-row">
-        ${questKindIconSvg(request.kind)}
-        <h2 tabindex="-1">${esc(request.title)}</h2>
-      </div>
-    </header>
-    <p class="nc-q-detail-story">${esc(completed ? request.completionText : request.brief)}</p>
-    <div class="nc-q-detail-block">
-      <small>やること</small>
+  return `<section class="nc-s4 nc-opening-request" data-opening-request="${request.status}" data-request-id="${esc(request.id)}" aria-label="${esc(request.title)}">
+    ${stage4Heading('依頼詳細', '拠点 · 依頼帳', 'data-quest-back')}
+    ${tabsHtml}
+    <div class="nc-s2-card nc-s4-summary">
+      <small>${esc(questAddress(request))} · ${questKindLabel(request.kind)}</small>
+      <div class="nc-s4-request-title">${questKindIconSvg(request.kind)}<h2 tabindex="-1">${esc(request.title)}</h2></div>
+      <p>${statusLabel}${completed ? ' · 報酬受取済み' : ''} · ${stage4Level(request.recommendedLevel)}</p>
+      <p class="nc-q-detail-story">${esc(completed ? request.completionText : request.brief)}</p>
+      ${request.unlockConditionText ? `<p class="nc-s4-lock-line">${questLockIconSvg()}${esc(request.unlockConditionText)}</p>` : ''}
+    </div>
+    <h2>達成条件</h2>
+    <div class="nc-s2-card nc-s4-summary">
       <p>${esc(request.objectiveText)}</p>
-    </div>
-    <div class="nc-q-detail-block nc-q-detail-dest">
-      <small>行き先</small>
       <p>${esc(`${request.areaLabel}の${request.approachLabel}から「${request.tileLabel}」へ向かう。`)}</p>
-      ${destMapControl}
+      ${enemyLine}${chainHtml}
     </div>
-    <div class="nc-q-detail-block nc-q-detail-reward">
-      <small>報酬</small>
-      <p class="nc-q-num">${esc(formatRewardFull(request.reward))}</p>
-    </div>
-    <div class="nc-q-detail-block nc-q-detail-strength" data-recommended-level="${request.recommendedLevel}">
-      <small>強さの目安</small>
-      <p class="nc-q-strength-line"><strong class="nc-q-num">推奨Lv${request.recommendedLevel}</strong><span class="nc-q-strength-cur nc-q-num">${esc(levelCompare)}</span></p>
-      ${enemyLine}
-    </div>
-    ${primaryActionHtml}
-    ${chainHtml}
-    <div class="nc-q-detail-back">
-      <button type="button" data-quest-back="true">一覧へ戻る</button>
-    </div>
+    <h2>依頼報酬</h2>
+    <div class="nc-s2-card nc-s4-summary"><p class="nc-q-num">${esc(formatRewardFull(request.reward))}</p></div>
+    ${destMapControl}
+    <div class="nc-s4-actions nc-s4-quest-actions"><button type="button" class="nc-s2-btn-secondary" data-quest-back>一覧へ戻る</button>${primaryActionHtml}</div>
   </section>`;
 }
 
@@ -1274,18 +1210,16 @@ function quests(save: NecromanceSave, values: Selections, button: Button, result
   if (category === 'results') return resultHistoryView(save, results, values.journeyResult, allowLegacyCampaign) + top;
   if (category === 'journal') {
     const allRequests = getNecromanceOpeningRequests(save);
-    const selectedRequest = values.selectedRequestId
-      ? allRequests.find(request => request.id === values.selectedRequestId && request.status !== 'LOCKED')
-      : undefined;
-    if (selectedRequest) {
-      return top + openingRequestDetail(save, button, selectedRequest, allowLegacyCampaign);
+    const selectedRequest = allRequests.find(request => request.id === values.selectedRequestId);
+    if (selectedRequest && values.questDetail) {
+      return openingRequestDetail(save, button, selectedRequest, top, allowLegacyCampaign);
     }
     const accepted = allRequests.filter(request => request.status === 'ACCEPTED');
     const available = allRequests.filter(request => request.status === 'AVAILABLE');
     const locked = allRequests.filter(request => request.status === 'LOCKED');
     const completed = allRequests.filter(request => request.status === 'COMPLETED');
 
-    const emptyNotice = accepted.length === 0 && available.length === 0
+    const emptyNotice = available.length === 0
       ? (() => {
         const firstLocked = locked[0];
         let guidance: string;
@@ -1302,21 +1236,22 @@ function quests(save: NecromanceSave, values: Selections, button: Button, result
       })()
       : '';
 
-    const groupSection = (key: string, heading: string, items: readonly OpeningRequestView[]) => {
-      if (!items.length) return '';
-      return `<section class="nc-q-group" data-quest-group="${key}" aria-label="${esc(heading)}">
-        <header class="nc-q-group-head"><h2>${esc(heading)}</h2><span class="nc-q-num">${items.length}</span></header>
-        <div class="nc-q-list">${items.map(request => openingRequestRow(request)).join('')}</div>
-      </section>`;
-    };
-
-    return top +
-      emptyNotice +
-      groupSection('accepted', '進めている', accepted) +
-      groupSection('available', '受けられる', available) +
-      groupSection('locked', 'まだ受けられない', locked) +
-      groupSection('completed', '終えた', completed) +
-      (accepted.length === 0 ? controls(nav('explore', '探索を開く')) : '');
+    const visibleRequests = [...accepted, ...available, ...locked, ...completed];
+    const current = selectedRequest ?? visibleRequests[0];
+    return `<section class="nc-s4" data-quest-list-screen>
+      ${stage4Heading('依頼', '拠点 · 依頼帳', 'data-tab="home"')}
+      ${top}
+      <h2>依頼一覧 <small>受注中 ${accepted.length}件</small></h2>
+      ${emptyNotice}
+      <div class="nc-s4-list" data-stage4-list aria-label="依頼一覧">${visibleRequests.map(request => openingRequestRow(request, current?.id === request.id)).join('')}</div>
+      ${current ? `<section class="nc-s2-card nc-s4-summary" aria-label="依頼内容">
+        <small>${questStatusLabels[current.status]} · ${questKindLabel(current.kind)}</small>
+        <h2>${esc(current.title)}</h2><p>${esc(current.status === 'COMPLETED' ? current.completionText : current.brief)}</p>
+        <p>${esc(current.unlockConditionText ?? current.objectiveText)}</p>
+        <p>${current.status === 'COMPLETED' ? '報酬受取済み · ' : '報酬 · '}${esc(formatRewardFull(current.reward))}</p>
+      </section>
+      <div class="nc-s4-actions"><button type="button" class="nc-s2-btn-primary" data-quest-open="${esc(current.id)}">依頼詳細へ</button></div>` : ''}
+    </section>`;
   }
   const options = story.entries.map(e => [e.entryId, e.title] as const).reverse();
   const id = selected(options, values.story), observed = story.entries.find(e => e.entryId === id);
@@ -1567,186 +1502,227 @@ function openingAreaProgressView(save: NecromanceSave) {
   </div>`;
 }
 
-function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampaign = false) {
-  const progress = getNecromanceOpeningProgress(save);
-  const regions = departureRegions(save, allowLegacyCampaign);
-  const region = regions.find(item => item.id === values.mapRegion);
-  if (!region) return { html: `<section class="nc-departure-map" aria-label="マップ" data-map-level="world">
-    <div class="nc-departure-terrain">
-      <div class="nc-terrain-heading"><small>地域を選ぶ</small><h2>魔界の地図</h2></div>
-      ${worldTerrainMap(regions)}
-      <div class="nc-terrain-position nc-location"><span><small>現在地</small> <strong data-exploration-location>${esc(progress.location.label)}</strong></span>
-        <small>拠点 / 安全点</small></div>
-    </div>${worldEntry(save, 'map')}</section>`, primaryAction: undefined };
-  const choices = explorationChoices(save, allowLegacyCampaign);
-  const board = getNecromanceOpeningBoard(save);
-  const continuation = allowLegacyCampaign && save.campaign ? campaignMapRegion(save.campaign.connectedThrough) : undefined;
-  const openingRegion = region.id === openingRegionId;
-  const definitionRegion = getRegisteredRegion(region.id);
-  const destinations = choices.filter(choice => isDepartureDestination(choice) && (
-    definitionRegion
-      ? definitionRegion.implementedAreaIds.includes(choice.id) && isDefinitionAreaEnabledForVersion(choice.id, save.rules.rulesetVersion)
-      : (choice.id === 'campaign-enter' ? continuation?.id === region.id : openingRegion && !isRegisteredDefinitionAreaId(choice.id))
-  ));
-  const selected = values.mapDestination ? destinations.find(choice => choice.id === values.mapDestination) :
-    destinations.length === 1 && !board?.unitedFlow ? destinations[0] : undefined;
-  const beginChoice = openingRegion ? choices.find(choice => choice.id === 'begin') : undefined;
-  const begin = beginChoice && { label: beginChoice.label, description: beginChoice.description, reason: unavailable(save, beginChoice.operation, allowLegacyCampaign) };
-  const introSelected = begin && values.mapDestination === 'D1_ENTRY';
-  const selectionReason = selected ? unavailable(save, selected.operation, allowLegacyCampaign) : introSelected ? begin.reason :
-    values.mapDestinationName ? 'この行き先へは今は出発できません。行き先を選び直してください。' : '';
-  const world = save.world ? projectNecromanceWorld(save) : undefined;
-  const oldSluice = getNecromanceOldSluiceStatus(save);
-  const oldTownGuardhouse = getNecromanceOldTownGuardhouseStatus(save);
-  const bellTowerRuins = getNecromanceBellTowerRuinsStatus(save);
-  const collapsedBarracks = getNecromanceCollapsedBarracksStatus(save);
-  const innerOssuary = getNecromanceInnerOssuaryStatus(save);
-  const executionHall = getNecromanceExecutionHallStatus(save);
-  const [hero, ...party] = expeditionParty(save);
-  const equipment = save.inventory.equipment;
-  const weapon = equipment?.items.find(item => item.id === equipment.equipped.WEAPON);
-  const routeDescription = (id: string) => {
-    const defArea = getRegisteredRegionArea(id);
-    if (defArea) return defArea.area.texts.description;
-    return id === 'OLD_SLUICE' ?
-    '崩落街道の先にある古い水門。手前で強化素材を回収するか、奥の怨霊とボスへ挑める。' :
-    id === 'OLD_TOWN_GUARDHOUSE' ?
-    '旧水門跡の先にある旧市街の番所。見張り場の戦闘後、消耗に合わせて三つの進路を選べる。' :
-    id === 'BELL_TOWER_RUINS' ?
-    '旧市街の番所の先にある鐘楼跡。表と裏の経路で鐘の銘板を3枚集めると、頂上の中ボスへ挑める。' :
-    id === 'COLLAPSED_BARRACKS' ?
-    '鐘楼跡の先にある崩れた兵舎。手掛かりを2件そろえると、奥の骸骨隊長へ挑める。' :
-    id === 'INNER_OSSUARY' ?
-    '崩れた兵舎の先にある王都内郭の納骨路。手掛かりを2件そろえると、奥の重殻蟲へ挑める。' :
-    id === 'EXECUTION_HALL' ?
-    '王都内郭の納骨路の先にある執行の間。封印台で通行鍵を得て、地域ボス「深淵執行者」へ挑める。' :
-    id === 'campaign-enter' && save.campaign ?
-    board?.unitedFlow && save.campaign.connectedThrough === 1 ? '崩落街道の先に開いた道。' : '連絡路の深度 ' + save.campaign.connectedThrough + ' から再開' :
-    board?.unitedFlow ? '王都の入口から崩落街道を探索する。' : progress.complete ? '王都の入口を再訪。街道や見つけた横道へ。' :
-    save.story?.results.NBO_FIRST ? '街道の調査を続ける。' : '王都の入口から崩れた街道へ。';
-  };
+const capitalAreas = [
+  { id: 'COLLAPSED_ROAD', name: openingAreaName, boss: '崩落街道の守護者', description: '王都の入口から崩れた街道へ。', status: (save: NecromanceSave) => ({ cleared: Boolean(getNecromanceOpeningBoard(save)?.cleared || getNecromanceOldSluiceStatus(save).available) }) },
+  { id: 'OLD_SLUICE', name: '旧水門跡', boss: '水門を塞ぐ甲殻', description: '崩落街道の先にある古い水門。', status: getNecromanceOldSluiceStatus },
+  { id: 'OLD_TOWN_GUARDHOUSE', name: '旧市街の番所', boss: '番所の亡霊長', description: '旧水門跡の先にある旧市街の番所。', status: getNecromanceOldTownGuardhouseStatus },
+  { id: 'BELL_TOWER_RUINS', name: '鐘楼跡', boss: '鐘守', description: '旧市街の番所の先にある鐘楼跡。', status: getNecromanceBellTowerRuinsStatus },
+  { id: 'COLLAPSED_BARRACKS', name: '崩れた兵舎', boss: '兵舎の亡霊教官', description: '鐘楼跡の先にある崩れた兵舎。', status: getNecromanceCollapsedBarracksStatus },
+  { id: 'INNER_OSSUARY', name: '王都内郭の納骨路', boss: '納骨路の番人', description: '崩れた兵舎の先にある王都内郭の納骨路。', status: getNecromanceInnerOssuaryStatus },
+  { id: 'EXECUTION_HALL', name: '執行の間', boss: '深淵執行者', description: '王都内郭の納骨路の先にある執行の間。', status: getNecromanceExecutionHallStatus },
+] as const;
 
-  const allMapRequests = getNecromanceOpeningRequests(save);
-  const questBadgeForArea = (destId: string): 'AVAILABLE' | 'ACCEPTED' | undefined => {
-    const areaId = destId === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destId;
-    const areaReqs = allMapRequests.filter(request => request.areaId === areaId && (request.status === 'AVAILABLE' || request.status === 'ACCEPTED'));
-    if (areaReqs.some(request => request.status === 'AVAILABLE')) return 'AVAILABLE';
-    if (areaReqs.some(request => request.status === 'ACCEPTED')) return 'ACCEPTED';
-    return undefined;
-  };
-  const pins = destinations.map(destination => {
-    const defArea = getRegisteredRegionArea(destination.id);
-    if (defArea) {
-      const defStatus = getDefinitionRegionAreaStatus(save, defArea.region.regionId, defArea.area.areaId);
-      const statusText = defStatus.regionCleared && defArea.area.areaId === defArea.region.clearAreaId
-        ? '地域制覇済み'
-        : defStatus.cleared
-          ? (defArea.area.texts.status?.cleared ?? '突破済み')
-          : defStatus.visited ? '訪問済み' : '未踏';
+const rustedRegionId = 'NR_RUSTED_TRIUMPHAL_ROAD';
+const rustedUnlockText = '陥没した王都を制覇すると解禁';
+
+function stage4Scenery(id: string) {
+  const art = areaSceneryArt(id);
+  return `<span class="nc-s4-scenery" aria-hidden="true">${art ? `<img src="${art}" alt="" decoding="async">` : s2Icon('map')}</span>`;
+}
+
+function stage4Emblem(id: string) {
+  const art = regionEmblemArt(id);
+  return art ? `<img class="nc-s4-emblem" src="${art}" alt="" decoding="async">` : '';
+}
+
+function stage4Level(from: number, to = from) {
+  return `推奨 Lv.${from}${to === from ? '' : '〜' + to}`;
+}
+
+function stage4Heading(title: string, context: string, back: string) {
+  return `<header class="nc-s4-heading"><button type="button" class="nc-s2-btn-secondary" ${back} aria-label="戻る">‹</button>
+    <div><small>${esc(context)}</small><h1 tabindex="-1">${esc(title)}</h1></div></header>`;
+}
+
+function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampaign = false) {
+  const choices = explorationChoices(save, allowLegacyCampaign);
+  const regions = departureRegions(save, allowLegacyCampaign);
+  const board = getNecromanceOpeningBoard(save);
+  const progress = getNecromanceOpeningProgress(save);
+  const begin = choices.find(choice => choice.id === 'begin');
+  const departureChoice = (id: string) => choices.find(choice => choice.id === id && isDepartureDestination(choice));
+  const regionViews = regions.map(region => {
+    const registered = getRegisteredRegion(region.id);
+    const capital = region.id === openingRegionId;
+    const areas = registered ? registered.region.areas.filter(area => isDefinitionAreaEnabledForVersion(area.areaId, save.rules.rulesetVersion)).map(area => {
+      const definition = registered.areasById[area.areaId];
+      const previous = registered.areasById[area.requiresAreaClear ?? ''];
       return {
-        id: destination.id,
-        name: destination.title,
-        status: statusText,
-        questBadge: questBadgeForArea(destination.id),
+        id: area.areaId, art: area.areaId, name: area.label, number: String(area.order).padStart(2, '0'),
+        level: stage4Level(area.entryLevel, area.targetLevel),
+        boss: definition.boss.name, grade: area.kind === 'MIDBOSS' ? '中ボス' : area.kind === 'REGION_BOSS' ? '地域ボス' : '',
+        description: definition.texts.description,
+        cleared: getDefinitionRegionAreaStatus(save, region.id, area.areaId).cleared,
+        choice: departureChoice(area.areaId),
+        locked: previous ? `${previous.label}をクリアして拠点へ帰還すると解禁` : rustedUnlockText,
       };
-    }
+    }) : capital ? capitalAreas.map((area, index) => {
+      const choice = index === 0 ? departureChoice('D1_ENTRY') ?? begin : departureChoice(area.id);
+      const growth = area.id === 'EXECUTION_HALL' ? undefined : resolveOpeningGrowth(area.id);
+      return {
+        id: index === 0 ? 'D1_ENTRY' : area.id, art: area.id, name: area.name, number: 'ABCDEFG'[index],
+        level: growth ? stage4Level(growth.entryLevel) : '',
+        boss: area.boss, grade: index === 3 ? '中ボス' : index === 6 ? '地域ボス' : '',
+        description: index > 0 ? choice?.description ?? area.description : area.description,
+        cleared: area.status(save).cleared,
+        choice, locked: index > 0 ? `${capitalAreas[index - 1].name}をクリアして拠点へ帰還すると解禁` : '王都への道が開くと挑戦できます',
+      };
+    }) : [];
+    const continuation = allowLegacyCampaign && save.campaign ? campaignMapRegion(save.campaign.connectedThrough) : undefined;
+    const connection = continuation?.id === region.id ? departureChoice('campaign-enter') : undefined;
+    if (connection) areas.push({ id: connection.id, art: '', name: departureDestinationTitle(save, connection), number: '',
+      level: '', boss: '', grade: '', description: connection.description, cleared: false, choice: connection, locked: '' });
+    const band = registered?.region.levelBand;
     return {
-    id: destination.id, name: destination.id === 'D1_ENTRY' ? openingAreaName + ' · ' + destination.title :
-      destination.id === 'OLD_SLUICE' || destination.id === 'OLD_TOWN_GUARDHOUSE' || destination.id === 'BELL_TOWER_RUINS' || destination.id === 'COLLAPSED_BARRACKS' || destination.id === 'INNER_OSSUARY' || destination.id === 'EXECUTION_HALL' ? destination.title : departureDestinationTitle(save, destination),
-    status: destination.id === 'OLD_SLUICE' ? (oldSluice.cleared ? '突破済み' : oldSluice.visited ? '訪問済み' : '未踏') :
-      destination.id === 'OLD_TOWN_GUARDHOUSE' ? (oldTownGuardhouse.cleared ? '突破済み' : oldTownGuardhouse.visited ? '訪問済み' : '未踏') :
-      destination.id === 'BELL_TOWER_RUINS' ? (bellTowerRuins.cleared ? '突破済み' : bellTowerRuins.visited ? '訪問済み' : '未踏') :
-      destination.id === 'COLLAPSED_BARRACKS' ? (collapsedBarracks.cleared ? '突破済み' : collapsedBarracks.visited ? '訪問済み' : '未踏') :
-      destination.id === 'INNER_OSSUARY' ? (innerOssuary.cleared ? '突破済み' : innerOssuary.visited ? '訪問済み' : '未踏') :
-      destination.id === 'EXECUTION_HALL' ? (executionHall.regionCleared ? '地域制覇済み' : executionHall.cleared ? '突破済み' : executionHall.visited ? '訪問済み' : '未踏') :
-      destination.id === 'campaign-enter' ? board?.unitedFlow && save.campaign?.connectedThrough === 1 ? '出発可能' : '確保済み' :
-      save.expedition.visitedSiteIds?.some(site => site === destination.id) ? '訪問済み' : '未踏',
-    questBadge: questBadgeForArea(destination.id),
+      ...region, areas, boss: areas.find(area => area.grade === '地域ボス')?.boss,
+      level: band ? stage4Level(band.entryLevel, band.levelCap)
+        : capital ? stage4Level(resolveOpeningGrowth('COLLAPSED_ROAD').entryLevel, resolveOpeningGrowth('INNER_OSSUARY').targetLevel ?? undefined) : '',
+      count: `${areas.filter(area => area.cleared).length} / ${areas.length}`,
+      description: areas[0]?.description ?? '',
     };
   });
-  const destination = pins.find(pin => pin.id === selected?.id);
-  const destinationAreaId = destination ? (destination.id === 'D1_ENTRY' ? 'COLLAPSED_ROAD' : destination.id) : undefined;
-  const requests = destinationAreaId
-    ? [
-      ...allMapRequests.filter(request => request.status === 'ACCEPTED' && request.areaId === destinationAreaId),
-      ...allMapRequests.filter(request => request.status === 'AVAILABLE' && request.areaId === destinationAreaId),
-    ]
-    : [];
-  const departureActions = choices.filter(choice => choice.id !== 'begin' && !isDepartureDestination(choice) &&
-    (choice.id === 'campaign-update' ? continuation?.id === region.id : openingRegion)).map(choice => {
-    const reason = unavailable(save, choice.operation, allowLegacyCampaign);
-    return `<div><button type="button" data-route-choice="${esc(choice.id)}"${reason ? ` disabled aria-description="${esc(reason)}"` : ''}>${esc(choice.label)}</button>
-      <p>${esc(reason || choice.description)}</p></div>`;
+  const region = regionViews.find(item => item.id === values.mapRegion);
+  const section = (level: string, html: string) => `<section class="nc-s4 nc-departure-map" aria-label="マップ" data-map-level="${level}">${html}</section>`;
+  const pinArt = (state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') =>
+    `<img class="nc-s4-pin-art" src="${mapLayerArt(state)}" alt="" decoding="async">`;
+  const regionButton = (item: typeof regionViews[number], selected: boolean) =>
+    `<button type="button" class="nc-s4-pin" data-map-region="${esc(item.id)}"${selected ? ' data-current-region' : ''}>
+      ${pinArt(item.cleared ? 'clearedPin' : selected ? 'currentPin' : 'unlockedPin')}<strong>${esc(item.label)}</strong>
+    </button>`;
+  const mapLocation = `<small class="nc-location">現在地 <strong data-exploration-location>${esc(progress.location.label)}</strong> · 拠点 / 安全点</small>`;
+  if (!region) {
+    const current = regionViews.find(item => item.id === values.mapLastRegion) ?? regionViews.at(-1)!;
+    const rusted = getRegisteredRegion(rustedRegionId);
+    const rustedEnabled = rusted?.implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion));
+    const rustedLocked = rustedEnabled && !regionViews.some(item => item.id === rustedRegionId);
+    const layer = (id: Parameters<typeof mapLayerArt>[0]) =>
+      `<img class="nc-s4-map-layer" data-map-layer="${id}" src="${mapLayerArt(id)}" alt="" decoding="async">`;
+    return { html: section('world', `
+      ${stage4Heading('魔界の地図', '出発 · 深度1', 'data-tab="home"')}
+      <div class="nc-s4-map-board" aria-label="地域間の道">
+        ${layer('base')}
+        ${rustedEnabled ? layer('route') : ''}
+        ${layer('capitalTerritory')}
+        ${rustedEnabled ? layer('roadTerritory') : ''}
+        ${layer('unexplored')}
+        ${rustedLocked ? layer('fog') : ''}
+        <div class="nc-s4-pins">
+          ${regionViews.map(item => regionButton(item, item.id === current.id)).join('')}
+          ${rustedLocked ? `<span class="nc-s4-pin" data-map-region-locked="${rustedRegionId}">${pinArt('lockedPin')}<strong>錆びた凱旋路</strong></span>` : ''}
+        </div>
+      </div>
+      <div class="nc-s2-card nc-s4-summary"><small>選択中の地域 · ${esc(current.level)}</small>
+        <h2>${esc(current.label)}</h2><p>踏破 ${current.count} ${current.cleared ? ' · 地域制覇済み' : ''}</p>${mapLocation}
+        ${rustedLocked ? `<p class="nc-s4-lock-line">${questLockIconSvg()}錆びた凱旋路 · ${rustedUnlockText}</p>` : ''}
+      </div>
+      <div class="nc-s4-actions"><button type="button" class="nc-s2-btn-primary" data-map-summary-open="${esc(current.id)}">地域詳細へ</button></div>
+      ${worldEntry(save, 'map')}`), primaryAction: undefined };
+  }
+
+  const areaState = (area: typeof region.areas[number]) => area.cleared ? '踏破済み' : area.choice ? '挑戦可' : '未解禁';
+  const state = (area: typeof region.areas[number]) => `<span class="nc-s4-area-state" data-cleared="${area.cleared}">${area.choice ? '' : questLockIconSvg()}${areaState(area)}</span>`;
+  const title = esc(region.label);
+  if (!values.mapAreas) {
+    return { html: section('detail', `
+      ${stage4Heading(region.label, '魔界の地図 · 地域詳細', 'data-map-world')}
+      ${stage4Emblem(region.id)}
+      <h2>エリアの進行状況 <small>踏破 ${region.count}</small></h2>
+      <ul class="nc-s2-card nc-s4-region-list">${region.areas.map(area => `<li>${stage4Scenery(area.art)}<span>${area.number}</span><strong>${esc(area.name)}</strong>${state(area)}</li>`).join('')}</ul>
+      <div class="nc-s2-card nc-s4-summary"><small>${esc(region.level)}</small><p>${esc(region.description)}</p>
+        ${region.boss ? `<p><span class="nc-s4-boss">地域ボス</span> ${esc(region.boss)}</p>` : ''}</div>
+      <div class="nc-s4-actions"><button type="button" class="nc-s2-btn-secondary" data-map-world>地図へ戻る</button>
+        <button type="button" class="nc-s2-btn-primary" data-map-areas>エリアを選ぶ</button></div>`), primaryAction: undefined };
+  }
+
+  const selected = region.areas.find(area => area.id === values.mapDestination)
+    ?? region.areas.find(area => area.choice && !area.cleared) ?? region.areas.find(area => area.choice);
+  const operation = selected?.choice?.operation;
+  const reason = operation ? unavailable(save, operation, allowLegacyCampaign) : selected?.locked ?? '出発できるエリアがありません。';
+  const areaRequests = selected ? getNecromanceOpeningRequests(save).filter(request =>
+    request.areaId === selected.art && (request.status === 'AVAILABLE' || request.status === 'ACCEPTED')) : [];
+  const requestLines = (requests: readonly OpeningRequestView[]) => requests.map(request => `<p class="nc-map-quest-line" data-map-quest-status="${request.status}" data-map-quest-id="${esc(request.id)}">
+    <span>${request.status === 'ACCEPTED' ? '受注中' : '受注可能'} · ${questKindLabel(request.kind)}<br>${esc(request.title)} · 行き先 ${esc(request.tileLabel)}</span>
+    <button type="button" class="nc-s2-btn-secondary" data-request-journal="${esc(request.id)}">依頼を見る</button></p>`).join('');
+  const destinationHeading = selected ? `<small>${esc([selected.number, selected.level].filter(Boolean).join(' · '))}</small><h2>${esc(selected.name)}</h2>` : '';
+  if (values.mapConfirm && selected && operation) {
+    const activeRequests = areaRequests.filter(request => request.status === 'ACCEPTED');
+    const party = expeditionParty(save);
+    const limit = necromanceDeploymentLimit(save);
+    const world = save.world ? projectNecromanceWorld(save) : undefined;
+    const equipment = save.inventory.equipment;
+    const weapon = equipment?.items.find(item => item.id === equipment.equipped.WEAPON);
+    const primaryAction: PrimaryAction = {
+      id: selected.choice?.id === 'begin' ? 'begin' : 'depart-map',
+      label: '出発する', operation, disabled: Boolean(reason), reason,
+    };
+    return { primaryAction, html: section('confirm', `
+      ${stage4Heading('出発の確認', region.label, 'data-map-cancel')}
+      <div class="nc-s2-card nc-s4-destination">${stage4Scenery(selected.art)}<div><small>出発先 · ${title}</small>${destinationHeading}</div></div>
+      <h2>出発メンバー</h2>
+      <section class="nc-s4-party" data-departure-summary aria-label="出発メンバー" data-map-party>
+        ${Array.from({ length: 4 }, (_, index) => {
+          const unit = party[index];
+          if (unit) return `<div class="nc-s2-card nc-s4-unit" data-expedition-actor="${esc(unit.id)}" data-hero="${index === 0}">
+            <small>${index === 0 ? '主人公' : '死霊枠 ' + index}</small><span class="nc-s4-unit-name">
+              ${index === 0 ? s2HeroArtImg() : s2UndeadArt(save.actors.undeadById[unit.id].origin.speciesId, 'deployed')}
+              <strong>${esc(unit.name)}</strong></span>
+            ${s2Meter('hp', unit.hp, unit.maxHp, unit.name + 'のHP')}${s2Meter('sp', unit.sp, unit.maxSp, unit.name + 'のSP')}</div>`;
+          return `<div class="nc-s2-card nc-s4-unit" data-slot-locked="${index > limit}"><small>死霊枠 ${index}</small>
+            <strong>${index > limit ? questLockIconSvg() + '未解禁' : '空き'}</strong></div>`;
+        }).join('')}
+      </section>
+      ${activeRequests.length ? `<div class="nc-s2-card nc-s4-summary">${requestLines(activeRequests)}</div>` : ''}
+      <div class="nc-s2-card nc-s4-summary">
+        ${world?.contact ? `<p>携行薬 ${world.contact.medicine}個</p>` : ''}
+        ${weapon ? `<p data-map-weapon>主武器 ${esc(weapon.name)} +${weapon.plusLevel}</p>` : ''}
+        <div class="nc-map-preparation" aria-label="出発前の準備">
+          <button type="button" data-map-preparation="prep">武具</button>
+          <button type="button" data-map-preparation="roster">編成を変更</button>
+          ${canOpenTactics(save) ? '<button type="button" data-tab="tactics">作戦</button>' : ''}
+          <button type="button" data-map-preparation="growth">成長</button>
+        </div>
+      </div>
+      ${reason ? `<p role="status">${esc(reason)}</p>` : ''}
+      `) };
+  }
+
+  const extraActions = choices.filter(choice => choice.id !== 'begin' && !isDepartureDestination(choice) &&
+    (choice.id === 'campaign-update' ? region.areas.some(area => area.id === 'campaign-enter') : region.id === openingRegionId)).map(choice => {
+    const blocked = unavailable(save, choice.operation, allowLegacyCampaign);
+    return `<div><button type="button" data-route-choice="${esc(choice.id)}"${blocked ? ' disabled' : ''}>${esc(choice.label)}</button>
+      <p>${esc(blocked || choice.description)}</p></div>`;
   }).join('');
-  const partyAndGear = `<section class="nc-map-selection" aria-label="再出撃の確認" data-departure-summary>
-    <p>HP ${hero.hp}/${hero.maxHp} · SP ${hero.sp}/${hero.maxSp}${world?.contact ? ' · 携行薬 ' + world.contact.medicine + '個' : ''}</p>
-    <p data-map-party>${party.length ? '出撃する死霊 ' + party.length + ' / ' + necromanceDeploymentLimit(save) + '体 · ' + party.map(unit => esc(unit.name)).join('、') : '主人公のみで出撃'}</p>
-    ${weapon ? `<p data-map-weapon>主武器 ${esc(weapon.name)} +${weapon.plusLevel}</p>` : ''}
-    ${party.length ? `<details><summary>死霊の${canOpenTactics(save) ? '作戦' : '方針'}・HP・SP</summary><ul>${party.map(unit =>
-      `<li data-expedition-actor="${esc(unit.id)}">${esc(unit.name)} · ${esc(unit.detail)} · HP ${unit.hp}/${unit.maxHp} · SP ${unit.sp}/${unit.maxSp}</li>`).join('')}</ul></details>` : ''}
-    ${equipment ? `<details><summary>装着中の武具5点</summary><ul>${NECROMANCE_EQUIPMENT_SLOTS.map(slot => {
-      const item=equipment.items.find(item => item.id===equipment.equipped[slot])!;
-      return `<li>${esc(item.name)} +${item.plusLevel}</li>`;
-    }).join('')}</ul></details>` : ''}
-    <div class="nc-map-preparation" aria-label="出発前の準備">
-      <button type="button" data-map-preparation="prep">武具</button>
-      <button type="button" data-map-preparation="roster">死霊の編成</button>
-      ${canOpenTactics(save) ? '<button type="button" data-tab="tactics">作戦</button>' : ''}
-      <button type="button" data-map-preparation="growth">成長</button>
+  return { html: section('region', `
+    ${stage4Heading('エリア選択', region.label, 'data-map-detail')}
+    <h2 class="nc-s4-area-heading"><span>${stage4Emblem(region.id)}${title}</span><small>踏破 ${region.count}</small></h2>
+    <div class="nc-s4-list nc-s4-area-list" data-stage4-list aria-label="エリア一覧">${region.areas.map(area => `
+      <button type="button" class="nc-s2-card nc-s4-area-row" data-map-area-select="${esc(area.id)}"
+        ${area.choice?.id === 'begin' ? 'data-map-area-intro' : area.choice ? `data-map-destination="${esc(area.id)}" data-route-choice="${esc(area.id)}"` : ''}
+        aria-pressed="${selected?.id === area.id}" data-locked="${!area.choice}">
+        ${stage4Scenery(area.art)}
+        <span class="nc-s4-area-copy">
+          <span class="nc-s4-area-meta">
+            <small>${esc(area.number)}</small>
+            ${area.level ? `<small class="nc-s4-area-level">${esc(area.level)}</small>` : ''}
+            ${state(area)}
+          </span>
+          <strong>${esc(area.name)}</strong>
+          ${area.grade ? `<small class="nc-s4-boss">${esc(area.grade)}</small>` : ''}
+        </span>
+      </button>`).join('')}</div>
+    <div class="nc-s4-area-footer">
+      ${selected ? `<section class="nc-s2-card nc-s4-summary nc-s4-selected-area" aria-label="選んだ行き先">
+        <small>選択中${selected.number ? ' · ' + esc(selected.number) : ''}</small>
+        <div class="nc-s4-selected-heading"><h2>${esc(selected.name)}</h2>
+          ${selected.level ? `<small class="nc-s4-area-level">${esc(selected.level)}</small>` : ''}</div>
+        <p>${esc(selected.description)}</p>${selected.boss ? `<p>ボス · ${esc(selected.boss)}</p>` : ''}
+        ${selected.id === 'D1_ENTRY' && !board?.unitedFlow ? openingAreaProgressView(save) : ''}
+        ${reason ? `<p role="status" class="nc-s4-lock-line">${questLockIconSvg()}${esc(reason)}</p>` : ''}
+        ${requestLines(areaRequests)}</section>` : ''}
+      <button type="button" class="nc-s2-btn-primary" data-map-confirm="${esc(selected?.id ?? '')}"${reason || !operation ? ' disabled' : ''}>出発の確認へ</button>
     </div>
-  </section>`;
-  const html = `<section class="nc-departure-map" aria-label="マップ" data-map-level="region">
-    <div class="nc-departure-terrain">
-      <div class="nc-terrain-heading nc-region-heading"><div><small>エリアを選ぶ</small><h2>${esc(region.label)}${region.cleared ? '（制覇済み）' : ''}</h2></div>
-        <button type="button" data-map-world>地域選択へ</button></div>
-      ${definitionRegion
-        ? definitionRegionTerrainMap(save, region.id, pins, selected?.id)
-        : departureTerrainMap(save, pins, introSelected ? 'D1_ENTRY' : selected?.id, openingRegion, Boolean(begin))}
-      <div class="nc-terrain-position nc-location"><span><small>現在地</small> <strong data-exploration-location>${esc(progress.location.label)}</strong></span>
-        <small>拠点 / 安全点</small></div>
-      ${destination ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
-        <small>${esc(destination.status)}</small><h3>${esc(destination.name)}</h3>
-        <p${destination.id === 'campaign-enter' ? ' data-departure-destination' : ''}>${esc(routeDescription(destination.id))}</p>
-        ${(() => {
-          const defArea = getRegisteredRegionArea(destination.id);
-          if (defArea) {
-            const defStatus = getDefinitionRegionAreaStatus(save, defArea.region.regionId, defArea.area.areaId);
-            const detailText = defStatus.cleared
-              ? (defArea.area.texts.status?.cleared ?? '突破済み')
-              : defStatus.visited
-                ? `発見済み ${defStatus.exploredCount} / ${defStatus.totalCount}${defStatus.requiredClues > 0 ? ` · 手掛かり ${defStatus.cluesCount} / ${defStatus.requiredClues}` : ''}`
-                : (defArea.area.texts.status?.unvisited ?? '探索可能');
-            return `<p data-district-clues>${esc(detailText)}</p>`;
-          }
-          return destination.id === 'D1_ENTRY' ? openingAreaProgressView(save) :
-          destination.id === 'OLD_SLUICE' ? `<p data-district-clues>${oldSluice.cleared ? '突破済み' : oldSluice.visited ? `発見済み ${oldSluice.exploredCount} / ${oldSluice.totalCount}` : '探索可能'}</p>` :
-          destination.id === 'OLD_TOWN_GUARDHOUSE' ? `<p data-district-clues>${oldTownGuardhouse.cleared ? '突破済み' : oldTownGuardhouse.visited ? `発見済み ${oldTownGuardhouse.exploredCount} / ${oldTownGuardhouse.totalCount}` : '探索可能'}</p>` :
-          destination.id === 'BELL_TOWER_RUINS' ? `<p data-district-clues>${bellTowerRuins.cleared ? '突破済み' : bellTowerRuins.visited ? `発見済み ${bellTowerRuins.exploredCount} / ${bellTowerRuins.totalCount} · 鐘の銘板 ${bellTowerRuins.cluesCount} / ${bellTowerRuins.requiredClues}` : '探索可能'}</p>` :
-          destination.id === 'COLLAPSED_BARRACKS' ? `<p data-district-clues>${collapsedBarracks.cleared ? '突破済み' : collapsedBarracks.visited ? `発見済み ${collapsedBarracks.exploredCount} / ${collapsedBarracks.totalCount} · 手掛かり ${collapsedBarracks.cluesCount} / ${collapsedBarracks.requiredClues}` : '探索可能'}</p>` :
-          destination.id === 'INNER_OSSUARY' ? `<p data-district-clues>${innerOssuary.cleared ? '突破済み' : innerOssuary.visited ? `発見済み ${innerOssuary.exploredCount} / ${innerOssuary.totalCount} · 手掛かり ${innerOssuary.cluesCount} / ${innerOssuary.requiredClues}` : '探索可能'}</p>` :
-          destination.id === 'EXECUTION_HALL' ? `<p data-district-clues>${executionHall.regionCleared ? '陥没した王都を制覇済み' : executionHall.cleared ? '突破済み' : executionHall.visited ? `発見済み ${executionHall.exploredCount} / ${executionHall.totalCount}` : '地域ボスへ挑戦可能'}</p>` : '';
-        })()}
-        ${requests.map(request => request.status === 'AVAILABLE'
-          ? `<div class="nc-map-quest-line is-available" data-map-quest-status="AVAILABLE" data-map-quest-id="${esc(request.id)}"><span class="nc-map-quest-text"><span class="nc-map-quest-tag is-available"><span class="nc-q-new-bang" aria-hidden="true">!</span>受けられる依頼あり</span> 依頼「${esc(request.title)}」 · 行き先 ${esc(request.tileLabel)}</span><button type="button" class="nc-map-quest-go" data-request-journal="${esc(request.id)}">依頼を見る</button></div>`
-          : `<div class="nc-map-quest-line is-accepted" data-map-quest-status="ACCEPTED" data-map-quest-id="${esc(request.id)}"><span class="nc-map-quest-text"><span class="nc-map-quest-tag is-accepted">進行中</span> 依頼「${esc(request.title)}」 · 行き先 ${esc(request.tileLabel)}</span><button type="button" class="nc-map-quest-go" data-request-journal="${esc(request.id)}">詳細</button></div>`).join('')}
-      </section>` : introSelected ? `<section class="nc-terrain-detail" aria-label="選んだ行き先">
-        <h3>${openingAreaName}</h3><p>${esc(begin.description)}</p>${openingAreaProgressView(save)}
-      </section>` : ''}
-    </div>
-    ${destinations.length > 1 && !selected && !selectionReason ? '<p>出発する地点を選んでください。</p>' : ''}
-    ${destination?.id !== 'campaign-enter' && pins.some(pin => pin.id === 'campaign-enter') ?
-      `<p class="nc-terrain-resume" data-departure-destination>${esc(routeDescription('campaign-enter'))}</p>` : ''}
-    ${selectionReason ? `<p role="status">${esc(selectionReason)}</p>` : ''}
-    ${departureActions ? `<div class="nc-map-actions">${departureActions}</div>` : ''}
-    ${partyAndGear}${worldEntry(save, 'map')}
-    </section>`;
-  const primaryAction: PrimaryAction | undefined = introSelected && beginChoice ?
-    { id: 'begin', label: beginChoice.label, operation: beginChoice.operation, disabled: Boolean(selectionReason), reason: selectionReason } :
-    selected && !selectionReason ?
-    { id: 'depart-map', label: 'エリアに入る', operation: selected.operation } :
-    destinations.length ? { id: 'depart-map', label: 'エリアに入る', disabled: true,
-      reason: selectionReason || 'マップで行き先を選んでください。' } : undefined;
-  return { html, primaryAction };
+    ${extraActions ? `<div class="nc-map-actions">${extraActions}</div>` : ''}
+    ${worldEntry(save, 'map')}`), primaryAction: undefined };
 }
 
 function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false, districtUi?: DistrictBoardUiState) {
@@ -2050,7 +2026,8 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     : undefined;
   const showingJourney = Boolean(activeJourney);
   const showingInProgressJourney = activeJourney?.status === 'IN_PROGRESS';
-  const usesS2Header = tab === 'home' || tab === 'roster' || tab === 'tactics' ||
+  const usesS2Header = (tab === 'explore' && atDepartureHub(save)) ||
+    (tab === 'quests' && values.questCategory !== 'story' && values.questCategory !== 'results') || tab === 'home' || tab === 'roster' || tab === 'tactics' ||
     (tab === 'quests' && values.questCategory === 'results') ||
     (tab === 'prep' && (facility === 'equipment' || facility === 'forge' || facility === 'shop')) ||
     (tab === 'prep' && (facility === 'training' || facility === 'loadout') && hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion));
