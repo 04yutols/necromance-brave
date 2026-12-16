@@ -1,4 +1,5 @@
 import { regionEditionForVersion } from './editions.js';
+export { regionEditionForVersion, regionEditions, regionBossBpsFields } from './editions.js';
 export * from './editions.js';
 import rustedTriumphalRoadRegionJson from './rusted-triumphal-road/region.json' with { type: 'json' };
 import rtrArea01Json from './rusted-triumphal-road/areas/01-military-road-entrance.json' with { type: 'json' };
@@ -876,7 +877,7 @@ export function isDefinitionAreaEnabledForVersion(areaId: string, rulesetVersion
 
 export function enabledDefinitionQuestIdsForVersion(rulesetVersion: string): ReadonlySet<string> {
   const entry = regionEditionForVersion(rulesetVersion);
-  if (entry) return enabledDefinitionQuestIdsForVersion(entry.parent);
+  if (entry) return new Set([...enabledDefinitionQuestIdsForVersion(entry.parent), ...(entry.edition.questIds ?? [])]);
   const allowed = new Set<string>();
   if (hasNecromanceRtrQuestsFull(rulesetVersion)) {
     for (const id of RTR_QUESTS_FULL_IDS) allowed.add(id);

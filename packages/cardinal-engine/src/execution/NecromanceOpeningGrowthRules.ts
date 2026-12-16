@@ -1,3 +1,4 @@
+import { regionBossBpsFields, regionEditionForVersion } from './regions/editions.js';
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
@@ -543,6 +544,33 @@ export const openingBalanceBossBreakDefinition = {
     guardPowerScale: 6,
   },
 };
+
+type RegionEditionBalance = Omit<typeof openingBalanceBossBreakDefinition, 'version'> & { version: string };
+const regionEditionBalances = new Map<string, RegionEditionBalance>();
+
+export function openingBalanceForRegionEdition(version: string): RegionEditionBalance | undefined {
+  const entry = regionEditionForVersion(version);
+  if (!entry) return undefined;
+  const { balanceVersion, bossBalance } = entry.edition;
+  const existing = regionEditionBalances.get(balanceVersion);
+  if (existing) return existing;
+  const parent = openingBalanceForRegionEdition(entry.parent) ?? openingBalanceBossBreakDefinition;
+  const balance = {
+    ...parent,
+    version: balanceVersion,
+    bossHpBps: { ...parent.bossHpBps },
+    bossAttackBps: { ...parent.bossAttackBps },
+    bossDefBps: { ...parent.bossDefBps },
+  };
+  for (const [encounterId, bps] of Object.entries(bossBalance ?? {})) {
+    for (const field of regionBossBpsFields) {
+      const value = bps[field];
+      if (value !== undefined) balance[field][encounterId] = value;
+    }
+  }
+  regionEditionBalances.set(balanceVersion, balance);
+  return balance;
+}
 
 type Area = keyof typeof areas;
 type GrowthArea = keyof typeof regionEfAreas;

@@ -3,7 +3,7 @@ import {
   closeSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
@@ -19,6 +19,8 @@ const usage = `Usage: node scripts/create-necromance-region.mjs <command> [optio
   register --id <kebab-id> [--write]
   version  --id <kebab-id> [--area-ids <id,id,...>] [--write]
   version  --id rusted-triumphal-road --verify-history
+  bake-boss --id <kebab-id> --from <summary.json> [--write]
+  enable-quests --id <kebab-id> [--quest-ids <id,id,...>] [--write]
   undo-version --id <kebab-id> [--write]
   check    --id <kebab-id>
   undo     --id <kebab-id> [--write]
@@ -26,6 +28,9 @@ Writes require --write. Undo first removes registration, then removes unedited s
 Version adds supply, campaign, equipment and balance IDs. It inherits tuning and quests.
 Version enables all remaining implemented areas by default. Undo-version removes the
 last generated edition of the specified region; use it only before distributing saves.
+Bake-boss uses measured HP, attack and defense overrides from the current parent.
+Enable-quests adds registered quests in visible areas. Both append an edition.
+Rebuild, then measure again with "ruleset" set to the new supply version and without overrides.
 Scaffold area drafts are in areas/*.draft. Finish board and growth data before renaming to *.json.
 Build cardinal-engine before starting. Rebuild cardinal-engine and core-runtime after registration or undo.`;
 
@@ -393,6 +398,62 @@ function verifyRustedTriumphalRoad(engine, entry) {
   console.log(`[PASS] Rusted Triumphal Road balance inputs match ${balance.version}`);
 }
 
+function planBossBalance(engine, entry, parents, values) {
+  const summary = JSON.parse(readFileSync(resolve(values.from), 'utf8'));
+  const { target, tuning, version } = summary;
+  const area = entry.areasById[target?.areaId];
+  if (summary.tool !== 'scripts/measure-necromance-boss.mjs' || summary.schemaVersion !== '1.0.0' ||
+      !area || area.boss.encounterId !== target.encounterId || area.boardVersion !== target.boardVersion ||
+      area.bossTileId !== target.tile || !engine.enabledDefinitionAreaIdsForVersion(parents.supply).has(area.areaId)) {
+    throw new Error('Expected a measurement summary for a visible boss and its current board in this region');
+  }
+  const current = engine.openingBalanceForRegionEdition(parents.supply) ?? engine.openingBalanceBossBreakDefinition;
+  for (const [family, versionKey, digestKey] of [
+    ['supply', 'rulesetVersion', 'openingRulesDigest'],
+    ['equipment', 'equipmentVersion', 'equipmentRulesDigest'],
+    ['campaign', 'campaignVersion', 'campaignRulesDigest'],
+  ]) {
+    if (version?.[versionKey] !== parents[family] ||
+        version[digestKey] !== engine.NecromanceExecutionRules.binding(parents[family]).rulesDigest) {
+      throw new Error(`Measurement does not match the current ${family} version and rulesDigest`);
+    }
+  }
+  if (version.balanceVersion !== current.version || !Array.isArray(summary.cells) || !summary.cells.length ||
+      summary.cells.some(cell => !(cell.reached > 0) || cell.errors !== 0 || cell.aborts !== 0)) {
+    throw new Error('Expected a completed measurement against the current balance version');
+  }
+  const bps = {};
+  for (const [field, value] of Object.entries(tuning?.overrides ?? {})) {
+    if (value === null) continue;
+    if (!engine.regionBossBpsFields.includes(field) || !Number.isSafeInteger(value) || value < 1 ||
+        tuning.effectiveBps?.[field] !== value) {
+      throw new Error(`Unsupported or invalid measured override: ${field}`);
+    }
+    if (current[field][target.encounterId] !== value) bps[field] = value;
+  }
+  if (!Object.keys(bps).length) throw new Error('Measurement has no new HP, attack or defense overrides');
+  return { [target.encounterId]: bps };
+}
+
+function planQuests(engine, entry, parents, requested) {
+  const visible = engine.enabledDefinitionAreaIdsForVersion(parents.supply);
+  const inherited = engine.enabledDefinitionQuestIdsForVersion(parents.supply);
+  const available = entry.quests.filter(q => visible.has(q.areaId) && !inherited.has(q.id));
+  const selected = requested?.split(',') ?? available.map(q => q.id);
+  if (new Set(selected).size !== selected.length || selected.some(id => !available.some(q => q.id === id))) {
+    throw new Error('Choose distinct, registered quest IDs in visible areas that are still disabled');
+  }
+  for (const quest of available.filter(q => selected.includes(q.id))) {
+    const { afterAreaClear, previousRequest } = quest.requires;
+    if ((afterAreaClear && engine.isRegisteredDefinitionAreaId(afterAreaClear) && !visible.has(afterAreaClear)) ||
+        (previousRequest && engine.getRegisteredQuest(previousRequest) &&
+          !inherited.has(previousRequest) && !selected.includes(previousRequest))) {
+      throw new Error(`Quest prerequisite is hidden: ${quest.id}`);
+    }
+  }
+  return selected;
+}
+
 async function versionRegion(dir, command, values) {
   runCheck(['scripts/sync-necromance-provenance.mjs', '--preflight']);
   const paths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
@@ -452,7 +513,18 @@ async function versionRegion(dir, command, values) {
         campaign: baseline.NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
         equipment: baseline.NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
       };
-      const selection = planAreas(baseline, entry, parents.supply, values['area-ids']?.split(','));
+      const selection = command === 'version'
+        ? planAreas(baseline, entry, parents.supply, values['area-ids']?.split(','))
+        : { added: [], visible: baseline.enabledDefinitionAreaIdsForVersion(parents.supply) };
+      const additions = {};
+      if (command === 'bake-boss') additions.bossBalance = planBossBalance(baseline, entry, parents, values);
+      if (command === 'enable-quests') {
+        additions.questIds = planQuests(baseline, entry, parents, values['quest-ids']);
+        if (!additions.questIds.length) {
+          console.log('No pending quests in visible areas');
+          return;
+        }
+      }
       visible = selection.visible;
       const versions = Object.fromEntries(Object.entries(parents).map(([family, parent]) => [family, nextMinor(parent)]));
       for (const [family, version] of Object.entries(versions)) {
@@ -463,7 +535,7 @@ async function versionRegion(dir, command, values) {
         }
       }
       const balanceVersion = nextMinor(last?.balanceVersion ?? baseline.openingBalanceBossBreakDefinition.version);
-      planned = { regionId, areaIds: selection.added, balanceVersion, versions, parents };
+      planned = { regionId, areaIds: selection.added, balanceVersion, versions, parents, ...additions };
       editions.push(planned);
     }
 
@@ -473,24 +545,44 @@ async function versionRegion(dir, command, values) {
     const affected = Object.values(planned.versions);
     const before = Object.keys(baseline.NECROMANCE_EXECUTION_REGISTRY);
     const after = Object.keys(candidate.NECROMANCE_EXECUTION_REGISTRY);
-    const expected = command === 'version' ? [...before, ...affected] : before.filter(version => !affected.includes(version));
+    const expected = command !== 'undo-version' ? [...before, ...affected] : before.filter(version => !affected.includes(version));
     if (stable(expected.sort()) !== stable(after.sort())) throw new Error('Unexpected execution registry changes');
-    assertDigests(candidate, executionDigests(baseline, command === 'version' ? before : after));
+    assertDigests(candidate, executionDigests(baseline, command !== 'undo-version' ? before : after));
     console.log(values.write ? 'WRITE' : 'DRY RUN');
     console.log(`  update ${editionsPath}`);
-    console.log(`  ${command === 'version' ? 'add' : 'remove'} ${planned.balanceVersion}`);
+    console.log(`  ${command !== 'undo-version' ? 'add' : 'remove'} ${planned.balanceVersion}`);
     for (const [family, version] of Object.entries(planned.versions)) {
-      if (command === 'version') {
+      if (command !== 'undo-version') {
         const actual = candidate.enabledDefinitionAreaIdsForVersion(version);
         const oldQuests = baseline.enabledDefinitionQuestIdsForVersion(planned.parents[family]);
         const newQuests = candidate.enabledDefinitionQuestIdsForVersion(version);
-        if (stable([...actual].sort()) !== stable([...visible].sort()) || stable([...oldQuests]) !== stable([...newQuests])) {
+        if (stable([...actual].sort()) !== stable([...visible].sort()) || stable([...new Set([...oldQuests, ...(planned.questIds ?? [])])].sort()) !== stable([...newQuests].sort())) {
           throw new Error(`Unexpected area or quest visibility for ${version}`);
+        }
+        for (const questId of planned.questIds ?? []) {
+          const snapshot = candidate.getRegisteredDefinitionRegionsSnapshot(actual, newQuests);
+          if (!snapshot[regionId]?.quests?.some(q => q.id === questId) ||
+              candidate.getRegisteredQuest(questId, planned.parents[family])) {
+            throw new Error(`Unexpected quest activation for ${questId} in ${version}`);
+          }
+        }
+        const balance = candidate.openingBalanceForRegionEdition(version);
+        for (const [encounterId, bps] of Object.entries(planned.bossBalance ?? {})) {
+          for (const [field, value] of Object.entries(bps)) {
+            if (balance[field][encounterId] !== value) throw new Error(`Unexpected boss balance for ${encounterId}`);
+          }
         }
         console.log(`  add ${version} from ${planned.parents[family]}: ${candidate.NecromanceExecutionRules.binding(version).rulesDigest}`);
       } else console.log(`  remove ${version}`);
     }
-    console.log(`  areas: ${planned.areaIds.join(', ')}`);
+    if (planned.areaIds.length) console.log(`  areas: ${planned.areaIds.join(', ')}`);
+    if (planned.questIds) console.log(`  quests: ${planned.questIds.join(', ')}`);
+    for (const [encounterId, bps] of Object.entries(planned.bossBalance ?? {})) {
+      const balance = baseline.openingBalanceForRegionEdition(planned.parents.supply) ?? baseline.openingBalanceBossBreakDefinition;
+      for (const [field, value] of Object.entries(bps)) {
+        console.log(`  ${encounterId} ${field}: ${balance[field][encounterId] ?? '(default)'} -> ${value}`);
+      }
+    }
     if (values.write) {
       const currentPaths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
       if (stable(paths) !== stable(currentPaths) || [...inputs].some(([path, contents]) => read(path) !== contents)) {
@@ -515,7 +607,8 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (!['scaffold', 'register', 'check', 'undo', 'version', 'undo-version'].includes(command)) throw new Error(usage);
+  const editionCommands = ['version', 'undo-version', 'bake-boss', 'enable-quests'];
+  if (!['scaffold', 'register', 'check', 'undo', ...editionCommands].includes(command)) throw new Error(usage);
   const options = { id: { type: 'string' }, 'dry-run': { type: 'boolean' } };
   if (command !== 'check') options.write = { type: 'boolean' };
   if (command === 'scaffold') for (const name of ['name', 'areas', 'level-band', 'depth', 'requires-region-clear']) {
@@ -525,8 +618,11 @@ async function main() {
     options['area-ids'] = { type: 'string' };
     options['verify-history'] = { type: 'boolean' };
   }
+  if (command === 'bake-boss') options.from = { type: 'string' };
+  if (command === 'enable-quests') options['quest-ids'] = { type: 'string' };
   const { values } = parseArgs({ args, options });
   if (values.write && values['dry-run']) throw new Error('Use either --write or --dry-run');
+  if (command === 'bake-boss' && !values.from) throw new Error('--from <summary.json> is required');
   const id = values.id;
   if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id ?? '') || id.length > 64) {
     throw new Error('--id requires a lowercase kebab-case ID of at most 64 characters');
@@ -541,7 +637,7 @@ async function main() {
   const lock = join(root, regions, '.region-cli-lock');
   if (values.write) mkdirSync(lock);
   try {
-    if (command === 'version' || command === 'undo-version') return await versionRegion(dir, command, values);
+    if (editionCommands.includes(command)) return await versionRegion(dir, command, values);
     const engine = command === 'undo' ? null : await import('../packages/cardinal-engine/dist/index.js');
     if (command === 'check') return await check(dir, engine);
     const changes = command === 'scaffold' ? scaffold(dir, id, values, engine)

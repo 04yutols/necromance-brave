@@ -1,8 +1,12 @@
 import definitions from './editions.json' with { type: 'json' };
 
+export const regionBossBpsFields = ['bossHpBps', 'bossAttackBps', 'bossDefBps'] as const;
+
 type Edition = {
   readonly regionId: string;
   readonly areaIds: readonly string[];
+  readonly questIds?: readonly string[];
+  readonly bossBalance?: Readonly<Record<string, Partial<Record<(typeof regionBossBpsFields)[number], number>>>>;
   readonly balanceVersion: string;
   readonly versions: Readonly<Record<'supply' | 'campaign' | 'equipment', string>>;
   readonly parents: Readonly<Record<'supply' | 'campaign' | 'equipment', string>>;
