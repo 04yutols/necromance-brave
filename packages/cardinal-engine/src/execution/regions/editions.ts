@@ -1,0 +1,30 @@
+import definitions from './editions.json' with { type: 'json' };
+
+type Edition = {
+  readonly regionId: string;
+  readonly areaIds: readonly string[];
+  readonly balanceVersion: string;
+  readonly versions: Readonly<Record<'supply' | 'campaign' | 'equipment', string>>;
+  readonly parents: Readonly<Record<'supply' | 'campaign' | 'equipment', string>>;
+};
+
+export const regionEditions: readonly Edition[] = definitions.editions;
+const byVersion = new Map<string, { edition: Edition; parent: string; base: string }>();
+for (const edition of regionEditions) {
+  for (const family of ['supply', 'campaign', 'equipment'] as const) {
+    const version = edition.versions[family];
+    const parent = edition.parents[family];
+    if (byVersion.has(version) || version === parent) {
+      throw new Error(`Duplicate or self-referencing region edition: ${version}`);
+    }
+    byVersion.set(version, { edition, parent, base: byVersion.get(parent)?.base ?? parent });
+  }
+}
+
+export function regionEditionForVersion(version: string) {
+  return byVersion.get(version);
+}
+
+export function regionEditionBaseVersion(version: string) {
+  return byVersion.get(version)?.base ?? version;
+}

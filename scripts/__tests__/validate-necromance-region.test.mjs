@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, mkdtempSync, openSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -28,12 +28,25 @@ test('validate-necromance-region passes all 7 checks on rusted-triumphal-road an
   ]);
   assert.deepEqual(result.unimplementedAreas, []);
 
-  const cli = spawnSync(process.execPath, [CLI_PATH, RTR_DIR, '--json'], { encoding: 'utf8' });
-  assert.equal(cli.status, 0, cli.stderr);
-  const parsed = JSON.parse(cli.stdout);
-  assert.equal(parsed.valid, true);
-  assert.equal(parsed.implementedAreas.length, 7);
-  assert.equal(parsed.unimplementedAreas.length, 0);
+  const temp = mkdtempSync(join(tmpdir(), 'nb-region-cli-'));
+  try {
+    const output = join(temp, 'region.json');
+    const fd = openSync(output, 'wx');
+    try {
+      const cli = spawnSync(process.execPath, [CLI_PATH, RTR_DIR, '--json'], {
+        stdio: ['ignore', fd, 'inherit'],
+      });
+      assert.equal(cli.status, 0, cli.error?.message);
+    } finally {
+      closeSync(fd);
+    }
+    const parsed = JSON.parse(readFileSync(output, 'utf8'));
+    assert.equal(parsed.valid, true);
+    assert.equal(parsed.implementedAreas.length, 7);
+    assert.equal(parsed.unimplementedAreas.length, 0);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
 });
 
 test('validate-necromance-region detects forbidden text, missing art references, and broken unlock chains', () => {
@@ -55,4 +68,14 @@ test('validate-necromance-region detects forbidden text, missing art references,
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+});
+
+test('region version CLI reproduces both Rusted Triumphal Road visibility releases', () => {
+  const manifest = resolve('packages/cardinal-engine/src/execution/regions/editions.json');
+  const before = readFileSync(manifest, 'utf8');
+  const cli = spawnSync(process.execPath, [
+    'scripts/create-necromance-region.mjs', 'version', '--id', 'rusted-triumphal-road', '--verify-history',
+  ], { stdio: 'inherit' });
+  assert.equal(cli.status, 0, cli.error?.message);
+  assert.equal(readFileSync(manifest, 'utf8'), before);
 });

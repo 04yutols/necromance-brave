@@ -1,3 +1,4 @@
+import { regionEditionForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, hasNecromanceBossBreak, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, hasNecromanceRtrQuestsFull, NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, hasNecromanceRtrQuests,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
@@ -32,7 +33,7 @@ const standardDeploymentLimit = Foundation.snapshot().tuning.party.deployed;
 export function necromanceEffectiveLevelCap(s: NecromanceSave): number {
   const depthCap = Foundation.levelCap(s.progression.highestSafeDepth);
   if (hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion)) {
-    return Math.max(depthCap, openingBalanceRustedTriumphalRoadStage1Definition.levelCap);
+    return Math.max(depthCap, getEditionLevelCap(s.rules.rulesetVersion) ?? Math.max(getEditionLevelCap(s.rules.rulesetVersion) ?? 0, openingBalanceRustedTriumphalRoadStage1Definition.levelCap));
   }
   return depthCap;
 }
@@ -265,7 +266,7 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
-    connectCampaign(s, s.rules.rulesetVersion === NECROMANCE_OPENING_BOSS_BREAK_VERSION
+    connectCampaign(s, regionEditionForVersion(s.rules.rulesetVersion)?.edition.versions.campaign ?? (s.rules.rulesetVersion === NECROMANCE_OPENING_BOSS_BREAK_VERSION
       ? NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION
       : s.rules.rulesetVersion === NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION
       ? NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION
@@ -301,7 +302,7 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
         ? NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION
         : s.rules.rulesetVersion === NECROMANCE_OPENING_GUARDHOUSE_VERSION
           ? NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION
-          : campaignCycleVersionFor(s.rules.rulesetVersion));
+          : campaignCycleVersionFor(s.rules.rulesetVersion)));
   }
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
@@ -362,6 +363,18 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     case 'DEPART': depart(s); break;
     case 'UPGRADE_EXECUTION': {
       const from = s.rules.rulesetVersion;
+      const targetEdition = regionEditionForVersion(op.rulesetVersion);
+      if (targetEdition || regionEditionForVersion(from)) {
+        if (!targetEdition || (targetEdition.parent !== from && !canUpgradeNecromanceCampaign(from, op.rulesetVersion))) {
+          fail('UNSUPPORTED_UPGRADE');
+        }
+        safe(s); noPending(s);
+        if (!atBase(s)) fail('WORLD_UPGRADE_REQUIRES_B0');
+        if (s.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
+        s.rules = Rules.binding(op.rulesetVersion);
+        if (hasEquipmentSystem(s) && !s.inventory.equipment) initializeNecromanceEquipment(s);
+        break;
+      }
       if (hasNecromanceBossBreak(from) !== hasNecromanceBossBreak(op.rulesetVersion)) {
         const entering = op.rulesetVersion === NECROMANCE_OPENING_BOSS_BREAK_VERSION && from === NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION ||
           hasNecromanceBossBreak(op.rulesetVersion) && canUpgradeNecromanceCampaign(from, op.rulesetVersion);
@@ -801,7 +814,7 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
   const prevNecroLevel = s.progression.necromancy.level;
   const grants: GrowthReceipt[] = [], owned = [...s.ownership.ownedIds];
   const minLevelCap = hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion)
-    ? openingBalanceRustedTriumphalRoadStage1Definition.levelCap
+    ? Math.max(getEditionLevelCap(s.rules.rulesetVersion) ?? 0, openingBalanceRustedTriumphalRoadStage1Definition.levelCap)
     : undefined;
   const grant = (recipientId: string, track: string, growth: { level: number; xp: number }) => {
     const before = { ...growth }, result = grantNecromanceGrowthWithMinCap(growth, b.definition.xp, s.progression.highestSafeDepth, minLevelCap);
