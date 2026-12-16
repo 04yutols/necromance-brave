@@ -27,7 +27,7 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
   const regions = page.locator('[data-map-level="world"] [data-map-region]');
   if (await regions.count()) await activate(regions.first());
   if (await page.locator('[data-map-areas]').count()) await activate(page.locator('[data-map-areas]'));
-  const target=page.locator('[data-route-choice="'+id+'"]').first();
+  const target=page.locator(id === 'return' ? '[data-route-detail="return"]' : `[data-route-choice="${id}"]`).first();
   await expect(target).toHaveJSProperty('tagName','BUTTON');
   const fromMap = await target.getAttribute('data-map-destination');
   if(key){await target.focus();await page.keyboard.press(key);}else await target.click();

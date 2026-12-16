@@ -1,3 +1,4 @@
+import { getRegisteredRegionQuests, openingBoardRequests } from '@necromance/cardinal-engine';
 import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, resolveOpeningGrowth, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOptionForVersion, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { CardinalFloorScaler, campaignCycleVersionFor, hasNecromanceCycleRewards, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignFortRules, campaignTempleRules, campaignBasinRules, campaignGatewayRules, campaignForestRules, campaignCastleGateRules, campaignThroneApproachRules, NecromanceRules, NecromanceExecutionRules,
@@ -25,7 +26,7 @@ import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
 import { worldEntry, worldWaitTicks } from './WorldPanel.js';
 import { openingDistrictBoard, openingDistrictFullMap } from './components/OpeningDistrictBoard.js';
-import type { DistrictAutoWalkView } from './components/OpeningDistrictAutoWalk.js';
+import type { DistrictAutoWalkView, DistrictBoard } from './components/OpeningDistrictAutoWalk.js';
 import {
   AbyssDescentComponent,
 } from './components/index.js';
@@ -46,6 +47,7 @@ export interface DistrictBoardUiState {
   readonly fullMapOpen?: boolean;
   readonly fullMapSelectedId?: string;
   readonly autoWalk?: DistrictAutoWalkView;
+  readonly dismissedPickup?: string;
 }
 
 export interface PrimaryAction {
@@ -1725,6 +1727,17 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     ${worldEntry(save, 'map')}`), primaryAction: undefined };
 }
 
+function districtQuestEntrances(save: NecromanceSave, board: DistrictBoard): ReadonlySet<string> {
+  const accepted = new Set(getNecromanceOpeningRequests(save)
+    .filter(request => request.status === 'ACCEPTED' && request.areaId === board.areaId)
+    .map(request => request.id));
+  if (!accepted.size) return new Set();
+  const visible = new Set(board.tiles.map(tile => tile.id));
+  return new Set([...openingBoardRequests, ...getRegisteredRegionQuests(undefined, save.rules.rulesetVersion)]
+    .filter(request => accepted.has(request.id) && visible.has(request.tileId))
+    .map(request => request.entryFrom));
+}
+
 function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false, districtUi?: DistrictBoardUiState) {
   const lastBattle = results.lastBattle;
   const sameSite = lastBattle && save.combat?.encounterId === lastBattle.encounterId && (save.campaign?.active ?
@@ -1740,10 +1753,15 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     const returnChoice = choices.find(choice => choice.id === 'return');
     const party = expeditionParty(save);
     const medicine = save.world ? projectNecromanceWorld(save).contact?.medicine : undefined;
+    const pickupKey = board.pickup ? [board.areaId, board.sortie, board.path.length].join(':') : undefined;
+    const exitId = getRegisteredRegionArea(board.areaId)?.area.exitTileId;
+    const exitOpen = board.tiles.some(tile => board.next.includes(tile.id) &&
+      (tile.kind === 'EXIT' || tile.id === exitId || tile.id === 'exit' || tile.id.endsWith('_exit')));
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
-      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk)}
+      ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk,
+        districtQuestEntrances(save, board), pickupKey === districtUi?.dismissedPickup ? undefined : pickupKey,
+        Boolean(returnChoice && !exitOpen))}
       ${events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : ''}
-      ${returnChoice && !board.next.includes('exit') && !board.next.includes('sluice_exit') && !board.next.includes('guardhouse_exit') && !board.next.includes('c_exit') && !board.next.includes('barracks_exit') && !board.next.includes('ossuary_exit') && !board.next.includes('execution_exit') && !board.tiles.some(tile => tile.kind === 'EXIT' && board.next.includes(tile.id)) ? `<nav class="nc-field-return nc-return-controls" aria-label="帰路">${AbyssDescentComponent.returnButton('return')}</nav>` : ''}
       ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(party)}${worldEntry(save, 'field')}
     </section>`;
   }
@@ -2048,7 +2066,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
 
   const fullMapHtml = tab === 'explore' && !atDepartureHub(save) && !save.campaign?.active &&
     !progress.pendingAcquisitions.length && board?.current && districtUi?.fullMapOpen
-    ? openingDistrictFullMap(board, Boolean(save.world?.manualPause), districtUi.fullMapSelectedId)
+    ? openingDistrictFullMap(board, Boolean(save.world?.manualPause), districtUi.fullMapSelectedId, districtQuestEntrances(save, board))
     : '';
 
   return {

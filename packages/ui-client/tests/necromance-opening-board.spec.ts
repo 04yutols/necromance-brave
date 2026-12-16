@@ -1,8 +1,80 @@
 import { expect, test } from '@playwright/test';
+import type { Locator } from '@playwright/test';
+import { getRegisteredAreaBoardDefinitions, getRegisteredRegions, getRegisteredRegionQuests, overlayQuestTilesOnAreaBoard } from '@necromance/cardinal-engine';
+import { DISTRICT_HEX_WIDTH, districtHexLayout } from '../src/necromance/components/OpeningDistrictHex.js';
+import { adoptedHexTileData } from '../src/necromance/art/adoptedHexTileData.js';
+import { openingDistrictBoard } from '../src/necromance/components/OpeningDistrictBoard.js';
 import { NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, campaignCycleVersionFor, necromanceBarracksHuntRules, necromanceRoadSidepathRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { explorationChoices, trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
 import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
+
+async function hexBounds(board: Locator) {
+  const result = await board.locator('.nc-district-grid').evaluate(grid => {
+    const bounds = grid.getBoundingClientRect();
+    const tiles = [...grid.querySelectorAll<HTMLElement>('[data-district-tile]')].map(tile => tile.getBoundingClientRect());
+    const overflow = tiles.some(tile => tile.left < bounds.left - 1 || tile.right > bounds.right + 1 ||
+      tile.top < bounds.top - 1 || tile.bottom > bounds.bottom + 1);
+    const overlap = tiles.some((a, i) => tiles.slice(i + 1).some(b => {
+      const dx = Math.abs(a.left + a.width / 2 - b.left - b.width / 2);
+      const dy = Math.abs(a.top + a.height / 2 - b.top - b.height / 2);
+      const halfHeight = (a.height + b.height) / 2;
+      const halfWidth = (a.width + b.width) / 2;
+      return dy < halfHeight - 1 && dx < halfWidth * (1 - dy / (2 * halfHeight)) - 1;
+    }));
+    return { overflow, overlap, smallestTarget: Math.min(...tiles.map(tile => Math.min(tile.width, tile.height))) };
+  });
+  expect(result).toMatchObject({ overflow: false, overlap: false });
+  expect(result.smallestTarget).toBeGreaterThanOrEqual(44);
+}
+
+test('hex projection preserves each area node and quest connection', () => {
+  const capital = [...new Map(getRegisteredAreaBoardDefinitions().map(board => [board.areaId, board])).values()];
+  const quests = getRegisteredRegionQuests(undefined, NECROMANCE_LATEST_EXECUTION_VERSION);
+  const roads = getRegisteredRegions().flatMap(({ region, areasById }) =>
+    Object.values(areasById).map(area => overlayQuestTilesOnAreaBoard(region, area, quests)));
+  expect([...capital, ...roads]).toHaveLength(14);
+  const terrainKeys = new Set<string>();
+  for (const board of [...capital, ...roads]) {
+    const boss = board.tiles.find(tile => tile.role === 'BOSS');
+    const entry = board.tiles.find(tile => tile.role === 'ENTRY');
+    const { points, edges, terrain, height } = districtHexLayout(board, boss?.id);
+    expect(points.size).toBe(board.tiles.length);
+    expect(points.get(boss!.id)!.y).toBeLessThan(points.get(entry!.id)!.y);
+    const occupied = [...points.values(), ...terrain.map(tile => tile.point)];
+    expect(new Set(occupied.map(({ x, y }) => `${x},${y}`)).size).toBe(occupied.length);
+    for (const tile of terrain) terrainKeys.add(tile.key);
+    for (const tile of board.tiles) {
+      const outgoing = edges.get(tile.id)!;
+      expect([...outgoing.keys()]).toEqual(tile.next);
+      for (const [id, route] of outgoing) {
+        expect(route[0]).toMatchObject(points.get(tile.id)!);
+        expect(route.at(-1)).toMatchObject(points.get(id)!);
+        expect(route.every(({ x, y }) => x >= 0 && x <= DISTRICT_HEX_WIDTH && y >= 0 && y <= height)).toBe(true);
+      }
+    }
+  }
+  expect(terrainKeys.size).toBe(20);
+});
+
+test('revealed elite hex uses adopted D art while normal and unknown hexes keep their presentation', () => {
+  let save = createNecromanceGame({ worldId: 'ELITE_HEX_ART', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  for (const operation of [{ kind: 'OPENING_BEGIN' }, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' }] as const) {
+    const actionSeq = save.revision + 1;
+    save = applyNecromanceCommand(save, { producerId: 'PLAYER', actionSeq, commandId: 'ELITE_ART_' + actionSeq, expectedRevision: save.revision, operation }).save;
+  }
+  const projection = getNecromanceOpeningBoard(save)!;
+  const wolf = projection.tiles.find(tile => tile.id === 'wolf')!;
+  const renderWolf = (tile: typeof wolf) => openingDistrictBoard({ ...projection, tiles: [tile] }, '', false);
+  const enemyArt = `data:image/webp;base64,${adoptedHexTileData['basic-02']}`;
+  const eliteArt = `data:image/webp;base64,${adoptedHexTileData['basic-elite-D']}`;
+  expect(renderWolf({ ...wolf, kind: 'BATTLE' })).toContain(enemyArt);
+  const elite = renderWolf({ ...wolf, kind: 'BATTLE', requestKind: 'ELITE' });
+  expect(elite).toContain(eliteArt);
+  expect(elite).not.toContain(enemyArt);
+  expect(elite).not.toContain('data-mark="elite"');
+  expect(renderWolf({ ...wolf, kind: 'UNKNOWN', requestKind: 'ELITE' })).not.toContain(eliteArt);
+});
 
 test('normal opening uses the district board and shows both conditions for the deepest tile', async ({ page }, info) => {
   test.setTimeout(150_000);
@@ -18,6 +90,15 @@ test('normal opening uses the district board and shows both conditions for the d
   const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
   await expect(board.locator('[aria-current="location"]')).toContainText('王都の入口');
   await expect(board.locator('[data-district-tile]')).toHaveCount(10);
+  await hexBounds(board);
+  await expect(board.locator('.nc-hex-terrain').first()).toBeVisible();
+  await page.screenshot({ path: info.outputPath('collapsed-road-hex-320.png') });
+  await page.locator('[data-route-detail="return"]').click();
+  const confirmation = page.getByRole('dialog', { name: '拠点に帰還しますか？' });
+  await expect(confirmation).toContainText('踏破した区画');
+  await page.screenshot({ path: info.outputPath('collapsed-road-return-confirm-320.png') });
+  await confirmation.getByRole('button', { name: '探索を続ける' }).click();
+  await expect(confirmation).toHaveCount(0);
   const gate = board.locator('[data-district-tile="wolf"]');
   await expect(gate).toHaveText('?');
   await expect(gate).toHaveAccessibleName(/未開拓の区画/);
@@ -86,14 +167,14 @@ test('normal opening uses the district board and shows both conditions for the d
   await expect(canal).toHaveText('?');
   await route(page, 'board-canal');
   await expect(canal).toHaveAttribute('data-explored', 'true');
-  await expect(canal).toContainText('会話');
+  await expect(canal).toHaveAccessibleName(/会話/);
   await expect(board.locator('[data-district-observation]')).toContainText('親友');
   await expect(board.locator('button[data-route-choice]')).toHaveCount(2);
   await expect(board.locator('[data-route-choice="board-chapel"]')).toBeEnabled();
   await expect(board.locator('[data-route-choice="board-cistern"]')).toBeEnabled();
   await expect(board.locator('[data-district-clues]')).toHaveText('最奥への手掛かり 1 / 3');
   await route(page, 'board-chapel');
-  await expect(board.locator('[data-district-tile="chapel"]')).toContainText('回復');
+  await expect(board.locator('[data-district-tile="chapel"]')).toHaveAccessibleName(/回復/);
   await route(page, 'board-exit');
   const roadSettlement = page.getByRole('region', { name: '冒険の成果' });
   await expect(roadSettlement).toBeVisible();
@@ -108,9 +189,9 @@ test('normal opening uses the district board and shows both conditions for the d
 
   await tab(page, 'explore').click();
   await route(page, 'D1_ENTRY');
-  await expect(gate).toContainText('戦闘');
-  await expect(canal).toContainText('会話');
-  await expect(board.locator('[data-district-tile="exit"]')).toContainText('帰還');
+  await expect(gate).toHaveAccessibleName(/戦闘/);
+  await expect(canal).toHaveAccessibleName(/会話/);
+  await expect(board.locator('[data-district-tile="exit"]')).toHaveAccessibleName(/帰還/);
   await wolf();
   await recover(page);
   await tab(page, 'explore').click();
@@ -118,7 +199,7 @@ test('normal opening uses the district board and shows both conditions for the d
   await finish(page);
   const body = (await state(page)).ownership.opportunities.find(op => op.choice === null)!;
   await route(page, body.opportunityId + '_PASS');
-  await expect(board.locator('[data-district-tile="barracks"]')).toContainText('戦闘');
+  await expect(board.locator('[data-district-tile="barracks"]')).toHaveAccessibleName(/戦闘/);
   await expect(board.locator('[data-district-clues]')).toHaveText('最奥への手掛かり 2 / 3');
   await expect(board.locator('[data-guardian-gate-status]')).toContainText('手掛かり 残り 1 件');
   await expect(board.locator('[data-guardian-gate-status]')).toContainText('勇者の累積XP 280 / 820（残り 540 XP）');
@@ -265,12 +346,9 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await expect(board.locator('[data-route-choice="board-cistern"]')).toBeEnabled();
   await expect(sluice).toHaveText('?');
   await expect(sluice).toBeEnabled();
-  const fits = await board.locator('[data-district-compact]').evaluateAll(elements => {
-    const rectangles = elements.map(element => element.getBoundingClientRect()).sort((a, b) => a.left - b.left);
-    return rectangles.length === 4 && rectangles.every((rectangle, index) => rectangle.width >= 44 &&
-      (index === 0 || rectangles[index - 1].right <= rectangle.left));
-  });
-  expect(fits).toBe(true);
+  await hexBounds(board);
+  await expect(board.locator('[data-district-tile="canal"] [data-quest-entrance]')).toHaveCount(1);
+  await expect(sluice.locator('[data-quest-entrance]')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('accepted-canal-route.png') });
   const entered = await route(page, 'board-sluice');
   expect(entered.combat?.control?.objective).toBe('RESCUE');
@@ -347,7 +425,7 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await enterRefuge();
   await route(page, 'board-wagon');
   await expect(board.locator('[aria-current="location"]')).toHaveAttribute('data-event-kind', 'SUPPLIES');
-  await expect(board.locator('[aria-current="location"]')).toContainText('研究残滓');
+  await expect(board.locator('[aria-current="location"]')).toHaveAccessibleName(/研究残滓/);
   await expect(board.locator('[data-district-observation]')).toContainText('研究残滓を1個回収');
   await route(page, 'board-cistern');
   await expect(board.locator('[aria-current="location"]')).toContainText('何もなし');
@@ -405,13 +483,8 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await recover(page);
   await tab(page, 'explore').click();
   await route(page, 'board-barracks'); await endBattle();
-  const dense = board.locator('[data-district-compact]');
-  const fits = await dense.evaluateAll(elements => {
-    const rectangles = elements.map(element => element.getBoundingClientRect()).sort((a, b) => a.left - b.left);
-    return rectangles.length === 5 && rectangles.every((rect, index) => rect.width >= 44 && rect.height >= 44 &&
-      (index === 0 || rectangles[index - 1].right <= rect.left));
-  });
-  expect(fits).toBe(true);
+  await hexBounds(board);
+  await expect(board.locator('[data-district-tile="barracks"] [data-quest-entrance]')).toHaveCount(1);
   const armory = board.locator('button[data-route-choice="board-armory"]');
   await expect(armory).toHaveText('?');
   await expect(armory).toHaveAccessibleName(/未開拓の区画・依頼/);
@@ -556,32 +629,10 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_west"]')).toHaveText('?');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_east"]')).toHaveText('?');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveAttribute('data-seal-stage', 'shut');
-  await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toContainText('ボス戦');
+  await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveAccessibleName(/ボス戦/);
   await expect(sluiceBoard.locator('[data-district-tile="sluice_boss"]')).toHaveAttribute('data-district-special', 'boss');
 
-  // Verify no tile overlap on mobile portrait viewport (and minimap clears every tile)
-  const overlaps = await sluiceBoard.locator('.nc-district-grid').evaluate(grid => {
-    const tiles = [...grid.querySelectorAll<HTMLElement>('.nc-district-tile')];
-    const boxes = tiles.map(n => ({ id: n.getAttribute('data-district-tile'), r: n.getBoundingClientRect() }));
-    const minimapEl = grid.querySelector<HTMLElement>('[data-minimap-open]');
-    const hits: string[] = [];
-    for (let i = 0; i < boxes.length; i++) {
-      for (let j = i + 1; j < boxes.length; j++) {
-        const a = boxes[i].r, b = boxes[j].r;
-        if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
-          hits.push(`${boxes[i].id}:${boxes[j].id}`);
-        }
-      }
-      if (minimapEl) {
-        const a = boxes[i].r, m = minimapEl.getBoundingClientRect();
-        if (a.left < m.right - 1 && a.right > m.left + 1 && a.top < m.bottom - 1 && a.bottom > m.top + 1) {
-          hits.push(`${boxes[i].id}:minimap`);
-        }
-      }
-    }
-    return hits;
-  });
-  expect(overlaps).toEqual([]);
+  await hexBounds(sluiceBoard);
 
   // Sortie 1 (Case 1): safe west material collection route -> check in-progress record -> early return settlement
   const remnantsBefore1 = (await state(page)).inventory.wallet.researchRemnants;
@@ -589,8 +640,14 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await route(page, 'board-sluice_approach_west');
   await route(page, 'board-sluice_warehouse');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('用具置場');
-  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('研究残滓');
+  await expect(sluiceBoard.locator('[aria-current="location"]')).toHaveAccessibleName(/研究残滓/);
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remnantsBefore1 + 1);
+  const chest = sluiceBoard.locator('[data-district-chest]');
+  await expect(chest).toContainText('研究残滓 ×1');
+  await chest.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath('old-sluice-chest-390.png') });
+  await chest.getByRole('button', { name: '探索を続ける' }).click();
+  await expect(chest).toHaveCount(0);
   // In-progress adventure record during Old Sluice must show current progress without claiming return
   await tab(page, 'quests').click();
   await page.getByRole('tab', { name: '冒険の記録', exact: true }).click();
@@ -627,7 +684,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await openMapRegion(page);
   await route(page, 'OLD_SLUICE');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('用具置場');
-  await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toContainText('研究残滓');
+  await expect(sluiceBoard.locator('[data-district-tile="sluice_warehouse"]')).toHaveAccessibleName(/研究残滓/);
   await expect(sluiceBoard.locator('[data-district-tile="sluice_exit"]')).toContainText('街道へ帰還');
   await expect(sluiceBoard.locator('[data-district-tile="sluice_approach_east"]')).toHaveText('?');
   const beforeSluiceFullMap = await raw(page);
@@ -657,7 +714,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
 
   await route(page, 'board-sluice_cabinet');
   await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('水路沿いの棚');
-  await expect(sluiceBoard.locator('[aria-current="location"]')).toContainText('携行薬');
+  await expect(sluiceBoard.locator('[aria-current="location"]')).toHaveAccessibleName(/携行薬/);
   expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore2 + 1);
 
   // Use the picked-up medicine in the field via the supply/medicine panel (wounded from patrol, bypassed recovery)
@@ -1070,7 +1127,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('入口');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_tracks"]')).toHaveText('?');
   await expect(ghBoard.locator('[data-district-tile="guardhouse_boss"]')).toHaveAttribute('data-seal-stage', 'shut');
-  await expect(ghBoard.locator('[data-district-tile="guardhouse_boss"]')).toContainText('ボス戦');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_boss"]')).toHaveAccessibleName(/ボス戦/);
 
   // Sortie 1 (Left branch): entry -> tracks -> watchpost (wolf battle) -> courtyard (3-way fork) -> loading_bay (+1 remnant) -> return_slope -> exit
   const remBefore1 = (await state(page)).inventory.wallet.researchRemnants;
@@ -1097,11 +1154,12 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   const bottomLimit = process.env.CI ? 844 : 780;
   expect(vitalsBox && vitalsBox.y + vitalsBox.height).toBeLessThanOrEqual(bottomLimit);
   expect(signsBox && signsBox.y + signsBox.height).toBeLessThanOrEqual(bottomLimit);
+  await hexBounds(ghBoard);
   await page.screenshot({ path: info.outputPath('guardhouse-board-courtyard-390.png') });
 
   await route(page, 'board-guardhouse_loading_bay');
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('荷捌き場');
-  await expect(ghBoard.locator('[aria-current="location"]')).toContainText('研究残滓');
+  await expect(ghBoard.locator('[aria-current="location"]')).toHaveAccessibleName(/研究残滓/);
   await route(page, 'board-guardhouse_return_slope');
   await expect(ghBoard.locator('[data-route-choice="board-guardhouse_exit"]')).toBeVisible();
   await route(page, 'board-guardhouse_exit');
@@ -1120,7 +1178,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await route(page, 'OLD_TOWN_GUARDHOUSE');
   // Revisit preserves discovered tile labels and types
   await expect(ghBoard.locator('[data-district-tile="guardhouse_loading_bay"]')).toContainText('荷捌き場');
-  await expect(ghBoard.locator('[data-district-tile="guardhouse_loading_bay"]')).toContainText('研究残滓');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_loading_bay"]')).toHaveAccessibleName(/研究残滓/);
   await expect(ghBoard.locator('[data-district-tile="guardhouse_stone_bench"]')).toHaveText('?');
   const medBefore2 = projectNecromanceWorld(await state(page)).contact!.medicine;
   await route(page, 'board-guardhouse_tracks');
@@ -1128,9 +1186,9 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await endBattle('PASS');
   await route(page, 'board-guardhouse_courtyard');
   await route(page, 'board-guardhouse_stone_bench');
-  await expect(ghBoard.locator('[data-district-tile="guardhouse_stone_bench"]')).toContainText('回復');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_stone_bench"]')).toHaveAccessibleName(/回復/);
   await route(page, 'board-guardhouse_aid_box');
-  await expect(ghBoard.locator('[data-district-tile="guardhouse_aid_box"]')).toContainText('携行薬');
+  await expect(ghBoard.locator('[data-district-tile="guardhouse_aid_box"]')).toHaveAccessibleName(/携行薬/);
   expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore2 + 1);
   await route(page, 'board-guardhouse_front');
   await expect(ghBoard.locator('[data-route-choice="board-guardhouse_exit"]')).toBeVisible();
@@ -1167,6 +1225,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   // Capture 320px board view before boss
   await page.setViewportSize({ width: 320, height: 568 });
   await expect(ghBoard.locator('[data-route-choice="board-guardhouse_boss"]')).toBeVisible();
+  await hexBounds(ghBoard);
   await page.screenshot({ path: info.outputPath('guardhouse-board-320.png') });
 
   // Fight Boss at 390px
@@ -1443,41 +1502,6 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
     const opp = (await state(page)).ownership.opportunities.find(o => o.choice === null);
     if (opp) await route(page, `${opp.opportunityId}_${choice}`);
   };
-  const checkBoardBounds = async (boardLocator: ReturnType<typeof page.getByRole>) => {
-    const metrics = await boardLocator.locator('.nc-district-grid').evaluate(grid => {
-      const gridRect = grid.getBoundingClientRect();
-      const tiles = [...grid.querySelectorAll<HTMLElement>('[data-district-tile]')].map(el => {
-        const r = el.getBoundingClientRect();
-        return {
-          id: el.dataset.districtTile!,
-          left: r.left - gridRect.left,
-          right: r.right - gridRect.left,
-          top: r.top - gridRect.top,
-          bottom: r.bottom - gridRect.top,
-          width: gridRect.width,
-          height: gridRect.height,
-        };
-      });
-      const overlaps: string[] = [];
-      for (let i = 0; i < tiles.length; i++) {
-        for (let j = i + 1; j < tiles.length; j++) {
-          const a = tiles[i], b = tiles[j];
-          if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
-            overlaps.push(`${a.id}:${b.id}`);
-          }
-        }
-      }
-      return {
-        gridWidth: gridRect.width,
-        gridHeight: gridRect.height,
-        overflows: tiles.filter(t => t.left < -1 || t.right > t.width + 1 || t.top < -1 || t.bottom > t.height + 1).map(t => t.id),
-        overlaps,
-      };
-    });
-    expect(metrics.overflows).toEqual([]);
-    expect(metrics.overlaps).toEqual([]);
-  };
-
   // Enter Area 4 from the region map
   await tab(page, 'explore').click();
   await openMapRegion(page);
@@ -1519,10 +1543,10 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   await seal.getByRole('button', { name: 'やめる', exact: true }).click();
 
   // Verify board layout at 390px and 320px (zero overflow, zero tile overlap)
-  await checkBoardBounds(bellBoard);
+  await hexBounds(bellBoard);
   await page.screenshot({ path: info.outputPath('bell-tower-board-locked-390.png') });
   await page.setViewportSize({ width: 320, height: 568 });
-  await checkBoardBounds(bellBoard);
+  await hexBounds(bellBoard);
   await page.screenshot({ path: info.outputPath('bell-tower-board-locked-320.png') });
   await page.setViewportSize({ width: 390, height: 844 });
 
