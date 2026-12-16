@@ -13,6 +13,7 @@ const engineSource = 'packages/cardinal-engine/src';
 const regions = engineSource + '/execution/regions';
 const indexPath = regions + '/index.ts';
 const editionsPath = regions + '/editions.json';
+const artCatalogPath = 'packages/ui-client/src/necromance/art/registeredRegionArt.json';
 const usage = `Usage: node scripts/create-necromance-region.mjs <command> [options]
   scaffold --id <kebab-id> --name <name> --areas <count> --level-band <entry-cap>
            [--depth <depth>] [--requires-region-clear <region-id>] [--write]
@@ -21,9 +22,20 @@ const usage = `Usage: node scripts/create-necromance-region.mjs <command> [optio
   version  --id rusted-triumphal-road --verify-history
   bake-boss --id <kebab-id> --from <summary.json> [--write]
   enable-quests --id <kebab-id> [--quest-ids <id,id,...>] [--write]
+  assets --id <kebab-id> --from <manifest.json> [--write]
+  undo-assets --id <kebab-id> [--write]
   undo-version --id <kebab-id> [--write]
   check    --id <kebab-id>
   undo     --id <kebab-id> [--write]
+Assets registers a UI-only entry for a built region. Undo-assets removes that entry.
+Manifest paths are relative to the manifest. Images must be WebP.
+Manifest shape:
+  { "pin": {"x":0.75,"y":0.2}, "territory": {"file":"land.webp","x":0.75,"y":0.33,"width":0.3},
+    "emblem":"emblem.webp", "areas":{"AREA_ID":{"scenery":"scenery.webp",
+    "boss":"boss.webp","background":"battle.webp"}} }
+Pin and territory geometry are fractions of the world board. The pin uses a shared
+state icon by default; optional "pinIcons" maps currentPin, unlockedPin, lockedPin
+and clearedPin to custom WebP files. Include each implemented area in the manifest.
 Writes require --write. Undo first removes registration, then removes unedited scaffold files.
 Version adds supply, campaign, equipment and balance IDs. It inherits tuning and quests.
 Version enables all remaining implemented areas by default. Undo-version removes the
@@ -268,6 +280,9 @@ async function check(dir, engine) {
 
 async function undo(dir, id) {
   const region = readJson(dir + '/region.json');
+  if (Object.hasOwn(readJson(artCatalogPath), region.regionId)) {
+    throw new Error('Run undo-assets before undoing region registration');
+  }
   if (readJson(editionsPath).editions.some(edition => edition.regionId === region.regionId)) {
     throw new Error('Undo the region editions before undoing registration');
   }
@@ -454,6 +469,91 @@ function planQuests(engine, entry, parents, requested) {
   return selected;
 }
 
+function object(value, fields, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) ||
+      (fields && Object.keys(value).some(key => !fields.includes(key)))) {
+    throw new Error(`Invalid ${label}`);
+  }
+  return value;
+}
+
+function fraction(value, label) {
+  if (typeof value !== 'number' || !(value >= 0 && value <= 1)) {
+    throw new Error(`${label} must be a fraction between 0 and 1`);
+  }
+  return value;
+}
+
+function webp(manifestPath, file) {
+  if (typeof file !== 'string' || !/\.webp$/i.test(file)) throw new Error('Expected a WebP file path');
+  const path = resolve(dirname(manifestPath), file);
+  if (!lstatSync(path).isFile()) throw new Error(`Expected a regular image file: ${path}`);
+  const data = readFileSync(path);
+  const invalid = () => new Error(`Invalid WebP image: ${path}`);
+  if (data.length < 20 || data.toString('ascii', 0, 4) !== 'RIFF' ||
+      data.readUInt32LE(4) !== data.length - 8 || data.toString('ascii', 8, 12) !== 'WEBP') throw invalid();
+  const chunk = data.toString('ascii', 12, 16);
+  const size = data.readUInt32LE(16);
+  if (size > data.length - 20) throw invalid();
+  let width, height;
+  if (chunk === 'VP8X' && size === 10) {
+    width = data.readUIntLE(24, 3) + 1;
+    height = data.readUIntLE(27, 3) + 1;
+  } else if (chunk === 'VP8 ' && size >= 10 && data.readUIntLE(23, 3) === 0x2a019d) {
+    width = data.readUInt16LE(26) & 0x3fff;
+    height = data.readUInt16LE(28) & 0x3fff;
+  } else if (chunk === 'VP8L' && size >= 5 && data[20] === 0x2f) {
+    const packed = data.readUInt32LE(21);
+    width = (packed & 0x3fff) + 1;
+    height = ((packed >>> 14) & 0x3fff) + 1;
+  }
+  if (!width || !height) throw invalid();
+  return { width, height, url: 'data:image/webp;base64,' + data.toString('base64') };
+}
+
+function planAssets(entry, command, from) {
+  const original = read(artCatalogPath);
+  const catalog = JSON.parse(original);
+  const regionId = entry.region.regionId;
+  if (command === 'undo-assets') {
+    if (!Object.hasOwn(catalog, regionId)) throw new Error(`No asset registration for ${regionId}`);
+    delete catalog[regionId];
+  } else {
+    if (Object.hasOwn(catalog, regionId)) throw new Error(`Assets already registered for ${regionId}; undo-assets first`);
+    if (!entry.implementedAreaIds.length) throw new Error('Implement at least one area before registering assets');
+    const manifestPath = resolve(root, from);
+    const manifest = object(JSON.parse(readFileSync(manifestPath, 'utf8')),
+      ['pin', 'territory', 'pinIcons', 'emblem', 'areas'], 'asset manifest');
+    const position = (point, label) => ({
+      x: fraction(point.x, label + '.x'), y: fraction(point.y, label + '.y'),
+    });
+    const pin = position(object(manifest.pin, ['x', 'y'], 'pin'), 'pin');
+    const territory = object(manifest.territory, ['file', 'x', 'y', 'width'], 'territory');
+    const width = fraction(territory.width, 'territory.width');
+    if (width === 0) throw new Error('territory.width must be greater than zero');
+    const image = file => webp(manifestPath, file);
+    const areas = object(manifest.areas, entry.implementedAreaIds, 'area assets');
+    const pinIcons = object(manifest.pinIcons ?? {},
+      ['currentPin', 'unlockedPin', 'lockedPin', 'clearedPin'], 'pinIcons');
+    catalog[regionId] = {
+      pin,
+      territory: { ...position(territory, 'territory'), width, url: image(territory.file).url },
+      pinIcons: Object.fromEntries(Object.entries(pinIcons).map(([key, file]) => [key, image(file).url])),
+      emblem: image(manifest.emblem).url,
+      areas: Object.fromEntries(entry.implementedAreaIds.map(areaId => {
+        const area = object(areas[areaId], ['scenery', 'boss', 'background'], `assets for ${areaId}`);
+        const encounterId = entry.areasById[areaId].boss.encounterId;
+        return [areaId, {
+          scenery: image(area.scenery).url,
+          boss: { key: encounterId, ...image(area.boss) },
+          background: { key: areaId, ...image(area.background) },
+        }];
+      })),
+    };
+  }
+  return { original, next: json(catalog) };
+}
+
 async function versionRegion(dir, command, values) {
   runCheck(['scripts/sync-necromance-provenance.mjs', '--preflight']);
   const paths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
@@ -480,14 +580,42 @@ async function versionRegion(dir, command, values) {
     const baseline = await compile('before');
     // The normal build is an independent reference for versions already compiled.
     const built = await import('../packages/cardinal-engine/dist/index.js');
+    const assetCommand = command === 'assets' || command === 'undo-assets';
     const published = Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).filter(version =>
       !built.regionEditionForVersion(version) || Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version));
+    if (assetCommand && stable(Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).sort()) !==
+        stable(Object.keys(baseline.NECROMANCE_EXECUTION_REGISTRY).sort())) {
+      throw new Error('Execution registry differs from the built engine. Rebuild cardinal-engine.');
+    }
     assertDigests(baseline, executionDigests(built, published));
     const regionId = readJson(dir + '/region.json').regionId;
     const entry = baseline.getRegisteredRegion(regionId);
     if (!entry || stable(entry.region) !== stable(readJson(dir + '/region.json'))) {
-      throw new Error('Register the region before generating an edition');
+      throw new Error('Register the region before running ' + command);
     }
+    if (assetCommand) {
+      // Only the UI catalog is staged. The engine snapshot above is the rules input for both states.
+      const plan = planAssets(entry, command, values.from);
+      console.log(values.write ? 'WRITE' : 'DRY RUN');
+      console.log(`  ${command === 'assets' ? 'add' : 'remove'} ${regionId} in ${artCatalogPath}`);
+      if (command === 'assets') console.log(`  territory, pin, emblem, and scenery/boss/background for: ${entry.implementedAreaIds.join(', ')}`);
+      if (values.write) {
+        if (read(artCatalogPath) !== plan.original ||
+            stable(paths) !== stable(await filesUnder(root, engineSource, [], ['.ts', '.json'])) ||
+            [...inputs].some(([path, contents]) => read(path) !== contents)) {
+          throw new Error('Sources changed during verification; retry with the current files');
+        }
+        const staged = join(root, regions, '.region-cli-lock', 'region-art.json');
+        writeFileSync(staged, plan.next, { flag: 'wx' });
+        try {
+          renameSync(staged, join(root, artCatalogPath));
+        } finally {
+          rmSync(staged, { force: true });
+        }
+      }
+      return;
+    }
+
     if (values['verify-history']) {
       if (regionId !== 'NR_RUSTED_TRIUMPHAL_ROAD' || values.write || values['area-ids']) {
         throw new Error('--verify-history is a read-only check for rusted-triumphal-road');
@@ -607,7 +735,7 @@ async function main() {
     console.log(usage);
     return;
   }
-  const editionCommands = ['version', 'undo-version', 'bake-boss', 'enable-quests'];
+  const editionCommands = ['version', 'undo-version', 'bake-boss', 'enable-quests', 'assets', 'undo-assets'];
   if (!['scaffold', 'register', 'check', 'undo', ...editionCommands].includes(command)) throw new Error(usage);
   const options = { id: { type: 'string' }, 'dry-run': { type: 'boolean' } };
   if (command !== 'check') options.write = { type: 'boolean' };
@@ -618,11 +746,12 @@ async function main() {
     options['area-ids'] = { type: 'string' };
     options['verify-history'] = { type: 'boolean' };
   }
-  if (command === 'bake-boss') options.from = { type: 'string' };
+  if (command === 'bake-boss' || command === 'assets') options.from = { type: 'string' };
   if (command === 'enable-quests') options['quest-ids'] = { type: 'string' };
   const { values } = parseArgs({ args, options });
   if (values.write && values['dry-run']) throw new Error('Use either --write or --dry-run');
   if (command === 'bake-boss' && !values.from) throw new Error('--from <summary.json> is required');
+  if (command === 'assets' && !values.from) throw new Error('--from <manifest.json> is required');
   const id = values.id;
   if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id ?? '') || id.length > 64) {
     throw new Error('--id requires a lowercase kebab-case ID of at most 64 characters');

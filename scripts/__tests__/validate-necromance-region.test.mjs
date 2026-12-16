@@ -79,3 +79,42 @@ test('region version CLI reproduces both Rusted Triumphal Road visibility releas
   assert.equal(cli.status, 0, cli.error?.message);
   assert.equal(readFileSync(manifest, 'utf8'), before);
 });
+
+test('asset registration defaults to dry-run and verifies existing rules digests', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'nb-region-art-'));
+  const catalog = resolve('packages/ui-client/src/necromance/art/registeredRegionArt.json');
+  const before = readFileSync(catalog, 'utf8');
+  try {
+    const adoptedArt = readFileSync('packages/ui-client/src/necromance/art/adoptedMapArtData.ts', 'utf8');
+    const placeholder = adoptedArt.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/)[1];
+    writeFileSync(join(temp, 'placeholder.webp'), Buffer.from(placeholder, 'base64'));
+    const region = JSON.parse(readFileSync(join(RTR_DIR, 'region.json'), 'utf8'));
+    const manifest = {
+      pin: { x: 0.66, y: 0.49 },
+      territory: { file: 'placeholder.webp', x: 0.66, y: 0.66, width: 0.57 },
+      emblem: 'placeholder.webp',
+      areas: Object.fromEntries(region.areas.map(({ areaId }) => [
+        areaId, { scenery: 'placeholder.webp', boss: 'placeholder.webp', background: 'placeholder.webp' },
+      ])),
+    };
+    const path = join(temp, 'assets.json');
+    writeFileSync(path, JSON.stringify(manifest));
+    const outputPath = join(temp, 'stdout.txt');
+    const fd = openSync(outputPath, 'wx');
+    try {
+      const cli = spawnSync(process.execPath, [
+        'scripts/create-necromance-region.mjs', 'assets', '--id', 'rusted-triumphal-road', '--from', path,
+      ], { stdio: ['ignore', fd, 'inherit'] });
+      assert.equal(cli.status, 0, cli.error?.message ?? cli.signal);
+    } finally {
+      closeSync(fd);
+    }
+    const output = readFileSync(outputPath, 'utf8');
+    assert.match(output, /rulesDigest unchanged for \d+ execution versions/);
+    assert.match(output, /DRY RUN/);
+    assert.match(output, /RTR_TRIUMPHAL_GATE/);
+    assert.equal(readFileSync(catalog, 'utf8'), before);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});

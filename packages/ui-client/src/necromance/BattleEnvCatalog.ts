@@ -1,3 +1,5 @@
+import { getRegisteredDefinitionEncounter } from '@necromance/cardinal-engine';
+import { registeredAreaBackground } from './MapArtCatalog.js';
 import {
   getActiveDefinitionRegionArea,
   getNecromanceOpeningBoard,
@@ -85,16 +87,19 @@ export function adoptedBattleEffectByKey(
 
 export function resolveBattleBackgroundByAreaId(
   areaId?: string | null,
-): AdoptedBattleEnvAsset<AdoptedBattleBackgroundKey> | undefined {
+): AdoptedBattleEnvAsset | undefined {
   if (!areaId) return undefined;
   const key = BACKGROUND_BY_AREA_ID[areaId];
-  return key ? adoptedBattleBackgroundData[key] : undefined;
+  return registeredAreaBackground(areaId) ?? (key ? adoptedBattleBackgroundData[key] : undefined);
 }
 
 export function resolveBattleBackgroundByEncounterId(
   definitionId?: string | null,
-): AdoptedBattleEnvAsset<AdoptedBattleBackgroundKey> | undefined {
+): AdoptedBattleEnvAsset | undefined {
   if (!definitionId) return undefined;
+  const areaId = getRegisteredDefinitionEncounter(definitionId)?.area.areaId;
+  const registered = areaId ? registeredAreaBackground(areaId) : undefined;
+  if (registered) return registered;
   for (const [prefix, key] of BACKGROUND_BY_ENCOUNTER_PREFIX) {
     if (definitionId.startsWith(prefix)) return adoptedBattleBackgroundData[key];
   }
@@ -103,7 +108,7 @@ export function resolveBattleBackgroundByEncounterId(
 
 export function resolveBattleBackgroundForSave(
   save: NecromanceSave,
-): AdoptedBattleEnvAsset<AdoptedBattleBackgroundKey> | undefined {
+): AdoptedBattleEnvAsset | undefined {
   if (save.rules?.rulesetVersion && hasOpeningRuntime(save)) {
     const board = getNecromanceOpeningBoard(save);
     const byBoard = resolveBattleBackgroundByAreaId(board?.areaId);
