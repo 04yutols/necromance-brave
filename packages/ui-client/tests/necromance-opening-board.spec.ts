@@ -12,7 +12,7 @@ test('normal opening uses the district board and shows both conditions for the d
   await tab(page, 'explore').click();
   await openMapRegion(page);
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'エリアに入る', exact: true })).toBeDisabled();
+  await expect(page.locator('[data-map-confirm]')).toBeEnabled();
   const departed = await route(page, 'D1_ENTRY');
   expect(departed.receipts.commands.map(command => command.operation.kind)).toEqual(['OPENING_MOVE']);
   const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
@@ -236,13 +236,13 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   expect(await raw(page)).toBe(beforeRequest);
   await page.screenshot({ path: info.outputPath('rescue-details-before-acceptance.png') });
   await commit(page, '[data-run="opening-request-accept-NBQ_CANAL_RESCUE_1"]');
-  await expect(request).toContainText('受注済み');
+  await expect(request).toContainText('受注中');
   await expect(request).toContainText('崩れた水門');
   const afterRequest = await raw(page);
   await request.locator('.nc-q-primary-map').click();
   await expect(page.locator('[data-map-level="region"] [data-map-destination="D1_ENTRY"]')).toHaveAttribute('aria-pressed', 'true');
   const mapDetail = page.getByRole('region', { name: '選んだ行き先' });
-  await expect(mapDetail).toContainText('依頼「水路の救援」 · 行き先 崩れた水門');
+  await expect(mapDetail).toContainText('水路の救援 · 行き先 崩れた水門');
   await expect(mapDetail).not.toContainText('分岐が追加');
   expect(await raw(page)).toBe(afterRequest);
   await page.reload();
@@ -388,12 +388,12 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await expect(hunt).toContainText('武器庫跡にいる魔物を倒す。');
   expect(await raw(page)).toBe(beforeDetails);
   await commit(page, `[data-run="opening-request-accept-${necromanceBarracksHuntRules.id}"]`);
-  await expect(hunt).toContainText('受注済み');
+  await expect(hunt).toContainText('受注中');
   await page.getByRole('button', { name: '一覧へ戻る', exact: true }).click();
   await page.locator('[data-quest-open="NBQ_CANAL_RESCUE_1"]').click();
   await expect(rescue).toContainText('受注可能');
   await commit(page, '[data-run="opening-request-accept-NBQ_CANAL_RESCUE_1"]');
-  await expect(rescue).toContainText('受注済み');
+  await expect(rescue).toContainText('受注中');
   await rescue.locator('.nc-q-primary-map').click();
   const map = page.getByRole('region', { name: '選んだ行き先' });
   await expect(map).toContainText('行き先 武器庫跡');
@@ -536,7 +536,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
 
   // Directly lands on depth-1 region map where Old Sluice is selectable and legacy corridor is hidden
   await expect(page.locator('[data-map-level="region"]')).toBeVisible();
-  await expect(page.locator('[data-map-level="region"] h2')).toHaveText('陥没した王都');
+  await expect(page.locator('[data-map-level="region"] > h2')).toContainText('陥没した王都');
   const sluicePin = page.locator('[data-map-destination="OLD_SLUICE"]');
   await expect(sluicePin).toBeVisible();
   await expect(page.locator('[data-map-destination="D1_ENTRY"]')).toBeVisible();
@@ -544,10 +544,11 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await expect(page.locator('[data-route-choice="campaign-enter"]')).toHaveCount(0);
   await expect(page.locator('[data-departure-destination]')).toHaveCount(0);
   await sluicePin.click();
-  await expect(page.locator('.nc-terrain-detail')).toContainText('旧水門跡');
+  await expect(page.getByRole('region', { name: '選んだ行き先' })).toContainText('旧水門跡');
   await page.screenshot({ path: info.outputPath('region-map-old-sluice.png') });
 
   // Enter Old Sluice v2 (14 tiles) directly into the tile board
+  await page.locator('[data-map-confirm]').click();
   await commit(page, '[data-primary-action="depart-map"]');
   const sluiceBoard = page.getByRole('region', { name: '旧水門跡の区画タイル' });
   await expect(sluiceBoard.locator('.nc-district-tile')).toHaveCount(14);
@@ -1057,8 +1058,9 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await expect(page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]')).toBeVisible();
   await expect(page.locator('[data-map-destination="campaign-enter"]')).toHaveCount(0);
   await page.locator('[data-map-destination="OLD_TOWN_GUARDHOUSE"]').click();
-  await expect(page.locator('.nc-terrain-detail')).toContainText('旧市街の番所（仮）');
+  await expect(page.getByRole('region', { name: '選んだ行き先' })).toContainText('旧市街の番所');
   await page.screenshot({ path: info.outputPath('guardhouse-region-map-390.png') });
+  await page.locator('[data-map-confirm]').click();
   await commit(page, '[data-primary-action="depart-map"]');
 
   const ghBoard = page.getByRole('region', { name: '旧市街の番所（仮）の区画タイル' });

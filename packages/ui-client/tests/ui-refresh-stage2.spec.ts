@@ -376,7 +376,9 @@ test('new save primary flow, all 7 screens interaction, and state coverage at 39
   await injectSave(page, richSave);
   await tab(page, 'explore').click();
   await page.locator('[data-map-region]').first().click();
+  await page.locator('[data-map-areas]').click();
   await page.locator('[data-route-choice="D1_ENTRY"]').click();
+  await page.locator('[data-map-confirm]').click();
   await page.locator('[data-primary-action="depart-map"]').click();
   await expect(page.locator('[data-screen="explore"]')).toBeVisible();
   await tab(page, 'home').click();

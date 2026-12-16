@@ -45,15 +45,15 @@ test('keyboard commits real operations and accessible names identify state witho
  await expect(page.locator('main[data-prep-view]')).toHaveAttribute('data-prep-view','recovery');
  await keyboardTo(page,'[data-primary-action="primary-recover"]');const outline=await page.locator('[data-primary-action="primary-recover"]').evaluate(e=>({style:getComputedStyle(e).outlineStyle,width:parseFloat(getComputedStyle(e).outlineWidth)}));expect(outline.style).not.toBe('none');expect(outline.width).toBeGreaterThanOrEqual(2);
  const prior=await state(page);await page.keyboard.press('Space');await expect.poll(async()=>(await state(page)).revision).toBeGreaterThan(prior.revision);expect(await page.evaluate(()=>document.activeElement?.matches('h1,[data-primary-action="primary-recover"]'))).toBe(true);
- for(const selector of ['nav [data-tab="explore"]','[data-map-region]']){
+ for(const selector of ['nav [data-tab="explore"]','[data-map-region]','[data-map-areas]']){
    await keyboardTo(page,selector);await page.keyboard.press('Enter');
  }
  if(await page.locator('[data-map-area-intro]').count()){
-   for(const selector of ['[data-map-area-intro]','[data-primary-action="begin"]']){
+   for(const selector of ['[data-map-area-intro]','[data-map-confirm]','[data-primary-action="begin"]']){
      await keyboardTo(page,selector);await page.keyboard.press('Enter');
    }
  }
- for(const selector of ['[data-route-choice="D1_ENTRY"]','[data-primary-action="depart-map"]','[data-route-choice="board-wolf"]',
+ for(const selector of ['[data-route-choice="D1_ENTRY"]','[data-map-confirm]','[data-primary-action="depart-map"]','[data-route-choice="board-wolf"]',
    '[data-district-confirm="board-wolf"]']){
    await keyboardTo(page,selector);await page.keyboard.press('Enter');
  }

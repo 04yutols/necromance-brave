@@ -18,7 +18,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
-import { atDepartureHub, departureDestinationTitle, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
+import { atDepartureHub, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
 import { canOpenTactics } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
@@ -393,10 +393,13 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   const oldRoster = preserveFocus && tab === 'roster' ? root.querySelector('[data-screen="roster"]') : null;
   const growthView = preserveFocus && tab === 'prep' && values.prepCategory === 'link' ? root.querySelector('.nc-link-growth') : null;
   const stageScroll = (oldRoster ?? growthView)?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
+  const list = root.querySelector<HTMLElement>('[data-stage4-list]');
+  const listSelection = tab === 'explore' ? 'mapAreaSelect' : 'questSelect';
   const focused = document.activeElement;
+  const listScroll = list && focused instanceof HTMLElement && focused.dataset[listSelection] ? list.scrollTop : undefined;
   const rosterActionId = oldRoster && focused instanceof HTMLElement && focused.dataset.rosterAction ? focused.dataset.actorId : undefined;
   const focusKey = preserveFocus && focused instanceof HTMLElement && root.contains(focused) ?
-    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'mapRegion', 'gearMode', 'gearOpenSlot', 'gearSelectItem', 'shopSlot', 'rosterPage', 'rosterInspect', 'autowalkStop'].find(key => focused.dataset[key] !== undefined) : undefined;
+    ['select', 'run', 'command', 'tab', 'battlePanel', 'routeChoice', 'mapRegion', 'mapAreaSelect', 'questSelect', 'gearMode', 'gearOpenSlot', 'gearSelectItem', 'shopSlot', 'rosterPage', 'rosterInspect', 'autowalkStop'].find(key => focused.dataset[key] !== undefined) : undefined;
   const focusId = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
   detailSheet?.close(false);
   detailSheet = undefined;
@@ -434,7 +437,9 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       const pa = view.primaryAction;
       const tabAttr = pa.tab ? `data-tab="${esc(pa.tab)}"` : '';
       const disabledAttr = pa.disabled ? `disabled aria-description="${esc(pa.reason ?? '')}"` : '';
-      primaryHtml = `<div class="nb-primary-action-deck"><button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
+      const cancel = values.mapConfirm && tab === 'explore' && atDepartureHub(current)
+        ? '<button type="button" class="nc-s2-btn-secondary" data-map-cancel>やめる</button>' : '';
+      primaryHtml = `<div class="nb-primary-action-deck${cancel ? ' nc-s4-confirm-actions' : ''}">${cancel}<button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     const hasNewQuest = getNecromanceOpeningRequests(current).some(request => request.status === 'AVAILABLE');
     root.innerHTML = frame(view.html,
@@ -443,6 +448,12 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       (view.fullMapHtml ?? '');
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
+  const replacementList = root.querySelector<HTMLElement>('[data-stage4-list]');
+  if (replacementList && listScroll !== undefined) replacementList.scrollTop = listScroll;
+  else if (replacementList) {
+    const selected = replacementList.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (selected) replacementList.scrollTop = Math.max(0, selected.offsetTop + selected.offsetHeight - replacementList.clientHeight);
+  }
   const roster = root.querySelector('[data-screen="roster"]');
   const stage = (roster ?? (growthView && root.querySelector('.nc-link-growth')))?.closest<HTMLElement>('[data-opening-stage]');
   if (stage && stageScroll !== undefined) stage.scrollTop = stageScroll;
@@ -564,8 +575,9 @@ async function load(restoreFocus = false, backupIndex?: number) {
       }
     }
     delete values.mapDestination;
-    delete values.mapDestinationName;
+    delete values.mapConfirm;
     delete values.mapRegion;
+    delete values.mapAreas;
     delete values.returnToMap;
     delete values.prepReturnToResult;
     delete values.journeyResult;
@@ -684,10 +696,12 @@ async function commit(operation?: Operation) {
       if (atDepartureHub(before) && !atDepartureHub(save)) {
         delete values.journeyResult;
       }
+      if (operation.kind === 'OPENING_BEGIN') delete values.mapConfirm;
       if (!atDepartureHub(save)) {
         delete values.mapDestination;
-        delete values.mapDestinationName;
+        delete values.mapConfirm;
         delete values.mapRegion;
+        delete values.mapAreas;
         delete values.returnToMap;
       }
       const toggledPause = operation.kind === 'WORLD_SET_PAUSE';
@@ -1368,6 +1382,7 @@ root.addEventListener('click', event => {
   if (target.dataset.questCategory) {
     values.questCategory = target.dataset.questCategory;
     delete values.selectedRequestId;
+    delete values.questDetail;
     notice = '';
     render(true);
     return;
@@ -1375,19 +1390,22 @@ root.addEventListener('click', event => {
   if (target.dataset.questOpen && tab === 'quests') {
     values.questCategory = 'journal';
     values.selectedRequestId = target.dataset.questOpen;
+    values.questDetail = '1';
     notice = '';
     render(true);
     root.querySelector<HTMLElement>(`[data-request-id="${CSS.escape(target.dataset.questOpen)}"] h2`)?.focus();
     return;
   }
+  if (target.dataset.questSelect && tab === 'quests') {
+    values.selectedRequestId = target.dataset.questSelect;
+    delete values.questDetail;
+    render(true);
+    return;
+  }
   if ('questBack' in target.dataset && tab === 'quests') {
-    const previousId = values.selectedRequestId;
-    delete values.selectedRequestId;
+    delete values.questDetail;
     notice = '';
     render(true);
-    if (previousId) {
-      root.querySelector<HTMLElement>(`[data-quest-open="${CSS.escape(previousId)}"]`)?.focus();
-    }
     return;
   }
   if (target.dataset.requestJournal) {
@@ -1396,6 +1414,7 @@ root.addEventListener('click', event => {
     tab = 'quests';
     values.questCategory = 'journal';
     values.selectedRequestId = target.dataset.requestJournal;
+    values.questDetail = '1';
     notice = '';
     render(true);
     root.querySelector<HTMLElement>(`[data-request-id="${CSS.escape(target.dataset.requestJournal)}"] h2`)?.focus();
@@ -1407,42 +1426,53 @@ root.addEventListener('click', event => {
       const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === targetDestId && isDepartureDestination(choice));
       if (!destination) return;
       tab = 'explore';
-      values.mapRegion = openingRegionId;
+      values.mapRegion = getRegisteredRegionArea(destination.id)?.region.regionId ?? openingRegionId;
+      values.mapAreas = '1';
       values.mapDestination = destination.id;
-      values.mapDestinationName = departureDestinationTitle(save, destination);
+      delete values.mapConfirm;
       notice = '';
       render(true);
-      root.querySelector<HTMLElement>('[data-map-destination][aria-pressed="true"]')?.focus();
+      root.querySelector<HTMLElement>('[data-map-area-select][aria-pressed="true"]')?.focus();
       return;
     }
-    if (tab === 'explore' && (target.dataset.mapRegion || 'mapWorld' in target.dataset)) {
-      const previousRegion = values.mapRegion;
-      const region = departureRegions(save, allowLegacyCampaign).find(item => item.id === target.dataset.mapRegion);
-      if (region) values.mapRegion = region.id;
-      else delete values.mapRegion;
-      delete values.mapDestination;
-      delete values.mapDestinationName;
-      render(true);
-      if ('mapWorld' in target.dataset && previousRegion) {
-        root.querySelector<HTMLElement>(`[data-map-region="${CSS.escape(previousRegion)}"]`)?.focus();
-      }
-      return;
-    }
-    if (tab === 'explore' && 'mapAreaIntro' in target.dataset && values.mapRegion === openingRegionId &&
-      explorationChoices(save, allowLegacyCampaign).some(item => item.id === 'begin')) {
-      values.mapDestination = 'D1_ENTRY';
-      render(true);
-      root.querySelector<HTMLElement>('[data-primary-action="begin"]:enabled')?.focus();
-      return;
-    }
-    if (target.dataset.mapDestination && tab === 'explore') {
-      const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === target.dataset.mapDestination && isDepartureDestination(choice));
-      if (destination) {
-        values.mapDestination = destination.id;
-        values.mapDestinationName = departureDestinationTitle(save, destination);
+    if (tab === 'explore') {
+      const regionId = target.dataset.mapRegion ?? target.dataset.mapSummaryOpen;
+      if (regionId || 'mapWorld' in target.dataset) {
+        const region = departureRegions(save, allowLegacyCampaign).find(item => item.id === regionId);
+        if (region) {
+          values.mapRegion = region.id;
+          values.mapLastRegion = region.id;
+        } else {
+          delete values.mapRegion;
+        }
+        delete values.mapAreas;
+        delete values.mapDestination;
+        delete values.mapConfirm;
         render(true);
+        return;
       }
-      return;
+      if ('mapAreas' in target.dataset || 'mapDetail' in target.dataset) {
+        if ('mapAreas' in target.dataset) values.mapAreas = '1';
+        else delete values.mapAreas;
+        delete values.mapConfirm;
+        render(true);
+        return;
+      }
+      if (target.dataset.mapAreaSelect) {
+        values.mapDestination = target.dataset.mapAreaSelect;
+        render(true);
+        return;
+      }
+      if (target.dataset.mapConfirm || 'mapCancel' in target.dataset) {
+        if (target.dataset.mapConfirm) {
+          values.mapDestination = target.dataset.mapConfirm;
+          values.mapConfirm = '1';
+        } else {
+          delete values.mapConfirm;
+        }
+        render(true);
+        return;
+      }
     }
     const preparation = target.dataset.mapPreparation;
     if (tab === 'explore' && (preparation === 'prep' || preparation === 'roster' || preparation === 'growth')) {
@@ -1496,8 +1526,9 @@ root.addEventListener('click', event => {
         values.mapRegion = allowLegacyCampaign && save.campaign
           ? (campaignMapRegion(save.campaign.connectedThrough)?.id ?? openingRegionId)
           : openingRegionId;
+        values.mapAreas = '1';
         delete values.mapDestination;
-        delete values.mapDestinationName;
+        delete values.mapConfirm;
       }
     }
     else if(go==='individual'||go==='formation'){
@@ -1785,6 +1816,7 @@ root.addEventListener('click', event => {
       if (tab === 'quests' && previousTab !== 'quests') {
         values.questCategory = target.dataset.primaryAction === 'primary-results' ? 'results' : 'journal';
         delete values.selectedRequestId;
+        delete values.questDetail;
       }
       if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
       if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;

@@ -298,10 +298,11 @@ for(const [width,height] of [[320,568],[390,844]]){
     await openMapRegion(page);
     const formed=await stored(page),undeadId=formed.ownership.deployedIds[0];expect(undeadId).toBeTruthy();
     await map.locator('[data-map-destination="D1_ENTRY"]').click();
-    await map.getByText('死霊の方針・HP・SP',{exact:true}).click();
-    await expect(map.locator('[data-expedition-actor="'+undeadId+'"]')).toContainText('HP '+formed.inventory.resourcesByOwner[undeadId].hp+'/');
+    await page.locator('[data-map-confirm]').click();
+    const member = map.locator('[data-expedition-actor="'+undeadId+'"]');
+    await expect(member.getByRole('meter').first()).toHaveAttribute('aria-valuenow', String(formed.inventory.resourcesByOwner[undeadId].hp));
     expect(await map.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
-    await screenshot(page,info,'base-and-next-region');await route(page,'campaign-enable');await route(page,'campaign-enter');
+    await screenshot(page,info,'base-and-next-region');await page.locator('.nb-frame-footer [data-map-cancel]').click();await route(page,'campaign-enable');await route(page,'campaign-enter');
     expect((await stored(page)).campaign!.active).toBe(true);
     await expect(page.getByRole('region',{name:'現地の行動'}).locator('[data-run="campaign-descend"]')).toBeVisible();
     await expect(page.getByRole('region',{name:'部隊の現在資源'})).toBeVisible();
