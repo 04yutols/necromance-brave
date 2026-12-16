@@ -355,6 +355,24 @@ test('areas 02-04 definitions and boards pass shape, profile, and text checks', 
   }
 });
 
+test('registered regions with no enabled areas do not change versioned snapshots', () => {
+  const existing = getRegisteredRegion('NR_RUSTED_TRIUMPHAL_ROAD')!;
+  const areaId = 'UNRELEASED_AREA';
+  const area = { ...existing.areasById[existing.implementedAreaIds[0]], areaId };
+  const candidate = {
+    ...existing,
+    region: { ...existing.region, regionId: 'NR_UNRELEASED' },
+    implementedAreaIds: [areaId],
+    areasById: { [areaId]: area },
+    quests: [],
+  };
+  const entries = [existing, candidate];
+  const allowed = enabledDefinitionAreaIdsForVersion(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION);
+  assert.deepEqual(buildDefinitionRegionsSnapshot(entries, allowed), buildDefinitionRegionsSnapshot([existing], allowed));
+  assert.deepEqual(buildDefinitionRegionsSnapshot(entries).NR_UNRELEASED.areas, [area]);
+  assert.deepEqual(buildDefinitionRegionsSnapshot(entries, new Set([areaId])).NR_UNRELEASED.areas, [area]);
+});
+
 test('published stage 1 and area 01 tuning rulesDigests remain bit-identical after adding areas 02-04', () => {
   const pinnedPublishedDigests: Readonly<Record<string, string>> = {
     [NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION]: '7334b6b400d127fdf61d348dd3faf981a9acc40bce3250a48d79c4f943fccce0',
