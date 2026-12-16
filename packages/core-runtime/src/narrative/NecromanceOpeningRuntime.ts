@@ -1,3 +1,4 @@
+import { enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
 import { hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules, isRegisteredDefinitionBossEncounterId, hasNecromanceRtrQuestsFull, hasNecromanceRtrQuests, openingBalanceRtrQuestsFullDefinition, openingBalanceRtrQuestsDefinition, enabledDefinitionQuestIdsForVersion, getRegisteredRegionQuests, getRegisteredQuestByTile, getRegisteredQuestByEncounter, hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
 import type { AreaDefinition, QuestDefinition } from '@necromance/cardinal-engine';
@@ -370,7 +371,7 @@ function grantOpeningRequestXp(s: NecromanceSave, c: Command, requestId: string,
   const prevNecroLevel = s.progression.necromancy.level;
   const grants: GrowthReceipt[] = [], owned = [...s.ownership.ownedIds];
   const minLevelCap = hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion)
-    ? openingBalanceRustedTriumphalRoadStage1Definition.levelCap
+    ? Math.max(getEditionLevelCap(s.rules.rulesetVersion) ?? 0, openingBalanceRustedTriumphalRoadStage1Definition.levelCap)
     : undefined;
   const grant = (recipientId: string, track: string, growth: { level: number; xp: number }) => {
     const before = { ...growth }, result = grantNecromanceGrowthWithMinCap(growth, xp, s.progression.highestSafeDepth, minLevelCap);
@@ -1845,7 +1846,8 @@ const hasDefinitionRegionCapability = (s: NecromanceSave, regionId: string): boo
   if (regionId === 'NR_RUSTED_TRIUMPHAL_ROAD') {
     return startedWith(s, hasNecromanceRustedTriumphalRoadStage1);
   }
-  return false;
+  const enabled = enabledDefinitionAreaIdsForVersion(s.rules.rulesetVersion);
+  return getRegisteredRegion(regionId)?.implementedAreaIds.some(id => enabled.has(id)) ?? false;
 };
 
 export function isDefinitionRegionUnlocked(s: NecromanceSave, regionId: string): boolean {

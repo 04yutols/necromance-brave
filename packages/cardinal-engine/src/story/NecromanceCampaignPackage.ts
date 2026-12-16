@@ -1,3 +1,4 @@
+import { regionEditionBaseVersion, regionEditionForVersion } from '../execution/regions/editions.js';
 import intent from '../generated/necromance/story/campaign-intent.json' with { type: 'json' };
 import commanderIntent from '../generated/necromance/story/campaign-commander-intent.json' with { type: 'json' };
 import awakeningIntent from '../generated/necromance/story/campaign-awakening-intent.json' with { type: 'json' };
@@ -67,7 +68,7 @@ export const NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION = 'NB-EQUIPMENT-1.19.0
 export const NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION = 'NB-CAMPAIGN-ENTRY-1.31.0';
 export const NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION = 'NB-EQUIPMENT-1.20.0';
 export const hasNecromanceBossBreakCampaign = (version: string) =>
-  version === NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION || version === NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION;
+  regionEditionBaseVersion(version) === NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION || regionEditionBaseVersion(version) === NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION;
 export const hasNecromanceRtrQuestsFullCampaign = (version: string) =>
   version === NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION || version === NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION || hasNecromanceBossBreakCampaign(version);
 export const hasNecromanceRtrQuestsCampaign = (version: string) =>
@@ -151,7 +152,7 @@ const monsterVarietyBaseVersions: ReadonlyMap<string, string> = new Map([
   [NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION],
   [NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION],
 ]);
-export const hasNecromanceMonsterVarietyCampaign = (version: string) => monsterVarietyBaseVersions.has(version);
+export const hasNecromanceMonsterVarietyCampaign = (version: string) => monsterVarietyBaseVersions.has(regionEditionBaseVersion(version));
 export const hasNecromanceBellTowerCampaign = (version: string) => bellTowerBaseVersions.has(version) || hasNecromanceMonsterVarietyCampaign(version);
 export const hasNecromanceGuardhouseCampaign = (version: string) => guardhouseBaseVersions.has(version) || hasNecromanceBellTowerCampaign(version);
 export const hasNecromanceCampaignCycle = (version: string) => cycleBaseVersions.has(version) || hasNecromanceGuardhouseCampaign(version);
@@ -164,7 +165,7 @@ export const hasNecromanceWorldFactions = (version: string) =>
   version === NECROMANCE_FACTIONS_CYCLE_VERSION || version === NECROMANCE_FACTIONS_GUARDHOUSE_VERSION ||
   version === NECROMANCE_FACTIONS_BELL_TOWER_VERSION || version === NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION;
 export const hasNecromanceEquipmentSystem = (version: string) =>
-  version === NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION || version === NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION || version === NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION || version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION || version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION || version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION || version === NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION || version === NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_EQUIPMENT_STAGE2_VERSION || version === NECROMANCE_EQUIPMENT_STAGE1_VERSION || version === NECROMANCE_EQUIPMENT_REGION_G_VERSION || version === NECROMANCE_EQUIPMENT_REGION_EF_VERSION || version === NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION || version === NECROMANCE_EQUIPMENT_BALANCED_VERSION || version === NECROMANCE_EQUIPMENT_GROWTH_VERSION || version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_EQUIPMENT_AWAKENING_VERSION ||
+  regionEditionBaseVersion(version) === NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION || version === NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION || version === NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION || version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION || version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION || version === NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION || version === NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION || version === NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION || version === NECROMANCE_EQUIPMENT_STAGE2_VERSION || version === NECROMANCE_EQUIPMENT_STAGE1_VERSION || version === NECROMANCE_EQUIPMENT_REGION_G_VERSION || version === NECROMANCE_EQUIPMENT_REGION_EF_VERSION || version === NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION || version === NECROMANCE_EQUIPMENT_BALANCED_VERSION || version === NECROMANCE_EQUIPMENT_GROWTH_VERSION || version === NECROMANCE_EQUIPMENT_VERSION || version === NECROMANCE_EQUIPMENT_AWAKENING_VERSION ||
   version === NECROMANCE_EQUIPMENT_CYCLE_VERSION || version === NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION ||
   version === NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION || version === NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION || hasNecromanceWorldFactions(version);
 
@@ -367,17 +368,23 @@ for (const [version, base] of cycleBaseVersions) travelByVersion.set(version, tr
 for (const [version, base] of guardhouseBaseVersions) travelByVersion.set(version, travelByVersion.get(base)!);
 for (const [version, base] of bellTowerBaseVersions) travelByVersion.set(version, travelByVersion.get(base)!);
 for (const [version, base] of monsterVarietyBaseVersions) travelByVersion.set(version, travelByVersion.get(base)!);
-export const isNecromanceCampaignVersion = (version: string) => travelByVersion.has(version);
+export const isNecromanceCampaignVersion = (version: string) => travelByVersion.has(regionEditionBaseVersion(version));
 export function supportsNecromanceCampaignStage(version: string, stage: string) {
   if (hasNecromanceMonsterVarietyCampaign(stage) && !hasNecromanceMonsterVarietyCampaign(version)) return false;
   if (hasNecromanceBellTowerCampaign(stage) && !hasNecromanceBellTowerCampaign(version)) return false;
   if (hasNecromanceGuardhouseCampaign(stage) && !hasNecromanceGuardhouseCampaign(version)) return false;
   if (hasNecromanceCampaignCycle(stage) && !hasNecromanceCampaignCycle(version)) return false;
   if (hasNecromanceStoryAwakening(stage) && !hasNecromanceStoryAwakening(version)) return false;
-  const current = travelByVersion.get(version), required = travelByVersion.get(stage);
+  const current = travelByVersion.get(regionEditionBaseVersion(version)), required = travelByVersion.get(stage);
   return Boolean(current && required && current.level >= required.level);
 }
 export function canUpgradeNecromanceCampaign(from: string, to: string) {
+  const target = regionEditionForVersion(to);
+  if (target) {
+    const { versions } = target.edition;
+    return to !== versions.supply && (from === target.parent ||
+      (to === versions.equipment && from === versions.campaign));
+  }
   if (hasNecromanceBossBreakCampaign(to)) {
     return (from === NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION && to === NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION) ||
       ((from === NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION || from === NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION) && to === NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION);
@@ -451,7 +458,7 @@ export function canUpgradeNecromanceCampaign(from: string, to: string) {
   return from !== to && supportsNecromanceCampaignStage(to, from);
 }
 export function necromanceCampaignTravel(version: string) {
-  return travelByVersion.get(version) ?? reject('CAMPAIGN_VERSION_REQUIRED', 'Expected a published campaign version');
+  return travelByVersion.get(regionEditionBaseVersion(version)) ?? reject('CAMPAIGN_VERSION_REQUIRED', 'Expected a published campaign version');
 }
 
 function reject(code: string, message: string): never { return necromanceFail(code, '$.campaign', 'GOV-03', message); }

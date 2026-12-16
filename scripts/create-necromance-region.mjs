@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import {
-  closeSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync,
+  closeSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
 
@@ -12,13 +12,20 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const engineSource = 'packages/cardinal-engine/src';
 const regions = engineSource + '/execution/regions';
 const indexPath = regions + '/index.ts';
+const editionsPath = regions + '/editions.json';
 const usage = `Usage: node scripts/create-necromance-region.mjs <command> [options]
   scaffold --id <kebab-id> --name <name> --areas <count> --level-band <entry-cap>
            [--depth <depth>] [--requires-region-clear <region-id>] [--write]
   register --id <kebab-id> [--write]
+  version  --id <kebab-id> [--area-ids <id,id,...>] [--write]
+  version  --id rusted-triumphal-road --verify-history
+  undo-version --id <kebab-id> [--write]
   check    --id <kebab-id>
   undo     --id <kebab-id> [--write]
 Writes require --write. Undo first removes registration, then removes unedited scaffold files.
+Version adds supply, campaign, equipment and balance IDs. It inherits tuning and quests.
+Version enables all remaining implemented areas by default. Undo-version removes the
+last generated edition of the specified region; use it only before distributing saves.
 Scaffold area drafts are in areas/*.draft. Finish board and growth data before renaming to *.json.
 Build cardinal-engine before starting. Rebuild cardinal-engine and core-runtime after registration or undo.`;
 
@@ -111,9 +118,18 @@ function registryFiles(registry) {
   return registry.inventories.find(item => item.root === engineSource).files;
 }
 
-function rulesDigest(engine) {
-  return sha(stable(Object.fromEntries(Object.keys(engine.NECROMANCE_EXECUTION_REGISTRY).map(version =>
-    [version, engine.NecromanceExecutionRules.binding(version).rulesDigest]))));
+function executionDigests(engine, versions = Object.keys(engine.NECROMANCE_EXECUTION_REGISTRY)) {
+  return Object.fromEntries(versions.map(version => [version, engine.NecromanceExecutionRules.binding(version).rulesDigest]));
+}
+
+function assertDigests(engine, expected) {
+  for (const [version, digest] of Object.entries(expected)) {
+    if (!Object.hasOwn(engine.NECROMANCE_EXECUTION_REGISTRY, version) ||
+        engine.NecromanceExecutionRules.binding(version).rulesDigest !== digest) {
+      throw new Error(`Existing rulesDigest changed: ${version}`);
+    }
+  }
+  console.log(`[PASS] rulesDigest unchanged for ${Object.keys(expected).length} execution versions`);
 }
 
 function regionReport(dir) {
@@ -201,7 +217,7 @@ async function register(dir, id, engine) {
   return [
     [indexPath, imports + index.replace(anchor, anchor + row)],
     [REGISTRY_PATH, json(registry)],
-    [statePath, json({ imports, row, sourcePaths, regionId: region.regionId, rulesDigest: rulesDigest(engine) })],
+    [statePath, json({ imports, row, sourcePaths, regionId: region.regionId, rulesDigests: executionDigests(engine) })],
   ];
 }
 
@@ -227,8 +243,15 @@ async function check(dir, engine) {
   if (read(statePath) !== null) {
     const state = readJson(statePath);
     if (state.regionId !== report.regionId) throw new Error('Region ID changed since registration');
-    if (state.rulesDigest !== rulesDigest(engine)) throw new Error('Existing execution rulesDigest changed since registration');
-    console.log(`[PASS] rulesDigest unchanged for ${Object.keys(engine.NECROMANCE_EXECUTION_REGISTRY).length} execution versions`);
+    if (state.rulesDigests) {
+      assertDigests(engine, state.rulesDigests);
+    } else {
+      const legacy = Object.keys(engine.NECROMANCE_EXECUTION_REGISTRY).filter(version => !engine.regionEditionForVersion(version));
+      if (state.rulesDigest !== sha(stable(executionDigests(engine, legacy)))) {
+        throw new Error('Existing execution rulesDigest changed since registration');
+      }
+      console.log(`[PASS] rulesDigest unchanged for ${legacy.length} execution versions`);
+    }
   }
   runCheck(['scripts/sync-necromance-provenance.mjs', '--check', '--engine']);
   runCheck(['--test', 'packages/cardinal-engine/dist/__tests__/necromance-regions.test.js']);
@@ -239,6 +262,10 @@ async function check(dir, engine) {
 }
 
 async function undo(dir, id) {
+  const region = readJson(dir + '/region.json');
+  if (readJson(editionsPath).editions.some(edition => edition.regionId === region.regionId)) {
+    throw new Error('Undo the region editions before undoing registration');
+  }
   const statePath = dir + '/.register-state';
   const state = read(statePath);
   if (state !== null) {
@@ -309,17 +336,194 @@ function apply(changes) {
   }
 }
 
+function nextMinor(version) {
+  const match = /^(NB-[A-Z-]+-\d+\.)(\d+)\.0$/.exec(version);
+  if (!match || !Number.isSafeInteger(Number(match[2]) + 1)) throw new Error(`Invalid base version: ${version}`);
+  return `${match[1]}${Number(match[2]) + 1}.0`;
+}
+
+function planAreas(engine, entry, parent, requested = undefined) {
+  const previous = engine.enabledDefinitionAreaIdsForVersion(parent);
+  const available = entry.region.areas.map(area => area.areaId)
+    .filter(id => entry.implementedAreaIds.includes(id) && !previous.has(id));
+  const selected = requested ?? available;
+  if (!selected.length || new Set(selected).size !== selected.length || selected.some(id => !available.includes(id))) {
+    throw new Error('Choose distinct, implemented area IDs that are still hidden in the parent version');
+  }
+  const added = available.filter(id => selected.includes(id));
+  const visible = new Set([...previous, ...added]);
+  for (const area of entry.region.areas) {
+    if (added.includes(area.areaId) && area.requiresAreaClear && !visible.has(area.requiresAreaClear)) {
+      throw new Error(`Area prerequisite is hidden: ${area.requiresAreaClear}`);
+    }
+  }
+  const prerequisite = entry.region.unlock.requiresRegionClear;
+  if (prerequisite !== 'NR_FALLEN_CAPITAL' && !visible.has(engine.getRegisteredRegion(prerequisite)?.region.clearAreaId)) {
+    throw new Error(`Region prerequisite is hidden: ${prerequisite}`);
+  }
+  return { added, visible };
+}
+
+function verifyRustedTriumphalRoad(engine, entry) {
+  for (const family of ['OPENING', 'CAMPAIGN', 'EQUIPMENT']) {
+    const versions = ['BATTLE_REDESIGN_STAGE2', 'RUSTED_TRIUMPHAL_ROAD_STAGE1',
+      'RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING', 'RUSTED_TRIUMPHAL_ROAD_FULL_REGION']
+      .map(stage => engine[`NECROMANCE_${family}_${stage}_VERSION`]);
+    for (const [parent, target, selection] of [
+      [versions[0], versions[1], [entry.region.areas[0].areaId]],
+      [versions[2], versions[3], undefined],
+    ]) {
+      const { visible } = planAreas(engine, entry, parent, selection);
+      const expected = engine.enabledDefinitionAreaIdsForVersion(target);
+      const quests = engine.enabledDefinitionQuestIdsForVersion(parent);
+      const snapshot = ids => engine.getRegisteredDefinitionRegionsSnapshot(ids, quests);
+      if (nextMinor(parent) !== target || stable([...visible].sort()) !== stable([...expected].sort()) ||
+          stable(snapshot(visible)) !== stable(engine.getRegisteredDefinitionRegionsSnapshot(expected,
+            engine.enabledDefinitionQuestIdsForVersion(target)))) {
+        throw new Error(`Rusted Triumphal Road history differs at ${target}`);
+      }
+      console.log(`[PASS] Rusted Triumphal Road ${parent} -> ${target}: ${visible.size} visible areas`);
+    }
+  }
+  const balance = engine.openingBalanceRustedTriumphalRoadStage1Definition;
+  if (entry.region.levelBand.levelCap !== balance.levelCap ||
+      stable(entry.region.deploymentUnlocks) !== stable(balance.deployment.unlocks)) {
+    throw new Error('Rusted Triumphal Road balance inputs differ from the historical edition');
+  }
+  console.log(`[PASS] Rusted Triumphal Road balance inputs match ${balance.version}`);
+}
+
+async function versionRegion(dir, command, values) {
+  runCheck(['scripts/sync-necromance-provenance.mjs', '--preflight']);
+  const paths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
+  const inputs = new Map([...paths, 'tsconfig.base.json', 'packages/cardinal-engine/tsconfig.json'].map(path => [path, read(path)]));
+  const scratch = mkdtempSync(join(root, 'node_modules', '.region-version-'));
+  try {
+    for (const [path, contents] of inputs) {
+      const destination = join(scratch, path);
+      mkdirSync(dirname(destination), { recursive: true });
+      writeFileSync(destination, contents);
+    }
+    writeFileSync(join(scratch, 'package.json'), json({ type: 'module' }));
+    const compile = async label => {
+      const output = join(scratch, label);
+      runCheck(['node_modules/typescript/bin/tsc', '-p', join(scratch, 'packages/cardinal-engine/tsconfig.json'),
+        '--outDir', output, '--declaration', 'false', '--declarationMap', 'false']);
+      for (const path of paths.filter(path => path.endsWith('.json'))) {
+        const destination = join(output, path.slice(engineSource.length + 1));
+        mkdirSync(dirname(destination), { recursive: true });
+        writeFileSync(destination, readFileSync(join(scratch, path)));
+      }
+      return import(pathToFileURL(join(output, 'index.js')).href);
+    };
+    const baseline = await compile('before');
+    // The normal build is an independent reference for versions already compiled.
+    const built = await import('../packages/cardinal-engine/dist/index.js');
+    const published = Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).filter(version =>
+      !built.regionEditionForVersion(version) || Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version));
+    assertDigests(baseline, executionDigests(built, published));
+    const regionId = readJson(dir + '/region.json').regionId;
+    const entry = baseline.getRegisteredRegion(regionId);
+    if (!entry || stable(entry.region) !== stable(readJson(dir + '/region.json'))) {
+      throw new Error('Register the region before generating an edition');
+    }
+    if (values['verify-history']) {
+      if (regionId !== 'NR_RUSTED_TRIUMPHAL_ROAD' || values.write || values['area-ids']) {
+        throw new Error('--verify-history is a read-only check for rusted-triumphal-road');
+      }
+      verifyRustedTriumphalRoad(baseline, entry);
+      return;
+    }
+
+    const original = inputs.get(editionsPath);
+    const { editions } = JSON.parse(original);
+    // Refuse to reformat existing records. Keep their bytes intact when appending.
+    if (json({ editions }) !== original) throw new Error('Unexpected editions manifest format');
+    const last = editions.at(-1);
+    let planned;
+    let visible;
+    if (command === 'undo-version') {
+      if (last?.regionId !== regionId) throw new Error('Only the latest generated edition can be undone');
+      planned = last;
+      editions.pop();
+    } else {
+      const parents = last?.versions ?? {
+        supply: baseline.NECROMANCE_OPENING_BOSS_BREAK_VERSION,
+        campaign: baseline.NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
+        equipment: baseline.NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+      };
+      const selection = planAreas(baseline, entry, parents.supply, values['area-ids']?.split(','));
+      visible = selection.visible;
+      const versions = Object.fromEntries(Object.entries(parents).map(([family, parent]) => [family, nextMinor(parent)]));
+      for (const [family, version] of Object.entries(versions)) {
+        if (Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version)) throw new Error(`Version already exists: ${version}`);
+        const other = baseline.enabledDefinitionAreaIdsForVersion(parents[family]);
+        if (stable([...other].sort()) !== stable([...baseline.enabledDefinitionAreaIdsForVersion(parents.supply)].sort())) {
+          throw new Error(`Parent area visibility differs: ${parents[family]}`);
+        }
+      }
+      const balanceVersion = nextMinor(last?.balanceVersion ?? baseline.openingBalanceBossBreakDefinition.version);
+      planned = { regionId, areaIds: selection.added, balanceVersion, versions, parents };
+      editions.push(planned);
+    }
+
+    const candidateSource = json({ editions });
+    writeFileSync(join(scratch, editionsPath), candidateSource);
+    const candidate = await compile('after');
+    const affected = Object.values(planned.versions);
+    const before = Object.keys(baseline.NECROMANCE_EXECUTION_REGISTRY);
+    const after = Object.keys(candidate.NECROMANCE_EXECUTION_REGISTRY);
+    const expected = command === 'version' ? [...before, ...affected] : before.filter(version => !affected.includes(version));
+    if (stable(expected.sort()) !== stable(after.sort())) throw new Error('Unexpected execution registry changes');
+    assertDigests(candidate, executionDigests(baseline, command === 'version' ? before : after));
+    console.log(values.write ? 'WRITE' : 'DRY RUN');
+    console.log(`  update ${editionsPath}`);
+    console.log(`  ${command === 'version' ? 'add' : 'remove'} ${planned.balanceVersion}`);
+    for (const [family, version] of Object.entries(planned.versions)) {
+      if (command === 'version') {
+        const actual = candidate.enabledDefinitionAreaIdsForVersion(version);
+        const oldQuests = baseline.enabledDefinitionQuestIdsForVersion(planned.parents[family]);
+        const newQuests = candidate.enabledDefinitionQuestIdsForVersion(version);
+        if (stable([...actual].sort()) !== stable([...visible].sort()) || stable([...oldQuests]) !== stable([...newQuests])) {
+          throw new Error(`Unexpected area or quest visibility for ${version}`);
+        }
+        console.log(`  add ${version} from ${planned.parents[family]}: ${candidate.NecromanceExecutionRules.binding(version).rulesDigest}`);
+      } else console.log(`  remove ${version}`);
+    }
+    console.log(`  areas: ${planned.areaIds.join(', ')}`);
+    if (values.write) {
+      const currentPaths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
+      if (stable(paths) !== stable(currentPaths) || [...inputs].some(([path, contents]) => read(path) !== contents)) {
+        throw new Error('Sources changed during verification; retry with the current files');
+      }
+      const staged = join(root, regions, '.region-cli-lock', 'editions.json');
+      writeFileSync(staged, candidateSource, { flag: 'wx' });
+      try {
+        renameSync(staged, join(root, editionsPath));
+      } finally {
+        rmSync(staged, { force: true });
+      }
+    }
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   if (command === '--help' || command === undefined) {
     console.log(usage);
     return;
   }
-  if (!['scaffold', 'register', 'check', 'undo'].includes(command)) throw new Error(usage);
+  if (!['scaffold', 'register', 'check', 'undo', 'version', 'undo-version'].includes(command)) throw new Error(usage);
   const options = { id: { type: 'string' }, 'dry-run': { type: 'boolean' } };
   if (command !== 'check') options.write = { type: 'boolean' };
   if (command === 'scaffold') for (const name of ['name', 'areas', 'level-band', 'depth', 'requires-region-clear']) {
     options[name] = { type: 'string' };
+  }
+  if (command === 'version') {
+    options['area-ids'] = { type: 'string' };
+    options['verify-history'] = { type: 'boolean' };
   }
   const { values } = parseArgs({ args, options });
   if (values.write && values['dry-run']) throw new Error('Use either --write or --dry-run');
@@ -337,6 +541,7 @@ async function main() {
   const lock = join(root, regions, '.region-cli-lock');
   if (values.write) mkdirSync(lock);
   try {
+    if (command === 'version' || command === 'undo-version') return await versionRegion(dir, command, values);
     const engine = command === 'undo' ? null : await import('../packages/cardinal-engine/dist/index.js');
     if (command === 'check') return await check(dir, engine);
     const changes = command === 'scaffold' ? scaffold(dir, id, values, engine)

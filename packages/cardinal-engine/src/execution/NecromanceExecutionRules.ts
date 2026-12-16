@@ -1,3 +1,4 @@
+import { regionEditionBaseVersion, regionEditionForVersion, regionEditions } from './regions/editions.js';
 import { necromanceSkillLearnSchedule, necromanceSkillRefreshRules, necromanceUndeadTacticsRules } from './NecromanceCombatRules.js';
 import { NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../story/NecromanceCampaignPackage.js';
 import { hasNecromanceBossBreak, NECROMANCE_OPENING_BOSS_BREAK_VERSION, hasNecromanceRtrQuestsFull, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, hasNecromanceRtrQuests, NECROMANCE_OPENING_RTR_QUESTS_VERSION, hasNecromanceRustedTriumphalRoadAreas0204, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, hasNecromanceRustedTriumphalRoadArea01Tuning, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, hasNecromanceRustedTriumphalRoadStage1, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, hasNecromanceBattleRedesignStage2, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, hasNecromanceBattleRedesignStage1, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, hasNecromanceEquipmentStage2, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_G_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_REGION_EF_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, hasNecromanceOpeningBalance, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '../world/NecromanceWorldRules.js';
@@ -45,7 +46,7 @@ const openingRequestCapabilities = [...publishedExecutionRegistry[NECROMANCE_SUP
 const openingRescueCapabilities = [...openingRequestCapabilities, 'OPENING_CANAL_RESCUE_TUNING'] as const;
 const openingHuntCapabilities = [...openingRescueCapabilities, 'OPENING_BARRACKS_HUNT'] as const;
 const openingDiscoveryCapabilities = [...openingHuntCapabilities, 'OPENING_DISTRICT_DISCOVERY'] as const;
-export const NECROMANCE_EXECUTION_REGISTRY = {
+const publishedRegionExecutionRegistry = {
   ...awakeningExecutionRegistry,
   [NECROMANCE_OPENING_CYCLE_VERSION]: [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities],
   [NECROMANCE_OPENING_BOARD_VERSION]: [...publishedExecutionRegistry[NECROMANCE_SUPPLY_CONTACT_VERSION], ...cycleCapabilities, 'OPENING_DISTRICT_BOARD'],
@@ -118,6 +119,21 @@ export const NECROMANCE_EXECUTION_REGISTRY = {
   [NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION]: [...awakeningExecutionRegistry[NECROMANCE_FACTIONS_AWAKENING_VERSION], ...cycleCapabilities, ...monsterVarietyCapabilities],
 } as const;
 
+const editionCapabilities: Record<string, readonly string[]> = {};
+for (const edition of regionEditions) {
+  for (const version of Object.values(edition.versions)) {
+    const base = regionEditionBaseVersion(version) as keyof typeof publishedRegionExecutionRegistry;
+    if (!Object.hasOwn(publishedRegionExecutionRegistry, base) || Object.hasOwn(publishedRegionExecutionRegistry, version)) {
+      throw new Error(`Invalid execution version in region edition: ${version}`);
+    }
+    editionCapabilities[version] = publishedRegionExecutionRegistry[base];
+  }
+}
+export const NECROMANCE_EXECUTION_REGISTRY: Readonly<Record<string, readonly string[]>> = {
+  ...publishedRegionExecutionRegistry,
+  ...editionCapabilities,
+};
+
 export const necromanceCycleRules = {
   bindingChanceBps: 8000,
   rollDomain: 'BODY_BINDING_1',
@@ -183,6 +199,22 @@ export class NecromanceExecutionRules {
     scalingVersion: string; abilityVersion: string; eventVersion: string; rulesDigest: string;
   } {
     if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
+    const edition = regionEditionForVersion(version);
+    if (edition) {
+      const parent = this.binding(edition.parent);
+      return {
+        ...parent,
+        rulesetVersion: version,
+        eventVersion: version.replace(/(CONTACT|ENTRY|EQUIPMENT)-/, '$1-EVENT-'),
+        rulesDigest: sha256(canonicalJson({
+          version,
+          parentRulesDigest: parent.rulesDigest,
+          balance: { ...openingBalanceBossBreakDefinition, version: edition.edition.balanceVersion },
+          regions: getRegisteredDefinitionRegionsSnapshot(
+            enabledDefinitionAreaIdsForVersion(version), enabledDefinitionQuestIdsForVersion(version)),
+        })),
+      };
+    }
     return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
       foundationDigest: hasNecromanceHeroSkillsLv10To13(version) ? foundationProvenance.digest :
         hasMonsterVarietyPhase1(version) ? MONSTER_VARIETY_FOUNDATION_DIGEST : LEGACY_FOUNDATION_V1_DIGEST, scalingVersion: Scaler.version,

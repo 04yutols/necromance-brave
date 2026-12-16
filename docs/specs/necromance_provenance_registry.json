@@ -56,6 +56,8 @@
         "packages/cardinal-engine/src/execution/NecromanceOpeningGrowthRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceRegionalRules.ts",
+        "packages/cardinal-engine/src/execution/regions/editions.json",
+        "packages/cardinal-engine/src/execution/regions/editions.ts",
         "packages/cardinal-engine/src/execution/regions/index.ts",
         "packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/areas/01-military-road-entrance.json",
         "packages/cardinal-engine/src/execution/regions/rusted-triumphal-road/areas/02-supply-depot-ruins.json",
