@@ -893,8 +893,12 @@ export function buildDefinitionRegionsSnapshot(
     ? allowedQuestIds
     : allowedQuestIds.size > 0;
   const questSet = typeof allowedQuestIds === 'boolean' ? undefined : allowedQuestIds;
+  // Keep regions with no enabled areas out of published rules snapshots.
+  const visibleEntries = allowedAreaIds
+    ? entries.filter(entry => entry.implementedAreaIds.some(id => allowedAreaIds.has(id)))
+    : entries;
   return Object.fromEntries(
-    entries.map(entry => [
+    visibleEntries.map(entry => [
       entry.region.regionId,
       {
         region: entry.region,
