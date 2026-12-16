@@ -1,7 +1,7 @@
-import { NecromanceSupplyRules, getRegisteredRegionArea, isRegisteredDefinitionAreaId } from '@necromance/cardinal-engine';
+import { NecromanceSupplyRules, getRegisteredRegionArea, necromanceOldSluiceAreaRules, necromanceOldTownGuardhouseAreaRules } from '@necromance/cardinal-engine';
 import { uiEscape as esc } from '../../UIPrimitives.js';
 import { MIST_CLOUD_URL } from '../art/mistCloudData.js';
-import { adoptedBattleEffectByKey } from '../BattleEnvCatalog.js';
+import { DISTRICT_HEX_WIDTH, districtHexImage, districtHexLayout, districtHexRoad } from './OpeningDistrictHex.js';
 import { isVisitedBoardTile, planDistrictAutoWalk, previewDistrictRoute } from './OpeningDistrictAutoWalk.js';
 import type { DistrictAutoWalkView, DistrictBoard, DistrictBoardTile } from './OpeningDistrictAutoWalk.js';
 
@@ -32,6 +32,8 @@ const bossTileIds = new Set([
 
 const bossNameByTile: Readonly<Record<string, string>> = {
   deepest: '守護者',
+  sluice_boss: necromanceOldSluiceAreaRules.encounters.NBO_ENCOUNTER_SLUICE_BOSS.label,
+  guardhouse_boss: necromanceOldTownGuardhouseAreaRules.encounters.NBO_ENCOUNTER_GUARDHOUSE_BOSS.label,
   c_boss: '鐘守の怨霊',
   barracks_boss: '骸骨隊長',
   ossuary_boss: '重殻蟲',
@@ -100,32 +102,6 @@ function resolveBossSealStage(board: Board, tile: BoardTile, paused: boolean): S
     return 'sealed';
   }
   return 'shut';
-}
-
-function crackPatternForTile(tileId: string): number {
-  let hash = 0;
-  for (let i = 0; i < tileId.length; i++) {
-    hash = ((hash * 31) + tileId.charCodeAt(i)) >>> 0;
-  }
-  // Roughly one-third of non-boss tiles carry fine gold hairline cracks.
-  const slot = hash % 9;
-  return slot === 1 ? 1 : slot === 4 ? 2 : slot === 7 ? 3 : 0;
-}
-
-function tileCrackSvg(variant: number): string {
-  if (variant === 1) {
-    return '<svg class="nc-tile-crack" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M10 0 L17 12 L13 21 L23 31 M17 12 L27 15"/></svg>';
-  }
-  if (variant === 2) {
-    return '<svg class="nc-tile-crack" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M92 48 L84 34 L88 24 L76 14 M84 34 L73 36"/></svg>';
-  }
-  if (variant === 3) {
-    return '<svg class="nc-tile-crack" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M0 30 L12 26 L19 33 L28 29 M78 0 L74 11 L81 17"/></svg>';
-  }
-  return '';
 }
 
 /**
@@ -234,191 +210,12 @@ function cluePlaqueBadgeSvg(): string {
   '</span>';
 }
 
-/**
- * Centerpiece boss door SVG (2:1 aspect ratio matching 140x68 boss tile with zero cropping):
- * - Stone monolith archway & unclipped skull crest above a heavy double door
- * - Stages: sealed (tight crossed chains + binding wedge), unsealing (loosened/broken chain +
- *   abyssal seam crack), shut (heavy closed door + iron bar chain & lock), open (chains gone,
- *   door ajar, deep black doorway with piercing purple eyes), cleared (quiet door, hollow skull).
- */
-function bossDoorSvg(stage: SealStage): string {
-  const showPurpleEyes = stage === 'open';
-  const skullLit = stage === 'unsealing' || stage === 'open';
-  const showChains = stage === 'sealed' || stage === 'unsealing' || stage === 'shut';
-
-  const doorLeaves = stage === 'open'
-    ? // Swung ajar left & right heavy door leaves revealing a deep black central doorway
-      '<rect class="nc-boss-abyss" x="34" y="21" width="72" height="47"/>' +
-      '<path class="nc-boss-door-leaf" d="M24 21 L39 24.5 V68 L24 68 Z"/>' +
-      '<path class="nc-boss-door-leaf" d="M116 21 L101 24.5 V68 L116 68 Z"/>' +
-      '<path class="nc-boss-door-trim" d="M39 24.5 V68 M101 24.5 V68 M27 33 H37 M27 52 H37 M103 33 H113 M103 52 H113"/>' +
-      // Broken wall rings left on the stone jambs
-      '<circle class="nc-boss-ring" cx="27" cy="27" r="2.2"/>' +
-      '<circle class="nc-boss-ring" cx="113" cy="27" r="2.2"/>'
-    : stage === 'cleared'
-      ? // Quiet dark doors, no chains, no eyes
-        '<rect class="nc-boss-abyss" x="25" y="21" width="90" height="47"/>' +
-        '<path class="nc-boss-door-leaf" d="M25 21 H68 V68 H25 Z M72 21 H115 V68 H72 Z"/>' +
-        '<path class="nc-boss-door-trim" d="M31 27 H63 V62 H31 Z M77 27 H109 V62 H77 Z"/>'
-      : // Heavy closed obsidian double door panels with iron straps and center seam
-        '<rect class="nc-boss-door-leaf" x="25" y="21" width="44.2" height="47"/>' +
-        '<rect class="nc-boss-door-leaf" x="70.8" y="21" width="44.2" height="47"/>' +
-        '<path class="nc-boss-door-trim" d="M31 26 H64 V62 H31 Z M76 26 H109 V62 H76 Z M25 34 H69 M71 34 H115 M25 51 H69 M71 51 H115"/>' +
-        (stage === 'unsealing'
-          ? '<path class="nc-boss-seam-glow" d="M70 21 V68"/>'
-          : '<path class="nc-boss-seam" d="M70 21 V68"/>');
-
-  let chainsAndWedge = '';
-  if (stage === 'sealed') {
-    // Heavy crossed iron chains & soul-binding wedge placed clearly in the upper-middle above the nameplate
-    chainsAndWedge =
-      '<g class="nc-boss-chains">' +
-        '<path class="nc-boss-chain-shadow" d="M24 25 Q70 37 116 46 M116 25 Q70 37 24 46"/>' +
-        '<path class="nc-boss-chain-links" d="M24 25 Q70 37 116 46 M116 25 Q70 37 24 46"/>' +
-        '<path class="nc-boss-chain-links-alt" d="M24 25 Q70 37 116 46 M116 25 Q70 37 24 46"/>' +
-        '<circle class="nc-boss-ring" cx="26.5" cy="25.8" r="2.5"/>' +
-        '<circle class="nc-boss-ring" cx="113.5" cy="25.8" r="2.5"/>' +
-        '<circle class="nc-boss-ring" cx="26.5" cy="45.6" r="2.5"/>' +
-        '<circle class="nc-boss-ring" cx="113.5" cy="45.6" r="2.5"/>' +
-      '</g>' +
-      '<g class="nc-boss-wedge">' +
-        '<polygon class="nc-boss-wedge-body" points="70,25 78,34 74.5,45 70,49.5 65.5,45 62,34"/>' +
-        '<polygon class="nc-boss-wedge-core" points="70,30.5 73.5,35.5 70,41 66.5,35.5"/>' +
-      '</g>';
-  } else if (stage === 'unsealing') {
-    // One chain still pulling taut; second chain visibly snapped & dangling slackly; cracked tilted wedge
-    chainsAndWedge =
-      '<g class="nc-boss-chains">' +
-        '<path class="nc-boss-chain-shadow" d="M24 26 Q70 37 116 45"/>' +
-        '<path class="nc-boss-chain-links" d="M24 26 Q70 37 116 45"/>' +
-        '<path class="nc-boss-chain-links-alt" d="M24 26 Q70 37 116 45"/>' +
-        // Broken slack chain halves hanging down from top-right and bottom-left rings
-        '<path class="nc-boss-chain-shadow" d="M113 26 Q104 37 101 47 M27 45 Q38 43 44 53"/>' +
-        '<path class="nc-boss-chain-links" d="M113 26 Q104 37 101 47 M27 45 Q38 43 44 53"/>' +
-        '<circle class="nc-boss-ring" cx="26.5" cy="26.4" r="2.4"/>' +
-        '<circle class="nc-boss-ring" cx="113.5" cy="26.4" r="2.4"/>' +
-        '<circle class="nc-boss-ring" cx="26.5" cy="45" r="2.4"/>' +
-        '<circle class="nc-boss-ring" cx="113.5" cy="45" r="2.4"/>' +
-      '</g>' +
-      '<g class="nc-boss-wedge nc-boss-wedge-loose" transform="rotate(-13 70 36)">' +
-        '<polygon class="nc-boss-wedge-body" points="70,26 77,34.5 74,43.5 70,47.5 66,43.5 63,34.5"/>' +
-        '<polygon class="nc-boss-wedge-core" points="70,31 73,35.5 70,40.5 67,35.5"/>' +
-      '</g>';
-  } else if (stage === 'shut') {
-    // Heavy closed double doors bound by taut horizontal chain & central iron lock wedge
-    chainsAndWedge =
-      '<g class="nc-boss-chains">' +
-        '<path class="nc-boss-chain-shadow" d="M24 35 H116"/>' +
-        '<path class="nc-boss-chain-links" d="M24 35 H116"/>' +
-        '<path class="nc-boss-chain-links-alt" d="M24 35 H116"/>' +
-        '<circle class="nc-boss-ring" cx="26.5" cy="35" r="2.4"/>' +
-        '<circle class="nc-boss-ring" cx="113.5" cy="35" r="2.4"/>' +
-      '</g>' +
-      '<g class="nc-boss-wedge">' +
-        '<polygon class="nc-boss-wedge-body" points="70,26 77,35 70,44.5 63,35"/>' +
-        '<polygon class="nc-boss-wedge-core" points="70,31 72.8,35 70,39 67.2,35"/>' +
-      '</g>';
-  }
-
-  const abyssEyes = showPurpleEyes
-    ? '<g class="nc-boss-eyes">' +
-        '<ellipse class="nc-boss-eye-halo" cx="56.5" cy="32.8" rx="8.6" ry="3.6"/>' +
-        '<ellipse class="nc-boss-eye-halo" cx="83.5" cy="32.8" rx="8.6" ry="3.6"/>' +
-        '<polygon class="nc-boss-eye-shape" points="49.2,31.6 61.6,33.6 54.4,35.4"/>' +
-        '<polygon class="nc-boss-eye-shape" points="90.8,31.6 78.4,33.6 85.6,35.4"/>' +
-        '<circle class="nc-boss-eye-core" cx="56.4" cy="33.3" r="1.25"/>' +
-        '<circle class="nc-boss-eye-core" cx="83.6" cy="33.3" r="1.25"/>' +
-      '</g>'
-    : '';
-
-  const skullEyes = skullLit
-    ? '<circle class="nc-boss-skull-glint" cx="65.2" cy="11.2" r="1.15"/>' +
-      '<circle class="nc-boss-skull-glint" cx="74.8" cy="11.2" r="1.15"/>'
-    : '';
-
-  const archCracks = (stage === 'unsealing' || stage === 'open')
-    ? '<path class="nc-boss-arch-crack" d="M16 14 L24 20 L21 26 M124 16 L116 22 L120 29"/>'
-    : '';
-
-  const adoptedSealedDoor = stage === 'sealed' || stage === 'shut' || stage === 'unsealing'
-    ? `<image class="nc-boss-door-adopted" data-battle-effect="sealed-door" href="${adoptedBattleEffectByKey('sealedDoor').url}" x="24" y="21" width="92" height="47" preserveAspectRatio="xMidYMid slice"${stage === 'unsealing' ? ' opacity="0.62"' : ''}/>`
-    : '';
-
-  return `<svg class="nc-boss-door" data-door-stage="${stage}" viewBox="0 0 140 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true">` +
-    // Monolithic obsidian door arch frame
-    '<path class="nc-boss-arch" d="M4 69 V16 L16 6 H51 L58 1.5 H82 L89 6 H124 L136 16 V69 H116 V21 H24 V69 Z"/>' +
-    '<path class="nc-boss-arch-line" d="M9 68 V17.5 L18.5 9.5 H52.5 L59 5 H81 L87.5 9.5 H121.5 L131 17.5 V68"/>' +
-    archCracks +
-    doorLeaves +
-    adoptedSealedDoor +
-    abyssEyes +
-    (showChains ? chainsAndWedge : '') +
-    // Full unclipped skull crest mounted prominently in the pediment above the lintel
-    '<g class="nc-boss-skull">' +
-      '<path class="nc-boss-skull-body" fill-rule="evenodd" d="M70 2.6 C62.8 2.6 58.6 6.2 58.8 10.9 C58.9 13.3 60.3 14.9 62.2 15.8 L62.9 19.6 H65.6 V17.5 H67.6 V19.6 H72.4 V17.5 H74.4 V19.6 H77.1 L77.8 15.8 C79.7 14.9 81.1 13.3 81.2 10.9 C81.4 6.2 77.2 2.6 70 2.6 Z ' +
-      'M62.6 9.8 L67.4 10.7 L66.4 13.1 L63.0 12.6 Z ' +
-      'M77.4 9.8 L72.6 10.7 L73.6 13.1 L77.0 12.6 Z ' +
-      'M70 12.5 L71.6 15.1 H68.4 Z"/>' +
-      skullEyes +
-    '</g>' +
-  '</svg>';
+function questMark(active: boolean): string {
+  return active ? `<span class="nc-hex-quest" data-quest-entrance role="img" aria-label="受注中の依頼">${districtHexImage('basic-05', 'nc-hex-quest-art')}</span>` : '';
 }
 
-function bossMiniDoorSvg(): string {
-  return '<svg class="nc-tile-mark" data-mark="boss-door" viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path class="nc-mark-body" fill-rule="evenodd" d="M4 21 V7 L8 3 H16 L20 7 V21 H16.4 V9 H7.6 V21 Z M9.2 10.6 H11.4 V20 H9.2 Z M12.6 10.6 H14.8 V20 H12.6 Z"/>' +
-    '<circle class="nc-boss-mini-seal" cx="12" cy="6.2" r="1.45"/>' +
-  '</svg>';
-}
-
-function tileXForBoard(board: Board, x: number): number {
-  const clamp = board.areaId === 'BELL_TOWER_RUINS' || board.areaId === 'COLLAPSED_BARRACKS' ||
-    board.areaId === 'INNER_OSSUARY' || board.areaId === 'EXECUTION_HALL' || isRegisteredDefinitionAreaId(board.areaId);
-  return clamp ? Math.max(15, Math.min(85, x)) : x;
-}
-
-/**
- * Minimap: strictly static landmarks only (entrance, exit when revealed,
- * safe points when revealed, collected clues, and current location).
- * Never renders enemy positions or unvisited tile kinds.
- */
-function renderDistrictMinimap(board: Board, byId: ReadonlyMap<string, BoardTile>, maxRow: number): string {
-  const mx = (x: number) => 10 + (tileXForBoard(board, x) / 100) * 80;
-  const my = (row: number) => maxRow > 0 ? 54 - (row / maxRow) * 46 : 31;
-
-  const edges = board.tiles.flatMap(tile => tile.next.map(id => {
-    const next = byId.get(id);
-    if (!next) return '';
-    return `<line class="nc-minimap-edge" x1="${mx(tile.x).toFixed(1)}" y1="${my(tile.row).toFixed(1)}" x2="${mx(next.x).toFixed(1)}" y2="${my(next.row).toFixed(1)}"/>`;
-  })).join('');
-
-  const staticDots = board.tiles.map(tile => {
-    const cx = mx(tile.x).toFixed(1);
-    const cy = my(tile.row).toFixed(1);
-    if (tile.kind === 'ENTRY' || tile.kind === 'EXIT') {
-      return `<rect class="nc-minimap-dot-gate" x="${(mx(tile.x) - 2.3).toFixed(1)}" y="${(my(tile.row) - 2.3).toFixed(1)}" width="4.6" height="4.6" rx="0.8"/>`;
-    }
-    if (tile.kind === 'REFUGE' || tile.kind === 'RECOVERY') {
-      return `<circle class="nc-minimap-dot-safe" cx="${cx}" cy="${cy}" r="2.6"/>`;
-    }
-    if (tile.clueKnown) {
-      const px = mx(tile.x);
-      const py = my(tile.row);
-      return `<polygon class="nc-minimap-dot-clue" points="${px.toFixed(1)},${(py - 2.8).toFixed(1)} ${(px + 2.8).toFixed(1)},${py.toFixed(1)} ${px.toFixed(1)},${(py + 2.8).toFixed(1)} ${(px - 2.8).toFixed(1)},${py.toFixed(1)}"/>`;
-    }
-    return '';
-  }).join('');
-
-  const currentTile = board.current ? byId.get(board.current) : undefined;
-  const currentDot = currentTile
-    ? `<circle class="nc-minimap-dot-current-ring" cx="${mx(currentTile.x).toFixed(1)}" cy="${my(currentTile.row).toFixed(1)}" r="4.6"/>` +
-      `<circle class="nc-minimap-dot-current" cx="${mx(currentTile.x).toFixed(1)}" cy="${my(currentTile.row).toFixed(1)}" r="2.9"/>`
-    : '';
-
-  return `<button type="button" class="nc-district-minimap" data-minimap-open aria-haspopup="dialog" aria-label="全体図を開く">` +
-    `<svg class="nc-district-minimap-svg" viewBox="0 0 100 62" aria-hidden="true">${edges}${staticDots}${currentDot}</svg>` +
-    `<span class="nc-district-minimap-label">全体図</span>` +
-  `</button>`;
+function tilePosition(x: number, y: number, height: number): string {
+  return `--tile-x:${x / DISTRICT_HEX_WIDTH * 100}%;--tile-y:${y / height * 100}%`;
 }
 
 type FullMapStaticKind = 'entry' | 'exit' | 'safe' | 'clue' | 'boss' | 'visited' | 'unknown';
@@ -426,7 +223,6 @@ type FullMapStaticKind = 'entry' | 'exit' | 'safe' | 'clue' | 'boss' | 'visited'
 interface FullMapTilePresentation {
   readonly staticKind: FullMapStaticKind;
   readonly label: string;
-  readonly sub: string;
   readonly markHtml: string;
   readonly ariaLabel: string;
 }
@@ -445,8 +241,7 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
     return {
       staticKind: 'boss',
       label: bossName,
-      sub: stageText,
-      markHtml: bossMiniDoorSvg(),
+      markHtml: districtHexImage('basic-04', 'nc-hex-art'),
       ariaLabel: `${bossName}、封印の扉、${stageText}${currentSuffix}`,
     };
   }
@@ -455,7 +250,6 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
     return {
       staticKind: 'unknown',
       label: '?',
-      sub: '',
       markHtml: '',
       ariaLabel: `未踏の区画${lockText}${currentSuffix}`,
     };
@@ -464,7 +258,6 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
     return {
       staticKind: 'entry',
       label: tile.label,
-      sub: '入口',
       markHtml: tileMarkSvg('ENTRY'),
       ariaLabel: `${tile.label}、入口${currentSuffix}`,
     };
@@ -473,7 +266,6 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
     return {
       staticKind: 'exit',
       label: tile.label,
-      sub: '帰還',
       markHtml: tileMarkSvg('EXIT'),
       ariaLabel: `${tile.label}、帰還${currentSuffix}`,
     };
@@ -483,7 +275,6 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
     return {
       staticKind: 'safe',
       label: tile.label,
-      sub,
       markHtml: tileMarkSvg('REFUGE'),
       ariaLabel: `${tile.label}、${sub}${currentSuffix}`,
     };
@@ -492,7 +283,6 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
     return {
       staticKind: 'clue',
       label: tile.label,
-      sub: '手掛かり',
       markHtml: tileMarkSvg('RECORD'),
       ariaLabel: `${tile.label}、発見済みの手掛かり${currentSuffix}`,
     };
@@ -500,38 +290,24 @@ function fullMapTilePresentation(board: Board, tile: BoardTile, paused: boolean)
   return {
     staticKind: 'visited',
     label: tile.label,
-    sub: '',
     markHtml: tileMarkSvg('QUIET'),
     ariaLabel: `${tile.label}、踏破済み${currentSuffix}`,
   };
-}
-
-function hasDenseCompactRow(tiles: readonly BoardTile[]): boolean {
-  const counts = new Map<number, number>();
-  for (const tile of tiles) {
-    if (!tile.compact) continue;
-    const count = (counts.get(tile.row) ?? 0) + 1;
-    if (count > 4) return true;
-    counts.set(tile.row, count);
-  }
-  return false;
 }
 
 export function openingDistrictFullMap(
   board: Board,
   paused: boolean,
   selectedId?: string,
+  questEntrances: ReadonlySet<string> = new Set(),
 ): string {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const current = board.current ? byId.get(board.current) : undefined;
   const selected = selectedId && selectedId !== current?.id ? byId.get(selectedId) : undefined;
   const plan = selected ? planDistrictAutoWalk(board, selected.id, byId) : undefined;
-  const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const denseBranches = hasDenseCompactRow(board.tiles);
-  const tallBoard = maxRow >= 8;
-  const padY = tallBoard ? 6 : 8;
-  const fx = (x: number) => Math.max(10, Math.min(90, tileXForBoard(board, x)));
-  const fy = (row: number) => maxRow > 0 ? (100 - padY) - (row / maxRow) * (100 - padY * 2) : 50;
+  const layout = districtHexLayout(board, board.tiles.find(tile => isBossTile(tile, board))?.id);
+  const fx = (tile: BoardTile) => layout.points.get(tile.id)!.x / DISTRICT_HEX_WIDTH * 100;
+  const fy = (tile: BoardTile) => layout.points.get(tile.id)!.y / layout.height * 100;
 
   const route = plan?.route ?? [];
   const routeSet = new Set(route);
@@ -547,7 +323,9 @@ export function openingDistrictFullMap(
     const edgeState = onRoute
       ? (plan?.canAutoWalk ? 'route' : routeIdx < stopIndex ? 'visited-prefix' : 'blocked')
       : next.locked ? 'locked' : 'base';
-    return `<line data-fullmap-edge="${edgeState}" x1="${fx(tile.x).toFixed(2)}" y1="${fy(tile.row).toFixed(2)}" x2="${fx(next.x).toFixed(2)}" y2="${fy(next.row).toFixed(2)}"/>`;
+    const points = layout.edges.get(tile.id)?.get(id)?.map(({ x, y }) =>
+      `${x / DISTRICT_HEX_WIDTH * 100},${y / layout.height * 100}`).join(' ');
+    return `<polyline data-fullmap-edge="${edgeState}" points="${points}"/>`;
   })).join('');
 
   const nodes = board.tiles.map(tile => {
@@ -558,14 +336,11 @@ export function openingDistrictFullMap(
     const onRoute = routeSet.has(tile.id);
     const visited = isVisitedBoardTile(tile);
     const nodeRouteState = !onRoute ? '' : plan?.canAutoWalk ? 'route' : (route.indexOf(tile.id) <= stopIndex ? 'visited-prefix' : 'blocked');
-    const narrowRow = !tile.compact && board.tiles.some(other =>
-      other.id !== tile.id && other.row === tile.row && Math.abs(fx(other.x) - fx(tile.x)) < 26);
-
     const inner = info.staticKind === 'unknown'
       ? `${isCurrent ? '<span class="nc-fullmap-current-dot" aria-hidden="true"></span>' : ''}<span class="nc-fullmap-question" aria-hidden="true">?</span>`
       : `${isCurrent ? '<span class="nc-fullmap-current-dot" aria-hidden="true"></span>' : ''}` +
         `<span class="nc-fullmap-node-head">${info.markHtml}<strong>${esc(info.label)}</strong></span>` +
-        `${info.sub && !tallBoard ? `<small>${esc(info.sub)}</small>` : ''}`;
+        ``;
 
     return `<button type="button" class="nc-fullmap-node" data-fullmap-tile="${esc(tile.id)}" data-fullmap-static="${info.staticKind}"` +
       ` data-fullmap-visited="${visited}"${isCurrent ? ' data-fullmap-current="true"' : ''}` +
@@ -573,13 +348,12 @@ export function openingDistrictFullMap(
       `${isStopPoint ? ' data-fullmap-stop-point="true"' : ''}` +
       `${nodeRouteState ? ` data-fullmap-route="${nodeRouteState}"` : ''}` +
       `${tile.locked ? ' data-fullmap-locked="true"' : ''}` +
-      `${tile.compact ? ' data-fullmap-compact="true"' : ''}${narrowRow ? ' data-fullmap-narrow="true"' : ''}` +
-      ` style="--fm-x:${fx(tile.x)}%;--fm-y:${fy(tile.row)}%" aria-label="${esc(info.ariaLabel)}">` +
-      `${inner}${isStopPoint ? '<span class="nc-fullmap-stop-badge" aria-hidden="true">ここで停止</span>' : ''}</button>`;
+      ` style="--fm-x:${fx(tile)}%;--fm-y:${fy(tile)}%" aria-label="${esc(info.ariaLabel + (questEntrances.has(tile.id) ? '、受注中の依頼' : ''))}">` +
+      `${inner}${questMark(questEntrances.has(tile.id))}${isStopPoint ? '<span class="nc-fullmap-stop-badge" aria-hidden="true">ここで停止</span>' : ''}</button>`;
   }).join('');
 
   const distancePlaque = selected && plan
-    ? `<span class="nc-fullmap-distance" data-fullmap-distance role="status" style="--fm-x:${fx(selected.x)}%;--fm-y:${fy(selected.row)}%">${plan.steps > 0 ? `あと${plan.steps}マス` : '進める経路なし'}</span>`
+    ? `<span class="nc-fullmap-distance" data-fullmap-distance role="status" style="--fm-x:${fx(selected)}%;--fm-y:${fy(selected)}%">${plan.steps > 0 ? `あと${plan.steps}マス` : '進める経路なし'}</span>`
     : '';
 
   let footerHtml = '<p class="nc-fullmap-note">行き先の区画を選ぶと経路を確認できます。踏破済みの道は自動で歩けます。</p>';
@@ -623,7 +397,7 @@ export function openingDistrictFullMap(
         <div><small>黒曜石の見取り図</small><h2 id="nc-fullmap-title">${esc(board.areaLabel)}</h2></div>
         <button type="button" class="nc-fullmap-close" data-fullmap-close>閉じる</button>
       </header>
-      <div class="nc-fullmap-canvas"${route.length ? ' data-fullmap-has-route="true"' : ''}${denseBranches ? ' data-fullmap-dense="true"' : ''}${tallBoard ? ' data-fullmap-tall="true"' : ''}>
+      <div class="nc-fullmap-canvas nc-hex-overview"${route.length ? ' data-fullmap-has-route="true"' : ''} style="--hex-ratio:${DISTRICT_HEX_WIDTH}/${layout.height};--hex-scale:${DISTRICT_HEX_WIDTH / layout.height}">
         <svg class="nc-fullmap-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
         ${nodes}
         ${distancePlaque}
@@ -648,6 +422,9 @@ export function openingDistrictBoard(
   medicine?: number,
   selectedId?: string,
   autoWalk?: DistrictAutoWalkView,
+  questEntrances: ReadonlySet<string> = new Set(),
+  pickupKey?: string,
+  canReturn = false,
 ) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const current = board.current ? byId.get(board.current) : undefined;
@@ -669,29 +446,20 @@ export function openingDistrictBoard(
       ${tileMarkSvg(kind, { requestKind: tile.requestKind, pickupItem: tile.pickupItem, sidePathOpen: tile.status === 'open' || tile.status === 'current' || tile.explored })}
       <div><h3 id="nc-district-step-title">${esc(name)}</h3><p>${esc(hint)}</p></div>
       <div class="nc-district-step-actions">
-        ${enterable ? `<button type="button" data-district-confirm="board-${esc(tile.id)}" aria-describedby="nc-district-step-title">進む</button>` : ''}
+        ${enterable ? `<button type="button" data-district-confirm="board-${esc(tile.id)}" aria-describedby="nc-district-step-title">${kind === 'EXIT' ? '拠点へ帰還' : '進む'}</button>` : ''}
         <button type="button" data-district-cancel aria-describedby="nc-district-step-title">やめる</button>
       </div>
     </section>`;
 
-  const maxRow = Math.max(...board.tiles.map(tile => tile.row));
-  const bossRows = new Set(board.tiles.filter(tile => isBossTile(tile, board)).map(tile => tile.row));
-
-  // Compute vertical row positions with guaranteed clearance above and below the larger boss tile.
-  const normalH = 44;
-  const bossH = 66;
-  const rowGap = maxRow <= 3 ? 20 : maxRow <= 5 ? 9 : maxRow === 6 ? 7 : 5;
-  const padTop = bossRows.has(maxRow) ? 14 : 10;
-  const padBottom = 10;
-  const rowY = new Map<number, number>();
-  let cursor = padTop;
-  for (let row = maxRow; row >= 0; row--) {
-    const h = bossRows.has(row) ? bossH : normalH;
-    rowY.set(row, cursor + h / 2);
-    cursor += h + (row > 0 ? rowGap : 0);
+  const layout = districtHexLayout(board, board.tiles.find(tile => isBossTile(tile, board))?.id);
+  const position = (tile: BoardTile) => {
+    const { x, y } = layout.points.get(tile.id)!;
+    return tilePosition(x, y, layout.height);
+  };
+  const neighbors = new Map(board.tiles.map(tile => [tile.id, new Set(tile.next)]));
+  for (const tile of board.tiles) {
+    for (const id of tile.next) neighbors.get(id)?.add(tile.id);
   }
-  const gridHeight = Math.round(cursor + padBottom);
-  const y = (row: number) => rowY.get(row) ?? padTop + normalH / 2;
 
   const isSluice = board.areaId === 'OLD_SLUICE';
   const isGuardhouse = board.areaId === 'OLD_TOWN_GUARDHOUSE';
@@ -700,9 +468,7 @@ export function openingDistrictBoard(
   const isOssuary = board.areaId === 'INNER_OSSUARY';
   const isExecutionHall = board.areaId === 'EXECUTION_HALL';
   const defAreaEntry = getRegisteredRegionArea(board.areaId);
-  const tileX = (x: number) => (isBellTower || isBarracks || isOssuary || isExecutionHall || Boolean(defAreaEntry)) ? Math.max(15, Math.min(85, x)) : x;
   const remainingClues = Math.max(0, board.requiredClues - board.clues.length);
-  const denseBranches = hasDenseCompactRow(board.tiles);
 
   const paths = board.tiles.flatMap(tile => tile.next.map(id => {
     const next = byId.get(id);
@@ -717,7 +483,8 @@ export function openingDistrictBoard(
     const walkEdge = walkSegIdx >= 0 && walkRoute[walkSegIdx + 1] === id
       ? (walkSegIdx < effectiveWalkedCount ? ' data-walk-edge="walked"' : ' data-walk-edge="remaining"')
       : '';
-    return `<line data-path="${tone}"${highlighted ? ' data-preview-edge' : ''}${walkEdge} x1="${tileX(tile.x)}" y1="${y(tile.row)}" x2="${tileX(next.x)}" y2="${y(next.row)}"></line>`;
+    const points = layout.edges.get(tile.id)?.get(id)?.map(({ x, y }) => `${x},${y}`).join(' ');
+    return `<polyline data-path="${tone}"${highlighted ? ' data-preview-edge' : ''}${walkEdge} points="${points}"/>`;
   })).join('');
 
   const tiles = board.tiles.map(tile => {
@@ -726,7 +493,7 @@ export function openingDistrictBoard(
     const unknown = tile.kind === 'UNKNOWN';
     const boss = isBossTile(tile, board);
     const special = tile.request ? 'request' : boss ? 'boss' : '';
-    const pulse = unknown && (special === 'request' && board.path.length === 1 || special === 'boss' && Boolean(board.clue) && board.unlocked);
+    const marked = questEntrances.has(tile.id);
     const pickup = tile.pickupItem ? itemLabel[tile.pickupItem] : '';
     const selectedTile = selected?.id === tile.id;
     const action = tag === 'button' ? ` type="button"${open ? ` data-route-choice="board-${esc(tile.id)}"` : ''}${
@@ -798,7 +565,7 @@ export function openingDistrictBoard(
       const kindPart = nameForAria.includes(kind) ? '' : `、${kind}`;
       const bossAriaLabel = `${nameForAria}${kindPart}、${sealAria}`;
       if (selectedTile && showsCard) {
-        card = stepCard(tile, 'BATTLE', board.stepPreview?.enemyName ?? bossName,
+        card = stepCard(tile, 'BATTLE', bossName,
           [flavor, kind, sealAria].filter(Boolean).join(' · '));
       }
       const accessible = tag === 'button' ? ` aria-label="${esc(bossAriaLabel)}"` : ` role="group" aria-label="${esc(bossAriaLabel)}"`;
@@ -807,13 +574,13 @@ export function openingDistrictBoard(
         : `<span class="nc-boss-mist-front-wrap" aria-hidden="true"><img class="nc-boss-mist nc-boss-mist-front" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true"></span>`;
 
       return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
-        ` style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"` +
+        ` style="${position(tile)}" data-explored="${tile.explored}"` +
         `${tile.locked ? ' data-district-locked="true"' : ''} data-district-special="boss" data-seal-stage="${stage}"` +
-        `${pulse ? ' data-discovery-pulse' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}${previewMark}${walkMark}${action}${accessible}>` +
-        `<img class="nc-boss-mist nc-boss-mist-back" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true">` +
-        `<span class="nc-boss-frame" aria-hidden="true">${bossDoorSvg(stage)}</span>` +
+        `${tile.status === 'current' ? ' aria-current="location"' : ''}${previewMark}${walkMark}${action}${accessible}>` +
+        districtHexImage('basic-04', 'nc-hex-art nc-hex-boss-art') +
+        (stage === 'open' ? '<span class="nc-hex-boss-eyes" aria-hidden="true"></span>' : '') +
         `${tile.status === 'current' ? heroMarkerSvg() : ''}` +
-        `${frontMistHtml}` +
+        `${frontMistHtml}${questMark(marked)}` +
         `<span class="nc-boss-copy"><strong>${esc(bossName)}</strong><small>${esc(bossHint)}</small></span>` +
       `</${tag}>`;
     }
@@ -826,15 +593,13 @@ export function openingDistrictBoard(
     const fork = open && tile.next.length > 1;
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
-    const visibleHint = denseBranches && tile.compact ? kind : hint;
-    const narrowRow = !tile.compact && board.tiles.some(other =>
-      other.id !== tile.id && other.row === tile.row && Math.abs(tileX(other.x) - tileX(tile.x)) < 28);
     const lockNote = tile.locked ? '・施錠中（裏口の鍵が必要）' : '';
     const unknownLabel = (tile.explored ? '再調査の区画' : '未開拓の区画') +
       (special === 'request' ? '・依頼' : '') +
       lockNote +
       `、${tile.row + 1}段目の左から${board.tiles.filter(other => other.row === tile.row && other.x < tile.x).length + 1}番`;
-    const label = unknown ? unknownLabel : `${tile.label}、${pickup ? 'アイテム・' : ''}${hint}${lockNote}`;
+    const label = (unknown ? unknownLabel : `${tile.label}、${pickup ? 'アイテム・' : ''}${hint}${lockNote}`) +
+      (marked ? '、受注中の依頼' : '');
     if (selectedTile && showsCard) {
       const preview = board.stepPreview;
       const stepKind = preview?.kind ?? tile.kind;
@@ -842,45 +607,50 @@ export function openingDistrictBoard(
       let detail = preview?.hint ?? fallback;
       if (preview?.enemyName) {
         const guide = preview.elite ? '強敵' : preview.requiredBattle ? '通過に必要な戦闘' : fallback;
-        detail = `${preview.enemyName} · ${guide}`;
+        detail = guide;
       } else if (stepKind === 'RECOVERY') {
         const maxHp = party?.[0]?.maxHp;
         const cap = maxHp === undefined ? undefined : Math.floor(maxHp / NecromanceSupplyRules.snapshot().medicineHealDivisor);
         detail = cap === undefined ? '主人公のHPを回復' : `主人公のHPを最大${cap}回復`;
       } else if (stepKind === 'REFUGE') {
         detail = '安全点に到達し、帰還先として登録する';
-      } else if (stepKind === 'SUPPLIES' && preview?.supply) {
-        detail = `${itemLabel[preview.supply.item]}を${preview.supply.quantity}個回収`;
+      } else if (stepKind === 'SUPPLIES') {
+        detail = tile.explored ? '回収済みの区画' : '物資を調べる';
+      } else if (stepKind === 'EXIT') {
+        detail = '踏破した区画、手掛かり、受注中の依頼は引き継がれます。次に出撃すると入口から始まります。';
       } else if (preview?.uncollectedClue && (stepKind === 'RECORD' || !preview.hint)) {
         detail = '手掛かりが眠っている気配';
       }
-      card = stepCard(tile, stepKind, tile.label, detail);
+      card = stepCard(tile, stepKind, stepKind === 'EXIT' ? '拠点に帰還しますか？' : tile.label, detail);
     }
     const accessible = tag === 'button' ? ` aria-label="${esc(label)}"` : unknown ? ` role="img" aria-label="${esc(label)}"` : '';
-    const crackVariant = sidePathOpen ? 1 : crackPatternForTile(tile.id);
-    const eliteMistHtml = requestKind === 'ELITE'
-      ? `<span class="nc-elite-mist-wrap" aria-hidden="true"><img class="nc-elite-mist" src="${MIST_CLOUD_SRC}" alt="" aria-hidden="true"></span>`
-      : '';
-    const markSvg = tileMarkSvg(tile.kind, { requestKind, pickupItem: tile.pickupItem, sidePathOpen });
-
-    const innerHtml = unknown
-      ? `${crackVariant ? tileCrackSvg(crackVariant) : ''}<span class="nc-district-question" aria-hidden="true">?</span>`
-      : `${eliteMistHtml}` +
-        `${crackVariant ? tileCrackSvg(crackVariant) : ''}` +
-        `${tile.status === 'current' ? heroMarkerSvg() : ''}` +
-        `${tile.clueKnown ? cluePlaqueBadgeSvg() : ''}` +
-        `<span class="nc-tile-head">${markSvg}<strong>${esc(tile.label)}</strong></span>` +
-        `<small>${esc(visibleHint)}</small>`;
+    const elite = requestKind === 'ELITE';
+    const enemy = tile.kind === 'BATTLE' || tile.kind === 'RESCUE';
+    const chest = (tile.kind === 'SUPPLIES' && tile.pickupItem !== 'MEDICINE') || requestKind === 'TREASURE';
+    const center = layout.points.get(tile.id)!;
+    const ports = [...(neighbors.get(tile.id) ?? [])].flatMap(id => {
+      const route = layout.edges.get(tile.id)?.get(id);
+      const incoming = layout.edges.get(id)?.get(tile.id);
+      const port = route?.[1] ?? incoming?.at(-2);
+      return port ? [port] : [];
+    });
+    const art = unknown ? '' : elite ? districtHexImage('basic-elite-D', 'nc-hex-art')
+      : enemy ? districtHexImage('basic-02', 'nc-hex-art')
+      : chest ? districtHexImage('basic-03', 'nc-hex-art') : districtHexRoad(center, ports, layout.road);
+    const mark = !unknown && !elite && !enemy && !chest && tile.kind !== 'QUIET'
+      ? tileMarkSvg(tile.kind, { requestKind, pickupItem: tile.pickupItem, sidePathOpen }) : '';
+    const innerHtml = art + (unknown
+      ? '<span class="nc-district-question" aria-hidden="true">?</span>'
+      : `${tile.status === 'current' ? heroMarkerSvg() : ''}${tile.clueKnown ? cluePlaqueBadgeSvg() : ''}
+        <span class="nc-tile-head">${mark}<strong>${esc(tile.label)}</strong></span>`) + questMark(marked);
 
     return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
-      ` style="--tile-x:${tileX(tile.x)}%;--tile-y:${y(tile.row)}px" data-explored="${tile.explored}"` +
+      ` style="${position(tile)}" data-explored="${tile.explored}"` +
       `${tile.locked ? ' data-district-locked="true"' : ''}${special ? ` data-district-special="${special}"` : ''}` +
       `${requestKind ? ` data-request-kind="${requestKind.toLowerCase()}"` : ''}` +
       `${sidePathOpen ? ' data-sidepath-open="true"' : ''}` +
-      `${crackVariant ? ` data-obsidian-crack="${crackVariant}"` : ''}` +
-      `${narrowRow ? ' data-narrow-row' : ''}` +
-      `${pulse ? ' data-discovery-pulse' : ''}${tile.request ? ' data-district-request' : ''}` +
-      `${tile.compact ? ' data-district-compact' : ''}${tile.status === 'current' ? ' aria-current="location"' : ''}` +
+      `${tile.request ? ' data-district-request' : ''}` +
+      `${tile.status === 'current' ? ' aria-current="location"' : ''}` +
       `${previewMark}${walkMark}${action}${accessible}>${innerHtml}</${tag}>`;
   }).join('');
 
@@ -1009,20 +779,28 @@ export function openingDistrictBoard(
         <button type="button" class="nc-district-autowalk-stop" data-autowalk-stop>止まる</button>
       </div>`
     : '';
-  const minimapHtml = renderDistrictMinimap(board, byId, maxRow);
+  const terrain = layout.terrain.map(({ point, key }) =>
+    `<span class="nc-hex-terrain" style="${tilePosition(point.x, point.y, layout.height)}" aria-hidden="true">${districtHexImage(key, 'nc-hex-art')}</span>`).join('');
+  const chestCard = pickupKey && board.pickup ? `<section class="nc-s2-card nc-hex-chest" data-district-chest="${esc(pickupKey)}" aria-labelledby="nc-chest-title">
+    <h3 id="nc-chest-title">宝箱を開けた</h3>
+    <p>${esc(itemLabel[board.pickup.item])} ×${board.pickup.quantity} <small>受け取り済み</small></p>
+    <button type="button" class="nb-primary-btn" data-district-chest-close>探索を続ける</button>
+  </section>` : '';
+  const region = defAreaEntry?.region.label ?? '陥没した王都';
 
-  return `<section class="nc-district" data-district-area="${esc(board.areaId)}" aria-label="${esc(board.areaLabel)}の区画タイル">
-    <div class="nc-district-cover">${scenery}<div><small>深度1 · 第${board.sortie}回の探索</small>
+  return `<section class="nc-district" data-district-area="${esc(board.areaId)}" data-hex-board data-hex-position="${esc([board.areaId, board.sortie, board.current].join(':'))}" aria-label="${esc(board.areaLabel)}の区画タイル">
+    <div class="nc-district-cover">${scenery}<div><small>${esc(region)} · 第${board.sortie}回の探索</small>
       <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
     <div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>
     ${autoWalkBarHtml}
-    <div class="nc-district-grid" data-district-interactive="${!paused && !walking}"${route.length ? ' data-route-preview' : ''}${walking ? ' data-autowalk-active="true"' : ''}${denseBranches ? ' data-district-dense' : ''} style="--grid-height:${gridHeight}px">
-      <svg class="nc-district-paths" viewBox="0 0 100 ${gridHeight}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
-      ${minimapHtml}
+    <nav class="nc-hex-tools" aria-label="盤面の操作">${canReturn ? '<button type="button" class="nc-s2-btn-secondary" data-route-detail="return" aria-haspopup="dialog">拠点へ帰還する</button>' : ''}<button type="button" class="nc-s2-btn-secondary" data-minimap-open aria-haspopup="dialog" aria-label="全体図を開く">全体図</button></nav>
+    <div class="nc-hex-viewport" data-hex-viewport tabindex="0" aria-label="探索盤面">
+    <div class="nc-district-grid" data-district-interactive="${!paused && !walking}"${route.length ? ' data-route-preview' : ''}${walking ? ' data-autowalk-active="true"' : ''} style="--hex-ratio:${DISTRICT_HEX_WIDTH}/${layout.height}">
+      ${terrain}<svg class="nc-district-paths" viewBox="0 0 ${DISTRICT_HEX_WIDTH} ${layout.height}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
       ${selected && !showsCard ? `<span class="nc-district-distance" role="status"
-        style="--preview-offset:${isBossTile(selected, board) ? 36 : 25}px;--preview-x:${tileX(selected.x)}%;--preview-y:${y(selected.row)}px">${route.length ? `あと${route.length - 1}マス` : '進める経路なし'}</span>` : ''}
-      ${card}
-    </div>
+        style="--preview-offset:${isBossTile(selected, board) ? 36 : 25}px;--preview-x:var(--tile-x);--preview-y:var(--tile-y);${position(selected)}">${route.length ? `あと${route.length - 1}マス` : '進める経路なし'}</span>` : ''}
+    </div></div>
+    ${card || chestCard}
     ${vitalsHtml}
     <div class="nc-district-event" aria-live="polite">
       ${board.observation ? `<p data-district-observation>${esc(board.observation)}${effect ? ` <strong>${esc(effect)}</strong>` : ''}</p>` : ''}

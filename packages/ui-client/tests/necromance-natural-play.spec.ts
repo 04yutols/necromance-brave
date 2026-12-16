@@ -61,7 +61,8 @@ class VisiblePlayer {
   async explore(value: string) {
     const regions = this.page.locator('[data-map-level="world"] [data-map-region]');
     if (await regions.count()) await this.click(value === 'campaign-enter' ? regions.last() : regions.first());
-    const target = this.page.locator(`[data-route-choice="${value}"], [data-run="${value}"]`);
+    const target = this.page.locator(value === 'return'
+      ? '[data-route-detail="return"]' : `[data-route-choice="${value}"], [data-run="${value}"]`);
     const fromMap = await target.getAttribute('data-map-destination');
     const districtTile = await target.getAttribute('data-district-tile');
     await this.click(target);

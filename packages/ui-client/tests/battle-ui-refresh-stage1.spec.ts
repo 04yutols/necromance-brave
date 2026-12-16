@@ -102,7 +102,7 @@ test('all 14 area battle backgrounds and 3 effect assets resolve and render in b
   expect(partyHudHtml).toContain('data-party-hud');
   expect(partyHudHtml).toContain('味方 <strong>1体</strong>');
 
-  // Verify sealed door effect renders on sealed boss tile of district board
+  // Verify adopted boss hex art renders on sealed boss tile of district board
   const board = getNecromanceOpeningBoard(save)!;
   const hasDeepest = board.tiles.some(tile => tile.id === 'deepest');
   const boardWithKnownBoss = {
@@ -129,7 +129,7 @@ test('all 14 area battle backgrounds and 3 effect assets resolve and render in b
   };
   const boardHtml = openingDistrictBoard(boardWithKnownBoss, '', false);
   expect(boardHtml).toContain('data-district-special="boss"');
-  expect(boardHtml).toContain('data-battle-effect="sealed-door"');
+  expect(boardHtml).toContain('nc-hex-boss-art');
 });
 
 test('stage 1 battle markup enforces current rules: no defend button, dual depleting break gauges, no omen damage numbers, SP-only skills', () => {

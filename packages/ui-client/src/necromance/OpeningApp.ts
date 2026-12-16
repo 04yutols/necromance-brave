@@ -389,7 +389,12 @@ function renderEntry() {
     </main>`;
 }
 
+let dismissedDistrictPickup: string | undefined;
+
 function render(preserveFocus = false, selectedDistrictTile?: string) {
+  const oldHexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
+  const oldHexScroll = oldHexBoard?.querySelector<HTMLElement>('[data-hex-viewport]')?.scrollTop;
+  const oldHexPosition = oldHexBoard?.dataset.hexPosition;
   const oldRoster = preserveFocus && tab === 'roster' ? root.querySelector('[data-screen="roster"]') : null;
   const growthView = preserveFocus && tab === 'prep' && values.prepCategory === 'link' ? root.querySelector('.nc-link-growth') : null;
   const stageScroll = (oldRoster ?? growthView)?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
@@ -429,6 +434,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       fullMapOpen: districtFullMapOpen,
       fullMapSelectedId: districtFullMapSelected,
       autoWalk: currentAutoWalkView(current),
+      dismissedPickup: dismissedDistrictPickup,
     }, lastUpgradeReport);
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
@@ -446,6 +452,13 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
         nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`) +
       (view.fullMapHtml ?? '');
+  }
+  const hexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
+  const hexViewport = hexBoard?.querySelector<HTMLElement>('[data-hex-viewport]');
+  const hexCurrent = hexBoard?.querySelector<HTMLElement>('[aria-current="location"]');
+  if (hexViewport && hexCurrent) {
+    hexViewport.scrollTop = hexBoard?.dataset.hexPosition === oldHexPosition && oldHexScroll !== undefined
+      ? oldHexScroll : hexCurrent.offsetTop - hexViewport.clientHeight * .69;
   }
   if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const replacementList = root.querySelector<HTMLElement>('[data-stage4-list]');
@@ -1115,6 +1128,24 @@ function travelDetail(current: NecromanceSave, id: string) {
   const currentLocation = current.campaign?.active ? projectNecromanceCampaign(current).label : boardLocation || getNecromanceOpeningProgress(current).location.label;
   const stops = choice.operation.kind === 'RETURN' && !board?.unitedFlow ? openingReturnStops(current) : [];
   const label = choice.operation.kind === 'OPENING_MOVE' ? 'ここへ進む' : choice.label;
+  if (board?.current && board.unitedFlow && choice.operation.kind === 'RETURN') {
+    const inventory = results.read(current).journeys.find(journey =>
+      journey.status === 'IN_PROGRESS' && journey.areaId === board.areaId)?.inventory;
+    const loot = inventory ? [
+      { label: '研究残滓', amount: inventory.remnants.after - inventory.remnants.before },
+      { label: 'Col', amount: inventory.col.after - inventory.col.before },
+      { label: '携行薬', amount: inventory.medicine.after - inventory.medicine.before },
+    ].filter(item => item.amount > 0) : [];
+    return { title: '拠点に帰還しますか？', html: `
+      <p class="nc-return-area">${esc(board.areaLabel)}</p>
+      ${loot.length ? `<h3>持ち帰るもの</h3><ul class="nc-hex-return-loot">${loot.map(item =>
+        `<li>${esc(item.label)} ×${item.amount}</li>`).join('')}</ul>` : ''}
+      <h3>帰還後の探索</h3>
+      <p>獲得したアイテム、踏破した区画、手掛かり、ボスの状態、受注中の依頼は引き継がれます。次の出撃は入口から始まり、入場時に出撃回数が増えます。</p>
+      <p>${esc(choice.description)}</p>`,
+      footer: `<button type="button" class="nc-s2-btn-secondary" data-return-cancel>探索を続ける</button>
+        ${reason ? `<p>${esc(reason)}</p>` : `<button type="button" class="nb-primary-btn" data-confirm-route="${esc(choice.id)}">${esc(label)}</button>`}` };
+  }
   return { title: choice.title, html: `
     <dl>
       <div><dt>出発地点</dt><dd>${esc(currentLocation)}</dd></div>
@@ -1291,11 +1322,11 @@ root.addEventListener('click', event => {
     const selected = grid.querySelector<HTMLElement>('[data-district-tile][aria-pressed="true"]')?.dataset.districtTile;
     if (tile && !tile.disabled) {
       const id = tile.dataset.districtTile;
-      const clear = tile.dataset.state === 'current' || (id === selected && !grid.querySelector('.nc-district-step'));
+      const clear = tile.dataset.state === 'current' || (id === selected && !tile.hasAttribute('aria-controls'));
       showDistrictSelection(clear ? undefined : id, id);
       return;
     }
-    if (selected && (hit?.closest('[data-district-cancel]') || !hit?.closest('button, .nc-district-step'))) {
+    if (selected && !hit?.closest('button')) {
       showDistrictSelection(undefined, selected);
       return;
     }
@@ -1332,6 +1363,10 @@ root.addEventListener('click', event => {
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
   if (detailSheet?.getElement().open) {
+    if (target.hasAttribute('data-return-cancel') && detailSheet.getElement().contains(target)) {
+      detailSheet.close();
+      return;
+    }
     if (!detailSheet.getElement().contains(target)) return;
     if (forgeSheet?.sheet === detailSheet) {
       if (target.dataset.forgeCommit === forgeSheet.operation.kind) void confirmForge(save, forgeSheet);
@@ -1353,6 +1388,16 @@ root.addEventListener('click', event => {
         void commit(choice.operation);
       }
     }
+    return;
+  }
+  if (target.hasAttribute('data-district-cancel')) {
+    const selected = root.querySelector<HTMLElement>('[data-district-tile][aria-pressed="true"]');
+    showDistrictSelection(undefined, selected?.dataset.districtTile);
+    return;
+  }
+  if (target.hasAttribute('data-district-chest-close')) {
+    dismissedDistrictPickup = target.closest<HTMLElement>('[data-district-chest]')?.dataset.districtChest;
+    showDistrictSelection(undefined, getNecromanceOpeningBoard(save)?.current);
     return;
   }
   if ('minimapOpen' in target.dataset && tab === 'explore' && !battleActive() && !save.campaign?.active) {
@@ -1505,7 +1550,10 @@ root.addEventListener('click', event => {
   if (target.dataset.routeDetail && tab === 'explore' && !battleActive()) {
     cancelDistrictAutoWalk('left-board');
     const route = travelDetail(save, target.dataset.routeDetail);
-    if (route) openDetail(target, route.title, route.html);
+    if (route) {
+      const sheet = openDetail(target, route.title, route.html, true, route.footer);
+      if (route.footer) sheet.getElement().classList.add('nc-hex-return');
+    }
     return;
   }
   if(target.dataset.resultOpen){
