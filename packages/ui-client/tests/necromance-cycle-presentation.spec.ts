@@ -49,6 +49,7 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   await page.screenshot({path:info.outputPath('battle.png')});
   await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
   await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
+  await expect(page.locator('[data-battle-select-skill="NRA_BIND"] img[data-skill-icon="NRA_BIND"]')).toHaveJSProperty('naturalWidth', 128);
   await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
   await expect(page.locator('[data-skill-detail-box="NRA_BIND"]')).toBeVisible();
   expect(await stored(page)).toBe(before);

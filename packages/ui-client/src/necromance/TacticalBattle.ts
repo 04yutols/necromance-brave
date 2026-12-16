@@ -1,3 +1,4 @@
+import { adoptedSkillIconImg } from './SkillIconCatalog.js';
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticBias } from '@necromance/cardinal-engine';
 import {openingScene} from './OpeningScenery.js';
@@ -452,7 +453,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         </div>` : '';
       skillConfirmLabel = selectedTargetName ? `${selectedTargetName}に使う` : `${abilityName(id)}を使う`;
       skillConfirmDisabled = !ready || !targetId || Boolean(reason);
-      skillConfirm = ready ? `<button type="button" data-command="${esc(id)}" ${skillConfirmDisabled ? 'disabled' : ''}>${esc(skillConfirmLabel)}</button>` : '';
+      skillConfirm = ready ? `<button type="button" data-command="${esc(id)}" ${skillConfirmDisabled ? 'disabled' : ''}>${adoptedSkillIconImg(id)}${esc(skillConfirmLabel)}</button>` : '';
     }
     const kind: ActionCardKind = demon && id.startsWith('NRA_DEMON') ? 'demon' :
       a.source === 'NECROMANCY' ? 'spell' :
@@ -569,6 +570,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     const selected = card.id === skillId && choice.battleSkill === card.id;
     const spText = card.disabled && card.reason === 'SP不足' ? `SP ${card.spCost ?? 0} · 不足` : `SP ${card.spCost ?? 0}`;
     return `<button type="button" class="nc-skill-sheet-row nc-ink-frame" data-battle-select-skill="${esc(card.id)}" data-skill-kind="${card.kind}" aria-pressed="${selected}"${card.disabled ? ' disabled data-skill-unavailable="true"' : ''}>
+      ${adoptedSkillIconImg(card.id)}
       <span class="nc-skill-sheet-main"><strong>${esc(card.title)}${card.tierLabel ? ` <em class="nc-skill-tier-pill">${esc(card.tierLabel)}</em>` : ''}</strong><small>${esc(card.shortDescription ?? card.description ?? '')}</small></span>
       <b class="nc-skill-sheet-cost">${esc(spText)}</b>
     </button>`;
@@ -606,7 +608,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     : skillTargetStep
       ? `<div class="nc-battle-actions" role="group" aria-label="スキルの実行">
           <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-battle-skill-back>戻る</button>
-          <button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-command="${esc(skillId)}"${skillConfirmDisabled ? ' disabled' : ''}>${esc(skillConfirmLabel)}</button>
+          <button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-command="${esc(skillId)}"${skillConfirmDisabled ? ' disabled' : ''}>${adoptedSkillIconImg(skillId)}${esc(skillConfirmLabel)}</button>
         </div>`
       : `<div class="nc-battle-actions" role="group" aria-label="閉じる">
           <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-battle-close data-battle-panel="actions">${field === 'status' ? '戦闘に戻る' : '閉じる'}</button>

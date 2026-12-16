@@ -21,7 +21,7 @@ import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
 import { areaSceneryArt, mapLayerArt, regionEmblemArt, registeredRegionArt } from './MapArtCatalog.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { resolveAdoptedArtForEncounter } from './EnemyArtCatalog.js';
-import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2SkillIconName, s2UndeadArt } from './Stage2UiKit.js';
+import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2SkillIcon, s2UndeadArt } from './Stage2UiKit.js';
 import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
 import { worldEntry, worldWaitTicks } from './WorldPanel.js';
@@ -452,7 +452,7 @@ function tacticsView(save: NecromanceSave, values: Selections, button: Button) {
         data-rule-skill="${esc(skillId)}"
         aria-pressed="${isSelected}"
         ${cannotAffordMax ? `disabled aria-description="最大SP不足（必要 ${ability.spCost} / 最大 ${unitStats.maxSp}）"` : ''}>
-        ${s2Icon(s2SkillIconName(skillId))}
+        ${s2SkillIcon(skillId)}
         <span class="nc-s2-rule-option-body">
           <strong>${esc(abilityName(skillId))}${skillId === signature ? ' <small style="color:var(--s2-gold)">固有</small>' : ''}</strong>
           <small>${esc(opt.description)}${cannotAffordMax ? ` · 最大SP不足（最大 ${unitStats.maxSp}）` : lowCurrentSp ? ' · 現在SP不足（回復後に発動可）' : ''}</small>
@@ -798,7 +798,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
         const d = describeSkill(id);
         return `<button type="button" class="nc-s2-card nc-s2-skill-slot${isSelected ? ' is-selected' : ''}" data-skill-slot="${n}" data-skill-pick-slot="${n}" aria-pressed="${isSelected}">
           <span class="nc-s2-skill-slot-label">枠 ${n}</span>
-          <span class="nc-s2-skill-slot-icon">${s2Icon(s2SkillIconName(id))}</span>
+          <span class="nc-s2-skill-slot-icon">${s2SkillIcon(id)}</span>
           <strong class="nc-s2-skill-slot-name">${esc(d.name)}</strong>
           <span class="nc-s2-skill-slot-sp">消費SP ${d.sp}</span>
         </button>`;
@@ -838,9 +838,9 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
         ${s2SectionHead('変更内容', `変更先 枠${slotNum}`)}
         <article class="nc-s2-card nc-s2-skill-diff-card" data-skill-confirm-diff>
           <div class="nc-s2-skill-diff-pair">
-            <span style="display:inline-flex;align-items:center;gap:6px">${beforeDesc ? s2Icon(s2SkillIconName(beforeDesc.id)) : s2Icon('plus')}<span>${esc(beforeDesc?.name ?? '空き枠')}</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px">${beforeDesc ? s2SkillIcon(beforeDesc.id) : s2Icon('plus')}<span>${esc(beforeDesc?.name ?? '空き枠')}</span></span>
             <span class="nc-s2-skill-diff-arrow">→</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;color:var(--s2-gold-bright)">${afterDesc ? s2Icon(s2SkillIconName(afterDesc.id)) : s2Icon('plus')}<span>${esc(afterDesc?.name ?? '空き枠')}</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;color:var(--s2-gold-bright)">${afterDesc ? s2SkillIcon(afterDesc.id) : s2Icon('plus')}<span>${esc(afterDesc?.name ?? '空き枠')}</span></span>
           </div>
           <p class="nc-s2-skill-effect-desc">${esc(afterDesc ? afterDesc.desc : `枠${slotNum}の装着を外して空き枠にします。`)}</p>
           ${afterDesc ? `<p class="nc-s2-empty-note">${esc(afterDesc.tier)} · ${esc(afterDesc.basis)} · 速さ：${esc(afterDesc.speed)}</p>` : ''}
@@ -889,7 +889,7 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
           data-skill-pick-candidate="${esc(id)}"
           data-learned-skill="${esc(id)}"
           aria-pressed="${isSelected}">
-          <span class="nc-s2-skill-row-icon">${s2Icon(s2SkillIconName(id))}</span>
+          <span class="nc-s2-skill-row-icon">${s2SkillIcon(id)}</span>
           <span class="nc-s2-skill-row-main">
             <span class="nc-s2-skill-row-meta">${esc(d.sourceLabel)} · ${esc(d.tier)} · ${esc(d.basis)}</span>
             <span class="nc-s2-skill-row-name">

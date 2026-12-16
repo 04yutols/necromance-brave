@@ -249,6 +249,7 @@ test('new save primary flow, all 7 screens interaction, and state coverage at 39
   await page.locator('[data-home-tile="skills"]').click();
   await expect(page.locator('[data-s2-screen="skills"]')).toBeVisible();
   await expect(page.locator('[data-skill-slot="1"]')).toContainText('縛魂の楔');
+  await expect(page.locator('[data-skill-slot="1"] img[data-skill-icon="NRA_BIND"]')).toHaveJSProperty('naturalWidth', 128);
   await expect(page.locator('[data-skill-slot="2"]')).toHaveAttribute('data-skill-slot-empty', 'true');
   await expect(page.locator('[data-skill-slot="3"]')).toHaveAttribute('data-skill-slot-locked', 'true');
   await expect(page.locator('[data-skill-slot="4"]')).toHaveAttribute('data-skill-slot-locked', 'true');

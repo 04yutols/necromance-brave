@@ -3047,6 +3047,19 @@
   background: #272d26;
   color: #f1e5cd;
 }
+#nb-opening .nc-adopted-skill-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  vertical-align: middle;
+}
+#nb-opening :is(.nc-battle-actions, .nc-command-card, .nc-battle-sheet footer) .nc-adopted-skill-icon {
+  margin-inline-end: 4px;
+}
+#nb-opening .nc-skill-sheet-row > .nc-adopted-skill-icon + .nc-skill-sheet-main {
+  flex: 1;
+}
 #nb-opening .nc-skill-sheet-row[aria-pressed="true"] {
   background: #453b2b;
   border-color: #ddbe83;
