@@ -85,6 +85,9 @@ import {
   NecromanceRules,
   canonicalJson,
   getRegisteredRegions,
+  regionEditions,
+  openingBalanceForRegionEdition,
+  isDefinitionQuestEnabledForVersion,
   isDefinitionAreaEnabledForVersion,
   hasNecromanceBattleRedesignStage2,
   necromanceEquippableAbilitiesForLevel,
@@ -322,6 +325,11 @@ const MEASUREMENT_RULES = {
     NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
   ),
 };
+for (const { versions } of regionEditions) {
+  MEASUREMENT_RULES[versions.supply] = measurementRules(
+    versions.supply, versions.equipment, openingBalanceForRegionEdition(versions.supply), versions.campaign,
+  );
+}
 const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
 
 function normalizeAreaCode(value, fieldName) {
@@ -551,7 +559,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
 
   const ruleset = raw.ruleset === undefined ? 'equipment-stage2' : raw.ruleset;
   if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULES, ruleset)) {
-    throw new Error('ruleset must be "equipment-stage2", "stage1", "stage2", "rtr-stage1", "rtr-area01-tuning", "rtr-full-region", or "rtr-quests-full".');
+    throw new Error(`ruleset must be one of: ${Object.keys(MEASUREMENT_RULES).join(', ')}.`);
   }
   const { bindings, productionBalance } = MEASUREMENT_RULES[ruleset];
   const { bossGuard } = productionBalance;
@@ -562,18 +570,23 @@ export function normalizeCondition(raw, cliOptions = {}) {
     );
   }
   const bossSpec = ENCOUNTER_SPEC_BY_ID.get(encounterId);
-  if (bossSpec.kind === 'definition-boss' && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning' && ruleset !== 'rtr-full-region' && ruleset !== 'rtr-quests-full' && ruleset !== 'boss-break') {
+  const isRegionEdition = regionEditions.some(edition => edition.versions.supply === ruleset);
+  if (bossSpec.kind === 'definition-boss' && !isRegionEdition && ruleset !== 'rtr-stage1' && ruleset !== 'rtr-area01-tuning' && ruleset !== 'rtr-full-region' && ruleset !== 'rtr-quests-full' && ruleset !== 'boss-break') {
     throw new Error(
       `encounterId ${encounterId} is a definition-region boss and requires "ruleset": "rtr-stage1", "rtr-area01-tuning", "rtr-full-region", "rtr-quests-full", or "boss-break" ` +
       `(the region only unlocks under those version sets; got "${ruleset}").`,
     );
   }
-  if (bossSpec.kind === 'definition-quest' && ruleset !== 'rtr-quests-full' && ruleset !== 'boss-break') {
+  if (bossSpec.kind === 'definition-quest' && !isRegionEdition && ruleset !== 'rtr-quests-full' && ruleset !== 'boss-break') {
     throw new Error(
       `encounterId ${encounterId} is a definition-region quest hunt and requires "ruleset": "rtr-quests-full" or "boss-break" (got "${ruleset}").`,
     );
   }
-  if (bossSpec.kind === 'definition-boss' && !isDefinitionAreaEnabledForVersion(bossSpec.areaId, bindings.rulesetVersion)) {
+  if (isRegionEdition && bossSpec.kind === 'definition-quest' &&
+      !isDefinitionQuestEnabledForVersion(bossSpec.quest.id, bindings.rulesetVersion)) {
+    throw new Error(`Quest ${bossSpec.quest.id} is not enabled under ruleset ${ruleset}.`);
+  }
+  if ((bossSpec.kind === 'definition-boss' || isRegionEdition && bossSpec.kind === 'definition-quest') && !isDefinitionAreaEnabledForVersion(bossSpec.areaId, bindings.rulesetVersion)) {
     throw new Error(
       `encounterId ${encounterId} (${bossSpec.areaId}) is not unlocked under ruleset "${ruleset}" (${bindings.rulesetVersion}); use "ruleset": "rtr-full-region".`,
     );
@@ -599,6 +612,10 @@ export function normalizeCondition(raw, cliOptions = {}) {
     );
   }
 
+  const visibleRouteAreas = isRegionEdition
+    ? AREA_ORDER.filter(code => AREA_SPEC_BY_CODE.get(code).kind !== 'definition-boss' ||
+      isDefinitionAreaEnabledForVersion(code, bindings.rulesetVersion))
+    : AREA_ORDER;
   const rawLegs = rawRoute.legs;
   const rawRounds = rawRoute.rounds;
   if (rawLegs !== undefined && rawRounds !== undefined) {
@@ -648,8 +665,8 @@ export function normalizeCondition(raw, cliOptions = {}) {
         questGoal: bossSpec.defaultLegs[i].questGoal,
       }));
     } else {
-      const targetIndex = AREA_ORDER.indexOf(targetArea);
-      const expectedAreas = AREA_ORDER.slice(0, targetIndex + 1);
+      const targetIndex = visibleRouteAreas.indexOf(targetArea);
+      const expectedAreas = visibleRouteAreas.slice(0, targetIndex + 1);
       const actualAreas = parsedLegs.map(leg => leg.area);
       if (actualAreas.length !== expectedAreas.length || actualAreas.some((a, i) => a !== expectedAreas[i])) {
         throw new Error(
@@ -683,8 +700,8 @@ export function normalizeCondition(raw, cliOptions = {}) {
             : leg.rounds,
       }));
     } else {
-      const targetIndex = AREA_ORDER.indexOf(targetArea);
-      const pathAreas = AREA_ORDER.slice(0, targetIndex + 1);
+      const targetIndex = visibleRouteAreas.indexOf(targetArea);
+      const pathAreas = visibleRouteAreas.slice(0, targetIndex + 1);
       steps = pathAreas.map(code => {
         const spec = AREA_SPEC_BY_CODE.get(code);
         const defaultRounds = spec.defaultRounds ?? resolveOpeningGrowth(spec.areaId).targetRuns;
