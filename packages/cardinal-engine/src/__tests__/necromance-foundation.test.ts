@@ -1,3 +1,4 @@
+import { regionEditionForVersion } from '../execution/regions/editions.js';
 import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, necromanceSkillRefreshRules, necromanceGuardMembraneRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceNextSkillUnlocks, necromanceNewlyLearnedSkills, necromanceSkillSlotLimit, necromanceNextSkillSlotUnlock, necromancePotencyTierLabel, necromanceSpeedLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '../index.js';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
@@ -336,7 +337,8 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
     assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedRulesDigest, version);
   }
   assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BOSS_BREAK_VERSION);
-  assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).length, Object.keys(baselineRulesDigests).length + newVersions.length);
+  assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).filter(version => !regionEditionForVersion(version)).length,
+    Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {
     const binding = NecromanceExecutionRules.binding(version);
     assert.notEqual(binding.foundationDigest, legacyFoundationDigest, `${version} should use updated foundationDigest`);
@@ -372,7 +374,7 @@ test('version-gated species and ability validation aligns with foundationSnapsho
     NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
   ]);
   for (const version of Object.keys(NECROMANCE_EXECUTION_REGISTRY)) {
-    if (newVersions.has(version)) {
+    if (newVersions.has(regionEditionForVersion(version)?.base ?? version)) {
       assert.deepEqual(NecromanceExecutionRules.availableSpeciesIds(version), [...legacySpecies, ...newSpecies], version);
       for (const speciesId of [...legacySpecies, ...newSpecies]) {
         const enc = NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version);
@@ -934,5 +936,27 @@ test('late hero skills extend the learned, equippable, unlock and result lists o
     const a = R.ability(id);
     assert.equal(necromancePotencyTierLabel(a.effect, a.potencyBps), tier);
     assert.equal(necromanceSkillBasisLabel(a, true), '器用さをもとに');
+  }
+});
+
+test('foundry skills are gated to their edition and level in all three lineages', () => {
+  const wedge = 'NRA_FOUNDRY_WEDGE', aegis = 'NRA_FOUNDRY_AEGIS';
+  for (const [parent, version, digest] of [
+    ['NB-SUPPLY-CONTACT-1.30.0', 'NB-SUPPLY-CONTACT-1.31.0', '20c4ad331d4dfd0c6e7ae7dc2e4312241ce7bea4292972a91b3826e2a25e7018'],
+    ['NB-CAMPAIGN-ENTRY-1.34.0', 'NB-CAMPAIGN-ENTRY-1.35.0', '0325881068dbf1e4e46e8707b71f0d05e2aec294413cd4c113544cdd9ecaef67'],
+    ['NB-EQUIPMENT-1.23.0', 'NB-EQUIPMENT-1.24.0', '511f2dffb50bc40e6718bf955dd83f048f96ea41c65ff7a66b9bb3e288d67c4e'],
+  ] as const) {
+    assert.equal(NecromanceExecutionRules.binding(parent).rulesDigest, digest);
+    assert.notEqual(NecromanceExecutionRules.binding(version).rulesDigest, digest);
+    for (const abilityId of [wedge, aegis]) {
+      assert.throws(() => NecromanceExecutionRules.assertAbilityForVersion(parent, abilityId), /UNKNOWN_ABILITY/);
+      assert.ok(!necromanceLearnedAbilitiesForLevel(22, parent).includes(abilityId));
+      NecromanceExecutionRules.assertAbilityForVersion(version, abilityId);
+    }
+    assert.ok(!necromanceEquippableAbilitiesForLevel(16, version).includes(wedge));
+    assert.ok(necromanceEquippableAbilitiesForLevel(17, version).includes(wedge));
+    assert.ok(!necromanceEquippableAbilitiesForLevel(19, version).includes(aegis));
+    assert.ok(necromanceEquippableAbilitiesForLevel(20, version).includes(aegis));
+    assert.deepEqual(necromanceNewlyLearnedSkills(16, 20, version), [wedge, aegis]);
   }
 });

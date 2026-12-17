@@ -121,12 +121,15 @@ const publishedRegionExecutionRegistry = {
 
 const editionCapabilities: Record<string, readonly string[]> = {};
 for (const edition of regionEditions) {
-  for (const version of Object.values(edition.versions)) {
+  for (const family of ['supply', 'campaign', 'equipment'] as const) {
+    const version = edition.versions[family];
     const base = regionEditionBaseVersion(version) as keyof typeof publishedRegionExecutionRegistry;
     if (!Object.hasOwn(publishedRegionExecutionRegistry, base) || Object.hasOwn(publishedRegionExecutionRegistry, version)) {
       throw new Error(`Invalid execution version in region edition: ${version}`);
     }
-    editionCapabilities[version] = publishedRegionExecutionRegistry[base];
+    const parent = edition.parents[family];
+    const inherited = editionCapabilities[parent] ?? publishedRegionExecutionRegistry[base];
+    editionCapabilities[version] = edition.heroSkillsLv17To20 ? [...inherited, 'HERO_SKILLS_LV17_20'] : inherited;
   }
 }
 export const NECROMANCE_EXECUTION_REGISTRY: Readonly<Record<string, readonly string[]>> = {
@@ -153,6 +156,11 @@ export const hasNecromanceRustedTriumphalRoadAreas0507 = (version: string) =>
 export const hasNecromanceHeroSkillsLv10To13 = (version: string) =>
   executionHasCapability(version, 'HERO_SKILLS_LV10_13');
 
+export const hasNecromanceHeroSkillsLv17To20 = (version: string) =>
+  executionHasCapability(version, 'HERO_SKILLS_LV17_20');
+
+// Published Lv10/13 editions retain their original source binding.
+const HERO_SKILLS_LV10_TO_13_FOUNDATION_DIGEST = '58160d66a957ca709f7f17f6182efee88b7465b07866c7f40fb0e10b01e33d96';
 const LEGACY_FOUNDATION_V1_DIGEST = 'dd14071a868dfd363c64720367d571924bb4f9b229853fb2a7b84d8d232ec1dc';
 // Published monster-variety saves bind the foundation sources as they stood before the new skills.
 const MONSTER_VARIETY_FOUNDATION_DIGEST = '57a43bc1f4d737b454a1aff4f450e1b7b8fcbd02e8829d4a3c636e60004a2cd3';
@@ -161,7 +169,7 @@ const MONSTER_VARIETY_PHASE1_ABILITY_IDS = new Set(['NRA_ADHERE', 'NRA_BONE_STRI
 const hasMonsterVarietyPhase1 = (version: string) =>
   hasNecromanceMonsterVarietyVersion(version);
 const foundationSnapshotForVersion = (version: string) => {
-  const full = Foundation.snapshot(hasNecromanceHeroSkillsLv10To13(version));
+  const full = Foundation.snapshot(hasNecromanceHeroSkillsLv10To13(version), hasNecromanceHeroSkillsLv17To20(version));
   if (hasMonsterVarietyPhase1(version)) return full;
   return {
     ...full,
@@ -202,13 +210,18 @@ export class NecromanceExecutionRules {
     const edition = regionEditionForVersion(version);
     if (edition) {
       const parent = this.binding(edition.parent);
+      const foundrySkills = edition.edition.heroSkillsLv17To20
+        ? { abilities: Foundation.snapshot(true, true).abilities, learnSchedule: necromanceSkillLearnSchedule(version) }
+        : undefined;
       return {
         ...parent,
+        ...(foundrySkills ? { foundationDigest: foundationProvenance.digest } : {}),
         rulesetVersion: version,
         eventVersion: version.replace(/(CONTACT|ENTRY|EQUIPMENT)-/, '$1-EVENT-'),
         rulesDigest: sha256(canonicalJson({
           version,
           parentRulesDigest: parent.rulesDigest,
+          ...(foundrySkills ? { foundrySkills } : {}),
           balance: openingBalanceForRegionEdition(version),
           regions: getRegisteredDefinitionRegionsSnapshot(
             enabledDefinitionAreaIdsForVersion(version), enabledDefinitionQuestIdsForVersion(version)),
@@ -216,7 +229,7 @@ export class NecromanceExecutionRules {
       };
     }
     return { family: 'NECROMANCE', rulesetVersion: version, foundationVersion: Foundation.version,
-      foundationDigest: hasNecromanceHeroSkillsLv10To13(version) ? foundationProvenance.digest :
+      foundationDigest: hasNecromanceHeroSkillsLv10To13(version) ? HERO_SKILLS_LV10_TO_13_FOUNDATION_DIGEST :
         hasMonsterVarietyPhase1(version) ? MONSTER_VARIETY_FOUNDATION_DIGEST : LEGACY_FOUNDATION_V1_DIGEST, scalingVersion: Scaler.version,
       abilityVersion: 'NRA-FOUNDATION-1.0.0', eventVersion: hasNecromanceWorldFactions(version) ? version.replace('FACTIONS-', 'FACTIONS-EVENT-') : hasNecromanceEquipmentSystem(version) ? version.replace('EQUIPMENT-', 'EQUIPMENT-EVENT-') : isNecromanceCampaignVersion(version) ? version.replace('ENTRY-', 'ENTRY-EVENT-') : version === NECROMANCE_REGIONAL_VERSION ? 'NB-REGIONAL-AUDIT-EVENT-1.0.0' : isNecromanceSupplyContactVersion(version) ? version.replace('CONTACT-', 'CONTACT-EVENT-') : version === NECROMANCE_WORLD_VERSION ? 'NB-WORLD-EVENT-1.0.0' : version === NECROMANCE_NARRATIVE_VERSION ? 'NB-NARRATIVE-EVENT-1.0.0' : version === NECROMANCE_OPENING_VERSION ? 'NB-OPENING-EVENT-1.0.0' : 'NB-HEADLESS-EVENT-1.0.0',
       rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: foundationSnapshotForVersion(version),

@@ -13,7 +13,7 @@ import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperatio
 import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, initializeNecromanceWorldFactions, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
-import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard, hasReturnedAfterClearingDefinitionArea } from '../narrative/NecromanceOpeningRuntime.js';
+import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard, getDefinitionRegionAreaStatus, hasReturnedAfterClearingDefinitionArea } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
@@ -86,7 +86,19 @@ function shopRebuildUnlocked(s: NecromanceSave, item: NecromanceEquipmentItem) {
   return item.equipmentClass === 'WORN' && isNecromanceShopSlotUnlocked(s, item.slot);
 }
 export function resolveNecromanceUpgradeAreaId(s: NecromanceSave): string {
-  if (s.expedition.siteId === 'B0' && !s.campaign?.active) return 'BASE';
+  if (s.expedition.siteId === 'B0' && !s.campaign?.active) {
+    let areaId = 'BASE';
+    let bonus = NecromanceEquipmentRules.areaMaxPlusBonus(areaId);
+    for (const { region } of getRegisteredRegions()) {
+      for (const area of region.areas) {
+        if (area.equipmentMaxPlusBonus > bonus && getDefinitionRegionAreaStatus(s, region.regionId, area.areaId).available) {
+          areaId = area.areaId;
+          bonus = area.equipmentMaxPlusBonus;
+        }
+      }
+    }
+    return areaId;
+  }
   if (hasOpeningRuntime(s)) {
     const board = getNecromanceOpeningBoard(s);
     if (board?.current !== undefined) return board.areaId;

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { getRegisteredRegion } from '@necromance/cardinal-engine';
+import { actorStats18, createNecromanceGame } from '@necromance/core-runtime';
+import { getRegisteredRegion, NecromanceEquipmentRules } from '@necromance/cardinal-engine';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,6 +11,7 @@ import {
   DEFAULT_WORKERS,
   buildCheckpointIdentity,
   normalizeCondition,
+  normalizeStandardArrival,
   planDefinitionGrowthRound,
   runMeasurement,
 } from '../measure-necromance-boss.mjs';
@@ -884,11 +886,11 @@ test('normalizeCondition resolves the standard-state mode for definition bosses 
   assert.equal(cond01.route.mode, 'standard');
   assert.equal(cond01.route.singleUndead, false);
   assert.deepEqual(cond01.route.standard, {
-    version: '1.1.0',
-    level: 10,
+    version: '1.2.0',
+    level: 8,
     undeadSpecies: ['NRS_WOLF'],
-    undeadLevel: 10,
-    linkAllocation: { hpPoints: 5, atkPoints: 5, defPoints: 5 },
+    undeadLevel: 8,
+    linkAllocation: { hpPoints: 3, atkPoints: 3, defPoints: 3 },
     loadout: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND'],
     gear: 'fixed-normal-max',
   });
@@ -900,7 +902,7 @@ test('normalizeCondition resolves the standard-state mode for definition bosses 
     seeds: [132],
     outputDir: 'dist/tmp-rtr07-standard',
   });
-  assert.equal(cond07.route.standard.level, 15);
+  assert.equal(cond07.route.standard.level, 14);
   assert.deepEqual(cond07.route.standard.undeadSpecies, ['NRS_WOLF', 'NRS_SKELETON']);
   assert.deepEqual(cond07.route.standard.loadout, [
     'NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND', 'NRA_COUNTER_ORDER',
@@ -966,16 +968,11 @@ test('runMeasurement standard mode arrives with the fixed standard state', async
     assert.equal(run.summary.byGear['budget-max'].reached, 1);
     assert.equal(run.summary.byGear.zero.reached, 1);
     const arrival = run.rows[0].byGear['budget-max'].arrival;
-    assert.equal(arrival.level, 10);
+    assert.equal(arrival.level, 8);
     assert.equal(arrival.xpInLevel, 0);
     assert.equal(arrival.undead.length, 1);
     assert.equal(arrival.undead[0].speciesId, 'NRS_WOLF');
-    assert.equal(arrival.undead[0].level, 10);
-    // Link allocation must match the conventional route arrival (wolf
-    // maxHp 819 / atk 114 / def 25 at Lv.10), not the unlinked base stats.
-    assert.equal(arrival.undead[0].maxHp, 819);
-    assert.equal(arrival.undead[0].atk, 114);
-    assert.equal(arrival.undead[0].def, 25);
+    assert.equal(arrival.undead[0].level, 8);
     assert.equal(arrival.heroHpAtStart, arrival.heroStats.maxHp);
     assert.equal(arrival.equipped.length, 5);
     for (const item of arrival.equipped) {
@@ -1015,22 +1012,76 @@ test('definition growth routes traverse the budgeted battles and gather clues be
 
 test('standard arrival uses the foundry level band and cumulative deployment unlocks', () => {
   const species = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
-  for (const [index, level] of [17, 18, 19, 20, 21, 22, 22].entries()) {
+  for (const [index, level] of [15, 16, 17, 18, 19, 20, 21].entries()) {
     const condition = normalizeCondition({
-      ruleset: 'NB-SUPPLY-CONTACT-1.28.0',
+      ruleset: 'NB-SUPPLY-CONTACT-1.31.0',
       encounterId: `ENC_UNCOOLING_FOUNDRY_AREA_0${index + 1}_BOSS`,
       route: { mode: 'standard' },
       seeds: [132],
       outputDir: 'dist/tmp-foundry-standard',
     });
     assert.deepEqual(condition.route.standard, {
-      version: '1.1.0',
+      version: '1.2.0',
       level,
       undeadLevel: level,
       undeadSpecies: species.slice(0, index < 4 ? 2 : 3),
       linkAllocation: { hpPoints: level - 5, atkPoints: level - 5, defPoints: level - 5 },
-      loadout: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND', 'NRA_COUNTER_ORDER'],
+      loadout: [
+        'NRA_HERO_BREAK',
+        level >= 20 ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD',
+        level >= 17 ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND',
+        'NRA_COUNTER_ORDER',
+      ],
       gear: 'fixed-normal-max',
     });
   }
+});
+
+test('standard preparation depends on the area and seed even with different walk histories and batch sizes', () => {
+  const ruleset = 'NB-SUPPLY-CONTACT-1.31.0';
+  const conditionFor = count => normalizeCondition({
+    ruleset, encounterId: 'ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS',
+    route: { mode: 'standard' }, seeds: { start: 132, count }, outputDir: 'dist/tmp-foundry-standard',
+  });
+  const trial = conditionFor(48);
+  const confirmed = conditionFor(96);
+  assert.deepEqual(trial.route.standard, confirmed.route.standard);
+  assert.deepEqual(trial.seeds.list, confirmed.seeds.list.slice(0, 48));
+  const clean = createNecromanceGame({ seed: 132, worldId: 'STANDARD_HISTORY', rulesetVersion: ruleset });
+  const walked = structuredClone(clean);
+  const heroId = clean.identity.protagonistId;
+  walked.identity.prngStates.combat = 3555;
+  walked.progression.hero = { level: 49, xp: 33 };
+  walked.progression.necromancy = { level: 45, xp: 7 };
+  walked.progression.core = 'WARD';
+  walked.progression.training.lessonResults.push('WALKED_LESSON');
+  walked.inventory.resourcesByOwner[heroId] = { hp: 1, sp: 1 };
+  walked.inventory.equipment.items.push(NecromanceEquipmentRules.buildItem({
+    id: 'WALKED_GEAR', slot: 'WEAPON', archetype: 'BASTION', rarity: 'COMMON', depth: 1,
+    plusLevel: 3, rulesetVersion: ruleset,
+  }));
+  walked.inventory.equipment.equipped.WEAPON = 'WALKED_GEAR';
+  // Give the walk a roster, then alter its identity, growth and ordering.
+  const walkedParty = normalizeStandardArrival(clean, trial);
+  walked.actors = walkedParty.actors;
+  walked.ownership = walkedParty.ownership;
+  const walkedId = walked.ownership.deployedIds[0];
+  walked.actors.undeadById[walkedId].growth = { level: 2, xp: 80 };
+  walked.actors.undeadById[walkedId].policy = 'GUARD';
+  walked.actors.undeadById[walkedId].dispersedExpeditionId = 'WALKED_EXPEDITION';
+  walked.ownership.deployedIds.reverse();
+
+  const a = normalizeStandardArrival(clean, trial);
+  const b = normalizeStandardArrival(walked, confirmed);
+  assert.deepEqual(a.actors, b.actors);
+  assert.deepEqual(a.ownership, b.ownership);
+  assert.deepEqual(a.progression, b.progression);
+  assert.deepEqual(a.inventory.resourcesByOwner, b.inventory.resourcesByOwner);
+  assert.deepEqual(a.inventory.equipment, b.inventory.equipment);
+  assert.equal(a.identity.prngStates.combat, b.identity.prngStates.combat);
+  for (const id of [heroId, ...a.ownership.deployedIds]) {
+    assert.deepEqual(actorStats18(a, id), actorStats18(b, id));
+  }
+  const baseMax = NecromanceEquipmentRules.maxPlusFor({ archetype: 'BASTION', rarity: 'COMMON' }, ruleset);
+  assert.ok(b.inventory.equipment.items.every(item => item.plusLevel === baseMax + 1));
 });

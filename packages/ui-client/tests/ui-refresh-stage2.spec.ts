@@ -223,6 +223,24 @@ test('all 7 screens and key states enforce current rules and exclude forbidden s
   expect(skillsLv15Html).toContain('凱旋の号令');
 });
 
+test('foundry skills render with their names and icons only in the enabled edition', () => {
+  for (const [rulesetVersion, enabled] of [
+    ['NB-EQUIPMENT-1.23.0', false],
+    ['NB-EQUIPMENT-1.24.0', true],
+  ] as const) {
+    const save = createNecromanceGame({ worldId: 'FOUNDRY_UI', seed: 42, rulesetVersion });
+    save.progression.hero.level = 20;
+    const html = openingView(save, 'prep', { prepCategory: 'training' }, '').html;
+    for (const [id, name] of [
+      ['NRA_FOUNDRY_WEDGE', '鋳止めの重楔'],
+      ['NRA_FOUNDRY_AEGIS', '炉守りの鉄壁'],
+    ]) {
+      expect(html.includes(name)).toBe(enabled);
+      expect(html.includes(`data-skill-icon="${id}"`)).toBe(enabled);
+    }
+  }
+});
+
 test('new save primary flow, all 7 screens interaction, and state coverage at 390x844 and 320x568', async ({ page }, info) => {
   test.setTimeout(120000);
   const errors: string[] = [];

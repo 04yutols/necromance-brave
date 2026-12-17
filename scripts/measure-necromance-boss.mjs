@@ -81,8 +81,11 @@ import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION,
   NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
   NecromanceEquipmentRules,
+  necromanceEquipmentTuning,
   NecromanceExecutionRules,
   NecromanceRules,
+  SeededPRNG,
+  SyllableNameGenerator,
   canonicalJson,
   getRegisteredRegions,
   getRegisteredRegion,
@@ -143,14 +146,12 @@ export const SUPPORTED_ZERO_GEAR_MODES = ['paired', 'route'];
 export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
 export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
 
-// Standard-state measurement walks the real route at the target region's
-// level cap, then normalizes the captured party to target level + 1 (capped),
-// cumulative deployment unlocks, fixed-normal-max gear and full HP/SP.
-// Keep the established standard-state schema/version for reusable RTR checkpoints.
-export const STANDARD_STATE_VERSION = '1.1.0';
+// The walk establishes arrival. Each measurement then builds a fixed party
+// at the target area's entry level.
+export const STANDARD_STATE_VERSION = '1.2.0';
 const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
 const LEGACY_STANDARD_WALK_LEVEL = 15;
-const REGIONAL_STANDARD_ARRIVAL_VERSION = '1.8.0';
+const STANDARD_ARRIVAL_VERSION = '1.9.0';
 
 // Definition-driven region areas (region definition files) are appended after the
 // Fallen Capital areas A-G, in registry order. The measurement route therefore
@@ -520,15 +521,9 @@ function parseSeeds(rawSeeds) {
   throw new Error('seeds must be an object { "start": <int>, "count": <int> } or a non-empty array of integers.');
 }
 
-// Fixed standard arrival state for a definition-region boss (see
-// STANDARD_STATE_VERSION note above). The skill loadout keeps the existing
-// measurement standard (break / guard / bind) and fills the fourth slot with
-// the late hero skills once learned: counter order from Lv.10, triumph order
-// from Lv.13. The measurement policies only drive break/bind/guard, so the
-// fourth slot documents the intended loadout without changing policy play.
 export function standardStateFor(bossSpec, rulesetVersion) {
   const { region, skeleton } = getRegisteredRegionArea(bossSpec.areaId);
-  const level = Math.min(region.levelBand.levelCap, skeleton.targetLevel + 1);
+  const level = skeleton.entryLevel;
   let slots = openingBalanceRustedTriumphalRoadStage1Definition.deployment.maxUndead;
   for (let prior = region; prior; prior = getRegisteredRegion(prior.unlock.requiresRegionClear)?.region) {
     for (const unlock of prior.deploymentUnlocks) {
@@ -541,8 +536,9 @@ export function standardStateFor(bossSpec, rulesetVersion) {
   }
   const undeadSpecies = STANDARD_UNDEAD_SPECIES.slice(0, slots);
   const equippable = new Set(necromanceEquippableAbilitiesForLevel(level, rulesetVersion));
-  const loadout = ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND']
-    .filter(id => equippable.has(id));
+  const guard = equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
+  const bind = equippable.has('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
+  const loadout = ['NRA_HERO_BREAK', guard, bind].filter(id => equippable.has(id));
   for (const id of ['NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
     if (equippable.has(id) && loadout.length < necromanceSkillSlotLimit(level)) loadout.push(id);
   }
@@ -922,13 +918,8 @@ export function normalizeCondition(raw, cliOptions = {}) {
   };
 }
 
-function arrivalVersionFor(mode, areaId, standardState) {
-  // Preserve checkpoint keys for legacy-equivalent walks.
-  if (mode === 'standard' && (
-    getRegisteredRegionArea(areaId)?.region.levelBand.levelCap !== LEGACY_STANDARD_WALK_LEVEL ||
-    standardState?.undeadSpecies.length > 2
-  )) return REGIONAL_STANDARD_ARRIVAL_VERSION;
-  return ARRIVAL_CONSTRUCTION_VERSION;
+function arrivalVersionFor(mode) {
+  return mode === 'standard' ? STANDARD_ARRIVAL_VERSION : ARRIVAL_CONSTRUCTION_VERSION;
 }
 
 export function buildCheckpointIdentity({
@@ -963,7 +954,7 @@ export function buildCheckpointIdentity({
   const identity = {
     schemaVersion: MEASURE_CLI_SCHEMA_VERSION,
     arrivalConstructionVersion: arrivalConstructionVersion ??
-      arrivalVersionFor(arrivalMode, spec.areaId, standardState),
+      arrivalVersionFor(arrivalMode),
     rulesetVersion: bindings.rulesetVersion,
     equipmentVersion: bindings.equipmentVersion,
     balanceVersion: bindings.balanceVersion,
@@ -1098,55 +1089,57 @@ class StandardOpeningBalanceRun extends OpeningBalanceRun {
   }
 }
 
-// Rewrite a captured arrival save into the fixed standard state. Only the
-// party side is normalized; board position, unlock history, and the entry
-// command stay exactly as walked, so the boss battle starts through the
-// normal runtime path.
-function normalizeStandardArrival(before, condition) {
+// Retain the board and route evidence needed by the real boss entry command.
+export function normalizeStandardArrival(before, condition) {
   const standard = condition.route.standard;
-  let s = structuredClone(before);
+  const s = structuredClone(before);
+  const heroId = s.identity.protagonistId;
+  s.identity.prngStates.combat = s.identity.seed;
   s.progression.hero = { level: standard.level, xp: 0 };
   s.progression.necromancy = { level: standard.level, xp: 0 };
+  s.progression.core = 'DOMINION';
   s.progression.linkAllocation = { ...standard.linkAllocation };
-  const deployed = s.ownership.deployedIds.slice(0, standard.undeadSpecies.length);
-  const supplementRoster = arrivalVersionFor('standard', condition.target.areaId, standard) ===
-    REGIONAL_STANDARD_ARRIVAL_VERSION;
-  if (supplementRoster && deployed.length < standard.undeadSpecies.length) {
-    for (const id of s.ownership.ownedIds) {
-      if (deployed.length === standard.undeadSpecies.length) break;
-      if (!deployed.includes(id)) deployed.push(id);
-    }
-    while (deployed.length < standard.undeadSpecies.length && deployed.length > 0) {
-      const individualId = `N_standard_${sha256(canonicalJson([s.worldId, condition.target.areaId, deployed.length])).slice(0, 32)}`;
-      s.actors.undeadById[individualId] = { ...structuredClone(s.actors.undeadById[deployed[0]]), individualId };
-      s.ownership.ownedIds.push(individualId);
-      deployed.push(individualId);
-    }
-  }
-  if (deployed.length < standard.undeadSpecies.length) {
-    throw new Error(
-      `Standard state needs ${standard.undeadSpecies.length} deployed undead, arrival has ${deployed.length}`,
-    );
-  }
-  deployed.forEach((id, index) => {
-    const undead = s.actors.undeadById[id];
-    const speciesId = standard.undeadSpecies[index];
-    undead.origin = { ...undead.origin, speciesId };
-    undead.growth = { level: standard.undeadLevel, xp: 0 };
-    undead.policy = 'ASSAULT';
-    undead.tactics = necromanceTacticPreset(SPECIES_ABILITY_BY_ID.get(speciesId));
-    undead.dispersedExpeditionId = null;
-    if (supplementRoster) {
-      // Gear replacement reads the resource record before the final refill.
-      s.inventory.resourcesByOwner[id] ??= { hp: 0, sp: 0 };
-    }
+  if (s.progression.formLearning !== undefined) s.progression.formLearning = null;
+  s.progression.training = { learned: [], lessonResults: [], loadout: { skills: [...standard.loadout] } };
+
+  const undeadById = {};
+  const deployedIds = standard.undeadSpecies.map((speciesId, index) => {
+    const key = sha256(canonicalJson([s.worldId, condition.target.areaId, index])).slice(0, 24);
+    const individualId = `N_standard_${key}`;
+    undeadById[individualId] = {
+      individualId,
+      coreId: `N_standard_core_${key}`,
+      name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(parseInt(key.slice(0, 8), 16))),
+      origin: {
+        kind: 'ECOLOGICAL_MONSTER', speciesId,
+        encounterId: `N_standard_encounter_${key}`, bodyId: `N_standard_body_${key}`,
+        opportunityId: `N_standard_opportunity_${key}`, victoryResultId: `N_standard_victory_${key}`,
+      },
+      growth: { level: standard.undeadLevel, xp: 0 },
+      policy: 'ASSAULT', favorite: false, dispersedExpeditionId: null,
+      tactics: necromanceTacticPreset(SPECIES_ABILITY_BY_ID.get(speciesId)),
+    };
+    return individualId;
   });
-  s.ownership.deployedIds = deployed;
-  if (s.progression.training) {
-    s.progression.training.loadout = { skills: [...standard.loadout] };
-  }
-  s = applyFixedNormalMaxGear(s, condition);
-  for (const id of [s.identity.protagonistId, ...deployed]) {
+  s.actors = { undeadById, releasedIds: [] };
+  s.ownership = { ownedIds: [...deployedIds], deployedIds, opportunities: [] };
+  const partyIds = [heroId, ...deployedIds];
+  const depth = getRegisteredRegionArea(condition.target.areaId).region.depth;
+  const items = fixedNormalMaxItems(s, depth, condition.target.areaId);
+  const equipped = Object.fromEntries(items.map(item => [item.slot, item.id]));
+  s.inventory.equipment = {
+    items,
+    equipped,
+    lottery: {
+      unlockedDepth: depth,
+      cachedBaseUniqueRate: Math.min(necromanceEquipmentTuning.maxBaseUniqueRate,
+        (Math.floor(depth / 10) + 1) * necromanceEquipmentTuning.baseUniqueRatePerMilestone),
+      uniquePityPoints: 0,
+    },
+  };
+  s.inventory.weapon = { id: equipped.WEAPON, depth };
+  s.inventory.resourcesByOwner = {};
+  for (const id of partyIds) {
     const stats = actorStats(s, id);
     s.inventory.resourcesByOwner[id] = { hp: stats.maxHp, sp: stats.maxSp };
   }
@@ -1689,9 +1682,6 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
     if (!captured) {
       throw new Error(`Route completed without capturing boss checkpoint ${condition.encounterId}`);
     }
-    if (standardMode) {
-      captured = { before: normalizeStandardArrival(captured.before, condition), entry: captured.entry };
-    }
     if (enabled) {
       writeCheckpoint(dir, targetDesc, seed, captured);
       checkpointStats.written++;
@@ -1762,26 +1752,26 @@ function applyReplacedLoadout(before, buildItems) {
   return s;
 }
 
+function fixedNormalMaxItems(s, depth, areaId) {
+  const rulesetVersion = s.rules.rulesetVersion;
+  const plusLevel = NecromanceEquipmentRules.maxPlusFor(
+    { archetype: 'BASTION', rarity: 'COMMON' }, rulesetVersion, areaId,
+  );
+  return NECROMANCE_EQUIPMENT_SLOTS.map(slot => NecromanceEquipmentRules.buildItem({
+    id: `N_equip_${sha256(canonicalJson([s.worldId, 'FIXED_NORMAL_MAX', slot, depth, plusLevel])).slice(0, 24)}`,
+    slot,
+    archetype: 'BASTION',
+    rarity: 'COMMON',
+    depth,
+    plusLevel,
+    equipmentClass: 'SHOP',
+    rulesetVersion,
+    areaId,
+  }));
+}
+
 function applyFixedNormalMaxGear(before, condition) {
-  const areaId = condition.target.areaId;
-  return applyReplacedLoadout(before, (s, depth) => {
-    const plusLevel = NecromanceEquipmentRules.maxPlusFor(
-      { archetype: 'BASTION', rarity: 'COMMON' },
-      s.rules.rulesetVersion,
-      areaId,
-    );
-    return NECROMANCE_EQUIPMENT_SLOTS.map(slot => NecromanceEquipmentRules.buildItem({
-      id: `N_equip_${sha256(canonicalJson([s.worldId, 'FIXED_NORMAL_MAX', slot, depth, plusLevel])).slice(0, 24)}`,
-      slot,
-      archetype: 'BASTION',
-      rarity: 'COMMON',
-      depth,
-      plusLevel,
-      equipmentClass: 'SHOP',
-      rulesetVersion: s.rules.rulesetVersion,
-      areaId,
-    }));
-  });
+  return applyReplacedLoadout(before, (s, depth) => fixedNormalMaxItems(s, depth, condition.target.areaId));
 }
 
 function applyPassiveRefGear(before, condition) {
@@ -1933,13 +1923,16 @@ function withBossStatOverrides(condition, fn) {
 }
 
 function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
+  const before = condition.route.mode === 'standard'
+    ? normalizeStandardArrival(checkpoint.before, condition)
+    : checkpoint.before;
   const preparedBefore = gear === 'zero' && condition.route.zeroGearMode === 'paired'
-    ? applyZeroGear(checkpoint.before)
-    : gear === 'fixed-normal-max'
-      ? applyFixedNormalMaxGear(checkpoint.before, condition)
+    ? applyZeroGear(before)
+    : gear === 'fixed-normal-max' && condition.route.mode !== 'standard'
+      ? applyFixedNormalMaxGear(before, condition)
       : gear === 'passive-ref'
-        ? applyPassiveRefGear(checkpoint.before, condition)
-        : checkpoint.before;
+        ? applyPassiveRefGear(before, condition)
+        : before;
 
   return withBossOverrides(condition, () => {
     const bossStart = applyNecromanceCommand(preparedBefore, checkpoint.entry).save;
@@ -2192,7 +2185,7 @@ function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs
 
   return {
     schemaVersion: MEASURE_CLI_SCHEMA_VERSION,
-    arrivalConstructionVersion: arrivalVersionFor(condition.route.mode, condition.target.areaId, condition.route.standard),
+    arrivalConstructionVersion: arrivalVersionFor(condition.route.mode),
     tool: 'scripts/measure-necromance-boss.mjs',
     version: bindings,
     target: condition.target,
@@ -2332,9 +2325,9 @@ Definition-region bosses (e.g. ENC_RTR01_BOSS..ENC_RTR04_BOSS) require "ruleset"
 "rtr-area01-tuning" (measured Area 01 boss values), or "rtr-full-region" (Areas 01-07); the route then
 walks areas A-G (clearing the Fallen Capital) and the definition areas in registry order.
 With "route": { "mode": "standard" } (definition-region bosses only), the walk uses a boosted
-party so every seed arrives, and the arrival state is normalized to the fixed standard state
-(hero level = targetLevel + 1 capped at 15, budget-max gear, wolf + skeleton undead at hero
-level, standard skill loadout, full HP/SP) before the boss battle.
+party to establish arrival. Before battle, it builds a fixed party at the area entry level
+with the unlocked number of undead, fully enhanced common gear, a level-appropriate skill
+loadout, full HP/SP and a fresh combat RNG initialized from the trial seed.
 
 Example condition.json:
 {

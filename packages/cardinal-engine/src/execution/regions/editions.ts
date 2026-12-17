@@ -5,6 +5,7 @@ export const regionBossBpsFields = ['bossHpBps', 'bossAttackBps', 'bossDefBps'] 
 type Edition = {
   readonly regionId: string;
   readonly areaIds: readonly string[];
+  readonly heroSkillsLv17To20?: boolean;
   readonly questIds?: readonly string[];
   readonly bossBalance?: Readonly<Record<string, Partial<Record<(typeof regionBossBpsFields)[number], number>>>>;
   readonly balanceVersion: string;

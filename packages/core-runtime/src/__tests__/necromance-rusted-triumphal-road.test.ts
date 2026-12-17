@@ -58,6 +58,7 @@ import {
   getNecromanceInnerOssuaryStatus,
   openingEncounterCombatRules,
   openingShopCappedRebuildCost,
+  resolveNecromanceUpgradeAreaId,
   projectNecromanceResults,
   projectNecromanceWorld,
 } from '../index.js';
@@ -1270,6 +1271,7 @@ test('the third slot requires a foundry area 04 clear, base return and edition v
   for (const [rulesetVersion, expectedFinalLimit] of [
     [NECROMANCE_OPENING_BOSS_BREAK_VERSION, 2],
     ['NB-SUPPLY-CONTACT-1.28.0', 3],
+    ['NB-SUPPLY-CONTACT-1.31.0', 3],
   ] as const) {
     const save = createNecromanceGame({ seed: 132, worldId: 'FOUNDRY_DEPLOYMENT', rulesetVersion });
     const append = (kind: string, payload: Record<string, unknown>) => {
@@ -1286,4 +1288,76 @@ test('the third slot requires a foundry area 04 clear, base return and edition v
     append('ROUTE_REACHED', { destinationId: 'B0' });
     assert.equal(necromanceDeploymentLimit(save), expectedFinalLimit);
   }
+});
+
+test('foundry skills survive the edition upgrade path and use the existing CTB effects', () => {
+  const parent = 'NB-SUPPLY-CONTACT-1.30.0';
+  const version = 'NB-CAMPAIGN-ENTRY-1.35.0';
+  const wedge = 'NRA_FOUNDRY_WEDGE', aegis = 'NRA_FOUNDRY_AEGIS';
+  const r = clearCollapsedRoadAndReturn(parent, 'FOUNDRY_SKILLS');
+  const prepare = (skills: string[]) => r.send({ kind: 'PREPARE_TACTICS', loadout: { skills }, policies: {} });
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+  const oldSave = r.s;
+  r.s = boostHeroForTest(oldSave, 22);
+  assert.throws(() => prepare([wedge, aegis]), /NOT_LEARNED|UNKNOWN_ABILITY/);
+  r.s = oldSave;
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: version });
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+
+  r.s = boostHeroForTest(grantFallenCapitalClear(r.s), 16);
+  assert.throws(() => prepare([wedge]), /NOT_LEARNED/);
+  r.s = boostHeroForTest(r.s, 17);
+  prepare([wedge]);
+  assert.throws(() => prepare([aegis]), /NOT_LEARNED/);
+  r.s = boostHeroForTest(r.s, 20);
+  prepare([wedge, aegis]);
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_milepost' });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_vanguard' });
+  const advanceToHero = () => {
+    while (r.s.combat?.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+  };
+  advanceToHero();
+  const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+  r.send({ kind: 'ACT_TACTICAL', abilityId: wedge, targetId: enemy.id, directive: null, policyChanges: {} });
+  assert.equal(r.s.combat!.control!.binding?.targetId, enemy.id);
+  advanceToHero();
+  if (r.s.combat?.phase !== 'WAITING_INPUT') {
+    r.winCombat();
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_banner_post' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'rtr01_armored_lane' });
+    advanceToHero();
+  }
+  const heroId = r.s.identity.protagonistId;
+  r.send({ kind: 'ACT_TACTICAL', abilityId: aegis, targetId: heroId, directive: null, policyChanges: {} });
+  assert.ok(r.s.combat!.control!.effects.some(effect =>
+    effect.kind === 'GUARD' && effect.sourceAbilityId === aegis && effect.targetId === heroId && effect.power > 0,
+  ));
+});
+
+test('the foundry area 05 unlock extends the forge cap by one in base', () => {
+  const rulesetVersion = 'NB-EQUIPMENT-1.24.0';
+  const r = clearCollapsedRoadAndReturn('NB-SUPPLY-CONTACT-1.31.0', 'FOUNDRY_FORGE');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
+  const clears = grantFallenCapitalClear(r.s).progression.regionClears!;
+  r.s.progression.regionClears = { NR_RUSTED_TRIUMPHAL_ROAD: {
+    ...clears.NR_FALLEN_CAPITAL, regionId: 'NR_RUSTED_TRIUMPHAL_ROAD', areaId: 'RTR_TRIUMPHAL_GATE',
+  }};
+  r.s.inventory.wallet = { col: 1000000, researchRemnants: 1000000 };
+  const itemId = r.s.inventory.equipment!.equipped.WEAPON;
+  const item = r.s.inventory.equipment!.items.find(entry => entry.id === itemId)!;
+  const baseCap = NecromanceEquipmentRules.maxPlusFor(item, rulesetVersion, 'BASE');
+  for (let i = 0; i < baseCap; i++) r.send({ kind: 'UPGRADE_ITEM', itemId });
+  const append = (kind: string, payload: Record<string, unknown>) => {
+    const seq = r.s.events.nextSeq++;
+    r.s.events.outbox.push({ eventId: `FIXTURE_${seq}`, seq, causeCommandId: 'FIXTURE', kind, payload, encounterCount: null });
+  };
+  append('OPENING_AREA_CLEARED', { areaId: 'UNCOOLING_FOUNDRY_AREA_04' });
+  assert.equal(resolveNecromanceUpgradeAreaId(r.s), 'BASE');
+  assert.throws(() => r.send({ kind: 'UPGRADE_ITEM', itemId }), /EQUIPMENT_MAX_PLUS/);
+  append('ROUTE_REACHED', { destinationId: 'B0' });
+  assert.equal(resolveNecromanceUpgradeAreaId(r.s), 'UNCOOLING_FOUNDRY_AREA_05');
+  r.send({ kind: 'UPGRADE_ITEM', itemId });
+  assert.equal(r.s.inventory.equipment!.items.find(entry => entry.id === itemId)!.plusLevel, baseCap + 1);
+  assert.throws(() => r.send({ kind: 'UPGRADE_ITEM', itemId }), /EQUIPMENT_MAX_PLUS/);
 });

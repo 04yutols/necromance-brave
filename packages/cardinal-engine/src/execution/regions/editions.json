@@ -97,6 +97,22 @@
         "NBQ_UF05_SIDEPATH_1",
         "NBQ_UF06_ELITE_HUNT_1"
       ]
+    },
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.17.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.31.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.35.0",
+        "equipment": "NB-EQUIPMENT-1.24.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.30.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.34.0",
+        "equipment": "NB-EQUIPMENT-1.23.0"
+      },
+      "heroSkillsLv17To20": true
     }
   ]
 }
