@@ -219,7 +219,7 @@ test('all 7 screens and key states enforce current rules and exclude forbidden s
   expect(skillsLv15Html).not.toContain('data-skill-slot-locked="true"');
   expect(skillsLv15Html).toContain('data-next-skill-level="17"');
   expect(skillsLv15Html).toContain('鋳止めの重楔');
-  expect(skillsLv15Html).toContain('data-level-cap-reached="15"');
+  expect(skillsLv15Html).not.toContain('data-level-cap-reached');
   expect(skillsLv15Html).toContain('号令返し');
   expect(skillsLv15Html).toContain('凱旋の号令');
 });

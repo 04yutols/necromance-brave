@@ -123,7 +123,7 @@ function buildEquipmentUnlockedSave(seed = 42): NecromanceSave {
   const cleared = buildCanonicalClearedRoadSave(seed);
   // Latest-version saves unlock equipment through the campaign migration on
   // clearing the road; only older lineages need the explicit upgrade step.
-  if (cleared.inventory.equipment) return cleared;
+  if (cleared.inventory.equipment && cleared.rules.rulesetVersion.startsWith('NB-EQUIPMENT-')) return cleared;
   return applyOp(cleared, {
     kind: 'UPGRADE_EXECUTION',
     rulesetVersion: 'NB-EQUIPMENT-1.26.0',
