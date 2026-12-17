@@ -113,6 +113,50 @@
         "equipment": "NB-EQUIPMENT-1.23.0"
       },
       "heroSkillsLv17To20": true
+    },
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.18.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.32.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.36.0",
+        "equipment": "NB-EQUIPMENT-1.25.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.31.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.35.0",
+        "equipment": "NB-EQUIPMENT-1.24.0"
+      },
+      "bossBalance": {
+        "ENC_UNCOOLING_FOUNDRY_AREA_01_BOSS": {
+          "bossAttackBps": 44000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_02_BOSS": {
+          "bossAttackBps": 54000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_05_BOSS": {
+          "bossAttackBps": 105000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS": {
+          "bossAttackBps": 90000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS": {
+          "bossAttackBps": 102000
+        },
+        "ENC_UF02_QUEST_ELITE": {
+          "bossHpBps": 525000,
+          "bossAttackBps": 63000
+        },
+        "ENC_UF04_QUEST_ELITE": {
+          "bossHpBps": 525000,
+          "bossAttackBps": 66000
+        },
+        "ENC_UF06_QUEST_ELITE": {
+          "bossHpBps": 770000,
+          "bossAttackBps": 82500
+        }
+      }
     }
   ]
 }

@@ -198,7 +198,7 @@ test('boss break pure rules and presentation helpers match design constants', ()
 });
 
 test('boss break version registry, capabilities, upgrade chain, and boss-only combat rules', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.31.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.32.0');
   assert.equal(hasNecromanceBossBreak(NECROMANCE_OPENING_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION), true);

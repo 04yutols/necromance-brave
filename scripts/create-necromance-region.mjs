@@ -424,21 +424,25 @@ function planBossBalance(engine, entry, parents, values) {
   const planned = {};
   for (const path of paths) {
     const [encounterId, bps] = planBossBalanceOne(engine, entry, parents, path);
-    if (Object.hasOwn(planned, encounterId)) throw new Error(`Duplicate boss measurement: ${encounterId}`);
+    if (Object.hasOwn(planned, encounterId)) throw new Error(`Duplicate encounter measurement: ${encounterId}`);
     planned[encounterId] = bps;
   }
-  return planned;
+  const changes = Object.fromEntries(Object.entries(planned).filter(([, bps]) => Object.keys(bps).length));
+  if (!Object.keys(changes).length) throw new Error('Measurements contain no new HP, attack or defense overrides');
+  return changes;
 }
 
 function planBossBalanceOne(engine, entry, parents, path) {
   const summary = JSON.parse(readFileSync(resolve(path), 'utf8'));
   const { target, tuning, version } = summary;
   const area = entry.areasById[target?.areaId];
+  const quest = target && engine.getRegisteredQuestByEncounter(target.encounterId, parents.supply)?.quest;
+  const isBoss = area?.boss.encounterId === target?.encounterId && area?.bossTileId === target?.tile;
+  const isEliteQuest = quest?.kind === 'ELITE_HUNT' && quest.areaId === area?.areaId && quest.tileId === target.tile;
   if (!/^scripts\/measure-necromance-boss\.mjs( \(merged from \d+ shards\))?$/.test(summary.tool ?? '') ||
       summary.schemaVersion !== '1.0.0' ||
-      !area || area.boss.encounterId !== target.encounterId || area.boardVersion !== target.boardVersion ||
-      area.bossTileId !== target.tile || !engine.enabledDefinitionAreaIdsForVersion(parents.supply).has(area.areaId)) {
-    throw new Error('Expected a measurement summary for a visible boss and its current board in this region');
+      !area || (!isBoss && !isEliteQuest) || area.boardVersion !== target.boardVersion || !engine.enabledDefinitionAreaIdsForVersion(parents.supply).has(area.areaId)) {
+    throw new Error('Expected a measurement summary for a visible boss or enabled elite quest and its current board in this region');
   }
   const current = engine.openingBalanceForRegionEdition(parents.supply) ?? engine.openingBalanceBossBreakDefinition;
   for (const [family, versionKey, digestKey] of [
@@ -455,6 +459,12 @@ function planBossBalanceOne(engine, entry, parents, path) {
       summary.cells.some(cell => !(cell.reached > 0) || cell.errors !== 0)) {
     throw new Error('Expected a completed measurement against the current balance version');
   }
+  const questCombat = isEliteQuest ? quest.encounter.combat : undefined;
+  const defaults = questCombat && {
+    bossHpBps: questCombat.hpBps ?? 10000,
+    bossAttackBps: questCombat.attackBps ?? 10000,
+    bossDefBps: 10000,
+  };
   const bps = {};
   for (const [field, value] of Object.entries(tuning?.overrides ?? {})) {
     if (value === null) continue;
@@ -462,9 +472,15 @@ function planBossBalanceOne(engine, entry, parents, path) {
         tuning.effectiveBps?.[field] !== value) {
       throw new Error(`Unsupported or invalid measured override: ${field}`);
     }
-    if (current[field][target.encounterId] !== value) bps[field] = value;
   }
-  if (!Object.keys(bps).length) throw new Error('Measurement has no new HP, attack or defense overrides');
+  for (const field of engine.regionBossBpsFields) {
+    const production = current[field][target.encounterId] ?? defaults?.[field] ?? null;
+    const effective = tuning?.overrides?.[field] ?? production;
+    if (tuning?.productionBps?.[field] !== production || tuning?.effectiveBps?.[field] !== effective) {
+      throw new Error(`Measurement does not match current encounter tuning: ${target.encounterId} ${field}`);
+    }
+    if (effective !== production) bps[field] = effective;
+  }
   return [target.encounterId, bps];
 }
 

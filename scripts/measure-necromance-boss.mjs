@@ -845,8 +845,8 @@ export function normalizeCondition(raw, cliOptions = {}) {
     : CANONICAL_ELITE_COMBAT[encounterId]);
   const productionBps = canonicalElite
     ? {
-        bossHpBps: canonicalElite.hpBps,
-        bossAttackBps: canonicalElite.attackBps,
+        bossHpBps: (questCombat ? productionBalance.bossHpBps[encounterId] : undefined) ?? canonicalElite.hpBps,
+        bossAttackBps: (questCombat ? productionBalance.bossAttackBps[encounterId] : undefined) ?? canonicalElite.attackBps,
         bossDefBps: stage1Elite?.finalDefBps ?? productionBalance.bossDefBps[encounterId] ?? 10000,
       }
     : {
@@ -1855,12 +1855,6 @@ function withBossStatOverrides(condition, fn) {
     }
   }
   const eliteSpec = ELITE_SPEC_BY_ENCOUNTER.get(encounterId);
-  // Definition quests carry combat multipliers in the quest definition
-  // itself; the balance boss tables would stack as final multipliers on
-  // top of them, so overrides rewrite the definition values directly.
-  const questCombat = DEFINITION_QUEST_SPEC_BY_ENCOUNTER.get(encounterId)?.quest.encounter?.combat;
-  const prevQuestHp = questCombat?.hpBps;
-  const prevQuestAtk = questCombat?.attackBps;
   const prevEliteHp = eliteSpec ? eliteSpec.combatRules.hpBps : undefined;
   const prevEliteAtk = eliteSpec ? eliteSpec.combatRules.attackBps : undefined;
 
@@ -1878,10 +1872,7 @@ function withBossStatOverrides(condition, fn) {
   const previousGuard = runtimeGuards[encounterId];
 
   try {
-    if (questCombat) {
-      if (overrides.bossHpBps !== null) questCombat.hpBps = overrides.bossHpBps;
-      if (overrides.bossAttackBps !== null) questCombat.attackBps = overrides.bossAttackBps;
-    } else if (eliteSpec) {
+    if (eliteSpec) {
       if (overrides.bossHpBps !== null) {
         eliteSpec.combatRules.hpBps = overrides.bossHpBps;
       }
@@ -1902,10 +1893,6 @@ function withBossStatOverrides(condition, fn) {
     if (applyGuard) runtimeGuards[encounterId] = { ...effectiveGuard };
     return fn();
   } finally {
-    if (questCombat) {
-      questCombat.hpBps = prevQuestHp;
-      questCombat.attackBps = prevQuestAtk;
-    }
     if (eliteSpec) {
       eliteSpec.combatRules.hpBps = prevEliteHp;
       eliteSpec.combatRules.attackBps = prevEliteAtk;

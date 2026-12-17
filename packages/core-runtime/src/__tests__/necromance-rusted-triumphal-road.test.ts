@@ -239,12 +239,12 @@ function refillTestPartyResources(save: NecromanceSave) {
 }
 
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.31.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.32.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.35.0');
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.36.0');
   // Same edition equipment unlock as the UI.
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.24.0' });
-  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.24.0');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.25.0' });
+  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.25.0');
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -1359,4 +1359,23 @@ test('the foundry area 05 unlock extends the forge cap by one in base', () => {
   r.send({ kind: 'UPGRADE_ITEM', itemId });
   assert.equal(r.s.inventory.equipment!.items.find(entry => entry.id === itemId)!.plusLevel, baseCap + 1);
   assert.throws(() => r.send({ kind: 'UPGRADE_ITEM', itemId }), /EQUIPMENT_MAX_PLUS/);
+});
+
+test('normal start applies foundry elite quest tuning only in the new edition', () => {
+  const current = createNecromanceGame({ worldId: 'FOUNDRY_TUNING', seed: 7, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  const previous = createNecromanceGame({
+    worldId: 'FOUNDRY_TUNING', seed: 7, rulesetVersion: 'NB-SUPPLY-CONTACT-1.31.0',
+  });
+  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.32.0');
+  for (const [id, hpBps, attackBps] of [
+    ['ENC_UF02_QUEST_ELITE', 525000, 63000],
+    ['ENC_UF04_QUEST_ELITE', 525000, 66000],
+    ['ENC_UF06_QUEST_ELITE', 770000, 82500],
+  ] as const) {
+    const oldTuning = openingEncounterCombatRules(previous, id)!;
+    const newTuning = openingEncounterCombatRules(current, id)!;
+    assert.equal(oldTuning.hpBps, 280000);
+    assert.equal(oldTuning.attackBps, 44000);
+    assert.deepEqual(newTuning, { ...oldTuning, hpBps, attackBps });
+  }
 });

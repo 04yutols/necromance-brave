@@ -7,7 +7,7 @@ type Edition = {
   readonly areaIds: readonly string[];
   readonly heroSkillsLv17To20?: boolean;
   readonly questIds?: readonly string[];
-  readonly bossBalance?: Readonly<Record<string, Partial<Record<(typeof regionBossBpsFields)[number], number>>>>;
+  readonly bossBalance?: Readonly<Partial<Record<string, Partial<Record<(typeof regionBossBpsFields)[number], number>>>>>;
   readonly balanceVersion: string;
   readonly versions: Readonly<Record<'supply' | 'campaign' | 'equipment', string>>;
   readonly parents: Readonly<Record<'supply' | 'campaign' | 'equipment', string>>;

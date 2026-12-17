@@ -150,3 +150,68 @@ test('asset registration previews, writes and undoes a route alongside existing 
     rmSync(temp, { recursive: true, force: true });
   }
 });
+
+test('bake-boss previews partial boss and enabled elite quest changes alongside a current measurement', async () => {
+  const {
+    getRegisteredRegion, NecromanceExecutionRules, openingBalanceForRegionEdition,
+  } = await import('@necromance/cardinal-engine');
+  const manifest = resolve('packages/cardinal-engine/src/execution/regions/editions.json');
+  const before = readFileSync(manifest, 'utf8');
+  const { versions } = JSON.parse(before).editions.at(-1);
+  const supply = versions.supply;
+  const digest = version => NecromanceExecutionRules.binding(version).rulesDigest;
+  const balance = openingBalanceForRegionEdition(supply);
+  const region = getRegisteredRegion('NR_UNCOOLING_FOUNDRY');
+  const [first, second] = Object.values(region.areasById);
+  const quest = region.quests.find(q => q.id === 'NBQ_UF02_ELITE_HUNT_1');
+  const questArea = region.areasById[quest.areaId];
+  const temp = mkdtempSync(join(tmpdir(), 'nb-region-bake-'));
+  try {
+    const cases = [
+      [first, first.boss.encounterId, first.bossTileId, {}, 'bossAttackBps'],
+      [second, second.boss.encounterId, second.bossTileId, {}],
+      [questArea, quest.encounter.id, quest.tileId, {
+        bossHpBps: quest.encounter.combat.hpBps, bossAttackBps: quest.encounter.combat.attackBps, bossDefBps: 10000,
+      }, 'bossHpBps'],
+    ];
+    const paths = cases.map(([area, encounterId, tile, defaults, field], index) => {
+      const productionBps = Object.fromEntries(['bossHpBps', 'bossAttackBps', 'bossDefBps'].map(
+        key => [key, balance[key][encounterId] ?? defaults[key] ?? null],
+      ));
+      const overrides = field ? { [field]: productionBps[field] + 1 } : {};
+      const path = join(temp, index + '.json');
+      writeFileSync(path, JSON.stringify({
+        tool: 'scripts/measure-necromance-boss.mjs',
+        schemaVersion: '1.0.0',
+        target: { encounterId, areaId: area.areaId, boardVersion: area.boardVersion, tile },
+        version: {
+          rulesetVersion: supply, openingRulesDigest: digest(supply), balanceVersion: balance.version,
+          equipmentVersion: versions.equipment, equipmentRulesDigest: digest(versions.equipment),
+          campaignVersion: versions.campaign, campaignRulesDigest: digest(versions.campaign),
+        },
+        cells: [{ reached: 1, errors: 0 }],
+        tuning: { productionBps, overrides, effectiveBps: { ...productionBps, ...overrides } },
+      }));
+      return path;
+    });
+    const outputPath = join(temp, 'stdout.txt');
+    const fd = openSync(outputPath, 'wx');
+    try {
+      const cli = spawnSync(process.execPath, [
+        'scripts/create-necromance-region.mjs', 'bake-boss', '--id', 'uncooling-foundry', '--from', paths.join(','),
+      ], { stdio: ['ignore', fd, 'inherit'] });
+      assert.equal(cli.status, 0, cli.error?.message ?? cli.signal);
+    } finally {
+      closeSync(fd);
+    }
+    const output = readFileSync(outputPath, 'utf8');
+    assert.match(output, /DRY RUN/);
+    assert.match(output, new RegExp(first.boss.encounterId + ' bossAttackBps:'));
+    assert.match(output, new RegExp(quest.encounter.id + ' bossHpBps:'));
+    assert.doesNotMatch(output, new RegExp(second.boss.encounterId));
+    assert.match(output, /rulesDigest unchanged for \d+ execution versions/);
+    assert.equal(readFileSync(manifest, 'utf8'), before);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});

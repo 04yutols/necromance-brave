@@ -563,6 +563,7 @@ export function openingBalanceForRegionEdition(version: string): RegionEditionBa
     bossDefBps: { ...parent.bossDefBps },
   };
   for (const [encounterId, bps] of Object.entries(bossBalance ?? {})) {
+    if (!bps) continue;
     for (const field of regionBossBpsFields) {
       const value = bps[field];
       if (value !== undefined) balance[field][encounterId] = value;
