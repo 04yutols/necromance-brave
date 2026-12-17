@@ -5,6 +5,13 @@ type PinState = 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin';
 type Point = Readonly<{ x: number; y: number }>;
 type RegionArt = Readonly<{
   pin: Point;
+  route?: Point & {
+    readonly fromRegionId: string;
+    readonly width: number;
+    readonly height: number;
+    readonly flipX: boolean;
+    readonly url: string;
+  };
   territory: Point & { readonly width: number; readonly url: string };
   pinIcons: Partial<Record<PinState, string>>;
   emblem: string;

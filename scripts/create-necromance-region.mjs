@@ -28,6 +28,9 @@ const usage = `Usage: node scripts/create-necromance-region.mjs <command> [optio
   check    --id <kebab-id>
   undo     --id <kebab-id> [--write]
 Assets registers a UI-only entry for a built region. Undo-assets removes that entry.
+A manifest containing only "route" adds or updates the route for an existing entry.
+Optional route: {"file":"route.webp","fromRegionId":"NR_PREVIOUS_REGION","x":0.49,
+                 "y":0.57,"width":0.49,"height":0.20,"flipX":true}.
 Manifest paths are relative to the manifest. Images must be WebP.
 Manifest shape:
   { "pin": {"x":0.75,"y":0.2}, "territory": {"file":"land.webp","x":0.75,"y":0.33,"width":0.3},
@@ -534,24 +537,43 @@ function planAssets(entry, command, from) {
     if (!Object.hasOwn(catalog, regionId)) throw new Error(`No asset registration for ${regionId}`);
     delete catalog[regionId];
   } else {
-    if (Object.hasOwn(catalog, regionId)) throw new Error(`Assets already registered for ${regionId}; undo-assets first`);
     if (!entry.implementedAreaIds.length) throw new Error('Implement at least one area before registering assets');
     const manifestPath = resolve(root, from);
     const manifest = object(JSON.parse(readFileSync(manifestPath, 'utf8')),
-      ['pin', 'territory', 'pinIcons', 'emblem', 'areas'], 'asset manifest');
+      ['pin', 'territory', 'pinIcons', 'emblem', 'areas', 'route'], 'asset manifest');
     const position = (point, label) => ({
       x: fraction(point.x, label + '.x'), y: fraction(point.y, label + '.y'),
     });
+    const image = file => webp(manifestPath, file);
+    const routeArt = value => {
+      const route = object(value, ['file', 'fromRegionId', 'x', 'y', 'width', 'height', 'flipX'], 'route');
+      const width = fraction(route.width, 'route.width');
+      const height = fraction(route.height, 'route.height');
+      if (!width || !height) throw new Error('route width and height must be greater than zero');
+      if (route.fromRegionId !== entry.region.unlock.requiresRegionClear) {
+        throw new Error('route.fromRegionId must match the prerequisite region');
+      }
+      if (route.flipX !== undefined && typeof route.flipX !== 'boolean') throw new Error('Invalid route.flipX');
+      return { ...position(route, 'route'), width, height, fromRegionId: route.fromRegionId,
+        flipX: route.flipX ?? false, url: image(route.file).url };
+    };
+    if (Object.hasOwn(catalog, regionId)) {
+      if (Object.keys(manifest).length !== 1 || !Object.hasOwn(manifest, 'route')) {
+        throw new Error(`Assets already registered for ${regionId}; undo-assets first`);
+      }
+      catalog[regionId].route = routeArt(manifest.route);
+      return { original, next: json(catalog) };
+    }
     const pin = position(object(manifest.pin, ['x', 'y'], 'pin'), 'pin');
     const territory = object(manifest.territory, ['file', 'x', 'y', 'width'], 'territory');
     const width = fraction(territory.width, 'territory.width');
     if (width === 0) throw new Error('territory.width must be greater than zero');
-    const image = file => webp(manifestPath, file);
     const areas = object(manifest.areas, entry.implementedAreaIds, 'area assets');
     const pinIcons = object(manifest.pinIcons ?? {},
       ['currentPin', 'unlockedPin', 'lockedPin', 'clearedPin'], 'pinIcons');
     catalog[regionId] = {
       pin,
+      ...(Object.hasOwn(manifest, 'route') ? { route: routeArt(manifest.route) } : {}),
       territory: { ...position(territory, 'territory'), width, url: image(territory.file).url },
       pinIcons: Object.fromEntries(Object.entries(pinIcons).map(([key, file]) => [key, image(file).url])),
       emblem: image(manifest.emblem).url,
@@ -612,8 +634,8 @@ async function versionRegion(dir, command, values) {
       // Only the UI catalog is staged. The engine snapshot above is the rules input for both states.
       const plan = planAssets(entry, command, values.from);
       console.log(values.write ? 'WRITE' : 'DRY RUN');
-      console.log(`  ${command === 'assets' ? 'add' : 'remove'} ${regionId} in ${artCatalogPath}`);
-      if (command === 'assets') console.log(`  territory, pin, emblem, and scenery/boss/background for: ${entry.implementedAreaIds.join(', ')}`);
+      console.log(`  ${command === 'assets' ? 'register' : 'remove'} ${regionId} in ${artCatalogPath}`);
+      if (command === 'assets') console.log(`  map and area assets for: ${entry.implementedAreaIds.join(', ')}`);
       if (values.write) {
         if (read(artCatalogPath) !== plan.original ||
             stable(paths) !== stable(await filesUnder(root, engineSource, [], ['.ts', '.json'])) ||

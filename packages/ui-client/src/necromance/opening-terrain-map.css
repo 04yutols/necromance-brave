@@ -147,6 +147,10 @@
   pointer-events: auto;
 }
 
+#nb-opening .nc-s4-registered-route {
+  transform: translate(-50%, -50%) scaleX(var(--route-scale-x, 1));
+}
+
 #nb-opening .nc-s4-territory {
   transform: translate(-50%, -50%);
 }

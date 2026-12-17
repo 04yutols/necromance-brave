@@ -80,7 +80,7 @@ test('region version CLI reproduces both Rusted Triumphal Road visibility releas
   assert.equal(readFileSync(manifest, 'utf8'), before);
 });
 
-test('asset registration defaults to dry-run and verifies existing rules digests', () => {
+test('asset registration previews, writes and undoes a route alongside existing art types', () => {
   const temp = mkdtempSync(join(tmpdir(), 'nb-region-art-'));
   const catalog = resolve('packages/ui-client/src/necromance/art/registeredRegionArt.json');
   const before = readFileSync(catalog, 'utf8');
@@ -92,7 +92,10 @@ test('asset registration defaults to dry-run and verifies existing rules digests
     const manifest = {
       pin: { x: 0.66, y: 0.49 },
       territory: { file: 'placeholder.webp', x: 0.66, y: 0.66, width: 0.57 },
+      route: { file: 'placeholder.webp', fromRegionId: region.unlock.requiresRegionClear,
+        x: 0.5, y: 0.4, width: 0.3, height: 0.2, flipX: true },
       emblem: 'placeholder.webp',
+      pinIcons: { lockedPin: 'placeholder.webp' },
       areas: Object.fromEntries(region.areas.map(({ areaId }) => [
         areaId, { scenery: 'placeholder.webp', boss: 'placeholder.webp', background: 'placeholder.webp' },
       ])),
@@ -113,6 +116,35 @@ test('asset registration defaults to dry-run and verifies existing rules digests
     assert.match(output, /rulesDigest unchanged for \d+ execution versions/);
     assert.match(output, /DRY RUN/);
     assert.match(output, /RTR_TRIUMPHAL_GATE/);
+    assert.equal(readFileSync(catalog, 'utf8'), before);
+    const run = (command, extra = []) => {
+      const cli = spawnSync(process.execPath, [
+        'scripts/create-necromance-region.mjs', command, '--id', 'rusted-triumphal-road', ...extra, '--write',
+      ], { encoding: 'utf8' });
+      assert.equal(cli.status, 0, cli.stderr || cli.stdout);
+    };
+    run('assets', ['--from', path]);
+    try {
+      const registered = JSON.parse(readFileSync(catalog, 'utf8')).NR_RUSTED_TRIUMPHAL_ROAD;
+      const url = 'data:image/webp;base64,' + placeholder;
+      assert.deepEqual(registered.route, {
+        x: 0.5, y: 0.4, width: 0.3, height: 0.2,
+        fromRegionId: region.unlock.requiresRegionClear, flipX: true, url,
+      });
+      assert.equal(registered.territory.url, url);
+      assert.equal(registered.pinIcons.lockedPin, url);
+      assert.equal(registered.emblem, url);
+      assert.equal(registered.areas.RTR_TRIUMPHAL_GATE.scenery, url);
+      assert.equal(registered.areas.RTR_TRIUMPHAL_GATE.boss.url, url);
+      assert.equal(registered.areas.RTR_TRIUMPHAL_GATE.background.url, url);
+      const routeOnly = join(temp, 'route.json');
+      writeFileSync(routeOnly, JSON.stringify({ route: { ...manifest.route, x: 0.48 } }));
+      run('assets', ['--from', routeOnly]);
+      assert.deepEqual(JSON.parse(readFileSync(catalog, 'utf8')).NR_RUSTED_TRIUMPHAL_ROAD,
+        { ...registered, route: { ...registered.route, x: 0.48 } });
+    } finally {
+      run('undo-assets');
+    }
     assert.equal(readFileSync(catalog, 'utf8'), before);
   } finally {
     rmSync(temp, { recursive: true, force: true });

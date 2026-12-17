@@ -147,11 +147,11 @@ export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
 export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
 
 // The walk establishes arrival. Each measurement then builds a fixed party
-// at the target area's entry level.
+// at the target level + 1, capped by the region.
 export const STANDARD_STATE_VERSION = '1.2.0';
 const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
 const LEGACY_STANDARD_WALK_LEVEL = 15;
-const STANDARD_ARRIVAL_VERSION = '1.9.0';
+const STANDARD_ARRIVAL_VERSION = '1.10.0';
 
 // Definition-driven region areas (region definition files) are appended after the
 // Fallen Capital areas A-G, in registry order. The measurement route therefore
@@ -523,7 +523,7 @@ function parseSeeds(rawSeeds) {
 
 export function standardStateFor(bossSpec, rulesetVersion) {
   const { region, skeleton } = getRegisteredRegionArea(bossSpec.areaId);
-  const level = skeleton.entryLevel;
+  const level = Math.min(region.levelBand.levelCap, skeleton.targetLevel + 1);
   let slots = openingBalanceRustedTriumphalRoadStage1Definition.deployment.maxUndead;
   for (let prior = region; prior; prior = getRegisteredRegion(prior.unlock.requiresRegionClear)?.region) {
     for (const unlock of prior.deploymentUnlocks) {
@@ -918,8 +918,9 @@ export function normalizeCondition(raw, cliOptions = {}) {
   };
 }
 
-function arrivalVersionFor(mode) {
-  return mode === 'standard' ? STANDARD_ARRIVAL_VERSION : ARRIVAL_CONSTRUCTION_VERSION;
+function arrivalVersionFor(mode, spec) {
+  if (mode === 'standard') return STANDARD_ARRIVAL_VERSION;
+  return spec.kind === 'definition-quest' ? '1.5.0' : ARRIVAL_CONSTRUCTION_VERSION;
 }
 
 export function buildCheckpointIdentity({
@@ -954,7 +955,7 @@ export function buildCheckpointIdentity({
   const identity = {
     schemaVersion: MEASURE_CLI_SCHEMA_VERSION,
     arrivalConstructionVersion: arrivalConstructionVersion ??
-      arrivalVersionFor(arrivalMode),
+      arrivalVersionFor(arrivalMode, spec),
     rulesetVersion: bindings.rulesetVersion,
     equipmentVersion: bindings.equipmentVersion,
     balanceVersion: bindings.balanceVersion,
@@ -971,7 +972,7 @@ export function buildCheckpointIdentity({
     singleUndead,
     // Standard-state checkpoints carry their mode and fixed state so they can
     // never be confused with conventional route checkpoints. Route-mode
-    // identities are unchanged, keeping existing checkpoint keys stable.
+    // boss identities stay independent of the standard checkpoint version.
     ...(arrivalMode === 'standard' ? { arrivalMode, standardState } : {}),
     routeSteps: prefixSteps,
   };
@@ -1425,11 +1426,11 @@ function runArea(run, step, { isTarget, routeGear, bindings, targetSpec = null }
       const definition = spec.definitionArea;
       const questTarget = isTarget && final && targetSpec?.kind === 'definition-quest' ? targetSpec : null;
       run.prepare();
-      if (questTarget) {
-        // Standard-state quest measurement: the walk itself is boosted and
-        // normalized afterwards, so mark the quest accepted directly (the
-        // chain completion that would unlock it in real play is not part of
-        // the measured arrival state).
+      if (questTarget && !questTarget.quest.requires.previousRequest) {
+        run.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: questTarget.requestId });
+      } else if (questTarget) {
+        // The existing chained-quest measurements omit prerequisite requests
+        // from the walk and represent acceptance directly in the checkpoint.
         const seq = run.save.events.nextSeq++;
         run.save.events.outbox.push({
           eventId: `measure-quest-accepted-${seq}`,
@@ -1511,11 +1512,7 @@ export function planDefinitionGrowthRound(definition, round, final) {
 }
 
 export function planDefinitionQuestRound(definition, quest, round) {
-  const tiles = definition.tiles.map(tile => tile.id === quest.entryFrom
-    ? { ...tile, next: [...tile.next, quest.tileId] }
-    : tile);
-  tiles.push({ id: quest.tileId, next: quest.tile.next });
-  const tileById = new Map(tiles.map(tile => [tile.id, tile]));
+  const tileById = new Map(definition.tiles.map(tile => [tile.id, tile]));
   const encounterTileById = new Map();
   for (const tile of definition.tiles) {
     if (tile.event?.kind === 'BATTLE' && !encounterTileById.has(tile.event.encounterId)) {
@@ -1536,7 +1533,7 @@ export function planDefinitionQuestRound(definition, quest, round) {
         queue.push(extended);
       }
     }
-    throw new Error(`No board path from ${from} to ${to} in ${definition.areaId}`);
+    return null;
   };
   const growthRuns = definition.growth.runs;
   const encounterIds = growthRuns[Math.min(round, growthRuns.length) - 1]
@@ -1546,14 +1543,21 @@ export function planDefinitionQuestRound(definition, quest, round) {
     if (!tileId) throw new Error(`Growth route encounter ${encounterId} has no battle tile in ${definition.areaId}`);
     return tileId;
   });
-  targets.push(quest.entryFrom, quest.tileId);
+  // Keep growth encounters only when they fit on the way to the request branch.
   const route = [];
   let from = definition.entryTileId;
   for (const target of targets) {
-    route.push(...pathTo(from, target));
-    from = target;
+    const segment = pathTo(from, target);
+    if (segment && pathTo(target, quest.entryFrom)) {
+      route.push(...segment);
+      from = target;
+    }
   }
-  return route;
+  const approach = pathTo(from, quest.entryFrom);
+  if (!approach) {
+    throw new Error(`No board path from ${from} to ${quest.entryFrom} in ${definition.areaId}`);
+  }
+  return [...route, ...approach, quest.tileId];
 }
 
 function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
@@ -2185,7 +2189,7 @@ function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs
 
   return {
     schemaVersion: MEASURE_CLI_SCHEMA_VERSION,
-    arrivalConstructionVersion: arrivalVersionFor(condition.route.mode),
+    arrivalConstructionVersion: arrivalVersionFor(condition.route.mode, ENCOUNTER_SPEC_BY_ID.get(condition.encounterId)),
     tool: 'scripts/measure-necromance-boss.mjs',
     version: bindings,
     target: condition.target,
@@ -2325,8 +2329,8 @@ Definition-region bosses (e.g. ENC_RTR01_BOSS..ENC_RTR04_BOSS) require "ruleset"
 "rtr-area01-tuning" (measured Area 01 boss values), or "rtr-full-region" (Areas 01-07); the route then
 walks areas A-G (clearing the Fallen Capital) and the definition areas in registry order.
 With "route": { "mode": "standard" } (definition-region bosses only), the walk uses a boosted
-party to establish arrival. Before battle, it builds a fixed party at the area entry level
-with the unlocked number of undead, fully enhanced common gear, a level-appropriate skill
+party to establish arrival. Before battle, it builds a fixed party at targetLevel + 1
+(capped by the region) with the unlocked number of undead, fully enhanced common gear, a level-appropriate skill
 loadout, full HP/SP and a fresh combat RNG initialized from the trial seed.
 
 Example condition.json:

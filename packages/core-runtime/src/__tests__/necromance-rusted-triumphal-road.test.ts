@@ -238,14 +238,13 @@ function refillTestPartyResources(save: NecromanceSave) {
   }
 }
 
-test('new save flow, version upgrade chain, and equipment unlock work on 1.26.0 / 1.30.0 / 1.19.0 and 1.23.0 / 1.27.0 / 1.16.0', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BOSS_BREAK_VERSION);
+test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.31.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  // Automatically transitioned to campaign 1.31.0 after NBO_RETURN
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION);
-  // Upgrade to equipment 1.20.0 (same flow as UI enable-equipment button)
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION });
-  assert.equal(r.s.rules.rulesetVersion, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION);
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.35.0');
+  // Same edition equipment unlock as the UI.
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.24.0' });
+  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.24.0');
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);

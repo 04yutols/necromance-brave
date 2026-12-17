@@ -13,6 +13,7 @@ import {
   normalizeCondition,
   normalizeStandardArrival,
   planDefinitionGrowthRound,
+  planDefinitionQuestRound,
   runMeasurement,
 } from '../measure-necromance-boss.mjs';
 
@@ -887,10 +888,10 @@ test('normalizeCondition resolves the standard-state mode for definition bosses 
   assert.equal(cond01.route.singleUndead, false);
   assert.deepEqual(cond01.route.standard, {
     version: '1.2.0',
-    level: 8,
+    level: 10,
     undeadSpecies: ['NRS_WOLF'],
-    undeadLevel: 8,
-    linkAllocation: { hpPoints: 3, atkPoints: 3, defPoints: 3 },
+    undeadLevel: 10,
+    linkAllocation: { hpPoints: 5, atkPoints: 5, defPoints: 5 },
     loadout: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND'],
     gear: 'fixed-normal-max',
   });
@@ -902,7 +903,7 @@ test('normalizeCondition resolves the standard-state mode for definition bosses 
     seeds: [132],
     outputDir: 'dist/tmp-rtr07-standard',
   });
-  assert.equal(cond07.route.standard.level, 14);
+  assert.equal(cond07.route.standard.level, 15);
   assert.deepEqual(cond07.route.standard.undeadSpecies, ['NRS_WOLF', 'NRS_SKELETON']);
   assert.deepEqual(cond07.route.standard.loadout, [
     'NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND', 'NRA_COUNTER_ORDER',
@@ -968,11 +969,11 @@ test('runMeasurement standard mode arrives with the fixed standard state', async
     assert.equal(run.summary.byGear['budget-max'].reached, 1);
     assert.equal(run.summary.byGear.zero.reached, 1);
     const arrival = run.rows[0].byGear['budget-max'].arrival;
-    assert.equal(arrival.level, 8);
+    assert.equal(arrival.level, 10);
     assert.equal(arrival.xpInLevel, 0);
     assert.equal(arrival.undead.length, 1);
     assert.equal(arrival.undead[0].speciesId, 'NRS_WOLF');
-    assert.equal(arrival.undead[0].level, 8);
+    assert.equal(arrival.undead[0].level, 10);
     assert.equal(arrival.heroHpAtStart, arrival.heroStats.maxHp);
     assert.equal(arrival.equipped.length, 5);
     for (const item of arrival.equipped) {
@@ -1010,9 +1011,26 @@ test('definition growth routes traverse the budgeted battles and gather clues be
   }
 });
 
+test('foundry elite routes approach the request branch without backtracking from the boss route', () => {
+  const region = getRegisteredRegion('NR_UNCOOLING_FOUNDRY');
+  for (const encounterId of ['ENC_UF02_QUEST_ELITE', 'ENC_UF04_QUEST_ELITE', 'ENC_UF06_QUEST_ELITE']) {
+    const quest = region.quests.find(entry => entry.encounter?.id === encounterId);
+    const area = region.areasById[quest.areaId];
+    const tiles = new Map(area.tiles.map(tile => [tile.id, tile]));
+    const route = planDefinitionQuestRound(area, quest, area.growth.targetRuns);
+    assert.deepEqual(route.slice(-2), [quest.entryFrom, quest.tileId], encounterId);
+    assert.ok(!route.includes(area.bossTileId), encounterId);
+    let previous = area.entryTileId;
+    for (const tileId of route.slice(0, -1)) {
+      assert.ok(tiles.get(previous).next.includes(tileId), `${encounterId}: ${previous} -> ${tileId}`);
+      previous = tileId;
+    }
+  }
+});
+
 test('standard arrival uses the foundry level band and cumulative deployment unlocks', () => {
   const species = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
-  for (const [index, level] of [15, 16, 17, 18, 19, 20, 21].entries()) {
+  for (const [index, level] of [17, 18, 19, 20, 21, 22, 22].entries()) {
     const condition = normalizeCondition({
       ruleset: 'NB-SUPPLY-CONTACT-1.31.0',
       encounterId: `ENC_UNCOOLING_FOUNDRY_AREA_0${index + 1}_BOSS`,

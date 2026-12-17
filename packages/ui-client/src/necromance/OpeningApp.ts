@@ -8,7 +8,7 @@ import {
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
-  getRegisteredRegionArea } from '@necromance/cardinal-engine';
+  getRegisteredRegionArea, regionEditionForVersion, regionEditions } from '@necromance/cardinal-engine';
 import { NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot, NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
@@ -537,6 +537,11 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
+  for (const { parents, versions } of regionEditions) {
+    for (const family of ['supply', 'campaign', 'equipment'] as const) {
+      if (parents[family] === version) return versions[family];
+    }
+  }
   if (version === NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION) return NECROMANCE_OPENING_BOSS_BREAK_VERSION;
   if (version === NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION) return NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION;
   if (version === NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION) return NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION;
@@ -567,6 +572,17 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   return undefined;
 }
 
+async function upgradeAtBase(candidate: NecromanceSave): Promise<NecromanceSave> {
+  let target = autoUpgradeTargetAtBase(candidate);
+  while (target) {
+    await store.dispatch(openingCommand(candidate, { kind: 'UPGRADE_EXECUTION', rulesetVersion: target }));
+    candidate = store.snapshot()!;
+    target = autoUpgradeTargetAtBase(candidate);
+    if (target && !regionEditionForVersion(target)) break;
+  }
+  return candidate;
+}
+
 async function load(restoreFocus = false, backupIndex?: number) {
   if (busy) return;
   cancelDistrictAutoWalk('left-board');
@@ -581,11 +597,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
       await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION }));
       loaded = store.snapshot();
     } else if (loaded) {
-      const targetVersion = autoUpgradeTargetAtBase(loaded);
-      if (targetVersion) {
-        await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: targetVersion }));
-        loaded = store.snapshot();
-      }
+      loaded = await upgradeAtBase(loaded);
     }
     delete values.mapDestination;
     delete values.mapConfirm;
@@ -737,13 +749,9 @@ async function commit(operation?: Operation) {
       const returned = returnedToBase || operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
         operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit' || operation.tileId === 'guardhouse_exit' || operation.tileId === 'c_exit' || (defExitId !== undefined && operation.tileId === defExitId));
       if (operation.kind !== 'UPGRADE_EXECUTION') {
-        const upgradeTarget = autoUpgradeTargetAtBase(save);
-        if (upgradeTarget) {
-          const beforeUpgrade = save;
-          await store.dispatch(openingCommand(save, { kind: 'UPGRADE_EXECUTION', rulesetVersion: upgradeTarget }));
-          save = store.snapshot();
-          results.observe(beforeUpgrade, save);
-        }
+        const beforeUpgrade = save;
+        save = await upgradeAtBase(save);
+        if (save !== beforeUpgrade) results.observe(beforeUpgrade, save);
       }
       showReturnResults = returnedToBase && operation.kind !== 'CAMPAIGN_RETURN';
       if (showReturnResults) {
