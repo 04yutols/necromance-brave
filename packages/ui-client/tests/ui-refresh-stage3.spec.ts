@@ -8,6 +8,7 @@ import {
   NECROMANCE_LATEST_EXECUTION_VERSION,
   NECROMANCE_OPENING_CYCLE_VERSION,
   NecromanceEquipmentRules,
+  regionEditionForVersion,
 } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentItem } from '@necromance/cardinal-engine';
 import {
@@ -121,13 +122,9 @@ function buildCanonicalClearedRoadSave(seed = 42): NecromanceSave {
 
 function buildEquipmentUnlockedSave(seed = 42): NecromanceSave {
   const cleared = buildCanonicalClearedRoadSave(seed);
-  // Latest-version saves unlock equipment through the campaign migration on
-  // clearing the road; only older lineages need the explicit upgrade step.
-  if (cleared.inventory.equipment && cleared.rules.rulesetVersion.startsWith('NB-EQUIPMENT-')) return cleared;
-  return applyOp(cleared, {
-    kind: 'UPGRADE_EXECUTION',
-    rulesetVersion: 'NB-EQUIPMENT-1.27.0',
-  });
+  const { versions } = regionEditionForVersion(NECROMANCE_LATEST_EXECUTION_VERSION)!.edition;
+  expect(cleared.rules.rulesetVersion).toBe(versions.campaign);
+  return applyOp(cleared, { kind: 'UPGRADE_EXECUTION', rulesetVersion: versions.equipment });
 }
 
 function buildMultiRarityDemoItems(rulesetVersion: string): NecromanceEquipmentItem[] {
@@ -347,16 +344,13 @@ test('interactive flow, state matrix, legacy save compatibility, purple-only-uni
   const clearedRoad = buildCanonicalClearedRoadSave(42);
   await injectSave(page, clearedRoad);
 
-  // Equipment unlock on latest version: clearing the road migrates to the
-  // campaign lineage with equipment already enabled, so the explicit
-  // enable step only appears on older lineages.
+  // The campaign return initializes the inventory. Confirm the same-edition
+  // equipment upgrade through the UI before using the shop.
   await openFacility(page, 'equipment');
-  if (await page.locator('[data-run="enable-equipment"]').count()) {
-    await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
-    const beforeUnlockRev = (await state(page)).revision;
-    await page.locator('[data-run="enable-equipment"]').click();
-    await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeUnlockRev);
-  }
+  const { versions } = regionEditionForVersion(NECROMANCE_LATEST_EXECUTION_VERSION)!.edition;
+  await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
+  await page.locator('[data-run="enable-equipment"]').click();
+  await expect.poll(async () => (await state(page)).rules.rulesetVersion).toBe(versions.equipment);
   await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
 
   // Verify adopted equipment icons rendered with naturalWidth > 0

@@ -241,13 +241,30 @@ function refillTestPartyResources(save: NecromanceSave) {
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
   assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.36.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.38.0');
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.40.0');
   // Same edition equipment unlock as the UI.
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.27.0' });
-  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.27.0');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.29.0' });
+  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.29.0');
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+
+  // Replay a pre-P0 return before advancing both registered upgrade lineages.
+  const legacy = clearCollapsedRoadAndReturn('NB-SUPPLY-CONTACT-1.34.0', 'RTR_PRE_P0');
+  assert.equal(legacy.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.38.0');
+  assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
+
+  const campaign = makeRunner(decodeNecromanceSave(legacy.s));
+  for (const rulesetVersion of ['NB-CAMPAIGN-ENTRY-1.39.0', 'NB-CAMPAIGN-ENTRY-1.40.0', 'NB-EQUIPMENT-1.29.0']) {
+    campaign.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
+    assert.equal(campaign.s.rules.rulesetVersion, rulesetVersion);
+    assert.deepEqual(decodeNecromanceSave(campaign.s), campaign.s);
+  }
+  for (const rulesetVersion of ['NB-EQUIPMENT-1.27.0', 'NB-EQUIPMENT-1.28.0', 'NB-EQUIPMENT-1.29.0']) {
+    legacy.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
+    assert.equal(legacy.s.rules.rulesetVersion, rulesetVersion);
+    assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
+  }
 
   // Previous 1.23.0 save still transitions to 1.27.0 and upgrades to 1.28.0 / 1.17.0
   const rPrev = clearCollapsedRoadAndReturn(NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, 'RTR_PREV_FLOW');
