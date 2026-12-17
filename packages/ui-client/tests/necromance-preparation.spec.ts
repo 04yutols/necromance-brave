@@ -866,7 +866,7 @@ test('latest version supports tactics condition editing, battle bias persistence
   await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
   await click(page, '[data-run="enable-equipment"]');
   const unlocked = await stored(page);
-  expect(unlocked.rules.rulesetVersion).toBe('NB-EQUIPMENT-1.24.0');
+  expect(unlocked.rules.rulesetVersion).toBe('NB-EQUIPMENT-1.26.0');
   await expect(page.locator('.no-notice')).toContainText('切替前の保存を保管し、武具・強化・店を利用できるようにしました。');
   await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
   await openFacility(page, 'shop');

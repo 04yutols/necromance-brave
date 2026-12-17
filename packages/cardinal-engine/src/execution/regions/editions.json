@@ -174,13 +174,13 @@
       },
       "bossBalance": {
         "ENC_UNCOOLING_FOUNDRY_AREA_03_BOSS": {
-          "bossAttackBps": 50000
+          "bossAttackBps": 53000
         },
         "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS": {
           "bossAttackBps": 84000
         },
         "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS": {
-          "bossAttackBps": 95000
+          "bossAttackBps": 100000
         }
       }
     }

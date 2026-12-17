@@ -51,6 +51,7 @@ import {
   NecromanceExecutionRules,
   canUpgradeNecromanceCampaign,
   hasNecromanceEquipmentSystem,
+  regionEditionForVersion,
 } from '@necromance/cardinal-engine';
 import type {
   NecromanceEquipmentArchetype,
@@ -288,6 +289,8 @@ export function forgeResult(before: NecromanceSave, after: NecromanceSave, opera
 }
 
 function resolveEquipmentUpgradeVersion(rulesetVersion: string) {
+  const edition = regionEditionForVersion(rulesetVersion);
+  if (edition) return edition.edition.versions.equipment;
   return hasNecromanceBossBreak(rulesetVersion)
     ? NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION
     : hasNecromanceRtrQuestsFull(rulesetVersion)

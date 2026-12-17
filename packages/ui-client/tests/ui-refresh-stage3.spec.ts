@@ -126,7 +126,7 @@ function buildEquipmentUnlockedSave(seed = 42): NecromanceSave {
   if (cleared.inventory.equipment) return cleared;
   return applyOp(cleared, {
     kind: 'UPGRADE_EXECUTION',
-    rulesetVersion: 'NB-EQUIPMENT-1.25.0',
+    rulesetVersion: 'NB-EQUIPMENT-1.26.0',
   });
 }
 
