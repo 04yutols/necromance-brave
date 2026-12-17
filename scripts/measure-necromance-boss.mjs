@@ -150,7 +150,7 @@ export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
 export const STANDARD_STATE_VERSION = '1.1.0';
 const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
 const LEGACY_STANDARD_WALK_LEVEL = 15;
-const REGIONAL_STANDARD_ARRIVAL_VERSION = '1.5.0';
+const REGIONAL_STANDARD_ARRIVAL_VERSION = '1.6.0';
 
 // Definition-driven region areas (region definition files) are appended after the
 // Fallen Capital areas A-G, in registry order. The measurement route therefore
@@ -1065,7 +1065,11 @@ class StandardOpeningBalanceRun extends OpeningBalanceRun {
     // Build a roster through actual body bindings on extended walks.
     const needsRoster = this.walkLevel > LEGACY_STANDARD_WALK_LEVEL &&
       this.save.ownership.ownedIds.length < STANDARD_UNDEAD_SPECIES.length;
-    super.clear(needsRoster ? 'ACQUIRE' : choice);
+    // Regional standard walks clear prefix battles with the skill policy:
+    // the reactive policy drags high-DEF prefix bosses past the operation
+    // cap (ABORT) even at the region level cap, so no seed reaches later areas.
+    super.clear(needsRoster ? 'ACQUIRE' : choice,
+      this.walkLevel > LEGACY_STANDARD_WALK_LEVEL ? 'skill' : 'reactive');
   }
 
   prepare(withoutUndead = false) {
