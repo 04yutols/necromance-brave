@@ -2919,6 +2919,12 @@
   color: #251d13;
   border-color: #e5c48c;
 }
+#nb-opening [data-live-battle] .nc-battle-btn-main:has(> .nc-adopted-skill-icon) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4px;
+}
 #nb-opening [data-live-battle] .nc-battle-btn-soft {
   background: #2d3229;
   color: #f1e5cd;
@@ -3046,6 +3052,19 @@
   border-radius: 5px;
   background: #272d26;
   color: #f1e5cd;
+}
+#nb-opening .nc-adopted-skill-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  vertical-align: middle;
+}
+#nb-opening :is(.nc-battle-actions, .nc-command-card, .nc-battle-sheet footer) .nc-adopted-skill-icon {
+  margin-inline-end: 4px;
+}
+#nb-opening .nc-skill-sheet-row > .nc-adopted-skill-icon + .nc-skill-sheet-main {
+  flex: 1;
 }
 #nb-opening .nc-skill-sheet-row[aria-pressed="true"] {
   background: #453b2b;
@@ -3378,6 +3397,9 @@
   }
   #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-field-wrap {
     min-height: 196px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-field-wrap:has([data-battle-target-sheet="true"]) {
+    min-height: 188px;
   }
   #nb-opening [data-live-battle] .nc-boss-hud {
     padding: 4px 7px;

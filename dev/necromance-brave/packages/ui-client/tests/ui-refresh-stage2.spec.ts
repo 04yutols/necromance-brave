@@ -1,0 +1,404 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import {
+  NECROMANCE_LATEST_EXECUTION_VERSION,
+  NECROMANCE_OPENING_CYCLE_VERSION,
+  NECROMANCE_REGION_COMPLETION_VERSION,
+} from '@necromance/cardinal-engine';
+import {
+  applyNecromanceCommand,
+  createNecromanceGame,
+  encodeNecromanceSave,
+  necromanceDeploymentLimit,
+  projectNecromanceResults,
+} from '@necromance/core-runtime';
+import type { NecromanceSave, Operation } from '@necromance/core-runtime';
+import { restoreRecord, start, state, tab } from './cycle-test-driver.js';
+import { openingView } from '../src/necromance/OpeningView.js';
+
+const FORBIDDEN_PATTERN = /前衛|後衛|連携効果|霊力|再使用|18\/40|次の行動|Lv\.34|崩落王道|王都大門前|1,280 G/;
+const EMOJI_PATTERN = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+
+function applyOp(save: NecromanceSave, operation: Operation): NecromanceSave {
+  const seq = (save.receipts.byProducer.STAGE2_TEST?.highWater ?? 0) + 1;
+  return applyNecromanceCommand(save, {
+    producerId: 'STAGE2_TEST',
+    actionSeq: seq,
+    commandId: 'STAGE2_TEST_' + seq,
+    expectedRevision: save.revision,
+    operation,
+  }).save;
+}
+
+function winCurrentBattle(save: NecromanceSave, acquireChoice: 'ACQUIRE' | 'MATERIAL' = 'ACQUIRE'): NecromanceSave {
+  let s = save;
+  for (let i = 0; i < 1200 && s.combat && s.combat.phase !== 'SETTLED'; i++) {
+    if (s.combat.phase === 'AUTO_PENDING') {
+      s = applyOp(s, { kind: 'ADVANCE' });
+    } else {
+      const enemy = s.combat.participants.find(p => p.role === 'ENEMY')!;
+      const heroRes = s.inventory.resourcesByOwner[s.identity.protagonistId];
+      const loadout = s.progression.training?.loadout;
+      const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
+      const abilityId = s.combat.control?.enemyIntent && equipped.includes('NRA_HERO_BREAK') && heroRes.sp >= 15
+        ? 'NRA_HERO_BREAK' : 'NRA_HERO_ATTACK';
+      s = applyOp(s, { kind: 'ACT_TACTICAL', abilityId, targetId: enemy.id, directive: null, policyChanges: {} });
+    }
+  }
+  for (const opp of s.ownership.opportunities.filter(o => o.choice === null)) {
+    s = applyOp(s, { kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: acquireChoice });
+  }
+  return s;
+}
+
+function buildCanonicalSave(targetLevel: number, minUndead = 2, seed = 42): NecromanceSave {
+  let s = createNecromanceGame({ worldId: `STAGE2_LV${targetLevel}`, seed, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  for (let sortie = 0; sortie < 25 && (s.ownership.ownedIds.length < minUndead || s.progression.hero.level < targetLevel); sortie++) {
+    s = applyOp(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    s = winCurrentBattle(s, s.ownership.ownedIds.length < minUndead ? 'ACQUIRE' : 'MATERIAL');
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+    s = winCurrentBattle(s, s.ownership.ownedIds.length < minUndead ? 'ACQUIRE' : 'MATERIAL');
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    if (s.ownership.deployedIds.length === 0 && s.ownership.ownedIds.length >= 1) {
+      s = applyOp(s, { kind: 'PREPARE', core: s.progression.core, deployedIds: [s.ownership.ownedIds[0]] });
+    }
+  }
+  return s;
+}
+
+function buildSyntheticStateForRender(base: NecromanceSave, heroLevel: number, unlockSlot2 = false): NecromanceSave {
+  let next = structuredClone(base);
+  if (unlockSlot2) {
+    // Clear Collapsed Road deepest guardian so campaign version activates
+    if (!next.story?.results.NBO_RETURN) {
+      next = applyOp(next, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+      next = winCurrentBattle(next, 'MATERIAL');
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+      next = winCurrentBattle(next, 'MATERIAL');
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+      next = applyOp(next, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+      next = winCurrentBattle(next, 'MATERIAL');
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+      next = winCurrentBattle(next, 'MATERIAL');
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+      next = applyOp(next, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+      next = winCurrentBattle(next, 'MATERIAL');
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+      next = winCurrentBattle(next, 'MATERIAL');
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
+      next = winCurrentBattle(next, 'MATERIAL');
+      next = applyOp(next, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
+    }
+    next.progression.hero = { level: heroLevel, xp: 0 };
+    next.progression.necromancy = { level: Math.min(heroLevel, 15), xp: 0 };
+    (next.progression.regionClears ??= {}).NR_FALLEN_CAPITAL = {
+      version: NECROMANCE_REGION_COMPLETION_VERSION,
+      regionId: 'NR_FALLEN_CAPITAL',
+      regionLabel: '陥没した王都',
+      areaId: 'EXECUTION_HALL',
+      boardVersion: 'NB-AREA-BOARD-1.0.0',
+      bossEncounterId: 'ENC_EXECUTION_HALL_BOSS',
+      bossResultId: 'N_victory_stage2_test',
+      returnEventId: 'N_event_stage2_return',
+      rulesetVersion: next.rules.rulesetVersion,
+      clearedAtRevision: next.revision,
+    };
+    let s = applyOp(next, { kind: 'OPENING_ENTER_AREA', areaId: 'RTR_MILITARY_ROAD_ENTRANCE', boardVersion: 'NB-AREA-BOARD-RTR01-1.0.0' });
+    s = structuredClone(s);
+    for (const id of [s.identity.protagonistId, ...s.ownership.ownedIds]) {
+      s.inventory.resourcesByOwner[id] = { hp: 99999, sp: 999 };
+    }
+    for (const tileId of ['rtr01_milepost', 'rtr01_vanguard', 'rtr01_banner_post', 'rtr01_armored_lane', 'rtr01_milestone_tally', 'rtr01_gate_approach', 'rtr01_boss', 'rtr01_exit']) {
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId });
+      if (s.combat && s.combat.phase !== 'SETTLED') s = winCurrentBattle(s, 'MATERIAL');
+    }
+    return s;
+  }
+  next.progression.hero = { level: heroLevel, xp: 0 };
+  next.progression.necromancy = { level: Math.min(heroLevel, 15), xp: 0 };
+  return next;
+}
+
+async function injectSave(page: Page, save: NecromanceSave) {
+  await page.goto('/necromance-opening.html');
+  await restoreRecord(page, { current: encodeNecromanceSave(save), generation: 1, backups: [], archives: [] });
+  await page.reload();
+  await expect(tab(page, 'home')).toBeVisible();
+}
+
+async function assertCleanLayout(page: Page, label: string) {
+  const check = await page.locator('#nb-opening').evaluate(root => {
+    const stage = root.querySelector<HTMLElement>('[data-opening-stage]')!;
+    const text = root.innerText;
+    return {
+      overflow: stage.scrollWidth > stage.clientWidth + 1,
+      scrollWidth: stage.scrollWidth,
+      clientWidth: stage.clientWidth,
+      text,
+    };
+  });
+  expect(check.overflow, `${label}: horizontal overflow ${check.scrollWidth} > ${check.clientWidth}`).toBe(false);
+  expect(check.text, `${label}: forbidden sample/legacy wording`).not.toMatch(FORBIDDEN_PATTERN);
+  expect(check.text, `${label}: zero emojis`).not.toMatch(EMOJI_PATTERN);
+}
+
+async function saveShot(page: Page, name: string, outputDir?: string) {
+  if (!outputDir) return;
+  await mkdir(outputDir, { recursive: true });
+  await page.screenshot({ path: join(outputDir, name), animations: 'disabled', caret: 'hide' });
+}
+
+test('all 7 screens and key states enforce current rules and exclude forbidden sample items', () => {
+  const base = buildCanonicalSave(3, 2, 42);
+  expect(base.ownership.ownedIds.length).toBeGreaterThanOrEqual(2);
+  expect(base.progression.hero.level).toBeGreaterThanOrEqual(3);
+  expect(necromanceDeploymentLimit(base)).toBe(1);
+
+  const views = [
+    ['home', openingView(base, 'home', {}, '').html],
+    ['party', openingView(base, 'roster', {}, '').html],
+    ['party-swap', openingView(base, 'roster', { rosterView: 'swap' }, '').html],
+    ['tactics', openingView(base, 'tactics', {}, '').html],
+    ['rule-edit', openingView(base, 'tactics', { tacticsView: 'edit', tacticEditIndex: '0' }, '').html],
+    ['skills', openingView(base, 'prep', { prepCategory: 'training' }, '').html],
+    ['skill-confirm', openingView(base, 'prep', { prepCategory: 'training', slot: 'slot2', 'loadout-slot2': 'NRA_HERO_BREAK', skillView: 'confirm' }, '').html],
+  ] as const;
+
+  for (const [name, html] of views) {
+    expect(html, `${name}: forbidden wording`).not.toMatch(FORBIDDEN_PATTERN);
+    expect(html, `${name}: zero emojis`).not.toMatch(EMOJI_PATTERN);
+  }
+
+  // Home must not show 探索を再開 when at hub with no active expedition
+  expect(views[0][1]).not.toContain('探索を再開');
+  // Party has hero + 3 undead slots (4 max), slot 2 & 3 locked at start
+  expect(views[1][1]).toContain('data-party-slot="hero"');
+  expect(views[1][1]).toContain('data-party-slot="1"');
+  expect(views[1][1]).toContain('data-party-slot="2" data-slot-locked="true"');
+  expect(views[1][1]).toContain('data-party-slot="3" data-slot-locked="true"');
+  // Tactics targets undead only (no protagonist tab), fixed 5 conditions in rule-edit
+  expect(views[3][1]).not.toContain(`data-tactic-unit="${base.identity.protagonistId}"`);
+  expect(views[4][1]).toContain('data-rule-condition="ALWAYS"');
+  expect(views[4][1]).toContain('data-rule-condition="INTENT"');
+  expect(views[4][1]).toContain('data-rule-condition="ALLY_TARGETED"');
+  expect(views[4][1]).toContain('data-rule-condition="ALLY_HALF_HP"');
+  expect(views[4][1]).toContain('data-rule-condition="SELF_HALF_HP"');
+
+  // Verify Lv.6 (4 slots), Lv.15 cap, and Slot 2 unlock + post-return home banner
+  const lv15Unlocked = buildSyntheticStateForRender(base, 15, true);
+  expect(necromanceDeploymentLimit(lv15Unlocked)).toBe(2);
+  const baseResults = projectNecromanceResults(base);
+  const resultsUnlocked = {
+    ...baseResults,
+    journeys: baseResults.journeys.map((j, idx, arr) =>
+      idx === arr.length - 1 ? { ...j, deploymentUnlocked: 2 } : j,
+    ),
+  };
+  const homeUnlockedHtml = openingView(lv15Unlocked, 'home', {}, '', resultsUnlocked).html;
+  expect(homeUnlockedHtml).toContain('data-home-deployment-unlock="2"');
+  expect(homeUnlockedHtml).toContain('data-hero-level="15"');
+  const partyUnlockedHtml = openingView(lv15Unlocked, 'roster', {}, '', resultsUnlocked).html;
+  expect(partyUnlockedHtml).not.toContain('data-party-slot="2" data-slot-locked="true"');
+  expect(partyUnlockedHtml).toContain('data-party-slot="3" data-slot-locked="true"');
+  const skillsLv15Html = openingView(lv15Unlocked, 'prep', { prepCategory: 'training' }, '', resultsUnlocked).html;
+  expect(skillsLv15Html).toContain('data-skill-slot="4"');
+  expect(skillsLv15Html).not.toContain('data-skill-slot-locked="true"');
+  expect(skillsLv15Html).toContain('data-next-skill-level="complete"');
+  expect(skillsLv15Html).toContain('data-level-cap-reached="15"');
+  expect(skillsLv15Html).toContain('号令返し');
+  expect(skillsLv15Html).toContain('凱旋の号令');
+});
+
+test('new save primary flow, all 7 screens interaction, and state coverage at 390x844 and 320x568', async ({ page }, info) => {
+  test.setTimeout(120000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const shotDir = process.env.STAGE2_SHOT_DIR;
+
+  // 1. Fresh new save flow: Start -> Home -> Party (reserve 0) -> Skills (2 slots)
+  await page.setViewportSize({ width: 390, height: 844 });
+  await start(page);
+  await expect(page.locator('[data-s2-screen="home"]')).toBeVisible();
+  await expect(page.locator('[data-home-hero] img[data-adopted-art="hero-04"]')).toBeVisible();
+  await expect(page.locator('[data-home-resume]')).toHaveCount(0);
+  await assertCleanLayout(page, 'fresh-home-390');
+
+  await page.locator('[data-home-tile="party"]').click();
+  await expect(page.locator('[data-s2-screen="party"]')).toBeVisible();
+  await expect(page.locator('[data-reserve-empty]')).toBeVisible();
+  await expect(page.locator('[data-party-slot="2"][data-slot-locked="true"]')).toBeVisible();
+  await expect(page.locator('[data-party-slot="3"][data-slot-locked="true"]')).toBeVisible();
+  await saveShot(page, 'state-party-slot1-reserve0-390.png', shotDir);
+  await assertCleanLayout(page, 'fresh-party-reserve0-390');
+
+  await tab(page, 'home').click();
+  await page.locator('[data-home-tile="skills"]').click();
+  await expect(page.locator('[data-s2-screen="skills"]')).toBeVisible();
+  await expect(page.locator('[data-skill-slot="1"]')).toContainText('縛魂の楔');
+  await expect(page.locator('[data-skill-slot="1"] img[data-skill-icon="NRA_BIND"]')).toHaveJSProperty('naturalWidth', 128);
+  await expect(page.locator('[data-skill-slot="2"]')).toHaveAttribute('data-skill-slot-empty', 'true');
+  await expect(page.locator('[data-skill-slot="3"]')).toHaveAttribute('data-skill-slot-locked', 'true');
+  await expect(page.locator('[data-skill-slot="4"]')).toHaveAttribute('data-skill-slot-locked', 'true');
+  await saveShot(page, 'state-skills-lv1-2slots-390.png', shotDir);
+  await assertCleanLayout(page, 'fresh-skills-2slots-390');
+
+  // 2. Full 7-screen interactive flow with canonical Lv.3 save + 2 undead at 390x844 and 320x568
+  const richSave = buildCanonicalSave(3, 2, 42);
+  await injectSave(page, richSave);
+
+  for (const [width, height] of [[390, 844], [320, 568]] as const) {
+    const tag = `${width}x${height}`;
+    await page.setViewportSize({ width, height });
+
+    // 01 Home
+    await tab(page, 'home').click();
+    await expect(page.locator('[data-s2-screen="home"]')).toBeVisible();
+    await assertCleanLayout(page, `01-home-${tag}`);
+    await saveShot(page, `01-home-${tag}.png`, shotDir);
+
+    // 07 Party
+    await page.locator('[data-home-tile="party"]').click();
+    await expect(page.locator('[data-s2-screen="party"]')).toBeVisible();
+    await assertCleanLayout(page, `07-party-${tag}`);
+    await saveShot(page, `07-party-${tag}.png`, shotDir);
+
+    // 13 Undead Swap
+    await page.locator('[data-roster-open-swap="1"]').click();
+    await expect(page.locator('[data-s2-screen="party-swap"]')).toBeVisible();
+    await assertCleanLayout(page, `13-party-swap-${tag}`);
+    await saveShot(page, `13-party-swap-${tag}.png`, shotDir);
+    if (width === 390) {
+      const beforeDeployed = (await state(page)).ownership.deployedIds[0];
+      await page.locator('[data-run="swap-commit"]').click();
+      await expect(page.locator('[data-s2-screen="party"]')).toBeVisible();
+      const afterDeployed = (await state(page)).ownership.deployedIds[0];
+      expect(afterDeployed).not.toBe(beforeDeployed);
+    } else {
+      await page.locator('[data-roster-view="overview"]').first().click();
+    }
+
+    // 08 Tactics
+    await page.locator('[data-s2-screen="party"] [data-tab="tactics"]').click();
+    await expect(page.locator('[data-s2-screen="tactics"]')).toBeVisible();
+    await assertCleanLayout(page, `08-tactics-${tag}`);
+    await saveShot(page, `08-tactics-${tag}.png`, shotDir);
+
+    // 14 Rule Edit
+    await page.locator('[data-tactic-edit-row="0"]').click();
+    await expect(page.locator('[data-s2-screen="rule-edit"]')).toBeVisible();
+    await assertCleanLayout(page, `14-rule-edit-${tag}`);
+    await saveShot(page, `14-rule-edit-${tag}.png`, shotDir);
+    if (width === 390) {
+      await page.locator('[data-rule-skill="NRA_UNDEAD_GUARD"]').click();
+      await expect(page.locator('[data-rule-condition="SELF_HALF_HP"]')).toBeEnabled();
+      await expect(page.locator('[data-rule-condition="ALLY_HALF_HP"]')).toBeDisabled();
+      await page.locator('[data-rule-condition="SELF_HALF_HP"]').click();
+      await page.locator('[data-run="tactic-rule-save"]').click();
+      await expect(page.locator('[data-s2-screen="tactics"]')).toBeVisible();
+      const unitId = (await state(page)).ownership.deployedIds[0];
+      expect((await state(page)).actors.undeadById[unitId].tactics).toEqual([
+        { abilityId: 'NRA_UNDEAD_GUARD', condition: 'SELF_HALF_HP' },
+      ]);
+      // Test empty tactics row state by deleting the only row
+      await page.locator('[data-tactic-edit-row="0"]').click();
+      await page.locator('[data-tactic-delete-row="0"]').click();
+      await expect(page.locator('[data-tactic-empty="true"]')).toBeVisible();
+      await saveShot(page, 'state-tactics-empty-390.png', shotDir);
+      // Restore species preset
+      await page.locator('[data-tactic-preset="true"]').click();
+      await expect(page.locator('[data-tactic-row="0"]')).toBeVisible();
+    } else {
+      await page.locator('[data-tactics-view="list"]').first().click();
+    }
+
+    // 10 Skills (Lv.3 has 3 slots)
+    await tab(page, 'home').click();
+    await page.locator('[data-home-tile="skills"]').click();
+    await expect(page.locator('[data-s2-screen="skills"]')).toBeVisible();
+    await expect(page.locator('[data-skill-slot="3"]')).not.toHaveAttribute('data-skill-slot-locked', 'true');
+    await expect(page.locator('[data-skill-slot="4"]')).toHaveAttribute('data-skill-slot-locked', 'true');
+    await assertCleanLayout(page, `10-skills-${tag}`);
+    await saveShot(page, `10-skills-${tag}.png`, shotDir);
+
+    // 15 Skill Swap Confirm
+    await page.locator('[data-skill-pick-slot="2"]').click();
+    await page.locator(width === 390 ? '[data-skill-pick-candidate="NRA_HERO_BREAK"]' : '[data-skill-pick-candidate="NRA_DOMINION"]').click();
+    await page.locator('[data-skill-open-confirm="true"]').click();
+    await expect(page.locator('[data-s2-screen="skill-confirm"]')).toBeVisible();
+    await assertCleanLayout(page, `15-skill-confirm-${tag}`);
+    await saveShot(page, `15-skill-confirm-${tag}.png`, shotDir);
+    if (width === 390) {
+      await page.locator('[data-run="equip-slot"]').click();
+      await expect(page.locator('[data-s2-screen="skills"]')).toBeVisible();
+      await expect(page.locator('[data-skill-slot="2"]')).toContainText('誓いの突破');
+    } else {
+      await page.locator('[data-skill-view="list"]').first().click();
+    }
+  }
+
+  // 3. Visual verification of Lv.15 cap + Slot 2 unlocked + Post-return unlock banner in real browser styles
+  await page.setViewportSize({ width: 390, height: 844 });
+  const lv15Unlocked = buildSyntheticStateForRender(richSave, 15, true);
+  const baseResults = projectNecromanceResults(richSave);
+  const unlockedResults = {
+    ...baseResults,
+    journeys: baseResults.journeys.map((j, idx, arr) =>
+      idx === arr.length - 1 ? { ...j, deploymentUnlocked: 2 } : j,
+    ),
+  };
+  for (const [label, html] of [
+    ['state-home-lv15-unlock2-390.png', openingView(lv15Unlocked, 'home', {}, '', unlockedResults).html],
+    ['state-party-slot2-unlocked-390.png', openingView(lv15Unlocked, 'roster', {}, '', unlockedResults).html],
+    ['state-skills-lv15-4slots-390.png', openingView(lv15Unlocked, 'prep', { prepCategory: 'training' }, '', unlockedResults).html],
+  ] as const) {
+    await page.locator('[data-opening-stage]').evaluate((stage, markup) => {
+      stage.innerHTML = markup;
+      stage.scrollTop = 0;
+    }, html);
+    await assertCleanLayout(page, label);
+    await saveShot(page, label, shotDir);
+  }
+
+  // 4. Expedition away state: Home shows 探索を再開 only when away
+  await injectSave(page, richSave);
+  await tab(page, 'explore').click();
+  await page.locator('[data-map-region]').first().click();
+  await page.locator('[data-map-areas]').click();
+  await page.locator('[data-route-choice="D1_ENTRY"]').click();
+  await page.locator('[data-map-confirm]').click();
+  await page.locator('[data-primary-action="depart-map"]').click();
+  await expect(page.locator('[data-screen="explore"]')).toBeVisible();
+  await tab(page, 'home').click();
+  await expect(page.locator('[data-home-resume="true"]')).toBeVisible();
+  await expect(page.locator('[data-home-resume="true"]')).toHaveText('探索を再開');
+  await assertCleanLayout(page, 'state-home-away-resume-390');
+  await saveShot(page, 'state-home-away-resume-390.png', shotDir);
+
+  // 5. Legacy save compatibility (NB-OPENING-CYCLE with 3 slots unlocked)
+  const legacySave = createNecromanceGame({ worldId: 'STAGE2_LEGACY_COMPAT', seed: 42, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
+  await injectSave(page, legacySave);
+  await expect(page.locator('[data-s2-screen="home"]')).toBeVisible();
+  await expect(page.locator('[data-home-tile="tactics"]')).toBeDisabled();
+  await page.locator('[data-home-tile="party"]').click();
+  await expect(page.locator('[data-s2-screen="party"]')).toBeVisible();
+  await tab(page, 'home').click();
+  await page.locator('[data-home-tile="skills"]').click();
+  await expect(page.locator('[data-prep-view="training"]')).toBeVisible();
+
+  expect(errors).toEqual([]);
+  await writeFile(info.outputPath('stage2-report.json'), JSON.stringify({ passed: true, errors }, null, 2) + '\n');
+});

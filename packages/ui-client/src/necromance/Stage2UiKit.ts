@@ -1,3 +1,4 @@
+import { adoptedSkillIconImg } from './SkillIconCatalog.js';
 import { resolveAdoptedArtForProtagonist, resolveAdoptedArtForSpecies } from './EnemyArtCatalog.js';
 import { undeadArtworkSvg } from './BattleArtwork.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
@@ -82,7 +83,11 @@ export function s2Icon(name: S2IconName, cls = 'nc-s2-icon'): string {
   }
 }
 
-export function s2SkillIconName(abilityId: string): S2IconName {
+export function s2SkillIcon(abilityId: string): string {
+  return adoptedSkillIconImg(abilityId) || s2Icon(s2SkillIconName(abilityId));
+}
+
+function s2SkillIconName(abilityId: string): S2IconName {
   if (abilityId === 'NRA_BIND' || abilityId === 'NRA_BINDING' || abilityId === 'NRA_ADHERE' || abilityId === 'NRA_DISRUPT') {
     return 'skill-bind';
   }
