@@ -4,10 +4,10 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceRoadSidepathRules, necromanceSluiceEliteHuntRules, necromanceRoadEliteHuntRules, necromanceSluiceSidepathRules, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignCycleVersionFor, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
   legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
-  resolveOpeningGrowthReward,
+  resolveOpeningGrowthReward, NECROMANCE_LATEST_EXECUTION_VERSION,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, hasNecromanceOpeningBoard, inspectOpeningRequestArea, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
-  projectNecromanceResults, projectNecromanceStory,
+  projectNecromanceResults, projectNecromanceStory, predictNecromanceAutonomy,
   MemoryNecromanceAdapter, NecromanceSaveStore } from '../index.js';
 import type { NecromanceSave, Operation, Command } from '../index.js';
 const initial = { worldId: 'OPENING_TEST', seed: 42, rulesetVersion: NECROMANCE_OPENING_VERSION };
@@ -3097,3 +3097,187 @@ test('H3 old-save replay regression: pre-fix HEAD (b63e0393) command sequence (1
 });
 
 
+
+test('first binding, refuge recovery and per-undead presets preserve the command history', () => {
+  const r = new Run();
+  const begin = (rulesetVersion: string, seed: number) => {
+    r.s = createNecromanceGame({ ...initial, rulesetVersion, seed });
+    r.move('D1_ENTRY');
+    step('wolf');
+    r.finishBattle(true);
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+  };
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  const choose = (choice: 'ACQUIRE' | 'MATERIAL' | 'PASS') =>
+    r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice });
+  const chance = () => getNecromanceOpeningProgress(r.s).pendingAcquisitions[0].bindingChanceBps;
+  const prepare = (individualId: string) => ({ kind: 'PREPARE_FIRST_UNDEAD', individualId } as const);
+
+  assert.equal(R.bodyBinding(1, 1).success, false);
+  begin(NECROMANCE_LATEST_EXECUTION_VERSION, 1);
+  assert.equal(chance(), 10000);
+  choose('ACQUIRE');
+  const [id] = r.s.ownership.ownedIds;
+  assert.ok(id);
+  assert.equal(r.s.ownership.opportunities.at(-1)?.bindingAttempt?.success, true);
+  rejectsUnchanged(r, prepare(id), /SAFE_POINT_REQUIRED/);
+  step('refuge');
+  const wallet = structuredClone(r.s.inventory.wallet);
+  r.send(prepare(id));
+  assert.deepEqual(r.s.ownership.deployedIds, [id]);
+  assert.deepEqual(r.s.inventory.wallet, wallet);
+  for (const actorId of [r.s.identity.protagonistId, id]) {
+    const { maxHp, maxSp } = actorStats(r.s, actorId);
+    assert.deepEqual(r.s.inventory.resourcesByOwner[actorId], { hp: maxHp, sp: maxSp });
+  }
+  rejectsUnchanged(r, prepare(id), /INVALID_FORMATION/);
+  const refuge = decodeNecromanceSave(encodeNecromanceSave(r.s));
+
+  for (const preset of ['AGGRESSIVE', 'SAVE_SP'] as const) {
+    r.s = refuge;
+    r.send({ kind: 'SET_OPENING_TACTIC_PRESET', individualId: id, preset });
+    step('barracks');
+    assert.equal(predictNecromanceAutonomy(r.s, id).abilityId, F.species(r.s.actors.undeadById[id].origin.speciesId).abilityId);
+    r.finishBattle(true);
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    assert.ok(r.s.events.outbox.some(event => event.kind === 'ACTION_RESOLVED' && event.payload.reason ===
+      (preset === 'AGGRESSIVE' ? 'TACTIC_AGGRESSIVE' : 'TACTIC_SP_AVAILABLE')));
+    assert.equal(chance(), 8000);
+    choose('ACQUIRE');
+    assert.deepEqual(r.s.ownership.opportunities.at(-1)?.bindingAttempt, R.bodyBinding(1, 2));
+    assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+  }
+
+  for (const choice of ['MATERIAL', 'PASS'] as const) {
+    begin(NECROMANCE_LATEST_EXECUTION_VERSION, 1);
+    choose(choice);
+    assert.equal(r.s.ownership.opportunities.at(-1)?.bindingAttempt, undefined);
+    step('refuge'); r.send({ kind: 'RECOVER' }); step('barracks'); r.finishBattle(true);
+    assert.equal(chance(), 10000);
+  }
+
+  begin('NB-SUPPLY-CONTACT-1.34.0', 42);
+  assert.equal(chance(), 8000);
+  choose('ACQUIRE');
+  const [legacyId] = r.s.ownership.ownedIds;
+  step('refuge');
+  r.send({ kind: 'PREPARE', deployedIds: [legacyId], core: r.s.progression.core });
+  step('canal'); step('chapel'); step('exit');
+  const custom = [{ abilityId: 'NRA_UNDEAD_GUARD', condition: 'SELF_HALF_HP' }] as const;
+  r.send({ kind: 'SET_UNDEAD_TACTICS', individualId: legacyId, rows: [...custom] });
+  const prior = decodeNecromanceSave(encodeNecromanceSave(r.s));
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.35.0' });
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  assert.deepEqual(r.s.ownership, prior.ownership);
+  assert.deepEqual(r.s.actors, prior.actors);
+  assert.deepEqual(r.s.progression, prior.progression);
+  assert.deepEqual(r.s.story, prior.story);
+  for (const preset of ['SAVE_SP', 'AGGRESSIVE', 'CUSTOM'] as const) {
+    r.send({ kind: 'SET_OPENING_TACTIC_PRESET', individualId: legacyId, preset });
+    assert.deepEqual(r.s.actors.undeadById[legacyId].tactics, custom);
+    assert.deepEqual(r.s.ownership, prior.ownership);
+  }
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+  r.move('D1_ENTRY'); step('wolf'); r.finishBattle(true);
+  assert.equal(chance(), 8000);
+});
+
+test('the two presets finish a controlled barracks fight with different SP', t => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  r.move('D1_ENTRY');
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  r.finishBattle(true);
+  r.send({ kind: 'ACQUIRE', opportunityId: r.s.ownership.opportunities.at(-1)!.opportunityId, choice: 'ACQUIRE' });
+  const [id] = r.s.ownership.ownedIds;
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  r.send({ kind: 'PREPARE_FIRST_UNDEAD', individualId: id });
+  const prepared = r.s;
+  const cost = F.ability(F.species(r.s.actors.undeadById[id].origin.speciesId).abilityId).spCost;
+  const startSp = cost * 2;
+  for (const { preset, basicReason, signatureUses, endSp } of [
+    { preset: 'AGGRESSIVE', basicReason: 'TACTIC_INSUFFICIENT_SP', signatureUses: 3, endSp: 6 },
+    { preset: 'SAVE_SP', basicReason: 'TACTIC_SAVE_SP', signatureUses: 2, endSp: 24 },
+  ] as const) {
+    r.s = prepared;
+    r.send({ kind: 'SET_OPENING_TACTIC_PRESET', individualId: id, preset });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+    // Both runs can pay for two uses before any SP is recovered by normal attacks.
+    r.s.inventory.resourcesByOwner[id].sp = startSp;
+    assert.equal(predictNecromanceAutonomy(r.s, id).reason,
+      preset === 'AGGRESSIVE' ? 'TACTIC_AGGRESSIVE' : 'TACTIC_SP_AVAILABLE');
+    r.finishBattle(true);
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    const actions = r.s.events.outbox.filter(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === id);
+    assert.equal(actions.filter(e => e.payload.spCost === cost).length, signatureUses);
+    assert.ok(actions.some(e => e.payload.abilityId === 'NRA_UNDEAD_ATTACK' && e.payload.reason === basicReason));
+    assert.equal(r.s.inventory.resourcesByOwner[id].sp, endSp);
+    t.diagnostic(`${preset}: SP ${startSp} -> ${endSp}. ${signatureUses} uses of the signature skill.`);
+  }
+});
+
+for (const previousVersion of [undefined, 'NB-SUPPLY-CONTACT-1.35.0']) {
+  test(`collapsed road opens on the third clue below the old XP threshold (${previousVersion ?? 'fresh'})`, () => {
+    const r = new Run();
+    r.s = createNecromanceGame({ ...initial, rulesetVersion: previousVersion ?? NECROMANCE_LATEST_EXECUTION_VERSION });
+    const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+    const board = () => getNecromanceOpeningBoard(r.s)!;
+    const win = (acquire = false) => {
+      r.finishBattle();
+      assert.equal(r.s.combat!.outcome, 'VICTORY');
+      const body = r.s.ownership.opportunities.find(op => op.choice === null);
+      if (body) r.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: acquire ? 'ACQUIRE' : 'PASS' });
+    };
+    const depart = (first = false) => {
+      r.move('D1_ENTRY');
+      step('wolf');
+      win(first);
+      step('refuge');
+      r.send({ kind: 'RECOVER' });
+    };
+    depart(true);
+    r.send({ kind: 'PREPARE', deployedIds: r.s.ownership.ownedIds.slice(0, 1), core: 'DOMINION' });
+    step('barracks');
+    win();
+    step('bridge');
+    rejectsUnchanged(r, { kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }, /ROUTE_NOT_CONNECTED/);
+    step('exit');
+
+    r.send({ kind: 'OPENING_ACCEPT_REQUEST', requestId: Rescue.id });
+    depart();
+    const canal = board().tiles.find(tile => tile.id === 'canal');
+    if (!previousVersion) assert.ok(canal && 'branchPurpose' in canal && canal.branchPurpose === 'RESCUE');
+    step('canal');
+    step('chapel');
+    assert.equal(board().unlocked, false);
+    const withTwoClues = board();
+    if (!previousVersion) assert.deepEqual('missingClueBranches' in withTwoClues && withTwoClues.missingClueBranches, ['荷車置場']);
+    step('exit');
+
+    depart();
+    step('wagon');
+    step('cistern');
+    assert.equal(board().clues.length, 3);
+    const hero = r.s.progression.hero;
+    assert.ok(CardinalProgressionRules.cumulativeXp(hero.level) + hero.xp < 820);
+    assert.equal(board().unlocked, !previousVersion);
+    if (previousVersion) {
+      rejectsUnchanged(r, { kind: 'OPENING_BOARD_STEP', tileId: 'deepest' }, /ROUTE_NOT_CONNECTED/);
+      step('exit');
+      const before = decodeNecromanceSave(encodeNecromanceSave(r.s));
+      const explored = board().tiles.filter(tile => tile.explored).map(tile => tile.id);
+      r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+      assert.equal(board().unlocked, true);
+      assert.deepEqual(board().tiles.filter(tile => tile.explored && tile.id !== 'deepest').map(tile => tile.id), explored);
+      assert.deepEqual(r.s.inventory.wallet, before.inventory.wallet);
+      assert.deepEqual(r.s.ownership, before.ownership);
+      assert.equal(getNecromanceOpeningRequest(r.s)?.status, 'ACCEPTED');
+    } else {
+      assert.equal(board().sortie, 3);
+      assert.ok(board().next.includes('deepest'));
+      step('deepest');
+      assert.equal(r.s.story!.encounters[r.s.combat!.encounterId].definitionId, 'NBO_ENCOUNTER_GUARDIAN');
+    }
+    assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+  });
+}

@@ -1,4 +1,4 @@
-import { openingBalanceForRegionEdition, enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
+import { necromanceOpeningPreparationRules, openingBalanceForRegionEdition, enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
 import { hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules, isRegisteredDefinitionBossEncounterId, hasNecromanceRtrQuestsFull, hasNecromanceRtrQuests, openingBalanceRtrQuestsFullDefinition, openingBalanceRtrQuestsDefinition, enabledDefinitionQuestIdsForVersion, getRegisteredRegionQuests, getRegisteredQuestByTile, getRegisteredQuestByEncounter, hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
 import type { AreaDefinition, QuestDefinition } from '@necromance/cardinal-engine';
@@ -27,7 +27,7 @@ import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NAR
   openingBoardRequests, openingBoardTiles, openingEncounterDefinition, openingEncounterDefinitionForLegacy } from '@necromance/cardinal-engine';
 import type { BellTowerRuinsBoardVersion, BellTowerRuinsTileId, CollapsedBarracksBoardVersion, CollapsedBarracksTileId, CollapsedRoadBoardVersion, ExecutionHallBoardVersion, ExecutionHallTileId, InnerOssuaryBoardVersion, InnerOssuaryTileId, NecromanceEnemyTargetRef, OldSluiceAnyTileId, OldSluiceBoardVersion, OldSluiceV3TileId, OldTownGuardhouseBoardVersion, OldTownGuardhouseTileId, OpeningAreaId, OpeningBoardRequest, OpeningBoardTileId, OpeningDistrictEvent, OpeningEncounterTuning, OpeningSiteId } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Operation, Opportunity, RegionClearRecord, GrowthReceipt } from '../necromance/NecromanceState.js';
-import { stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
+import { firstBindingGuaranteed, stableId, emitNecromanceEvent as emit } from '../necromance/NecromanceRuntime.js';
 import { fail } from '../necromance/NecromanceValidation.js';
 import { captureNecromanceStory } from './NecromanceStoryRuntime.js';
 import { fieldTreatmentAmount } from '../world/NecromanceWorldRuntime.js';
@@ -1297,6 +1297,14 @@ export function getNecromanceOpeningRequest(s: NecromanceSave) {
   return { id: Rescue.id, title, tileLabel, approachLabel, status } as const;
 }
 function guardianGate(s: NecromanceSave, history: OpeningBoardHistory, candidate?: OpeningBalanceCandidate) {
+  const editionGate = openingBalanceForRegionEdition(s.rules.rulesetVersion)?.guardianGate;
+  if (editionGate && 'recommendedLevel' in editionGate) {
+    return {
+      requiredClues: editionGate.requiredClues,
+      unlocked: history.clues.size >= editionGate.requiredClues || history.visited.has('deepest'),
+      recommendedLevel: editionGate.recommendedLevel,
+    };
+  }
   const comparison = candidate?.diff.guardianGate && s.receipts.initial.rulesetVersion === NECROMANCE_OPENING_BALANCED_VERSION;
   const adopted = hasNecromanceGuardianGate(s.rules.rulesetVersion);
   const definition = adopted || comparison ? openingBalanceGuardianGateDefinition.guardianGate : undefined;
@@ -2309,7 +2317,7 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
   }
   if (!hasOpeningBoard(s)) return undefined;
   const current = history.path.at(-1);
-  const { unlocked, requiredClues, growthGate } = guardianGate(s, history, candidate);
+  const { unlocked, requiredClues, growthGate, recommendedLevel } = guardianGate(s, history, candidate);
   const unitedFlow = hasNecromanceOpeningFlow(s), victoryExit = canLeaveDeepest(s);
   const blocked = s.campaign?.active || s.combat && (s.combat.phase !== 'SETTLED' || s.combat.outcome === 'RETREAT') ||
     s.ownership.opportunities.some(o => o.choice === null);
@@ -2333,6 +2341,10 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
   return { areaId: 'COLLAPSED_ROAD' as string, areaLabel: '崩落街道', boardVersion: history.boardVersion as string,
     sortie: history.sortie, current: current as string | undefined, path: history.path as string[], next: next as string[], unlocked, requiredClues, unitedFlow, cleared: unitedFlow && known(s, 'NBO_GUARDIAN_DEFEATED'),
     ...(growthGate ? { growthGate } : {}),
+    ...(recommendedLevel === undefined ? {} : {
+      recommendedLevel,
+      missingClueBranches: tiles.filter(([id, tile]) => tile.clue && !history.clues.has(id)).map(([, tile]) => tile.label),
+    }),
     allClues: history.clues.size === totalClues, clues: [...history.clues].map(id => openingBoardTiles[id].clue!),
     keys: [] as string[], clue, keyFound: undefined as string | undefined,
     ...(previewTileId ? { stepPreview: selectedStepPreview(s, previewTileId, next, selected => {
@@ -2364,8 +2376,12 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
       const branch = branches.indexOf(id);
       const branchPosition = branches.length > 3 && branch >= 0 ? (branch + .5) * 100 / branches.length : undefined;
       const position = row3Position ?? branchPosition;
+      const branchPurpose = recommendedLevel !== undefined && tile.clue
+        ? id === Rescue.entryFrom && visibleIds.has(Rescue.tileId) && !history.completed.has(Rescue.id) ? 'RESCUE' as const : event?.kind
+        : undefined;
       return { id, label: tile.label, row: tile.row, x: position ?? tile.x, compact: position !== undefined,
         request: requestByTile.has(id), ...(requestKind ? { requestKind } : {}),
+        ...(branchPurpose ? { branchPurpose } : {}),
         explored, locked: false, ...(pickupItem ? { pickupItem } : {}),
         next: boardNext(history, id, victoryExit, unlocked), clueKnown: history.clues.has(id),
         status: id === current ? 'current' : next.includes(id) ? 'open' : history.path.includes(id) ? 'visited' : remaining.has(id) ? 'future' : 'bypassed',
@@ -2769,7 +2785,9 @@ export function getNecromanceOpeningProgress(s: NecromanceSave) {
   const investigations = available ? R.snapshot().investigations.filter(i => i.siteId === location.id && !s.story!.results[i.eventId] && R.event(i.eventId).requires.every(f => known(s, f))).map(i => ({ id: i.id, label: i.label })) : [];
   const encounters = available && !hasOpeningBoard(s) ? R.snapshot().encounters.filter(e => e.siteId === location.id && e.requires.every(f => known(s, f)) && (!e.once || !e.eventId || !s.story!.results[e.eventId])).map(e => ({ id: e.id, rank: e.rank })) : [];
   const full = s.ownership.ownedIds.length >= 12;
-  const bindingChance = !full && hasNecromanceCycleRewards(s.rules.rulesetVersion) ? necromanceCycleRules.bindingChanceBps : null;
+  const bindingChance = !full && hasNecromanceCycleRewards(s.rules.rulesetVersion)
+    ? firstBindingGuaranteed(s) ? necromanceOpeningPreparationRules.firstBindingChanceBps : necromanceCycleRules.bindingChanceBps
+    : null;
   const choices: NonNullable<Opportunity['choice']>[] = full ? ['MATERIAL', 'PASS'] : ['ACQUIRE', 'MATERIAL', 'PASS'];
   return { scope: 'OPENING_RUNTIME_FACTS_NOT_NARRATIVE_PROJECTION', rulesetVersion: s.rules.rulesetVersion, location,
     complete: known(s, 'NBO_FIRST_LOOP_RETURNED'), narrativePackageAvailable: s.rules.rulesetVersion === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(s.rules.rulesetVersion), stateChanged: false,

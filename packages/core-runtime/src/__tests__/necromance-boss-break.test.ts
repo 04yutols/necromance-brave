@@ -35,6 +35,9 @@ import {
   encodeNecromanceSave,
   openingEncounterCombatRules,
   predictNecromanceAutonomy,
+  previewNecromanceCombatOrder,
+  previewNecromanceTacticalAction,
+  necromanceIntentBreakRemaining,
 } from '../index.js';
 import type { NecromanceSave, Operation } from '../index.js';
 
@@ -142,6 +145,48 @@ function advanceUntil(r: ReturnType<typeof createRunner>, predicate: (s: Necroma
   }
 }
 
+test('the first wolf can be interrupted after its tell, even after taking the first heavy hit', () => {
+  for (const seed of [1, 7, 42, 99]) {
+    for (const allowFirstHit of [false, true]) {
+      const r = createRunner(NECROMANCE_LATEST_EXECUTION_VERSION, 'P0_WOLF', seed);
+      r.send({ kind: 'OPENING_BEGIN' });
+      r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+      const hero = r.s.identity.protagonistId;
+      const enemy = r.s.combat!.participants.find(actor => actor.role === 'ENEMY')!;
+      let heavyHits = 0;
+      let interruptions = 0;
+      for (let step = 0; step < 60 && r.s.combat!.phase !== 'SETTLED'; step++) {
+        const battle = r.s.combat!;
+        const firstEvent = r.s.events.nextSeq;
+        if (battle.phase === 'AUTO_PENDING') {
+          r.send({ kind: 'ADVANCE' });
+        } else {
+          const bind = battle.control!.enemyIntent && (!allowFirstHit || heavyHits > 0) &&
+            battle.count >= battle.control!.interruptImmuneUntil && !abilityUnavailable(r.s, hero, 'NRA_BIND', enemy.id);
+          const action = { kind: 'ACT_TACTICAL', abilityId: bind ? 'NRA_BIND' : 'NRA_HERO_ATTACK', targetId: enemy.id,
+            directive: null, policyChanges: {} } as const;
+          if (bind) {
+            const preview = previewNecromanceTacticalAction(r.s, action)!;
+            assert.equal(preview.interrupted, true);
+            assert.equal(preview.intent, null);
+          }
+          r.send(action);
+          if (bind) {
+            assert.equal(r.s.combat!.control!.enemyIntent, null);
+            interruptions++;
+          }
+        }
+        heavyHits += r.s.events.outbox.filter(event => event.seq >= firstEvent &&
+          event.kind === 'ACTION_RESOLVED' && event.payload.abilityId === 'HEAVY').length;
+      }
+      assert.equal(r.s.combat!.outcome, 'VICTORY', `seed ${seed}, allowFirstHit=${allowFirstHit}`);
+      assert.equal(heavyHits, Number(allowFirstHit));
+      assert.ok(interruptions >= 1);
+    }
+  }
+});
+
 test('boss break pure rules and presentation helpers match design constants', () => {
   assert.equal(necromanceBossBreakThreshold(1000), 51);
   assert.equal(necromanceBossBreakThreshold(10), 1);
@@ -198,7 +243,7 @@ test('boss break pure rules and presentation helpers match design constants', ()
 });
 
 test('boss break version registry, capabilities, upgrade chain, and boss-only combat rules', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.34.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.36.0');
   assert.equal(hasNecromanceBossBreak(NECROMANCE_OPENING_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION), true);
@@ -372,9 +417,26 @@ test('Boss Break keeps GUARD skills as tight defensive attenuation (no gauge cha
   const seqBeforeBind = r.s.events.nextSeq;
   const heroDex = hero.stats18?.dex ?? hero.stats.dex;
   const expectedDelay = necromanceBossBreakBindDelay(10000, heroDex, enemy.stats18?.poise ?? 20);
-  r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_BIND', targetId: enemy.id, directive: null, policyChanges: {} });
+  const bind = { kind: 'ACT_TACTICAL', abilityId: 'NRA_BIND', targetId: enemy.id, directive: null, policyChanges: {} } as const;
+  const beforePreview = structuredClone(r.s);
+  const preview = previewNecromanceTacticalAction(r.s, bind)!;
+  assert.deepEqual(r.s, beforePreview, 'preview preserves save, event history and RNG');
+  assert.equal(preview.interrupted, false);
+  assert.ok(preview.breakRemaining! > 0);
+  const late = structuredClone(r.s);
+  late.combat!.control!.interruptImmuneUntil = intentStart.resolveAt + 1;
+  const latePreview = previewNecromanceTacticalAction(late, bind)!;
+  assert.equal(latePreview.effectTooLate, true);
+  assert.equal(latePreview.breakRemoved, 0);
+  assert.equal(latePreview.intent?.resolveAt, intentStart.resolveAt);
+  r.send(bind);
+  assert.deepEqual(preview.order.map(({ id, nextAt }) => ({ id, nextAt })),
+    previewNecromanceCombatOrder(r.s).map(({ id, nextAt }) => ({ id, nextAt })));
+  assert.equal(preview.spAfter, r.s.inventory.resourcesByOwner[heroId].sp);
   const afterBindIntent = r.s.combat!.control!.enemyIntent!;
   assert.ok(afterBindIntent, 'NRA_BIND must NOT instantly clear boss telegraph');
+  assert.deepEqual(preview.intent, afterBindIntent);
+  assert.equal(preview.breakRemaining, necromanceIntentBreakRemaining(afterBindIntent));
   assert.equal(afterBindIntent.resolveAt, resolveBeforeBind + expectedDelay, 'NRA_BIND delays boss telegraph by Boss Break delay');
   assert.equal(afterBindIntent.breakGauge, necromanceBindBreakGaugeAdvance(intentStart.breakThreshold!, 10000, 0, heroDex));
   assert.equal(afterBindIntent.broken, false);
@@ -413,7 +475,12 @@ test('Boss Break keeps GUARD skills as tight defensive attenuation (no gauge cha
     if (r.s.combat.phase === 'AUTO_PENDING') {
       r.send({ kind: 'ADVANCE' });
     } else {
-      r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id, directive: null, policyChanges: {} });
+      const attack = { kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id,
+        directive: null, policyChanges: {} } as const;
+      const forecast = previewNecromanceTacticalAction(r.s, attack)!;
+      r.send(attack);
+      assert.equal(forecast.breakRemaining, necromanceIntentBreakRemaining(r.s.combat!.control!.enemyIntent));
+      assert.equal(forecast.interrupted, r.s.combat!.control!.enemyIntent?.broken);
     }
     breakEvents = r.s.events.outbox.filter(e => e.seq >= seqBeforeBreak && e.kind === 'BOSS_INTENT_BROKEN');
   }

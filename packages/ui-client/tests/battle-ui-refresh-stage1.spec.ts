@@ -6,6 +6,7 @@ import {
   createNecromanceGame,
   applyNecromanceCommand,
   getNecromanceOpeningBoard,
+  necromanceIntentBreakRemaining,
   type NecromanceOperation,
   type NecromanceSave,
 } from '@necromance/core-runtime';
@@ -167,6 +168,7 @@ test('stage 1 battle markup enforces current rules: no defend button, dual deple
   // 05a Skill list sheet
   const skillsHtml = tacticalBattle(base, { battlePanel: 'skills' }, false, playback, true).html;
   expect(skillsHtml).toContain('data-skill-sheet-list');
+  expect(skillsHtml).not.toContain('data-omen-forecast');
   expect(skillsHtml).not.toContain('NRA_HERO_DEFEND');
   expect(skillsHtml).not.toContain('霊力');
   expect(skillsHtml).not.toContain('再使用');
@@ -260,6 +262,19 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     expect(layout06.minWidth).toBeGreaterThanOrEqual(44);
     expect(layout06.minHeight).toBeGreaterThanOrEqual(44);
 
+    await page.locator('[data-battle-close]').click();
+    for (let i = 0; i < 2; i++) {
+      await commit(page, '[data-command="NRA_HERO_ATTACK"]');
+      await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeEnabled();
+    }
+    await expect(page.locator('[data-omen-landing]')).toBeVisible();
+    await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
+    await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
+    await expect(page.locator('[data-omen-forecast]')).toContainText('この一手で中断');
+    const confirmed = await commit(page, '.nc-battle-actions [data-command="NRA_BIND"]');
+    expect(confirmed.combat!.control!.enemyIntent).toBeNull();
+    await expect(page.locator('[data-omen-landing]')).toHaveCount(0);
+
     expect(errors).toEqual([]);
   });
 }
@@ -321,6 +336,130 @@ test('peripheral 05 target selection cards and SP after preview work in real all
   expect(errors).toEqual([]);
 });
 
+function buildPartyBossBattleSave() {
+  const save = buildBattleSave(true);
+  const combat = save.combat!;
+  const allyTemplates = [
+    { id: 'U_ALLY_1', name: '骨背負い', speciesId: 'NRS_SKELETON', hp: 180, maxHp: 210, sp: 24, maxSp: 40 },
+    { id: 'U_ALLY_2', name: '布の亡霊', speciesId: 'NRS_WISP', hp: 132, maxHp: 160, sp: 36, maxSp: 48 },
+    { id: 'U_ALLY_3', name: '兜蜘蛛', speciesId: 'NRS_ARMOR', hp: 145, maxHp: 190, sp: 18, maxSp: 35 },
+  ];
+  for (let i = 0; i < allyTemplates.length; i++) {
+    const t = allyTemplates[i];
+    save.actors.undeadById[t.id] = {
+      id: t.id,
+      name: t.name,
+      coreId: 'WARD',
+      origin: {
+        speciesId: t.speciesId,
+        encounterId: combat.encounterId,
+        depth: 1,
+        acquiredAtCommand: 'TEST_SEED',
+      },
+      growth: { level: 2, xp: 0 },
+      dispersedExpeditionId: null,
+      policy: 'ASSAULT',
+    };
+    save.ownership.ownedIds.push(t.id);
+    save.ownership.deployedIds.push(t.id);
+    save.inventory.resourcesByOwner[t.id] = { hp: t.hp, sp: t.sp };
+    combat.participants.push({
+      id: t.id,
+      role: 'UNDEAD',
+      stats: {
+        maxHp: t.maxHp,
+        maxSp: t.maxSp,
+        atk: 26,
+        def: 16,
+        mag: 20,
+        res: 14,
+        agi: 14 - i,
+        hit: 95,
+        eva: 5,
+        crit: 8,
+      },
+      nextAt: combat.count + 4 + i * 2,
+      tieKey: 10 + i,
+      opportunitySeq: 0,
+    });
+    combat.control!.policies[t.id] = 'ASSAULT';
+  }
+  combat.definition = { ...combat.definition, rank: 'ELITE' };
+  if (save.story?.encounters[combat.encounterId]) {
+    save.story.encounters[combat.encounterId] = {
+      ...save.story.encounters[combat.encounterId],
+      definitionId: 'NBO_ENCOUNTER_GUARDIAN',
+    };
+  }
+  combat.control!.enemyIntent = {
+    kind: 'HEAVY',
+    targetId: save.identity.protagonistId,
+    resolveAt: combat.count + 18,
+    breakGauge: 35,
+    breakThreshold: 100,
+    broken: false,
+  };
+
+  const enemy = combat.participants.find(actor => actor.role === 'ENEMY')!;
+  enemy.nextAt = combat.control!.enemyIntent.resolveAt;
+  return { save, combat, enemy };
+}
+
+const bindChoice = { battlePanel: 'skills', battleSkill: 'NRA_BIND', battleSkillPicked: '1' };
+
+test('omen preview markup distinguishes moving an ally ahead, insufficient break and an effect arriving too late', () => {
+  const { save, combat, enemy } = buildPartyBossBattleSave();
+  const playback = new BattlePlayback();
+  const ally = combat.participants.find(actor => actor.id === 'U_ALLY_3')!;
+  const intent = combat.control!.enemyIntent!;
+  ally.nextAt = intent.resolveAt + 1;
+  const render = (state: NecromanceSave, choice = bindChoice) => tacticalBattle(state, choice, false, playback, true);
+  const current = tacticalBattle(save, { battlePanel: 'actions' }, false, playback, true);
+  expect(current.timelineHtml).toMatch(new RegExp(`data-actor-id="${enemy.id}" data-omen-landing`));
+  expect(current.timelineHtml).toContain(`data-actor-id="${save.identity.protagonistId}" data-enemy-target="true"`);
+  expect(current.timelineHtml).toContain('大技は3手後・対象 主人公');
+
+  const applyBind = (state: NecromanceSave) => applyNecromanceCommand(state, {
+    producerId: 'P0_TEST', actionSeq: 1, commandId: 'P0_BIND', expectedRevision: state.revision,
+    operation: { kind: 'ACT_TACTICAL', abilityId: 'NRA_BIND', targetId: enemy.id, directive: null, policyChanges: {} },
+  }).save;
+  const gaugesMatch = (html: string, remaining: number) => {
+    expect(html).toContain(`data-break-gauge-remaining="${remaining}"`);
+    expect(html).toMatch(new RegExp(`data-enemy-break-small [^>]*data-break-remaining="${remaining}"`));
+  };
+  const preview = render(save);
+  expect(preview.timelineHtml).toContain('主人公の次手番は');
+  expect(preview.timelineHtml).toContain('兜蜘蛛が大技の前に行動予定');
+  expect(preview.timelineHtml).toContain('削りが足りない');
+  expect(preview.timelineHtml).not.toContain('間に合わない');
+  expect(preview.html).toContain('使用後 SP');
+  expect(preview.timelineHtml.indexOf(`data-actor-id="${ally.id}"`))
+    .toBeLessThan(preview.timelineHtml.indexOf(`data-actor-id="${enemy.id}"`));
+  gaugesMatch(preview.html, 65);
+  const afterBind = applyBind(save);
+  const remaining = necromanceIntentBreakRemaining(afterBind.combat!.control!.enemyIntent)!;
+  expect(remaining).toBeLessThan(65);
+  expect(remaining).toBeGreaterThan(0);
+  expect(preview.timelineHtml).toContain(`ブレイク ${65 - remaining}削り・残り${remaining}`);
+  gaugesMatch(render(afterBind).html, remaining);
+
+  const late = structuredClone(save);
+  late.combat!.control!.interruptImmuneUntil = intent.resolveAt + 1;
+  const latePreview = render(late).timelineHtml;
+  expect(latePreview).toContain('妨害が大技の発動に間に合わない');
+  expect(latePreview).not.toContain('削りが足りない');
+  expect(latePreview).toContain('ブレイク 0削り・残り65');
+  expect(applyBind(late).combat!.control!.enemyIntent).toEqual(late.combat!.control!.enemyIntent);
+
+  const almostBroken = structuredClone(save);
+  almostBroken.combat!.control!.enemyIntent!.breakGauge = 99;
+  const interrupt = render(almostBroken);
+  expect(interrupt.timelineHtml).toContain('この一手で中断');
+  expect(interrupt.timelineHtml).not.toContain('data-omen-landing');
+  gaugesMatch(interrupt.html, 1);
+  gaugesMatch(render(applyBind(almostBroken)).html, 0);
+});
+
 for (const [width, height] of [[390, 844], [320, 568]] as const) {
   test(`4-ally boss break omen battle matches sample layout at ${width}x${height}`, async ({ page }, info) => {
     const errors: string[] = [];
@@ -328,68 +467,7 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     await page.setViewportSize({ width, height });
     await page.goto('/necromance-opening.html');
 
-    const save = buildBattleSave(true);
-    const combat = save.combat!;
-    const allyTemplates = [
-      { id: 'U_ALLY_1', name: '骨背負い', speciesId: 'NRS_SKELETON', hp: 180, maxHp: 210, sp: 24, maxSp: 40 },
-      { id: 'U_ALLY_2', name: '布の亡霊', speciesId: 'NRS_WISP', hp: 132, maxHp: 160, sp: 36, maxSp: 48 },
-      { id: 'U_ALLY_3', name: '兜蜘蛛', speciesId: 'NRS_ARMOR', hp: 145, maxHp: 190, sp: 18, maxSp: 35 },
-    ];
-    for (let i = 0; i < allyTemplates.length; i++) {
-      const t = allyTemplates[i];
-      save.actors.undeadById[t.id] = {
-        id: t.id,
-        name: t.name,
-        coreId: 'WARD',
-        origin: {
-          speciesId: t.speciesId,
-          encounterId: combat.encounterId,
-          depth: 1,
-          acquiredAtCommand: 'TEST_SEED',
-        },
-        growth: { level: 2, xp: 0 },
-        dispersedExpeditionId: null,
-        policy: 'ASSAULT',
-      };
-      save.ownership.ownedIds.push(t.id);
-      save.ownership.deployedIds.push(t.id);
-      save.inventory.resourcesByOwner[t.id] = { hp: t.hp, sp: t.sp };
-      combat.participants.push({
-        id: t.id,
-        role: 'UNDEAD',
-        stats: {
-          maxHp: t.maxHp,
-          maxSp: t.maxSp,
-          atk: 26,
-          def: 16,
-          mag: 20,
-          res: 14,
-          agi: 14 - i,
-          hit: 95,
-          eva: 5,
-          crit: 8,
-        },
-        nextAt: combat.count + 4 + i * 2,
-        tieKey: 10 + i,
-      });
-      combat.control!.policies[t.id] = 'ASSAULT';
-    }
-    combat.definition = { ...combat.definition, rank: 'ELITE' };
-    if (save.story?.encounters[combat.encounterId]) {
-      save.story.encounters[combat.encounterId] = {
-        ...save.story.encounters[combat.encounterId],
-        definitionId: 'NBO_ENCOUNTER_GUARDIAN',
-      };
-    }
-    combat.control!.enemyIntent = {
-      kind: 'HEAVY',
-      targetId: save.identity.protagonistId,
-      resolveAt: combat.count + 18,
-      breakGauge: 35,
-      breakThreshold: 100,
-      broken: false,
-    };
-
+    const { save, combat } = buildPartyBossBattleSave();
     const playback = new BattlePlayback();
     const view = tacticalBattle(save, { battlePanel: 'actions' }, false, playback, true);
     await page.evaluate(({ where, count, html }) => {
@@ -437,6 +515,16 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     expect(layout.minHeight).toBeGreaterThanOrEqual(44);
 
     await page.screenshot({ path: info.outputPath(`boss-4ally-omen-${width}x${height}.png`), animations: 'disabled' });
+    const ally = combat.participants.find(actor => actor.id === 'U_ALLY_3')!;
+    ally.nextAt = combat.control!.enemyIntent!.resolveAt + 1;
+    const preview = tacticalBattle(save, bindChoice, false, playback, true);
+    await page.locator('[data-opening-stage]').evaluate((stage, html) => { stage.innerHTML = html; }, preview.html);
+    await expect(page.locator('[data-omen-forecast]')).toContainText('兜蜘蛛が大技の前に行動予定');
+    for (const selector of ['.nb-order', '[data-enemy-hud]', '[data-party-hud]', '[data-omen-panel]', '[data-sp-after-preview]']) {
+      await expect(page.locator(selector)).toBeInViewport({ ratio: 1 });
+    }
+    await expect(page.locator('.nc-battle-actions [data-command="NRA_BIND"]')).toBeInViewport({ ratio: 1 });
+
     expect(errors).toEqual([]);
   });
 }

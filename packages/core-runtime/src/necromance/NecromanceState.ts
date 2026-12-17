@@ -1,4 +1,4 @@
-import type { NecromanceTacticBias, NecromanceTacticRow } from '@necromance/cardinal-engine';
+import type { NecromanceOpeningTacticPreset, NecromanceTacticBias, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import type { CampaignProgress } from '../narrative/NecromanceCampaignRuntime.js';
 import type { NecromanceRegionalProfile } from '@necromance/cardinal-engine';
 import type { RegionalExpedition } from './NecromanceRegionalRuntime.js';
@@ -10,6 +10,8 @@ import type { OpeningSiteId } from '@necromance/cardinal-engine';
 export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
+  | { kind: 'PREPARE_FIRST_UNDEAD'; individualId: string }
+  | { kind: 'SET_OPENING_TACTIC_PRESET'; individualId: string; preset: NecromanceOpeningTacticPreset }
   | { kind: 'SET_UNDEAD_TACTICS'; individualId: string; rows: NecromanceTacticRow[] }
   | { kind: 'SET_TACTIC_BIAS'; bias: NecromanceTacticBias }
   | { kind: 'EQUIP_ITEM'; itemId: string }
@@ -66,6 +68,7 @@ export type Operation =
   | { kind: 'RELEASE'; individualId: string; confirmedId: string };
 export interface Individual {
   individualId: string; coreId: string; name: string; origin: Extract<NecromanceOrigin, { kind: 'ECOLOGICAL_MONSTER' }>;
+  openingTacticPreset?: NecromanceOpeningTacticPreset;
   tactics?: NecromanceTacticRow[]; growth: NecromanceGrowth; policy: NecromancePolicy; favorite: boolean; dispersedExpeditionId: string | null;
 }
 export interface Resource { hp: number; sp: number }

@@ -76,7 +76,24 @@ test('revealed elite hex uses adopted D art while normal and unknown hexes keep 
   expect(renderWolf({ ...wolf, kind: 'UNKNOWN', requestKind: 'ELITE' })).not.toContain(eliteArt);
 });
 
-test('normal opening uses the district board and shows both conditions for the deepest tile', async ({ page }, info) => {
+test('collapsed road renders distinct branch signs and gate guidance before discovery', () => {
+  const start = createNecromanceGame({ worldId: 'ROAD_BRANCH_SIGNS', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  const { save } = applyNecromanceCommand(start, {
+    producerId: 'PLAYER', actionSeq: 1, commandId: 'DEPART', expectedRevision: start.revision,
+    operation: { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' },
+  });
+  const board = openingDistrictBoard(getNecromanceOpeningBoard(save)!, '', false);
+  for (const [label, purpose] of [['兵舎跡', '戦闘'], ['水路脇', '会話'], ['荷車置場', '補給']]) {
+    expect(board).toContain(`aria-label="${label}、${purpose}、未開拓の区画`);
+    expect(board).toContain(`data-branch-purpose aria-hidden="true">${purpose}</span>`);
+  }
+  expect(board).toContain('手掛かりあと3件');
+  expect(board).toContain('石垣の陰から兵舎跡・水路脇・荷車置場へ');
+  expect(board).toContain('推奨 Lv.4');
+  expect(board).not.toContain('勇者の累積XP');
+});
+
+test('normal opening uses the district board and shows branch purposes and missing clues for the deepest tile', async ({ page }, info) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page);
@@ -164,7 +181,18 @@ test('normal opening uses the district board and shows both conditions for the d
   };
   await wolf();
   const canal = board.locator('[data-district-tile="canal"]');
-  await expect(canal).toHaveText('?');
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await hexBounds(board);
+    for (const [id, name, purpose] of [
+      ['barracks', '兵舎跡', '戦闘'], ['canal', '水路脇', '会話'], ['wagon', '荷車置場', '補給'],
+    ]) {
+      const tile = board.locator(`[data-district-tile="${id}"]`);
+      await expect(tile.locator('[data-branch-purpose]')).toHaveText(purpose);
+      await expect(tile).toHaveAccessibleName(new RegExp(`${name}.*${purpose}`));
+    }
+  }
+  await expect(board.locator('[data-guardian-gate-status]')).toContainText('手掛かりあと3件');
   await route(page, 'board-canal');
   await expect(canal).toHaveAttribute('data-explored', 'true');
   await expect(canal).toHaveAccessibleName(/会話/);
@@ -201,8 +229,10 @@ test('normal opening uses the district board and shows both conditions for the d
   await route(page, body.opportunityId + '_PASS');
   await expect(board.locator('[data-district-tile="barracks"]')).toHaveAccessibleName(/戦闘/);
   await expect(board.locator('[data-district-clues]')).toHaveText('最奥への手掛かり 2 / 3');
-  await expect(board.locator('[data-guardian-gate-status]')).toContainText('手掛かり 残り 1 件');
-  await expect(board.locator('[data-guardian-gate-status]')).toContainText('勇者の累積XP 280 / 820（残り 540 XP）');
+  await expect(board.locator('[data-guardian-gate-status]')).toContainText('手掛かりあと1件');
+  await expect(board.locator('[data-guardian-gate-status]')).toContainText('石垣の陰から荷車置場へ');
+  await expect(board.locator('[data-guardian-gate-status]')).toContainText('推奨 Lv.4');
+  await expect(board.locator('[data-guardian-gate-status]')).not.toContainText('XP');
   await expect(board.locator('[data-district-tile="deepest"]')).toHaveCount(0);
   await expect(board).not.toContainText(/余力|行動上限|エリア探索率/);
   await page.reload();

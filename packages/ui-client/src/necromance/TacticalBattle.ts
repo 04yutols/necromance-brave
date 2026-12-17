@@ -1,3 +1,4 @@
+import { hasNecromanceOpeningPreparation } from '@necromance/cardinal-engine';
 import { adoptedSkillIconImg } from './SkillIconCatalog.js';
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticBias } from '@necromance/cardinal-engine';
@@ -5,8 +6,8 @@ import {openingScene} from './OpeningScenery.js';
 import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceAbilityDescriptionOverride, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceBreakGaugeStage, necromanceBreakGaugeStageLabel, necromanceEffectiveAbilityTarget, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, equippedHeroAbilities, formActionUnavailable, formAllowsDemon,
-  hasEquipmentStats, hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, previewNecromanceCombatOrder } from '@necromance/core-runtime';
-import type { Directive, NecromanceSave, Operation, Participant } from '@necromance/core-runtime';
+  hasEquipmentStats, hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, necromanceIntentBreakRemaining, previewNecromanceCombatOrder, previewNecromanceTacticalAction } from '@necromance/core-runtime';
+import type { Directive, NecromanceSave, NecromanceTacticalAction, Operation, Participant } from '@necromance/core-runtime';
 import { battleArtwork, battleEnemyHud, battleFace, battleGround, battlePartyHud } from './BattleArtwork.js';
 import { resolveBattleBackgroundForSave } from './BattleEnvCatalog.js';
 import { individualNumber } from './OpeningChoices.js';
@@ -300,7 +301,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (breakIntent && statusId === enemy.id) {
     const current = breakIntent.breakGauge ?? 0;
     const threshold = breakIntent.breakThreshold!;
-    const remaining = breakIntent.broken ? 0 : Math.max(0, threshold - current);
+    const remaining = necromanceIntentBreakRemaining(breakIntent)!;
     const stage = necromanceBreakGaugeStage(current, threshold);
     effects.push(`ブレイクゲージ 残り ${remaining}/${threshold}（${necromanceBreakGaugeStageLabel(stage)}）`);
   }
@@ -403,6 +404,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   let skillConfirmDisabled = true;
   let skillCost = '';
   let skillAfterSpNote = '';
+  let selectedPreview: ReturnType<typeof previewNecromanceTacticalAction>;
   let targetCandidates: string[] = [];
 
   const deckCards: ActionCardItem[] = skillIds.map(id => {
@@ -428,7 +430,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     if (field === 'skills' && skillId === id) {
       highlightedTarget = skillTargetStep ? targetId : '';
       if (ready && skillTargetStep) targetCandidates = possible.map(([candidateId]) => candidateId);
-      const afterSp = Math.max(0, heroResource.sp - cost);
+      const action = skillTargetStep ? commands.get(id) as NecromanceTacticalAction | undefined : undefined;
+      selectedPreview = action ? previewNecromanceTacticalAction(save, action) : undefined;
+      const afterSp = selectedPreview?.spAfter ?? Math.max(0, heroResource.sp - cost);
       skillAfterSpNote = `使用後 SP ${heroResource.sp} → ${afterSp} / ${protagonist.stats.maxSp}`;
       skillCost = skillTargetStep
         ? `${abilityName(id)} · SP ${cost}${directive === 'CANCEL' ? ' · 指示を取消' : directive ? ' · 指示あり' : ''}`
@@ -516,7 +520,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       : allyGuardId ? `${abilityName(allyGuardId)}で${name(intent.targetId)}を防護`
       : targetCanSelfGuard ? `${name(intent.targetId)}へ「指示」で防御を予約可能`
       : hasHeroInterrupt ? `${name(intent.targetId)}への防護は間に合わない` : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
-  const breakRemaining = breakIntent ? (breakIntent.broken ? 0 : Math.max(0, breakIntent.breakThreshold! - (breakIntent.breakGauge ?? 0))) : 0;
+  const breakRemaining = necromanceIntentBreakRemaining(breakIntent) ?? 0;
   const breakStage = breakIntent ? necromanceBreakGaugeStage(breakIntent.breakGauge ?? 0, breakIntent.breakThreshold!) : null;
   const countermeasure = breakIntent ?
     (breakIntent.broken ? '大技を止めた。追撃やSP回復の好機です。' :
@@ -626,7 +630,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (breakIntent && breakStage) {
     const current = breakIntent.breakGauge ?? 0;
     const threshold = breakIntent.breakThreshold!;
-    const remaining = breakIntent.broken ? 0 : Math.max(0, threshold - current);
+    const remaining = necromanceIntentBreakRemaining(breakIntent)!;
     const pct = breakIntent.broken || threshold <= 0 ? 0 : Math.max(0, Math.min(100, Math.round(remaining * 100 / threshold)));
     const stageLabel = necromanceBreakGaugeStageLabel(breakStage);
     breakGaugeBanner = `<div class="nc-break-gauge" data-break-gauge-stage="${breakStage}" data-break-gauge-current="${current}" data-break-gauge-remaining="${remaining}" data-break-gauge-threshold="${threshold}" data-break-gauge-pct="${pct}">
@@ -685,30 +689,77 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       `.trim();
   const threat = threatDetails ? `<section class="nc-battle-threat" aria-label="戦況と対処">${threatDetails}</section>` : '';
   const resources = `<section class="nc-battle-resources" aria-label="戦闘中の資源">${vital(protagonist)}${vital(enemy)}</section>`;
-  const previewSkillId = ready
-    ? (choice.battlePreviewSkill || (automatic && field === 'skills' && skillTargetStep ? skillId : undefined)) || undefined
-    : undefined;
-  const scheduled = previewNecromanceCombatOrder(save, previewSkillId);
-  const order = automatic ? upcomingTurns(save, scheduled) : scheduled.map(entry => ({ ...entry, repeated: false }));
-  const isPreview = scheduled.some(entry => entry.previewed);
+  const previewSkillId = ready ? (skillTargetStep ? skillId : choice.battlePreviewSkill) : undefined;
+  const hoverAction = !skillTargetStep && previewSkillId ? commands.get(previewSkillId) as NecromanceTacticalAction | undefined : undefined;
+  const preview = selectedPreview ?? (hoverAction ? previewNecromanceTacticalAction(save, hoverAction) : undefined);
+  const currentOrder = previewNecromanceCombatOrder(save);
+  const scheduled = preview && !preview.outcome ? preview.order : currentOrder;
+  // Keep the omen position relative to scheduled turns. Repeated turns assume standard actions.
+  const order = automatic && !intent && !preview ? upcomingTurns(save, scheduled) : scheduled.map(entry => ({ ...entry, repeated: false }));
+  const isPreview = preview !== undefined;
+  const visibleIntent = preview ? preview.outcome ? null : preview.intent : intent;
+  const landing = visibleIntent && !visibleIntent.broken ? order.findIndex(entry => entry.id === enemy.id) : -1;
+  const heroPosition = order.findIndex(entry => entry.id === hero);
+  const priorLanding = currentOrder.findIndex(entry => entry.id === enemy.id);
+  const newlyBefore = intent && !intent.broken && landing >= 0 && preview
+    ? order.slice(0, landing).filter(entry => entry.id !== enemy.id &&
+        (entry.id === hero || currentOrder.findIndex(turn => turn.id === entry.id) > priorLanding))
+    : [];
+  const after = preview?.breakRemaining;
+  const removed = preview?.breakRemoved;
+  const breakForecast = after === undefined || removed === undefined ? '' : `ブレイク ${removed}削り・残り${after}`;
+  const followUp = newlyBefore.length ? `${newlyBefore.map(entry => name(entry.id)).join('、')}が大技の前に行動予定` : '';
+  const forecastResult = preview?.outcome ? 'この一手で戦闘終了'
+    : preview?.interrupted ? 'この一手で中断'
+    : preview?.effectTooLate ? '妨害が大技の発動に間に合わない'
+    : preview?.immune ? '中断耐性中のため妨害は効かない'
+    : followUp ? followUp
+    : landing >= 0 && after !== undefined && after > 0 && landing === 0 ? '次の味方手番は大技に間に合わない'
+    : '';
+  const actionForecast = preview ? [!preview.outcome && heroPosition >= 0 ? `主人公の次手番は${heroPosition + 1}番目` : '',
+    !preview.outcome ? breakForecast : '',
+    !preview.outcome && !preview.interrupted && !preview.immune && after !== undefined && after > 0 ? '削りが足りない' : '',
+    forecastResult].filter(Boolean).join('。') : '';
   const actorById = new Map(alive.map(actor => [actor.id, actor]));
   const orderHtml = order.map((entry, index) => {
     const actor = actorById.get(entry.id)!;
     const isNext = index === 0;
     const label = actor.role === 'ENEMY' ? enemyLabel : actorLabel(actor);
-    const roleTag = isNext ? '現在' : actor.role === 'ENEMY' ? (intent?.broken ? '中断' : (battle.definition.rank === 'ELITE' || Boolean(battle.storyActor)) ? 'ボス' : '敵') : actor.role === 'UNDEAD' ? '死霊' : actor.role === 'RESCUE' ? '生者' : '勇者';
-    return `<li data-next-at="${entry.nextAt}" data-active="${entry.active}" data-leading="${isNext}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${entry.repeated ? ' data-repeat' : ''}${!entry.repeated && intent?.targetId === actor.id ? ' data-enemy-target="true"' : ''}${!entry.repeated && pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}${entry.previewed ? ' data-preview-actor="true"' : ''} title="${esc(label)}">
+    const releases = index === landing;
+    const roleTag = releases ? '大技' : isNext && !isPreview ? '現在' : actor.role === 'ENEMY' ? (visibleIntent?.broken ? '中断' : (battle.definition.rank === 'ELITE' || Boolean(battle.storyActor)) ? 'ボス' : '敵') : actor.role === 'UNDEAD' ? '死霊' : actor.role === 'RESCUE' ? '生者' : '勇者';
+    return `<li data-next-at="${entry.nextAt}" data-active="${entry.active}" data-leading="${isNext}" data-role="${actor.role}" data-actor-id="${esc(actor.id)}"${entry.repeated ? ' data-repeat' : ''}${releases ? ' data-omen-landing' : ''}${!entry.repeated && visibleIntent && !visibleIntent.broken && visibleIntent.targetId === actor.id ? ' data-enemy-target="true"' : ''}${!entry.repeated && pending && pending.actorId === actor.id ? ' data-directive-target="true"' : ''}${entry.previewed ? ' data-preview-actor="true"' : ''} title="${esc(label)}">
       <span class="nc-order-tag">${roleTag}</span>
-      <div class="nc-order-portrait">${battleFace(save, actor)}${!entry.repeated && actor.role === 'ENEMY' && intent ? intentIcon : ''}
+      <div class="nc-order-portrait">${battleFace(save, actor)}${!entry.repeated && actor.role === 'ENEMY' && visibleIntent ? intentIcon : ''}
         ${!entry.repeated && pending?.actorId === actor.id ? '<svg class="nc-order-reserved" viewBox="0 0 16 16" role="img" aria-label="予約中"><path d="M8 1l6 7-6 7-6-7zM8 4v4l2 2"/></svg>' : ''}
       </div><b>${esc(actorNumber(actor) || label)}</b></li>`;
   }).join('');
+  const nextUndead = currentOrder.map(entry => actorById.get(entry.id)).find(actor => actor?.role === 'UNDEAD');
+  const nextUndeadDecision = hasNecromanceOpeningPreparation(save.rules.rulesetVersion) && nextUndead && ctrl.skipActorId !== nextUndead.id
+    ? predictNecromanceUndeadAction(save, nextUndead.id) : null;
+  const undeadReasons: Record<string, string> = {
+    TACTIC_AGGRESSIVE: '積極攻撃',
+    TACTIC_SP_AVAILABLE: '次の1回分のSPが残る',
+    TACTIC_SAVE_SP: 'SP温存',
+    TACTIC_INSUFFICIENT_SP: '技のSP不足',
+    TACTIC_LIST: '作戦の条件を満たした',
+    LEGAL_BASIC_ATTACK: '作戦の条件に合う技がない',
+    RESERVATION: '指示を実行',
+  };
+  const undeadActionName = nextUndeadDecision?.abilityId === 'NRA_UNDEAD_ATTACK' ? '通常攻撃'
+    : nextUndeadDecision ? abilityName(nextUndeadDecision.abilityId) : '';
+  const undeadForecast = nextUndead && nextUndeadDecision
+    ? `<span data-undead-forecast>${esc(actorLabel(nextUndead))}・${esc(undeadActionName)}（${esc(undeadReasons[nextUndeadDecision.reason])}）</span>`
+    : '';
+  const omenOrder = landing >= 0 && visibleIntent
+    ? `<span data-omen-order>大技は${landing === 0 ? '次' : `${landing}手後`}・対象 ${esc(name(visibleIntent.targetId))}</span>`
+    : '';
   const timeline = `<section class="nb-order" aria-label="手番の列"${isPreview && previewSkillId ? ` data-preview-skill="${esc(previewSkillId)}"` : ''}>
-    <div class="nb-order-head"><span class="nb-order-label">${isPreview ? '手番の予告' : '行動順'}</span><small class="nb-order-note">左から順に行動</small></div><ol>${orderHtml}</ol></section>`;
+    <div class="nb-order-head"><span class="nb-order-label">${isPreview ? '手番の予告' : '行動順'}</span><small class="nb-order-note">${omenOrder || undeadForecast || '左から順に行動'}</small></div><ol>${orderHtml}</ol>${omenOrder ? undeadForecast : ''}
+    ${actionForecast ? `<p class="nc-omen-forecast" data-omen-forecast role="status">${esc(actionForecast)}</p>` : ''}</section>`;
   const scene = openingScene(save);
   const boss = battle.definition.rank === 'ELITE' || Boolean(battle.storyActor);
   const battleBg = resolveBattleBackgroundForSave(save);
-  const tellNear = boss && intent && previewNecromanceCombatOrder(save).findIndex(entry => entry.id === enemy.id) <= 1;
+  const tellNear = boss && intent && priorLanding <= 1;
   const art = `<div class="nc-battle-art nc-ink-frame" data-scene-theme="${scene}"${battleBg ? ` data-battle-bg="${esc(battleBg.key)}"` : ''}${boss ? ' data-boss-arena' : ''}${tellNear ? ' data-abyss-near' : ''}${rescue ? ' data-rescue-battle' : ''}>${battleGround(boss, battleBg)}
       ${battleArtwork(save,id=>id===enemy.id?enemyLabel:name(id),automatic,automatic ? '' : tell,boss && Boolean(intent))}</div>`;
   const enemyHudHtml = automatic ? battleEnemyHud(save, enemy, enemyLabel, boss) : '';

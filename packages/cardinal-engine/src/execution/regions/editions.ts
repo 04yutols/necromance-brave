@@ -5,6 +5,8 @@ export const regionBossBpsFields = ['bossHpBps', 'bossAttackBps', 'bossDefBps'] 
 type Edition = {
   readonly regionId: string;
   readonly areaIds: readonly string[];
+  readonly openingPreparation?: boolean;
+  readonly openingClueGate?: boolean;
   readonly heroSkillsLv17To20?: boolean;
   readonly questIds?: readonly string[];
   readonly bossBalance?: Readonly<Partial<Record<string, Partial<Record<(typeof regionBossBpsFields)[number], number>>>>>;
@@ -24,6 +26,11 @@ for (const edition of regionEditions) {
     }
     byVersion.set(version, { edition, parent, base: byVersion.get(parent)?.base ?? parent });
   }
+}
+
+export function hasNecromanceOpeningPreparation(version: string): boolean {
+  const entry = byVersion.get(version);
+  return entry !== undefined && (entry.edition.openingPreparation === true || hasNecromanceOpeningPreparation(entry.parent));
 }
 
 export function regionEditionForVersion(version: string) {

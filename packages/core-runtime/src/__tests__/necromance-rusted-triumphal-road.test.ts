@@ -239,7 +239,7 @@ function refillTestPartyResources(save: NecromanceSave) {
 }
 
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.34.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.36.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
   assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.38.0');
   // Same edition equipment unlock as the UI.
@@ -1366,7 +1366,7 @@ test('normal start applies foundry elite quest tuning only in the new edition', 
   const previous = createNecromanceGame({
     worldId: 'FOUNDRY_TUNING', seed: 7, rulesetVersion: 'NB-SUPPLY-CONTACT-1.31.0',
   });
-  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.34.0');
+  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.36.0');
   for (const [id, hpBps, attackBps] of [
     ['ENC_UF02_QUEST_ELITE', 525000, 63000],
     ['ENC_UF04_QUEST_ELITE', 525000, 66000],
@@ -1378,4 +1378,23 @@ test('normal start applies foundry elite quest tuning only in the new edition', 
     assert.equal(oldTuning.attackBps, 44000);
     assert.deepEqual(newTuning, { ...oldTuning, hpBps, attackBps });
   }
+});
+
+test('clue gate edition preserves a previously unlocked and cleared collapsed road', () => {
+  const r = clearCollapsedRoadAndReturn('NB-SUPPLY-CONTACT-1.35.0', 'CLEARED_ROAD_CLUE_GATE_UPGRADE');
+  const before = decodeNecromanceSave(r.s);
+  assert.equal(before.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.39.0');
+  const oldBoard = getNecromanceOpeningBoard(before)!;
+  assert.equal(oldBoard.unlocked, true);
+  assert.equal(oldBoard.cleared, true);
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-CAMPAIGN-ENTRY-1.40.0' });
+  const board = getNecromanceOpeningBoard(r.s)!;
+  assert.equal(board.unlocked, true);
+  assert.equal(board.cleared, true);
+  assert.deepEqual(board.clues, oldBoard.clues);
+  assert.deepEqual(board.tiles.filter(tile => tile.explored).map(tile => tile.id),
+    oldBoard.tiles.filter(tile => tile.explored).map(tile => tile.id));
+  assert.deepEqual(r.s.inventory, before.inventory);
+  assert.deepEqual(r.s.story, before.story);
+  assert.deepEqual(decodeNecromanceSave(r.s), r.s);
 });

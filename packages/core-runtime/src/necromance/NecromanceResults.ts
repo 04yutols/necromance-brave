@@ -214,7 +214,7 @@ export class NecromanceResultsProjector {
     const battleCol=Math.max(0,Math.max(0,col)-boardCol);
     if(battleCol>0&&(battle||command.operation.kind==='ACQUIRE'))journey.colFromBattle=(journey.colFromBattle??0)+battleCol;
     if(command.operation.kind==='WORLD_USE_MEDICINE')journey.medicineUsed+=medicine(before)-medicine(after);
-    if(command.operation.kind==='RECOVER')journey.recoveries++;
+    if(command.operation.kind==='RECOVER'||command.operation.kind==='PREPARE_FIRST_UNDEAD')journey.recoveries++;
     if(!atBase(after)){
       const area=areaInfo(after);
       journey.areaId=area.id;

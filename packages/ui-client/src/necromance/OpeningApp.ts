@@ -817,6 +817,14 @@ async function commit(operation?: Operation) {
         delete values.gearSelectedItem;
         lastUpgradeReport = undefined;
       }
+      else if (operation.kind === 'PREPARE_FIRST_UNDEAD') {
+        tab = 'tactics';
+        values.tacticUnit = operation.individualId;
+        notice = save.actors.undeadById[operation.individualId].name + 'を配備し、HPとSPを全回復しました。';
+      }
+      else if (operation.kind === 'SET_OPENING_TACTIC_PRESET') {
+        notice = '使う作戦を切り替えました。';
+      }
       else if (operation.kind === 'SET_UNDEAD_TACTICS') {
         for (const key of Object.keys(values)) {
           if (key.startsWith('tacticRow-' + operation.individualId + '-')) delete values[key];

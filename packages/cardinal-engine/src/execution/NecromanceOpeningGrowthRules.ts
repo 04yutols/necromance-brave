@@ -545,7 +545,18 @@ export const openingBalanceBossBreakDefinition = {
   },
 };
 
-type RegionEditionBalance = Omit<typeof openingBalanceBossBreakDefinition, 'version'> & { version: string };
+export const openingClueGate = {
+  requiredClues: openingBalanceGuardianGateDefinition.guardianGate.requiredClues,
+  recommendedLevel: Progression.grantXp(
+    areas.COLLAPSED_ROAD.entryLevel, 0,
+    openingBalanceGuardianGateDefinition.guardianGate.requiredXp, areas.COLLAPSED_ROAD.targetLevel,
+  ).level,
+} as const;
+
+type RegionEditionBalance = Omit<typeof openingBalanceBossBreakDefinition, 'version' | 'guardianGate'> & {
+  version: string;
+  guardianGate: typeof openingBalanceGuardianGateDefinition.guardianGate | typeof openingClueGate;
+};
 const regionEditionBalances = new Map<string, RegionEditionBalance>();
 
 export function openingBalanceForRegionEdition(version: string): RegionEditionBalance | undefined {
@@ -558,6 +569,7 @@ export function openingBalanceForRegionEdition(version: string): RegionEditionBa
   const balance = {
     ...parent,
     version: balanceVersion,
+    guardianGate: entry.edition.openingClueGate ? openingClueGate : parent.guardianGate,
     bossHpBps: { ...parent.bossHpBps },
     bossAttackBps: { ...parent.bossAttackBps },
     bossDefBps: { ...parent.bossDefBps },

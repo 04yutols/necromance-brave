@@ -282,7 +282,7 @@ function actionTicks(before: NecromanceSave, op: Operation) {
     case 'RETURN': return returnDistance(before) * T.movementTicks;
     case 'OPENING_INVESTIGATE': return T.investigationTicks;
     case 'ACQUIRE': return T.handlingTicks;
-    case 'TRAIN': case 'RECOVER': case 'RECONSTRUCT': case 'CATCH_UP': return T.preparationTicks;
+    case 'TRAIN': case 'PREPARE_FIRST_UNDEAD': case 'RECOVER': case 'RECONSTRUCT': case 'CATCH_UP': return T.preparationTicks;
     case 'WORLD_WAIT': return op.ticks;
     case 'WORLD_CLAIM_SALVAGE': return T.optionalTravelTicks;
     case 'WORLD_BUY_MEDICINE': return necromanceSupplyContactRules.purchaseTicks;

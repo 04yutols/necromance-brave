@@ -594,12 +594,14 @@ export function openingDistrictBoard(
     const hint = tile.status === 'current' ? '現在地 · ' + kind : tile.request ? '依頼 · ' + kind :
       kind + (tile.clueKnown ? ' · 発見済' : fork ? ' · 分岐' : '');
     const lockNote = tile.locked ? '・施錠中（裏口の鍵が必要）' : '';
-    const unknownLabel = (tile.explored ? '再調査の区画' : '未開拓の区画') +
+    const purpose = 'branchPurpose' in tile ? tile.branchPurpose : undefined;
+    const purposeLabel = purpose === 'RESCUE' ? '救援' : purpose === 'SUPPLIES' ? '補給' : purpose ? eventLabel[purpose] : '';
+    const unknownLabel = (purposeLabel ? `${tile.label}、${purposeLabel}、` : '') + (tile.explored ? '再調査の区画' : '未開拓の区画') +
       (special === 'request' ? '・依頼' : '') +
       lockNote +
       `、${tile.row + 1}段目の左から${board.tiles.filter(other => other.row === tile.row && other.x < tile.x).length + 1}番`;
     const label = (unknown ? unknownLabel : `${tile.label}、${pickup ? 'アイテム・' : ''}${hint}${lockNote}`) +
-      (marked ? '、受注中の依頼' : '');
+      (marked ? '、受注中の依頼' : '') + (!unknown && purpose === 'RESCUE' ? '、救援' : '');
     if (selectedTile && showsCard) {
       const preview = board.stepPreview;
       const stepKind = preview?.kind ?? tile.kind;
@@ -640,9 +642,11 @@ export function openingDistrictBoard(
     const mark = !unknown && !elite && !enemy && !chest && tile.kind !== 'QUIET'
       ? tileMarkSvg(tile.kind, { requestKind, pickupItem: tile.pickupItem, sidePathOpen }) : '';
     const innerHtml = art + (unknown
-      ? '<span class="nc-district-question" aria-hidden="true">?</span>'
+      ? purposeLabel
+        ? `<span class="nc-district-purpose" data-branch-purpose aria-hidden="true">${purposeLabel}</span>`
+        : '<span class="nc-district-question" aria-hidden="true">?</span>'
       : `${tile.status === 'current' ? heroMarkerSvg() : ''}${tile.clueKnown ? cluePlaqueBadgeSvg() : ''}
-        <span class="nc-tile-head">${mark}<strong>${esc(tile.label)}</strong></span>`) + questMark(marked);
+        <span class="nc-tile-head">${mark}<strong>${esc(tile.label)}</strong>${purpose === 'RESCUE' ? '<small data-branch-purpose>救援</small>' : ''}</span>`) + questMark(marked);
 
     return `<${tag} class="nc-district-tile" data-district-tile="${tile.id}" data-state="${tile.status}" data-event-kind="${tile.kind}"` +
       ` style="${position(tile)}" data-explored="${tile.explored}"` +
@@ -676,7 +680,16 @@ export function openingDistrictBoard(
         : (board.cleared ? '崩落街道を突破' : board.unlocked ? '最奥開通' : `最奥への手掛かり ${board.clues.length} / ${board.requiredClues}`);
 
   let gateGuidance = '';
-  if (growthGate && !board.unlocked) {
+  if ('recommendedLevel' in board && board.recommendedLevel !== undefined && !board.cleared) {
+    const missing = board.missingClueBranches ?? [];
+    const directions = board.current === 'refuge'
+      ? `${missing.map(esc).join('・')}を調べてください。`
+      : `石垣の陰から${missing.map(esc).join('・')}へ進んでください。`;
+    const needsReturn = board.current !== undefined && !['entry', 'wolf', 'refuge'].includes(board.current);
+    gateGuidance = `<p data-guardian-gate-status>${!board.unlocked
+      ? `最奥まで手掛かりあと${remainingClues}件。${needsReturn ? 'いったん帰還し、' : ''}${directions}`
+      : '最奥が開いています。'}<br>最奥の推奨 Lv.${board.recommendedLevel}</p>`;
+  } else if (growthGate && !board.unlocked) {
     const remainingXp = growthGate.requiredXp - growthGate.cumulativeXp;
     const clueStatus = remainingClues ? `残り ${remainingClues} 件` : '達成';
     const xpStatus = remainingXp > 0 ? `残り ${remainingXp} XP` : '達成';

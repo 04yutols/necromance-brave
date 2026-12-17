@@ -1,3 +1,4 @@
+import { necromanceIntentBreakRemaining } from '@necromance/core-runtime';
 import { campaignCommanderRules, hasNecromanceBossBreak, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
@@ -158,8 +159,7 @@ export function enemySmallBreakGauge(save: NecromanceSave, boss: boolean): strin
   if (!boss && !breakIntent) return '';
   const phase: 'charging' | 'broken' | 'idle' = breakIntent ? (breakIntent.broken ? 'broken' : 'charging') : 'idle';
   const threshold = breakIntent?.breakThreshold ?? 100;
-  const current = breakIntent?.breakGauge ?? 0;
-  const remaining = breakIntent ? (breakIntent.broken ? 0 : Math.max(0, threshold - current)) : 0;
+  const remaining = necromanceIntentBreakRemaining(breakIntent) ?? 0;
   const pct = phase === 'charging' && threshold > 0 ? Math.max(0, Math.min(100, Math.round(remaining * 100 / threshold))) : 0;
   const tag = phase === 'charging' ? '予兆中' : phase === 'broken' ? '阻止' : '待機';
   return `<div class="nc-boss-bar nc-enemy-break-small" data-enemy-break-small data-break-phase="${phase}" data-break-remaining="${remaining}" data-break-threshold="${threshold}" data-break-pct="${pct}">

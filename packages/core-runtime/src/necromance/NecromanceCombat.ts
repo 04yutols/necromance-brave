@@ -1,12 +1,12 @@
 import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalanceCandidateFor } from './NecromanceOpeningBalanceCandidate.js';
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
-import { NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
+import { NecromanceContractError, NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
   necromanceBattleRedesignStage1Rules as BR1, hasNecromanceBattleRedesignStage1,
   hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules,
   necromanceBossBreakThreshold, necromanceBindBreakGaugeAdvance,
   necromanceBossBreakBindDelay,
   necromanceEffectiveAbilityTarget,
-  hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
+  hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules, hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { BossBreakTuning, BossGuardTuning } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
@@ -188,7 +188,13 @@ export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
   const ability = F.ability(F.species(u.origin.speciesId).abilityId), enemyId = b.participants.find(p => p.role === 'ENEMY')!.id;
   const actor = b.participants.find(p => p.id === actorId)!;
   if (hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) {
-    const rows = u.tactics ?? necromanceTacticPreset(ability.id);
+    const openingPreparation = hasNecromanceOpeningPreparation(s.rules.rulesetVersion);
+    const preset = openingPreparation ? u.openingTacticPreset : undefined;
+    const usesPreset = preset === 'AGGRESSIVE' || preset === 'SAVE_SP';
+    const rows = (usesPreset ? undefined : u.tactics) ?? necromanceTacticPreset(ability.id);
+    const sp = s.inventory.resourcesByOwner[actorId].sp;
+    let skippedForSp = false;
+    let savingSp = false;
     const bias = b.control.tacticBias ?? 'LIST';
     const preferred = (abilityId: string) => necromanceTacticOption(abilityId)?.group === bias;
     const ordered = bias === 'LIST' ? rows : [
@@ -217,11 +223,20 @@ export function predictNecromanceAutonomy(s: NecromanceSave, actorId: string) {
         SELF_HALF_HP: half(actor) ? (effectiveTarget === 'ENEMY' ? enemyId : actorId) : null,
       };
       const targetId = targets[row.condition];
-      if (targetId && !abilityUnavailable(s, actorId, row.abilityId, targetId)) {
-        return { abilityId: row.abilityId, targetId, reason: 'TACTIC_LIST', fallbackReason: null };
+      if (!targetId || abilityUnavailable(s, actorId, row.abilityId, targetId, false)) continue;
+      if (sp < rowAbility.spCost) {
+        skippedForSp = true;
+        continue;
       }
+      if (preset === 'SAVE_SP' && sp - rowAbility.spCost < rowAbility.spCost * necromanceOpeningPreparationRules.reservedUses) {
+        savingSp = true;
+        continue;
+      }
+      const reason = preset === 'AGGRESSIVE' ? 'TACTIC_AGGRESSIVE' : preset === 'SAVE_SP' ? 'TACTIC_SP_AVAILABLE' : 'TACTIC_LIST';
+      return { abilityId: row.abilityId, targetId, reason, fallbackReason: null };
     }
-    return { abilityId: 'NRA_UNDEAD_ATTACK', targetId: enemyId, reason: 'LEGAL_BASIC_ATTACK', fallbackReason: null };
+    const reason = savingSp ? 'TACTIC_SAVE_SP' : openingPreparation && skippedForSp ? 'TACTIC_INSUFFICIENT_SP' : 'LEGAL_BASIC_ATTACK';
+    return { abilityId: 'NRA_UNDEAD_ATTACK', targetId: enemyId, reason, fallbackReason: null };
   }
   const guardWindow = !hasEquipmentStats(s) || (b.control.enemyIntent !== null && b.count + R.wait(F.ability('NRA_UNDEAD_ATTACK').nextWait, actor.stats.agi) >= b.control.enemyIntent.resolveAt);
   const intentTargetId = guardWindow ? (b.control.enemyIntent?.targetId ?? null) : null;
@@ -664,6 +679,55 @@ export function selectTacticalNext(s: NecromanceSave, c: Command) {
   if (next.role === 'PROTAGONIST') ctrl.metrics.heroOpportunities++; else if (next.role === 'UNDEAD') ctrl.metrics.undeadOpportunities++; else ctrl.metrics.enemyOpportunities++;
   b.activeId = next.id; b.phase = next.role === 'PROTAGONIST' && ctrl.skipActorId !== next.id ? 'WAITING_INPUT' : 'AUTO_PENDING';
 }
+export type NecromanceTacticalAction = Extract<Operation, { kind: 'ACT_TACTICAL' | 'ACT_FORM' }>;
+
+export function necromanceIntentBreakRemaining(intent: CombatControl['enemyIntent']): number | undefined {
+  if (intent?.breakThreshold === undefined) return undefined;
+  return intent.broken ? 0 : Math.max(0, intent.breakThreshold - (intent.breakGauge ?? 0));
+}
+
+/** Forecast the selected input on an isolated state, including its actual combat RNG and form. */
+export function previewNecromanceTacticalAction(save: NecromanceSave, action: NecromanceTacticalAction) {
+  const battle = save.combat;
+  if (!battle?.control || battle.phase !== 'WAITING_INPUT' || save.world?.manualPause) return undefined;
+  const originalIntent = battle.control.enemyIntent;
+  const heroId = save.identity.protagonistId;
+  const copy = structuredClone(save);
+  const command: Command = {
+    producerId: 'combat_preview', actionSeq: 1, commandId: `combat_preview_${save.revision}`,
+    expectedRevision: save.revision, operation: action,
+  };
+  const form = action.kind === 'ACT_FORM' ? action : undefined;
+  try {
+    resolveTacticalInput(copy, command, action.abilityId, action.targetId, action.directive, action.policyChanges,
+      form?.mode, form?.strikeBinding);
+  } catch (error) {
+    if (error instanceof NecromanceContractError) return undefined;
+    throw error;
+  }
+
+  const nextBattle = copy.combat!;
+  const nextIntent = nextBattle.control!.enemyIntent;
+  const order = previewNecromanceCombatOrder(copy).map(entry => ({
+    ...entry, active: false, previewed: entry.id === heroId,
+  }));
+  const before = necromanceIntentBreakRemaining(originalIntent);
+  const after = necromanceIntentBreakRemaining(nextIntent);
+  const interrupted = Boolean(originalIntent && !originalIntent.broken && (nextIntent?.broken || !nextIntent));
+  const effect = F.ability(action.abilityId).effect;
+  const immune = Boolean(originalIntent && !originalIntent.broken && (effect === 'BIND' || effect === 'INTERRUPT') &&
+    battle.count < battle.control.interruptImmuneUntil);
+  const outcome = nextBattle.outcome;
+  return {
+    order, outcome, interrupted, immune,
+    effectTooLate: immune && battle.control.interruptImmuneUntil > originalIntent!.resolveAt,
+    intent: nextIntent,
+    breakRemaining: after,
+    breakRemoved: before !== undefined && after !== undefined ? before - after : undefined,
+    spAfter: copy.inventory.resourcesByOwner[heroId].sp,
+  };
+}
+
 export interface CombatTimelineEntry {
   readonly id: string;
   readonly role: Participant['role'];
