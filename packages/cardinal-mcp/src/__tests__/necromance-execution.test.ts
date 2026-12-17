@@ -73,13 +73,19 @@ test('explicit execution declarations and resources preserve older checkpoints a
   assert.equal(capabilities.capabilities.equipmentOverhaulStage1, true);
   assert.equal(capabilities.capabilities.equipmentOverhaulStage2, true);
   assert.equal(capabilities.capabilities.monsterVarietyPhase1, true);
-  assert.equal(capabilities.published.length, 95);
+  assert.equal(capabilities.published.length, 113);
   assert.deepEqual(capabilities.published
     .filter(edition => edition.capabilities.some(capability => capability === 'RTR_QUESTS'))
     .map(edition => edition.binding.rulesetVersion), [
       NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_OPENING_BOSS_BREAK_VERSION,
       NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
       NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+      'NB-SUPPLY-CONTACT-1.28.0', 'NB-CAMPAIGN-ENTRY-1.32.0', 'NB-EQUIPMENT-1.21.0',
+      'NB-SUPPLY-CONTACT-1.29.0', 'NB-CAMPAIGN-ENTRY-1.33.0', 'NB-EQUIPMENT-1.22.0',
+      'NB-SUPPLY-CONTACT-1.30.0', 'NB-CAMPAIGN-ENTRY-1.34.0', 'NB-EQUIPMENT-1.23.0',
+      'NB-SUPPLY-CONTACT-1.31.0', 'NB-CAMPAIGN-ENTRY-1.35.0', 'NB-EQUIPMENT-1.24.0',
+      'NB-SUPPLY-CONTACT-1.32.0', 'NB-CAMPAIGN-ENTRY-1.36.0', 'NB-EQUIPMENT-1.25.0',
+      'NB-SUPPLY-CONTACT-1.33.0', 'NB-CAMPAIGN-ENTRY-1.37.0', 'NB-EQUIPMENT-1.26.0',
     ]);
   assert.deepEqual(capabilities.published
     .filter(edition => edition.capabilities.some(capability => capability === 'RTR_QUESTS_FULL'))
@@ -87,6 +93,12 @@ test('explicit execution declarations and resources preserve older checkpoints a
       NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_OPENING_BOSS_BREAK_VERSION,
       NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
       NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+      'NB-SUPPLY-CONTACT-1.28.0', 'NB-CAMPAIGN-ENTRY-1.32.0', 'NB-EQUIPMENT-1.21.0',
+      'NB-SUPPLY-CONTACT-1.29.0', 'NB-CAMPAIGN-ENTRY-1.33.0', 'NB-EQUIPMENT-1.22.0',
+      'NB-SUPPLY-CONTACT-1.30.0', 'NB-CAMPAIGN-ENTRY-1.34.0', 'NB-EQUIPMENT-1.23.0',
+      'NB-SUPPLY-CONTACT-1.31.0', 'NB-CAMPAIGN-ENTRY-1.35.0', 'NB-EQUIPMENT-1.24.0',
+      'NB-SUPPLY-CONTACT-1.32.0', 'NB-CAMPAIGN-ENTRY-1.36.0', 'NB-EQUIPMENT-1.25.0',
+      'NB-SUPPLY-CONTACT-1.33.0', 'NB-CAMPAIGN-ENTRY-1.37.0', 'NB-EQUIPMENT-1.26.0',
     ]);
   assert.deepEqual(capabilities.published
     .filter(edition => edition.capabilities.some(capability => capability === 'RTR_AREAS_02_04'))
@@ -219,7 +231,7 @@ async function exercise(client: Client) {
   const progressArgs = { apiVersion: '1.0.0', checkpoint: opening };
   const progress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: progressArgs });
   assert.equal(progress.isError, undefined); assert.deepEqual(progress.structuredContent, callExecutionTool('cardinal_get_necromance_opening_progress', progressArgs));
-  assert.equal(capabilities.structuredContent?.latestRulesetVersion, NECROMANCE_OPENING_BOSS_BREAK_VERSION);
+  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.33.0');
   const executionHallBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'REGION_BOSS_AREA', board: necromanceExecutionHallBoardDefinition } });
   assert.equal(executionHallBoard.isError, undefined);
   assert.equal((executionHallBoard.structuredContent as Record<string, unknown>).valid, true);

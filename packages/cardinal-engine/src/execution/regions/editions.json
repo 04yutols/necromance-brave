@@ -157,6 +157,32 @@
           "bossAttackBps": 82500
         }
       }
+    },
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.19.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.33.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.37.0",
+        "equipment": "NB-EQUIPMENT-1.26.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.32.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.36.0",
+        "equipment": "NB-EQUIPMENT-1.25.0"
+      },
+      "bossBalance": {
+        "ENC_UNCOOLING_FOUNDRY_AREA_03_BOSS": {
+          "bossAttackBps": 50000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS": {
+          "bossAttackBps": 84000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS": {
+          "bossAttackBps": 95000
+        }
+      }
     }
   ]
 }
