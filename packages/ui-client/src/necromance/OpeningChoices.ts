@@ -178,7 +178,7 @@ export function objective(save: NecromanceSave, allowLegacyCampaign = false) {
     if (regionClear && save.expedition.siteId === 'B0') return `${regionClear.regionLabel}を制覇済み。拠点で準備を整え、各エリアを再訪できます。`;
     if (save.story?.results.NBO_RETURN && save.expedition.siteId === 'B0') return 'マップから次のエリアを選ぶ。';
     if (board.current === 'deepest' && board.cleared) return '街道出口から拠点へ帰還する。';
-    if (!save.story?.results.NBO_EDGE) return 'マップで崩落街道を選ぶ。';
+    if (!save.story?.results.NBO_EDGE) return '崩落街道へ出発する。';
   }
   if (save.story?.results.NBO_PREPARE && !save.story.results.NBO_GUARDIAN && board?.unlocked === false) {
     if ('growthGate' in board && board.growthGate && board.allClues) return '戦闘で勇者の累積XPを上げ、最奥への道を開く。';

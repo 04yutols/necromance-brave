@@ -460,6 +460,44 @@ test('omen preview markup distinguishes moving an ally ahead, insufficient break
   gaugesMatch(render(applyBind(almostBroken)).html, 0);
 });
 
+function equipOpeningResponses(save: NecromanceSave) {
+  save.progression.hero.level = 3;
+  save.progression.training!.loadout = { skills: ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_HERO_GUARD'] };
+}
+
+test('equipped Lv.3 skills show distinct answers to the same bell omen and check guard target and timing', () => {
+  const { save, combat } = buildPartyBossBattleSave();
+  equipOpeningResponses(save);
+  save.story!.encounters[combat.encounterId].definitionId = 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS';
+  const intent = combat.control!.enemyIntent!;
+  const ally = combat.participants.find(actor => actor.id === 'U_ALLY_3')!;
+  intent.resolveAt = combat.count + 8;
+  combat.participants.find(actor => actor.role === 'ENEMY')!.nextAt = intent.resolveAt;
+  ally.nextAt = intent.resolveAt + 1;
+  const before = structuredClone(save);
+  const playback = new BattlePlayback();
+  const list = tacticalBattle(save, { battlePanel: 'skills' }, false, playback, true).html;
+  expect(list).toContain('鐘を鳴らす前にブレイクを削りきる');
+  expect(list).toMatch(/data-battle-select-skill="NRA_BIND"[\s\S]*?data-omen-option>[^<]*兜蜘蛛が大技の前に行動予定/);
+  expect(list).toMatch(/data-battle-select-skill="NRA_HERO_BREAK"[\s\S]*?data-omen-option>[^<]*攻撃より手番が遅い/);
+  expect(list).toMatch(/data-battle-select-skill="NRA_HERO_GUARD"[\s\S]*?data-omen-option>主人公に使用時。[^<]*ブレイク 0削り・残り65[^<]*大技は止まらないが被害を抑える/);
+  expect(list).not.toContain('data-battle-select-skill="NRA_HERO_DEFEND"');
+  expect(list).not.toContain('data-battle-select-skill="NRA_BINDING"');
+
+  const guardChoice = { ...bindChoice, battleSkill: 'NRA_HERO_GUARD' };
+  const guard = tacticalBattle(save, guardChoice, false, playback, true);
+  expect(guard.timelineHtml).toContain('大技は止まらないが被害を抑える');
+  expect(guard.timelineHtml).not.toContain('削りが足りない');
+  const other = tacticalBattle(save, { ...guardChoice, 'battleTarget-NRA_HERO_GUARD': ally.id }, false, playback, true);
+  expect(other.timelineHtml).toContain('大技の対象を護れない');
+  expect(save).toEqual(before);
+
+  intent.resolveAt = combat.count + 60;
+  combat.participants.find(actor => actor.role === 'ENEMY')!.nextAt = intent.resolveAt;
+  const early = tacticalBattle(save, guardChoice, false, playback, true);
+  expect(early.timelineHtml).toContain('大技の前に護りが切れる');
+});
+
 for (const [width, height] of [[390, 844], [320, 568]] as const) {
   test(`4-ally boss break omen battle matches sample layout at ${width}x${height}`, async ({ page }, info) => {
     const errors: string[] = [];
@@ -524,6 +562,25 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
       await expect(page.locator(selector)).toBeInViewport({ ratio: 1 });
     }
     await expect(page.locator('.nc-battle-actions [data-command="NRA_BIND"]')).toBeInViewport({ ratio: 1 });
+
+    equipOpeningResponses(save);
+    const intent = combat.control!.enemyIntent!;
+    intent.resolveAt = combat.count + 8;
+    combat.participants.find(actor => actor.role === 'ENEMY')!.nextAt = intent.resolveAt;
+    for (const choice of [{ battlePanel: 'skills' }, { ...bindChoice, battleSkill: 'NRA_HERO_GUARD' }]) {
+      const response = tacticalBattle(save, choice, false, playback, true);
+      await page.locator('[data-opening-stage]').evaluate((stage, html) => { stage.innerHTML = html; }, response.html);
+      for (const selector of ['.nb-order', '[data-enemy-hud]', '[data-party-hud]', '[data-omen-panel]']) {
+        await expect(page.locator(selector)).toBeInViewport({ ratio: 1 });
+      }
+      await expect(page.locator('[data-battle-detail="skills"]')).toBeInViewport({ ratio: 1 });
+      expect(await page.locator('.nc-battle').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      if (choice.battleSkill) {
+        await expect(page.locator('[data-omen-forecast]')).toContainText('大技は止まらないが被害を抑える');
+      } else {
+        await expect(page.locator('[data-omen-option]')).toHaveCount(4);
+      }
+    }
 
     expect(errors).toEqual([]);
   });

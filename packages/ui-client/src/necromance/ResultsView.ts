@@ -1,5 +1,6 @@
 import {
   CardinalProgressionRules,
+  executionTuning,
   NecromanceRules,
   getRegisteredRegion,
   getRegisteredRegionArea,
@@ -15,6 +16,7 @@ import type {
   OpeningRequestView,
 } from '@necromance/core-runtime';
 import {
+  equippedHeroAbilities,
   getNecromanceOpeningRequests,
   hasNecromanceOpeningFlow,
   necromanceEffectiveLevelCap,
@@ -25,6 +27,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { ItemComparisonComponent } from './components/ItemComparisonComponent.js';
 import { atDepartureHub, completedObjectives, objective } from './OpeningChoices.js';
 import { abilityName } from './TacticalBattle.js';
+import { undeadRoleDetail, undeadRoleLabel } from './PreparationViews.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { equipmentIconImg } from './EquipmentIconCatalog.js';
 import { EQUIPMENT_RARITY_LABELS } from './EquipmentPresentation.js';
@@ -118,7 +121,9 @@ function skillGrowthNotices(battles: NecromanceBattleResult[], save: NecromanceS
   const nextSlots = necromanceSkillSlotLimit(afterLevel);
   const slotGrew = nextSlots > necromanceSkillSlotLimit(beforeLevel);
   if (!learned.length && !slotGrew) return '';
-  return `<div class="nc-skill-growth-notices" data-skill-growth-notices role="status">${learned.map(id => `<p data-skill-learned="${esc(id)}">${esc(abilityName(id))}を覚えた！</p>`).join('')}${slotGrew ? `<p data-skill-slot-grew="${nextSlots}">持っていける技が増えた！（${nextSlots}枠）</p>` : ''}</div>`;
+  const equippedCount = save.progression.training ? equippedHeroAbilities(save.progression.training.loadout).length : 0;
+  const hasEmptySlot = equippedCount < nextSlots;
+  return `<div class="nc-skill-growth-notices" data-skill-growth-notices role="status">${learned.map(id => `<p data-skill-learned="${esc(id)}">${esc(abilityName(id))}を覚えた！</p>`).join('')}${slotGrew ? `<p data-skill-slot-grew="${nextSlots}">持っていける技が増えた！（${nextSlots}枠）</p>` : ''}${hasEmptySlot && learned.length ? `<p data-skill-equip-guide>空き枠があります。費用なしで装着できます。${go('training', '技を選んで装着する')}</p>` : ''}</div>`;
 }
 
 const growth = (battles: NecromanceBattleResult[], save: NecromanceSave) => {
@@ -200,7 +205,14 @@ export function bindingResultView(b: NecromanceBattleResult, save: NecromanceSav
         ? 'を死霊として迎えました。次の「石垣の陰」で回復して配備できます。'
         : 'を死霊として迎えました。安全点で配備できます。')
       : '';
-  return receipt ? `<p class="nc-binding-result" data-binding-result role="status">${esc(receipt)}</p>` : '';
+  if (!receipt) return '';
+  const firstBinding = attempt.success && attempt.chanceBps === 10000 && save.ownership.ownedIds.length === 1 && Boolean(name);
+  const conversation = firstBinding ? `<section class="nc-first-binding-talk" data-first-binding-talk aria-label="初めての死霊との会話">
+    <div class="nc-story-line" data-story-role="undead"><strong>ロリイン</strong><p>……聞こえる。あんたの声だ。置いていかなかったんだな。</p></div>
+    <div class="nc-story-line" data-story-role="hero"><strong>${esc(save.identity.name)}</strong><p>名前は${esc(name!)}。これからは一緒に進む。無理はさせるなよ。</p></div>
+    <div class="nc-story-line" data-story-role="undead"><strong>ロリイン</strong><p>任せな。次の戦いから、あんたの隣で働く。</p></div>
+  </section>` : '';
+  return `<p class="nc-binding-result" data-binding-result role="status">${esc(receipt)}</p>${conversation}`;
 }
 
 export function battleResultView(b: NecromanceBattleResult, save: NecromanceSave) {
@@ -226,7 +238,16 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
       <details><summary>戦利品と成長の内訳</summary>${growth([b], save)}${drops([b], save)}</details>
     </section>
     <section aria-label="身体の扱い"><h3>身体の扱い <small>所持 ${save.ownership.ownedIds.length} / 12体</small></h3>
-      ${chance}${save.ownership.ownedIds.length >= 12 ? '<p>所持枠がいっぱいです。</p>' : ''}
+      ${chance}${save.ownership.ownedIds.length >= 1 ? (() => {
+        const speciesId = b.body!.speciesId;
+        const abilityId = NecromanceRules.species(speciesId).abilityId;
+        return `<dl class="nc-settlement-compare" data-settlement-compare>
+          <div><dt>死霊にする</dt><dd>${chanceBps === undefined ? '成功率は表示されません。' : chanceBps === 10000 ? '必ず成功します。' : `成功率 ${chanceBps / 100}%。失敗すると身体は失われます。`}
+            固有技は${esc(abilityName(abilityId))}（役割：${esc(undeadRoleLabel(speciesId))}${undeadRoleDetail(speciesId) ? '。' + esc(undeadRoleDetail(speciesId)) : ''}）。</dd></div>
+          <div><dt>素材を採る</dt><dd>研究残滓 +${executionTuning.materialPerBody}。研究残滓は武具の強化に使います。</dd></div>
+          <div><dt>見送る</dt><dd>何も受け取りません。</dd></div>
+        </dl>`;
+      })() : ''}${save.ownership.ownedIds.length >= 12 ? '<p>所持枠がいっぱいです。</p>' : ''}
       <div class="nc-settlement-actions">${actions}</div>
     </section>
   </section>`;

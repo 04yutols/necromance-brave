@@ -7,6 +7,7 @@ type Edition = {
   readonly areaIds: readonly string[];
   readonly openingPreparation?: boolean;
   readonly openingClueGate?: boolean;
+  readonly openingShell?: { readonly encounterIds: readonly string[]; readonly closedReductionBps: number };
   readonly heroSkillsLv17To20?: boolean;
   readonly questIds?: readonly string[];
   readonly bossBalance?: Readonly<Partial<Record<string, Partial<Record<(typeof regionBossBpsFields)[number], number>>>>>;

@@ -6560,3 +6560,22 @@
 #nb-opening .nc-battle [data-omen-order] {
   overflow-wrap: anywhere;
 }
+
+/* P1-2/P1-3 序盤改善 */
+#nb-opening .nc-skill-first-choice { display:grid; gap:.5rem; }
+#nb-opening .nc-skill-first-choice :is(h3,p) { margin:0; }
+#nb-opening .nc-skill-first-choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+#nb-opening .nc-skill-choice-card { display:grid; gap:.35rem; text-align:left; min-height:44px; }
+#nb-opening .nc-skill-choice-card[aria-pressed="true"] { outline:2px solid #c1ab75; }
+#nb-opening .nc-settlement-compare { display:grid; gap:.4rem; margin:.4rem 0; }
+#nb-opening .nc-settlement-compare div { display:grid; gap:.15rem; }
+#nb-opening .nc-settlement-compare dt { font-weight:700; }
+#nb-opening .nc-settlement-compare dd { margin:0; }
+#nb-opening .nc-first-binding-talk { display:grid; gap:.35rem; padding:.5rem .6rem; border-left:3px solid #c1ab75; background:#272923; }
+#nb-opening .nc-autowalk-shortcuts { display:grid; gap:.4rem; padding:.5rem .6rem; }
+#nb-opening .nc-autowalk-shortcuts p { margin:0; }
+#nb-opening .nc-autowalk-shortcuts div { display:flex; flex-wrap:wrap; gap:.4rem; }
+#nb-opening .nc-s3-role-lines ul { margin:.25rem 0; padding-left:1.1rem; }
+@media (max-width:340px) {
+  #nb-opening .nc-skill-first-choice-grid { grid-template-columns:1fr; }
+}
