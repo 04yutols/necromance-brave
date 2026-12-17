@@ -1,3 +1,5 @@
+import { hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules } from '@necromance/cardinal-engine';
+import { atOpeningRefuge, openingRefugeRecruit } from '@necromance/core-runtime';
 import { getRegisteredRegionQuests, getRegisteredRegions, openingBoardRequests } from '@necromance/cardinal-engine';
 import { hasNecromanceBattleRedesignStage2, getRegisteredRegion, getRegisteredRegionArea, isDefinitionAreaEnabledForVersion, isRegisteredDefinitionAreaId, resolveOpeningGrowth, necromanceNextSkillSlotUnlock, necromanceNextSkillUnlocks, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceSkillRefreshRules, necromanceSkillSlotLimit, necromanceSpeedLabel, necromanceTacticOptionForVersion, necromanceTacticPreset, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
@@ -562,19 +564,31 @@ function tacticsView(save: NecromanceSave, values: Selections, button: Button) {
   </li>`;
 
   const atMaxRows = draftRows.length >= necromanceUndeadTacticsRules.maxRows;
+  const openingPresets = hasNecromanceOpeningPreparation(save.rules.rulesetVersion);
+  const presetLabels = { AGGRESSIVE: '積極攻撃', SAVE_SP: 'SP温存', CUSTOM: '保存済み作戦' };
   const presetAlreadyApplied = tacticRowsEqual(draftRows, preset) && !hasUnsavedDraft;
 
   return `<section class="nc-roster nc-s2-screen" data-s2-screen="tactics" aria-label="死霊の作戦">
     ${s2Header({
       eyebrow: '編成 · 自動戦闘',
       title: '作戦',
-      backAttrs: 'data-tab="roster"',
-      backLabel: '編成に戻る',
+      backAttrs: atOpeningRefuge(save) ? 'data-tab="explore"' : 'data-tab="roster"',
+      backLabel: atOpeningRefuge(save) ? '探索へ戻る' : '編成に戻る',
       metaHtml: `<span>死霊のみ</span><strong>${draftRows.length} / ${necromanceUndeadTacticsRules.maxRows} 行</strong>`,
     })}
     ${s2SectionHead('指示する死霊', '上から順に判定')}
     <div class="nc-s2-tactics-units" role="tablist" aria-label="作戦を編集する死霊">${unitTabsHtml}</div>
-    ${s2SectionHead('行動の優先順', '最初に合う行動を実行')}
+    ${openingPresets ? `
+      ${s2SectionHead('使う作戦')}
+      <div class="nc-s2-tactics-tools" data-opening-presets>
+        ${necromanceOpeningPreparationRules.presets.map(preset =>
+          button('opening-preset-' + preset, presetLabels[preset],
+            { kind: 'SET_OPENING_TACTIC_PRESET', individualId, preset },
+            (unit.openingTacticPreset ?? 'CUSTOM') === preset ? '選択中' : undefined)).join('')}
+      </div>
+      <p class="nc-s2-tactics-note">積極攻撃は${esc(abilityName(signature))}の初期条件を使います。SP温存では、技を使った後に次の1回分のSPが残るときだけ使います。</p>
+    ` : ''}
+    ${s2SectionHead(openingPresets ? '保存済み作戦の行動順' : '行動の優先順', '最初に合う行動を実行')}
     <ol class="nc-s2-tactics-list">${rowsHtml}${fallbackRowHtml}</ol>
     <p class="nc-s2-tactics-note">上の行から順に確認し、条件を満たしてSPが足りる最初の行を実行します。当てはまる行がなければ通常攻撃を行います。</p>
     <div class="nc-s2-tactics-tools">
@@ -591,7 +605,7 @@ function tacticsView(save: NecromanceSave, values: Selections, button: Button) {
 }
 
 export function canOpenTactics(save: NecromanceSave) {
-  return hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) && atDepartureHub(save);
+  return hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) && (atDepartureHub(save) || atOpeningRefuge(save));
 }
 
 function facilityNavigation(category: Facility, atHub: boolean, stage2Skills = false) {
@@ -1776,7 +1790,16 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     const exitId = getRegisteredRegionArea(board.areaId)?.area.exitTileId;
     const exitOpen = board.tiles.some(tile => board.next.includes(tile.id) &&
       (tile.kind === 'EXIT' || tile.id === exitId || tile.id === 'exit' || tile.id.endsWith('_exit')));
+    const recruit = openingRefugeRecruit(save);
+    const refuge = atOpeningRefuge(save) ? panel(`
+      <section data-opening-refuge aria-label="石垣の陰での準備">
+        <p>ここで費用なしでHPとSPを全回復できます。${recruit ? esc(save.actors.undeadById[recruit].name) + 'を配備すると、次の戦闘から一緒に戦えます。' : ''}</p>
+        ${recruit ? button('refuge-prepare', '無料で全回復して配備する', { kind: 'PREPARE_FIRST_UNDEAD', individualId: recruit })
+          : button('refuge-recover', '無料で全回復する', { kind: 'RECOVER' })}
+        ${save.ownership.deployedIds.length ? '<button type="button" class="nc-s2-btn-secondary" data-tab="tactics">死霊の作戦を選ぶ</button>' : ''}
+      </section>`) : '';
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
+      ${refuge}
       ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk,
         districtQuestEntrances(save, board), pickupKey === districtUi?.dismissedPickup ? undefined : pickupKey,
         Boolean(returnChoice && !exitOpen))}

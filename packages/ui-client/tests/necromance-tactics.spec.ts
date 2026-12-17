@@ -1,10 +1,14 @@
 import { expect, test } from '@playwright/test';
-import {routeCommitSelector, openFacility} from './cycle-test-driver.js';
+import {commit, finish, first, route, routeCommitSelector, openFacility, start, state as saveState} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { CardinalFloorScaler, NECROMANCE_LATEST_EXECUTION_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
-import { decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+
+import { openingView } from '../src/necromance/OpeningView.js';
+import { tacticalBattle } from '../src/necromance/TacticalBattle.js';
+import { BattlePlayback } from '../src/necromance/BattlePlayback.js';
 
 const panels = ['actions', 'directive', 'status', 'form'] as const;
 const panel = (page: Page, id: typeof panels[number]) => page.locator(`[data-battle-panel="${id}"]`);
@@ -153,4 +157,106 @@ test('ordinary entry compares learned requirements and weapon values without wri
   await expect(panel(page, 'form')).toHaveCount(0);
   await expect(choice(page, '行動に添える形態操作')).toHaveCount(0);
   expect((await stored(page)).progression.formLearning).toBeNull();
+});
+
+test('first undead can be deployed at the refuge and its next tactic is visible', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await start(page, 1);
+  await first(page);
+  await finish(page);
+  const atGate = await saveState(page);
+  const body = atGate.ownership.opportunities.find(op => op.choice === null)!;
+  await expect(page.locator('[data-binding-chance="10000"]')).toContainText('必ず成功');
+  await route(page, body.opportunityId + '_ACQUIRE');
+  await expect(page.locator('[data-binding-result]')).toContainText('石垣の陰');
+  const refuge = await route(page, 'board-refuge');
+  expect(refuge.ownership.deployedIds).toEqual([]);
+  await expect(page.locator('[data-opening-refuge]')).toBeVisible();
+  await commit(page, '[data-run="refuge-prepare"]');
+  const prepared = await saveState(page);
+  const [id] = prepared.ownership.deployedIds;
+  expect(id).toBeTruthy();
+  expect(prepared.inventory.wallet).toEqual(refuge.inventory.wallet);
+  const layoutFits = () => page.locator('[data-opening-stage]').evaluate(el => el.scrollWidth <= el.clientWidth);
+  const presets = page.locator('[data-opening-presets]');
+  await expect(presets.getByRole('button', { name: '積極攻撃' })).toBeDisabled();
+  await expect(presets.getByRole('button', { name: 'SP温存' })).toBeEnabled();
+  expect(await layoutFits()).toBe(true);
+  await commit(page, '[data-run="opening-preset-SAVE_SP"]');
+  await expect(presets.getByRole('button', { name: 'SP温存' })).toBeDisabled();
+  const toggled = await saveState(page);
+  expect(toggled.ownership).toEqual(prepared.ownership);
+  expect(toggled.actors.undeadById[id].tactics).toEqual(prepared.actors.undeadById[id].tactics);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await layoutFits()).toBe(true);
+
+  await page.getByRole('button', { name: '探索へ戻る' }).click();
+  await route(page, 'board-barracks');
+  const forecast = page.locator('[data-undead-forecast]');
+  await expect(forecast).toContainText('骨牙の追撃（次の1回分のSPが残る）');
+  await page.locator('[data-battle-panel="skills"]').click();
+  for (const [width, height] of [[320, 568], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await expect(forecast).toBeInViewport();
+    await expect(page.locator('.nc-boss-hud [data-resource="HP"]')).toBeInViewport();
+    await expect(page.locator('.nc-party-hud [data-resource="HP"]')).toHaveCount(2);
+    for (const vitals of await page.locator('.nc-party-hud [data-resource="HP"], .nc-party-hud [data-resource="SP"]').all()) {
+      await expect(vitals).toBeInViewport();
+    }
+    expect(await layoutFits()).toBe(true);
+  }
+});
+
+test('opening presets project selection for zero, one and three undead and show SP decisions', () => {
+  let snapshot = createNecromanceGame({ rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION, seed: 1, worldId: 'PRESET_VIEW' });
+  const send = (operation: Parameters<typeof applyNecromanceCommand>[1]['operation']) => {
+    const actionSeq = snapshot.revision + 1;
+    snapshot = applyNecromanceCommand(snapshot, { operation, actionSeq, producerId: 'PLAYER',
+      commandId: 'INPUT_' + actionSeq, expectedRevision: snapshot.revision }).save;
+  };
+  const empty = openingView(snapshot, 'tactics', {}, '');
+  expect(empty.html).toContain('data-tactics-no-undead');
+  expect(empty.commands.has('opening-preset-AGGRESSIVE')).toBe(false);
+  send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  for (let turn = 0; turn < 100 && snapshot.combat!.phase !== 'SETTLED'; turn++) {
+    const enemy = snapshot.combat!.participants.find(p => p.role === 'ENEMY')!;
+    send(snapshot.combat!.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } :
+      { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+  }
+  expect(snapshot.combat!.outcome).toBe('VICTORY');
+  const body = snapshot.ownership.opportunities.at(-1)!;
+  const settlement = openingView(snapshot, 'explore', {}, '');
+  expect(settlement.html).toContain('data-binding-chance="10000"');
+  send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'ACQUIRE' });
+  const [id] = snapshot.ownership.ownedIds;
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
+  const refuge = openingView(snapshot, 'explore', {}, '');
+  expect(refuge.commands.get('refuge-prepare')).toEqual({ kind: 'PREPARE_FIRST_UNDEAD', individualId: id });
+  send({ kind: 'PREPARE_FIRST_UNDEAD', individualId: id });
+  send({ kind: 'SET_OPENING_TACTIC_PRESET', individualId: id, preset: 'SAVE_SP' });
+  const one = openingView(snapshot, 'tactics', {}, '');
+  expect(one.html.match(/data-tactic-unit=/g)).toHaveLength(1);
+  const party = structuredClone(snapshot);
+  for (const extra of ['SECOND', 'THIRD']) {
+    party.ownership.ownedIds.push(extra);
+    party.ownership.deployedIds.push(extra);
+    party.actors.undeadById[extra] = { ...structuredClone(party.actors.undeadById[id]), individualId: extra };
+    party.inventory.resourcesByOwner[extra] = { ...party.inventory.resourcesByOwner[id] };
+  }
+  for (const individualId of party.ownership.deployedIds) {
+    const view = openingView(party, 'tactics', { tacticUnit: individualId }, '');
+    expect(view.html.match(/data-tactic-unit=/g)).toHaveLength(3);
+    expect(view.commands.get('opening-preset-AGGRESSIVE')).toEqual({ kind: 'SET_OPENING_TACTIC_PRESET', individualId, preset: 'AGGRESSIVE' });
+  }
+
+  send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+  const projection = (sp: number) => {
+    snapshot.inventory.resourcesByOwner[id].sp = sp;
+    return tacticalBattle(snapshot, {}, false, new BattlePlayback(), true).timelineHtml;
+  };
+  expect(projection(24)).toContain('骨牙の追撃（次の1回分のSPが残る）');
+  expect(projection(12)).toContain('通常攻撃（SP温存）');
+  expect(projection(11)).toContain('通常攻撃（技のSP不足）');
 });

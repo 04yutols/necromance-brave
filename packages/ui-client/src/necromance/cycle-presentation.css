@@ -3423,6 +3423,94 @@
   }
 }
 
+@media (max-width: 359px) and (max-height: 620px) {
+  #nb-opening main[data-live-battle][data-battle-sheet-open="true"] {
+    gap: 2px;
+  }
+  #nb-opening [data-live-battle] .nb-order {
+    flex: none;
+    gap: 2px;
+  }
+  #nb-opening [data-live-battle] .nb-order-head {
+    line-height: 1.25;
+  }
+  #nb-opening [data-live-battle] .nb-order-label {
+    flex: none;
+  }
+  /* Let the arena absorb changes in forecast height while the sheet body scrolls. */
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-field-wrap {
+    flex: 1 1 0;
+    min-height: 112px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-field-wrap:has([data-battle-target-sheet="true"]) {
+    min-height: 88px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] > [data-battle-controls] {
+    flex: none;
+    min-height: 0;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] [data-battle-inputs] {
+    /* Keep the action and utility buttons in one row below the forecast. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] [data-battle-inputs] > :is(.nc-battle-decision, .nc-order-summary) {
+    grid-column: 1 / -1;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] :is(.nc-battle-actions, .nt-tabs) {
+    gap: 3px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nt-tabs button {
+    flex: 0 0 44px;
+    padding: 2px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-btn {
+    padding: 3px 4px;
+    font-size: 0.8rem;
+  }
+  #nb-opening [data-live-battle] [data-battle-skill-back] {
+    flex: 0 0 44px;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-actions .nc-adopted-skill-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  #nb-opening [data-live-battle] .nc-battle-sheet {
+    padding: 4px 6px;
+    gap: 3px;
+  }
+  #nb-opening [data-live-battle] .nc-party-label,
+  #nb-opening [data-live-battle] .nc-battle-decision,
+  #nb-opening [data-live-battle] .nc-order-summary {
+    line-height: 1.25;
+  }
+  #nb-opening [data-live-battle] .nc-battle-decision p {
+    margin: 2px 0 0;
+    line-height: inherit;
+  }
+  #nb-opening [data-live-battle] .nc-boss-hud {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding-block: 3px;
+  }
+  #nb-opening [data-live-battle] .nc-boss-portrait {
+    width: 34px;
+    height: 34px;
+  }
+  #nb-opening [data-live-battle] .nb-order[data-preview-skill] ol li {
+    min-height: 38px;
+  }
+  #nb-opening [data-live-battle] [data-battle-target-sheet="true"] {
+    padding-block: 4px;
+    gap: 3px;
+  }
+  #nb-opening [data-live-battle] [data-battle-target-sheet="true"] .nc-target-card:only-child .nc-target-card-face {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 
 
 /* ============================================================================
@@ -6453,4 +6541,22 @@
   #nb-opening .nc-s3-result-scene-hero {
     height: 118px;
   }
+}
+
+#nb-opening [data-live-battle] .nb-order ol li[data-omen-landing] {
+  border-color: #dba764;
+}
+#nb-opening [data-live-battle] .nb-order ol li[data-omen-landing] .nc-order-tag {
+  color: #ffe0a6;
+}
+#nb-opening .nc-battle .nc-omen-forecast,
+#nb-opening .nc-battle [data-undead-forecast] {
+  margin: 0;
+  color: var(--battle-gilt);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-battle [data-omen-order] {
+  overflow-wrap: anywhere;
 }

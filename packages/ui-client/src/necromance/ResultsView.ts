@@ -196,7 +196,9 @@ export function bindingResultView(b: NecromanceBattleResult, save: NecromanceSav
   const receipt = !attempt.success
     ? '死霊化できませんでした。戦利品は受け取り済みです。'
     : name
-      ? name + 'を死霊として迎えました。安全点で配備できます。'
+      ? name + (attempt.chanceBps === 10000 && save.expedition.siteId === 'D1_ENTRY'
+        ? 'を死霊として迎えました。次の「石垣の陰」で回復して配備できます。'
+        : 'を死霊として迎えました。安全点で配備できます。')
       : '';
   return receipt ? `<p class="nc-binding-result" data-binding-result role="status">${esc(receipt)}</p>` : '';
 }
@@ -213,6 +215,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
   const loot = currentDrops.map(drop => drop.item.name).join('、');
   const chance = chanceBps === undefined
     ? ''
+    : chanceBps === 10000 ? '<p data-binding-chance="10000">初めての死霊化は必ず成功します。</p>'
     : `<p data-binding-chance="${chanceBps}">死霊化の成功率 ${chanceBps / 100}%。失敗すると身体は失われます。</p>`;
   return `<section class="nc-battle-settlement" data-battle-settlement aria-label="戦利品と身体の扱い">
     <header><h2>勝利</h2><p>${esc(species)}</p></header>

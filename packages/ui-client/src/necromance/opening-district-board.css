@@ -2837,3 +2837,11 @@
   list-style: none;
   color: #e7d5ae;
 }
+
+#nb-opening .nc-district-grid .nc-district-purpose {
+  position: relative;
+  z-index: 1;
+  color: #e4ddd0;
+  font: 700 .75rem/1.2 sans-serif;
+  white-space: nowrap;
+}
