@@ -21,8 +21,8 @@ export function authoringFact(id: string) {
   if (!fact) necromanceFail('UNKNOWN_FACT', '$.facts', 'EVENT-03', 'Unknown authored fact'); return fact;
 }
 export function validateAuthoringCatalog() {
-  const rules = NecromanceRules.snapshot(true);
-  const entries = [...presentation.entries, ...presentation.heroSkillsLv10To13];
+  const rules = NecromanceRules.snapshot(true, true);
+  const entries = [...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20];
   if (entries.length !== rules.abilities.length || new Set(entries.map(p => p.abilityId)).size !== rules.abilities.length) necromanceFail('AUTHORING_CATALOG_DRIFT', '$.abilities', 'SKILL-03', 'Every foundation ability needs exactly one presentation definition');
   for (const p of entries) {
     if (NecromanceRules.ability(p.abilityId).source !== p.source) necromanceFail('AUTHORING_CATALOG_DRIFT', '$.abilities', 'SKILL-03', 'Presentation source differs from canonical Rules');

@@ -4,7 +4,7 @@ import type { NecromanceSave, Operation, Participant } from '@necromance/core-ru
 import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
 
 const presentation = NecromanceAuthoring.resources().abilities;
-const names = new Map([...presentation.entries, ...presentation.heroSkillsLv10To13].map(entry => [entry.abilityId, entry.name]));
+const names = new Map([...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20].map(entry => [entry.abilityId, entry.name]));
 const sourceLabels = { HERO: '勇者', NECROMANCY: '死霊術', WEAPON: '武器', RESONANCE: '共鳴', DEMON_FORM: '魔神化', UNDEAD: '死霊' };
 
 export function projectDisplayBattle(save: NecromanceSave) {

@@ -1,0 +1,348 @@
+{
+  "areaId": "UNCOOLING_FOUNDRY_AREA_07",
+  "label": "最後の鋳型",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_07-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "uncooling_foundry_area_07_entry",
+  "exitTileId": "uncooling_foundry_area_07_exit",
+  "bossTileId": "uncooling_foundry_area_07_boss",
+  "tiles": [
+    {
+      "id": "uncooling_foundry_area_07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_07_stop_03",
+        "uncooling_foundry_area_07_stop_01"
+      ]
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_01",
+      "label": "鋳型室の納め棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "uncooling_foundry_area_07_stop_02"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "納め棚の隅から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_02",
+      "label": "冷えた壁の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "uncooling_foundry_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "熱の伝わらない壁の陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_03",
+      "label": "鋳造室の石床",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_07_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "鋳型へ向かう石床には、武器を運び出した跡がない。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_04",
+      "label": "鋳床の鎧衛兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_07_stop_05",
+        "uncooling_foundry_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF07_ARMOR"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_05",
+      "label": "鋳型の銘",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_07_stop_06",
+        "uncooling_foundry_area_07_stop_08",
+        "uncooling_foundry_area_07_stop_07"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "鋳型に魔王軍の銘がある。最後に使われたのは軍が帰らなくなる前だ。"
+      },
+      "grantsClue": "UF07_INSCRIPTION"
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_06",
+      "label": "炉口に漂う怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "uncooling_foundry_area_07_stop_08"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF07_WISP"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_07",
+      "label": "最後の薬棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "uncooling_foundry_area_07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "鋳型室の外で携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_08",
+      "label": "消えた注文札",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_07_stop_09"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "注文札には、作る武器の数だけが残り、渡す相手の欄が削られている。"
+      },
+      "grantsClue": "UF07_BANNER"
+    },
+    {
+      "id": "uncooling_foundry_area_07_stop_09",
+      "label": "鋳型室の敷居",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_07_boss",
+        "uncooling_foundry_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "門衛は敷居を越えず、鋳型と炉火の間を守り続けている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_07_boss",
+      "label": "最後の鋳型を守る者",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_07_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_UF07_ARMOR",
+      "label": "鋳床の鎧衛兵",
+      "level": 21,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF07_WISP",
+      "label": "炉口に漂う怨霊",
+      "level": 21,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS",
+      "label": "最後の鋳型を守る者",
+      "level": 22,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "鋳型を守る一打"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS",
+    "name": "最後の鋳型を守る者",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "鋳型を守る一打"
+    }
+  },
+  "texts": {
+    "description": "鋳型室までの道は短い。鋳型の銘と消えた注文札を調べ、最後に残った門衛へ挑む。",
+    "bossCleared": "最後の鋳型を守る者が敷居を離れた。炉の火は残った。次の一振りを誰のために打つかは、自分で決められる。",
+    "tileEvents": {
+      "uncooling_foundry_area_07_stop_01": "納め棚の隅から研究残滓を拾った。",
+      "uncooling_foundry_area_07_stop_02": "熱の伝わらない壁の陰で傷を手当てした。",
+      "uncooling_foundry_area_07_stop_03": "鋳型へ向かう石床には、武器を運び出した跡がない。",
+      "uncooling_foundry_area_07_stop_05": "鋳型に魔王軍の銘がある。最後に使われたのは軍が帰らなくなる前だ。",
+      "uncooling_foundry_area_07_stop_07": "鋳型室の外で携行薬を回収した。",
+      "uncooling_foundry_area_07_stop_08": "注文札には、作る武器の数だけが残り、渡す相手の欄が削られている。",
+      "uncooling_foundry_area_07_stop_09": "門衛は敷居を越えず、鋳型と炉火の間を守り続けている。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_UNCOOLING_FOUNDRY_AREA_07",
+    "rewards": {
+      "ENC_UF07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 198,
+        "repeat": 198
+      },
+      "ENC_UF07_WISP": {
+        "kind": "ROUTE",
+        "first": 187,
+        "repeat": 187
+      },
+      "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS": {
+        "kind": "BOSS",
+        "first": 362,
+        "repeat": 255
+      }
+    },
+    "runs": [
+      [
+        "ENC_UF07_ARMOR"
+      ],
+      [
+        "ENC_UF07_ARMOR",
+        "ENC_UF07_WISP"
+      ],
+      [
+        "ENC_UF07_ARMOR",
+        "ENC_UF07_WISP"
+      ],
+      [
+        "ENC_UF07_ARMOR",
+        "ENC_UF07_WISP"
+      ],
+      [
+        "ENC_UF07_ARMOR",
+        "ENC_UF07_WISP",
+        "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "UF07_INSCRIPTION": "鋳型の銘",
+    "UF07_BANNER": "消えた注文札"
+  },
+  "supplies": [
+    {
+      "tileId": "uncooling_foundry_area_07_stop_01",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_07_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

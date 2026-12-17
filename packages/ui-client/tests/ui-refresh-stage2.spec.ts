@@ -217,10 +217,29 @@ test('all 7 screens and key states enforce current rules and exclude forbidden s
   const skillsLv15Html = openingView(lv15Unlocked, 'prep', { prepCategory: 'training' }, '', resultsUnlocked).html;
   expect(skillsLv15Html).toContain('data-skill-slot="4"');
   expect(skillsLv15Html).not.toContain('data-skill-slot-locked="true"');
-  expect(skillsLv15Html).toContain('data-next-skill-level="complete"');
-  expect(skillsLv15Html).toContain('data-level-cap-reached="15"');
+  expect(skillsLv15Html).toContain('data-next-skill-level="17"');
+  expect(skillsLv15Html).toContain('鋳止めの重楔');
+  expect(skillsLv15Html).not.toContain('data-level-cap-reached');
   expect(skillsLv15Html).toContain('号令返し');
   expect(skillsLv15Html).toContain('凱旋の号令');
+});
+
+test('foundry skills render with their names and icons only in the enabled edition', () => {
+  for (const [rulesetVersion, enabled] of [
+    ['NB-EQUIPMENT-1.23.0', false],
+    ['NB-EQUIPMENT-1.24.0', true],
+  ] as const) {
+    const save = createNecromanceGame({ worldId: 'FOUNDRY_UI', seed: 42, rulesetVersion });
+    save.progression.hero.level = 20;
+    const html = openingView(save, 'prep', { prepCategory: 'training' }, '').html;
+    for (const [id, name] of [
+      ['NRA_FOUNDRY_WEDGE', '鋳止めの重楔'],
+      ['NRA_FOUNDRY_AEGIS', '炉守りの鉄壁'],
+    ]) {
+      expect(html.includes(name)).toBe(enabled);
+      expect(html.includes(`data-skill-icon="${id}"`)).toBe(enabled);
+    }
+  }
 });
 
 test('new save primary flow, all 7 screens interaction, and state coverage at 390x844 and 320x568', async ({ page }, info) => {

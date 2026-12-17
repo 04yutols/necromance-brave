@@ -144,5 +144,19 @@
       "name": "凱旋の号令",
       "description": "凱旋路の軍旗に誓い、出撃死霊一体の働きを大きく支える。"
     }
+  ],
+  "heroSkillsLv17To20": [
+    {
+      "abilityId": "NRA_FOUNDRY_WEDGE",
+      "source": "NECROMANCY",
+      "name": "鋳止めの重楔",
+      "description": "鋳鉄の楔で敵の着弾を遅らせ、器用さに応じてボスの予兆ゲージを削る。"
+    },
+    {
+      "abilityId": "NRA_FOUNDRY_AEGIS",
+      "source": "HERO",
+      "name": "炉守りの鉄壁",
+      "description": "物理防御をもとに味方一体を護り、大技の被害を抑える。"
+    }
   ]
 }

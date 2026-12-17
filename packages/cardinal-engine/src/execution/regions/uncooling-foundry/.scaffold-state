@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/region.json": "8d7ebf8742fa18caa27eff556a98b124c522d05457f74fb290ffb308c3ef3ac6",
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/areas/01.draft": "e4574925d28a57a2a3712c268f3681a9e5f6d4ff87ac51066a9326ef47dac38b",
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/areas/02.draft": "d069698ff98f5b0fdc5a535d3923403cb316fb7eb7b95ec31ee3e32ed233b475",
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/areas/03.draft": "c71a7ed30998b837b0e4f7eaea9c02ba54b0a682f8f8b68f8bf52915b703df30",
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/areas/04.draft": "e619183baad818ab65303e1ad4e77123687f7fce9519085cf728de7b289055f6",
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/areas/05.draft": "349903791c20ca7443d8eec26bd375970a52fe35c756431c701cebf0413286ad",
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/areas/06.draft": "d2ad412334023ee9065ffd41f851aa3da06207cbf5cd31f75afb9216b05aa0d3",
+  "packages/cardinal-engine/src/execution/regions/uncooling-foundry/areas/07.draft": "a40941d6abf36c34b8f9ac5712d86cf5b07f134c9ff0f65c77ec04faed5b6d8f"
+}

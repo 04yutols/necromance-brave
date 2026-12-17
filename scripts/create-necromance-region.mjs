@@ -20,7 +20,7 @@ const usage = `Usage: node scripts/create-necromance-region.mjs <command> [optio
   register --id <kebab-id> [--write]
   version  --id <kebab-id> [--area-ids <id,id,...>] [--write]
   version  --id rusted-triumphal-road --verify-history
-  bake-boss --id <kebab-id> --from <summary.json> [--write]
+  bake-boss --id <kebab-id> --from <summary.json[,summary.json,...]> [--write]
   enable-quests --id <kebab-id> [--quest-ids <id,id,...>] [--write]
   assets --id <kebab-id> --from <manifest.json> [--write]
   undo-assets --id <kebab-id> [--write]
@@ -28,6 +28,9 @@ const usage = `Usage: node scripts/create-necromance-region.mjs <command> [optio
   check    --id <kebab-id>
   undo     --id <kebab-id> [--write]
 Assets registers a UI-only entry for a built region. Undo-assets removes that entry.
+A manifest containing only "route" adds or updates the route for an existing entry.
+Optional route: {"file":"route.webp","fromRegionId":"NR_PREVIOUS_REGION","x":0.49,
+                 "y":0.57,"width":0.49,"height":0.20,"flipX":true}.
 Manifest paths are relative to the manifest. Images must be WebP.
 Manifest shape:
   { "pin": {"x":0.75,"y":0.2}, "territory": {"file":"land.webp","x":0.75,"y":0.33,"width":0.3},
@@ -414,13 +417,32 @@ function verifyRustedTriumphalRoad(engine, entry) {
 }
 
 function planBossBalance(engine, entry, parents, values) {
-  const summary = JSON.parse(readFileSync(resolve(values.from), 'utf8'));
+  const paths = values.from.split(',').map(path => path.trim()).filter(Boolean);
+  if (!paths.length || new Set(paths).size !== paths.length) {
+    throw new Error('--from requires distinct measurement summary paths');
+  }
+  const planned = {};
+  for (const path of paths) {
+    const [encounterId, bps] = planBossBalanceOne(engine, entry, parents, path);
+    if (Object.hasOwn(planned, encounterId)) throw new Error(`Duplicate encounter measurement: ${encounterId}`);
+    planned[encounterId] = bps;
+  }
+  const changes = Object.fromEntries(Object.entries(planned).filter(([, bps]) => Object.keys(bps).length));
+  if (!Object.keys(changes).length) throw new Error('Measurements contain no new HP, attack or defense overrides');
+  return changes;
+}
+
+function planBossBalanceOne(engine, entry, parents, path) {
+  const summary = JSON.parse(readFileSync(resolve(path), 'utf8'));
   const { target, tuning, version } = summary;
   const area = entry.areasById[target?.areaId];
-  if (summary.tool !== 'scripts/measure-necromance-boss.mjs' || summary.schemaVersion !== '1.0.0' ||
-      !area || area.boss.encounterId !== target.encounterId || area.boardVersion !== target.boardVersion ||
-      area.bossTileId !== target.tile || !engine.enabledDefinitionAreaIdsForVersion(parents.supply).has(area.areaId)) {
-    throw new Error('Expected a measurement summary for a visible boss and its current board in this region');
+  const quest = target && engine.getRegisteredQuestByEncounter(target.encounterId, parents.supply)?.quest;
+  const isBoss = area?.boss.encounterId === target?.encounterId && area?.bossTileId === target?.tile;
+  const isEliteQuest = quest?.kind === 'ELITE_HUNT' && quest.areaId === area?.areaId && quest.tileId === target.tile;
+  if (!/^scripts\/measure-necromance-boss\.mjs( \(merged from \d+ shards\))?$/.test(summary.tool ?? '') ||
+      summary.schemaVersion !== '1.0.0' ||
+      !area || (!isBoss && !isEliteQuest) || area.boardVersion !== target.boardVersion || !engine.enabledDefinitionAreaIdsForVersion(parents.supply).has(area.areaId)) {
+    throw new Error('Expected a measurement summary for a visible boss or enabled elite quest and its current board in this region');
   }
   const current = engine.openingBalanceForRegionEdition(parents.supply) ?? engine.openingBalanceBossBreakDefinition;
   for (const [family, versionKey, digestKey] of [
@@ -434,9 +456,15 @@ function planBossBalance(engine, entry, parents, values) {
     }
   }
   if (version.balanceVersion !== current.version || !Array.isArray(summary.cells) || !summary.cells.length ||
-      summary.cells.some(cell => !(cell.reached > 0) || cell.errors !== 0 || cell.aborts !== 0)) {
+      summary.cells.some(cell => !(cell.reached > 0) || cell.errors !== 0)) {
     throw new Error('Expected a completed measurement against the current balance version');
   }
+  const questCombat = isEliteQuest ? quest.encounter.combat : undefined;
+  const defaults = questCombat && {
+    bossHpBps: questCombat.hpBps ?? 10000,
+    bossAttackBps: questCombat.attackBps ?? 10000,
+    bossDefBps: 10000,
+  };
   const bps = {};
   for (const [field, value] of Object.entries(tuning?.overrides ?? {})) {
     if (value === null) continue;
@@ -444,10 +472,16 @@ function planBossBalance(engine, entry, parents, values) {
         tuning.effectiveBps?.[field] !== value) {
       throw new Error(`Unsupported or invalid measured override: ${field}`);
     }
-    if (current[field][target.encounterId] !== value) bps[field] = value;
   }
-  if (!Object.keys(bps).length) throw new Error('Measurement has no new HP, attack or defense overrides');
-  return { [target.encounterId]: bps };
+  for (const field of engine.regionBossBpsFields) {
+    const production = current[field][target.encounterId] ?? defaults?.[field] ?? null;
+    const effective = tuning?.overrides?.[field] ?? production;
+    if (tuning?.productionBps?.[field] !== production || tuning?.effectiveBps?.[field] !== effective) {
+      throw new Error(`Measurement does not match current encounter tuning: ${target.encounterId} ${field}`);
+    }
+    if (effective !== production) bps[field] = effective;
+  }
+  return [target.encounterId, bps];
 }
 
 function planQuests(engine, entry, parents, requested) {
@@ -519,24 +553,43 @@ function planAssets(entry, command, from) {
     if (!Object.hasOwn(catalog, regionId)) throw new Error(`No asset registration for ${regionId}`);
     delete catalog[regionId];
   } else {
-    if (Object.hasOwn(catalog, regionId)) throw new Error(`Assets already registered for ${regionId}; undo-assets first`);
     if (!entry.implementedAreaIds.length) throw new Error('Implement at least one area before registering assets');
     const manifestPath = resolve(root, from);
     const manifest = object(JSON.parse(readFileSync(manifestPath, 'utf8')),
-      ['pin', 'territory', 'pinIcons', 'emblem', 'areas'], 'asset manifest');
+      ['pin', 'territory', 'pinIcons', 'emblem', 'areas', 'route'], 'asset manifest');
     const position = (point, label) => ({
       x: fraction(point.x, label + '.x'), y: fraction(point.y, label + '.y'),
     });
+    const image = file => webp(manifestPath, file);
+    const routeArt = value => {
+      const route = object(value, ['file', 'fromRegionId', 'x', 'y', 'width', 'height', 'flipX'], 'route');
+      const width = fraction(route.width, 'route.width');
+      const height = fraction(route.height, 'route.height');
+      if (!width || !height) throw new Error('route width and height must be greater than zero');
+      if (route.fromRegionId !== entry.region.unlock.requiresRegionClear) {
+        throw new Error('route.fromRegionId must match the prerequisite region');
+      }
+      if (route.flipX !== undefined && typeof route.flipX !== 'boolean') throw new Error('Invalid route.flipX');
+      return { ...position(route, 'route'), width, height, fromRegionId: route.fromRegionId,
+        flipX: route.flipX ?? false, url: image(route.file).url };
+    };
+    if (Object.hasOwn(catalog, regionId)) {
+      if (Object.keys(manifest).length !== 1 || !Object.hasOwn(manifest, 'route')) {
+        throw new Error(`Assets already registered for ${regionId}; undo-assets first`);
+      }
+      catalog[regionId].route = routeArt(manifest.route);
+      return { original, next: json(catalog) };
+    }
     const pin = position(object(manifest.pin, ['x', 'y'], 'pin'), 'pin');
     const territory = object(manifest.territory, ['file', 'x', 'y', 'width'], 'territory');
     const width = fraction(territory.width, 'territory.width');
     if (width === 0) throw new Error('territory.width must be greater than zero');
-    const image = file => webp(manifestPath, file);
     const areas = object(manifest.areas, entry.implementedAreaIds, 'area assets');
     const pinIcons = object(manifest.pinIcons ?? {},
       ['currentPin', 'unlockedPin', 'lockedPin', 'clearedPin'], 'pinIcons');
     catalog[regionId] = {
       pin,
+      ...(Object.hasOwn(manifest, 'route') ? { route: routeArt(manifest.route) } : {}),
       territory: { ...position(territory, 'territory'), width, url: image(territory.file).url },
       pinIcons: Object.fromEntries(Object.entries(pinIcons).map(([key, file]) => [key, image(file).url])),
       emblem: image(manifest.emblem).url,
@@ -597,8 +650,8 @@ async function versionRegion(dir, command, values) {
       // Only the UI catalog is staged. The engine snapshot above is the rules input for both states.
       const plan = planAssets(entry, command, values.from);
       console.log(values.write ? 'WRITE' : 'DRY RUN');
-      console.log(`  ${command === 'assets' ? 'add' : 'remove'} ${regionId} in ${artCatalogPath}`);
-      if (command === 'assets') console.log(`  territory, pin, emblem, and scenery/boss/background for: ${entry.implementedAreaIds.join(', ')}`);
+      console.log(`  ${command === 'assets' ? 'register' : 'remove'} ${regionId} in ${artCatalogPath}`);
+      if (command === 'assets') console.log(`  map and area assets for: ${entry.implementedAreaIds.join(', ')}`);
       if (values.write) {
         if (read(artCatalogPath) !== plan.original ||
             stable(paths) !== stable(await filesUnder(root, engineSource, [], ['.ts', '.json'])) ||

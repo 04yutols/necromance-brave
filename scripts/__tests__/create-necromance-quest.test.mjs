@@ -1021,6 +1021,20 @@ test('CLI create writes artifacts on valid input (registry-derived chain tail & 
 });
 
 
+test('definition quest measurement conditions select an edition that exposes the Foundry', async () => {
+  const engine = await loadEngine();
+  const quest = {
+    id: 'NBQ_UF02_ELITE_PROTO_TEST',
+    kind: 'ELITE_HUNT',
+    areaId: 'UNCOOLING_FOUNDRY_AREA_02',
+    encounter: { id: 'ENC_UF02_PROTO_TEST' },
+    requires: {},
+  };
+  const { fixedCondition, newSeedsCondition } = buildMeasureConditions(quest, engine);
+  assert.ok(engine.enabledDefinitionAreaIdsForVersion(fixedCondition.ruleset).has(quest.areaId));
+  assert.equal(newSeedsCondition.ruleset, fixedCondition.ruleset);
+});
+
 test('definition-area metadata, Q8 zero-diff regeneration, validation, standard-state measure conditions, and dry-run integration', async () => {
   const engine = await loadEngine();
 

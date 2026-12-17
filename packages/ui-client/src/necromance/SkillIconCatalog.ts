@@ -5,6 +5,8 @@ const iconByAbilityId = new Map<string, keyof typeof adoptedSkillIconData>([
   ['NRA_BINDING', 'bind'],
   ['NRA_DOMINION', 'order'],
   ['NRA_TRIUMPH_ORDER', 'order'],
+  ['NRA_FOUNDRY_WEDGE', 'bind'],
+  ['NRA_FOUNDRY_AEGIS', 'guard'],
   ['NRA_COUNTER_ORDER', 'order'],
   ['NRA_HERO_GUARD', 'guard'],
   ['NRA_WARD', 'guard'],

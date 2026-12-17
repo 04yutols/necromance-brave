@@ -121,9 +121,12 @@ function buildCanonicalClearedRoadSave(seed = 42): NecromanceSave {
 
 function buildEquipmentUnlockedSave(seed = 42): NecromanceSave {
   const cleared = buildCanonicalClearedRoadSave(seed);
+  // Latest-version saves unlock equipment through the campaign migration on
+  // clearing the road; only older lineages need the explicit upgrade step.
+  if (cleared.inventory.equipment && cleared.rules.rulesetVersion.startsWith('NB-EQUIPMENT-')) return cleared;
   return applyOp(cleared, {
     kind: 'UPGRADE_EXECUTION',
-    rulesetVersion: NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+    rulesetVersion: 'NB-EQUIPMENT-1.27.0',
   });
 }
 
@@ -344,12 +347,16 @@ test('interactive flow, state matrix, legacy save compatibility, purple-only-uni
   const clearedRoad = buildCanonicalClearedRoadSave(42);
   await injectSave(page, clearedRoad);
 
-  // Unlock equipment on latest version
+  // Equipment unlock on latest version: clearing the road migrates to the
+  // campaign lineage with equipment already enabled, so the explicit
+  // enable step only appears on older lineages.
   await openFacility(page, 'equipment');
-  await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
-  const beforeUnlockRev = (await state(page)).revision;
-  await page.locator('[data-run="enable-equipment"]').click();
-  await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeUnlockRev);
+  if (await page.locator('[data-run="enable-equipment"]').count()) {
+    await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
+    const beforeUnlockRev = (await state(page)).revision;
+    await page.locator('[data-run="enable-equipment"]').click();
+    await expect.poll(async () => (await state(page)).revision).toBeGreaterThan(beforeUnlockRev);
+  }
   await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
 
   // Verify adopted equipment icons rendered with naturalWidth > 0

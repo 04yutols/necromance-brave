@@ -291,6 +291,16 @@ export function openingEncounterCombatRules(s: NecromanceSave, definitionId: str
   const finalHpBps = adopted ? balanceDef.bossHpBps[definitionId] : undefined;
   const finalAttackBps = adopted && 'bossAttackBps' in balanceDef ? balanceDef.bossAttackBps[definitionId] : undefined;
   const finalDefBps = adopted && 'bossDefBps' in balanceDef ? balanceDef.bossDefBps[definitionId] : undefined;
+  // Quest definitions apply HP and attack before the final multipliers.
+  if (definitionId && baseline && (finalHpBps !== undefined || finalAttackBps !== undefined || finalDefBps !== undefined)
+      && getRegisteredQuestByEncounter(definitionId, s.rules.rulesetVersion)) {
+    return {
+      ...baseline,
+      hpBps: finalHpBps ?? baseline.hpBps,
+      attackBps: finalAttackBps ?? baseline.attackBps,
+      ...(finalDefBps !== undefined ? { finalDefBps } : {}),
+    };
+  }
   const enemyGuard = adopted && isRegionG && 'bossGuard' in balanceDef ? balanceDef.bossGuard[definitionId] : undefined;
   if (finalHpBps !== undefined || finalAttackBps !== undefined || finalDefBps !== undefined || enemyGuard !== undefined) return withBossBreak({
     hpBps: 10000, attackBps: 10000, ...baseline,

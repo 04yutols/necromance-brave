@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_UF05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "焼け残った出庫控え",
+  "areaId": "UNCOOLING_FOUNDRY_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_05-1.0.0",
+  "recommendedLevel": 20,
+  "requires": {
+    "afterAreaClear": "UNCOOLING_FOUNDRY_AREA_04"
+  },
+  "entryFrom": "uncooling_foundry_area_05_stop_03",
+  "tileId": "uncooling_foundry_area_05_request",
+  "tile": {
+    "label": "封じられた帳場",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "uncooling_foundry_area_05_request_cache",
+  "treasureTile": {
+    "label": "出庫控え",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "封じられた帳場に出庫控えが残されている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "出庫控えと研究残滓を回収した。"
+  },
+  "rewardXp": 100,
+  "brief": "焼け残った出庫控えを回収し、武具の行き先を調べる。",
+  "objectiveText": "石壁のくぼみから封じられた帳場に入り、出庫控えと研究残滓を回収する。",
+  "completionText": "出庫控えを持ち帰り、依頼を完了した。"
+}

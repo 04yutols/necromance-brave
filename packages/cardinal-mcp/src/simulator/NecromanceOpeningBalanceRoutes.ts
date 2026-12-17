@@ -55,8 +55,8 @@ export class OpeningBalanceRun {
     return this.save.combat!.outcome ?? 'ABORT';
   }
 
-  clear(choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL') {
-    const outcome = this.fight('reactive');
+  clear(choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL', policy: OpeningBalancePolicy = 'reactive') {
+    const outcome = this.fight(policy);
     if (outcome !== 'VICTORY') throw new Error('Route battle ended with ' + outcome + ' at ' + this.save.combat!.encounterId);
     const body = this.save.ownership.opportunities.find(o => o.choice === null);
     if (body) this.send({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice });

@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import { startLegacyOpening, battleCommandSelector, deployUndead, removeUndead, routeCommitSelector, openFacility, openMapRegion, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
-import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_STAGE2_VERSION,NECROMANCE_OPENING_CYCLE_VERSION,NECROMANCE_LATEST_EXECUTION_VERSION,NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
+import {canonicalJson,sha256,NECROMANCE_EQUIPMENT_CYCLE_VERSION,NECROMANCE_EQUIPMENT_STAGE2_VERSION,NECROMANCE_OPENING_CYCLE_VERSION,NECROMANCE_LATEST_EXECUTION_VERSION,NECROMANCE_EQUIPMENT_SLOTS,NecromanceEquipmentRules,CardinalProgressionRules} from '@necromance/cardinal-engine';
 import type {NecromanceLinkAllocation} from '@necromance/cardinal-engine';
 import {decodeNecromanceSave,encodeNecromanceSave,createNecromanceGame,applyNecromanceCommand,actorStats,actorStats18,NECROMANCE_DATABASE,projectNecromanceResults,necromanceEquipmentUpgrade} from '@necromance/core-runtime';
 import type {NecromanceSave,Operation} from '@necromance/core-runtime';
@@ -836,7 +836,7 @@ test('latest version supports tactics condition editing, battle bias persistence
   send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
   winCombat();
   send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
-  expect(save.rules.rulesetVersion).toBe(NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION);
+  expect(save.rules.rulesetVersion).toBe('NB-CAMPAIGN-ENTRY-1.38.0');
   expect(save.inventory.equipment?.items).toHaveLength(5);
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -866,7 +866,7 @@ test('latest version supports tactics condition editing, battle bias persistence
   await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
   await click(page, '[data-run="enable-equipment"]');
   const unlocked = await stored(page);
-  expect(unlocked.rules.rulesetVersion).toBe(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION);
+  expect(unlocked.rules.rulesetVersion).toBe('NB-EQUIPMENT-1.27.0');
   await expect(page.locator('.no-notice')).toContainText('切替前の保存を保管し、武具・強化・店を利用できるようにしました。');
   await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
   await openFacility(page, 'shop');

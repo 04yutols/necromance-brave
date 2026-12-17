@@ -17,7 +17,7 @@ import type { ActionCardItem, ActionCardKind } from './components/index.js';
 
 const formTuning = Rules.snapshot().tuning.form;
 const presentation = NecromanceAuthoring.resources().abilities;
-const abilityPresentation = [...presentation.entries, ...presentation.heroSkillsLv10To13];
+const abilityPresentation = [...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20];
 const labels = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.name]));
 const descriptions = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.description]));
 export const abilityName = (id: string) => labels.get(id) ?? id;

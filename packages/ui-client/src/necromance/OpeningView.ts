@@ -1603,6 +1603,13 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     const legacyRoad = road && !registeredRegionArt(road.id);
     const layer = (id: Parameters<typeof mapLayerArt>[0]) =>
       `<img class="nc-s4-map-layer" data-map-layer="${id}" src="${mapLayerArt(id)}" alt="" decoding="async">`;
+    const routeLayers = mapRegions.map(item => {
+      const route = registeredRegionArt(item.id)?.route;
+      if (!route || !mapRegions.some(source => source.id === route.fromRegionId)) return '';
+      return `<img class="nc-s4-map-layer nc-s4-registered-route" data-map-route="${esc(item.id)}"
+        src="${route.url}" alt="" decoding="async" style="left:${route.x * 100}%;top:${route.y * 100}%;
+        width:${route.width * 100}%;height:${route.height * 100}%;--route-scale-x:${route.flipX ? -1 : 1}">`;
+    }).join('');
     const territoryLayers = mapRegions.map(item => {
       const territory = registeredRegionArt(item.id)?.territory;
       return territory ? `<img class="nc-s4-map-layer nc-s4-territory" data-map-territory="${esc(item.id)}"
@@ -1619,6 +1626,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
         ${layer('unexplored')}
         ${territoryLayers}
         ${legacyRoad && locked.some(item => item.id === road.id) ? layer('fog') : ''}
+        ${routeLayers}
         <div class="nc-s4-pins">
           ${regionViews.map(item => regionButton(item, item.id === current.id)).join('')}
           ${locked.map(item => `<span class="nc-s4-pin" data-map-region-locked="${esc(item.id)}"${pinPosition(item)}>${pinArt(item.id, 'lockedPin')}<strong>${esc(item.label)}</strong></span>`).join('')}

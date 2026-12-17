@@ -57,14 +57,18 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
     const bossBreak = hasNecromanceBossBreak(s.rules.rulesetVersion);
     if (policy === 'reactive' && intent && !intent.broken && intent.resolveAt >= battle.count) {
       if (bossBreak) {
-        if (battle.count >= control.interruptImmuneUntil && legal('NRA_BIND')) {
-          return act('NRA_BIND');
+        const loadout = s.progression.training?.loadout;
+        const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
+        const bind = equipped.includes('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
+        const guard = equipped.includes('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
+        if (battle.count >= control.interruptImmuneUntil && legal(bind)) {
+          return act(bind);
         }
-        const nextHeroAt = battle.count + R.wait(F.ability('NRA_HERO_GUARD').nextWait, hero.stats.agi);
+        const nextHeroAt = battle.count + R.wait(F.ability(guard).nextWait, hero.stats.agi);
         const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
         if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
-            !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal('NRA_HERO_GUARD', intent.targetId)) {
-          return act('NRA_HERO_GUARD', intent.targetId);
+            !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(guard, intent.targetId)) {
+          return act(guard, intent.targetId);
         }
       } else {
         const key = JSON.stringify(intent);

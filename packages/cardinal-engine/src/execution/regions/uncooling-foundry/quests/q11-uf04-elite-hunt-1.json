@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_UF04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "水路に潜む硬殻獣",
+  "areaId": "UNCOOLING_FOUNDRY_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_04-1.0.0",
+  "recommendedLevel": 19,
+  "requires": {
+    "afterAreaClear": "UNCOOLING_FOUNDRY_AREA_03"
+  },
+  "entryFrom": "uncooling_foundry_area_04_stop_09",
+  "tileId": "uncooling_foundry_area_04_request",
+  "tile": {
+    "label": "冷却水路の底",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_UF04_QUEST_ELITE",
+    "label": "水路に潜む硬殻獣",
+    "level": 19,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_SHELL",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 300,
+    "repeat": 0
+  },
+  "rewardXp": 100,
+  "brief": "冷却水路に入り込んだ硬殻獣を討ち、水の流れを戻す。",
+  "objectiveText": "冷却弁から冷却水路の底へ進み、強敵を討伐する。",
+  "completionText": "強敵を討伐し、冷却水路の底の通路を確保した。"
+}

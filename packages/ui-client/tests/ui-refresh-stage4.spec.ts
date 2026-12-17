@@ -1,16 +1,20 @@
 import { expect, test } from '@playwright/test';
-import { NECROMANCE_LATEST_EXECUTION_VERSION } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, createNecromanceGame, getNecromanceOpeningRequests } from '@necromance/core-runtime';
+import { NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_BOSS_BREAK_VERSION } from '@necromance/cardinal-engine';
+import { applyNecromanceCommand, createNecromanceGame, encodeNecromanceSave, getNecromanceOpeningRequests } from '@necromance/core-runtime';
 import { openingCommand } from '../src/necromance/OpeningChoices.js';
 import { openingView } from '../src/necromance/OpeningView.js';
 import { openingRegionId } from '../src/necromance/OpeningTerrainMap.js';
-import { commit, route, start, state, tab } from './cycle-test-driver.js';
+import { commit, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
 test('stage 4 view contract uses runtime departure and request commands', () => {
   const save = createNecromanceGame({ worldId: 'STAGE4_VIEW', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
   const region = { mapRegion: openingRegionId };
   const areas = { ...region, mapAreas: '1' };
-  expect(openingView(save, 'explore', {}, '').html).toContain('data-map-level="world"');
+  const world = openingView(save, 'explore', {}, '').html;
+  expect(world).toContain('data-map-level="world"');
+  expect(world).toContain('data-map-route="NR_UNCOOLING_FOUNDRY"');
+  const legacy = createNecromanceGame({ worldId: 'STAGE4_LEGACY', seed: 42, rulesetVersion: NECROMANCE_OPENING_BOSS_BREAK_VERSION });
+  expect(openingView(legacy, 'explore', {}, '').html).not.toContain('data-map-route="NR_UNCOOLING_FOUNDRY"');
   const detail = openingView(save, 'explore', region, '');
   expect(detail.html).toContain('data-map-level="detail"');
   expect(detail.commands.size).toBe(0);
@@ -46,6 +50,19 @@ test('stage 4 view contract uses runtime departure and request commands', () => 
   expect(acceptedView.commands.has(id)).toBe(false);
 });
 
+test('a boss break save resumes at the latest foundry edition', async ({ page }) => {
+  const old = createNecromanceGame({ worldId: 'STAGE4_MIGRATION', seed: 42, rulesetVersion: NECROMANCE_OPENING_BOSS_BREAK_VERSION });
+  await page.goto('/necromance-opening.html');
+  await expect(page.locator('[data-start]')).toBeVisible();
+  await restoreRecord(page, { current: encodeNecromanceSave(old), generation: 1, backups: [], archives: [] });
+  await page.reload();
+  await expect(tab(page, 'home')).toBeVisible();
+  const migrated = await state(page);
+  expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
+  expect(migrated.identity).toEqual(old.identity);
+  expect(migrated.progression).toEqual(old.progression);
+});
+
 for (const [width, height] of [[390, 844], [320, 568]]) {
   test(`stage 4 map, departure and journal at ${width}×${height}`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
@@ -68,10 +85,15 @@ for (const [width, height] of [[390, 844], [320, 568]]) {
     const before = (await state(page)).revision;
     await expect(page.getByRole('heading', { name: '魔界の地図', exact: true })).toBeVisible();
     await expect(page.locator('[data-map-region]')).toHaveCount(1);
-    await expect(page.locator('[data-map-region-locked] .nc-s4-pin-art')).toBeVisible();
+    await expect(page.locator('[data-map-region-locked] .nc-s4-pin-art')).toHaveCount(2);
+    const foundryRoute = page.locator('[data-map-route="NR_UNCOOLING_FOUNDRY"]');
+    await expect(foundryRoute).toBeVisible();
+    await foundryRoute.evaluate(image => (image as HTMLImageElement).decode());
     expect(await page.locator('[data-map-layer]').evaluateAll(layers => layers.map(layer => layer.getAttribute('data-map-layer'))))
       .toEqual(['base', 'route', 'capitalTerritory', 'roadTerritory', 'unexplored', 'fog']);
-    await expect(page.locator('.nc-s4-lock-line')).toContainText('陥没した王都を制覇すると解禁');
+    await expect(page.locator('.nc-s4-lock-line')).toHaveText([
+      /陥没した王都を制覇すると解禁/, /錆びた凱旋路を制覇すると解禁/,
+    ]);
     await capture('02-map');
     await page.locator('[data-map-region]').click();
     await expect(page.locator('[data-map-level="detail"] .nc-s4-region-list li')).toHaveCount(7);

@@ -1,0 +1,433 @@
+{
+  "areaId": "UNCOOLING_FOUNDRY_AREA_05",
+  "label": "焼けた倉庫列",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "uncooling_foundry_area_05_entry",
+  "exitTileId": "uncooling_foundry_area_05_exit",
+  "bossTileId": "uncooling_foundry_area_05_boss",
+  "tiles": [
+    {
+      "id": "uncooling_foundry_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_05_stop_04",
+        "uncooling_foundry_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_01",
+      "label": "外壁沿いの通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 13,
+      "next": [
+        "uncooling_foundry_area_05_stop_02",
+        "uncooling_foundry_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "外壁側には壊れた工具と棚番号が残っている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_02",
+      "label": "焼け残った工具箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 8,
+      "next": [
+        "uncooling_foundry_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "工具箱から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_03",
+      "label": "石壁のくぼみ",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 8,
+      "next": [
+        "uncooling_foundry_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "くぼみで灰を避け、傷を手当てした。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_04",
+      "label": "倉庫の荷受口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 56,
+      "next": [
+        "uncooling_foundry_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "受領印のない荷箱が床いっぱいに並んでいる。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_05",
+      "label": "荷受口の怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 56,
+      "next": [
+        "uncooling_foundry_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF05_WISP"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_06",
+      "label": "倉庫列の交差口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 56,
+      "next": [
+        "uncooling_foundry_area_05_stop_07",
+        "uncooling_foundry_area_05_stop_08",
+        "uncooling_foundry_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "武具棚の左右に幅の広い通路が残っている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_07",
+      "label": "積荷を漁る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "uncooling_foundry_area_05_stop_11",
+        "uncooling_foundry_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF05_WOLF"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_08",
+      "label": "棚の間の骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 36,
+      "next": [
+        "uncooling_foundry_area_05_stop_11",
+        "uncooling_foundry_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF05_SKELETON"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_09",
+      "label": "薬を積んだ台車",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "uncooling_foundry_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "動かなくなった台車から携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_10",
+      "label": "積み上がった武具",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 20,
+      "next": [
+        "uncooling_foundry_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "槍も鎧も種類別に積まれたまま、どの束にも宛名がない。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_11",
+      "label": "出庫札",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 56,
+      "next": [
+        "uncooling_foundry_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "出庫札には武器の寸法と重さだけが書かれている。"
+      },
+      "grantsClue": "UF05_ORDER"
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_12",
+      "label": "在庫帳",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 56,
+      "next": [
+        "uncooling_foundry_area_05_boss",
+        "uncooling_foundry_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "在庫帳の合計だけが、一度も減らないまま増え続けている。"
+      },
+      "grantsClue": "UF05_ROSTER"
+    },
+    {
+      "id": "uncooling_foundry_area_05_stop_13",
+      "label": "焼けた棚番号",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 28,
+      "next": [
+        "uncooling_foundry_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "壁の棚番号は煤の下に残っている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_boss",
+      "label": "在庫を数える倉庫番",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_05_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_05_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_UF05_WISP",
+      "label": "荷受口の怨霊",
+      "level": 19,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF05_WOLF",
+      "label": "積荷を漁る魔狼",
+      "level": 19,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF05_SKELETON",
+      "label": "棚の間の骸骨",
+      "level": 19,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UNCOOLING_FOUNDRY_AREA_05_BOSS",
+      "label": "在庫を数える倉庫番",
+      "level": 20,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {}
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_05_BOSS",
+    "name": "在庫を数える倉庫番",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "texts": {
+    "description": "焼け跡の両側に武具棚が広がる。外壁沿いの素材回収と、倉庫を横断して薬や在庫札を探す出撃を選べる。",
+    "bossCleared": "在庫を数える倉庫番を退けた。帰還口から拠点へ戻ろう。",
+    "tileEvents": {
+      "uncooling_foundry_area_05_stop_01": "外壁側には壊れた工具と棚番号が残っている。",
+      "uncooling_foundry_area_05_stop_02": "工具箱から研究残滓を拾った。",
+      "uncooling_foundry_area_05_stop_03": "くぼみで灰を避け、傷を手当てした。",
+      "uncooling_foundry_area_05_stop_04": "受領印のない荷箱が床いっぱいに並んでいる。",
+      "uncooling_foundry_area_05_stop_06": "武具棚の左右に幅の広い通路が残っている。",
+      "uncooling_foundry_area_05_stop_09": "動かなくなった台車から携行薬を回収した。",
+      "uncooling_foundry_area_05_stop_10": "槍も鎧も種類別に積まれたまま、どの束にも宛名がない。",
+      "uncooling_foundry_area_05_stop_11": "出庫札には武器の寸法と重さだけが書かれている。",
+      "uncooling_foundry_area_05_stop_12": "在庫帳の合計だけが、一度も減らないまま増え続けている。",
+      "uncooling_foundry_area_05_stop_13": "壁の棚番号は煤の下に残っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_UNCOOLING_FOUNDRY_AREA_05",
+    "rewards": {
+      "ENC_UF05_WISP": {
+        "kind": "ROUTE",
+        "first": 183,
+        "repeat": 183
+      },
+      "ENC_UF05_WOLF": {
+        "kind": "ROUTE",
+        "first": 166,
+        "repeat": 166
+      },
+      "ENC_UF05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 166,
+        "repeat": 166
+      },
+      "ENC_UNCOOLING_FOUNDRY_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 321,
+        "repeat": 221
+      }
+    },
+    "runs": [
+      [
+        "ENC_UF05_WISP"
+      ],
+      [
+        "ENC_UF05_WISP",
+        "ENC_UF05_WOLF"
+      ],
+      [
+        "ENC_UF05_WISP",
+        "ENC_UF05_SKELETON"
+      ],
+      [
+        "ENC_UF05_WISP",
+        "ENC_UF05_WOLF"
+      ],
+      [
+        "ENC_UF05_WISP",
+        "ENC_UF05_SKELETON",
+        "ENC_UNCOOLING_FOUNDRY_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "UF05_ORDER": "出庫札",
+    "UF05_ROSTER": "在庫帳"
+  },
+  "supplies": [
+    {
+      "tileId": "uncooling_foundry_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

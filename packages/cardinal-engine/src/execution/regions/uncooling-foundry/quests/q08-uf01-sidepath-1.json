@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_UF01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "煤けた送り状",
+  "areaId": "UNCOOLING_FOUNDRY_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_01-1.0.0",
+  "recommendedLevel": 16,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "uncooling_foundry_area_01_stop_03",
+  "tileId": "uncooling_foundry_area_01_request",
+  "tile": {
+    "label": "炭問屋の控え",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "uncooling_foundry_area_01_request_cache",
+  "treasureTile": {
+    "label": "送り状",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "炭問屋の控えに送り状が残されている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "送り状と研究残滓を回収した。"
+  },
+  "rewardXp": 100,
+  "brief": "炭の送り先を記録した送り状を回収する。",
+  "objectiveText": "割れた炭箱から炭問屋の控えに入り、送り状と研究残滓を回収する。",
+  "completionText": "送り状を持ち帰り、依頼を完了した。"
+}
