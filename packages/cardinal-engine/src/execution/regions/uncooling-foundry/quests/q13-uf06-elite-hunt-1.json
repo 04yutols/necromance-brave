@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_UF06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "煙抜きを占める灰の怨霊",
+  "areaId": "UNCOOLING_FOUNDRY_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_06-1.0.0",
+  "recommendedLevel": 21,
+  "requires": {
+    "afterAreaClear": "UNCOOLING_FOUNDRY_AREA_05"
+  },
+  "entryFrom": "uncooling_foundry_area_06_stop_13",
+  "tileId": "uncooling_foundry_area_06_request",
+  "tile": {
+    "label": "煙抜きの保守口",
+    "siteId": "D1_ENTRY",
+    "row": 13,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_UF06_QUEST_ELITE",
+    "label": "煙抜きを占める灰の怨霊",
+    "level": 21,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 300,
+    "repeat": 0
+  },
+  "rewardXp": 100,
+  "brief": "煙抜きを占める怨霊を討ち、保守口を開ける。",
+  "objectiveText": "煙圧の記録から煙抜きの保守口へ進み、強敵を討伐する。",
+  "completionText": "強敵を討伐し、煙抜きの保守口の通路を確保した。"
+}

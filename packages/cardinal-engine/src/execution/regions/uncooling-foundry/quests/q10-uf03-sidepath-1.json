@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_UF03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "親方の打刻見本",
+  "areaId": "UNCOOLING_FOUNDRY_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_03-1.0.0",
+  "recommendedLevel": 18,
+  "requires": {
+    "afterAreaClear": "UNCOOLING_FOUNDRY_AREA_02"
+  },
+  "entryFrom": "uncooling_foundry_area_03_stop_03",
+  "tileId": "uncooling_foundry_area_03_request",
+  "tile": {
+    "label": "刻印棚の裏",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "uncooling_foundry_area_03_request_cache",
+  "treasureTile": {
+    "label": "打刻見本",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "uncooling_foundry_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "刻印棚の裏に打刻見本が残されている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "打刻見本と研究残滓を回収した。"
+  },
+  "rewardXp": 100,
+  "brief": "工房ごとの刻印が残る打刻見本を持ち帰る。",
+  "objectiveText": "端材の籠から刻印棚の裏に入り、打刻見本と研究残滓を回収する。",
+  "completionText": "打刻見本を持ち帰り、依頼を完了した。"
+}

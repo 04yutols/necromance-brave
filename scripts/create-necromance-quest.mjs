@@ -1843,9 +1843,18 @@ export function buildMeasureConditions(quest, engine, options = {}) {
   if (areaMeta?.isDefinitionArea) {
     const combat = quest.encounter?.combat ?? quest.combat ?? { hpBps: 10000, attackBps: 10000, firstAttackWindup: true };
     const outputBase = options.outputDir ?? `${MEASURE_BASE_DIR}/${quest.id}`;
+    const edition = engine.regionEditions.findLast(({ versions }) =>
+      engine.isDefinitionQuestEnabledForVersion(quest.id, versions.supply),
+    ) ?? engine.regionEditions.findLast(({ versions }) =>
+      engine.enabledDefinitionAreaIdsForVersion(versions.supply).has(quest.areaId),
+    );
+    const ruleset = areaMeta.regionDir === 'rusted-triumphal-road'
+      ? 'rtr-quests-full'
+      : edition?.versions.supply;
+    if (!ruleset) throw new Error(`No execution edition exposes area ${quest.areaId}.`);
     const makeStandardCondition = (seeds, suffix) => ({
       encounterId: quest.encounter.id,
-      ruleset: 'rtr-quests-full',
+      ruleset,
       route: {
         mode: 'standard',
         targetArea: quest.areaId,

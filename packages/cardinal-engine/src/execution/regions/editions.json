@@ -22,6 +22,81 @@
         "campaign": "NB-CAMPAIGN-ENTRY-1.31.0",
         "equipment": "NB-EQUIPMENT-1.20.0"
       }
+    },
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.15.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.29.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.33.0",
+        "equipment": "NB-EQUIPMENT-1.22.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.28.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.32.0",
+        "equipment": "NB-EQUIPMENT-1.21.0"
+      },
+      "bossBalance": {
+        "ENC_UNCOOLING_FOUNDRY_AREA_01_BOSS": {
+          "bossHpBps": 240000,
+          "bossAttackBps": 40500,
+          "bossDefBps": 220000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_02_BOSS": {
+          "bossHpBps": 350000,
+          "bossAttackBps": 57000,
+          "bossDefBps": 125000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_03_BOSS": {
+          "bossHpBps": 286000,
+          "bossAttackBps": 57000,
+          "bossDefBps": 125000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_04_BOSS": {
+          "bossHpBps": 450000,
+          "bossAttackBps": 54000,
+          "bossDefBps": 125000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_05_BOSS": {
+          "bossHpBps": 510000,
+          "bossAttackBps": 99000,
+          "bossDefBps": 245000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS": {
+          "bossHpBps": 510000,
+          "bossAttackBps": 66000,
+          "bossDefBps": 147000
+        },
+        "ENC_UNCOOLING_FOUNDRY_AREA_07_BOSS": {
+          "bossHpBps": 350000,
+          "bossAttackBps": 66000,
+          "bossDefBps": 145000
+        }
+      }
+    },
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.16.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.30.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.34.0",
+        "equipment": "NB-EQUIPMENT-1.23.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.29.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.33.0",
+        "equipment": "NB-EQUIPMENT-1.22.0"
+      },
+      "questIds": [
+        "NBQ_UF01_SIDEPATH_1",
+        "NBQ_UF02_ELITE_HUNT_1",
+        "NBQ_UF03_SIDEPATH_1",
+        "NBQ_UF04_ELITE_HUNT_1",
+        "NBQ_UF05_SIDEPATH_1",
+        "NBQ_UF06_ELITE_HUNT_1"
+      ]
     }
   ]
 }

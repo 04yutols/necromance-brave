@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_UF02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "排滓口を塞ぐ粘体",
+  "areaId": "UNCOOLING_FOUNDRY_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_02-1.0.0",
+  "recommendedLevel": 17,
+  "requires": {
+    "afterAreaClear": "UNCOOLING_FOUNDRY_AREA_01"
+  },
+  "entryFrom": "uncooling_foundry_area_02_stop_05",
+  "tileId": "uncooling_foundry_area_02_request",
+  "tile": {
+    "label": "排滓口",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "uncooling_foundry_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_UF02_QUEST_ELITE",
+    "label": "排滓口を塞ぐ粘体",
+    "level": 17,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_SLIME",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 300,
+    "repeat": 0
+  },
+  "rewardXp": 100,
+  "brief": "排滓口を塞いだ粘体を討つ。",
+  "objectiveText": "選別台帳から排滓口へ進み、強敵を討伐する。",
+  "completionText": "強敵を討伐し、排滓口の通路を確保した。"
+}

@@ -6,6 +6,12 @@ import regionCli_uncooling_foundry_4 from './uncooling-foundry/areas/04.json' wi
 import regionCli_uncooling_foundry_5 from './uncooling-foundry/areas/05.json' with { type: 'json' };
 import regionCli_uncooling_foundry_6 from './uncooling-foundry/areas/06.json' with { type: 'json' };
 import regionCli_uncooling_foundry_7 from './uncooling-foundry/areas/07.json' with { type: 'json' };
+import ufQ08Json from './uncooling-foundry/quests/q08-uf01-sidepath-1.json' with { type: 'json' };
+import ufQ09Json from './uncooling-foundry/quests/q09-uf02-elite-hunt-1.json' with { type: 'json' };
+import ufQ10Json from './uncooling-foundry/quests/q10-uf03-sidepath-1.json' with { type: 'json' };
+import ufQ11Json from './uncooling-foundry/quests/q11-uf04-elite-hunt-1.json' with { type: 'json' };
+import ufQ12Json from './uncooling-foundry/quests/q12-uf05-sidepath-1.json' with { type: 'json' };
+import ufQ13Json from './uncooling-foundry/quests/q13-uf06-elite-hunt-1.json' with { type: 'json' };
 import { regionEditionForVersion } from './editions.js';
 export { regionEditionForVersion, regionEditions, regionBossBpsFields } from './editions.js';
 export * from './editions.js';
@@ -701,7 +707,7 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
-  [regionCli_uncooling_foundry_0.regionId]: buildRegisteredRegionEntry(regionCli_uncooling_foundry_0, [regionCli_uncooling_foundry_1, regionCli_uncooling_foundry_2, regionCli_uncooling_foundry_3, regionCli_uncooling_foundry_4, regionCli_uncooling_foundry_5, regionCli_uncooling_foundry_6, regionCli_uncooling_foundry_7], []),
+  [regionCli_uncooling_foundry_0.regionId]: buildRegisteredRegionEntry(regionCli_uncooling_foundry_0, [regionCli_uncooling_foundry_1, regionCli_uncooling_foundry_2, regionCli_uncooling_foundry_3, regionCli_uncooling_foundry_4, regionCli_uncooling_foundry_5, regionCli_uncooling_foundry_6, regionCli_uncooling_foundry_7], [ufQ08Json, ufQ09Json, ufQ10Json, ufQ11Json, ufQ12Json, ufQ13Json]),
 });
 
 const areaLookup = new Map<string, { readonly region: RegionDefinition; readonly skeleton: RegionAreaSkeleton; readonly area: AreaDefinition }>();

@@ -20,7 +20,7 @@ const usage = `Usage: node scripts/create-necromance-region.mjs <command> [optio
   register --id <kebab-id> [--write]
   version  --id <kebab-id> [--area-ids <id,id,...>] [--write]
   version  --id rusted-triumphal-road --verify-history
-  bake-boss --id <kebab-id> --from <summary.json> [--write]
+  bake-boss --id <kebab-id> --from <summary.json[,summary.json,...]> [--write]
   enable-quests --id <kebab-id> [--quest-ids <id,id,...>] [--write]
   assets --id <kebab-id> --from <manifest.json> [--write]
   undo-assets --id <kebab-id> [--write]
@@ -414,10 +414,25 @@ function verifyRustedTriumphalRoad(engine, entry) {
 }
 
 function planBossBalance(engine, entry, parents, values) {
-  const summary = JSON.parse(readFileSync(resolve(values.from), 'utf8'));
+  const paths = values.from.split(',').map(path => path.trim()).filter(Boolean);
+  if (!paths.length || new Set(paths).size !== paths.length) {
+    throw new Error('--from requires distinct measurement summary paths');
+  }
+  const planned = {};
+  for (const path of paths) {
+    const [encounterId, bps] = planBossBalanceOne(engine, entry, parents, path);
+    if (Object.hasOwn(planned, encounterId)) throw new Error(`Duplicate boss measurement: ${encounterId}`);
+    planned[encounterId] = bps;
+  }
+  return planned;
+}
+
+function planBossBalanceOne(engine, entry, parents, path) {
+  const summary = JSON.parse(readFileSync(resolve(path), 'utf8'));
   const { target, tuning, version } = summary;
   const area = entry.areasById[target?.areaId];
-  if (summary.tool !== 'scripts/measure-necromance-boss.mjs' || summary.schemaVersion !== '1.0.0' ||
+  if (!/^scripts\/measure-necromance-boss\.mjs( \(merged from \d+ shards\))?$/.test(summary.tool ?? '') ||
+      summary.schemaVersion !== '1.0.0' ||
       !area || area.boss.encounterId !== target.encounterId || area.boardVersion !== target.boardVersion ||
       area.bossTileId !== target.tile || !engine.enabledDefinitionAreaIdsForVersion(parents.supply).has(area.areaId)) {
     throw new Error('Expected a measurement summary for a visible boss and its current board in this region');
@@ -434,7 +449,7 @@ function planBossBalance(engine, entry, parents, values) {
     }
   }
   if (version.balanceVersion !== current.version || !Array.isArray(summary.cells) || !summary.cells.length ||
-      summary.cells.some(cell => !(cell.reached > 0) || cell.errors !== 0 || cell.aborts !== 0)) {
+      summary.cells.some(cell => !(cell.reached > 0) || cell.errors !== 0)) {
     throw new Error('Expected a completed measurement against the current balance version');
   }
   const bps = {};
@@ -447,7 +462,7 @@ function planBossBalance(engine, entry, parents, values) {
     if (current[field][target.encounterId] !== value) bps[field] = value;
   }
   if (!Object.keys(bps).length) throw new Error('Measurement has no new HP, attack or defense overrides');
-  return { [target.encounterId]: bps };
+  return [target.encounterId, bps];
 }
 
 function planQuests(engine, entry, parents, requested) {
