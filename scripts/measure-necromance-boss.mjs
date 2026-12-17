@@ -150,7 +150,7 @@ export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
 export const STANDARD_STATE_VERSION = '1.1.0';
 const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
 const LEGACY_STANDARD_WALK_LEVEL = 15;
-const REGIONAL_STANDARD_ARRIVAL_VERSION = '1.6.0';
+const REGIONAL_STANDARD_ARRIVAL_VERSION = '1.7.0';
 
 // Definition-driven region areas (region definition files) are appended after the
 // Fallen Capital areas A-G, in registry order. The measurement route therefore
@@ -1080,6 +1080,14 @@ class StandardOpeningBalanceRun extends OpeningBalanceRun {
     }
     this.boostParty();
     this.syncStage2Loadout();
+    if (this.walkLevel > LEGACY_STANDARD_WALK_LEVEL) {
+      // Prefix bosses are production-strength; the walk party needs the same
+      // fully enhanced common gear the standard state assumes, otherwise it
+      // cannot clear earlier areas and no seed reaches the target.
+      this.save.inventory.wallet = { col: 10000000, researchRemnants: 100000 };
+      applyBudgetMaxEquipment(this, undefined);
+      this.boostParty();
+    }
     const limit = necromanceDeploymentLimit(this.save);
     this.send({
       kind: 'PREPARE',
