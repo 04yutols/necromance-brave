@@ -150,7 +150,7 @@ export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
 export const STANDARD_STATE_VERSION = '1.1.0';
 const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
 const LEGACY_STANDARD_WALK_LEVEL = 15;
-const REGIONAL_STANDARD_ARRIVAL_VERSION = '1.7.0';
+const REGIONAL_STANDARD_ARRIVAL_VERSION = '1.8.0';
 
 // Definition-driven region areas (region definition files) are appended after the
 // Fallen Capital areas A-G, in registry order. The measurement route therefore
@@ -1566,8 +1566,14 @@ export function planDefinitionQuestRound(definition, quest, round) {
 function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
   const { steps, targetArea, singleUndead } = condition.route;
   const standardMode = condition.route.mode === 'standard';
-  const walkLevel = standardMode
+  const regionCap = standardMode
     ? getRegisteredRegionArea(condition.target.areaId).region.levelBand.levelCap
+    : null;
+  // Regional walks boost well past the cap: prefix bosses are production
+  // strength and the measured party is normalized at the target tile, so the
+  // walk only needs a valid unlock history, not a progression simulation.
+  const walkLevel = standardMode
+    ? (regionCap > LEGACY_STANDARD_WALK_LEVEL ? regionCap + 30 : regionCap)
     : null;
   const { bindings } = MEASUREMENT_RULES[condition.ruleset];
   const { enabled, dir } = condition.checkpoints;
