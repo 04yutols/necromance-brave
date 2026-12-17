@@ -1265,3 +1265,25 @@ test('RTR_QUESTS_FULL: Q8-Q13 official-command playthrough, one-time rewards, no
     `arrival XP ${entryXp + budgetXp + questXp} stays below level cap XP ${capXp}`,
   );
 });
+
+test('the third slot requires a foundry area 04 clear, base return and edition visibility', () => {
+  for (const [rulesetVersion, expectedFinalLimit] of [
+    [NECROMANCE_OPENING_BOSS_BREAK_VERSION, 2],
+    ['NB-SUPPLY-CONTACT-1.28.0', 3],
+  ] as const) {
+    const save = createNecromanceGame({ seed: 132, worldId: 'FOUNDRY_DEPLOYMENT', rulesetVersion });
+    const append = (kind: string, payload: Record<string, unknown>) => {
+      const seq = save.events.nextSeq++;
+      save.events.outbox.push({
+        eventId: `FIXTURE_${seq}`, seq, causeCommandId: 'FIXTURE', kind, payload, encounterCount: null,
+      });
+    };
+    append('OPENING_AREA_CLEARED', { areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+    append('ROUTE_REACHED', { destinationId: 'B0' });
+    assert.equal(necromanceDeploymentLimit(save), 2);
+    append('OPENING_AREA_CLEARED', { areaId: 'UNCOOLING_FOUNDRY_AREA_04' });
+    assert.equal(necromanceDeploymentLimit(save), 2);
+    append('ROUTE_REACHED', { destinationId: 'B0' });
+    assert.equal(necromanceDeploymentLimit(save), expectedFinalLimit);
+  }
+});

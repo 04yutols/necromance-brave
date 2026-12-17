@@ -1012,3 +1012,25 @@ test('definition growth routes traverse the budgeted battles and gather clues be
     }
   }
 });
+
+test('standard arrival uses the foundry level band and cumulative deployment unlocks', () => {
+  const species = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
+  for (const [index, level] of [17, 18, 19, 20, 21, 22, 22].entries()) {
+    const condition = normalizeCondition({
+      ruleset: 'NB-SUPPLY-CONTACT-1.28.0',
+      encounterId: `ENC_UNCOOLING_FOUNDRY_AREA_0${index + 1}_BOSS`,
+      route: { mode: 'standard' },
+      seeds: [132],
+      outputDir: 'dist/tmp-foundry-standard',
+    });
+    assert.deepEqual(condition.route.standard, {
+      version: '1.1.0',
+      level,
+      undeadLevel: level,
+      undeadSpecies: species.slice(0, index < 4 ? 2 : 3),
+      linkAllocation: { hpPoints: level - 5, atkPoints: level - 5, defPoints: level - 5 },
+      loadout: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND', 'NRA_COUNTER_ORDER'],
+      gear: 'fixed-normal-max',
+    });
+  }
+});

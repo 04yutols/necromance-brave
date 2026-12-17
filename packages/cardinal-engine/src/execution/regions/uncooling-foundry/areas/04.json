@@ -1,0 +1,464 @@
+{
+  "areaId": "UNCOOLING_FOUNDRY_AREA_04",
+  "label": "大炉の前庭",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_04-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "uncooling_foundry_area_04_entry",
+  "exitTileId": "uncooling_foundry_area_04_exit",
+  "bossTileId": "uncooling_foundry_area_04_boss",
+  "tiles": [
+    {
+      "id": "uncooling_foundry_area_04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_04_stop_01"
+      ]
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_01",
+      "label": "大炉の石段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_04_stop_02",
+        "uncooling_foundry_area_04_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石段の先で空気が震えている。横には予備の炭と補修金具が積まれている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_02",
+      "label": "予備の炭束",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "uncooling_foundry_area_04_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "予備の炭束が油布にくるまれている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_03",
+      "label": "炉縁の金具箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "uncooling_foundry_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "金具箱から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_04",
+      "label": "送風路の鎧番",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_04_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF04_ARMOR"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_05",
+      "label": "送風筒",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "uncooling_foundry_area_04_stop_06",
+        "uncooling_foundry_area_04_stop_10",
+        "uncooling_foundry_area_04_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "送風筒の片側だけが、ふいごを引くたびに鳴る。"
+      },
+      "grantsClue": "UF04_BALLISTA_MARK"
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_06",
+      "label": "冷却溝の骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "uncooling_foundry_area_04_stop_07",
+        "uncooling_foundry_area_04_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF04_SKELETON"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_07",
+      "label": "冷却番の薬袋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "uncooling_foundry_area_04_stop_08"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "冷却番の携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_08",
+      "label": "水壁の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "uncooling_foundry_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "熱風を遮る水壁の陰で手当てをした。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_09",
+      "label": "冷却弁",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "uncooling_foundry_area_04_stop_14"
+      ],
+      "grantsClue": "UF04_CATAPULT_PLATE",
+      "event": {
+        "kind": "RECORD",
+        "label": "冷却弁の刻みを読むと、炉が息を継ぐ周期が分かる。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_10",
+      "label": "炉裾の硬殻獣",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "uncooling_foundry_area_04_stop_12",
+        "uncooling_foundry_area_04_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF04_SHELL"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_11",
+      "label": "補修部品箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "uncooling_foundry_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "補修部品箱から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_12",
+      "label": "冷却溝の合流口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "uncooling_foundry_area_04_stop_13",
+        "uncooling_foundry_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "水の流れが炉の奥へ合流する。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_13",
+      "label": "炉縁の鎧番",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "uncooling_foundry_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF04_ARMOR"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_stop_14",
+      "label": "炉殻の継ぎ目",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_04_boss",
+        "uncooling_foundry_area_04_exit"
+      ],
+      "grantsClue": "UF04_SAPPER_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "炉殻の継ぎ目は熱を逃がすときだけ薄く開く。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_boss",
+      "label": "冷めない炉守",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_04_BOSS"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_04_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_UF04_ARMOR",
+      "label": "送風路の鎧番",
+      "level": 18,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF04_SKELETON",
+      "label": "冷却溝の骸骨",
+      "level": 18,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF04_SHELL",
+      "label": "炉裾の硬殻獣",
+      "level": 18,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UNCOOLING_FOUNDRY_AREA_04_BOSS",
+      "label": "冷めない炉守",
+      "level": 19,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "炉風の噴き返し"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_04_BOSS",
+    "name": "冷めない炉守",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "炉風の噴き返し"
+    }
+  },
+  "texts": {
+    "description": "炭束の脇で残滓を拾える。本炉へ向かうなら送風の癖、冷却弁、炉殻の継ぎ目の三つを調べる。",
+    "bossCleared": "冷めない炉守を退けた。大炉を越え、次の編成を整えるために拠点へ戻ろう。",
+    "tileEvents": {
+      "uncooling_foundry_area_04_stop_01": "石段の先で空気が震えている。横には予備の炭と補修金具が積まれている。",
+      "uncooling_foundry_area_04_stop_02": "予備の炭束が油布にくるまれている。",
+      "uncooling_foundry_area_04_stop_03": "金具箱から研究残滓を拾った。",
+      "uncooling_foundry_area_04_stop_05": "送風筒の片側だけが、ふいごを引くたびに鳴る。",
+      "uncooling_foundry_area_04_stop_07": "冷却番の携行薬を回収した。",
+      "uncooling_foundry_area_04_stop_08": "熱風を遮る水壁の陰で手当てをした。",
+      "uncooling_foundry_area_04_stop_09": "冷却弁の刻みを読むと、炉が息を継ぐ周期が分かる。",
+      "uncooling_foundry_area_04_stop_11": "補修部品箱から研究残滓を拾った。",
+      "uncooling_foundry_area_04_stop_12": "水の流れが炉の奥へ合流する。",
+      "uncooling_foundry_area_04_stop_14": "炉殻の継ぎ目は熱を逃がすときだけ薄く開く。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_UNCOOLING_FOUNDRY_AREA_04",
+    "rewards": {
+      "ENC_UF04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 180,
+        "repeat": 180
+      },
+      "ENC_UF04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 147,
+        "repeat": 147
+      },
+      "ENC_UF04_SHELL": {
+        "kind": "ROUTE",
+        "first": 147,
+        "repeat": 147
+      },
+      "ENC_UNCOOLING_FOUNDRY_AREA_04_BOSS": {
+        "kind": "BOSS",
+        "first": 312,
+        "repeat": 220
+      }
+    },
+    "runs": [
+      [
+        "ENC_UF04_ARMOR"
+      ],
+      [
+        "ENC_UF04_ARMOR",
+        "ENC_UF04_SKELETON"
+      ],
+      [
+        "ENC_UF04_ARMOR",
+        "ENC_UF04_SHELL"
+      ],
+      [
+        "ENC_UF04_ARMOR",
+        "ENC_UF04_SKELETON"
+      ],
+      [
+        "ENC_UF04_ARMOR",
+        "ENC_UF04_SHELL",
+        "ENC_UNCOOLING_FOUNDRY_AREA_04_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "UF04_BALLISTA_MARK": "送風筒",
+    "UF04_CATAPULT_PLATE": "冷却弁",
+    "UF04_SAPPER_TAG": "炉殻の継ぎ目"
+  },
+  "supplies": [
+    {
+      "tileId": "uncooling_foundry_area_04_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_04_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_04_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "areaId": "UNCOOLING_FOUNDRY_AREA_06",
+  "label": "大煙突の根元",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_06-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "uncooling_foundry_area_06_entry",
+  "exitTileId": "uncooling_foundry_area_06_exit",
+  "bossTileId": "uncooling_foundry_area_06_boss",
+  "tiles": [
+    {
+      "id": "uncooling_foundry_area_06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_06_stop_01",
+        "uncooling_foundry_area_06_stop_04"
+      ]
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_01",
+      "label": "煙道の控え",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 31,
+      "next": [
+        "uncooling_foundry_area_06_stop_02",
+        "uncooling_foundry_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "煤をかぶった控え室から保守階段へ出られる。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_02",
+      "label": "予備弁の棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "uncooling_foundry_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "予備弁の棚から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_03",
+      "label": "石の長椅子",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 26,
+      "next": [
+        "uncooling_foundry_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "冷たい長椅子で息を整え、傷を手当てした。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_04",
+      "label": "煙突下の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 51,
+      "next": [
+        "uncooling_foundry_area_06_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "階段を上るたびに煙突の内側から低い音がする。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_05",
+      "label": "階段を塞ぐ硬殻獣",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 51,
+      "next": [
+        "uncooling_foundry_area_06_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF06_SHELL"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_06",
+      "label": "点検踊り場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 51,
+      "next": [
+        "uncooling_foundry_area_06_stop_07",
+        "uncooling_foundry_area_06_stop_08",
+        "uncooling_foundry_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "踊り場から外の空気が流れ込んでいる。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_07",
+      "label": "足場の鎧番",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 36,
+      "next": [
+        "uncooling_foundry_area_06_stop_13",
+        "uncooling_foundry_area_06_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF06_ARMOR"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_08",
+      "label": "灰穴の怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 67,
+      "next": [
+        "uncooling_foundry_area_06_stop_13",
+        "uncooling_foundry_area_06_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF06_WISP"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_09",
+      "label": "交換部材",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 10,
+      "x": 29,
+      "next": [
+        "uncooling_foundry_area_06_stop_10"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "交換部材の箱から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_10",
+      "label": "断熱幕の裏",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 29,
+      "next": [
+        "uncooling_foundry_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "断熱幕の裏で熱を避け、傷を手当てした。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_11",
+      "label": "点検用の薬袋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 10,
+      "x": 76,
+      "next": [
+        "uncooling_foundry_area_06_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "点検用の携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_12",
+      "label": "煙抜きの道具箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 76,
+      "next": [
+        "uncooling_foundry_area_06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "道具箱から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_13",
+      "label": "煙圧の記録",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 10,
+      "x": 51,
+      "next": [
+        "uncooling_foundry_area_06_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "壁の記録に、煙圧が下がる間隔が残されている。"
+      },
+      "grantsClue": "UF06_ROLL"
+    },
+    {
+      "id": "uncooling_foundry_area_06_stop_14",
+      "label": "鋳型室への通風口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 51,
+      "next": [
+        "uncooling_foundry_area_06_boss",
+        "uncooling_foundry_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "通風口の下を通る細い道が鋳型室まで続いている。"
+      },
+      "grantsClue": "UF06_HINGE"
+    },
+    {
+      "id": "uncooling_foundry_area_06_boss",
+      "label": "煙を吐く重殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 14,
+      "x": 52,
+      "next": [
+        "uncooling_foundry_area_06_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_06_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 16,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_UF06_SHELL",
+      "label": "階段を塞ぐ硬殻獣",
+      "level": 20,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF06_ARMOR",
+      "label": "足場の鎧番",
+      "level": 20,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF06_WISP",
+      "label": "灰穴の怨霊",
+      "level": 20,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS",
+      "label": "煙を吐く重殻",
+      "level": 21,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {}
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS",
+    "name": "煙を吐く重殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "texts": {
+    "description": "煙突の保守段を縦にたどる。長い通路の奥には携行薬と部材があり、煙圧の記録を読めば鋳型へ続く道が見つかる。",
+    "bossCleared": "煙を吐く重殻を退けた。帰還口から拠点へ戻ろう。",
+    "tileEvents": {
+      "uncooling_foundry_area_06_stop_01": "煤をかぶった控え室から保守階段へ出られる。",
+      "uncooling_foundry_area_06_stop_02": "予備弁の棚から研究残滓を拾った。",
+      "uncooling_foundry_area_06_stop_03": "冷たい長椅子で息を整え、傷を手当てした。",
+      "uncooling_foundry_area_06_stop_04": "階段を上るたびに煙突の内側から低い音がする。",
+      "uncooling_foundry_area_06_stop_06": "踊り場から外の空気が流れ込んでいる。",
+      "uncooling_foundry_area_06_stop_09": "交換部材の箱から研究残滓を拾った。",
+      "uncooling_foundry_area_06_stop_10": "断熱幕の裏で熱を避け、傷を手当てした。",
+      "uncooling_foundry_area_06_stop_11": "点検用の携行薬を回収した。",
+      "uncooling_foundry_area_06_stop_12": "道具箱から研究残滓を拾った。",
+      "uncooling_foundry_area_06_stop_13": "壁の記録に、煙圧が下がる間隔が残されている。",
+      "uncooling_foundry_area_06_stop_14": "通風口の下を通る細い道が鋳型室まで続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_UNCOOLING_FOUNDRY_AREA_06",
+    "rewards": {
+      "ENC_UF06_SHELL": {
+        "kind": "ROUTE",
+        "first": 190,
+        "repeat": 190
+      },
+      "ENC_UF06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 176,
+        "repeat": 176
+      },
+      "ENC_UF06_WISP": {
+        "kind": "ROUTE",
+        "first": 176,
+        "repeat": 176
+      },
+      "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS": {
+        "kind": "BOSS",
+        "first": 346,
+        "repeat": 238
+      }
+    },
+    "runs": [
+      [
+        "ENC_UF06_SHELL"
+      ],
+      [
+        "ENC_UF06_SHELL",
+        "ENC_UF06_ARMOR"
+      ],
+      [
+        "ENC_UF06_SHELL",
+        "ENC_UF06_WISP"
+      ],
+      [
+        "ENC_UF06_SHELL",
+        "ENC_UF06_ARMOR"
+      ],
+      [
+        "ENC_UF06_SHELL",
+        "ENC_UF06_WISP",
+        "ENC_UNCOOLING_FOUNDRY_AREA_06_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "UF06_ROLL": "煙圧の記録",
+    "UF06_HINGE": "鋳型室への通風口"
+  },
+  "supplies": [
+    {
+      "tileId": "uncooling_foundry_area_06_stop_02",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "uncooling_foundry_area_06_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_06_stop_11",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "uncooling_foundry_area_06_stop_12",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

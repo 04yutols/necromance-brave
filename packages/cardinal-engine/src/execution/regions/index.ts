@@ -1,3 +1,11 @@
+import regionCli_uncooling_foundry_0 from './uncooling-foundry/region.json' with { type: 'json' };
+import regionCli_uncooling_foundry_1 from './uncooling-foundry/areas/01.json' with { type: 'json' };
+import regionCli_uncooling_foundry_2 from './uncooling-foundry/areas/02.json' with { type: 'json' };
+import regionCli_uncooling_foundry_3 from './uncooling-foundry/areas/03.json' with { type: 'json' };
+import regionCli_uncooling_foundry_4 from './uncooling-foundry/areas/04.json' with { type: 'json' };
+import regionCli_uncooling_foundry_5 from './uncooling-foundry/areas/05.json' with { type: 'json' };
+import regionCli_uncooling_foundry_6 from './uncooling-foundry/areas/06.json' with { type: 'json' };
+import regionCli_uncooling_foundry_7 from './uncooling-foundry/areas/07.json' with { type: 'json' };
 import { regionEditionForVersion } from './editions.js';
 export { regionEditionForVersion, regionEditions, regionBossBpsFields } from './editions.js';
 export * from './editions.js';
@@ -693,6 +701,7 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_uncooling_foundry_0.regionId]: buildRegisteredRegionEntry(regionCli_uncooling_foundry_0, [regionCli_uncooling_foundry_1, regionCli_uncooling_foundry_2, regionCli_uncooling_foundry_3, regionCli_uncooling_foundry_4, regionCli_uncooling_foundry_5, regionCli_uncooling_foundry_6, regionCli_uncooling_foundry_7], []),
 });
 
 const areaLookup = new Map<string, { readonly region: RegionDefinition; readonly skeleton: RegionAreaSkeleton; readonly area: AreaDefinition }>();

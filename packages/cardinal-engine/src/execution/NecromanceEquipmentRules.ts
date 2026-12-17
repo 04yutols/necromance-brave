@@ -1,3 +1,4 @@
+import { getRegisteredRegionArea } from './regions/index.js';
 import { openingBalanceDefinition, openingBalanceEquipmentStage1Definition, openingBalanceEquipmentStage2Definition } from './NecromanceOpeningGrowthRules.js';
 import { openingGrowthIncrement, openingGrowthAttackLink, type OpeningGrowthComparison } from './NecromanceOpeningGrowthRules.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
@@ -234,7 +235,9 @@ export class NecromanceEquipmentRules {
 
   static areaMaxPlusBonus(areaId?: string): number {
     if (!areaId) return 0;
-    return openingBalanceEquipmentStage1Definition.equipment.stage1.areaMaxPlusBonus[areaId] ?? 0;
+    return openingBalanceEquipmentStage1Definition.equipment.stage1.areaMaxPlusBonus[areaId]
+      ?? getRegisteredRegionArea(areaId)?.skeleton.equipmentMaxPlusBonus
+      ?? 0;
   }
 
   static maxPlusFor(

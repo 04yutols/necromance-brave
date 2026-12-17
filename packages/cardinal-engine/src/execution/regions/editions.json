@@ -1,3 +1,27 @@
 {
-  "editions": []
+  "editions": [
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [
+        "UNCOOLING_FOUNDRY_AREA_01",
+        "UNCOOLING_FOUNDRY_AREA_02",
+        "UNCOOLING_FOUNDRY_AREA_03",
+        "UNCOOLING_FOUNDRY_AREA_04",
+        "UNCOOLING_FOUNDRY_AREA_05",
+        "UNCOOLING_FOUNDRY_AREA_06",
+        "UNCOOLING_FOUNDRY_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.14.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.28.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.32.0",
+        "equipment": "NB-EQUIPMENT-1.21.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.27.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.31.0",
+        "equipment": "NB-EQUIPMENT-1.20.0"
+      }
+    }
+  ]
 }

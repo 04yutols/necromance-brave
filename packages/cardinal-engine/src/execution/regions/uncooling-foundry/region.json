@@ -1,0 +1,163 @@
+{
+  "regionId": "NR_UNCOOLING_FOUNDRY",
+  "label": "冷めぬ鋳造区",
+  "depth": 1,
+  "definitionVersion": "NB-REGION-UNCOOLING_FOUNDRY-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_RUSTED_TRIUMPHAL_ROAD"
+  },
+  "clearAreaId": "UNCOOLING_FOUNDRY_AREA_07",
+  "levelBand": {
+    "entryLevel": 15,
+    "levelCap": 22
+  },
+  "deploymentUnlocks": [
+    {
+      "slots": 3,
+      "afterAreaClear": "UNCOOLING_FOUNDRY_AREA_04"
+    }
+  ],
+  "areas": [
+    {
+      "areaId": "UNCOOLING_FOUNDRY_AREA_01",
+      "label": "炭運びの坂",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 15,
+      "targetLevel": 16,
+      "xpBudget": 1500,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "UNCOOLING_FOUNDRY_AREA_02",
+      "label": "溶鉱の選別場",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "UNCOOLING_FOUNDRY_AREA_01",
+      "entryLevel": 16,
+      "targetLevel": 17,
+      "xpBudget": 1600,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "UNCOOLING_FOUNDRY_AREA_03",
+      "label": "鎚音の工房街",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "UNCOOLING_FOUNDRY_AREA_02",
+      "entryLevel": 17,
+      "targetLevel": 18,
+      "xpBudget": 1700,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "UNCOOLING_FOUNDRY_AREA_04",
+      "label": "大炉の前庭",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "UNCOOLING_FOUNDRY_AREA_03",
+      "entryLevel": 18,
+      "targetLevel": 19,
+      "xpBudget": 1800,
+      "equipmentMaxPlusBonus": 0
+    },
+    {
+      "areaId": "UNCOOLING_FOUNDRY_AREA_05",
+      "label": "焼けた倉庫列",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "UNCOOLING_FOUNDRY_AREA_04",
+      "entryLevel": 19,
+      "targetLevel": 20,
+      "xpBudget": 1900,
+      "equipmentMaxPlusBonus": 1
+    },
+    {
+      "areaId": "UNCOOLING_FOUNDRY_AREA_06",
+      "label": "大煙突の根元",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "UNCOOLING_FOUNDRY_AREA_05",
+      "entryLevel": 20,
+      "targetLevel": 21,
+      "xpBudget": 2000,
+      "equipmentMaxPlusBonus": 1
+    },
+    {
+      "areaId": "UNCOOLING_FOUNDRY_AREA_07",
+      "label": "最後の鋳型",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "UNCOOLING_FOUNDRY_AREA_06",
+      "entryLevel": 21,
+      "targetLevel": 22,
+      "xpBudget": 2100,
+      "equipmentMaxPlusBonus": 1
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "areaPins": {
+      "UNCOOLING_FOUNDRY_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "UNCOOLING_FOUNDRY_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "UNCOOLING_FOUNDRY_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "UNCOOLING_FOUNDRY_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "UNCOOLING_FOUNDRY_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "UNCOOLING_FOUNDRY_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "UNCOOLING_FOUNDRY_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "UNCOOLING_FOUNDRY_AREA_01",
+        "to": "UNCOOLING_FOUNDRY_AREA_02"
+      },
+      {
+        "from": "UNCOOLING_FOUNDRY_AREA_02",
+        "to": "UNCOOLING_FOUNDRY_AREA_03"
+      },
+      {
+        "from": "UNCOOLING_FOUNDRY_AREA_03",
+        "to": "UNCOOLING_FOUNDRY_AREA_04"
+      },
+      {
+        "from": "UNCOOLING_FOUNDRY_AREA_04",
+        "to": "UNCOOLING_FOUNDRY_AREA_05"
+      },
+      {
+        "from": "UNCOOLING_FOUNDRY_AREA_05",
+        "to": "UNCOOLING_FOUNDRY_AREA_06"
+      },
+      {
+        "from": "UNCOOLING_FOUNDRY_AREA_06",
+        "to": "UNCOOLING_FOUNDRY_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "鋳造区の最後の鋳型にたどり着いた。"
+}

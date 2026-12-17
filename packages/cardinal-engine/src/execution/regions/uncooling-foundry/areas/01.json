@@ -1,0 +1,398 @@
+{
+  "areaId": "UNCOOLING_FOUNDRY_AREA_01",
+  "label": "炭運びの坂",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "uncooling_foundry_area_01_entry",
+  "exitTileId": "uncooling_foundry_area_01_exit",
+  "bossTileId": "uncooling_foundry_area_01_boss",
+  "tiles": [
+    {
+      "id": "uncooling_foundry_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_01",
+      "label": "荷車の轍",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_01_stop_02",
+        "uncooling_foundry_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "新しい轍に沿って坂を登ると、炭俵の列と見張りの前に出た。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_02",
+      "label": "炭俵の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "uncooling_foundry_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "空の俵には内側から漏れた炭粉がこびりついている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_03",
+      "label": "割れた炭箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "uncooling_foundry_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "割れた炭箱の底から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_04",
+      "label": "坂を巡る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "uncooling_foundry_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF01_WOLF"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_05",
+      "label": "送り先の荷札",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "uncooling_foundry_area_01_stop_06",
+        "uncooling_foundry_area_01_stop_09"
+      ],
+      "grantsClue": "UF01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "荷札の送り先は、軍が解散してからも大炉のままだ。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_06",
+      "label": "炭番の薬箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "uncooling_foundry_area_01_stop_07",
+        "uncooling_foundry_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "炭番が置いた携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_07",
+      "label": "荷台の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "uncooling_foundry_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "空荷の荷台を風よけにして手当てをした。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_08",
+      "label": "炭を拾う骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "uncooling_foundry_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF01_SKELETON"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_09",
+      "label": "坂の鎧番",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "uncooling_foundry_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF01_ARMOR"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_10",
+      "label": "秤の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "uncooling_foundry_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "秤の皿には、今日も同じ重さの炭が載せられた跡がある。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_stop_11",
+      "label": "炉への送り印",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_01_boss",
+        "uncooling_foundry_area_01_exit"
+      ],
+      "grantsClue": "UF01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "送り印には、炉の火を切らすなと刻まれている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_boss",
+      "label": "炭を背負う運搬者",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_01_BOSS"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_01_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_UF01_WOLF",
+      "label": "坂を巡る魔狼",
+      "level": 15,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF01_SKELETON",
+      "label": "炭を拾う骸骨",
+      "level": 15,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF01_ARMOR",
+      "label": "坂の鎧番",
+      "level": 15,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UNCOOLING_FOUNDRY_AREA_01_BOSS",
+      "label": "炭を背負う運搬者",
+      "level": 16,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {}
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_01_BOSS",
+    "name": "炭を背負う運搬者",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "texts": {
+    "description": "炭俵を積んだ横道で補給を拾える。奥では荷札と送り印を調べ、今も炉に炭が運ばれている理由を探る。",
+    "bossCleared": "炭を背負う運搬者を退けた。帰還口から拠点へ戻ろう。",
+    "tileEvents": {
+      "uncooling_foundry_area_01_stop_01": "新しい轍に沿って坂を登ると、炭俵の列と見張りの前に出た。",
+      "uncooling_foundry_area_01_stop_02": "空の俵には内側から漏れた炭粉がこびりついている。",
+      "uncooling_foundry_area_01_stop_03": "割れた炭箱の底から研究残滓を拾った。",
+      "uncooling_foundry_area_01_stop_05": "荷札の送り先は、軍が解散してからも大炉のままだ。",
+      "uncooling_foundry_area_01_stop_06": "炭番が置いた携行薬を回収した。",
+      "uncooling_foundry_area_01_stop_07": "空荷の荷台を風よけにして手当てをした。",
+      "uncooling_foundry_area_01_stop_10": "秤の皿には、今日も同じ重さの炭が載せられた跡がある。",
+      "uncooling_foundry_area_01_stop_11": "送り印には、炉の火を切らすなと刻まれている。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_UNCOOLING_FOUNDRY_AREA_01",
+    "rewards": {
+      "ENC_UF01_WOLF": {
+        "kind": "ROUTE",
+        "first": 150,
+        "repeat": 150
+      },
+      "ENC_UF01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 121,
+        "repeat": 121
+      },
+      "ENC_UF01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 121,
+        "repeat": 121
+      },
+      "ENC_UNCOOLING_FOUNDRY_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 266,
+        "repeat": 187
+      }
+    },
+    "runs": [
+      [
+        "ENC_UF01_WOLF"
+      ],
+      [
+        "ENC_UF01_WOLF",
+        "ENC_UF01_SKELETON"
+      ],
+      [
+        "ENC_UF01_WOLF",
+        "ENC_UF01_ARMOR"
+      ],
+      [
+        "ENC_UF01_WOLF",
+        "ENC_UF01_SKELETON"
+      ],
+      [
+        "ENC_UF01_WOLF",
+        "ENC_UF01_SKELETON",
+        "ENC_UNCOOLING_FOUNDRY_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "UF01_BANNER_ORDER": "送り先の荷札",
+    "UF01_GATE_SIGIL": "炉への送り印"
+  },
+  "supplies": [
+    {
+      "tileId": "uncooling_foundry_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

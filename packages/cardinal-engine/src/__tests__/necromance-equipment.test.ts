@@ -430,3 +430,18 @@ test('Stage 2 shopPrice scales with CardinalFloorScaler.getBaseCol and balance s
   }
 });
 
+
+test('the foundry adds one equipment upgrade from area 05 onward', () => {
+  const spec = { archetype: 'BASTION', rarity: 'COMMON' } as const;
+  const version = 'NB-EQUIPMENT-1.21.0';
+  const baseMax = E.maxPlusFor(spec, version);
+  for (let order = 1; order <= 7; order++) {
+    const areaId = `UNCOOLING_FOUNDRY_AREA_0${order}`;
+    const bonus = order < 5 ? 0 : 1;
+    assert.equal(E.areaMaxPlusBonus(areaId), bonus);
+    assert.equal(E.maxPlusFor(spec, version, areaId), baseMax + bonus);
+  }
+  assert.equal(E.maxPlusFor(spec, version, 'RTR_TRIUMPHAL_GATE'), baseMax);
+  assert.equal(E.areaMaxPlusBonus('EXECUTION_HALL'),
+    openingBalanceEquipmentStage1Definition.equipment.stage1.areaMaxPlusBonus.EXECUTION_HALL);
+});

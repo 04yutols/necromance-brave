@@ -1,0 +1,434 @@
+{
+  "areaId": "UNCOOLING_FOUNDRY_AREA_02",
+  "label": "溶鉱の選別場",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-UNCOOLING_FOUNDRY_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "uncooling_foundry_area_02_entry",
+  "exitTileId": "uncooling_foundry_area_02_exit",
+  "bossTileId": "uncooling_foundry_area_02_boss",
+  "tiles": [
+    {
+      "id": "uncooling_foundry_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_01",
+      "label": "搬入の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "uncooling_foundry_area_02_stop_02",
+        "uncooling_foundry_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "左右の樋に、溶かし直す金属と捨てる滓が流される。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_02",
+      "label": "弾かれた鉄屑",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "uncooling_foundry_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "同じ刻印の鉄片が、曲がり具合だけで二つの山に分けられている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_03",
+      "label": "選り分け棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "uncooling_foundry_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "鉄屑の棚から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_04",
+      "label": "樋の大粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "uncooling_foundry_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF02_SLIME"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_05",
+      "label": "選別台帳",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "uncooling_foundry_area_02_stop_06",
+        "uncooling_foundry_area_02_stop_10"
+      ],
+      "grantsClue": "UF02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "台帳には選別を通す金属の色と音が書かれている。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_06",
+      "label": "冷却水の薬棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "uncooling_foundry_area_02_stop_07",
+        "uncooling_foundry_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "冷却水のそばに残った携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_07",
+      "label": "乾いた溝",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "uncooling_foundry_area_02_stop_08",
+        "uncooling_foundry_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "熱の抜けた溝で傷を手当てした。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_08",
+      "label": "手当て箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "uncooling_foundry_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "薬棚とは別の携行薬を手当て箱から回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_09",
+      "label": "選別の骸骨番",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "uncooling_foundry_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF02_SKELETON"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_10",
+      "label": "鉱滓を漁る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "uncooling_foundry_area_02_stop_11",
+        "uncooling_foundry_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UF02_WOLF"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_11",
+      "label": "良材の鉄籠",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "uncooling_foundry_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "選別を通った鉄籠から研究残滓を拾った。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_stop_12",
+      "label": "合格印の扉",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "uncooling_foundry_area_02_boss",
+        "uncooling_foundry_area_02_exit"
+      ],
+      "grantsClue": "UF02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "合格印が打たれた扉の隙間から、滓をすする音がする。"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_boss",
+      "label": "滓を喰う選別者",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "uncooling_foundry_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_02_BOSS"
+      }
+    },
+    {
+      "id": "uncooling_foundry_area_02_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_UF02_SLIME",
+      "label": "樋の大粘体",
+      "level": 16,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF02_WOLF",
+      "label": "鉱滓を漁る魔狼",
+      "level": 16,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UF02_SKELETON",
+      "label": "選別の骸骨番",
+      "level": 16,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_UNCOOLING_FOUNDRY_AREA_02_BOSS",
+      "label": "滓を喰う選別者",
+      "level": 17,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {}
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_UNCOOLING_FOUNDRY_AREA_02_BOSS",
+    "name": "滓を喰う選別者",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false
+    }
+  },
+  "texts": {
+    "description": "手前の選別棚で残滓を拾って帰れる。奥では強敵の守る薬と金属の横道から進路を選ぶ。",
+    "bossCleared": "滓を喰う選別者を退けた。帰還口から拠点へ戻ろう。",
+    "tileEvents": {
+      "uncooling_foundry_area_02_stop_01": "左右の樋に、溶かし直す金属と捨てる滓が流される。",
+      "uncooling_foundry_area_02_stop_02": "同じ刻印の鉄片が、曲がり具合だけで二つの山に分けられている。",
+      "uncooling_foundry_area_02_stop_03": "鉄屑の棚から研究残滓を拾った。",
+      "uncooling_foundry_area_02_stop_05": "台帳には選別を通す金属の色と音が書かれている。",
+      "uncooling_foundry_area_02_stop_06": "冷却水のそばに残った携行薬を回収した。",
+      "uncooling_foundry_area_02_stop_07": "熱の抜けた溝で傷を手当てした。",
+      "uncooling_foundry_area_02_stop_08": "薬棚とは別の携行薬を手当て箱から回収した。",
+      "uncooling_foundry_area_02_stop_11": "選別を通った鉄籠から研究残滓を拾った。",
+      "uncooling_foundry_area_02_stop_12": "合格印が打たれた扉の隙間から、滓をすする音がする。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_UNCOOLING_FOUNDRY_AREA_02",
+    "rewards": {
+      "ENC_UF02_SLIME": {
+        "kind": "ROUTE",
+        "first": 160,
+        "repeat": 160
+      },
+      "ENC_UF02_WOLF": {
+        "kind": "ROUTE",
+        "first": 133,
+        "repeat": 133
+      },
+      "ENC_UF02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 124,
+        "repeat": 124
+      },
+      "ENC_UNCOOLING_FOUNDRY_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 286,
+        "repeat": 195
+      }
+    },
+    "runs": [
+      [
+        "ENC_UF02_SLIME"
+      ],
+      [
+        "ENC_UF02_SLIME",
+        "ENC_UF02_WOLF"
+      ],
+      [
+        "ENC_UF02_SLIME",
+        "ENC_UF02_SKELETON"
+      ],
+      [
+        "ENC_UF02_SLIME",
+        "ENC_UF02_WOLF"
+      ],
+      [
+        "ENC_UF02_SLIME",
+        "ENC_UF02_SKELETON",
+        "ENC_UNCOOLING_FOUNDRY_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "UF02_RATION_LEDGER": "選別台帳",
+    "UF02_STOREROOM_SEAL": "合格印の扉"
+  },
+  "supplies": [
+    {
+      "tileId": "uncooling_foundry_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "uncooling_foundry_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

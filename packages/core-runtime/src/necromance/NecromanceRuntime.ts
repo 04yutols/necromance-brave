@@ -1,4 +1,4 @@
-import { regionEditionForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
+import { enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, hasNecromanceBossBreak, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, hasNecromanceRtrQuestsFull, NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, hasNecromanceRtrQuests,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
@@ -38,18 +38,22 @@ export function necromanceEffectiveLevelCap(s: NecromanceSave): number {
   return depthCap;
 }
 export function necromanceDeploymentLimit(s: NecromanceSave) {
-  if (hasNecromanceRustedTriumphalRoadStage1(s.rules.rulesetVersion)) {
-    let limit: number = openingBalanceRustedTriumphalRoadStage1Definition.deployment.maxUndead;
-    for (const unlock of openingBalanceRustedTriumphalRoadStage1Definition.deployment.unlocks) {
-      if (hasReturnedAfterClearingDefinitionArea(s, unlock.afterAreaClear)) {
-        limit = Math.max(limit, unlock.slots);
+  const version = s.rules.rulesetVersion;
+  let limit: number = hasNecromanceOpeningBalance(version)
+    ? openingBalanceDefinition.deployment.maxUndead : standardDeploymentLimit;
+  if (hasNecromanceRustedTriumphalRoadStage1(version)) {
+    limit = openingBalanceRustedTriumphalRoadStage1Definition.deployment.maxUndead;
+  }
+  const enabledAreas = enabledDefinitionAreaIdsForVersion(version);
+  for (const { region } of getRegisteredRegions()) {
+    for (const unlock of region.deploymentUnlocks) {
+      if (unlock.slots > limit && enabledAreas.has(unlock.afterAreaClear) &&
+          hasReturnedAfterClearingDefinitionArea(s, unlock.afterAreaClear)) {
+        limit = unlock.slots;
       }
     }
-    return limit;
   }
-  // No additional slot unlocks in this execution lineage.
-  return hasNecromanceOpeningBalance(s.rules.rulesetVersion)
-    ? openingBalanceDefinition.deployment.maxUndead : standardDeploymentLimit;
+  return limit;
 }
 export function isNecromanceShopSlotUnlocked(s: NecromanceSave, slot: NecromanceEquipmentSlot): boolean {
   const requiredEncounterId = openingBalanceEquipmentStage2Definition.equipment.unlockAfter[slot];
