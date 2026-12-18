@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { advanceOpeningProgress } from '../narrative/NecromanceOpeningRuntime.js';
 import {
   CardinalProgressionRules,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
@@ -1431,6 +1432,7 @@ test('funeral procession opens the forge and the repeatable depth door only afte
   const append = (kind: string, payload: Record<string, unknown>) => {
     const seq = r.s.events.nextSeq++;
     r.s.events.outbox.push({ eventId: `FIXTURE_${seq}`, seq, causeCommandId: 'FIXTURE', kind, payload, encounterCount: null });
+    advanceOpeningProgress(r.s, r.s.events.outbox.at(-1)!);
   };
   append('OPENING_AREA_CLEARED', { areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
   append('OPENING_AREA_CLEARED', { areaId: 'UNCOOLING_FOUNDRY_AREA_04' });
