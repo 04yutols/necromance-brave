@@ -98,7 +98,7 @@ export const individualNumber = (save: NecromanceSave, id: string) => '#' + Stri
 
 export function openingCommand(save: NecromanceSave, operation: Operation) {
   const actionSeq = (save.receipts.byProducer[producerId]?.highWater ?? 0) + 1;
-  return { producerId, actionSeq, commandId: producerId + '_' + actionSeq, expectedRevision: save.revision, operation };
+  return { producerId, actionSeq, commandId: (save.openingProgress ? 'E' + (save.receipts.base?.epoch ?? 0) + '_' : '') + producerId + '_' + actionSeq, expectedRevision: save.revision, operation };
 }
 
 const errors: Record<string, string> = {

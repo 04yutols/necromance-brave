@@ -573,6 +573,10 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
 }
 
 async function upgradeAtBase(candidate: NecromanceSave): Promise<NecromanceSave> {
+  if (!candidate.openingProgress && autoUpgradeTargetAtBase(candidate) && await store.migrateAtBase(state => {
+    const version = autoUpgradeTargetAtBase(state);
+    return version ? openingCommand(state, { kind: 'UPGRADE_EXECUTION', rulesetVersion: version }) : undefined;
+  })) return store.snapshot();
   let target = autoUpgradeTargetAtBase(candidate);
   while (target) {
     await store.dispatch(openingCommand(candidate, { kind: 'UPGRADE_EXECUTION', rulesetVersion: target }));
@@ -743,7 +747,7 @@ async function commit(operation?: Operation) {
         battleControlOpener = '';
       }
       const journey = results.read(save).journeys.at(-1);
-      const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === save.revision);
+      const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === result.revision);
       const beforeBoard = getNecromanceOpeningBoard(before);
       const defExitId = beforeBoard?.areaId ? getRegisteredRegionArea(beforeBoard.areaId)?.area.exitTileId : undefined;
       const returned = returnedToBase || operation.kind === 'RETURN' || operation.kind === 'CAMPAIGN_RETURN' ||
@@ -893,7 +897,7 @@ async function commit(operation?: Operation) {
         notice=body?.bindingAttempt?'':operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
           operation.choice==='MATERIAL'?'研究素材を採取しました。':operation.choice==='PASS'?'身体を見送りました。':'';
       }
-      if (save.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED')) {
+      if (returnedToBase && journey?.baseRecovery?.length || save.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED' && Array.isArray(event.payload.restored) && event.payload.restored.length)) {
         notice = (notice ? notice + ' ' : '') + '拠点でHPとSPが回復しました。';
       }
       resumed = false;

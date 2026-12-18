@@ -774,8 +774,13 @@
     "evictedResult": "RESULT_EVICTED_NO_REEXECUTION",
     "highWaterNeverPruned": true,
     "irreversibleResultTombstonesNeverPruned": true,
-    "cacheRetention": "EXPLICIT_PUBLISHED_RULES_VALUE_REQUIRED",
-    "fullCheckpointIncludesOutbox": true,
+    "cacheRetention": "SINCE_CHECKPOINT_OR_FULL_HISTORY",
+    "fullCheckpointIncludesOutbox": false,
+    "checkpoint": "STATE_SHA256_CHAIN_AND_RECENT_OUTBOX_ONLY",
+    "checkpointSchema": "1.7.0",
+    "checkpointOperation": "CHECKPOINT",
+    "checkpointBoundary": "NORMAL_B0_AFTER_BASE_RECOVERED",
+    "migrationArchive": "CHECKPOINT_MIGRATION_UNTIL_NEXT_RETURN",
     "pendingCommandPolicy": "AT_MOST_ONE_ACCEPTED_PENDING_COMMAND_PER_PRODUCER; TERMINAL_SEQ_ADVANCES_HIGH_WATER"
   },
   "migrations": [
@@ -1024,7 +1029,7 @@
       "path": "packages/ui-client/src/main.ts",
       "symbol": "const worldAdapter=",
       "line": 78,
-      "sha256": "1329cf8a2801f965a1e55dfa5cd46cbfa7a69ce4111ca56e53813d7cbdaeee3b"
+      "sha256": "6399333d7bd9ba12cb5d02d3b9508edc3b1da3670ea4252d6ca0b253fcbb7380"
     },
     "foundation": {
       "path": "packages/cardinal-engine/src/necromance/NecromanceTypes.ts",

@@ -261,6 +261,22 @@
         "campaign": "NB-CAMPAIGN-ENTRY-1.40.0",
         "equipment": "NB-EQUIPMENT-1.29.0"
       }
+    },
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.21.0",
+      "checkpoint": true,
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.38.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.42.0",
+        "equipment": "NB-EQUIPMENT-1.31.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.37.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.41.0",
+        "equipment": "NB-EQUIPMENT-1.30.0"
+      }
     }
   ]
 }

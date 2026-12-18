@@ -68,6 +68,7 @@ export interface NecromanceWorldState {
   contact?: {
     fieldReport: { resultId: string; observedAtTick: number; passage: 'PASSABLE' | 'BLOCKED'; recovered: boolean } | null;
     purchased: number;
+    collected?: number;
     used: number;
   };
   factions?: NecromanceFactionsState;
@@ -155,7 +156,7 @@ export function fieldTreatmentAmount(s: NecromanceSave, candidate = openingBalan
 function availableMedicine(s: NecromanceSave) {
   const contact = s.world?.contact;
   if (!contact) return 0;
-  const collected = s.events.outbox.reduce((quantity, event) => event.kind === 'OPENING_BOARD_SUPPLY_FOUND' && event.payload.item === 'MEDICINE'
+  const collected = contact.collected ?? s.events.outbox.reduce((quantity, event) => event.kind === 'OPENING_BOARD_SUPPLY_FOUND' && event.payload.item === 'MEDICINE'
     ? quantity + Number(event.payload.quantity) : quantity, 0);
   return contact.purchased + collected - contact.used;
 }
@@ -299,7 +300,8 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
   const priorCtb = before.combat?.encounterId === newCombat?.encounterId ? before.combat?.count ?? 0 : 0;
   const nextCtb = newCombat?.count ?? 0;
   const converted = NecromanceSupplyRules.ctbElapsed(priorCtb, nextCtb, world.ctbCarry);
-  const recoveredAtBase = s.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED');
+  const recoveredAtBase = s.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED' &&
+    Array.isArray(event.payload.restored) && event.payload.restored.length > 0);
   const elapsed = actionTicks(before, op) + converted.ticks + (recoveredAtBase ? T.preparationTicks : 0);
   const battleAction = ['OPENING_ENCOUNTER', 'OPENING_ENTER_AREA', 'OPENING_BOARD_STEP', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
   if (elapsed || battleAction) {

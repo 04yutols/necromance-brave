@@ -239,12 +239,12 @@ function refillTestPartyResources(save: NecromanceSave) {
 }
 
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.37.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.38.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.41.0');
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.42.0');
   // Same edition equipment unlock as the UI.
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.30.0' });
-  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.30.0');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.31.0' });
+  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.31.0');
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -255,12 +255,12 @@ test('latest save flow and equipment unlock preserve the older Rusted Triumphal 
   assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
 
   const campaign = makeRunner(decodeNecromanceSave(legacy.s));
-  for (const rulesetVersion of ['NB-CAMPAIGN-ENTRY-1.39.0', 'NB-CAMPAIGN-ENTRY-1.40.0', 'NB-CAMPAIGN-ENTRY-1.41.0', 'NB-EQUIPMENT-1.30.0']) {
+  for (const rulesetVersion of ['NB-CAMPAIGN-ENTRY-1.39.0', 'NB-CAMPAIGN-ENTRY-1.40.0', 'NB-CAMPAIGN-ENTRY-1.41.0', 'NB-CAMPAIGN-ENTRY-1.42.0', 'NB-EQUIPMENT-1.31.0']) {
     campaign.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
     assert.equal(campaign.s.rules.rulesetVersion, rulesetVersion);
     assert.deepEqual(decodeNecromanceSave(campaign.s), campaign.s);
   }
-  for (const rulesetVersion of ['NB-EQUIPMENT-1.27.0', 'NB-EQUIPMENT-1.28.0', 'NB-EQUIPMENT-1.29.0', 'NB-EQUIPMENT-1.30.0']) {
+  for (const rulesetVersion of ['NB-EQUIPMENT-1.27.0', 'NB-EQUIPMENT-1.28.0', 'NB-EQUIPMENT-1.29.0', 'NB-EQUIPMENT-1.30.0', 'NB-EQUIPMENT-1.31.0']) {
     legacy.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
     assert.equal(legacy.s.rules.rulesetVersion, rulesetVersion);
     assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
@@ -1383,7 +1383,7 @@ test('normal start applies foundry elite quest tuning only in the new edition', 
   const previous = createNecromanceGame({
     worldId: 'FOUNDRY_TUNING', seed: 7, rulesetVersion: 'NB-SUPPLY-CONTACT-1.31.0',
   });
-  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.37.0');
+  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.38.0');
   for (const [id, hpBps, attackBps] of [
     ['ENC_UF02_QUEST_ELITE', 525000, 63000],
     ['ENC_UF04_QUEST_ELITE', 525000, 66000],
