@@ -1,4 +1,4 @@
-import { hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules as openingPreparation, enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
+import { NECROMANCE_EXECUTION_REGISTRY, hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules as openingPreparation, enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, hasNecromanceBossBreak, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, hasNecromanceRtrQuestsFull, NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, hasNecromanceRtrQuests,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
@@ -967,8 +967,12 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
 }
 
 
+function hasCheckpointCapability(version: string) {
+  return NECROMANCE_EXECUTION_REGISTRY[version]?.includes('CHECKPOINT') === true;
+}
+
 function initializeCheckpointSchema(s: NecromanceSave) {
-  if (!regionEditionForVersion(s.rules.rulesetVersion)?.edition.checkpoint) return;
+  if (!hasCheckpointCapability(s.rules.rulesetVersion)) return;
   s.schemaVersion = '1.7.0';
   if (s.openingProgress) return;
   const { board, clearedAreas, collected } = rebuildOpeningProgress(s.events.outbox);
@@ -981,7 +985,7 @@ function initializeCheckpointSchema(s: NecromanceSave) {
 }
 
 export function canCheckpoint(s: NecromanceSave) {
-  return s.schemaVersion === '1.7.0' && regionEditionForVersion(s.rules.rulesetVersion)?.edition.checkpoint === true &&
+  return s.schemaVersion === '1.7.0' && hasCheckpointCapability(s.rules.rulesetVersion) &&
     !s.receipts.initial.purpose && atBase(s) && s.expedition.location === 'SAFE' &&
     (!s.combat || s.combat.phase === 'SETTLED') && !s.presentation?.narrative?.cursor &&
     !s.ownership.opportunities.some(o => o.choice === null) &&
@@ -1026,7 +1030,7 @@ export function checkpointOrigin(save: NecromanceSave): NecromanceSave {
       state.expedition.siteId !== 'B0' || state.expedition.location !== 'SAFE' || state.campaign?.active ||
       state.presentation?.narrative?.cursor || state.combat && state.combat.phase !== 'SETTLED' ||
       state.schemaVersion !== '1.7.0' || !state.openingProgress || !state.lastResults ||
-      !regionEditionForVersion(state.rules.rulesetVersion)?.edition.checkpoint ||
+      !hasCheckpointCapability(state.rules.rulesetVersion) ||
       state.worldId !== initial.worldId || state.revision !== base.revision || base.foldedCommands !== base.revision ||
       base.command.operation.kind !== 'CHECKPOINT' || base.command.expectedRevision !== base.revision - 1 ||
       base.highWater[base.command.producerId] !== base.command.actionSeq ||
