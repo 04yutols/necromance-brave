@@ -13,6 +13,8 @@ test('stage 4 view contract uses runtime departure and request commands', () => 
   const world = openingView(save, 'explore', {}, '').html;
   expect(world).toContain('data-map-level="world"');
   expect(world).toContain('data-map-route="NR_UNCOOLING_FOUNDRY"');
+  expect(world).toContain('data-map-region-locked="NR_STOPPED_FUNERAL_PROCESSION"');
+  expect(world).toContain('冷めぬ鋳造区を制覇すると解禁');
   const legacy = createNecromanceGame({ worldId: 'STAGE4_LEGACY', seed: 42, rulesetVersion: NECROMANCE_OPENING_BOSS_BREAK_VERSION });
   expect(openingView(legacy, 'explore', {}, '').html).not.toContain('data-map-route="NR_UNCOOLING_FOUNDRY"');
   const detail = openingView(save, 'explore', region, '');
@@ -85,14 +87,14 @@ for (const [width, height] of [[390, 844], [320, 568]]) {
     const before = (await state(page)).revision;
     await expect(page.getByRole('heading', { name: '魔界の地図', exact: true })).toBeVisible();
     await expect(page.locator('[data-map-region]')).toHaveCount(1);
-    await expect(page.locator('[data-map-region-locked] .nc-s4-pin-art')).toHaveCount(2);
+    await expect(page.locator('[data-map-region-locked] .nc-s4-pin-art')).toHaveCount(3);
     const foundryRoute = page.locator('[data-map-route="NR_UNCOOLING_FOUNDRY"]');
     await expect(foundryRoute).toBeVisible();
     await foundryRoute.evaluate(image => (image as HTMLImageElement).decode());
     expect(await page.locator('[data-map-layer]').evaluateAll(layers => layers.map(layer => layer.getAttribute('data-map-layer'))))
       .toEqual(['base', 'route', 'capitalTerritory', 'roadTerritory', 'unexplored', 'fog']);
     await expect(page.locator('.nc-s4-lock-line')).toHaveText([
-      /陥没した王都を制覇すると解禁/, /錆びた凱旋路を制覇すると解禁/,
+      /陥没した王都を制覇すると解禁/, /錆びた凱旋路を制覇すると解禁/, /冷めぬ鋳造区を制覇すると解禁/,
     ]);
     await capture('02-map');
     await page.locator('[data-map-region]').click();

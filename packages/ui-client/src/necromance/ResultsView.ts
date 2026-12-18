@@ -223,6 +223,8 @@ export function battleResultView(b: NecromanceBattleResult, save: NecromanceSave
 
 export function battleSettlementView(b: NecromanceBattleResult, save: NecromanceSave, actions: string, chanceBps?: number) {
   const species = NecromanceRules.species(b.body!.speciesId).skeletonDefinition.nameJa;
+  const gateVictory = save.story?.encounters[b.encounterId]?.definitionId === 'ENC_FP_DEPTH_1_GATEKEEPER' &&
+    b.outcome === 'VICTORY';
   const currentDrops = b.drops.filter(drop => !drop.autoDismantled);
   const loot = currentDrops.map(drop => drop.item.name).join('、');
   const chance = chanceBps === undefined
@@ -230,7 +232,8 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
     : chanceBps === 10000 ? '<p data-binding-chance="10000">初めての死霊化は必ず成功します。</p>'
     : `<p data-binding-chance="${chanceBps}">死霊化の成功率 ${chanceBps / 100}%。失敗すると身体は失われます。</p>`;
   return `<section class="nc-battle-settlement" data-battle-settlement aria-label="戦利品と身体の扱い">
-    <header><h2>勝利</h2><p>${esc(species)}</p></header>
+    <header><h2>勝利</h2><p>${gateVictory ? '底への門番 · ' : ''}${esc(species)}</p></header>
+    ${gateVictory ? '<p>深度2への道が開いた。帰還後、魔界の地図から底なしの井戸町へ降りられる。</p>' : ''}
     <section aria-label="獲得した戦利品">
       <h3>戦利品</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
       ${skillGrowthNotices([b], save)}

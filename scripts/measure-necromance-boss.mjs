@@ -207,6 +207,12 @@ const AREA_CODE_BY_ID = new Map(ALL_AREA_SPECS.map(spec => [spec.areaId, spec.ar
 const BOSS_SPEC_BY_ENCOUNTER = new Map(
   ALL_AREA_SPECS.map(spec => [spec.definitionId, { ...spec, kind: spec.kind ?? 'boss' }]),
 );
+for (const spec of DEFINITION_AREA_SPECS) {
+  const door = spec.definitionArea.depthBoss;
+  if (door) BOSS_SPEC_BY_ENCOUNTER.set(door.encounterId, {
+    ...spec, definitionId: door.encounterId, tile: door.tileId, depthBoss: true,
+  });
+}
 const ELITE_REQUEST_SPECS = [
   {
     kind: 'elite-request',
@@ -537,9 +543,9 @@ export function standardStateFor(bossSpec, rulesetVersion) {
   const undeadSpecies = STANDARD_UNDEAD_SPECIES.slice(0, slots);
   const equippable = new Set(necromanceEquippableAbilitiesForLevel(level, rulesetVersion));
   const guard = equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
-  const bind = equippable.has('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
+  const bind = equippable.has('NRA_EMBER_WEDGE') ? 'NRA_EMBER_WEDGE' : equippable.has('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
   const loadout = ['NRA_HERO_BREAK', guard, bind].filter(id => equippable.has(id));
-  for (const id of ['NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
+  for (const id of ['NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
     if (equippable.has(id) && loadout.length < necromanceSkillSlotLimit(level)) loadout.push(id);
   }
   const linkPoints = Math.max(0, level - 5);
@@ -919,6 +925,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
 }
 
 function arrivalVersionFor(mode, spec) {
+  if (spec.depthBoss) return '1.11.0';
   if (mode === 'standard') return STANDARD_ARRIVAL_VERSION;
   return spec.kind === 'definition-quest' ? '1.5.0' : ARRIVAL_CONSTRUCTION_VERSION;
 }
@@ -1455,7 +1462,11 @@ function runArea(run, step, { isTarget, routeGear, bindings, targetSpec = null }
           if (handleBossTile(questTarget)) return captured;
         } else if (tileId === definition.bossTileId) {
           run.medicine();
-          if (handleBossTile()) return captured;
+          if (targetSpec?.depthBoss) {
+            run.step(tileId);
+            run.clear();
+            if (handleBossTile(targetSpec)) return captured;
+          } else if (handleBossTile()) return captured;
         } else {
           run.step(tileId);
           if (run.save.combat && run.save.combat.phase !== 'SETTLED') run.clear();

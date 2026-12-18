@@ -11,7 +11,7 @@ import { necromanceDeploymentLimit, necromanceEffectiveLevelCap, actorStats, equ
 import type { LegacyLoadout, Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,openingScene,sceneryBanner} from './OpeningScenery.js';
-import { campaignMapRegion, definitionRegionUnlockText, departureRegions, lockedMapRegions, openingRegionId } from './OpeningTerrainMap.js';
+import { depthTwoUnlocked, campaignMapRegion, definitionRegionUnlockText, departureRegions, lockedMapRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
 import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation,shopPreparation} from './PreparationViews.js';
 import type {GearUpgradeReport} from './PreparationViews.js';
@@ -1635,6 +1635,18 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
     </button>`;
   const mapLocation = `<small class="nc-location">現在地 <strong data-exploration-location>${esc(progress.location.label)}</strong> · 拠点 / 安全点</small>`;
   if (!region) {
+    const canDescend = depthTwoUnlocked(save);
+    if (canDescend && values.mapDepth === '2') {
+      const fog = registeredRegionArt('NR_STOPPED_FUNERAL_PROCESSION')?.depthBoss?.fog;
+      return { html: section('depth-two', `
+        ${stage4Heading('魔界の地図', '出発 · 深度2', 'data-map-depth="1"')}
+        <div class="nc-s4-map-board">
+          <img class="nc-s4-map-layer" src="${fog}" alt="">
+        </div>
+        <div class="nc-s2-card nc-s4-summary"><small>深度2 · 最初の地域</small>
+          <h2>底なしの井戸町</h2><p>霧の向こうに井戸を囲む町が見える。今はまだ町へは入れない。</p></div>
+        <div class="nc-s4-actions"><button type="button" data-map-depth="1" class="nc-s2-btn-primary">深度1へ戻る</button></div>`), primaryAction: undefined };
+    }
     const current = regionViews.find(item => item.id === values.mapLastRegion) ?? regionViews.at(-1)!;
     const locked = lockedMapRegions(save);
     const mapRegions = [...regionViews, ...locked];
@@ -1675,7 +1687,8 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
         <h2>${esc(current.label)}</h2><p>踏破 ${current.count} ${current.cleared ? ' · 地域制覇済み' : ''}</p>${mapLocation}
         ${locked.map(item => `<p class="nc-s4-lock-line">${questLockIconSvg()}${esc(item.label)} · ${esc(item.unlockText)}</p>`).join('')}
       </div>
-      <div class="nc-s4-actions"><button type="button" class="nc-s2-btn-primary" data-map-summary-open="${esc(current.id)}">地域詳細へ</button></div>
+      <div class="nc-s4-actions"><button type="button" class="nc-s2-btn-primary" data-map-summary-open="${esc(current.id)}">地域詳細へ</button>
+        ${canDescend ? '<button type="button" class="nc-s2-btn-secondary" data-map-depth="2">深度2へ降りる</button>' : ''}</div>
       ${worldEntry(save, 'map')}`), primaryAction: undefined };
   }
 
@@ -1815,6 +1828,9 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     const exitId = getRegisteredRegionArea(board.areaId)?.area.exitTileId;
     const exitOpen = board.tiles.some(tile => board.next.includes(tile.id) &&
       (tile.kind === 'EXIT' || tile.id === exitId || tile.id === 'exit' || tile.id.endsWith('_exit')));
+    const door = getRegisteredRegionArea(board.areaId)?.area.depthBoss;
+    const doorAction = door && board.next.includes(door.tileId)
+      ? button('depth-boss', '底への扉を開く · 門番に挑む', { kind: 'OPENING_BOARD_STEP', tileId: door.tileId }) : '';
     const recruit = openingRefugeRecruit(save);
     const refuge = atOpeningRefuge(save) ? panel(`
       <section data-opening-refuge aria-label="石垣の陰での準備">
@@ -1840,7 +1856,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
       </section>`;
     })();
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
-      ${refuge}
+      ${refuge}${doorAction}
       ${autoWalkShortcuts}
       ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk,
         districtQuestEntrances(save, board), pickupKey === districtUi?.dismissedPickup ? undefined : pickupKey,

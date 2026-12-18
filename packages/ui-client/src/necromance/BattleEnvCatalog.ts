@@ -1,5 +1,5 @@
 import { getRegisteredDefinitionEncounter } from '@necromance/cardinal-engine';
-import { registeredAreaBackground } from './MapArtCatalog.js';
+import { registeredAreaBackground, depthBackground } from './MapArtCatalog.js';
 import {
   getActiveDefinitionRegionArea,
   getNecromanceOpeningBoard,
@@ -97,6 +97,8 @@ export function resolveBattleBackgroundByEncounterId(
   definitionId?: string | null,
 ): AdoptedBattleEnvAsset | undefined {
   if (!definitionId) return undefined;
+  const depthArt = depthBackground(definitionId);
+  if (depthArt) return depthArt;
   const areaId = getRegisteredDefinitionEncounter(definitionId)?.area.areaId;
   const registered = areaId ? registeredAreaBackground(areaId) : undefined;
   if (registered) return registered;
@@ -109,6 +111,9 @@ export function resolveBattleBackgroundByEncounterId(
 export function resolveBattleBackgroundForSave(
   save: NecromanceSave,
 ): AdoptedBattleEnvAsset | undefined {
+  const id = save.combat && save.story?.encounters[save.combat.encounterId]?.definitionId;
+  const depthArt = id && depthBackground(id);
+  if (depthArt) return depthArt;
   if (save.rules?.rulesetVersion && hasOpeningRuntime(save)) {
     const board = getNecromanceOpeningBoard(save);
     const byBoard = resolveBattleBackgroundByAreaId(board?.areaId);

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_FP01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "最後の名札",
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_01-1.0.0",
+  "recommendedLevel": 23,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "stopped_funeral_procession_area_01_stop_03",
+  "tileId": "stopped_funeral_procession_area_01_request",
+  "tile": {
+    "label": "棺の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "stopped_funeral_procession_area_01_request_cache",
+  "treasureTile": {
+    "label": "最後の名札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "棺の裏手に小包がある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "最後の名札と研究残滓を回収した。"
+  },
+  "rewardXp": 160,
+  "brief": "最後の名札を回収する。",
+  "objectiveText": "棺の脇箱から棺の裏手へ進み、最後の名札を回収する。",
+  "completionText": "最後の名札を回収した。"
+}

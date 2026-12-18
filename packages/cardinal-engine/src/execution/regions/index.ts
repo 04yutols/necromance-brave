@@ -1,3 +1,17 @@
+import fpQ14Json from './stopped-funeral-procession/quests/q14-fp01-sidepath-1.json' with { type: 'json' };
+import fpQ15Json from './stopped-funeral-procession/quests/q15-fp02-elite-hunt-1.json' with { type: 'json' };
+import fpQ16Json from './stopped-funeral-procession/quests/q16-fp03-sidepath-1.json' with { type: 'json' };
+import fpQ17Json from './stopped-funeral-procession/quests/q17-fp04-elite-hunt-1.json' with { type: 'json' };
+import fpQ18Json from './stopped-funeral-procession/quests/q18-fp05-sidepath-1.json' with { type: 'json' };
+import fpQ19Json from './stopped-funeral-procession/quests/q19-fp06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_0 from './stopped-funeral-procession/region.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_1 from './stopped-funeral-procession/areas/01.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_2 from './stopped-funeral-procession/areas/02.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_3 from './stopped-funeral-procession/areas/03.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_4 from './stopped-funeral-procession/areas/04.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_5 from './stopped-funeral-procession/areas/05.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_6 from './stopped-funeral-procession/areas/06.json' with { type: 'json' };
+import regionCli_stopped_funeral_procession_7 from './stopped-funeral-procession/areas/07.json' with { type: 'json' };
 import regionCli_uncooling_foundry_0 from './uncooling-foundry/region.json' with { type: 'json' };
 import regionCli_uncooling_foundry_1 from './uncooling-foundry/areas/01.json' with { type: 'json' };
 import regionCli_uncooling_foundry_2 from './uncooling-foundry/areas/02.json' with { type: 'json' };
@@ -403,6 +417,17 @@ export function validateAreaDefinitionShape(
     errors.push(`bossTileId "${raw.bossTileId}" not found in tiles.`);
   }
 
+  if (raw.depthBoss !== undefined) {
+    const door = raw.depthBoss;
+    if (!isObject(door) || !isNonEmptyString(door.encounterId) || !encounterIds.has(door.encounterId) ||
+        !isObject(raw.boss) || door.encounterId === raw.boss.encounterId ||
+        !isNonEmptyString(door.tileId) || !Array.isArray(raw.tiles) || raw.tiles.some(tile => tile.id === door.tileId) ||
+        typeof door.bindingChanceBps !== 'number' || !Number.isInteger(door.bindingChanceBps) ||
+        door.bindingChanceBps <= 0 || door.bindingChanceBps > 10000) {
+      errors.push('Invalid depth boss encounter, door tile or binding chance.');
+    }
+  }
+
   checkTextPolicy(raw, `$area:${String(raw.areaId ?? '')}`, errors);
 
   let boardReport: AreaBoardValidationReport | undefined;
@@ -645,6 +670,7 @@ export function buildRegisteredRegionEntry(
     }
     areasById[areaCheck.area.areaId] = areaCheck.area;
     implementedAreaIds.push(areaCheck.area.areaId);
+    if (areaCheck.area.depthBoss) usedTileIds.add(areaCheck.area.depthBoss.tileId);
     for (const tile of areaCheck.area.tiles) {
       usedTileIds.add(tile.id);
     }
@@ -708,6 +734,7 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
   [regionCli_uncooling_foundry_0.regionId]: buildRegisteredRegionEntry(regionCli_uncooling_foundry_0, [regionCli_uncooling_foundry_1, regionCli_uncooling_foundry_2, regionCli_uncooling_foundry_3, regionCli_uncooling_foundry_4, regionCli_uncooling_foundry_5, regionCli_uncooling_foundry_6, regionCli_uncooling_foundry_7], [ufQ08Json, ufQ09Json, ufQ10Json, ufQ11Json, ufQ12Json, ufQ13Json]),
+  [regionCli_stopped_funeral_procession_0.regionId]: buildRegisteredRegionEntry(regionCli_stopped_funeral_procession_0, [regionCli_stopped_funeral_procession_1, regionCli_stopped_funeral_procession_2, regionCli_stopped_funeral_procession_3, regionCli_stopped_funeral_procession_4, regionCli_stopped_funeral_procession_5, regionCli_stopped_funeral_procession_6, regionCli_stopped_funeral_procession_7], [fpQ14Json, fpQ15Json, fpQ16Json, fpQ17Json, fpQ18Json, fpQ19Json]),
 });
 
 const areaLookup = new Map<string, { readonly region: RegionDefinition; readonly skeleton: RegionAreaSkeleton; readonly area: AreaDefinition }>();
@@ -724,6 +751,7 @@ for (const entry of Object.values(NECROMANCE_REGION_REGISTRY)) {
     const skeleton = entry.region.areas.find(s => s.areaId === areaId)!;
     areaLookup.set(areaId, { region: entry.region, skeleton, area });
     bossEncounterIds.add(area.boss.encounterId);
+    if (area.depthBoss) bossEncounterIds.add(area.depthBoss.encounterId);
     for (const tile of area.tiles) {
       allRegisteredAreaTileIds.add(tile.id);
     }
@@ -816,14 +844,17 @@ export function isRegisteredDefinitionAreaId(areaId: string): boolean {
 }
 
 export function isRegisteredDefinitionEncounterId(encounterId: string, rulesetVersion?: string): boolean {
-  if (encounterLookup.has(encounterId)) return true;
+  const found = encounterLookup.get(encounterId);
+  if (found) return rulesetVersion === undefined || isDefinitionAreaEnabledForVersion(found.area.areaId, rulesetVersion);
   const q = questEncounterLookup.get(encounterId);
   if (!q) return false;
   return rulesetVersion === undefined || isDefinitionQuestEnabledForVersion(q.quest.id, rulesetVersion);
 }
 
 export function getRegisteredDefinitionEncounter(encounterId: string, rulesetVersion?: string) {
-  return encounterLookup.get(encounterId) ?? (() => {
+  const found = encounterLookup.get(encounterId);
+  if (found && rulesetVersion !== undefined && !isDefinitionAreaEnabledForVersion(found.area.areaId, rulesetVersion)) return undefined;
+  return found ?? (() => {
     const q = getRegisteredQuestByEncounter(encounterId, rulesetVersion);
     return q?.quest.encounter ? { region: q.region, area: q.area, encounter: q.quest.encounter } : undefined;
   })();
@@ -835,7 +866,9 @@ export function isRegisteredDefinitionBossEncounterId(encounterId: string): bool
 
 export function resolveNecromanceEncounterDefinition(encounterId: string, rulesetVersion?: string) {
   const found = encounterLookup.get(encounterId);
-  if (found) return structuredClone(found.encounter);
+  if (found && (rulesetVersion === undefined || isDefinitionAreaEnabledForVersion(found.area.areaId, rulesetVersion))) {
+    return structuredClone(found.encounter);
+  }
   const questFound = getRegisteredQuestByEncounter(encounterId, rulesetVersion);
   if (questFound?.quest.encounter) return structuredClone(questFound.quest.encounter);
   return openingEncounterDefinition(encounterId);

@@ -1,4 +1,4 @@
-import { hasNecromanceHeroSkillsLv10To13, hasNecromanceHeroSkillsLv17To20 } from './NecromanceExecutionRules.js';
+import { hasFuneralProcession, hasNecromanceHeroSkillsLv10To13, hasNecromanceHeroSkillsLv17To20 } from './NecromanceExecutionRules.js';
 import { hasNecromanceBossBreak } from '../world/NecromanceWorldRules.js';
 /** Shared, versioned execution coefficients; no UI/MCP calculation copies. */
 export const necromanceCombatTuning = {
@@ -239,6 +239,10 @@ export function necromanceSkillLearnSchedule(rulesetVersion?: string) {
       ...heroSkillsLv10To13Schedule,
       { level: 17, abilityId: 'NRA_FOUNDRY_WEDGE', alwaysAvailable: false },
       { level: 20, abilityId: 'NRA_FOUNDRY_AEGIS', alwaysAvailable: false },
+      ...(hasFuneralProcession(rulesetVersion) ? [
+        { level: 24, abilityId: 'NRA_FUNERAL_ORDER', alwaysAvailable: false },
+        { level: 27, abilityId: 'NRA_EMBER_WEDGE', alwaysAvailable: false },
+      ] : []),
     ];
   }
   return rulesetVersion && hasNecromanceHeroSkillsLv10To13(rulesetVersion)

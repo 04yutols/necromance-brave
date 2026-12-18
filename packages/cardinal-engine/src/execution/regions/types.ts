@@ -152,6 +152,7 @@ export interface AreaDefinition {
   readonly keyLabels?: Readonly<Record<string, string>>;
   readonly tiles: readonly AreaBoardTileDefinition[];
   readonly encounters: readonly AreaEncounterDefinition[];
+  readonly depthBoss?: { readonly encounterId: string; readonly tileId: string; readonly bindingChanceBps: number };
   readonly boss: AreaBossDefinition;
   readonly supplies?: readonly AreaSupplyEntry[];
   readonly texts: AreaTextsDefinition;

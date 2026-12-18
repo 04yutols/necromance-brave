@@ -1,0 +1,472 @@
+{
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+  "label": "降下路の入口",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_06-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "stopped_funeral_procession_area_06_entry",
+  "exitTileId": "stopped_funeral_procession_area_06_exit",
+  "bossTileId": "stopped_funeral_procession_area_06_boss",
+  "tiles": [
+    {
+      "id": "stopped_funeral_procession_area_06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_01",
+        "stopped_funeral_procession_area_06_stop_04"
+      ]
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_01",
+      "label": "井桁の前",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 31,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_02",
+        "stopped_funeral_procession_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石組みの底に光が揺れる。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_02",
+      "label": "予備の鎖",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 24,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "予備の鎖から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_03",
+      "label": "石の腰掛け",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 26,
+      "next": [
+        "stopped_funeral_procession_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "風を避けて傷を手当てした。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_04",
+      "label": "降り階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 51,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "階段の先は闇に沈んでいる。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_05",
+      "label": "階段の硬殻獣",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 51,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP06_SHELL"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_06",
+      "label": "井戸の踊り場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 51,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_07",
+        "stopped_funeral_procession_area_06_stop_08",
+        "stopped_funeral_procession_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "足元で鎖が鳴る。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_07",
+      "label": "鎖の鎧衛兵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 36,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_13",
+        "stopped_funeral_procession_area_06_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP06_ARMOR"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_08",
+      "label": "縦穴の怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 67,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_13",
+        "stopped_funeral_procession_area_06_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP06_WISP"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_09",
+      "label": "滑車の箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 29,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_10"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "滑車の箱から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_10",
+      "label": "遮風幕の裏",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 29,
+      "next": [
+        "stopped_funeral_procession_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "風を避けて傷を手当てした。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_11",
+      "label": "最後の薬袋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 76,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "最後の薬袋から携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_12",
+      "label": "降下具の箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 76,
+      "next": [
+        "stopped_funeral_procession_area_06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "降下具の箱から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_13",
+      "label": "鎖の傷",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 51,
+      "next": [
+        "stopped_funeral_procession_area_06_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "傷は下から上へ走っている。"
+      },
+      "grantsClue": "FP06_ROLL"
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_stop_14",
+      "label": "下からの風",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 51,
+      "next": [
+        "stopped_funeral_procession_area_06_boss",
+        "stopped_funeral_procession_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "底から吹く風が重殻をわずかに浮かせる。"
+      },
+      "grantsClue": "FP06_HINGE"
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_boss",
+      "label": "降下路を塞ぐ重殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 28,
+      "x": 52,
+      "next": [
+        "stopped_funeral_procession_area_06_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_06_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_06_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 32,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_FP06_SHELL",
+      "label": "階段の硬殻獣",
+      "level": 27,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP06_ARMOR",
+      "label": "鎖の鎧衛兵",
+      "level": 27,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP06_WISP",
+      "label": "縦穴の怨霊",
+      "level": 27,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_06_BOSS",
+      "label": "降下路を塞ぐ重殻",
+      "level": 28,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "殻の落盤"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_06_BOSS",
+    "name": "降下路を塞ぐ重殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "殻の落盤"
+    }
+  },
+  "texts": {
+    "description": "石組みの底に光が揺れる。",
+    "bossCleared": "重殻が退き、祭壇へ続く階段が現れた。",
+    "tileEvents": {
+      "stopped_funeral_procession_area_06_stop_01": "石組みの底に光が揺れる。",
+      "stopped_funeral_procession_area_06_stop_02": "予備の鎖から研究残滓を回収した。",
+      "stopped_funeral_procession_area_06_stop_03": "風を避けて傷を手当てした。",
+      "stopped_funeral_procession_area_06_stop_04": "階段の先は闇に沈んでいる。",
+      "stopped_funeral_procession_area_06_stop_06": "足元で鎖が鳴る。",
+      "stopped_funeral_procession_area_06_stop_09": "滑車の箱から研究残滓を回収した。",
+      "stopped_funeral_procession_area_06_stop_10": "風を避けて傷を手当てした。",
+      "stopped_funeral_procession_area_06_stop_11": "最後の薬袋から携行薬を回収した。",
+      "stopped_funeral_procession_area_06_stop_12": "降下具の箱から研究残滓を回収した。",
+      "stopped_funeral_procession_area_06_stop_13": "傷は下から上へ走っている。",
+      "stopped_funeral_procession_area_06_stop_14": "底から吹く風が重殻をわずかに浮かせる。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_STOPPED_FUNERAL_PROCESSION_AREA_06",
+    "rewards": {
+      "ENC_FP06_SHELL": {
+        "kind": "ROUTE",
+        "first": 256,
+        "repeat": 256
+      },
+      "ENC_FP06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 238,
+        "repeat": 238
+      },
+      "ENC_FP06_WISP": {
+        "kind": "ROUTE",
+        "first": 238,
+        "repeat": 238
+      },
+      "ENC_STOPPED_FUNERAL_PROCESSION_AREA_06_BOSS": {
+        "kind": "BOSS",
+        "first": 468,
+        "repeat": 321
+      }
+    },
+    "runs": [
+      [
+        "ENC_FP06_SHELL"
+      ],
+      [
+        "ENC_FP06_SHELL",
+        "ENC_FP06_ARMOR"
+      ],
+      [
+        "ENC_FP06_SHELL",
+        "ENC_FP06_WISP"
+      ],
+      [
+        "ENC_FP06_SHELL",
+        "ENC_FP06_ARMOR"
+      ],
+      [
+        "ENC_FP06_SHELL",
+        "ENC_FP06_WISP",
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_06_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "FP06_ROLL": "鎖の傷",
+    "FP06_HINGE": "下からの風"
+  },
+  "supplies": [
+    {
+      "tileId": "stopped_funeral_procession_area_06_stop_02",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_06_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_06_stop_11",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_06_stop_12",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { registeredSkillIcon } from './MapArtCatalog.js';
 import { adoptedSkillIconData } from './art/adoptedSkillIconData.js';
 
 const iconByAbilityId = new Map<string, keyof typeof adoptedSkillIconData>([
@@ -14,7 +15,7 @@ const iconByAbilityId = new Map<string, keyof typeof adoptedSkillIconData>([
 
 export function resolveAdoptedSkillIcon(abilityId: string): string | undefined {
   const key = iconByAbilityId.get(abilityId);
-  return key === undefined ? undefined : adoptedSkillIconData[key];
+  return key === undefined ? registeredSkillIcon(abilityId) : adoptedSkillIconData[key];
 }
 
 export function adoptedSkillIconImg(abilityId: string): string {

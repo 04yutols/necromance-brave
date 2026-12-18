@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_FP05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "縫い残した紋",
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_05-1.0.0",
+  "recommendedLevel": 27,
+  "requires": {
+    "afterAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_04"
+  },
+  "entryFrom": "stopped_funeral_procession_area_05_stop_03",
+  "tileId": "stopped_funeral_procession_area_05_request",
+  "tile": {
+    "label": "旗の縫い場",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "stopped_funeral_procession_area_05_request_cache",
+  "treasureTile": {
+    "label": "縫い残した紋",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "旗の縫い場に小包がある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "縫い残した紋と研究残滓を回収した。"
+  },
+  "rewardXp": 160,
+  "brief": "縫い残した紋を回収する。",
+  "objectiveText": "石柱の陰から旗の縫い場へ進み、縫い残した紋を回収する。",
+  "completionText": "縫い残した紋を回収した。"
+}

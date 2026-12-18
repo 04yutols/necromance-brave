@@ -37,7 +37,8 @@ Manifest shape:
     "emblem":"emblem.webp", "areas":{"AREA_ID":{"scenery":"scenery.webp",
     "boss":"boss.webp","background":"battle.webp"}} }
 Pin and territory geometry are fractions of the world board. The pin uses a shared
-state icon by default; optional "pinIcons" maps currentPin, unlockedPin, lockedPin
+state icon by default. Optional depthBoss accepts boss, background and fog files.
+Optional skills maps ability IDs to icon files. The optional "pinIcons" maps currentPin, unlockedPin, lockedPin
 and clearedPin to custom WebP files. Include each implemented area in the manifest.
 Writes require --write. Undo first removes registration, then removes unedited scaffold files.
 Version adds supply, campaign, equipment and balance IDs. It inherits tuning and quests.
@@ -437,7 +438,8 @@ function planBossBalanceOne(engine, entry, parents, path) {
   const { target, tuning, version } = summary;
   const area = entry.areasById[target?.areaId];
   const quest = target && engine.getRegisteredQuestByEncounter(target.encounterId, parents.supply)?.quest;
-  const isBoss = area?.boss.encounterId === target?.encounterId && area?.bossTileId === target?.tile;
+  const isBoss = (area?.boss.encounterId === target?.encounterId && area?.bossTileId === target?.tile) ||
+    (area?.depthBoss && area.depthBoss.encounterId === target?.encounterId && area.depthBoss.tileId === target?.tile);
   const isEliteQuest = quest?.kind === 'ELITE_HUNT' && quest.areaId === area?.areaId && quest.tileId === target.tile;
   if (!/^scripts\/measure-necromance-boss\.mjs( \(merged from \d+ shards\))?$/.test(summary.tool ?? '') ||
       summary.schemaVersion !== '1.0.0' ||
@@ -556,7 +558,7 @@ function planAssets(entry, command, from) {
     if (!entry.implementedAreaIds.length) throw new Error('Implement at least one area before registering assets');
     const manifestPath = resolve(root, from);
     const manifest = object(JSON.parse(readFileSync(manifestPath, 'utf8')),
-      ['pin', 'territory', 'pinIcons', 'emblem', 'areas', 'route'], 'asset manifest');
+      ['pin', 'territory', 'pinIcons', 'emblem', 'areas', 'route', 'depthBoss', 'skills'], 'asset manifest');
     const position = (point, label) => ({
       x: fraction(point.x, label + '.x'), y: fraction(point.y, label + '.y'),
     });
@@ -587,8 +589,26 @@ function planAssets(entry, command, from) {
     const areas = object(manifest.areas, entry.implementedAreaIds, 'area assets');
     const pinIcons = object(manifest.pinIcons ?? {},
       ['currentPin', 'unlockedPin', 'lockedPin', 'clearedPin'], 'pinIcons');
+    const extras = {};
+    if (manifest.depthBoss) {
+      const files = object(manifest.depthBoss, ['boss', 'background', 'fog'], 'depthBoss');
+      const door = Object.values(entry.areasById).find(area => area.depthBoss)?.depthBoss;
+      if (!door) throw new Error('No depth boss for this region');
+      extras.depthBoss = {
+        boss: { key: door.encounterId, ...image(files.boss) },
+        background: { key: door.encounterId, ...image(files.background) },
+        fog: image(files.fog).url,
+      };
+    }
+    if (manifest.skills) {
+      extras.skills = Object.fromEntries(Object.entries(manifest.skills).map(([key, file]) => {
+        if (!/^NRA_[A-Z0-9_]+$/.test(key)) throw new Error('Invalid skill asset ID');
+        return [key, image(file).url];
+      }));
+    }
     catalog[regionId] = {
       pin,
+      ...extras,
       ...(Object.hasOwn(manifest, 'route') ? { route: routeArt(manifest.route) } : {}),
       territory: { ...position(territory, 'territory'), width, url: image(territory.file).url },
       pinIcons: Object.fromEntries(Object.entries(pinIcons).map(([key, file]) => [key, image(file).url])),

@@ -24,6 +24,8 @@ test('new game folds each return, preserves high water, verifies state and tail 
   assert.throws(() => applyNecromanceCommand(field, command(field, {kind:'CHECKPOINT'})), /CHECKPOINT_UNAVAILABLE/);
   await store.dispatch(command(field, home));
   const folded = store.snapshot();
+  assert.equal(folded.revision, field.revision + 2);
+  assert.equal(folded.receipts.base?.command.expectedRevision, field.revision + 1);
   assert.equal(folded.receipts.base?.epoch, 1);
   assert.deepEqual(folded.events.outbox, []);
   assert.deepEqual(folded.receipts.commands, []);
@@ -72,7 +74,8 @@ test('failed migration leaves legacy bytes playable, next return retries and one
   };
   await run();
   const original = store.exportOriginal();
-  const upgrade = (s: NecromanceSave) => command(s, {kind:'UPGRADE_EXECUTION',rulesetVersion:latest});
+  // migrateAtBase stops at the first checkpoint-capable edition.
+  const upgrade = (s: NecromanceSave) => command(s, {kind:'UPGRADE_EXECUTION',rulesetVersion:'NB-SUPPLY-CONTACT-1.38.0'});
   const cas = adapter.compareAndSwap.bind(adapter);
   adapter.compareAndSwap = async () => { throw new Error('injected'); };
   assert.equal(await store.migrateAtBase(upgrade), true);

@@ -88,10 +88,10 @@ export function s2SkillIcon(abilityId: string): string {
 }
 
 function s2SkillIconName(abilityId: string): S2IconName {
-  if (abilityId === 'NRA_FOUNDRY_WEDGE' || abilityId === 'NRA_BIND' || abilityId === 'NRA_BINDING' || abilityId === 'NRA_ADHERE' || abilityId === 'NRA_DISRUPT') {
+  if (abilityId === 'NRA_EMBER_WEDGE' || abilityId === 'NRA_FOUNDRY_WEDGE' || abilityId === 'NRA_BIND' || abilityId === 'NRA_BINDING' || abilityId === 'NRA_ADHERE' || abilityId === 'NRA_DISRUPT') {
     return 'skill-bind';
   }
-  if (abilityId === 'NRA_DOMINION' || abilityId === 'NRA_COUNTER_ORDER' || abilityId === 'NRA_TRIUMPH_ORDER') {
+  if (abilityId === 'NRA_DOMINION' || abilityId === 'NRA_COUNTER_ORDER' || abilityId === 'NRA_FUNERAL_ORDER' || abilityId === 'NRA_TRIUMPH_ORDER') {
     return 'skill-order';
   }
   if (abilityId === 'NRA_FOUNDRY_AEGIS' || abilityId === 'NRA_HERO_GUARD' || abilityId === 'NRA_WARD' || abilityId === 'NRA_UNDEAD_GUARD' || abilityId === 'NRA_CARAPACE' || abilityId === 'NRA_AEGIS') {

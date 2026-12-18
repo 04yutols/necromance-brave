@@ -1,3 +1,4 @@
+import { funeralPressureBps } from '@necromance/cardinal-engine';
 import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalanceCandidateFor } from './NecromanceOpeningBalanceCandidate.js';
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
 import { NecromanceContractError, NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
@@ -372,12 +373,17 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       power = a.rawPower * (kind === 'GUARD' ? guardScale : C.supportPowerScale) + supportBonus;
     }
     if (abilityId === 'NRA_DEMON_SUPPORT') ctrl.effects = ctrl.effects.filter(e => e.sourceAbilityId !== abilityId);
-    const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === targetId);
-    if (!existing || existing.power < power) {
-      if (existing) ctrl.effects = ctrl.effects.filter(e => e.id !== existing.id);
-      const duration = a.duration.unit === 'ACTOR_OPPORTUNITY' ? a.duration.opportunities : 1;
-      ctrl.effects.push({ id: stableId('effect', c.commandId, actor.id), kind, targetId, ownerId: actor.id, sourceActionId: c.commandId, sourceAbilityId: abilityId,
-        power, expiresAtOpportunity: actor.opportunitySeq + duration, scope: 'SKILL_DEADLINE', ...(abilityId === 'NRA_DEMON_SUPPORT' ? { consumable: true } : {}), ...(abilityId === 'NRA_DEMON_GUARD' ? { remainingPool: power } : {}) }); effective = true;
+    const targets = abilityId === 'NRA_FUNERAL_ORDER'
+      ? b.participants.filter(p => p.role === 'UNDEAD' && alive(s, p.id)).map(p => p.id)
+      : [targetId];
+    for (const recipient of targets) {
+      const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === recipient);
+      if (!existing || existing.power < power) {
+        if (existing) ctrl.effects = ctrl.effects.filter(e => e.id !== existing.id);
+        const duration = a.duration.unit === 'ACTOR_OPPORTUNITY' ? a.duration.opportunities : 1;
+        ctrl.effects.push({ id: abilityId === 'NRA_FUNERAL_ORDER' ? stableId('effect', c.commandId, actor.id, recipient) : stableId('effect', c.commandId, actor.id), kind, targetId: recipient, ownerId: actor.id, sourceActionId: c.commandId, sourceAbilityId: abilityId,
+          power, expiresAtOpportunity: actor.opportunitySeq + duration, scope: 'SKILL_DEADLINE', ...(abilityId === 'NRA_DEMON_SUPPORT' ? { consumable: true } : {}), ...(abilityId === 'NRA_DEMON_GUARD' ? { remainingPool: power } : {}) }); effective = true;
+      }
     }
   } else if ((a.effect === 'INTERRUPT' || a.effect === 'BIND') && b.count >= ctrl.interruptImmuneUntil && (a.effect === 'BIND' || ctrl.enemyIntent)) {
     const interruptDex = equipActive ? actor.stats18!.dex : abilityId === 'NRA_COUNTER_ORDER' ? actor.stats.dex : 0;
@@ -625,7 +631,9 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
         const damage = hit(s, c, actor, target, enemyAtk, false, 'PHYSICAL');
         emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0, weakenedFrom: intent.kind });
       } else {
-        const damage = hit(s, c, actor, target, Math.floor(enemyAtk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000), false, intent.kind);
+        const pressure = funeralPressureBps(s.rules.rulesetVersion, s.story?.encounters[b.encounterId]?.definitionId, actor.opportunitySeq) ?? 0;
+        const power = Math.floor(enemyAtk * (intent.kind === 'HEAVY' ? C.heavyPowerBps : 10000) / 10000);
+        const damage = hit(s, c, actor, target, Math.floor(power * (10000 + pressure) / 10000), false, intent.kind);
         if (intent.kind === 'HEX') {
           const kind = ctrl.hazard === 'STUN' ? 'STUN' : 'POISON';
           const resistedStun = hasEquipmentStats(s) && target.stats18 && kind === 'STUN' &&

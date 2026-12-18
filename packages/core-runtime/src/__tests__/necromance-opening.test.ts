@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { CardinalProgressionRules, NecromanceEquipmentRules, NECROMANCE_OPENING_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, NECROMANCE_OPENING_REGION_EF_VERSION, NECROMANCE_OPENING_REGION_G_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, necromanceRoadSidepathRules, necromanceSluiceEliteHuntRules, necromanceRoadEliteHuntRules, necromanceSluiceSidepathRules, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION, NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION, NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_REGION_COMPLETION_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, campaignCycleVersionFor, necromanceOpeningRequestRules as Rescue, necromanceBarracksHuntRules as Hunt, necromanceOldSluiceAreaRules as Sluice, necromanceOldSluiceAreaRulesV2 as SluiceV2, necromanceOldTownGuardhouseAreaRules as Guardhouse, necromanceBellTowerRuinsAreaRules as BellTower, necromanceBellTowerMidbossRules as BellTowerMidboss, necromanceCollapsedBarracksAreaRules as Barracks, necromanceInnerOssuaryAreaRules as Ossuary, necromanceExecutionHallAreaRules as ExecutionHall, openingBalanceRegionEfDefinition, openingBalanceRegionGDefinition,
   legacyOldSluiceAreaRules as LegacySluice, legacyOldSluiceAreaRulesV2 as LegacySluiceV2, legacyOldTownGuardhouseAreaRules as LegacyGuardhouse, legacyBellTowerRuinsAreaRules as LegacyBellTower,
-  resolveOpeningGrowthReward, NECROMANCE_LATEST_EXECUTION_VERSION,
+  resolveOpeningGrowthReward, regionEditions, NECROMANCE_LATEST_EXECUTION_VERSION,
   NecromanceRules as F, NecromanceExecutionRules as R, NecromanceWorldRules, canonicalJson } from '@necromance/cardinal-engine';
 import { actorStats, createNecromanceGame, applyNecromanceCommand, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningProgress, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, getNecromanceRegionClear, hasNecromanceOpeningBoard, inspectOpeningRequestArea, openingShopCappedRebuildCost, abilityUnavailable, encodeNecromanceSave, decodeNecromanceSave, projectNecromanceWorld,
   projectNecromanceResults, projectNecromanceStory, predictNecromanceAutonomy,
@@ -15,6 +15,12 @@ class Run {
   s = createNecromanceGame(initial);
   command(operation: Operation): Command { const seq = (this.s.receipts.byProducer.PLAYER?.highWater ?? 0) + 1; return { producerId: 'PLAYER', actionSeq: seq, commandId: 'INPUT_' + seq, expectedRevision: this.s.revision, operation }; }
   send(operation: Operation) { const command = this.command(operation); this.s = applyNecromanceCommand(this.s, command).save; return command; }
+  upgradeSupplyToLatest() {
+    for (const { parents, versions } of regionEditions) {
+      if (parents.supply === this.s.rules.rulesetVersion) this.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: versions.supply });
+    }
+    assert.equal(this.s.rules.rulesetVersion, NECROMANCE_LATEST_EXECUTION_VERSION);
+  }
   move(destinationId: string) { return this.send({ kind: 'OPENING_MOVE', destinationId }); }
   investigate(investigationId: string) { return this.send({ kind: 'OPENING_INVESTIGATE', investigationId }); }
   fight(definitionId: string, attackOnly = false) {
@@ -3176,7 +3182,7 @@ test('first binding, refuge recovery and per-undead presets preserve the command
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.35.0' });
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.36.0' });
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.37.0' });
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  r.upgradeSupplyToLatest();
   assert.deepEqual(r.s.ownership, prior.ownership);
   assert.deepEqual(r.s.actors, prior.actors);
   assert.deepEqual(r.s.progression, prior.progression);
@@ -3279,7 +3285,7 @@ for (const previousVersion of [undefined, 'NB-SUPPLY-CONTACT-1.35.0']) {
       r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.36.0' });
       assert.equal(board().unlocked, true);
       r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.37.0' });
-      r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+      r.upgradeSupplyToLatest();
       assert.equal(board().unlocked, true);
       assert.deepEqual(board().tiles.filter(tile => tile.explored && tile.id !== 'deepest').map(tile => tile.id), explored);
       assert.deepEqual(r.s.inventory.wallet, before.inventory.wallet);

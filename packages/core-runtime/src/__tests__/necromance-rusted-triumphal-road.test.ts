@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { advanceOpeningProgress } from '../narrative/NecromanceOpeningRuntime.js';
 import {
   CardinalProgressionRules,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
@@ -239,12 +240,12 @@ function refillTestPartyResources(save: NecromanceSave) {
 }
 
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.38.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.41.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.42.0');
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.45.0');
   // Same edition equipment unlock as the UI.
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.31.0' });
-  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.31.0');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.34.0' });
+  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.34.0');
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -255,12 +256,12 @@ test('latest save flow and equipment unlock preserve the older Rusted Triumphal 
   assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
 
   const campaign = makeRunner(decodeNecromanceSave(legacy.s));
-  for (const rulesetVersion of ['NB-CAMPAIGN-ENTRY-1.39.0', 'NB-CAMPAIGN-ENTRY-1.40.0', 'NB-CAMPAIGN-ENTRY-1.41.0', 'NB-CAMPAIGN-ENTRY-1.42.0', 'NB-EQUIPMENT-1.31.0']) {
+  for (const rulesetVersion of ['NB-CAMPAIGN-ENTRY-1.39.0', 'NB-CAMPAIGN-ENTRY-1.40.0', 'NB-CAMPAIGN-ENTRY-1.41.0', 'NB-CAMPAIGN-ENTRY-1.42.0', 'NB-CAMPAIGN-ENTRY-1.43.0', 'NB-CAMPAIGN-ENTRY-1.44.0', 'NB-CAMPAIGN-ENTRY-1.45.0', 'NB-EQUIPMENT-1.34.0']) {
     campaign.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
     assert.equal(campaign.s.rules.rulesetVersion, rulesetVersion);
     assert.deepEqual(decodeNecromanceSave(campaign.s), campaign.s);
   }
-  for (const rulesetVersion of ['NB-EQUIPMENT-1.27.0', 'NB-EQUIPMENT-1.28.0', 'NB-EQUIPMENT-1.29.0', 'NB-EQUIPMENT-1.30.0', 'NB-EQUIPMENT-1.31.0']) {
+  for (const rulesetVersion of ['NB-EQUIPMENT-1.27.0', 'NB-EQUIPMENT-1.28.0', 'NB-EQUIPMENT-1.29.0', 'NB-EQUIPMENT-1.30.0', 'NB-EQUIPMENT-1.31.0', 'NB-EQUIPMENT-1.32.0', 'NB-EQUIPMENT-1.33.0', 'NB-EQUIPMENT-1.34.0']) {
     legacy.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
     assert.equal(legacy.s.rules.rulesetVersion, rulesetVersion);
     assert.deepEqual(decodeNecromanceSave(legacy.s), legacy.s);
@@ -1383,7 +1384,7 @@ test('normal start applies foundry elite quest tuning only in the new edition', 
   const previous = createNecromanceGame({
     worldId: 'FOUNDRY_TUNING', seed: 7, rulesetVersion: 'NB-SUPPLY-CONTACT-1.31.0',
   });
-  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.38.0');
+  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.41.0');
   for (const [id, hpBps, attackBps] of [
     ['ENC_UF02_QUEST_ELITE', 525000, 63000],
     ['ENC_UF04_QUEST_ELITE', 525000, 66000],
@@ -1414,4 +1415,73 @@ test('clue gate edition preserves a previously unlocked and cleared collapsed ro
   assert.deepEqual(r.s.inventory, before.inventory);
   assert.deepEqual(r.s.story, before.story);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
+});
+
+test('funeral procession opens the forge and the repeatable depth door only after their milestones', () => {
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'FUNERAL_DOOR');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.34.0' });
+  assert.equal(necromanceEffectiveLevelCap(r.s), 29);
+  const region = getRegisteredRegion('NR_STOPPED_FUNERAL_PROCESSION')!;
+  const area = region.areasById[region.region.clearAreaId];
+  const door = area.depthBoss!;
+  assert.equal(isDefinitionRegionUnlocked(r.s, region.region.regionId), false);
+  const clears = grantFallenCapitalClear(r.s).progression.regionClears!;
+  r.s.progression.regionClears = { NR_UNCOOLING_FOUNDRY: {
+    ...clears.NR_FALLEN_CAPITAL, regionId: 'NR_UNCOOLING_FOUNDRY', areaId: 'UNCOOLING_FOUNDRY_AREA_07',
+  }};
+  const append = (kind: string, payload: Record<string, unknown>) => {
+    const seq = r.s.events.nextSeq++;
+    r.s.events.outbox.push({ eventId: `FIXTURE_${seq}`, seq, causeCommandId: 'FIXTURE', kind, payload, encounterCount: null });
+    advanceOpeningProgress(r.s, r.s.events.outbox.at(-1)!);
+  };
+  append('OPENING_AREA_CLEARED', { areaId: 'RTR_MILITARY_ROAD_ENTRANCE' });
+  append('OPENING_AREA_CLEARED', { areaId: 'UNCOOLING_FOUNDRY_AREA_04' });
+  append('ROUTE_REACHED', { destinationId: 'B0' });
+  assert.equal(necromanceDeploymentLimit(r.s), 3);
+  r.send({ kind: 'PREPARE', deployedIds: r.s.ownership.ownedIds.slice(0, 3), core: 'DOMINION' });
+  assert.equal(resolveNecromanceUpgradeAreaId(r.s), region.region.areas[0].areaId);
+  for (const part of region.region.areas.slice(0, 6)) {
+    append('OPENING_AREA_CLEARED', { areaId: part.areaId });
+    append('ROUTE_REACHED', { destinationId: 'B0' });
+  }
+  assert.equal(resolveNecromanceUpgradeAreaId(r.s), region.region.areas[3].areaId);
+  r.s.inventory.wallet = { col: 1000000, researchRemnants: 1000000 };
+  const itemId = r.s.inventory.equipment!.equipped.WEAPON;
+  const item = r.s.inventory.equipment!.items.find(entry => entry.id === itemId)!;
+  const cap = NecromanceEquipmentRules.maxPlusFor(item, r.s.rules.rulesetVersion, 'BASE') + 2;
+  for (let i = 0; i < cap; i++) r.send({ kind: 'UPGRADE_ITEM', itemId });
+  assert.throws(() => r.send({ kind: 'UPGRADE_ITEM', itemId }), /EQUIPMENT_MAX_PLUS/);
+  r.s = boostHeroForTest(r.s, 29);
+  r.send({ kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_FUNERAL_ORDER', 'NRA_EMBER_WEDGE'] }, policies: {} });
+  const enter = () => r.send({ kind: 'OPENING_ENTER_AREA', areaId: area.areaId, boardVersion: area.boardVersion });
+  const step = (tileId: string) => r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  enter();
+  assert.ok(!getNecromanceOpeningBoard(r.s)!.tiles.some(t => t.id === door.tileId));
+  assert.throws(() => step(door.tileId), /OPENING_BOARD_TILE_UNAVAILABLE/);
+  append('OPENING_AREA_CLEARED', { areaId: area.areaId });
+  assert.ok(getNecromanceOpeningBoard(r.s)!.next.includes(door.tileId));
+  step(door.tileId);
+  const battle = r.s.combat!;
+  assert.equal(r.s.story!.encounters[battle.encounterId].definitionId, door.encounterId);
+  while (r.s.combat?.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+  const allies = r.s.ownership.deployedIds;
+  assert.equal(allies.length, 3);
+  r.send({ kind: 'ACT_TACTICAL', abilityId: 'NRA_FUNERAL_ORDER', targetId: allies[0], directive: null, policyChanges: {} });
+  assert.deepEqual(r.s.combat!.control!.effects.filter(e => e.sourceAbilityId === 'NRA_FUNERAL_ORDER')
+    .map(e => e.targetId).sort(), [...allies].sort());
+  r.s.inventory.resourcesByOwner[battle.participants.find(p => p.role === 'ENEMY')!.id].hp = 1;
+  while (r.s.combat?.phase !== 'SETTLED') {
+    r.send((r.s as NecromanceSave).combat?.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } : {
+      kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: battle.participants.find(p => p.role === 'ENEMY')!.id,
+      directive: null, policyChanges: {},
+    });
+  }
+  const opportunityId = r.s.ownership.opportunities.find(o => o.encounterId === battle.encounterId)!.opportunityId;
+  r.send({ kind: 'ACQUIRE', opportunityId, choice: 'ACQUIRE' });
+  const body = r.s.ownership.opportunities.find(o => o.encounterId === battle.encounterId)!;
+  assert.equal(body.speciesId, 'NRS_SHELL');
+  assert.equal(body.bindingAttempt?.chanceBps, 1000);
+  step(area.exitTileId);
+  enter();
+  assert.ok(getNecromanceOpeningBoard(r.s)!.next.includes(door.tileId));
 });

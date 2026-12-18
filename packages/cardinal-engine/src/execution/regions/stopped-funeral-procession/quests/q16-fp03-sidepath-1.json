@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_FP03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "鐘の欠片",
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_03-1.0.0",
+  "recommendedLevel": 25,
+  "requires": {
+    "afterAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_02"
+  },
+  "entryFrom": "stopped_funeral_procession_area_03_stop_03",
+  "tileId": "stopped_funeral_procession_area_03_request",
+  "tile": {
+    "label": "塔の小窓",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "stopped_funeral_procession_area_03_request_cache",
+  "treasureTile": {
+    "label": "鐘の欠片",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "塔の小窓に小包がある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "鐘の欠片と研究残滓を回収した。"
+  },
+  "rewardXp": 160,
+  "brief": "鐘の欠片を回収する。",
+  "objectiveText": "鐘綱の籠から塔の小窓へ進み、鐘の欠片を回収する。",
+  "completionText": "鐘の欠片を回収した。"
+}

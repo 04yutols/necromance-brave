@@ -1103,3 +1103,18 @@ test('standard preparation depends on the area and seed even with different walk
   const baseMax = NecromanceEquipmentRules.maxPlusFor({ archetype: 'BASTION', rarity: 'COMMON' }, ruleset);
   assert.ok(b.inventory.equipment.items.every(item => item.plusLevel === baseMax + 1));
 });
+
+test('funeral procession and depth boss use the capped four-member standard party', () => {
+  const ids = Array.from({ length: 7 }, (_, i) => `ENC_STOPPED_FUNERAL_PROCESSION_AREA_0${i + 1}_BOSS`);
+  for (const [i, encounterId] of [...ids, 'ENC_FP_DEPTH_1_GATEKEEPER'].entries()) {
+    const args = { encounterId, seeds: [132], route: { mode: 'standard' }, outputDir: 'dist/tmp-funeral-standard' };
+    const condition = normalizeCondition({ ...args, ruleset: 'NB-SUPPLY-CONTACT-1.40.0' });
+    const party = condition.route.standard;
+    assert.equal(party.level, Math.min(24 + i, 29));
+    assert.deepEqual(party.undeadSpecies, ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR']);
+    assert.deepEqual(party.loadout, ['NRA_HERO_BREAK', 'NRA_FOUNDRY_AEGIS',
+      i < 3 ? 'NRA_FOUNDRY_WEDGE' : 'NRA_EMBER_WEDGE', 'NRA_FUNERAL_ORDER']);
+    assert.equal(condition.route.steps.at(-8 - Math.min(i, 6)).area, 'UNCOOLING_FOUNDRY_AREA_01');
+    assert.throws(() => normalizeCondition({ ...args, ruleset: 'NB-SUPPLY-CONTACT-1.38.0' }));
+  }
+});
