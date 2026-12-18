@@ -235,6 +235,32 @@
         "campaign": "NB-CAMPAIGN-ENTRY-1.39.0",
         "equipment": "NB-EQUIPMENT-1.28.0"
       }
+    },
+    {
+      "regionId": "NR_UNCOOLING_FOUNDRY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.21.0",
+      "openingShell": {
+        "encounterIds": [
+          "NBO_ENCOUNTER_SHELL",
+          "NBO_ENCOUNTER_GUARDIAN",
+          "NBO_ENCOUNTER_BARRACKS_HUNT",
+          "NBO_ENCOUNTER_SLUICE_SHELL",
+          "NBO_ENCOUNTER_GUARDHOUSE_BOSS",
+          "ENC_BELL_SHELL"
+        ],
+        "closedReductionBps": 1000
+      },
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.37.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.41.0",
+        "equipment": "NB-EQUIPMENT-1.30.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.36.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.40.0",
+        "equipment": "NB-EQUIPMENT-1.29.0"
+      }
     }
   ]
 }

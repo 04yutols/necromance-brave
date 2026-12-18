@@ -29,6 +29,7 @@ import type { ObservedStory } from './StoryView.js';
 import { worldEntry, worldWaitTicks } from './WorldPanel.js';
 import { openingDistrictBoard, openingDistrictFullMap } from './components/OpeningDistrictBoard.js';
 import type { DistrictAutoWalkView, DistrictBoard } from './components/OpeningDistrictAutoWalk.js';
+import { isVisitedBoardTile, planDistrictAutoWalk } from './components/OpeningDistrictAutoWalk.js';
 import {
   AbyssDescentComponent,
 } from './components/index.js';
@@ -227,7 +228,9 @@ function renderHomeSubFacilities(save: NecromanceSave) {
   const recoveryMeta = anyDispersed ? '離散あり' : anyInjured ? '要回復' : '満タン';
   const hasSupply = Boolean(save.world?.contact);
   const worldView = save.world ? projectNecromanceWorld(save) : undefined;
-  const worldMeta = save.world ? `${save.world.tick}t` : '未切替';
+  const worldMeta = !save.world ? '未切替'
+    : worldView?.reportAvailable ? '報告あり'
+    : hasSupply ? '補給隊が活動中' : '取引未解放';
 
   return `<div class="nc-s2-sub-facilities" aria-label="その他の拠点施設">
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="recovery"><span>回復</span><small>${esc(recoveryMeta)}</small></button>
@@ -266,9 +269,9 @@ function facilityGrid(save: NecromanceSave) {
   const supplyDesc = hasSupply
     ? `薬売り場 · 携行薬 ${worldView?.contact?.medicine ?? 0}個${worldView?.reportAvailable ? ' · 新着報告' : ''}`
     : '';
-  const worldDesc = save.world
-    ? `${save.world.tick} tick${save.world.manualPause ? '（停止中）' : ''}`
-    : '世界時計へ切替';
+  const worldDesc = !save.world ? '世界時計へ切替'
+    : worldView?.reportAvailable ? '補給隊の報告が届いています'
+    : hasSupply ? `補給隊が活動中${save.world.manualPause ? '（停止中）' : ''}` : '補給隊の取引は未解放';
 
   const stage2Skills = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
   const skillLimit = necromanceSkillSlotLimit(save.progression.hero.level);
@@ -668,11 +671,17 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     if (!save.world) return panel('<h2>世界時計への切り替え</h2><p>縁辺の拠点で切り替えると、この時点から補給隊が動き始めます。切り替え前の保存を保管します。</p>') +
       controls(button('upgrade-world', '世界時計へ切り替える', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION }));
     const view = projectNecromanceWorld(save), paused = save.world.manualPause;
-    return panel('<h2>世界時間</h2>' + detail('現在', view.tick + ' tick' + (paused ? ' / 停止中' : '')) +
+    const worldHeadline = view.reportAvailable ? '補給隊の報告が届いています。'
+      : view.report ? '補給隊は帰還し、報告を確認済みです。'
+      : view.contact ? '補給隊が回収の仕事を進めています。'
+      : '補給隊との取引はまだ開いていません。';
+    return panel('<h2>補給隊と世界時間</h2><p data-world-headline>' + esc(worldHeadline) + '</p>' +
       (view.b0Stock === null ? '' : detail('拠点の回収物在庫', String(view.b0Stock))) +
+      (view.contact ? detail('携行薬', view.contact.medicine + '個') : '') +
+      '<details><summary>時間の詳細</summary>' + detail('現在', view.tick + ' tick' + (paused ? ' / 停止中' : '')) + '</details>' +
       worldEntry(save, 'prep')) +
       controls(button('world-pause', paused ? '世界時間を再開' : '世界時間を停止', { kind: 'WORLD_SET_PAUSE', paused: !paused }),
-        button('world-wait', worldWaitTicks + ' tick待つ', { kind: 'WORLD_WAIT', ticks: worldWaitTicks })) +
+        button('world-wait', '補給隊の仕事が進むまで待つ', { kind: 'WORLD_WAIT', ticks: worldWaitTicks })) +
       (!view.contact && save.expedition.siteId === 'B0' ? controls(button('upgrade-world', '補給隊の取引に対応する', { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION })) : '');
   }
   if (category === 'recovery') {
@@ -954,6 +963,22 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
       ${emptySlots > 0 ? `<p class="nc-skill-empty-notice" data-empty-slots="${emptySlots}">空き枠が ${emptySlots} つあります。</p>` : ''}
       <div class="nc-s2-skill-slots" role="group" aria-label="現在の装着枠">${renderSlotCards(true)}</div>
       ${alwaysSkillsHtml}
+      ${heroLevel === 2 && emptySlots > 0 && equippableLearned.includes('NRA_HERO_BREAK') && equippableLearned.includes('NRA_DOMINION')
+        && !equipped.includes('NRA_HERO_BREAK') && !equipped.includes('NRA_DOMINION') ? `<section class="nc-s2-card nc-skill-first-choice" data-skill-first-choice aria-label="最初の技の選択">
+        <h3>最初の選択：空き枠にどちらを入れますか</h3>
+        <p>費用はかかりません。装着済みの技はそのまま残ります。あとから付け替えもできます。</p>
+        <div class="nc-skill-first-choice-grid">
+          <button type="button" class="nc-s2-card nc-skill-choice-card" data-skill-pick-candidate="NRA_HERO_BREAK" aria-pressed="${candidate === 'NRA_HERO_BREAK'}">
+            <strong>攻撃寄り：${esc(abilityName('NRA_HERO_BREAK'))}</strong>
+            <small>勇者本人で押し切る選択。本人の攻撃で敵一体を攻めます。死霊がいなくても使えます。</small>
+          </button>
+          <button type="button" class="nc-s2-card nc-skill-choice-card" data-skill-pick-candidate="NRA_DOMINION" aria-pressed="${candidate === 'NRA_DOMINION'}">
+            <strong>支援寄り：${esc(abilityName('NRA_DOMINION'))}</strong>
+            <small>死霊術で味方を活かす選択。出撃中の死霊一体の働きを支えます。死霊を配備しているときに活きます。</small>
+          </button>
+        </div>
+        <p class="nc-s2-empty-note">選んだら下の「枠${slotNum}に装備する」で確定します。</p>
+      </section>` : ''}
       ${s2SectionHead('付け替え候補', `変更先 枠${slotNum}`)}
       <div class="nc-s2-skill-candidates" role="radiogroup" aria-label="覚えた技の一覧">${candidateRowsHtml}</div>
       <article class="nc-s2-card nc-s2-skill-effect-card" data-skill-effect-preview>
@@ -1798,8 +1823,25 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
           : button('refuge-recover', '無料で全回復する', { kind: 'RECOVER' })}
         ${save.ownership.deployedIds.length ? '<button type="button" class="nc-s2-btn-secondary" data-tab="tactics">死霊の作戦を選ぶ</button>' : ''}
       </section>`) : '';
+    const autoWalkShortcuts = (() => {
+      if (save.world?.manualPause || districtUi?.autoWalk) return '';
+      const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
+      const destinations = board.tiles
+        .filter(tile => tile.id !== board.current && isVisitedBoardTile(tile))
+        .map(tile => ({ tile, plan: planDistrictAutoWalk(board, tile.id, byId) }))
+        .filter(entry => entry.plan.canAutoWalk && entry.plan.steps >= 2)
+        .sort((a, b) => b.plan.steps - a.plan.steps)
+        .slice(0, 3);
+      if (!destinations.length) return '';
+      return `<section class="nc-autowalk-shortcuts" data-autowalk-shortcuts aria-label="踏破済みの道の短縮移動">
+        <p>踏破済みの道は自動で歩けます。再出撃の行き直しを短くできます。</p>
+        <div>${destinations.map(({ tile, plan }) =>
+          `<button type="button" class="nc-s2-sub-pill" data-autowalk-destination="${esc(tile.id)}">${esc(tile.label)}まで自動で歩く（あと${plan.steps}マス）</button>`).join('')}</div>
+      </section>`;
+    })();
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
       ${refuge}
+      ${autoWalkShortcuts}
       ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk,
         districtQuestEntrances(save, board), pickupKey === districtUi?.dismissedPickup ? undefined : pickupKey,
         Boolean(returnChoice && !exitOpen))}
@@ -2006,6 +2048,10 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         : '';
       const homeProgress = resolveHomeProgressInfo(save, site, allowLegacyCampaign);
       const canResume = homeProgress.canResume || Boolean(save.campaign?.active);
+      const departureDestinations = away ? [] : explorationChoices(save, allowLegacyCampaign).filter(isDepartureDestination);
+      const firstDepartureDirect = !away && !canResume && departureDestinations.length === 1
+        && (departureDestinations[0].id === 'begin' || departureDestinations[0].id === 'D1_ENTRY')
+        && !save.story?.results.NBO_RETURN;
       const awayNotice = away ? `<section class="nc-s2-card nc-s2-away-notice" data-home-away-notice aria-label="遠征中の案内">
         <h2 class="nc-s2-away-title">現在は遠征中です</h2>
         <p class="nc-s2-empty-note">帰還はまだ確定していません。${returnReason ? ' ' + esc(returnReason) : ''}</p>
@@ -2055,7 +2101,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
           <button type="button" class="nc-s2-btn-secondary" data-tab="explore" data-hub-action="descent">${s2Icon('map')}<span>魔界の地図</span></button>
           ${canResume
             ? '<button type="button" class="nc-s2-btn-primary" data-tab="explore" data-home-resume="true">探索を再開</button>'
-            : '<button type="button" class="nc-s2-btn-primary" data-tab="explore" data-hub-action="depart">冒険に出る</button>'}
+            : `<button type="button" class="nc-s2-btn-primary" data-tab="explore" data-hub-action="depart"${firstDepartureDirect ? ' data-depart-direct="D1_ENTRY"' : ''}>${firstDepartureDirect ? '崩落街道へ出発' : '冒険に出る'}</button>`}
         </div>
         ${renderHomeSubFacilities(save)}
         ${requestSummaryHtml}

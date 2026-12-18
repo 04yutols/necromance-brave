@@ -25,6 +25,14 @@ function bossBreakConfig(s: NecromanceSave, b: Battle): BossBreakTuning | undefi
   if (!defId && b.definition.rank === 'ELITE') return openingBalanceBossBreakDefinition.bossBreak;
   return undefined;
 }
+export function necromanceOpeningShellState(s: NecromanceSave) {
+  const battle = s.combat;
+  const definitionId = battle && s.story?.encounters[battle.encounterId]?.definitionId;
+  if (!battle?.control || !definitionId || battle.phase === 'SETTLED') return undefined;
+  const shell = R.openingShell(s.rules.rulesetVersion, definitionId);
+  if (!shell) return undefined;
+  return { open: battle.control.enemyIntent !== null, closedReductionBps: shell.closedReductionBps };
+}
 export const hasTacticalCombat = (s: NecromanceSave) => s.rules.rulesetVersion !== 'NB-ACQUISITION-1.0.0';
 export function isFreeSlotLoadout(loadout: Loadout): loadout is FreeSlotLoadout {
   return Boolean(loadout && typeof loadout === 'object' && 'skills' in loadout);
@@ -476,10 +484,15 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   } else {
     raw = R.damage(power, ignoreDefense ? 0 : target.stats.def, roll);
   }
-  let afterEnemyGuard = raw;
+  const shell = target.role === 'ENEMY' ? necromanceOpeningShellState(s) : undefined;
+  let afterEnemyGuard = shell && !shell.open
+    ? Math.max(1, Math.floor(raw * (10000 - shell.closedReductionBps) / 10000))
+    : raw;
+  ctrl.metrics.prevented += raw - afterEnemyGuard;
   if (target.role === 'ENEMY' && ctrl.enemyGuard?.active && ctrl.enemyGuard.active.expiresAtCount > b.count) {
-    afterEnemyGuard = Math.max(1, Math.floor(raw * (10000 - ctrl.enemyGuard.active.reductionBps) / 10000));
-    const enemyGuardPrevented = raw - afterEnemyGuard;
+    const guarded = Math.max(1, Math.floor(afterEnemyGuard * (10000 - ctrl.enemyGuard.active.reductionBps) / 10000));
+    const enemyGuardPrevented = afterEnemyGuard - guarded;
+    afterEnemyGuard = guarded;
     ctrl.metrics.prevented += enemyGuardPrevented;
     ctrl.metrics.enemyGuardPrevented = (ctrl.metrics.enemyGuardPrevented ?? 0) + enemyGuardPrevented;
   }
@@ -718,8 +731,20 @@ export function previewNecromanceTacticalAction(save: NecromanceSave, action: Ne
   const immune = Boolean(originalIntent && !originalIntent.broken && (effect === 'BIND' || effect === 'INTERRUPT') &&
     battle.count < battle.control.interruptImmuneUntil);
   const outcome = nextBattle.outcome;
+  let omenGuard: 'COVERS' | 'EXPIRES' | 'OTHER_TARGET' | 'NO_EFFECT' | undefined;
+  if (effect === 'GUARD' && nextIntent && !nextIntent.broken && !outcome) {
+    const guard = nextBattle.control!.effects.find(entry => entry.kind === 'GUARD' && entry.sourceActionId === command.commandId);
+    const enemyPosition = order.findIndex(entry => entry.role === 'ENEMY');
+    const heroPosition = order.findIndex(entry => entry.id === heroId);
+    const owner = nextBattle.participants.find(entry => entry.id === heroId)!;
+    const previousGuard = battle.control.effects.some(entry => entry.kind === 'GUARD' && entry.targetId === action.targetId);
+    omenGuard = action.targetId !== nextIntent.targetId ? 'OTHER_TARGET'
+      : guard && guard.power > 0
+        ? heroPosition < enemyPosition && guard.expiresAtOpportunity <= owner.opportunitySeq + 1 ? 'EXPIRES' : 'COVERS'
+        : !previousGuard && heroPosition < enemyPosition ? 'EXPIRES' : 'NO_EFFECT';
+  }
   return {
-    order, outcome, interrupted, immune,
+    order, outcome, interrupted, immune, omenGuard,
     effectTooLate: immune && battle.control.interruptImmuneUntil > originalIntent!.resolveAt,
     intent: nextIntent,
     breakRemaining: after,

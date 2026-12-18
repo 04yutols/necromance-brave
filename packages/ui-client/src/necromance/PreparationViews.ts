@@ -215,6 +215,45 @@ function renderPassiveRow(
   </div>`;
 }
 
+// 役割差は現行パラメータ（能力値の増減）からだけ導く。武器種（槍・斧など）は現行に無いため謳わない。
+const EQUIPMENT_ROLE_IMPLICATIONS: Partial<Record<NecromanceStatKey18, { up: string; down: string }>> = {
+  patk: { up: '本人の物理攻撃が上がり、通常攻撃と勇者技の火力が伸びる', down: '本人の物理攻撃が下がり、火力は落ちる' },
+  matk: { up: '術式攻撃が上がり、術式攻撃をもとにする技の火力が伸びる', down: '術式攻撃が下がり、術式攻撃をもとにする技の火力は落ちる' },
+  agi: { up: '素早さが上がり、敵の大技より先に動ける場面が増える', down: '素早さが下がり、行動順が遅くなることがある' },
+  critRateBps: { up: '会心が出やすくなり、大技のブレイクを削る一手が安定する', down: '会心が出にくくなる' },
+  critMultBps: { up: '会心時の一撃が重くなり、ブレイク向きになる', down: '会心時の一撃は軽くなる' },
+  maxHp: { up: 'HP上限が上がり、受け切れる場面が増える', down: 'HP上限が下がる' },
+  pdef: { up: '物理防御が上がり、護りの効きも伸びる', down: '物理防御が下がる' },
+  mdef: { up: '術式防御が上がる', down: '術式防御が下がる' },
+  maxSp: { up: 'SP上限が上がり、技を使える回数が増える', down: 'SP上限が下がる' },
+  spRegen: { up: 'SP再生が上がり、技の回転が良くなる', down: 'SP再生が下がる' },
+  linkHpBps: { up: '死霊のHP連結が上がり、死霊が倒れにくくなる', down: '死霊のHP連結が下がる' },
+  linkAtkBps: { up: '死霊の攻撃連結が上がり、死霊の火力が伸びる', down: '死霊の攻撃連結が下がる' },
+  linkDefBps: { up: '死霊の防御連結が上がり、死霊が受け切れる場面が増える', down: '死霊の防御連結が下がる' },
+  poise: { up: '強靭が上がる', down: '強靭が下がる' },
+  dex: { up: '技量が上がり、楔など器用さをもとにする技の効きが伸びる', down: '技量が下がり、器用さをもとにする技の効きは落ちる' },
+};
+
+export function equipmentRoleLines(
+  current: NecromanceStats18,
+  candidate: NecromanceStats18,
+): string[] {
+  const rows = (Object.keys(EQUIPMENT_ROLE_IMPLICATIONS) as NecromanceStatKey18[])
+    .map(key => ({ key, delta: candidate[key] - current[key] }))
+    .filter(row => row.delta !== 0)
+    .sort((a, b) => {
+      const rank = (key: NecromanceStatKey18) => {
+        const base = Math.max(1, Math.abs(current[key]), Math.abs(candidate[key]));
+        return Math.abs(candidate[key] - current[key]) / base;
+      };
+      return rank(b.key) - rank(a.key);
+    });
+  const ups = rows.filter(row => row.delta > 0).slice(0, 2);
+  const downs = rows.filter(row => row.delta < 0).slice(0, 1);
+  return [...ups, ...downs].map(row =>
+    EQUIPMENT_ROLE_IMPLICATIONS[row.key]![row.delta > 0 ? 'up' : 'down']);
+}
+
 function rarityBadge(rarity: NecromanceEquipmentItem['rarity']): string {
   return `<span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="${rarity}">${EQUIPMENT_RARITY_LABELS[rarity]}</span>`;
 }
@@ -702,6 +741,9 @@ function renderCompareScreen(save: NecromanceSave, values: Values, button: Butto
       ${passiveDiffHtml}
     </section>
     <div class="nc-s3-compare-notes">
+      ${(() => { const lines = equipmentRoleLines(curStats, candStats); return lines.length
+        ? `<section class="nc-s3-role-lines" data-gear-role-lines aria-label="役割の違い"><h3>役割の違い</h3><ul>${lines.map(line => `<li>${esc(line)}</li>`).join('')}</ul></section>`
+        : '<p class="nc-s3-muted-note" data-gear-role-lines>役割の違いはありません。能力値の差だけです。</p>'; })()}
       ${agiDrop ? '<p class="nc-s3-warn-note">素早さが下がると、行動順が遅くなることがあります。</p>' : ''}
       <p class="nc-s3-muted-note">外した${esc(current.name)}は所持品に戻ります。</p>
     </div>
@@ -1239,10 +1281,25 @@ export function rosterFormationOperation(save: NecromanceSave, id: string): Oper
     deployedIds: deployed.includes(id) ? deployed.filter(member => member !== id) : [...deployed, id] };
 }
 
-function undeadRoleLabel(speciesId: string): string {
+// 役割は種族技の実効果から導く（necromanceUndeadTacticsRules の説明と一致させる）。
+const UNDEAD_ROLE_BY_ABILITY: Record<string, { label: string; detail: string }> = {
+  NRA_PURSUIT: { label: '追撃', detail: '敵に追撃して削る攻め役' },
+  NRA_BONE_STRIKE: { label: '強打', detail: '重い一撃で敵を強打する攻め役' },
+  NRA_CARAPACE: { label: '庇う', detail: '味方一人を護る守り役' },
+  NRA_AEGIS: { label: '庇う', detail: '味方一人を強く護る守り役' },
+  NRA_DISRUPT: { label: '予兆妨害', detail: '敵の予兆を乱して大技を止めやすくする役' },
+  NRA_ADHERE: { label: '着弾遅延', detail: '敵の行動を遅らせて着弾をずらす役' },
+};
+
+export function undeadRoleLabel(speciesId: string): string {
   const abilityId = NecromanceRules.species(speciesId).abilityId;
   const effect = NecromanceRules.ability(abilityId).effect;
-  return effectNames[effect] ?? '支援';
+  return UNDEAD_ROLE_BY_ABILITY[abilityId]?.label ?? effectNames[effect] ?? '支援';
+}
+
+export function undeadRoleDetail(speciesId: string): string {
+  const abilityId = NecromanceRules.species(speciesId).abilityId;
+  return UNDEAD_ROLE_BY_ABILITY[abilityId]?.detail ?? '';
 }
 
 function formatUndeadDisplayName(save: NecromanceSave, id: string): string {
@@ -1288,7 +1345,7 @@ function renderRosterDetailPanel(save: NecromanceSave, values: Values, button: B
     ${state === 'DISPERSED' ? `<section class="nc-roster-reconstruct" aria-label="離散した個体の再構成">
       <p>安全点で同じ核から体を戻します。費用はかかりません。レベル・経験値・${hasTactics ? '作戦' : '方針'}を引き継ぎます。${deployedIds.includes(id) ? '出撃枠に入っています。' : '再構成すると出撃枠へ加えられます。'}</p>
       ${button('reconstruct', '同じ核から再構成する', { kind: 'RECONSTRUCT', individualId: id })}</section>` : ''}
-    <p>固有技　${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}（${esc(undeadRoleLabel(unit.origin.speciesId))}）</p>
+    <p data-roster-role="${esc(undeadRoleLabel(unit.origin.speciesId))}">役割　${esc(undeadRoleLabel(unit.origin.speciesId))}${undeadRoleDetail(unit.origin.speciesId) ? '：' + esc(undeadRoleDetail(unit.origin.speciesId)) : ''}<br>固有技　${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}</p>
     ${hasTactics ? '' : `<label class="nc-roster-field">個体の方針
       ${selectField(field, '個体の方針', Object.entries(policyNames), policy)}</label>
     <small class="nc-roster-policy">現在の方針　${esc(policyNames[unit.policy])}。方針に合う有効な行動がない場合は通常攻撃などを使います。</small>
@@ -1398,7 +1455,8 @@ function renderRosterSwapScreen(save: NecromanceSave, values: Values, button: Bu
       <span class="nc-s2-swap-candidate-art">${s2UndeadArt(unit.origin.speciesId, dispersed ? 'dispersed' : 'reserve', unit.name)}</span>
       <span class="nc-s2-swap-candidate-main">
         <strong>${esc(formatUndeadDisplayName(save, id))}</strong>
-        <small>Lv.${unit.growth.level} · ${esc(role)} · ${esc(sigName)}${dispersed ? ' · 離散中（再構成後に配置可）' : ''}</small>
+        <small>Lv.${unit.growth.level} · 役割 ${esc(role)} · ${esc(sigName)}${dispersed ? ' · 離散中（再構成後に配置可）' : ''}</small>
+        ${undeadRoleDetail(unit.origin.speciesId) ? `<small data-swap-role-detail>${esc(undeadRoleDetail(unit.origin.speciesId))}</small>` : ''}
       </span>
       <span class="nc-s2-swap-candidate-vitals">
         <span><b>HP</b>${res.hp} / ${st.maxHp}</span>
@@ -1613,7 +1671,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
       const stateText = dispersed ? '離散中' : deployed ? '出撃中' : '控え';
       return `<button type="button" class="nc-s2-reserve-chip" data-roster-inspect="${esc(id)}" aria-pressed="${inspectedId === id}">
         ${s2UndeadArt(unit.origin.speciesId, dispersed ? 'dispersed' : deployed ? 'deployed' : 'reserve')}
-        <span>${esc(formatUndeadDisplayName(save, id))} <small>Lv.${unit.growth.level} · ${stateText}</small></span>
+        <span>${esc(formatUndeadDisplayName(save, id))} <small>Lv.${unit.growth.level} · ${esc(undeadRoleLabel(unit.origin.speciesId))} · ${stateText}</small></span>
       </button>`;
     }).join('')}</div>`
     : '';

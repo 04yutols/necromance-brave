@@ -1481,7 +1481,21 @@ root.addEventListener('click', event => {
     root.querySelector<HTMLElement>(`[data-request-id="${CSS.escape(target.dataset.requestJournal)}"] h2`)?.focus();
     return;
   }
+  if (target.dataset.autowalkDestination && tab === 'explore' && !battleActive()) {
+    startDistrictAutoWalk(target.dataset.autowalkDestination);
+    return;
+  }
   if (atDepartureHub(save) && !battleActive()) {
+    if (tab === 'home' && target.dataset.departDirect) {
+      tab = 'explore';
+      values.mapRegion = openingRegionId;
+      values.mapAreas = '1';
+      values.mapDestination = target.dataset.departDirect;
+      values.mapConfirm = '1';
+      notice = '';
+      render(true);
+      return;
+    }
     if ((tab === 'quests' || tab === 'home') && 'requestMap' in target.dataset) {
       const targetDestId = target.dataset.requestMap || 'D1_ENTRY';
       const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === targetDestId && isDepartureDestination(choice));

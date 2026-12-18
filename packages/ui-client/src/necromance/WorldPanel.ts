@@ -95,7 +95,7 @@ function summaryActionsAt(save: NecromanceSave, view: ReturnType<typeof projectN
       confirmation: {
         heading: '安全点で待つ',
         conditions: '待っている間、補給隊の仕事も進みます。',
-        label: `${worldWaitTicks} tick待つ`,
+        label: '待つ',
       },
     });
   }
@@ -169,15 +169,15 @@ export function worldPanel(save: NecromanceSave, selected?: string, notice = '',
       confirmed,
       html: `<section class="nc-world-panel" data-world-report data-world-mode="report">
         ${notice ? `<p class="nc-world-result" role="status">${esc(notice)}</p>` : ''}
-        <div class="nc-world-facts">
-          <p><strong>世界時間</strong> ${view.tick} tick</p>
-        </div>
-        ${view.reportAvailable ? '<p class="nc-world-result">補給隊から新しい報告が届いています。</p>' : ''}
+        ${view.reportAvailable ? '<p class="nc-world-result" data-world-headline>補給隊から新しい報告が届いています。</p>' : ''}
         ${report
-          ? `<p><strong>拠点で確認した報告</strong><br>${esc(reportOutcomes[String(report.outcome)] ?? '補給隊の報告')} / 確認 ${report.observedAtTick} tick</p>`
-          : '<p>まだ確認済みの報告はありません。</p>'}
+          ? `<p data-world-headline><strong>拠点で確認した報告</strong><br>${esc(reportOutcomes[String(report.outcome)] ?? '補給隊の報告')}</p>`
+          : view.reportAvailable ? '' : '<p data-world-headline>まだ確認済みの報告はありません。補給隊の仕事が進むと報告が届きます。</p>'}
         ${!atHub && fieldReport ? `<p><strong>現地で聞いた話</strong><br>${fieldReport.recovered ? '回収は補給隊が済ませました。' :
-          fieldReport.passage === 'BLOCKED' ? '脇道は塞がっているそうです。' : '回収場までの脇道が見つかったそうです。'} / 確認 ${fieldReport.observedAtTick} tick</p>` : ''}
+          fieldReport.passage === 'BLOCKED' ? '脇道は塞がっているそうです。' : '回収場までの脇道が見つかったそうです。'}</p>` : ''}
+        <details class="nc-world-help"><summary>時間の詳細</summary>
+          <p>世界時間 ${view.tick} tick${report ? ` / 報告の確認 ${report.observedAtTick} tick` : ''}${!atHub && fieldReport ? ` / 現地の確認 ${fieldReport.observedAtTick} tick` : ''}</p>
+        </details>
         ${salvage ? `<p data-salvage-result><strong>共有の回収場</strong><br>${salvage.status === 'WON' ? `物資 ${salvage.quantity}個を確保しました。` :
           salvage.status === 'EXPIRED' ? '回収期限が過ぎました。' : '物資は先に回収されていました。'}</p>` : ''}
         <div class="nc-world-actions">${actionButtons}</div>
@@ -192,11 +192,17 @@ export function worldPanel(save: NecromanceSave, selected?: string, notice = '',
     confirmed,
     html: `<section class="nc-world-panel" data-world-summary data-world-mode="summary">
       ${notice ? `<p class="nc-world-result" role="status">${esc(notice)}</p>` : ''}
+      <p data-world-headline>${esc(view.reportAvailable ? '補給隊の報告が届いています。'
+        : report ? '補給隊は帰還し、報告を確認済みです。'
+        : contact ? '補給隊が回収の仕事を進めています。'
+        : '補給隊との取引はまだ開いていません。')}</p>
       <div class="nc-world-facts">
-        <p><strong>世界時間</strong> ${view.tick} tick</p>
         ${contact ? `<p><strong>携行薬</strong> ${contact.medicine}個</p>` : ''}
+        ${view.b0Stock === null ? '' : `<p><strong>拠点の回収物在庫</strong> ${view.b0Stock}</p>`}
+        ${contact?.shop ? `<p><strong>薬売り場</strong> 在庫 ${contact.shop.stock}個</p>` : ''}
       </div>
-      <p>${esc(view.pauseReasons.map(reason => pauses[reason]).join('・') || '移動や待機を確定すると時間が進みます。')}</p>
+      <p>${esc(view.pauseReasons.map(reason => pauses[reason]).join('・') || '移動や待機を確定すると、補給隊の仕事も進みます。')}</p>
+      <details class="nc-world-help"><summary>時間の詳細</summary><p>世界時間 ${view.tick} tick</p></details>
       <div class="nc-world-actions">
         <div><button type="button" data-world-view="report">補給隊の報告を見る${view.reportAvailable ? '（新着あり）' : ''}</button></div>
         ${contact?.shop ? `<div><button type="button" data-world-view="shop">薬売り場を開く（在庫 ${contact.shop.stock}個）</button></div>` : ''}

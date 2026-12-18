@@ -38,6 +38,7 @@ import {
   previewNecromanceCombatOrder,
   previewNecromanceTacticalAction,
   necromanceIntentBreakRemaining,
+  necromanceOpeningShellState,
 } from '../index.js';
 import type { NecromanceSave, Operation } from '../index.js';
 
@@ -243,7 +244,7 @@ test('boss break pure rules and presentation helpers match design constants', ()
 });
 
 test('boss break version registry, capabilities, upgrade chain, and boss-only combat rules', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.36.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.37.0');
   assert.equal(hasNecromanceBossBreak(NECROMANCE_OPENING_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION), true);
@@ -594,4 +595,67 @@ test('full deterministic replay (decodeNecromanceSave) succeeds across real Guar
   const encoded = encodeNecromanceSave(r.s);
   const decoded = decodeNecromanceSave(encoded);
   assert.deepEqual(decoded, r.s);
+});
+
+test('opening shell mitigation follows the actual windup and old Guardian histories replay under their original rules', t => {
+  const oldVersion = 'NB-SUPPLY-CONTACT-1.36.0';
+  const old = clearCollapsedRoadAndReturn(oldVersion, 'P1_SHELL', 42);
+  const latest = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'P1_SHELL', 42);
+  const oldAtBase = structuredClone(old.s);
+  const upgraded = applyNecromanceCommand(oldAtBase, {
+    producerId: 'shell_upgrade', actionSeq: 1, commandId: 'P1_SHELL_UPGRADE', expectedRevision: oldAtBase.revision,
+    operation: { kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-CAMPAIGN-ENTRY-1.41.0' },
+  }).save;
+  assert.deepEqual(upgraded.progression.training, oldAtBase.progression.training);
+  assert.deepEqual(upgraded.actors.undeadById, oldAtBase.actors.undeadById);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(upgraded)), upgraded);
+
+  enterGuardianBoss(old);
+  latest.send({ kind: 'PREPARE', deployedIds: [], core: latest.s.progression.core });
+  latest.send({ kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_BIND', 'NRA_HERO_BREAK', 'NRA_HERO_GUARD'] }, policies: {} });
+  enterGuardianBoss(latest);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(old.s)), old.s);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(latest.s)), latest.s);
+  assert.equal(necromanceOpeningShellState(old.s), undefined);
+  advanceUntil(latest, s => s.combat?.phase === 'WAITING_INPUT' && Boolean(s.combat.control!.enemyIntent));
+  assert.equal(necromanceOpeningShellState(latest.s)?.open, true);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(latest.s)), latest.s);
+
+  // Replay the same hero attack and RNG in both shell states to isolate mitigation.
+  const open = structuredClone(latest.s);
+  const closed = structuredClone(open);
+  closed.combat!.control!.enemyIntent = null;
+  assert.equal(necromanceOpeningShellState(closed)?.open, false);
+  const enemy = open.combat!.participants.find(actor => actor.role === 'ENEMY')!;
+  const attack = (state: NecromanceSave) => applyNecromanceCommand(state, {
+    producerId: 'shell_measure', actionSeq: 1, commandId: 'P1_SHELL_HIT', expectedRevision: state.revision,
+    operation: { kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id, directive: null, policyChanges: {} },
+  }).save.combat!.control!.metrics.heroDamage - state.combat!.control!.metrics.heroDamage;
+  const openDamage = attack(open);
+  const closedDamage = attack(closed);
+  assert.ok(closedDamage < openDamage);
+  assert.equal(closedDamage, Math.floor(openDamage * 0.9));
+  t.diagnostic(`Guardian seed 42, same attack and RNG: open ${openDamage}, closed ${closedDamage}`);
+  assert.equal(openingEncounterCombatRules(latest.s, 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS')?.intentLabel, '鐘撃');
+  assert.ok(openingEncounterCombatRules(latest.s, 'NBO_ENCOUNTER_BELL_TOWER_MIDBOSS')?.bossBreak);
+
+  // A solo hero using only guard cannot damage the enemy or advance the gauge.
+  const hero = latest.s.identity.protagonistId;
+  const guard = { kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_GUARD', targetId: hero, directive: null, policyChanges: {} } as const;
+  const initialEnemyHp = latest.s.inventory.resourcesByOwner[enemy.id].hp;
+  let guardUses = 0;
+  for (let step = 0; step < 100 && latest.s.combat!.phase !== 'SETTLED'; step++) {
+    if (latest.s.combat!.phase === 'AUTO_PENDING') {
+      latest.send({ kind: 'ADVANCE' });
+    } else {
+      if (abilityUnavailable(latest.s, hero, guard.abilityId, hero) === 'INSUFFICIENT_OWN_SP') break;
+      latest.send(guard);
+      guardUses++;
+    }
+    assert.equal(latest.s.inventory.resourcesByOwner[enemy.id].hp, initialEnemyHp);
+    assert.equal(latest.s.combat!.control!.enemyIntent?.breakGauge ?? 0, 0);
+  }
+  assert.ok(guardUses > 0);
+  assert.ok(latest.s.combat!.outcome === 'DEFEAT' ||
+    abilityUnavailable(latest.s, hero, guard.abilityId, hero) === 'INSUFFICIENT_OWN_SP');
 });

@@ -3167,6 +3167,7 @@ test('first binding, refuge recovery and per-undead presets preserve the command
   r.send({ kind: 'SET_UNDEAD_TACTICS', individualId: legacyId, rows: [...custom] });
   const prior = decodeNecromanceSave(encodeNecromanceSave(r.s));
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.35.0' });
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.36.0' });
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
   assert.deepEqual(r.s.ownership, prior.ownership);
   assert.deepEqual(r.s.actors, prior.actors);
@@ -3194,18 +3195,19 @@ test('the two presets finish a controlled barracks fight with different SP', t =
   r.send({ kind: 'PREPARE_FIRST_UNDEAD', individualId: id });
   const prepared = r.s;
   const cost = F.ability(F.species(r.s.actors.undeadById[id].origin.speciesId).abilityId).spCost;
-  const startSp = cost * 2;
+  // Below two full uses: with the shell rule lengthening this fight, starting at
+  // exactly two uses lets both presets reach a third use and end on the same SP.
+  const startSp = cost * 2 - 6;
   for (const { preset, basicReason, signatureUses, endSp } of [
-    { preset: 'AGGRESSIVE', basicReason: 'TACTIC_INSUFFICIENT_SP', signatureUses: 3, endSp: 6 },
+    { preset: 'AGGRESSIVE', basicReason: 'TACTIC_INSUFFICIENT_SP', signatureUses: 3, endSp: 0 },
     { preset: 'SAVE_SP', basicReason: 'TACTIC_SAVE_SP', signatureUses: 2, endSp: 24 },
   ] as const) {
     r.s = prepared;
     r.send({ kind: 'SET_OPENING_TACTIC_PRESET', individualId: id, preset });
     r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
-    // Both runs can pay for two uses before any SP is recovered by normal attacks.
     r.s.inventory.resourcesByOwner[id].sp = startSp;
     assert.equal(predictNecromanceAutonomy(r.s, id).reason,
-      preset === 'AGGRESSIVE' ? 'TACTIC_AGGRESSIVE' : 'TACTIC_SP_AVAILABLE');
+      preset === 'AGGRESSIVE' ? 'TACTIC_AGGRESSIVE' : 'TACTIC_SAVE_SP');
     r.finishBattle(true);
     assert.equal(r.s.combat!.outcome, 'VICTORY');
     const actions = r.s.events.outbox.filter(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === id);
@@ -3266,6 +3268,8 @@ for (const previousVersion of [undefined, 'NB-SUPPLY-CONTACT-1.35.0']) {
       step('exit');
       const before = decodeNecromanceSave(encodeNecromanceSave(r.s));
       const explored = board().tiles.filter(tile => tile.explored).map(tile => tile.id);
+      r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.36.0' });
+      assert.equal(board().unlocked, true);
       r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
       assert.equal(board().unlocked, true);
       assert.deepEqual(board().tiles.filter(tile => tile.explored && tile.id !== 'deepest').map(tile => tile.id), explored);
