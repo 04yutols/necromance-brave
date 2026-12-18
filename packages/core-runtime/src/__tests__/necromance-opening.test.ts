@@ -3175,6 +3175,7 @@ test('first binding, refuge recovery and per-undead presets preserve the command
   const prior = decodeNecromanceSave(encodeNecromanceSave(r.s));
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.35.0' });
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.36.0' });
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.37.0' });
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
   assert.deepEqual(r.s.ownership, prior.ownership);
   assert.deepEqual(r.s.actors, prior.actors);
@@ -3277,6 +3278,7 @@ for (const previousVersion of [undefined, 'NB-SUPPLY-CONTACT-1.35.0']) {
       const explored = board().tiles.filter(tile => tile.explored).map(tile => tile.id);
       r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.36.0' });
       assert.equal(board().unlocked, true);
+      r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.37.0' });
       r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
       assert.equal(board().unlocked, true);
       assert.deepEqual(board().tiles.filter(tile => tile.explored && tile.id !== 'deepest').map(tile => tile.id), explored);

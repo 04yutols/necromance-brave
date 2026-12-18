@@ -47,6 +47,7 @@ export type Operation =
   | { kind: 'OPENING_ACKNOWLEDGE'; resultId: string }
   | { kind: 'PREPARE'; deployedIds: string[]; core: NecromanceCore }
   | { kind: 'DEPART' }
+  | { kind: 'CHECKPOINT' }
   | { kind: 'UPGRADE_EXECUTION'; rulesetVersion: string }
   | { kind: 'ENCOUNTER'; speciesId: string; rank: 'NORMAL' | 'ELITE' }
   | { kind: 'ACT'; abilityId: string; targetId: string }
@@ -120,7 +121,7 @@ export interface EnemyGuardState {
   sourceActionId: string;
 }
 export interface NecromanceSave {
-  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0' | '1.4.0' | '1.5.0' | '1.6.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
+  kind: 'NECROMANCE'; schemaVersion: '1.0.0' | '1.1.0' | '1.2.0' | '1.3.0' | '1.4.0' | '1.5.0' | '1.6.0' | '1.7.0'; rules: ReturnType<typeof NecromanceExecutionRules.binding>; worldId: string; revision: number;
   identity: { protagonistId: string; cohabitingSoulId: string; name: string; seed: number; prngStates: { combat: number } };
   actors: { undeadById: Record<string, Individual>; releasedIds: string[] };
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
@@ -134,8 +135,11 @@ export interface NecromanceSave {
   world?: NecromanceWorldState;
   campaign?: CampaignProgress;
   regional?: RegionalExpedition | null;
+  openingUpgradeVersions?: string[];
+  openingProgress?: { board: Record<string, unknown>; clearedAreas: string[] };
   events: { nextSeq: number; outbox: DomainEvent[] };
-  receipts: { initial: NewNecromanceGame; commands: Command[]; byProducer: Record<string, { highWater: number; entries: Record<string, { digest: string; commandId: string; result: CommandResult }> }> };
+  lastResults?: import('./NecromanceResults.js').NecromanceResults;
+  receipts: { base?: NecromanceCheckpoint | null; initial: NewNecromanceGame; commands: Command[]; byProducer: Record<string, { highWater: number; entries: Record<string, { digest: string; commandId: string; result: CommandResult }> }> };
 }
 export interface NecromanceNarrativeEntry {
   entryId: string; sceneId: string; groupKey: string; sourceResultId: string; observedAtRevision: number; siteId: string;
@@ -164,4 +168,17 @@ export interface CombatControl {
   enemyGuard?: { active: EnemyGuardState | null; nextActionStep: number };
   interruptImmuneUntil: number; effects: CombatEffect[]; statuses: CombatStatus[]; skipActorId: string | null;
   metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; enemyGuardPrevented?: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
+}
+
+export interface NecromanceCheckpoint {
+  epoch: number;
+  revision: number;
+  foldedCommands: number;
+  foldedEvents: number;
+  command: Command;
+  highWater: Record<string, number>;
+  state: Omit<NecromanceSave, 'events' | 'receipts'>;
+  stateDigest: string;
+  prevDigest: string;
+  digest: string;
 }

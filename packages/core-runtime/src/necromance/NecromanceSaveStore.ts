@@ -1,6 +1,6 @@
 import { isNecromanceWorldVersion, sha256 } from '@necromance/cardinal-engine';
 import type { Command, CommandResult, NecromanceSave, NewNecromanceGame } from './NecromanceState.js';
-import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
+import { canCheckpoint, createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
 import { decodeNecromanceSave } from './NecromanceSaveCodec.js';
 import { fail, strictJson } from './NecromanceValidation.js';
 export const NECROMANCE_DATABASE = 'necromance-brave-necromance-v1';
@@ -74,6 +74,7 @@ export class NecromanceSaveStore {
   private record?: StoredNecromance;
   private state?: NecromanceSave;
   private busy = false;
+  private deferredMigration?: { worldId: string; sortie: number };
   private stopped = false;
   private hidden = false;
   private stopReason: 'SAVE_FAILED' | 'SAVE_CONFLICT' | 'SIMULATION_FAULT' | null = null;
@@ -92,6 +93,7 @@ export class NecromanceSaveStore {
     try {
       await this.adapter.compareAndSwap(previous, null);
       this.record = emptyRecord();
+      this.deferredMigration = undefined;
       this.state = undefined;
       this.stopped = false;
       this.stopReason = null;
@@ -141,9 +143,62 @@ export class NecromanceSaveStore {
     if (candidate.save !== this.state) {
       const explicitWorldUpgrade = command.operation.kind === 'UPGRADE_EXECUTION' && isNecromanceWorldVersion(command.operation.rulesetVersion);
       const campaignConnected = !this.state.campaign && Boolean(candidate.save.campaign);
+      const recovered = candidate.save.events.outbox.slice(this.state.events.outbox.length).some(e => e.kind === 'BASE_RECOVERED');
+      const finishedReading = this.state.presentation?.narrative?.cursor && !candidate.save.presentation?.narrative?.cursor;
+      if (explicitWorldUpgrade && !this.state.openingProgress && canCheckpoint(candidate.save)) {
+        if (!await this.tryCheckpoint(candidate.save, true)) fail('CHECKPOINT_MIGRATION_FAILED');
+        return candidate.result;
+      }
       await this.commit(candidate.save, explicitWorldUpgrade || campaignConnected ? 'UPGRADE_WORLD_EXECUTION' : undefined);
+      if ((recovered || finishedReading) && canCheckpoint(candidate.save)) await this.tryCheckpoint(candidate.save, false);
     }
     return candidate.result;
+  }
+  /** Stage the normal version steps in memory so a failed migration keeps the original bytes. */
+  async migrateAtBase(next: (state: NecromanceSave) => Command | undefined) {
+    if (this.busy || this.stopped || !this.state) fail('STORE_STOPPED');
+    const original = this.state;
+    if (original.receipts.initial.purpose || original.receipts.base ||
+        !original.events.outbox.some(event => event.kind === 'BASE_RECOVERED')) return false;
+    const deferred = this.deferredMigration;
+    if (deferred?.worldId === original.worldId && deferred.sortie === original.expedition.serial) return true;
+    let candidate = original;
+    try {
+      while (!candidate.openingProgress) {
+        const command = next(candidate);
+        if (command?.operation.kind !== 'UPGRADE_EXECUTION') return false;
+        const after = applyNecromanceCommand(candidate, command).save;
+        if (after === candidate) fail('UNSUPPORTED_UPGRADE');
+        candidate = after;
+      }
+      if (!canCheckpoint(candidate)) return false;
+      if (await this.tryCheckpoint(candidate, true)) return true;
+    } catch (error) {
+      if (this.stopReason === 'SAVE_CONFLICT') throw error;
+    }
+    // Handled even on failure: the UI must not fall through to individual upgrade writes.
+    this.deferredMigration = { worldId: original.worldId, sortie: original.expedition.serial };
+    return true;
+  }
+
+  private async tryCheckpoint(state: NecromanceSave, migration: boolean) {
+    const producerId = 'CHECKPOINT';
+    const epoch = state.receipts.base?.epoch ?? 0;
+    const actionSeq = (state.receipts.byProducer[producerId]?.highWater ?? 0) + 1;
+    try {
+      const folded = applyNecromanceCommand(state, {
+        producerId, actionSeq, commandId: 'E' + epoch + '_CHECKPOINT_' + actionSeq,
+        expectedRevision: state.revision, operation: { kind: 'CHECKPOINT' },
+      }).save;
+      await this.commit(folded, migration ? 'CHECKPOINT_MIGRATION' : undefined);
+      return true;
+    } catch (error) {
+      if (this.stopReason === 'SAVE_CONFLICT') throw error;
+      // The prior CAS (including the return) remains durable. Retry on the next return.
+      this.stopped = false;
+      this.stopReason = null;
+      return false;
+    }
   }
   backupCandidates(): { index: number; save: NecromanceSave }[] {
     const backups = this.record?.backups;
@@ -172,6 +227,11 @@ export class NecromanceSaveStore {
     const next: StoredNecromance = { current: raw, generation: previous.generation + 1,
       backups: previous.current === null ? previous.backups : [previous.current, ...previous.backups].slice(0, 3),
       archives: reason && previous.current !== null ? [...previous.archives, { reason, raw: previous.current, sha256: sha256(previous.current), generation: previous.generation, backups: [...previous.backups] }] : previous.archives };
+    if (reason === 'CHECKPOINT_MIGRATION') next.archives.at(-1)!.backups = [];
+    if (this.state?.receipts.base && !reason && candidate.events.outbox.slice(this.state.events.outbox.length)
+        .some(event => event.kind === 'BASE_RECOVERED')) {
+      next.archives = next.archives.map(a => a.reason === 'CHECKPOINT_MIGRATION' ? { ...a, raw: '', backups: [] } : a);
+    }
     this.busy = true;
     try { await this.adapter.compareAndSwap(previous, next); this.record = next; this.state = candidate; this.stopReason = null; }
     catch (e) {

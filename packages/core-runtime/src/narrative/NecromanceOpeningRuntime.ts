@@ -175,6 +175,7 @@ function startOpeningEncounter(s: NecromanceSave, c: Command, beginEncounter: Be
 }
 const startedWith = (s: NecromanceSave, matches: (version: string) => boolean) =>
   matches(s.rules.rulesetVersion) || matches(s.receipts.initial.rulesetVersion) ||
+  Boolean(s.openingUpgradeVersions?.some(matches)) ||
   s.receipts.commands.some(({ operation }) => operation.kind === 'UPGRADE_EXECUTION' && matches(operation.rulesetVersion));
 const hasBarracksHunt = (s: NecromanceSave) => startedWith(s, version =>
   version === NECROMANCE_OPENING_HUNT_VERSION || version === NECROMANCE_OPENING_DISCOVERY_VERSION || version === NECROMANCE_OPENING_SLUICE_VERSION || version === NECROMANCE_OPENING_AREA_BOARD_VERSION || version === NECROMANCE_OPENING_GUARDHOUSE_VERSION || version === NECROMANCE_OPENING_BELL_TOWER_VERSION || (version === NECROMANCE_OPENING_MONSTER_VARIETY_VERSION || version === NECROMANCE_OPENING_GROWTH_VERSION || isNecromanceBalancedOpeningVersion(version)));
@@ -420,10 +421,104 @@ interface DefinitionAreaHistory {
   lastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
 }
 
-function openingBoardHistory(s: NecromanceSave) {
-  let activeArea: string | null = null;
+function emptyBoardProgress() {
+  let activeArea = null as string | null;
   let sortie = 0, path: OpeningBoardTileId[] = [];
   const definitionAreas: Record<string, DefinitionAreaHistory> = {};
+
+  let boardVersion = NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION as CollapsedRoadBoardVersion;
+  let seenStage4Board = false;
+  const seenBoardMajor: Record<OpeningAreaId, number> = {
+    COLLAPSED_ROAD: 0,
+    OLD_SLUICE: 0,
+    OLD_TOWN_GUARDHOUSE: 0,
+    BELL_TOWER_RUINS: 0,
+    COLLAPSED_BARRACKS: 0,
+    INNER_OSSUARY: 0,
+    EXECUTION_HALL: 0,
+  };
+  const seenBoardVersion: Partial<Record<OpeningAreaId, string>> = {};
+
+  let returned = false, visitedBarracks = false, returnedFromBarracks = false;
+  let arrival: NecromanceSave['events']['outbox'][number] | undefined;
+  const clues = new Set<OpeningBoardTileId>();
+  const visited = new Set<OpeningBoardTileId>();
+  const seen = new Set<string>();
+  const accepted = new Set<string>(), completed = new Set<string>();
+  let sluiceSortie = 0, sluicePath: OldSluiceAnyTileId[] = [], sluiceCleared = false, sluiceReturnedAfterClear = false;
+  let sluiceBoardVersion = NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION as OldSluiceBoardVersion;
+  let sluiceArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  const sluiceVisited = new Set<OldSluiceAnyTileId>();
+  let guardhouseSortie = 0, guardhousePath: string[] = [], guardhouseCleared = false, guardhouseReturnedAfterClear = false;
+  let guardhouseBoardVersion = NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION as OldTownGuardhouseBoardVersion;
+  let guardhouseArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  const guardhouseVisited = new Set<string>();
+  let bellTowerSortie = 0, bellTowerPath: string[] = [], bellTowerCleared = false, bellTowerReturnedAfterClear = false;
+  let bellTowerBoardVersion = NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION as BellTowerRuinsBoardVersion;
+  let bellTowerArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  let bellTowerLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  let bellTowerLastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  const bellTowerVisited = new Set<string>();
+  const bellTowerClues = new Set<string>();
+  const bellTowerKeys = new Set<string>();
+  let barracksSortie = 0, barracksPath: string[] = [], barracksCleared = false, barracksReturnedAfterClear = false;
+  let barracksBoardVersion = NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION as CollapsedBarracksBoardVersion;
+  let barracksArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  let barracksLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  const barracksVisited = new Set<string>();
+  const barracksClues = new Set<string>();
+  let ossuarySortie = 0, ossuaryPath: string[] = [], ossuaryCleared = false, ossuaryReturnedAfterClear = false;
+  let ossuaryBoardVersion = NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION as InnerOssuaryBoardVersion;
+  let ossuaryArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  let ossuaryLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  const ossuaryVisited = new Set<string>();
+  const ossuaryClues = new Set<string>();
+  let executionHallSortie = 0, executionHallPath: string[] = [], executionHallCleared = false, executionHallReturnedAfterClear = false;
+  let executionHallBoardVersion = NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION as ExecutionHallBoardVersion;
+  let executionHallArrival: NecromanceSave['events']['outbox'][number] | undefined;
+  let executionHallLastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
+  let executionHallClearedResultId: string | undefined;
+  const executionHallVisited = new Set<string>();
+  const executionHallKeys = new Set<string>();
+  return {
+    activeArea, sortie, path, definitionAreas, boardVersion,
+    seenStage4Board, seenBoardMajor, seenBoardVersion, returned, visitedBarracks,
+    returnedFromBarracks, arrival, clues, visited, seen,
+    accepted, completed, sluiceSortie, sluicePath, sluiceCleared,
+    sluiceReturnedAfterClear, sluiceBoardVersion, sluiceArrival, sluiceVisited, guardhouseSortie,
+    guardhousePath, guardhouseCleared, guardhouseReturnedAfterClear, guardhouseBoardVersion, guardhouseArrival,
+    guardhouseVisited, bellTowerSortie, bellTowerPath, bellTowerCleared, bellTowerReturnedAfterClear,
+    bellTowerBoardVersion, bellTowerArrival, bellTowerLastClueEvent, bellTowerLastKeyEvent, bellTowerVisited,
+    bellTowerClues, bellTowerKeys, barracksSortie, barracksPath, barracksCleared,
+    barracksReturnedAfterClear, barracksBoardVersion, barracksArrival, barracksLastClueEvent, barracksVisited,
+    barracksClues, ossuarySortie, ossuaryPath, ossuaryCleared, ossuaryReturnedAfterClear,
+    ossuaryBoardVersion, ossuaryArrival, ossuaryLastClueEvent, ossuaryVisited, ossuaryClues,
+    executionHallSortie, executionHallPath, executionHallCleared, executionHallReturnedAfterClear, executionHallBoardVersion,
+    executionHallArrival, executionHallLastKeyEvent, executionHallClearedResultId, executionHallVisited, executionHallKeys,
+  };
+}
+
+type BoardProgress = ReturnType<typeof emptyBoardProgress>;
+type BoardEvents = NecromanceSave['events']['outbox'];
+
+// Keep the reducer identical for legacy reconstruction and incremental updates.
+function reduceBoard(events: BoardEvents, previous = emptyBoardProgress()): BoardProgress {
+  let {
+    activeArea, sortie, path, definitionAreas, boardVersion,
+    seenStage4Board, seenBoardMajor, seenBoardVersion, returned, visitedBarracks,
+    returnedFromBarracks, arrival, clues, visited, seen,
+    accepted, completed, sluiceSortie, sluicePath, sluiceCleared,
+    sluiceReturnedAfterClear, sluiceBoardVersion, sluiceArrival, sluiceVisited, guardhouseSortie,
+    guardhousePath, guardhouseCleared, guardhouseReturnedAfterClear, guardhouseBoardVersion, guardhouseArrival,
+    guardhouseVisited, bellTowerSortie, bellTowerPath, bellTowerCleared, bellTowerReturnedAfterClear,
+    bellTowerBoardVersion, bellTowerArrival, bellTowerLastClueEvent, bellTowerLastKeyEvent, bellTowerVisited,
+    bellTowerClues, bellTowerKeys, barracksSortie, barracksPath, barracksCleared,
+    barracksReturnedAfterClear, barracksBoardVersion, barracksArrival, barracksLastClueEvent, barracksVisited,
+    barracksClues, ossuarySortie, ossuaryPath, ossuaryCleared, ossuaryReturnedAfterClear,
+    ossuaryBoardVersion, ossuaryArrival, ossuaryLastClueEvent, ossuaryVisited, ossuaryClues,
+    executionHallSortie, executionHallPath, executionHallCleared, executionHallReturnedAfterClear, executionHallBoardVersion,
+    executionHallArrival, executionHallLastKeyEvent, executionHallClearedResultId, executionHallVisited, executionHallKeys,
+  } = previous;
   const ensureDefinitionArea = (areaId: string, defaultBoardVersion: string): DefinitionAreaHistory => {
     let existing = definitionAreas[areaId];
     if (!existing) {
@@ -445,18 +540,6 @@ function openingBoardHistory(s: NecromanceSave) {
     }
     return existing;
   };
-  let boardVersion: CollapsedRoadBoardVersion = NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION;
-  let seenStage4Board = false;
-  const seenBoardMajor: Record<OpeningAreaId, number> = {
-    COLLAPSED_ROAD: 0,
-    OLD_SLUICE: 0,
-    OLD_TOWN_GUARDHOUSE: 0,
-    BELL_TOWER_RUINS: 0,
-    COLLAPSED_BARRACKS: 0,
-    INNER_OSSUARY: 0,
-    EXECUTION_HALL: 0,
-  };
-  const seenBoardVersion: Partial<Record<OpeningAreaId, string>> = {};
   const recordSeenBoard = (areaId: OpeningAreaId, version: string) => {
     const major = parseBoardMajor(version);
     if (major > seenBoardMajor[areaId]) {
@@ -464,48 +547,7 @@ function openingBoardHistory(s: NecromanceSave) {
       seenBoardVersion[areaId] = version;
     }
   };
-  let returned = false, visitedBarracks = false, returnedFromBarracks = false;
-  let arrival: NecromanceSave['events']['outbox'][number] | undefined;
-  const clues = new Set<OpeningBoardTileId>();
-  const visited = new Set<OpeningBoardTileId>();
-  const seen = new Set<string>();
-  const accepted = new Set<string>(), completed = new Set<string>();
-  let sluiceSortie = 0, sluicePath: OldSluiceAnyTileId[] = [], sluiceCleared = false, sluiceReturnedAfterClear = false;
-  let sluiceBoardVersion: OldSluiceBoardVersion = NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION;
-  let sluiceArrival: NecromanceSave['events']['outbox'][number] | undefined;
-  const sluiceVisited = new Set<OldSluiceAnyTileId>();
-  let guardhouseSortie = 0, guardhousePath: string[] = [], guardhouseCleared = false, guardhouseReturnedAfterClear = false;
-  let guardhouseBoardVersion: OldTownGuardhouseBoardVersion = NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION;
-  let guardhouseArrival: NecromanceSave['events']['outbox'][number] | undefined;
-  const guardhouseVisited = new Set<string>();
-  let bellTowerSortie = 0, bellTowerPath: string[] = [], bellTowerCleared = false, bellTowerReturnedAfterClear = false;
-  let bellTowerBoardVersion: BellTowerRuinsBoardVersion = NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION;
-  let bellTowerArrival: NecromanceSave['events']['outbox'][number] | undefined;
-  let bellTowerLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
-  let bellTowerLastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
-  const bellTowerVisited = new Set<string>();
-  const bellTowerClues = new Set<string>();
-  const bellTowerKeys = new Set<string>();
-  let barracksSortie = 0, barracksPath: string[] = [], barracksCleared = false, barracksReturnedAfterClear = false;
-  let barracksBoardVersion: CollapsedBarracksBoardVersion = NECROMANCE_COLLAPSED_BARRACKS_BOARD_V1_VERSION;
-  let barracksArrival: NecromanceSave['events']['outbox'][number] | undefined;
-  let barracksLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
-  const barracksVisited = new Set<string>();
-  const barracksClues = new Set<string>();
-  let ossuarySortie = 0, ossuaryPath: string[] = [], ossuaryCleared = false, ossuaryReturnedAfterClear = false;
-  let ossuaryBoardVersion: InnerOssuaryBoardVersion = NECROMANCE_INNER_OSSUARY_BOARD_V1_VERSION;
-  let ossuaryArrival: NecromanceSave['events']['outbox'][number] | undefined;
-  let ossuaryLastClueEvent: NecromanceSave['events']['outbox'][number] | undefined;
-  const ossuaryVisited = new Set<string>();
-  const ossuaryClues = new Set<string>();
-  let executionHallSortie = 0, executionHallPath: string[] = [], executionHallCleared = false, executionHallReturnedAfterClear = false;
-  let executionHallBoardVersion: ExecutionHallBoardVersion = NECROMANCE_EXECUTION_HALL_BOARD_V1_VERSION;
-  let executionHallArrival: NecromanceSave['events']['outbox'][number] | undefined;
-  let executionHallLastKeyEvent: NecromanceSave['events']['outbox'][number] | undefined;
-  let executionHallClearedResultId: string | undefined;
-  const executionHallVisited = new Set<string>();
-  const executionHallKeys = new Set<string>();
-  for (const event of s.events.outbox) {
+  for (const event of events) {
     if (event.kind === 'OPENING_BOARD_ENTERED') {
       const rawAreaId = typeof event.payload.areaId === 'string' ? event.payload.areaId : 'COLLAPSED_ROAD';
       activeArea = rawAreaId;
@@ -757,6 +799,73 @@ function openingBoardHistory(s: NecromanceSave) {
       if (req) recordSeenBoard(req.areaId, req.boardVersion);
     }
   }
+  return {
+    activeArea, sortie, path, definitionAreas, boardVersion,
+    seenStage4Board, seenBoardMajor, seenBoardVersion, returned, visitedBarracks,
+    returnedFromBarracks, arrival, clues, visited, seen,
+    accepted, completed, sluiceSortie, sluicePath, sluiceCleared,
+    sluiceReturnedAfterClear, sluiceBoardVersion, sluiceArrival, sluiceVisited, guardhouseSortie,
+    guardhousePath, guardhouseCleared, guardhouseReturnedAfterClear, guardhouseBoardVersion, guardhouseArrival,
+    guardhouseVisited, bellTowerSortie, bellTowerPath, bellTowerCleared, bellTowerReturnedAfterClear,
+    bellTowerBoardVersion, bellTowerArrival, bellTowerLastClueEvent, bellTowerLastKeyEvent, bellTowerVisited,
+    bellTowerClues, bellTowerKeys, barracksSortie, barracksPath, barracksCleared,
+    barracksReturnedAfterClear, barracksBoardVersion, barracksArrival, barracksLastClueEvent, barracksVisited,
+    barracksClues, ossuarySortie, ossuaryPath, ossuaryCleared, ossuaryReturnedAfterClear,
+    ossuaryBoardVersion, ossuaryArrival, ossuaryLastClueEvent, ossuaryVisited, ossuaryClues,
+    executionHallSortie, executionHallPath, executionHallCleared, executionHallReturnedAfterClear, executionHallBoardVersion,
+    executionHallArrival, executionHallLastKeyEvent, executionHallClearedResultId, executionHallVisited, executionHallKeys,
+  };
+}
+
+function packBoard(progress: BoardProgress): Record<string, unknown> {
+  return JSON.parse(JSON.stringify(progress, (_, value) => value instanceof Set ? { setValues: [...value] } : value));
+}
+function unpackBoard(board: Record<string, unknown>): BoardProgress {
+  return JSON.parse(JSON.stringify(board), (_, value) => Array.isArray(value?.setValues) ? new Set(value.setValues) : value);
+}
+
+export function rebuildOpeningProgress(events: BoardEvents) {
+  const clearedAreas = new Set<string>();
+  let collected = 0;
+  for (const {kind, payload} of events) {
+    if (kind === 'OPENING_AREA_CLEARED' && typeof payload.areaId === 'string') clearedAreas.add(payload.areaId);
+    if (kind === 'OPENING_BOARD_SUPPLY_FOUND' && payload.item === 'MEDICINE') collected += Number(payload.quantity);
+  }
+  return { board: packBoard(reduceBoard(events)), clearedAreas: [...clearedAreas], collected };
+}
+
+export function advanceOpeningProgress(s: NecromanceSave, event: BoardEvents[number]) {
+  const progress = s.openingProgress;
+  if (!progress) return;
+  const { kind, payload } = event;
+  if (!kind.startsWith('OPENING_') && !kind.startsWith('ROUTE_')) return;
+  progress.board = packBoard(reduceBoard([event], unpackBoard(progress.board)));
+  if (kind === 'OPENING_AREA_CLEARED' && typeof payload.areaId === 'string' && !progress.clearedAreas.includes(payload.areaId)) {
+    progress.clearedAreas.push(payload.areaId);
+  }
+  const contact = s.world?.contact;
+  if (contact && kind === 'OPENING_BOARD_SUPPLY_FOUND' && payload.item === 'MEDICINE') {
+    contact.collected = (contact.collected ?? 0) + Number(payload.quantity);
+  }
+}
+
+function openingBoardHistory(s: NecromanceSave) {
+  const {
+    activeArea, sortie, path, definitionAreas, boardVersion,
+    seenStage4Board, seenBoardMajor, seenBoardVersion, returned, visitedBarracks,
+    returnedFromBarracks, arrival, clues, visited, seen,
+    accepted, completed, sluiceSortie, sluicePath, sluiceCleared,
+    sluiceReturnedAfterClear, sluiceBoardVersion, sluiceArrival, sluiceVisited, guardhouseSortie,
+    guardhousePath, guardhouseCleared, guardhouseReturnedAfterClear, guardhouseBoardVersion, guardhouseArrival,
+    guardhouseVisited, bellTowerSortie, bellTowerPath, bellTowerCleared, bellTowerReturnedAfterClear,
+    bellTowerBoardVersion, bellTowerArrival, bellTowerLastClueEvent, bellTowerLastKeyEvent, bellTowerVisited,
+    bellTowerClues, bellTowerKeys, barracksSortie, barracksPath, barracksCleared,
+    barracksReturnedAfterClear, barracksBoardVersion, barracksArrival, barracksLastClueEvent, barracksVisited,
+    barracksClues, ossuarySortie, ossuaryPath, ossuaryCleared, ossuaryReturnedAfterClear,
+    ossuaryBoardVersion, ossuaryArrival, ossuaryLastClueEvent, ossuaryVisited, ossuaryClues,
+    executionHallSortie, executionHallPath, executionHallCleared, executionHallReturnedAfterClear, executionHallBoardVersion,
+    executionHallArrival, executionHallLastKeyEvent, executionHallClearedResultId, executionHallVisited, executionHallKeys,
+  } = s.openingProgress ? unpackBoard(s.openingProgress.board) : reduceBoard(s.events.outbox);
   return {
     activeArea, sortie, boardVersion, seenStage4Board, seenBoardMajor, seenBoardVersion, path, clues, seen, visited, arrival, returned, returnedFromBarracks, accepted, completed,
     sluice: { sortie: sluiceSortie, boardVersion: sluiceBoardVersion, path: sluicePath, visited: sluiceVisited, arrival: sluiceArrival, cleared: sluiceCleared, returnedAfterClear: sluiceReturnedAfterClear, clues: new Set<string>(), keys: new Set<string>(), lastClueEvent: undefined, lastKeyEvent: undefined },

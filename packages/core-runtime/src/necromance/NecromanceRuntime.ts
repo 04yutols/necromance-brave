@@ -13,7 +13,8 @@ import { observeRegionalOperation, regionalBodyEligible, resolveRegionalOperatio
 import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupplyContact, initializeNecromanceWorldFactions, resolveNecromanceWorldOperation, settleNecromanceWorld } from '../world/NecromanceWorldRuntime.js';
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
-import { hasOpeningRuntime, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard, getDefinitionRegionAreaStatus, hasReturnedAfterClearingDefinitionArea } from '../narrative/NecromanceOpeningRuntime.js';
+import { checkpointResults } from './NecromanceResults.js';
+import { hasOpeningRuntime, advanceOpeningProgress, rebuildOpeningProgress, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard, getDefinitionRegionAreaStatus, hasReturnedAfterClearingDefinitionArea } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
@@ -189,6 +190,7 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
   if (hasNecromanceWorld(save)) initializeNecromanceWorld(save);
   if (isNecromanceCampaignVersion(input.rulesetVersion)) initializeNecromanceCampaign(save);
   if (hasEquipmentStats(save, candidate)) initializeNecromanceEquipment(save, candidate);
+  initializeCheckpointSchema(save);
   return save;
 }
 export function actorStats18(s: NecromanceSave, id: string, candidate = openingBalanceCandidateFor(s)): NecromanceStats18 {
@@ -237,7 +239,7 @@ function validateCommand(c: Command) {
     OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_ENTER_AREA: ['areaId'], OPENING_BOARD_STEP: ['tileId'], OPENING_ACCEPT_REQUEST: ['requestId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
     PREPARE_FIRST_UNDEAD: ['individualId'], SET_OPENING_TACTIC_PRESET: ['individualId', 'preset'],
     SET_UNDEAD_TACTICS: ['individualId', 'rows'], SET_TACTIC_BIAS: ['bias'],
-    PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
+    CHECKPOINT: [], PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
     ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
     AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
     TACTICAL_ENCOUNTER: ['speciesId', 'rank', 'objective', 'hazard', 'enemyInitiative'], ACT_TACTICAL: ['abilityId', 'targetId', 'directive', 'policyChanges'], TRAIN: ['lessonId'], PREPARE_TACTICS: ['loadout', 'policies'],
@@ -289,7 +291,7 @@ function copyForCommand(state: NecromanceSave, producerId: string): NecromanceSa
   return {
     ...copy.body,
     events: { ...events, outbox },
-    receipts: { initial: structuredClone(receipts.initial), commands: receipts.commands.slice(), byProducer },
+    receipts: { ...receipts, initial: structuredClone(receipts.initial), commands: receipts.commands.slice(), byProducer },
   };
 }
 
@@ -308,6 +310,12 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
   if (ids.has(command.commandId)) fail('ID_CONFLICT');
   if (command.expectedRevision !== state.revision) fail('REVISION_CONFLICT');
   const s = copyForCommand(state, command.producerId), firstEvent = state.events.outbox.length;
+  if (command.operation.kind === 'CHECKPOINT') {
+    if (candidate || !canCheckpoint(state)) fail('CHECKPOINT_UNAVAILABLE');
+    const result = { commandId: command.commandId, revision: ++s.revision, eventIds: [] };
+    foldCheckpoint(state, s, command);
+    return { save: s, result };
+  }
   if (candidate) withOpeningBalanceCommand(s, candidate, () => resolveOperation(s, command));
   else resolveOperation(s, command);
   if (hasOpeningRuntime(s)) observeOpeningOperation(s, command);
@@ -315,7 +323,7 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
   if (s.regional) observeRegionalOperation(s, command);
   if (hasNecromanceCycleRewards(s.rules.rulesetVersion) && atBase(s) && !atBase(state)) {
     const restored = recoverParty(s);
-    if (restored.length) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
+    if (restored.length || s.openingProgress) emitNecromanceEvent(s, command, 'BASE_RECOVERED', { restored });
   }
   if (isNecromanceOpeningFlowVersion(s.rules.rulesetVersion) && atBase(s) && s.story?.results.NBO_RETURN) {
     connectCampaign(s, regionEditionForVersion(s.rules.rulesetVersion)?.edition.versions.campaign ?? (s.rules.rulesetVersion === NECROMANCE_OPENING_BOSS_BREAK_VERSION
@@ -356,10 +364,15 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
           ? NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION
           : campaignCycleVersionFor(s.rules.rulesetVersion)));
   }
+  initializeCheckpointSchema(s);
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
   s.revision++;
   const result = { commandId: command.commandId, revision: s.revision, eventIds: s.events.outbox.slice(firstEvent).map(e => e.eventId) };
+  if (s.openingUpgradeVersions && command.operation.kind === 'UPGRADE_EXECUTION' &&
+      !s.openingUpgradeVersions.includes(command.operation.rulesetVersion)) {
+    s.openingUpgradeVersions.push(command.operation.rulesetVersion);
+  }
   s.receipts.commands.push(structuredClone(command));
   const producer = s.receipts.byProducer[command.producerId] ??= { highWater: 0, entries: {} };
   producer.highWater = command.actionSeq; producer.entries[String(command.actionSeq)] = { digest: inputDigest, commandId: command.commandId, result };
@@ -372,6 +385,7 @@ export function emitNecromanceEvent(s: NecromanceSave, c: Command, kind: string,
   if (kind === 'BASE_RECOVERED') recoveryIndices.get(s.events.outbox)?.push(s.events.outbox.length);
   const seq = s.events.nextSeq++;
   s.events.outbox.push({ eventId: stableId('event', s.worldId, seq), seq, causeCommandId: c.commandId, kind, payload, encounterCount: s.combat?.count ?? null });
+  advanceOpeningProgress(s, s.events.outbox.at(-1)!);
 }
 function safe(s: NecromanceSave) { if (s.expedition.location !== 'SAFE' || s.combat && s.combat.phase !== 'SETTLED') fail('SAFE_POINT_REQUIRED'); }
 const atBase = (s: NecromanceSave) => s.expedition.siteId === 'B0' && !s.campaign?.active;
@@ -394,7 +408,7 @@ function recoverParty(s: NecromanceSave) {
   for (const ownerId of [s.identity.protagonistId, ...s.ownership.ownedIds.filter(id => s.actors.undeadById[id].dispersedExpeditionId === null)]) {
     const { maxHp, maxSp } = actorStats(s, ownerId);
     const before = s.inventory.resourcesByOwner[ownerId], after = { hp: maxHp, sp: maxSp };
-    if (before.hp !== after.hp || before.sp !== after.sp) restored.push({ ownerId, before, after });
+    if (before.hp !== after.hp || before.sp !== after.sp) restored.push(s.openingProgress ? { ownerId, before: { ...before }, after: { ...after } } : { ownerId, before, after });
     s.inventory.resourcesByOwner[ownerId] = after;
   }
   return restored;
@@ -950,4 +964,74 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
       emitNecromanceEvent(s, c, 'EQUIPMENT_DROPPED', { encounterId: b.encounterId, item: drop.item, autoDismantled: true, colGained: gain.col, remnantsGained: gain.remnants });
     }
   }
+}
+
+
+function initializeCheckpointSchema(s: NecromanceSave) {
+  if (!regionEditionForVersion(s.rules.rulesetVersion)?.edition.checkpoint) return;
+  s.schemaVersion = '1.7.0';
+  if (s.openingProgress) return;
+  const { board, clearedAreas, collected } = rebuildOpeningProgress(s.events.outbox);
+  s.openingProgress = { board, clearedAreas };
+  // Some early saves gained board capabilities via an intermediate upgrade.
+  s.openingUpgradeVersions = [...new Set(s.receipts.commands.flatMap(({ operation }) =>
+    operation.kind === 'UPGRADE_EXECUTION' ? [operation.rulesetVersion] : []))];
+  if (s.world?.contact) s.world.contact.collected = collected;
+  s.receipts.base = null;
+}
+
+export function canCheckpoint(s: NecromanceSave) {
+  return s.schemaVersion === '1.7.0' && regionEditionForVersion(s.rules.rulesetVersion)?.edition.checkpoint === true &&
+    !s.receipts.initial.purpose && atBase(s) && s.expedition.location === 'SAFE' &&
+    (!s.combat || s.combat.phase === 'SETTLED') && !s.presentation?.narrative?.cursor &&
+    !s.ownership.opportunities.some(o => o.choice === null) &&
+    s.events.outbox.some(e => e.kind === 'BASE_RECOVERED');
+}
+
+function foldCheckpoint(before: NecromanceSave, s: NecromanceSave, command: Command) {
+  const results = checkpointResults(before);
+  results.journeys = results.journeys.slice(-1);
+  s.lastResults = JSON.parse(JSON.stringify(results));
+  const { events, receipts, ...body } = s;
+  const previous = receipts.base;
+  const highWater = Object.fromEntries(Object.entries(receipts.byProducer).map(([id, p]) => [id, p.highWater]));
+  highWater[command.producerId] = command.actionSeq;
+  receipts.byProducer = emptyProducers(highWater);
+  const state = JSON.parse(strictJson(body));
+  const metadata = {
+    epoch: (previous?.epoch ?? 0) + 1, revision: s.revision,
+    foldedCommands: (previous?.foldedCommands ?? 0) + receipts.commands.length + 1,
+    foldedEvents: events.nextSeq - 1, highWater, command: structuredClone(command),
+    stateDigest: digest(state), prevDigest: previous?.digest ?? digest(receipts.initial),
+  };
+  receipts.base = { ...metadata, state, digest: digest({ ...metadata, initial: receipts.initial }) };
+  receipts.commands = [];
+  events.outbox = [];
+}
+
+function emptyProducers(water: Record<string, number>) {
+  return Object.fromEntries(Object.entries(water).map(([id, highWater]) => [id, { highWater, entries: {} }]));
+}
+
+export function checkpointOrigin(save: NecromanceSave): NecromanceSave {
+  const { initial, base } = save.receipts;
+  if (!base) return createNecromanceGame(initial);
+  exact(base, ['epoch','revision','foldedCommands','foldedEvents','command','highWater','state','stateDigest','prevDigest','digest']);
+  const { state, digest: fingerprint, ...metadata } = base;
+  validateCommand(base.command);
+  for (const [producer, seq] of Object.entries(base.highWater)) { identifier(producer); integer(seq, 1); }
+  integer(base.epoch, 1); integer(base.foldedEvents, 1); integer(base.revision, 1);
+  if (initial.purpose || !/^[0-9a-f]{64}$/.test(base.prevDigest) ||
+      Object.values(base.highWater).reduce((n, seq) => n + seq, 0) !== base.revision ||
+      state.expedition.siteId !== 'B0' || state.expedition.location !== 'SAFE' || state.campaign?.active ||
+      state.presentation?.narrative?.cursor || state.combat && state.combat.phase !== 'SETTLED' ||
+      state.schemaVersion !== '1.7.0' || !state.openingProgress || !state.lastResults ||
+      !regionEditionForVersion(state.rules.rulesetVersion)?.edition.checkpoint ||
+      state.worldId !== initial.worldId || state.revision !== base.revision || base.foldedCommands !== base.revision ||
+      base.command.operation.kind !== 'CHECKPOINT' || base.command.expectedRevision !== base.revision - 1 ||
+      base.highWater[base.command.producerId] !== base.command.actionSeq ||
+      (base.epoch === 1 && base.prevDigest !== digest(initial)) ||
+      base.stateDigest !== digest(state) || fingerprint !== digest({ ...metadata, initial })) fail('SAVE_REPLAY_MISMATCH');
+  return { ...structuredClone(state), events: { nextSeq: base.foldedEvents + 1, outbox: [] },
+    receipts: { initial, base, commands: [], byProducer: emptyProducers(base.highWater) } };
 }

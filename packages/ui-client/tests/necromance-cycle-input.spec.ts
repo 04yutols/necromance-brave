@@ -2,7 +2,8 @@ import { openFacility } from './cycle-test-driver.js';
 import {test,expect} from '@playwright/test';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
-import {decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
+import { openingCommand } from '../src/necromance/OpeningChoices.js';
+import {applyNecromanceCommand,decodeNecromanceSave,NECROMANCE_DATABASE} from '@necromance/core-runtime';
 
 async function stored(page:Page){
   const raw=await page.evaluate(database=>new Promise<string>((resolve,reject)=>{
@@ -12,9 +13,28 @@ async function stored(page:Page){
   }),NECROMANCE_DATABASE);
   return decodeNecromanceSave(raw);
 }
+async function expectCheckpointedReturn(page:Page, before:Awaited<ReturnType<typeof stored>>){
+  // RETURN and CHECKPOINT are separate durable writes. Wait for the second one.
+  const epoch=(before.receipts.base?.epoch ?? 0)+1;
+  await expect.poll(async()=>(await stored(page)).receipts.base?.epoch).toBe(epoch);
+  const saved=await stored(page);
+  expect(saved.revision).toBe(before.revision+2);
+  expect(saved.receipts.base).toMatchObject({
+    epoch, revision:saved.revision, command:{operation:{kind:'CHECKPOINT'},expectedRevision:before.revision+1}
+  });
+  expect(saved.receipts.commands).toEqual([]);
+  expect(saved.events.outbox).toEqual([]);
+  expect(saved.expedition).toMatchObject({siteId:'B0',location:'SAFE'});
+
+  // Replay the precise action and recovery that are no longer in the saved history.
+  const returned=applyNecromanceCommand(before,openingCommand(before,{kind:'RETURN'})).save;
+  expect(returned.events.outbox.slice(before.events.outbox.length).filter(e=>e.kind==='BASE_RECOVERED')).toHaveLength(1);
+  expect(saved).toEqual(applyNecromanceCommand(returned,saved.receipts.base!.command).save);
+  return saved;
+}
 async function begin(page:Page,width:number,height:number){
   await page.setViewportSize({width,height});
-  await page.addInitScript(()=>{const random=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function<T extends ArrayBufferView|null>(a:T):T{
+  await page.addInitScript(()=>{const random=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function<T extends ArrayBufferView>(a:T):T{
     if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return random(a);
   };});
   await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();
@@ -42,6 +62,7 @@ async function route(page:Page,id:string,key?:'Enter'|'Space'){
   if(id === 'return'){
     expect(await stored(page)).toEqual(before);
     await activate(page.locator('[data-confirm-route="return"]'));
+    return expectCheckpointedReturn(page,before);
   }
   await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);
   return stored(page);
@@ -65,9 +86,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     await route(page,'D1_ENTRY','Space');
     await expect(page.getByRole('button',{name:'拠点へ帰還する',exact:true})).toHaveCount(1);
     const returned=await route(page,'return');
-    expect(returned.expedition.siteId).toBe('B0');expect(returned.expedition.location).toBe('SAFE');
     expect(returned.combat).toBeNull();
-    expect(returned.receipts.commands.at(-1)!.operation).toEqual({kind:'RETURN'});
     await proof(page,info,{blankAndHoldDidNotAdvance:true,keyboard:['Enter','Space']});
   });
   test(`battle primary consumes one hero action and resumes automatically at ${width}`,async({page},info)=>{
@@ -91,8 +110,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect((await stored(page)).revision).toBe(field.revision);
     const back=page.locator('.nb-frame-footer [data-primary-action="primary-return-home"]');
     await expect(back).toBeVisible();await back.click();
-    await expect.poll(async()=>(await stored(page)).expedition.siteId).toBe('B0');
-    expect((await stored(page)).receipts.commands.at(-1)!.operation.kind).toBe('RETURN');
+    await expectCheckpointedReturn(page,field);
     await page.locator('nav [data-tab="explore"]').click();await route(page,'D1_ENTRY');await route(page,'board-wolf');
     const before=await stored(page);await page.locator('[data-command="NRA_HERO_ATTACK"]').click();
     await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);
@@ -105,11 +123,10 @@ for(const [width,height] of [[320,568],[390,844]]){
     const inField=await stored(page),heroId=inField.identity.protagonistId;
     await page.locator('nav [data-tab="home"]').click();
     await page.locator('.nb-frame-footer [data-primary-action="primary-return-home"]').click();
-    await expect.poll(async()=>(await stored(page)).expedition.siteId).toBe('B0');
+    const arrived=await expectCheckpointedReturn(page,inField);
     await openFacility(page, 'recovery');
-    const arrived=await stored(page),hp=arrived.inventory.resourcesByOwner[heroId].hp;
+    const hp=arrived.inventory.resourcesByOwner[heroId].hp;
     expect(hp).toBeGreaterThan(inField.inventory.resourcesByOwner[heroId].hp);
-    expect(arrived.events.outbox.slice(inField.events.outbox.length).some(event=>event.kind==='BASE_RECOVERED')).toBe(true);
     const hpDisplay=page.locator('[data-screen="prep"] [data-recovery-actor="hero"] .nc-recovery-vitals');
     await expect(hpDisplay).toHaveText(new RegExp('^HP '+hp+' / '));
     await expect(hpDisplay).toBeInViewport();
@@ -121,7 +138,10 @@ for(const [width,height] of [[320,568],[390,844]]){
     expect((await stored(page)).inventory.resourcesByOwner[heroId].hp).toBe(hp);
     await page.locator('.nb-frame-footer [data-primary-action="primary-recover"]').click();
     await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(arrived.revision);
-    const confirmed=await stored(page);expect(confirmed.receipts.commands.at(-1)!.operation.kind).toBe('RECOVER');
+    const confirmed=await stored(page);
+    expect(confirmed.revision).toBe(arrived.revision+1);
+    expect(confirmed.receipts.base?.digest).toBe(arrived.receipts.base!.digest);
+    expect(confirmed.receipts.commands).toMatchObject([{operation:{kind:'RECOVER'}}]);
     expect(confirmed.inventory.resourcesByOwner[heroId].hp).toBe(hp);
     await proof(page,info,{fieldRevision:field.revision,fieldHp:inField.inventory.resourcesByOwner[heroId].hp,arrivalHp:hp});
   });

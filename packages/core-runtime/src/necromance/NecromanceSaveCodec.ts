@@ -1,6 +1,7 @@
+import { rememberResultsOrigin } from './NecromanceResults.js';
 import type { OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
 import { canonicalJson } from '@necromance/cardinal-engine';
-import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
+import { checkpointOrigin, createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
 import type { NecromanceSave } from './NecromanceState.js';
 import { strictJson, exact, fail } from './NecromanceValidation.js';
 
@@ -14,25 +15,34 @@ function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: Necr
   const json = strictJson(value);
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail('INVALID_SHAPE');
   const schema = (value as Record<string, unknown>).schemaVersion;
-  exact(value, ['kind', 'schemaVersion', 'rules', 'worldId', 'revision', 'identity', 'actors', 'ownership', 'inventory', 'progression', 'expedition', 'combat', 'events', 'receipts', ...(['1.1.0', '1.2.0', '1.3.0', '1.4.0', '1.6.0'].includes(schema as string) ? ['story', 'knowledge', 'presentation'] : []), ...(['1.3.0', '1.4.0', '1.6.0'].includes(schema as string) ? ['world'] : []), ...(schema === '1.5.0' ? ['regional'] : []), ...(schema === '1.6.0' ? ['campaign'] : [])]);
-  if (value.kind !== 'NECROMANCE' || !['1.0.0', '1.1.0', '1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.6.0'].includes(value.schemaVersion as string)) fail('UNSUPPORTED_SAVE');
+  exact(value, ['kind', 'schemaVersion', 'rules', 'worldId', 'revision', 'identity', 'actors', 'ownership', 'inventory', 'progression', 'expedition', 'combat', 'events', 'receipts', ...(['1.1.0', '1.2.0', '1.3.0', '1.4.0', '1.6.0', '1.7.0'].includes(schema as string) ? ['story', 'knowledge', 'presentation'] : []), ...(['1.3.0', '1.4.0', '1.6.0', '1.7.0'].includes(schema as string) ? ['world'] : []), ...(schema === '1.5.0' ? ['regional'] : []), ...(schema === '1.7.0' ? ['openingProgress', 'openingUpgradeVersions', ...('lastResults' in value ? ['lastResults'] : [])] : []), ...(schema === '1.6.0' || schema === '1.7.0' && 'campaign' in value ? ['campaign'] : [])]);
+  if (value.kind !== 'NECROMANCE' || !['1.0.0', '1.1.0', '1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0'].includes(value.schemaVersion as string)) fail('UNSUPPORTED_SAVE');
   const candidate = value as unknown as NecromanceSave;
-  exact(candidate.receipts, ['initial', 'commands', 'byProducer']);
+  exact(candidate.receipts, ['initial', 'commands', 'byProducer', ...(schema === '1.7.0' ? ['base'] : [])]);
   if (!Array.isArray(candidate.receipts.commands)) fail('INVALID_HISTORY');
   const commands = candidate.receipts.commands;
+  const base = candidate.receipts.base;
+  if (base && (context || prefixes || priorContext)) fail('CHECKPOINT_UNAVAILABLE');
   const prefix = prefixes?.find(save => save.receipts.commands.length <= commands.length &&
     canonicalJson(save.receipts.initial) === canonicalJson(candidate.receipts.initial) &&
     canonicalJson(save.receipts.commands) === canonicalJson(commands.slice(0, save.receipts.commands.length)));
-  let replay = prefix ?? createNecromanceGame(candidate.receipts.initial, priorContext ?? context);
+  let replay = base ? checkpointOrigin(candidate) : prefix ?? createNecromanceGame(candidate.receipts.initial, priorContext ?? context);
   // Legacy runs resumed from plain JSON after preparing tactics can have
   // detached recovery records. Keep only replay-derived snapshots at those
   // boundaries. Never copy a payload or a resource value from the input.
   const detached = new Map<number, NecromanceSave['events']['outbox'][number]>();
   let recovery = -1;
+  let departure: NecromanceSave | undefined, lastBattleDeparture: NecromanceSave | undefined;
   for (let i = replay.receipts.commands.length; i < commands.length; i++) {
+    if (commands[i]?.operation?.kind === 'CHECKPOINT') fail('INVALID_HISTORY');
+    const before = replay;
     const first = replay.events.outbox.length;
     replay = applyNecromanceCommand(replay, commands[i], i < fromCommand ? priorContext : context).save;
+    if (base) continue;
+    if (before.expedition.siteId === 'B0' && !before.campaign?.active &&
+        (replay.expedition.siteId !== 'B0' || replay.campaign?.active)) departure = before;
     for (let j = first; j < replay.events.outbox.length; j++) {
+      if (replay.events.outbox[j].kind === 'COMBAT_SETTLED') lastBattleDeparture = departure;
       if (replay.events.outbox[j].kind === 'BASE_RECOVERED') recovery = j;
     }
     if (recovery >= 0 && commands[i].operation.kind === 'PREPARE_TACTICS' &&
@@ -50,6 +60,9 @@ function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: Necr
     }
   }
   if (canonicalJson(replay) !== json) fail('SAVE_REPLAY_MISMATCH');
+  if (!base && !context && !prefixes && !candidate.receipts.initial.purpose && departure) {
+    rememberResultsOrigin(replay, lastBattleDeparture ?? departure);
+  }
   return { replay, json };
 }
 

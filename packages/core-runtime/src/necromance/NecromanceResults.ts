@@ -12,7 +12,7 @@ import {
   openingBoardRequests,
 } from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
-import {createNecromanceGame,applyNecromanceCommand,actorStats,necromanceDeploymentLimit} from './NecromanceRuntime.js';
+import {checkpointOrigin,applyNecromanceCommand,actorStats,necromanceDeploymentLimit} from './NecromanceRuntime.js';
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
 import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
 import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
@@ -87,18 +87,35 @@ const areaInfo=(s:NecromanceSave):{id:string;label:string}=>{
 const medicine=(s:NecromanceSave)=>s.world?projectNecromanceWorld(s).contact?.medicine??0:0;
 const atBase=(s:NecromanceSave)=>s.expedition.siteId==='B0'&&!s.campaign?.active;
 
-/** Rebuilds from the same canonical replay as the save codec. No persisted fields or grants. */
+// During first migration reuse the verified prefix before the last battle's
+// sortie. Upgrade commands append to the same immutable command objects.
+const verifiedOrigins = new WeakMap<Command, NecromanceSave>();
+export function rememberResultsOrigin(save: NecromanceSave, origin: NecromanceSave) {
+  verifiedOrigins.set(save.receipts.commands.at(-1)!, origin);
+}
+export function checkpointResults(save: NecromanceSave) {
+  const projector = new NecromanceResultsProjector();
+  if (!save.receipts.base) {
+    for (let i = save.receipts.commands.length - 1; i >= 0; i--) {
+      const origin = verifiedOrigins.get(save.receipts.commands[i]);
+      if (origin) return projector.read(save, origin);
+    }
+  }
+  return projector.read(save);
+}
+
 export class NecromanceResultsProjector {
   private state?:NecromanceSave;
   private data:NecromanceResults={scope:'COMMITTED_HISTORY_PROJECTION_NOT_REWARD',journeys:[],lastBattle:null};
   private startingResources:Record<string,Resource>={};
 
-  read(save:NecromanceSave):NecromanceResults {
+  read(save:NecromanceSave, origin?:NecromanceSave):NecromanceResults {
     if(this.state!==save){
       this.data={scope:'COMMITTED_HISTORY_PROJECTION_NOT_REWARD',journeys:[],lastBattle:null};
       this.startingResources={};
-      let before=createNecromanceGame(save.receipts.initial);
-      for(const command of save.receipts.commands){
+      let before=origin ?? checkpointOrigin(save);
+      if(before.lastResults)this.data=structuredClone(before.lastResults);
+      for(const command of save.receipts.commands.slice(before.receipts.commands.length)){
         const after=applyNecromanceCommand(before,command).save;
         this.append(before,after,command);before=after;
       }
@@ -174,7 +191,7 @@ export class NecromanceResultsProjector {
         journey.bossDefeated = true;
         const clearedAreaId = typeof event.payload.areaId === 'string' ? event.payload.areaId : undefined;
         if (clearedAreaId) journey.areaId = clearedAreaId;
-        if (!before.events.outbox.some(e => e.kind === 'OPENING_AREA_CLEARED' && e.payload.areaId === event.payload.areaId)) {
+        if (!(before.openingProgress?.clearedAreas.includes(String(event.payload.areaId)) ?? before.events.outbox.some(e => e.kind === 'OPENING_AREA_CLEARED' && e.payload.areaId === event.payload.areaId))) {
           journey.areaFirstClear = true;
         }
       } else if (event.kind === 'REGION_CLEARED') {

@@ -5,6 +5,7 @@ export const regionBossBpsFields = ['bossHpBps', 'bossAttackBps', 'bossDefBps'] 
 type Edition = {
   readonly regionId: string;
   readonly areaIds: readonly string[];
+  readonly checkpoint?: boolean;
   readonly openingPreparation?: boolean;
   readonly openingClueGate?: boolean;
   readonly openingShell?: { readonly encounterIds: readonly string[]; readonly closedReductionBps: number };
