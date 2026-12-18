@@ -791,9 +791,12 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const omenOrder = landing >= 0 && visibleIntent
     ? `<span data-omen-order>大技は${landing === 0 ? '次' : `${landing}手後`}・対象 ${esc(name(visibleIntent.targetId))}</span>`
     : '';
+  // While the skill list is open each row already carries its forecast; adding the
+  // timeline forecast on hover would grow this section and shift the rows under
+  // the pointer, so a tap at 320px lands in the gap between rows.
   const timeline = `<section class="nb-order" aria-label="手番の列"${isPreview && previewSkillId ? ` data-preview-skill="${esc(previewSkillId)}"` : ''}>
     <div class="nb-order-head"><span class="nb-order-label">${isPreview ? '手番の予告' : '行動順'}</span><small class="nb-order-note">${omenOrder || undeadForecast || '左から順に行動'}</small></div><ol>${orderHtml}</ol>${omenOrder ? undeadForecast : ''}
-    ${actionForecast ? `<p class="nc-omen-forecast" data-omen-forecast role="status">${esc(actionForecast)}</p>` : ''}</section>`;
+    ${actionForecast && !(field === 'skills' && !skillTargetStep) ? `<p class="nc-omen-forecast" data-omen-forecast role="status">${esc(actionForecast)}</p>` : ''}</section>`;
   const scene = openingScene(save);
   const boss = battle.definition.rank === 'ELITE' || Boolean(battle.storyActor);
   const battleBg = resolveBattleBackgroundForSave(save);
