@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_FP04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "参道の番兵",
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_04-1.0.0",
+  "recommendedLevel": 26,
+  "requires": {
+    "afterAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_03"
+  },
+  "entryFrom": "stopped_funeral_procession_area_04_stop_09",
+  "tileId": "stopped_funeral_procession_area_04_request",
+  "tile": {
+    "label": "輿の下",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_FP04_QUEST_ELITE",
+    "label": "参道の番兵",
+    "level": 26,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_SHELL",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 160,
+  "brief": "参道の番兵を討伐する。",
+  "objectiveText": "弛んだ結び目から輿の下へ進み、参道の番兵を討伐する。",
+  "completionText": "参道の番兵を討伐した。"
+}

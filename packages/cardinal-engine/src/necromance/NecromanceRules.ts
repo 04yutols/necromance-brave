@@ -59,6 +59,11 @@ const heroSkillsLv10To13 = [
   action('NRA_TRIUMPH_ORDER', 'NECROMANCY', 'SUPPORT', 16, 18, 15000, 'DEPLOYED_UNDEAD'),
 ];
 
+const funeralSkills = [
+  action('NRA_FUNERAL_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 16000, 'DEPLOYED_UNDEAD'),
+  action('NRA_EMBER_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 15500),
+];
+
 const heroSkillsLv17To20 = [
   action('NRA_FOUNDRY_WEDGE', 'NECROMANCY', 'BIND', 17, 18, 13500),
   action('NRA_FOUNDRY_AEGIS', 'HERO', 'GUARD', 16, 18, 8500, 'ALLY'),
@@ -86,11 +91,12 @@ const derive = (level: number, gains: GrowthStats): NecromanceStats => {
 
 export class NecromanceRules {
   static readonly version = NECROMANCE_FOUNDATION_VERSION;
-  static snapshot(includeHeroSkillsLv10To13 = false, includeHeroSkillsLv17To20 = false) {
+  static snapshot(includeHeroSkillsLv10To13 = false, includeHeroSkillsLv17To20 = false, includeFuneral = false) {
     return structuredClone({
       foundationVersion: this.version, tuning, species,
       abilities: [...abilities,
         ...(includeHeroSkillsLv10To13 ? heroSkillsLv10To13 : []),
+        ...(includeFuneral ? funeralSkills : []),
         ...(includeHeroSkillsLv17To20 ? heroSkillsLv17To20 : []),
       ],
     });
@@ -102,7 +108,7 @@ export class NecromanceRules {
     return { ...structuredClone(found), skeletonDefinition: structuredClone(skeleton) };
   }
   static ability(id: string): NecromanceAbility {
-    const found = abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
+    const found = abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? funeralSkills.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
     if (!found) necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Unknown foundation ability');
     return structuredClone(found);
   }

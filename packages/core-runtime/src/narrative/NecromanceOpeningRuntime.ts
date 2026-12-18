@@ -1493,6 +1493,7 @@ type StandardAreaRules = {
   entryTileId: string;
   exitTileId: string;
   bossTileId: string;
+  depthDoor?: string;
   requiredClues?: number;
   clueLabels?: Readonly<Record<string, string>>;
   keyLabels?: Readonly<Record<string, string>>;
@@ -1739,7 +1740,7 @@ function standardAreaBoardNext(
   heldClues: ReadonlySet<string>,
   tileMap: StandardAreaTileMap = rules.tiles,
 ): string[] {
-  if (id === rules.bossTileId && bossDefeated) return [rules.exitTileId];
+  if (id === rules.bossTileId && bossDefeated) return [rules.exitTileId, ...(rules.depthDoor ? [rules.depthDoor] : [])];
   return (tileMap[id]?.next ?? []).filter(nextId => isStandardTileUnlocked(tileMap[nextId], heldKeys, heldClues));
 }
 const standardAreaKind = (rules: StandardAreaRules, id: string, event: OpeningDistrictEvent | undefined): OpeningBoardEventKind =>
@@ -1905,6 +1906,7 @@ function definitionAreaToStandardRules(
   area: AreaDefinition,
   rulesetVersion?: string,
   boardVersion: string = area.boardVersion,
+  cleared = false,
 ): StandardAreaRules {
   const tilesMap: Record<string, StandardAreaTile> = {};
   const eventsMap: Record<string, OpeningDistrictEvent> = {};
@@ -1936,6 +1938,17 @@ function definitionAreaToStandardRules(
       }
     }
   }
+  // The door is available after the first victory and on subsequent sorties.
+  const door = area.depthBoss;
+  if (door && cleared) {
+    const encounter = area.encounters.find(item => item.id === door.encounterId)!;
+    const entry = tilesMap[area.entryTileId];
+    const boss = tilesMap[area.bossTileId];
+    tilesMap[door.tileId] = { label: encounter.label, siteId: entry.siteId, row: boss.row, x: 90, next: [area.exitTileId] };
+    eventsMap[door.tileId] = { kind: 'BATTLE', encounterId: door.encounterId } as OpeningDistrictEvent;
+    entry.next = [...entry.next, door.tileId];
+    boss.next = [...boss.next, door.tileId];
+  }
   for (const supply of area.supplies ?? []) {
     suppliesMap[supply.tileId] = { item: supply.item, quantity: supply.quantity };
   }
@@ -1959,6 +1972,7 @@ function definitionAreaToStandardRules(
     entryTileId: area.entryTileId,
     exitTileId: area.exitTileId,
     bossTileId: area.bossTileId,
+    depthDoor: cleared ? door?.tileId : undefined,
     ...(area.requiredClues !== undefined ? { requiredClues: area.requiredClues } : {}),
     ...(area.clueLabels ? { clueLabels: area.clueLabels } : {}),
     ...(area.keyLabels ? { keyLabels: area.keyLabels } : {}),
@@ -2199,7 +2213,7 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     const boardVersion = areaHistory?.boardVersion ?? found.area.boardVersion;
     enterStandardAreaTile(
       s, c, beginEncounter, tileId,
-      definitionAreaToStandardRules(found.area, s.rules.rulesetVersion, boardVersion), boardVersion, areaHistory?.path ?? [],
+      definitionAreaToStandardRules(found.area, s.rules.rulesetVersion, boardVersion, areaHistory?.cleared), boardVersion, areaHistory?.path ?? [],
       areaHistory?.keys ?? new Set<string>(), areaHistory?.clues ?? new Set<string>(),
       hasDefinitionRegionCapability(s, found.region.regionId), false,
       history,
@@ -2367,7 +2381,7 @@ function projectStandardAreaBoard(
       const requestKind = requestTileKindFor(id, s.rules.rulesetVersion);
       const pickupItem = (explored || requestKind === 'TREASURE') ? rules.supplies[id]?.item : undefined;
       const locked = !isStandardTileUnlocked(tile, heldKeys, heldClues);
-      const tileNext = id === rules.bossTileId && bossDefeated ? [rules.exitTileId] : [...tile.next];
+      const tileNext = id === rules.bossTileId && bossDefeated ? standardAreaBoardNext(rules, id, true, heldKeys, heldClues, allTiles) : [...tile.next];
       const adjustedX = hasRow4Request && id === 'sluice_valve_room' ? 18 : hasRow4Request && id === 'sluice_cabinet' ? 82 : tile.x;
       return {
         id, label: tile.label, row: tile.row, x: adjustedX, compact: false,
@@ -2414,7 +2428,7 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
     const boardVersion = areaHistory?.boardVersion ?? found.area.boardVersion;
     return projectStandardAreaBoard(
       s,
-      definitionAreaToStandardRules(found.area, s.rules.rulesetVersion, boardVersion),
+      definitionAreaToStandardRules(found.area, s.rules.rulesetVersion, boardVersion, areaHistory?.cleared),
       boardVersion,
       areaHistory ?? {
         sortie: 0, path: [], visited: new Set<string>(), arrival: undefined, cleared: false,
@@ -2771,6 +2785,13 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
     default: return false;
   }
 }
+export function depthBossBindingChance(s: NecromanceSave, encounterId: string) {
+  const id = s.story?.encounters[encounterId]?.definitionId;
+  if (!id) return undefined;
+  const door = getRegisteredDefinitionEncounter(id, s.rules.rulesetVersion)?.area.depthBoss;
+  return door?.encounterId === id ? door.bindingChanceBps : undefined;
+}
+
 export function openingBodyEligible(s: NecromanceSave) {
   const encounter = s.story!.encounters[s.combat!.encounterId]; if (!encounter) return fail('UNQUALIFIED_OPENING_ENCOUNTER');
   const definition = isLegacyPreMonsterVarietySave(s)
@@ -2902,6 +2923,6 @@ export function getNecromanceOpeningProgress(s: NecromanceSave) {
     complete: known(s, 'NBO_FIRST_LOOP_RETURNED'), narrativePackageAvailable: s.rules.rulesetVersion === NECROMANCE_NARRATIVE_VERSION || isNecromanceWorldVersion(s.rules.rulesetVersion), stateChanged: false,
     canBegin: available && location.id === 'B0' && !known(s, 'NBO_PURPOSE') && !unitedFlow,
     moves, investigations, encounters, pendingAcquisitions: pending.map(o => ({ opportunityId: o.opportunityId, choices: [...choices],
-      ...(bindingChance === null ? {} : { bindingChanceBps: bindingChance }) })),
+      ...(bindingChance === null ? {} : { bindingChanceBps: depthBossBindingChance(s, o.encounterId) ?? bindingChance }) })),
     knownResults: Object.values(s.story!.results).map(r => ({ eventId: r.definitionId, resultId: r.resultId, acknowledged: s.presentation!.acknowledgedResultIds.includes(r.resultId) })) };
 }

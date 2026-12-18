@@ -421,3 +421,27 @@ test('new save primary flow, all 7 screens interaction, and state coverage at 39
   expect(errors).toEqual([]);
   await writeFile(info.outputPath('stage2-report.json'), JSON.stringify({ passed: true, errors }, null, 2) + '\n');
 });
+
+test('funeral procession map, descent and skill art follow the active edition and victory', () => {
+  for (const [rulesetVersion, enabled] of [['NB-EQUIPMENT-1.31.0', false], ['NB-EQUIPMENT-1.33.0', true]] as const) {
+    const save = createNecromanceGame({ worldId: 'FUNERAL_UI', seed: 42, rulesetVersion });
+    save.progression.hero.level = enabled ? 29 : 22;
+    const training = openingView(save, 'prep', { prepCategory: 'training' }, '').html;
+    for (const [id, label] of [['NRA_FUNERAL_ORDER', '葬列の号令'], ['NRA_EMBER_WEDGE', '送り火の楔']]) {
+      expect(training.includes(label)).toBe(enabled);
+      expect(training.includes(`data-skill-icon="${id}"`)).toBe(enabled);
+    }
+    const world = () => openingView(save, 'explore', {}, '').html;
+    expect(world().includes('止まった葬列')).toBe(enabled);
+    expect(world()).not.toContain('深度2へ降りる');
+    save.story!.encounters.gate = {
+      definitionId: 'ENC_FP_DEPTH_1_GATEKEEPER', instanceId: 'gate', scope: 'REPEATABLE_EXPLORATION',
+      ownerId: save.identity.protagonistId, occurrence: 1, siteId: 'D1_ENTRY', outcome: 'VICTORY',
+      resultId: 'gate-victory', opportunityId: null,
+    };
+    expect(world().includes('深度2へ降りる')).toBe(enabled);
+    const below = openingView(save, 'explore', { mapDepth: '2' }, '').html;
+    expect(below.includes('底なしの井戸町')).toBe(enabled);
+    expect(below.includes('深度1へ戻る')).toBe(enabled);
+  }
+});

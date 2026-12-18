@@ -1,0 +1,404 @@
+{
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+  "label": "弔いの鐘塔",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "stopped_funeral_procession_area_03_entry",
+  "exitTileId": "stopped_funeral_procession_area_03_exit",
+  "bossTileId": "stopped_funeral_procession_area_03_boss",
+  "tiles": [
+    {
+      "id": "stopped_funeral_procession_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_01",
+      "label": "鐘楼の下",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_02",
+        "stopped_funeral_procession_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "音は一つ。余韻だけが何度も戻ってくる。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_02",
+      "label": "閉じた窓",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "窓枠の雪が鐘のたびに落ちる。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_03",
+      "label": "鐘綱の籠",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "stopped_funeral_procession_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "鐘綱の籠から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_04",
+      "label": "綱を引く骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP03_SKELETON"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_05",
+      "label": "鐘の間隔",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_06",
+        "stopped_funeral_procession_area_03_stop_09"
+      ],
+      "grantsClue": "FP03_DRILL_BOARD",
+      "event": {
+        "kind": "RECORD",
+        "label": "三つ目の音だけが遅れる。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_06",
+      "label": "撞き手の薬棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_07",
+        "stopped_funeral_procession_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "撞き手の薬棚から携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_07",
+      "label": "梁の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "stopped_funeral_procession_area_03_exit",
+        "stopped_funeral_procession_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "風を避けて傷を手当てした。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_08",
+      "label": "塔を巡る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP03_WOLF"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_09",
+      "label": "階段の鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_10",
+        "stopped_funeral_procession_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP03_ARMOR"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_10",
+      "label": "音を追う骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP03_SKELETON"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_stop_11",
+      "label": "欠けた鐘",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_03_boss",
+        "stopped_funeral_procession_area_03_exit"
+      ],
+      "grantsClue": "FP03_FORMATION_MARKER",
+      "event": {
+        "kind": "RECORD",
+        "label": "鐘の縁の欠けた所にだけ、撞き木が当たらない。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_boss",
+      "label": "鐘を撞き続ける弔い手",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "stopped_funeral_procession_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_03_BOSS"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_03_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_FP03_SKELETON",
+      "label": "音を追う骸骨",
+      "level": 24,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP03_ARMOR",
+      "label": "階段の鎧",
+      "level": 24,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP03_WOLF",
+      "label": "塔を巡る魔狼",
+      "level": 24,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_03_BOSS",
+      "label": "鐘を撞き続ける弔い手",
+      "level": 25,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "弔鐘の轟き"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_03_BOSS",
+    "name": "鐘を撞き続ける弔い手",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "弔鐘の轟き"
+    }
+  },
+  "texts": {
+    "description": "音は一つ。余韻だけが何度も戻ってくる。",
+    "bossCleared": "鐘が止み、死霊たちはこちらの声に耳を澄ませた。",
+    "tileEvents": {
+      "stopped_funeral_procession_area_03_stop_01": "音は一つ。余韻だけが何度も戻ってくる。",
+      "stopped_funeral_procession_area_03_stop_02": "窓枠の雪が鐘のたびに落ちる。",
+      "stopped_funeral_procession_area_03_stop_03": "鐘綱の籠から研究残滓を回収した。",
+      "stopped_funeral_procession_area_03_stop_05": "三つ目の音だけが遅れる。",
+      "stopped_funeral_procession_area_03_stop_06": "撞き手の薬棚から携行薬を回収した。",
+      "stopped_funeral_procession_area_03_stop_07": "風を避けて傷を手当てした。",
+      "stopped_funeral_procession_area_03_stop_11": "鐘の縁の欠けた所にだけ、撞き木が当たらない。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_STOPPED_FUNERAL_PROCESSION_AREA_03",
+    "rewards": {
+      "ENC_FP03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 240,
+        "repeat": 240
+      },
+      "ENC_FP03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 203,
+        "repeat": 203
+      },
+      "ENC_FP03_WOLF": {
+        "kind": "ROUTE",
+        "first": 179,
+        "repeat": 179
+      },
+      "ENC_STOPPED_FUNERAL_PROCESSION_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 436,
+        "repeat": 299
+      }
+    },
+    "runs": [
+      [
+        "ENC_FP03_SKELETON"
+      ],
+      [
+        "ENC_FP03_SKELETON",
+        "ENC_FP03_ARMOR"
+      ],
+      [
+        "ENC_FP03_SKELETON",
+        "ENC_FP03_WOLF"
+      ],
+      [
+        "ENC_FP03_SKELETON",
+        "ENC_FP03_ARMOR"
+      ],
+      [
+        "ENC_FP03_SKELETON",
+        "ENC_FP03_WOLF",
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "FP03_DRILL_BOARD": "鐘の間隔",
+    "FP03_FORMATION_MARKER": "欠けた鐘"
+  },
+  "supplies": [
+    {
+      "tileId": "stopped_funeral_procession_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

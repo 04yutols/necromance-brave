@@ -24,7 +24,7 @@ import { canOpenTactics } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { autoWalkStopNotice, checkAutoWalkPostStep, checkAutoWalkPreStep, districtMedicineCount, isVisitedBoardTile, planDistrictAutoWalk } from './components/OpeningDistrictAutoWalk.js';
 import type { AutoWalkStopReason, DistrictAutoWalkView } from './components/OpeningDistrictAutoWalk.js';
-import { campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
+import { depthTwoUnlocked, campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel, worldPanelTitle } from './WorldPanel.js';
 import type { WorldPanelView } from './WorldPanel.js';
@@ -1515,6 +1515,12 @@ root.addEventListener('click', event => {
       return;
     }
     if (tab === 'explore') {
+      if (target.dataset.mapDepth && depthTwoUnlocked(save)) {
+        values.mapDepth = target.dataset.mapDepth;
+        delete values.mapRegion;
+        render(true);
+        return;
+      }
       const regionId = target.dataset.mapRegion ?? target.dataset.mapSummaryOpen;
       if (regionId || 'mapWorld' in target.dataset) {
         const region = departureRegions(save, allowLegacyCampaign).find(item => item.id === regionId);

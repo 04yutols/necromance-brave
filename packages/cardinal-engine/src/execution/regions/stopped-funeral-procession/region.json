@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_STOPPED_FUNERAL_PROCESSION",
+  "label": "止まった葬列",
+  "depth": 1,
+  "definitionVersion": "NB-REGION-STOPPED_FUNERAL_PROCESSION-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_UNCOOLING_FOUNDRY"
+  },
+  "clearAreaId": "STOPPED_FUNERAL_PROCESSION_AREA_07",
+  "levelBand": {
+    "entryLevel": 22,
+    "levelCap": 29
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+      "label": "葬列の先頭",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 22,
+      "targetLevel": 23,
+      "xpBudget": 2200,
+      "equipmentMaxPlusBonus": 1
+    },
+    {
+      "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_02",
+      "label": "棺の野",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+      "entryLevel": 23,
+      "targetLevel": 24,
+      "xpBudget": 2300,
+      "equipmentMaxPlusBonus": 1
+    },
+    {
+      "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+      "label": "弔いの鐘塔",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_02",
+      "entryLevel": 24,
+      "targetLevel": 25,
+      "xpBudget": 2400,
+      "equipmentMaxPlusBonus": 1
+    },
+    {
+      "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_04",
+      "label": "輿の墓所",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+      "entryLevel": 25,
+      "targetLevel": 26,
+      "xpBudget": 2500,
+      "equipmentMaxPlusBonus": 2
+    },
+    {
+      "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+      "label": "旗の回廊",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_04",
+      "entryLevel": 26,
+      "targetLevel": 27,
+      "xpBudget": 2600,
+      "equipmentMaxPlusBonus": 2
+    },
+    {
+      "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+      "label": "降下路の入口",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+      "entryLevel": 27,
+      "targetLevel": 28,
+      "xpBudget": 2700,
+      "equipmentMaxPlusBonus": 2
+    },
+    {
+      "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_07",
+      "label": "葬列の心臓",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+      "entryLevel": 28,
+      "targetLevel": 29,
+      "xpBudget": 2800,
+      "equipmentMaxPlusBonus": 2
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.73,
+      "y": 0.82
+    },
+    "areaPins": {
+      "STOPPED_FUNERAL_PROCESSION_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "STOPPED_FUNERAL_PROCESSION_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "STOPPED_FUNERAL_PROCESSION_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "STOPPED_FUNERAL_PROCESSION_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "STOPPED_FUNERAL_PROCESSION_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "STOPPED_FUNERAL_PROCESSION_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "STOPPED_FUNERAL_PROCESSION_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+        "to": "STOPPED_FUNERAL_PROCESSION_AREA_02"
+      },
+      {
+        "from": "STOPPED_FUNERAL_PROCESSION_AREA_02",
+        "to": "STOPPED_FUNERAL_PROCESSION_AREA_03"
+      },
+      {
+        "from": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+        "to": "STOPPED_FUNERAL_PROCESSION_AREA_04"
+      },
+      {
+        "from": "STOPPED_FUNERAL_PROCESSION_AREA_04",
+        "to": "STOPPED_FUNERAL_PROCESSION_AREA_05"
+      },
+      {
+        "from": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+        "to": "STOPPED_FUNERAL_PROCESSION_AREA_06"
+      },
+      {
+        "from": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+        "to": "STOPPED_FUNERAL_PROCESSION_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "葬列が動き出し、底への扉が開いた。"
+}

@@ -5,6 +5,8 @@ type PinState = 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin';
 type Point = Readonly<{ x: number; y: number }>;
 type RegionArt = Readonly<{
   pin: Point;
+  skills?: Record<string, string>;
+  depthBoss?: { boss: AdoptedBattleEnvAsset; background: AdoptedBattleEnvAsset; fog: string };
   route?: Point & {
     readonly fromRegionId: string;
     readonly width: number;
@@ -25,6 +27,19 @@ type RegionArt = Readonly<{
 const regions: Readonly<Record<string, RegionArt>> = registeredArt;
 const areas = new Map(Object.values(regions).flatMap(region => Object.entries(region.areas)));
 const bossArt = new Map([...areas.values()].map(area => [area.boss.key, area.boss]));
+
+const depthBackgrounds = new Map<string, AdoptedBattleEnvAsset>();
+const skillIcons = new Map<string, string>();
+for (const region of Object.values(regions)) {
+  if (region.depthBoss) {
+    const { boss, background } = region.depthBoss;
+    bossArt.set(boss.key, boss);
+    depthBackgrounds.set(boss.key, background);
+  }
+  for (const [id, url] of Object.entries(region.skills ?? {})) skillIcons.set(id, url);
+}
+export const registeredSkillIcon = (id: string) => skillIcons.get(id);
+export const depthBackground = (id: string) => depthBackgrounds.get(id);
 
 export function registeredRegionArt(regionId: string): RegionArt | undefined {
   return Object.hasOwn(regions, regionId) ? regions[regionId] : undefined;

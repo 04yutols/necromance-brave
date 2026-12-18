@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_FP06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "鎖に絡む怨霊",
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_06-1.0.0",
+  "recommendedLevel": 28,
+  "requires": {
+    "afterAreaClear": "STOPPED_FUNERAL_PROCESSION_AREA_05"
+  },
+  "entryFrom": "stopped_funeral_procession_area_06_stop_13",
+  "tileId": "stopped_funeral_procession_area_06_request",
+  "tile": {
+    "label": "井桁の脇",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "stopped_funeral_procession_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_FP06_QUEST_ELITE",
+    "label": "鎖に絡む怨霊",
+    "level": 28,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 160,
+  "brief": "鎖に絡む怨霊を討伐する。",
+  "objectiveText": "鎖の傷から井桁の脇へ進み、鎖に絡む怨霊を討伐する。",
+  "completionText": "鎖に絡む怨霊を討伐した。"
+}

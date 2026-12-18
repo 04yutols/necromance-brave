@@ -14,7 +14,7 @@ import { hasNecromanceWorld, initializeNecromanceWorld, initializeNecromanceSupp
 import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } from './NecromanceForm.js';
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
 import { checkpointResults } from './NecromanceResults.js';
-import { hasOpeningRuntime, advanceOpeningProgress, rebuildOpeningProgress, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, reconcileOpeningFlow, getNecromanceOpeningBoard, getDefinitionRegionAreaStatus, hasReturnedAfterClearingDefinitionArea } from '../narrative/NecromanceOpeningRuntime.js';
+import { hasOpeningRuntime, advanceOpeningProgress, rebuildOpeningProgress, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, depthBossBindingChance, reconcileOpeningFlow, getNecromanceOpeningBoard, getDefinitionRegionAreaStatus, hasReturnedAfterClearingDefinitionArea } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
@@ -800,7 +800,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       if (op.choice === 'ACQUIRE') {
         if (s.ownership.ownedIds.length >= 12) fail('OWNERSHIP_FULL');
         if (hasNecromanceCycleRewards(s.rules.rulesetVersion)) {
-          o.bindingAttempt = Rules.bodyBinding(s.identity.seed, s.expedition.encounterSerial, firstBindingGuaranteed(s));
+          o.bindingAttempt = Rules.bodyBinding(s.identity.seed, s.expedition.encounterSerial, firstBindingGuaranteed(s), depthBossBindingChance(s, o.encounterId));
         }
       }
       if (op.choice === 'ACQUIRE' && o.bindingAttempt?.success !== false) {

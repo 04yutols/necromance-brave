@@ -1,0 +1,403 @@
+{
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+  "label": "葬列の先頭",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "stopped_funeral_procession_area_01_entry",
+  "exitTileId": "stopped_funeral_procession_area_01_exit",
+  "bossTileId": "stopped_funeral_procession_area_01_boss",
+  "tiles": [
+    {
+      "id": "stopped_funeral_procession_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_01",
+      "label": "雪の轍",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_02",
+        "stopped_funeral_procession_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "王都から続く轍がここで途切れる。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_02",
+      "label": "白木の棺",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "蓋に積もった雪に、人の指の跡がある。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_03",
+      "label": "棺の脇箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "stopped_funeral_procession_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "棺の脇箱から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_04",
+      "label": "列を巡る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP01_WOLF"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_05",
+      "label": "凍った足跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_06",
+        "stopped_funeral_procession_area_01_stop_09"
+      ],
+      "grantsClue": "FP01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "足跡は一歩も進まず、同じ場所で雪を踏み固めている。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_06",
+      "label": "旗手の薬箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_07",
+        "stopped_funeral_procession_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "旗手の薬箱から携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_07",
+      "label": "白幕の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "風を避けて傷を手当てした。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_08",
+      "label": "棺を曳く骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP01_SKELETON"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_09",
+      "label": "先導の鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP01_ARMOR"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_10",
+      "label": "雪の切れ目",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "stopped_funeral_procession_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "先頭の一人分だけ雪がない。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_stop_11",
+      "label": "伏せた軍旗",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_01_boss",
+        "stopped_funeral_procession_area_01_exit"
+      ],
+      "grantsClue": "FP01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "軍旗の裏に「最後の一人が着くまで待て」とある。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_boss",
+      "label": "先頭を守る旗手",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_01_BOSS"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_01_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_FP01_WOLF",
+      "label": "列を巡る魔狼",
+      "level": 22,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP01_SKELETON",
+      "label": "棺を曳く骸骨",
+      "level": 22,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP01_ARMOR",
+      "label": "先導の鎧",
+      "level": 22,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_01_BOSS",
+      "label": "先頭を守る旗手",
+      "level": 23,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "旗竿の一閃"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_01_BOSS",
+    "name": "先頭を守る旗手",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "旗竿の一閃"
+    }
+  },
+  "texts": {
+    "description": "王都から続く轍がここで途切れる。",
+    "bossCleared": "旗手が旗を上げた。後ろの棺はまだ動かない。",
+    "tileEvents": {
+      "stopped_funeral_procession_area_01_stop_01": "王都から続く轍がここで途切れる。",
+      "stopped_funeral_procession_area_01_stop_02": "蓋に積もった雪に、人の指の跡がある。",
+      "stopped_funeral_procession_area_01_stop_03": "棺の脇箱から研究残滓を回収した。",
+      "stopped_funeral_procession_area_01_stop_05": "足跡は一歩も進まず、同じ場所で雪を踏み固めている。",
+      "stopped_funeral_procession_area_01_stop_06": "旗手の薬箱から携行薬を回収した。",
+      "stopped_funeral_procession_area_01_stop_07": "風を避けて傷を手当てした。",
+      "stopped_funeral_procession_area_01_stop_10": "先頭の一人分だけ雪がない。",
+      "stopped_funeral_procession_area_01_stop_11": "軍旗の裏に「最後の一人が着くまで待て」とある。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_STOPPED_FUNERAL_PROCESSION_AREA_01",
+    "rewards": {
+      "ENC_FP01_WOLF": {
+        "kind": "ROUTE",
+        "first": 220,
+        "repeat": 220
+      },
+      "ENC_FP01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 177,
+        "repeat": 177
+      },
+      "ENC_FP01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 177,
+        "repeat": 177
+      },
+      "ENC_STOPPED_FUNERAL_PROCESSION_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 392,
+        "repeat": 274
+      }
+    },
+    "runs": [
+      [
+        "ENC_FP01_WOLF"
+      ],
+      [
+        "ENC_FP01_WOLF",
+        "ENC_FP01_SKELETON"
+      ],
+      [
+        "ENC_FP01_WOLF",
+        "ENC_FP01_ARMOR"
+      ],
+      [
+        "ENC_FP01_WOLF",
+        "ENC_FP01_SKELETON"
+      ],
+      [
+        "ENC_FP01_WOLF",
+        "ENC_FP01_SKELETON",
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "FP01_BANNER_ORDER": "凍った足跡",
+    "FP01_GATE_SIGIL": "伏せた軍旗"
+  },
+  "supplies": [
+    {
+      "tileId": "stopped_funeral_procession_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

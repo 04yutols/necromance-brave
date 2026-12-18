@@ -59,7 +59,7 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
       if (bossBreak) {
         const loadout = s.progression.training?.loadout;
         const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
-        const bind = equipped.includes('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
+        const bind = equipped.includes('NRA_EMBER_WEDGE') ? 'NRA_EMBER_WEDGE' : equipped.includes('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
         const guard = equipped.includes('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
         if (battle.count >= control.interruptImmuneUntil && legal(bind)) {
           return act(bind);

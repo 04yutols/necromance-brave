@@ -145,6 +145,20 @@
       "description": "凱旋路の軍旗に誓い、出撃死霊一体の働きを大きく支える。"
     }
   ],
+  "funeralSkills": [
+    {
+      "abilityId": "NRA_FUNERAL_ORDER",
+      "source": "NECROMANCY",
+      "name": "葬列の号令",
+      "description": "出撃中の死霊全員を支援する。三体を率いると一度に三体の行動を強化できる。"
+    },
+    {
+      "abilityId": "NRA_EMBER_WEDGE",
+      "source": "NECROMANCY",
+      "name": "送り火の楔",
+      "description": "送り火で大技の着弾を遅らせ、鋳止めの重楔より深く予兆ゲージを削る。"
+    }
+  ],
   "heroSkillsLv17To20": [
     {
       "abilityId": "NRA_FOUNDRY_WEDGE",

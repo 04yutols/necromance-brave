@@ -1,0 +1,438 @@
+{
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+  "label": "旗の回廊",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "stopped_funeral_procession_area_05_entry",
+  "exitTileId": "stopped_funeral_procession_area_05_exit",
+  "bossTileId": "stopped_funeral_procession_area_05_boss",
+  "tiles": [
+    {
+      "id": "stopped_funeral_procession_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_04",
+        "stopped_funeral_procession_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_01",
+      "label": "外廊の旗",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_02",
+        "stopped_funeral_procession_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "外廊の旗は風にはためく。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_02",
+      "label": "供物箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "供物箱から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_03",
+      "label": "石柱の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "stopped_funeral_procession_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "風を避けて傷を手当てした。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_04",
+      "label": "白の回廊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "白い旗の下に入ると風が止んだ。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_05",
+      "label": "布をまとう怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP05_WISP"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_06",
+      "label": "旗竿の辻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_07",
+        "stopped_funeral_procession_area_05_stop_08",
+        "stopped_funeral_procession_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "どの道からも同じ布ずれの音がする。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_07",
+      "label": "裾を引く怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_11",
+        "stopped_funeral_procession_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP05_WOLF"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_08",
+      "label": "旗竿の骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_11",
+        "stopped_funeral_procession_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP05_SKELETON"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_09",
+      "label": "薬の台車",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "stopped_funeral_procession_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "薬の台車から携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_10",
+      "label": "幾重もの旗",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "stopped_funeral_procession_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "旗の数だけ主のいない竿が立つ。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_11",
+      "label": "逆さの紋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "stopped_funeral_procession_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裏から見ると紋が正しい向きになる。"
+      },
+      "grantsClue": "FP05_ORDER"
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_12",
+      "label": "旗の名簿",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "stopped_funeral_procession_area_05_boss",
+        "stopped_funeral_procession_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "最後の旗にはまだ名がない。"
+      },
+      "grantsClue": "FP05_ROSTER"
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_stop_13",
+      "label": "途切れた列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "stopped_funeral_procession_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "空いた一列は帰らない者のためだ。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_boss",
+      "label": "翻らない弔旗",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "stopped_funeral_procession_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_05_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_05_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_FP05_WISP",
+      "label": "布をまとう怨霊",
+      "level": 26,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP05_WOLF",
+      "label": "裾を引く怨霊",
+      "level": 26,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP05_SKELETON",
+      "label": "旗竿の骸骨",
+      "level": 26,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_05_BOSS",
+      "label": "翻らない弔旗",
+      "level": 27,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "白布の嵐"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_05_BOSS",
+    "name": "翻らない弔旗",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "白布の嵐"
+    }
+  },
+  "texts": {
+    "description": "外廊の旗は風にはためく。",
+    "bossCleared": "風が戻った。白い旗が一斉に底を指す。",
+    "tileEvents": {
+      "stopped_funeral_procession_area_05_stop_01": "外廊の旗は風にはためく。",
+      "stopped_funeral_procession_area_05_stop_02": "供物箱から研究残滓を回収した。",
+      "stopped_funeral_procession_area_05_stop_03": "風を避けて傷を手当てした。",
+      "stopped_funeral_procession_area_05_stop_04": "白い旗の下に入ると風が止んだ。",
+      "stopped_funeral_procession_area_05_stop_06": "どの道からも同じ布ずれの音がする。",
+      "stopped_funeral_procession_area_05_stop_09": "薬の台車から携行薬を回収した。",
+      "stopped_funeral_procession_area_05_stop_10": "旗の数だけ主のいない竿が立つ。",
+      "stopped_funeral_procession_area_05_stop_11": "裏から見ると紋が正しい向きになる。",
+      "stopped_funeral_procession_area_05_stop_12": "最後の旗にはまだ名がない。",
+      "stopped_funeral_procession_area_05_stop_13": "空いた一列は帰らない者のためだ。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_STOPPED_FUNERAL_PROCESSION_AREA_05",
+    "rewards": {
+      "ENC_FP05_WISP": {
+        "kind": "ROUTE",
+        "first": 250,
+        "repeat": 250
+      },
+      "ENC_FP05_WOLF": {
+        "kind": "ROUTE",
+        "first": 227,
+        "repeat": 227
+      },
+      "ENC_FP05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 227,
+        "repeat": 227
+      },
+      "ENC_STOPPED_FUNERAL_PROCESSION_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 442,
+        "repeat": 302
+      }
+    },
+    "runs": [
+      [
+        "ENC_FP05_WISP"
+      ],
+      [
+        "ENC_FP05_WISP",
+        "ENC_FP05_WOLF"
+      ],
+      [
+        "ENC_FP05_WISP",
+        "ENC_FP05_SKELETON"
+      ],
+      [
+        "ENC_FP05_WISP",
+        "ENC_FP05_WOLF"
+      ],
+      [
+        "ENC_FP05_WISP",
+        "ENC_FP05_SKELETON",
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "FP05_ORDER": "逆さの紋",
+    "FP05_ROSTER": "旗の名簿"
+  },
+  "supplies": [
+    {
+      "tileId": "stopped_funeral_procession_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

@@ -23,6 +23,13 @@ export function definitionRegionUnlockText(prerequisiteId: string): string {
   return `${label}を制覇すると解禁`;
 }
 
+export function depthTwoUnlocked(save: NecromanceSave) {
+  const area = getRegisteredRegion('NR_STOPPED_FUNERAL_PROCESSION')?.areasById.STOPPED_FUNERAL_PROCESSION_AREA_07;
+  return Boolean(area?.depthBoss && isDefinitionAreaEnabledForVersion(area.areaId, save.rules.rulesetVersion) &&
+    Object.values(save.story?.encounters ?? {}).some(encounter =>
+      encounter.definitionId === area.depthBoss!.encounterId && encounter.outcome === 'VICTORY'));
+}
+
 export function lockedMapRegions(save: NecromanceSave) {
   return getRegisteredRegions().flatMap(({ region, implementedAreaIds }) =>
     implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion)) &&

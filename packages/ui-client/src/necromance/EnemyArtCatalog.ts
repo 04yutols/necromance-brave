@@ -119,7 +119,9 @@ export function resolveAdoptedArtForBattleActor(
     return resolveAdoptedArtForProtagonist();
   }
   if (actor.role === 'UNDEAD') {
-    return resolveAdoptedArtForSpecies(save.actors.undeadById[actor.id]?.origin.speciesId);
+    const origin = save.actors.undeadById[actor.id]?.origin;
+    const source = origin && save.story?.encounters[origin.encounterId]?.definitionId;
+    return resolveAdoptedArtForEncounter(source, origin?.speciesId);
   }
   if (actor.role !== 'ENEMY') return undefined;
   if (battle.storyActor) return undefined;

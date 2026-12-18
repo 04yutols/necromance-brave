@@ -1,0 +1,439 @@
+{
+  "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_02",
+  "label": "棺の野",
+  "depth": 1,
+  "boardVersion": "NB-AREA-BOARD-STOPPED_FUNERAL_PROCESSION_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "stopped_funeral_procession_area_02_entry",
+  "exitTileId": "stopped_funeral_procession_area_02_exit",
+  "bossTileId": "stopped_funeral_procession_area_02_boss",
+  "tiles": [
+    {
+      "id": "stopped_funeral_procession_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_01",
+      "label": "棺の丘",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_02",
+        "stopped_funeral_procession_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "丘の向こうまで白い棺が並ぶ。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_02",
+      "label": "開いた蓋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "内側から釘を抜いた跡がある。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_03",
+      "label": "副葬の箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "stopped_funeral_procession_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "副葬の箱から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_04",
+      "label": "墓穴の粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP02_SLIME"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_05",
+      "label": "数え札",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_06",
+        "stopped_funeral_procession_area_02_stop_10"
+      ],
+      "grantsClue": "FP02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "札は一枚余っている。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_06",
+      "label": "野辺の薬棚",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_07",
+        "stopped_funeral_procession_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "野辺の薬棚から携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_07",
+      "label": "空の墓穴",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_08",
+        "stopped_funeral_procession_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "風を避けて傷を手当てした。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_08",
+      "label": "手当て箱",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "stopped_funeral_procession_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "手当て箱から携行薬を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_09",
+      "label": "棺守の骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP02_SKELETON"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_10",
+      "label": "骨を追う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_11",
+        "stopped_funeral_procession_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_FP02_WOLF"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_11",
+      "label": "納棺の籠",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "stopped_funeral_procession_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "納棺の籠から研究残滓を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_stop_12",
+      "label": "空棺の印",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "stopped_funeral_procession_area_02_boss",
+        "stopped_funeral_procession_area_02_exit"
+      ],
+      "grantsClue": "FP02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "空の棺にも、運ぶべき者の名がある。"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_boss",
+      "label": "棺を数える納棺師",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "stopped_funeral_procession_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_02_BOSS"
+      }
+    },
+    {
+      "id": "stopped_funeral_procession_area_02_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_FP02_SLIME",
+      "label": "墓穴の粘体",
+      "level": 23,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP02_WOLF",
+      "label": "骨を追う魔狼",
+      "level": 23,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_FP02_SKELETON",
+      "label": "棺守の骸骨",
+      "level": 23,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_02_BOSS",
+      "label": "棺を数える納棺師",
+      "level": 24,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "棺閉じ"
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_STOPPED_FUNERAL_PROCESSION_AREA_02_BOSS",
+    "name": "棺を数える納棺師",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "棺閉じ"
+    }
+  },
+  "texts": {
+    "description": "丘の向こうまで白い棺が並ぶ。",
+    "bossCleared": "納棺師は余った札を自分の首に掛けた。",
+    "tileEvents": {
+      "stopped_funeral_procession_area_02_stop_01": "丘の向こうまで白い棺が並ぶ。",
+      "stopped_funeral_procession_area_02_stop_02": "内側から釘を抜いた跡がある。",
+      "stopped_funeral_procession_area_02_stop_03": "副葬の箱から研究残滓を回収した。",
+      "stopped_funeral_procession_area_02_stop_05": "札は一枚余っている。",
+      "stopped_funeral_procession_area_02_stop_06": "野辺の薬棚から携行薬を回収した。",
+      "stopped_funeral_procession_area_02_stop_07": "風を避けて傷を手当てした。",
+      "stopped_funeral_procession_area_02_stop_08": "手当て箱から携行薬を回収した。",
+      "stopped_funeral_procession_area_02_stop_11": "納棺の籠から研究残滓を回収した。",
+      "stopped_funeral_procession_area_02_stop_12": "空の棺にも、運ぶべき者の名がある。"
+    }
+  },
+  "growth": {
+    "routeId": "P1_STOPPED_FUNERAL_PROCESSION_AREA_02",
+    "rewards": {
+      "ENC_FP02_SLIME": {
+        "kind": "ROUTE",
+        "first": 230,
+        "repeat": 230
+      },
+      "ENC_FP02_WOLF": {
+        "kind": "ROUTE",
+        "first": 191,
+        "repeat": 191
+      },
+      "ENC_FP02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 178,
+        "repeat": 178
+      },
+      "ENC_STOPPED_FUNERAL_PROCESSION_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 412,
+        "repeat": 280
+      }
+    },
+    "runs": [
+      [
+        "ENC_FP02_SLIME"
+      ],
+      [
+        "ENC_FP02_SLIME",
+        "ENC_FP02_WOLF"
+      ],
+      [
+        "ENC_FP02_SLIME",
+        "ENC_FP02_SKELETON"
+      ],
+      [
+        "ENC_FP02_SLIME",
+        "ENC_FP02_WOLF"
+      ],
+      [
+        "ENC_FP02_SLIME",
+        "ENC_FP02_SKELETON",
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "FP02_RATION_LEDGER": "数え札",
+    "FP02_STOREROOM_SEAL": "空棺の印"
+  },
+  "supplies": [
+    {
+      "tileId": "stopped_funeral_procession_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "stopped_funeral_procession_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

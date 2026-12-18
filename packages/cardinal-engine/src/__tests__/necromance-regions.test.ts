@@ -28,6 +28,9 @@ import {
   buildRegisteredRegionEntry,
   campaignCycleVersionFor,
   canUpgradeNecromanceCampaign,
+  funeralPressureBps,
+  getRegisteredDefinitionEncounter,
+  necromanceLearnedAbilitiesForLevel,
   enabledDefinitionAreaIdsForVersion,
   enabledDefinitionQuestIdsForVersion,
   getRegisteredDefinitionRegionsSnapshot,
@@ -127,7 +130,7 @@ test('rusted triumphal road stage 1 version set, capabilities, balance 1.8.0, an
   assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.26.0');
   assert.equal(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-EQUIPMENT-1.15.0');
   assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.version, 'NB-OPENING-BALANCE-1.8.0');
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.38.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.40.0');
 
   for (const v of newVersions) {
     assert.equal(hasNecromanceRustedTriumphalRoadStage1(v), true, v);
@@ -818,4 +821,36 @@ test('RTR_QUESTS_FULL version set (1.26.0 / 1.30.0 / 1.19.0), capability, balanc
   for (const [version, expectedDigest] of Object.entries(pinnedFullQuestDigests)) {
     assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedDigest, version);
   }
+});
+
+test('funeral procession gates encounters, pressure, skills and six quest rewards by edition', () => {
+  const previous = 'NB-SUPPLY-CONTACT-1.38.0';
+  const version = 'NB-SUPPLY-CONTACT-1.40.0';
+  const entry = getRegisteredRegion('NR_STOPPED_FUNERAL_PROCESSION')!;
+  const region = entry.region;
+  assert.equal(region.unlock.requiresRegionClear, 'NR_UNCOOLING_FOUNDRY');
+  assert.deepEqual(region.deploymentUnlocks, []);
+  assert.deepEqual(region.areas.map(a => a.equipmentMaxPlusBonus), [1, 1, 1, 2, 2, 2, 2]);
+  for (const [i, skeleton] of region.areas.entries()) {
+    const area = entry.areasById[skeleton.areaId];
+    assert.equal(isDefinitionAreaEnabledForVersion(area.areaId, previous), false);
+    for (const encounter of area.encounters) {
+      assert.equal(getRegisteredDefinitionEncounter(encounter.id, previous), undefined);
+      assert.ok(getRegisteredDefinitionEncounter(encounter.id, version));
+    }
+    const boss = area.boss.encounterId;
+    assert.equal(funeralPressureBps(previous, boss, 9), undefined);
+    assert.deepEqual([1, 3, 6, 99].map(turn => funeralPressureBps(version, boss, turn)),
+      [0, 2, 3].includes(i) ? [0, 2500, 5000, 15000] : [undefined, undefined, undefined, undefined]);
+  }
+  for (const [id, level] of [['NRA_FUNERAL_ORDER', 24], ['NRA_EMBER_WEDGE', 27]] as const) {
+    assert.ok(!NecromanceExecutionRules.availableAbilityIds(previous).includes(id));
+    assert.ok(!necromanceLearnedAbilitiesForLevel(level - 1, version).includes(id));
+    assert.ok(necromanceLearnedAbilitiesForLevel(level, version).includes(id));
+  }
+  const quests = getRegisteredRegionQuests(region.regionId, version);
+  assert.deepEqual(quests.map(q => q.kind), ['SIDEPATH', 'ELITE_HUNT', 'SIDEPATH', 'ELITE_HUNT', 'SIDEPATH', 'ELITE_HUNT']);
+  assert.equal(getRegisteredRegionQuests(region.regionId, 'NB-SUPPLY-CONTACT-1.39.0').length, 0);
+  assert.ok(quests.reduce((sum, q) => sum + q.rewardXp + (q.battleReward?.first ?? 0), 0)
+    <= region.areas.reduce((sum, a) => sum + a.xpBudget, 0) * 0.14);
 });
