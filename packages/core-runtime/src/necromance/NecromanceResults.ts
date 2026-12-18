@@ -117,7 +117,7 @@ export class NecromanceResultsProjector {
   }
 
   private append(before:NecromanceSave,after:NecromanceSave,command:Command) {
-    const events=after.events.outbox.filter(e=>e.seq>=before.events.nextSeq);
+    const events=after.events.outbox.slice(before.events.outbox.length);
     let journey=this.data.journeys.at(-1);
     const departing=command.operation.kind==='CAMPAIGN_ENTER'||
       before.expedition.location==='SAFE'&&after.expedition.location==='FIELD';

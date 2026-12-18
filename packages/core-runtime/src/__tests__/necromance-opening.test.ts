@@ -428,7 +428,14 @@ test('only a depleted arrival at B0 recovers automatically and old records keep 
       assert.deepEqual(r.s.inventory.resourcesByOwner[hero], { hp: maximum.maxHp, sp: maximum.maxSp });
       assert.equal(r.s.world!.tick, before.world!.tick + tuning.movementTicks + tuning.preparationTicks);
       assert.ok(projectNecromanceResults(r.s).journeys.at(-1)?.baseRecovery?.length);
-      r.move('D1_ENTRY'); r.move('B0');
+      const atBase = r.s;
+      r.move('D1_ENTRY');
+      const recovery = r.s.events.outbox.find(event => event.kind === 'BASE_RECOVERED')!;
+      const restored = recovery.payload.restored as { ownerId: string; after: unknown }[];
+      assert.equal(restored.find(row => row.ownerId === hero)!.after, r.s.inventory.resourcesByOwner[hero]);
+      assert.notEqual(recovery, recovered[0]);
+      assert.notEqual(r.s.inventory.resourcesByOwner[hero], atBase.inventory.resourcesByOwner[hero]);
+      r.move('B0');
       assert.equal(r.s.events.outbox.filter(event => event.kind === 'BASE_RECOVERED').length, 1);
     } else {
       assert.equal(recovered.length, 0);
@@ -3285,3 +3292,27 @@ for (const previousVersion of [undefined, 'NB-SUPPLY-CONTACT-1.35.0']) {
     assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
   });
 }
+
+test('replay verifies both continuous and JSON-resumed base recovery without accepting edited HP', () => {
+  const r = new Run();
+  r.s = createNecromanceGame({ ...initial, seed: 1, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
+  r.first();
+  r.send({ kind: 'RETURN' });
+  r.send({ kind: 'PREPARE_TACTICS', loadout: r.s.progression.training!.loadout, policies: {} });
+  const atBase = r.s;
+  const resume = (s: NecromanceSave) => {
+    r.s = s;
+    r.send({ kind: 'PREPARE', deployedIds: [], core: 'BINDING' });
+    r.move('D1_ENTRY');
+    r.fight('NBO_ENCOUNTER_WOLF_REVISIT');
+    return r.s;
+  };
+  const continuous = resume(atBase);
+  const detached = resume(JSON.parse(JSON.stringify(atBase)));
+  assert.notDeepEqual(continuous.events, detached.events);
+  for (const save of [continuous, detached]) assert.deepEqual(decodeNecromanceSave(save), save);
+  const recovery = detached.events.outbox.find(event => event.kind === 'BASE_RECOVERED')!;
+  const rows = recovery.payload.restored as { after: { hp: number } }[];
+  rows[0].after.hp++;
+  assert.throws(() => decodeNecromanceSave(detached), /SAVE_REPLAY_MISMATCH/);
+});

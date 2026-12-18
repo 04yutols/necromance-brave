@@ -24,8 +24,30 @@ function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: Necr
     canonicalJson(save.receipts.initial) === canonicalJson(candidate.receipts.initial) &&
     canonicalJson(save.receipts.commands) === canonicalJson(commands.slice(0, save.receipts.commands.length)));
   let replay = prefix ?? createNecromanceGame(candidate.receipts.initial, priorContext ?? context);
+  // Legacy runs resumed from plain JSON after preparing tactics can have
+  // detached recovery records. Keep only replay-derived snapshots at those
+  // boundaries. Never copy a payload or a resource value from the input.
+  const detached = new Map<number, NecromanceSave['events']['outbox'][number]>();
+  let recovery = -1;
   for (let i = replay.receipts.commands.length; i < commands.length; i++) {
+    const first = replay.events.outbox.length;
     replay = applyNecromanceCommand(replay, commands[i], i < fromCommand ? priorContext : context).save;
+    for (let j = first; j < replay.events.outbox.length; j++) {
+      if (replay.events.outbox[j].kind === 'BASE_RECOVERED') recovery = j;
+    }
+    if (recovery >= 0 && commands[i].operation.kind === 'PREPARE_TACTICS' &&
+        ['PREPARE', 'UPGRADE_EXECUTION'].includes(commands[i + 1]?.operation?.kind)) {
+      detached.set(recovery, replay.events.outbox[recovery]);
+    }
+  }
+  if (detached.size && Array.isArray(candidate.events?.outbox)) {
+    for (const [index, snapshot] of detached) {
+      const saved = candidate.events.outbox[index];
+      if (saved && canonicalJson(saved) === canonicalJson(snapshot) &&
+          canonicalJson(snapshot) !== canonicalJson(replay.events.outbox[index])) {
+        replay.events.outbox[index] = snapshot;
+      }
+    }
   }
   if (canonicalJson(replay) !== json) fail('SAVE_REPLAY_MISMATCH');
   return { replay, json };
