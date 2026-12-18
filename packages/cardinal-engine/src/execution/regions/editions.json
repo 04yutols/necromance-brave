@@ -366,6 +366,47 @@
         "NBQ_FP05_SIDEPATH_1",
         "NBQ_FP06_ELITE_HUNT_1"
       ]
+    },
+    {
+      "regionId": "NR_STOPPED_FUNERAL_PROCESSION",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.24.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.41.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.45.0",
+        "equipment": "NB-EQUIPMENT-1.34.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.40.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.44.0",
+        "equipment": "NB-EQUIPMENT-1.33.0"
+      },
+      "bossBalance": {
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_01_BOSS": {
+          "bossHpBps": 497000
+        },
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_02_BOSS": {
+          "bossHpBps": 865000
+        },
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_03_BOSS": {
+          "bossHpBps": 450000
+        },
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_04_BOSS": {
+          "bossHpBps": 704000
+        },
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_05_BOSS": {
+          "bossHpBps": 793000
+        },
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_06_BOSS": {
+          "bossHpBps": 745000
+        },
+        "ENC_STOPPED_FUNERAL_PROCESSION_AREA_07_BOSS": {
+          "bossHpBps": 528000
+        },
+        "ENC_FP_DEPTH_1_GATEKEEPER": {
+          "bossHpBps": 710000
+        }
+      }
     }
   ]
 }
