@@ -102,3 +102,46 @@ test('failed save and concurrent writer preserve last durable state and never pu
   await failing.load(); const s = failing.snapshot(); const next = { ...c, commandId: 'NEXT', actionSeq: 2, expectedRevision: 1, operation: { kind: 'RETURN' } as Operation };
   await assert.rejects(failing.dispatch(next), /QUOTA/); assert.deepEqual(failing.snapshot(), s); assert.equal(notifications, 0);
 });
+
+test('history shares old records but isolates branches, live state and new event IDs', () => {
+  const r = new Run();
+  r.send({ kind: 'PREPARE', deployedIds: [], core: 'BINDING' });
+  r.send({ kind: 'DEPART' });
+  const before = r.s, original = structuredClone(before);
+  const command = r.command({ kind: 'RETURN' });
+  const { save, result } = applyNecromanceCommand(before, command);
+  assert.deepEqual(before, original);
+  assert.notEqual(save.actors, before.actors);
+  assert.equal(save.receipts.commands[0], before.receipts.commands[0]);
+  assert.ok(before.events.outbox.length);
+  assert.equal(save.events.outbox[0], before.events.outbox[0]);
+  assert.equal(save.receipts.byProducer.PLAYER.entries[1], before.receipts.byProducer.PLAYER.entries[1]);
+  assert.deepEqual(result.eventIds, save.events.outbox.slice(before.events.outbox.length).map(e => e.eventId));
+  result.eventIds.push('EXTERNAL');
+  assert.deepEqual(applyNecromanceCommand(before, command).save, save);
+  const other = { ...command, producerId: 'OTHER', actionSeq: 1, expectedRevision: save.revision };
+  assert.throws(() => applyNecromanceCommand(save, other), /ID_CONFLICT/);
+  assert.deepEqual(decodeNecromanceSave(save), save);
+});
+
+test('normal store starts, persists multiple commands and reloads with three backups', async () => {
+  const adapter = new MemoryNecromanceAdapter();
+  const store = new NecromanceSaveStore(adapter);
+  const r = new Run();
+  await store.start(initial);
+  for (const kind of ['RECOVER', 'DEPART', 'RETURN', 'RECOVER'] as const) {
+    await store.dispatch(r.send({ kind }));
+  }
+  assert.equal((await adapter.read()).backups.length, 3);
+  assert.deepEqual(await new NecromanceSaveStore(adapter).load(), r.s);
+});
+
+test('save node budget counts the root and rejects exactly one node over the limit', async () => {
+  const { strictJson } = await import('../necromance/NecromanceValidation.js');
+  const row = Array(999).fill(null);
+  const data = Array(1999).fill(row);
+  data.push(Array(998).fill(null));
+  assert.doesNotThrow(() => strictJson(data));
+  data.push(null);
+  assert.throws(() => strictJson(data), /JSON_BUDGET/);
+});

@@ -17,9 +17,10 @@ export function strictJson(value: unknown) {
   let nodes = 0;
   const seen = new Set<object>();
   const visit = (v: unknown, depth: number) => {
-    if (++nodes > 400000 || depth > 40) fail('JSON_BUDGET');
+    // At ~36 nodes / 850 bytes per command, 32 MiB holds ~1.42M nodes.
+    if (++nodes > 2_000_000 || depth > 40) fail('JSON_BUDGET');
     if (v === null || typeof v === 'boolean') return;
-    if (typeof v === 'string') { if (new TextEncoder().encode(v).length > 8388608) fail('JSON_BUDGET'); return; }
+    if (typeof v === 'string') { if (v.length * 3 > 8388608 && new TextEncoder().encode(v).length > 8388608) fail('JSON_BUDGET'); return; }
     if (typeof v === 'number' && Number.isSafeInteger(v)) return;
     if (!v || typeof v !== 'object' || seen.has(v) || ![Object.prototype, Array.prototype, null].includes(Object.getPrototypeOf(v))) fail('INVALID_JSON');
     seen.add(v);

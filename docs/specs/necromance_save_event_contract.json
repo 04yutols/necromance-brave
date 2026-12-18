@@ -79,7 +79,7 @@
     "cloud": "UNSUPPORTED_UNTIL_EXPLICIT_NEW_PROTOCOL",
     "maxSerializedStateBytes": 33554432,
     "jsonBudget": {
-      "maxNodes": 400000,
+      "maxNodes": 2000000,
       "maxDepth": 40,
       "maxStringBytes": 8388608
     }

@@ -260,6 +260,39 @@ function validateCommand(c: Command) {
   }
   for (const [k, v] of Object.entries(c.operation)) if (k.endsWith('Id')) identifier(v);
 }
+// Only the tip owns the index. Reusing an older branch rebuilds it from that
+// branch's append-only log. No index becomes part of the serialized state.
+const commandIds = new WeakMap<Command[], Set<string>>();
+
+// BASE_RECOVERED.after can still point at an owner's live HP/SP. Preserve
+// those aliases across structuredClone until recovery replaces the resource.
+type Outbox = NecromanceSave['events']['outbox'];
+const recoveryIndices = new WeakMap<Outbox, number[]>();
+
+function copyForCommand(state: NecromanceSave, producerId: string): NecromanceSave {
+  // Keep the before-state intact for recovery, world settlement and result diffs.
+  // Published history entries are immutable. Only this producer receives a write.
+  const { events, receipts, ...body } = state;
+  const byProducer = { ...receipts.byProducer };
+  const prior = byProducer[producerId];
+  if (prior) byProducer[producerId] = { ...prior, entries: { ...prior.entries } };
+  const outbox = events.outbox.slice();
+  const indices = recoveryIndices.get(events.outbox) ??
+    outbox.flatMap((event, i) => event.kind === 'BASE_RECOVERED' ? [i] : []);
+  const live = indices.filter(i => {
+    const restored = outbox[i].payload.restored as { ownerId: string; after: unknown }[];
+    return restored.some(r => r.after === state.inventory.resourcesByOwner[r.ownerId]);
+  });
+  const copy = structuredClone({ body, recoveries: live.map(i => outbox[i]) });
+  live.forEach((i, j) => { outbox[i] = copy.recoveries[j]; });
+  recoveryIndices.set(outbox, live);
+  return {
+    ...copy.body,
+    events: { ...events, outbox },
+    receipts: { initial: structuredClone(receipts.initial), commands: receipts.commands.slice(), byProducer },
+  };
+}
+
 export function applyNecromanceCommand(state: NecromanceSave, command: Command, candidate?: OpeningBalanceCandidate): { save: NecromanceSave; result: CommandResult } {
   validateCommand(command);
   const prior = state.receipts.byProducer[command.producerId];
@@ -270,9 +303,11 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
   }
   if (command.actionSeq <= (prior?.highWater ?? 0)) fail('RESULT_EVICTED');
   if (command.actionSeq !== (prior?.highWater ?? 0) + 1) fail('SEQUENCE_GAP');
-  if (state.receipts.commands.some(c => c.commandId === command.commandId)) fail('ID_CONFLICT');
+  const history = state.receipts.commands;
+  const ids = commandIds.get(history) ?? new Set(history.map(c => c.commandId));
+  if (ids.has(command.commandId)) fail('ID_CONFLICT');
   if (command.expectedRevision !== state.revision) fail('REVISION_CONFLICT');
-  const s = structuredClone(state), firstEvent = s.events.nextSeq;
+  const s = copyForCommand(state, command.producerId), firstEvent = state.events.outbox.length;
   if (candidate) withOpeningBalanceCommand(s, candidate, () => resolveOperation(s, command));
   else resolveOperation(s, command);
   if (hasOpeningRuntime(s)) observeOpeningOperation(s, command);
@@ -324,13 +359,17 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
   s.revision++;
-  const result = { commandId: command.commandId, revision: s.revision, eventIds: s.events.outbox.filter(e => e.seq >= firstEvent).map(e => e.eventId) };
+  const result = { commandId: command.commandId, revision: s.revision, eventIds: s.events.outbox.slice(firstEvent).map(e => e.eventId) };
   s.receipts.commands.push(structuredClone(command));
   const producer = s.receipts.byProducer[command.producerId] ??= { highWater: 0, entries: {} };
   producer.highWater = command.actionSeq; producer.entries[String(command.actionSeq)] = { digest: inputDigest, commandId: command.commandId, result };
+  commandIds.delete(history);
+  ids.add(command.commandId);
+  commandIds.set(s.receipts.commands, ids);
   return { save: s, result: structuredClone(result) };
 }
 export function emitNecromanceEvent(s: NecromanceSave, c: Command, kind: string, payload: Record<string, unknown>) {
+  if (kind === 'BASE_RECOVERED') recoveryIndices.get(s.events.outbox)?.push(s.events.outbox.length);
   const seq = s.events.nextSeq++;
   s.events.outbox.push({ eventId: stableId('event', s.worldId, seq), seq, causeCommandId: c.commandId, kind, payload, encounterCount: s.combat?.count ?? null });
 }

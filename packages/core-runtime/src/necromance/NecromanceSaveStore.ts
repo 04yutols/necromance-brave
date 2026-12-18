@@ -2,7 +2,7 @@ import { isNecromanceWorldVersion, sha256 } from '@necromance/cardinal-engine';
 import type { Command, CommandResult, NecromanceSave, NewNecromanceGame } from './NecromanceState.js';
 import { createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
 import { decodeNecromanceSave } from './NecromanceSaveCodec.js';
-import { digest, fail, strictJson } from './NecromanceValidation.js';
+import { fail, strictJson } from './NecromanceValidation.js';
 export const NECROMANCE_DATABASE = 'necromance-brave-necromance-v1';
 export interface StoredNecromance { current: string | null; generation: number; backups: string[]; archives: { reason: string; raw: string; sha256: string; generation: number; backups: string[] }[] }
 const emptyRecord = (): StoredNecromance => ({ current: null, generation: 0, backups: [], archives: [] });
@@ -14,7 +14,7 @@ export class MemoryNecromanceAdapter implements NecromanceSaveAdapter {
   constructor(public backend: { record: StoredNecromance } = { record: emptyRecord() }) {}
   async read() { return structuredClone(this.backend.record); }
   async compareAndSwap(expected: StoredNecromance, next: StoredNecromance | null) {
-    if (digest(expected) !== digest(this.backend.record)) fail('STORAGE_CONFLICT');
+    if (!equalStoredJson(this.backend.record, expected)) fail('STORAGE_CONFLICT');
     this.backend.record = next === null ? emptyRecord() : structuredClone(next);
   }
 }
