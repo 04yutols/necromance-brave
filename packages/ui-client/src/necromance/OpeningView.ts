@@ -11,7 +11,7 @@ import { necromanceDeploymentLimit, necromanceEffectiveLevelCap, actorStats, equ
 import type { LegacyLoadout, Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
 import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
 import {openingHeroPortrait,openingScene,sceneryBanner} from './OpeningScenery.js';
-import { depthTwoUnlocked, campaignMapRegion, definitionRegionUnlockText, departureRegions, lockedMapRegions, openingRegionId } from './OpeningTerrainMap.js';
+import { availableMaps, depthDoorLabel, campaignMapRegion, definitionRegionUnlockText, departureRegions, lockedMapRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
 import {gearPreparation,growthPreparation,linkPreparation,rosterPreparation,shopPreparation} from './PreparationViews.js';
 import type {GearUpgradeReport} from './PreparationViews.js';
@@ -1550,11 +1550,6 @@ const capitalAreas = [
 ] as const;
 
 // Positions for the existing hand-composed world artwork.
-const legacyWorldPins: Readonly<Record<string, { x: number; y: number }>> = {
-  [openingRegionId]: { x: 0.34, y: 0.14 },
-  NR_RUSTED_TRIUMPHAL_ROAD: { x: 0.66, y: 0.49 },
-};
-
 function stage4Scenery(id: string) {
   const art = areaSceneryArt(id);
   return `<span class="nc-s4-scenery" aria-hidden="true">${art ? `<img src="${art}" alt="" decoding="async">` : s2Icon('map')}</span>`;
@@ -1576,7 +1571,9 @@ function stage4Heading(title: string, context: string, back: string) {
 
 function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampaign = false) {
   const choices = explorationChoices(save, allowLegacyCampaign);
-  const regions = departureRegions(save, allowLegacyCampaign);
+  const maps = availableMaps(save);
+  const map = maps.find(item => String(item.depth) === values.mapDepth) ?? maps[0];
+  const regions = departureRegions(save, allowLegacyCampaign, map.depth);
   const board = getNecromanceOpeningBoard(save);
   const progress = getNecromanceOpeningProgress(save);
   const begin = choices.find(choice => choice.id === 'begin');
@@ -1626,34 +1623,32 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   const pinArt = (regionId: string, state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') =>
     `<img class="nc-s4-pin-art" src="${registeredRegionArt(regionId)?.pinIcons[state] ?? mapLayerArt(state)}" alt="" decoding="async">`;
   const pinPosition = (item: { id: string; pin?: { readonly x: number; readonly y: number } }) => {
-    const point = registeredRegionArt(item.id)?.pin ?? legacyWorldPins[item.id] ?? item.pin;
+    const point = registeredRegionArt(item.id)?.pin ?? map.slots.find(slot => slot.id === item.id)?.pin ?? item.pin;
     return point ? ` style="left:${point.x * 100}%;top:${point.y * 100}%"` : ' data-map-pin-legacy';
   };
-  const regionButton = (item: typeof regionViews[number], selected: boolean) =>
+  const regionButton = (item: typeof regions[number], selected: boolean) =>
     `<button type="button" class="nc-s4-pin" data-map-region="${esc(item.id)}"${pinPosition(item)}${selected ? ' data-current-region' : ''}>
       ${pinArt(item.id, item.cleared ? 'clearedPin' : selected ? 'currentPin' : 'unlockedPin')}<strong>${esc(item.label)}</strong>
     </button>`;
   const mapLocation = `<small class="nc-location">現在地 <strong data-exploration-location>${esc(progress.location.label)}</strong> · 拠点 / 安全点</small>`;
   if (!region) {
-    const canDescend = depthTwoUnlocked(save);
-    if (canDescend && values.mapDepth === '2') {
-      const fog = registeredRegionArt('NR_STOPPED_FUNERAL_PROCESSION')?.depthBoss?.fog;
-      return { html: section('depth-two', `
-        ${stage4Heading('魔界の地図', '出発 · 深度2', 'data-map-depth="1"')}
-        <div class="nc-s4-map-board">
-          <img class="nc-s4-map-layer" src="${fog}" alt="">
-        </div>
-        <div class="nc-s2-card nc-s4-summary"><small>深度2 · 最初の地域</small>
-          <h2>底なしの井戸町</h2><p>霧の向こうに井戸を囲む町が見える。今はまだ町へは入れない。</p></div>
-        <div class="nc-s4-actions"><button type="button" data-map-depth="1" class="nc-s2-btn-primary">深度1へ戻る</button></div>`), primaryAction: undefined };
-    }
-    const current = regionViews.find(item => item.id === values.mapLastRegion) ?? regionViews.at(-1)!;
-    const locked = lockedMapRegions(save);
+    const last = values[`mapLastRegion${map.depth}`];
+    const previews = map.slots.flatMap(slot => slot.preview && !regionViews.some(r => r.id === slot.id)
+      ? [{ ...slot, ...slot.preview, cleared: false }] : []);
+    const selectable = [...regionViews, ...previews];
+    const current = selectable.find(item => item.id === last) ?? selectable.at(-1)!;
+    const unknown = map.legacy ? [] : map.slots.filter(slot => !selectable.some(item => item.id === slot.id));
+    const locked = map.legacy ? lockedMapRegions(save, map.depth) : [];
     const mapRegions = [...regionViews, ...locked];
-    const road = mapRegions.find(item => item.id === 'NR_RUSTED_TRIUMPHAL_ROAD');
+    const road = mapRegions.find(item => item.id === map.legacy?.roadId);
     const legacyRoad = road && !registeredRegionArt(road.id);
-    const layer = (id: Parameters<typeof mapLayerArt>[0]) =>
-      `<img class="nc-s4-map-layer" data-map-layer="${id}" src="${mapLayerArt(id)}" alt="" decoding="async">`;
+    const layer = (id: string, url: string) =>
+      `<img class="nc-s4-map-layer" data-map-layer="${id}" src="${url}" alt="" decoding="async">`;
+    const entrance = map.entrance;
+    const paths = map.paths?.filter(path => !registeredRegionArt(path.to)?.route).map(path =>
+      `<img class="nc-s4-map-layer" data-map-route="${esc(path.to)}" src="${path.url}" alt=""
+        style="left:${path.x * 100}%;top:${path.y * 100}%;width:${path.width * 100}%;height:${path.height! * 100}%;
+        transform:translate(-50%,-50%) rotate(${path.angle ?? 0}deg);opacity:${path.faint ? .36 : 1}">`).join('') ?? '';
     const routeLayers = mapRegions.map(item => {
       const route = registeredRegionArt(item.id)?.route;
       if (!route || !mapRegions.some(source => source.id === route.fromRegionId)) return '';
@@ -1661,34 +1656,49 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
         src="${route.url}" alt="" decoding="async" style="left:${route.x * 100}%;top:${route.y * 100}%;
         width:${route.width * 100}%;height:${route.height * 100}%;--route-scale-x:${route.flipX ? -1 : 1}">`;
     }).join('');
-    const territoryLayers = mapRegions.map(item => {
-      const territory = registeredRegionArt(item.id)?.territory;
+    const territoryLayers = [...mapRegions, ...previews].map(item => {
+      const territory = registeredRegionArt(item.id)?.territory ?? map.territories?.find(t => t.id === item.id);
       return territory ? `<img class="nc-s4-map-layer nc-s4-territory" data-map-territory="${esc(item.id)}"
         src="${territory.url}" alt="" decoding="async"
         style="left:${territory.x * 100}%;top:${territory.y * 100}%;width:${territory.width * 100}%">` : '';
     }).join('');
+    const tabs = maps.length > 1 ? `<div class="nc-depth-tabs" role="group" aria-label="深度">
+      ${maps.map(item => `<button type="button" data-map-depth="${item.depth}" aria-pressed="${item === map}">深度${item.depth}</button>`).join('')}
+    </div>` : '';
+    const preview = 'action' in current ? current : undefined;
+    const summary = 'count' in current ? `<small>選択中の地域 · ${esc(current.level)}</small>
+        <h2>${esc(current.label)}</h2><p>踏破 ${current.count} ${current.cleared ? ' · 地域制覇済み' : ''}</p>` :
+      `<img class="nc-map-emblem" alt="" src="${current.emblem}"><small>選択中の地域</small>
+        <h2>${esc(current.label)}</h2><p>${esc(current.description)}</p>`;
     return { html: section('world', `
-      ${stage4Heading('魔界の地図', '出発 · 深度1', 'data-tab="home"')}
-      <div class="nc-s4-map-board" aria-label="地域間の道">
-        ${layer('base')}
-        ${road ? layer('route') : ''}
-        ${layer('capitalTerritory')}
-        ${legacyRoad ? layer('roadTerritory') : ''}
-        ${layer('unexplored')}
+      ${stage4Heading('魔界の地図', `出発 · 深度${map.depth}`, 'data-tab="home"')}
+      ${tabs}
+      <div class="nc-s4-map-board" aria-label="地域間の道"${map.legacy ? '' : ` data-centered-pins data-terrain-depth="${map.depth}"`}>
+        ${layer('base', map.base)}
+        ${paths}
+        ${road && map.legacy ? layer('route', map.legacy.route) : ''}
+        ${map.legacy ? layer('capitalTerritory', map.legacy.capital) : routeLayers}
+        ${legacyRoad && map.legacy ? layer('roadTerritory', map.legacy.road) : ''}
+        ${map.legacy ? layer('unexplored', map.unexplored) : ''}
         ${territoryLayers}
-        ${legacyRoad && locked.some(item => item.id === road.id) ? layer('fog') : ''}
-        ${routeLayers}
+        ${unknown.length ? layer('unexplored', map.unexplored) : ''}
+        ${unknown.map(slot => `<img class="nc-s4-map-layer nc-s4-territory" data-map-layer="mist" src="${map.fog}" alt=""
+          style="left:${slot.pin.x * 100}%;top:${slot.pin.y * 100}%;width:78%">`).join('')}
+        ${legacyRoad && locked.some(item => item.id === road.id) ? layer('fog', map.fog) : ''}
+        ${map.legacy ? routeLayers : ''}
+        ${entrance ? `<img class="nc-s4-map-layer" data-map-entrance src="${entrance.url}" alt="${esc(entrance.label)}"
+          style="left:${entrance.x * 100}%;top:${entrance.y * 100}%;width:${entrance.width * 100}%;transform:translateX(-50%)">` : ''}
         <div class="nc-s4-pins">
-          ${regionViews.map(item => regionButton(item, item.id === current.id)).join('')}
-          ${locked.map(item => `<span class="nc-s4-pin" data-map-region-locked="${esc(item.id)}"${pinPosition(item)}>${pinArt(item.id, 'lockedPin')}<strong>${esc(item.label)}</strong></span>`).join('')}
+          ${selectable.map(item => regionButton(item, item.id === current.id)).join('')}
+          ${[...locked, ...unknown.map(slot => ({ ...slot, label: '未踏の地' }))].map(item => `<span class="nc-s4-pin" data-map-region-locked="${esc(item.id)}"${pinPosition(item)}>${pinArt(item.id, 'lockedPin')}<strong>${esc(item.label)}</strong></span>`).join('')}
         </div>
       </div>
-      <div class="nc-s2-card nc-s4-summary"><small>選択中の地域 · ${esc(current.level)}</small>
-        <h2>${esc(current.label)}</h2><p>踏破 ${current.count} ${current.cleared ? ' · 地域制覇済み' : ''}</p>${mapLocation}
+      <div class="nc-s2-card nc-s4-summary">${summary}${mapLocation}
+        ${values.mapArrival && map.gate ? `<p>${esc(values.mapArrival)}</p>` : ''}
         ${locked.map(item => `<p class="nc-s4-lock-line">${questLockIconSvg()}${esc(item.label)} · ${esc(item.unlockText)}</p>`).join('')}
       </div>
-      <div class="nc-s4-actions"><button type="button" class="nc-s2-btn-primary" data-map-summary-open="${esc(current.id)}">地域詳細へ</button>
-        ${canDescend ? '<button type="button" class="nc-s2-btn-secondary" data-map-depth="2">深度2へ降りる</button>' : ''}</div>
+      <div class="nc-s4-actions">${preview ? `<button type="button" class="nc-s2-btn-primary" disabled>${esc(preview.action)}</button>`
+        : `<button type="button" class="nc-s2-btn-primary" data-map-summary-open="${esc(current.id)}">地域詳細へ</button>`}</div>
       ${worldEntry(save, 'map')}`), primaryAction: undefined };
   }
 
@@ -1830,7 +1840,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
       (tile.kind === 'EXIT' || tile.id === exitId || tile.id === 'exit' || tile.id.endsWith('_exit')));
     const door = getRegisteredRegionArea(board.areaId)?.area.depthBoss;
     const doorAction = door && board.next.includes(door.tileId)
-      ? button('depth-boss', '底への扉を開く · 門番に挑む', { kind: 'OPENING_BOARD_STEP', tileId: door.tileId }) : '';
+      ? button('depth-boss', depthDoorLabel(save, board.areaId), { kind: 'OPENING_BOARD_STEP', tileId: door.tileId }) : '';
     const recruit = openingRefugeRecruit(save);
     const refuge = atOpeningRefuge(save) ? panel(`
       <section data-opening-refuge aria-label="石垣の陰での準備">
@@ -2101,6 +2111,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         </article>
         ${awayNotice}
         ${deploymentUnlockBanner}
+        ${values.mapNotice ? `<p class="nc-s2-card" role="status">${esc(values.mapNotice)}</p>` : ''}
         ${regionClearBanner}
         ${renderHomePreparationGrid(save, availRequests.length > 0, acceptedRequests.length, availRequests.length)}
         <article class="nc-s2-card nc-s2-progress-card" data-home-progress>

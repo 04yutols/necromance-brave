@@ -3,6 +3,8 @@ import { getNecromanceRegionClear, isDefinitionRegionUnlocked } from '@necromanc
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { explorationChoices } from './OpeningChoices.js';
 
+import { depthMaps } from './MapArtCatalog.js';
+
 const chapters = NecromanceRegionalRules.snapshot().chapters;
 const regionLabels: Readonly<Record<string, string>> = {
   NR_FALLEN_CAPITAL: '陥没した王都', NR_GHOST_CITY: '幽霊都市', NR_FORGOTTEN_RIDGE: '忘却の山稜',
@@ -23,31 +25,48 @@ export function definitionRegionUnlockText(prerequisiteId: string): string {
   return `${label}を制覇すると解禁`;
 }
 
-export function depthTwoUnlocked(save: NecromanceSave) {
-  const area = getRegisteredRegion('NR_STOPPED_FUNERAL_PROCESSION')?.areasById.STOPPED_FUNERAL_PROCESSION_AREA_07;
-  return Boolean(area?.depthBoss && isDefinitionAreaEnabledForVersion(area.areaId, save.rules.rulesetVersion) &&
-    Object.values(save.story?.encounters ?? {}).some(encounter =>
-      encounter.definitionId === area.depthBoss!.encounterId && encounter.outcome === 'VICTORY'));
+export function availableMaps(save: NecromanceSave) {
+  return depthMaps.filter(({ gate }) => {
+    if (!gate) return true;
+    const area = getRegisteredRegion(gate.regionId)?.areasById[gate.areaId];
+    return Boolean(area?.depthBoss && isDefinitionAreaEnabledForVersion(area.areaId, save.rules.rulesetVersion) &&
+      Object.values(save.story?.encounters ?? {}).some(encounter =>
+        encounter.definitionId === area.depthBoss!.encounterId && encounter.outcome === 'VICTORY'));
+  });
 }
 
-export function lockedMapRegions(save: NecromanceSave) {
+export function observeMapUnlock(before: NecromanceSave, after: NecromanceSave, values: Record<string, string>, returned: boolean) {
+  const maps = availableMaps(after);
+  const newlyOpened = maps.find(map => map.gate && !availableMaps(before).includes(map));
+  if (newlyOpened) values.pendingDepth = String(newlyOpened.depth);
+  const opened = maps.find(map => String(map.depth) === values.pendingDepth);
+  if (returned && opened?.gate) {
+    values.mapDepth = values.pendingDepth;
+    values.mapArrival = opened.gate.arrival;
+    values.mapNotice = opened.gate.notice;
+    values[`mapLastRegion${opened.depth}`] = opened.slots[0].id;
+    delete values.pendingDepth;
+  }
+}
+
+export function lockedMapRegions(save: NecromanceSave, depth: number = openingDepth) {
   return getRegisteredRegions().flatMap(({ region, implementedAreaIds }) =>
-    implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion)) &&
+    region.depth === depth && implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion)) &&
     !isDefinitionRegionUnlocked(save, region.regionId) ? [{
       id: region.regionId, label: region.label, pin: region.map.regionPin,
       unlockText: definitionRegionUnlockText(region.unlock.requiresRegionClear),
     }] : []);
 }
 
-export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false): { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] {
+export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false, depth: number = openingDepth): { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] {
   const first: { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } } = {
     id: openingRegionId,
     label: regionLabels[openingRegionId],
     cleared: openingRegionId === 'NR_FALLEN_CAPITAL' && Boolean(getNecromanceRegionClear(save, 'NR_FALLEN_CAPITAL')),
   };
-  const regions: { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] = [first];
+  const regions: { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] = depth === openingDepth ? [first] : [];
   for (const entry of getRegisteredRegions()) {
-    if (!isDefinitionRegionUnlocked(save, entry.region.regionId)) continue;
+    if (entry.region.depth !== depth || !isDefinitionRegionUnlocked(save, entry.region.regionId)) continue;
     regions.push({
       id: entry.region.regionId,
       label: entry.region.label,
@@ -55,11 +74,16 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
       pin: entry.region.map.regionPin,
     });
   }
-  if (!allowLegacyCampaign) return regions;
+  if (!allowLegacyCampaign || depth !== openingDepth) return regions;
   const campaign = save.campaign && explorationChoices(save, true).some(choice => choice.id === 'campaign-enter') ?
     campaignMapRegion(save.campaign.connectedThrough) : undefined;
   if (campaign && !regions.some(r => r.id === campaign.id)) {
     regions.push({ ...campaign, cleared: false });
   }
   return regions;
+}
+
+export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  return availableMaps(save).some(item => item.gate?.areaId === areaId)
+    ? '底への扉 · 門番に再戦' : '底への扉を開く · 門番に挑む';
 }

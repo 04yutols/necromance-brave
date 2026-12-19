@@ -24,7 +24,7 @@ import { canOpenTactics } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { autoWalkStopNotice, checkAutoWalkPostStep, checkAutoWalkPreStep, districtMedicineCount, isVisitedBoardTile, planDistrictAutoWalk } from './components/OpeningDistrictAutoWalk.js';
 import type { AutoWalkStopReason, DistrictAutoWalkView } from './components/OpeningDistrictAutoWalk.js';
-import { depthTwoUnlocked, campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
+import { availableMaps, observeMapUnlock, campaignMapRegion, departureRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { BottomSheetComponent } from './components/BottomSheetComponent.js';
 import { worldPanel, worldPanelTitle } from './WorldPanel.js';
 import type { WorldPanelView } from './WorldPanel.js';
@@ -436,6 +436,13 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       autoWalk: currentAutoWalkView(current),
       dismissedPickup: dismissedDistrictPickup,
     }, lastUpgradeReport);
+    if (tab === 'explore' && atDepartureHub(current) && !values.mapRegion) {
+      delete values.mapNotice;
+      if (values.mapArrival) values.arrivalShown = '1';
+    } else if (values.arrivalShown) {
+      delete values.mapArrival;
+      delete values.arrivalShown;
+    }
     commands = view.commands;
     currentPrimaryAction = view.primaryAction;
     let primaryHtml = '';
@@ -614,6 +621,9 @@ async function load(restoreFocus = false, backupIndex?: number) {
     playback.cues = [];
     battleChoices = {};
     battleControlOpener = '';
+    for (const key of Object.keys(values)) {
+      if (key.startsWith('mapLastRegion') || ['mapDepth', 'mapArrival', 'mapNotice', 'pendingDepth'].includes(key)) delete values[key];
+    }
     save = loaded;
     if (loaded && !supportsOpening(loaded)) {
       entryState = 'unsupported';
@@ -757,6 +767,7 @@ async function commit(operation?: Operation) {
         save = await upgradeAtBase(save);
         if (save !== beforeUpgrade) results.observe(beforeUpgrade, save);
       }
+      observeMapUnlock(before, save, values, returned);
       showReturnResults = returnedToBase && operation.kind !== 'CAMPAIGN_RETURN';
       if (showReturnResults) {
         tab = 'quests';
@@ -1492,7 +1503,8 @@ root.addEventListener('click', event => {
   if (atDepartureHub(save) && !battleActive()) {
     if (tab === 'home' && target.dataset.departDirect) {
       tab = 'explore';
-      values.mapRegion = openingRegionId;
+      values.mapDepth = String(getRegisteredRegionArea(target.dataset.departDirect)?.region.depth ?? 1);
+      values.mapRegion = getRegisteredRegionArea(target.dataset.departDirect)?.region.regionId ?? openingRegionId;
       values.mapAreas = '1';
       values.mapDestination = target.dataset.departDirect;
       values.mapConfirm = '1';
@@ -1505,6 +1517,7 @@ root.addEventListener('click', event => {
       const destination = explorationChoices(save, allowLegacyCampaign).find(choice => choice.id === targetDestId && isDepartureDestination(choice));
       if (!destination) return;
       tab = 'explore';
+      values.mapDepth = String(getRegisteredRegionArea(destination.id)?.region.depth ?? 1);
       values.mapRegion = getRegisteredRegionArea(destination.id)?.region.regionId ?? openingRegionId;
       values.mapAreas = '1';
       values.mapDestination = destination.id;
@@ -1515,19 +1528,24 @@ root.addEventListener('click', event => {
       return;
     }
     if (tab === 'explore') {
-      if (target.dataset.mapDepth && depthTwoUnlocked(save)) {
-        values.mapDepth = target.dataset.mapDepth;
+      const maps = availableMaps(save);
+      const map = maps.find(item => String(item.depth) === values.mapDepth) ?? maps[0];
+      if (maps.some(item => String(item.depth) === target.dataset.mapDepth)) {
+        delete values.mapArrival;
+        values.mapDepth = target.dataset.mapDepth!;
         delete values.mapRegion;
         render(true);
         return;
       }
       const regionId = target.dataset.mapRegion ?? target.dataset.mapSummaryOpen;
       if (regionId || 'mapWorld' in target.dataset) {
-        const region = departureRegions(save, allowLegacyCampaign).find(item => item.id === regionId);
+        delete values.mapArrival;
+        const region = departureRegions(save, allowLegacyCampaign, map.depth).find(item => item.id === regionId);
         if (region) {
           values.mapRegion = region.id;
-          values.mapLastRegion = region.id;
+          values[`mapLastRegion${map.depth}`] = region.id;
         } else {
+          if (map.slots.some(slot => slot.id === regionId && slot.preview)) values[`mapLastRegion${map.depth}`] = regionId!;
           delete values.mapRegion;
         }
         delete values.mapAreas;
@@ -1611,6 +1629,7 @@ root.addEventListener('click', event => {
       tab='explore';
       delete values.questCategory;
       if ('journeyContinue' in target.dataset) {
+        values.mapDepth = '1';
         values.mapRegion = allowLegacyCampaign && save.campaign
           ? (campaignMapRegion(save.campaign.connectedThrough)?.id ?? openingRegionId)
           : openingRegionId;

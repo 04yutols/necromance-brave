@@ -16,6 +16,7 @@ import {
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { restoreRecord, start, state, tab } from './cycle-test-driver.js';
+import { depthDoorLabel, departureRegions, observeMapUnlock } from '../src/necromance/OpeningTerrainMap.js';
 import { openingView } from '../src/necromance/OpeningView.js';
 
 const FORBIDDEN_PATTERN = /前衛|後衛|連携効果|霊力|再使用|18\/40|次の行動|Lv\.34|崩落王道|王都大門前|1,280 G/;
@@ -422,6 +423,14 @@ test('new save primary flow, all 7 screens interaction, and state coverage at 39
   await writeFile(info.outputPath('stage2-report.json'), JSON.stringify({ passed: true, errors }, null, 2) + '\n');
 });
 
+function recordGateVictory(save: NecromanceSave) {
+  save.story!.encounters.gate = {
+    definitionId: 'ENC_FP_DEPTH_1_GATEKEEPER', instanceId: 'gate', scope: 'REPEATABLE_EXPLORATION',
+    ownerId: save.identity.protagonistId, occurrence: 1, siteId: 'D1_ENTRY', outcome: 'VICTORY',
+    resultId: 'gate-victory', opportunityId: null,
+  };
+}
+
 test('funeral procession map, descent and skill art follow the active edition and victory', () => {
   for (const [rulesetVersion, enabled] of [['NB-EQUIPMENT-1.31.0', false], ['NB-EQUIPMENT-1.33.0', true]] as const) {
     const save = createNecromanceGame({ worldId: 'FUNERAL_UI', seed: 42, rulesetVersion });
@@ -434,14 +443,76 @@ test('funeral procession map, descent and skill art follow the active edition an
     const world = () => openingView(save, 'explore', {}, '').html;
     expect(world().includes('止まった葬列')).toBe(enabled);
     expect(world()).not.toContain('深度2へ降りる');
-    save.story!.encounters.gate = {
-      definitionId: 'ENC_FP_DEPTH_1_GATEKEEPER', instanceId: 'gate', scope: 'REPEATABLE_EXPLORATION',
-      ownerId: save.identity.protagonistId, occurrence: 1, siteId: 'D1_ENTRY', outcome: 'VICTORY',
-      resultId: 'gate-victory', opportunityId: null,
-    };
-    expect(world().includes('深度2へ降りる')).toBe(enabled);
+    expect(world()).not.toContain('data-map-depth=');
+    const door = 'STOPPED_FUNERAL_PROCESSION_AREA_07';
+    expect(depthDoorLabel(save, door)).toBe('底への扉を開く · 門番に挑む');
+    const before = structuredClone(save);
+    recordGateVictory(save);
+    expect(world()).not.toContain('深度2へ降りる');
+    expect(world().includes('data-map-depth="2" aria-pressed="false"')).toBe(enabled);
+    expect(depthDoorLabel(save, door)).toBe(enabled ? '底への扉 · 門番に再戦' : '底への扉を開く · 門番に挑む');
     const below = openingView(save, 'explore', { mapDepth: '2' }, '').html;
     expect(below.includes('底なしの井戸町')).toBe(enabled);
-    expect(below.includes('深度1へ戻る')).toBe(enabled);
+    expect(below).not.toContain('深度1へ戻る');
+    expect(below.includes('data-map-depth="1" aria-pressed="false"')).toBe(enabled);
+    if (!enabled) continue;
+    const values: Record<string, string> = { mapLastRegion1: 'NR_FALLEN_CAPITAL' };
+    observeMapUnlock(before, save, values, false);
+    expect(values.mapNotice).toBeUndefined();
+    observeMapUnlock(save, save, values, true);
+    expect(openingView(save, 'home', values, '').html).toContain('底への道が開いた。地図から深度2へ降りられる。');
+    expect(openingView(save, 'explore', values, '').html).toContain('降下路を降りると');
+    expect(values).toMatchObject({ mapDepth: '2', mapLastRegion2: 'NR_BOTTOMLESS_WELL_TOWN', mapLastRegion1: 'NR_FALLEN_CAPITAL' });
+    delete values.mapNotice;
+    values.mapDepth = '1';
+    observeMapUnlock(save, save, values, true);
+    expect(values.mapNotice).toBeUndefined();
+    expect(values.mapDepth).toBe('1');
+    expect(departureRegions(save, false, 2)).toEqual([]);
+    expect(below).not.toContain('陥没した王都');
+    expect(below).toContain('降下路の周りにできた、底へ物を落とす者たちの集落。');
+    expect(below).not.toContain('data-map-summary-open');
+    expect(below.match(/data-map-region-locked=/g)).toHaveLength(3);
+    expect(below.match(/>未踏の地</g)).toHaveLength(3);
+    expect(below.match(/data-map-route=/g)).toHaveLength(4);
+    expect(below.match(/data-map-layer="mist"/g)).toHaveLength(3);
+    expect(below).toContain('data-map-entrance');
+    expect(below).toContain('data-terrain-depth="2"');
+    expect(below).toContain('data-map-territory="NR_BOTTOMLESS_WELL_TOWN"');
+    expect(below).toContain('data-map-layer="base"');
+    expect(below).toContain('data-map-layer="unexplored"');
+    expect(below).toContain('disabled>町へはまだ入れない');
+    expect(below).toContain('class="nc-map-emblem"');
+  }
+});
+
+test('depth map pins and names fit both mobile sizes', async ({ page }) => {
+  await start(page);
+  const save = createNecromanceGame({ worldId: 'BASIN_UI', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  recordGateVictory(save);
+  const below = openingView(save, 'explore', { mapDepth: '2' }, '').html;
+  await page.locator('[data-opening-stage]').evaluate((stage, html) => { stage.innerHTML = html; }, below);
+  const board = page.locator('.nc-s4-map-board');
+  await expect(board.locator('[data-map-entrance]')).toHaveCount(1);
+  await expect(board.locator('[data-map-route]')).toHaveCount(4);
+  await expect(board.locator('[data-map-territory]')).toHaveCount(1);
+  await expect(board.locator('[data-map-layer="mist"]')).toHaveCount(3);
+  await expect(board.getByText('未踏の地', { exact: true })).toHaveCount(3);
+  await expect(board.locator('[data-current-region]')).toHaveText('底なしの井戸町');
+  await expect(page.getByRole('button', { name: '町へはまだ入れない' })).toBeDisabled();
+  await expect(page.locator('.nc-map-emblem')).toBeVisible();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
+    await board.evaluate(async node => Promise.all([...node.querySelectorAll('img')].map(img => img.decode())));
+    expect(await board.evaluate(node => {
+      const bounds = node.getBoundingClientRect();
+      const exit = node.querySelector('[data-map-entrance]')!.getBoundingClientRect();
+      const town = node.querySelector('button.nc-s4-pin')!.getBoundingClientRect();
+      if (exit.right > town.left && exit.left < town.right && exit.bottom > town.top) return false;
+      return [...node.querySelectorAll('.nc-s4-pin img, .nc-s4-pin strong, [data-map-entrance], [data-map-territory]')].every(pin => {
+        const rect = pin.getBoundingClientRect();
+        return rect.left >= bounds.left && rect.top >= bounds.top && rect.right <= bounds.right && rect.bottom <= bounds.bottom;
+      });
+    })).toBe(true);
   }
 });
