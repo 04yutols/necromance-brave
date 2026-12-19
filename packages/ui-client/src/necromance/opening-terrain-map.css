@@ -515,3 +515,55 @@
 #nb-opening .nc-s4-confirm-actions > .nb-primary-btn {
   width: auto;
 }
+
+#nb-opening .nc-depth-tabs {
+  display: flex;
+  border: 1px solid #6e5735;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#nb-opening .nc-depth-tabs button {
+  flex: 1;
+  min-height: 44px;
+  background: #161e23;
+  color: #e8e0cf;
+  border: 0;
+}
+#nb-opening .nc-depth-tabs [aria-pressed="true"] {
+  color: #1a1408;
+  background: #c9a45c;
+  font-weight: bold;
+}
+#nb-opening [data-centered-pins] .nc-s4-pin {
+  transform: translate(-50%, -50%);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+#nb-opening [data-centered-pins] .nc-s4-pin-art {
+  height: clamp(30px, 5dvh, 42px);
+}
+#nb-opening .nc-map-emblem {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  justify-self: end;
+  width: 54px;
+}
+
+#nb-opening [data-terrain-depth="2"] [data-map-layer="unexplored"] {
+  opacity: .38;
+}
+#nb-opening [data-terrain-depth="2"] [data-map-layer="mist"] {
+  opacity: .32;
+}
+
+/* Keep the descent above the town artwork and beneath the exit and pins. */
+#nb-opening [data-terrain-depth="2"] {
+  isolation: isolate;
+}
+#nb-opening [data-terrain-depth="2"] [data-map-route="NR_BOTTOMLESS_WELL_TOWN"] {
+  z-index: 1;
+  filter: brightness(1.35) drop-shadow(0 1px 1px #080909);
+}
+#nb-opening [data-terrain-depth="2"] :is([data-map-entrance], .nc-s4-pins) {
+  z-index: 2;
+}
