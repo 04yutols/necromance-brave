@@ -75,8 +75,20 @@
   },
   "depthBoss": null,
   "growth": {
-    "levelCap": null,
-    "equipmentSet": null,
-    "skills": []
+    "levelCap": 36,
+    "equipmentSet": "NRE_DEPTH_2",
+    "equipmentPlanned": true,
+    "skills": [
+      {
+        "level": 32,
+        "abilityId": "NRA_ECHO_WEDGE",
+        "planned": true
+      },
+      {
+        "level": 35,
+        "abilityId": "NRA_HAUL_ORDER",
+        "planned": true
+      }
+    ]
   }
 }

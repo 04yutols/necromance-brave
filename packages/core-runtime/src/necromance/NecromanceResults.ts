@@ -264,3 +264,29 @@ export class NecromanceResultsProjector {
   }
 }
 export const projectNecromanceResults=(save:NecromanceSave)=>new NecromanceResultsProjector().read(save);
+
+export function firstDepthBossVictory(save: NecromanceSave, definitionId: string) {
+  let first: { occurrence: number; instanceId: string } | undefined;
+  for (const encounter of Object.values(save.story?.encounters ?? {})) {
+    if (encounter.definitionId === definitionId && encounter.outcome === 'VICTORY' &&
+        (!first || encounter.occurrence < first.occurrence)) first = encounter;
+  }
+  return first;
+}
+
+/**
+ * A first victory is pending until its first return. Checkpoints are folded
+ * only at base, so a victory outside the retained outbox is already consumed.
+ * Missing evidence in older saves must never trigger a second notice.
+ */
+export function hasPendingDepthNotice(save: NecromanceSave, definitionId: string): boolean {
+  const first = firstDepthBossVictory(save, definitionId);
+  if (!first) return false;
+  for (let i = save.events.outbox.length - 1; i >= 0; i--) {
+    const event = save.events.outbox[i];
+    if (event.kind === 'BASE_RECOVERED') return false;
+    if (event.kind === 'COMBAT_SETTLED' && event.payload.encounterId === first.instanceId &&
+        event.payload.outcome === 'VICTORY') return true;
+  }
+  return false;
+}

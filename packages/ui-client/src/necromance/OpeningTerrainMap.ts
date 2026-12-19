@@ -1,6 +1,6 @@
 import { NecromanceOpeningRules, NecromanceRegionalRules, getRegisteredRegion, getRegisteredRegions, isDefinitionAreaEnabledForVersion } from '@necromance/cardinal-engine';
 import type { DepthUnlockCondition } from '@necromance/cardinal-engine';
-import { getNecromanceRegionClear, isDefinitionRegionUnlocked } from '@necromance/core-runtime';
+import { firstDepthBossVictory, hasPendingDepthNotice, getNecromanceRegionClear, isDefinitionRegionUnlocked } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { explorationChoices } from './OpeningChoices.js';
 
@@ -32,8 +32,7 @@ export function isDepthBossVictorySatisfied(
 ): boolean {
   const area = getRegisteredRegion(condition.regionId)?.areasById[condition.areaId];
   return Boolean(area?.depthBoss && isDefinitionAreaEnabledForVersion(area.areaId, save.rules.rulesetVersion) &&
-    Object.values(save.story?.encounters ?? {}).some(encounter =>
-      encounter.definitionId === area.depthBoss!.encounterId && encounter.outcome === 'VICTORY'));
+    firstDepthBossVictory(save, area.depthBoss.encounterId));
 }
 
 export function isDepthUnlockConditionSatisfied(
@@ -80,6 +79,15 @@ export function observeMapUnlock(before: NecromanceSave, after: NecromanceSave, 
   const maps = availableMaps(after);
   const newlyOpened = maps.find(map => map.gate && !availableMaps(before).includes(map));
   if (newlyOpened) values.pendingDepth = String(newlyOpened.depth);
+  if (returned && !values.pendingDepth) {
+    // The return command can fold the outbox. Inspect its persisted input.
+    const pending = maps.find(({ gate }) => {
+      if (!gate) return false;
+      const boss = getRegisteredRegion(gate.regionId)?.areasById[gate.areaId]?.depthBoss;
+      return boss && hasPendingDepthNotice(before, boss.encounterId);
+    });
+    if (pending) values.pendingDepth = String(pending.depth);
+  }
   const opened = maps.find(map => String(map.depth) === values.pendingDepth);
   if (returned && opened?.gate) {
     values.mapDepth = values.pendingDepth;

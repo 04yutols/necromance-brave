@@ -1,4 +1,4 @@
-import { getRegisteredRegionArea } from './regions/index.js';
+import { depthGrowthForVersion, getRegisteredRegionArea } from './regions/index.js';
 import { openingBalanceDefinition, openingBalanceEquipmentStage1Definition, openingBalanceEquipmentStage2Definition } from './NecromanceOpeningGrowthRules.js';
 import { openingGrowthIncrement, openingGrowthAttackLink, type OpeningGrowthComparison } from './NecromanceOpeningGrowthRules.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
@@ -744,4 +744,15 @@ export class NecromanceEquipmentRules {
     }
     return { passed: violations.length === 0, violations, checkedFloors: maxFloor };
   }
+}
+
+/** Register only implemented equipment sets here. Planned IDs stay in depth.json. */
+export const depthEquipmentSets = {
+  NRE_DEPTH_1: { depth: 1, rules: NecromanceEquipmentRules.stage2Version },
+} as const;
+
+/** Equipment belongs to the drop depth, including after returning to an earlier map. */
+export function equipmentSetForDepth(version: string, depth: number): string | undefined {
+  if (depth === 1) return 'NRE_DEPTH_1';
+  return depthGrowthForVersion(version).find(growth => growth.depth === depth)?.equipmentSet;
 }

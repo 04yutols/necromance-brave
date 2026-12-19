@@ -1,3 +1,4 @@
+import { depthGrowthForVersion } from './regions/editions.js';
 import { hasFuneralProcession, hasNecromanceHeroSkillsLv10To13, hasNecromanceHeroSkillsLv17To20 } from './NecromanceExecutionRules.js';
 import { hasNecromanceBossBreak } from '../world/NecromanceWorldRules.js';
 /** Shared, versioned execution coefficients; no UI/MCP calculation copies. */
@@ -243,6 +244,8 @@ export function necromanceSkillLearnSchedule(rulesetVersion?: string) {
         { level: 24, abilityId: 'NRA_FUNERAL_ORDER', alwaysAvailable: false },
         { level: 27, abilityId: 'NRA_EMBER_WEDGE', alwaysAvailable: false },
       ] : []),
+      ...depthGrowthForVersion(rulesetVersion).flatMap(growth =>
+        growth.skills.map(skill => ({ ...skill, alwaysAvailable: false }))),
     ];
   }
   return rulesetVersion && hasNecromanceHeroSkillsLv10To13(rulesetVersion)

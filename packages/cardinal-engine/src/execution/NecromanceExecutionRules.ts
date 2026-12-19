@@ -249,6 +249,7 @@ export class NecromanceExecutionRules {
         rulesDigest: sha256(canonicalJson({
           version,
           parentRulesDigest: parent.rulesDigest,
+          ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth } : {}),
           ...(edition.edition.openingShell ? { openingShell: edition.edition.openingShell } : {}),
           ...(edition.edition.funeralProcession ? { funeralPressureRules, abilities: Foundation.snapshot(true, true, true).abilities,
             learnSchedule: necromanceSkillLearnSchedule(version) } : {}),
