@@ -1,0 +1,153 @@
+{
+  "depthId": "DEPTH_1",
+  "depth": 1,
+  "label": "深度1",
+  "definitionVersion": "NB-DEPTH-1-1.0.0",
+  "map": {
+    "base": "adoptedMapLayerData:base",
+    "fog": "adoptedMapLayerData:fog",
+    "unexplored": "adoptedMapLayerData:unexplored",
+    "entry": null,
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_FALLEN_CAPITAL",
+        "pin": {
+          "x": 0.34,
+          "y": 0.14
+        },
+        "unlock": {
+          "kind": "INITIAL"
+        },
+        "routeFrom": null
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_RUSTED_TRIUMPHAL_ROAD",
+        "pin": {
+          "x": 0.66,
+          "y": 0.49
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_FALLEN_CAPITAL"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_FALLEN_CAPITAL"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_UNCOOLING_FOUNDRY",
+        "pin": {
+          "x": 0.32,
+          "y": 0.65
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_RUSTED_TRIUMPHAL_ROAD"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_RUSTED_TRIUMPHAL_ROAD"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_STOPPED_FUNERAL_PROCESSION",
+        "pin": {
+          "x": 0.74,
+          "y": 0.74
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_UNCOOLING_FOUNDRY"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_UNCOOLING_FOUNDRY"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "INITIAL"
+  },
+  "depthBoss": {
+    "regionId": "NR_STOPPED_FUNERAL_PROCESSION",
+    "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_07",
+    "encounterId": "ENC_FP_DEPTH_1_GATEKEEPER",
+    "targetWinRate": 0.3,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "底への道が開いた。地図から深度2へ降りられる。",
+    "arrival": "降下路を降りると、井戸を囲む町の灯りが見えた。"
+  },
+  "growth": {
+    "levelCap": 29,
+    "equipmentSet": null,
+    "skills": [
+      {
+        "level": 1,
+        "abilityId": "NRA_HERO_ATTACK"
+      },
+      {
+        "level": 1,
+        "abilityId": "NRA_BIND"
+      },
+      {
+        "level": 2,
+        "abilityId": "NRA_HERO_BREAK"
+      },
+      {
+        "level": 2,
+        "abilityId": "NRA_DOMINION"
+      },
+      {
+        "level": 3,
+        "abilityId": "NRA_HERO_GUARD"
+      },
+      {
+        "level": 3,
+        "abilityId": "NRA_WARD"
+      },
+      {
+        "level": 4,
+        "abilityId": "NRA_WEAPON_APPLICATION"
+      },
+      {
+        "level": 5,
+        "abilityId": "NRA_BINDING"
+      },
+      {
+        "level": 7,
+        "abilityId": "NRA_RESONANCE"
+      },
+      {
+        "level": 10,
+        "abilityId": "NRA_COUNTER_ORDER"
+      },
+      {
+        "level": 13,
+        "abilityId": "NRA_TRIUMPH_ORDER"
+      },
+      {
+        "level": 17,
+        "abilityId": "NRA_FOUNDRY_WEDGE"
+      },
+      {
+        "level": 20,
+        "abilityId": "NRA_FOUNDRY_AEGIS"
+      },
+      {
+        "level": 24,
+        "abilityId": "NRA_FUNERAL_ORDER"
+      },
+      {
+        "level": 27,
+        "abilityId": "NRA_EMBER_WEDGE"
+      }
+    ]
+  }
+}
