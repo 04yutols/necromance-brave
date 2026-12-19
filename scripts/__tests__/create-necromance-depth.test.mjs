@@ -79,6 +79,9 @@ test('DEPTH_1 definition matches registered runtime regions, depthBoss, levelCap
 
   const latest = 'NB-SUPPLY-CONTACT-1.41.0';
   assert.equal(depth1.growth.levelCap, engine.getEditionLevelCap(latest));
+  assert.equal(engine.equipmentSetForDepth(latest, 1), 'NRE_DEPTH_1');
+  assert.equal(engine.equipmentSetForDepth(latest, 2), undefined);
+  assert.deepEqual(engine.depthGrowthForVersion(latest), []);
   const expectedSkills = engine.necromanceSkillLearnSchedule(latest).map(({ level, abilityId }) => ({ level, abilityId }));
   assert.deepEqual(depth1.growth.skills, expectedSkills);
 });
@@ -720,4 +723,117 @@ test('create-necromance-depth check unlockChain rejects broken slot order, gaps,
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
+});
+
+function stageFourCopy(t) {
+  const root = mkdtempSync(join(tmpdir(), 'nb-depth-growth-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const base = 'packages/cardinal-engine/src/execution';
+  const path = depth => base + '/depths/depth-' + depth + '/depth.json';
+  const editions = base + '/regions/editions.json';
+  for (const file of [path(1), path(2), editions, 'docs/specs/necromance_provenance_registry.json']) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    copyFileSync(file, join(root, file));
+  }
+  return {
+    run: (...args) => runCli(args, { NB_DEPTH_CLI_ROOT: root }),
+    edit(depth, change) {
+      const data = JSON.parse(readFileSync(path(depth), 'utf8'));
+      change(data);
+      writeFileSync(join(root, path(depth)), JSON.stringify(data));
+    },
+    manifest: () => readFileSync(join(root, editions), 'utf8'),
+  };
+}
+
+test('version plans all families, refuses unpublished dependencies and preserves registered editions', t => {
+  const { run, manifest } = stageFourCopy(t);
+  const original = manifest();
+  const plan = run('version', '--depth', '2');
+  assert.equal(plan.status, 0, plan.stderr);
+  assert.match(plan.stdout, /DRY RUN/);
+  assert.match(plan.stdout, /planned/);
+  assert.match(plan.stdout, /undo-version/);
+  assert.match(plan.stdout, /create-necromance-region.mjs version/);
+  for (const parent of Object.values(JSON.parse(original).editions.at(-1).versions)) assert.ok(plan.stdout.includes(parent));
+  for (const id of ['NRE_DEPTH_2', 'NRA_ECHO_WEDGE', 'NRA_HAUL_ORDER', '"levelCap": 36', '"level": 32', '"level": 35']) {
+    assert.ok(plan.stdout.includes(id));
+  }
+  assert.equal(run('version', '--depth', '2').stdout, plan.stdout);
+  const blocked = run('version', '--depth', '2', '--write');
+  assert.notEqual(blocked.status, 0);
+  assert.match(blocked.stderr, /planned growth/);
+  for (let i = 0; i < 2; i++) {
+    const existing = run('version', '--depth', '1', '--write');
+    assert.equal(existing.status, 0, existing.stderr);
+    assert.match(existing.stdout, /no changes/);
+    assert.match(existing.stdout, /NRE_DEPTH_1/);
+  }
+  assert.equal(manifest(), original);
+});
+
+test('growth validation enforces the previous cap, skill order, identifiers and planned references', t => {
+  const { run, edit } = stageFourCopy(t);
+  for (const [change, expected] of [
+    [g => { g.levelCap = 28; g.skills = []; }, /below previous/],
+    [g => { g.skills.reverse(); }, /strictly increasing/],
+    [g => { g.skills[1].level = 32; }, /strictly increasing/],
+    [g => { g.skills[1].level = 37; }, /exceeds/],
+    [g => { g.skills[0].level = 29; }, /earlier depth/],
+    [g => { g.skills[1].abilityId = g.skills[0].abilityId; }, /Duplicate abilityId/],
+    [g => { g.skills[0].abilityId = 'bad'; }, /NRA_/],
+    [g => { delete g.skills[0].planned; }, /Unregistered abilityId/],
+    [g => { g.skills[0].abilityId = 'NRA_HERO_DEFEND'; }, /stale planned/],
+    [g => { g.equipmentSet = 'bad'; }, /Invalid growth.equipmentSet/],
+    [g => { delete g.equipmentPlanned; }, /Unregistered equipmentSet/],
+    [g => { g.equipmentSet = 'NRE_DEPTH_1'; }, /equipment depth/],
+  ]) {
+    edit(2, d => change(d.growth));
+    const result = run('check', '--depth', '2', '--json');
+    assert.notEqual(result.status, 0);
+    const check = JSON.parse(result.stdout).checks.find(c => c.id === 'growth');
+    assert.equal(check.status, 'FAIL');
+    assert.match(check.details.join(' '), expected);
+  }
+  edit(1, d => { d.growth.skills.pop(); });
+  assert.match(run('version', '--depth', '1').stderr, /does not match/);
+});
+
+test('measure emits repeatable Actions input and rejects missing or inconsistent targets', async t => {
+  const { run, edit } = stageFourCopy(t);
+  const { normalizeBatchSpec } = await import('../lib/measure-boss-batch.mjs');
+  const first = run('measure', '--depth', '1', '--json');
+  assert.equal(first.status, 0, first.stderr);
+  assert.equal(run('measure', '--depth', '1', '--json').stdout, first.stdout);
+  const batch = JSON.parse(first.stdout);
+  assert.doesNotThrow(() => normalizeBatchSpec(batch));
+  assert.equal(batch.targets[0].encounterId, 'ENC_FP_DEPTH_1_GATEKEEPER');
+  assert.equal(batch.targets[0].bandPreset, 'depth');
+  assert.deepEqual([batch.stage.trialCount, batch.stage.confirmCount], [24, 96]);
+  assert.match(run('measure', '--depth', '1').stdout, /25-35%/);
+  assert.match(run('measure', '--depth', '2').stdout, /未設定/);
+  assert.notEqual(run('measure', '--depth', '2', '--json').status, 0);
+  assert.notEqual(run('measure', '--depth', '1', '--write').status, 0);
+  edit(1, d => { d.depthBoss.targetWinRate = 0.7; });
+  assert.match(run('measure', '--depth', '1').stderr, /targetWinRate/);
+  edit(1, d => { d.depthBoss.encounterId = 'ENC_OTHER'; });
+  assert.match(run('measure', '--depth', '1').stderr, /differs/);
+});
+
+test('persisted first gate victory survives reload, returns and folded checkpoints never replay it', async () => {
+  const { firstDepthBossVictory, hasPendingDepthNotice } = await import('@necromance/core-runtime');
+  const definitionId = 'ENC_FP_DEPTH_1_GATEKEEPER';
+  const victory = (id, occurrence) => ({ instanceId: id, occurrence, definitionId, outcome: 'VICTORY' });
+  const settled = encounterId => ({ kind: 'COMBAT_SETTLED', payload: { encounterId, outcome: 'VICTORY' } });
+  const oldSave = { story: { encounters: { first: victory('first', 1) } }, events: { outbox: [settled('first')] } };
+  const pending = () => hasPendingDepthNotice(JSON.parse(JSON.stringify(oldSave)), definitionId);
+  assert.equal(pending(), true);
+  oldSave.events.outbox.push({ kind: 'BASE_RECOVERED' });
+  assert.equal(pending(), false);
+  oldSave.events.outbox = [];
+  assert.equal(pending(), false);
+  oldSave.story.encounters.rematch = victory('rematch', 2);
+  oldSave.events.outbox.push(settled('rematch'));
+  assert.equal(pending(), false);
+  assert.equal(firstDepthBossVictory(oldSave, definitionId).instanceId, 'first');
 });

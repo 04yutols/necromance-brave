@@ -27,7 +27,7 @@ import ufQ11Json from './uncooling-foundry/quests/q11-uf04-elite-hunt-1.json' wi
 import ufQ12Json from './uncooling-foundry/quests/q12-uf05-sidepath-1.json' with { type: 'json' };
 import ufQ13Json from './uncooling-foundry/quests/q13-uf06-elite-hunt-1.json' with { type: 'json' };
 import { regionEditionForVersion } from './editions.js';
-export { regionEditionForVersion, regionEditions, regionBossBpsFields } from './editions.js';
+export { depthGrowthForVersion, regionEditionForVersion, regionEditions, regionBossBpsFields } from './editions.js';
 export * from './editions.js';
 import rustedTriumphalRoadRegionJson from './rusted-triumphal-road/region.json' with { type: 'json' };
 import rtrArea01Json from './rusted-triumphal-road/areas/01-military-road-entrance.json' with { type: 'json' };
@@ -982,7 +982,7 @@ export function getEditionLevelCap(version: string): number | undefined {
   const edition = regionEditionForVersion(version);
   if (!edition) return undefined;
   return Math.max(
-    getRegisteredRegion(edition.edition.regionId)!.region.levelBand.levelCap,
+    edition.edition.depthGrowth?.levelCap ?? getRegisteredRegion(edition.edition.regionId)!.region.levelBand.levelCap,
     getEditionLevelCap(edition.parent) ?? 0,
   );
 }

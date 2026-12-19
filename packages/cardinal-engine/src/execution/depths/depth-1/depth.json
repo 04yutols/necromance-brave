@@ -86,7 +86,7 @@
   },
   "growth": {
     "levelCap": 29,
-    "equipmentSet": null,
+    "equipmentSet": "NRE_DEPTH_1",
     "skills": [
       {
         "level": 1,

@@ -246,9 +246,16 @@ export function validateDepthDefinitionShape(raw: unknown): DepthShapeValidation
     if (growth.equipmentSet !== null && (typeof growth.equipmentSet !== 'string' || growth.equipmentSet.trim().length === 0)) {
       errors.push('growth.equipmentSet must be null or a non-empty string');
     }
+    if (typeof growth.equipmentSet === 'string' && !/^NRE_[A-Z][A-Z0-9_]*$/.test(growth.equipmentSet)) {
+      errors.push('Invalid growth.equipmentSet identifier');
+    }
+    if (growth.equipmentPlanned !== undefined && (typeof growth.equipmentPlanned !== 'boolean' || !growth.equipmentSet)) {
+      errors.push('growth.equipmentPlanned requires a set and a boolean');
+    }
     if (!Array.isArray(growth.skills)) {
       errors.push('growth.skills must be an array');
     } else {
+      let previousLevel = 0;
       const seenAbilities = new Set<string>();
       for (let i = 0; i < growth.skills.length; i++) {
         const item = growth.skills[i];
@@ -261,8 +268,17 @@ export function validateDepthDefinitionShape(raw: unknown): DepthShapeValidation
         if (typeof skill.level !== 'number' || !Number.isSafeInteger(skill.level) || skill.level < 1) {
           errors.push(`${prefix}.level must be a positive safe integer`);
         }
-        if (typeof skill.abilityId !== 'string' || skill.abilityId.trim().length === 0) {
-          errors.push(`${prefix}.abilityId must be a non-empty string`);
+        if (typeof skill.level === 'number') {
+          // The original two growth tracks share levels 1, 2 and 3.
+          if (skill.level < previousLevel || (skill.level === previousLevel && !(def.depth === 1 && skill.level <= 3))) {
+            errors.push(`${prefix}.level must be strictly increasing`);
+          }
+          if (typeof growth.levelCap !== 'number' || skill.level > growth.levelCap) errors.push(`${prefix}.level exceeds growth.levelCap`);
+          previousLevel = skill.level;
+        }
+        if (skill.planned !== undefined && typeof skill.planned !== 'boolean') errors.push(`${prefix}.planned must be boolean`);
+        if (typeof skill.abilityId !== 'string' || !/^NRA_[A-Z][A-Z0-9_]*$/.test(skill.abilityId)) {
+          errors.push(`${prefix}.abilityId must be an NRA_ identifier`);
         } else if (seenAbilities.has(skill.abilityId)) {
           errors.push(`Duplicate abilityId in growth.skills: ${skill.abilityId}`);
         } else {

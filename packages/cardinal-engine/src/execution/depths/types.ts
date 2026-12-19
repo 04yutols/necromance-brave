@@ -50,11 +50,13 @@ export interface DepthBossDefinition {
 export interface DepthGrowthSkillUnlock {
   readonly level: number;
   readonly abilityId: string;
+  readonly planned?: boolean;
 }
 
 export interface DepthGrowthDefinition {
   readonly levelCap: number | null;
   readonly equipmentSet: string | null;
+  readonly equipmentPlanned?: boolean;
   readonly skills: readonly DepthGrowthSkillUnlock[];
 }
 

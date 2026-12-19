@@ -2,7 +2,15 @@ import definitions from './editions.json' with { type: 'json' };
 
 export const regionBossBpsFields = ['bossHpBps', 'bossAttackBps', 'bossDefBps'] as const;
 
+export interface DepthGrowthEdition {
+  readonly depth: number;
+  readonly levelCap: number;
+  readonly equipmentSet: string;
+  readonly skills: readonly { readonly level: number; readonly abilityId: string }[];
+}
+
 type Edition = {
+  readonly depthGrowth?: DepthGrowthEdition;
   readonly regionId: string;
   readonly areaIds: readonly string[];
   readonly funeralProcession?: boolean;
@@ -42,4 +50,13 @@ export function regionEditionForVersion(version: string) {
 
 export function regionEditionBaseVersion(version: string) {
   return byVersion.get(version)?.base ?? version;
+}
+
+/** Ordered snapshots inherited by all three execution families. */
+export function depthGrowthForVersion(version: string): DepthGrowthEdition[] {
+  const result: DepthGrowthEdition[] = [];
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.depthGrowth) result.unshift(entry.edition.depthGrowth);
+  }
+  return result;
 }

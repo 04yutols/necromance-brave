@@ -50,3 +50,20 @@ Actions は対象ごとにジョブを分ける。`shards` と `confirm_shards` 
 この判定は候補の絞り込み専用。打ち切った候補が96件では合格する可能性がある。全候補を同じ96件で比較する場合は `stage` を `{"mode":"single","seedStart":132,"trialCount":96}` にする。Actions の件数入力は空欄なら JSON の設定を使う。
 
 `batch-summary.json` の entries に候補ごとの段階・判定理由・型別内訳、`entries/<対象>/<候補>/seeds.jsonl` にシード別結果を出す。確定分は試し測定の24件を含む。経過時間は候補グループ全体で共有するため、個別の summary の elapsedMs は合算しない。
+
+## 深度ボス
+
+`node scripts/create-necromance-depth.mjs measure --depth 1` で対象と判定帯を確認できる。`--json` を付けた出力を Actions の `measure-boss` の `batch_json` へ渡す。件数の上書きは空欄にする。ローカルで計画だけを確認する手順は以下のとおり。
+
+```sh
+node scripts/create-necromance-depth.mjs measure --depth 1 --json > batch.json
+node scripts/measure-necromance-boss-batch.mjs plan --file batch.json
+```
+
+測定対象は最新の補給版で有効な門番。深度2の門番は未設定。深度2へ降りるための門番は深度1を指定する。
+
+### 新しい深度を開通する順序
+
+1. 最初の地域を登録し、深度のスロットを確定する。技能を能力マスタ、装備セットを `depthEquipmentSets` に実装してから、該当する `skills[].planned` と `equipmentPlanned` を外す。深度2では Lv.32 の「反響の楔」が `NRA_ECHO_WEDGE`、Lv.35 の「引き上げの号令」が `NRA_HAUL_ORDER` に対応する。
+2. エンジンを再ビルドし、`node scripts/create-necromance-depth.mjs check --depth 2` と `node scripts/create-necromance-depth.mjs version --depth 2` で検証する。計画中の項目が残っている間は版を発行できない。
+3. `version --depth 2 --write` で成長を3系統とバランス版に登録する。エリアはまだ公開されない。再ビルド後に地域CLIの `version` でエリアを開き、測定に進む。未公開の版を取り消す場合は地域CLIの `undo-version` で末尾から順に戻し、再ビルドする。

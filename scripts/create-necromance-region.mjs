@@ -8,7 +8,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const standalone = resolve(process.argv[1] ?? '.') === fileURLToPath(import.meta.url);
+const root = !standalone && process.env.NB_DEPTH_CLI_ROOT ? resolve(process.env.NB_DEPTH_CLI_ROOT) : fileURLToPath(new URL('../', import.meta.url));
 const engineSource = 'packages/cardinal-engine/src';
 const regions = engineSource + '/execution/regions';
 const indexPath = regions + '/index.ts';
@@ -360,7 +361,7 @@ function apply(changes) {
   }
 }
 
-function nextMinor(version) {
+export function nextMinor(version) {
   const match = /^(NB-[A-Z-]+-\d+\.)(\d+)\.0$/.exec(version);
   if (!match || !Number.isSafeInteger(Number(match[2]) + 1)) throw new Error(`Invalid base version: ${version}`);
   return `${match[1]}${Number(match[2]) + 1}.0`;
@@ -368,6 +369,12 @@ function nextMinor(version) {
 
 function planAreas(engine, entry, parent, requested = undefined) {
   const previous = engine.enabledDefinitionAreaIdsForVersion(parent);
+  if (entry.region.depth > 1) {
+    const growth = engine.depthGrowthForVersion(parent).find(g => g.depth === entry.region.depth);
+    if (!growth || growth.levelCap < entry.region.levelBand.levelCap) {
+      throw new Error('Register matching depth growth with create-necromance-depth.mjs version before area activation');
+    }
+  }
   const available = entry.region.areas.map(area => area.areaId)
     .filter(id => entry.implementedAreaIds.includes(id) && !previous.has(id));
   const selected = requested ?? available;
@@ -627,7 +634,19 @@ function planAssets(entry, command, from) {
   return { original, next: json(catalog) };
 }
 
-async function versionRegion(dir, command, values) {
+// Share the two independent builds, visibility checks and atomic manifest
+// replacement with the depth CLI. Only the latter supplies a growth snapshot.
+export async function versionDepth(regionSlug, values, depthGrowth, verify) {
+  const lock = join(root, regions, '.region-cli-lock');
+  if (values.write) mkdirSync(lock);
+  try {
+    await versionRegion(regions + '/' + regionSlug, 'depth-version', values, depthGrowth, verify);
+  } finally {
+    if (values.write) rmdirSync(lock);
+  }
+}
+
+async function versionRegion(dir, command, values, depthGrowth, verify) {
   runCheck(['scripts/sync-necromance-provenance.mjs', '--preflight']);
   const paths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
   const inputs = new Map([...paths, 'tsconfig.base.json', 'packages/cardinal-engine/tsconfig.json'].map(path => [path, read(path)]));
@@ -718,6 +737,10 @@ async function versionRegion(dir, command, values) {
         ? planAreas(baseline, entry, parents.supply, values['area-ids']?.split(','))
         : { added: [], visible: baseline.enabledDefinitionAreaIdsForVersion(parents.supply) };
       const additions = {};
+      if (depthGrowth) {
+        if (editions.some(item => item.depthGrowth?.depth === depthGrowth.depth)) throw new Error('Depth already registered');
+        additions.depthGrowth = depthGrowth;
+      }
       if (command === 'bake-boss') additions.bossBalance = planBossBalance(baseline, entry, parents, values);
       if (command === 'enable-quests') {
         additions.questIds = planQuests(baseline, entry, parents, values['quest-ids']);
@@ -743,6 +766,7 @@ async function versionRegion(dir, command, values) {
     const candidateSource = json({ editions });
     writeFileSync(join(scratch, editionsPath), candidateSource);
     const candidate = await compile('after');
+    if (verify) verify(candidate, planned);
     const affected = Object.values(planned.versions);
     const before = Object.keys(baseline.NECROMANCE_EXECUTION_REGISTRY);
     const after = Object.keys(candidate.NECROMANCE_EXECUTION_REGISTRY);
@@ -866,7 +890,7 @@ async function main() {
   }
 }
 
-main().catch(error => {
+if (standalone) main().catch(error => {
   console.error(error.message);
   process.exitCode = 1;
 });
