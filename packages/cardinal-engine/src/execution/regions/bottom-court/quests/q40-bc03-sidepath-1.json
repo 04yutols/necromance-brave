@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BC03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "溶けた証拠",
+  "areaId": "BOTTOM_COURT_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOM_COURT_AREA_03-1.0.0",
+  "recommendedLevel": 53,
+  "requires": {
+    "afterAreaClear": "BOTTOM_COURT_AREA_02"
+  },
+  "entryFrom": "bottom_court_area_03_stop_03",
+  "tileId": "bottom_court_area_03_request",
+  "tile": {
+    "label": "証拠の倉の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bottom_court_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "bottom_court_area_03_request_cache",
+  "treasureTile": {
+    "label": "溶けた証拠",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bottom_court_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "証拠の倉の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "溶けた証拠を回収した。"
+  },
+  "rewardXp": 364,
+  "brief": "溶けた証拠を回収する。",
+  "objectiveText": "証拠の倉の裏手で溶けた証拠を回収する。",
+  "completionText": "溶けた証拠を回収した。"
+}

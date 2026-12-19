@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_BOTTOM_COURT",
+  "label": "底の裁判所",
+  "depth": 2,
+  "definitionVersion": "NB-REGION-BOTTOM_COURT-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_INVERTED_CEMETERY"
+  },
+  "clearAreaId": "BOTTOM_COURT_AREA_07",
+  "levelBand": {
+    "entryLevel": 50,
+    "levelCap": 57
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "BOTTOM_COURT_AREA_01",
+      "label": "記録の門",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 50,
+      "targetLevel": 51,
+      "xpBudget": 5000,
+      "equipmentMaxPlusBonus": 5
+    },
+    {
+      "areaId": "BOTTOM_COURT_AREA_02",
+      "label": "証言の廊下",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "BOTTOM_COURT_AREA_01",
+      "entryLevel": 51,
+      "targetLevel": 52,
+      "xpBudget": 5100,
+      "equipmentMaxPlusBonus": 5
+    },
+    {
+      "areaId": "BOTTOM_COURT_AREA_03",
+      "label": "証拠の倉",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "BOTTOM_COURT_AREA_02",
+      "entryLevel": 52,
+      "targetLevel": 53,
+      "xpBudget": 5200,
+      "equipmentMaxPlusBonus": 5
+    },
+    {
+      "areaId": "BOTTOM_COURT_AREA_04",
+      "label": "被告の控え室",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "BOTTOM_COURT_AREA_03",
+      "entryLevel": 53,
+      "targetLevel": 54,
+      "xpBudget": 5300,
+      "equipmentMaxPlusBonus": 6
+    },
+    {
+      "areaId": "BOTTOM_COURT_AREA_05",
+      "label": "天秤の間",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "BOTTOM_COURT_AREA_04",
+      "entryLevel": 54,
+      "targetLevel": 55,
+      "xpBudget": 5400,
+      "equipmentMaxPlusBonus": 6
+    },
+    {
+      "areaId": "BOTTOM_COURT_AREA_06",
+      "label": "判決文の書庫",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "BOTTOM_COURT_AREA_05",
+      "entryLevel": 55,
+      "targetLevel": 56,
+      "xpBudget": 5500,
+      "equipmentMaxPlusBonus": 6
+    },
+    {
+      "areaId": "BOTTOM_COURT_AREA_07",
+      "label": "判決の広間",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "BOTTOM_COURT_AREA_06",
+      "entryLevel": 56,
+      "targetLevel": 57,
+      "xpBudget": 5600,
+      "equipmentMaxPlusBonus": 6
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "BOTTOM_COURT_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "BOTTOM_COURT_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "BOTTOM_COURT_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "BOTTOM_COURT_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "BOTTOM_COURT_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "BOTTOM_COURT_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "BOTTOM_COURT_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "BOTTOM_COURT_AREA_01",
+        "to": "BOTTOM_COURT_AREA_02"
+      },
+      {
+        "from": "BOTTOM_COURT_AREA_02",
+        "to": "BOTTOM_COURT_AREA_03"
+      },
+      {
+        "from": "BOTTOM_COURT_AREA_03",
+        "to": "BOTTOM_COURT_AREA_04"
+      },
+      {
+        "from": "BOTTOM_COURT_AREA_04",
+        "to": "BOTTOM_COURT_AREA_05"
+      },
+      {
+        "from": "BOTTOM_COURT_AREA_05",
+        "to": "BOTTOM_COURT_AREA_06"
+      },
+      {
+        "from": "BOTTOM_COURT_AREA_06",
+        "to": "BOTTOM_COURT_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "被告席の床が開き、底の判決者が待つ。"
+}

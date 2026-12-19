@@ -1638,8 +1638,8 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
       ? [{ ...slot, ...slot.preview, cleared: false }] : []);
     const selectable = [...regionViews, ...previews];
     const current = selectable.find(item => item.id === last) ?? selectable.at(-1)!;
-    const unknown = map.legacy ? [] : map.slots.filter(slot => !selectable.some(item => item.id === slot.id));
-    const locked = map.legacy ? lockedMapRegions(save, map.depth) : [];
+    const locked = lockedMapRegions(save, map.depth);
+    const unknown = map.legacy ? [] : map.slots.filter(slot => ![...selectable, ...locked].some(item => item.id === slot.id));
     const mapRegions = [...regionViews, ...locked];
     const road = mapRegions.find(item => item.id === map.legacy?.roadId);
     const legacyRoad = road && !registeredRegionArt(road.id);
@@ -1713,7 +1713,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   const title = esc(region.label);
   if (!values.mapAreas) {
     return { html: section('detail', `
-      ${stage4Heading(region.label, '魔界の地図 · 地域詳細', 'data-map-world')}
+      ${stage4Heading(region.label, map.depth === 2 && region.id !== map.slots[0].id ? '魔界の地図 · 地域詳細（仮素材）' : '魔界の地図 · 地域詳細', 'data-map-world')}
       ${stage4Emblem(region.id)}
       <h2>エリアの進行状況 <small>踏破 ${region.count}</small></h2>
       <ul class="nc-s2-card nc-s4-region-list">${region.areas.map(area => `<li>${stage4Scenery(area.art)}<span>${area.number}</span><strong>${esc(area.name)}</strong>${state(area)}</li>`).join('')}</ul>

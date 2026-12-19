@@ -19,7 +19,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 function parseArgs(argv) {
   let regionDir = '';
   let json = false;
-  let rulesetVersion = NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION;
+  let rulesetVersion;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--json') {
@@ -54,7 +54,7 @@ function collectTextViolations(value, path, out) {
   }
 }
 
-export function validateRegionDirectory(regionDir, rulesetVersion = NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION) {
+export function validateRegionDirectory(regionDir, rulesetVersion) {
   const checks = [];
   const addCheck = (id, label, passed, details = []) => {
     checks.push({ id, label, status: passed ? 'PASS' : 'FAIL', details });
@@ -74,6 +74,7 @@ export function validateRegionDirectory(regionDir, rulesetVersion = NECROMANCE_O
     return { valid: false, regionDir, regionId: null, checks, implementedAreas: [], unimplementedAreas: [] };
   }
 
+  if (rawRegion?.depth === 1) rulesetVersion ??= NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION;
   const regionShape = validateRegionDefinitionShape(rawRegion);
   const shapeErrors = [...regionShape.errors];
 

@@ -373,15 +373,25 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       power = a.rawPower * (kind === 'GUARD' ? guardScale : C.supportPowerScale) + supportBonus;
     }
     if (abilityId === 'NRA_DEMON_SUPPORT') ctrl.effects = ctrl.effects.filter(e => e.sourceAbilityId !== abilityId);
-    const targets = abilityId === 'NRA_FUNERAL_ORDER'
+    const rally = ['NRA_HAUL_ORDER', 'NRA_NAME_ORDER', 'NRA_ALL_NAMES_ORDER'].includes(abilityId);
+    const partyOrder = rally || abilityId === 'NRA_FUNERAL_ORDER';
+    const targets = partyOrder
       ? b.participants.filter(p => p.role === 'UNDEAD' && alive(s, p.id)).map(p => p.id)
       : [targetId];
     for (const recipient of targets) {
+      if (rally) {
+        const ally = b.participants.find(p => p.id === recipient)!;
+        const resources = s.inventory.resourcesByOwner[recipient];
+        const advance = Math.floor(a.potencyBps / 1000) - 14;
+        ally.nextAt = Math.max(b.count, ally.nextAt - advance);
+        resources.sp = Math.min(ally.stats.maxSp, resources.sp + advance);
+        effective = true;
+      }
       const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === recipient);
       if (!existing || existing.power < power) {
         if (existing) ctrl.effects = ctrl.effects.filter(e => e.id !== existing.id);
         const duration = a.duration.unit === 'ACTOR_OPPORTUNITY' ? a.duration.opportunities : 1;
-        ctrl.effects.push({ id: abilityId === 'NRA_FUNERAL_ORDER' ? stableId('effect', c.commandId, actor.id, recipient) : stableId('effect', c.commandId, actor.id), kind, targetId: recipient, ownerId: actor.id, sourceActionId: c.commandId, sourceAbilityId: abilityId,
+        ctrl.effects.push({ id: partyOrder ? stableId('effect', c.commandId, actor.id, recipient) : stableId('effect', c.commandId, actor.id), kind, targetId: recipient, ownerId: actor.id, sourceActionId: c.commandId, sourceAbilityId: abilityId,
           power, expiresAtOpportunity: actor.opportunitySeq + duration, scope: 'SKILL_DEADLINE', ...(abilityId === 'NRA_DEMON_SUPPORT' ? { consumable: true } : {}), ...(abilityId === 'NRA_DEMON_GUARD' ? { remainingPool: power } : {}) }); effective = true;
       }
     }

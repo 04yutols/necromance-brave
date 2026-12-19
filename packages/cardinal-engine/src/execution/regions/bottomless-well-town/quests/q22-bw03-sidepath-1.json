@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BW03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "宛先のない包み",
+  "areaId": "BOTTOMLESS_WELL_TOWN_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOMLESS_WELL_TOWN_AREA_03-1.0.0",
+  "recommendedLevel": 32,
+  "requires": {
+    "afterAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_02"
+  },
+  "entryFrom": "bottomless_well_town_area_03_stop_03",
+  "tileId": "bottomless_well_town_area_03_request",
+  "tile": {
+    "label": "落とし物の倉の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bottomless_well_town_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "bottomless_well_town_area_03_request_cache",
+  "treasureTile": {
+    "label": "宛先のない包み",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bottomless_well_town_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "落とし物の倉の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "宛先のない包みを回収した。"
+  },
+  "rewardXp": 217,
+  "brief": "宛先のない包みを回収する。",
+  "objectiveText": "落とし物の倉の裏手で宛先のない包みを回収する。",
+  "completionText": "宛先のない包みを回収した。"
+}

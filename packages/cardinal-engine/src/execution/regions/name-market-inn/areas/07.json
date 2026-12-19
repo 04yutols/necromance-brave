@@ -1,0 +1,350 @@
+{
+  "areaId": "NAME_MARKET_INN_AREA_07",
+  "label": "すべての名の宿",
+  "depth": 2,
+  "boardVersion": "NB-AREA-BOARD-NAME_MARKET_INN_AREA_07-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "name_market_inn_area_07_entry",
+  "exitTileId": "name_market_inn_area_07_exit",
+  "bossTileId": "name_market_inn_area_07_boss",
+  "tiles": [
+    {
+      "id": "name_market_inn_area_07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "name_market_inn_area_07_stop_03",
+        "name_market_inn_area_07_stop_01"
+      ]
+    },
+    {
+      "id": "name_market_inn_area_07_stop_01",
+      "label": "名札の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "name_market_inn_area_07_stop_02"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "name_market_inn_area_07_stop_02",
+      "label": "名札の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "name_market_inn_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "name_market_inn_area_07_stop_03",
+      "label": "名札の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "name_market_inn_area_07_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「名札を返せ」と聞こえた。"
+      }
+    },
+    {
+      "id": "name_market_inn_area_07_stop_04",
+      "label": "名札を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "name_market_inn_area_07_stop_05",
+        "name_market_inn_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NI07_ARMOR"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "name_market_inn_area_07_stop_05",
+      "label": "名札の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "name_market_inn_area_07_stop_06",
+        "name_market_inn_area_07_stop_08",
+        "name_market_inn_area_07_stop_07"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "すべての名前を預かる宿の主人の足跡が残る。"
+      },
+      "grantsClue": "NI07_INSCRIPTION"
+    },
+    {
+      "id": "name_market_inn_area_07_stop_06",
+      "label": "名札を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "name_market_inn_area_07_stop_08"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NI07_WISP"
+      }
+    },
+    {
+      "id": "name_market_inn_area_07_stop_07",
+      "label": "名札の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "name_market_inn_area_07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "name_market_inn_area_07_stop_08",
+      "label": "名札の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "name_market_inn_area_07_stop_09"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名札の数と、帳面の印が一つ合わない。"
+      },
+      "grantsClue": "NI07_BANNER"
+    },
+    {
+      "id": "name_market_inn_area_07_stop_09",
+      "label": "名札の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "name_market_inn_area_07_boss",
+        "name_market_inn_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "すべての名前を預かる宿の主人の足跡が残る。"
+      }
+    },
+    {
+      "id": "name_market_inn_area_07_boss",
+      "label": "すべての名前を預かる宿の主人",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "name_market_inn_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NAME_MARKET_INN_AREA_07_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "name_market_inn_area_07_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_NI07_ARMOR",
+      "label": "名札を守る鎧",
+      "level": 42,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NI07_WISP",
+      "label": "名札を守る怨霊",
+      "level": 42,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NAME_MARKET_INN_AREA_07_BOSS",
+      "label": "すべての名前を預かる宿の主人",
+      "level": 43,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_INN_MASTER",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "名指しの一撃",
+        "hpBps": 528000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_NAME_MARKET_INN_AREA_07_BOSS",
+    "name": "すべての名前を預かる宿の主人",
+    "speciesId": "NRS_INN_MASTER",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "名指しの一撃"
+    }
+  },
+  "texts": {
+    "description": "すべての名の宿では、一晩の宿賃が名札一枚と書かれている。",
+    "bossCleared": "すべての名前を預かる宿の主人が退き、道が開いた。",
+    "tileEvents": {
+      "name_market_inn_area_07_stop_01": "包みから物資を回収した。",
+      "name_market_inn_area_07_stop_02": "物陰で傷を手当てした。",
+      "name_market_inn_area_07_stop_03": "奥から「名札を返せ」と聞こえた。",
+      "name_market_inn_area_07_stop_05": "すべての名前を預かる宿の主人の足跡が残る。",
+      "name_market_inn_area_07_stop_07": "包みから物資を回収した。",
+      "name_market_inn_area_07_stop_08": "名札の数と、帳面の印が一つ合わない。",
+      "name_market_inn_area_07_stop_09": "すべての名前を預かる宿の主人の足跡が残る。"
+    }
+  },
+  "growth": {
+    "routeId": "P2_NAME_MARKET_INN_AREA_07",
+    "rewards": {
+      "ENC_NI07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 396,
+        "repeat": 396
+      },
+      "ENC_NI07_WISP": {
+        "kind": "ROUTE",
+        "first": 374,
+        "repeat": 374
+      },
+      "ENC_NAME_MARKET_INN_AREA_07_BOSS": {
+        "kind": "BOSS",
+        "first": 724,
+        "repeat": 510
+      }
+    },
+    "runs": [
+      [
+        "ENC_NI07_ARMOR"
+      ],
+      [
+        "ENC_NI07_ARMOR",
+        "ENC_NI07_WISP"
+      ],
+      [
+        "ENC_NI07_ARMOR",
+        "ENC_NI07_WISP"
+      ],
+      [
+        "ENC_NI07_ARMOR",
+        "ENC_NI07_WISP"
+      ],
+      [
+        "ENC_NI07_ARMOR",
+        "ENC_NI07_WISP",
+        "ENC_NAME_MARKET_INN_AREA_07_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "NI07_INSCRIPTION": "名札の跡",
+    "NI07_BANNER": "名札の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "name_market_inn_area_07_stop_01",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "name_market_inn_area_07_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

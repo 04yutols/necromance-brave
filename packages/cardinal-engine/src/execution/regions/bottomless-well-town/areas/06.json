@@ -1,0 +1,474 @@
+{
+  "areaId": "BOTTOMLESS_WELL_TOWN_AREA_06",
+  "label": "底なしの縁",
+  "depth": 2,
+  "boardVersion": "NB-AREA-BOARD-BOTTOMLESS_WELL_TOWN_AREA_06-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "bottomless_well_town_area_06_entry",
+  "exitTileId": "bottomless_well_town_area_06_exit",
+  "bossTileId": "bottomless_well_town_area_06_boss",
+  "tiles": [
+    {
+      "id": "bottomless_well_town_area_06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "bottomless_well_town_area_06_stop_01",
+        "bottomless_well_town_area_06_stop_04"
+      ]
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_01",
+      "label": "供物の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 31,
+      "next": [
+        "bottomless_well_town_area_06_stop_02",
+        "bottomless_well_town_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "底なしの縁に、引き上げたばかりの品が水を滴らせている。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_02",
+      "label": "供物の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 24,
+      "next": [
+        "bottomless_well_town_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_03",
+      "label": "供物の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 26,
+      "next": [
+        "bottomless_well_town_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_04",
+      "label": "供物の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 51,
+      "next": [
+        "bottomless_well_town_area_06_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "供物の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_05",
+      "label": "供物を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 51,
+      "next": [
+        "bottomless_well_town_area_06_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BW06_SHELL"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_06",
+      "label": "供物の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 51,
+      "next": [
+        "bottomless_well_town_area_06_stop_07",
+        "bottomless_well_town_area_06_stop_08",
+        "bottomless_well_town_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "供物のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_07",
+      "label": "供物を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 36,
+      "next": [
+        "bottomless_well_town_area_06_stop_13",
+        "bottomless_well_town_area_06_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BW06_ARMOR"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_08",
+      "label": "供物を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 67,
+      "next": [
+        "bottomless_well_town_area_06_stop_13",
+        "bottomless_well_town_area_06_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BW06_WISP"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_09",
+      "label": "供物の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 29,
+      "next": [
+        "bottomless_well_town_area_06_stop_10"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_10",
+      "label": "供物の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 29,
+      "next": [
+        "bottomless_well_town_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_11",
+      "label": "供物の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 76,
+      "next": [
+        "bottomless_well_town_area_06_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_12",
+      "label": "供物の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 76,
+      "next": [
+        "bottomless_well_town_area_06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_13",
+      "label": "供物の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 51,
+      "next": [
+        "bottomless_well_town_area_06_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "縁に巣食う魔狼の足跡が残る。"
+      },
+      "grantsClue": "BW06_ROLL"
+    },
+    {
+      "id": "bottomless_well_town_area_06_stop_14",
+      "label": "供物の路地",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 51,
+      "next": [
+        "bottomless_well_town_area_06_boss",
+        "bottomless_well_town_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "供物のそばに誰かが座っていた跡がある。"
+      },
+      "grantsClue": "BW06_HINGE"
+    },
+    {
+      "id": "bottomless_well_town_area_06_boss",
+      "label": "縁に巣食う魔狼",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 28,
+      "x": 52,
+      "next": [
+        "bottomless_well_town_area_06_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BOTTOMLESS_WELL_TOWN_AREA_06_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_06_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 32,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_BW06_SHELL",
+      "label": "供物を守る甲殻",
+      "level": 34,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BW06_ARMOR",
+      "label": "供物を守る鎧",
+      "level": 34,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BW06_WISP",
+      "label": "供物を守る怨霊",
+      "level": 34,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BOTTOMLESS_WELL_TOWN_AREA_06_BOSS",
+      "label": "縁に巣食う魔狼",
+      "level": 35,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "反響の一撃",
+        "hpBps": 745000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_BOTTOMLESS_WELL_TOWN_AREA_06_BOSS",
+    "name": "縁に巣食う魔狼",
+    "speciesId": "NRS_WOLF",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "反響の一撃"
+    }
+  },
+  "texts": {
+    "description": "底なしの縁に、引き上げたばかりの品が水を滴らせている。",
+    "bossCleared": "縁に巣食う魔狼が退き、道が開いた。",
+    "tileEvents": {
+      "bottomless_well_town_area_06_stop_01": "底なしの縁に、引き上げたばかりの品が水を滴らせている。",
+      "bottomless_well_town_area_06_stop_02": "包みから物資を回収した。",
+      "bottomless_well_town_area_06_stop_03": "物陰で傷を手当てした。",
+      "bottomless_well_town_area_06_stop_04": "供物の数と、帳面の印が一つ合わない。",
+      "bottomless_well_town_area_06_stop_06": "供物のそばに誰かが座っていた跡がある。",
+      "bottomless_well_town_area_06_stop_09": "包みから物資を回収した。",
+      "bottomless_well_town_area_06_stop_10": "物陰で傷を手当てした。",
+      "bottomless_well_town_area_06_stop_11": "包みから物資を回収した。",
+      "bottomless_well_town_area_06_stop_12": "包みから物資を回収した。",
+      "bottomless_well_town_area_06_stop_13": "縁に巣食う魔狼の足跡が残る。",
+      "bottomless_well_town_area_06_stop_14": "供物のそばに誰かが座っていた跡がある。"
+    }
+  },
+  "growth": {
+    "routeId": "P2_BOTTOMLESS_WELL_TOWN_AREA_06",
+    "rewards": {
+      "ENC_BW06_SHELL": {
+        "kind": "ROUTE",
+        "first": 322,
+        "repeat": 322
+      },
+      "ENC_BW06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 300,
+        "repeat": 300
+      },
+      "ENC_BW06_WISP": {
+        "kind": "ROUTE",
+        "first": 300,
+        "repeat": 300
+      },
+      "ENC_BOTTOMLESS_WELL_TOWN_AREA_06_BOSS": {
+        "kind": "BOSS",
+        "first": 590,
+        "repeat": 404
+      }
+    },
+    "runs": [
+      [
+        "ENC_BW06_SHELL"
+      ],
+      [
+        "ENC_BW06_SHELL",
+        "ENC_BW06_ARMOR"
+      ],
+      [
+        "ENC_BW06_SHELL",
+        "ENC_BW06_WISP"
+      ],
+      [
+        "ENC_BW06_SHELL",
+        "ENC_BW06_ARMOR"
+      ],
+      [
+        "ENC_BW06_SHELL",
+        "ENC_BW06_WISP",
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_06_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "BW06_ROLL": "供物の階段",
+    "BW06_HINGE": "供物の路地"
+  },
+  "supplies": [
+    {
+      "tileId": "bottomless_well_town_area_06_stop_02",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "bottomless_well_town_area_06_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "bottomless_well_town_area_06_stop_11",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "bottomless_well_town_area_06_stop_12",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

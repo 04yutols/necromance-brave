@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/region.json": "845c7d1de0716c09bc830d0ac9fba2c1a66c04472742be3fd0b369d1da4b104e",
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/areas/01.draft": "1e8b4c57c1523433fad131c6ae6cfea51e8f4b1e13c1c7d0f3331ff9bc4dfff2",
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/areas/02.draft": "ba6cc5309c77523522cb5b031590f0025374c631991a7ffef827f3fabeb7f091",
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/areas/03.draft": "71316509dad3e75d7d1d0a3850faf2e3d45a54d965a1d04a9a60acc404e9e5eb",
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/areas/04.draft": "66043cee69ee4f969783da97218f4c8b5e2bf4b3ee5b81adcdc535516c204035",
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/areas/05.draft": "f05de634f7d9b90dea40b59751ddc67b872948ec07dbb43283ce3fc28a7f60ec",
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/areas/06.draft": "14b5c6879b2002a965b588368b9676dceab769f1df7a1447192ea32200b8b785",
+  "packages/cardinal-engine/src/execution/regions/name-market-inn/areas/07.draft": "757b659fab81d25e27924c024a03d47bbcd24ed00470894d71d71c20f4b558dc"
+}

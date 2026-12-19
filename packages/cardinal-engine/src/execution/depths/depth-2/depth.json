@@ -20,7 +20,6 @@
       {
         "slotIndex": 1,
         "regionId": "NR_BOTTOMLESS_WELL_TOWN",
-        "planned": true,
         "pin": {
           "x": 0.22,
           "y": 0.4
@@ -37,33 +36,51 @@
       },
       {
         "slotIndex": 2,
-        "regionId": null,
+        "regionId": "NR_NAME_MARKET_INN",
         "pin": {
           "x": 0.72,
           "y": 0.46
         },
-        "unlock": null,
-        "routeFrom": null
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_BOTTOMLESS_WELL_TOWN"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_BOTTOMLESS_WELL_TOWN"
+        }
       },
       {
         "slotIndex": 3,
-        "regionId": null,
+        "regionId": "NR_INVERTED_CEMETERY",
         "pin": {
           "x": 0.28,
           "y": 0.7
         },
-        "unlock": null,
-        "routeFrom": null
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_NAME_MARKET_INN"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_NAME_MARKET_INN"
+        }
       },
       {
         "slotIndex": 4,
-        "regionId": null,
+        "regionId": "NR_BOTTOM_COURT",
         "pin": {
           "x": 0.72,
           "y": 0.86
         },
-        "unlock": null,
-        "routeFrom": null
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_INVERTED_CEMETERY"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_INVERTED_CEMETERY"
+        }
       }
     ]
   },
@@ -73,21 +90,51 @@
     "regionId": "NR_STOPPED_FUNERAL_PROCESSION",
     "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_07"
   },
-  "depthBoss": null,
+  "depthBoss": {
+    "regionId": "NR_BOTTOM_COURT",
+    "areaId": "BOTTOM_COURT_AREA_07",
+    "encounterId": "ENC_BC_DEPTH_2_JUDGE",
+    "targetWinRate": 0.3,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "底の判決者を退けた。",
+    "arrival": null
+  },
   "growth": {
-    "levelCap": 36,
+    "levelCap": 57,
     "equipmentSet": "NRE_DEPTH_2",
-    "equipmentPlanned": true,
     "skills": [
       {
         "level": 32,
-        "abilityId": "NRA_ECHO_WEDGE",
-        "planned": true
+        "abilityId": "NRA_ECHO_WEDGE"
       },
       {
         "level": 35,
-        "abilityId": "NRA_HAUL_ORDER",
-        "planned": true
+        "abilityId": "NRA_HAUL_ORDER"
+      },
+      {
+        "level": 39,
+        "abilityId": "NRA_NAME_WEDGE"
+      },
+      {
+        "level": 42,
+        "abilityId": "NRA_NAME_ORDER"
+      },
+      {
+        "level": 46,
+        "abilityId": "NRA_GRAVE_WEDGE"
+      },
+      {
+        "level": 49,
+        "abilityId": "NRA_BURIAL_GUARD"
+      },
+      {
+        "level": 53,
+        "abilityId": "NRA_VERDICT_WEDGE"
+      },
+      {
+        "level": 56,
+        "abilityId": "NRA_ALL_NAMES_ORDER"
       }
     ]
   }

@@ -1,3 +1,4 @@
+import { depthGrowthForVersion } from './regions/editions.js';
 import { config } from '../data/masters.js';
 import { NecromanceRules, necromanceFail } from '../necromance/NecromanceRules.js';
 import { hasNecromanceMonsterVarietyVersion, hasNecromanceRegionG } from '../world/NecromanceWorldRules.js';
@@ -197,7 +198,7 @@ export function resolveNecromanceEnemyTarget(
   if (normalized.kind === 'SPECIES') {
     if (rulesetVersion !== undefined) {
       const allowed: readonly string[] = hasNecromanceMonsterVarietyVersion(rulesetVersion)
-        ? NecromanceRules.snapshot().species.map(s => s.id)
+        ? [...NecromanceRules.snapshot().species, ...(depthGrowthForVersion(rulesetVersion).some(g => g.depth === 2) ? NecromanceRules.depthTwo().species : [])].map(s => s.id)
         : NecromanceRules.snapshot().species.filter(s => LEGACY_V1_SPECIES_IDS.has(s.id)).map(s => s.id);
       if (!allowed.includes(normalized.speciesId)) {
         necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species is not available in this execution version');

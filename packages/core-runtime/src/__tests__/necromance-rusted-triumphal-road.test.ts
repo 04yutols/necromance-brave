@@ -240,12 +240,12 @@ function refillTestPartyResources(save: NecromanceSave) {
 }
 
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.41.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.50.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.45.0');
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.54.0');
   // Same edition equipment unlock as the UI.
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.34.0' });
-  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.34.0');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.43.0' });
+  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.43.0');
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -1384,7 +1384,7 @@ test('normal start applies foundry elite quest tuning only in the new edition', 
   const previous = createNecromanceGame({
     worldId: 'FOUNDRY_TUNING', seed: 7, rulesetVersion: 'NB-SUPPLY-CONTACT-1.31.0',
   });
-  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.41.0');
+  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.50.0');
   for (const [id, hpBps, attackBps] of [
     ['ENC_UF02_QUEST_ELITE', 525000, 63000],
     ['ENC_UF04_QUEST_ELITE', 525000, 66000],
@@ -1418,7 +1418,7 @@ test('clue gate edition preserves a previously unlocked and cleared collapsed ro
 });
 
 test('funeral procession opens the forge and the repeatable depth door only after their milestones', () => {
-  const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'FUNERAL_DOOR');
+  const r = clearCollapsedRoadAndReturn('NB-SUPPLY-CONTACT-1.41.0', 'FUNERAL_DOOR');
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.34.0' });
   assert.equal(necromanceEffectiveLevelCap(r.s), 29);
   const region = getRegisteredRegion('NR_STOPPED_FUNERAL_PROCESSION')!;
@@ -1484,4 +1484,45 @@ test('funeral procession opens the forge and the repeatable depth door only afte
   step(area.exitTileId);
   enter();
   assert.ok(getNecromanceOpeningBoard(r.s)!.next.includes(door.tileId));
+});
+
+test('depth two requires the gate victory, links all four regions and keeps the final door separate', () => {
+  const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'DEPTH_TWO');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.43.0' });
+  assert.equal(necromanceEffectiveLevelCap(r.s), 57);
+  const clear = grantFallenCapitalClear(r.s).progression.regionClears!.NR_FALLEN_CAPITAL;
+  const grant = (regionId: string) => {
+    const areaId = getRegisteredRegion(regionId)!.region.clearAreaId;
+    (r.s.progression.regionClears ??= {})[regionId] = { ...clear, regionId, areaId };
+  };
+  grant('NR_STOPPED_FUNERAL_PROCESSION');
+  assert.equal(isDefinitionRegionUnlocked(r.s, 'NR_BOTTOMLESS_WELL_TOWN'), false);
+  const victory = Object.values(r.s.story!.encounters).find(e => e.outcome === 'VICTORY')!;
+  r.s.story!.encounters.gate = { ...victory, definitionId: 'ENC_FP_DEPTH_1_GATEKEEPER' };
+  const regions = ['NR_BOTTOMLESS_WELL_TOWN', 'NR_NAME_MARKET_INN', 'NR_INVERTED_CEMETERY', 'NR_BOTTOM_COURT'];
+  for (const [i, id] of regions.entries()) {
+    assert.equal(isDefinitionRegionUnlocked(r.s, id), true);
+    if (i + 1 < regions.length) {
+      assert.equal(isDefinitionRegionUnlocked(r.s, regions[i + 1]), false);
+      grant(id);
+    }
+  }
+  const court = getRegisteredRegion('NR_BOTTOM_COURT')!;
+  const area = court.areasById[court.region.clearAreaId];
+  const append = (kind: string, payload: Record<string, unknown>) => {
+    const seq = r.s.events.nextSeq++;
+    r.s.events.outbox.push({ eventId: 'FIXTURE_' + seq, seq, causeCommandId: 'FIXTURE', kind, payload, encounterCount: null });
+    advanceOpeningProgress(r.s, r.s.events.outbox.at(-1)!);
+  };
+  for (const part of court.region.areas.slice(0, 6)) {
+    append('OPENING_AREA_CLEARED', { areaId: part.areaId });
+    append('ROUTE_REACHED', { destinationId: 'B0' });
+  }
+  r.send({ kind: 'OPENING_ENTER_AREA', areaId: area.areaId, boardVersion: area.boardVersion });
+  const tileId = area.depthBoss!.tileId;
+  assert.equal(getNecromanceOpeningBoard(r.s)!.next.includes(tileId), false);
+  append('OPENING_AREA_CLEARED', { areaId: area.areaId });
+  r.send({ kind: 'OPENING_BOARD_STEP', tileId });
+  assert.equal(r.s.combat!.depth, 2);
+  assert.equal(r.s.story!.encounters[r.s.combat!.encounterId].definitionId, 'ENC_BC_DEPTH_2_JUDGE');
 });

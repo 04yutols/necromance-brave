@@ -562,10 +562,10 @@ export function standardStateFor(bossSpec, rulesetVersion) {
   }
   const undeadSpecies = STANDARD_UNDEAD_SPECIES.slice(0, slots);
   const equippable = new Set(necromanceEquippableAbilitiesForLevel(level, rulesetVersion));
-  const guard = equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
-  const bind = equippable.has('NRA_EMBER_WEDGE') ? 'NRA_EMBER_WEDGE' : equippable.has('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
+  const guard = equippable.has('NRA_BURIAL_GUARD') ? 'NRA_BURIAL_GUARD' : equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
+  const bind = [...equippable].reverse().find(id => id.endsWith('_WEDGE')) ?? 'NRA_BIND';
   const loadout = ['NRA_HERO_BREAK', guard, bind].filter(id => equippable.has(id));
-  for (const id of ['NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
+  for (const id of ['NRA_ALL_NAMES_ORDER', 'NRA_NAME_ORDER', 'NRA_HAUL_ORDER', 'NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
     if (equippable.has(id) && loadout.length < necromanceSkillSlotLimit(level)) loadout.push(id);
   }
   const linkPoints = Math.max(0, level - 5);
@@ -1487,6 +1487,11 @@ function runArea(run, step, { isTarget, routeGear, bindings, targetSpec = null }
             run.clear();
             if (handleBossTile(targetSpec)) return captured;
           } else if (handleBossTile()) return captured;
+          else if (definition.depthBoss) {
+            // Crossing into the next depth requires the separate gate victory.
+            run.step(definition.depthBoss.tileId);
+            run.clear();
+          }
         } else {
           run.step(tileId);
           if (run.save.combat && run.save.combat.phase !== 'SETTLED') run.clear();
@@ -1674,6 +1679,10 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
             run = new OpeningBalanceRun(entered, undefined, singleUndead);
           }
           run.clear();
+          if (prefixSpec.definitionArea?.depthBoss) {
+            run.step(prefixSpec.definitionArea.depthBoss.tileId);
+            run.clear();
+          }
           run.step(AREA_EXIT_TILE[prefixArea]);
           startIndex = idx + 1;
           source = `prefix:${prefixLabel}`;

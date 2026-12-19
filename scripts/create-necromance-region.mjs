@@ -173,7 +173,8 @@ async function register(dir, id, engine) {
   const region = readJson(regionPath);
   const sourcePaths = await filesUnder(root, dir, [], ['.json']);
   const areaPaths = sourcePaths.filter(path => /^areas\/[a-zA-Z0-9_-]+\.json$/.test(path.slice(dir.length + 1)));
-  if (sourcePaths.length !== areaPaths.length + 1) throw new Error('Expected region.json and areas/<name>.json files');
+  const questPaths = sourcePaths.filter(path => /^quests\/[a-zA-Z0-9_-]+\.json$/.test(path.slice(dir.length + 1)));
+  if (sourcePaths.length !== areaPaths.length + questPaths.length + 1) throw new Error('Expected region.json, areas/<name>.json and quests/<name>.json files');
   const registry = await loadRegistry(root);
   const inventory = registryFiles(registry);
   if (inventory.some(path => path.startsWith(dir + '/'))) throw new Error('Region already exists in the source inventory');
@@ -224,9 +225,9 @@ async function register(dir, id, engine) {
   }
 
   const prefix = 'regionCli_' + id.replaceAll('-', '_');
-  const imports = [regionPath, ...areaPaths].map((path, n) =>
+  const imports = [regionPath, ...areaPaths, ...questPaths].map((path, n) =>
     `import ${prefix}_${n} from './${path.slice(regions.length + 1)}' with { type: 'json' };\n`).join('');
-  const row = `  [${prefix}_0.regionId]: buildRegisteredRegionEntry(${prefix}_0, [${areaPaths.map((_, n) => `${prefix}_${n + 1}`).join(', ')}], []),\n`;
+  const row = `  [${prefix}_0.regionId]: buildRegisteredRegionEntry(${prefix}_0, [${areaPaths.map((_, n) => `${prefix}_${n + 1}`).join(', ')}], [${questPaths.map((_, n) => `${prefix}_${n + areaPaths.length + 1}`).join(', ')}]),\n`;
   const anchor = '  [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,\n';
   const index = read(indexPath);
   if (!index.includes(anchor) || index.includes(imports) || index.includes(row)) {

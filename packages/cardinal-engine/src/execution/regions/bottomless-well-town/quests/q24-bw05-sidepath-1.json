@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BW05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "石段の落とし銭",
+  "areaId": "BOTTOMLESS_WELL_TOWN_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOMLESS_WELL_TOWN_AREA_05-1.0.0",
+  "recommendedLevel": 34,
+  "requires": {
+    "afterAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_04"
+  },
+  "entryFrom": "bottomless_well_town_area_05_stop_03",
+  "tileId": "bottomless_well_town_area_05_request",
+  "tile": {
+    "label": "濡れた石段の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bottomless_well_town_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "bottomless_well_town_area_05_request_cache",
+  "treasureTile": {
+    "label": "石段の落とし銭",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bottomless_well_town_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "濡れた石段の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "石段の落とし銭を回収した。"
+  },
+  "rewardXp": 231,
+  "brief": "石段の落とし銭を回収する。",
+  "objectiveText": "濡れた石段の裏手で石段の落とし銭を回収する。",
+  "completionText": "石段の落とし銭を回収した。"
+}

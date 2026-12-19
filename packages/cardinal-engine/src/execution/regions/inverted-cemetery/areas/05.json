@@ -1,0 +1,440 @@
+{
+  "areaId": "INVERTED_CEMETERY_AREA_05",
+  "label": "石棺の列",
+  "depth": 2,
+  "boardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "inverted_cemetery_area_05_entry",
+  "exitTileId": "inverted_cemetery_area_05_exit",
+  "bossTileId": "inverted_cemetery_area_05_boss",
+  "tiles": [
+    {
+      "id": "inverted_cemetery_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "inverted_cemetery_area_05_stop_04",
+        "inverted_cemetery_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_01",
+      "label": "墓標の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "inverted_cemetery_area_05_stop_02",
+        "inverted_cemetery_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石棺の列の天井から、根に絡んだ墓標が垂れる。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_02",
+      "label": "墓標の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "inverted_cemetery_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_03",
+      "label": "墓標の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "inverted_cemetery_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_04",
+      "label": "墓標の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "inverted_cemetery_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "墓標の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_05",
+      "label": "墓標を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "inverted_cemetery_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC05_WISP"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_06",
+      "label": "墓標の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "inverted_cemetery_area_05_stop_07",
+        "inverted_cemetery_area_05_stop_08",
+        "inverted_cemetery_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "墓標のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_07",
+      "label": "墓標を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "inverted_cemetery_area_05_stop_11",
+        "inverted_cemetery_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC05_WOLF"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_08",
+      "label": "墓標を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "inverted_cemetery_area_05_stop_11",
+        "inverted_cemetery_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC05_SKELETON"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_09",
+      "label": "墓標の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "inverted_cemetery_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_10",
+      "label": "墓標の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "inverted_cemetery_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "墓標のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_11",
+      "label": "墓標の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "inverted_cemetery_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「墓標を返せ」と聞こえた。"
+      },
+      "grantsClue": "IC05_ORDER"
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_12",
+      "label": "墓標の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "inverted_cemetery_area_05_boss",
+        "inverted_cemetery_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "墓標の数と、帳面の印が一つ合わない。"
+      },
+      "grantsClue": "IC05_ROSTER"
+    },
+    {
+      "id": "inverted_cemetery_area_05_stop_13",
+      "label": "墓標の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "inverted_cemetery_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石棺を塞ぐ甲殻の足跡が残る。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_boss",
+      "label": "石棺を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "inverted_cemetery_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_INVERTED_CEMETERY_AREA_05_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_05_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_IC05_WISP",
+      "label": "墓標を守る怨霊",
+      "level": 47,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_IC05_WOLF",
+      "label": "墓標を守る怨霊",
+      "level": 47,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_IC05_SKELETON",
+      "label": "墓標を守る骸骨",
+      "level": 47,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_INVERTED_CEMETERY_AREA_05_BOSS",
+      "label": "石棺を塞ぐ甲殻",
+      "level": 48,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "土の重みの一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_INVERTED_CEMETERY_AREA_05_BOSS",
+    "name": "石棺を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "土の重みの一撃"
+    }
+  },
+  "texts": {
+    "description": "石棺の列の天井から、根に絡んだ墓標が垂れる。",
+    "bossCleared": "石棺を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "inverted_cemetery_area_05_stop_01": "石棺の列の天井から、根に絡んだ墓標が垂れる。",
+      "inverted_cemetery_area_05_stop_02": "包みから物資を回収した。",
+      "inverted_cemetery_area_05_stop_03": "物陰で傷を手当てした。",
+      "inverted_cemetery_area_05_stop_04": "墓標の数と、帳面の印が一つ合わない。",
+      "inverted_cemetery_area_05_stop_06": "墓標のそばに誰かが座っていた跡がある。",
+      "inverted_cemetery_area_05_stop_09": "包みから物資を回収した。",
+      "inverted_cemetery_area_05_stop_10": "墓標のそばに誰かが座っていた跡がある。",
+      "inverted_cemetery_area_05_stop_11": "奥から「墓標を返せ」と聞こえた。",
+      "inverted_cemetery_area_05_stop_12": "墓標の数と、帳面の印が一つ合わない。",
+      "inverted_cemetery_area_05_stop_13": "石棺を塞ぐ甲殻の足跡が残る。"
+    }
+  },
+  "growth": {
+    "routeId": "P2_INVERTED_CEMETERY_AREA_05",
+    "rewards": {
+      "ENC_IC05_WISP": {
+        "kind": "ROUTE",
+        "first": 452,
+        "repeat": 452
+      },
+      "ENC_IC05_WOLF": {
+        "kind": "ROUTE",
+        "first": 410,
+        "repeat": 410
+      },
+      "ENC_IC05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 410,
+        "repeat": 410
+      },
+      "ENC_INVERTED_CEMETERY_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 800,
+        "repeat": 546
+      }
+    },
+    "runs": [
+      [
+        "ENC_IC05_WISP"
+      ],
+      [
+        "ENC_IC05_WISP",
+        "ENC_IC05_WOLF"
+      ],
+      [
+        "ENC_IC05_WISP",
+        "ENC_IC05_SKELETON"
+      ],
+      [
+        "ENC_IC05_WISP",
+        "ENC_IC05_WOLF"
+      ],
+      [
+        "ENC_IC05_WISP",
+        "ENC_IC05_SKELETON",
+        "ENC_INVERTED_CEMETERY_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "IC05_ORDER": "墓標の裏口",
+    "IC05_ROSTER": "墓標の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "inverted_cemetery_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "inverted_cemetery_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}
