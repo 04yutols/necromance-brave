@@ -1,16 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const CLI_PATH = resolve('scripts/create-necromance-depth.mjs');
 const DEPTHS_INDEX = resolve('packages/cardinal-engine/src/execution/depths/index.ts');
 const PROVENANCE_PATH = resolve('docs/specs/necromance_provenance_registry.json');
 
-function runCli(args) {
+function runCli(args, env) {
   return spawnSync(process.execPath, [CLI_PATH, ...args], {
     encoding: 'utf8',
+    env: env ? { ...process.env, ...env } : process.env,
   });
 }
 
@@ -83,14 +85,25 @@ test('create-necromance-depth check --depth 1 passes all checks including rulesD
 });
 
 test('create-necromance-depth scaffold, register, and two-step undo round-trip cleanly on a new depth', () => {
-  const tempDepthDir = resolve('packages/cardinal-engine/src/execution/depths/depth-99');
-  const beforeIndex = readFileSync(DEPTHS_INDEX, 'utf8');
-  const beforeProv = readFileSync(PROVENANCE_PATH, 'utf8');
+  // Run against a scratch copy: mutating the real tree races the provenance
+  // tests that scan the same source inventory in parallel.
+  const scratch = mkdtempSync(join(tmpdir(), 'nb-depth-cli-'));
+  const scratchIndex = join(scratch, 'packages/cardinal-engine/src/execution/depths/index.ts');
+  const scratchProv = join(scratch, 'docs/specs/necromance_provenance_registry.json');
+  mkdirSync(dirname(scratchIndex), { recursive: true });
+  mkdirSync(dirname(scratchProv), { recursive: true });
+  copyFileSync(DEPTHS_INDEX, scratchIndex);
+  copyFileSync(PROVENANCE_PATH, scratchProv);
+  const env = { NB_DEPTH_CLI_ROOT: scratch };
+  const run = args => runCli(args, env);
+  const tempDepthDir = join(scratch, 'packages/cardinal-engine/src/execution/depths/depth-99');
+  const beforeIndex = readFileSync(scratchIndex, 'utf8');
+  const beforeProv = readFileSync(scratchProv, 'utf8');
   assert.equal(existsSync(tempDepthDir), false, 'depth-99 should not exist before test');
 
   try {
     // 1. scaffold dry-run writes nothing
-    const dryScaffold = runCli([
+    const dryScaffold = run([
       'scaffold', '--depth', '99',
       '--requires-region', 'NR_STOPPED_FUNERAL_PROCESSION',
       '--requires-area', 'STOPPED_FUNERAL_PROCESSION_AREA_07',
@@ -100,7 +113,7 @@ test('create-necromance-depth scaffold, register, and two-step undo round-trip c
     assert.equal(existsSync(tempDepthDir), false);
 
     // 2. scaffold --write creates unnamed unexplored slots
-    const writeScaffold = runCli([
+    const writeScaffold = run([
       'scaffold', '--depth', '99',
       '--requires-region', 'NR_STOPPED_FUNERAL_PROCESSION',
       '--requires-area', 'STOPPED_FUNERAL_PROCESSION_AREA_07',
@@ -114,33 +127,34 @@ test('create-necromance-depth scaffold, register, and two-step undo round-trip c
     assert.equal(created.growth.equipmentSet, null);
 
     // 3. register dry-run leaves index/provenance untouched
-    const dryRegister = runCli(['register', '--depth', '99']);
+    const dryRegister = run(['register', '--depth', '99']);
     assert.equal(dryRegister.status, 0, dryRegister.stderr);
-    assert.equal(readFileSync(DEPTHS_INDEX, 'utf8'), beforeIndex);
-    assert.equal(readFileSync(PROVENANCE_PATH, 'utf8'), beforeProv);
+    assert.equal(readFileSync(scratchIndex, 'utf8'), beforeIndex);
+    assert.equal(readFileSync(scratchProv, 'utf8'), beforeProv);
 
     // 4. register --write updates index + provenance + .register-state
-    const writeRegister = runCli(['register', '--depth', '99', '--write']);
+    const writeRegister = run(['register', '--depth', '99', '--write']);
     assert.equal(writeRegister.status, 0, writeRegister.stderr);
-    assert.match(readFileSync(DEPTHS_INDEX, 'utf8'), /depthCli_depth_99/);
-    assert.match(readFileSync(PROVENANCE_PATH, 'utf8'), /depth-99\/depth\.json/);
+    assert.match(readFileSync(scratchIndex, 'utf8'), /depthCli_depth_99/);
+    assert.match(readFileSync(scratchProv, 'utf8'), /depth-99\/depth\.json/);
 
     // 5. undo (step 1: unregister)
-    const undoReg = runCli(['undo', '--depth', '99', '--write']);
+    const undoReg = run(['undo', '--depth', '99', '--write']);
     assert.equal(undoReg.status, 0, undoReg.stderr);
-    assert.equal(readFileSync(DEPTHS_INDEX, 'utf8'), beforeIndex);
-    assert.equal(readFileSync(PROVENANCE_PATH, 'utf8'), beforeProv);
+    assert.equal(readFileSync(scratchIndex, 'utf8'), beforeIndex);
+    assert.equal(readFileSync(scratchProv, 'utf8'), beforeProv);
 
     // 6. undo (step 2: remove unedited scaffold)
-    const undoScaf = runCli(['undo', '--depth', '99', '--write']);
+    const undoScaf = run(['undo', '--depth', '99', '--write']);
     assert.equal(undoScaf.status, 0, undoScaf.stderr);
     assert.equal(existsSync(tempDepthDir), false);
   } finally {
     if (existsSync(resolve(tempDepthDir, '.register-state'))) {
-      runCli(['undo', '--depth', '99', '--write']);
+      run(['undo', '--depth', '99', '--write']);
     }
     if (existsSync(resolve(tempDepthDir, '.scaffold-state'))) {
-      runCli(['undo', '--depth', '99', '--write']);
+      run(['undo', '--depth', '99', '--write']);
     }
+    rmSync(scratch, { recursive: true, force: true });
   }
 });

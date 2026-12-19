@@ -3,12 +3,17 @@ import {
   closeSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+// NB_DEPTH_CLI_ROOT lets tests run scaffold/register/undo against a scratch
+// copy instead of mutating the real tree (which races the provenance tests
+// that run in parallel and scan the same source inventory).
+const root = process.env.NB_DEPTH_CLI_ROOT
+  ? resolve(process.env.NB_DEPTH_CLI_ROOT)
+  : fileURLToPath(new URL('../', import.meta.url));
 const engineSource = 'packages/cardinal-engine/src';
 const depthsRoot = engineSource + '/execution/depths';
 const indexPath = depthsRoot + '/index.ts';
