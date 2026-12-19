@@ -9,6 +9,9 @@ const CLI_PATH = resolve('scripts/create-necromance-depth.mjs');
 const DEPTHS_INDEX = resolve('packages/cardinal-engine/src/execution/depths/index.ts');
 const PROVENANCE_PATH = resolve('docs/specs/necromance_provenance_registry.json');
 
+const HAS_PILLOW = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
+const assetsTest = HAS_PILLOW ? test : (name, fn) => test(name, { skip: 'python3/Pillow not available in this environment' }, fn);
+
 function runCli(args, env) {
   return spawnSync(process.execPath, [CLI_PATH, ...args], {
     encoding: 'utf8',
@@ -226,7 +229,7 @@ im.save(out_path, format='PNG')
   assert.equal(res.status, 0, res.stderr || res.stdout);
 }
 
-test('create-necromance-depth assets and undo-assets round-trip cleanly without a registered region', () => {
+assetsTest('create-necromance-depth assets and undo-assets round-trip cleanly without a registered region', () => {
   const scratch = mkdtempSync(join(tmpdir(), 'nb-depth-assets-'));
   const scratchIndex = join(scratch, 'packages/cardinal-engine/src/execution/depths/index.ts');
   const scratchProv = join(scratch, 'docs/specs/necromance_provenance_registry.json');
@@ -305,7 +308,7 @@ test('create-necromance-depth assets and undo-assets round-trip cleanly without 
   }
 });
 
-test('create-necromance-depth assets rejects purple-contaminated and alpha-mismatched PNGs', () => {
+assetsTest('create-necromance-depth assets rejects purple-contaminated and alpha-mismatched PNGs', () => {
   const scratch = mkdtempSync(join(tmpdir(), 'nb-depth-assets-reject-'));
   const scratchIndex = join(scratch, 'packages/cardinal-engine/src/execution/depths/index.ts');
   const scratchProv = join(scratch, 'docs/specs/necromance_provenance_registry.json');
@@ -365,7 +368,7 @@ echo '{"ok":false,"error":"ALPHA_MISMATCH","layer":"base","width":8,"height":8,"
   }
 });
 
-test('create-necromance-depth assets accepts faint 1px purple, resize/quality options, and territory keys', () => {
+assetsTest('create-necromance-depth assets accepts faint 1px purple, resize/quality options, and territory keys', () => {
   const scratch = mkdtempSync(join(tmpdir(), 'nb-depth-assets-opts-'));
   const scratchIndex = join(scratch, 'packages/cardinal-engine/src/execution/depths/index.ts');
   const scratchProv = join(scratch, 'docs/specs/necromance_provenance_registry.json');
