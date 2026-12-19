@@ -70,7 +70,7 @@ import { selectField, selectedValue, policyNames, abilityName, effectNames } fro
 import { rosterStateLabel } from './components/RosterBinderComponent.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2UndeadArt } from './Stage2UiKit.js';
 import { atDepartureHub } from './OpeningChoices.js';
-import { equipmentIconImg } from './EquipmentIconCatalog.js';
+import { equipmentDisplayName, equipmentIconImg } from './EquipmentIconCatalog.js';
 import {
   EQUIPMENT_PASSIVE_INACTIVE_NOTE,
   EQUIPMENT_PASSIVE_NAMES,
@@ -81,6 +81,7 @@ import {
   collectActivePassives,
   displayEquipmentItemStats,
   equipmentGrowthLabel,
+  equipmentNameWithType,
   equipmentSlotPriorityStats,
   equipmentUnlockBossLabel,
   formatEquipmentPassive,
@@ -264,7 +265,7 @@ const isShopRebuild = (item: NecromanceEquipmentItem, next?: NecromanceEquipment
   item.equipmentClass === 'WORN' && next?.equipmentClass === 'SHOP';
 
 const forgeTarget = (item: NecromanceEquipmentItem, next?: NecromanceEquipmentItem) =>
-  `<p class="nc-forge-target"><strong>${esc(item.name)}</strong> +${item.plusLevel}${next ? ` → ${isShopRebuild(item, next) ? esc(next.name) + ' ' : ''}+${next.plusLevel}` : ''}
+  `<p class="nc-forge-target"><strong>${esc(equipmentNameWithType(item))}</strong> +${item.plusLevel}${next ? ` → ${isShopRebuild(item, next) ? esc(equipmentNameWithType(next)) + ' ' : ''}+${next.plusLevel}` : ''}
     <small>${EQUIPMENT_SLOT_LABELS[item.slot]} · <span class="nc-rarity-text" data-rarity="${item.rarity}">${EQUIPMENT_RARITY_LABELS[item.rarity]}</span></small></p>`;
 
 export function forgeConfirmation(save: NecromanceSave, operation: ForgeOperation) {
@@ -484,10 +485,10 @@ function renderGearOverviewScreen(
       </span>
       <span class="nc-s3-slot-body">
         <span class="nc-s3-slot-top">
-          <span class="nc-s3-slot-kind">${EQUIPMENT_SLOT_LABELS[slot]}</span>
+          <span class="nc-s3-slot-kind">${EQUIPMENT_SLOT_LABELS[slot]} · ${esc(Equipment.archetypeLabel(item.archetype))}</span>
           <span class="nc-s3-slot-plus">+${item.plusLevel}/${slotMaxPlus}</span>
         </span>
-        <strong class="nc-s3-slot-name">${esc(item.name)}</strong>
+        <strong class="nc-s3-slot-name">${esc(equipmentDisplayName(item))}</strong>
         ${justEquipped ? '<small class="nc-s3-slot-flash">装着しました</small>' : ''}
       </span>
       ${isSelected ? '<span class="nc-s3-slot-selected-tag">選択中</span>' : ''}
@@ -553,8 +554,8 @@ function renderGearOverviewScreen(
       <div class="nc-s3-preview-head">
         <div class="nc-s3-preview-title-wrap">
           <small class="nc-s3-preview-eyebrow">${atMaxPlus ? '装備詳細 · 上限到達' : rebuild ? '作り直しプレビュー' : '強化プレビュー'}</small>
-          <h2 class="nc-s3-preview-name">${esc(selectedItem.name)}</h2>
-          <span class="nc-s3-preview-sub">強化 +${selectedItem.plusLevel} / 上限 +${maxPlus} · ${growth}</span>
+          <h2 class="nc-s3-preview-name">${esc(equipmentDisplayName(selectedItem))}</h2>
+          <span class="nc-s3-preview-sub">${esc(Equipment.archetypeLabel(selectedItem.archetype))} · ${EQUIPMENT_SLOT_LABELS[selectedItem.slot]} · 強化 +${selectedItem.plusLevel} / 上限 +${maxPlus} · ${growth}</span>
         </div>
         ${rarityBadge(selectedItem.rarity)}
       </div>
@@ -628,7 +629,7 @@ function renderInventoryScreen(save: NecromanceSave, values: Values): string {
           ${isEquipped ? '<span class="nc-s3-equipped-pill">装備中</span>' : ''}
           ${isSelected && !isEquipped ? '<span class="nc-s3-selected-label">選択中</span>' : ''}
         </span>
-        <strong class="nc-s3-inv-name">${esc(item.name)}</strong>
+        <strong class="nc-s3-inv-name">${esc(equipmentDisplayName(item))}</strong>
       </span>
       <span class="nc-s3-inv-right">
         ${rarityBadge(item.rarity)}
@@ -661,8 +662,8 @@ function renderInventoryScreen(save: NecromanceSave, values: Values): string {
       <span class="nc-s3-compare-bar-label">比較する武具</span>
       <span class="nc-s3-compare-bar-names">
         ${selectedIsEquipped
-          ? `<strong>${esc(selected.name)}</strong>（現在装備中）`
-          : `<span>${esc(currentInSlot.name)}</span><span class="nc-s3-diff-arrow" aria-hidden="true">→</span><strong>${esc(selected.name)}</strong>`}
+          ? `<strong>${esc(equipmentNameWithType(selected))}</strong>（現在装備中）`
+          : `<span>${esc(equipmentNameWithType(currentInSlot))}</span><span class="nc-s3-diff-arrow" aria-hidden="true">→</span><strong>${esc(equipmentNameWithType(selected))}</strong>`}
       </span>
     </div>` : ''}
     ${selected && !selectedIsEquipped ? `<div class="nc-s3-inv-subactions">
@@ -703,8 +704,8 @@ function renderCompareScreen(save: NecromanceSave, values: Values, button: Butto
       <div class="nc-s3-hex-icon" data-rarity="${item.rarity}">
         ${equipmentIconImg(item, 'nc-s3-equip-icon-lg')}
       </div>
-      <strong class="nc-s3-compare-name">${esc(item.name)}</strong>
-      <span class="nc-s3-compare-plus">+${item.plusLevel} / 上限 +${maxPlus} · ${equipmentGrowthLabel(item)}</span>
+      <strong class="nc-s3-compare-name">${esc(equipmentDisplayName(item))}</strong>
+      <span class="nc-s3-compare-plus">${esc(Equipment.archetypeLabel(item.archetype))} · +${item.plusLevel} / 上限 +${maxPlus} · ${equipmentGrowthLabel(item)}</span>
       ${rarityBadge(item.rarity)}
     </article>`;
 
@@ -745,13 +746,13 @@ function renderCompareScreen(save: NecromanceSave, values: Values, button: Butto
         ? `<section class="nc-s3-role-lines" data-gear-role-lines aria-label="役割の違い"><h3>役割の違い</h3><ul>${lines.map(line => `<li>${esc(line)}</li>`).join('')}</ul></section>`
         : '<p class="nc-s3-muted-note" data-gear-role-lines>役割の違いはありません。能力値の差だけです。</p>'; })()}
       ${agiDrop ? '<p class="nc-s3-warn-note">素早さが下がると、行動順が遅くなることがあります。</p>' : ''}
-      <p class="nc-s3-muted-note">外した${esc(current.name)}は所持品に戻ります。</p>
+      <p class="nc-s3-muted-note">外した${esc(equipmentNameWithType(current))}は所持品に戻ります。</p>
     </div>
     <div class="nc-s2-footer-actions nc-s3-footer-actions">
       <button type="button" class="nc-s2-btn-secondary" data-gear-view="inventory">選び直す</button>
       ${sameItem
         ? '<button type="button" class="nc-s2-btn-primary" disabled>装備中</button>'
-        : button('equip-item', `${candidate.name}に付け替える`, { kind: 'EQUIP_ITEM', itemId: candidate.id })}
+        : button('equip-item', `${equipmentDisplayName(candidate)}に付け替える`, { kind: 'EQUIP_ITEM', itemId: candidate.id })}
     </div>
   </section>`;
 }
@@ -800,7 +801,7 @@ function renderEnhanceConfirmScreen(save: NecromanceSave, values: Values, button
         </div>
         <div class="nc-s3-enhance-hero-info">
           <small class="nc-s3-enhance-meta">${isEquipped ? '装備中' : '所持品'} · ${esc(subType)} · ${equipmentGrowthLabel(item)}</small>
-          <h2 class="nc-s3-enhance-name">${esc(item.name)}</h2>
+          <h2 class="nc-s3-enhance-name">${esc(equipmentDisplayName(item))}</h2>
           <div class="nc-s3-enhance-badges">
             ${rarityBadge(item.rarity)}
             <span class="nc-s3-enhance-cap">上限 +${maxPlus}</span>
@@ -813,7 +814,7 @@ function renderEnhanceConfirmScreen(save: NecromanceSave, values: Values, button
         ${atMaxPlus
           ? `<p class="nc-s3-preview-cap" data-forge-cap-reason>強化上限（+${item.plusLevel} / 上限 +${maxPlus}）に到達しています。</p>`
           : upgrade
-            ? (rebuild ? `<p class="nc-s3-rebuild-note" data-forge-rebuild-target>作り直し先：<strong>${esc(upgrade.upgraded.name)} +${upgrade.upgraded.plusLevel}</strong></p>` : '') +
+            ? (rebuild ? `<p class="nc-s3-rebuild-note" data-forge-rebuild-target>作り直し先：<strong>${esc(equipmentNameWithType(upgrade.upgraded))} +${upgrade.upgraded.plusLevel}</strong></p>` : '') +
               renderUpgradeDiffLines(
                 displayEquipmentItemStats(item, save.rules.rulesetVersion),
                 displayEquipmentItemStats(upgrade.upgraded, save.rules.rulesetVersion),
@@ -902,7 +903,7 @@ function renderEnhanceResultScreen(save: NecromanceSave, report?: GearUpgradeRep
         </div>
         <span class="nc-s3-sparkle is-right" aria-hidden="true">${s2Icon('sparkle')}</span>
       </div>
-      <h2 class="nc-s3-result-name">${esc(afterItem.name)} +${afterItem.plusLevel}</h2>
+      <h2 class="nc-s3-result-name">${esc(equipmentNameWithType(afterItem))} +${afterItem.plusLevel}</h2>
       <div class="nc-s3-result-meta">
         ${rarityBadge(afterItem.rarity)}
         <span>上限 +${maxPlus} · ${equipmentGrowthLabel(afterItem)}</span>
@@ -990,7 +991,7 @@ export function shopPreparation(save: NecromanceSave, values: Values, button: Bu
     ? `<div class="nc-s2-card nc-s3-shop-bought" data-shop-bought role="status">
         <div class="nc-s3-shop-bought-copy">
           ${equipmentIconImg(boughtItem, 'nc-s3-equip-icon-sm')}
-          <p>「<strong>${esc(boughtItem.name)}</strong>」を購入し、所持品に入れました。</p>
+          <p>「<strong>${esc(equipmentNameWithType(boughtItem))}</strong>」を購入し、所持品に入れました。</p>
         </div>
         <button type="button" class="nc-s2-sub-pill" data-gear-goto-equip="${esc(boughtItem.id)}" data-gear-goto-slot="${boughtItem.slot}">比較して装備</button>
       </div>`
@@ -1105,7 +1106,7 @@ export function shopPreparation(save: NecromanceSave, values: Values, button: Bu
         ${equipmentIconImg(preview.item, 'nc-s3-equip-icon')}
       </span>
       <span class="nc-s3-shop-row-main">
-        <strong>${esc(preview.item.name)}</strong>
+        <strong>${esc(equipmentDisplayName(preview.item))}</strong>
         <small>${esc(subType)} · ${growth} · ${esc(mainStat.label)} +${amount(mainStat.key, mainStat.value)}</small>
       </span>
       <strong class="nc-s3-shop-price" data-shop-price>${preview.price.toLocaleString('ja-JP')} Col</strong>
@@ -1131,7 +1132,7 @@ export function shopPreparation(save: NecromanceSave, values: Values, button: Bu
       <div class="nc-s3-purchase-head">
         <div>
           <small class="nc-s3-preview-eyebrow">購入する商品</small>
-          <h2>${esc(activeItem.name)}</h2>
+          <h2>${esc(equipmentNameWithType(activeItem))}</h2>
         </div>
         <div class="nc-s3-purchase-badges">
           ${rarityBadge('COMMON')}

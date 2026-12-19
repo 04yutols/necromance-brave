@@ -30,7 +30,7 @@ import { abilityName } from './TacticalBattle.js';
 import { undeadRoleDetail, undeadRoleLabel } from './PreparationViews.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { equipmentIconImg } from './EquipmentIconCatalog.js';
-import { EQUIPMENT_RARITY_LABELS } from './EquipmentPresentation.js';
+import { equipmentNameWithType, EQUIPMENT_RARITY_LABELS } from './EquipmentPresentation.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2SectionHead } from './Stage2UiKit.js';
 
 const outcomes = { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' };
@@ -176,7 +176,7 @@ function drops(battles: NecromanceBattleResult[], save: NecromanceSave) {
         <summary>
           <span class="nc-s3-drop-summary">
             ${equipmentIconImg(d.item, 'nc-s3-equip-icon-sm')}
-            <span>${esc(d.item.name)}</span>
+            <span>${esc(equipmentNameWithType(d.item))}</span>
             <span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="${d.item.rarity}">${EQUIPMENT_RARITY_LABELS[d.item.rarity]}</span>
             <small>${d.autoDismantled ? '自動分解' : owned ? '獲得済み' : '記録'}</small>
           </span>
@@ -226,7 +226,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
   const gateVictory = save.story?.encounters[b.encounterId]?.definitionId === 'ENC_FP_DEPTH_1_GATEKEEPER' &&
     b.outcome === 'VICTORY';
   const currentDrops = b.drops.filter(drop => !drop.autoDismantled);
-  const loot = currentDrops.map(drop => drop.item.name).join('、');
+  const loot = currentDrops.map(drop => equipmentNameWithType(drop.item)).join('、');
   const chance = chanceBps === undefined
     ? ''
     : chanceBps === 10000 ? '<p data-binding-chance="10000">初めての死霊化は必ず成功します。</p>'
@@ -368,7 +368,7 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
     const isUnique = d.item.rarity === 'FLOOR_UNIQUE';
     lootCards.push(`<article class="nc-s2-card nc-s3-loot-card${isUnique ? ' is-unique' : ''}" data-result-loot-item="${esc(d.item.id)}" data-rarity="${d.item.rarity}">
       <div class="nc-s3-loot-icon" data-rarity="${d.item.rarity}">${equipmentIconImg(d.item, 'nc-s3-equip-icon-md')}</div>
-      <strong class="nc-s3-loot-name">${esc(d.item.name)}</strong>
+      <strong class="nc-s3-loot-name">${esc(equipmentNameWithType(d.item))}</strong>
       <span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="${d.item.rarity}">${EQUIPMENT_RARITY_LABELS[d.item.rarity]}</span>
       <small class="nc-s3-loot-qty">${d.autoDismantled ? '自動分解' : '× 1'}</small>
     </article>`);

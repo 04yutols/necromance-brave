@@ -1,3 +1,4 @@
+import { equipmentNameWithType } from './EquipmentPresentation.js';
 import { hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules } from '@necromance/cardinal-engine';
 import { atOpeningRefuge, openingRefugeRecruit } from '@necromance/core-runtime';
 import { getRegisteredRegionQuests, getRegisteredRegions, openingBoardRequests } from '@necromance/cardinal-engine';
@@ -348,7 +349,7 @@ function undeadPortrait(save: NecromanceSave, actorId: string, state: 'deployed'
 function heroPortraitPanel(save: NecromanceSave) {
   const depth=save.inventory.weapon.depth,eq=save.inventory.equipment;
   const equipped=eq?.items.find(i=>i.id===eq.equipped.WEAPON);
-  const weaponName=equipped?equipped.name+' +'+equipped.plusLevel:'装備中の主武器';
+  const weaponName=equipped?equipmentNameWithType(equipped)+' +'+equipped.plusLevel:'装備中の主武器';
   return `<section class="nc-home-hero" aria-label="勇者の姿と主武器">${openingHeroPortrait(save)}<div>
     <h2>勇者 Lv.${save.progression.hero.level}</h2><p>${esc(weaponName)}</p>
     <p>武器深度 ${depth} / 死霊術 Lv.${save.progression.necromancy.level}</p>
@@ -1757,7 +1758,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
       ${activeRequests.length ? `<div class="nc-s2-card nc-s4-summary">${requestLines(activeRequests)}</div>` : ''}
       <div class="nc-s2-card nc-s4-summary">
         ${world?.contact ? `<p>携行薬 ${world.contact.medicine}個</p>` : ''}
-        ${weapon ? `<p data-map-weapon>主武器 ${esc(weapon.name)} +${weapon.plusLevel}</p>` : ''}
+        ${weapon ? `<p data-map-weapon>主武器 ${esc(equipmentNameWithType(weapon))} +${weapon.plusLevel}</p>` : ''}
         <div class="nc-map-preparation" aria-label="出発前の準備">
           <button type="button" data-map-preparation="prep">武具</button>
           <button type="button" data-map-preparation="roster">編成を変更</button>

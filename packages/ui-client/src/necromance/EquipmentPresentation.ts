@@ -1,3 +1,4 @@
+import { equipmentDisplayName } from './EquipmentIconCatalog.js';
 import {
   NecromanceEquipmentRules as Equipment,
   NECROMANCE_EQUIPMENT_SLOTS,
@@ -178,6 +179,12 @@ export function formatEquipmentPassiveForVersion(id: SignaturePassiveId, ruleset
 export function equipmentUnlockBossLabel(slot: NecromanceEquipmentSlot): string {
   const requiredEncounterId = openingBalanceEquipmentStage2Definition.equipment.unlockAfter[slot];
   return EQUIPMENT_UNLOCK_BOSS_LABELS[requiredEncounterId] ?? requiredEncounterId;
+}
+
+export function equipmentNameWithType(item: NecromanceEquipmentItem): string {
+  const name = equipmentDisplayName(item);
+  if (item.rarity === 'COMMON' || item.rarity === 'MAGIC') return name;
+  return `${name}（${Equipment.archetypeLabel(item.archetype)}・${EQUIPMENT_SLOT_LABELS[item.slot]}）`;
 }
 
 export function equipmentGrowthLabel(item: Pick<NecromanceEquipmentItem, 'archetype' | 'rarity'>): string {
