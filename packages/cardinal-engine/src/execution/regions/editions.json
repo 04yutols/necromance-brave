@@ -622,6 +622,29 @@
         "campaign": "NB-CAMPAIGN-ENTRY-1.52.0",
         "equipment": "NB-EQUIPMENT-1.41.0"
       }
+    },
+    {
+      "regionId": "NR_BOTTOM_COURT",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.33.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.50.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.54.0",
+        "equipment": "NB-EQUIPMENT-1.43.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.49.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.53.0",
+        "equipment": "NB-EQUIPMENT-1.42.0"
+      },
+      "questIds": [
+        "NBQ_BC01_SIDEPATH_1",
+        "NBQ_BC02_ELITE_HUNT_1",
+        "NBQ_BC03_SIDEPATH_1",
+        "NBQ_BC04_ELITE_HUNT_1",
+        "NBQ_BC05_SIDEPATH_1",
+        "NBQ_BC06_ELITE_HUNT_1"
+      ]
     }
   ]
 }
