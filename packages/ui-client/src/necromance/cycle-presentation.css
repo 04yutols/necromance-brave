@@ -5395,9 +5395,8 @@
   font-size: 0.84rem;
   line-height: 1.25;
   color: var(--s2-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 #nb-opening .nc-s3-slot-flash {
   font-size: 0.68rem;
@@ -5709,9 +5708,8 @@
 #nb-opening .nc-s3-inv-name {
   font-size: 0.88rem;
   line-height: 1.25;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 #nb-opening .nc-s3-inv-right {
   display: flex;
@@ -5752,6 +5750,7 @@
 #nb-opening .nc-s3-compare-bar-names {
   color: var(--s2-text);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 #nb-opening .nc-s3-inv-subactions {
   display: flex;
@@ -6048,6 +6047,7 @@
   margin: 0;
   font: 700 1.2rem/1.25 var(--s2-mincho);
   color: var(--s2-text);
+  overflow-wrap: anywhere;
 }
 #nb-opening .nc-s3-result-meta {
   display: flex;

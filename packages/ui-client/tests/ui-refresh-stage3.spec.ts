@@ -23,11 +23,70 @@ import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/Necro
 import { openingView } from '../src/necromance/OpeningView.js';
 import {
   ADOPTED_RETOUCH_EQUIPMENT_ICON_KEYS,
+  equipmentDisplayName,
   resolveAdoptedEquipmentIconByKey,
   type AdoptedEquipmentIconKey,
   type AdoptedEquipmentIconKind,
   type AdoptedEquipmentIconRarity,
 } from '../src/necromance/EquipmentIconCatalog.js';
+import { equipmentNameWithType } from '../src/necromance/EquipmentPresentation.js';
+
+test('equipment names follow icon kind and rarity while preserving saved names', () => {
+  const cases = [
+    ['WEAPON', 'BASTION', '番所の剣', '鎖縛の剣', '深淵を裂く墓守剣'],
+    ['WEAPON', 'WARDEN', '鐘鳴りの杖', '魂結びの杖', '死者の灯を喰らう墓灯杖'],
+    ['WEAPON', 'GALE', '水門の弓', '亡霊狩りの弓', '敗軍の凱旋を射る弓'],
+    ['WEAPON', 'EXECUTIONER', '納骨路の斧', '軍旗斬り', '重殻を砕き魂を割る斧'],
+    ['WEAPON', 'AEGIS', '番所の槍', '凱旋路の槍', '深淵の底を突く槍'],
+    ['WEAPON', 'ASSASSIN', '墓荒らしの短剣', '鍵開けの短剣', '影を縫い命を断つ短剣'],
+    ['HEAD', 'BASTION', '番所の兜', '鐘鳴りの兜', '深淵を覗く墓守兜'],
+    ['BODY', 'BASTION', '兵舎の鎧', '鎖縛の鎧', '死者の魂を纏う墓守鎧'],
+    ['ARM', 'BASTION', '水門の籠手', '魂結びの籠手', '影を掴む墓守籠手'],
+    ['ACCESSORY', 'BASTION', '凱旋路の脛当て', '亡霊狩りの脛当て', '深淵を踏む墓守脛当て'],
+    ['WEAPON', 'HEXBINDER', '鐘鳴りの杖', '魂結びの杖', '死者の灯を喰らう墓灯杖'],
+  ] as const;
+  for (const [slot, archetype, rare, epic, unique] of cases) {
+    const item = { slot, archetype, name: '保存済みの装備名' };
+    expect(equipmentDisplayName({ ...item, rarity: 'COMMON' })).toBe(item.name);
+    expect(equipmentDisplayName({ ...item, rarity: 'MAGIC' })).toBe(item.name);
+    expect(equipmentDisplayName({ ...item, rarity: 'RARE' })).toBe(rare);
+    expect(equipmentDisplayName({ ...item, rarity: 'EPIC' })).toBe(epic);
+    expect(equipmentDisplayName({ ...item, rarity: 'FLOOR_UNIQUE' })).toBe(unique);
+    const fullCommon = NecromanceEquipmentRules.buildItem({
+      id: `T_${slot}_${archetype}_C`, slot, archetype, rarity: 'COMMON', depth: 1, plusLevel: 0,
+      rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+    });
+    const fullMagic = NecromanceEquipmentRules.buildItem({
+      id: `T_${slot}_${archetype}_M`, slot, archetype, rarity: 'MAGIC', depth: 1, plusLevel: 0,
+      rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+    });
+    const fullUnique = NecromanceEquipmentRules.buildItem({
+      id: `T_${slot}_${archetype}_U`, slot, archetype, rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 0,
+      rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+    });
+    expect(equipmentNameWithType(fullCommon)).toBe(fullCommon.name);
+    expect(equipmentNameWithType(fullMagic)).toBe(fullMagic.name);
+    expect(equipmentNameWithType(fullUnique)).toContain(unique);
+    expect(equipmentNameWithType(fullUnique)).toContain(NecromanceEquipmentRules.archetypeLabel(archetype));
+  }
+  const wardenStaff = NecromanceEquipmentRules.buildItem({
+    id: 'T_WARDEN_STAFF', slot: 'WEAPON', archetype: 'WARDEN', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 0,
+    rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  });
+  const hexbinderStaff = NecromanceEquipmentRules.buildItem({
+    id: 'T_HEXBINDER_STAFF', slot: 'WEAPON', archetype: 'HEXBINDER', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 0,
+    rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  });
+  expect(equipmentDisplayName(wardenStaff)).toBe('死者の灯を喰らう墓灯杖');
+  expect(equipmentDisplayName(hexbinderStaff)).toBe('死者の灯を喰らう墓灯杖');
+  expect(equipmentNameWithType(wardenStaff)).toBe('死者の灯を喰らう墓灯杖（破呪・武器）');
+  expect(equipmentNameWithType(hexbinderStaff)).toBe('死者の灯を喰らう墓灯杖（冥術・武器）');
+  const accUnique = NecromanceEquipmentRules.buildItem({
+    id: 'T_ACC_UNIQUE', slot: 'ACCESSORY', archetype: 'ASSASSIN', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 0,
+    rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
+  });
+  expect(equipmentNameWithType(accUnique)).toBe('深淵を踏む墓守脛当て（会心・装飾品）');
+});
 
 const FORBIDDEN_PATTERN = /前衛|後衛|連携効果|霊力|再使用|18\/40|1,280 G|灯油|崩落王道|王都大門前|所持品\s+\d+\s*\/\s*\d+\s*枠/;
 const EMOJI_PATTERN = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
@@ -581,6 +640,167 @@ test('interactive flow, state matrix, legacy save compatibility, purple-only-uni
     await expect(page.locator(`[data-result-loot-item="${realUnique!.id}"][data-rarity="FLOOR_UNIQUE"]`)).toBeVisible();
     await assertCleanLayout(page, 'state-results-unique-390');
     await saveShot(page, 'state-results-unique-390.png', shotDir);
+  }
+
+  expect(errors).toEqual([]);
+});
+
+test('proper equipment names render without clipping at 390x844 and 320x568 including longest unique staff', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const shotDir = process.env.EQUIPMENT_NAMES_SHOT_DIR;
+
+  const base = buildEquipmentUnlockedSave(42);
+  const rv = base.rules.rulesetVersion;
+  const wardenStaff = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_STAFF_WARDEN', slot: 'WEAPON', archetype: 'WARDEN', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 3, rulesetVersion: rv,
+  });
+  const hexbinderStaff = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_STAFF_HEXBINDER', slot: 'WEAPON', archetype: 'HEXBINDER', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 2, rulesetVersion: rv,
+  });
+  const uniqueAxe = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_AXE_UNIQUE', slot: 'WEAPON', archetype: 'EXECUTIONER', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 1, rulesetVersion: rv,
+  });
+  const rareBow = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_BOW_RARE', slot: 'WEAPON', archetype: 'GALE', rarity: 'RARE', depth: 1, plusLevel: 1, rulesetVersion: rv,
+  });
+  const magicSword = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_SWORD_MAGIC', slot: 'WEAPON', archetype: 'BASTION', rarity: 'MAGIC', depth: 1, plusLevel: 1, rulesetVersion: rv,
+  });
+  const uniqueHead = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_HEAD_UNIQUE', slot: 'HEAD', archetype: 'BASTION', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 2, rulesetVersion: rv,
+  });
+  const uniqueBody = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_BODY_UNIQUE', slot: 'BODY', archetype: 'AEGIS', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 2, rulesetVersion: rv,
+  });
+  const epicArm = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_ARM_EPIC', slot: 'ARM', archetype: 'EXECUTIONER', rarity: 'EPIC', depth: 1, plusLevel: 2, rulesetVersion: rv,
+  });
+  const uniqueAcc = NecromanceEquipmentRules.buildItem({
+    id: 'EQ_NAME_ACC_UNIQUE', slot: 'ACCESSORY', archetype: 'ASSASSIN', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 2, rulesetVersion: rv,
+  });
+
+  const demoSave: NecromanceSave = {
+    ...base,
+    inventory: {
+      ...base.inventory,
+      equipment: {
+        ...base.inventory.equipment!,
+        equipped: {
+          WEAPON: wardenStaff.id,
+          HEAD: uniqueHead.id,
+          BODY: uniqueBody.id,
+          ARM: epicArm.id,
+          ACCESSORY: uniqueAcc.id,
+        },
+        items: [
+          wardenStaff,
+          hexbinderStaff,
+          uniqueAxe,
+          rareBow,
+          magicSword,
+          uniqueHead,
+          uniqueBody,
+          epicArm,
+          uniqueAcc,
+          ...base.inventory.equipment!.items,
+        ],
+      },
+    },
+  };
+
+  const assertNoTextClipping = async (selector: string, label: string) => {
+    const checks = await page.locator(selector).evaluateAll(els =>
+      els.map(el => {
+        const cs = getComputedStyle(el);
+        return {
+          text: (el.textContent ?? '').trim(),
+          overflowX: el.scrollWidth - el.clientWidth,
+          textOverflow: cs.textOverflow,
+          whiteSpace: cs.whiteSpace,
+        };
+      }),
+    );
+    expect(checks.length, `${label} matched elements`).toBeGreaterThan(0);
+    for (const c of checks) {
+      expect(c.textOverflow, `${label} "${c.text}" should not ellipsis`).not.toBe('ellipsis');
+      expect(c.overflowX, `${label} "${c.text}" horizontal overflow`).toBeLessThanOrEqual(1);
+    }
+  };
+
+  await injectSave(page, base);
+  await openFacility(page, 'equipment');
+  await expect(page.locator('#nb-opening [data-opening-stage]')).toBeVisible();
+
+  const renderView = async (html: string) => {
+    await page.evaluate((markup) => {
+      const stage = document.querySelector('#nb-opening [data-opening-stage]');
+      if (stage) stage.innerHTML = markup;
+    }, html);
+    await page.evaluate(async () => {
+      const imgs = Array.from(document.querySelectorAll('#nb-opening img')) as HTMLImageElement[];
+      await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise<void>(res => {
+        img.onload = () => res();
+        img.onerror = () => res();
+      })));
+    });
+  };
+
+  for (const [width, height] of [[390, 844], [320, 568]] as const) {
+    const w = String(width);
+    await page.setViewportSize({ width, height });
+
+    // 1. Gear overview (5 equipped slots + detail preview)
+    await renderView(openingView(demoSave, 'prep', { prepCategory: 'equipment', gearView: 'overview', equipmentSlot: 'WEAPON' }, '').html);
+    await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
+    await expect(page.locator('.nc-s3-slot-name').first()).toHaveText('死者の灯を喰らう墓灯杖');
+    await expect(page.locator('.nc-s3-preview-name')).toHaveText('死者の灯を喰らう墓灯杖');
+    await expect(page.locator('.nc-s3-preview-sub')).toContainText('破呪');
+    await expect(page.locator('[data-s3-screen="gear"]')).toContainText('死者の魂を纏う墓守鎧');
+    await expect(page.locator('[data-s3-screen="gear"]')).toContainText('深淵を踏む墓守脛当て');
+    await assertCleanLayout(page, `equip-names-gear-${w}`);
+    await assertNoTextClipping('.nc-s3-slot-name, .nc-s3-preview-name', `gear-${w}`);
+    await saveShot(page, `gear-overview-${w}.png`, shotDir);
+
+    // 2. Inventory list (shows both WARDEN and HEXBINDER staffs with distinct archetype meta + MAGIC saved name)
+    await renderView(openingView(demoSave, 'prep', {
+      prepCategory: 'equipment', gearView: 'inventory', inventoryFilter: 'WEAPON', gearSelectedItem: hexbinderStaff.id,
+    }, '').html);
+    await expect(page.locator('[data-s3-screen="inventory"]')).toBeVisible();
+    await expect(page.locator(`[data-gear-select-item="${wardenStaff.id}"]`)).toContainText('破呪');
+    await expect(page.locator(`[data-gear-select-item="${wardenStaff.id}"]`)).toContainText('死者の灯を喰らう墓灯杖');
+    await expect(page.locator(`[data-gear-select-item="${hexbinderStaff.id}"]`)).toContainText('冥術');
+    await expect(page.locator(`[data-gear-select-item="${hexbinderStaff.id}"]`)).toContainText('死者の灯を喰らう墓灯杖');
+    await expect(page.locator(`[data-gear-select-item="${magicSword.id}"]`)).toContainText(magicSword.name);
+    await expect(page.locator('[data-inventory-compare-bar]')).toContainText('死者の灯を喰らう墓灯杖（破呪・武器）');
+    await expect(page.locator('[data-inventory-compare-bar]')).toContainText('死者の灯を喰らう墓灯杖（冥術・武器）');
+    await assertCleanLayout(page, `equip-names-inventory-${w}`);
+    await assertNoTextClipping('.nc-s3-inv-name', `inventory-${w}`);
+    await saveShot(page, `inventory-weapon-${w}.png`, shotDir);
+
+    // 3. Compare screen (WARDEN vs HEXBINDER staff)
+    await renderView(openingView(demoSave, 'prep', {
+      prepCategory: 'equipment', gearView: 'compare', gearSelectedItem: hexbinderStaff.id,
+    }, '').html);
+    await expect(page.locator('[data-s3-screen="compare"]')).toBeVisible();
+    await expect(page.locator('[data-s3-screen="compare"]')).toContainText('死者の灯を喰らう墓灯杖');
+    await expect(page.locator('[data-s3-screen="compare"]')).toContainText('破呪');
+    await expect(page.locator('[data-s3-screen="compare"]')).toContainText('冥術');
+    await assertCleanLayout(page, `equip-names-compare-${w}`);
+    await assertNoTextClipping('.nc-s3-compare-name', `compare-${w}`);
+    await saveShot(page, `compare-staff-${w}.png`, shotDir);
+
+    // 4. Enhance confirm screen (longest unique staff detail)
+    await renderView(openingView(demoSave, 'prep', {
+      prepCategory: 'equipment', gearView: 'enhance', gearSelectedItem: wardenStaff.id,
+    }, '').html);
+    await expect(page.locator('[data-s3-screen="enhance"]')).toBeVisible();
+    await expect(page.locator('.nc-s3-enhance-name')).toHaveText('死者の灯を喰らう墓灯杖');
+    await expect(page.locator('.nc-s3-enhance-meta')).toContainText('破呪');
+    await assertCleanLayout(page, `equip-names-enhance-${w}`);
+    await assertNoTextClipping('.nc-s3-enhance-name', `enhance-${w}`);
+    await saveShot(page, `enhance-detail-${w}.png`, shotDir);
   }
 
   expect(errors).toEqual([]);

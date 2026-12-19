@@ -1,3 +1,4 @@
+import { equipmentNameWithType } from './EquipmentPresentation.js';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
   NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
@@ -790,7 +791,7 @@ async function commit(operation?: Operation) {
         if (bought) {
           values.lastBoughtItemId = bought.id;
           delete values.lastBoughtMedicine;
-          notice = `${bought.name}を購入しました。`;
+          notice = `${equipmentNameWithType(bought)}を購入しました。`;
         } else {
           notice = '武具を購入しました。';
         }
@@ -812,7 +813,7 @@ async function commit(operation?: Operation) {
           values.equipmentSlot = equippedItem.slot;
           flashEquippedSlot(equippedItem.slot);
         }
-        notice = equippedItem ? `${equippedItem.name}を装着しました。` : '装備を変更しました。';
+        notice = equippedItem ? `${equipmentNameWithType(equippedItem)}を装着しました。` : '装備を変更しました。';
       }
       else if (operation.kind === 'UPGRADE_ITEM') {
         const prevItem = before.inventory.equipment?.items.find(i => i.id === operation.itemId);
@@ -825,7 +826,7 @@ async function commit(operation?: Operation) {
           values.gearView = 'enhance-result';
         }
         notice = nextItem
-          ? (rebuilt ? `${nextItem.name}へ作り直しました。` : `${nextItem.name}を +${nextItem.plusLevel} に強化しました。`)
+          ? (rebuilt ? `${equipmentNameWithType(nextItem)}へ作り直しました。` : `${equipmentNameWithType(nextItem)}を +${nextItem.plusLevel} に強化しました。`)
           : '武具を強化しました。';
       }
       else if (operation.kind === 'DISMANTLE_ITEM') {

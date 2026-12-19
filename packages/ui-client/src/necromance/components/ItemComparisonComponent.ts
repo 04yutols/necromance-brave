@@ -1,6 +1,7 @@
 import {uiEscape as esc} from '../../UIPrimitives.js';
 import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
 import {
+  equipmentNameWithType,
   EQUIPMENT_RARITY_LABELS,
   areEquipmentPassivesActive,
   displayEquipmentItemStats,
@@ -65,8 +66,8 @@ export class ItemComparisonComponent {
     const passiveLine = candidate.signaturePassive
       ? `<p data-gear-passive="${candidate.signaturePassive}" data-gear-passive-active="${passivesActive}">固有特性：${esc(formatEquipmentPassiveForVersion(candidate.signaturePassive, rulesetVersion))}</p>`
       : '';
-    return `<section class="nc-item-comparison" aria-label="獲得武具の比較"><h3>${esc(candidate.name)} <span class="nc-rarity-badge" data-rarity="${candidate.rarity}">${rarityLabel}</span></h3>
-      <p>現在装着：${esc(current?.name??'装着なし')} / 武具単体の能力を比較します。</p>
+    return `<section class="nc-item-comparison" aria-label="獲得武具の比較"><h3>${esc(equipmentNameWithType(candidate))} <span class="nc-rarity-badge" data-rarity="${candidate.rarity}">${rarityLabel}</span></h3>
+      <p>現在装着：${esc(current ? equipmentNameWithType(current) : '装着なし')} / 武具単体の能力を比較します。</p>
       ${passiveLine}
       <table><thead><tr><th>能力</th><th>現在装着</th><th>獲得時</th></tr></thead><tbody>${rows.map(([key,label])=>
         `<tr><th scope="row">${label}</th><td>${currentStats?.[key]??'—'}</td><td>${candidateStats[key]}</td></tr>`).join('')}</tbody></table>
