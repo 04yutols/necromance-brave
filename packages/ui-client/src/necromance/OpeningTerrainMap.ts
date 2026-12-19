@@ -1,4 +1,5 @@
 import { NecromanceOpeningRules, NecromanceRegionalRules, getRegisteredRegion, getRegisteredRegions, isDefinitionAreaEnabledForVersion } from '@necromance/cardinal-engine';
+import type { DepthUnlockCondition } from '@necromance/cardinal-engine';
 import { getNecromanceRegionClear, isDefinitionRegionUnlocked } from '@necromance/core-runtime';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { explorationChoices } from './OpeningChoices.js';
@@ -25,14 +26,54 @@ export function definitionRegionUnlockText(prerequisiteId: string): string {
   return `${label}を制覇すると解禁`;
 }
 
+export function isDepthBossVictorySatisfied(
+  save: NecromanceSave,
+  condition: { readonly regionId: string; readonly areaId: string },
+): boolean {
+  const area = getRegisteredRegion(condition.regionId)?.areasById[condition.areaId];
+  return Boolean(area?.depthBoss && isDefinitionAreaEnabledForVersion(area.areaId, save.rules.rulesetVersion) &&
+    Object.values(save.story?.encounters ?? {}).some(encounter =>
+      encounter.definitionId === area.depthBoss!.encounterId && encounter.outcome === 'VICTORY'));
+}
+
+export function isDepthUnlockConditionSatisfied(
+  save: NecromanceSave,
+  condition: DepthUnlockCondition | null | undefined,
+): boolean {
+  if (!condition) return false;
+  if (condition.kind === 'INITIAL') return true;
+  if (condition.kind === 'REGION_CLEAR') {
+    return Boolean(getNecromanceRegionClear(save, condition.regionId));
+  }
+  return isDepthBossVictorySatisfied(save, condition);
+}
+
+export function depthUnlockConditionText(condition: DepthUnlockCondition | null | undefined): string {
+  if (!condition || condition.kind === 'INITIAL') return '';
+  if (condition.kind === 'REGION_CLEAR') {
+    return definitionRegionUnlockText(condition.regionId);
+  }
+  const regionLabel = getRegisteredRegion(condition.regionId)?.region.label ?? regionLabels[condition.regionId] ?? condition.regionId;
+  return `${regionLabel}の門番に勝利すると解禁`;
+}
+
+function resolveMapSlotUnlock(depth: number, regionId: string): DepthUnlockCondition | null | undefined {
+  return depthMaps.find(map => map.depth === depth)?.slots.find(slot => slot.id === regionId)?.unlock;
+}
+
+function isMapSlotRegionUnlocked(save: NecromanceSave, depth: number, regionId: string): boolean {
+  const slotUnlock = resolveMapSlotUnlock(depth, regionId);
+  if (slotUnlock?.kind === 'DEPTH_BOSS_VICTORY' || slotUnlock?.kind === 'INITIAL') {
+    const entry = getRegisteredRegion(regionId);
+    if (!entry) return false;
+    const enabled = entry.implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion));
+    return enabled && isDepthUnlockConditionSatisfied(save, slotUnlock);
+  }
+  return isDefinitionRegionUnlocked(save, regionId);
+}
+
 export function availableMaps(save: NecromanceSave) {
-  return depthMaps.filter(({ gate }) => {
-    if (!gate) return true;
-    const area = getRegisteredRegion(gate.regionId)?.areasById[gate.areaId];
-    return Boolean(area?.depthBoss && isDefinitionAreaEnabledForVersion(area.areaId, save.rules.rulesetVersion) &&
-      Object.values(save.story?.encounters ?? {}).some(encounter =>
-        encounter.definitionId === area.depthBoss!.encounterId && encounter.outcome === 'VICTORY'));
-  });
+  return depthMaps.filter(({ gate }) => !gate || isDepthBossVictorySatisfied(save, gate));
 }
 
 export function observeMapUnlock(before: NecromanceSave, after: NecromanceSave, values: Record<string, string>, returned: boolean) {
@@ -50,12 +91,20 @@ export function observeMapUnlock(before: NecromanceSave, after: NecromanceSave, 
 }
 
 export function lockedMapRegions(save: NecromanceSave, depth: number = openingDepth) {
-  return getRegisteredRegions().flatMap(({ region, implementedAreaIds }) =>
-    region.depth === depth && implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion)) &&
-    !isDefinitionRegionUnlocked(save, region.regionId) ? [{
+  return getRegisteredRegions().flatMap(({ region, implementedAreaIds }) => {
+    if (region.depth !== depth || !implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion))) {
+      return [];
+    }
+    if (isMapSlotRegionUnlocked(save, depth, region.regionId)) return [];
+    const slotUnlock = resolveMapSlotUnlock(depth, region.regionId) ?? {
+      kind: 'REGION_CLEAR' as const,
+      regionId: region.unlock.requiresRegionClear,
+    };
+    return [{
       id: region.regionId, label: region.label,
-      unlockText: definitionRegionUnlockText(region.unlock.requiresRegionClear),
-    }] : []);
+      unlockText: depthUnlockConditionText(slotUnlock),
+    }];
+  });
 }
 
 export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false, depth: number = openingDepth): { id: string; label: string; cleared: boolean }[] {
@@ -66,7 +115,7 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
   };
   const regions: { id: string; label: string; cleared: boolean }[] = depth === openingDepth ? [first] : [];
   for (const entry of getRegisteredRegions()) {
-    if (entry.region.depth !== depth || !isDefinitionRegionUnlocked(save, entry.region.regionId)) continue;
+    if (entry.region.depth !== depth || !isMapSlotRegionUnlocked(save, depth, entry.region.regionId)) continue;
     regions.push({
       id: entry.region.regionId,
       label: entry.region.label,
