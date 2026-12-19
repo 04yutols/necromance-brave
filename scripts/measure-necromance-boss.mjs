@@ -6,7 +6,7 @@
  *   node scripts/measure-necromance-boss.mjs <condition.json> [options]
  *
  * Options:
- *   --workers <N>          Number of worker_threads (default: 2; 1 runs in-process)
+ *   --workers <N|auto>     Number of worker_threads (default: 2; 1 runs in-process)
  *   --output-dir <DIR>     Override outputDir from condition file
  *   --checkpoint-dir <DIR> Override checkpointDir (default: dist/necromance-verification/measure-cli/checkpoints)
  *   --no-checkpoint        Disable reading/writing arrival checkpoints
@@ -45,6 +45,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
@@ -278,49 +279,49 @@ function measurementRules(rulesetVersion, equipmentVersion, balance, campaignVer
   return { bindings, balance, productionBalance: structuredClone(balance) };
 }
 
-const MEASUREMENT_RULES = {
-  'equipment-stage2': measurementRules(
+const MEASUREMENT_RULE_FACTORIES = {
+  'equipment-stage2': () => measurementRules(
     NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION,
     NECROMANCE_EQUIPMENT_STAGE2_VERSION,
     openingBalanceEquipmentStage2Definition,
   ),
-  stage1: measurementRules(
+  stage1: () => measurementRules(
     NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION,
     NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION,
     openingBalanceBattleRedesignStage1Definition,
     NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION,
   ),
-  stage2: measurementRules(
+  stage2: () => measurementRules(
     NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
     NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
     openingBalanceBattleRedesignStage2Definition,
     NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   ),
-  'rtr-stage1': measurementRules(
+  'rtr-stage1': () => measurementRules(
     NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
     NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
     openingBalanceRustedTriumphalRoadStage1Definition,
     NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION,
   ),
-  'rtr-area01-tuning': measurementRules(
+  'rtr-area01-tuning': () => measurementRules(
     NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
     NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
     openingBalanceRustedTriumphalRoadArea01TuningDefinition,
     NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
   ),
-  'rtr-full-region': measurementRules(
+  'rtr-full-region': () => measurementRules(
     NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
     NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
     openingBalanceRustedTriumphalRoadFullRegionDefinition,
     NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   ),
-  'rtr-quests-full': measurementRules(
+  'rtr-quests-full': () => measurementRules(
     NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION,
     NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
     openingBalanceRtrQuestsFullDefinition,
     NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION,
   ),
-  'boss-break': measurementRules(
+  'boss-break': () => measurementRules(
     NECROMANCE_OPENING_BOSS_BREAK_VERSION,
     NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
     openingBalanceBossBreakDefinition,
@@ -328,11 +329,21 @@ const MEASUREMENT_RULES = {
   ),
 };
 for (const { versions } of regionEditions) {
-  MEASUREMENT_RULES[versions.supply] = measurementRules(
+  MEASUREMENT_RULE_FACTORIES[versions.supply] = () => measurementRules(
     versions.supply, versions.equipment, openingBalanceForRegionEdition(versions.supply), versions.campaign,
   );
 }
-const CANONICAL_BINDINGS = MEASUREMENT_RULES['equipment-stage2'].bindings;
+const MEASUREMENT_RULE_CACHE = new Map();
+function getMeasurementRules(ruleset) {
+  let cached = MEASUREMENT_RULE_CACHE.get(ruleset);
+  if (!cached) {
+    const factory = MEASUREMENT_RULE_FACTORIES[ruleset];
+    if (!factory) throw new Error(`Unknown ruleset: ${ruleset}`);
+    cached = factory();
+    MEASUREMENT_RULE_CACHE.set(ruleset, cached);
+  }
+  return cached;
+}
 
 function normalizeAreaCode(value, fieldName) {
   if (typeof value !== 'string' || !value.trim()) {
@@ -351,6 +362,15 @@ function parsePositiveInt(value, fieldName) {
     throw new Error(`${fieldName} must be a positive safe integer (got ${JSON.stringify(value)}).`);
   }
   return value;
+}
+
+export function resolveWorkerCount(value, fallback = DEFAULT_WORKERS) {
+  if (value === undefined || value === null) return fallback;
+  if (typeof value === 'string' && value.trim().toLowerCase() === 'auto') {
+    return Math.max(1, availableParallelism());
+  }
+  const numeric = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+  return parsePositiveInt(numeric, 'workers');
 }
 
 function parseOptionalBps(value, fieldName) {
@@ -566,10 +586,10 @@ export function normalizeCondition(raw, cliOptions = {}) {
   }
 
   const ruleset = raw.ruleset === undefined ? 'equipment-stage2' : raw.ruleset;
-  if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULES, ruleset)) {
-    throw new Error(`ruleset must be one of: ${Object.keys(MEASUREMENT_RULES).join(', ')}.`);
+  if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULE_FACTORIES, ruleset)) {
+    throw new Error(`ruleset must be one of: ${Object.keys(MEASUREMENT_RULE_FACTORIES).join(', ')}.`);
   }
-  const { bindings, productionBalance } = MEASUREMENT_RULES[ruleset];
+  const { bindings, productionBalance } = getMeasurementRules(ruleset);
   const { bossGuard } = productionBalance;
   const encounterId = raw.encounterId;
   if (typeof encounterId !== 'string' || !ENCOUNTER_SPEC_BY_ID.has(encounterId)) {
@@ -842,7 +862,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
     throw new Error('checkpointDir must be a non-empty string when checkpoints are enabled.');
   }
 
-  const workers = parsePositiveInt(cliOptions.workers ?? raw.workers ?? DEFAULT_WORKERS, 'workers');
+  const workers = resolveWorkerCount(cliOptions.workers ?? raw.workers ?? DEFAULT_WORKERS);
 
   const stage1Elite = productionBalance.eliteCombat?.[encounterId];
   const questCombat = bossSpec.kind === 'definition-quest' ? bossSpec.combatRules : undefined;
@@ -937,7 +957,7 @@ export function buildCheckpointIdentity({
   steps,
   routeGear,
   singleUndead,
-  bindings = CANONICAL_BINDINGS,
+  bindings = getMeasurementRules('equipment-stage2').bindings,
   arrivalConstructionVersion,
   arrivalMode = 'route',
   standardState = null,
@@ -1583,7 +1603,7 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
   const walkLevel = standardMode
     ? (regionCap > LEGACY_STANDARD_WALK_LEVEL ? regionCap + 30 : regionCap)
     : null;
-  const { bindings } = MEASUREMENT_RULES[condition.ruleset];
+  const { bindings } = getMeasurementRules(condition.ruleset);
   const { enabled, dir } = condition.checkpoints;
   const targetDesc = buildCheckpointIdentity({
     area: targetArea,
@@ -1829,7 +1849,7 @@ function applyPassiveRefGear(before, condition) {
 
 function withBossOverrides(condition, fn) {
   const { ruleset, tuning } = condition;
-  const { balance } = MEASUREMENT_RULES[ruleset];
+  const { balance } = getMeasurementRules(ruleset);
   const previousBreak = balance.bossBreak ? { ...balance.bossBreak } : null;
   if (previousBreak && tuning.effectiveBreak) {
     balance.bossBreak.thresholdMaxHpBps = tuning.effectiveBreak.thresholdMaxHpBps;
@@ -1850,7 +1870,7 @@ function withBossOverrides(condition, fn) {
 function withBossStatOverrides(condition, fn) {
   const { encounterId, ruleset, tuning } = condition;
   const { overrides, effectiveGuard } = tuning;
-  const { balance } = MEASUREMENT_RULES[ruleset];
+  const { balance } = getMeasurementRules(ruleset);
   const stage1Elite = balance.eliteCombat?.[encounterId];
   if (stage1Elite) {
     const { effectiveBps } = tuning;
@@ -2164,7 +2184,7 @@ function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs
     };
   }
 
-  const { bindings } = MEASUREMENT_RULES[condition.ruleset];
+  const { bindings } = getMeasurementRules(condition.ruleset);
   const byRouteGear = {};
   for (const [routeGear, stats] of Object.entries(checkpointStatsByRouteGear)) {
     const desc = buildCheckpointIdentity({
@@ -2218,21 +2238,42 @@ function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs
 }
 
 export async function runMeasurement(condition) {
+  const [result] = await runCandidateGroup([condition]);
+  return result;
+}
+
+// One worker owns each seed across the sweep. Candidate overrides are applied
+// synchronously and restored before the next simulation in the same isolate.
+function processCandidates(chunk, conditions, offset) {
+  const parts = [];
+  for (let i = 0; i < conditions.length; i++) {
+    const index = (i + offset) % conditions.length;
+    parts[index] = processChunk(chunk, conditions[index]);
+  }
+  return parts;
+}
+
+export async function runCandidateGroup(conditions) {
+  const [condition] = conditions;
+  if (!condition || conditions.some(c => c.encounterId !== condition.encounterId ||
+      JSON.stringify(c.seeds.list) !== JSON.stringify(condition.seeds.list))) {
+    throw new Error('Candidates must share an encounter and seed list.');
+  }
   const started = performance.now();
   const seeds = condition.seeds.list;
   const workerCount = Math.min(condition.workers, seeds.length);
 
   let parts;
   if (workerCount <= 1) {
-    parts = [processChunk(seeds, condition)];
+    parts = [processCandidates(seeds, conditions, 0)];
   } else {
     const chunks = Array.from({ length: workerCount }, (_, idx) =>
       seeds.filter((_, i) => i % workerCount === idx),
     );
     parts = await Promise.all(
-      chunks.map(chunk => new Promise((resolveWorker, rejectWorker) => {
+      chunks.map((chunk, offset) => new Promise((resolveWorker, rejectWorker) => {
         const w = new Worker(new URL(import.meta.url), {
-          workerData: { chunk, condition },
+          workerData: { chunk, conditions, offset },
         });
         let result;
         w.on('message', msg => { result = msg; });
@@ -2245,6 +2286,11 @@ export async function runMeasurement(condition) {
     );
   }
 
+  return conditions.map((candidate, index) =>
+    finishMeasurement(candidate, parts.map(group => group[index]), started));
+}
+
+function finishMeasurement(condition, parts, started) {
   const rows = parts.flatMap(p => p.rows).sort((a, b) => a.seed - b.seed);
   const mergedCheckpointStats = {};
   for (const part of parts) {
@@ -2289,7 +2335,7 @@ function parseCliArgs(argv) {
     } else if (arg === '--workers') {
       const next = argv[++i];
       if (next === undefined) throw new Error('Missing value for --workers.');
-      options.workers = Number(next);
+      options.workers = next.trim().toLowerCase() === 'auto' ? 'auto' : Number(next);
     } else if (arg === '--output-dir') {
       const next = argv[++i];
       if (next === undefined) throw new Error('Missing value for --output-dir.');
@@ -2312,7 +2358,7 @@ function parseCliArgs(argv) {
 const USAGE_TEXT = `Usage: node scripts/measure-necromance-boss.mjs <condition.json> [options]
 
 Options:
-  --workers <N>          Number of worker threads (default: ${DEFAULT_WORKERS}; 1 runs in-process)
+  --workers <N|auto>     Number of worker threads (default: ${DEFAULT_WORKERS}; "auto" uses available CPU cores; 1 runs in-process)
   --output-dir <DIR>     Override outputDir from condition file
   --checkpoint-dir <DIR> Override checkpoint directory (default: ${DEFAULT_CHECKPOINT_DIR})
   --no-checkpoint        Disable checkpoint read/write
@@ -2365,8 +2411,8 @@ async function main() {
 }
 
 if (!isMainThread) {
-  const { chunk, condition } = workerData;
-  const result = processChunk(chunk, condition);
+  const { chunk, conditions, offset } = workerData;
+  const result = processCandidates(chunk, conditions, offset);
   parentPort.postMessage(result);
 } else {
   const isEntry = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
