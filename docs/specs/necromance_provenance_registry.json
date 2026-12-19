@@ -57,6 +57,7 @@
         "packages/cardinal-engine/src/execution/NecromanceOpeningRules.ts",
         "packages/cardinal-engine/src/execution/NecromanceRegionalRules.ts",
         "packages/cardinal-engine/src/execution/depths/depth-1/depth.json",
+        "packages/cardinal-engine/src/execution/depths/depth-2/depth.json",
         "packages/cardinal-engine/src/execution/depths/index.ts",
         "packages/cardinal-engine/src/execution/depths/types.ts",
         "packages/cardinal-engine/src/execution/regions/editions.json",

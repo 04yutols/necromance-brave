@@ -1,0 +1,82 @@
+{
+  "depthId": "DEPTH_2",
+  "depth": 2,
+  "label": "深度2",
+  "definitionVersion": "NB-DEPTH-2-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度1から）",
+      "pin": {
+        "x": 0.56,
+        "y": 0.01
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_BOTTOMLESS_WELL_TOWN",
+        "planned": true,
+        "pin": {
+          "x": 0.22,
+          "y": 0.4
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_1",
+          "regionId": "NR_STOPPED_FUNERAL_PROCESSION",
+          "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": null,
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": null,
+        "routeFrom": null
+      },
+      {
+        "slotIndex": 3,
+        "regionId": null,
+        "pin": {
+          "x": 0.28,
+          "y": 0.7
+        },
+        "unlock": null,
+        "routeFrom": null
+      },
+      {
+        "slotIndex": 4,
+        "regionId": null,
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": null,
+        "routeFrom": null
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_1",
+    "regionId": "NR_STOPPED_FUNERAL_PROCESSION",
+    "areaId": "STOPPED_FUNERAL_PROCESSION_AREA_07"
+  },
+  "depthBoss": null,
+  "growth": {
+    "levelCap": null,
+    "equipmentSet": null,
+    "skills": []
+  }
+}

@@ -25,6 +25,7 @@ export interface DepthMapSlotDefinition {
   readonly pin: DepthMapPoint;
   readonly unlock: DepthUnlockCondition | null;
   readonly routeFrom?: DepthSlotRouteOrigin | null;
+  readonly planned?: boolean;
 }
 
 export interface DepthMapDefinition {

@@ -1623,8 +1623,8 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   const section = (level: string, html: string) => `<section class="nc-s4 nc-departure-map" aria-label="マップ" data-map-level="${level}">${html}</section>`;
   const pinArt = (regionId: string, state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') =>
     `<img class="nc-s4-pin-art" src="${registeredRegionArt(regionId)?.pinIcons[state] ?? mapLayerArt(state)}" alt="" decoding="async">`;
-  const pinPosition = (item: { id: string; pin?: { readonly x: number; readonly y: number } }) => {
-    const point = registeredRegionArt(item.id)?.pin ?? map.slots.find(slot => slot.id === item.id)?.pin ?? item.pin;
+  const pinPosition = (item: { id: string }) => {
+    const point = map.slots.find(slot => slot.id === item.id)?.pin;
     return point ? ` style="left:${point.x * 100}%;top:${point.y * 100}%"` : ' data-map-pin-legacy';
   };
   const regionButton = (item: typeof regions[number], selected: boolean) =>
@@ -1652,7 +1652,12 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
         transform:translate(-50%,-50%) rotate(${path.angle ?? 0}deg);opacity:${path.faint ? .36 : 1}">`).join('') ?? '';
     const routeLayers = mapRegions.map(item => {
       const route = registeredRegionArt(item.id)?.route;
-      if (!route || !mapRegions.some(source => source.id === route.fromRegionId)) return '';
+      if (!route) return '';
+      const slotRouteFrom = map.slots.find(slot => slot.id === item.id)?.routeFrom;
+      const sourceReady = slotRouteFrom?.kind === 'ENTRANCE'
+        ? Boolean(map.entrance)
+        : mapRegions.some(source => source.id === route.fromRegionId);
+      if (!sourceReady) return '';
       return `<img class="nc-s4-map-layer nc-s4-registered-route" data-map-route="${esc(item.id)}"
         src="${route.url}" alt="" decoding="async" style="left:${route.x * 100}%;top:${route.y * 100}%;
         width:${route.width * 100}%;height:${route.height * 100}%;--route-scale-x:${route.flipX ? -1 : 1}">`;

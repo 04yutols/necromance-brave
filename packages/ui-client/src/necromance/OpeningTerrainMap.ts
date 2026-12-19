@@ -53,25 +53,24 @@ export function lockedMapRegions(save: NecromanceSave, depth: number = openingDe
   return getRegisteredRegions().flatMap(({ region, implementedAreaIds }) =>
     region.depth === depth && implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion)) &&
     !isDefinitionRegionUnlocked(save, region.regionId) ? [{
-      id: region.regionId, label: region.label, pin: region.map.regionPin,
+      id: region.regionId, label: region.label,
       unlockText: definitionRegionUnlockText(region.unlock.requiresRegionClear),
     }] : []);
 }
 
-export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false, depth: number = openingDepth): { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] {
-  const first: { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } } = {
+export function departureRegions(save: NecromanceSave, allowLegacyCampaign = false, depth: number = openingDepth): { id: string; label: string; cleared: boolean }[] {
+  const first: { id: string; label: string; cleared: boolean } = {
     id: openingRegionId,
     label: regionLabels[openingRegionId],
     cleared: openingRegionId === 'NR_FALLEN_CAPITAL' && Boolean(getNecromanceRegionClear(save, 'NR_FALLEN_CAPITAL')),
   };
-  const regions: { id: string; label: string; cleared: boolean; pin?: { readonly x: number; readonly y: number } }[] = depth === openingDepth ? [first] : [];
+  const regions: { id: string; label: string; cleared: boolean }[] = depth === openingDepth ? [first] : [];
   for (const entry of getRegisteredRegions()) {
     if (entry.region.depth !== depth || !isDefinitionRegionUnlocked(save, entry.region.regionId)) continue;
     regions.push({
       id: entry.region.regionId,
       label: entry.region.label,
       cleared: Boolean(getNecromanceRegionClear(save, entry.region.regionId)),
-      pin: entry.region.map.regionPin,
     });
   }
   if (!allowLegacyCampaign || depth !== openingDepth) return regions;
