@@ -75,15 +75,17 @@ const DEFAULT_SLOTS = [
 ];
 
 const usage = `Usage: node scripts/create-necromance-depth.mjs <command> [options]
-  scaffold --depth <N> [--label <label>] [--slots <count>]
-           [--requires-depth-boss <DEPTH_M>] [--requires-region <regionId>] [--requires-area <areaId>] [--write]
-  register --depth <N> [--write]
-  check    --depth <N> [--json]
+  scaffold   --depth <N> [--label <label>] [--slots <count>]
+             [--requires-depth-boss <DEPTH_M>] [--requires-region <regionId>] [--requires-area <areaId>] [--write]
+  register   --depth <N> [--write]
+  add-region --depth <N> --slot <1-4> --id <region-id> [--write]
+  check      --depth <N> [--json]
   assets      --depth <N> --from <manifest.json> [--write]
   undo-assets --depth <N> [--write]
   undo        --depth <N> [--write]
 Writes require --write (dry-run by default).
 Undo first removes registration (.register-state), then removes unedited scaffold files (.scaffold-state).
+For add-region, revert depth.json manually (e.g. git checkout -- <depth.json>).
 Build cardinal-engine before starting. Rebuild cardinal-engine after registration or undo.`;
 
 const json = value => JSON.stringify(value, null, 2) + '\n';
@@ -351,6 +353,195 @@ async function register(dir, depth, engine) {
   ];
 }
 
+function planAddRegion(dir, depth, slotArg, regionIdArg, engine) {
+  const slotNum = positive(slotArg, '--slot');
+  if (slotNum > 4) throw new Error('--slot must be between 1 and 4');
+  const regionId = (regionIdArg ?? '').trim();
+  if (!regionId) throw new Error('--id requires a non-empty region ID');
+  if (/\s/.test(regionId)) throw new Error(`--id must not contain whitespace: ${regionIdArg}`);
+
+  const depthPath = dir + '/depth.json';
+  const def = readJson(depthPath);
+  if (def.depth !== depth || def.depthId !== `DEPTH_${depth}`) {
+    throw new Error(`depth.json depth/depthId mismatch for --depth ${depth}`);
+  }
+
+  const slotIndex = def.map.slots.findIndex(slot => slot.slotIndex === slotNum);
+  if (slotIndex === -1) {
+    throw new Error(`Slot ${slotNum} does not exist in ${depthPath}`);
+  }
+  const currentSlot = def.map.slots[slotIndex];
+
+  const reg = engine.getRegisteredRegion(regionId);
+  if (reg && reg.region.depth !== def.depth) {
+    throw new Error(`Region ${regionId} is registered at depth ${reg.region.depth}, expected depth ${def.depth}`);
+  }
+  const shouldPlan = !reg;
+
+  const nextSlot = structuredClone(currentSlot);
+  let mode;
+  let note = null;
+
+  if (currentSlot.regionId === null) {
+    mode = 'insert';
+    nextSlot.regionId = regionId;
+    if (slotNum === 1) {
+      nextSlot.unlock = structuredClone(def.unlock);
+      nextSlot.routeFrom = { kind: 'ENTRANCE' };
+    } else {
+      const prevSlot = def.map.slots.find(slot => slot.slotIndex === slotNum - 1);
+      if (!prevSlot || prevSlot.regionId === null) {
+        throw new Error(`Cannot assign slot ${slotNum}: previous slot ${slotNum - 1} is unexplored (regionId is null)`);
+      }
+      nextSlot.unlock = { kind: 'REGION_CLEAR', regionId: prevSlot.regionId };
+      nextSlot.routeFrom = { kind: 'REGION', regionId: prevSlot.regionId };
+    }
+    if (shouldPlan) nextSlot.planned = true;
+    else delete nextSlot.planned;
+  } else if (currentSlot.planned === true && currentSlot.regionId === regionId) {
+    mode = 'planned-update';
+    if (shouldPlan) {
+      nextSlot.planned = true;
+      note = `Slot ${slotNum} already has ${regionId} with planned: true (region not registered yet; no change)`;
+    } else {
+      delete nextSlot.planned;
+    }
+  } else if (currentSlot.regionId === regionId) {
+    mode = 'noop';
+    note = `Slot ${slotNum} already has registered region ${regionId} without planned flag (no change)`;
+  } else {
+    throw new Error(
+      `Slot ${slotNum} already contains ${currentSlot.regionId}${currentSlot.planned ? ' (planned)' : ''}; overwriting is forbidden. Use a different --slot or revert ${depthPath} manually.`,
+    );
+  }
+
+  const nextDef = structuredClone(def);
+  nextDef.map.slots[slotIndex] = nextSlot;
+  const shape = engine.validateDepthDefinitionShape(nextDef);
+  if (!shape.valid) throw new Error(`Invalid resulting depth.json:\n${shape.errors.join('\n')}`);
+
+  const beforeText = read(depthPath);
+  const afterText = json(nextDef);
+  const changed = stable(currentSlot) !== stable(nextSlot) && beforeText !== afterText;
+
+  const lines = [
+    `Slot ${slotNum} (${def.depthId} / ${depthPath}) [${mode}]:`,
+    `  regionId:  ${JSON.stringify(currentSlot.regionId)} -> ${JSON.stringify(nextSlot.regionId)}`,
+    `  planned:   ${Boolean(currentSlot.planned)} -> ${Boolean(nextSlot.planned)}`,
+    `  unlock:    ${JSON.stringify(currentSlot.unlock)} -> ${JSON.stringify(nextSlot.unlock)}`,
+    `  routeFrom: ${JSON.stringify(currentSlot.routeFrom ?? null)} -> ${JSON.stringify(nextSlot.routeFrom ?? null)}`,
+  ];
+  if (note) lines.push(`  note: ${note}`);
+
+  lines.push('');
+  lines.push('Next steps (region CLI is NOT executed automatically):');
+  if (shouldPlan) {
+    const regionSlug = regionId.replace(/^NR_/, '').toLowerCase().replaceAll('_', '-');
+    const unlock = nextSlot.unlock;
+    const reqFlag = unlock?.regionId ? ` --requires-region-clear ${unlock.regionId}` : '';
+    if (unlock?.kind === 'DEPTH_BOSS_VICTORY') {
+      lines.push(`  # unlock: DEPTH_BOSS_VICTORY (${unlock.depthId} / ${unlock.regionId} / ${unlock.areaId})`);
+      lines.push(`  # Note: create-necromance-region.mjs currently sets region.unlock.requiresRegionClear only.`);
+    } else if (unlock?.kind === 'REGION_CLEAR') {
+      lines.push(`  # unlock: REGION_CLEAR (${unlock.regionId})`);
+    } else if (unlock?.kind === 'INITIAL') {
+      lines.push(`  # unlock: INITIAL`);
+    }
+    lines.push(`  node scripts/create-necromance-region.mjs scaffold --id ${regionSlug} --name <name> --areas <count> --level-band <entry-cap> --depth ${depth}${reqFlag} --write`);
+    lines.push(`  node scripts/create-necromance-region.mjs register --id ${regionSlug} --write`);
+    lines.push(`  # After registration & building cardinal-engine, clear planned and check:`);
+    lines.push(`  npm run build -w @necromance/cardinal-engine`);
+    lines.push(`  node scripts/create-necromance-depth.mjs add-region --depth ${depth} --slot ${slotNum} --id ${regionId} --write`);
+    lines.push(`  node scripts/create-necromance-depth.mjs check --depth ${depth}`);
+  } else {
+    lines.push(`  npm run build -w @necromance/cardinal-engine`);
+    lines.push(`  node scripts/create-necromance-depth.mjs check --depth ${depth}`);
+  }
+  lines.push('');
+  lines.push('To revert:');
+  lines.push(`  git diff -- ${depthPath}`);
+  lines.push(`  git checkout -- ${depthPath}`);
+
+  return {
+    changes: changed ? [[depthPath, afterText]] : [],
+    summary: lines.join('\n'),
+  };
+}
+
+function validateUnlockChain(def, engine) {
+  const errors = [];
+  const slots = def?.map?.slots;
+  if (!Array.isArray(slots)) return errors;
+
+  const allSlotRegionIds = new Set(slots.map(s => s?.regionId).filter(id => typeof id === 'string' && id.trim().length > 0));
+  const priorRegionIds = new Set();
+  let firstUnexploredSlotIndex = null;
+
+  for (let i = 0; i < slots.length; i++) {
+    const slot = slots[i];
+    if (!slot || typeof slot !== 'object') continue;
+
+    const expectedIndex = i + 1;
+    if (slot.slotIndex !== expectedIndex) {
+      errors.push(`map.slots[${i}].slotIndex must be ${expectedIndex}, got ${slot.slotIndex}`);
+    }
+
+    const hasRegion = typeof slot.regionId === 'string' && slot.regionId.trim().length > 0;
+    if (!hasRegion) {
+      if (firstUnexploredSlotIndex === null) firstUnexploredSlotIndex = slot.slotIndex ?? expectedIndex;
+    } else if (firstUnexploredSlotIndex !== null) {
+      errors.push(`slot ${slot.slotIndex} (${slot.regionId}) appears after unexplored slot ${firstUnexploredSlotIndex} (gaps not allowed)`);
+    }
+
+    if (slot.slotIndex === 1 && hasRegion) {
+      const slotUnlock = slot.unlock ?? null;
+      if (slotUnlock === null || stable(slotUnlock) !== stable(def.unlock)) {
+        errors.push(`slot 1 unlock conflicts with depth unlock (${def.depthId})`);
+      }
+    }
+
+    if (slot.unlock?.kind === 'REGION_CLEAR') {
+      if (!priorRegionIds.has(slot.unlock.regionId)) {
+        errors.push(`slot ${slot.slotIndex} unlock.REGION_CLEAR references ${slot.unlock.regionId}, which is not in any preceding slot`);
+      }
+      if (hasRegion) {
+        const reg = engine.getRegisteredRegion(slot.regionId);
+        const regionPrereq = reg?.region?.unlock?.requiresRegionClear;
+        if (regionPrereq && regionPrereq !== slot.unlock.regionId) {
+          errors.push(`slot ${slot.slotIndex} (${slot.regionId}) unlock.REGION_CLEAR (${slot.unlock.regionId}) conflicts with region definition requiresRegionClear (${regionPrereq})`);
+        }
+      }
+    } else if (slot.unlock?.kind === 'DEPTH_BOSS_VICTORY') {
+      if (slot.unlock.depthId === def.depthId) {
+        errors.push(`slot ${slot.slotIndex} unlock.DEPTH_BOSS_VICTORY cannot reference same depth (${def.depthId})`);
+      }
+    }
+
+    if (slot.routeFrom?.kind === 'ENTRANCE') {
+      if (!def.map.entry) {
+        errors.push(`slot ${slot.slotIndex} routeFrom.ENTRANCE requires map.entry to be defined`);
+      }
+    } else if (slot.routeFrom?.kind === 'REGION') {
+      if (!allSlotRegionIds.has(slot.routeFrom.regionId)) {
+        errors.push(`slot ${slot.slotIndex} routeFrom.REGION references ${slot.routeFrom.regionId}, which is not in any slot of ${def.depthId}`);
+      } else if (hasRegion && slot.routeFrom.regionId === slot.regionId) {
+        errors.push(`slot ${slot.slotIndex} routeFrom.REGION cannot reference itself (${slot.regionId})`);
+      }
+    }
+
+    if (slot.planned === true && hasRegion) {
+      const isRegistered = slot.regionId === LEGACY_OPENING_REGION_ID || Boolean(engine.getRegisteredRegion(slot.regionId));
+      if (isRegistered) {
+        errors.push(`slot ${slot.slotIndex} (${slot.regionId}) has planned: true, but the region is already registered`);
+      }
+    }
+
+    if (hasRegion) priorRegionIds.add(slot.regionId);
+  }
+
+  return errors;
+}
+
 function runCheck(args) {
   const result = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
   if (result.error) throw result.error;
@@ -374,6 +565,9 @@ async function check(dir, depth, engine, asJson) {
 
   const cross = validateCrossReferences(def, engine);
   pushCheck('crossReferences', cross.length === 0 ? 'PASS' : 'FAIL', cross);
+
+  const chainErrors = validateUnlockChain(def, engine);
+  pushCheck('unlockChain', chainErrors.length === 0 ? 'PASS' : 'FAIL', chainErrors);
 
   const unexploredSlots = def.map.slots.filter(slot => slot.regionId === null);
   const namedUnexplored = [];
@@ -1039,7 +1233,7 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (!['scaffold', 'register', 'check', 'assets', 'undo-assets', 'undo'].includes(command)) throw new Error(usage);
+  if (!['scaffold', 'register', 'add-region', 'check', 'assets', 'undo-assets', 'undo'].includes(command)) throw new Error(usage);
   const options = { depth: { type: 'string' }, 'dry-run': { type: 'boolean' } };
   if (command !== 'check') options.write = { type: 'boolean' };
   if (command === 'check') options.json = { type: 'boolean' };
@@ -1047,6 +1241,10 @@ async function main() {
     for (const name of ['label', 'slots', 'requires-depth-boss', 'requires-region', 'requires-area']) {
       options[name] = { type: 'string' };
     }
+  }
+  if (command === 'add-region') {
+    options.slot = { type: 'string' };
+    options.id = { type: 'string' };
   }
   if (command === 'assets') {
     options.from = { type: 'string' };
@@ -1061,11 +1259,19 @@ async function main() {
   try {
     const engine = command === 'undo' ? null : await import('../packages/cardinal-engine/dist/index.js');
     if (command === 'check') return await check(dir, depth, engine, Boolean(values.json));
-    const changes = command === 'scaffold' ? scaffold(dir, depth, values, engine)
-      : command === 'register' ? await register(dir, depth, engine)
-      : command === 'assets' ? await planAssets(dir, depth, values.from, engine)
-      : command === 'undo-assets' ? await undoAssets(dir, depth, engine)
-      : await undo(dir, depth);
+    let summary = null;
+    let changes;
+    if (command === 'add-region') {
+      const plan = planAddRegion(dir, depth, values.slot, values.id, engine);
+      changes = plan.changes;
+      summary = plan.summary;
+    } else {
+      changes = command === 'scaffold' ? scaffold(dir, depth, values, engine)
+        : command === 'register' ? await register(dir, depth, engine)
+        : command === 'assets' ? await planAssets(dir, depth, values.from, engine)
+        : command === 'undo-assets' ? await undoAssets(dir, depth, engine)
+        : await undo(dir, depth);
+    }
     const removeScaffold = changes.some(([path, next]) => path.endsWith('/.scaffold-state') && next === null);
     if (removeScaffold) {
       const names = readdirSync(join(root, dir));
@@ -1074,10 +1280,14 @@ async function main() {
       }
     }
     console.log(values.write ? 'WRITE' : 'DRY RUN');
+    if (changes.length === 0) {
+      console.log('  (no changes)');
+    }
     for (const [path, next] of changes) {
       console.log(`  ${next === null ? 'remove' : read(path) === null ? 'create' : 'update'} ${path}`);
     }
-    if (values.write) {
+    if (summary) console.log(summary);
+    if (values.write && changes.length > 0) {
       apply(changes);
       if (removeScaffold) {
         rmdirSync(join(root, dir));

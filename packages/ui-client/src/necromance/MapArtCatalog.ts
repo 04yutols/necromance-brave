@@ -1,5 +1,5 @@
 import { getRegisteredDepth, getRegisteredDepths } from '@necromance/cardinal-engine';
-import type { DepthDefinition, DepthSlotRouteOrigin } from '@necromance/cardinal-engine';
+import type { DepthDefinition, DepthSlotRouteOrigin, DepthUnlockCondition } from '@necromance/cardinal-engine';
 import registeredArt from './art/registeredRegionArt.json' with { type: 'json' };
 import type { AdoptedBattleEnvAsset } from './art/adoptedBattleEnvData.js';
 
@@ -83,6 +83,7 @@ type SlotPreview = { label: string; description: string; action: string; emblem:
 type MapSlot = {
   id: string;
   pin: Point;
+  unlock?: DepthUnlockCondition | null;
   routeFrom?: DepthSlotRouteOrigin | null;
   preview?: SlotPreview;
 };
@@ -184,6 +185,7 @@ function buildDepthMap(def: DepthDefinition): DepthMap {
     return {
       id,
       pin: slot.pin,
+      unlock: slot.unlock ?? null,
       routeFrom: slot.routeFrom ?? null,
       ...(preview ? { preview } : {}),
     };

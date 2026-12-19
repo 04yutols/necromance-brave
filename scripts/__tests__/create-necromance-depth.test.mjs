@@ -487,3 +487,237 @@ test('create-necromance-depth check mapLayout detects out-of-bounds pins, overla
     rmSync(scratch, { recursive: true, force: true });
   }
 });
+
+test('create-necromance-depth add-region handles dry-run, write, planned toggle, order, overwrite, and depth mismatch', () => {
+  const scratch = mkdtempSync(join(tmpdir(), 'nb-depth-add-region-'));
+  const env = { NB_DEPTH_CLI_ROOT: scratch };
+  const run = args => runCli(args, env);
+  const depth99Path = join(scratch, 'packages/cardinal-engine/src/execution/depths/depth-99/depth.json');
+  const depth1Path = join(scratch, 'packages/cardinal-engine/src/execution/depths/depth-1/depth.json');
+
+  try {
+    mkdirSync(join(scratch, 'packages/cardinal-engine/src/execution/depths'), { recursive: true });
+    // Prepare depth-99 via scaffold --write
+    const scaf = run([
+      'scaffold', '--depth', '99',
+      '--requires-region', 'NR_STOPPED_FUNERAL_PROCESSION',
+      '--requires-area', 'STOPPED_FUNERAL_PROCESSION_AREA_07',
+      '--write',
+    ]);
+    assert.equal(scaf.status, 0, scaf.stderr);
+    const before99 = readFileSync(depth99Path, 'utf8');
+
+    // 1. dry-run on slot 1 writes nothing and shows guidance
+    const dry1 = run(['add-region', '--depth', '99', '--slot', '1', '--id', 'NR_TEST_UNREGISTERED_A']);
+    assert.equal(dry1.status, 0, dry1.stderr);
+    assert.match(dry1.stdout, /DRY RUN/);
+    assert.match(dry1.stdout, /planned:\s+false -> true/);
+    assert.match(dry1.stdout, /create-necromance-region\.mjs scaffold --id test-unregistered-a --name <name> --areas <count> --level-band <entry-cap> --depth 99 --requires-region-clear NR_STOPPED_FUNERAL_PROCESSION --write/);
+    assert.match(dry1.stdout, /git checkout --/);
+    assert.equal(readFileSync(depth99Path, 'utf8'), before99);
+
+    // 2. --write on slot 1 inserts planned region inheriting depth.unlock + ENTRANCE
+    const w1 = run(['add-region', '--depth', '99', '--slot', '1', '--id', 'NR_TEST_UNREGISTERED_A', '--write']);
+    assert.equal(w1.status, 0, w1.stderr);
+    const d99After1 = JSON.parse(readFileSync(depth99Path, 'utf8'));
+    assert.equal(d99After1.map.slots[0].regionId, 'NR_TEST_UNREGISTERED_A');
+    assert.equal(d99After1.map.slots[0].planned, true);
+    assert.deepEqual(d99After1.map.slots[0].unlock, d99After1.unlock);
+    assert.deepEqual(d99After1.map.slots[0].routeFrom, { kind: 'ENTRANCE' });
+
+    // 3. Idempotent re-run on planned slot 1 with same unregistered ID makes no change
+    const idem = run(['add-region', '--depth', '99', '--slot', '1', '--id', 'NR_TEST_UNREGISTERED_A', '--write']);
+    assert.equal(idem.status, 0, idem.stderr);
+    assert.match(idem.stdout, /\(no changes\)/);
+
+    // 4. Overwriting planned slot 1 with a different ID fails
+    const overwritePlanned = run(['add-region', '--depth', '99', '--slot', '1', '--id', 'NR_OTHER', '--write']);
+    assert.notEqual(overwritePlanned.status, 0);
+    assert.match(overwritePlanned.stderr, /overwriting is forbidden/);
+
+    // 5. Skipping slot 2 and inserting into slot 3 fails
+    const skip = run(['add-region', '--depth', '99', '--slot', '3', '--id', 'NR_TEST_UNREGISTERED_C', '--write']);
+    assert.notEqual(skip.status, 0);
+    assert.match(skip.stderr, /previous slot 2 is unexplored/);
+
+    // 6. --write on slot 2 sets REGION_CLEAR and REGION referencing slot 1
+    const w2 = run(['add-region', '--depth', '99', '--slot', '2', '--id', 'NR_TEST_UNREGISTERED_B', '--write']);
+    assert.equal(w2.status, 0, w2.stderr);
+    const d99After2 = JSON.parse(readFileSync(depth99Path, 'utf8'));
+    assert.equal(d99After2.map.slots[1].regionId, 'NR_TEST_UNREGISTERED_B');
+    assert.equal(d99After2.map.slots[1].planned, true);
+    assert.deepEqual(d99After2.map.slots[1].unlock, { kind: 'REGION_CLEAR', regionId: 'NR_TEST_UNREGISTERED_A' });
+    assert.deepEqual(d99After2.map.slots[1].routeFrom, { kind: 'REGION', regionId: 'NR_TEST_UNREGISTERED_A' });
+
+    // 7. Depth mismatch (depth-1 registered region into depth-99) fails
+    const mismatch = run(['add-region', '--depth', '99', '--slot', '3', '--id', 'NR_STOPPED_FUNERAL_PROCESSION', '--write']);
+    assert.notEqual(mismatch.status, 0);
+    assert.match(mismatch.stderr, /registered at depth 1, expected depth 99/);
+
+    // 8. Clearing planned on a registered region at matching depth
+    mkdirSync(dirname(depth1Path), { recursive: true });
+    const d1Real = JSON.parse(readFileSync(resolve(process.cwd(), 'packages/cardinal-engine/src/execution/depths/depth-1/depth.json'), 'utf8'));
+    const slotWithReg = d1Real.map.slots.find(s => s.regionId === 'NR_STOPPED_FUNERAL_PROCESSION');
+    assert.ok(slotWithReg, 'expected NR_STOPPED_FUNERAL_PROCESSION in depth-1 depth.json');
+    const d1Copy = structuredClone(d1Real);
+    d1Copy.map.slots.find(s => s.regionId === 'NR_STOPPED_FUNERAL_PROCESSION').planned = true;
+    writeFileSync(depth1Path, JSON.stringify(d1Copy, null, 2) + '\n');
+
+    const clearPlan = run(['add-region', '--depth', '1', '--slot', String(slotWithReg.slotIndex), '--id', 'NR_STOPPED_FUNERAL_PROCESSION', '--write']);
+    assert.equal(clearPlan.status, 0, clearPlan.stderr);
+    const d1After = JSON.parse(readFileSync(depth1Path, 'utf8'));
+    assert.equal(Object.hasOwn(d1After.map.slots.find(s => s.regionId === 'NR_STOPPED_FUNERAL_PROCESSION'), 'planned'), false);
+
+    // 9. Overwriting non-planned registered slot with different ID fails
+    const overwriteReg = run(['add-region', '--depth', '1', '--slot', String(slotWithReg.slotIndex), '--id', 'NR_OTHER', '--write']);
+    assert.notEqual(overwriteReg.status, 0);
+    assert.match(overwriteReg.stderr, /overwriting is forbidden/);
+
+    // 10. Invalid --slot fails
+    const badSlot0 = run(['add-region', '--depth', '99', '--slot', '0', '--id', 'NR_TEST_UNREGISTERED_D']);
+    assert.notEqual(badSlot0.status, 0);
+    const badSlot5 = run(['add-region', '--depth', '99', '--slot', '5', '--id', 'NR_TEST_UNREGISTERED_D']);
+    assert.notEqual(badSlot5.status, 0);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
+test('create-necromance-depth check unlockChain rejects broken slot order, gaps, unlocks, routeFrom, and planned flags', () => {
+  const scratch = mkdtempSync(join(tmpdir(), 'nb-depth-unlock-chain-'));
+  const env = { NB_DEPTH_CLI_ROOT: scratch };
+  const depth1Path = join(scratch, 'packages/cardinal-engine/src/execution/depths/depth-1/depth.json');
+  const depth2Path = join(scratch, 'packages/cardinal-engine/src/execution/depths/depth-2/depth.json');
+  const realDepth1 = JSON.parse(readFileSync(resolve(process.cwd(), 'packages/cardinal-engine/src/execution/depths/depth-1/depth.json'), 'utf8'));
+  const realDepth2 = JSON.parse(readFileSync(resolve(process.cwd(), 'packages/cardinal-engine/src/execution/depths/depth-2/depth.json'), 'utf8'));
+
+  const runCheckJson = (depth) => {
+    const res = runCli(['check', '--depth', String(depth), '--json'], env);
+    const parsed = JSON.parse(res.stdout);
+    const unlockChain = parsed.checks.find(c => c.id === 'unlockChain');
+    assert.ok(unlockChain, 'expected unlockChain check in JSON output');
+    return { res, unlockChain };
+  };
+
+  try {
+    const artPath = join(scratch, 'packages/ui-client/src/necromance/art/registeredRegionArt.json');
+    const provPath = join(scratch, 'docs/specs/necromance_provenance_registry.json');
+    mkdirSync(dirname(depth1Path), { recursive: true });
+    mkdirSync(dirname(depth2Path), { recursive: true });
+    mkdirSync(dirname(artPath), { recursive: true });
+    mkdirSync(dirname(provPath), { recursive: true });
+    copyFileSync(PROVENANCE_PATH, provPath);
+    writeFileSync(artPath, '{}\n');
+
+    // 1. Broken slotIndex order
+    const badIndex = structuredClone(realDepth2);
+    badIndex.map.slots[1].slotIndex = 3;
+    badIndex.map.slots[2].slotIndex = 2;
+    writeFileSync(depth2Path, JSON.stringify(badIndex, null, 2) + '\n');
+    const idxOut = runCheckJson(2);
+    assert.notEqual(idxOut.res.status, 0);
+    assert.equal(idxOut.unlockChain.status, 'FAIL');
+    assert.ok(idxOut.unlockChain.details.some(d => d.includes('slotIndex must be')));
+
+    // 2. Gap between occupied slots (planned counts as occupied)
+    const gap = structuredClone(realDepth2);
+    gap.map.slots[2].regionId = 'NR_TEST_GAP_REGION';
+    gap.map.slots[2].planned = true;
+    gap.map.slots[2].unlock = { kind: 'REGION_CLEAR', regionId: 'NR_BOTTOMLESS_WELL_TOWN' };
+    gap.map.slots[2].routeFrom = { kind: 'REGION', regionId: 'NR_BOTTOMLESS_WELL_TOWN' };
+    writeFileSync(depth2Path, JSON.stringify(gap, null, 2) + '\n');
+    const gapOut = runCheckJson(2);
+    assert.notEqual(gapOut.res.status, 0);
+    assert.equal(gapOut.unlockChain.status, 'FAIL');
+    assert.ok(gapOut.unlockChain.details.some(d => d.includes('gaps not allowed')));
+
+    // 3. REGION_CLEAR referencing a later slot (not preceding)
+    const forwardRef = structuredClone(realDepth2);
+    forwardRef.map.slots[1].regionId = 'NR_TEST_B';
+    forwardRef.map.slots[1].planned = true;
+    forwardRef.map.slots[1].unlock = { kind: 'REGION_CLEAR', regionId: 'NR_TEST_C' };
+    forwardRef.map.slots[1].routeFrom = { kind: 'REGION', regionId: 'NR_BOTTOMLESS_WELL_TOWN' };
+    forwardRef.map.slots[2].regionId = 'NR_TEST_C';
+    forwardRef.map.slots[2].planned = true;
+    forwardRef.map.slots[2].unlock = { kind: 'REGION_CLEAR', regionId: 'NR_TEST_B' };
+    forwardRef.map.slots[2].routeFrom = { kind: 'REGION', regionId: 'NR_TEST_B' };
+    writeFileSync(depth2Path, JSON.stringify(forwardRef, null, 2) + '\n');
+    const fwdOut = runCheckJson(2);
+    assert.notEqual(fwdOut.res.status, 0);
+    assert.equal(fwdOut.unlockChain.status, 'FAIL');
+    assert.ok(fwdOut.unlockChain.details.some(d => d.includes('unlock.REGION_CLEAR references NR_TEST_C')));
+
+    // 4. DEPTH_BOSS_VICTORY referencing same depth
+    const sameDepthBoss = structuredClone(realDepth2);
+    sameDepthBoss.map.slots[0].unlock = {
+      kind: 'DEPTH_BOSS_VICTORY',
+      depthId: 'DEPTH_2',
+      regionId: 'NR_STOPPED_FUNERAL_PROCESSION',
+      areaId: 'STOPPED_FUNERAL_PROCESSION_AREA_07',
+    };
+    writeFileSync(depth2Path, JSON.stringify(sameDepthBoss, null, 2) + '\n');
+    const selfBossOut = runCheckJson(2);
+    assert.notEqual(selfBossOut.res.status, 0);
+    assert.equal(selfBossOut.unlockChain.status, 'FAIL');
+    assert.ok(selfBossOut.unlockChain.details.some(d => d.includes('cannot reference same depth (DEPTH_2)')));
+
+    // 5. Slot 1 unlock conflicts with depth unlock
+    const mismatchSlot1 = structuredClone(realDepth2);
+    mismatchSlot1.map.slots[0].unlock = { kind: 'INITIAL' };
+    writeFileSync(depth2Path, JSON.stringify(mismatchSlot1, null, 2) + '\n');
+    const slot1Out = runCheckJson(2);
+    assert.notEqual(slot1Out.res.status, 0);
+    assert.equal(slot1Out.unlockChain.status, 'FAIL');
+    assert.ok(slot1Out.unlockChain.details.some(d => d.includes('slot 1 unlock conflicts with depth unlock')));
+
+    // 6. routeFrom.REGION referencing region outside depth slots
+    const badRoute = structuredClone(realDepth2);
+    badRoute.map.slots[1].regionId = 'NR_TEST_B';
+    badRoute.map.slots[1].planned = true;
+    badRoute.map.slots[1].unlock = { kind: 'REGION_CLEAR', regionId: 'NR_BOTTOMLESS_WELL_TOWN' };
+    badRoute.map.slots[1].routeFrom = { kind: 'REGION', regionId: 'NR_RUSTED_TRIUMPHAL_ROAD' };
+    writeFileSync(depth2Path, JSON.stringify(badRoute, null, 2) + '\n');
+    const badRouteOut = runCheckJson(2);
+    assert.notEqual(badRouteOut.res.status, 0);
+    assert.equal(badRouteOut.unlockChain.status, 'FAIL');
+    assert.ok(badRouteOut.unlockChain.details.some(d => d.includes('routeFrom.REGION references NR_RUSTED_TRIUMPHAL_ROAD')));
+
+    // 7. routeFrom.REGION referencing itself
+    const selfRoute = structuredClone(realDepth2);
+    selfRoute.map.slots[0].routeFrom = { kind: 'REGION', regionId: 'NR_BOTTOMLESS_WELL_TOWN' };
+    writeFileSync(depth2Path, JSON.stringify(selfRoute, null, 2) + '\n');
+    const selfRouteOut = runCheckJson(2);
+    assert.notEqual(selfRouteOut.res.status, 0);
+    assert.equal(selfRouteOut.unlockChain.status, 'FAIL');
+    assert.ok(selfRouteOut.unlockChain.details.some(d => d.includes('cannot reference itself')));
+
+    // 8. routeFrom.ENTRANCE when map.entry is null
+    const noEntry = structuredClone(realDepth1);
+    noEntry.map.slots[0].routeFrom = { kind: 'ENTRANCE' };
+    writeFileSync(depth1Path, JSON.stringify(noEntry, null, 2) + '\n');
+    const noEntryOut = runCheckJson(1);
+    assert.notEqual(noEntryOut.res.status, 0);
+    assert.equal(noEntryOut.unlockChain.status, 'FAIL');
+    assert.ok(noEntryOut.unlockChain.details.some(d => d.includes('routeFrom.ENTRANCE requires map.entry')));
+
+    // 9. planned: true on an already registered region
+    const stalePlanned = structuredClone(realDepth1);
+    stalePlanned.map.slots[3].planned = true;
+    writeFileSync(depth1Path, JSON.stringify(stalePlanned, null, 2) + '\n');
+    const plannedOut = runCheckJson(1);
+    assert.notEqual(plannedOut.res.status, 0);
+    assert.equal(plannedOut.unlockChain.status, 'FAIL');
+    assert.ok(plannedOut.unlockChain.details.some(d => d.includes('has planned: true, but the region is already registered')));
+
+    // 10. REGION_CLEAR slot unlock conflicts with registered region requiresRegionClear
+    const conflictPrereq = structuredClone(realDepth1);
+    conflictPrereq.map.slots[2].unlock = { kind: 'REGION_CLEAR', regionId: 'NR_FALLEN_CAPITAL' };
+    writeFileSync(depth1Path, JSON.stringify(conflictPrereq, null, 2) + '\n');
+    const conflictOut = runCheckJson(1);
+    assert.notEqual(conflictOut.res.status, 0);
+    assert.equal(conflictOut.unlockChain.status, 'FAIL');
+    assert.ok(conflictOut.unlockChain.details.some(d => d.includes('conflicts with region definition requiresRegionClear')));
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
