@@ -1,3 +1,4 @@
+import { depthGrowthForVersion } from './regions/editions.js';
 import { hasNecromanceOpeningPreparation, regionEditionBaseVersion, regionEditionForVersion, regionEditions } from './regions/editions.js';
 import { necromanceSkillLearnSchedule, necromanceSkillRefreshRules, necromanceUndeadTacticsRules } from './NecromanceCombatRules.js';
 import { NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../story/NecromanceCampaignPackage.js';
@@ -177,9 +178,14 @@ export const funeralPressureRules = {
   bosses: ['01', '03', '04'].map(n => 'ENC_STOPPED_FUNERAL_PROCESSION_AREA_' + n + '_BOSS'),
   opportunitiesPerStage: 3, bonusBps: 2500, maxStage: 6,
 };
+const depthTwoPressure = Object.fromEntries(
+  ['BOTTOMLESS_WELL_TOWN', 'NAME_MARKET_INN', 'INVERTED_CEMETERY', 'BOTTOM_COURT'].flatMap((region, index) =>
+    ['01', '03', '04'].map(n => [`ENC_${region}_AREA_${n}_BOSS`, ['反響', '名指し', '土の重み', '判決'][index]])),
+);
+export function pressureLabel(id?: string) { return id && depthTwoPressure[id] || '弔いの圧'; }
 export function funeralPressureBps(version: string, definitionId: string | undefined, opportunities: number) {
   const rules = funeralPressureRules;
-  if (!definitionId || !rules.bosses.includes(definitionId) || !hasFuneralProcession(version)) return undefined;
+  if (!definitionId || (!rules.bosses.includes(definitionId) && !(depthTwoPressure[definitionId] && enabledDefinitionAreaIdsForVersion(version).has(definitionId.slice(4, -5)))) || !hasFuneralProcession(version)) return undefined;
   return Math.min(rules.maxStage, Math.floor(opportunities / rules.opportunitiesPerStage)) * rules.bonusBps;
 }
 export const hasNecromanceHeroSkillsLv17To20 = (version: string) =>
@@ -196,6 +202,10 @@ const hasMonsterVarietyPhase1 = (version: string) =>
   hasNecromanceMonsterVarietyVersion(version);
 const foundationSnapshotForVersion = (version: string) => {
   const full = Foundation.snapshot(hasNecromanceHeroSkillsLv10To13(version), hasNecromanceHeroSkillsLv17To20(version), hasFuneralProcession(version));
+  if (depthGrowthForVersion(version).some(g => g.depth === 2)) {
+    const extra = Foundation.depthTwo();
+    return { ...full, species: [...full.species, ...extra.species], abilities: [...full.abilities, ...extra.abilities] };
+  }
   if (hasMonsterVarietyPhase1(version)) return full;
   return {
     ...full,
@@ -249,7 +259,7 @@ export class NecromanceExecutionRules {
         rulesDigest: sha256(canonicalJson({
           version,
           parentRulesDigest: parent.rulesDigest,
-          ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth } : {}),
+          ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}) } : {}),
           ...(edition.edition.openingShell ? { openingShell: edition.edition.openingShell } : {}),
           ...(edition.edition.funeralProcession ? { funeralPressureRules, abilities: Foundation.snapshot(true, true, true).abilities,
             learnSchedule: necromanceSkillLearnSchedule(version) } : {}),

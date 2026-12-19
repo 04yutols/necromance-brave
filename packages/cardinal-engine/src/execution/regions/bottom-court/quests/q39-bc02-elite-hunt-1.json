@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_BC02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "証言封じの鎧",
+  "areaId": "BOTTOM_COURT_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOM_COURT_AREA_02-1.0.0",
+  "recommendedLevel": 52,
+  "requires": {
+    "afterAreaClear": "BOTTOM_COURT_AREA_01"
+  },
+  "entryFrom": "bottom_court_area_02_stop_05",
+  "tileId": "bottom_court_area_02_request",
+  "tile": {
+    "label": "証言の廊下の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "bottom_court_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_BC02_QUEST_ELITE",
+    "label": "証言封じの鎧",
+    "level": 52,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 357,
+  "brief": "証言封じの鎧を討伐する。",
+  "objectiveText": "証言の廊下の裏手で証言封じの鎧を討伐する。",
+  "completionText": "証言封じの鎧を討伐した。"
+}

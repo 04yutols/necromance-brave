@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_NI05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "合鍵の束",
+  "areaId": "NAME_MARKET_INN_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-NAME_MARKET_INN_AREA_05-1.0.0",
+  "recommendedLevel": 41,
+  "requires": {
+    "afterAreaClear": "NAME_MARKET_INN_AREA_04"
+  },
+  "entryFrom": "name_market_inn_area_05_stop_03",
+  "tileId": "name_market_inn_area_05_request",
+  "tile": {
+    "label": "鍵の倉庫の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "name_market_inn_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "name_market_inn_area_05_request_cache",
+  "treasureTile": {
+    "label": "合鍵の束",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "name_market_inn_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "鍵の倉庫の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "合鍵の束を回収した。"
+  },
+  "rewardXp": 280,
+  "brief": "合鍵の束を回収する。",
+  "objectiveText": "鍵の倉庫の裏手で合鍵の束を回収する。",
+  "completionText": "合鍵の束を回収した。"
+}

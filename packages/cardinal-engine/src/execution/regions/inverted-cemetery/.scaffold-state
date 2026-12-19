@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/region.json": "dd127226f442ad97f5c91107904186ea4e75174d96de66b5576f8e6be82a7f7c",
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/areas/01.draft": "948e6772a5227af0a4c6bdd334975b6225ce7b7f6687af2c1dfc4278c37dc3cd",
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/areas/02.draft": "fdbd32896a0d7a91f9415b378e320be38a3e544540d2283cee999a6c5378e348",
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/areas/03.draft": "1b52b8b3ea2ee98b93c315e62ebf958767908ea2567396987e892639cbdcf27c",
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/areas/04.draft": "2382188057b379fb24367d21c43c01242f59aca9a161071ba8647864ea49e9d9",
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/areas/05.draft": "e2b877c9e6a77ddc2388969aea17c8fd0b4ff50b45a25c2481567c9b16fc81a1",
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/areas/06.draft": "733edc6cd3ceebafbb9364dc91adec5ab3dd8ef062680a25bd2fa7f32637503a",
+  "packages/cardinal-engine/src/execution/regions/inverted-cemetery/areas/07.draft": "b8b2106e66a193c52666552c6d87e00acc07f563776065d7fb476079d1c821a4"
+}

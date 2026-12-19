@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_BW02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "逆巻きの鎧",
+  "areaId": "BOTTOMLESS_WELL_TOWN_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOMLESS_WELL_TOWN_AREA_02-1.0.0",
+  "recommendedLevel": 31,
+  "requires": {
+    "afterAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_01"
+  },
+  "entryFrom": "bottomless_well_town_area_02_stop_05",
+  "tileId": "bottomless_well_town_area_02_request",
+  "tile": {
+    "label": "滑車の坂の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "bottomless_well_town_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_BW02_QUEST_ELITE",
+    "label": "逆巻きの鎧",
+    "level": 31,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 210,
+  "brief": "逆巻きの鎧を討伐する。",
+  "objectiveText": "滑車の坂の裏手で逆巻きの鎧を討伐する。",
+  "completionText": "逆巻きの鎧を討伐した。"
+}

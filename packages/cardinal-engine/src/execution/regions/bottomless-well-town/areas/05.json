@@ -1,0 +1,440 @@
+{
+  "areaId": "BOTTOMLESS_WELL_TOWN_AREA_05",
+  "label": "濡れた石段",
+  "depth": 2,
+  "boardVersion": "NB-AREA-BOARD-BOTTOMLESS_WELL_TOWN_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "bottomless_well_town_area_05_entry",
+  "exitTileId": "bottomless_well_town_area_05_exit",
+  "bossTileId": "bottomless_well_town_area_05_boss",
+  "tiles": [
+    {
+      "id": "bottomless_well_town_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "bottomless_well_town_area_05_stop_04",
+        "bottomless_well_town_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_01",
+      "label": "供物の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "bottomless_well_town_area_05_stop_02",
+        "bottomless_well_town_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "濡れた石段に、引き上げたばかりの品が水を滴らせている。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_02",
+      "label": "供物の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "bottomless_well_town_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_03",
+      "label": "供物の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "bottomless_well_town_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_04",
+      "label": "供物の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "bottomless_well_town_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "供物の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_05",
+      "label": "供物を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "bottomless_well_town_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BW05_WISP"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_06",
+      "label": "供物の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "bottomless_well_town_area_05_stop_07",
+        "bottomless_well_town_area_05_stop_08",
+        "bottomless_well_town_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "供物のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_07",
+      "label": "供物を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "bottomless_well_town_area_05_stop_11",
+        "bottomless_well_town_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BW05_WOLF"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_08",
+      "label": "供物を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "bottomless_well_town_area_05_stop_11",
+        "bottomless_well_town_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BW05_SKELETON"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_09",
+      "label": "供物の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "bottomless_well_town_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_10",
+      "label": "供物の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "bottomless_well_town_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "供物のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_11",
+      "label": "供物の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "bottomless_well_town_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「供物を返せ」と聞こえた。"
+      },
+      "grantsClue": "BW05_ORDER"
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_12",
+      "label": "供物の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "bottomless_well_town_area_05_boss",
+        "bottomless_well_town_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "供物の数と、帳面の印が一つ合わない。"
+      },
+      "grantsClue": "BW05_ROSTER"
+    },
+    {
+      "id": "bottomless_well_town_area_05_stop_13",
+      "label": "供物の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "bottomless_well_town_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石段を塞ぐ甲殻の足跡が残る。"
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_boss",
+      "label": "石段を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "bottomless_well_town_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BOTTOMLESS_WELL_TOWN_AREA_05_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "bottomless_well_town_area_05_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_BW05_WISP",
+      "label": "供物を守る怨霊",
+      "level": 33,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BW05_WOLF",
+      "label": "供物を守る怨霊",
+      "level": 33,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BW05_SKELETON",
+      "label": "供物を守る骸骨",
+      "level": 33,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BOTTOMLESS_WELL_TOWN_AREA_05_BOSS",
+      "label": "石段を塞ぐ甲殻",
+      "level": 34,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "反響の一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_BOTTOMLESS_WELL_TOWN_AREA_05_BOSS",
+    "name": "石段を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "反響の一撃"
+    }
+  },
+  "texts": {
+    "description": "濡れた石段に、引き上げたばかりの品が水を滴らせている。",
+    "bossCleared": "石段を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "bottomless_well_town_area_05_stop_01": "濡れた石段に、引き上げたばかりの品が水を滴らせている。",
+      "bottomless_well_town_area_05_stop_02": "包みから物資を回収した。",
+      "bottomless_well_town_area_05_stop_03": "物陰で傷を手当てした。",
+      "bottomless_well_town_area_05_stop_04": "供物の数と、帳面の印が一つ合わない。",
+      "bottomless_well_town_area_05_stop_06": "供物のそばに誰かが座っていた跡がある。",
+      "bottomless_well_town_area_05_stop_09": "包みから物資を回収した。",
+      "bottomless_well_town_area_05_stop_10": "供物のそばに誰かが座っていた跡がある。",
+      "bottomless_well_town_area_05_stop_11": "奥から「供物を返せ」と聞こえた。",
+      "bottomless_well_town_area_05_stop_12": "供物の数と、帳面の印が一つ合わない。",
+      "bottomless_well_town_area_05_stop_13": "石段を塞ぐ甲殻の足跡が残る。"
+    }
+  },
+  "growth": {
+    "routeId": "P2_BOTTOMLESS_WELL_TOWN_AREA_05",
+    "rewards": {
+      "ENC_BW05_WISP": {
+        "kind": "ROUTE",
+        "first": 317,
+        "repeat": 317
+      },
+      "ENC_BW05_WOLF": {
+        "kind": "ROUTE",
+        "first": 288,
+        "repeat": 288
+      },
+      "ENC_BW05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 288,
+        "repeat": 288
+      },
+      "ENC_BOTTOMLESS_WELL_TOWN_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 563,
+        "repeat": 383
+      }
+    },
+    "runs": [
+      [
+        "ENC_BW05_WISP"
+      ],
+      [
+        "ENC_BW05_WISP",
+        "ENC_BW05_WOLF"
+      ],
+      [
+        "ENC_BW05_WISP",
+        "ENC_BW05_SKELETON"
+      ],
+      [
+        "ENC_BW05_WISP",
+        "ENC_BW05_WOLF"
+      ],
+      [
+        "ENC_BW05_WISP",
+        "ENC_BW05_SKELETON",
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "BW05_ORDER": "供物の裏口",
+    "BW05_ROSTER": "供物の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "bottomless_well_town_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "bottomless_well_town_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

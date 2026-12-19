@@ -1,0 +1,350 @@
+{
+  "areaId": "INVERTED_CEMETERY_AREA_07",
+  "label": "埋め切れない墓地",
+  "depth": 2,
+  "boardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_07-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "inverted_cemetery_area_07_entry",
+  "exitTileId": "inverted_cemetery_area_07_exit",
+  "bossTileId": "inverted_cemetery_area_07_boss",
+  "tiles": [
+    {
+      "id": "inverted_cemetery_area_07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "inverted_cemetery_area_07_stop_03",
+        "inverted_cemetery_area_07_stop_01"
+      ]
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_01",
+      "label": "墓標の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "inverted_cemetery_area_07_stop_02"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_02",
+      "label": "墓標の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "inverted_cemetery_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_03",
+      "label": "墓標の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "inverted_cemetery_area_07_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「墓標を返せ」と聞こえた。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_04",
+      "label": "墓標を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "inverted_cemetery_area_07_stop_05",
+        "inverted_cemetery_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC07_ARMOR"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_05",
+      "label": "墓標の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "inverted_cemetery_area_07_stop_06",
+        "inverted_cemetery_area_07_stop_08",
+        "inverted_cemetery_area_07_stop_07"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "埋め切れなかった死者すべての埋葬人の足跡が残る。"
+      },
+      "grantsClue": "IC07_INSCRIPTION"
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_06",
+      "label": "墓標を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "inverted_cemetery_area_07_stop_08"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC07_WISP"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_07",
+      "label": "墓標の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "inverted_cemetery_area_07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_08",
+      "label": "墓標の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "inverted_cemetery_area_07_stop_09"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "墓標の数と、帳面の印が一つ合わない。"
+      },
+      "grantsClue": "IC07_BANNER"
+    },
+    {
+      "id": "inverted_cemetery_area_07_stop_09",
+      "label": "墓標の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "inverted_cemetery_area_07_boss",
+        "inverted_cemetery_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "埋め切れなかった死者すべての埋葬人の足跡が残る。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_07_boss",
+      "label": "埋め切れなかった死者すべての埋葬人",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "inverted_cemetery_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_INVERTED_CEMETERY_AREA_07_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_07_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_IC07_ARMOR",
+      "label": "墓標を守る鎧",
+      "level": 49,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_IC07_WISP",
+      "label": "墓標を守る怨霊",
+      "level": 49,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_INVERTED_CEMETERY_AREA_07_BOSS",
+      "label": "埋め切れなかった死者すべての埋葬人",
+      "level": 50,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_GRAVEDIGGER",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "土の重みの一撃",
+        "hpBps": 528000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_INVERTED_CEMETERY_AREA_07_BOSS",
+    "name": "埋め切れなかった死者すべての埋葬人",
+    "speciesId": "NRS_GRAVEDIGGER",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "土の重みの一撃"
+    }
+  },
+  "texts": {
+    "description": "埋め切れない墓地の天井から、根に絡んだ墓標が垂れる。",
+    "bossCleared": "埋め切れなかった死者すべての埋葬人が退き、道が開いた。",
+    "tileEvents": {
+      "inverted_cemetery_area_07_stop_01": "包みから物資を回収した。",
+      "inverted_cemetery_area_07_stop_02": "物陰で傷を手当てした。",
+      "inverted_cemetery_area_07_stop_03": "奥から「墓標を返せ」と聞こえた。",
+      "inverted_cemetery_area_07_stop_05": "埋め切れなかった死者すべての埋葬人の足跡が残る。",
+      "inverted_cemetery_area_07_stop_07": "包みから物資を回収した。",
+      "inverted_cemetery_area_07_stop_08": "墓標の数と、帳面の印が一つ合わない。",
+      "inverted_cemetery_area_07_stop_09": "埋め切れなかった死者すべての埋葬人の足跡が残る。"
+    }
+  },
+  "growth": {
+    "routeId": "P2_INVERTED_CEMETERY_AREA_07",
+    "rewards": {
+      "ENC_IC07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 462,
+        "repeat": 462
+      },
+      "ENC_IC07_WISP": {
+        "kind": "ROUTE",
+        "first": 436,
+        "repeat": 436
+      },
+      "ENC_INVERTED_CEMETERY_AREA_07_BOSS": {
+        "kind": "BOSS",
+        "first": 846,
+        "repeat": 595
+      }
+    },
+    "runs": [
+      [
+        "ENC_IC07_ARMOR"
+      ],
+      [
+        "ENC_IC07_ARMOR",
+        "ENC_IC07_WISP"
+      ],
+      [
+        "ENC_IC07_ARMOR",
+        "ENC_IC07_WISP"
+      ],
+      [
+        "ENC_IC07_ARMOR",
+        "ENC_IC07_WISP"
+      ],
+      [
+        "ENC_IC07_ARMOR",
+        "ENC_IC07_WISP",
+        "ENC_INVERTED_CEMETERY_AREA_07_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "IC07_INSCRIPTION": "墓標の跡",
+    "IC07_BANNER": "墓標の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "inverted_cemetery_area_07_stop_01",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "inverted_cemetery_area_07_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

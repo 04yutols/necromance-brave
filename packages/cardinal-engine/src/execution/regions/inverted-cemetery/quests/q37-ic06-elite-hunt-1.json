@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_IC06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "根喰いの魔狼",
+  "areaId": "INVERTED_CEMETERY_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_06-1.0.0",
+  "recommendedLevel": 49,
+  "requires": {
+    "afterAreaClear": "INVERTED_CEMETERY_AREA_05"
+  },
+  "entryFrom": "inverted_cemetery_area_06_stop_13",
+  "tileId": "inverted_cemetery_area_06_request",
+  "tile": {
+    "label": "根喰いの森の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "inverted_cemetery_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_IC06_QUEST_ELITE",
+    "label": "根喰いの魔狼",
+    "level": 49,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 336,
+  "brief": "根喰いの魔狼を討伐する。",
+  "objectiveText": "根喰いの森の裏手で根喰いの魔狼を討伐する。",
+  "completionText": "根喰いの魔狼を討伐した。"
+}

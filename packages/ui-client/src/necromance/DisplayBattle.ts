@@ -4,7 +4,17 @@ import type { NecromanceSave, Operation, Participant } from '@necromance/core-ru
 import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
 
 const presentation = NecromanceAuthoring.resources().abilities;
-const names = new Map([...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20, ...presentation.funeralSkills].map(entry => [entry.abilityId, entry.name]));
+export const depthTwoSkills = [
+  { abilityId: 'NRA_ECHO_WEDGE', name: '反響の楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_HAUL_ORDER', name: '引き上げの号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_NAME_WEDGE', name: '名を断つ楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_NAME_ORDER', name: '名を呼ぶ号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_GRAVE_WEDGE', name: '墓標倒しの楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_BURIAL_GUARD', name: '埋葬の護り', description: '物理防御をもとに味方一体を護る。' },
+  { abilityId: 'NRA_VERDICT_WEDGE', name: '判決を覆す楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_ALL_NAMES_ORDER', name: 'すべての名を呼ぶ号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
+];
+const names = new Map([...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20, ...presentation.funeralSkills, ...depthTwoSkills].map(entry => [entry.abilityId, entry.name]));
 const sourceLabels = { HERO: '勇者', NECROMANCY: '死霊術', WEAPON: '武器', RESONANCE: '共鳴', DEMON_FORM: '魔神化', UNDEAD: '死霊' };
 
 export function projectDisplayBattle(save: NecromanceSave) {

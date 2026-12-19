@@ -1,0 +1,441 @@
+{
+  "areaId": "INVERTED_CEMETERY_AREA_02",
+  "label": "根の埋葬路",
+  "depth": 2,
+  "boardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "inverted_cemetery_area_02_entry",
+  "exitTileId": "inverted_cemetery_area_02_exit",
+  "bossTileId": "inverted_cemetery_area_02_boss",
+  "tiles": [
+    {
+      "id": "inverted_cemetery_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "inverted_cemetery_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_01",
+      "label": "墓標の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "inverted_cemetery_area_02_stop_02",
+        "inverted_cemetery_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "根の埋葬路の天井から、根に絡んだ墓標が垂れる。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_02",
+      "label": "墓標の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "inverted_cemetery_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "墓標のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_03",
+      "label": "墓標の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "inverted_cemetery_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_04",
+      "label": "墓標を守る粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "inverted_cemetery_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC02_SLIME"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_05",
+      "label": "墓標の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "inverted_cemetery_area_02_stop_06",
+        "inverted_cemetery_area_02_stop_10"
+      ],
+      "grantsClue": "IC02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "棺を担ぎ続ける鎧の足跡が残る。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_06",
+      "label": "墓標の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "inverted_cemetery_area_02_stop_07",
+        "inverted_cemetery_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_07",
+      "label": "墓標の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "inverted_cemetery_area_02_stop_08",
+        "inverted_cemetery_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_08",
+      "label": "墓標の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "inverted_cemetery_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_09",
+      "label": "墓標を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "inverted_cemetery_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC02_SKELETON"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_10",
+      "label": "墓標を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "inverted_cemetery_area_02_stop_11",
+        "inverted_cemetery_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_IC02_WOLF"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_11",
+      "label": "墓標の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "inverted_cemetery_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_stop_12",
+      "label": "墓標の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "inverted_cemetery_area_02_boss",
+        "inverted_cemetery_area_02_exit"
+      ],
+      "grantsClue": "IC02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "墓標の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_boss",
+      "label": "棺を担ぎ続ける鎧",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "inverted_cemetery_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_INVERTED_CEMETERY_AREA_02_BOSS"
+      }
+    },
+    {
+      "id": "inverted_cemetery_area_02_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_IC02_SLIME",
+      "label": "墓標を守る粘体",
+      "level": 44,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_IC02_WOLF",
+      "label": "墓標を守る魔狼",
+      "level": 44,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_IC02_SKELETON",
+      "label": "墓標を守る骸骨",
+      "level": 44,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_INVERTED_CEMETERY_AREA_02_BOSS",
+      "label": "棺を担ぎ続ける鎧",
+      "level": 45,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "土の重みの一撃",
+        "hpBps": 865000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_INVERTED_CEMETERY_AREA_02_BOSS",
+    "name": "棺を担ぎ続ける鎧",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "土の重みの一撃"
+    }
+  },
+  "texts": {
+    "description": "根の埋葬路の天井から、根に絡んだ墓標が垂れる。",
+    "bossCleared": "棺を担ぎ続ける鎧が退き、道が開いた。",
+    "tileEvents": {
+      "inverted_cemetery_area_02_stop_01": "根の埋葬路の天井から、根に絡んだ墓標が垂れる。",
+      "inverted_cemetery_area_02_stop_02": "墓標のそばに誰かが座っていた跡がある。",
+      "inverted_cemetery_area_02_stop_03": "包みから物資を回収した。",
+      "inverted_cemetery_area_02_stop_05": "棺を担ぎ続ける鎧の足跡が残る。",
+      "inverted_cemetery_area_02_stop_06": "包みから物資を回収した。",
+      "inverted_cemetery_area_02_stop_07": "物陰で傷を手当てした。",
+      "inverted_cemetery_area_02_stop_08": "包みから物資を回収した。",
+      "inverted_cemetery_area_02_stop_11": "包みから物資を回収した。",
+      "inverted_cemetery_area_02_stop_12": "墓標の数と、帳面の印が一つ合わない。"
+    }
+  },
+  "growth": {
+    "routeId": "P2_INVERTED_CEMETERY_AREA_02",
+    "rewards": {
+      "ENC_IC02_SLIME": {
+        "kind": "ROUTE",
+        "first": 440,
+        "repeat": 440
+      },
+      "ENC_IC02_WOLF": {
+        "kind": "ROUTE",
+        "first": 365,
+        "repeat": 365
+      },
+      "ENC_IC02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 341,
+        "repeat": 341
+      },
+      "ENC_INVERTED_CEMETERY_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 788,
+        "repeat": 536
+      }
+    },
+    "runs": [
+      [
+        "ENC_IC02_SLIME"
+      ],
+      [
+        "ENC_IC02_SLIME",
+        "ENC_IC02_WOLF"
+      ],
+      [
+        "ENC_IC02_SLIME",
+        "ENC_IC02_SKELETON"
+      ],
+      [
+        "ENC_IC02_SLIME",
+        "ENC_IC02_WOLF"
+      ],
+      [
+        "ENC_IC02_SLIME",
+        "ENC_IC02_SKELETON",
+        "ENC_INVERTED_CEMETERY_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "IC02_RATION_LEDGER": "墓標の跡",
+    "IC02_STOREROOM_SEAL": "墓標の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "inverted_cemetery_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "inverted_cemetery_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "inverted_cemetery_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "inverted_cemetery_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

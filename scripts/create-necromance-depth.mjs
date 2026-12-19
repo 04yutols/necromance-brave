@@ -561,7 +561,7 @@ function inspectGrowth(def, engine) {
     ? readJson(previousPath) : engine.getRegisteredDepth(depth - 1);
   const priorCap = previous?.growth.levelCap ?? 0;
   if (growth.levelCap !== null && growth.levelCap < priorCap) errors.push('growth.levelCap below previous depth');
-  const known = engine.NecromanceRules.snapshot(true, true, true).abilities;
+  const known = [...engine.NecromanceRules.snapshot(true, true, true).abilities, ...engine.NecromanceRules.depthTwo().abilities];
   const priorSkills = new Set(engine.getRegisteredDepths().filter(d => d.depth < depth)
     .flatMap(d => d.growth.skills.map(s => s.abilityId)));
   for (const skill of growth.skills) {

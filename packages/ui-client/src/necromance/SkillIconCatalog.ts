@@ -2,6 +2,12 @@ import { registeredSkillIcon } from './MapArtCatalog.js';
 import { adoptedSkillIconData } from './art/adoptedSkillIconData.js';
 
 const iconByAbilityId = new Map<string, keyof typeof adoptedSkillIconData>([
+  ['NRA_NAME_WEDGE', 'bind'],
+  ['NRA_NAME_ORDER', 'order'],
+  ['NRA_GRAVE_WEDGE', 'bind'],
+  ['NRA_BURIAL_GUARD', 'guard'],
+  ['NRA_VERDICT_WEDGE', 'bind'],
+  ['NRA_ALL_NAMES_ORDER', 'order'],
   ['NRA_BIND', 'bind'],
   ['NRA_BINDING', 'bind'],
   ['NRA_DOMINION', 'order'],

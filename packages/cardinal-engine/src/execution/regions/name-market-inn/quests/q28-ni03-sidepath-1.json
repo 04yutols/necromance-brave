@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_NI03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "質草の記憶",
+  "areaId": "NAME_MARKET_INN_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-NAME_MARKET_INN_AREA_03-1.0.0",
+  "recommendedLevel": 39,
+  "requires": {
+    "afterAreaClear": "NAME_MARKET_INN_AREA_02"
+  },
+  "entryFrom": "name_market_inn_area_03_stop_03",
+  "tileId": "name_market_inn_area_03_request",
+  "tile": {
+    "label": "記憶の質屋の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "name_market_inn_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "name_market_inn_area_03_request_cache",
+  "treasureTile": {
+    "label": "質草の記憶",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "name_market_inn_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "記憶の質屋の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "質草の記憶を回収した。"
+  },
+  "rewardXp": 266,
+  "brief": "質草の記憶を回収する。",
+  "objectiveText": "記憶の質屋の裏手で質草の記憶を回収する。",
+  "completionText": "質草の記憶を回収した。"
+}

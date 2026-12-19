@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_NI06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "厩の名喰い",
+  "areaId": "NAME_MARKET_INN_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-NAME_MARKET_INN_AREA_06-1.0.0",
+  "recommendedLevel": 42,
+  "requires": {
+    "afterAreaClear": "NAME_MARKET_INN_AREA_05"
+  },
+  "entryFrom": "name_market_inn_area_06_stop_13",
+  "tileId": "name_market_inn_area_06_request",
+  "tile": {
+    "label": "帰らぬ客の厩の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "name_market_inn_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_NI06_QUEST_ELITE",
+    "label": "厩の名喰い",
+    "level": 42,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 287,
+  "brief": "厩の名喰いを討伐する。",
+  "objectiveText": "帰らぬ客の厩の裏手で厩の名喰いを討伐する。",
+  "completionText": "厩の名喰いを討伐した。"
+}

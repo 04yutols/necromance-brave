@@ -1,3 +1,59 @@
+import regionCli_bottom_court_0 from './bottom-court/region.json' with { type: 'json' };
+import regionCli_bottom_court_1 from './bottom-court/areas/01.json' with { type: 'json' };
+import regionCli_bottom_court_2 from './bottom-court/areas/02.json' with { type: 'json' };
+import regionCli_bottom_court_3 from './bottom-court/areas/03.json' with { type: 'json' };
+import regionCli_bottom_court_4 from './bottom-court/areas/04.json' with { type: 'json' };
+import regionCli_bottom_court_5 from './bottom-court/areas/05.json' with { type: 'json' };
+import regionCli_bottom_court_6 from './bottom-court/areas/06.json' with { type: 'json' };
+import regionCli_bottom_court_7 from './bottom-court/areas/07.json' with { type: 'json' };
+import regionCli_bottom_court_8 from './bottom-court/quests/q38-bc01-sidepath-1.json' with { type: 'json' };
+import regionCli_bottom_court_9 from './bottom-court/quests/q39-bc02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bottom_court_10 from './bottom-court/quests/q40-bc03-sidepath-1.json' with { type: 'json' };
+import regionCli_bottom_court_11 from './bottom-court/quests/q41-bc04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bottom_court_12 from './bottom-court/quests/q42-bc05-sidepath-1.json' with { type: 'json' };
+import regionCli_bottom_court_13 from './bottom-court/quests/q43-bc06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_inverted_cemetery_0 from './inverted-cemetery/region.json' with { type: 'json' };
+import regionCli_inverted_cemetery_1 from './inverted-cemetery/areas/01.json' with { type: 'json' };
+import regionCli_inverted_cemetery_2 from './inverted-cemetery/areas/02.json' with { type: 'json' };
+import regionCli_inverted_cemetery_3 from './inverted-cemetery/areas/03.json' with { type: 'json' };
+import regionCli_inverted_cemetery_4 from './inverted-cemetery/areas/04.json' with { type: 'json' };
+import regionCli_inverted_cemetery_5 from './inverted-cemetery/areas/05.json' with { type: 'json' };
+import regionCli_inverted_cemetery_6 from './inverted-cemetery/areas/06.json' with { type: 'json' };
+import regionCli_inverted_cemetery_7 from './inverted-cemetery/areas/07.json' with { type: 'json' };
+import regionCli_inverted_cemetery_8 from './inverted-cemetery/quests/q32-ic01-sidepath-1.json' with { type: 'json' };
+import regionCli_inverted_cemetery_9 from './inverted-cemetery/quests/q33-ic02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_inverted_cemetery_10 from './inverted-cemetery/quests/q34-ic03-sidepath-1.json' with { type: 'json' };
+import regionCli_inverted_cemetery_11 from './inverted-cemetery/quests/q35-ic04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_inverted_cemetery_12 from './inverted-cemetery/quests/q36-ic05-sidepath-1.json' with { type: 'json' };
+import regionCli_inverted_cemetery_13 from './inverted-cemetery/quests/q37-ic06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_name_market_inn_0 from './name-market-inn/region.json' with { type: 'json' };
+import regionCli_name_market_inn_1 from './name-market-inn/areas/01.json' with { type: 'json' };
+import regionCli_name_market_inn_2 from './name-market-inn/areas/02.json' with { type: 'json' };
+import regionCli_name_market_inn_3 from './name-market-inn/areas/03.json' with { type: 'json' };
+import regionCli_name_market_inn_4 from './name-market-inn/areas/04.json' with { type: 'json' };
+import regionCli_name_market_inn_5 from './name-market-inn/areas/05.json' with { type: 'json' };
+import regionCli_name_market_inn_6 from './name-market-inn/areas/06.json' with { type: 'json' };
+import regionCli_name_market_inn_7 from './name-market-inn/areas/07.json' with { type: 'json' };
+import regionCli_name_market_inn_8 from './name-market-inn/quests/q26-ni01-sidepath-1.json' with { type: 'json' };
+import regionCli_name_market_inn_9 from './name-market-inn/quests/q27-ni02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_name_market_inn_10 from './name-market-inn/quests/q28-ni03-sidepath-1.json' with { type: 'json' };
+import regionCli_name_market_inn_11 from './name-market-inn/quests/q29-ni04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_name_market_inn_12 from './name-market-inn/quests/q30-ni05-sidepath-1.json' with { type: 'json' };
+import regionCli_name_market_inn_13 from './name-market-inn/quests/q31-ni06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bottomless_well_town_0 from './bottomless-well-town/region.json' with { type: 'json' };
+import regionCli_bottomless_well_town_1 from './bottomless-well-town/areas/01.json' with { type: 'json' };
+import regionCli_bottomless_well_town_2 from './bottomless-well-town/areas/02.json' with { type: 'json' };
+import regionCli_bottomless_well_town_3 from './bottomless-well-town/areas/03.json' with { type: 'json' };
+import regionCli_bottomless_well_town_4 from './bottomless-well-town/areas/04.json' with { type: 'json' };
+import regionCli_bottomless_well_town_5 from './bottomless-well-town/areas/05.json' with { type: 'json' };
+import regionCli_bottomless_well_town_6 from './bottomless-well-town/areas/06.json' with { type: 'json' };
+import regionCli_bottomless_well_town_7 from './bottomless-well-town/areas/07.json' with { type: 'json' };
+import regionCli_bottomless_well_town_8 from './bottomless-well-town/quests/q20-bw01-sidepath-1.json' with { type: 'json' };
+import regionCli_bottomless_well_town_9 from './bottomless-well-town/quests/q21-bw02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bottomless_well_town_10 from './bottomless-well-town/quests/q22-bw03-sidepath-1.json' with { type: 'json' };
+import regionCli_bottomless_well_town_11 from './bottomless-well-town/quests/q23-bw04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bottomless_well_town_12 from './bottomless-well-town/quests/q24-bw05-sidepath-1.json' with { type: 'json' };
+import regionCli_bottomless_well_town_13 from './bottomless-well-town/quests/q25-bw06-elite-hunt-1.json' with { type: 'json' };
 import fpQ14Json from './stopped-funeral-procession/quests/q14-fp01-sidepath-1.json' with { type: 'json' };
 import fpQ15Json from './stopped-funeral-procession/quests/q15-fp02-elite-hunt-1.json' with { type: 'json' };
 import fpQ16Json from './stopped-funeral-procession/quests/q16-fp03-sidepath-1.json' with { type: 'json' };
@@ -733,6 +789,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_bottom_court_0.regionId]: buildRegisteredRegionEntry(regionCli_bottom_court_0, [regionCli_bottom_court_1, regionCli_bottom_court_2, regionCli_bottom_court_3, regionCli_bottom_court_4, regionCli_bottom_court_5, regionCli_bottom_court_6, regionCli_bottom_court_7], [regionCli_bottom_court_8, regionCli_bottom_court_9, regionCli_bottom_court_10, regionCli_bottom_court_11, regionCli_bottom_court_12, regionCli_bottom_court_13]),
+  [regionCli_inverted_cemetery_0.regionId]: buildRegisteredRegionEntry(regionCli_inverted_cemetery_0, [regionCli_inverted_cemetery_1, regionCli_inverted_cemetery_2, regionCli_inverted_cemetery_3, regionCli_inverted_cemetery_4, regionCli_inverted_cemetery_5, regionCli_inverted_cemetery_6, regionCli_inverted_cemetery_7], [regionCli_inverted_cemetery_8, regionCli_inverted_cemetery_9, regionCli_inverted_cemetery_10, regionCli_inverted_cemetery_11, regionCli_inverted_cemetery_12, regionCli_inverted_cemetery_13]),
+  [regionCli_name_market_inn_0.regionId]: buildRegisteredRegionEntry(regionCli_name_market_inn_0, [regionCli_name_market_inn_1, regionCli_name_market_inn_2, regionCli_name_market_inn_3, regionCli_name_market_inn_4, regionCli_name_market_inn_5, regionCli_name_market_inn_6, regionCli_name_market_inn_7], [regionCli_name_market_inn_8, regionCli_name_market_inn_9, regionCli_name_market_inn_10, regionCli_name_market_inn_11, regionCli_name_market_inn_12, regionCli_name_market_inn_13]),
+  [regionCli_bottomless_well_town_0.regionId]: buildRegisteredRegionEntry(regionCli_bottomless_well_town_0, [regionCli_bottomless_well_town_1, regionCli_bottomless_well_town_2, regionCli_bottomless_well_town_3, regionCli_bottomless_well_town_4, regionCli_bottomless_well_town_5, regionCli_bottomless_well_town_6, regionCli_bottomless_well_town_7], [regionCli_bottomless_well_town_8, regionCli_bottomless_well_town_9, regionCli_bottomless_well_town_10, regionCli_bottomless_well_town_11, regionCli_bottomless_well_town_12, regionCli_bottomless_well_town_13]),
   [regionCli_uncooling_foundry_0.regionId]: buildRegisteredRegionEntry(regionCli_uncooling_foundry_0, [regionCli_uncooling_foundry_1, regionCli_uncooling_foundry_2, regionCli_uncooling_foundry_3, regionCli_uncooling_foundry_4, regionCli_uncooling_foundry_5, regionCli_uncooling_foundry_6, regionCli_uncooling_foundry_7], [ufQ08Json, ufQ09Json, ufQ10Json, ufQ11Json, ufQ12Json, ufQ13Json]),
   [regionCli_stopped_funeral_procession_0.regionId]: buildRegisteredRegionEntry(regionCli_stopped_funeral_procession_0, [regionCli_stopped_funeral_procession_1, regionCli_stopped_funeral_procession_2, regionCli_stopped_funeral_procession_3, regionCli_stopped_funeral_procession_4, regionCli_stopped_funeral_procession_5, regionCli_stopped_funeral_procession_6, regionCli_stopped_funeral_procession_7], [fpQ14Json, fpQ15Json, fpQ16Json, fpQ17Json, fpQ18Json, fpQ19Json]),
 });

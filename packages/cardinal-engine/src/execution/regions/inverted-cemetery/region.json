@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_INVERTED_CEMETERY",
+  "label": "逆さの墓地",
+  "depth": 2,
+  "definitionVersion": "NB-REGION-INVERTED_CEMETERY-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_NAME_MARKET_INN"
+  },
+  "clearAreaId": "INVERTED_CEMETERY_AREA_07",
+  "levelBand": {
+    "entryLevel": 43,
+    "levelCap": 50
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "INVERTED_CEMETERY_AREA_01",
+      "label": "逆さ墓標の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 43,
+      "targetLevel": 44,
+      "xpBudget": 4300,
+      "equipmentMaxPlusBonus": 4
+    },
+    {
+      "areaId": "INVERTED_CEMETERY_AREA_02",
+      "label": "根の埋葬路",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "INVERTED_CEMETERY_AREA_01",
+      "entryLevel": 44,
+      "targetLevel": 45,
+      "xpBudget": 4400,
+      "equipmentMaxPlusBonus": 4
+    },
+    {
+      "areaId": "INVERTED_CEMETERY_AREA_03",
+      "label": "土の選別場",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "INVERTED_CEMETERY_AREA_02",
+      "entryLevel": 45,
+      "targetLevel": 46,
+      "xpBudget": 4500,
+      "equipmentMaxPlusBonus": 4
+    },
+    {
+      "areaId": "INVERTED_CEMETERY_AREA_04",
+      "label": "送られなかった者の丘",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "INVERTED_CEMETERY_AREA_03",
+      "entryLevel": 46,
+      "targetLevel": 47,
+      "xpBudget": 4600,
+      "equipmentMaxPlusBonus": 5
+    },
+    {
+      "areaId": "INVERTED_CEMETERY_AREA_05",
+      "label": "石棺の列",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "INVERTED_CEMETERY_AREA_04",
+      "entryLevel": 47,
+      "targetLevel": 48,
+      "xpBudget": 4700,
+      "equipmentMaxPlusBonus": 5
+    },
+    {
+      "areaId": "INVERTED_CEMETERY_AREA_06",
+      "label": "根喰いの森",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "INVERTED_CEMETERY_AREA_05",
+      "entryLevel": 48,
+      "targetLevel": 49,
+      "xpBudget": 4800,
+      "equipmentMaxPlusBonus": 5
+    },
+    {
+      "areaId": "INVERTED_CEMETERY_AREA_07",
+      "label": "埋め切れない墓地",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "INVERTED_CEMETERY_AREA_06",
+      "entryLevel": 49,
+      "targetLevel": 50,
+      "xpBudget": 4900,
+      "equipmentMaxPlusBonus": 5
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.7
+    },
+    "areaPins": {
+      "INVERTED_CEMETERY_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "INVERTED_CEMETERY_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "INVERTED_CEMETERY_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "INVERTED_CEMETERY_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "INVERTED_CEMETERY_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "INVERTED_CEMETERY_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "INVERTED_CEMETERY_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "INVERTED_CEMETERY_AREA_01",
+        "to": "INVERTED_CEMETERY_AREA_02"
+      },
+      {
+        "from": "INVERTED_CEMETERY_AREA_02",
+        "to": "INVERTED_CEMETERY_AREA_03"
+      },
+      {
+        "from": "INVERTED_CEMETERY_AREA_03",
+        "to": "INVERTED_CEMETERY_AREA_04"
+      },
+      {
+        "from": "INVERTED_CEMETERY_AREA_04",
+        "to": "INVERTED_CEMETERY_AREA_05"
+      },
+      {
+        "from": "INVERTED_CEMETERY_AREA_05",
+        "to": "INVERTED_CEMETERY_AREA_06"
+      },
+      {
+        "from": "INVERTED_CEMETERY_AREA_06",
+        "to": "INVERTED_CEMETERY_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "埋葬人が最後の記録を裁判所へ送った。"
+}

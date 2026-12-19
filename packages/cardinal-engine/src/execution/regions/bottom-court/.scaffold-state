@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/bottom-court/region.json": "9a36e04785ce29eedaa4ceb1497b12dabb60ecb48b831a7ae4fa2fef5bbebcf3",
+  "packages/cardinal-engine/src/execution/regions/bottom-court/areas/01.draft": "9747f7a8452bec3d2065e5338a51084669188e3774d07931490ccb7182d3df25",
+  "packages/cardinal-engine/src/execution/regions/bottom-court/areas/02.draft": "6fcdc3c06bbbad8cecddd15a362bcce3fc94a1f645afa47b47d5a59a133f0113",
+  "packages/cardinal-engine/src/execution/regions/bottom-court/areas/03.draft": "4d8520d37cdbbd7b434eea0e3d61a06184f2d5f0bdeae2e88ef114c585504cb8",
+  "packages/cardinal-engine/src/execution/regions/bottom-court/areas/04.draft": "ea9322baf4c923712a5fa8b16a3e659cac2cb1b1d97c0b75fb439d067fc275a8",
+  "packages/cardinal-engine/src/execution/regions/bottom-court/areas/05.draft": "af2322cd50fe754eca407ca0cb57db7a64cb6ce31b2aae04c28f48ce4c097f1f",
+  "packages/cardinal-engine/src/execution/regions/bottom-court/areas/06.draft": "f326a89abd2adce611dcb658e951fb73c571acc468dddc44f5bfd1dccdf2bb61",
+  "packages/cardinal-engine/src/execution/regions/bottom-court/areas/07.draft": "07fa7d7af4b462cabe19206a7ab685930c12895d4a6afcdedf83e4c591bc3c34"
+}

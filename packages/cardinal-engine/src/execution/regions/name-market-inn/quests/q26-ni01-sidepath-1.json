@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_NI01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "落とした名札",
+  "areaId": "NAME_MARKET_INN_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-NAME_MARKET_INN_AREA_01-1.0.0",
+  "recommendedLevel": 37,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "name_market_inn_area_01_stop_03",
+  "tileId": "name_market_inn_area_01_request",
+  "tile": {
+    "label": "札の門前の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "name_market_inn_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "name_market_inn_area_01_request_cache",
+  "treasureTile": {
+    "label": "落とした名札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "name_market_inn_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "札の門前の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "落とした名札を回収した。"
+  },
+  "rewardXp": 252,
+  "brief": "落とした名札を回収する。",
+  "objectiveText": "札の門前の裏手で落とした名札を回収する。",
+  "completionText": "落とした名札を回収した。"
+}

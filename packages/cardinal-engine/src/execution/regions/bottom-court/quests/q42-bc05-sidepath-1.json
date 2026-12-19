@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BC05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "傾いた天秤",
+  "areaId": "BOTTOM_COURT_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOM_COURT_AREA_05-1.0.0",
+  "recommendedLevel": 55,
+  "requires": {
+    "afterAreaClear": "BOTTOM_COURT_AREA_04"
+  },
+  "entryFrom": "bottom_court_area_05_stop_03",
+  "tileId": "bottom_court_area_05_request",
+  "tile": {
+    "label": "天秤の間の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bottom_court_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "bottom_court_area_05_request_cache",
+  "treasureTile": {
+    "label": "傾いた天秤",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bottom_court_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "天秤の間の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "傾いた天秤を回収した。"
+  },
+  "rewardXp": 378,
+  "brief": "傾いた天秤を回収する。",
+  "objectiveText": "天秤の間の裏手で傾いた天秤を回収する。",
+  "completionText": "傾いた天秤を回収した。"
+}

@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_BOTTOMLESS_WELL_TOWN",
+  "label": "底なしの井戸町",
+  "depth": 2,
+  "definitionVersion": "NB-REGION-BOTTOMLESS_WELL_TOWN-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_STOPPED_FUNERAL_PROCESSION"
+  },
+  "clearAreaId": "BOTTOMLESS_WELL_TOWN_AREA_07",
+  "levelBand": {
+    "entryLevel": 29,
+    "levelCap": 36
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "BOTTOMLESS_WELL_TOWN_AREA_01",
+      "label": "井戸端の市",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 29,
+      "targetLevel": 30,
+      "xpBudget": 2900,
+      "equipmentMaxPlusBonus": 2
+    },
+    {
+      "areaId": "BOTTOMLESS_WELL_TOWN_AREA_02",
+      "label": "滑車の坂",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_01",
+      "entryLevel": 30,
+      "targetLevel": 31,
+      "xpBudget": 3000,
+      "equipmentMaxPlusBonus": 2
+    },
+    {
+      "areaId": "BOTTOMLESS_WELL_TOWN_AREA_03",
+      "label": "落とし物の倉",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_02",
+      "entryLevel": 31,
+      "targetLevel": 32,
+      "xpBudget": 3100,
+      "equipmentMaxPlusBonus": 2
+    },
+    {
+      "areaId": "BOTTOMLESS_WELL_TOWN_AREA_04",
+      "label": "反響の踊り場",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_03",
+      "entryLevel": 32,
+      "targetLevel": 33,
+      "xpBudget": 3200,
+      "equipmentMaxPlusBonus": 3
+    },
+    {
+      "areaId": "BOTTOMLESS_WELL_TOWN_AREA_05",
+      "label": "濡れた石段",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_04",
+      "entryLevel": 33,
+      "targetLevel": 34,
+      "xpBudget": 3300,
+      "equipmentMaxPlusBonus": 3
+    },
+    {
+      "areaId": "BOTTOMLESS_WELL_TOWN_AREA_06",
+      "label": "底なしの縁",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_05",
+      "entryLevel": 34,
+      "targetLevel": 35,
+      "xpBudget": 3400,
+      "equipmentMaxPlusBonus": 3
+    },
+    {
+      "areaId": "BOTTOMLESS_WELL_TOWN_AREA_07",
+      "label": "井戸の底の町",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "BOTTOMLESS_WELL_TOWN_AREA_06",
+      "entryLevel": 35,
+      "targetLevel": 36,
+      "xpBudget": 3500,
+      "equipmentMaxPlusBonus": 3
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.22,
+      "y": 0.4
+    },
+    "areaPins": {
+      "BOTTOMLESS_WELL_TOWN_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "BOTTOMLESS_WELL_TOWN_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "BOTTOMLESS_WELL_TOWN_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "BOTTOMLESS_WELL_TOWN_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "BOTTOMLESS_WELL_TOWN_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "BOTTOMLESS_WELL_TOWN_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "BOTTOMLESS_WELL_TOWN_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "BOTTOMLESS_WELL_TOWN_AREA_01",
+        "to": "BOTTOMLESS_WELL_TOWN_AREA_02"
+      },
+      {
+        "from": "BOTTOMLESS_WELL_TOWN_AREA_02",
+        "to": "BOTTOMLESS_WELL_TOWN_AREA_03"
+      },
+      {
+        "from": "BOTTOMLESS_WELL_TOWN_AREA_03",
+        "to": "BOTTOMLESS_WELL_TOWN_AREA_04"
+      },
+      {
+        "from": "BOTTOMLESS_WELL_TOWN_AREA_04",
+        "to": "BOTTOMLESS_WELL_TOWN_AREA_05"
+      },
+      {
+        "from": "BOTTOMLESS_WELL_TOWN_AREA_05",
+        "to": "BOTTOMLESS_WELL_TOWN_AREA_06"
+      },
+      {
+        "from": "BOTTOMLESS_WELL_TOWN_AREA_06",
+        "to": "BOTTOMLESS_WELL_TOWN_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "井戸の底から、名札を掲げた宿場へ道が続く。"
+}
