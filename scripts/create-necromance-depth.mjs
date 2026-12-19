@@ -3,7 +3,7 @@ import {
   closeSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
@@ -17,6 +17,55 @@ const root = process.env.NB_DEPTH_CLI_ROOT
 const engineSource = 'packages/cardinal-engine/src';
 const depthsRoot = engineSource + '/execution/depths';
 const indexPath = depthsRoot + '/index.ts';
+const depthArtPath = 'packages/ui-client/src/necromance/art/depthMapArtData.ts';
+const DEPTH_MAP_LAYER_KEYS = [
+  'base',
+  'fog',
+  'unexplored',
+  'entrance',
+  'entry',
+  'route',
+  'territory',
+  'capitalTerritory',
+  'roadTerritory',
+  'emblem',
+  'currentPin',
+  'unlockedPin',
+  'lockedPin',
+  'clearedPin',
+];
+const DEPTH_ART_MARKER = 'export const depthMapArtData: Readonly<Record<string, DepthMapArtRecord>> = ';
+const DEPTH_ART_PREFIX = `// Managed by scripts/create-necromance-depth.mjs (assets / undo-assets).
+// Do not append depth CLI assets to adoptedMapArtData.ts.
+
+export interface DepthMapAssetEntry {
+  readonly width: number;
+  readonly height: number;
+  readonly url: string;
+}
+
+export const DEPTH_MAP_LAYER_KEYS = [
+  'base',
+  'fog',
+  'unexplored',
+  'entrance',
+  'entry',
+  'route',
+  'territory',
+  'capitalTerritory',
+  'roadTerritory',
+  'emblem',
+  'currentPin',
+  'unlockedPin',
+  'lockedPin',
+  'clearedPin',
+] as const;
+
+export type DepthMapLayerKey = (typeof DEPTH_MAP_LAYER_KEYS)[number];
+
+export type DepthMapArtRecord = Partial<Record<DepthMapLayerKey, DepthMapAssetEntry>>;
+
+`;
 const LEGACY_OPENING_REGION_ID = 'NR_FALLEN_CAPITAL';
 const DEFAULT_SLOTS = [
   { x: 0.34, y: 0.22 },
@@ -30,7 +79,9 @@ const usage = `Usage: node scripts/create-necromance-depth.mjs <command> [option
            [--requires-depth-boss <DEPTH_M>] [--requires-region <regionId>] [--requires-area <areaId>] [--write]
   register --depth <N> [--write]
   check    --depth <N> [--json]
-  undo     --depth <N> [--write]
+  assets      --depth <N> --from <manifest.json> [--write]
+  undo-assets --depth <N> [--write]
+  undo        --depth <N> [--write]
 Writes require --write (dry-run by default).
 Undo first removes registration (.register-state), then removes unedited scaffold files (.scaffold-state).
 Build cardinal-engine before starting. Rebuild cardinal-engine after registration or undo.`;
@@ -216,7 +267,9 @@ function validateCrossReferences(def, engine) {
       if (slot.regionId !== LEGACY_OPENING_REGION_ID) {
         const reg = engine.getRegisteredRegion(slot.regionId);
         if (!reg) {
-          errors.push(`map.slots[${slot.slotIndex - 1}]: unknown regionId ${slot.regionId}`);
+          if (slot.planned !== true) {
+            errors.push(`map.slots[${slot.slotIndex - 1}]: unknown regionId ${slot.regionId} (set planned: true if region is not registered yet)`);
+          }
         } else if (reg.region.depth !== def.depth) {
           errors.push(`map.slots[${slot.slotIndex - 1}]: region ${slot.regionId} has depth ${reg.region.depth}, expected ${def.depth}`);
         }
@@ -323,8 +376,17 @@ async function check(dir, depth, engine, asJson) {
   pushCheck('crossReferences', cross.length === 0 ? 'PASS' : 'FAIL', cross);
 
   const unexploredSlots = def.map.slots.filter(slot => slot.regionId === null);
-  pushCheck('unnamedUnexploredSlots', 'PASS', [
+  const namedUnexplored = [];
+  for (const slot of unexploredSlots) {
+    for (const prop of ['label', 'name', 'title', 'preview']) {
+      if (slot[prop] !== undefined && slot[prop] !== null) {
+        namedUnexplored.push(`slot ${slot.slotIndex} (regionId: null) must not define ${prop}`);
+      }
+    }
+  }
+  pushCheck('unnamedUnexploredSlots', namedUnexplored.length === 0 ? 'PASS' : 'FAIL', [
     `total slots: ${def.map.slots.length}, named: ${def.map.slots.length - unexploredSlots.length}, unexplored(null): ${unexploredSlots.length}`,
+    ...namedUnexplored,
   ]);
 
   const registered = engine.getRegisteredDepth(depth);
@@ -357,6 +419,131 @@ async function check(dir, depth, engine, asJson) {
     ...unlockMismatches,
   ];
   pushCheck('regionParity', missingInSlots.length === 0 && unlockMismatches.length === 0 ? 'PASS' : 'FAIL', parityDetails);
+
+  // Pin coordinate consistency check (depth.json is canonical; UI reads only depth.json).
+  // Legacy depth-1 region.json files are hashed into published rulesDigests, so their
+  // stale map.regionPin values are frozen and reported as info-only; all other regions
+  // and registeredRegionArt.json pin mirrors must strictly match depth.json.
+  const FROZEN_LEGACY_REGION_PINS = new Set([
+    'NR_RUSTED_TRIUMPHAL_ROAD',
+    'NR_UNCOOLING_FOUNDRY',
+    'NR_STOPPED_FUNERAL_PROCESSION',
+  ]);
+  const pinMismatches = [];
+  const pinNotes = [];
+  const pinEqual = (a, b) => a && b && typeof a.x === 'number' && typeof a.y === 'number'
+    && typeof b.x === 'number' && typeof b.y === 'number'
+    && Math.abs(a.x - b.x) <= 1e-6 && Math.abs(a.y - b.y) <= 1e-6;
+  const artPath = 'packages/ui-client/src/necromance/art/registeredRegionArt.json';
+  const registeredArt = read(artPath) !== null ? readJson(artPath) : {};
+  let checkedPins = 0;
+  for (const entry of depthRegions) {
+    const slot = def.map.slots.find(s => s.regionId === entry.region.regionId);
+    if (!slot) continue;
+    const regionPin = entry.region.map?.regionPin;
+    if (!pinEqual(slot.pin, regionPin)) {
+      if (FROZEN_LEGACY_REGION_PINS.has(entry.region.regionId)) {
+        pinNotes.push(`legacy frozen (rulesDigest): ${entry.region.regionId} region.json (${regionPin?.x}, ${regionPin?.y}) ignored; canonical depth.json (${slot.pin.x}, ${slot.pin.y})`);
+      } else {
+        checkedPins++;
+        pinMismatches.push(`${entry.region.regionId}: depth.json (${slot.pin.x}, ${slot.pin.y}) vs region.json (${regionPin?.x}, ${regionPin?.y})`);
+      }
+    } else {
+      checkedPins++;
+    }
+  }
+  for (const slot of def.map.slots) {
+    if (!slot.regionId) continue;
+    const artEntry = registeredArt?.[slot.regionId];
+    if (artEntry && typeof artEntry === 'object' && 'pin' in artEntry) {
+      checkedPins++;
+      if (!pinEqual(slot.pin, artEntry.pin)) {
+        pinMismatches.push(`${slot.regionId}: depth.json (${slot.pin.x}, ${slot.pin.y}) vs registeredRegionArt.json (${artEntry.pin?.x}, ${artEntry.pin?.y})`);
+      }
+    }
+  }
+  pushCheck('pinConsistency', pinMismatches.length === 0 ? 'PASS' : 'FAIL',
+    pinMismatches.length === 0
+      ? [`${checkedPins} enforced mirror pin reference(s) match depth.json`, ...pinNotes]
+      : [...pinMismatches, ...pinNotes]);
+
+  // Map layout geometry check (bounds [0, 1] and non-overlap spacing)
+  const MIN_PIN_DISTANCE = 0.16;
+  const MIN_ENTRY_PIN_DISTANCE = 0.16;
+  const isUnit = v => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const fmt = n => n.toFixed(3);
+  const layoutErrors = [];
+  let minPinDist = Infinity;
+  let minPinPair = null;
+  let minEntryDist = Infinity;
+  let minEntrySlot = null;
+  let checkedTerritories = 0;
+
+  if (def.map.entry) {
+    const ep = def.map.entry.pin;
+    if (!ep || !isUnit(ep.x) || !isUnit(ep.y)) {
+      layoutErrors.push(`entry pin out of bounds [0, 1]: (${ep?.x}, ${ep?.y})`);
+    }
+    if (def.map.entry.width !== undefined && !isUnit(def.map.entry.width)) {
+      layoutErrors.push(`entry width out of bounds [0, 1]: ${def.map.entry.width}`);
+    }
+  }
+
+  for (let i = 0; i < def.map.slots.length; i++) {
+    const slot = def.map.slots[i];
+    const label = slot.regionId ?? `slot-${slot.slotIndex}`;
+    const p = slot.pin;
+    if (!p || !isUnit(p.x) || !isUnit(p.y)) {
+      layoutErrors.push(`${label} pin out of bounds [0, 1]: (${p?.x}, ${p?.y})`);
+      continue;
+    }
+    if (def.map.entry?.pin && isUnit(def.map.entry.pin.x) && isUnit(def.map.entry.pin.y)) {
+      const d = dist(def.map.entry.pin, p);
+      if (d < minEntryDist) {
+        minEntryDist = d;
+        minEntrySlot = label;
+      }
+      if (d < MIN_ENTRY_PIN_DISTANCE) {
+        layoutErrors.push(`entry and ${label} too close: distance ${fmt(d)} < ${MIN_ENTRY_PIN_DISTANCE}`);
+      }
+    }
+    for (let j = i + 1; j < def.map.slots.length; j++) {
+      const other = def.map.slots[j];
+      const otherLabel = other.regionId ?? `slot-${other.slotIndex}`;
+      const op = other.pin;
+      if (!op || !isUnit(op.x) || !isUnit(op.y)) continue;
+      const d = dist(p, op);
+      if (d < minPinDist) {
+        minPinDist = d;
+        minPinPair = `${label} <-> ${otherLabel}`;
+      }
+      if (d < MIN_PIN_DISTANCE) {
+        layoutErrors.push(`${label} and ${otherLabel} too close: distance ${fmt(d)} < ${MIN_PIN_DISTANCE}`);
+      }
+    }
+    if (slot.regionId) {
+      const artEntry = registeredArt?.[slot.regionId];
+      const t = artEntry?.territory;
+      if (t && typeof t === 'object') {
+        checkedTerritories++;
+        if (!isUnit(t.x) || !isUnit(t.y)) {
+          layoutErrors.push(`${slot.regionId} territory out of bounds [0, 1]: (${t.x}, ${t.y})`);
+        }
+        if (t.width !== undefined && (typeof t.width !== 'number' || !Number.isFinite(t.width) || t.width <= 0 || t.width > 1)) {
+          layoutErrors.push(`${slot.regionId} territory width out of bounds (0, 1]: ${t.width}`);
+        }
+      }
+    }
+  }
+
+  const layoutSummary = [
+    `thresholds: minPinDistance=${MIN_PIN_DISTANCE}, minEntryPinDistance=${MIN_ENTRY_PIN_DISTANCE}`,
+    minPinPair ? `min pin-to-pin distance: ${fmt(minPinDist)} (${minPinPair})` : 'min pin-to-pin distance: n/a (< 2 valid pins)',
+    minEntrySlot ? `min entry-to-pin distance: ${fmt(minEntryDist)} (entry <-> ${minEntrySlot})` : 'min entry-to-pin distance: n/a (no entry)',
+    `territories checked in registeredRegionArt.json: ${checkedTerritories}`,
+  ];
+  pushCheck('mapLayout', layoutErrors.length === 0 ? 'PASS' : 'FAIL', [...layoutSummary, ...layoutErrors]);
 
   // rulesDigest invariance check
   const statePath = dir + '/.register-state';
@@ -433,6 +620,380 @@ async function undo(dir, depth) {
   return [...paths.filter(path => path !== scaffoldPath).map(path => [path, null]), [scaffoldPath, null]];
 }
 
+const PYTHON_WEBP_HELPER = `
+import base64, hashlib, io, json, sys
+from colorsys import rgb_to_hsv
+from PIL import Image
+
+png_path = sys.argv[1]
+layer_key = sys.argv[2]
+target_w = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
+target_h = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else None
+quality = int(sys.argv[5]) if len(sys.argv) > 5 and sys.argv[5] else None
+
+with Image.open(png_path) as raw:
+    if raw.format != 'PNG':
+        raise ValueError(f'Expected PNG format for {layer_key}, got {raw.format}')
+    src = raw.convert('RGBA')
+
+if target_w is not None and target_h is not None and src.size != (target_w, target_h):
+    resample = getattr(getattr(Image, 'Resampling', Image), 'LANCZOS')
+    src = src.resize((target_w, target_h), resample)
+
+width, height = src.size
+pixels = list(src.getdata())
+src_alpha = [p[3] for p in pixels]
+
+purple_pixels = 0
+strong_purple_pixels = 0
+purple_sample = None
+strong_purple_sample = None
+visible_pixels = 0
+for idx, (r, g, b, a) in enumerate(pixels):
+    if a <= 16:
+        continue
+    visible_pixels += 1
+    h, s, v = rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    hue_deg = h * 360.0
+    if 255.0 <= hue_deg <= 315.0 and s >= 0.35 and v >= 0.15:
+        purple_pixels += 1
+        if purple_sample is None:
+            purple_sample = {'x': idx % width, 'y': idx // width, 'r': r, 'g': g, 'b': b, 'a': a, 'hueDeg': round(hue_deg, 1)}
+        if a >= 64:
+            strong_purple_pixels += 1
+            if strong_purple_sample is None:
+                strong_purple_sample = {'x': idx % width, 'y': idx // width, 'r': r, 'g': g, 'b': b, 'a': a, 'hueDeg': round(hue_deg, 1)}
+
+if strong_purple_pixels >= 8 and visible_pixels > 0 and (strong_purple_pixels / visible_pixels) >= 0.0001:
+    print(json.dumps({
+        'ok': False,
+        'error': 'PURPLE_CONTAMINATION',
+        'layer': layer_key,
+        'purplePixels': purple_pixels,
+        'strongPurplePixels': strong_purple_pixels,
+        'visiblePixels': visible_pixels,
+        'sample': strong_purple_sample,
+    }))
+    sys.exit(0)
+
+buf = io.BytesIO()
+if quality is not None:
+    src.save(buf, format='WEBP', quality=quality, method=6)
+else:
+    src.save(buf, format='WEBP', lossless=True, exact=True)
+webp_bytes = buf.getvalue()
+
+with Image.open(io.BytesIO(webp_bytes)) as decoded:
+    dec_rgba = decoded.convert('RGBA')
+    dec_size = dec_rgba.size
+    dec_alpha = [p[3] for p in dec_rgba.getdata()]
+
+if dec_size != (width, height) or dec_alpha != src_alpha:
+    mismatch = sum(1 for a1, a2 in zip(src_alpha, dec_alpha) if a1 != a2)
+    print(json.dumps({
+        'ok': False,
+        'error': 'ALPHA_MISMATCH',
+        'layer': layer_key,
+        'width': width,
+        'height': height,
+        'decodedSize': list(dec_size),
+        'mismatchedPixels': mismatch,
+    }))
+    sys.exit(0)
+
+print(json.dumps({
+    'ok': True,
+    'layer': layer_key,
+    'width': width,
+    'height': height,
+    'bytes': len(webp_bytes),
+    'sha256': hashlib.sha256(webp_bytes).hexdigest(),
+    'purplePixels': purple_pixels,
+    'strongPurplePixels': strong_purple_pixels,
+    'visiblePixels': visible_pixels,
+    'quality': quality,
+    'alphaExact': True,
+    'url': 'data:image/webp;base64,' + base64.b64encode(webp_bytes).decode('ascii'),
+}))
+`;
+
+function parseDepthArtModule(content) {
+  if (content === null) return {};
+  const idx = content.indexOf(DEPTH_ART_MARKER);
+  if (idx === -1) throw new Error(`Unexpected ${depthArtPath} layout (missing depthMapArtData export)`);
+  const tail = content.slice(idx + DEPTH_ART_MARKER.length).trim();
+  if (!tail.endsWith(';')) throw new Error(`Unexpected ${depthArtPath} layout (missing trailing semicolon)`);
+  const parsed = JSON.parse(tail.slice(0, -1));
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(`Invalid object literal in ${depthArtPath}`);
+  }
+  return parsed;
+}
+
+function renderDepthArtModule(data) {
+  const sorted = Object.fromEntries(
+    Object.keys(data).sort().map(depthId => [
+      depthId,
+      Object.fromEntries(
+        Object.keys(data[depthId]).sort().map(layer => [layer, data[depthId][layer]]),
+      ),
+    ]),
+  );
+  return `${DEPTH_ART_PREFIX}${DEPTH_ART_MARKER}${JSON.stringify(sorted, null, 2)};\n`;
+}
+
+function validateWebpDataUrl(dataUrl, label) {
+  const prefix = 'data:image/webp;base64,';
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith(prefix)) {
+    throw new Error(`Invalid WebP data URL for ${label}`);
+  }
+  const bytes = Buffer.from(dataUrl.slice(prefix.length), 'base64');
+  if (bytes.length < 16 || bytes.subarray(0, 4).toString('ascii') !== 'RIFF' ||
+      bytes.subarray(8, 12).toString('ascii') !== 'WEBP') {
+    throw new Error(`Invalid RIFF/WEBP header for ${label}`);
+  }
+  const chunk = bytes.subarray(12, 16).toString('ascii');
+  if (!['VP8X', 'VP8 ', 'VP8L'].includes(chunk)) {
+    throw new Error(`Unsupported WebP chunk ${chunk} for ${label}`);
+  }
+  return bytes;
+}
+
+function convertAndValidatePng(pngAbsPath, layerKey, options = {}) {
+  const args = [
+    '-c',
+    PYTHON_WEBP_HELPER,
+    pngAbsPath,
+    layerKey,
+    options.width != null ? String(options.width) : '',
+    options.height != null ? String(options.height) : '',
+    options.quality != null ? String(options.quality) : '',
+  ];
+  const result = spawnSync('python3', args, {
+    encoding: 'utf8',
+    maxBuffer: 20 * 1024 * 1024,
+  });
+  if (result.error) throw new Error(`Failed to run python3/Pillow converter: ${result.error.message}`);
+  if (result.status !== 0) {
+    throw new Error(`Image conversion failed for ${layerKey}: ${result.stderr.trim() || result.stdout.trim()}`);
+  }
+  let payload;
+  try {
+    payload = JSON.parse(result.stdout);
+  } catch {
+    throw new Error(`Invalid converter output for ${layerKey}: ${result.stdout.slice(0, 200)}`);
+  }
+  if (!payload.ok) {
+    if (payload.error === 'PURPLE_CONTAMINATION') {
+      const s = payload.sample;
+      const strongCount = payload.strongPurplePixels ?? payload.purplePixels;
+      throw new Error(
+        `Rejected ${layerKey}: purple contamination detected (${strongCount}/${payload.visiblePixels} visible pixels with alpha>=64; totalPurple=${payload.purplePixels}; sample at (${s.x},${s.y}) rgb(${s.r},${s.g},${s.b}) a=${s.a} hue=${s.hueDeg}). Purple is reserved for boss/abyss/unique colors.`,
+      );
+    }
+    if (payload.error === 'ALPHA_MISMATCH') {
+      throw new Error(
+        `Rejected ${layerKey}: WebP alpha channel does not match source PNG (${payload.mismatchedPixels} mismatched pixels; decodedSize=${payload.decodedSize.join('x')}).`,
+      );
+    }
+    throw new Error(`Rejected ${layerKey}: ${payload.error || 'unknown conversion error'}`);
+  }
+  validateWebpDataUrl(payload.url, layerKey);
+  if (payload.alphaExact !== true) {
+    throw new Error(`Rejected ${layerKey}: alphaExact flag is not true`);
+  }
+  return payload;
+}
+
+function resolveManifestPng(manifestDir, rawRelPath, layerKey) {
+  if (typeof rawRelPath !== 'string' || !rawRelPath.trim()) {
+    throw new Error(`Manifest layer "${layerKey}" must be a non-empty relative PNG path`);
+  }
+  if (isAbsolute(rawRelPath) || rawRelPath.includes('\\')) {
+    throw new Error(`Manifest layer "${layerKey}" must use a relative POSIX path: ${rawRelPath}`);
+  }
+  const abs = resolve(manifestDir, rawRelPath);
+  const relFromManifest = relative(manifestDir, abs);
+  if (relFromManifest.startsWith('..') || isAbsolute(relFromManifest)) {
+    throw new Error(`Manifest layer "${layerKey}" escapes manifest directory: ${rawRelPath}`);
+  }
+  if (extname(abs).toLowerCase() !== '.png') {
+    throw new Error(`Manifest layer "${layerKey}" must be a .png file: ${rawRelPath}`);
+  }
+  const info = lstatSync(abs);
+  if (info.isSymbolicLink()) throw new Error(`Symbolic link not allowed for layer "${layerKey}": ${rawRelPath}`);
+  if (!info.isFile()) throw new Error(`Expected a regular file for layer "${layerKey}": ${rawRelPath}`);
+  return abs;
+}
+
+function resolveManifestLayer(manifestDir, rawEntry, layerKey) {
+  if (typeof rawEntry === 'string') {
+    return { pngAbs: resolveManifestPng(manifestDir, rawEntry, layerKey), width: null, height: null, quality: null };
+  }
+  if (!rawEntry || typeof rawEntry !== 'object' || Array.isArray(rawEntry)) {
+    throw new Error(`Manifest layer "${layerKey}" must be a relative PNG path string or an object { path, width?, height?, quality? }`);
+  }
+  const allowed = new Set(['path', 'width', 'height', 'quality']);
+  for (const k of Object.keys(rawEntry)) {
+    if (!allowed.has(k)) {
+      throw new Error(`Manifest layer "${layerKey}" has unknown property "${k}"`);
+    }
+  }
+  const pngAbs = resolveManifestPng(manifestDir, rawEntry.path, layerKey);
+  const hasWidth = rawEntry.width !== undefined && rawEntry.width !== null;
+  const hasHeight = rawEntry.height !== undefined && rawEntry.height !== null;
+  if (hasWidth !== hasHeight) {
+    throw new Error(`Manifest layer "${layerKey}" must specify both width and height together`);
+  }
+  let width = null;
+  let height = null;
+  if (hasWidth) {
+    if (!Number.isInteger(rawEntry.width) || rawEntry.width <= 0 ||
+        !Number.isInteger(rawEntry.height) || rawEntry.height <= 0) {
+      throw new Error(`Manifest layer "${layerKey}" width and height must be positive integers`);
+    }
+    width = rawEntry.width;
+    height = rawEntry.height;
+  }
+  let quality = null;
+  if (rawEntry.quality !== undefined && rawEntry.quality !== null) {
+    if (!Number.isInteger(rawEntry.quality) || rawEntry.quality < 1 || rawEntry.quality > 100) {
+      throw new Error(`Manifest layer "${layerKey}" quality must be an integer between 1 and 100`);
+    }
+    quality = rawEntry.quality;
+  }
+  return { pngAbs, width, height, quality };
+}
+
+async function planAssets(dir, depth, manifestArg, engine) {
+  if (!manifestArg) throw new Error('assets requires --from <manifest.json>');
+  const depthPath = dir + '/depth.json';
+  const def = readJson(depthPath);
+  if (def.depth !== depth || def.depthId !== `DEPTH_${depth}`) {
+    throw new Error(`depth.json depth/depthId mismatch for --depth ${depth}`);
+  }
+  const statePath = dir + '/.assets-state';
+  if (read(statePath) !== null) {
+    throw new Error(`Assets already registered for ${def.depthId}. Run undo-assets --depth ${depth} --write first.`);
+  }
+
+  const manifestAbs = resolve(manifestArg);
+  const manifestInfo = lstatSync(manifestAbs);
+  if (manifestInfo.isSymbolicLink() || !manifestInfo.isFile()) {
+    throw new Error(`Manifest must be a regular file: ${manifestArg}`);
+  }
+  const manifest = JSON.parse(readFileSync(manifestAbs, 'utf8'));
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+    throw new Error('Manifest must be a JSON object');
+  }
+  let layers = manifest;
+  if (Object.hasOwn(manifest, 'layers')) {
+    if (manifest.depthId !== undefined && manifest.depthId !== def.depthId) {
+      throw new Error(`Manifest depthId (${manifest.depthId}) does not match ${def.depthId}`);
+    }
+    if (!manifest.layers || typeof manifest.layers !== 'object' || Array.isArray(manifest.layers)) {
+      throw new Error('Manifest "layers" must be a JSON object mapping layer keys to PNG paths');
+    }
+    layers = manifest.layers;
+  }
+  const keys = Object.keys(layers);
+  if (keys.length === 0) throw new Error('Manifest must specify at least one layer entry');
+  const allowedKeys = new Set(DEPTH_MAP_LAYER_KEYS);
+  for (const key of keys) {
+    if (!allowedKeys.has(key)) {
+      throw new Error(`Unknown depth map layer key "${key}". Allowed keys: ${DEPTH_MAP_LAYER_KEYS.join(', ')}`);
+    }
+  }
+
+  const manifestDir = dirname(manifestAbs);
+  const convertedRecord = {};
+  const assetReports = [];
+  for (const key of keys.sort()) {
+    const entry = resolveManifestLayer(manifestDir, layers[key], key);
+    const converted = convertAndValidatePng(entry.pngAbs, key, entry);
+    convertedRecord[key] = {
+      width: converted.width,
+      height: converted.height,
+      url: converted.url,
+    };
+    assetReports.push({
+      key,
+      width: converted.width,
+      height: converted.height,
+      bytes: converted.bytes,
+      sha256: converted.sha256,
+      alphaExact: converted.alphaExact,
+      purplePixels: converted.purplePixels,
+      strongPurplePixels: converted.strongPurplePixels ?? 0,
+      quality: converted.quality ?? null,
+    });
+  }
+
+  const previousContent = read(depthArtPath);
+  const artData = parseDepthArtModule(previousContent);
+  if (Object.hasOwn(artData, def.depthId)) {
+    throw new Error(`${def.depthId} already exists in ${depthArtPath}. Run undo-assets --depth ${depth} --write first.`);
+  }
+  const nextArtData = { ...artData, [def.depthId]: convertedRecord };
+  const nextContent = renderDepthArtModule(nextArtData);
+  const digests = executionDigests(engine);
+  assertDigests(engine, digests);
+
+  const totalBytes = assetReports.reduce((sum, r) => sum + r.bytes, 0);
+  console.log(`[PASS] alpha parity & purple check passed for ${assetReports.length} layer(s) (total=${totalBytes}B)`);
+  for (const r of assetReports) {
+    const modeLabel = r.quality != null ? `q=${r.quality}` : 'lossless';
+    console.log(`  ${r.key}: ${r.width}x${r.height} webp ${modeLabel} (${r.bytes}B, sha256=${r.sha256.slice(0, 12)}, alphaExact=${r.alphaExact}, purple=${r.purplePixels}, strongPurple=${r.strongPurplePixels})`);
+  }
+  console.log('[INFO] textContaminationCheck: skipped (no OCR binary installed; manual visual review required)');
+
+  const statePayload = {
+    depthId: def.depthId,
+    artPath: depthArtPath,
+    previousArtSha256: previousContent === null ? null : sha(previousContent),
+    nextArtSha256: sha(nextContent),
+    addedKeys: Object.keys(convertedRecord).sort(),
+    rulesDigests: digests,
+    assets: assetReports,
+  };
+
+  return [
+    [depthArtPath, nextContent],
+    [statePath, json(statePayload)],
+  ];
+}
+
+async function undoAssets(dir, depth, engine) {
+  const statePath = dir + '/.assets-state';
+  const rawState = read(statePath);
+  if (rawState === null) throw new Error(`No ${statePath} found for depth ${depth}`);
+  const state = JSON.parse(rawState);
+  if (state.artPath !== depthArtPath || state.depthId !== `DEPTH_${depth}`) {
+    throw new Error('Invalid .assets-state record');
+  }
+  const currentContent = read(depthArtPath);
+  if (currentContent === null || sha(currentContent) !== state.nextArtSha256) {
+    throw new Error(`${depthArtPath} changed since assets were registered. Preserve changes and undo manually.`);
+  }
+  const artData = parseDepthArtModule(currentContent);
+  if (!Object.hasOwn(artData, state.depthId)) {
+    throw new Error(`${state.depthId} is missing from ${depthArtPath}`);
+  }
+  const nextArtData = { ...artData };
+  delete nextArtData[state.depthId];
+  const restored = renderDepthArtModule(nextArtData);
+  if (state.previousArtSha256 !== null && sha(restored) !== state.previousArtSha256) {
+    throw new Error('Restored depthMapArtData.ts hash mismatch; aborting undo-assets');
+  }
+  if (state.rulesDigests) {
+    assertDigests(engine, state.rulesDigests);
+  }
+  return [
+    [depthArtPath, restored],
+    [statePath, null],
+  ];
+}
+
 function apply(changes) {
   const originals = changes.map(([path]) => [path, read(path)]);
   const createdDirs = [];
@@ -478,7 +1039,7 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (!['scaffold', 'register', 'check', 'undo'].includes(command)) throw new Error(usage);
+  if (!['scaffold', 'register', 'check', 'assets', 'undo-assets', 'undo'].includes(command)) throw new Error(usage);
   const options = { depth: { type: 'string' }, 'dry-run': { type: 'boolean' } };
   if (command !== 'check') options.write = { type: 'boolean' };
   if (command === 'check') options.json = { type: 'boolean' };
@@ -486,6 +1047,9 @@ async function main() {
     for (const name of ['label', 'slots', 'requires-depth-boss', 'requires-region', 'requires-area']) {
       options[name] = { type: 'string' };
     }
+  }
+  if (command === 'assets') {
+    options.from = { type: 'string' };
   }
   const { values } = parseArgs({ args, options });
   if (values.write && values['dry-run']) throw new Error('Use either --write or --dry-run');
@@ -499,6 +1063,8 @@ async function main() {
     if (command === 'check') return await check(dir, depth, engine, Boolean(values.json));
     const changes = command === 'scaffold' ? scaffold(dir, depth, values, engine)
       : command === 'register' ? await register(dir, depth, engine)
+      : command === 'assets' ? await planAssets(dir, depth, values.from, engine)
+      : command === 'undo-assets' ? await undoAssets(dir, depth, engine)
       : await undo(dir, depth);
     const removeScaffold = changes.some(([path, next]) => path.endsWith('/.scaffold-state') && next === null);
     if (removeScaffold) {

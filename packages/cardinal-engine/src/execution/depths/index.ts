@@ -1,3 +1,4 @@
+import depthCli_depth_2 from './depth-2/depth.json' with { type: 'json' };
 import depthCli_depth_1 from './depth-1/depth.json' with { type: 'json' };
 import { containsEmoji, forbiddenMatches } from '../../text/NarrativeGovernance.js';
 import type {
@@ -172,6 +173,11 @@ export function validateDepthDefinitionShape(raw: unknown): DepthShapeValidation
           errors.push(`${prefix}.regionId must be null or a non-empty string`);
         }
 
+        if (slot.planned !== undefined && typeof slot.planned !== 'boolean') {
+          errors.push(`${prefix}.planned must be a boolean`);
+        } else if (slot.planned === true && slot.regionId === null) {
+          errors.push(`${prefix} cannot set planned: true when regionId is null`);
+        }
         if (slot.unlock !== null && slot.unlock !== undefined) {
           validateUnlockCondition(slot.unlock, `${prefix}.unlock`, errors);
         }
@@ -279,6 +285,7 @@ export function validateRegisteredDepth(raw: unknown): DepthDefinition {
 
 export const NECROMANCE_DEPTH_REGISTRY: Readonly<Record<string, DepthDefinition>> = {
   [depthCli_depth_1.depthId]: validateRegisteredDepth(depthCli_depth_1),
+  [depthCli_depth_2.depthId]: validateRegisteredDepth(depthCli_depth_2),
   // depthCli:entries
 };
 
