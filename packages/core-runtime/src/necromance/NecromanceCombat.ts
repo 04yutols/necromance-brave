@@ -20,7 +20,7 @@ const hasBossBreak = (s: NecromanceSave) => hasNecromanceBossBreak(s.rules.rules
 const isBossOrElite = (b: Battle) => b.definition.rank === 'ELITE' || Boolean(b.storyActor);
 function bossBreakConfig(s: NecromanceSave, b: Battle): BossBreakTuning | undefined {
   if (!hasBossBreak(s)) return undefined;
-  if (s.progression.jobPilot) return { ...openingBalanceBossBreakDefinition.bossBreak, thresholdMaxHpBps: JOB_PILOT_BREAK_THRESHOLD_BPS };
+  if (s.progression.jobPilot || (b.jobTrialEncounter && isBossOrElite(b))) return { ...openingBalanceBossBreakDefinition.bossBreak, thresholdMaxHpBps: JOB_PILOT_BREAK_THRESHOLD_BPS };
   const defId = s.story?.encounters[b.encounterId]?.definitionId;
   const tuning = openingEncounterCombatRules(s, defId);
   if (tuning?.bossBreak) return tuning.bossBreak;

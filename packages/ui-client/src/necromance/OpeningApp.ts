@@ -1,3 +1,5 @@
+import { jobProgressionView } from './JobProgressionView.js';
+import { necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
@@ -456,7 +458,9 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       primaryHtml = `<div class="nb-primary-action-deck${cancel ? ' nc-s4-confirm-actions' : ''}">${cancel}<button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     const hasNewQuest = getNecromanceOpeningRequests(current).some(request => request.status === 'AVAILABLE');
-    root.innerHTML = frame(view.html,
+    const jobPanel = tab === 'home' && atDepartureHub(current) && current.progression.jobs && !current.presentation?.narrative?.cursor
+      ? jobProgressionView(current.progression.jobs, true) : '';
+    root.innerHTML = frame(view.html + jobPanel,
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
         nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`) +
       (view.fullMapHtml ?? '');
@@ -1420,6 +1424,13 @@ root.addEventListener('click', event => {
         void commit(choice.operation);
       }
     }
+    return;
+  }
+  const jobId = target.dataset.jobChange as NecromanceJobId | undefined;
+  if (jobId && necromanceJobIds.includes(jobId)) {
+    void commit({ kind: 'JOB_CHANGE', jobId }).then(ok => {
+      if (ok) root.querySelector<HTMLElement>('[data-job-progress] h2')?.scrollIntoView({ block: 'nearest' });
+    });
     return;
   }
   if (target.hasAttribute('data-district-cancel')) {
