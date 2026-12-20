@@ -10,6 +10,7 @@ import {
   type AdoptedEquipmentIconKind,
   type AdoptedEquipmentIconRarity,
 } from './art/adoptedEquipmentIconData.js';
+import { depth2EquipmentIconData } from './art/depth2EquipmentIconData.js';
 
 export type {
   AdoptedEquipmentIconAsset,
@@ -117,18 +118,24 @@ export function resolveAdoptedEquipmentIconByKey(key: AdoptedEquipmentIconKey): 
 }
 
 export function resolveAdoptedEquipmentIcon(
-  item: Pick<NecromanceEquipmentItem, 'slot' | 'archetype' | 'rarity'>,
+  item: Pick<NecromanceEquipmentItem, 'slot' | 'archetype' | 'rarity'> & { depth?: number },
 ): AdoptedEquipmentIconAsset {
   const kind = equipmentIconKindFor(item.slot, item.archetype);
   const rarity: AdoptedEquipmentIconRarity =
     item.rarity === 'MAGIC' || item.rarity === 'RARE' || item.rarity === 'EPIC' || item.rarity === 'FLOOR_UNIQUE'
       ? item.rarity
       : 'COMMON';
-  return adoptedEquipmentIconData[`${kind}:${rarity}`];
+  const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
+  // Depth 2 has its own rare-and-above icons; common/magic reuse the depth 1 set.
+  if (item.depth === 2) {
+    const depth2 = depth2EquipmentIconData[key];
+    if (depth2) return depth2;
+  }
+  return adoptedEquipmentIconData[key];
 }
 
 export function equipmentIconImg(
-  item: Pick<NecromanceEquipmentItem, 'slot' | 'archetype' | 'rarity'>,
+  item: Pick<NecromanceEquipmentItem, 'slot' | 'archetype' | 'rarity'> & { depth?: number },
   cls = 'nc-s3-equip-icon',
 ): string {
   const asset = resolveAdoptedEquipmentIcon(item);

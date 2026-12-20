@@ -7,6 +7,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
+import {
+  REGION_ART_DIR, REGION_ART_INDEX, readRegisteredRegionArt, regionArtFileSource,
+  regionArtIndexSource, regionArtPath,
+} from './lib/registered-region-art.mjs';
 
 const standalone = resolve(process.argv[1] ?? '.') === fileURLToPath(import.meta.url);
 const root = !standalone && process.env.NB_DEPTH_CLI_ROOT ? resolve(process.env.NB_DEPTH_CLI_ROOT) : fileURLToPath(new URL('../', import.meta.url));
@@ -14,7 +18,6 @@ const engineSource = 'packages/cardinal-engine/src';
 const regions = engineSource + '/execution/regions';
 const indexPath = regions + '/index.ts';
 const editionsPath = regions + '/editions.json';
-const artCatalogPath = 'packages/ui-client/src/necromance/art/registeredRegionArt.json';
 const usage = `Usage: node scripts/create-necromance-region.mjs <command> [options]
   scaffold --id <kebab-id> --name <name> --areas <count> --level-band <entry-cap>
            [--depth <depth>] [--requires-region-clear <region-id>] [--write]
@@ -286,7 +289,7 @@ async function check(dir, engine) {
 
 async function undo(dir, id) {
   const region = readJson(dir + '/region.json');
-  if (Object.hasOwn(readJson(artCatalogPath), region.regionId)) {
+  if (Object.hasOwn(readRegisteredRegionArt(root).catalog, region.regionId)) {
     throw new Error('Run undo-assets before undoing region registration');
   }
   if (readJson(editionsPath).editions.some(edition => edition.regionId === region.regionId)) {
@@ -555,13 +558,44 @@ function webp(manifestPath, file) {
   return { width, height, url: 'data:image/webp;base64,' + data.toString('base64') };
 }
 
-function planAssets(entry, command, from) {
-  const original = read(artCatalogPath);
-  const catalog = JSON.parse(original);
+async function planAssets(entry, command, from) {
+  const { order, catalog } = readRegisteredRegionArt(root);
   const regionId = entry.region.regionId;
+  const artPath = regionArtPath(regionId);
+  const originals = new Map([
+    [artPath, read(artPath)],
+    [REGION_ART_INDEX, read(REGION_ART_INDEX)],
+    [REGISTRY_PATH, read(REGISTRY_PATH)],
+  ]);
+  // Split layout: one JSON per region plus a generated index. The provenance
+  // registry buildInputs follow the same add/remove so checks stay green.
+  const finish = async nextOrder => {
+    const registry = await loadRegistry(root);
+    const buildInputs = registry.buildInputs;
+    for (const path of [REGION_ART_INDEX, ...nextOrder.map(regionArtPath)]) {
+      if (!buildInputs.includes(path)) {
+        const at = buildInputs.findIndex(existing => existing > path);
+        buildInputs.splice(at === -1 ? buildInputs.length : at, 0, path);
+      }
+    }
+    if (!nextOrder.includes(regionId)) {
+      const at = buildInputs.indexOf(artPath);
+      if (at !== -1) buildInputs.splice(at, 1);
+    }
+    const writes = [];
+    if (nextOrder.includes(regionId)) writes.push([artPath, regionArtFileSource(catalog[regionId])]);
+    writes.push([REGION_ART_INDEX, regionArtIndexSource(nextOrder)]);
+    writes.push([REGISTRY_PATH, json(registry)]);
+    return {
+      originals,
+      writes: writes.filter(([path, content]) => originals.get(path) !== content),
+      deletes: nextOrder.includes(regionId) ? [] : [artPath],
+    };
+  };
   if (command === 'undo-assets') {
     if (!Object.hasOwn(catalog, regionId)) throw new Error(`No asset registration for ${regionId}`);
     delete catalog[regionId];
+    return finish(order.filter(id => id !== regionId));
   } else {
     if (!entry.implementedAreaIds.length) throw new Error('Implement at least one area before registering assets');
     const manifestPath = resolve(root, from);
@@ -588,7 +622,7 @@ function planAssets(entry, command, from) {
         throw new Error(`Assets already registered for ${regionId}; undo-assets first`);
       }
       catalog[regionId].route = routeArt(manifest.route);
-      return { original, next: json(catalog) };
+      return finish(order);
     }
     const pin = position(object(manifest.pin, ['x', 'y'], 'pin'), 'pin');
     const territory = object(manifest.territory, ['file', 'x', 'y', 'width'], 'territory');
@@ -632,7 +666,7 @@ function planAssets(entry, command, from) {
       })),
     };
   }
-  return { original, next: json(catalog) };
+  return finish([...order, regionId]);
 }
 
 // Share the two independent builds, visibility checks and atomic manifest
@@ -688,23 +722,27 @@ async function versionRegion(dir, command, values, depthGrowth, verify) {
     }
     if (assetCommand) {
       // Only the UI catalog is staged. The engine snapshot above is the rules input for both states.
-      const plan = planAssets(entry, command, values.from);
+      const plan = await planAssets(entry, command, values.from);
       console.log(values.write ? 'WRITE' : 'DRY RUN');
-      console.log(`  ${command === 'assets' ? 'register' : 'remove'} ${regionId} in ${artCatalogPath}`);
+      console.log(`  ${command === 'assets' ? 'register' : 'remove'} ${regionId} in ${regionArtPath(regionId)}`);
       if (command === 'assets') console.log(`  map and area assets for: ${entry.implementedAreaIds.join(', ')}`);
       if (values.write) {
-        if (read(artCatalogPath) !== plan.original ||
+        if ([...plan.originals].some(([path, contents]) => read(path) !== contents) ||
             stable(paths) !== stable(await filesUnder(root, engineSource, [], ['.ts', '.json'])) ||
             [...inputs].some(([path, contents]) => read(path) !== contents)) {
           throw new Error('Sources changed during verification; retry with the current files');
         }
-        const staged = join(root, regions, '.region-cli-lock', 'region-art.json');
-        writeFileSync(staged, plan.next, { flag: 'wx' });
-        try {
-          renameSync(staged, join(root, artCatalogPath));
-        } finally {
-          rmSync(staged, { force: true });
-        }
+        mkdirSync(join(root, REGION_ART_DIR), { recursive: true });
+        plan.writes.forEach(([path, content], n) => {
+          const staged = join(root, regions, '.region-cli-lock', `region-art-${n}`);
+          writeFileSync(staged, content, { flag: 'wx' });
+          try {
+            renameSync(staged, join(root, path));
+          } finally {
+            rmSync(staged, { force: true });
+          }
+        });
+        for (const path of plan.deletes) rmSync(join(root, path), { force: true });
       }
       return;
     }

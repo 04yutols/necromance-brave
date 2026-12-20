@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { closeSync, mkdtempSync, openSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdtempSync, openSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -82,8 +82,11 @@ test('region version CLI reproduces both Rusted Triumphal Road visibility releas
 
 test('asset registration previews, writes and undoes a route alongside existing art types', () => {
   const temp = mkdtempSync(join(tmpdir(), 'nb-region-art-'));
-  const catalog = resolve('packages/ui-client/src/necromance/art/registeredRegionArt.json');
+  const catalog = resolve('packages/ui-client/src/necromance/art/registeredRegionArt/index.ts');
+  const regionArt = resolve('packages/ui-client/src/necromance/art/registeredRegionArt/NR_RUSTED_TRIUMPHAL_ROAD.json');
+  const registry = resolve('docs/specs/necromance_provenance_registry.json');
   const before = readFileSync(catalog, 'utf8');
+  const registryBefore = readFileSync(registry, 'utf8');
   try {
     const adoptedArt = readFileSync('packages/ui-client/src/necromance/art/adoptedMapArtData.ts', 'utf8');
     const placeholder = adoptedArt.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/)[1];
@@ -125,7 +128,7 @@ test('asset registration previews, writes and undoes a route alongside existing 
     };
     run('assets', ['--from', path]);
     try {
-      const registered = JSON.parse(readFileSync(catalog, 'utf8')).NR_RUSTED_TRIUMPHAL_ROAD;
+      const registered = JSON.parse(readFileSync(regionArt, 'utf8'));
       const url = 'data:image/webp;base64,' + placeholder;
       assert.deepEqual(registered.route, {
         x: 0.5, y: 0.4, width: 0.3, height: 0.2,
@@ -140,12 +143,14 @@ test('asset registration previews, writes and undoes a route alongside existing 
       const routeOnly = join(temp, 'route.json');
       writeFileSync(routeOnly, JSON.stringify({ route: { ...manifest.route, x: 0.48 } }));
       run('assets', ['--from', routeOnly]);
-      assert.deepEqual(JSON.parse(readFileSync(catalog, 'utf8')).NR_RUSTED_TRIUMPHAL_ROAD,
+      assert.deepEqual(JSON.parse(readFileSync(regionArt, 'utf8')),
         { ...registered, route: { ...registered.route, x: 0.48 } });
     } finally {
       run('undo-assets');
     }
     assert.equal(readFileSync(catalog, 'utf8'), before);
+    assert.equal(readFileSync(registry, 'utf8'), registryBefore);
+    assert.equal(existsSync(regionArt), false);
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
