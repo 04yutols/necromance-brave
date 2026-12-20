@@ -70,6 +70,9 @@ export class IndexedDbNecromanceAdapter implements NecromanceSaveAdapter {
   }
 }
 /** Publishes a candidate and its outbox only after the CAS transaction completes. */
+function isDetachedTrial(purpose?: NewNecromanceGame['purpose']) {
+  return purpose === 'TRIAL' || purpose === 'JOB_PILOT' || purpose === 'JOB_PROGRESSION_TRIAL';
+}
 export class NecromanceSaveStore {
   private record?: StoredNecromance;
   private state?: NecromanceSave;
@@ -112,7 +115,7 @@ export class NecromanceSaveStore {
       this.record = record;
       const state = record.current === null ? undefined : decodeNecromanceSave(record.current);
       if (state?.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
-      if (state?.receipts.initial.purpose === 'TRIAL') fail('TRIAL_NOT_NORMAL_SAVE');
+      if (isDetachedTrial(state?.receipts.initial.purpose)) fail('TRIAL_NOT_NORMAL_SAVE');
       this.state = state; this.stopped = false; this.stopReason = null;
       return state ? structuredClone(state) : undefined;
     } catch (error) {
@@ -206,7 +209,7 @@ export class NecromanceSaveStore {
     return backups.flatMap((raw, index) => {
       try {
         const save = decodeNecromanceSave(raw);
-        return (save.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') || save.receipts.initial.purpose === 'TRIAL' ? [] : [{ index, save }];
+        return (save.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') || isDetachedTrial(save.receipts.initial.purpose) ? [] : [{ index, save }];
       } catch {
         return [];
       }
@@ -221,7 +224,7 @@ export class NecromanceSaveStore {
   private async commit(candidate: NecromanceSave, reason?: string) {
     if (this.busy || this.stopped || !this.record) fail('STORE_STOPPED');
     if (candidate.receipts.initial.purpose === 'AUDIT' && this.purpose !== 'AUDIT') fail('AUDIT_NOT_NORMAL_SAVE');
-    if (candidate.receipts.initial.purpose === 'TRIAL') fail('TRIAL_NOT_NORMAL_SAVE');
+    if (isDetachedTrial(candidate.receipts.initial.purpose)) fail('TRIAL_NOT_NORMAL_SAVE');
     // Candidates come from the runtime or have already passed replay on import or restore.
     const raw = strictJson(candidate), previous = this.record;
     const next: StoredNecromance = { current: raw, generation: previous.generation + 1,

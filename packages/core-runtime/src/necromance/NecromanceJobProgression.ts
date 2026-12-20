@@ -1,0 +1,112 @@
+import type { NecromanceStats18 } from '@necromance/cardinal-engine';
+
+export const necromanceJobIds = ['WARRIOR', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'RIFT_KNIGHT', 'GHOST_GENERAL', 'OATH_HERO'] as const;
+export type NecromanceJobId = typeof necromanceJobIds[number];
+type JobStat = 'maxHp' | 'maxSp' | 'patk' | 'matk' | 'pdef' | 'mdef';
+type Bonus = readonly [stars: number, stat: JobStat, bps: number];
+type Job = {
+  label: string;
+  tier: 1 | 2 | 3;
+  prerequisites?: readonly (readonly [NecromanceJobId, number])[];
+  inherited?: readonly Bonus[];
+  current?: Partial<Record<JobStat, number>>;
+};
+export const necromanceJobs: Readonly<Record<NecromanceJobId, Job>> = {
+  WARRIOR: { label: '戦士', tier: 1 },
+  BREAKER_KNIGHT: { label: '破陣騎士', tier: 2, inherited: [[2, 'pdef', 200], [5, 'patk', 200]], current: { patk: 1200, pdef: 600 } },
+  SOUL_MARSHAL: { label: '冥将', tier: 2, inherited: [[2, 'mdef', 200], [5, 'matk', 200]], current: { matk: 1200, mdef: 600 } },
+  RIFT_KNIGHT: { label: '断界騎士', tier: 3, prerequisites: [['BREAKER_KNIGHT', 5]], inherited: [[2, 'maxHp', 300], [5, 'patk', 200]], current: { patk: 1600, pdef: 900 } },
+  GHOST_GENERAL: { label: '幽陣の将', tier: 3, prerequisites: [['SOUL_MARSHAL', 5]], inherited: [[2, 'maxSp', 200], [5, 'mdef', 200]], current: { matk: 1600, mdef: 900 } },
+  OATH_HERO: { label: '冥誓の勇者', tier: 3, prerequisites: [['BREAKER_KNIGHT', 4], ['SOUL_MARSHAL', 4]], inherited: [[2, 'maxHp', 300], [5, 'pdef', 200]], current: { patk: 1000, matk: 1000, pdef: 500, mdef: 500 } },
+};
+export const necromanceJobStatLabels: Record<JobStat, string> = {
+  maxHp: '最大HP', maxSp: '最大SP', patk: '物攻', matk: '魔攻', pdef: '物防', mdef: '魔防',
+};
+const thresholds = { 1: [], 2: [0, 10, 20, 36, 56], 3: [0, 12, 24, 42, 64] } as const;
+export type JobProgression = {
+  current: NecromanceJobId;
+  gate: 1 | 2 | 3;
+  points: Partial<Record<NecromanceJobId, number>>;
+  firstGroups: string[];
+  recentReplay: Partial<Record<NecromanceJobId, string[]>>;
+};
+export const initialJobProgression = (): JobProgression => ({
+  current: 'WARRIOR', gate: 1, points: {}, firstGroups: [], recentReplay: {},
+});
+
+export type JobEncounter = { group: string; band: number; kind: 'NORMAL' | 'BOSS' };
+export type JobEdition = {
+  tier2AfterArea: string;
+  tier3AfterArea?: string;
+  initialFrontierBand: number;
+  /** Ordered milestones; use stable area IDs, not board version IDs. */
+  frontierAfterAreas: readonly { areaId: string; band: number }[];
+  /** Map versioned encounter definitions to a canonical group, including quests and variants. */
+  encounters: Readonly<Record<string, JobEncounter>>;
+};
+// Only bind a newly registered execution edition. Do not add these rules to an existing version.
+const jobEditions: Readonly<Partial<Record<string, JobEdition>>> = {};
+export const necromanceJobEdition = (rulesetVersion: string) => jobEditions[rulesetVersion];
+
+export function jobStars(state: JobProgression, id: NecromanceJobId): number {
+  return thresholds[necromanceJobs[id].tier].filter(n => (state.points[id] ?? 0) >= n).length;
+}
+
+export function jobNextInherited(state: JobProgression, id: NecromanceJobId) {
+  const job = necromanceJobs[id];
+  const next = job.inherited?.find(([stars]) => stars > jobStars(state, id));
+  return next && { stars: next[0], points: thresholds[job.tier][next[0] - 1], stat: next[1], bps: next[2] };
+}
+
+export function canChangeNecromanceJob(state: JobProgression, id: NecromanceJobId): boolean {
+  const job = necromanceJobs[id];
+  return state.gate >= job.tier && (job.prerequisites?.every(([parent, stars]) => jobStars(state, parent) >= stars) ?? true);
+}
+
+/** Call once in the runtime's victory transaction, never from action/UI callbacks. */
+export function grantJobVictory(state: JobProgression, encounter: JobEncounter, frontier: number) {
+  const id = state.current;
+  const tier = necromanceJobs[id].tier;
+  if (tier === 1 || !canChangeNecromanceJob(state, id) || encounter.band < frontier - 1 || encounter.band > frontier) return;
+  const before = state.points[id] ?? 0;
+  const cap = thresholds[tier][4];
+  const first = !state.firstGroups.includes(encounter.group);
+  if (first) state.firstGroups.push(encounter.group);
+  const recent = state.recentReplay[id] ?? [];
+  if (!first && (before >= cap || recent.includes(encounter.group))) return;
+  const after = Math.min(cap, before + (first ? (encounter.kind === 'BOSS' ? 6 : 3) : 1));
+  if (!first) state.recentReplay[id] = [...recent, encounter.group].slice(-2);
+  if (after === before) return;
+  state.points[id] = after;
+  return { jobId: id, group: encounter.group, first, before, after, points: after - before, stars: jobStars(state, id) };
+}
+
+export function jobInheritedBps(state: JobProgression): Partial<Record<JobStat, number>> {
+  const totals: Partial<Record<JobStat, number>> = {};
+  for (const id of necromanceJobIds) {
+    for (const [stars, stat, bps] of necromanceJobs[id].inherited ?? []) {
+      if (jobStars(state, id) >= stars) totals[stat] = (totals[stat] ?? 0) + bps;
+    }
+  }
+  return totals;
+}
+
+/** Both bonuses use the pre-equipment, pre-job base. The inherited sum is rounded only once. */
+export function applyJobStats(stats: NecromanceStats18, base: NecromanceStats18, state: JobProgression): NecromanceStats18 {
+  const inherited = jobInheritedBps(state), current = necromanceJobs[state.current].current ?? {};
+  const next = { ...stats };
+  for (const stat of Object.keys(necromanceJobStatLabels) as JobStat[]) {
+    const bps = inherited[stat] ?? 0;
+    next[stat] += (bps ? Math.max(1, Math.floor(base[stat] * bps / 10000)) : 0)
+      + Math.floor(base[stat] * (current[stat] ?? 0) / 10000);
+  }
+  return next;
+}
+
+export const jobTrialEncounters = {
+  GATE: { group: 'TRIAL_GATE', band: 1, kind: 'BOSS' },
+  A: { group: 'TRIAL_A', band: 1, kind: 'NORMAL' },
+  B: { group: 'TRIAL_B', band: 1, kind: 'NORMAL' },
+  C: { group: 'TRIAL_C', band: 1, kind: 'BOSS' },
+} as const satisfies Record<string, JobEncounter>;
+export type JobTrialEncounterId = keyof typeof jobTrialEncounters;

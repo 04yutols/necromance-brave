@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ネクロマンスブレイブ｜2次職と熟練</title>
+  <style>
+    :root { color-scheme:dark; font:16px/1.5 system-ui,sans-serif; background:#151311; color:#f3ecda; }
+    body { margin:0 auto; padding:1rem max(1rem,env(safe-area-inset-left)); max-width:36rem; }
+    h1 { margin:.25rem 0; font-size:1.65rem; }
+    h2 { margin:0 0 .45rem; font-size:1.2rem; }
+    p { margin:.5rem 0; }
+    section { margin-top:1rem; padding:.85rem; border:1px solid #6d614b; border-radius:.6rem; background:#211d18; }
+    .note, small { color:#d0c3a8; }
+    .duel-overview { display:grid; grid-template-columns:minmax(0,36%) minmax(0,1fr); gap:.65rem; align-items:center; }
+    .job-portrait { margin:0; background:#000; border-radius:.35rem; overflow:hidden; }
+    .job-portrait img { width:100%; height:auto; display:block; }
+    .job-portrait[data-portrait-kind="form"] { outline:1px solid #a16fc4; }
+    .duel-stats { min-width:0; overflow-wrap:anywhere; }
+    .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
+    button { flex:1 1 9em; min-height:44px; padding:.48rem .65rem; font:inherit; color:inherit; background:#362f22; border:1px solid #b39a64; border-radius:.45rem; cursor:pointer; }
+    button:disabled { opacity:.52; cursor:default; }
+    button:focus-visible { outline:2px solid #f3d693; outline-offset:3px; }
+    progress { width:100%; accent-color:#b56f47; }
+    ul { margin:.4rem 0; padding-left:1.3rem; }
+    .status { min-height:1.5em; color:#f2d596; }
+  </style>
+</head>
+<body>
+  <main id="job-pilot"></main>
+  <script type="module" src="/src/necromance/JobProgressionTrialApp.ts"></script>
+</body>
+</html>
