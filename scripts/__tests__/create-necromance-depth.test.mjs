@@ -443,7 +443,7 @@ test('create-necromance-depth check mapLayout detects out-of-bounds pins, overla
   const scratch = mkdtempSync(join(tmpdir(), 'nb-depth-cli-layout-'));
   try {
     const depthPath = join(scratch, 'packages/cardinal-engine/src/execution/depths/depth-2/depth.json');
-    const artPath = join(scratch, 'packages/ui-client/src/necromance/art/registeredRegionArt.json');
+    const artPath = join(scratch, 'packages/ui-client/src/necromance/art/registeredRegionArt/NR_BOTTOMLESS_WELL_TOWN.json');
     const provPath = join(scratch, 'docs/specs/necromance_provenance_registry.json');
     mkdirSync(dirname(depthPath), { recursive: true });
     mkdirSync(dirname(artPath), { recursive: true });
@@ -452,7 +452,6 @@ test('create-necromance-depth check mapLayout detects out-of-bounds pins, overla
     const realDepth2 = resolve('packages/cardinal-engine/src/execution/depths/depth-2/depth.json');
     const original = JSON.parse(readFileSync(realDepth2, 'utf8'));
     writeFileSync(depthPath, JSON.stringify(original, null, 2) + '\n');
-    writeFileSync(artPath, '{}\n');
 
     const env = { NB_DEPTH_CLI_ROOT: scratch };
     const runCheckJson = () => {
@@ -489,13 +488,11 @@ test('create-necromance-depth check mapLayout detects out-of-bounds pins, overla
     assert.equal(entryOut.mapLayout.status, 'FAIL');
     assert.ok(entryOut.mapLayout.details.some(d => d.includes('entry and') && d.includes('too close')));
 
-    // 4. Out-of-bounds territory in registeredRegionArt.json
+    // 4. Out-of-bounds territory in registeredRegionArt/NR_BOTTOMLESS_WELL_TOWN.json
     writeFileSync(depthPath, JSON.stringify(original, null, 2) + '\n');
     writeFileSync(artPath, JSON.stringify({
-      NR_BOTTOMLESS_WELL_TOWN: {
-        pin: { x: 0.22, y: 0.4 },
-        territory: { x: -0.05, y: 0.36, width: 0.49 },
-      },
+      pin: { x: 0.22, y: 0.4 },
+      territory: { x: -0.05, y: 0.36, width: 0.49 },
     }, null, 2) + '\n');
     const terrOut = runCheckJson();
     assert.notEqual(terrOut.res.status, 0);
@@ -618,14 +615,13 @@ test('create-necromance-depth check unlockChain rejects broken slot order, gaps,
   };
 
   try {
-    const artPath = join(scratch, 'packages/ui-client/src/necromance/art/registeredRegionArt.json');
+    const artPath = join(scratch, 'packages/ui-client/src/necromance/art/registeredRegionArt/NR_BOTTOMLESS_WELL_TOWN.json');
     const provPath = join(scratch, 'docs/specs/necromance_provenance_registry.json');
     mkdirSync(dirname(depth1Path), { recursive: true });
     mkdirSync(dirname(depth2Path), { recursive: true });
     mkdirSync(dirname(artPath), { recursive: true });
     mkdirSync(dirname(provPath), { recursive: true });
     copyFileSync(PROVENANCE_PATH, provPath);
-    writeFileSync(artPath, '{}\n');
 
     // 1. Broken slotIndex order
     const badIndex = structuredClone(realDepth2);

@@ -1,6 +1,6 @@
 import { getRegisteredDepth, getRegisteredDepths } from '@necromance/cardinal-engine';
 import type { DepthDefinition, DepthSlotRouteOrigin, DepthUnlockCondition } from '@necromance/cardinal-engine';
-import registeredArt from './art/registeredRegionArt.json' with { type: 'json' };
+import registeredArt from './art/registeredRegionArt/index.js';
 import type { AdoptedBattleEnvAsset } from './art/adoptedBattleEnvData.js';
 
 type PinState = 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin';

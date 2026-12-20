@@ -9,6 +9,7 @@ import { nextMinor, versionDepth } from './create-necromance-region.mjs';
 import { DEFAULT_TRIAL_COUNT, DEFAULT_CONFIRM_COUNT, DEFAULT_SEED_START, PASS_BAND_PRESETS, normalizeBatchSpec } from './lib/measure-boss-batch.mjs';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
+import { readRegisteredRegionArt } from './lib/registered-region-art.mjs';
 
 // NB_DEPTH_CLI_ROOT lets tests run scaffold/register/undo against a scratch
 // copy instead of mutating the real tree (which races the provenance tests
@@ -763,7 +764,7 @@ async function check(dir, depth, engine, asJson) {
   // Pin coordinate consistency check (depth.json is canonical; UI reads only depth.json).
   // Legacy depth-1 region.json files are hashed into published rulesDigests, so their
   // stale map.regionPin values are frozen and reported as info-only; all other regions
-  // and registeredRegionArt.json pin mirrors must strictly match depth.json.
+  // and registeredRegionArt/ pin mirrors must strictly match depth.json.
   const FROZEN_LEGACY_REGION_PINS = new Set([
     'NR_RUSTED_TRIUMPHAL_ROAD',
     'NR_UNCOOLING_FOUNDRY',
@@ -774,8 +775,7 @@ async function check(dir, depth, engine, asJson) {
   const pinEqual = (a, b) => a && b && typeof a.x === 'number' && typeof a.y === 'number'
     && typeof b.x === 'number' && typeof b.y === 'number'
     && Math.abs(a.x - b.x) <= 1e-6 && Math.abs(a.y - b.y) <= 1e-6;
-  const artPath = 'packages/ui-client/src/necromance/art/registeredRegionArt.json';
-  const registeredArt = read(artPath) !== null ? readJson(artPath) : {};
+  const registeredArt = readRegisteredRegionArt(root).catalog;
   let checkedPins = 0;
   for (const entry of depthRegions) {
     const slot = def.map.slots.find(s => s.regionId === entry.region.regionId);
@@ -798,7 +798,7 @@ async function check(dir, depth, engine, asJson) {
     if (artEntry && typeof artEntry === 'object' && 'pin' in artEntry) {
       checkedPins++;
       if (!pinEqual(slot.pin, artEntry.pin)) {
-        pinMismatches.push(`${slot.regionId}: depth.json (${slot.pin.x}, ${slot.pin.y}) vs registeredRegionArt.json (${artEntry.pin?.x}, ${artEntry.pin?.y})`);
+        pinMismatches.push(`${slot.regionId}: depth.json (${slot.pin.x}, ${slot.pin.y}) vs registeredRegionArt/ (${artEntry.pin?.x}, ${artEntry.pin?.y})`);
       }
     }
   }
@@ -881,7 +881,7 @@ async function check(dir, depth, engine, asJson) {
     `thresholds: minPinDistance=${MIN_PIN_DISTANCE}, minEntryPinDistance=${MIN_ENTRY_PIN_DISTANCE}`,
     minPinPair ? `min pin-to-pin distance: ${fmt(minPinDist)} (${minPinPair})` : 'min pin-to-pin distance: n/a (< 2 valid pins)',
     minEntrySlot ? `min entry-to-pin distance: ${fmt(minEntryDist)} (entry <-> ${minEntrySlot})` : 'min entry-to-pin distance: n/a (no entry)',
-    `territories checked in registeredRegionArt.json: ${checkedTerritories}`,
+    `territories checked in registeredRegionArt/: ${checkedTerritories}`,
   ];
   pushCheck('mapLayout', layoutErrors.length === 0 ? 'PASS' : 'FAIL', [...layoutSummary, ...layoutErrors]);
 
