@@ -56,6 +56,7 @@ export * from './world/WorldSaveStore.js';
 
 export * from './combat/CombatPresentationJournal.js';
 export * from './necromance/NecromanceState.js';
+export * from './necromance/NecromanceJobPilot.js';
 export * from './necromance/NecromanceRuntime.js';
 export { OpeningBalanceCandidate, openingBalanceBaseline, type OpeningBalanceDiff } from './necromance/NecromanceOpeningBalanceCandidate.js';
 export * from './necromance/NecromanceSaveCodec.js';

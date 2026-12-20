@@ -1,3 +1,4 @@
+import { JOB_PILOT_BREAK_THRESHOLD_BPS, JOB_PILOT_RESONANCE_BPS } from './NecromanceJobPilot.js';
 import { funeralPressureBps } from '@necromance/cardinal-engine';
 import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalanceCandidateFor } from './NecromanceOpeningBalanceCandidate.js';
 import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
@@ -19,6 +20,7 @@ const hasBossBreak = (s: NecromanceSave) => hasNecromanceBossBreak(s.rules.rules
 const isBossOrElite = (b: Battle) => b.definition.rank === 'ELITE' || Boolean(b.storyActor);
 function bossBreakConfig(s: NecromanceSave, b: Battle): BossBreakTuning | undefined {
   if (!hasBossBreak(s)) return undefined;
+  if (s.progression.jobPilot) return { ...openingBalanceBossBreakDefinition.bossBreak, thresholdMaxHpBps: JOB_PILOT_BREAK_THRESHOLD_BPS };
   const defId = s.story?.encounters[b.encounterId]?.definitionId;
   const tuning = openingEncounterCombatRules(s, defId);
   if (tuning?.bossBreak) return tuning.bossBreak;
@@ -535,7 +537,17 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   if (hasBattleRedesignStage1(s) && target.role === 'ENEMY' && ctrl.enemyIntent && actual > 0) {
     if (bossBreakConfig(s, b) && ctrl.enemyIntent.breakThreshold !== undefined) {
       if (resource.hp > 0 && !ctrl.enemyIntent.broken) {
-        advanceBossBreakGauge(s, c, actor, target, abilityId ?? 'ATTACK', actual);
+        const resonance = s.progression.jobPilot?.current === 'BREAKER_KNIGHT'
+          && actor.role === 'PROTAGONIST' && abilityId === 'NRA_DEMON_STRIKE'
+          && c.operation.kind === 'ACT_FORM' && c.operation.mode === 'ACTIVATE'
+          ? Math.floor(ctrl.enemyIntent.breakThreshold * JOB_PILOT_RESONANCE_BPS / 10000) : 0;
+        const before = ctrl.enemyIntent.breakGauge ?? 0;
+        const threshold = ctrl.enemyIntent.breakThreshold;
+        const bonus = Math.min(resonance, Math.max(0, threshold - before - actual));
+        if (bonus > 0) emit(s, c, 'JOB_PILOT_RESONANCE', {
+          bonus, decisive: before + actual + bonus === threshold,
+        });
+        advanceBossBreakGauge(s, c, actor, target, abilityId ?? 'ATTACK', actual + bonus);
       }
     } else if (isBossOrElite(b)) {
       ctrl.enemyIntent.hitCount = (ctrl.enemyIntent.hitCount ?? 0) + 1;

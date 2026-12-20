@@ -7,9 +7,12 @@ import type { NecromanceCore, NecromanceGrowth, NecromancePolicy, NecromanceOrig
   NecromanceEquipmentItem, NecromanceEquipmentSlot, NecromanceEquipmentArchetype, NecromanceEquippedLoadout, NecromanceUniqueLotteryState, NecromanceLinkAllocation, NecromanceStats18 } from '@necromance/cardinal-engine';
 import { NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
-export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' }
+import type { JobPilotId, JobPilotProgress } from './NecromanceJobPilot.js';
+export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' | 'JOB_PILOT' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
+  | { kind: 'JOB_PILOT_CHANGE'; jobId: JobPilotId }
+  | { kind: 'JOB_PILOT_DUEL' }
   | { kind: 'PREPARE_FIRST_UNDEAD'; individualId: string }
   | { kind: 'SET_OPENING_TACTIC_PRESET'; individualId: string; preset: NecromanceOpeningTacticPreset }
   | { kind: 'SET_UNDEAD_TACTICS'; individualId: string; rows: NecromanceTacticRow[] }
@@ -127,7 +130,7 @@ export interface NecromanceSave {
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
   inventory: { resourcesByOwner: Record<string, Resource>; wallet: { col: number; researchRemnants: number }; weapon: { id: string; depth: number };
     equipment?: { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout; lottery: NecromanceUniqueLotteryState } };
-  progression: { hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; linkAllocation?: NecromanceLinkAllocation; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' | 'STORY_COOPERATION' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout }; regionClears?: Record<string, RegionClearRecord> };
+  progression: { jobPilot?: JobPilotProgress; hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; linkAllocation?: NecromanceLinkAllocation; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' | 'STORY_COOPERATION' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout }; regionClears?: Record<string, RegionClearRecord> };
   expedition: { id: string | null; serial: number; location: 'SAFE' | 'FIELD'; depth: number; registeredSafeDepths: number[]; encounterSerial: number;
     siteId?: OpeningSiteId; visitedSiteIds?: OpeningSiteId[]; registeredSafeSiteIds?: OpeningSiteId[] };
   story?: OpeningStory; knowledge?: OpeningKnowledge; presentation?: { acknowledgedResultIds: string[]; narrative?: NarrativePresentation };
