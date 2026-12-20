@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_BC06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "書庫の判決喰い",
+  "areaId": "BOTTOM_COURT_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOM_COURT_AREA_06-1.0.0",
+  "recommendedLevel": 56,
+  "requires": {
+    "afterAreaClear": "BOTTOM_COURT_AREA_05"
+  },
+  "entryFrom": "bottom_court_area_06_stop_13",
+  "tileId": "bottom_court_area_06_request",
+  "tile": {
+    "label": "判決文の書庫の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "bottom_court_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_BC06_QUEST_ELITE",
+    "label": "書庫の判決喰い",
+    "level": 56,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 385,
+  "brief": "書庫の判決喰いを討伐する。",
+  "objectiveText": "判決文の書庫の裏手で書庫の判決喰いを討伐する。",
+  "completionText": "書庫の判決喰いを討伐した。"
+}

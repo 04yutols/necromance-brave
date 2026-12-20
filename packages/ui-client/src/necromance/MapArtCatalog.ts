@@ -28,9 +28,24 @@ type RegionArt = Readonly<{
 
 const regions: Readonly<Record<string, RegionArt>> = registeredArt;
 const areas = new Map(Object.values(regions).flatMap(region => Object.entries(region.areas)));
+// Reuse existing images without duplicating their data URLs in the asset catalog.
+const temporaryRegions = ['NAME_MARKET_INN', 'INVERTED_CEMETERY', 'BOTTOM_COURT'];
+const funeral = regions.NR_STOPPED_FUNERAL_PROCESSION;
+for (const region of temporaryRegions) {
+  if (regions['NR_' + region]) continue;
+  for (const [source, art] of Object.entries(funeral.areas)) {
+    const area = source.replace('STOPPED_FUNERAL_PROCESSION', region);
+    areas.set(area, { ...art, boss: { ...art.boss, key: 'ENC_' + area + '_BOSS' }, background: { ...art.background, key: area } });
+  }
+}
 const bossArt = new Map([...areas.values()].map(area => [area.boss.key, area.boss]));
 
 const depthBackgrounds = new Map<string, AdoptedBattleEnvAsset>();
+if (funeral.depthBoss && !regions.NR_BOTTOM_COURT) {
+  const key = 'ENC_BC_DEPTH_2_JUDGE';
+  bossArt.set(key, { ...funeral.depthBoss.boss, key });
+  depthBackgrounds.set(key, { ...funeral.depthBoss.background, key });
+}
 const skillIcons = new Map<string, string>();
 for (const region of Object.values(regions)) {
   if (region.depthBoss) {
@@ -74,6 +89,7 @@ export function areaSceneryArt(areaId: string): string | undefined {
 }
 
 export function regionEmblemArt(regionId: string): string | undefined {
+  if (!regions[regionId] && temporaryRegions.includes(regionId.slice(3))) return funeral.emblem;
   const emblems: Readonly<Partial<Record<string, string>>> = adoptedRegionEmblemData;
   return registeredRegionArt(regionId)?.emblem ?? emblems[regionId] ??
     depthMaps.flatMap(map => map.slots).find(slot => slot.id === regionId)?.preview?.emblem;
@@ -150,9 +166,9 @@ const depthUiOverlays: Readonly<Partial<Record<number, DepthUiOverlay>>> = {
     territories: [{ id: town, url: basin.territory, x: .26, y: .36, width: .49 }],
     paths: [
       { to: town, url: basin.route, x: .471, y: .28, width: .17, height: .33, angle: 50 },
-      { to: 'd2-2', url: basin.route, x: .51, y: .41, width: .13, height: .49, angle: -78, faint: true },
-      { to: 'd2-3', url: basin.route, x: .5, y: .57, width: .13, height: .54, angle: 66, faint: true },
-      { to: 'd2-4', url: basin.route, x: .5, y: .77, width: .13, height: .53, angle: -70, faint: true },
+      { to: 'NR_NAME_MARKET_INN', url: basin.route, x: .51, y: .41, width: .13, height: .49, angle: -78, faint: true },
+      { to: 'NR_INVERTED_CEMETERY', url: basin.route, x: .5, y: .57, width: .13, height: .54, angle: 66, faint: true },
+      { to: 'NR_BOTTOM_COURT', url: basin.route, x: .5, y: .77, width: .13, height: .53, angle: -70, faint: true },
     ],
   },
 };

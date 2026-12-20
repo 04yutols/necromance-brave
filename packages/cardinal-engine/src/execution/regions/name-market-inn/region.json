@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_NAME_MARKET_INN",
+  "label": "名を売る宿場",
+  "depth": 2,
+  "definitionVersion": "NB-REGION-NAME_MARKET_INN-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_BOTTOMLESS_WELL_TOWN"
+  },
+  "clearAreaId": "NAME_MARKET_INN_AREA_07",
+  "levelBand": {
+    "entryLevel": 36,
+    "levelCap": 43
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "NAME_MARKET_INN_AREA_01",
+      "label": "札の門前",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 36,
+      "targetLevel": 37,
+      "xpBudget": 3600,
+      "equipmentMaxPlusBonus": 3
+    },
+    {
+      "areaId": "NAME_MARKET_INN_AREA_02",
+      "label": "帳面の宿通り",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "NAME_MARKET_INN_AREA_01",
+      "entryLevel": 37,
+      "targetLevel": 38,
+      "xpBudget": 3700,
+      "equipmentMaxPlusBonus": 3
+    },
+    {
+      "areaId": "NAME_MARKET_INN_AREA_03",
+      "label": "記憶の質屋",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "NAME_MARKET_INN_AREA_02",
+      "entryLevel": 38,
+      "targetLevel": 39,
+      "xpBudget": 3800,
+      "equipmentMaxPlusBonus": 3
+    },
+    {
+      "areaId": "NAME_MARKET_INN_AREA_04",
+      "label": "名なしの路地",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "NAME_MARKET_INN_AREA_03",
+      "entryLevel": 39,
+      "targetLevel": 40,
+      "xpBudget": 3900,
+      "equipmentMaxPlusBonus": 4
+    },
+    {
+      "areaId": "NAME_MARKET_INN_AREA_05",
+      "label": "鍵の倉庫",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "NAME_MARKET_INN_AREA_04",
+      "entryLevel": 40,
+      "targetLevel": 41,
+      "xpBudget": 4000,
+      "equipmentMaxPlusBonus": 4
+    },
+    {
+      "areaId": "NAME_MARKET_INN_AREA_06",
+      "label": "帰らぬ客の厩",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "NAME_MARKET_INN_AREA_05",
+      "entryLevel": 41,
+      "targetLevel": 42,
+      "xpBudget": 4100,
+      "equipmentMaxPlusBonus": 4
+    },
+    {
+      "areaId": "NAME_MARKET_INN_AREA_07",
+      "label": "すべての名の宿",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "NAME_MARKET_INN_AREA_06",
+      "entryLevel": 42,
+      "targetLevel": 43,
+      "xpBudget": 4200,
+      "equipmentMaxPlusBonus": 4
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "NAME_MARKET_INN_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "NAME_MARKET_INN_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "NAME_MARKET_INN_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "NAME_MARKET_INN_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "NAME_MARKET_INN_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "NAME_MARKET_INN_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "NAME_MARKET_INN_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "NAME_MARKET_INN_AREA_01",
+        "to": "NAME_MARKET_INN_AREA_02"
+      },
+      {
+        "from": "NAME_MARKET_INN_AREA_02",
+        "to": "NAME_MARKET_INN_AREA_03"
+      },
+      {
+        "from": "NAME_MARKET_INN_AREA_03",
+        "to": "NAME_MARKET_INN_AREA_04"
+      },
+      {
+        "from": "NAME_MARKET_INN_AREA_04",
+        "to": "NAME_MARKET_INN_AREA_05"
+      },
+      {
+        "from": "NAME_MARKET_INN_AREA_05",
+        "to": "NAME_MARKET_INN_AREA_06"
+      },
+      {
+        "from": "NAME_MARKET_INN_AREA_06",
+        "to": "NAME_MARKET_INN_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "帳面から消えた名が、下向きの墓標に並ぶ。"
+}

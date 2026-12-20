@@ -496,11 +496,11 @@ test('depth map pins and names fit both mobile sizes', async ({ page }) => {
   await expect(board.locator('[data-map-entrance]')).toHaveCount(1);
   await expect(board.locator('[data-map-route]')).toHaveCount(4);
   await expect(board.locator('[data-map-territory]')).toHaveCount(1);
-  await expect(board.locator('[data-map-layer="mist"]')).toHaveCount(3);
-  await expect(board.getByText('未踏の地', { exact: true })).toHaveCount(3);
+  await expect(board.locator('[data-map-layer="mist"]')).toHaveCount(0);
+  await expect(board.getByText('未踏の地', { exact: true })).toHaveCount(0);
   await expect(board.locator('[data-current-region]')).toHaveText('底なしの井戸町');
-  await expect(page.getByRole('button', { name: '町へはまだ入れない' })).toBeDisabled();
-  await expect(page.locator('.nc-map-emblem')).toBeVisible();
+  await expect(page.getByRole('button', { name: '地域詳細へ' })).toBeEnabled();
+  await expect(page.getByRole('heading', { name: '底なしの井戸町' })).toBeVisible();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
     await board.evaluate(async node => Promise.all([...node.querySelectorAll('img')].map(img => img.decode())));

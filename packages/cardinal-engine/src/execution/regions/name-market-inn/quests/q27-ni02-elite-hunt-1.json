@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_NI02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "帳面破りの鎧",
+  "areaId": "NAME_MARKET_INN_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-NAME_MARKET_INN_AREA_02-1.0.0",
+  "recommendedLevel": 38,
+  "requires": {
+    "afterAreaClear": "NAME_MARKET_INN_AREA_01"
+  },
+  "entryFrom": "name_market_inn_area_02_stop_05",
+  "tileId": "name_market_inn_area_02_request",
+  "tile": {
+    "label": "帳面の宿通りの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "name_market_inn_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_NI02_QUEST_ELITE",
+    "label": "帳面破りの鎧",
+    "level": 38,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 259,
+  "brief": "帳面破りの鎧を討伐する。",
+  "objectiveText": "帳面の宿通りの裏手で帳面破りの鎧を討伐する。",
+  "completionText": "帳面破りの鎧を討伐した。"
+}

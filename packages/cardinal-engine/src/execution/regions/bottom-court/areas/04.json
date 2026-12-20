@@ -1,0 +1,466 @@
+{
+  "areaId": "BOTTOM_COURT_AREA_04",
+  "label": "被告の控え室",
+  "depth": 2,
+  "boardVersion": "NB-AREA-BOARD-BOTTOM_COURT_AREA_04-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "bottom_court_area_04_entry",
+  "exitTileId": "bottom_court_area_04_exit",
+  "bossTileId": "bottom_court_area_04_boss",
+  "tiles": [
+    {
+      "id": "bottom_court_area_04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "bottom_court_area_04_stop_01"
+      ]
+    },
+    {
+      "id": "bottom_court_area_04_stop_01",
+      "label": "証言の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "bottom_court_area_04_stop_02",
+        "bottom_court_area_04_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "被告の控え室に、拾わなかった者の証言が積まれている。"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_02",
+      "label": "証言の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "bottom_court_area_04_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "証言のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_03",
+      "label": "証言の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "bottom_court_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_04",
+      "label": "証言を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "bottom_court_area_04_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BC04_ARMOR"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_05",
+      "label": "証言の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "bottom_court_area_04_stop_06",
+        "bottom_court_area_04_stop_10",
+        "bottom_court_area_04_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裁かれ続ける亡霊の足跡が残る。"
+      },
+      "grantsClue": "BC04_BALLISTA_MARK"
+    },
+    {
+      "id": "bottom_court_area_04_stop_06",
+      "label": "証言を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "bottom_court_area_04_stop_07",
+        "bottom_court_area_04_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BC04_SKELETON"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_07",
+      "label": "証言の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "bottom_court_area_04_stop_08"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_08",
+      "label": "証言の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "bottom_court_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_09",
+      "label": "証言の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "bottom_court_area_04_stop_14"
+      ],
+      "grantsClue": "BC04_CATAPULT_PLATE",
+      "event": {
+        "kind": "RECORD",
+        "label": "裁かれ続ける亡霊の足跡が残る。"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_10",
+      "label": "証言を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "bottom_court_area_04_stop_12",
+        "bottom_court_area_04_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BC04_SHELL"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_11",
+      "label": "証言の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "bottom_court_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_12",
+      "label": "証言の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "bottom_court_area_04_stop_13",
+        "bottom_court_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "証言の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_13",
+      "label": "証言を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "bottom_court_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BC04_ARMOR"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_stop_14",
+      "label": "証言の路地",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "bottom_court_area_04_boss",
+        "bottom_court_area_04_exit"
+      ],
+      "grantsClue": "BC04_SAPPER_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "証言のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_boss",
+      "label": "裁かれ続ける亡霊",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "bottom_court_area_04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BOTTOM_COURT_AREA_04_BOSS"
+      }
+    },
+    {
+      "id": "bottom_court_area_04_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_BC04_ARMOR",
+      "label": "証言を守る鎧",
+      "level": 53,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BC04_SKELETON",
+      "label": "証言を守る骸骨",
+      "level": 53,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BC04_SHELL",
+      "label": "証言を守る甲殻",
+      "level": 53,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BOTTOM_COURT_AREA_04_BOSS",
+      "label": "裁かれ続ける亡霊",
+      "level": 54,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "判決の一撃",
+        "hpBps": 704000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_BOTTOM_COURT_AREA_04_BOSS",
+    "name": "裁かれ続ける亡霊",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "判決の一撃"
+    }
+  },
+  "texts": {
+    "description": "被告の控え室に、拾わなかった者の証言が積まれている。",
+    "bossCleared": "裁かれ続ける亡霊が退き、道が開いた。",
+    "tileEvents": {
+      "bottom_court_area_04_stop_01": "被告の控え室に、拾わなかった者の証言が積まれている。",
+      "bottom_court_area_04_stop_02": "証言のそばに誰かが座っていた跡がある。",
+      "bottom_court_area_04_stop_03": "包みから物資を回収した。",
+      "bottom_court_area_04_stop_05": "裁かれ続ける亡霊の足跡が残る。",
+      "bottom_court_area_04_stop_07": "包みから物資を回収した。",
+      "bottom_court_area_04_stop_08": "物陰で傷を手当てした。",
+      "bottom_court_area_04_stop_09": "裁かれ続ける亡霊の足跡が残る。",
+      "bottom_court_area_04_stop_11": "包みから物資を回収した。",
+      "bottom_court_area_04_stop_12": "証言の数と、帳面の印が一つ合わない。",
+      "bottom_court_area_04_stop_14": "証言のそばに誰かが座っていた跡がある。"
+    }
+  },
+  "growth": {
+    "routeId": "P2_BOTTOM_COURT_AREA_04",
+    "rewards": {
+      "ENC_BC04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 530,
+        "repeat": 530
+      },
+      "ENC_BC04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 432,
+        "repeat": 432
+      },
+      "ENC_BC04_SHELL": {
+        "kind": "ROUTE",
+        "first": 432,
+        "repeat": 432
+      },
+      "ENC_BOTTOM_COURT_AREA_04_BOSS": {
+        "kind": "BOSS",
+        "first": 922,
+        "repeat": 649
+      }
+    },
+    "runs": [
+      [
+        "ENC_BC04_ARMOR"
+      ],
+      [
+        "ENC_BC04_ARMOR",
+        "ENC_BC04_SKELETON"
+      ],
+      [
+        "ENC_BC04_ARMOR",
+        "ENC_BC04_SHELL"
+      ],
+      [
+        "ENC_BC04_ARMOR",
+        "ENC_BC04_SKELETON"
+      ],
+      [
+        "ENC_BC04_ARMOR",
+        "ENC_BC04_SHELL",
+        "ENC_BOTTOM_COURT_AREA_04_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "BC04_BALLISTA_MARK": "証言の跡",
+    "BC04_CATAPULT_PLATE": "証言の通路",
+    "BC04_SAPPER_TAG": "証言の路地"
+  },
+  "supplies": [
+    {
+      "tileId": "bottom_court_area_04_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "bottom_court_area_04_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "bottom_court_area_04_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_IC01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "倒れた墓標",
+  "areaId": "INVERTED_CEMETERY_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_01-1.0.0",
+  "recommendedLevel": 44,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "inverted_cemetery_area_01_stop_03",
+  "tileId": "inverted_cemetery_area_01_request",
+  "tile": {
+    "label": "逆さ墓標の入口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "inverted_cemetery_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "inverted_cemetery_area_01_request_cache",
+  "treasureTile": {
+    "label": "倒れた墓標",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "inverted_cemetery_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "逆さ墓標の入口の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "倒れた墓標を回収した。"
+  },
+  "rewardXp": 301,
+  "brief": "倒れた墓標を回収する。",
+  "objectiveText": "逆さ墓標の入口の裏手で倒れた墓標を回収する。",
+  "completionText": "倒れた墓標を回収した。"
+}

@@ -59,6 +59,24 @@ const heroSkillsLv10To13 = [
   action('NRA_TRIUMPH_ORDER', 'NECROMANCY', 'SUPPORT', 16, 18, 15000, 'DEPLOYED_UNDEAD'),
 ];
 
+const depthTwoSpecies = [
+  { ...species[5], id: 'NRS_WELL_LORD' },
+  { ...species[2], id: 'NRS_INN_MASTER' },
+  { ...species[4], id: 'NRS_GRAVEDIGGER' },
+  { ...species[5], id: 'NRS_COURT_JUDGE' },
+  { ...species[1], id: 'NRS_BOTTOM_JUDGE' },
+];
+const depthTwoSkills = [
+  action('NRA_ECHO_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 17500),
+  action('NRA_HAUL_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 17000, 'DEPLOYED_UNDEAD'),
+  action('NRA_NAME_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 19500),
+  action('NRA_NAME_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 18000, 'DEPLOYED_UNDEAD'),
+  action('NRA_GRAVE_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 21500),
+  action('NRA_BURIAL_GUARD', 'HERO', 'GUARD', 16, 18, 8500, 'ALLY'),
+  action('NRA_VERDICT_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 23500),
+  action('NRA_ALL_NAMES_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 20000, 'DEPLOYED_UNDEAD'),
+];
+
 const funeralSkills = [
   action('NRA_FUNERAL_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 16000, 'DEPLOYED_UNDEAD'),
   action('NRA_EMBER_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 15500),
@@ -90,6 +108,9 @@ const derive = (level: number, gains: GrowthStats): NecromanceStats => {
 };
 
 export class NecromanceRules {
+  static depthTwo() {
+    return structuredClone({ species: depthTwoSpecies, abilities: depthTwoSkills, equipmentBaseBps: 12500 });
+  }
   static readonly version = NECROMANCE_FOUNDATION_VERSION;
   static snapshot(includeHeroSkillsLv10To13 = false, includeHeroSkillsLv17To20 = false, includeFuneral = false) {
     return structuredClone({
@@ -102,13 +123,13 @@ export class NecromanceRules {
     });
   }
   static species(id: string) {
-    const found = species.find(s => s.id === id);
+    const found = species.find(s => s.id === id) ?? depthTwoSpecies.find(s => s.id === id);
     if (!found) necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species has no explicit ecological eligibility');
     const skeleton = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === found.skeleton)!;
     return { ...structuredClone(found), skeletonDefinition: structuredClone(skeleton) };
   }
   static ability(id: string): NecromanceAbility {
-    const found = abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? funeralSkills.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
+    const found = depthTwoSkills.find(a => a.id === id) ?? abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? funeralSkills.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
     if (!found) necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Unknown foundation ability');
     return structuredClone(found);
   }

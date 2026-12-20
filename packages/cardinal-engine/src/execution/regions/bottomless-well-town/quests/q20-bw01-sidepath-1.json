@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BW01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "流れ着いた供物",
+  "areaId": "BOTTOMLESS_WELL_TOWN_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-BOTTOMLESS_WELL_TOWN_AREA_01-1.0.0",
+  "recommendedLevel": 30,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "bottomless_well_town_area_01_stop_03",
+  "tileId": "bottomless_well_town_area_01_request",
+  "tile": {
+    "label": "井戸端の市の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bottomless_well_town_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "bottomless_well_town_area_01_request_cache",
+  "treasureTile": {
+    "label": "流れ着いた供物",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bottomless_well_town_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "井戸端の市の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "流れ着いた供物を回収した。"
+  },
+  "rewardXp": 203,
+  "brief": "流れ着いた供物を回収する。",
+  "objectiveText": "井戸端の市の裏手で流れ着いた供物を回収する。",
+  "completionText": "流れ着いた供物を回収した。"
+}

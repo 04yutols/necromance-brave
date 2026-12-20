@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_IC03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "還らない土",
+  "areaId": "INVERTED_CEMETERY_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_03-1.0.0",
+  "recommendedLevel": 46,
+  "requires": {
+    "afterAreaClear": "INVERTED_CEMETERY_AREA_02"
+  },
+  "entryFrom": "inverted_cemetery_area_03_stop_03",
+  "tileId": "inverted_cemetery_area_03_request",
+  "tile": {
+    "label": "土の選別場の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "inverted_cemetery_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "inverted_cemetery_area_03_request_cache",
+  "treasureTile": {
+    "label": "還らない土",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "inverted_cemetery_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "土の選別場の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "還らない土を回収した。"
+  },
+  "rewardXp": 315,
+  "brief": "還らない土を回収する。",
+  "objectiveText": "土の選別場の裏手で還らない土を回収する。",
+  "completionText": "還らない土を回収した。"
+}

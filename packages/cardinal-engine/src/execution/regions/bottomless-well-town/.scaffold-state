@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/region.json": "492ba656febe3e46f55fa451a8f673cbd78c34ac48a50880d0a1209b4ba91c5f",
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/areas/01.draft": "b64afd3a4ba63a7c4052ef3ee0537da33a57fa62898aeeaa4d3bf5bbb8f78ef4",
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/areas/02.draft": "02312ec50d6c5470403e84531889a742a68e2da0e6f5c9d03610c3845faba77b",
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/areas/03.draft": "0e98cb1511e7303fa202b64da876a50b50eaebc4b513423001b768bea0b34acc",
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/areas/04.draft": "29c1b6ba5601fad39b8328b5223c6fd94dcf2ce57afcc8cdebd0777ffc09e7eb",
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/areas/05.draft": "00b9cb47e86d15f3f613320be9429f13ec9113193599adff8d8eeca7900e6c12",
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/areas/06.draft": "57c063811abbf157c49a67a25dc18fcfc176073ce6d8fd5f309634eb0ec236d1",
+  "packages/cardinal-engine/src/execution/regions/bottomless-well-town/areas/07.draft": "987365612353987da4e206d9e5bda4e0b28383f1d8d0ee9ca4522d19d1ac158a"
+}

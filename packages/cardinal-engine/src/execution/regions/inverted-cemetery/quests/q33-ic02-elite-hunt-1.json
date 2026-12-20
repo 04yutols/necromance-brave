@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_IC02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "棺担ぎの鎧",
+  "areaId": "INVERTED_CEMETERY_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_02-1.0.0",
+  "recommendedLevel": 45,
+  "requires": {
+    "afterAreaClear": "INVERTED_CEMETERY_AREA_01"
+  },
+  "entryFrom": "inverted_cemetery_area_02_stop_05",
+  "tileId": "inverted_cemetery_area_02_request",
+  "tile": {
+    "label": "根の埋葬路の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "inverted_cemetery_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_IC02_QUEST_ELITE",
+    "label": "棺担ぎの鎧",
+    "level": 45,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 400,
+    "repeat": 0
+  },
+  "rewardXp": 308,
+  "brief": "棺担ぎの鎧を討伐する。",
+  "objectiveText": "根の埋葬路の裏手で棺担ぎの鎧を討伐する。",
+  "completionText": "棺担ぎの鎧を討伐した。"
+}

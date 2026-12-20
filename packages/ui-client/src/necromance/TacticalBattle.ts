@@ -1,4 +1,5 @@
-import { funeralPressureBps } from '@necromance/cardinal-engine';
+import { depthTwoSkills } from './DisplayBattle.js';
+import { funeralPressureBps, pressureLabel } from '@necromance/cardinal-engine';
 import { hasNecromanceOpeningPreparation } from '@necromance/cardinal-engine';
 import { adoptedSkillIconImg } from './SkillIconCatalog.js';
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
@@ -19,7 +20,7 @@ import type { ActionCardItem, ActionCardKind } from './components/index.js';
 
 const formTuning = Rules.snapshot().tuning.form;
 const presentation = NecromanceAuthoring.resources().abilities;
-const abilityPresentation = [...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20, ...presentation.funeralSkills];
+const abilityPresentation = [...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20, ...presentation.funeralSkills, ...depthTwoSkills];
 const labels = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.name]));
 const descriptions = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.description]));
 export const abilityName = (id: string) => labels.get(id) ?? id;
@@ -448,7 +449,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const deckCards: ActionCardItem[] = skillIds.map(id => {
     const a = Rules.ability(id);
     const possible = targets(hero, id);
-    const partyOrder = id === 'NRA_FUNERAL_ORDER';
+    const partyOrder = ['NRA_FUNERAL_ORDER', 'NRA_HAUL_ORDER', 'NRA_NAME_ORDER', 'NRA_ALL_NAMES_ORDER'].includes(id);
     const chooseTarget = !partyOrder && automatic && possible.length > 1;
     const targetKey = 'battleTarget-' + id;
     const guardTarget = a.effect === 'GUARD' && possible.some(([candidate]) => candidate === liveIntent?.targetId)
@@ -633,7 +634,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     </button>`;
   }).join('')}</div>` : '';
   const sheetTitle = field === 'skills'
-    ? (skillTargetStep ? (skillId === 'NRA_FUNERAL_ORDER' ? '号令を確認' : '対象を選択') : 'スキル')
+    ? (skillTargetStep ? (['NRA_FUNERAL_ORDER', 'NRA_HAUL_ORDER', 'NRA_NAME_ORDER', 'NRA_ALL_NAMES_ORDER'].includes(skillId ?? '') ? '号令を確認' : '対象を選択') : 'スキル')
     : field === 'status' ? 'ユニット詳細' : tabs.find(([id]) => id === field)![1];
   const sheetMeta = field === 'skills'
     ? (skillTargetStep ? skillCost : `SP ${heroResource.sp} / ${protagonist.stats.maxSp}`)
@@ -713,7 +714,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const shell = necromanceOpeningShellState(save);
   const pressure = funeralPressureBps(save.rules.rulesetVersion, encounter?.definitionId, enemy.opportunitySeq + (intent ? 1 : 0));
   const enemyRule = battle.phase === 'SETTLED' ? '' : pressure !== undefined
-    ? `弔いの圧 · 長引くほど大技が強まる（+${pressure / 100}%）`
+    ? `${pressureLabel(encounter?.definitionId)} · 長引くほど大技が強まる（+${pressure / 100}%）`
     : shell
     ? shell.open ? '殻が開いた。今が攻め時。' : '殻が閉じている。強撃の構えで開く。'
     : hasBossBreakUi && isBellTowerMidbossEncounterId(encounter?.definitionId ?? '')

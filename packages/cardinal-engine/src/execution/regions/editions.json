@@ -407,6 +407,457 @@
           "bossHpBps": 710000
         }
       }
+    },
+    {
+      "regionId": "NR_BOTTOMLESS_WELL_TOWN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.25.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.42.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.46.0",
+        "equipment": "NB-EQUIPMENT-1.35.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.41.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.45.0",
+        "equipment": "NB-EQUIPMENT-1.34.0"
+      },
+      "depthGrowth": {
+        "depth": 2,
+        "levelCap": 57,
+        "equipmentSet": "NRE_DEPTH_2",
+        "skills": [
+          {
+            "level": 32,
+            "abilityId": "NRA_ECHO_WEDGE"
+          },
+          {
+            "level": 35,
+            "abilityId": "NRA_HAUL_ORDER"
+          },
+          {
+            "level": 39,
+            "abilityId": "NRA_NAME_WEDGE"
+          },
+          {
+            "level": 42,
+            "abilityId": "NRA_NAME_ORDER"
+          },
+          {
+            "level": 46,
+            "abilityId": "NRA_GRAVE_WEDGE"
+          },
+          {
+            "level": 49,
+            "abilityId": "NRA_BURIAL_GUARD"
+          },
+          {
+            "level": 53,
+            "abilityId": "NRA_VERDICT_WEDGE"
+          },
+          {
+            "level": 56,
+            "abilityId": "NRA_ALL_NAMES_ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_BOTTOMLESS_WELL_TOWN",
+      "areaIds": [
+        "BOTTOMLESS_WELL_TOWN_AREA_01",
+        "BOTTOMLESS_WELL_TOWN_AREA_02",
+        "BOTTOMLESS_WELL_TOWN_AREA_03",
+        "BOTTOMLESS_WELL_TOWN_AREA_04",
+        "BOTTOMLESS_WELL_TOWN_AREA_05",
+        "BOTTOMLESS_WELL_TOWN_AREA_06",
+        "BOTTOMLESS_WELL_TOWN_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.26.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.43.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.47.0",
+        "equipment": "NB-EQUIPMENT-1.36.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.42.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.46.0",
+        "equipment": "NB-EQUIPMENT-1.35.0"
+      }
+    },
+    {
+      "regionId": "NR_BOTTOMLESS_WELL_TOWN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.27.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.44.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.48.0",
+        "equipment": "NB-EQUIPMENT-1.37.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.43.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.47.0",
+        "equipment": "NB-EQUIPMENT-1.36.0"
+      },
+      "questIds": [
+        "NBQ_BW01_SIDEPATH_1",
+        "NBQ_BW02_ELITE_HUNT_1",
+        "NBQ_BW03_SIDEPATH_1",
+        "NBQ_BW04_ELITE_HUNT_1",
+        "NBQ_BW05_SIDEPATH_1",
+        "NBQ_BW06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_NAME_MARKET_INN",
+      "areaIds": [
+        "NAME_MARKET_INN_AREA_01",
+        "NAME_MARKET_INN_AREA_02",
+        "NAME_MARKET_INN_AREA_03",
+        "NAME_MARKET_INN_AREA_04",
+        "NAME_MARKET_INN_AREA_05",
+        "NAME_MARKET_INN_AREA_06",
+        "NAME_MARKET_INN_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.28.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.45.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.49.0",
+        "equipment": "NB-EQUIPMENT-1.38.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.44.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.48.0",
+        "equipment": "NB-EQUIPMENT-1.37.0"
+      }
+    },
+    {
+      "regionId": "NR_NAME_MARKET_INN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.29.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.46.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.50.0",
+        "equipment": "NB-EQUIPMENT-1.39.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.45.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.49.0",
+        "equipment": "NB-EQUIPMENT-1.38.0"
+      },
+      "questIds": [
+        "NBQ_NI01_SIDEPATH_1",
+        "NBQ_NI02_ELITE_HUNT_1",
+        "NBQ_NI03_SIDEPATH_1",
+        "NBQ_NI04_ELITE_HUNT_1",
+        "NBQ_NI05_SIDEPATH_1",
+        "NBQ_NI06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_INVERTED_CEMETERY",
+      "areaIds": [
+        "INVERTED_CEMETERY_AREA_01",
+        "INVERTED_CEMETERY_AREA_02",
+        "INVERTED_CEMETERY_AREA_03",
+        "INVERTED_CEMETERY_AREA_04",
+        "INVERTED_CEMETERY_AREA_05",
+        "INVERTED_CEMETERY_AREA_06",
+        "INVERTED_CEMETERY_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.30.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.47.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.51.0",
+        "equipment": "NB-EQUIPMENT-1.40.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.46.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.50.0",
+        "equipment": "NB-EQUIPMENT-1.39.0"
+      }
+    },
+    {
+      "regionId": "NR_INVERTED_CEMETERY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.31.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.48.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.52.0",
+        "equipment": "NB-EQUIPMENT-1.41.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.47.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.51.0",
+        "equipment": "NB-EQUIPMENT-1.40.0"
+      },
+      "questIds": [
+        "NBQ_IC01_SIDEPATH_1",
+        "NBQ_IC02_ELITE_HUNT_1",
+        "NBQ_IC03_SIDEPATH_1",
+        "NBQ_IC04_ELITE_HUNT_1",
+        "NBQ_IC05_SIDEPATH_1",
+        "NBQ_IC06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_BOTTOM_COURT",
+      "areaIds": [
+        "BOTTOM_COURT_AREA_01",
+        "BOTTOM_COURT_AREA_02",
+        "BOTTOM_COURT_AREA_03",
+        "BOTTOM_COURT_AREA_04",
+        "BOTTOM_COURT_AREA_05",
+        "BOTTOM_COURT_AREA_06",
+        "BOTTOM_COURT_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.32.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.49.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.53.0",
+        "equipment": "NB-EQUIPMENT-1.42.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.48.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.52.0",
+        "equipment": "NB-EQUIPMENT-1.41.0"
+      }
+    },
+    {
+      "regionId": "NR_BOTTOM_COURT",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.33.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.50.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.54.0",
+        "equipment": "NB-EQUIPMENT-1.43.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.49.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.53.0",
+        "equipment": "NB-EQUIPMENT-1.42.0"
+      },
+      "questIds": [
+        "NBQ_BC01_SIDEPATH_1",
+        "NBQ_BC02_ELITE_HUNT_1",
+        "NBQ_BC03_SIDEPATH_1",
+        "NBQ_BC04_ELITE_HUNT_1",
+        "NBQ_BC05_SIDEPATH_1",
+        "NBQ_BC06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_BOTTOM_COURT",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.34.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.51.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.55.0",
+        "equipment": "NB-EQUIPMENT-1.44.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.50.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.54.0",
+        "equipment": "NB-EQUIPMENT-1.43.0"
+      },
+      "bossBalance": {
+        "ENC_BOTTOM_COURT_AREA_01_BOSS": {
+          "bossHpBps": 27650,
+          "bossAttackBps": 18800,
+          "bossDefBps": 303000
+        },
+        "ENC_BOTTOM_COURT_AREA_02_BOSS": {
+          "bossHpBps": 12870,
+          "bossAttackBps": 19600,
+          "bossDefBps": 175000
+        },
+        "ENC_BOTTOM_COURT_AREA_03_BOSS": {
+          "bossHpBps": 25250,
+          "bossAttackBps": 23300,
+          "bossDefBps": 263000
+        },
+        "ENC_BOTTOM_COURT_AREA_04_BOSS": {
+          "bossHpBps": 30480,
+          "bossAttackBps": 24300,
+          "bossDefBps": 236000
+        },
+        "ENC_BOTTOM_COURT_AREA_05_BOSS": {
+          "bossHpBps": 17700,
+          "bossAttackBps": 38100,
+          "bossDefBps": 288000
+        },
+        "ENC_BOTTOM_COURT_AREA_06_BOSS": {
+          "bossHpBps": 32430,
+          "bossAttackBps": 41200,
+          "bossDefBps": 272000
+        },
+        "ENC_BOTTOM_COURT_AREA_07_BOSS": {
+          "bossHpBps": 20680,
+          "bossAttackBps": 42500,
+          "bossDefBps": 226000
+        },
+        "ENC_BC_DEPTH_2_JUDGE": {
+          "bossHpBps": 21640,
+          "bossAttackBps": 52400,
+          "bossDefBps": 262000
+        }
+      }
+    },
+    {
+      "regionId": "NR_INVERTED_CEMETERY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.35.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.52.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.56.0",
+        "equipment": "NB-EQUIPMENT-1.45.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.51.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.55.0",
+        "equipment": "NB-EQUIPMENT-1.44.0"
+      },
+      "bossBalance": {
+        "ENC_INVERTED_CEMETERY_AREA_01_BOSS": {
+          "bossHpBps": 17840,
+          "bossAttackBps": 17300,
+          "bossDefBps": 318000
+        },
+        "ENC_INVERTED_CEMETERY_AREA_02_BOSS": {
+          "bossHpBps": 9740,
+          "bossAttackBps": 18300,
+          "bossDefBps": 159000
+        },
+        "ENC_INVERTED_CEMETERY_AREA_03_BOSS": {
+          "bossHpBps": 20960,
+          "bossAttackBps": 21700,
+          "bossDefBps": 207000
+        },
+        "ENC_INVERTED_CEMETERY_AREA_04_BOSS": {
+          "bossHpBps": 23720,
+          "bossAttackBps": 22800,
+          "bossDefBps": 216000
+        },
+        "ENC_INVERTED_CEMETERY_AREA_05_BOSS": {
+          "bossHpBps": 13650,
+          "bossAttackBps": 35500,
+          "bossDefBps": 261000
+        },
+        "ENC_INVERTED_CEMETERY_AREA_06_BOSS": {
+          "bossHpBps": 26640,
+          "bossAttackBps": 39200,
+          "bossDefBps": 254000
+        },
+        "ENC_INVERTED_CEMETERY_AREA_07_BOSS": {
+          "bossHpBps": 26830,
+          "bossAttackBps": 45400,
+          "bossDefBps": 247000
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAME_MARKET_INN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.36.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.53.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.57.0",
+        "equipment": "NB-EQUIPMENT-1.46.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.52.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.56.0",
+        "equipment": "NB-EQUIPMENT-1.45.0"
+      },
+      "bossBalance": {
+        "ENC_NAME_MARKET_INN_AREA_01_BOSS": {
+          "bossHpBps": 12920,
+          "bossAttackBps": 16000,
+          "bossDefBps": 284000
+        },
+        "ENC_NAME_MARKET_INN_AREA_02_BOSS": {
+          "bossHpBps": 7380,
+          "bossAttackBps": 17100,
+          "bossDefBps": 144000
+        },
+        "ENC_NAME_MARKET_INN_AREA_03_BOSS": {
+          "bossHpBps": 15720,
+          "bossAttackBps": 20200,
+          "bossDefBps": 187000
+        },
+        "ENC_NAME_MARKET_INN_AREA_04_BOSS": {
+          "bossHpBps": 18520,
+          "bossAttackBps": 21500,
+          "bossDefBps": 199000
+        },
+        "ENC_NAME_MARKET_INN_AREA_05_BOSS": {
+          "bossHpBps": 8280,
+          "bossAttackBps": 32500,
+          "bossDefBps": 271000
+        },
+        "ENC_NAME_MARKET_INN_AREA_06_BOSS": {
+          "bossHpBps": 20490,
+          "bossAttackBps": 36700,
+          "bossDefBps": 231000
+        },
+        "ENC_NAME_MARKET_INN_AREA_07_BOSS": {
+          "bossHpBps": 24530,
+          "bossAttackBps": 44400,
+          "bossDefBps": 240000
+        }
+      }
+    },
+    {
+      "regionId": "NR_BOTTOMLESS_WELL_TOWN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.37.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.54.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.58.0",
+        "equipment": "NB-EQUIPMENT-1.47.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.53.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.57.0",
+        "equipment": "NB-EQUIPMENT-1.46.0"
+      },
+      "bossBalance": {
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_01_BOSS": {
+          "bossHpBps": 8700,
+          "bossAttackBps": 14500,
+          "bossDefBps": 247000
+        },
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_02_BOSS": {
+          "bossHpBps": 5250,
+          "bossAttackBps": 15700,
+          "bossDefBps": 128000
+        },
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_03_BOSS": {
+          "bossHpBps": 11200,
+          "bossAttackBps": 18600,
+          "bossDefBps": 166000
+        },
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_04_BOSS": {
+          "bossHpBps": 13860,
+          "bossAttackBps": 20000,
+          "bossDefBps": 179000
+        },
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_05_BOSS": {
+          "bossHpBps": 5730,
+          "bossAttackBps": 29700,
+          "bossDefBps": 239000
+        },
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_06_BOSS": {
+          "bossHpBps": 15640,
+          "bossAttackBps": 34300,
+          "bossDefBps": 211000
+        },
+        "ENC_BOTTOMLESS_WELL_TOWN_AREA_07_BOSS": {
+          "bossHpBps": 8870,
+          "bossAttackBps": 34400,
+          "bossDefBps": 168000
+        }
+      }
     }
   ]
 }

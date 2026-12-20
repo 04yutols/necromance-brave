@@ -58,12 +58,25 @@ const EQUIPMENT_NAMES: Record<AdoptedEquipmentIconKind, Record<NamedRarity, stri
   leg: { RARE: '凱旋路の脛当て', EPIC: '亡霊狩りの脛当て', FLOOR_UNIQUE: '深淵を踏む墓守脛当て' },
 };
 
+const depthTwoNames: typeof EQUIPMENT_NAMES = {
+  sword: { RARE: '井戸端の剣', EPIC: '名を断つ剣', FLOOR_UNIQUE: '落とされたすべてを斬る剣' },
+  staff: { RARE: '宿場の帳面杖', EPIC: '落ちた声を拾う杖', FLOOR_UNIQUE: '帰らない声を呼ぶ杖' },
+  bow: { RARE: '宿場の名札弓', EPIC: '判決を射る弓', FLOOR_UNIQUE: '底に残る名を射抜く弓' },
+  axe: { RARE: '逆さ墓地の斧', EPIC: '墓標を倒す斧', FLOOR_UNIQUE: '埋め切れないすべてを砕く斧' },
+  spear: { RARE: '裁判所の槍', EPIC: '落とし物を拾い上げる槍', FLOOR_UNIQUE: '落とされたすべてを突く槍' },
+  dagger: { RARE: '落とし物蔵の短剣', EPIC: '名を剥ぐ短剣', FLOOR_UNIQUE: '帰らない影を断つ短剣' },
+  head: { RARE: '埋葬人の兜', EPIC: '反響を聞く兜', FLOOR_UNIQUE: '落とされた声を被る兜' },
+  body: { RARE: '名なしの鎧', EPIC: '土を背負う鎧', FLOOR_UNIQUE: '底に残るすべてを纏う鎧' },
+  arm: { RARE: '裁判所の籠手', EPIC: '供物を引き上げる籠手', FLOOR_UNIQUE: '落とされたすべてを引き上げる籠手' },
+  leg: { RARE: '逆さ墓標の脛当て', EPIC: '判決の広間を踏む脛当て', FLOOR_UNIQUE: '帰らない道を踏む脛当て' },
+};
+
 export function equipmentDisplayName(
-  item: Pick<NecromanceEquipmentItem, 'slot' | 'archetype' | 'rarity' | 'name'>,
+  item: Pick<NecromanceEquipmentItem, 'slot' | 'archetype' | 'rarity' | 'name'> & { depth?: number },
 ): string {
   const { rarity } = item;
   if (rarity !== 'RARE' && rarity !== 'EPIC' && rarity !== 'FLOOR_UNIQUE') return item.name;
-  return EQUIPMENT_NAMES[equipmentIconKindFor(item.slot, item.archetype)][rarity];
+  return (item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
 }
 
 const WEAPON_KIND_LABEL_JA: Readonly<Record<AdoptedEquipmentIconKind, string>> = {

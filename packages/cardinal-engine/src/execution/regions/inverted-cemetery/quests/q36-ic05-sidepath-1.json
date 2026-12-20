@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_IC05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "空の石棺",
+  "areaId": "INVERTED_CEMETERY_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-INVERTED_CEMETERY_AREA_05-1.0.0",
+  "recommendedLevel": 48,
+  "requires": {
+    "afterAreaClear": "INVERTED_CEMETERY_AREA_04"
+  },
+  "entryFrom": "inverted_cemetery_area_05_stop_03",
+  "tileId": "inverted_cemetery_area_05_request",
+  "tile": {
+    "label": "石棺の列の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "inverted_cemetery_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "inverted_cemetery_area_05_request_cache",
+  "treasureTile": {
+    "label": "空の石棺",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "inverted_cemetery_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "石棺の列の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "空の石棺を回収した。"
+  },
+  "rewardXp": 329,
+  "brief": "空の石棺を回収する。",
+  "objectiveText": "石棺の列の裏手で空の石棺を回収する。",
+  "completionText": "空の石棺を回収した。"
+}

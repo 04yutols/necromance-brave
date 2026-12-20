@@ -152,38 +152,43 @@ export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
 export const STANDARD_STATE_VERSION = '1.2.0';
 const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
 const LEGACY_STANDARD_WALK_LEVEL = 15;
-const STANDARD_ARRIVAL_VERSION = '1.10.0';
+const STANDARD_ARRIVAL_VERSION = '1.11.0';
 
 // Definition-driven region areas (region definition files) are appended after the
-// Fallen Capital areas A-G, in registry order. The measurement route therefore
-// walks A-G first (clearing the capital, which unlocks the definition region)
-// and then each implemented definition area up to the target. The area code of a
+// Fallen Capital areas A-G, in region entry-level order (the registry itself is
+// keyed by region id, which is not progression order). The measurement route
+// therefore walks A-G first (clearing the capital, which unlocks the definition
+// region) and then each implemented definition area up to the target, crossing
+// the depth gate boss at the end of the last depth-1 region before entering the
+// first depth-2 region. The area code of a
 // definition area is its areaId. Boss multipliers stay in the balance definition;
 // the definition file only supplies the board, boss tile, and growth route.
-const DEFINITION_AREA_SPECS = getRegisteredRegions().flatMap(entry =>
-  [...entry.implementedAreaIds]
-    .sort((a, b) =>
-      entry.region.areas.find(s => s.areaId === a).order -
-      entry.region.areas.find(s => s.areaId === b).order)
-    .map(areaId => {
-      const definitionArea = entry.areasById[areaId];
-      const skeleton = entry.region.areas.find(s => s.areaId === areaId);
-      return {
-        kind: 'definition-boss',
-        area: areaId,
-        areaId,
-        regionId: entry.region.regionId,
-        order: skeleton.order,
-        entryLevel: skeleton.entryLevel,
-        targetLevel: skeleton.targetLevel,
-        boardVersion: definitionArea.boardVersion,
-        tile: definitionArea.bossTileId,
-        definitionId: definitionArea.boss.encounterId,
-        defaultRounds: definitionArea.growth.targetRuns,
-        definitionArea,
-      };
-    }),
-);
+const DEFINITION_AREA_SPECS = [...getRegisteredRegions()]
+  .sort((a, b) => a.region.levelBand.entryLevel - b.region.levelBand.entryLevel)
+  .flatMap(entry =>
+    [...entry.implementedAreaIds]
+      .sort((a, b) =>
+        entry.region.areas.find(s => s.areaId === a).order -
+        entry.region.areas.find(s => s.areaId === b).order)
+      .map(areaId => {
+        const definitionArea = entry.areasById[areaId];
+        const skeleton = entry.region.areas.find(s => s.areaId === areaId);
+        return {
+          kind: 'definition-boss',
+          area: areaId,
+          areaId,
+          regionId: entry.region.regionId,
+          order: skeleton.order,
+          entryLevel: skeleton.entryLevel,
+          targetLevel: skeleton.targetLevel,
+          boardVersion: definitionArea.boardVersion,
+          tile: definitionArea.bossTileId,
+          definitionId: definitionArea.boss.encounterId,
+          defaultRounds: definitionArea.growth.targetRuns,
+          definitionArea,
+        };
+      }),
+  );
 const DEFINITION_QUEST_SPECS = getRegisteredRegions().flatMap(entry =>
   entry.quests
     .filter(quest => quest.kind === 'ELITE_HUNT' && quest.encounter)
@@ -562,10 +567,10 @@ export function standardStateFor(bossSpec, rulesetVersion) {
   }
   const undeadSpecies = STANDARD_UNDEAD_SPECIES.slice(0, slots);
   const equippable = new Set(necromanceEquippableAbilitiesForLevel(level, rulesetVersion));
-  const guard = equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
-  const bind = equippable.has('NRA_EMBER_WEDGE') ? 'NRA_EMBER_WEDGE' : equippable.has('NRA_FOUNDRY_WEDGE') ? 'NRA_FOUNDRY_WEDGE' : 'NRA_BIND';
+  const guard = equippable.has('NRA_BURIAL_GUARD') ? 'NRA_BURIAL_GUARD' : equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
+  const bind = [...equippable].reverse().find(id => id.endsWith('_WEDGE')) ?? 'NRA_BIND';
   const loadout = ['NRA_HERO_BREAK', guard, bind].filter(id => equippable.has(id));
-  for (const id of ['NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
+  for (const id of ['NRA_ALL_NAMES_ORDER', 'NRA_NAME_ORDER', 'NRA_HAUL_ORDER', 'NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
     if (equippable.has(id) && loadout.length < necromanceSkillSlotLimit(level)) loadout.push(id);
   }
   const linkPoints = Math.max(0, level - 5);
@@ -945,7 +950,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
 }
 
 function arrivalVersionFor(mode, spec) {
-  if (spec.depthBoss) return '1.11.0';
+  if (spec.depthBoss) return '1.12.0';
   if (mode === 'standard') return STANDARD_ARRIVAL_VERSION;
   return spec.kind === 'definition-quest' ? '1.5.0' : ARRIVAL_CONSTRUCTION_VERSION;
 }
@@ -1487,6 +1492,11 @@ function runArea(run, step, { isTarget, routeGear, bindings, targetSpec = null }
             run.clear();
             if (handleBossTile(targetSpec)) return captured;
           } else if (handleBossTile()) return captured;
+          else if (definition.depthBoss) {
+            // Crossing into the next depth requires the separate gate victory.
+            run.step(definition.depthBoss.tileId);
+            run.clear();
+          }
         } else {
           run.step(tileId);
           if (run.save.combat && run.save.combat.phase !== 'SETTLED') run.clear();
@@ -1674,6 +1684,10 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
             run = new OpeningBalanceRun(entered, undefined, singleUndead);
           }
           run.clear();
+          if (prefixSpec.definitionArea?.depthBoss) {
+            run.step(prefixSpec.definitionArea.depthBoss.tileId);
+            run.clear();
+          }
           run.step(AREA_EXIT_TILE[prefixArea]);
           startIndex = idx + 1;
           source = `prefix:${prefixLabel}`;

@@ -1,4 +1,4 @@
-import { regionEditionForVersion } from '../execution/regions/editions.js';
+import { depthGrowthForVersion, regionEditionForVersion } from '../execution/regions/editions.js';
 import { NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, necromanceSkillRefreshRules, necromanceGuardMembraneRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceNextSkillUnlocks, necromanceNewlyLearnedSkills, necromanceSkillSlotLimit, necromanceNextSkillSlotUnlock, necromancePotencyTierLabel, necromanceSpeedLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '../index.js';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
@@ -336,7 +336,7 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
   for (const [version, expectedRulesDigest] of Object.entries(newRegionRulesDigests)) {
     assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedRulesDigest, version);
   }
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.41.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.54.0');
   assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).filter(version => !regionEditionForVersion(version)).length,
     Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {
@@ -373,15 +373,28 @@ test('version-gated species and ability validation aligns with foundationSnapsho
     NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION,
     NECROMANCE_FACTIONS_MONSTER_VARIETY_VERSION,
   ]);
+  const depthTwoSpecies = ['NRS_WELL_LORD', 'NRS_INN_MASTER', 'NRS_GRAVEDIGGER', 'NRS_COURT_JUDGE', 'NRS_BOTTOM_JUDGE'];
+  const depthTwoAbilities = ['NRA_ECHO_WEDGE', 'NRA_HAUL_ORDER', 'NRA_NAME_WEDGE', 'NRA_NAME_ORDER',
+    'NRA_GRAVE_WEDGE', 'NRA_BURIAL_GUARD', 'NRA_VERDICT_WEDGE', 'NRA_ALL_NAMES_ORDER'];
   for (const version of Object.keys(NECROMANCE_EXECUTION_REGISTRY)) {
+    const depthTwo = depthGrowthForVersion(version).some(growth => growth.depth === 2);
     if (newVersions.has(regionEditionForVersion(version)?.base ?? version)) {
-      assert.deepEqual(NecromanceExecutionRules.availableSpeciesIds(version), [...legacySpecies, ...newSpecies], version);
-      for (const speciesId of [...legacySpecies, ...newSpecies]) {
+      assert.deepEqual(NecromanceExecutionRules.availableSpeciesIds(version),
+        [...legacySpecies, ...newSpecies, ...(depthTwo ? depthTwoSpecies : [])], version);
+      for (const speciesId of [...legacySpecies, ...newSpecies, ...(depthTwo ? depthTwoSpecies : [])]) {
         const enc = NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version);
         assert.equal(enc.speciesId, speciesId, `${version}:${speciesId}`);
       }
-      for (const abilityId of newAbilities) {
+      for (const abilityId of [...newAbilities, ...(depthTwo ? depthTwoAbilities : [])]) {
         assert.doesNotThrow(() => NecromanceExecutionRules.assertAbilityForVersion(version, abilityId), `${version}:${abilityId}`);
+      }
+      if (!depthTwo) {
+        for (const speciesId of depthTwoSpecies) {
+          assert.throws(() => NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version), /UNKNOWN_SPECIES/, `${version}:${speciesId}`);
+        }
+        for (const abilityId of depthTwoAbilities) {
+          assert.throws(() => NecromanceExecutionRules.assertAbilityForVersion(version, abilityId), /UNKNOWN_ABILITY/, `${version}:${abilityId}`);
+        }
       }
     } else {
       assert.deepEqual(NecromanceExecutionRules.availableSpeciesIds(version), legacySpecies, version);

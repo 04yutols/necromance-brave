@@ -86,21 +86,36 @@ test('DEPTH_1 definition matches registered runtime regions, depthBoss, levelCap
   assert.deepEqual(depth1.growth.skills, expectedSkills);
 });
 
-test('DEPTH_2 definition is registered with planned slot 1 and unnamed unexplored slots 2..4', async () => {
+test('DEPTH_2 definition registers the four linked regions, separate boss and growth', async () => {
   const engine = await import('../../packages/cardinal-engine/dist/index.js');
   const depth2 = engine.getRegisteredDepth(2);
   assert.ok(depth2, 'DEPTH_2 should be registered');
   assert.equal(engine.validateDepthDefinitionShape(depth2).valid, true);
   assert.equal(depth2.map.slots.length, 4);
   assert.equal(depth2.map.slots[0].regionId, 'NR_BOTTOMLESS_WELL_TOWN');
-  assert.equal(depth2.map.slots[0].planned, true);
-  assert.equal(depth2.map.slots[0].unlock?.kind, 'DEPTH_BOSS_VICTORY');
-  for (const slot of depth2.map.slots.slice(1)) {
-    assert.equal(slot.regionId, null);
-    assert.equal(slot.unlock, null);
-    assert.equal(slot.routeFrom, null);
+  const latest = engine.NECROMANCE_LATEST_EXECUTION_VERSION;
+  assert.equal(depth2.map.slots[0].unlock.kind, 'DEPTH_BOSS_VICTORY');
+  for (const [index, slot] of depth2.map.slots.entries()) {
+    const entry = engine.getRegisteredRegion(slot.regionId);
+    assert.equal(slot.planned, undefined);
+    assert.equal(entry.implementedAreaIds.length, 7);
+    assert.equal(engine.getRegisteredRegionQuests(slot.regionId, latest).length, 6);
+    assert.equal(entry.region.levelBand.entryLevel, 29 + index * 7);
+    if (index) {
+      const regionId = depth2.map.slots[index - 1].regionId;
+      assert.deepEqual(slot.unlock, { kind: 'REGION_CLEAR', regionId });
+      assert.deepEqual(slot.routeFrom, { kind: 'REGION', regionId });
+      assert.equal(entry.region.unlock.requiresRegionClear, regionId);
+    }
   }
-  assert.equal(depth2.depthBoss, null);
+  const area = engine.getRegisteredRegionArea(depth2.depthBoss.areaId).area;
+  assert.equal(area.depthBoss.encounterId, 'ENC_BC_DEPTH_2_JUDGE');
+  assert.equal(area.depthBoss.bindingChanceBps, 1000);
+  assert.notEqual(area.boss.encounterId, area.depthBoss.encounterId);
+  assert.equal(engine.getEditionLevelCap(latest), 57);
+  assert.equal(engine.equipmentSetForDepth(latest, 1), 'NRE_DEPTH_1');
+  assert.equal(engine.equipmentSetForDepth(latest, 2), 'NRE_DEPTH_2');
+  assert.deepEqual(engine.depthGrowthForVersion(latest), [ { depth: 2, ...depth2.growth } ]);
 });
 
 test('create-necromance-depth check --depth 2 passes all checks including rulesDigest invariance', () => {
@@ -624,6 +639,7 @@ test('create-necromance-depth check unlockChain rejects broken slot order, gaps,
 
     // 2. Gap between occupied slots (planned counts as occupied)
     const gap = structuredClone(realDepth2);
+    Object.assign(gap.map.slots[1], { regionId: null, unlock: null, routeFrom: null });
     gap.map.slots[2].regionId = 'NR_TEST_GAP_REGION';
     gap.map.slots[2].planned = true;
     gap.map.slots[2].unlock = { kind: 'REGION_CLEAR', regionId: 'NR_BOTTOMLESS_WELL_TOWN' };
@@ -747,22 +763,22 @@ function stageFourCopy(t) {
 }
 
 test('version plans all families, refuses unpublished dependencies and preserves registered editions', t => {
-  const { run, manifest } = stageFourCopy(t);
+  const { run, edit, manifest } = stageFourCopy(t);
   const original = manifest();
   const plan = run('version', '--depth', '2');
   assert.equal(plan.status, 0, plan.stderr);
   assert.match(plan.stdout, /DRY RUN/);
-  assert.match(plan.stdout, /planned/);
-  assert.match(plan.stdout, /undo-version/);
+  assert.match(plan.stdout, /no changes/);
   assert.match(plan.stdout, /create-necromance-region.mjs version/);
-  for (const parent of Object.values(JSON.parse(original).editions.at(-1).versions)) assert.ok(plan.stdout.includes(parent));
-  for (const id of ['NRE_DEPTH_2', 'NRA_ECHO_WEDGE', 'NRA_HAUL_ORDER', '"levelCap": 36', '"level": 32', '"level": 35']) {
+  for (const parent of Object.values(JSON.parse(original).editions.find(e => e.depthGrowth?.depth === 2).parents)) assert.ok(plan.stdout.includes(parent));
+  for (const id of ['NRE_DEPTH_2', 'NRA_ECHO_WEDGE', 'NRA_HAUL_ORDER', '"levelCap": 57', '"level": 32', '"level": 35']) {
     assert.ok(plan.stdout.includes(id));
   }
   assert.equal(run('version', '--depth', '2').stdout, plan.stdout);
+  edit(2, d => { d.growth.skills[0] = { level: 32, abilityId: 'NRA_PENDING', planned: true }; });
   const blocked = run('version', '--depth', '2', '--write');
   assert.notEqual(blocked.status, 0);
-  assert.match(blocked.stderr, /planned growth/);
+  assert.match(blocked.stderr, /Published growth cannot be planned/);
   for (let i = 0; i < 2; i++) {
     const existing = run('version', '--depth', '1', '--write');
     assert.equal(existing.status, 0, existing.stderr);
@@ -778,14 +794,14 @@ test('growth validation enforces the previous cap, skill order, identifiers and 
     [g => { g.levelCap = 28; g.skills = []; }, /below previous/],
     [g => { g.skills.reverse(); }, /strictly increasing/],
     [g => { g.skills[1].level = 32; }, /strictly increasing/],
-    [g => { g.skills[1].level = 37; }, /exceeds/],
+    [g => { g.skills.at(-1).level = 58; }, /exceeds/],
     [g => { g.skills[0].level = 29; }, /earlier depth/],
     [g => { g.skills[1].abilityId = g.skills[0].abilityId; }, /Duplicate abilityId/],
     [g => { g.skills[0].abilityId = 'bad'; }, /NRA_/],
-    [g => { delete g.skills[0].planned; }, /Unregistered abilityId/],
-    [g => { g.skills[0].abilityId = 'NRA_HERO_DEFEND'; }, /stale planned/],
+    [g => { g.skills[0].abilityId = 'NRA_MISSING'; }, /Unregistered abilityId/],
+    [g => { g.skills[0].planned = true; }, /stale planned/],
     [g => { g.equipmentSet = 'bad'; }, /Invalid growth.equipmentSet/],
-    [g => { delete g.equipmentPlanned; }, /Unregistered equipmentSet/],
+    [g => { g.equipmentSet = 'NRE_UNKNOWN'; }, /Unregistered equipmentSet/],
     [g => { g.equipmentSet = 'NRE_DEPTH_1'; }, /equipment depth/],
   ]) {
     edit(2, d => change(d.growth));
@@ -811,6 +827,10 @@ test('measure emits repeatable Actions input and rejects missing or inconsistent
   assert.equal(batch.targets[0].bandPreset, 'depth');
   assert.deepEqual([batch.stage.trialCount, batch.stage.confirmCount], [24, 96]);
   assert.match(run('measure', '--depth', '1').stdout, /25-35%/);
+  const second = JSON.parse(run('measure', '--depth', '2', '--json').stdout);
+  assert.equal(second.targets[0].encounterId, 'ENC_BC_DEPTH_2_JUDGE');
+  assert.doesNotThrow(() => normalizeBatchSpec(second));
+  edit(2, d => { d.depthBoss = null; });
   assert.match(run('measure', '--depth', '2').stdout, /未設定/);
   assert.notEqual(run('measure', '--depth', '2', '--json').status, 0);
   assert.notEqual(run('measure', '--depth', '1', '--write').status, 0);

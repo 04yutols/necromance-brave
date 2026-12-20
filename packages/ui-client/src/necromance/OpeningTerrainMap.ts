@@ -140,6 +140,9 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
 }
 
 export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  if (areaId === 'BOTTOM_COURT_AREA_07') {
+    return firstDepthBossVictory(save, 'ENC_BC_DEPTH_2_JUDGE') ? '底の判決者に再戦' : '底の判決者に挑む';
+  }
   return availableMaps(save).some(item => item.gate?.areaId === areaId)
     ? '底への扉 · 門番に再戦' : '底への扉を開く · 門番に挑む';
 }
