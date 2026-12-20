@@ -28,24 +28,9 @@ type RegionArt = Readonly<{
 
 const regions: Readonly<Record<string, RegionArt>> = registeredArt;
 const areas = new Map(Object.values(regions).flatMap(region => Object.entries(region.areas)));
-// Reuse existing images without duplicating their data URLs in the asset catalog.
-const temporaryRegions = ['NAME_MARKET_INN', 'INVERTED_CEMETERY', 'BOTTOM_COURT'];
-const funeral = regions.NR_STOPPED_FUNERAL_PROCESSION;
-for (const region of temporaryRegions) {
-  if (regions['NR_' + region]) continue;
-  for (const [source, art] of Object.entries(funeral.areas)) {
-    const area = source.replace('STOPPED_FUNERAL_PROCESSION', region);
-    areas.set(area, { ...art, boss: { ...art.boss, key: 'ENC_' + area + '_BOSS' }, background: { ...art.background, key: area } });
-  }
-}
 const bossArt = new Map([...areas.values()].map(area => [area.boss.key, area.boss]));
 
 const depthBackgrounds = new Map<string, AdoptedBattleEnvAsset>();
-if (funeral.depthBoss && !regions.NR_BOTTOM_COURT) {
-  const key = 'ENC_BC_DEPTH_2_JUDGE';
-  bossArt.set(key, { ...funeral.depthBoss.boss, key });
-  depthBackgrounds.set(key, { ...funeral.depthBoss.background, key });
-}
 const skillIcons = new Map<string, string>();
 for (const region of Object.values(regions)) {
   if (region.depthBoss) {
@@ -89,7 +74,6 @@ export function areaSceneryArt(areaId: string): string | undefined {
 }
 
 export function regionEmblemArt(regionId: string): string | undefined {
-  if (!regions[regionId] && temporaryRegions.includes(regionId.slice(3))) return funeral.emblem;
   const emblems: Readonly<Partial<Record<string, string>>> = adoptedRegionEmblemData;
   return registeredRegionArt(regionId)?.emblem ?? emblems[regionId] ??
     depthMaps.flatMap(map => map.slots).find(slot => slot.id === regionId)?.preview?.emblem;

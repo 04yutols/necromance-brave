@@ -699,6 +699,7 @@
     "packages/ui-client/src/necromance/art/adoptedBattleEnvData.ts",
     "packages/ui-client/src/necromance/art/adoptedEnemyArtData.ts",
     "packages/ui-client/src/necromance/art/adoptedEquipmentIconData.ts",
+    "packages/ui-client/src/necromance/art/depth2EquipmentIconData.ts",
     "packages/ui-client/src/necromance/art/adoptedSkillIconData.ts",
     "packages/ui-client/src/necromance/art/adoptedMapArtData.ts",
     "packages/ui-client/src/necromance/art/adoptedHexTileData.ts",

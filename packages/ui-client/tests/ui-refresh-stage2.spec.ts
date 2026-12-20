@@ -495,7 +495,7 @@ test('depth map pins and names fit both mobile sizes', async ({ page }) => {
   const board = page.locator('.nc-s4-map-board');
   await expect(board.locator('[data-map-entrance]')).toHaveCount(1);
   await expect(board.locator('[data-map-route]')).toHaveCount(4);
-  await expect(board.locator('[data-map-territory]')).toHaveCount(1);
+  await expect(board.locator('[data-map-territory]')).toHaveCount(4);
   await expect(board.locator('[data-map-layer="mist"]')).toHaveCount(0);
   await expect(board.getByText('未踏の地', { exact: true })).toHaveCount(0);
   await expect(board.locator('[data-current-region]')).toHaveText('底なしの井戸町');
