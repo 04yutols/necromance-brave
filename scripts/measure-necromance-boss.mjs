@@ -1838,7 +1838,8 @@ function buildDirectStandardCheckpoint(seed, condition, bindings) {
     rulesetVersion: bindings.equipmentVersion,
   });
   const normalized = normalizeStandardArrival(initial, condition);
-  const preBossTile = area.tiles.find(tile => tile.next.includes(spec.tile));
+  const preBossTile = area.tiles.find(tile => tile.next.includes(spec.tile))
+    ?? (spec.depthBoss ? area.tiles.find(tile => tile.id === area.bossTileId) : undefined);
   if (!preBossTile) {
     throw new Error(`Could not locate predecessor tile for boss ${spec.tile} in ${condition.target.areaId}`);
   }
