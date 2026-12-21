@@ -894,9 +894,9 @@
         "defaultDirectAttackPowerBps": 10000,
         "decisionIndexedPattern": true,
         "frenzy": {
-          "triggerHeroTurns": 59,
-          "stageIntervalHeroTurns": 5,
-          "minWindupCounts": 8,
+          "triggerHeroTurns": 47,
+          "stageIntervalHeroTurns": 3,
+          "minWindupCounts": 4,
           "stages": [
             {
               "directAttackPowerBonusBps": 5000,
@@ -905,7 +905,11 @@
                 "ATTACK",
                 "ATTACK"
               ],
-              "windupReductionCounts": 8
+              "windupReductionCounts": 8,
+              "enemyWaitScaleBps": 5000,
+              "tickDamageBps": 100,
+              "breakThresholdScaleBps": 20000,
+              "bindDelayScaleBps": 0
             },
             {
               "directAttackPowerBonusBps": 10000,
@@ -914,7 +918,11 @@
                 "ATTACK",
                 "HEAVY"
               ],
-              "windupReductionCounts": 12
+              "windupReductionCounts": 12,
+              "enemyWaitScaleBps": 3333,
+              "tickDamageBps": 200,
+              "breakThresholdScaleBps": 20000,
+              "bindDelayScaleBps": 0
             },
             {
               "directAttackPowerBonusBps": 15000,
@@ -924,7 +932,11 @@
                 "ATTACK",
                 "HEAVY"
               ],
-              "windupReductionCounts": 16
+              "windupReductionCounts": 16,
+              "enemyWaitScaleBps": 2500,
+              "tickDamageBps": 400,
+              "breakThresholdScaleBps": 20000,
+              "bindDelayScaleBps": 0
             }
           ]
         }

@@ -448,15 +448,32 @@ test('1.56.0 boss battle with direct attacks passes deterministic save/replay ro
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
 });
 
-test('frenzy pure helpers default to 59 turns and accept external trigger/stage overrides (e.g. 45 turns)', () => {
+test('frenzy pure helpers default to 47 turns (3-turn interval, minWindup 4, pressure fields) and accept external overrides', () => {
   const def = necromanceBossBreakFRules.defaultFrenzy;
-  assert.equal(def.triggerHeroTurns, 59);
-  assert.equal(necromanceBossFrenzyStage(58, def), 0);
-  assert.equal(necromanceBossFrenzyStage(59, def), 1);
-  assert.equal(necromanceBossFrenzyStage(63, def), 1);
-  assert.equal(necromanceBossFrenzyStage(64, def), 2);
-  assert.equal(necromanceBossFrenzyStage(69, def), 3);
+  assert.equal(def.triggerHeroTurns, 47);
+  assert.equal(def.stageIntervalHeroTurns, 3);
+  assert.equal(def.minWindupCounts, 4);
+  assert.equal(necromanceBossFrenzyStage(46, def), 0);
+  assert.equal(necromanceBossFrenzyStage(47, def), 1);
+  assert.equal(necromanceBossFrenzyStage(49, def), 1);
+  assert.equal(necromanceBossFrenzyStage(50, def), 2);
+  assert.equal(necromanceBossFrenzyStage(52, def), 2);
+  assert.equal(necromanceBossFrenzyStage(53, def), 3);
   assert.equal(necromanceBossFrenzyStage(120, def), 3);
+
+  assert.deepEqual(
+    def.stages.map(s => ({
+      enemyWaitScaleBps: s.enemyWaitScaleBps,
+      tickDamageBps: s.tickDamageBps,
+      breakThresholdScaleBps: s.breakThresholdScaleBps,
+      bindDelayScaleBps: s.bindDelayScaleBps,
+    })),
+    [
+      { enemyWaitScaleBps: 5000, tickDamageBps: 100, breakThresholdScaleBps: 20000, bindDelayScaleBps: 0 },
+      { enemyWaitScaleBps: 3333, tickDamageBps: 200, breakThresholdScaleBps: 20000, bindDelayScaleBps: 0 },
+      { enemyWaitScaleBps: 2500, tickDamageBps: 400, breakThresholdScaleBps: 20000, bindDelayScaleBps: 0 },
+    ],
+  );
 
   const early = { ...def, triggerHeroTurns: 45, stageIntervalHeroTurns: 4 };
   assert.equal(necromanceBossFrenzyStage(44, early), 0);
@@ -470,7 +487,7 @@ test('frenzy pure helpers default to 59 turns and accept external trigger/stage 
   assert.equal(necromanceBossFrenzyWindupCounts(36, def.stages[0], def.minWindupCounts), 28);
   assert.equal(necromanceBossFrenzyWindupCounts(36, def.stages[1], def.minWindupCounts), 24);
   assert.equal(necromanceBossFrenzyWindupCounts(36, def.stages[2], def.minWindupCounts), 20);
-  assert.equal(necromanceBossFrenzyWindupCounts(12, def.stages[2], def.minWindupCounts), 8);
+  assert.equal(necromanceBossFrenzyWindupCounts(12, def.stages[2], def.minWindupCounts), 4);
 });
 
 test('1.56.0 boss frenzy activates at configured hero turn, escalates staged pressure (power/pattern/windup), and continues combat', () => {
@@ -566,7 +583,7 @@ test('1.56.0 boss frenzy activates at configured hero turn, escalates staged pre
 
 test('1.56.0 boss frenzy save/replay round-trip succeeds and legacy 1.55.0 never activates frenzy', () => {
   // Natural battle on 1.56.0 with low triggerHeroTurns (4) via edition override cannot replay if mutated outside edition,
-  // so verify replay with default 59-turn trigger by testing both 1.55.0 non-activation and 1.56.0 default frenzy activation.
+  // so verify replay with default 47-turn trigger by testing both 1.55.0 non-activation and 1.56.0 default frenzy activation.
   const rOld = enterGuardianSoloBoss(
     NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION,
     'NB-EQUIPMENT-1.48.0',
