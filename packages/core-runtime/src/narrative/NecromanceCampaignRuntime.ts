@@ -6,7 +6,7 @@ import { NECROMANCE_CAMPAIGN_CITY_VERSION, NECROMANCE_CAMPAIGN_FORT_VERSION, NEC
   NECROMANCE_CAMPAIGN_ROUTE_VERSION, campaignRouteRules, campaignEntryRules as Rules, NecromanceCampaignPackage,
   necromanceCampaignTravel, supportsNecromanceCampaignStage,
   NECROMANCE_REGIONAL_GENERATOR, NecromanceRegionalRules,
-  hasNecromanceEquipmentStage1, hasNecromanceEquipmentSystem, hasNecromanceCommanderStage, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning } from '@necromance/cardinal-engine';
+  hasNecromanceEquipmentStage1, hasNecromanceEquipmentSystem, hasNecromanceCommanderStage, NECROMANCE_EQUIPMENT_SLOTS, NecromanceEquipmentRules, necromanceEquipmentTuning, necromanceEquipmentInventoryLimit } from '@necromance/cardinal-engine';
 import { emitNecromanceEvent as emit, stableId, actorStats } from '../necromance/NecromanceRuntime.js';
 import type { Command, NecromanceSave, Operation } from '../necromance/NecromanceState.js';
 import { fail } from '../necromance/NecromanceValidation.js';
@@ -247,7 +247,7 @@ export function resolveCampaignOperation(s: NecromanceSave, c: Command,
             const oldIdx = eq.items.findIndex(i => i.id === currentItem?.id);
             if (oldIdx >= 0) {
               eq.items[oldIdx] = newItem;
-            } else if (eq.items.length < necromanceEquipmentTuning.maxInventoryItems) {
+            } else if (eq.items.length < necromanceEquipmentInventoryLimit(s.rules.rulesetVersion)) {
               eq.items.push(newItem);
             }
             eq.equipped[slot] = newItem.id;

@@ -1,4 +1,5 @@
 import { depthGrowthForVersion, getRegisteredRegionArea } from './regions/index.js';
+import { hasNecromanceEquipmentInventory500 } from './regions/editions.js';
 import { openingBalanceDefinition, openingBalanceEquipmentStage1Definition, openingBalanceEquipmentStage2Definition } from './NecromanceOpeningGrowthRules.js';
 import { openingGrowthIncrement, openingGrowthAttackLink, type OpeningGrowthComparison } from './NecromanceOpeningGrowthRules.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
@@ -140,6 +141,23 @@ export const necromanceEquipmentTuning = {
   maxBaseUniqueRate: 10000,
 } as const;
 
+/** Equipment inventory expansion (supply 1.55.0+): cap 500, auto-dismantle COMMON only. */
+export const necromanceEquipmentInventoryRules = {
+  expandedMaxInventoryItems: 500,
+  autoDismantleRarities: ['COMMON'],
+  protectedRarities: ['MAGIC', 'RARE', 'EPIC', 'FLOOR_UNIQUE'],
+} as const;
+
+export function necromanceEquipmentInventoryLimit(rulesetVersion?: string): number {
+  return rulesetVersion && hasNecromanceEquipmentInventory500(rulesetVersion)
+    ? necromanceEquipmentInventoryRules.expandedMaxInventoryItems
+    : necromanceEquipmentTuning.maxInventoryItems;
+}
+
+export function isNecromanceEquipmentAutoDismantleProtected(rulesetVersion: string, rarity: WeaponRarity): boolean {
+  return hasNecromanceEquipmentInventory500(rulesetVersion) && rarity !== 'COMMON';
+}
+
 /** Battle Redesign Stage 2 Part 2: guard membrane refresh and ARM guardBps-to-defense conversion rules. */
 export const necromanceGuardMembraneRefreshRules = {
   armGuardToPdefDivisor: 200,
@@ -209,12 +227,17 @@ export class NecromanceEquipmentRules {
   }
 
   static snapshotForVersion(rulesetVersion?: string) {
-    if (rulesetVersion && hasNecromanceEquipmentStage2(rulesetVersion)) {
-      return NecromanceEquipmentRules.stage2Snapshot();
-    }
-    return rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion)
-      ? NecromanceEquipmentRules.stage1Snapshot()
-      : NecromanceEquipmentRules.snapshot();
+    const base = rulesetVersion && hasNecromanceEquipmentStage2(rulesetVersion)
+      ? NecromanceEquipmentRules.stage2Snapshot()
+      : rulesetVersion && hasNecromanceEquipmentStage1(rulesetVersion)
+        ? NecromanceEquipmentRules.stage1Snapshot()
+        : NecromanceEquipmentRules.snapshot();
+    if (!rulesetVersion || !hasNecromanceEquipmentInventory500(rulesetVersion)) return base;
+    return {
+      ...base,
+      tuning: { ...base.tuning, maxInventoryItems: necromanceEquipmentInventoryRules.expandedMaxInventoryItems },
+      inventory: structuredClone(necromanceEquipmentInventoryRules),
+    };
   }
 
   static shopPrice(depth: number): number {

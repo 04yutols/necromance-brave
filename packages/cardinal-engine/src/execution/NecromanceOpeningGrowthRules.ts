@@ -556,6 +556,7 @@ export const openingClueGate = {
 type RegionEditionBalance = Omit<typeof openingBalanceBossBreakDefinition, 'version' | 'guardianGate'> & {
   version: string;
   guardianGate: typeof openingBalanceGuardianGateDefinition.guardianGate | typeof openingClueGate;
+  breakWeakPoint?: { damageBonusBps: number };
 };
 const regionEditionBalances = new Map<string, RegionEditionBalance>();
 
@@ -566,8 +567,11 @@ export function openingBalanceForRegionEdition(version: string): RegionEditionBa
   const existing = regionEditionBalances.get(balanceVersion);
   if (existing) return existing;
   const parent = openingBalanceForRegionEdition(entry.parent) ?? openingBalanceBossBreakDefinition;
-  const balance = {
+  const parentWeakPoint = 'breakWeakPoint' in parent ? parent.breakWeakPoint : undefined;
+  const breakWeakPoint = entry.edition.breakWeakPoint ?? parentWeakPoint;
+  const balance: RegionEditionBalance = {
     ...parent,
+    ...(breakWeakPoint ? { breakWeakPoint: { ...breakWeakPoint } } : {}),
     version: balanceVersion,
     guardianGate: entry.edition.openingClueGate ? openingClueGate : parent.guardianGate,
     bossHpBps: { ...parent.bossHpBps },

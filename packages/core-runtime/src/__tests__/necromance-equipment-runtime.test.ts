@@ -19,6 +19,10 @@ import {
   campaignFinaleRules,
   NecromanceEquipmentRules,
   necromanceEquipmentTuning,
+  NECROMANCE_LATEST_EXECUTION_VERSION,
+  necromanceEquipmentInventoryLimit,
+  hasNecromanceEquipmentInventory500,
+  isNecromanceEquipmentAutoDismantleProtected,
   necromanceGuardMembraneRefreshRules,
   necromanceAuditedCombatTuning,
   NecromanceExecutionRules,
@@ -687,6 +691,22 @@ test('Stage 1 victory drop never auto-dismantles FLOOR_UNIQUE even when inventor
   assert.notEqual((normalRun.dropEvent.payload.item as NecromanceEquipmentItem).rarity, 'FLOOR_UNIQUE');
   assert.equal(normalRun.dropEvent.payload.autoDismantled, true);
   assert.equal(normalRun.save.inventory.equipment!.items.length, necromanceEquipmentTuning.maxInventoryItems);
+});
+
+test('equipment inventory 500 edition protects MAGIC and above, auto-dismantles only COMMON at cap', () => {
+  assert.equal(hasNecromanceEquipmentInventory500(NECROMANCE_LATEST_EXECUTION_VERSION), true);
+  assert.equal(hasNecromanceEquipmentInventory500('NB-SUPPLY-CONTACT-1.54.0'), false);
+  assert.equal(necromanceEquipmentInventoryLimit(NECROMANCE_LATEST_EXECUTION_VERSION), 500);
+  assert.equal(necromanceEquipmentInventoryLimit('NB-SUPPLY-CONTACT-1.54.0'), 25);
+  assert.equal(isNecromanceEquipmentAutoDismantleProtected(NECROMANCE_LATEST_EXECUTION_VERSION, 'COMMON'), false);
+  for (const rarity of ['MAGIC', 'RARE', 'EPIC', 'FLOOR_UNIQUE'] as const) {
+    assert.equal(isNecromanceEquipmentAutoDismantleProtected(NECROMANCE_LATEST_EXECUTION_VERSION, rarity), true, rarity);
+  }
+  const snapshot = NecromanceEquipmentRules.snapshotForVersion(NECROMANCE_LATEST_EXECUTION_VERSION) as { tuning: { maxInventoryItems: number } };
+  assert.equal(snapshot.tuning.maxInventoryItems, 500);
+  const legacySnapshot = NecromanceEquipmentRules.snapshotForVersion('NB-SUPPLY-CONTACT-1.54.0') as { tuning: { maxInventoryItems: number } };
+  assert.equal(legacySnapshot.tuning.maxInventoryItems, 25);
+
 });
 
 test('Stage 1 runtime applies B..G tuned boss stats while keeping Region G (1.3.0) and Guardian A unchanged', () => {

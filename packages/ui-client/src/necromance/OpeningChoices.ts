@@ -134,7 +134,7 @@ const errors: Record<string, string> = {
   EQUIPMENT_NOT_FOUND: '指定された装備が見つかりません。',
   EQUIPMENT_EQUIPPED_PROTECTED: '装着中の装備は分解できません。',
   EQUIPMENT_MAX_PLUS: '強化上限に達しています。',
-  EQUIPMENT_INVENTORY_FULL: '武具の所持上限（25点）に達しています。鍛冶で分解して空きを作ってください。',
+  EQUIPMENT_INVENTORY_FULL: '武具の所持上限に達しています。鍛冶で分解して空きを作ってください。',
   SHOP_REQUIRES_BASE: '縁辺の拠点へ帰還すると店で購入できます。',
   SHOP_SLOT_LOCKED: 'この部位はまだ店に並んでいません。対応するボスを倒すと解放されます。',
   INVALID_EQUIPMENT_SLOT: '装備部位の指定が正しくありません。',

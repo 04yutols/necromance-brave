@@ -51,6 +51,42 @@ Actions は対象ごとにジョブを分ける。`shards` と `confirm_shards` 
 
 `batch-summary.json` の entries に候補ごとの段階・判定理由・型別内訳、`entries/<対象>/<候補>/seeds.jsonl` にシード別結果を出す。確定分は試し測定の24件を含む。経過時間は候補グループ全体で共有するため、個別の summary の elapsedMs は合算しない。
 
+## 並列上限（ボス並列 x ワーカー数）
+
+ジョブ数や同時実行ワーカー数が無制限に膨らまないよう、`plan` / `gate` で以下を強制する（`batch_json.limits` または CLI フラグで上書き可能）。
+
+- `maxStageJobs`（既定 32）: 1段階あたりの最大マトリクスジョブ数。対象数 x `shards` が上限を超える場合は `shards` を自動縮小し、対象数自体が上限を超える場合は計画時にエラーで停止する。
+- `maxParallelJobs`（既定 16）と `maxTotalWorkers`（既定 32）: `maxParallel * workers <= maxTotalWorkers` を満たすよう Actions の `strategy.max-parallel` を算出する。
+- `maxWorkersPerJob`（既定 8）: 1ジョブあたりワーカー数の上限（`workers=auto` もこの上限以下に丸める）。
+
+## 結果再利用（厳格一致のみ）
+
+`--reuse-dir <dir>`（複数指定可）または Actions の `reuse_run_id` を指定すると、過去の `summary.json` + `seeds.jsonl` を走査し、以下の5項目がすべて同一のシードだけ過去結果を再利用する。
+
+1. 版（`rulesetVersion` / `equipmentVersion` / `balanceVersion` / `campaignVersion` / 各 `rulesDigest` / `arrivalConstructionVersion` / `boardVersion`）
+2. 到達条件（対象・ルートモード・各エリア周回数・装備モード・標準状態・パッシブ参照）
+3. 戦術（`policies`）
+4. シード番号（`seed`）
+5. ボス数値（`effectiveBps` / `effectiveGuard` / `effectiveBreak`）
+
+いずれか1項目でも異なる場合や `ERROR` 結果の再利用は禁止され、必ず新規シミュレーションが走る。
+
+## 固定費の内訳計測
+
+各ジョブおよび `batch-summary.json` の `timingBreakdown`（および Markdown サマリ）に、以下の5区分を分離出力する。
+
+- `ciWaitMs`: `setup` / `gate` 完了からシャードジョブ開始までの CI 待ち時間
+- `buildMs`: チェックアウト・依存導入・ビルド（および再利用成果物取得）時間
+- `arrivalPrepMs`: 到達チェックポイント取得・標準化・ボス突入準備時間（ワーカー合算）
+- `combatMs`: 戦術別 CTB 戦闘シミュレーション時間（ワーカー合算）
+- `aggregationMs`: シャード集計・`gate`・`merge` の集計時間
+
+## 24シード異常検知 -> 外れ値のみ再測定 -> 96シード確認
+
+1. **24シード異常検知（合否に使わない）**: `stage_mode=anomaly`（または `stage.mode="anomaly"`）で24シードを実行する。Stage 2 は起動せず、各候補は `passFailEligible: false` / `verdict: "SCREENING_ONLY"` として記録され、`followUp.outlierTargetIds`・`followUp.outlierRemeasureBatch`・`followUp.confirmBatch` を出力する。
+2. **外れ値のみ再測定**: 外れ値になったボスの数値だけを調整し、`target_ids` に `followUp.outlierTargetIds` を渡す（または `followUp.outlierRemeasureBatch` を使う）ことで外れ値だけを再測定する。
+3. **96シード確認**: `stage_mode=single`・`trial_count=96` に前回の `reuse_run_id`（ローカルでは `--reuse-dir`）を渡して実行する。未変更ボスは24シード分を厳格一致で再利用して残り72シードのみ計算し、数値変更した外れ値ボスは96シード全件を新規測定する。96シード以上でのみ `passFailEligible: true` として合否帯（`PASS` / `BELOW_BAND` / `ABOVE_BAND`）を判定する。
+
 ## 深度ボス
 
 `node scripts/create-necromance-depth.mjs measure --depth 1` で対象と判定帯を確認できる。`--json` を付けた出力を Actions の `measure-boss` の `batch_json` へ渡す。件数の上書きは空欄にする。ローカルで計画だけを確認する手順は以下のとおり。

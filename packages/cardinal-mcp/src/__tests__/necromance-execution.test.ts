@@ -73,10 +73,14 @@ test('explicit execution declarations and resources preserve older checkpoints a
   assert.equal(capabilities.capabilities.equipmentOverhaulStage1, true);
   assert.equal(capabilities.capabilities.equipmentOverhaulStage2, true);
   assert.equal(capabilities.capabilities.monsterVarietyPhase1, true);
-  const depthTwoVersions = Array.from({ length: 13 }, (_, i) => [
+  const depthTwoVersions = Array.from({ length: 14 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${42 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${46 + i}.0`, `NB-EQUIPMENT-1.${35 + i}.0`,
   ]);
-  assert.equal(capabilities.published.length, 176);
+  assert.equal(capabilities.published.length, 179);
+  assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('BOSS_BREAK_WEAK_POINT')).map(e => e.binding.rulesetVersion),
+    ['NB-SUPPLY-CONTACT-1.55.0', 'NB-CAMPAIGN-ENTRY-1.59.0', 'NB-EQUIPMENT-1.48.0']);
+  assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('EQUIPMENT_INVENTORY_500')).map(e => e.binding.rulesetVersion),
+    ['NB-SUPPLY-CONTACT-1.55.0', 'NB-CAMPAIGN-ENTRY-1.59.0', 'NB-EQUIPMENT-1.48.0']);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('CHECKPOINT')).map(e => e.binding.rulesetVersion),
     ['NB-SUPPLY-CONTACT-1.38.0', 'NB-CAMPAIGN-ENTRY-1.42.0', 'NB-EQUIPMENT-1.31.0',
     'NB-SUPPLY-CONTACT-1.39.0', 'NB-CAMPAIGN-ENTRY-1.43.0', 'NB-EQUIPMENT-1.32.0',
@@ -361,7 +365,7 @@ async function exercise(client: Client) {
   const progressArgs = { apiVersion: '1.0.0', checkpoint: opening };
   const progress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: progressArgs });
   assert.equal(progress.isError, undefined); assert.deepEqual(progress.structuredContent, callExecutionTool('cardinal_get_necromance_opening_progress', progressArgs));
-  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.54.0');
+  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.55.0');
   const executionHallBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'REGION_BOSS_AREA', board: necromanceExecutionHallBoardDefinition } });
   assert.equal(executionHallBoard.isError, undefined);
   assert.equal((executionHallBoard.structuredContent as Record<string, unknown>).valid, true);

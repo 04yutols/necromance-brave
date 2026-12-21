@@ -88,6 +88,7 @@ import {
   SeededPRNG,
   SyllableNameGenerator,
   canonicalJson,
+  depthGrowthForVersion,
   getRegisteredRegions,
   getRegisteredRegion,
   getRegisteredRegionArea,
@@ -133,6 +134,19 @@ import {
   applyBudgetMaxEquipment,
   prepareCollapsedRoad,
 } from '../packages/cardinal-mcp/dist/simulator/NecromanceOpeningBalanceRoutes.js';
+import {
+  assertBindingsMatchPlanVersions,
+  validatePlanVersions,
+} from './lib/edition-update-plan.mjs';
+import {
+  buildConditionReuseKey,
+  buildSeedReuseKey,
+  indexReusableResults,
+  lookupReusableSeed,
+  matchResultReuseIdentity,
+} from './lib/measure-boss-reuse.mjs';
+
+export { buildConditionReuseKey, buildSeedReuseKey, matchResultReuseIdentity };
 
 export const MEASURE_CLI_SCHEMA_VERSION = '1.0.0';
 // Bump this version whenever arrival-state construction / route-walking logic changes
@@ -141,7 +155,7 @@ export const MEASURE_CLI_SCHEMA_VERSION = '1.0.0';
 export const ARRIVAL_CONSTRUCTION_VERSION = '1.4.0';
 export const DEFAULT_WORKERS = 2;
 export const DEFAULT_CHECKPOINT_DIR = 'dist/necromance-verification/measure-cli/checkpoints';
-export const SUPPORTED_POLICIES = ['skill', 'spam', 'reactive'];
+export const SUPPORTED_POLICIES = ['skill', 'spam', 'reactive', 'mixed', 'guard'];
 export const SUPPORTED_GEARS = ['budget-max', 'zero', 'fixed-normal-max', 'passive-ref'];
 export const SUPPORTED_ZERO_GEAR_MODES = ['paired', 'route'];
 export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
@@ -590,11 +604,23 @@ export function normalizeCondition(raw, cliOptions = {}) {
     throw new Error('Condition file must contain a JSON object.');
   }
 
-  const ruleset = raw.ruleset === undefined ? 'equipment-stage2' : raw.ruleset;
+  const rawExpectedVersions = raw.expectedVersions ?? raw.planVersions ?? null;
+  const expectedVersions = rawExpectedVersions
+    ? validatePlanVersions(rawExpectedVersions, 'expectedVersions')
+    : null;
+  if (typeof raw.ruleset === 'string' && raw.ruleset.trim().toLowerCase() === 'latest') {
+    throw new Error('ruleset must pin an explicit version ID (not "latest"); supply expectedVersions from the update plan.');
+  }
+  const ruleset = raw.ruleset === undefined
+    ? (expectedVersions ? expectedVersions.supply : 'equipment-stage2')
+    : raw.ruleset;
   if (typeof ruleset !== 'string' || !Object.hasOwn(MEASUREMENT_RULE_FACTORIES, ruleset)) {
     throw new Error(`ruleset must be one of: ${Object.keys(MEASUREMENT_RULE_FACTORIES).join(', ')}.`);
   }
   const { bindings, productionBalance } = getMeasurementRules(ruleset);
+  if (expectedVersions) {
+    assertBindingsMatchPlanVersions(bindings, expectedVersions, 'expectedVersions');
+  }
   const { bossGuard } = productionBalance;
   const encounterId = raw.encounterId;
   if (typeof encounterId !== 'string' || !ENCOUNTER_SPEC_BY_ID.has(encounterId)) {
@@ -623,6 +649,38 @@ export function normalizeCondition(raw, cliOptions = {}) {
     throw new Error(
       `encounterId ${encounterId} (${bossSpec.areaId}) is not unlocked under ruleset "${ruleset}" (${bindings.rulesetVersion}); use "ruleset": "rtr-full-region".`,
     );
+  }
+  if (isRegionEdition && (bossSpec.kind === 'definition-boss' || bossSpec.kind === 'definition-quest')) {
+    const regionEntry = getRegisteredRegion(bossSpec.regionId);
+    if (!regionEntry) {
+      throw new Error(`Region ${bossSpec.regionId} for ${encounterId} is not registered.`);
+    }
+    if (regionEntry.region.depth > 1) {
+      const growth = depthGrowthForVersion(bindings.rulesetVersion).find(g => g.depth === regionEntry.region.depth);
+      if (!growth || growth.levelCap < regionEntry.region.levelBand.levelCap) {
+        throw new Error(
+          `Depth ${regionEntry.region.depth} growth is missing or below region levelCap (${regionEntry.region.levelBand.levelCap}) under ruleset "${ruleset}".`,
+        );
+      }
+    }
+    const visitedRegions = new Set();
+    let prereq = regionEntry.region.unlock.requiresRegionClear;
+    while (prereq && prereq !== 'NR_FALLEN_CAPITAL') {
+      if (visitedRegions.has(prereq)) {
+        throw new Error(`Circular region prerequisite chain involving ${prereq}.`);
+      }
+      visitedRegions.add(prereq);
+      const prereqEntry = getRegisteredRegion(prereq);
+      if (!prereqEntry) {
+        throw new Error(`Prerequisite region ${prereq} for ${bossSpec.regionId} is not registered.`);
+      }
+      if (!isDefinitionAreaEnabledForVersion(prereqEntry.region.clearAreaId, bindings.rulesetVersion)) {
+        throw new Error(
+          `Prerequisite region ${prereq} (${prereqEntry.region.clearAreaId}) for ${encounterId} is not unlocked under ruleset "${ruleset}".`,
+        );
+      }
+      prereq = prereqEntry.region.unlock.requiresRegionClear;
+    }
   }
 
   const rawRoute = raw.route ?? {};
@@ -807,6 +865,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
     'guardReductionBps', 'guardDurationCounts', 'guardIntervalActions', 'guardWait',
     'breakThresholdMaxHpBps', 'breakBindGaugeRatioBps', 'breakBindGaugeDexScaleBps',
     'breakBindDelayBaseCounts', 'breakGuardAbsorbCapBps', 'breakGuardAbsorbCapHeavyBps', 'breakGuardPowerScale',
+    'breakWeakPointDamageBonusBps',
   ]);
   for (const key of Object.keys(rawOverrides)) {
     if (!allowedOverrideKeys.has(key)) {
@@ -828,6 +887,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
     breakGuardAbsorbCapBps: parseOptionalBoundedInt(rawOverrides.breakGuardAbsorbCapBps, 'overrides.breakGuardAbsorbCapBps', 1, 10000),
     breakGuardAbsorbCapHeavyBps: parseOptionalBoundedInt(rawOverrides.breakGuardAbsorbCapHeavyBps, 'overrides.breakGuardAbsorbCapHeavyBps', 1, 10000),
     breakGuardPowerScale: parseOptionalBoundedInt(rawOverrides.breakGuardPowerScale, 'overrides.breakGuardPowerScale', 1, 100),
+    breakWeakPointDamageBonusBps: parseOptionalBoundedInt(rawOverrides.breakWeakPointDamageBonusBps, 'overrides.breakWeakPointDamageBonusBps', 0, 20000),
   };
   const hasBreakOverrides = overrides.breakThresholdMaxHpBps !== null ||
     overrides.breakBindGaugeRatioBps !== null || overrides.breakBindGaugeDexScaleBps !== null ||
@@ -835,6 +895,10 @@ export function normalizeCondition(raw, cliOptions = {}) {
     overrides.breakGuardAbsorbCapHeavyBps !== null || overrides.breakGuardPowerScale !== null;
   if (hasBreakOverrides && ruleset !== 'boss-break') {
     throw new Error(`Break overrides are only supported for ruleset "boss-break" (got "${ruleset}").`);
+  }
+  const hasWeakPointOverrides = overrides.breakWeakPointDamageBonusBps !== null;
+  if (hasWeakPointOverrides && !productionBalance.breakWeakPoint) {
+    throw new Error(`breakWeakPointDamageBonusBps override is only supported for rulesets with breakWeakPoint (got "${ruleset}").`);
   }
   const hasGuardOverrides = overrides.guardReductionBps !== null || overrides.guardDurationCounts !== null ||
     overrides.guardIntervalActions !== null || overrides.guardWait !== null;
@@ -868,6 +932,32 @@ export function normalizeCondition(raw, cliOptions = {}) {
   }
 
   const workers = resolveWorkerCount(cliOptions.workers ?? raw.workers ?? DEFAULT_WORKERS);
+
+  const rawReuseDirs = [];
+  for (const src of [raw.reuseDirs, cliOptions.reuseDirs]) {
+    if (!src) continue;
+    const list = Array.isArray(src) ? src : [src];
+    for (const entry of list) {
+      if (typeof entry !== 'string') continue;
+      for (const piece of entry.split(',')) {
+        const trimmed = piece.trim();
+        if (trimmed) rawReuseDirs.push(trimmed);
+      }
+    }
+  }
+  const reuseDirs = [...new Set(rawReuseDirs)];
+
+  const parseTimingMs = (val, envVal) => {
+    const candidate = val !== undefined && val !== null && val !== '' ? val : envVal;
+    if (candidate === undefined || candidate === null || candidate === '') return null;
+    const n = Number(candidate);
+    if (!Number.isFinite(n) || n < 0) {
+      throw new Error(`Timing value must be a non-negative finite number (got ${JSON.stringify(candidate)}).`);
+    }
+    return Math.round(n);
+  };
+  const ciWaitMs = parseTimingMs(cliOptions.ciWaitMs ?? raw.timing?.ciWaitMs, process.env.MEASURE_CI_WAIT_MS);
+  const buildMs = parseTimingMs(cliOptions.buildMs ?? raw.timing?.buildMs, process.env.MEASURE_BUILD_MS);
 
   const stage1Elite = productionBalance.eliteCombat?.[encounterId];
   const questCombat = bossSpec.kind === 'definition-quest' ? bossSpec.combatRules : undefined;
@@ -908,8 +998,19 @@ export function normalizeCondition(raw, cliOptions = {}) {
     guardPowerScale: overrides.breakGuardPowerScale ?? productionBreak.guardPowerScale,
   } : null;
 
+  const productionBreakWeakPoint = productionBalance.breakWeakPoint ? { ...productionBalance.breakWeakPoint } : null;
+  const effectiveBreakWeakPoint = productionBreakWeakPoint ? {
+    damageBonusBps: overrides.breakWeakPointDamageBonusBps ?? productionBreakWeakPoint.damageBonusBps,
+  } : null;
+
+  const arrivalConstructionVersion = arrivalVersionFor(routeMode, bossSpec);
+
   return {
+    schemaVersion: MEASURE_CLI_SCHEMA_VERSION,
+    arrivalConstructionVersion,
     ruleset,
+    version: bindings,
+    ...(expectedVersions ? { expectedVersions } : {}),
     encounterId,
     target: {
       encounterId,
@@ -929,7 +1030,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
-      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides,
+      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides || hasWeakPointOverrides,
       productionBps,
       overrides,
       effectiveBps,
@@ -937,6 +1038,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       effectiveGuard,
       productionBreak,
       effectiveBreak,
+      ...(productionBreakWeakPoint ? { productionBreakWeakPoint, effectiveBreakWeakPoint } : {}),
     },
     seeds,
     policies,
@@ -944,6 +1046,11 @@ export function normalizeCondition(raw, cliOptions = {}) {
     checkpoints: {
       enabled: checkpointEnabled,
       dir: checkpointDir,
+    },
+    reuseDirs,
+    timing: {
+      ciWaitMs,
+      buildMs,
     },
     workers,
   };
@@ -1865,6 +1972,7 @@ function withBossOverrides(condition, fn) {
   const { ruleset, tuning } = condition;
   const { balance } = getMeasurementRules(ruleset);
   const previousBreak = balance.bossBreak ? { ...balance.bossBreak } : null;
+  const previousWeakPoint = balance.breakWeakPoint ? { ...balance.breakWeakPoint } : null;
   if (previousBreak && tuning.effectiveBreak) {
     balance.bossBreak.thresholdMaxHpBps = tuning.effectiveBreak.thresholdMaxHpBps;
     balance.bossBreak.bindGaugeRatioBps = tuning.effectiveBreak.bindGaugeRatioBps;
@@ -1874,10 +1982,14 @@ function withBossOverrides(condition, fn) {
     balance.bossBreak.guardAbsorbCapHeavyBps = tuning.effectiveBreak.guardAbsorbCapHeavyBps;
     balance.bossBreak.guardPowerScale = tuning.effectiveBreak.guardPowerScale;
   }
+  if (previousWeakPoint && tuning.effectiveBreakWeakPoint) {
+    balance.breakWeakPoint.damageBonusBps = tuning.effectiveBreakWeakPoint.damageBonusBps;
+  }
   try {
     return withBossStatOverrides(condition, fn);
   } finally {
     if (previousBreak) Object.assign(balance.bossBreak, previousBreak);
+    if (previousWeakPoint) Object.assign(balance.breakWeakPoint, previousWeakPoint);
   }
 }
 
@@ -1958,7 +2070,8 @@ function withBossStatOverrides(condition, fn) {
   }
 }
 
-function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
+function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingAcc = null) {
+  const prepStart = performance.now();
   const before = condition.route.mode === 'standard'
     ? normalizeStandardArrival(checkpoint.before, condition)
     : checkpoint.before;
@@ -1991,6 +2104,8 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
         })
       : [];
     const activePassives = [...new Set(equipped.map(e => e.signaturePassive).filter(Boolean))].sort();
+    const combatStart = performance.now();
+    if (timingAcc) timingAcc.arrivalPrepMs += combatStart - prepStart;
 
     const byPolicy = {};
     for (const policy of condition.policies) {
@@ -2001,10 +2116,16 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
       const totalPrevented = end.combat?.control?.metrics.prevented ?? 0;
       const enemyGuardPrevented = end.combat?.control?.metrics.enemyGuardPrevented ?? 0;
       const allyGuardPrevented = totalPrevented - enemyGuardPrevented;
+      const heroTurns = end.combat?.control?.metrics.heroOpportunities ?? 0;
+      const totalActions = end.combat?.actionCount ?? 0;
+      const weakPointTriggers = end.combat?.control?.metrics.weakPointTriggers ?? 0;
+      const weakPointBonusDamage = end.combat?.control?.metrics.weakPointBonusDamage ?? 0;
       byPolicy[policy] = {
         outcome,
         ...(error ? { error } : {}),
         ctb: metrics.ctb,
+        heroTurns,
+        totalActions,
         heroDamage: metrics.heroDamage,
         heroMaxHp: metrics.heroMaxHp,
         heroDamageDealt: metrics.heroDamageDealt,
@@ -2014,12 +2135,15 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear) {
         interrupts: metrics.interrupts,
         telegraphs: metrics.telegraphs,
         telegraphHits: metrics.telegraphHits,
+        weakPointTriggers,
+        weakPointBonusDamage,
         enemyGuards,
         enemyGuardExpired,
         enemyGuardPrevented,
         allyGuardPrevented,
       };
     }
+    if (timingAcc) timingAcc.combatMs += performance.now() - combatStart;
 
     return {
       reached: true,
@@ -2064,17 +2188,23 @@ function processChunk(seeds, condition) {
   }
 
   const rows = [];
+  const timing = { arrivalPrepMs: 0, combatMs: 0 };
   for (const seed of seeds) {
     const byGear = {};
     let budgetAcquired = null;
     if (needsBudgetRoute) {
+      const t0 = performance.now();
       budgetAcquired = acquireCheckpoint(seed, condition, 'budget-max', checkpointStatsByRouteGear['budget-max']);
+      timing.arrivalPrepMs += performance.now() - t0;
     }
 
     for (const gear of gears) {
-      const acquired = (gear === 'zero' && zeroGearMode === 'route')
-        ? acquireCheckpoint(seed, condition, 'zero', checkpointStatsByRouteGear.zero)
-        : budgetAcquired;
+      let acquired = budgetAcquired;
+      if (gear === 'zero' && zeroGearMode === 'route') {
+        const t0 = performance.now();
+        acquired = acquireCheckpoint(seed, condition, 'zero', checkpointStatsByRouteGear.zero);
+        timing.arrivalPrepMs += performance.now() - t0;
+      }
 
       if (!acquired.checkpoint) {
         byGear[gear] = {
@@ -2086,7 +2216,7 @@ function processChunk(seeds, condition) {
           byPolicy: Object.fromEntries(condition.policies.map(p => [p, { outcome: 'UNREACHED' }])),
         };
       } else {
-        byGear[gear] = evaluateGearFromCheckpoint(acquired.checkpoint, acquired.source, condition, gear);
+        byGear[gear] = evaluateGearFromCheckpoint(acquired.checkpoint, acquired.source, condition, gear, timing);
       }
     }
 
@@ -2098,7 +2228,7 @@ function processChunk(seeds, condition) {
     });
   }
 
-  return { rows, checkpointStatsByRouteGear };
+  return { rows, checkpointStatsByRouteGear, timing };
 }
 
 function summarizeNumeric(values) {
@@ -2125,7 +2255,7 @@ function summarizeArrival(reachedRows) {
   };
 }
 
-function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs) {
+function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs, timingStats = null, reuseStats = null) {
   const byGear = {};
   const cells = [];
   let sampleEnemy = null;
@@ -2240,6 +2370,32 @@ function summarizeResults(rows, checkpointStatsByRouteGear, condition, elapsedMs
     execution: {
       workers: Math.min(condition.workers, condition.seeds.count),
       elapsedMs: Math.round(elapsedMs),
+      timing: {
+        ciWaitMs: condition.timing?.ciWaitMs ?? null,
+        buildMs: condition.timing?.buildMs ?? null,
+        arrivalPrepMs: Math.round(timingStats?.arrivalPrepMs ?? 0),
+        combatMs: Math.round(timingStats?.combatMs ?? 0),
+        aggregationMs: Math.round(timingStats?.aggregationMs ?? 0),
+        reuseLookupMs: Math.round(timingStats?.reuseLookupMs ?? 0),
+        wallElapsedMs: Math.round(elapsedMs),
+        workerTimeBasis: 'sum-across-workers',
+      },
+      resultReuse: {
+        enabled: (condition.reuseDirs?.length ?? 0) > 0,
+        keyHash: buildConditionReuseKey({
+          schemaVersion: MEASURE_CLI_SCHEMA_VERSION,
+          arrivalConstructionVersion: arrivalVersionFor(condition.route.mode, ENCOUNTER_SPEC_BY_ID.get(condition.encounterId)),
+          version: bindings,
+          target: condition.target,
+          route: condition.route,
+          policies: condition.policies,
+          tuning: condition.tuning,
+        }).hash,
+        hits: reuseStats?.hits ?? 0,
+        misses: reuseStats?.misses ?? rows.length,
+        reusedSeeds: reuseStats?.hits ?? 0,
+        simulatedSeeds: reuseStats?.misses ?? rows.length,
+      },
       checkpoints: {
         enabled: condition.checkpoints.enabled,
         dir: condition.checkpoints.dir,
@@ -2258,11 +2414,13 @@ export async function runMeasurement(condition) {
 
 // One worker owns each seed across the sweep. Candidate overrides are applied
 // synchronously and restored before the next simulation in the same isolate.
-function processCandidates(chunk, conditions, offset) {
+function processCandidates(chunk, conditions, offset, missingSeedsByCandidate = null) {
   const parts = [];
   for (let i = 0; i < conditions.length; i++) {
     const index = (i + offset) % conditions.length;
-    parts[index] = processChunk(chunk, conditions[index]);
+    const allowed = missingSeedsByCandidate ? new Set(missingSeedsByCandidate[index]) : null;
+    const candidateChunk = allowed ? chunk.filter(seed => allowed.has(seed)) : chunk;
+    parts[index] = processChunk(candidateChunk, conditions[index]);
   }
   return parts;
 }
@@ -2275,39 +2433,100 @@ export async function runCandidateGroup(conditions) {
   }
   const started = performance.now();
   const seeds = condition.seeds.list;
-  const workerCount = Math.min(condition.workers, seeds.length);
+
+  // Strict exact-key result reuse lookup (only identical version, arrival, tactics, seed, bossStats).
+  const reuseStart = performance.now();
+  const indexCache = new Map();
+  const getReuseIndex = dirs => {
+    const key = JSON.stringify(dirs);
+    if (!indexCache.has(key)) {
+      indexCache.set(key, indexReusableResults(dirs));
+    }
+    return indexCache.get(key);
+  };
+
+  const reusedRowsByCandidate = [];
+  const missingSeedsByCandidate = [];
+  const reuseStatsByCandidate = [];
+  for (const cand of conditions) {
+    const dirs = cand.reuseDirs ?? [];
+    if (!dirs.length) {
+      reusedRowsByCandidate.push([]);
+      missingSeedsByCandidate.push([...seeds]);
+      reuseStatsByCandidate.push({ hits: 0, misses: seeds.length });
+      continue;
+    }
+    const idx = getReuseIndex(dirs);
+    const reused = [];
+    const missing = [];
+    for (const seed of seeds) {
+      const lookup = lookupReusableSeed(idx, cand, seed);
+      if (lookup.hit) {
+        reused.push(lookup.row);
+      } else {
+        missing.push(seed);
+      }
+    }
+    reusedRowsByCandidate.push(reused);
+    missingSeedsByCandidate.push(missing);
+    reuseStatsByCandidate.push({ hits: reused.length, misses: missing.length });
+  }
+  const reuseLookupMs = performance.now() - reuseStart;
+
+  const unionMissingSet = new Set();
+  for (const list of missingSeedsByCandidate) {
+    for (const seed of list) unionMissingSet.add(seed);
+  }
+  const unionMissingSeeds = seeds.filter(s => unionMissingSet.has(s));
 
   let parts;
-  if (workerCount <= 1) {
-    parts = [processCandidates(seeds, conditions, 0)];
+  if (unionMissingSeeds.length === 0) {
+    parts = [conditions.map(c => processChunk([], c))];
   } else {
-    const chunks = Array.from({ length: workerCount }, (_, idx) =>
-      seeds.filter((_, i) => i % workerCount === idx),
-    );
-    parts = await Promise.all(
-      chunks.map((chunk, offset) => new Promise((resolveWorker, rejectWorker) => {
-        const w = new Worker(new URL(import.meta.url), {
-          workerData: { chunk, conditions, offset },
-        });
-        let result;
-        w.on('message', msg => { result = msg; });
-        w.once('error', rejectWorker);
-        w.once('exit', code => {
-          if (code === 0) resolveWorker(result);
-          else rejectWorker(new Error(`Worker exited with code ${code}`));
-        });
-      })),
-    );
+    const workerCount = Math.min(condition.workers, unionMissingSeeds.length);
+    if (workerCount <= 1) {
+      parts = [processCandidates(unionMissingSeeds, conditions, 0, missingSeedsByCandidate)];
+    } else {
+      const chunks = Array.from({ length: workerCount }, (_, idx) =>
+        unionMissingSeeds.filter((_, i) => i % workerCount === idx),
+      );
+      parts = await Promise.all(
+        chunks.map((chunk, offset) => new Promise((resolveWorker, rejectWorker) => {
+          const w = new Worker(new URL(import.meta.url), {
+            workerData: { chunk, conditions, offset, missingSeedsByCandidate },
+          });
+          let result;
+          w.on('message', msg => { result = msg; });
+          w.once('error', rejectWorker);
+          w.once('exit', code => {
+            if (code === 0) resolveWorker(result);
+            else rejectWorker(new Error(`Worker exited with code ${code}`));
+          });
+        })),
+      );
+    }
   }
 
   return conditions.map((candidate, index) =>
-    finishMeasurement(candidate, parts.map(group => group[index]), started));
+    finishMeasurement(
+      candidate,
+      parts.map(group => group[index]),
+      started,
+      reusedRowsByCandidate[index],
+      reuseStatsByCandidate[index],
+      reuseLookupMs,
+    ));
 }
 
-function finishMeasurement(condition, parts, started) {
-  const rows = parts.flatMap(p => p.rows).sort((a, b) => a.seed - b.seed);
+function finishMeasurement(condition, parts, started, reusedRows = [], reuseStats = null, reuseLookupMs = 0) {
+  const aggStart = performance.now();
+  const rows = [...reusedRows, ...parts.flatMap(p => p.rows)].sort((a, b) => a.seed - b.seed);
   const mergedCheckpointStats = {};
+  let arrivalPrepMs = 0;
+  let combatMs = 0;
   for (const part of parts) {
+    arrivalPrepMs += part.timing?.arrivalPrepMs ?? 0;
+    combatMs += part.timing?.combatMs ?? 0;
     for (const [routeGear, stats] of Object.entries(part.checkpointStatsByRouteGear)) {
       if (!mergedCheckpointStats[routeGear]) {
         mergedCheckpointStats[routeGear] = { hits: 0, misses: 0, resumedFromPrefix: 0, written: 0 };
@@ -2320,7 +2539,15 @@ function finishMeasurement(condition, parts, started) {
   }
 
   const elapsedMs = performance.now() - started;
-  const summary = summarizeResults(rows, mergedCheckpointStats, condition, elapsedMs);
+  const summary = summarizeResults(
+    rows,
+    mergedCheckpointStats,
+    condition,
+    elapsedMs,
+    { arrivalPrepMs, combatMs, aggregationMs: 0, reuseLookupMs },
+    reuseStats,
+  );
+  summary.execution.timing.aggregationMs = Math.round(performance.now() - aggStart);
 
   const outDir = resolve(condition.outputDir);
   mkdirSync(outDir, { recursive: true });
@@ -2338,6 +2565,9 @@ function parseCliArgs(argv) {
     outputDir: undefined,
     checkpointDir: undefined,
     noCheckpoint: false,
+    reuseDirs: [],
+    ciWaitMs: undefined,
+    buildMs: undefined,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -2358,6 +2588,18 @@ function parseCliArgs(argv) {
       const next = argv[++i];
       if (next === undefined) throw new Error('Missing value for --checkpoint-dir.');
       options.checkpointDir = next;
+    } else if (arg === '--reuse-dir') {
+      const next = argv[++i];
+      if (next === undefined) throw new Error('Missing value for --reuse-dir.');
+      options.reuseDirs.push(next);
+    } else if (arg === '--ci-wait-ms') {
+      const next = argv[++i];
+      if (next === undefined) throw new Error('Missing value for --ci-wait-ms.');
+      options.ciWaitMs = Number(next);
+    } else if (arg === '--build-ms') {
+      const next = argv[++i];
+      if (next === undefined) throw new Error('Missing value for --build-ms.');
+      options.buildMs = Number(next);
     } else if (arg.startsWith('-')) {
       throw new Error(`Unknown option: ${arg}`);
     } else if (options.conditionPath === null) {
@@ -2376,6 +2618,9 @@ Options:
   --output-dir <DIR>     Override outputDir from condition file
   --checkpoint-dir <DIR> Override checkpoint directory (default: ${DEFAULT_CHECKPOINT_DIR})
   --no-checkpoint        Disable checkpoint read/write
+  --reuse-dir <DIR>      Directory of past measurement outputs for exact-key result reuse (repeatable)
+  --ci-wait-ms <N>       Optional CI queue wait duration in ms for timing breakdown
+  --build-ms <N>         Optional build/setup duration in ms for timing breakdown
   --help, -h             Print this help message
 
 Supported encounterId values:
@@ -2425,8 +2670,8 @@ async function main() {
 }
 
 if (!isMainThread) {
-  const { chunk, conditions, offset } = workerData;
-  const result = processCandidates(chunk, conditions, offset);
+  const { chunk, conditions, offset, missingSeedsByCandidate } = workerData;
+  const result = processCandidates(chunk, conditions, offset, missingSeedsByCandidate);
   parentPort.postMessage(result);
 } else {
   const isEntry = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

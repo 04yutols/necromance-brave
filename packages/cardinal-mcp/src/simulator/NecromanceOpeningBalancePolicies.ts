@@ -3,7 +3,9 @@ import { abilityUnavailable, actorStats18, hasEquipmentStats, resolveNecromanceH
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 
 export const openingBalancePolicies = ['spam', 'skill', 'reactive'] as const;
+export const extendedCombatPolicies = [...openingBalancePolicies, 'mixed', 'guard'] as const;
 export type OpeningBalancePolicy = typeof openingBalancePolicies[number];
+export type CombatPolicy = typeof extendedCombatPolicies[number];
 
 // DisplayBattle shows the enemy's HP, species name and location/depth. The
 // species ID backs that name. Published encounter rules give the same defense
@@ -40,7 +42,7 @@ function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean, candi
     : Math.min(minimum, applyEnemyGuard(resolveNecromanceHitDamage(power, defense, firstNoncritical, critical)));
 }
 
-export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: OpeningBalanceCandidate) {
+export function openingBalancePolicy(policy: CombatPolicy, candidate?: OpeningBalanceCandidate) {
   let respondedTo: string | undefined;
   return (s: NecromanceSave): Operation => {
     const battle = s.combat!;
@@ -55,19 +57,65 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
     const intent = control.enemyIntent;
     const stage1 = hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
     const bossBreak = hasNecromanceBossBreak(s.rules.rulesetVersion);
+    const loadout = s.progression.training?.loadout;
+    const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
+    const bestGuard = equipped.includes('NRA_BURIAL_GUARD') ? 'NRA_BURIAL_GUARD'
+      : equipped.includes('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
+    const hasActiveGuard = (targetId: string) => control.effects.some(e => e.kind === 'GUARD' && e.targetId === targetId);
+    const enemyGuarding = Boolean(control.enemyGuard?.active && control.enemyGuard.active.expiresAtCount > battle.count);
+
+    // Guard-centered policy (護り中心型): prioritizes defensive guard on telegraphed targets
+    // and keeps guard up on the protagonist even outside telegraphs, spending SP on offense
+    // only while guarded with sufficient SP reserved for the next guard.
+    if (policy === 'guard') {
+      if (intent && !intent.broken && intent.resolveAt >= battle.count) {
+        if (!hasActiveGuard(intent.targetId) && legal(bestGuard, intent.targetId)) {
+          return act(bestGuard, intent.targetId);
+        }
+        if (intent.targetId !== hero.id && !hasActiveGuard(hero.id) && legal(bestGuard, hero.id)) {
+          return act(bestGuard, hero.id);
+        }
+        return act(attack);
+      }
+      if (!hasActiveGuard(hero.id) && legal(bestGuard, hero.id)) {
+        return act(bestGuard, hero.id);
+      }
+      if (enemyGuarding || !legal('NRA_HERO_BREAK')) return act(attack);
+      const guardCost = F.ability(bestGuard).spCost;
+      const breakCost = F.ability('NRA_HERO_BREAK').spCost;
+      const heroSp = s.inventory.resourcesByOwner[hero.id].sp;
+      if (heroSp < guardCost + breakCost) return act(attack);
+      const minimumHit = basicAttackEstimate(s, false, candidate);
+      return act(s.inventory.resourcesByOwner[enemy.id].hp <= minimumHit ? attack : 'NRA_HERO_BREAK');
+    }
+
+    // Telegraph-only guard hybrid (予兆時だけ護る混合型): guards right before an unbroken
+    // telegraph resolves, otherwise attacks aggressively with skills (no wedge/bind delay).
+    if (policy === 'mixed') {
+      if (intent && !intent.broken && intent.resolveAt >= battle.count) {
+        const nextHeroAt = battle.count + R.wait(F.ability(bestGuard).nextWait, hero.stats.agi);
+        const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
+        if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
+            !hasActiveGuard(intent.targetId) && legal(bestGuard, intent.targetId)) {
+          return act(bestGuard, intent.targetId);
+        }
+      }
+      if (enemyGuarding || !legal('NRA_HERO_BREAK')) return act(attack);
+      const minimumHit = basicAttackEstimate(s, true, candidate);
+      return act(s.inventory.resourcesByOwner[enemy.id].hp <= minimumHit ? attack : 'NRA_HERO_BREAK');
+    }
+
     if (policy === 'reactive' && intent && !intent.broken && intent.resolveAt >= battle.count) {
       if (bossBreak) {
-        const loadout = s.progression.training?.loadout;
-        const equipped = loadout && 'skills' in loadout ? loadout.skills : [];
         const bind = ['NRA_VERDICT_WEDGE', 'NRA_GRAVE_WEDGE', 'NRA_NAME_WEDGE', 'NRA_ECHO_WEDGE', 'NRA_EMBER_WEDGE', 'NRA_FOUNDRY_WEDGE'].find(id => equipped.includes(id)) ?? 'NRA_BIND';
-        const guard = equipped.includes('NRA_BURIAL_GUARD') ? 'NRA_BURIAL_GUARD' : equipped.includes('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
+        const guard = bestGuard;
         if (battle.count >= control.interruptImmuneUntil && legal(bind)) {
           return act(bind);
         }
         const nextHeroAt = battle.count + R.wait(F.ability(guard).nextWait, hero.stats.agi);
         const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
         if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
-            !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(guard, intent.targetId)) {
+            !hasActiveGuard(intent.targetId) && legal(guard, intent.targetId)) {
           return act(guard, intent.targetId);
         }
       } else {
@@ -81,14 +129,13 @@ export function openingBalancePolicy(policy: OpeningBalancePolicy, candidate?: O
           const nextHeroAt = battle.count + R.wait(F.ability(defense).nextWait, hero.stats.agi);
           const coversIntent = nextHeroAt > intent.resolveAt || (nextHeroAt === intent.resolveAt && enemy.tieKey < hero.tieKey);
           if (((!hasEquipmentStats(s, candidate)) || coversIntent) &&
-              !control.effects.some(e => e.kind === 'GUARD' && e.targetId === intent.targetId) && legal(defense, intent.targetId)) {
+              !hasActiveGuard(intent.targetId) && legal(defense, intent.targetId)) {
             respondedTo = key;
             return act(defense, intent.targetId);
           }
         }
       }
     }
-    const enemyGuarding = Boolean(control.enemyGuard?.active && control.enemyGuard.active.expiresAtCount > battle.count);
     if (policy === 'reactive' && enemyGuarding) return act(attack);
     if (!legal('NRA_HERO_BREAK')) return act(attack);
 

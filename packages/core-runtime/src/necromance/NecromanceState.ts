@@ -172,10 +172,11 @@ export interface CombatControl {
   tacticBias?: NecromanceTacticBias;
   pendingDirective: (Directive & { sourceCommandId: string }) | null; policies: Record<string, NecromancePolicy>;
   enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; hitCount?: number; weakened?: boolean; breakGauge?: number; breakThreshold?: number; broken?: boolean } | null;
+  breakWeakPoint?: { targetId: string; damageBonusBps: number; sourceActorId: string; sourceCommandId: string } | null;
   intentCrushes?: number;
   enemyGuard?: { active: EnemyGuardState | null; nextActionStep: number };
   interruptImmuneUntil: number; effects: CombatEffect[]; statuses: CombatStatus[]; skipActorId: string | null;
-  metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; enemyGuardPrevented?: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
+  metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; enemyGuardPrevented?: number; weakPointTriggers?: number; weakPointBonusDamage?: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
 }
 
 export interface NecromanceCheckpoint {

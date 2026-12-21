@@ -1,19 +1,28 @@
 #!/usr/bin/env node
 import {
-  closeSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, unlinkSync, writeFileSync,
+  closeSync, existsSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
+import { filesUnder, loadRegistry, preflight, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
+import {
+  buildUnifiedUpdatePlan, formatEditionsManifest, formatJson, nextMinor,
+  parseEditionsManifest, verifyStagedUpdatePlan,
+} from './lib/edition-update-plan.mjs';
 import {
   REGION_ART_DIR, REGION_ART_INDEX, readRegisteredRegionArt, regionArtFileSource,
   regionArtIndexSource, regionArtPath,
 } from './lib/registered-region-art.mjs';
 
 const standalone = resolve(process.argv[1] ?? '.') === fileURLToPath(import.meta.url);
-const root = !standalone && process.env.NB_DEPTH_CLI_ROOT ? resolve(process.env.NB_DEPTH_CLI_ROOT) : fileURLToPath(new URL('../', import.meta.url));
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const root = process.env.NB_REGION_CLI_ROOT
+  ? resolve(process.env.NB_REGION_CLI_ROOT)
+  : process.env.NB_DEPTH_CLI_ROOT
+    ? resolve(process.env.NB_DEPTH_CLI_ROOT)
+    : repoRoot;
 const engineSource = 'packages/cardinal-engine/src';
 const regions = engineSource + '/execution/regions';
 const indexPath = regions + '/index.ts';
@@ -22,10 +31,11 @@ const usage = `Usage: node scripts/create-necromance-region.mjs <command> [optio
   scaffold --id <kebab-id> --name <name> --areas <count> --level-band <entry-cap>
            [--depth <depth>] [--requires-region-clear <region-id>] [--write]
   register --id <kebab-id> [--write]
-  version  --id <kebab-id> [--area-ids <id,id,...>] [--write]
+  version  --id <kebab-id> [--area-ids <id,id,...>] [--quest-ids <id,id,...>] [--no-quests]
+           [--plan-out <plan.json>] [--json] [--write]
   version  --id rusted-triumphal-road --verify-history
-  bake-boss --id <kebab-id> --from <summary.json[,summary.json,...]> [--write]
-  enable-quests --id <kebab-id> [--quest-ids <id,id,...>] [--write]
+  bake-boss --id <kebab-id> --from <summary.json[,summary.json,...]> [--plan-out <plan.json>] [--json] [--write]
+  enable-quests --id <kebab-id> [--quest-ids <id,id,...>] [--plan-out <plan.json>] [--json] [--write]
   assets --id <kebab-id> --from <manifest.json> [--write]
   undo-assets --id <kebab-id> [--write]
   undo-version --id <kebab-id> [--write]
@@ -365,11 +375,7 @@ function apply(changes) {
   }
 }
 
-export function nextMinor(version) {
-  const match = /^(NB-[A-Z-]+-\d+\.)(\d+)\.0$/.exec(version);
-  if (!match || !Number.isSafeInteger(Number(match[2]) + 1)) throw new Error(`Invalid base version: ${version}`);
-  return `${match[1]}${Number(match[2]) + 1}.0`;
-}
+export { nextMinor } from './lib/edition-update-plan.mjs';
 
 function planAreas(engine, entry, parent, requested = undefined) {
   const previous = engine.enabledDefinitionAreaIdsForVersion(parent);
@@ -670,22 +676,138 @@ async function planAssets(entry, command, from) {
 }
 
 // Share the two independent builds, visibility checks and atomic manifest
-// replacement with the depth CLI. Only the latter supplies a growth snapshot.
-export async function versionDepth(regionSlug, values, depthGrowth, verify) {
+// replacement with the depth CLI.
+export async function applyEditionUpdatePlan({
+  buildPlan,
+  values,
+  verify = null,
+  skipLock = false,
+  logSummary = null,
+}) {
   const lock = join(root, regions, '.region-cli-lock');
-  if (values.write) mkdirSync(lock);
+  const acquireLock = Boolean(values.write) && !skipLock;
+  if (acquireLock) {
+    mkdirSync(join(root, regions), { recursive: true });
+    mkdirSync(lock);
+  }
   try {
-    await versionRegion(regions + '/' + regionSlug, 'depth-version', values, depthGrowth, verify);
+    return await executeEditionUpdatePlan({ buildPlan, values, verify, logSummary });
   } finally {
-    if (values.write) rmdirSync(lock);
+    if (acquireLock) rmdirSync(lock);
   }
 }
 
-async function versionRegion(dir, command, values, depthGrowth, verify) {
-  runCheck(['scripts/sync-necromance-provenance.mjs', '--preflight']);
+export async function versionDepth(regionSlug, values, depthGrowth, verify) {
+  return applyEditionUpdatePlan({
+    values,
+    verify,
+    buildPlan: ({ baseline, manifest }) => buildUnifiedUpdatePlan({
+      kind: 'depth-version',
+      root,
+      engine: baseline,
+      manifest,
+      depth: depthGrowth?.depth ?? null,
+      depthGrowth,
+      depthGrowthRegionId: readJson(regions + '/' + regionSlug + '/region.json').regionId,
+      regionSteps: [],
+    }),
+  });
+}
+
+function readFromRootOrRepo(relPath) {
+  const local = read(relPath);
+  if (local !== null) return local;
+  if (root !== repoRoot) {
+    const abs = join(repoRoot, relPath);
+    if (existsSync(abs)) return readFileSync(abs, 'utf8');
+  }
+  throw new Error(`Missing ${relPath}`);
+}
+
+async function runProvenancePreflight() {
+  if (root === repoRoot) {
+    await preflight(root);
+    return;
+  }
+  if (!existsSync(join(root, REGISTRY_PATH))) return;
+  const registry = await loadRegistry(root);
+  const allInventoriesPresent = registry.inventories.every(inv => existsSync(join(root, inv.root)));
+  if (allInventoriesPresent && existsSync(join(root, registry.canonicalDirectory.root))) {
+    await preflight(root, registry);
+  }
+}
+
+function runTsc(args) {
+  const result = spawnSync(process.execPath, [join(repoRoot, 'node_modules/typescript/bin/tsc'), ...args], {
+    cwd: repoRoot,
+    stdio: 'inherit',
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`TypeScript compile failed: ${args.join(' ')}`);
+}
+
+function writePlanArtifact(planOutPath, plan) {
+  if (!planOutPath) return;
+  const abs = resolve(planOutPath);
+  mkdirSync(dirname(abs), { recursive: true });
+  writeFileSync(abs, formatJson(plan));
+}
+
+function printEditionPlanSummary({ values, plan, baseline, candidate, verification }) {
+  if (values.json) {
+    console.log(formatJson(plan));
+    return;
+  }
+  if (verification) {
+    console.log(`[PASS] rulesDigest unchanged for ${verification.preservedCount} execution versions`);
+  }
+  console.log(values.write ? 'WRITE' : 'DRY RUN');
+  if (plan.noop) {
+    console.log('  no changes');
+    console.log(`  latest: ${plan.latest.after} (unchanged)`);
+    console.log(`  targetVersions: ${JSON.stringify(plan.targetVersions)}`);
+    return;
+  }
+  console.log(`  update ${editionsPath}`);
+  console.log(`  latest: ${plan.latest.before} -> ${plan.latest.after}`);
+  if (plan.kind === 'undo-version') {
+    const removed = plan.removedEdition;
+    console.log(`  remove ${removed.balanceVersion}`);
+    for (const version of Object.values(removed.versions)) {
+      console.log(`  remove ${version}`);
+    }
+    return;
+  }
+  for (const planned of plan.editions) {
+    console.log(`  add ${planned.balanceVersion} (${planned.regionId})`);
+    for (const [family, version] of Object.entries(planned.versions)) {
+      const digest = candidate.NecromanceExecutionRules.binding(version).rulesDigest;
+      console.log(`  add ${version} from ${planned.parents[family]}: ${digest}`);
+    }
+    if (planned.areaIds.length) console.log(`  areas: ${planned.areaIds.join(', ')}`);
+    if (planned.questIds?.length) console.log(`  quests: ${planned.questIds.join(', ')}`);
+    for (const [encounterId, bps] of Object.entries(planned.bossBalance ?? {})) {
+      const balance = baseline.openingBalanceForRegionEdition(planned.parents.supply) ?? baseline.openingBalanceBossBreakDefinition;
+      for (const [field, value] of Object.entries(bps)) {
+        console.log(`  ${encounterId} ${field}: ${balance[field][encounterId] ?? '(default)'} -> ${value}`);
+      }
+    }
+  }
+  console.log(
+    `  counts: editions=${plan.counts.editionsAdded}, areas=${plan.counts.areasAdded}, quests=${plan.counts.questsAdded}, ` +
+    `equipmentSets=${plan.counts.equipmentSets}, measurementTargets=${plan.counts.measurementTargets}`,
+  );
+}
+
+async function executeEditionUpdatePlan({ buildPlan, values, verify = null, logSummary = null }) {
+  await runProvenancePreflight();
   const paths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
-  const inputs = new Map([...paths, 'tsconfig.base.json', 'packages/cardinal-engine/tsconfig.json'].map(path => [path, read(path)]));
-  const scratch = mkdtempSync(join(root, 'node_modules', '.region-version-'));
+  const inputs = new Map([
+    ...paths.map(path => [path, read(path)]),
+    ['tsconfig.base.json', readFromRootOrRepo('tsconfig.base.json')],
+    ['packages/cardinal-engine/tsconfig.json', readFromRootOrRepo('packages/cardinal-engine/tsconfig.json')],
+  ]);
+  const scratch = mkdtempSync(join(repoRoot, 'node_modules', '.region-version-'));
   try {
     for (const [path, contents] of inputs) {
       const destination = join(scratch, path);
@@ -695,7 +817,7 @@ async function versionRegion(dir, command, values, depthGrowth, verify) {
     writeFileSync(join(scratch, 'package.json'), json({ type: 'module' }));
     const compile = async label => {
       const output = join(scratch, label);
-      runCheck(['node_modules/typescript/bin/tsc', '-p', join(scratch, 'packages/cardinal-engine/tsconfig.json'),
+      runTsc(['-p', join(scratch, 'packages/cardinal-engine/tsconfig.json'),
         '--outDir', output, '--declaration', 'false', '--declarationMap', 'false']);
       for (const path of paths.filter(path => path.endsWith('.json'))) {
         const destination = join(output, path.slice(engineSource.length + 1));
@@ -704,23 +826,118 @@ async function versionRegion(dir, command, values, depthGrowth, verify) {
       }
       return import(pathToFileURL(join(output, 'index.js')).href);
     };
+
     const baseline = await compile('before');
     // The normal build is an independent reference for versions already compiled.
     const built = await import('../packages/cardinal-engine/dist/index.js');
-    const assetCommand = command === 'assets' || command === 'undo-assets';
-    const published = Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).filter(version =>
-      !built.regionEditionForVersion(version) || Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version));
-    if (assetCommand && stable(Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).sort()) !==
-        stable(Object.keys(baseline.NECROMANCE_EXECUTION_REGISTRY).sort())) {
-      throw new Error('Execution registry differs from the built engine. Rebuild cardinal-engine.');
+    const published = root === repoRoot
+      ? Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).filter(version =>
+          !built.regionEditionForVersion(version) || Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version))
+      : Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).filter(version =>
+          !built.regionEditionForVersion(version) ||
+          (Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version) &&
+           stable(built.regionEditionForVersion(version).edition) === stable(baseline.regionEditionForVersion(version)?.edition)));
+    if (!values.json) {
+      assertDigests(baseline, executionDigests(built, published));
+    } else {
+      for (const [version, digest] of Object.entries(executionDigests(built, published))) {
+        if (!Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version) ||
+            baseline.NecromanceExecutionRules.binding(version).rulesDigest !== digest) {
+          throw new Error(`Existing rulesDigest changed: ${version}`);
+        }
+      }
     }
-    assertDigests(baseline, executionDigests(built, published));
-    const regionId = readJson(dir + '/region.json').regionId;
-    const entry = baseline.getRegisteredRegion(regionId);
-    if (!entry || stable(entry.region) !== stable(readJson(dir + '/region.json'))) {
-      throw new Error('Register the region before running ' + command);
+
+    const original = inputs.get(editionsPath);
+    const manifest = parseEditionsManifest(original);
+    const plan = await buildPlan({ baseline, built, manifest, inputs, paths });
+    if (!plan) return null;
+
+    if (plan.noop) {
+      writePlanArtifact(values['plan-out'], plan);
+      if (logSummary) logSummary({ values, plan, baseline, candidate: baseline, verification: null });
+      else printEditionPlanSummary({ values, plan, baseline, candidate: baseline, verification: null });
+      return { plan, verification: null };
     }
-    if (assetCommand) {
+
+    const candidateEditions = plan.kind === 'undo-version'
+      ? manifest.editions.slice(0, -1)
+      : [...manifest.editions, ...plan.editions];
+    const candidateSource = formatEditionsManifest(plan.latest.after, candidateEditions);
+
+    writeFileSync(join(scratch, editionsPath), candidateSource);
+    const candidate = await compile('after');
+    const verification = verifyStagedUpdatePlan({
+      baseline,
+      candidate,
+      plan,
+      customVerify: verify,
+    });
+
+    writePlanArtifact(values['plan-out'], plan);
+    if (logSummary) logSummary({ values, plan, baseline, candidate, verification });
+    else printEditionPlanSummary({ values, plan, baseline, candidate, verification });
+
+    if (values.write) {
+      const currentPaths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
+      if (stable(paths) !== stable(currentPaths) ||
+          paths.some(path => read(path) !== inputs.get(path))) {
+        throw new Error('Sources changed during verification; retry with the current files');
+      }
+      const staged = join(root, regions, '.region-cli-lock', 'editions.json');
+      writeFileSync(staged, candidateSource, { flag: 'wx' });
+      try {
+        renameSync(staged, join(root, editionsPath));
+      } finally {
+        rmSync(staged, { force: true });
+      }
+    }
+    return { plan, verification };
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+async function versionRegion(dir, command, values) {
+  const assetCommand = command === 'assets' || command === 'undo-assets';
+  if (assetCommand) {
+    await runProvenancePreflight();
+    const paths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
+    const inputs = new Map([
+      ...paths.map(path => [path, read(path)]),
+      ['tsconfig.base.json', readFromRootOrRepo('tsconfig.base.json')],
+      ['packages/cardinal-engine/tsconfig.json', readFromRootOrRepo('packages/cardinal-engine/tsconfig.json')],
+    ]);
+    const scratch = mkdtempSync(join(repoRoot, 'node_modules', '.region-version-'));
+    try {
+      for (const [path, contents] of inputs) {
+        const destination = join(scratch, path);
+        mkdirSync(dirname(destination), { recursive: true });
+        writeFileSync(destination, contents);
+      }
+      writeFileSync(join(scratch, 'package.json'), json({ type: 'module' }));
+      const output = join(scratch, 'before');
+      runTsc(['-p', join(scratch, 'packages/cardinal-engine/tsconfig.json'),
+        '--outDir', output, '--declaration', 'false', '--declarationMap', 'false']);
+      for (const path of paths.filter(path => path.endsWith('.json'))) {
+        const destination = join(output, path.slice(engineSource.length + 1));
+        mkdirSync(dirname(destination), { recursive: true });
+        writeFileSync(destination, readFileSync(join(scratch, path)));
+      }
+      const baseline = await import(pathToFileURL(join(output, 'index.js')).href);
+      const built = await import('../packages/cardinal-engine/dist/index.js');
+      const published = Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).filter(version =>
+        !built.regionEditionForVersion(version) || Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version));
+      if (stable(Object.keys(built.NECROMANCE_EXECUTION_REGISTRY).sort()) !==
+          stable(Object.keys(baseline.NECROMANCE_EXECUTION_REGISTRY).sort())) {
+        throw new Error('Execution registry differs from the built engine. Rebuild cardinal-engine.');
+      }
+      assertDigests(baseline, executionDigests(built, published));
+      const regionId = readJson(dir + '/region.json').regionId;
+      const entry = baseline.getRegisteredRegion(regionId);
+      if (!entry || stable(entry.region) !== stable(readJson(dir + '/region.json'))) {
+        throw new Error('Register the region before running ' + command);
+      }
       // Only the UI catalog is staged. The engine snapshot above is the rules input for both states.
       const plan = await planAssets(entry, command, values.from);
       console.log(values.write ? 'WRITE' : 'DRY RUN');
@@ -729,7 +946,7 @@ async function versionRegion(dir, command, values, depthGrowth, verify) {
       if (values.write) {
         if ([...plan.originals].some(([path, contents]) => read(path) !== contents) ||
             stable(paths) !== stable(await filesUnder(root, engineSource, [], ['.ts', '.json'])) ||
-            [...inputs].some(([path, contents]) => read(path) !== contents)) {
+            paths.some(path => read(path) !== inputs.get(path))) {
           throw new Error('Sources changed during verification; retry with the current files');
         }
         mkdirSync(join(root, REGION_ART_DIR), { recursive: true });
@@ -745,124 +962,101 @@ async function versionRegion(dir, command, values, depthGrowth, verify) {
         for (const path of plan.deletes) rmSync(join(root, path), { force: true });
       }
       return;
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
     }
-
-    if (values['verify-history']) {
-      if (regionId !== 'NR_RUSTED_TRIUMPHAL_ROAD' || values.write || values['area-ids']) {
-        throw new Error('--verify-history is a read-only check for rusted-triumphal-road');
-      }
-      verifyRustedTriumphalRoad(baseline, entry);
-      return;
-    }
-
-    const original = inputs.get(editionsPath);
-    const { editions } = JSON.parse(original);
-    // Refuse to reformat existing records. Keep their bytes intact when appending.
-    if (json({ editions }) !== original) throw new Error('Unexpected editions manifest format');
-    const last = editions.at(-1);
-    let planned;
-    let visible;
-    if (command === 'undo-version') {
-      if (last?.regionId !== regionId) throw new Error('Only the latest generated edition can be undone');
-      planned = last;
-      editions.pop();
-    } else {
-      const parents = last?.versions ?? {
-        supply: baseline.NECROMANCE_OPENING_BOSS_BREAK_VERSION,
-        campaign: baseline.NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
-        equipment: baseline.NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
-      };
-      const selection = command === 'version'
-        ? planAreas(baseline, entry, parents.supply, values['area-ids']?.split(','))
-        : { added: [], visible: baseline.enabledDefinitionAreaIdsForVersion(parents.supply) };
-      const additions = {};
-      if (depthGrowth) {
-        if (editions.some(item => item.depthGrowth?.depth === depthGrowth.depth)) throw new Error('Depth already registered');
-        additions.depthGrowth = depthGrowth;
-      }
-      if (command === 'bake-boss') additions.bossBalance = planBossBalance(baseline, entry, parents, values);
-      if (command === 'enable-quests') {
-        additions.questIds = planQuests(baseline, entry, parents, values['quest-ids']);
-        if (!additions.questIds.length) {
-          console.log('No pending quests in visible areas');
-          return;
-        }
-      }
-      visible = selection.visible;
-      const versions = Object.fromEntries(Object.entries(parents).map(([family, parent]) => [family, nextMinor(parent)]));
-      for (const [family, version] of Object.entries(versions)) {
-        if (Object.hasOwn(baseline.NECROMANCE_EXECUTION_REGISTRY, version)) throw new Error(`Version already exists: ${version}`);
-        const other = baseline.enabledDefinitionAreaIdsForVersion(parents[family]);
-        if (stable([...other].sort()) !== stable([...baseline.enabledDefinitionAreaIdsForVersion(parents.supply)].sort())) {
-          throw new Error(`Parent area visibility differs: ${parents[family]}`);
-        }
-      }
-      const balanceVersion = nextMinor(last?.balanceVersion ?? baseline.openingBalanceBossBreakDefinition.version);
-      planned = { regionId, areaIds: selection.added, balanceVersion, versions, parents, ...additions };
-      editions.push(planned);
-    }
-
-    const candidateSource = json({ editions });
-    writeFileSync(join(scratch, editionsPath), candidateSource);
-    const candidate = await compile('after');
-    if (verify) verify(candidate, planned);
-    const affected = Object.values(planned.versions);
-    const before = Object.keys(baseline.NECROMANCE_EXECUTION_REGISTRY);
-    const after = Object.keys(candidate.NECROMANCE_EXECUTION_REGISTRY);
-    const expected = command !== 'undo-version' ? [...before, ...affected] : before.filter(version => !affected.includes(version));
-    if (stable(expected.sort()) !== stable(after.sort())) throw new Error('Unexpected execution registry changes');
-    assertDigests(candidate, executionDigests(baseline, command !== 'undo-version' ? before : after));
-    console.log(values.write ? 'WRITE' : 'DRY RUN');
-    console.log(`  update ${editionsPath}`);
-    console.log(`  ${command !== 'undo-version' ? 'add' : 'remove'} ${planned.balanceVersion}`);
-    for (const [family, version] of Object.entries(planned.versions)) {
-      if (command !== 'undo-version') {
-        const actual = candidate.enabledDefinitionAreaIdsForVersion(version);
-        const oldQuests = baseline.enabledDefinitionQuestIdsForVersion(planned.parents[family]);
-        const newQuests = candidate.enabledDefinitionQuestIdsForVersion(version);
-        if (stable([...actual].sort()) !== stable([...visible].sort()) || stable([...new Set([...oldQuests, ...(planned.questIds ?? [])])].sort()) !== stable([...newQuests].sort())) {
-          throw new Error(`Unexpected area or quest visibility for ${version}`);
-        }
-        for (const questId of planned.questIds ?? []) {
-          const snapshot = candidate.getRegisteredDefinitionRegionsSnapshot(actual, newQuests);
-          if (!snapshot[regionId]?.quests?.some(q => q.id === questId) ||
-              candidate.getRegisteredQuest(questId, planned.parents[family])) {
-            throw new Error(`Unexpected quest activation for ${questId} in ${version}`);
-          }
-        }
-        const balance = candidate.openingBalanceForRegionEdition(version);
-        for (const [encounterId, bps] of Object.entries(planned.bossBalance ?? {})) {
-          for (const [field, value] of Object.entries(bps)) {
-            if (balance[field][encounterId] !== value) throw new Error(`Unexpected boss balance for ${encounterId}`);
-          }
-        }
-        console.log(`  add ${version} from ${planned.parents[family]}: ${candidate.NecromanceExecutionRules.binding(version).rulesDigest}`);
-      } else console.log(`  remove ${version}`);
-    }
-    if (planned.areaIds.length) console.log(`  areas: ${planned.areaIds.join(', ')}`);
-    if (planned.questIds) console.log(`  quests: ${planned.questIds.join(', ')}`);
-    for (const [encounterId, bps] of Object.entries(planned.bossBalance ?? {})) {
-      const balance = baseline.openingBalanceForRegionEdition(planned.parents.supply) ?? baseline.openingBalanceBossBreakDefinition;
-      for (const [field, value] of Object.entries(bps)) {
-        console.log(`  ${encounterId} ${field}: ${balance[field][encounterId] ?? '(default)'} -> ${value}`);
-      }
-    }
-    if (values.write) {
-      const currentPaths = await filesUnder(root, engineSource, [], ['.ts', '.json']);
-      if (stable(paths) !== stable(currentPaths) || [...inputs].some(([path, contents]) => read(path) !== contents)) {
-        throw new Error('Sources changed during verification; retry with the current files');
-      }
-      const staged = join(root, regions, '.region-cli-lock', 'editions.json');
-      writeFileSync(staged, candidateSource, { flag: 'wx' });
-      try {
-        renameSync(staged, join(root, editionsPath));
-      } finally {
-        rmSync(staged, { force: true });
-      }
-    }
-  } finally {
-    rmSync(scratch, { recursive: true, force: true });
   }
+
+  return executeEditionUpdatePlan({
+    values,
+    buildPlan: ({ baseline, manifest }) => {
+      const regionId = readJson(dir + '/region.json').regionId;
+      const entry = baseline.getRegisteredRegion(regionId);
+      if (!entry || stable(entry.region) !== stable(readJson(dir + '/region.json'))) {
+        throw new Error('Register the region before running ' + command);
+      }
+      if (values['verify-history']) {
+        if (regionId !== 'NR_RUSTED_TRIUMPHAL_ROAD' || values.write || values['area-ids']) {
+          throw new Error('--verify-history is a read-only check for rusted-triumphal-road');
+        }
+        verifyRustedTriumphalRoad(baseline, entry);
+        return null;
+      }
+      if (command === 'undo-version') {
+        return buildUnifiedUpdatePlan({
+          kind: 'undo-version',
+          root,
+          engine: baseline,
+          manifest,
+          undoRegionId: regionId,
+        });
+      }
+      if (command === 'bake-boss') {
+        const last = manifest.editions.at(-1);
+        const parents = last?.versions ?? {
+          supply: baseline.NECROMANCE_OPENING_BOSS_BREAK_VERSION,
+          campaign: baseline.NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION,
+          equipment: baseline.NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
+        };
+        const bossBalance = planBossBalance(baseline, entry, parents, values);
+        return buildUnifiedUpdatePlan({
+          kind: 'bake-boss',
+          root,
+          engine: baseline,
+          manifest,
+          depth: entry.region.depth,
+          regionSteps: [{
+            regionId,
+            regionDirRel: dir,
+            activateAreas: false,
+            includeQuests: false,
+          }],
+          bossBalance,
+          bossBalanceRegionId: regionId,
+        });
+      }
+      if (command === 'enable-quests') {
+        const requestedQuestIds = values['quest-ids']?.split(',').map(s => s.trim()).filter(Boolean);
+        return buildUnifiedUpdatePlan({
+          kind: 'enable-quests',
+          root,
+          engine: baseline,
+          manifest,
+          depth: entry.region.depth,
+          regionSteps: [{
+            regionId,
+            regionDirRel: dir,
+            activateAreas: false,
+            includeQuests: true,
+            requestedQuestIds,
+            allowAlreadyEnabledQuests: true,
+          }],
+        });
+      }
+      // command === 'version'
+      if (values['no-quests'] && values['quest-ids']) {
+        throw new Error('Cannot combine --no-quests and --quest-ids');
+      }
+      const requestedAreaIds = values['area-ids']?.split(',').map(s => s.trim()).filter(Boolean);
+      const requestedQuestIds = values['quest-ids']?.split(',').map(s => s.trim()).filter(Boolean);
+      return buildUnifiedUpdatePlan({
+        kind: 'region-version',
+        root,
+        engine: baseline,
+        manifest,
+        depth: entry.region.depth,
+        regionSteps: [{
+          regionId,
+          regionDirRel: dir,
+          activateAreas: true,
+          includeQuests: !values['no-quests'],
+          requestedAreaIds,
+          requestedQuestIds,
+          allowAlreadyEnabledQuests: true,
+        }],
+      });
+    },
+  });
 }
 
 async function main() {
@@ -880,10 +1074,23 @@ async function main() {
   }
   if (command === 'version') {
     options['area-ids'] = { type: 'string' };
+    options['quest-ids'] = { type: 'string' };
+    options['no-quests'] = { type: 'boolean' };
     options['verify-history'] = { type: 'boolean' };
+    options['plan-out'] = { type: 'string' };
+    options.json = { type: 'boolean' };
   }
-  if (command === 'bake-boss' || command === 'assets') options.from = { type: 'string' };
-  if (command === 'enable-quests') options['quest-ids'] = { type: 'string' };
+  if (command === 'bake-boss') {
+    options.from = { type: 'string' };
+    options['plan-out'] = { type: 'string' };
+    options.json = { type: 'boolean' };
+  }
+  if (command === 'assets') options.from = { type: 'string' };
+  if (command === 'enable-quests') {
+    options['quest-ids'] = { type: 'string' };
+    options['plan-out'] = { type: 'string' };
+    options.json = { type: 'boolean' };
+  }
   const { values } = parseArgs({ args, options });
   if (values.write && values['dry-run']) throw new Error('Use either --write or --dry-run');
   if (command === 'bake-boss' && !values.from) throw new Error('--from <summary.json> is required');

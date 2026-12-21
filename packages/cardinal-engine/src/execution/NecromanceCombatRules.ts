@@ -36,6 +36,14 @@ export const necromanceBossBreakRules = {
     'ENC_EXECUTION_HALL_BOSS',
   ] as readonly string[],
 } as const;
+/** Break Weak-Point rules (Depth 3+ edition): stopping a boss telegraph opens a 1-action weak point for the next ally action. */
+export const necromanceBreakWeakPointRules = {
+  defaultDamageBonusBps: 5000,
+} as const;
+export function necromanceApplyBreakWeakPointDamage(damage: number, damageBonusBps: number): number {
+  if (damageBonusBps <= 0) return damage;
+  return Math.max(1, Math.floor(damage * (10000 + damageBonusBps) / 10000));
+}
 export type NecromanceBreakGaugeStage = 'LOW' | 'HALF' | 'NEAR' | 'BROKEN';
 export function necromanceBossBreakThreshold(bossMaxHp: number, thresholdMaxHpBps?: number): number {
   const bps = thresholdMaxHpBps ?? necromanceBossBreakRules.thresholdMaxHpBps;

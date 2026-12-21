@@ -268,7 +268,7 @@ test('adopted 12 retouched icons and all 50 equipment icons resolve cleanly as t
   }
 });
 
-test('all 7 screens enforce current rules: common-only shop, starter sword atk 11, unique-only purple, no capacity counter, and quest rewards', () => {
+test('all 7 screens enforce current rules: common-only shop, starter sword atk 11, unique-only purple, inventory count 500, auto-dismantle reason, and quest rewards', () => {
   const save = buildEquipmentUnlockedSave(42);
   // Starter sword attack value remains 11 (initial WORN common sword at depth 1)
   const starterWeapon = save.inventory.equipment!.items.find(i => i.id === save.inventory.equipment!.equipped.WEAPON)!;
@@ -296,6 +296,7 @@ test('all 7 screens enforce current rules: common-only shop, starter sword atk 1
             drops: [
               ...b.drops,
               { item: uniqueWeapon, autoDismantled: false, colGained: 0, remnantsGained: 0 },
+              { item: { ...uniqueWeapon, id: 'DEMO_WEAPON_COMMON_AUTO', rarity: 'COMMON' as const }, autoDismantled: true, colGained: 5, remnantsGained: 1 },
             ],
           }
         : b,
@@ -340,6 +341,12 @@ test('all 7 screens enforce current rules: common-only shop, starter sword atk 1
   expect(resultsHtml).toContain('data-result-loot-item="DEMO_WEAPON_UNIQUE" data-rarity="FLOOR_UNIQUE"');
   expect(resultsHtml).toContain('依頼完了「水路の救援」');
   expect(resultsHtml).toContain('報酬明細');
+  expect(resultsHtml).toContain('所持上限のため自動分解');
+  expect(resultsHtml).toContain('data-auto-dismantled="DEMO_WEAPON_COMMON_AUTO"');
+  expect(views[0][1]).toContain('data-equipment-inventory-count');
+  expect(views[0][1]).toContain('/ 500');
+  expect(views[1][1]).toContain('data-equipment-inventory-count');
+  expect(views[1][1]).toContain('/ 500');
 
   // Also test no-drop results state and insufficient resources state
   const emptyJourney: NecromanceJourneyResult = {

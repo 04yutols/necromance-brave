@@ -9,12 +9,22 @@ export interface DepthGrowthEdition {
   readonly skills: readonly { readonly level: number; readonly abilityId: string }[];
 }
 
+export interface BreakWeakPointEdition {
+  readonly damageBonusBps: number;
+}
+
+export const NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION = 'NB-SUPPLY-CONTACT-1.55.0';
+export const NECROMANCE_CAMPAIGN_BREAK_WEAK_POINT_VERSION = 'NB-CAMPAIGN-ENTRY-1.59.0';
+export const NECROMANCE_EQUIPMENT_BREAK_WEAK_POINT_VERSION = 'NB-EQUIPMENT-1.48.0';
+
 type Edition = {
   readonly depthGrowth?: DepthGrowthEdition;
+  readonly breakWeakPoint?: BreakWeakPointEdition;
   readonly regionId: string;
   readonly areaIds: readonly string[];
   readonly funeralProcession?: boolean;
   readonly checkpoint?: boolean;
+  readonly equipmentInventory500?: boolean;
   readonly openingPreparation?: boolean;
   readonly openingClueGate?: boolean;
   readonly openingShell?: { readonly encounterIds: readonly string[]; readonly closedReductionBps: number };
@@ -39,9 +49,25 @@ for (const edition of regionEditions) {
   }
 }
 
+const declaredLatest = (definitions as { readonly latest?: string }).latest;
+export const latestRegionEditionVersion: string =
+  declaredLatest ?? regionEditions.at(-1)?.versions.supply ?? '';
+if (
+  regionEditions.length > 0 &&
+  (!latestRegionEditionVersion ||
+    !regionEditions.some(edition => edition.versions.supply === latestRegionEditionVersion))
+) {
+  throw new Error(`Invalid latest region edition version: ${latestRegionEditionVersion}`);
+}
+
 export function hasNecromanceOpeningPreparation(version: string): boolean {
   const entry = byVersion.get(version);
   return entry !== undefined && (entry.edition.openingPreparation === true || hasNecromanceOpeningPreparation(entry.parent));
+}
+
+export function hasNecromanceEquipmentInventory500(version: string): boolean {
+  const entry = byVersion.get(version);
+  return entry !== undefined && (entry.edition.equipmentInventory500 === true || hasNecromanceEquipmentInventory500(entry.parent));
 }
 
 export function regionEditionForVersion(version: string) {
@@ -59,4 +85,15 @@ export function depthGrowthForVersion(version: string): DepthGrowthEdition[] {
     if (entry.edition.depthGrowth) result.unshift(entry.edition.depthGrowth);
   }
   return result;
+}
+
+export function breakWeakPointForVersion(version: string): BreakWeakPointEdition | undefined {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.breakWeakPoint) return entry.edition.breakWeakPoint;
+  }
+  return undefined;
+}
+
+export function hasNecromanceBreakWeakPoint(version: string): boolean {
+  return breakWeakPointForVersion(version) !== undefined;
 }

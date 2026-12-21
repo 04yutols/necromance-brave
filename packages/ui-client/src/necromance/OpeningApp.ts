@@ -549,6 +549,9 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
+  const latestEdition = regionEditionForVersion(NECROMANCE_LATEST_EXECUTION_VERSION)?.edition;
+  const latestVersions = latestEdition ? new Set(Object.values(latestEdition.versions)) : undefined;
+  if (latestVersions?.has(version)) return undefined;
   for (const { parents, versions } of regionEditions) {
     for (const family of ['supply', 'campaign', 'equipment'] as const) {
       if (parents[family] === version) return versions[family];

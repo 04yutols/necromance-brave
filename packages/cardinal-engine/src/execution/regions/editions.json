@@ -1,4 +1,5 @@
 {
+  "latest": "NB-SUPPLY-CONTACT-1.55.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -857,6 +858,25 @@
           "bossAttackBps": 34400,
           "bossDefBps": 168000
         }
+      }
+    },
+    {
+      "regionId": "NR_BOTTOM_COURT",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.38.0",
+      "breakWeakPoint": {
+        "damageBonusBps": 5000
+      },
+      "equipmentInventory500": true,
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.55.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.59.0",
+        "equipment": "NB-EQUIPMENT-1.48.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.54.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.58.0",
+        "equipment": "NB-EQUIPMENT-1.47.0"
       }
     }
   ]
