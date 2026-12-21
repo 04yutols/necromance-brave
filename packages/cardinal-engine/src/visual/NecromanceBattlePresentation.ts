@@ -47,10 +47,16 @@ export function necromanceBattleCues(events: readonly RecordedEvent[], heroId: s
     if (event.kind === 'STATUS_RESOLVED') return [{ ...cue, kind: 'status', detail: p.kind === 'STUN' ? 'STUN' : 'POISON' }];
     if (event.kind === 'ENEMY_GUARD_EXPIRED') return [{ ...cue, abilityId: 'ENEMY_GUARD', kind: 'status', detail: 'ENEMY_GUARD_EXPIRED' }];
     if (event.kind === 'BOSS_INTENT_BROKEN') return [{ ...cue, actorId: string(p.sourceActorId), targetId: string(p.actorId), kind: 'interrupt', detail: 'BOSS_INTENT_BROKEN' }];
+    if (event.kind === 'BOSS_FRENZY_CHANGED') {
+      const stage = typeof p.stage === 'number' ? p.stage : 1;
+      return [{ ...cue, kind: 'status', detail: `BOSS_FRENZY:${stage}` }];
+    }
     if (event.kind !== 'ACTION_RESOLVED') return [];
     if (cue.abilityId === 'SKIP') return [{ ...cue, kind: 'skip', ...(typeof p.brokenFrom === 'string' ? { detail: 'BOSS_BROKEN' } : {}) }];
     if (cue.abilityId === 'ENEMY_GUARD' && p.effective === true) return [{ ...cue, kind: 'guard', detail: 'ENEMY_GUARD' }];
-    if (typeof p.damage === 'number' && p.damage > 0) return [{ ...cue, kind: 'hit', damage: p.damage }];
+    if (typeof p.damage === 'number' && p.damage > 0) {
+      return [{ ...cue, kind: 'hit', damage: p.damage, ...(p.directAttack === true ? { detail: 'DIRECT_ATTACK' } : {}) }];
+    }
     const effect = cue.abilityId ? abilities.get(cue.abilityId)?.effect : undefined;
     if (p.effective === true && effect && effect !== 'DAMAGE') return [{ ...cue, kind: effectCues[effect] }];
     return cue.abilityId ? [{ ...cue, kind: 'ineffective' }] : [];

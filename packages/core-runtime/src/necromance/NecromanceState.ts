@@ -174,9 +174,11 @@ export interface CombatControl {
   enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; hitCount?: number; weakened?: boolean; breakGauge?: number; breakThreshold?: number; broken?: boolean } | null;
   breakWeakPoint?: { targetId: string; damageBonusBps: number; sourceActorId: string; sourceCommandId: string } | null;
   intentCrushes?: number;
+  enemyDecisionSeq?: number;
+  bossFrenzy?: { stage: number; maxStage: number; activatedAtHeroTurn: number; lastEscalatedAtHeroTurn: number; directAttackPowerBonusBps: number; windupReductionCounts: number };
   enemyGuard?: { active: EnemyGuardState | null; nextActionStep: number };
   interruptImmuneUntil: number; effects: CombatEffect[]; statuses: CombatStatus[]; skipActorId: string | null;
-  metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; enemyGuardPrevented?: number; weakPointTriggers?: number; weakPointBonusDamage?: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
+  metrics: { heroDamage: number; undeadDamage: number; enemyDamage: number; prevented: number; enemyGuardPrevented?: number; weakPointTriggers?: number; weakPointBonusDamage?: number; directAttacks?: number; frenzyMaxStage?: number; frenzyActivatedAtHeroTurn?: number; interrupts: number; expiredDirectives: number; heroOpportunities: number; undeadOpportunities: number; enemyOpportunities: number; spSpent: number; dispersed: number };
 }
 
 export interface NecromanceCheckpoint {

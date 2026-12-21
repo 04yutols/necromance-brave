@@ -148,6 +148,7 @@ for (const edition of regionEditions) {
       ...(edition.equipmentInventory500 ? ['EQUIPMENT_INVENTORY_500'] : []),
       ...(edition.openingShell ? ['OPENING_SHELL'] : []),
       ...(edition.breakWeakPoint ? ['BOSS_BREAK_WEAK_POINT'] : []),
+      ...(edition.bossBreakF ? ['BOSS_BREAK_F'] : []),
     ];
   }
 }
@@ -280,6 +281,7 @@ export class NecromanceExecutionRules {
           ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}) } : {}),
           ...(edition.edition.openingShell ? { openingShell: edition.edition.openingShell } : {}),
           ...(edition.edition.breakWeakPoint ? { breakWeakPoint: edition.edition.breakWeakPoint } : {}),
+          ...(edition.edition.bossBreakF ? { bossBreakF: edition.edition.bossBreakF } : {}),
           ...(edition.edition.funeralProcession ? { funeralPressureRules, abilities: Foundation.snapshot(true, true, true).abilities,
             learnSchedule: necromanceSkillLearnSchedule(version) } : {}),
           ...(foundrySkills ? { foundrySkills } : {}),

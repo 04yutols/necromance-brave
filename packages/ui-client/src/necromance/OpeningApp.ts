@@ -15,7 +15,7 @@ import {
 import { NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot, NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
-import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, projectNecromanceCampaign } from '@necromance/core-runtime';
+import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, openingEncounterCombatRules, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { BattlePlayback } from './BattlePlayback.js';
@@ -907,10 +907,14 @@ async function commit(operation?: Operation) {
         notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
         const finalCue = playback.cues.at(-1);
-        if (finalCue && save.combat?.outcome!=='VICTORY') notice += ' ' + playback.description(finalCue, id => {
-          if (id === before.identity.protagonistId) return '主人公';
-          return before.actors.undeadById[id]?.name ?? (before.combat?.participants.find(actor => actor.id === id)?.role === 'RESCUE' ? '救援対象' : '敵');
-        }, abilityName);
+        if (finalCue && save.combat?.outcome!=='VICTORY') {
+          const finalDefId = before.combat ? before.story?.encounters[before.combat.encounterId]?.definitionId : undefined;
+          const finalTuning = openingEncounterCombatRules(before, finalDefId);
+          notice += ' ' + playback.description(finalCue, id => {
+            if (id === before.identity.protagonistId) return '主人公';
+            return before.actors.undeadById[id]?.name ?? (before.combat?.participants.find(actor => actor.id === id)?.role === 'RESCUE' ? '救援対象' : '敵');
+          }, abilityName, finalTuning?.intentLabel, finalTuning?.directAttackLabel);
+        }
       } else if (operation.kind === 'ACQUIRE') {
         const body=save.ownership.opportunities.find(o=>o.opportunityId===operation.opportunityId);
         notice=body?.bindingAttempt?'':operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':

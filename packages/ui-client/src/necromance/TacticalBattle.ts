@@ -193,6 +193,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     : undefined;
   const encounterTuning = openingEncounterCombatRules(save, encounter?.definitionId);
   const intentLabel = encounterTuning?.intentLabel;
+  const directAttackLabel = encounterTuning?.directAttackLabel;
   const customEnemy = encounterDef && 'label' in encounterDef
     ? `${encounterDef.label}${'level' in encounterDef ? ` Lv.${encounterDef.level}` : ''}`
     : undefined;
@@ -298,6 +299,11 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (activeEnemyGuard && statusId === enemy.id) {
     effects.push(`自己防護（被ダメージ ${Math.round(activeEnemyGuard.reductionBps / 100)}% 軽減）`);
   }
+  const activeBossFrenzy = battle.phase !== 'SETTLED' && ctrl.bossFrenzy && ctrl.bossFrenzy.stage > 0 ? ctrl.bossFrenzy : null;
+  if (activeBossFrenzy && statusId === enemy.id) {
+    const dmgPct = Math.round(activeBossFrenzy.directAttackPowerBonusBps / 100);
+    effects.push(`狂暴化（段階${activeBossFrenzy.stage}/${activeBossFrenzy.maxStage}・直撃+${dmgPct}%・溜め短縮-${activeBossFrenzy.windupReductionCounts}）`);
+  }
   const hasBossBreakUi = hasNecromanceBossBreak(save.rules.rulesetVersion);
   const breakIntent = battle.phase !== 'SETTLED' && hasBossBreakUi && intent?.breakThreshold !== undefined ? intent : null;
   if (breakIntent && statusId === enemy.id) {
@@ -332,9 +338,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const allyTarget = ready && canChooseAllies ? '<div class="no-controls">' +
     selectField('battleAlly', '味方を対象にする技の対象', allyOptions, ally) + '</div>' : '';
 
-  const cueText = playback.cues.map(cue => playback.description(cue, name, abilityName, intentLabel));
+  const cueText = playback.cues.map(cue => playback.description(cue, name, abilityName, intentLabel, directAttackLabel));
   const cueMarkup = playback.cues.length ? `<p class="nt-cue" role="status">${playback.cues.map((cue, index) =>
-    `<span data-cue-kind="${cue.kind}" data-cue-id="${esc(cue.eventId)}">${esc(cueText[index])}</span>`).join('')}</p>` : '';
+    `<span data-cue-kind="${cue.kind}"${cue.detail ? ` data-cue-detail="${esc(cue.detail)}"` : ''} data-cue-id="${esc(cue.eventId)}">${esc(cueText[index])}</span>`).join('')}</p>` : '';
   const preference = (key: 'motion' | 'sound' | 'haptics', label: string) =>
     '<div class="no-controls">' + selectField('media-' + key, label, [['off', label + 'なし'], ['on', label + 'あり']], playback[key] ? 'on' : 'off') + '</div>';
   const showPolicies = !hasTactics && choice.battleOrders === 'policy';
@@ -685,6 +691,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const enemyGuardBanner = activeEnemyGuard
     ? `<p data-enemy-guard="true" data-enemy-guard-remaining="${enemyGuardRemaining}" data-enemy-guard-expires="${activeEnemyGuard.expiresAtCount}"><strong>敵が防護中（被ダメージ ${enemyGuardPct}% 軽減）</strong></p>`
     : '';
+  const bossFrenzyBanner = activeBossFrenzy
+    ? `<p data-boss-frenzy="true" data-boss-frenzy-stage="${activeBossFrenzy.stage}"><strong>狂暴化（段階${activeBossFrenzy.stage}/${activeBossFrenzy.maxStage}・直撃+${Math.round(activeBossFrenzy.directAttackPowerBonusBps / 100)}%・溜め短縮-${activeBossFrenzy.windupReductionCounts}）</strong></p>`
+    : '';
   let breakGaugeBanner = '';
   if (breakIntent && breakStage) {
     const current = breakIntent.breakGauge ?? 0;
@@ -753,6 +762,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const threatDetails = `
         ${guardianHint ? `<p data-district-guardian-hint>${hasBossBreakUi ? '街道の記録：番獣の構えは攻撃や拘束でゲージを削りきって止め、間に合わない時は防護で抑えられる。' : '街道の記録：番獣の構えには、防護や妨害を使える。'}</p>` : ''}
         ${enemyGuardBanner}
+        ${bossFrenzyBanner}
         ${breakGaugeBanner}
         ${tell}
         ${intent && ready ? `<p data-intent-response>${esc(response)}</p>` : activeEnemyGuard && ready ? '<p data-enemy-guard-hint>防護中も削りは通ります。通常攻撃でSPを温存できます。</p>' : ''}${duelProgress}

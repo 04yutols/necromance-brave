@@ -7,10 +7,12 @@ import { NecromanceContractError, NecromanceRules as F, NecromanceExecutionRules
   hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules,
   necromanceBossBreakThreshold, necromanceBindBreakGaugeAdvance,
   necromanceBossBreakBindDelay,
+  bossBreakFForVersion, hasNecromanceBossBreakF, necromanceApplyDirectAttackPower,
+  resolveNecromanceBossFrenzyConfig, necromanceBossFrenzyStage, necromanceBossFrenzyDirectPowerBps, necromanceBossFrenzyWindupCounts,
   breakWeakPointForVersion, hasNecromanceBreakWeakPoint, necromanceApplyBreakWeakPointDamage, openingBalanceForRegionEdition,
   necromanceEffectiveAbilityTarget,
   hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules, hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
-import type { BossBreakTuning, BossGuardTuning, BreakWeakPointEdition } from '@necromance/cardinal-engine';
+import type { BossBreakFEdition, BossBreakTuning, BossGuardTuning, BreakWeakPointEdition } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory, hasEquipmentStats, actorStats18 } from './NecromanceRuntime.js';
@@ -34,6 +36,59 @@ function breakWeakPointConfig(s: NecromanceSave, b: Battle): BreakWeakPointEditi
   if (!hasNecromanceBreakWeakPoint(s.rules.rulesetVersion)) return undefined;
   return openingBalanceForRegionEdition(s.rules.rulesetVersion)?.breakWeakPoint
     ?? breakWeakPointForVersion(s.rules.rulesetVersion);
+}
+function bossBreakFConfig(s: NecromanceSave, b: Battle): BossBreakFEdition | undefined {
+  if (!bossBreakConfig(s, b)) return undefined;
+  if (s.progression.jobPilot || b.jobTrialEncounter) return undefined;
+  if (!hasNecromanceBossBreakF(s.rules.rulesetVersion)) return undefined;
+  return openingBalanceForRegionEdition(s.rules.rulesetVersion)?.bossBreakF
+    ?? bossBreakFForVersion(s.rules.rulesetVersion);
+}
+function bossFrenzyConfig(s: NecromanceSave, b: Battle, breakFCfg: BossBreakFEdition | undefined) {
+  if (!breakFCfg) return undefined;
+  const defId = s.story?.encounters[b.encounterId]?.definitionId;
+  const tuning = openingEncounterCombatRules(s, defId);
+  return resolveNecromanceBossFrenzyConfig(
+    breakFCfg.frenzy,
+    tuning?.frenzy,
+    defId ? breakFCfg.bossFrenzy?.[defId] : undefined,
+  );
+}
+export function necromanceBossFrenzyState(s: NecromanceSave) {
+  const battle = s.combat;
+  if (!battle?.control || battle.phase === 'SETTLED') return undefined;
+  return battle.control.bossFrenzy;
+}
+function updateBossFrenzyOnHeroTurn(s: NecromanceSave, c: Command) {
+  const b = s.combat!, ctrl = b.control!;
+  const breakFCfg = bossBreakFConfig(s, b);
+  const frenzyCfg = bossFrenzyConfig(s, b, breakFCfg);
+  if (!frenzyCfg) return;
+  const heroTurn = ctrl.metrics.heroOpportunities;
+  const nextStage = necromanceBossFrenzyStage(heroTurn, frenzyCfg);
+  const prevStage = ctrl.bossFrenzy?.stage ?? 0;
+  if (nextStage <= prevStage) return;
+  const stageDef = frenzyCfg.stages[nextStage - 1];
+  const enemy = b.participants.find(p => p.role === 'ENEMY');
+  ctrl.bossFrenzy = {
+    stage: nextStage,
+    maxStage: frenzyCfg.stages.length,
+    activatedAtHeroTurn: ctrl.bossFrenzy?.activatedAtHeroTurn ?? heroTurn,
+    lastEscalatedAtHeroTurn: heroTurn,
+    directAttackPowerBonusBps: stageDef.directAttackPowerBonusBps,
+    windupReductionCounts: stageDef.windupReductionCounts,
+  };
+  ctrl.metrics.frenzyMaxStage = nextStage;
+  ctrl.metrics.frenzyActivatedAtHeroTurn ??= heroTurn;
+  emit(s, c, 'BOSS_FRENZY_CHANGED', {
+    actorId: enemy?.id ?? null,
+    previousStage: prevStage,
+    stage: nextStage,
+    maxStage: frenzyCfg.stages.length,
+    heroTurn,
+    directAttackPowerBonusBps: stageDef.directAttackPowerBonusBps,
+    windupReductionCounts: stageDef.windupReductionCounts,
+  });
 }
 export function necromanceBreakWeakPointState(s: NecromanceSave) {
   const battle = s.combat;
@@ -635,18 +690,38 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
     const firstHero = actor.opportunitySeq === 1 && tuning?.firstIntentTarget === 'PROTAGONIST'
       ? targets.find(p => p.role === 'PROTAGONIST') : undefined;
     const target = rescue ?? firstHero ?? targets[rng.nextInt(0, targets.length - 1)];
-    const openingWindup = actor.opportunitySeq === 1 && tuning?.firstAttackWindup;
-    const patternAction = tuning?.actionPattern?.length
-      ? tuning.actionPattern[(actor.opportunitySeq - 1) % tuning.actionPattern.length]
+    const defId = s.story?.encounters[b.encounterId]?.definitionId;
+    const breakFCfg = bossBreakFConfig(s, b);
+    const frenzyCfg = bossFrenzyConfig(s, b, breakFCfg);
+    const frenzyStageDef = frenzyCfg && ctrl.bossFrenzy && ctrl.bossFrenzy.stage > 0
+      ? frenzyCfg.stages[ctrl.bossFrenzy.stage - 1]
+      : undefined;
+    const decisionIndex = breakFCfg?.decisionIndexedPattern ? (ctrl.enemyDecisionSeq ?? 0) : actor.opportunitySeq - 1;
+    if (breakFCfg?.decisionIndexedPattern) {
+      ctrl.enemyDecisionSeq = decisionIndex + 1;
+    }
+    const effectivePattern =
+      (frenzyStageDef?.actionPattern.length ? frenzyStageDef.actionPattern : undefined)
+      ?? (defId ? breakFCfg?.bossActionPattern?.[defId] : undefined)
+      ?? tuning?.actionPattern
+      ?? breakFCfg?.defaultActionPattern;
+    const openingWindup = actor.opportunitySeq === 1 && (breakFCfg ? tuning?.firstAttackWindup !== false : Boolean(tuning?.firstAttackWindup));
+    const patternAction = effectivePattern?.length
+      ? effectivePattern[decisionIndex % effectivePattern.length]
       : undefined;
     const heavy = guardCycleHeavy !== undefined
       ? guardCycleHeavy
-      : patternAction ? patternAction === 'HEAVY' : (openingWindup || b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0);
+      : breakFCfg
+        ? (openingWindup ? true : patternAction ? patternAction === 'HEAVY' : (b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0))
+        : (patternAction ? patternAction === 'HEAVY' : (openingWindup || b.definition.rank === 'ELITE' || actor.opportunitySeq % 2 === 0));
     const kind = ctrl.hazard !== 'NONE' && actor.opportunitySeq % 2 === 1 ? 'HEX' : 'HEAVY';
     s.identity.prngStates.combat = rng.getState();
     if (heavy || kind === 'HEX') {
       const commanderIntervenes = b.storyActor?.commanderIntervened === false;
-      const windup = tuning?.windupCounts ?? C.windupCounts;
+      const baseWindup = tuning?.windupCounts ?? C.windupCounts;
+      const windup = frenzyStageDef && frenzyCfg
+        ? necromanceBossFrenzyWindupCounts(baseWindup, frenzyStageDef, frenzyCfg.minWindupCounts)
+        : baseWindup;
       const resolveAt = b.count + windup + (commanderIntervenes ? C.bindDelay : 0);
       const breakCfg = bossBreakConfig(s, b);
       const breakThreshold = breakCfg ? necromanceBossBreakThreshold(actor.stats.maxHp, breakCfg.thresholdMaxHpBps) : undefined;
@@ -666,8 +741,25 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
       }
       b.actionCount++; selectTacticalNext(s, c); return;
     }
-    const damage = hit(s, c, actor, target, enemyAtk, false, 'PHYSICAL');
-    emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId: target.id, abilityId: 'ENEMY_ATTACK', damage, effective: damage > 0 });
+    const baseDirectPowerBps = breakFCfg
+      ? ((defId ? breakFCfg.bossDirectAttackPowerBps?.[defId] : undefined) ?? tuning?.directAttackPowerBps ?? breakFCfg.defaultDirectAttackPowerBps)
+      : 10000;
+    const directPowerBps = frenzyStageDef
+      ? necromanceBossFrenzyDirectPowerBps(baseDirectPowerBps, frenzyStageDef)
+      : baseDirectPowerBps;
+    const directPower = breakFCfg ? necromanceApplyDirectAttackPower(enemyAtk, directPowerBps) : enemyAtk;
+    const damage = hit(s, c, actor, target, directPower, false, 'PHYSICAL');
+    if (breakFCfg) {
+      ctrl.metrics.directAttacks = (ctrl.metrics.directAttacks ?? 0) + 1;
+    }
+    emit(s, c, 'ACTION_RESOLVED', {
+      actorId: actor.id,
+      targetId: target.id,
+      abilityId: 'ENEMY_ATTACK',
+      damage,
+      effective: damage > 0,
+      ...(breakFCfg ? { directAttack: true, directAttackPowerBps: directPowerBps } : {}),
+    });
   } else {
     const intent = ctrl.enemyIntent; ctrl.enemyIntent = null;
     if (intent.broken) {
@@ -753,7 +845,7 @@ export function selectTacticalNext(s: NecromanceSave, c: Command) {
   }
   ctrl.statuses = ctrl.statuses.filter(e => e.remainingOpportunities > 0);
   if (!alive(s, next.id)) { selectTacticalNext(s, c); return; }
-  if (next.role === 'PROTAGONIST') ctrl.metrics.heroOpportunities++; else if (next.role === 'UNDEAD') ctrl.metrics.undeadOpportunities++; else ctrl.metrics.enemyOpportunities++;
+  if (next.role === 'PROTAGONIST') { ctrl.metrics.heroOpportunities++; updateBossFrenzyOnHeroTurn(s, c); } else if (next.role === 'UNDEAD') ctrl.metrics.undeadOpportunities++; else ctrl.metrics.enemyOpportunities++;
   b.activeId = next.id; b.phase = next.role === 'PROTAGONIST' && ctrl.skipActorId !== next.id ? 'WAITING_INPUT' : 'AUTO_PENDING';
 }
 export type NecromanceTacticalAction = Extract<Operation, { kind: 'ACT_TACTICAL' | 'ACT_FORM' }>;

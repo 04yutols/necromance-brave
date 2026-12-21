@@ -3,9 +3,11 @@ import { join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import {
   NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION,
+  NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
   NecromanceExecutionRules,
   getRegisteredRegionArea,
   getRegisteredRegions,
+  hasNecromanceBossBreakF,
   hasNecromanceBreakWeakPoint,
   openingBalanceForRegionEdition,
   regionEditionForVersion,
@@ -143,6 +145,8 @@ export function summarizePolicyTrials(trials) {
   const totalTelegraphHits = valid.reduce((acc, t) => acc + (t.telegraphHits ?? 0), 0);
   const totalWeakPointTriggers = valid.reduce((acc, t) => acc + (t.weakPointTriggers ?? 0), 0);
   const totalWeakPointBonusDamage = valid.reduce((acc, t) => acc + (t.weakPointBonusDamage ?? 0), 0);
+  const totalDirectAttacks = valid.reduce((acc, t) => acc + (t.directAttacks ?? 0), 0);
+  const frenzyActivations = valid.filter(t => (t.frenzyMaxStage ?? 0) > 0).length;
 
   return {
     requested: trials.length,
@@ -174,6 +178,10 @@ export function summarizePolicyTrials(trials) {
     totalWeakPointTriggers,
     totalWeakPointBonusDamage,
     meanWeakPointBonusDamage: n ? round2(totalWeakPointBonusDamage / n) : null,
+    directAttacks: summarizeNumericSpread(valid.map(t => t.directAttacks ?? 0)),
+    totalDirectAttacks,
+    frenzyActivations,
+    frenzyRate: n ? round4(frenzyActivations / n) : null,
   };
 }
 
@@ -370,21 +378,59 @@ export function buildDirectStandardBossStart(encounterId, supplyRulesetVersion, 
   return { save: entered, standard, equipmentVersion };
 }
 
-function withWeakPointOverride(rulesetVersion, overrideBonusBps, fn) {
-  if (overrideBonusBps === undefined || overrideBonusBps === null) return fn();
+function withVariantCombatOverrides(rulesetVersion, variant, encounterId, fn) {
+  const overrideBonusBps = variant.breakWeakPointDamageBonusBps;
+  const hasWp = overrideBonusBps !== undefined && overrideBonusBps !== null;
+  const hasBreakF = variant.bossActionPattern !== undefined ||
+    variant.bossDirectAttackPowerBps !== undefined ||
+    variant.frenzyTriggerHeroTurns !== undefined ||
+    variant.frenzyStageIntervalHeroTurns !== undefined ||
+    variant.frenzyMinWindupCounts !== undefined ||
+    variant.frenzyStages !== undefined;
+  if (!hasWp && !hasBreakF) return fn();
+
   const edition = regionEditionForVersion(rulesetVersion);
   const supplyBalance = openingBalanceForRegionEdition(rulesetVersion);
   const equipBalance = edition ? openingBalanceForRegionEdition(edition.edition.versions.equipment) : undefined;
-  const balances = [supplyBalance, equipBalance].filter(b => b && b.breakWeakPoint);
-  if (!balances.length) {
+  const uniqueBalances = [...new Set([supplyBalance, equipBalance].filter(Boolean))];
+
+  const wpBalances = hasWp ? uniqueBalances.filter(b => b.breakWeakPoint) : [];
+  if (hasWp && !wpBalances.length) {
     throw new Error(`Ruleset ${rulesetVersion} does not support breakWeakPoint override.`);
   }
-  const previous = balances.map(b => b.breakWeakPoint.damageBonusBps);
-  for (const b of balances) b.breakWeakPoint.damageBonusBps = overrideBonusBps;
+  const bfBalances = hasBreakF ? uniqueBalances.filter(b => b.bossBreakF) : [];
+  if (hasBreakF && !bfBalances.length) {
+    throw new Error(`Ruleset ${rulesetVersion} does not support bossBreakF overrides.`);
+  }
+
+  const prevWp = wpBalances.map(b => b.breakWeakPoint.damageBonusBps);
+  const prevBf = bfBalances.map(b => structuredClone(b.bossBreakF));
+  for (const b of wpBalances) b.breakWeakPoint.damageBonusBps = overrideBonusBps;
+  for (const b of bfBalances) {
+    if (variant.bossActionPattern !== undefined) {
+      b.bossBreakF.bossActionPattern[encounterId] = [...variant.bossActionPattern];
+    }
+    if (variant.bossDirectAttackPowerBps !== undefined) {
+      b.bossBreakF.bossDirectAttackPowerBps[encounterId] = variant.bossDirectAttackPowerBps;
+    }
+    if (variant.frenzyTriggerHeroTurns !== undefined ||
+        variant.frenzyStageIntervalHeroTurns !== undefined ||
+        variant.frenzyMinWindupCounts !== undefined ||
+        variant.frenzyStages !== undefined) {
+      b.bossBreakF.bossFrenzy[encounterId] = {
+        ...(b.bossBreakF.bossFrenzy[encounterId] ?? {}),
+        ...(variant.frenzyTriggerHeroTurns !== undefined ? { triggerHeroTurns: variant.frenzyTriggerHeroTurns } : {}),
+        ...(variant.frenzyStageIntervalHeroTurns !== undefined ? { stageIntervalHeroTurns: variant.frenzyStageIntervalHeroTurns } : {}),
+        ...(variant.frenzyMinWindupCounts !== undefined ? { minWindupCounts: variant.frenzyMinWindupCounts } : {}),
+        ...(variant.frenzyStages !== undefined ? { stages: structuredClone(variant.frenzyStages) } : {}),
+      };
+    }
+  }
   try {
     return fn();
   } finally {
-    balances.forEach((b, idx) => { b.breakWeakPoint.damageBonusBps = previous[idx]; });
+    wpBalances.forEach((b, idx) => { b.breakWeakPoint.damageBonusBps = prevWp[idx]; });
+    bfBalances.forEach((b, idx) => { b.bossBreakF = prevBf[idx]; });
   }
 }
 
@@ -411,6 +457,9 @@ export function evaluatePoliciesFromBossStart(bossStart, policies) {
       telegraphHits: metrics.telegraphHits,
       weakPointTriggers: end.combat?.control?.metrics.weakPointTriggers ?? 0,
       weakPointBonusDamage: end.combat?.control?.metrics.weakPointBonusDamage ?? 0,
+      directAttacks: end.combat?.control?.metrics.directAttacks ?? 0,
+      frenzyMaxStage: end.combat?.control?.metrics.frenzyMaxStage ?? 0,
+      frenzyActivatedAtHeroTurn: end.combat?.control?.metrics.frenzyActivatedAtHeroTurn ?? null,
       allyGuardPrevented: totalPrevented - enemyGuardPrevented,
     };
   }
@@ -432,7 +481,7 @@ export function runFastPolicyComparison({
   for (const target of targets) {
     const byVariant = {};
     for (const variant of variants) {
-      const rows = withWeakPointOverride(variant.ruleset, variant.breakWeakPointDamageBonusBps, () =>
+      const rows = withVariantCombatOverrides(variant.ruleset, variant, target.encounterId, () =>
         seeds.map(seed => {
           const { save: bossStart, standard, equipmentVersion } = buildDirectStandardBossStart(
             target.encounterId,
@@ -475,6 +524,7 @@ export function runFastPolicyComparison({
         label: variant.label ?? variant.id,
         ruleset: variant.ruleset,
         hasBreakWeakPoint: hasNecromanceBreakWeakPoint(variant.ruleset),
+        hasBossBreakF: hasNecromanceBossBreakF(variant.ruleset),
         breakWeakPointDamageBonusBps: variant.breakWeakPointDamageBonusBps ??
           openingBalanceForRegionEdition(variant.ruleset)?.breakWeakPoint?.damageBonusBps ?? 0,
         enemy: rows[0] ? { maxHp: rows[0].enemyMaxHp, atk: rows[0].enemyAtk, def: rows[0].enemyDef } : null,
@@ -741,5 +791,6 @@ export function resolveEditionSummary(ruleset) {
     openingRulesDigest: NecromanceExecutionRules.binding(versions.supply).rulesDigest,
     equipmentRulesDigest: NecromanceExecutionRules.binding(versions.equipment).rulesDigest,
     hasBreakWeakPoint: hasNecromanceBreakWeakPoint(versions.supply),
+    hasBossBreakF: hasNecromanceBossBreakF(versions.supply),
   };
 }

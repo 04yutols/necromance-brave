@@ -96,6 +96,7 @@ function extractBossStatsPart(src) {
     effectiveGuard: tuning.effectiveGuard ?? null,
     effectiveBreak: tuning.effectiveBreak ?? null,
     ...(tuning.effectiveBreakWeakPoint !== undefined ? { effectiveBreakWeakPoint: tuning.effectiveBreakWeakPoint } : {}),
+    ...(tuning.effectiveBossBreakF !== undefined ? { effectiveBossBreakF: tuning.effectiveBossBreakF } : {}),
   };
 }
 

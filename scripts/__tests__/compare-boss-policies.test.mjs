@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION,
+  NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
 } from '../../packages/cardinal-engine/dist/index.js';
 import { openingBalancePolicy } from '../../packages/cardinal-mcp/dist/simulator/NecromanceOpeningBalancePolicies.js';
 import { normalizeCondition, SUPPORTED_POLICIES } from '../measure-necromance-boss.mjs';
@@ -196,5 +197,88 @@ test('compareFromMeasurementDir aggregates recorded summary.json and seeds.jsonl
     assert.equal(variant.pairedDeltas.skill_vs_guard.winRateDeltaPct, '100.0pt');
   } finally {
     rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('measure-boss and compare-boss-policies support Depth 3 Break-F edition 1.56.0 with configurable overrides and policy completion', () => {
+  const baseCond = normalizeCondition({
+    ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+    encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+    route: { mode: 'standard', gears: ['budget-max'] },
+    seeds: { start: 132, count: 1 },
+    policies: ['skill', 'reactive', 'guard'],
+    overrides: {
+      breakWeakPointDamageBonusBps: 50000,
+      bossActionPattern: ['HEAVY', 'ATTACK'],
+      bossDirectAttackPowerBps: 7500,
+      frenzyTriggerHeroTurns: 45,
+    },
+    outputDir: '/tmp/nb-test-break-f',
+  });
+  assert.equal(baseCond.tuning.effectiveBreakWeakPoint.damageBonusBps, 50000);
+  assert.deepEqual(baseCond.tuning.effectiveBossBreakF.actionPattern, ['HEAVY', 'ATTACK']);
+  assert.equal(baseCond.tuning.effectiveBossBreakF.directAttackPowerBps, 7500);
+  assert.equal(baseCond.tuning.effectiveBossBreakF.frenzy.triggerHeroTurns, 45);
+
+  const alteredCond = normalizeCondition({
+    ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+    encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+    route: { mode: 'standard', gears: ['budget-max'] },
+    seeds: { start: 132, count: 1 },
+    policies: ['skill', 'reactive', 'guard'],
+    overrides: {
+      breakWeakPointDamageBonusBps: 50000,
+      bossActionPattern: ['HEAVY', 'ATTACK', 'ATTACK'],
+      bossDirectAttackPowerBps: 7500,
+      frenzyTriggerHeroTurns: 45,
+    },
+    outputDir: '/tmp/nb-test-break-f',
+  });
+  assert.notEqual(
+    buildConditionReuseKey(baseCond).hash,
+    buildConditionReuseKey(alteredCond).hash,
+    'different Break-F overrides must produce distinct reuse keys',
+  );
+
+  // 1.55.0 must strictly reject Break-F overrides
+  assert.throws(
+    () => normalizeCondition({
+      ruleset: NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION,
+      encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+      route: { mode: 'standard', gears: ['budget-max'] },
+      seeds: { start: 132, count: 1 },
+      policies: ['skill'],
+      overrides: { frenzyTriggerHeroTurns: 45 },
+      outputDir: '/tmp/nb-test-break-f-reject',
+    }),
+    /Break-F overrides/,
+  );
+
+  // Both skill and reactive policies complete cleanly with direct attacks, frenzy, and +500% weak point
+  const report = runFastPolicyComparison({
+    targets: [DEPTH2_PASSIVE_OUTPERFORMED_TARGETS[1]], // bc01
+    variants: [
+      {
+        id: 'break-f-1.56.0',
+        label: '深度3 F案 1.56.0（直撃+狂暴化+弱点+500%）',
+        ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+        bossActionPattern: ['HEAVY', 'ATTACK'],
+        bossDirectAttackPowerBps: 7500,
+        frenzyTriggerHeroTurns: 25,
+      },
+    ],
+    seeds: [132, 133],
+    policies: ['skill', 'reactive'],
+  });
+  const bf = report.results[0].byVariant['break-f-1.56.0'];
+  assert.equal(bf.hasBossBreakF, true);
+  assert.equal(bf.breakWeakPointDamageBonusBps, 50000);
+  for (const policy of ['skill', 'reactive']) {
+    const summary = bf.summaryByPolicy[policy];
+    assert.equal(summary.reached, 2);
+    assert.equal(summary.errors, 0, `${policy} must complete with zero errors under 1.56.0 Break-F`);
+    assert.ok(summary.totalDirectAttacks > 0, `${policy} must encounter direct attacks`);
+    assert.ok(summary.frenzyActivations > 0, `${policy} must encounter frenzy activation at turn 25`);
+    assert.ok(summary.totalWeakPointTriggers > 0, `${policy} must trigger +500% weak point`);
   }
 });
