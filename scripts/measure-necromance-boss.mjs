@@ -870,9 +870,18 @@ export function normalizeCondition(raw, cliOptions = {}) {
   const parseOptionalFrenzyStages = (val, label) => {
     if (val === undefined || val === null) return null;
     if (!Array.isArray(val)) throw new Error(`${label} must be an array.`);
+    const allowedStageKeys = new Set([
+      'directAttackPowerBonusBps', 'actionPattern', 'windupReductionCounts',
+      'enemyWaitScaleBps', 'tickDamageBps', 'breakThresholdScaleBps', 'bindDelayScaleBps',
+    ]);
     return val.map((st, idx) => {
       if (!st || typeof st !== 'object' || Array.isArray(st)) {
         throw new Error(`${label}[${idx}] must be an object.`);
+      }
+      for (const key of Object.keys(st)) {
+        if (!allowedStageKeys.has(key)) {
+          throw new Error(`Unknown key "${key}" in ${label}[${idx}]. Supported: ${[...allowedStageKeys].join(', ')}.`);
+        }
       }
       const directAttackPowerBonusBps = parseOptionalBoundedInt(st.directAttackPowerBonusBps, `${label}[${idx}].directAttackPowerBonusBps`, 0, 100000);
       const windupReductionCounts = parseOptionalBoundedInt(st.windupReductionCounts, `${label}[${idx}].windupReductionCounts`, 0, 100);
@@ -880,7 +889,19 @@ export function normalizeCondition(raw, cliOptions = {}) {
       if (directAttackPowerBonusBps === null || windupReductionCounts === null || actionPattern === null) {
         throw new Error(`${label}[${idx}] requires directAttackPowerBonusBps, windupReductionCounts, and actionPattern.`);
       }
-      return { directAttackPowerBonusBps, actionPattern, windupReductionCounts };
+      const enemyWaitScaleBps = parseOptionalBoundedInt(st.enemyWaitScaleBps, `${label}[${idx}].enemyWaitScaleBps`, 100, 10000);
+      const tickDamageBps = parseOptionalBoundedInt(st.tickDamageBps, `${label}[${idx}].tickDamageBps`, 0, 5000);
+      const breakThresholdScaleBps = parseOptionalBoundedInt(st.breakThresholdScaleBps, `${label}[${idx}].breakThresholdScaleBps`, 10000, 100000);
+      const bindDelayScaleBps = parseOptionalBoundedInt(st.bindDelayScaleBps, `${label}[${idx}].bindDelayScaleBps`, 0, 10000);
+      return {
+        directAttackPowerBonusBps,
+        actionPattern,
+        windupReductionCounts,
+        ...(enemyWaitScaleBps !== null ? { enemyWaitScaleBps } : {}),
+        ...(tickDamageBps !== null ? { tickDamageBps } : {}),
+        ...(breakThresholdScaleBps !== null ? { breakThresholdScaleBps } : {}),
+        ...(bindDelayScaleBps !== null ? { bindDelayScaleBps } : {}),
+      };
     });
   };
   const allowedOverrideKeys = new Set([
@@ -2354,6 +2375,7 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
       const directAttacks = end.combat?.control?.metrics.directAttacks ?? 0;
       const frenzyMaxStage = end.combat?.control?.metrics.frenzyMaxStage ?? 0;
       const frenzyActivatedAtHeroTurn = end.combat?.control?.metrics.frenzyActivatedAtHeroTurn ?? null;
+      const frenzyTickDamage = end.combat?.control?.metrics.frenzyTickDamage ?? 0;
       byPolicy[policy] = {
         outcome,
         ...(error ? { error } : {}),
@@ -2373,6 +2395,7 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
         weakPointBonusDamage,
         ...(directAttacks > 0 || end.combat?.control?.metrics.directAttacks !== undefined ? { directAttacks } : {}),
         ...(frenzyMaxStage > 0 ? { frenzyMaxStage, frenzyActivatedAtHeroTurn } : {}),
+        ...(frenzyTickDamage > 0 || end.combat?.control?.metrics.frenzyTickDamage !== undefined ? { frenzyTickDamage } : {}),
         enemyGuards,
         enemyGuardExpired,
         enemyGuardPrevented,

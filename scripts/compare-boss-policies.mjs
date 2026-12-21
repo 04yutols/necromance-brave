@@ -48,6 +48,7 @@ Options (run):
   --action-pattern <list>    Optional comma-separated HEAVY/ATTACK pattern for Break-F candidate
   --direct-power-bps <N>     Optional directAttackPowerBps for Break-F candidate
   --frenzy-turn <N>          Optional frenzyTriggerHeroTurns for Break-F candidate (0 disables)
+  --frenzy-stages <JSON>     Optional JSON array of frenzyStages overrides for Break-F candidate
   --output-dir <DIR>         Optional directory to write comparison.json and comparison.md
   --json                     Print JSON instead of Markdown to stdout
 
@@ -143,6 +144,9 @@ export function main(argv = process.argv.slice(2)) {
       } : {}),
       ...(opts['frenzy-turn'] !== undefined ? {
         frenzyTriggerHeroTurns: parseIntOpt(opts['frenzy-turn'], undefined, '--frenzy-turn'),
+      } : {}),
+      ...(opts['frenzy-stages'] !== undefined ? {
+        frenzyStages: JSON.parse(opts['frenzy-stages']),
       } : {}),
     };
     if (opts['weakpoint-bps']) {

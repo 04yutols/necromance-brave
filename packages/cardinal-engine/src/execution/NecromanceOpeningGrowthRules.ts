@@ -1,4 +1,5 @@
 import { regionBossBpsFields, regionEditionForVersion } from './regions/editions.js';
+import type { BossFrenzyConfig, BossFrenzyOverride, BossFrenzyStage } from './regions/editions.js';
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
@@ -557,6 +558,10 @@ export type MutableBossFrenzyStage = {
   directAttackPowerBonusBps: number;
   actionPattern: ('HEAVY' | 'ATTACK')[];
   windupReductionCounts: number;
+  enemyWaitScaleBps?: number;
+  tickDamageBps?: number;
+  breakThresholdScaleBps?: number;
+  bindDelayScaleBps?: number;
 };
 
 export type MutableBossFrenzyConfig = {
@@ -595,26 +600,27 @@ export function openingBalanceForRegionEdition(version: string): RegionEditionBa
   const breakWeakPoint = entry.edition.breakWeakPoint ?? parentWeakPoint;
   const parentBreakF = 'bossBreakF' in parent ? parent.bossBreakF : undefined;
   const editionBreakF = entry.edition.bossBreakF;
-  const cloneFrenzy = (f: { triggerHeroTurns: number; stageIntervalHeroTurns: number; minWindupCounts: number; stages: readonly { directAttackPowerBonusBps: number; actionPattern: readonly ('HEAVY' | 'ATTACK')[]; windupReductionCounts: number }[] }): MutableBossFrenzyConfig => ({
+  const cloneFrenzyStage = (st: BossFrenzyStage): MutableBossFrenzyStage => ({
+    directAttackPowerBonusBps: st.directAttackPowerBonusBps,
+    actionPattern: [...st.actionPattern],
+    windupReductionCounts: st.windupReductionCounts,
+    ...(st.enemyWaitScaleBps !== undefined ? { enemyWaitScaleBps: st.enemyWaitScaleBps } : {}),
+    ...(st.tickDamageBps !== undefined ? { tickDamageBps: st.tickDamageBps } : {}),
+    ...(st.breakThresholdScaleBps !== undefined ? { breakThresholdScaleBps: st.breakThresholdScaleBps } : {}),
+    ...(st.bindDelayScaleBps !== undefined ? { bindDelayScaleBps: st.bindDelayScaleBps } : {}),
+  });
+  const cloneFrenzy = (f: BossFrenzyConfig): MutableBossFrenzyConfig => ({
     triggerHeroTurns: f.triggerHeroTurns,
     stageIntervalHeroTurns: f.stageIntervalHeroTurns,
     minWindupCounts: f.minWindupCounts,
-    stages: f.stages.map(st => ({
-      directAttackPowerBonusBps: st.directAttackPowerBonusBps,
-      actionPattern: [...st.actionPattern],
-      windupReductionCounts: st.windupReductionCounts,
-    })),
+    stages: f.stages.map(cloneFrenzyStage),
   });
-  const cloneFrenzyOverride = (f: Partial<{ triggerHeroTurns: number; stageIntervalHeroTurns: number; minWindupCounts: number; stages: readonly { directAttackPowerBonusBps: number; actionPattern: readonly ('HEAVY' | 'ATTACK')[]; windupReductionCounts: number }[] }>): Partial<MutableBossFrenzyConfig> => ({
+  const cloneFrenzyOverride = (f: BossFrenzyOverride): Partial<MutableBossFrenzyConfig> => ({
     ...(f.triggerHeroTurns !== undefined ? { triggerHeroTurns: f.triggerHeroTurns } : {}),
     ...(f.stageIntervalHeroTurns !== undefined ? { stageIntervalHeroTurns: f.stageIntervalHeroTurns } : {}),
     ...(f.minWindupCounts !== undefined ? { minWindupCounts: f.minWindupCounts } : {}),
     ...(f.stages !== undefined ? {
-      stages: f.stages.map(st => ({
-        directAttackPowerBonusBps: st.directAttackPowerBonusBps,
-        actionPattern: [...st.actionPattern],
-        windupReductionCounts: st.windupReductionCounts,
-      })),
+      stages: f.stages.map(cloneFrenzyStage),
     } : {}),
   });
   const sourceFrenzy = editionBreakF?.frenzy ?? parentBreakF?.frenzy;

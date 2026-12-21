@@ -42,6 +42,10 @@ export function describeBattleCue(
   if (cue.kind === 'form') return cue.detail === 'ACTIVE' ? '主人公が魔神化' : '主人公が魔神化を終了';
   if (cue.kind === 'contribution') return (cue.detail === 'HERO' ? '勇者' : '死霊術') + 'の準備の印が成立';
   if (cue.kind === 'status') {
+    if (cue.detail?.startsWith('BOSS_FRENZY_TICK:')) {
+      const dmg = typeof cue.damage === 'number' && cue.damage > 0 ? `（味方全体 計${cue.damage}被害）` : '';
+      return `${source || '敵'}の狂暴化の圧が味方を蝕む${dmg}`;
+    }
     if (cue.detail?.startsWith('BOSS_FRENZY:')) {
       const stage = cue.detail.slice('BOSS_FRENZY:'.length);
       return `${source || '敵'}が狂暴化した（段階${stage}）`;
@@ -144,7 +148,7 @@ function spawnBleedEffect(target: HTMLElement, duration: number) {
 
 function shouldShowBleedSlash(cue: NecromanceCue): boolean {
   if (cue.kind === 'status') {
-    return cue.detail !== 'ENEMY_GUARD_EXPIRED' && cue.detail !== 'STUN' && !cue.detail?.startsWith('BOSS_FRENZY:');
+    return cue.detail !== 'ENEMY_GUARD_EXPIRED' && cue.detail !== 'STUN' && !cue.detail?.startsWith('BOSS_FRENZY');
   }
   if (cue.kind !== 'hit' || !cue.damage || cue.damage <= 0) return false;
   switch (cue.abilityId) {
@@ -331,7 +335,10 @@ export class BattlePlayback {
       } else if (cue.kind === 'interrupt') {
         spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {
-        if (cue.detail?.startsWith('BOSS_FRENZY:')) {
+        if (cue.detail?.startsWith('BOSS_FRENZY_TICK:')) {
+          const label = typeof cue.damage === 'number' && cue.damage > 0 ? `狂暴圧 -${cue.damage}` : '狂暴圧';
+          spawnPopup(actor ?? target, cue, label, 'nb-pop-frenzy');
+        } else if (cue.detail?.startsWith('BOSS_FRENZY:')) {
           const stage = cue.detail.slice('BOSS_FRENZY:'.length);
           spawnPopup(actor ?? target, cue, `狂暴化 ${stage}`, 'nb-pop-frenzy');
         } else {

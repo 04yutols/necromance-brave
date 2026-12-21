@@ -19,6 +19,10 @@ export interface BossFrenzyStage {
   readonly directAttackPowerBonusBps: number;
   readonly actionPattern: readonly BossActionKind[];
   readonly windupReductionCounts: number;
+  readonly enemyWaitScaleBps?: number;
+  readonly tickDamageBps?: number;
+  readonly breakThresholdScaleBps?: number;
+  readonly bindDelayScaleBps?: number;
 }
 
 export interface BossFrenzyConfig {
@@ -90,6 +94,14 @@ for (const edition of regionEditions) {
       for (const stage of f.stages) {
         if (!stage.actionPattern.length || !stage.actionPattern.every(isBossActionKind)) {
           throw new Error(`Invalid bossBreakF.frenzy stage actionPattern in ${edition.versions.supply}`);
+        }
+        if (
+          (stage.enemyWaitScaleBps !== undefined && (!Number.isInteger(stage.enemyWaitScaleBps) || stage.enemyWaitScaleBps < 0)) ||
+          (stage.tickDamageBps !== undefined && (!Number.isInteger(stage.tickDamageBps) || stage.tickDamageBps < 0)) ||
+          (stage.breakThresholdScaleBps !== undefined && (!Number.isInteger(stage.breakThresholdScaleBps) || stage.breakThresholdScaleBps < 0)) ||
+          (stage.bindDelayScaleBps !== undefined && (!Number.isInteger(stage.bindDelayScaleBps) || stage.bindDelayScaleBps < 0))
+        ) {
+          throw new Error(`Invalid bossBreakF.frenzy stage pressure parameters in ${edition.versions.supply}`);
         }
       }
     }

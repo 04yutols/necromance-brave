@@ -14,10 +14,16 @@ import {
   hasNecromanceBossBreakF,
   necromanceApplyBreakWeakPointDamage,
   necromanceApplyDirectAttackPower,
+  necromanceBattleCues,
   necromanceBossBreakFRules,
   necromanceBreakWeakPointRules,
+  necromanceBossFrenzyBindDelay,
+  necromanceBossFrenzyBreakThreshold,
+  necromanceBossFrenzyCompressRemainingWait,
   necromanceBossFrenzyDirectPowerBps,
+  necromanceBossFrenzyEnemyWait,
   necromanceBossFrenzyStage,
+  necromanceBossFrenzyTickDamage,
   necromanceBossFrenzyWindupCounts,
   openingBalanceForRegionEdition,
   validateAreaDefinitionShape,
@@ -53,7 +59,13 @@ function createRunner(rulesetVersion: string, worldId: string, seed = 42) {
   };
 }
 
-function enterGuardianSoloBoss(rulesetVersion: string, equipmentVersion: string, worldId: string, seed = 42) {
+function enterGuardianBoss(
+  rulesetVersion: string,
+  equipmentVersion: string,
+  worldId: string,
+  seed = 42,
+  withUndead = false,
+) {
   const r = createRunner(rulesetVersion, worldId, seed);
   const winCombat = () => {
     if (!r.s.combat) return;
@@ -106,9 +118,18 @@ function enterGuardianSoloBoss(rulesetVersion: string, equipmentVersion: string,
     }
   }
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: equipmentVersion });
-  r.send({ kind: 'PREPARE', deployedIds: [], core: r.s.progression.core });
+  for (const id of r.s.ownership.ownedIds) {
+    if (r.s.actors.undeadById[id].dispersedExpeditionId !== null) {
+      r.send({ kind: 'RECONSTRUCT', individualId: id });
+    }
+  }
+  r.send({
+    kind: 'PREPARE',
+    deployedIds: withUndead && r.s.ownership.ownedIds.length > 0 ? [r.s.ownership.ownedIds[0]] : [],
+    core: r.s.progression.core,
+  });
   r.send({ kind: 'PREPARE_TACTICS', loadout: { skills: ['NRA_HERO_BREAK', 'NRA_HERO_GUARD', 'NRA_BIND'] }, policies: {} });
-  // Re-enter Guardian boss solo
+  // Re-enter Guardian boss
   r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
   for (const tileId of ['wolf', 'refuge', 'wagon', 'cistern', 'deepest']) {
     r.send({ kind: 'OPENING_BOARD_STEP', tileId });
@@ -116,6 +137,10 @@ function enterGuardianSoloBoss(rulesetVersion: string, equipmentVersion: string,
   }
   assert.equal(r.s.story?.encounters[r.s.combat!.encounterId]?.definitionId, 'NBO_ENCOUNTER_GUARDIAN');
   return r;
+}
+
+function enterGuardianSoloBoss(rulesetVersion: string, equipmentVersion: string, worldId: string, seed = 42) {
+  return enterGuardianBoss(rulesetVersion, equipmentVersion, worldId, seed, false);
 }
 
 function withBreakFOverride(
@@ -696,4 +721,375 @@ test('weak-point bonus is configurable per edition (+500% on 1.56.0, +50% on 1.5
   assert.equal(normalEvent.payload.weakPointTriggered, undefined);
   const normalDamage = Number(normalEvent.payload.damage);
   assert.ok(wpDamage >= normalDamage * 4, `expected +500% weak-point hit (${wpDamage}) to far exceed normal hit (${normalDamage})`);
+});
+
+test('frenzy pressure pure helpers preserve defaults when unset and scale accurately when set', () => {
+  const baseStage = { directAttackPowerBonusBps: 5000, actionPattern: ['ATTACK'] as const, windupReductionCounts: 8 };
+  // enemyWaitScaleBps
+  assert.equal(necromanceBossFrenzyEnemyWait(24, baseStage), 24);
+  assert.equal(necromanceBossFrenzyEnemyWait(24, { ...baseStage, enemyWaitScaleBps: 0 }), 24);
+  assert.equal(necromanceBossFrenzyEnemyWait(24, { ...baseStage, enemyWaitScaleBps: 10000 }), 24);
+  assert.equal(necromanceBossFrenzyEnemyWait(24, { ...baseStage, enemyWaitScaleBps: 5000 }), 12);
+  assert.equal(necromanceBossFrenzyEnemyWait(24, { ...baseStage, enemyWaitScaleBps: 2500 }), 6);
+  assert.equal(necromanceBossFrenzyEnemyWait(24, { ...baseStage, enemyWaitScaleBps: 100 }), 1);
+
+  // compress remaining wait
+  assert.equal(necromanceBossFrenzyCompressRemainingWait(20, baseStage), 20);
+  assert.equal(necromanceBossFrenzyCompressRemainingWait(20, { ...baseStage, enemyWaitScaleBps: 0 }), 20);
+  assert.equal(necromanceBossFrenzyCompressRemainingWait(20, { ...baseStage, enemyWaitScaleBps: 2500 }), 5);
+  assert.equal(necromanceBossFrenzyCompressRemainingWait(2, { ...baseStage, enemyWaitScaleBps: 2500 }), 1);
+  assert.equal(necromanceBossFrenzyCompressRemainingWait(0, { ...baseStage, enemyWaitScaleBps: 2500 }), 0);
+
+  // tickDamageBps
+  assert.equal(necromanceBossFrenzyTickDamage(1000, baseStage), 0);
+  assert.equal(necromanceBossFrenzyTickDamage(1000, { ...baseStage, tickDamageBps: 0 }), 0);
+  assert.equal(necromanceBossFrenzyTickDamage(1000, { ...baseStage, tickDamageBps: 1000 }), 100);
+  assert.equal(necromanceBossFrenzyTickDamage(50, { ...baseStage, tickDamageBps: 100 }), 1);
+
+  // breakThresholdScaleBps
+  assert.equal(necromanceBossFrenzyBreakThreshold(1000, baseStage), 1000);
+  assert.equal(necromanceBossFrenzyBreakThreshold(1000, { ...baseStage, breakThresholdScaleBps: 0 }), 1000);
+  assert.equal(necromanceBossFrenzyBreakThreshold(1000, { ...baseStage, breakThresholdScaleBps: 10000 }), 1000);
+  assert.equal(necromanceBossFrenzyBreakThreshold(1000, { ...baseStage, breakThresholdScaleBps: 20000 }), 2000);
+
+  // bindDelayScaleBps (0 is distinct from undefined)
+  assert.equal(necromanceBossFrenzyBindDelay(12, baseStage), 12);
+  assert.equal(necromanceBossFrenzyBindDelay(12, { ...baseStage, bindDelayScaleBps: 10000 }), 12);
+  assert.equal(necromanceBossFrenzyBindDelay(12, { ...baseStage, bindDelayScaleBps: 5000 }), 6);
+  assert.equal(necromanceBossFrenzyBindDelay(12, { ...baseStage, bindDelayScaleBps: 0 }), 0);
+});
+
+test('1.56.0 enemyWaitScaleBps=2500 quarters post-action wait and compresses remaining wait (including resolveAt) on stage escalation', () => {
+  const r = enterGuardianSoloBoss(
+    NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+    NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+    'BREAK_F_ENEMY_WAIT_2500',
+    42,
+  );
+  withBreakFOverride(
+    NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+    cfg => {
+      cfg!.bossFrenzy.NBO_ENCOUNTER_GUARDIAN = {
+        triggerHeroTurns: 3,
+        stageIntervalHeroTurns: 5,
+        minWindupCounts: 8,
+        stages: [
+          {
+            directAttackPowerBonusBps: 0,
+            actionPattern: ['ATTACK'],
+            windupReductionCounts: 0,
+            enemyWaitScaleBps: 2500,
+          },
+        ],
+      };
+    },
+    () => {
+      const heroId = r.s.identity.protagonistId;
+      const hero = r.s.combat!.participants.find(p => p.id === heroId)!;
+      const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+      hero.stats.maxHp = 80000;
+      if (hero.stats18) hero.stats18.maxHp = 80000;
+      r.s.inventory.resourcesByOwner[heroId].hp = 80000;
+      enemy.stats.maxHp = 400000;
+      if (enemy.stats18) enemy.stats18.maxHp = 400000;
+      r.s.inventory.resourcesByOwner[enemy.id].hp = 400000;
+
+      // Advance until opening telegraph is prepared (hero turn 1 or 2)
+      let guard = 0;
+      while (!r.s.combat!.control!.enemyIntent && ++guard < 30) {
+        if (r.s.combat!.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+        else r.send({ kind: 'ACT', abilityId: 'NRA_HERO_GUARD', targetId: heroId });
+      }
+      assert.ok(r.s.combat!.control!.enemyIntent, 'boss must have active telegraph before frenzy triggers');
+      assert.equal(necromanceBossFrenzyState(r.s), undefined);
+
+      // Keep advancing until right before hero turn 3 (frenzy trigger), bind boss if possible to verify delayed wait compresses too
+      while (r.s.combat!.control!.metrics.heroOpportunities < 2 && ++guard < 60) {
+        if (r.s.combat!.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+        else r.send({ kind: 'ACT', abilityId: 'NRA_BIND', targetId: enemy.id });
+      }
+      // Now on hero turn 2: act so hero turn 3 triggers frenzy while enemy has remaining wait > 0
+      const enemyNextBefore = r.s.combat!.participants.find(p => p.role === 'ENEMY')!.nextAt;
+      const intentResolveBefore = r.s.combat!.control!.enemyIntent?.resolveAt;
+      let frenzyChangedEvent: Record<string, unknown> | undefined;
+      while ((necromanceBossFrenzyState(r.s)?.stage ?? 0) < 1 && ++guard < 120) {
+        const prevLen = r.s.events.outbox.length;
+        if (r.s.combat!.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+        else r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+        const ev = r.s.events.outbox.slice(prevLen).find(e => e.kind === 'BOSS_FRENZY_CHANGED');
+        if (ev) frenzyChangedEvent = ev.payload;
+      }
+      assert.ok(frenzyChangedEvent, 'BOSS_FRENZY_CHANGED must fire at hero turn 3');
+      const countAtEscalation = r.s.combat!.count;
+      const expectedRemainingBefore = enemyNextBefore - countAtEscalation;
+      assert.ok(expectedRemainingBefore > 0, `expected positive remaining wait before escalation, got ${expectedRemainingBefore}`);
+      const expectedCompressed = Math.max(1, Math.floor(expectedRemainingBefore * 2500 / 10000));
+      assert.equal(frenzyChangedEvent.compressedWaitFrom, expectedRemainingBefore);
+      assert.equal(frenzyChangedEvent.compressedWaitTo, expectedCompressed);
+      assert.equal(r.s.combat!.participants.find(p => p.role === 'ENEMY')!.nextAt, countAtEscalation + expectedCompressed);
+      if (intentResolveBefore !== undefined && r.s.combat!.control!.enemyIntent) {
+        assert.equal(r.s.combat!.control!.enemyIntent.resolveAt, countAtEscalation + expectedCompressed);
+      }
+
+      // Now observe boss post-action wait intervals during frenzy (ATTACK pattern)
+      const baseWait = NecromanceExecutionRules.wait(24, enemy.stats.agi);
+      const expectedFrenzyWait = Math.max(1, Math.floor(baseWait * 2500 / 10000));
+      const observedWaits: number[] = [];
+      let steps = 0;
+      while (observedWaits.length < 3 && ++steps < 120) {
+        if (r.s.combat!.phase === 'AUTO_PENDING') {
+          const isEnemyTurn = r.s.combat!.activeId === enemy.id && r.s.combat!.control!.enemyIntent === null;
+          const countAtAction = r.s.combat!.count;
+          const res = r.send({ kind: 'ADVANCE' });
+          if (isEnemyTurn && res.save.combat!.phase !== 'SETTLED') {
+            const nextAtAfter = res.save.combat!.participants.find(p => p.role === 'ENEMY')!.nextAt;
+            observedWaits.push(nextAtAfter - countAtAction);
+          }
+        } else {
+          r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+        }
+      }
+      assert.equal(observedWaits.length, 3);
+      for (const w of observedWaits) {
+        assert.equal(w, expectedFrenzyWait, `expected post-action wait ${expectedFrenzyWait} (~1/4 of ${baseWait}), got ${w}`);
+      }
+    },
+  );
+});
+
+test('1.56.0 tickDamageBps hits all living allies per hero turn, ignores GUARD, disperses undead, and settles DEFEAT on hero death', () => {
+  const r = enterGuardianBoss(
+    NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+    NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+    'BREAK_F_TICK_DAMAGE',
+    42,
+    true,
+  );
+  withBreakFOverride(
+    NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+    cfg => {
+      cfg!.bossFrenzy.NBO_ENCOUNTER_GUARDIAN = {
+        triggerHeroTurns: 2,
+        stageIntervalHeroTurns: 5,
+        minWindupCounts: 8,
+        stages: [
+          {
+            directAttackPowerBonusBps: 0,
+            actionPattern: ['HEAVY'],
+            windupReductionCounts: 0,
+            tickDamageBps: 2500, // 25% maxHp per hero turn
+          },
+        ],
+      };
+    },
+    () => {
+      const heroId = r.s.identity.protagonistId;
+      const undead = r.s.combat!.participants.find(p => p.role === 'UNDEAD')!;
+      assert.ok(undead, 'must have deployed undead for party tick test');
+      const hero = r.s.combat!.participants.find(p => p.id === heroId)!;
+      const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+      // Set exact HP values so math is crystal clear
+      hero.stats.maxHp = 1000;
+      if (hero.stats18) hero.stats18.maxHp = 1000;
+      r.s.inventory.resourcesByOwner[heroId].hp = 500; // 2 ticks of 250 kills hero!
+      undead.stats.maxHp = 400;
+      if (undead.stats18) undead.stats18.maxHp = 400;
+      r.s.inventory.resourcesByOwner[undead.id].hp = 100; // 1 tick of 100 disperses undead!
+      enemy.stats.maxHp = 500000;
+      if (enemy.stats18) enemy.stats18.maxHp = 500000;
+      r.s.inventory.resourcesByOwner[enemy.id].hp = 500000;
+      enemy.nextAt = 9999; // keep enemy from interfering with exact HP math
+
+      // Turn 1: hero casts NRA_HERO_GUARD on self so GUARD is active before turn 2 tick!
+      const phase = () => r.s.combat!.phase;
+      assert.equal(phase(), 'WAITING_INPUT');
+      assert.equal(r.s.combat!.control!.metrics.heroOpportunities, 1);
+      let prevLen = r.s.events.outbox.length;
+      r.send({ kind: 'ACT', abilityId: 'NRA_HERO_GUARD', targetId: heroId });
+      assert.ok(
+        r.s.combat!.control!.effects.some(e => e.kind === 'GUARD' && e.targetId === heroId && e.power > 0),
+        'hero must have active GUARD effect before frenzy tick',
+      );
+      // Advance any undead turn until hero turn 2 starts (which triggers stage 1 + tick 1)
+      let guard = 0;
+      while (phase() === 'AUTO_PENDING' && ++guard < 20) {
+        r.send({ kind: 'ADVANCE' });
+      }
+      assert.equal(phase(), 'WAITING_INPUT');
+      assert.equal(r.s.combat!.control!.metrics.heroOpportunities, 2);
+      // Hero had active GUARD effect, yet took exact 250 tick damage (500 -> 250) with zero guard mitigation
+      assert.equal(r.s.inventory.resourcesByOwner[heroId].hp, 250, 'GUARD must not reduce frenzy tick damage');
+      // Undead took 100 tick damage (100 -> 0) and dispersed cleanly
+      assert.equal(r.s.inventory.resourcesByOwner[undead.id].hp, 0);
+      assert.equal(r.s.actors.undeadById[undead.id].dispersedExpeditionId, r.s.expedition.id);
+      assert.equal(r.s.combat!.control!.metrics.dispersed, 1);
+      assert.equal(r.s.combat!.control!.metrics.frenzyTickDamage, 350);
+
+      // Verify BOSS_FRENZY_TICK event and cue projection
+      const tickEvents1 = r.s.events.outbox.slice(prevLen).filter(e => e.kind === 'BOSS_FRENZY_TICK');
+      assert.equal(tickEvents1.length, 1);
+      assert.equal(tickEvents1[0].payload.totalDamage, 350);
+      const cues = necromanceBattleCues(tickEvents1, heroId);
+      assert.equal(cues.length, 1);
+      assert.deepEqual(cues[0], {
+        eventId: tickEvents1[0].eventId,
+        actorId: enemy.id,
+        targetId: null,
+        abilityId: null,
+        kind: 'status',
+        damage: 350,
+        detail: 'BOSS_FRENZY_TICK:1',
+      });
+
+      // Turn 2 -> Turn 3: hero has 250 HP left; next tick deals 250 and settles combat as DEFEAT cleanly
+      prevLen = r.s.events.outbox.length;
+      r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+      assert.equal(r.s.inventory.resourcesByOwner[heroId].hp, 0);
+      assert.equal(r.s.combat!.phase, 'SETTLED', 'hero death from frenzy tick must settle combat immediately');
+      assert.equal(r.s.combat!.outcome, 'DEFEAT');
+      assert.equal(r.s.combat!.activeId, null);
+      assert.equal(r.s.combat!.control!.metrics.frenzyTickDamage, 600);
+      const settled = r.s.events.outbox.slice(prevLen).find(e => e.kind === 'COMBAT_SETTLED');
+      assert.equal(settled?.payload.outcome, 'DEFEAT');
+    },
+  );
+});
+
+test('1.56.0 breakThresholdScaleBps=20000 doubles telegraph break threshold prepared during frenzy', () => {
+  const r = enterGuardianSoloBoss(
+    NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+    NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+    'BREAK_F_THRESHOLD_20000',
+    42,
+  );
+  withBreakFOverride(
+    NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+    cfg => {
+      cfg!.bossFrenzy.NBO_ENCOUNTER_GUARDIAN = {
+        triggerHeroTurns: 2,
+        stageIntervalHeroTurns: 5,
+        minWindupCounts: 8,
+        stages: [
+          {
+            directAttackPowerBonusBps: 0,
+            actionPattern: ['HEAVY'],
+            windupReductionCounts: 0,
+            breakThresholdScaleBps: 20000,
+          },
+        ],
+      };
+    },
+    () => {
+      const heroId = r.s.identity.protagonistId;
+      const hero = r.s.combat!.participants.find(p => p.id === heroId)!;
+      const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+      hero.stats.maxHp = 80000;
+      if (hero.stats18) hero.stats18.maxHp = 80000;
+      r.s.inventory.resourcesByOwner[heroId].hp = 80000;
+      enemy.stats.maxHp = 400000;
+      if (enemy.stats18) enemy.stats18.maxHp = 400000;
+      r.s.inventory.resourcesByOwner[enemy.id].hp = 400000;
+
+      let preFrenzyThreshold: number | undefined;
+      let frenzyThreshold: number | undefined;
+      let guard = 0;
+      while (frenzyThreshold === undefined && ++guard < 160) {
+        const prevLen = r.s.events.outbox.length;
+        const stageBefore = necromanceBossFrenzyState(r.s)?.stage ?? 0;
+        if (r.s.combat!.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+        else r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+        for (const ev of r.s.events.outbox.slice(prevLen)) {
+          if (ev.kind === 'ENEMY_PREPARED') {
+            const thr = Number(ev.payload.breakThreshold);
+            if (stageBefore === 0 && preFrenzyThreshold === undefined) preFrenzyThreshold = thr;
+            if (stageBefore >= 1 && frenzyThreshold === undefined) frenzyThreshold = thr;
+          }
+        }
+      }
+      assert.ok(preFrenzyThreshold !== undefined && preFrenzyThreshold > 0);
+      assert.equal(frenzyThreshold, preFrenzyThreshold * 2);
+    },
+  );
+});
+
+test('1.56.0 bindDelayScaleBps=0 negates bind delay while keeping break gauge advance, and 5000 halves delay', () => {
+  const runBindTrial = (bindDelayScaleBps: number | undefined, worldId: string) => {
+    let measuredDelay = -1;
+    let measuredGaugeAdvance = -1;
+    withBreakFOverride(
+      NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+      cfg => {
+        cfg!.bossFrenzy.NBO_ENCOUNTER_GUARDIAN = {
+          triggerHeroTurns: 2,
+          stageIntervalHeroTurns: 5,
+          minWindupCounts: 8,
+          stages: [
+            {
+              directAttackPowerBonusBps: 0,
+              actionPattern: ['HEAVY'],
+              windupReductionCounts: 0,
+              ...(bindDelayScaleBps !== undefined ? { bindDelayScaleBps } : {}),
+            },
+          ],
+        };
+      },
+      () => {
+        const r = enterGuardianSoloBoss(
+          NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+          NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION,
+          worldId,
+          42,
+        );
+        const heroId = r.s.identity.protagonistId;
+        const hero = r.s.combat!.participants.find(p => p.id === heroId)!;
+        const enemy = r.s.combat!.participants.find(p => p.role === 'ENEMY')!;
+        hero.stats.maxHp = 80000;
+        if (hero.stats18) hero.stats18.maxHp = 80000;
+        r.s.inventory.resourcesByOwner[heroId].hp = 80000;
+        enemy.stats.maxHp = 400000;
+        if (enemy.stats18) enemy.stats18.maxHp = 400000;
+        r.s.inventory.resourcesByOwner[enemy.id].hp = 400000;
+
+        // Wait until frenzy is active AND boss has an active unbroken telegraph AND hero can bind (not interrupt-immune)
+        let guard = 0;
+        while (++guard < 160) {
+          const ctrl = r.s.combat!.control!;
+          if (
+            r.s.combat!.phase === 'WAITING_INPUT' &&
+            (necromanceBossFrenzyState(r.s)?.stage ?? 0) >= 1 &&
+            ctrl.enemyIntent &&
+            !ctrl.enemyIntent.broken &&
+            r.s.combat!.count >= ctrl.interruptImmuneUntil &&
+            r.s.inventory.resourcesByOwner[heroId].sp >= 12
+          ) {
+            const resolveBefore = ctrl.enemyIntent.resolveAt;
+            const nextAtBefore = r.s.combat!.participants.find(p => p.role === 'ENEMY')!.nextAt;
+            const gaugeBefore = ctrl.enemyIntent.breakGauge ?? 0;
+            r.send({ kind: 'ACT', abilityId: 'NRA_BIND', targetId: enemy.id });
+            const resolveAfter = r.s.combat!.control!.enemyIntent!.resolveAt;
+            const nextAtAfter = r.s.combat!.participants.find(p => p.role === 'ENEMY')!.nextAt;
+            const gaugeAfter = r.s.combat!.control!.enemyIntent!.breakGauge ?? 0;
+            assert.equal(resolveAfter - resolveBefore, nextAtAfter - nextAtBefore);
+            measuredDelay = resolveAfter - resolveBefore;
+            measuredGaugeAdvance = gaugeAfter - gaugeBefore;
+            break;
+          }
+          if (r.s.combat!.phase === 'AUTO_PENDING') r.send({ kind: 'ADVANCE' });
+          else r.send({ kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id });
+        }
+      },
+    );
+    return { measuredDelay, measuredGaugeAdvance };
+  };
+
+  const baseline = runBindTrial(undefined, 'BREAK_F_BIND_BASE');
+  const halved = runBindTrial(5000, 'BREAK_F_BIND_HALF');
+  const zeroed = runBindTrial(0, 'BREAK_F_BIND_ZERO');
+
+  assert.ok(baseline.measuredDelay > 0, `expected positive baseline bind delay, got ${baseline.measuredDelay}`);
+  assert.ok(baseline.measuredGaugeAdvance > 0, `expected positive baseline break gauge advance, got ${baseline.measuredGaugeAdvance}`);
+  assert.equal(halved.measuredDelay, Math.floor(baseline.measuredDelay * 5000 / 10000));
+  assert.equal(halved.measuredGaugeAdvance, baseline.measuredGaugeAdvance, '5000 scale must preserve break gauge advance');
+  assert.equal(zeroed.measuredDelay, 0, 'bindDelayScaleBps=0 must negate delay completely');
+  assert.equal(zeroed.measuredGaugeAdvance, baseline.measuredGaugeAdvance, 'bindDelayScaleBps=0 must preserve break gauge advance');
 });

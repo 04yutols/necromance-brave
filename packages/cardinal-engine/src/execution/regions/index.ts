@@ -486,6 +486,10 @@ export function validateAreaDefinitionShape(
                   if (!isObject(st) ||
                     typeof st.directAttackPowerBonusBps !== 'number' || !Number.isInteger(st.directAttackPowerBonusBps) || st.directAttackPowerBonusBps < 0 ||
                     typeof st.windupReductionCounts !== 'number' || !Number.isInteger(st.windupReductionCounts) || st.windupReductionCounts < 0 ||
+                    (st.enemyWaitScaleBps !== undefined && (typeof st.enemyWaitScaleBps !== 'number' || !Number.isInteger(st.enemyWaitScaleBps) || st.enemyWaitScaleBps < 0)) ||
+                    (st.tickDamageBps !== undefined && (typeof st.tickDamageBps !== 'number' || !Number.isInteger(st.tickDamageBps) || st.tickDamageBps < 0)) ||
+                    (st.breakThresholdScaleBps !== undefined && (typeof st.breakThresholdScaleBps !== 'number' || !Number.isInteger(st.breakThresholdScaleBps) || st.breakThresholdScaleBps < 0)) ||
+                    (st.bindDelayScaleBps !== undefined && (typeof st.bindDelayScaleBps !== 'number' || !Number.isInteger(st.bindDelayScaleBps) || st.bindDelayScaleBps < 0)) ||
                     !Array.isArray(st.actionPattern) || st.actionPattern.length === 0 ||
                     st.actionPattern.some((step: unknown) => step !== 'HEAVY' && step !== 'ATTACK')) {
                     errors.push(`encounters[${i}].combat.frenzy.stages[${s}] is invalid.`);

@@ -1,6 +1,6 @@
 import { depthGrowthForVersion } from './regions/editions.js';
 import type { BossFrenzyConfig, BossFrenzyOverride, BossFrenzyStage } from './regions/editions.js';
-import { hasFuneralProcession, hasNecromanceHeroSkillsLv10To13, hasNecromanceHeroSkillsLv17To20 } from './NecromanceExecutionRules.js';
+import { executionTuning, hasFuneralProcession, hasNecromanceHeroSkillsLv10To13, hasNecromanceHeroSkillsLv17To20 } from './NecromanceExecutionRules.js';
 import { hasNecromanceBossBreak } from '../world/NecromanceWorldRules.js';
 /** Shared, versioned execution coefficients; no UI/MCP calculation copies. */
 export const necromanceCombatTuning = {
@@ -102,6 +102,48 @@ export function necromanceBossFrenzyDirectPowerBps(baseDirectPowerBps: number, s
 export function necromanceBossFrenzyWindupCounts(baseWindup: number, stage: BossFrenzyStage | undefined, minWindupCounts: number): number {
   if (!stage || stage.windupReductionCounts <= 0) return baseWindup;
   return Math.max(Math.max(1, minWindupCounts), baseWindup - stage.windupReductionCounts);
+}
+export function necromanceBossFrenzyEnemyWait(
+  baseWait: number,
+  stage: BossFrenzyStage | undefined,
+  minimumWait = executionTuning.minimumWait,
+): number {
+  const scale = stage?.enemyWaitScaleBps;
+  if (scale === undefined || scale <= 0 || scale === 10000) return baseWait;
+  return Math.max(minimumWait, Math.floor(baseWait * scale / 10000));
+}
+export function necromanceBossFrenzyCompressRemainingWait(
+  remainingCounts: number,
+  stage: BossFrenzyStage | undefined,
+): number {
+  const scale = stage?.enemyWaitScaleBps;
+  if (remainingCounts <= 0 || scale === undefined || scale <= 0 || scale === 10000) return remainingCounts;
+  return Math.max(1, Math.floor(remainingCounts * scale / 10000));
+}
+export function necromanceBossFrenzyTickDamage(
+  maxHp: number,
+  stage: BossFrenzyStage | undefined,
+): number {
+  const bps = stage?.tickDamageBps;
+  if (bps === undefined || bps <= 0 || maxHp <= 0) return 0;
+  return Math.max(1, Math.floor(maxHp * bps / 10000));
+}
+export function necromanceBossFrenzyBreakThreshold(
+  baseThreshold: number,
+  stage: BossFrenzyStage | undefined,
+): number {
+  const scale = stage?.breakThresholdScaleBps;
+  if (scale === undefined || scale <= 0 || scale === 10000) return baseThreshold;
+  return Math.max(1, Math.floor(baseThreshold * scale / 10000));
+}
+export function necromanceBossFrenzyBindDelay(
+  baseDelay: number,
+  stage: BossFrenzyStage | undefined,
+): number {
+  const scale = stage?.bindDelayScaleBps;
+  if (scale === undefined || scale === 10000) return baseDelay;
+  if (scale <= 0) return 0;
+  return Math.floor(baseDelay * scale / 10000);
 }
 export type NecromanceBreakGaugeStage = 'LOW' | 'HALF' | 'NEAR' | 'BROKEN';
 export function necromanceBossBreakThreshold(bossMaxHp: number, thresholdMaxHpBps?: number): number {

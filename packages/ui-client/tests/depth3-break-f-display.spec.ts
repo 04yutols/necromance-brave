@@ -71,18 +71,34 @@ test('direct attack cue uses boss skill name while keeping omen area strictly fo
           windupReductionCounts: 8,
         },
       },
+      {
+        eventId: 'ev-frenzy-tick-1',
+        kind: 'BOSS_FRENZY_TICK',
+        payload: {
+          actorId: 'enemy_1',
+          stage: 1,
+          maxStage: 3,
+          heroTurn: 59,
+          tickDamageBps: 1000,
+          totalDamage: 320,
+          targets: [{ targetId: 'hero_1', damage: 320, remainingHp: 680 }],
+        },
+      },
     ],
     'hero_1',
   );
-  expect(cues).toHaveLength(2);
+  expect(cues).toHaveLength(3);
   expect(cues[0]).toMatchObject({ kind: 'hit', abilityId: 'ENEMY_ATTACK', damage: 145, detail: 'DIRECT_ATTACK' });
   expect(cues[1]).toMatchObject({ kind: 'status', detail: 'BOSS_FRENZY:1' });
+  expect(cues[2]).toMatchObject({ kind: 'status', damage: 320, detail: 'BOSS_FRENZY_TICK:1' });
 
   const names = (id: string) => (id === 'hero_1' ? '主人公' : '裁きの番人');
   expect(describeBattleCue(cues[0], names, id => id, '判決の一撃', '断罪の薙ぎ払い'))
     .toBe('裁きの番人（断罪の薙ぎ払い） → 主人公　被害 145');
   expect(describeBattleCue(cues[1], names, id => id, '判決の一撃', '断罪の薙ぎ払い'))
     .toBe('裁きの番人が狂暴化した（段階1）');
+  expect(describeBattleCue(cues[2], names, id => id, '判決の一撃', '断罪の薙ぎ払い'))
+    .toBe('裁きの番人の狂暴化の圧が味方を蝕む（味方全体 計320被害）');
 
   // Legacy 1.55.0 battle HTML contains no frenzy attributes or banners
   const legacySave = createBreakFBattleSave(NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION);

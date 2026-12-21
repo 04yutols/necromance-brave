@@ -147,6 +147,7 @@ export function summarizePolicyTrials(trials) {
   const totalWeakPointBonusDamage = valid.reduce((acc, t) => acc + (t.weakPointBonusDamage ?? 0), 0);
   const totalDirectAttacks = valid.reduce((acc, t) => acc + (t.directAttacks ?? 0), 0);
   const frenzyActivations = valid.filter(t => (t.frenzyMaxStage ?? 0) > 0).length;
+  const totalFrenzyTickDamage = valid.reduce((acc, t) => acc + (t.frenzyTickDamage ?? 0), 0);
 
   return {
     requested: trials.length,
@@ -182,6 +183,9 @@ export function summarizePolicyTrials(trials) {
     totalDirectAttacks,
     frenzyActivations,
     frenzyRate: n ? round4(frenzyActivations / n) : null,
+    frenzyTickDamage: summarizeNumericSpread(valid.map(t => t.frenzyTickDamage ?? 0)),
+    totalFrenzyTickDamage,
+    meanFrenzyTickDamage: n ? round2(totalFrenzyTickDamage / n) : null,
   };
 }
 
@@ -460,6 +464,7 @@ export function evaluatePoliciesFromBossStart(bossStart, policies) {
       directAttacks: end.combat?.control?.metrics.directAttacks ?? 0,
       frenzyMaxStage: end.combat?.control?.metrics.frenzyMaxStage ?? 0,
       frenzyActivatedAtHeroTurn: end.combat?.control?.metrics.frenzyActivatedAtHeroTurn ?? null,
+      frenzyTickDamage: end.combat?.control?.metrics.frenzyTickDamage ?? 0,
       allyGuardPrevented: totalPrevented - enemyGuardPrevented,
     };
   }

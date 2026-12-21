@@ -51,6 +51,11 @@ export function necromanceBattleCues(events: readonly RecordedEvent[], heroId: s
       const stage = typeof p.stage === 'number' ? p.stage : 1;
       return [{ ...cue, kind: 'status', detail: `BOSS_FRENZY:${stage}` }];
     }
+    if (event.kind === 'BOSS_FRENZY_TICK') {
+      const stage = typeof p.stage === 'number' ? p.stage : 1;
+      const totalDamage = typeof p.totalDamage === 'number' ? p.totalDamage : 0;
+      return [{ ...cue, kind: 'status', damage: totalDamage, detail: `BOSS_FRENZY_TICK:${stage}` }];
+    }
     if (event.kind !== 'ACTION_RESOLVED') return [];
     if (cue.abilityId === 'SKIP') return [{ ...cue, kind: 'skip', ...(typeof p.brokenFrom === 'string' ? { detail: 'BOSS_BROKEN' } : {}) }];
     if (cue.abilityId === 'ENEMY_GUARD' && p.effective === true) return [{ ...cue, kind: 'guard', detail: 'ENEMY_GUARD' }];

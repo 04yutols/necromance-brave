@@ -282,3 +282,140 @@ test('measure-boss and compare-boss-policies support Depth 3 Break-F edition 1.5
     assert.ok(summary.totalWeakPointTriggers > 0, `${policy} must trigger +500% weak point`);
   }
 });
+
+test('measure-boss validates new frenzyStages pressure fields, includes them in reuse keys, and compare-boss-policies runs skill/reactive cleanly', () => {
+  const stageBase = [
+    {
+      directAttackPowerBonusBps: 5000,
+      actionPattern: ['ATTACK', 'ATTACK', 'HEAVY'],
+      windupReductionCounts: 8,
+    },
+  ];
+  const stageEnhanced = [
+    {
+      directAttackPowerBonusBps: 5000,
+      actionPattern: ['ATTACK', 'ATTACK', 'HEAVY'],
+      windupReductionCounts: 8,
+      enemyWaitScaleBps: 5000,
+      tickDamageBps: 800,
+      breakThresholdScaleBps: 15000,
+      bindDelayScaleBps: 0,
+    },
+  ];
+
+  const baseCond = normalizeCondition({
+    ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+    encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+    route: { mode: 'standard', gears: ['budget-max'] },
+    seeds: { start: 132, count: 1 },
+    policies: ['skill', 'reactive'],
+    overrides: {
+      frenzyTriggerHeroTurns: 25,
+      frenzyStages: stageBase,
+    },
+    outputDir: '/tmp/nb-test-frenzy-pressure-base',
+  });
+  const enhancedCond = normalizeCondition({
+    ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+    encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+    route: { mode: 'standard', gears: ['budget-max'] },
+    seeds: { start: 132, count: 1 },
+    policies: ['skill', 'reactive'],
+    overrides: {
+      frenzyTriggerHeroTurns: 25,
+      frenzyStages: stageEnhanced,
+    },
+    outputDir: '/tmp/nb-test-frenzy-pressure-enh',
+  });
+
+  // Unset fields must not be materialized onto stage objects
+  assert.equal('enemyWaitScaleBps' in baseCond.tuning.effectiveBossBreakF.frenzy.stages[0], false);
+  assert.equal('bindDelayScaleBps' in baseCond.tuning.effectiveBossBreakF.frenzy.stages[0], false);
+  // Set fields (including 0 for bindDelayScaleBps) must be preserved accurately
+  assert.deepEqual(enhancedCond.tuning.effectiveBossBreakF.frenzy.stages[0], stageEnhanced[0]);
+
+  // Reuse key must distinguish every new frenzy stage field
+  assert.notEqual(
+    buildConditionReuseKey(baseCond).hash,
+    buildConditionReuseKey(enhancedCond).hash,
+    'new frenzyStages pressure fields must produce distinct reuse keys',
+  );
+  for (const [field, altVal] of [
+    ['enemyWaitScaleBps', 2500],
+    ['tickDamageBps', 1200],
+    ['breakThresholdScaleBps', 20000],
+    ['bindDelayScaleBps', 5000],
+  ]) {
+    const tweaked = normalizeCondition({
+      ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+      encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+      route: { mode: 'standard', gears: ['budget-max'] },
+      seeds: { start: 132, count: 1 },
+      policies: ['skill', 'reactive'],
+      overrides: {
+        frenzyTriggerHeroTurns: 25,
+        frenzyStages: [{ ...stageEnhanced[0], [field]: altVal }],
+      },
+      outputDir: `/tmp/nb-test-frenzy-pressure-${field}`,
+    });
+    assert.notEqual(
+      buildConditionReuseKey(enhancedCond).hash,
+      buildConditionReuseKey(tweaked).hash,
+      `changing ${field} must change reuse key`,
+    );
+  }
+
+  // Out-of-range values must be rejected
+  for (const [field, badVal] of [
+    ['enemyWaitScaleBps', 50],
+    ['enemyWaitScaleBps', 10001],
+    ['tickDamageBps', -1],
+    ['tickDamageBps', 5001],
+    ['breakThresholdScaleBps', 9999],
+    ['breakThresholdScaleBps', 100001],
+    ['bindDelayScaleBps', -1],
+    ['bindDelayScaleBps', 10001],
+  ]) {
+    assert.throws(
+      () => normalizeCondition({
+        ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+        encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+        route: { mode: 'standard', gears: ['budget-max'] },
+        seeds: { start: 132, count: 1 },
+        policies: ['skill'],
+        overrides: {
+          frenzyStages: [{ ...stageBase[0], [field]: badVal }],
+        },
+        outputDir: '/tmp/nb-test-frenzy-pressure-bad',
+      }),
+      new RegExp(field),
+    );
+  }
+
+  // compare-boss-policies passes frenzyStages with all 4 fields through cleanly and completes skill & reactive with tick metrics
+  const report = runFastPolicyComparison({
+    targets: [DEPTH2_PASSIVE_OUTPERFORMED_TARGETS[1]], // bc01
+    variants: [
+      {
+        id: 'break-f-pressure',
+        label: '深度3 F案 1.56.0（狂暴化圧4種有効）',
+        ruleset: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION,
+        bossActionPattern: ['HEAVY', 'ATTACK'],
+        bossDirectAttackPowerBps: 7500,
+        frenzyTriggerHeroTurns: 20,
+        frenzyStages: stageEnhanced,
+      },
+    ],
+    seeds: [132, 133],
+    policies: ['skill', 'reactive'],
+  });
+  const v = report.results[0].byVariant['break-f-pressure'];
+  for (const policy of ['skill', 'reactive']) {
+    const summary = v.summaryByPolicy[policy];
+    assert.equal(summary.reached, 2);
+    assert.equal(summary.errors, 0, `${policy} must complete with zero errors under all 4 frenzy pressure fields`);
+    assert.ok(summary.frenzyActivations > 0, `${policy} must activate frenzy at turn 20`);
+    assert.ok(summary.totalFrenzyTickDamage > 0, `${policy} must accumulate frenzyTickDamage`);
+    assert.ok((summary.meanFrenzyTickDamage ?? 0) > 0, `${policy} must report meanFrenzyTickDamage`);
+  }
+});
