@@ -215,8 +215,12 @@ export function bindingResultView(b: NecromanceBattleResult, save: NecromanceSav
   return `<p class="nc-binding-result" data-binding-result role="status">${esc(receipt)}</p>${conversation}`;
 }
 
+function masteryGain(b: NecromanceBattleResult) {
+  return b.mastery ? `　熟練 +${b.mastery.points} pt（★${b.mastery.stars}）` : '';
+}
+
 export function battleResultView(b: NecromanceBattleResult, save: NecromanceSave) {
-  return `<details class="nc-battle-result" data-battle-result="${esc(b.id)}"><summary>直前の戦闘：${esc(battleResultText(b))}</summary>
+  return `<details class="nc-battle-result" data-battle-result="${esc(b.id)}"><summary>直前の戦闘：${esc(battleResultText(b))}${masteryGain(b)}</summary>
     ${growth([b], save)}<p>戦闘のSP支出 ${b.spSpent} / 解決行動 ${b.actions}回。</p>
     ${bodies([b], save)}${drops([b], save)}${b.outcome === 'VICTORY' ? '<p>戦利品と成長は受け取り済みです。</p>' : ''}</details>`;
 }
@@ -237,7 +241,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
     <header><h2>勝利</h2><p>${gateVictory ? '底への門番 · ' : ''}${esc(species)}</p></header>
     ${gateVictory ? '<p>深度2への道が開いた。帰還後、魔界の地図から底なしの井戸町へ降りられる。</p>' : ''}
     <section aria-label="獲得した戦利品">
-      <h3>戦利品</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
+      <h3>戦利品${masteryGain(b)}</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
       ${skillGrowthNotices([b], save)}
       ${loot ? '<p class="nc-settlement-loot">' + esc(loot) + '</p>' : ''}
       ${autoDismantledLoot ? '<p class="nc-settlement-loot" data-auto-dismantled-loot>' + esc(autoDismantledLoot) + '</p>' : ''}
@@ -360,6 +364,7 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
   const heroXp = save.progression.hero.xp;
   const reqXp = atLevelCap ? 0 : CardinalProgressionRules.requiredXp(heroLevel);
   const xpRatio = atLevelCap ? 100 : reqXp > 0 ? Math.max(0, Math.min(100, (heroXp / reqXp) * 100)) : 0;
+  const mastery = journey.battles.reduce((sum, b) => sum + (b.mastery?.points ?? 0), 0);
   const totalBattleXp = journey.battles.reduce((sum, b) => sum + (b.outcome === 'VICTORY' ? b.xp : 0), 0);
 
   const allDrops = journey.battles.flatMap(b => b.drops);
@@ -456,6 +461,8 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
     </article>
     ${inProgress && bossDefeated ? `<p class="nc-s3-milestone-banner">${esc(areaLabel)}のボスを撃破した。拠点へ戻ると精算される。</p>` : ''}
     ${regionCleared ? `<p class="nc-s3-milestone-banner" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。${esc(regionClearText ?? '深淵執行者を退け、この地域の踏破を記録しています。')}</p>` : ''}
+    ${journey.jobTierUnlocked ? `<p class="nc-s3-milestone-banner" data-result-job-unlock role="status">${journey.jobTierUnlocked === 2 ? '新しい1次職と2次職が解放され、魔神化を習得しました。' : '3次職が解放されました。'}拠点の「職」で転職できます。</p>` : ''}
+    ${mastery ? `<p data-result-mastery>職の熟練 +${mastery} pt</p>` : ''}
     ${!inProgress && journey.deploymentUnlocked ? `<p class="nc-s3-milestone-banner" data-result-deployment-unlock="${journey.deploymentUnlocked}" role="status">隊を率いる資格を得た。死霊の編成枠が${journey.deploymentUnlocked}体になった。編成で次の死霊を置ける。</p>` : ''}
     <article class="nc-s2-card nc-s3-xp-card" aria-label="獲得経験値">
       <div class="nc-s3-xp-head">

@@ -629,7 +629,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     if (optionPanels.includes(field)) return optionPanels.includes(id);
     return id !== 'media';
   }) : tabs;
-  const tabsHtml = `<div class="nt-tabs" role="group" aria-label="戦闘の表示">${visibleTabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}</button>`).join('')}</div>`;
+  const preparation = form?.kind === 'PREPARING' && save.progression.jobs?.gate && save.progression.jobs.gate >= 2
+    ? `<small data-form-preparation>勇${form.heroActionId ? '済' : '未'}・霊${form.necromancyActionId ? '済' : '未'}</small>` : '';
+  const tabsHtml = `<div class="nt-tabs" role="group" aria-label="戦闘の表示">${visibleTabs.map(([id,title])=>`<button type="button" data-battle-panel="${id}" aria-pressed="${field===id}">${title}${id === 'form' ? preparation : ''}</button>`).join('')}</div>`;
   const directions = `<section class="nc-order-summary" aria-label="指示と同時確定" data-order-empty="${!pending && !draft}"${pending?.actorId === hero ? ` data-hero-interrupt="${esc(pending.abilityId)}"` : ''}>
     <p data-confirmed-directive>実行待ちの指示：${esc(pendingLabel)}</p>
     ${draft?'<p data-directive-draft>未確定：'+esc(draft)+'</p>':''}</section>`;

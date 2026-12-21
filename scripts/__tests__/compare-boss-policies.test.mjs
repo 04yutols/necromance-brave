@@ -419,3 +419,17 @@ test('measure-boss validates new frenzyStages pressure fields, includes them in 
     assert.ok((summary.meanFrenzyTickDamage ?? 0) > 0, `${policy} must report meanFrenzyTickDamage`);
   }
 });
+
+test('both standard policies can activate the learned form without changing the shared start', async () => {
+  const { evaluateOpeningBalanceBattle } = await import('../../packages/cardinal-mcp/dist/simulator/NecromanceOpeningBalanceAuditor.js');
+  for (const demon of [true, false]) {
+    const { save } = buildDirectStandardBossStart('ENC_BOTTOM_COURT_AREA_01_BOSS',
+      NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION, 132, { id: 'BREAKER_KNIGHT', stars: 2, demon });
+    for (const policy of ['skill', 'reactive']) {
+      const { end, error } = evaluateOpeningBalanceBattle(save, policy);
+      assert.equal(error, undefined);
+      assert.equal(end.events.outbox.some(e => e.kind === 'FORM_CHANGED' && e.payload.after.kind === 'ACTIVE'), demon);
+      assert.equal(save.combat.control.form.state.kind, demon ? 'PREPARING' : 'UNLEARNED');
+    }
+  }
+});

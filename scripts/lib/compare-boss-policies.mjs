@@ -22,7 +22,7 @@ import {
 } from '../../packages/cardinal-mcp/dist/simulator/NecromanceOpeningBalanceAuditor.js';
 import {
   normalizeStandardArrival,
-  standardStateFor,
+  standardStateFor, standardJob,
 } from '../measure-necromance-boss.mjs';
 
 export const COMPARE_POLICIES_SCHEMA_VERSION = '1.0.0';
@@ -277,7 +277,7 @@ function findDefinitionBossSpec(encounterId) {
  * multipliers, pressure, break config, and combat RNG seed as standard mode
  * in measure-necromance-boss.mjs, without walking 50+ prefix areas locally).
  */
-export function buildDirectStandardBossStart(encounterId, supplyRulesetVersion, seed) {
+export function buildDirectStandardBossStart(encounterId, supplyRulesetVersion, seed, job) {
   const editionEntry = regionEditionForVersion(supplyRulesetVersion);
   if (!editionEntry) {
     throw new Error(`Unsupported region edition ruleset: ${supplyRulesetVersion}`);
@@ -287,6 +287,7 @@ export function buildDirectStandardBossStart(encounterId, supplyRulesetVersion, 
   const { region, area } = getRegisteredRegionArea(spec.areaId);
   const standard = standardStateFor({ areaId: spec.areaId }, supplyRulesetVersion);
 
+  if (job != null) standard.job = standardJob(job, supplyRulesetVersion);
   const initial = createNecromanceGame({
     seed,
     worldId: 'OPENING_GROWTH_' + seed,
@@ -491,7 +492,7 @@ export function runFastPolicyComparison({
           const { save: bossStart, standard, equipmentVersion } = buildDirectStandardBossStart(
             target.encounterId,
             variant.ruleset,
-            seed,
+            seed, variant.job,
           );
           const byPolicy = evaluatePoliciesFromBossStart(bossStart, policies);
           return {
@@ -501,6 +502,7 @@ export function runFastPolicyComparison({
             equipmentVersion,
             reached: true,
             standardLevel: standard.level,
+            ...(standard.job ? { job: standard.job } : {}),
             enemyMaxHp: bossStart.combat.definition.maxHp,
             enemyAtk: bossStart.combat.definition.atk,
             enemyDef: bossStart.combat.definition.def,

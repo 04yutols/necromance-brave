@@ -1,8 +1,9 @@
+import { NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION, getRegisteredRegions, isRegisteredDefinitionBossEncounterId } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
 
-export const necromanceJobIds = ['WARRIOR', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'RIFT_KNIGHT', 'GHOST_GENERAL', 'OATH_HERO'] as const;
+export const necromanceJobIds = ['WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER', 'TIME_WARDEN', 'SANCTUARY', 'SOUL_MASTER', 'RIFT_KNIGHT', 'GHOST_GENERAL', 'OATH_HERO'] as const;
 export type NecromanceJobId = typeof necromanceJobIds[number];
-type JobStat = 'maxHp' | 'maxSp' | 'patk' | 'matk' | 'pdef' | 'mdef';
+type JobStat = 'maxHp' | 'maxSp' | 'patk' | 'matk' | 'pdef' | 'mdef' | 'dex';
 type Bonus = readonly [stars: number, stat: JobStat, bps: number];
 type Job = {
   label: string;
@@ -12,7 +13,15 @@ type Job = {
   current?: Partial<Record<JobStat, number>>;
 };
 export const necromanceJobs: Readonly<Record<NecromanceJobId, Job>> = {
-  WARRIOR: { label: '戦士', tier: 1 },
+  // 新職の名称・配分は仮置き。戦士は門が開くまで無補正。
+  WARRIOR: { label: '戦士', tier: 1, inherited: [[2, 'maxHp', 200], [5, 'patk', 100]], current: { patk: 600, pdef: 300 } },
+  MAGE: { label: '魔術師', tier: 1, inherited: [[2, 'maxSp', 200], [5, 'matk', 100]], current: { matk: 600, mdef: 300 } },
+  WARDEN: { label: '守護兵', tier: 1, inherited: [[2, 'mdef', 100], [5, 'pdef', 100]], current: { maxHp: 600, pdef: 300 } },
+  WEDGE: { label: '遅延楔師', tier: 2, inherited: [[2, 'maxSp', 200], [5, 'dex', 200]], current: { dex: 1200, maxSp: 600 } },
+  HEALER: { label: '護りの治癒師', tier: 2, inherited: [[2, 'maxHp', 200], [5, 'mdef', 200]], current: { maxHp: 1200, mdef: 600 } },
+  TIME_WARDEN: { label: '時縛の楔師', tier: 3, prerequisites: [['WEDGE', 5]], inherited: [[2, 'maxSp', 200], [5, 'dex', 200]], current: { dex: 1600, maxSp: 900 } },
+  SANCTUARY: { label: '聖域の治癒師', tier: 3, prerequisites: [['HEALER', 5]], inherited: [[2, 'maxHp', 300], [5, 'mdef', 200]], current: { maxHp: 1600, mdef: 900 } },
+  SOUL_MASTER: { label: '死霊統率者', tier: 3, prerequisites: [['SOUL_MARSHAL', 5]], inherited: [[2, 'maxSp', 200], [5, 'matk', 200]], current: { matk: 1600, maxSp: 900 } },
   BREAKER_KNIGHT: { label: '破陣騎士', tier: 2, inherited: [[2, 'pdef', 200], [5, 'patk', 200]], current: { patk: 1200, pdef: 600 } },
   SOUL_MARSHAL: { label: '冥将', tier: 2, inherited: [[2, 'mdef', 200], [5, 'matk', 200]], current: { matk: 1200, mdef: 600 } },
   RIFT_KNIGHT: { label: '断界騎士', tier: 3, prerequisites: [['BREAKER_KNIGHT', 5]], inherited: [[2, 'maxHp', 300], [5, 'patk', 200]], current: { patk: 1600, pdef: 900 } },
@@ -20,9 +29,9 @@ export const necromanceJobs: Readonly<Record<NecromanceJobId, Job>> = {
   OATH_HERO: { label: '冥誓の勇者', tier: 3, prerequisites: [['BREAKER_KNIGHT', 4], ['SOUL_MARSHAL', 4]], inherited: [[2, 'maxHp', 300], [5, 'pdef', 200]], current: { patk: 1000, matk: 1000, pdef: 500, mdef: 500 } },
 };
 export const necromanceJobStatLabels: Record<JobStat, string> = {
-  maxHp: '最大HP', maxSp: '最大SP', patk: '物攻', matk: '魔攻', pdef: '物防', mdef: '魔防',
+  dex: '器用', maxHp: '最大HP', maxSp: '最大SP', patk: '物攻', matk: '魔攻', pdef: '物防', mdef: '魔防',
 };
-const thresholds = { 1: [], 2: [0, 10, 20, 36, 56], 3: [0, 12, 24, 42, 64] } as const;
+export const jobThresholds = { 1: [0, 8, 18, 32, 50, 72, 98], 2: [0, 12, 26, 44, 68, 96, 128], 3: [0, 14, 30, 52, 80, 114, 154] } as const;
 export type JobProgression = {
   current: NecromanceJobId;
   gate: 1 | 2 | 3;
@@ -36,40 +45,55 @@ export const initialJobProgression = (): JobProgression => ({
 
 export type JobEncounter = { group: string; band: number; kind: 'NORMAL' | 'BOSS' };
 export type JobEdition = {
-  tier2AfterArea: string;
-  tier3AfterArea?: string;
-  initialFrontierBand: number;
-  /** Ordered milestones; use stable area IDs, not board version IDs. */
-  frontierAfterAreas: readonly { areaId: string; band: number }[];
-  /** Map versioned encounter definitions to a canonical group, including quests and variants. */
-  encounters: Readonly<Record<string, JobEncounter>>;
+  tier2AfterDepth: number;
+  tier3AfterDepth: number;
+  doors: { areaId: string; encounterId: string; depth: number }[];
+  encounters: Record<string, JobEncounter>;
 };
-// Only bind a newly registered execution edition. Do not add these rules to an existing version.
-const jobEditions: Readonly<Partial<Record<string, JobEdition>>> = {};
-export const necromanceJobEdition = (rulesetVersion: string) => jobEditions[rulesetVersion];
+
+function buildJobEdition(): JobEdition {
+  const edition: JobEdition = { tier2AfterDepth: 2, tier3AfterDepth: 4, doors: [], encounters: {} };
+  for (const { region, areasById, quests } of getRegisteredRegions()) {
+    const depth = region.depth;
+    const register = (id: string) => {
+      if (depth > edition.tier2AfterDepth) edition.encounters[id] = {
+        group: id, band: depth, kind: isRegisteredDefinitionBossEncounterId(id) ? 'BOSS' : 'NORMAL',
+      };
+    };
+    for (const area of Object.values(areasById)) {
+      if (area.depthBoss) edition.doors.push({ areaId: area.areaId, encounterId: area.depthBoss.encounterId, depth });
+      for (const encounter of area.encounters) register(encounter.id);
+    }
+    for (const quest of quests) if (quest.encounter) register(quest.encounter.id);
+  }
+  return edition;
+}
+const depth3Edition = buildJobEdition();
+export const necromanceJobEdition = (version: string) =>
+  version === NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION ? depth3Edition : undefined;
 
 export function jobStars(state: JobProgression, id: NecromanceJobId): number {
-  return thresholds[necromanceJobs[id].tier].filter(n => (state.points[id] ?? 0) >= n).length;
+  return jobThresholds[necromanceJobs[id].tier].filter(n => (state.points[id] ?? 0) >= n).length;
 }
 
 export function jobNextInherited(state: JobProgression, id: NecromanceJobId) {
   const job = necromanceJobs[id];
   const next = job.inherited?.find(([stars]) => stars > jobStars(state, id));
-  return next && { stars: next[0], points: thresholds[job.tier][next[0] - 1], stat: next[1], bps: next[2] };
+  return next && { stars: next[0], points: jobThresholds[job.tier][next[0] - 1], stat: next[1], bps: next[2] };
 }
 
 export function canChangeNecromanceJob(state: JobProgression, id: NecromanceJobId): boolean {
   const job = necromanceJobs[id];
-  return state.gate >= job.tier && (job.prerequisites?.every(([parent, stars]) => jobStars(state, parent) >= stars) ?? true);
+  return (id === 'WARRIOR' || state.gate >= 2) && state.gate >= job.tier && (job.prerequisites?.every(([parent, stars]) => jobStars(state, parent) >= stars) ?? true);
 }
 
 /** Call once in the runtime's victory transaction, never from action/UI callbacks. */
 export function grantJobVictory(state: JobProgression, encounter: JobEncounter, frontier: number) {
   const id = state.current;
   const tier = necromanceJobs[id].tier;
-  if (tier === 1 || !canChangeNecromanceJob(state, id) || encounter.band < frontier - 1 || encounter.band > frontier) return;
+  if (state.gate < 2 || !canChangeNecromanceJob(state, id) || encounter.band < frontier - 1 || encounter.band > frontier) return;
   const before = state.points[id] ?? 0;
-  const cap = thresholds[tier][4];
+  const cap = jobThresholds[tier][6];
   const first = !state.firstGroups.includes(encounter.group);
   if (first) state.firstGroups.push(encounter.group);
   const recent = state.recentReplay[id] ?? [];
@@ -91,9 +115,18 @@ export function jobInheritedBps(state: JobProgression): Partial<Record<JobStat, 
   return totals;
 }
 
+// 仮置き。★6・7で現職の主能力だけを各1ポイント加算。
+export function jobCurrentBps(state: JobProgression) {
+  const current = { ...necromanceJobs[state.current].current };
+  const primary = (Object.keys(current) as JobStat[]).sort((a, b) => current[b]! - current[a]!)[0];
+  if (primary) current[primary] = current[primary]! + Math.max(0, jobStars(state, state.current) - 5) * 100;
+  return current;
+}
+
 /** Both bonuses use the pre-equipment, pre-job base. The inherited sum is rounded only once. */
 export function applyJobStats(stats: NecromanceStats18, base: NecromanceStats18, state: JobProgression): NecromanceStats18 {
-  const inherited = jobInheritedBps(state), current = necromanceJobs[state.current].current ?? {};
+  if (state.gate < 2) return stats;
+  const inherited = jobInheritedBps(state), current = jobCurrentBps(state);
   const next = { ...stats };
   for (const stat of Object.keys(necromanceJobStatLabels) as JobStat[]) {
     const bps = inherited[stat] ?? 0;

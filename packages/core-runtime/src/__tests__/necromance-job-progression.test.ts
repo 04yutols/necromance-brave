@@ -42,7 +42,7 @@ function fight(save: NecromanceSave, encounter: JobTrialEncounterId, defend = fa
   assert.equal(current.combat!.outcome, defend ? 'DEFEAT' : 'VICTORY');
   return current;
 }
-test('real fight and replay: first tier learns nothing, gate opens only on return, 3+3+6 gives fixed inheritance', () => {
+test('real fight and replay: first tier learns after return, gate opens only on return, 3+3+6 gives fixed inheritance', () => {
   const startSave = start();
   const hero = startSave.identity.protagonistId;
   const knight = { kind: 'JOB_CHANGE', jobId: 'BREAKER_KNIGHT' } as const;
@@ -57,8 +57,8 @@ test('real fight and replay: first tier learns nothing, gate opens only on retur
   assert.equal(unlocked.progression.jobs!.gate, 2);
   assert.equal(unlocked.progression.jobs!.current, 'WARRIOR');
   const warriorWon = back(fight(unlocked, 'A'));
-  assert.deepEqual(warriorWon.progression.jobs, unlocked.progression.jobs);
-  const promoted = step(warriorWon, knight);
+  assert.equal(warriorWon.progression.jobs!.points.WARRIOR, 3);
+  const promoted = step(unlocked, knight);
   assert.ok(actorStats18(promoted, hero).patk > actorStats18(warriorWon, hero).patk);
   let save = promoted;
   for (const [id, expected] of [['A', 3], ['B', 6], ['C', 12]] as const) {
@@ -94,7 +94,7 @@ test('fixed passives, capped mastery, prior frontier, repeat memory per job, and
   jobs.current = 'SOUL_MARSHAL';
   assert.equal(grantJobVictory(jobs, { group: 'A', band: 3, kind: 'NORMAL' }, 3)?.points, 1);
   jobs.current = 'BREAKER_KNIGHT';
-  jobs.points.BREAKER_KNIGHT = 55;
+  jobs.points.BREAKER_KNIGHT = 127;
   assert.equal(grantJobVictory(jobs, { group: 'LAST', band: 3, kind: 'BOSS' }, 3)?.points, 1);
   assert.equal(grantJobVictory(jobs, { group: 'CAPPED', band: 3, kind: 'BOSS' }, 3), undefined);
   assert.ok(jobs.firstGroups.includes('CAPPED'));
@@ -102,13 +102,13 @@ test('fixed passives, capped mastery, prior frontier, repeat memory per job, and
   jobs.gate = 3;
   assert.equal(canChangeNecromanceJob(jobs, 'RIFT_KNIGHT'), true);
   assert.equal(canChangeNecromanceJob(jobs, 'OATH_HERO'), false);
-  jobs.points.SOUL_MARSHAL = 36;
+  jobs.points.SOUL_MARSHAL = 44;
   assert.equal(canChangeNecromanceJob(jobs, 'OATH_HERO'), true);
-  jobs.points = { BREAKER_KNIGHT: 56, SOUL_MARSHAL: 56, OATH_HERO: 64, RIFT_KNIGHT: 64, GHOST_GENERAL: 64 };
+  jobs.points = { BREAKER_KNIGHT: 68, SOUL_MARSHAL: 68, OATH_HERO: 80, RIFT_KNIGHT: 80, GHOST_GENERAL: 80 };
   assert.deepEqual(jobInheritedBps(jobs), { maxHp: 600, maxSp: 200, patk: 400, matk: 200, pdef: 400, mdef: 400 });
   const base = { ...emptyStats18(), maxHp: 999, maxSp: 12, patk: 99 };
   const equipped = { ...base, patk: 999, spRegen: 6 };
-  jobs.current = 'WARRIOR';
+  jobs.current = "WARDEN";
   assert.equal(applyJobStats(equipped, base, jobs).patk, 1002);
   assert.equal(applyJobStats(equipped, base, jobs).maxSp, 13);
   assert.equal(applyJobStats(equipped, base, jobs).spRegen, 6);
@@ -126,4 +126,48 @@ test('normal save store rejects creating or importing isolated job trials', asyn
   await assert.rejects(store.start(start().receipts.initial), /TRIAL_NOT_NORMAL_SAVE/);
   await assert.rejects(store.import(encodeNecromanceSave(start())), /TRIAL_NOT_NORMAL_SAVE/);
   assert.equal(store.hasStoredSave(), false);
+});
+
+test('normal edition needs the depth boss as well as a return, learns once and allows base changes', () => {
+  let save = step(createNecromanceGame({ rulesetVersion: 'NB-SUPPLY-CONTACT-1.56.0', worldId: 'JOB_NORMAL', seed: 42 }), { kind: 'OPENING_BEGIN' });
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(save)), save);
+  assert.throws(() => step(save, { kind: 'JOB_CHANGE', jobId: 'MAGE' }), /JOB_LOCKED/);
+  // Stand in for the completed depth, before the next base command.
+  Object.assign(save.openingProgress!.board.definitionAreas as object, {
+    BOTTOM_COURT_AREA_07: { cleared: true, returnedAfterClear: true },
+  });
+  save = step(save, { kind: 'WORLD_SET_PAUSE', paused: true });
+  assert.equal(save.progression.jobs!.gate, 1);
+  save.story!.encounters.judge = { definitionId: 'ENC_BC_DEPTH_2_JUDGE', instanceId: 'judge',
+    scope: 'REPEATABLE_EXPLORATION', ownerId: save.identity.protagonistId, occurrence: 1,
+    siteId: 'D1_ENTRY', outcome: 'VICTORY', resultId: 'victory', opportunityId: null };
+  delete save.progression.jobs;
+  save = step(save, { kind: 'WORLD_SET_PAUSE', paused: false });
+  assert.equal(save.progression.formLearning?.scope, 'JOB_TIER_UNLOCKED');
+  assert.equal(save.progression.jobs?.gate, 2);
+  save = step(save, { kind: 'JOB_CHANGE', jobId: 'MAGE' });
+  assert.equal(save.progression.jobs!.current, 'MAGE');
+  assert.equal(save.events.outbox.filter(e => e.kind === 'JOB_TIER_UNLOCKED').length, 1);
+  assert.throws(() => step(save, { kind: 'JOB_CHANGE', jobId: 'RIFT_KNIGHT' }), /JOB_LOCKED/);
+});
+
+test('upgrade from latest initializes jobs without changing the old save', () => {
+  const original = step(start(false), { kind: 'OPENING_BEGIN' });
+  const bytes = encodeNecromanceSave(original);
+  const upgraded = step(original, { kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.56.0' });
+  assert.deepEqual(encodeNecromanceSave(original), bytes);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(upgraded)).progression.jobs, initialJobProgression());
+});
+
+test('stars six and seven raise only the current primary bonus', () => {
+  const jobs = initialJobProgression();
+  jobs.gate = 2;
+  jobs.current = 'BREAKER_KNIGHT';
+  const stats = { ...emptyStats18(), patk: 100, pdef: 100 };
+  for (const [points, attack] of [[68, 114], [96, 115], [128, 116]]) {
+    jobs.points.BREAKER_KNIGHT = points;
+    assert.equal(applyJobStats(stats, stats, jobs).patk, attack);
+    assert.equal(applyJobStats(stats, stats, jobs).pdef, 108);
+    assert.deepEqual(jobInheritedBps(jobs), { pdef: 200, patk: 200 });
+  }
 });

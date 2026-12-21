@@ -1118,3 +1118,20 @@ test('funeral procession and depth boss use the capped four-member standard part
     assert.throws(() => normalizeCondition({ ...args, ruleset: 'NB-SUPPLY-CONTACT-1.38.0' }));
   }
 });
+
+test('1.56 standard job and demon assumptions apply to the cloned party only', () => {
+  const ruleset = 'NB-SUPPLY-CONTACT-1.56.0';
+  const job = { id: 'BREAKER_KNIGHT', stars: 6, demon: true };
+  const raw = { ruleset, encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS', route: { mode: 'standard' },
+    seeds: [132], outputDir: 'dist/tmp-standard-job', overrides: { job } };
+  const condition = normalizeCondition(raw);
+  const initial = createNecromanceGame({ rulesetVersion: condition.version.equipmentVersion, worldId: 'JOB_TEST', seed: 132 });
+  const normalized = normalizeStandardArrival(initial, condition);
+  assert.deepEqual(condition.route.standard.job, job);
+  assert.equal(normalized.progression.jobs.points.BREAKER_KNIGHT, 96);
+  assert.equal(normalized.progression.formLearning.scope, 'AUDIT_NOT_STORY_PROGRESS');
+  assert.equal(initial.progression.jobs, undefined);
+  for (const bad of [{ id: 'MAGE' }, { stars: 8 }, { demon: 1 }]) {
+    assert.throws(() => normalizeCondition({ ...raw, overrides: { job: { ...job, ...bad } } }), /overrides.job/);
+  }
+});

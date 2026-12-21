@@ -1,3 +1,5 @@
+import { jobProgressionView } from './JobProgressionView.js';
+import { necromanceJobs } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
 import { hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules } from '@necromance/cardinal-engine';
 import { atOpeningRefuge, openingRefugeRecruit } from '@necromance/core-runtime';
@@ -87,7 +89,7 @@ const detail = (label: string, value: string) => `<p><small>${esc(label)}</small
 const goal = (save: NecromanceSave, allowLegacyCampaign = false) => '<div class="no-objective">' + detail('現在の目的', objective(save, allowLegacyCampaign)) + '</div>';
 const noFee = '費用なし。安全点で確定できます。';
 const facilityTitles = {
-  directory: '拠点', equipment: '武具', forge: '武具', shop: '店', training: '技', loadout: '技の装着',
+  jobs: '職', directory: '拠点', equipment: '武具', forge: '武具', shop: '店', training: '技', loadout: '技の装着',
   formation: '死霊術の中核', growth: '成長', link: '死霊連結', recovery: '回復',
   supply: '補給', world: '世界時間', weapon: '武器の能力',
 } as const;
@@ -235,6 +237,8 @@ function renderHomeSubFacilities(save: NecromanceSave) {
 
   return `<div class="nc-s2-sub-facilities" aria-label="その他の拠点施設">
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="recovery"><span>回復</span><small>${esc(recoveryMeta)}</small></button>
+    ${atDepartureHub(save) && save.progression.jobs && save.progression.jobs.gate >= 2
+      ? `<button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="jobs"><span>職</span><small>${necromanceJobs[save.progression.jobs.current].label}</small></button>` : ''}
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="growth"><span>成長</span><small>Lv.${save.progression.hero.level}</small></button>
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="link"${!equipActive ? ' data-facility-locked="true" disabled' : ''}><span>死霊連結</span><small>${equipActive ? Equipment.availableLinkPoints(save.progression.necromancy.level) + '点' : '未解放'}</small></button>
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="supply"${!hasSupply ? ' data-facility-locked="true" disabled' : ''}><span>補給</span><small>${hasSupply ? `薬${worldView?.contact?.medicine ?? 0}` : '未解放'}</small></button>
@@ -624,6 +628,7 @@ function facilityNavigation(category: Facility, atHub: boolean, stage2Skills = f
 
 function preparation(save: NecromanceSave, values: Selections, button: Button, category: Facility, highlightedSlot?: NecromanceEquipmentSlot, upgradeReport?: GearUpgradeReport) {
   const training = save.progression.training!;
+  if (category === 'jobs' && save.progression.jobs) return jobProgressionView(save.progression.jobs, atDepartureHub(save));
   if (category === 'directory') {
     return facilityGrid(save);
   }

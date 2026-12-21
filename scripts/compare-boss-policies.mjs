@@ -48,6 +48,7 @@ Options (run):
   --action-pattern <list>    Optional comma-separated HEAVY/ATTACK pattern for Break-F candidate
   --direct-power-bps <N>     Optional directAttackPowerBps for Break-F candidate
   --frenzy-turn <N>          Optional frenzyTriggerHeroTurns for Break-F candidate (0 disables)
+  --job <JSON>               Candidate standard state, e.g. '{"id":"BREAKER_KNIGHT","stars":2,"demon":true}'
   --frenzy-stages <JSON>     Optional JSON array of frenzyStages overrides for Break-F candidate
   --output-dir <DIR>         Optional directory to write comparison.json and comparison.md
   --json                     Print JSON instead of Markdown to stdout
@@ -136,6 +137,7 @@ export function main(argv = process.argv.slice(2)) {
       { id: `baseline-${baselineRuleset}`, label: `基準 ${baselineRuleset}`, ruleset: baselineRuleset },
     ];
     const breakFExtra = {
+      ...(opts.job ? { job: JSON.parse(opts.job) } : {}),
       ...(opts['action-pattern'] ? {
         bossActionPattern: opts['action-pattern'].split(',').map(s => s.trim()).filter(Boolean),
       } : {}),

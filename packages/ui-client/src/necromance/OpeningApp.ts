@@ -1,5 +1,4 @@
-import { jobProgressionView } from './JobProgressionView.js';
-import { necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
+import { necromanceJobs, necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
@@ -458,9 +457,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       primaryHtml = `<div class="nb-primary-action-deck${cancel ? ' nc-s4-confirm-actions' : ''}">${cancel}<button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     const hasNewQuest = getNecromanceOpeningRequests(current).some(request => request.status === 'AVAILABLE');
-    const jobPanel = tab === 'home' && atDepartureHub(current) && current.progression.jobs && !current.presentation?.narrative?.cursor
-      ? jobProgressionView(current.progression.jobs, true) : '';
-    root.innerHTML = frame(view.html + jobPanel,
+    root.innerHTML = frame(view.html,
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
         nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`) +
       (view.fullMapHtml ?? '');
@@ -923,6 +920,12 @@ async function commit(operation?: Operation) {
       if (returnedToBase && journey?.baseRecovery?.length || save.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED' && Array.isArray(event.payload.restored) && event.payload.restored.length)) {
         notice = (notice ? notice + ' ' : '') + '拠点でHPとSPが回復しました。';
       }
+      const gate = save.progression.jobs?.gate ?? 1;
+      if (gate > (before.progression.jobs?.gate ?? 1)) {
+        notice = gate === 3 ? '3次職が解放されました。拠点の「職」で確認できます。'
+          : '新しい1次職と2次職が解放され、魔神化を習得しました。拠点の「職」で転職できます。';
+      }
+      if (operation.kind === 'JOB_CHANGE') notice = necromanceJobs[operation.jobId].label + 'に転職しました。';
       resumed = false;
       committed = true;
     }
