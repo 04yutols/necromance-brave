@@ -307,6 +307,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     const stage = necromanceBreakGaugeStage(current, threshold);
     effects.push(`ブレイクゲージ 残り ${remaining}/${threshold}（${necromanceBreakGaugeStageLabel(stage)}）`);
   }
+  if (battle.phase !== 'SETTLED' && ctrl.breakWeakPoint?.targetId === statusId) {
+    effects.push('弱点露出（次の味方行動のダメージ増加）');
+  }
   if (ctrl.binding?.targetId === statusId) effects.push('拘束中');
   const form = ctrl.form?.state;
   const modeOptions: Option[] = [['NONE', '形態を維持']];
@@ -575,8 +578,10 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       : hasHeroInterrupt ? `${name(intent.targetId)}への防護は間に合わない` : `${name(intent.targetId)}への防護は間に合わない（身構えは主人公専用）`;
   const breakRemaining = necromanceIntentBreakRemaining(breakIntent) ?? 0;
   const breakStage = breakIntent ? necromanceBreakGaugeStage(breakIntent.breakGauge ?? 0, breakIntent.breakThreshold!) : null;
+  const weakPointOpen = battle.phase !== 'SETTLED' && Boolean(ctrl.breakWeakPoint);
   const countermeasure = breakIntent ?
-    (breakIntent.broken ? '大技を止めた。追撃やSP回復の好機です。' :
+    (breakIntent.broken
+      ? (weakPointOpen ? '大技を止めた。次の味方行動で弱点を突けます。' : '大技を止めた。追撃やSP回復の好機です。') :
       interruptible && equippedInterrupt && !interruptUnavailable
         ? `攻撃や${abilityName(equippedInterrupt)}でブレイクゲージを削り、ゼロで大技を阻止。`
         : '攻撃でブレイクゲージを削り、ゼロで大技を阻止。削りきれない時は防護で軽減。') :

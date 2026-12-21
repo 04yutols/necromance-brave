@@ -178,11 +178,11 @@ function drops(battles: NecromanceBattleResult[], save: NecromanceSave) {
             ${equipmentIconImg(d.item, 'nc-s3-equip-icon-sm')}
             <span>${esc(equipmentNameWithType(d.item))}</span>
             <span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="${d.item.rarity}">${EQUIPMENT_RARITY_LABELS[d.item.rarity]}</span>
-            <small>${d.autoDismantled ? '自動分解' : owned ? '獲得済み' : '記録'}</small>
+            <small>${d.autoDismantled ? '所持上限のため自動分解' : owned ? '獲得済み' : '記録'}</small>
           </span>
         </summary>
         ${d.autoDismantled
-          ? `<p>+${d.colGained} Col / 研究残滓 +${d.remnantsGained}。通貨計に含まれます。</p>`
+          ? `<p data-auto-dismantled="${esc(d.item.id)}">「${esc(equipmentNameWithType(d.item))}」は所持上限のため自動分解しました。+${d.colGained} Col / 研究残滓 +${d.remnantsGained}。通貨計に含まれます。</p>`
           : ItemComparisonComponent.readOnly(current, d.item, save.rules.rulesetVersion) +
             (owned ? go('equipment', '武具を確認', d.item.id) : '<p>獲得時の記録です。再取得は行いません。</p>')}
       </details>`;
@@ -227,6 +227,8 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
     b.outcome === 'VICTORY';
   const currentDrops = b.drops.filter(drop => !drop.autoDismantled);
   const loot = currentDrops.map(drop => equipmentNameWithType(drop.item)).join('、');
+  const autoDismantledLoot = b.drops.filter(drop => drop.autoDismantled)
+    .map(drop => `「${equipmentNameWithType(drop.item)}」は所持上限のため自動分解`).join('、');
   const chance = chanceBps === undefined
     ? ''
     : chanceBps === 10000 ? '<p data-binding-chance="10000">初めての死霊化は必ず成功します。</p>'
@@ -238,6 +240,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
       <h3>戦利品</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
       ${skillGrowthNotices([b], save)}
       ${loot ? '<p class="nc-settlement-loot">' + esc(loot) + '</p>' : ''}
+      ${autoDismantledLoot ? '<p class="nc-settlement-loot" data-auto-dismantled-loot>' + esc(autoDismantledLoot) + '</p>' : ''}
       <details><summary>戦利品と成長の内訳</summary>${growth([b], save)}${drops([b], save)}</details>
     </section>
     <section aria-label="身体の扱い"><h3>身体の扱い <small>所持 ${save.ownership.ownedIds.length} / 12体</small></h3>
@@ -370,7 +373,7 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
       <div class="nc-s3-loot-icon" data-rarity="${d.item.rarity}">${equipmentIconImg(d.item, 'nc-s3-equip-icon-md')}</div>
       <strong class="nc-s3-loot-name">${esc(equipmentNameWithType(d.item))}</strong>
       <span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="${d.item.rarity}">${EQUIPMENT_RARITY_LABELS[d.item.rarity]}</span>
-      <small class="nc-s3-loot-qty">${d.autoDismantled ? '自動分解' : '× 1'}</small>
+      <small class="nc-s3-loot-qty">${d.autoDismantled ? '所持上限のため自動分解' : '× 1'}</small>
     </article>`);
   }
   if (remFound > 0) {

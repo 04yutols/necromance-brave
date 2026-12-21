@@ -35,6 +35,7 @@ import {
   NECROMANCE_EQUIPMENT_GROWTH_VERSION,
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   necromanceEquipmentTuning,
+  necromanceEquipmentInventoryLimit,
   CardinalProgressionRules,
   NECROMANCE_EQUIPMENT_CYCLE_VERSION,
   NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION,
@@ -538,6 +539,7 @@ function renderGearOverviewScreen(
       backLabel: atDepartureHub(save) ? '拠点へ戻る' : '探索へ戻る',
       metaHtml: `<span>所持金</span><strong>${curCol.toLocaleString('ja-JP')} Col</strong>`,
     })}
+    <p class="nc-s3-muted-note" data-equipment-inventory-count>所持 ${eq.items.length} / ${necromanceEquipmentInventoryLimit(save.rules.rulesetVersion)}</p>
     ${s2SectionHead('装備中', `${save.identity.name} ${s2LevelText(heroLevel, levelCap)}`)}
     <div class="nc-s3-gear-layout">
       <div class="nc-s2-card nc-s3-hero-card">
@@ -653,6 +655,7 @@ function renderInventoryScreen(save: NecromanceSave, values: Values): string {
       backLabel: '武具へ戻る',
       metaHtml: `<span>所持金</span><strong>${save.inventory.wallet.col.toLocaleString('ja-JP')} Col</strong>`,
     })}
+    <p class="nc-s3-muted-note" data-equipment-inventory-count>所持 ${eq.items.length} / ${necromanceEquipmentInventoryLimit(save.rules.rulesetVersion)}</p>
     ${tabHtml}
     ${s2SectionHead(`${filterLabel} ${filteredItems.length} 点`, '装備中・レア度順')}
     <div class="nc-s3-inv-list" role="listbox" aria-label="所持武具一覧">

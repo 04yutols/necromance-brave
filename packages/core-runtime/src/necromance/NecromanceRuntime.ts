@@ -20,7 +20,7 @@ import { checkpointResults } from './NecromanceResults.js';
 import { hasOpeningRuntime, advanceOpeningProgress, rebuildOpeningProgress, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, depthBossBindingChance, reconcileOpeningFlow, getNecromanceOpeningBoard, getDefinitionRegionAreaStatus, hasReturnedAfterClearingDefinitionArea, openingEncounterCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
 import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
-  NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, hasNecromanceEquipmentSystem, emptyStats18,
+  NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, necromanceEquipmentInventoryLimit, isNecromanceEquipmentAutoDismantleProtected, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
   campaignCycleVersionFor, canUpgradeNecromanceCampaign, isNecromanceCampaignVersion, hasNecromanceStoryAwakening, hasNecromanceCommanderStage, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
   hasNecromanceCycleRewards, hasNecromanceGuardhouseVersion, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, isNecromanceOpeningFlowVersion, NECROMANCE_REGIONAL_VERSION, NECROMANCE_WORLD_VERSION,
@@ -815,7 +815,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       if (!NECROMANCE_EQUIPMENT_ARCHETYPES.includes(op.archetype)) fail('INVALID_EQUIPMENT_ARCHETYPE');
       if (!isNecromanceShopSlotUnlocked(s, op.slot)) fail('SHOP_SLOT_LOCKED');
       const eq = s.inventory.equipment;
-      if (eq.items.length >= necromanceEquipmentTuning.maxInventoryItems) fail('EQUIPMENT_INVENTORY_FULL');
+      if (eq.items.length >= necromanceEquipmentInventoryLimit(s.rules.rulesetVersion)) fail('EQUIPMENT_INVENTORY_FULL');
       const depth = resolveNecromanceShopDepth(s);
       const price = NecromanceEquipmentRules.shopPrice(depth);
       if (s.inventory.wallet.col < price) fail('INSUFFICIENT_COL');
@@ -1112,8 +1112,9 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
       ...(isStage1 ? { rulesetVersion: s.rules.rulesetVersion } : {}),
     });
     eq.lottery = drop.nextLottery;
-    const protectUnique = isStage1 && drop.item.rarity === 'FLOOR_UNIQUE';
-    if ((protectUnique || eq.items.length < necromanceEquipmentTuning.maxInventoryItems) && !eq.items.some(i => i.id === drop.item.id)) {
+    const protectDrop = (isStage1 && drop.item.rarity === 'FLOOR_UNIQUE')
+      || isNecromanceEquipmentAutoDismantleProtected(s.rules.rulesetVersion, drop.item.rarity);
+    if ((protectDrop || eq.items.length < necromanceEquipmentInventoryLimit(s.rules.rulesetVersion)) && !eq.items.some(i => i.id === drop.item.id)) {
       eq.items.push(drop.item);
       emitNecromanceEvent(s, c, 'EQUIPMENT_DROPPED', { encounterId: b.encounterId, item: drop.item, autoDismantled: false });
     } else {

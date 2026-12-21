@@ -7,9 +7,10 @@ import { NecromanceContractError, NecromanceRules as F, NecromanceExecutionRules
   hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules,
   necromanceBossBreakThreshold, necromanceBindBreakGaugeAdvance,
   necromanceBossBreakBindDelay,
+  breakWeakPointForVersion, hasNecromanceBreakWeakPoint, necromanceApplyBreakWeakPointDamage, openingBalanceForRegionEdition,
   necromanceEffectiveAbilityTarget,
   hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules, hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
-import type { BossBreakTuning, BossGuardTuning } from '@necromance/cardinal-engine';
+import type { BossBreakTuning, BossGuardTuning, BreakWeakPointEdition } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
 import { stableId, actorStats, emitNecromanceEvent as emit, settleNecromanceVictory, hasEquipmentStats, actorStats18 } from './NecromanceRuntime.js';
@@ -27,6 +28,17 @@ function bossBreakConfig(s: NecromanceSave, b: Battle): BossBreakTuning | undefi
   if (b.storyActor) return openingBalanceBossBreakDefinition.bossBreak;
   if (!defId && b.definition.rank === 'ELITE') return openingBalanceBossBreakDefinition.bossBreak;
   return undefined;
+}
+function breakWeakPointConfig(s: NecromanceSave, b: Battle): BreakWeakPointEdition | undefined {
+  if (!bossBreakConfig(s, b)) return undefined;
+  if (!hasNecromanceBreakWeakPoint(s.rules.rulesetVersion)) return undefined;
+  return openingBalanceForRegionEdition(s.rules.rulesetVersion)?.breakWeakPoint
+    ?? breakWeakPointForVersion(s.rules.rulesetVersion);
+}
+export function necromanceBreakWeakPointState(s: NecromanceSave) {
+  const battle = s.combat;
+  if (!battle?.control || battle.phase === 'SETTLED') return undefined;
+  return battle.control.breakWeakPoint ?? undefined;
 }
 export function necromanceOpeningShellState(s: NecromanceSave) {
   const battle = s.combat;
@@ -157,6 +169,16 @@ function advanceBossBreakGauge(
   if (next >= threshold) {
     intent.broken = true;
     ctrl.metrics.interrupts++;
+    const weakPointCfg = breakWeakPointConfig(s, s.combat!);
+    const weakPointOpened = Boolean(weakPointCfg && weakPointCfg.damageBonusBps > 0);
+    if (weakPointOpened) {
+      ctrl.breakWeakPoint = {
+        targetId: enemy.id,
+        damageBonusBps: weakPointCfg!.damageBonusBps,
+        sourceActorId: actor.id,
+        sourceCommandId: c.commandId,
+      };
+    }
     emit(s, c, 'BOSS_INTENT_BROKEN', {
       actorId: enemy.id,
       sourceActorId: actor.id,
@@ -164,6 +186,7 @@ function advanceBossBreakGauge(
       intentKind: intent.kind,
       breakGauge: next,
       breakThreshold: threshold,
+      ...(weakPointOpened ? { weakPointDamageBonusBps: weakPointCfg!.damageBonusBps } : {}),
     });
   }
 }
@@ -345,7 +368,10 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
   const resource = s.inventory.resourcesByOwner[actor.id]; resource.sp -= a.spCost; ctrl.metrics.spSpent += a.spCost;
   const isMagic = ['NRA_RESONANCE', 'NRA_BIND', 'NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD', 'NRA_DISRUPT', 'NRA_DEMON_SUPPORT', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER'].includes(abilityId);
   const equipActive = hasEquipmentStats(s) && Boolean(actor.stats18);
-  let effective = false, damage = 0;
+  // A break weak-point window lasts for strictly the next ally action (consumed whether the ally attacks or guards/supports).
+  const pendingWeakPoint = ctrl.breakWeakPoint ?? null;
+  if (pendingWeakPoint) ctrl.breakWeakPoint = null;
+  let effective = false, damage = 0, weakPointTriggeredBps = 0;
   if (a.effect === 'DAMAGE') {
     const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
     const released = strikeBinding === 'RELEASE';
@@ -354,7 +380,9 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       ? Math.floor((isMagic ? actor.stats18!.matk : actor.stats18!.patk) * a.potencyBps / 10000)
       : a.rawPower;
     const damageKind: 'PHYSICAL' | 'MAGIC' = isMagic ? 'MAGIC' : 'PHYSICAL';
-    damage = hit(s, c, actor, target, Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released, damageKind, abilityId);
+    const weakPointBonusBps = pendingWeakPoint && pendingWeakPoint.targetId === targetId ? pendingWeakPoint.damageBonusBps : 0;
+    damage = hit(s, c, actor, target, Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released, damageKind, abilityId, weakPointBonusBps);
+    if (weakPointBonusBps > 0 && damage > 0) weakPointTriggeredBps = weakPointBonusBps;
     effective = damage > 0;
   } else if (a.effect === 'GUARD' || a.effect === 'SUPPORT') {
     const kind = a.effect;
@@ -475,7 +503,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     const spRecovery = equipActive ? actor.stats18!.spRegen : T.basicSpRecovery;
     resource.sp = Math.min(actor.stats.maxSp, resource.sp + spRecovery);
   }
-  emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective });
+  emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective, ...(weakPointTriggeredBps > 0 ? { weakPointTriggered: true, weakPointBonusBps: weakPointTriggeredBps } : {}) });
   endOpportunity(s, c, actor, a.nextWait, false, advanceTurn);
 }
 /** Resolve a physical or magical hit after ability and resistance modifiers. */
@@ -487,7 +515,7 @@ export function resolveNecromanceHitDamage(power: number, defense: number, roll:
   return R.damage(power, defense, roll);
 }
 
-function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number, ignoreDefense = false, damageKind: 'PHYSICAL' | 'MAGIC' | 'HEAVY' | 'HEX' = 'PHYSICAL', abilityId?: string) {
+function hit(s: NecromanceSave, c: Command, actor: Participant, target: Participant, power: number, ignoreDefense = false, damageKind: 'PHYSICAL' | 'MAGIC' | 'HEAVY' | 'HEX' = 'PHYSICAL', abilityId?: string, weakPointBonusBps = 0) {
   const b = s.combat!, ctrl = b.control!, rng = new SeededPRNG(s.identity.prngStates.combat);
   const roll = rng.nextInt(T.damageMinBps, T.damageMaxBps); s.identity.prngStates.combat = rng.getState();
   let raw: number;
@@ -514,6 +542,12 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
     ctrl.metrics.prevented += enemyGuardPrevented;
     ctrl.metrics.enemyGuardPrevented = (ctrl.metrics.enemyGuardPrevented ?? 0) + enemyGuardPrevented;
   }
+  let afterWeakPoint = afterEnemyGuard;
+  if (weakPointBonusBps > 0 && target.role === 'ENEMY') {
+    afterWeakPoint = necromanceApplyBreakWeakPointDamage(afterEnemyGuard, weakPointBonusBps);
+    ctrl.metrics.weakPointTriggers = (ctrl.metrics.weakPointTriggers ?? 0) + 1;
+    ctrl.metrics.weakPointBonusDamage = (ctrl.metrics.weakPointBonusDamage ?? 0) + (afterWeakPoint - afterEnemyGuard);
+  }
   const guard = ctrl.effects.filter(e => e.kind === 'GUARD' && e.targetId === target.id).sort((a, z) => (z.remainingPool ?? z.power) - (a.remainingPool ?? a.power) || a.id.localeCompare(z.id))[0];
   const guardPool = guard?.remainingPool ?? guard?.power ?? 0;
   const breakCfgForCap = hasBossBreak(s) ? bossBreakConfig(s, b) : undefined;
@@ -523,11 +557,11 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
       : (breakCfgForCap?.guardAbsorbCapBps ?? necromanceBossBreakRules.guardAbsorbCapBps))
     : (damageKind === 'HEAVY' ? BR1.guardAbsorbCapHeavyBps : BR1.guardAbsorbCapBps);
   const maxAbsorb = hasBattleRedesignStage1(s)
-    ? Math.min(guardPool, Math.floor(afterEnemyGuard * capBps / 10000))
+    ? Math.min(guardPool, Math.floor(afterWeakPoint * capBps / 10000))
     : guardPool;
-  const damage = Math.max(1, afterEnemyGuard - maxAbsorb), resource = s.inventory.resourcesByOwner[target.id], actual = Math.min(resource.hp, damage);
+  const damage = Math.max(1, afterWeakPoint - maxAbsorb), resource = s.inventory.resourcesByOwner[target.id], actual = Math.min(resource.hp, damage);
   if (guard) {
-    const prevented = afterEnemyGuard - damage; ctrl.metrics.prevented += prevented;
+    const prevented = afterWeakPoint - damage; ctrl.metrics.prevented += prevented;
     if (prevented > 0) acceptFormContribution(s, c, guard.sourceActionId);
     if (guard.remainingPool !== undefined) { guard.remainingPool -= prevented; if (guard.remainingPool <= 0) ctrl.effects = ctrl.effects.filter(e => e.id !== guard.id); }
   }
@@ -779,6 +813,7 @@ export function previewNecromanceTacticalAction(save: NecromanceSave, action: Ne
     intent: nextIntent,
     breakRemaining: after,
     breakRemoved: before !== undefined && after !== undefined ? before - after : undefined,
+    weakPointOpen: Boolean(nextBattle.control!.breakWeakPoint),
     spAfter: copy.inventory.resourcesByOwner[heroId].sp,
   };
 }

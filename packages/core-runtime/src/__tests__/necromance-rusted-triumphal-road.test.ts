@@ -240,12 +240,12 @@ function refillTestPartyResources(save: NecromanceSave) {
 }
 
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.54.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.55.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.58.0');
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.59.0');
   // Same edition equipment unlock as the UI.
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.47.0' });
-  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.47.0');
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.48.0' });
+  assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.48.0');
   assert.ok(r.s.inventory.equipment);
   assert.equal(r.s.inventory.equipment.items.length, 5);
   assert.deepEqual(decodeNecromanceSave(r.s), r.s);
@@ -1384,7 +1384,7 @@ test('normal start applies foundry elite quest tuning only in the new edition', 
   const previous = createNecromanceGame({
     worldId: 'FOUNDRY_TUNING', seed: 7, rulesetVersion: 'NB-SUPPLY-CONTACT-1.31.0',
   });
-  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.54.0');
+  assert.equal(current.rules.rulesetVersion, 'NB-SUPPLY-CONTACT-1.55.0');
   for (const [id, hpBps, attackBps] of [
     ['ENC_UF02_QUEST_ELITE', 525000, 63000],
     ['ENC_UF04_QUEST_ELITE', 525000, 66000],
@@ -1488,7 +1488,7 @@ test('funeral procession opens the forge and the repeatable depth door only afte
 
 test('depth two requires the gate victory, links all four regions and keeps the final door separate', () => {
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'DEPTH_TWO');
-  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.47.0' });
+  r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.48.0' });
   assert.equal(necromanceEffectiveLevelCap(r.s), 57);
   const clear = grantFallenCapitalClear(r.s).progression.regionClears!.NR_FALLEN_CAPITAL;
   const grant = (regionId: string) => {

@@ -17,6 +17,7 @@ class Run {
   send(operation: Operation) { const command = this.command(operation); this.s = applyNecromanceCommand(this.s, command).save; return command; }
   upgradeSupplyToLatest() {
     for (const { parents, versions } of regionEditions) {
+      if (this.s.rules.rulesetVersion === NECROMANCE_LATEST_EXECUTION_VERSION) break;
       if (parents.supply === this.s.rules.rulesetVersion) this.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: versions.supply });
     }
     assert.equal(this.s.rules.rulesetVersion, NECROMANCE_LATEST_EXECUTION_VERSION);

@@ -1,6 +1,6 @@
 import {
   canonicalJson, sha256, NecromanceEquipmentRules, hasNecromanceBattleRedesignStage2, hasNecromanceEquipmentStage1, hasNecromanceEquipmentStage2, necromanceEquippableAbilitiesForLevel, necromanceSkillSlotLimit,
-  NECROMANCE_EQUIPMENT_SLOTS, necromanceEquipmentTuning,
+  NECROMANCE_EQUIPMENT_SLOTS, necromanceEquipmentTuning, necromanceEquipmentInventoryLimit, hasNecromanceEquipmentInventory500,
   NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION,
   NECROMANCE_EQUIPMENT_MONSTER_VARIETY_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION,
   NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION,
@@ -11,7 +11,7 @@ import {
   resolveNecromanceUpgradeAreaId, isNecromanceShopSlotUnlocked, resolveNecromanceShopDepth, openingShopCappedRebuildCost,
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
-import { openingBalancePolicy, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
+import { openingBalancePolicy, type CombatPolicy, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
 
 export const openingBalanceDigest = (value: unknown) => sha256(canonicalJson(value));
 export const openingBalanceTargets = {
@@ -41,7 +41,7 @@ export class OpeningBalanceRun {
     this.send({ kind: 'OPENING_ENTER_AREA', areaId });
   }
 
-  fight(policy: OpeningBalancePolicy, observe?: (before: NecromanceSave, after: NecromanceSave, operation: Operation) => void,
+  fight(policy: CombatPolicy, observe?: (before: NecromanceSave, after: NecromanceSave, operation: Operation) => void,
     chooseOverride?: (save: NecromanceSave) => Operation) {
     const choose = chooseOverride ?? openingBalancePolicy(policy, this.candidate);
     for (let count = 0; count < 300; count++) {
@@ -55,7 +55,7 @@ export class OpeningBalanceRun {
     return this.save.combat!.outcome ?? 'ABORT';
   }
 
-  clear(choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL', policy: OpeningBalancePolicy = 'reactive') {
+  clear(choice: 'ACQUIRE' | 'MATERIAL' = 'MATERIAL', policy: CombatPolicy = 'reactive') {
     const outcome = this.fight(policy);
     if (outcome !== 'VICTORY') throw new Error('Route battle ended with ' + outcome + ' at ' + this.save.combat!.encounterId);
     const body = this.save.ownership.opportunities.find(o => o.choice === null);
@@ -202,11 +202,12 @@ export function applyBudgetMaxEquipment(
       const current = eq.items.find(item => item.id === eq.equipped[slot]);
       if (!current || current.equipmentClass !== 'WORN') continue;
       if (run.save.inventory.wallet.col < shopCost) continue;
-      if (eq.items.length >= necromanceEquipmentTuning.maxInventoryItems) {
+      if (eq.items.length >= necromanceEquipmentInventoryLimit(run.save.rules.rulesetVersion)) {
         const equippedIds = new Set(Object.values(eq.equipped));
-        const victim =
-          eq.items.find(item => !equippedIds.has(item.id) && item.equipmentClass === 'WORN') ??
-          eq.items.find(item => !equippedIds.has(item.id) && item.rarity !== 'FLOOR_UNIQUE');
+        const victim = hasNecromanceEquipmentInventory500(run.save.rules.rulesetVersion)
+          ? eq.items.find(item => !equippedIds.has(item.id) && item.rarity === 'COMMON')
+          : eq.items.find(item => !equippedIds.has(item.id) && item.equipmentClass === 'WORN') ??
+            eq.items.find(item => !equippedIds.has(item.id) && item.rarity !== 'FLOOR_UNIQUE');
         if (!victim) break;
         run.send({ kind: 'DISMANTLE_ITEM', itemId: victim.id });
       }

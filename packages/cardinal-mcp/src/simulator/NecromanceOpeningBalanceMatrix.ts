@@ -12,7 +12,7 @@ import {
   OpeningBalanceRun, prepareCollapsedRoad, reachGuardian, clearOldSluiceV2, clearGuardhouse,
   reachBellTower, openingBalanceTargets, upgrade, applyBudgetMaxEquipment, measureOpeningHp, type Gear,
 } from './NecromanceOpeningBalanceRoutes.js';
-import type { OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
+import type { CombatPolicy, OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
 
 export const openingAreas = ['A', 'B', 'C', 'D'] as const;
 export type Area = typeof openingAreas[number];
@@ -162,7 +162,7 @@ class MatrixRun extends OpeningBalanceRun {
     }
   }
 
-  override fight(_policy: OpeningBalancePolicy) {
+  override fight(_policy: CombatPolicy) {
     const id = this.save.identity.protagonistId;
     return super.fight(this.policy, (before, after) => {
       if (!this.sortie) return;

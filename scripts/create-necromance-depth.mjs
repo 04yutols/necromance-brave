@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 import {
-  closeSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync,
+  closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { nextMinor, versionDepth } from './create-necromance-region.mjs';
+import { applyEditionUpdatePlan, nextMinor } from './create-necromance-region.mjs';
+import {
+  buildUnifiedUpdatePlan, formatJson, parseEditionsManifest,
+  resolveEditionVersions, validatePlanVersions,
+} from './lib/edition-update-plan.mjs';
 import { DEFAULT_TRIAL_COUNT, DEFAULT_CONFIRM_COUNT, DEFAULT_SEED_START, PASS_BAND_PRESETS, normalizeBatchSpec } from './lib/measure-boss-batch.mjs';
 import { parseArgs } from 'node:util';
 import { filesUnder, loadRegistry, REGISTRY_PATH, sha, stable } from './lib/necromance-provenance.mjs';
@@ -14,9 +18,10 @@ import { readRegisteredRegionArt } from './lib/registered-region-art.mjs';
 // NB_DEPTH_CLI_ROOT lets tests run scaffold/register/undo against a scratch
 // copy instead of mutating the real tree (which races the provenance tests
 // that run in parallel and scan the same source inventory).
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const root = process.env.NB_DEPTH_CLI_ROOT
   ? resolve(process.env.NB_DEPTH_CLI_ROOT)
-  : fileURLToPath(new URL('../', import.meta.url));
+  : repoRoot;
 const engineSource = 'packages/cardinal-engine/src';
 const depthsRoot = engineSource + '/execution/depths';
 const indexPath = depthsRoot + '/index.ts';
@@ -82,8 +87,8 @@ const usage = `Usage: node scripts/create-necromance-depth.mjs <command> [option
              [--requires-depth-boss <DEPTH_M>] [--requires-region <regionId>] [--requires-area <areaId>] [--write]
   register   --depth <N> [--write]
   add-region --depth <N> --slot <1-4> --id <region-id> [--write]
-  version    --depth <N> [--write]
-  measure    --depth <N> [--json]
+  version    --depth <N> [--growth-only] [--plan-out <plan.json>] [--json] [--write]
+  measure    --depth <N> [--plan <plan.json>] [--ruleset <version>] [--json]
   check      --depth <N> [--json]
   assets      --depth <N> --from <manifest.json> [--write]
   undo-assets --depth <N> [--write]
@@ -612,74 +617,265 @@ function checkedDefinition(dir, depth, engine) {
   return def;
 }
 
+function writePlanFile(planOut, plan) {
+  if (!planOut) return;
+  const abs = resolve(planOut);
+  mkdirSync(dirname(abs), { recursive: true });
+  writeFileSync(abs, formatJson(plan));
+}
+
+function depthRegionSteps(def, engine, growthOnly) {
+  if (growthOnly) return [];
+  const steps = [];
+  for (const slot of def.map.slots) {
+    if (!slot.regionId || slot.planned || slot.regionId === LEGACY_OPENING_REGION_ID) continue;
+    if (!engine.getRegisteredRegion(slot.regionId)) continue;
+    steps.push({
+      regionId: slot.regionId,
+      activateAreas: true,
+      includeQuests: true,
+      allowAlreadyEnabledQuests: true,
+    });
+  }
+  return steps;
+}
+
 async function version(dir, depth, engine, values) {
+  const hasFullEngineSource = existsSync(join(root, engineSource, 'execution/regions/index.ts'));
+  const rawManifest = read(editionsPath);
+  if (rawManifest === null) throw new Error(`Missing ${editionsPath}`);
+  const manifest = parseEditionsManifest(rawManifest);
+  const { editions } = manifest;
+
+  // When editions.json differs from the compiled dist engine (for example an immediate
+  // re-run before rebuilding cardinal-engine or a scratch copy with reverted editions),
+  // compile the current source tree in staging when available so idempotency and bulk
+  // updates operate against the true current manifest.
+  if (stable(editions) !== stable(engine.regionEditions)) {
+    if (!hasFullEngineSource) {
+      const def = checkedDefinition(dir, depth, engine);
+      const { errors, pending, snapshot, edition } = inspectGrowth(def, engine);
+      errors.push(...validateUnlockChain(def, engine));
+      if (errors.length) throw new Error(errors.join('\n'));
+      const parent = engine.regionEditions.at(-1);
+      const appended = {
+        regionId: def.map.slots[0].regionId, areaIds: [], balanceVersion: nextMinor(parent.balanceVersion),
+        versions: Object.fromEntries(Object.entries(parent.versions).map(([key, v]) => [key, nextMinor(v)])),
+        parents: parent.versions, depthGrowth: snapshot,
+      };
+      if (!edition && !pending.length && stable([...engine.regionEditions, appended]) === stable(editions)) {
+        return console.log('登録済み (no changes) — rebuild cardinal-engine');
+      }
+      throw new Error('Rebuild cardinal-engine after editions.json changes');
+    }
+    await applyEditionUpdatePlan({
+      values,
+      buildPlan: ({ baseline, manifest: stagedManifest }) => {
+        const def = checkedDefinition(dir, depth, baseline);
+        const { errors, pending, snapshot, edition } = inspectGrowth(def, baseline);
+        errors.push(...validateUnlockChain(def, baseline));
+        if (errors.length) throw new Error(errors.join('\n'));
+        const regionId = edition?.regionId ?? def.map.slots[0]?.regionId;
+        const firstRegion = regionId ? baseline.getRegisteredRegion(regionId)?.region : null;
+        if (!edition) {
+          if (!firstRegion || def.map.slots[0].planned) pending.push('Register first region and clear planned');
+          if (firstRegion && firstRegion.levelBand.levelCap > snapshot.levelCap) throw new Error('Region exceeds growth.levelCap');
+          if (!baseline.getRegisteredDepth(depth - 1) || (depth > 2 && !stagedManifest.editions.some(e => e.depthGrowth?.depth === depth - 1))) {
+            pending.push('Register previous depth growth first');
+          }
+          if (pending.length) {
+            if (!values.json) console.log('planned: ' + pending.join(', '));
+            if (values.write) throw new Error('Cannot publish planned growth');
+            return null;
+          }
+          if (stable(baseline.getRegisteredDepth(depth)) !== stable(def)) {
+            throw new Error('Register depth and rebuild cardinal-engine');
+          }
+        }
+        return buildUnifiedUpdatePlan({
+          kind: 'depth-version',
+          root,
+          engine: baseline,
+          manifest: stagedManifest,
+          depth,
+          depthGrowth: depth === 1 || edition ? null : snapshot,
+          depthGrowthRegionId: regionId,
+          regionSteps: depthRegionSteps(def, baseline, Boolean(values['growth-only'])),
+          requireRegionDirs: true,
+        });
+      },
+      verify: (candidate, plan) => {
+        const current = candidate.getRegisteredDepth(depth);
+        const def = checkedDefinition(dir, depth, candidate);
+        if (stable(current) !== stable(def)) throw new Error('Depth definition changed during staging');
+        const verified = inspectGrowth(current, candidate);
+        if (!verified.edition || verified.errors.length) {
+          throw new Error('Invalid depth edition: ' + verified.errors.join(', '));
+        }
+        if (plan.editions.some(e => e.depthGrowth?.depth === depth) &&
+            candidate.equipmentSetForDepth(plan.targetVersions.supply, depth) !== def.growth.equipmentSet) {
+          throw new Error('Depth equipmentSet did not resolve in target version');
+        }
+      },
+    });
+    return;
+  }
+
   const def = checkedDefinition(dir, depth, engine);
   const { errors, pending, snapshot, edition } = inspectGrowth(def, engine);
   errors.push(...validateUnlockChain(def, engine));
   if (errors.length) throw new Error(errors.join('\n'));
-  const { editions } = readJson(editionsPath);
-  // An immediate repeat can precede the rebuild. Accept only our exact append.
-  if (stable(editions) !== stable(engine.regionEditions)) {
-    const parent = engine.regionEditions.at(-1);
-    const appended = {
-      regionId: def.map.slots[0].regionId, areaIds: [], balanceVersion: nextMinor(parent.balanceVersion),
-      versions: Object.fromEntries(Object.entries(parent.versions).map(([key, v]) => [key, nextMinor(v)])),
-      parents: parent.versions, depthGrowth: snapshot,
-    };
-    if (!edition && !pending.length && stable([...engine.regionEditions, appended]) === stable(editions)) {
-      return console.log('登録済み (no changes) — rebuild cardinal-engine');
-    }
-    throw new Error('Rebuild cardinal-engine after editions.json changes');
-  }
-  const last = editions.at(-1);
-  const parents = edition?.parents ?? last.versions;
-  const versions = edition?.versions ?? Object.fromEntries(Object.entries(parents).map(([key, v]) => [key, nextMinor(v)]));
-  const regionId = edition?.regionId ?? def.map.slots[0].regionId;
+
+  const regionId = edition?.regionId ?? def.map.slots[0]?.regionId;
   const slug = regionId?.replace(/^NR_/, '').toLowerCase().replaceAll('_', '-');
-  console.log(values.write ? 'WRITE' : 'DRY RUN');
-  console.log(json({ regionId, parents, versions, balanceVersion: edition?.balanceVersion ?? nextMinor(last.balanceVersion), depthGrowth: snapshot }));
-  console.log('地域・エリアの版は create-necromance-region.mjs version に委譲します。');
-  if (edition) return console.log('登録済み (no changes)');
-  const firstRegion = engine.getRegisteredRegion(regionId)?.region;
-  if (!firstRegion || def.map.slots[0].planned) pending.push('Register first region and clear planned');
-  if (firstRegion && firstRegion.levelBand.levelCap > snapshot.levelCap) throw new Error('Region exceeds growth.levelCap');
-  if (!engine.getRegisteredDepth(depth - 1) || (depth > 2 && !editions.some(e => e.depthGrowth?.depth === depth - 1))) {
-    pending.push('Register previous depth growth first');
+  const firstRegion = regionId ? engine.getRegisteredRegion(regionId)?.region : null;
+  if (!edition) {
+    if (!firstRegion || def.map.slots[0].planned) pending.push('Register first region and clear planned');
+    if (firstRegion && firstRegion.levelBand.levelCap > snapshot.levelCap) throw new Error('Region exceeds growth.levelCap');
+    if (!engine.getRegisteredDepth(depth - 1) || (depth > 2 && !editions.some(e => e.depthGrowth?.depth === depth - 1))) {
+      pending.push('Register previous depth growth first');
+    }
   }
-  console.log('未公開の末尾版だけ create-necromance-region.mjs undo-version --id ' + slug + ' --write で戻せます。登録・取消後は cardinal-engine を再ビルドしてください。');
+
+  const steps = depthRegionSteps(def, engine, Boolean(values['growth-only']));
+  const plan = !pending.length
+    ? buildUnifiedUpdatePlan({
+        kind: 'depth-version',
+        root,
+        engine,
+        manifest,
+        depth,
+        depthGrowth: depth === 1 || edition ? null : snapshot,
+        depthGrowthRegionId: regionId,
+        regionSteps: steps,
+        requireRegionDirs: hasFullEngineSource,
+      })
+    : null;
+
+  if (plan?.noop) {
+    writePlanFile(values['plan-out'], plan);
+    if (values.json) {
+      console.log(formatJson(plan));
+      return;
+    }
+    const last = editions.at(-1);
+    const parents = edition?.parents ?? last.versions;
+    const versions = edition?.versions ?? Object.fromEntries(Object.entries(parents).map(([key, v]) => [key, nextMinor(v)]));
+    console.log(values.write ? 'WRITE' : 'DRY RUN');
+    console.log(json({
+      regionId,
+      parents,
+      versions,
+      balanceVersion: edition?.balanceVersion ?? nextMinor(last.balanceVersion),
+      depthGrowth: snapshot,
+      latest: plan.latest.after,
+      targetVersions: plan.targetVersions,
+    }));
+    console.log('地域・エリアの版は create-necromance-region.mjs version に委譲します。');
+    console.log('登録済み (no changes)');
+    return;
+  }
+
   if (pending.length) {
+    const last = editions.at(-1);
+    const parents = edition?.parents ?? last.versions;
+    const versions = edition?.versions ?? Object.fromEntries(Object.entries(parents).map(([key, v]) => [key, nextMinor(v)]));
+    console.log(values.write ? 'WRITE' : 'DRY RUN');
+    console.log(json({ regionId, parents, versions, balanceVersion: edition?.balanceVersion ?? nextMinor(last.balanceVersion), depthGrowth: snapshot }));
+    console.log('地域・エリアの版は create-necromance-region.mjs version に委譲します。');
+    console.log('未公開の末尾版だけ create-necromance-region.mjs undo-version --id ' + slug + ' --write で戻せます。登録・取消後は cardinal-engine を再ビルドしてください。');
     console.log('planned: ' + pending.join(', '));
     if (values.write) throw new Error('Cannot publish planned growth');
     return;
   }
-  if (stable(engine.getRegisteredDepth(depth)) !== stable(def)) throw new Error('Register depth and rebuild cardinal-engine');
-  await versionDepth(slug, values, snapshot, (candidate, planned) => {
-    const current = candidate.getRegisteredDepth(depth);
-    if (stable(current) !== stable(def) || stable(planned.parents) !== stable(parents)) throw new Error('Depth plan changed');
-    const verified = inspectGrowth(current, candidate);
-    if (!verified.edition || verified.errors.length) throw new Error('Invalid depth edition: ' + verified.errors.join(', '));
+
+  if (stable(engine.getRegisteredDepth(depth)) !== stable(def)) {
+    throw new Error('Register depth and rebuild cardinal-engine');
+  }
+
+  await applyEditionUpdatePlan({
+    values,
+    buildPlan: ({ baseline, manifest: stagedManifest }) => buildUnifiedUpdatePlan({
+      kind: 'depth-version',
+      root,
+      engine: baseline,
+      manifest: stagedManifest,
+      depth,
+      depthGrowth: depth === 1 || edition ? null : snapshot,
+      depthGrowthRegionId: regionId,
+      regionSteps: depthRegionSteps(def, baseline, Boolean(values['growth-only'])),
+      requireRegionDirs: hasFullEngineSource,
+    }),
+    verify: (candidate, stagedPlan) => {
+      const current = candidate.getRegisteredDepth(depth);
+      if (stable(current) !== stable(def)) throw new Error('Depth plan changed');
+      const verified = inspectGrowth(current, candidate);
+      if (!verified.edition || verified.errors.length) {
+        throw new Error('Invalid depth edition: ' + verified.errors.join(', '));
+      }
+      if (stagedPlan.editions.some(e => e.depthGrowth?.depth === depth) &&
+          candidate.equipmentSetForDepth(stagedPlan.targetVersions.supply, depth) !== def.growth.equipmentSet) {
+        throw new Error('Depth equipmentSet did not resolve in target version');
+      }
+    },
   });
 }
 
-function measure(dir, depth, engine, asJson) {
+function measure(dir, depth, engine, values) {
+  const asJson = Boolean(values.json);
+  if (values.plan && values.ruleset) {
+    throw new Error('Use either --plan or --ruleset, not both');
+  }
   const def = checkedDefinition(dir, depth, engine);
   const boss = def.depthBoss;
   if (!boss?.encounterId) {
     if (asJson) throw new Error('depthBoss 未設定');
     return console.log('深度' + depth + ' の depthBoss は未設定です。地域とエリアに門番を登録してください。');
   }
-  const ruleset = engine.regionEditions.at(-1).versions.supply;
+
+  let ruleset;
+  let planVersions;
+  if (values.plan) {
+    const planFile = JSON.parse(readFileSync(resolve(values.plan), 'utf8'));
+    planVersions = validatePlanVersions(planFile?.targetVersions ?? planFile?.planVersions, 'plan.targetVersions');
+    ruleset = planVersions.supply;
+    const resolved = resolveEditionVersions(engine, ruleset);
+    if (!resolved || stable(resolved) !== stable(planVersions)) {
+      throw new Error(
+        `Plan targetVersions ${JSON.stringify(planVersions)} do not match compiled engine edition for ${ruleset} (${JSON.stringify(resolved)})`,
+      );
+    }
+  } else if (values.ruleset) {
+    ruleset = values.ruleset.trim();
+    planVersions = resolveEditionVersions(engine, ruleset);
+    if (!planVersions) {
+      throw new Error(`Unknown region edition ruleset: ${ruleset}`);
+    }
+  } else {
+    ruleset = engine.NECROMANCE_LATEST_EXECUTION_VERSION;
+    planVersions = resolveEditionVersions(engine, ruleset);
+  }
+
   if (engine.getRegisteredRegion(boss.regionId).region.depth !== depth ||
-      !engine.isDefinitionAreaEnabledForVersion(boss.areaId, ruleset)) throw new Error('Invalid or unavailable depthBoss area');
+      !engine.isDefinitionAreaEnabledForVersion(boss.areaId, ruleset)) {
+    throw new Error(`Invalid or unavailable depthBoss area (${boss.areaId}) under ruleset ${ruleset}`);
+  }
   const band = PASS_BAND_PRESETS.depth;
   if (boss.targetWinRate !== (band.min + band.max) / 2) throw new Error('targetWinRate does not match depth band');
   const batch = {
-    defaults: { ruleset, route: { mode: 'standard' }, policies: ['skill', 'reactive'] },
+    defaults: {
+      ruleset,
+      ...(planVersions ? { planVersions } : {}),
+      route: { mode: 'standard' },
+      policies: ['skill', 'reactive'],
+    },
     stage: { mode: 'staged', seedStart: DEFAULT_SEED_START, trialCount: DEFAULT_TRIAL_COUNT, confirmCount: DEFAULT_CONFIRM_COUNT },
     targets: [{ id: 'depth-' + depth, encounterId: boss.encounterId, bandPreset: 'depth' }],
   };
   normalizeBatchSpec(batch);
-  if (!asJson) console.log(`${boss.regionId} / ${boss.areaId} / ${band.label} 試し${batch.stage.trialCount}→確定${batch.stage.confirmCount}\nActions measure-boss batch_json (--json でJSONのみ出力)`);
+  if (!asJson) {
+    console.log(`${boss.regionId} / ${boss.areaId} / ${band.label} 試し${batch.stage.trialCount}→確定${batch.stage.confirmCount}\nActions measure-boss batch_json (--json でJSONのみ出力)`);
+  }
   console.log(JSON.stringify(batch));
 }
 
@@ -1382,7 +1578,15 @@ async function main() {
   if (!['scaffold', 'register', 'add-region', 'check', 'version', 'measure', 'assets', 'undo-assets', 'undo'].includes(command)) throw new Error(usage);
   const options = { depth: { type: 'string' }, 'dry-run': { type: 'boolean' } };
   if (!['check', 'measure'].includes(command)) options.write = { type: 'boolean' };
-  if (['check', 'measure'].includes(command)) options.json = { type: 'boolean' };
+  if (['check', 'measure', 'version'].includes(command)) options.json = { type: 'boolean' };
+  if (command === 'version') {
+    options['growth-only'] = { type: 'boolean' };
+    options['plan-out'] = { type: 'string' };
+  }
+  if (command === 'measure') {
+    options.plan = { type: 'string' };
+    options.ruleset = { type: 'string' };
+  }
   if (command === 'scaffold') {
     for (const name of ['label', 'slots', 'requires-depth-boss', 'requires-region', 'requires-area']) {
       options[name] = { type: 'string' };
@@ -1404,7 +1608,7 @@ async function main() {
   if (values.write) mkdirSync(lock);
   try {
     const engine = command === 'undo' ? null : await import('../packages/cardinal-engine/dist/index.js');
-    if (command === 'measure') return measure(dir, depth, engine, values.json);
+    if (command === 'measure') return measure(dir, depth, engine, values);
     if (command === 'version') return await version(dir, depth, engine, values);
     if (command === 'check') return await check(dir, depth, engine, Boolean(values.json));
     let summary = null;
