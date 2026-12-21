@@ -1,5 +1,6 @@
 import { hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceBattleCues } from '@necromance/cardinal-engine';
 import type { NecromanceCue } from '@necromance/cardinal-engine';
+import { openingEncounterCombatRules } from '@necromance/core-runtime';
 import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
 import { HeroSwordPlayback, mapProtagonistSkill } from './HeroSwordPlayback.js';
 import { battleHitEffectUrls } from './art/battleHitEffectData.js';
@@ -15,11 +16,21 @@ function committedBattleCues(before: NecromanceSave, after: NecromanceSave, resu
 const enemySkills: Record<string, string> = { ENEMY_ATTACK: '敵の攻撃', ENEMY_GUARD: '深淵の守り', HEAVY: '強撃', HEX: '呪詛' };
 const cueLabels = { guard: '防護を展開', support: '支援を付与', bind: '拘束が有効', interrupt: '妨害が有効', status: '状態が作用',
   tell: '構え', form: '魔神化', contribution: '準備の印が成立', ineffective: '効果なし', skip: '行動不能', hit: '被害' };
-export function describeBattleCue(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string, intentLabel?: string) {
+export function describeBattleCue(
+  cue: NecromanceCue,
+  actor: (id: string) => string,
+  ability: (id: string) => string,
+  intentLabel?: string,
+  directAttackLabel?: string,
+) {
   const source = cue.actorId ? actor(cue.actorId) : '';
   const target = cue.targetId ? actor(cue.targetId) : '';
   const skillName = cue.abilityId
-    ? (cue.abilityId === 'HEAVY' && intentLabel ? intentLabel : enemySkills[cue.abilityId]) ?? ability(cue.abilityId)
+    ? (cue.abilityId === 'HEAVY' && intentLabel
+        ? intentLabel
+        : cue.abilityId === 'ENEMY_ATTACK' && directAttackLabel
+          ? directAttackLabel
+          : enemySkills[cue.abilityId]) ?? ability(cue.abilityId)
     : '';
   if (cue.kind === 'hit') {
     const label = skillName ? `（${skillName}）` : '';
@@ -31,6 +42,14 @@ export function describeBattleCue(cue: NecromanceCue, actor: (id: string) => str
   if (cue.kind === 'form') return cue.detail === 'ACTIVE' ? '主人公が魔神化' : '主人公が魔神化を終了';
   if (cue.kind === 'contribution') return (cue.detail === 'HERO' ? '勇者' : '死霊術') + 'の準備の印が成立';
   if (cue.kind === 'status') {
+    if (cue.detail?.startsWith('BOSS_FRENZY_TICK:')) {
+      const dmg = typeof cue.damage === 'number' && cue.damage > 0 ? `（味方全体 計${cue.damage}被害）` : '';
+      return `${source || '敵'}の狂暴化の圧が味方を蝕む${dmg}`;
+    }
+    if (cue.detail?.startsWith('BOSS_FRENZY:')) {
+      const stage = cue.detail.slice('BOSS_FRENZY:'.length);
+      return `${source || '敵'}が狂暴化した（段階${stage}）`;
+    }
     return cue.detail === 'ENEMY_GUARD_EXPIRED' ? `${source || '敵'}の防護が解けた` : cue.detail === 'STUN' ? '行動阻害が作用' : '毒が作用';
   }
   if (cue.kind === 'guard' && cue.detail === 'ENEMY_GUARD') return `${source || '敵'}が身を守った`;
@@ -62,7 +81,7 @@ type HitEffect = keyof typeof battleHitEffectUrls;
 const swordHitEffects = { FIRE_SWEEP: 'fire', THUNDER_THRUST: 'thunder', HEAVY_CLEAVE: 'cleave' } as const;
 const hitSizes = { slash: 1, claw: .78, blunt: .78, heavy: 1.35, fire: 1, thunder: 1, cleave: 1 };
 
-function hitEffect(cue: NecromanceCue, actor: HTMLElement | null): HitEffect | undefined {
+function hitEffect(cue: NecromanceCue, actor: HTMLElement | null, directAttackEffect?: HitEffect): HitEffect | undefined {
   switch (cue.abilityId) {
     case 'HEX': return undefined;
     case 'HEAVY': return 'heavy';
@@ -71,7 +90,7 @@ function hitEffect(cue: NecromanceCue, actor: HTMLElement | null): HitEffect | u
     case 'NRA_BONE_STRIKE': return 'slash';
     case 'NRA_PURSUIT': return 'claw';
     case 'NRA_UNDEAD_ATTACK': return 'blunt';
-    case 'ENEMY_ATTACK': return actor?.dataset.shape === 'wolf' ? 'claw' : 'blunt';
+    case 'ENEMY_ATTACK': return directAttackEffect ?? (actor?.dataset.shape === 'wolf' ? 'claw' : 'blunt');
     default:
       return actor?.dataset.artRole === 'PROTAGONIST' && cue.abilityId
         ? swordHitEffects[mapProtagonistSkill(cue.abilityId)] : undefined;
@@ -129,7 +148,7 @@ function spawnBleedEffect(target: HTMLElement, duration: number) {
 
 function shouldShowBleedSlash(cue: NecromanceCue): boolean {
   if (cue.kind === 'status') {
-    return cue.detail !== 'ENEMY_GUARD_EXPIRED' && cue.detail !== 'STUN';
+    return cue.detail !== 'ENEMY_GUARD_EXPIRED' && cue.detail !== 'STUN' && !cue.detail?.startsWith('BOSS_FRENZY');
   }
   if (cue.kind !== 'hit' || !cue.damage || cue.damage <= 0) return false;
   switch (cue.abilityId) {
@@ -183,9 +202,15 @@ export class BattlePlayback {
     this.mitigation = { eventId: hit.eventId, amount: prevented, capped };
   }
 
-  description(cue: NecromanceCue, actor: (id: string) => string, ability: (id: string) => string, intentLabel?: string) {
+  description(
+    cue: NecromanceCue,
+    actor: (id: string) => string,
+    ability: (id: string) => string,
+    intentLabel?: string,
+    directAttackLabel?: string,
+  ) {
     const prevented = this.preventedAt(cue);
-    return describeBattleCue(cue, actor, ability, intentLabel) + (prevented ? ` / 防護で ${prevented} 軽減${this.mitigation?.capped ? '（上限）' : ''}` : '');
+    return describeBattleCue(cue, actor, ability, intentLabel, directAttackLabel) + (prevented ? ` / 防護で ${prevented} 軽減${this.mitigation?.capped ? '（上限）' : ''}` : '');
   }
 
   private preventedAt(cue: NecromanceCue) {
@@ -253,10 +278,14 @@ export class BattlePlayback {
       if (remaining > 0) setTimeout(complete, remaining);
       else complete();
     });
+    const encounterDefId = save?.combat ? save.story?.encounters[save.combat.encounterId]?.definitionId : undefined;
+    const directAttackEffect = save && cue.abilityId === 'ENEMY_ATTACK'
+      ? openingEncounterCombatRules(save, encounterDefId)?.directAttackEffect
+      : undefined;
     const contact = () => {
       if (tableau?.isConnected && this.showMotion && cue.kind === 'hit' && cue.damage !== undefined) {
         if (stage1Hit && target) {
-          const effect = hitEffect(cue, actor);
+          const effect = hitEffect(cue, actor, directAttackEffect);
           if (effect) {
             const duration = effect === 'heavy' ? 450 : 290;
             this.hitEffectUntil = performance.now() + duration;
@@ -269,7 +298,8 @@ export class BattlePlayback {
           this.sword.flash(target);
         }
         const prevented = this.preventedAt(cue);
-        spawnPopup(target, cue, `−${cue.damage}` + (prevented ? ` / 防護 ${prevented}` : ''), prevented ? 'nb-pop-blocked' : undefined);
+        const popClass = [prevented ? 'nb-pop-blocked' : '', cue.detail === 'DIRECT_ATTACK' ? 'nb-pop-direct' : ''].filter(Boolean).join(' ') || undefined;
+        spawnPopup(target, cue, `−${cue.damage}` + (prevented ? ` / 防護 ${prevented}` : ''), popClass);
       }
       if (!tableau || tableau.isConnected) this.feedback(cue, save);
     };
@@ -305,11 +335,19 @@ export class BattlePlayback {
       } else if (cue.kind === 'interrupt') {
         spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {
-        const label = cue.detail === 'ENEMY_GUARD_EXPIRED' ? '防護解除' : cue.detail === 'STUN' ? '行動阻害' : '毒';
-        if (target && shouldShowBleedSlash(cue)) {
-          spawnBleedEffect(target, 380);
+        if (cue.detail?.startsWith('BOSS_FRENZY_TICK:')) {
+          const label = typeof cue.damage === 'number' && cue.damage > 0 ? `狂暴圧 -${cue.damage}` : '狂暴圧';
+          spawnPopup(actor ?? target, cue, label, 'nb-pop-frenzy');
+        } else if (cue.detail?.startsWith('BOSS_FRENZY:')) {
+          const stage = cue.detail.slice('BOSS_FRENZY:'.length);
+          spawnPopup(actor ?? target, cue, `狂暴化 ${stage}`, 'nb-pop-frenzy');
+        } else {
+          const label = cue.detail === 'ENEMY_GUARD_EXPIRED' ? '防護解除' : cue.detail === 'STUN' ? '行動阻害' : '毒';
+          if (target && shouldShowBleedSlash(cue)) {
+            spawnBleedEffect(target, 380);
+          }
+          spawnPopup(target ?? actor, cue, label, 'nb-pop-status');
         }
-        spawnPopup(target ?? actor, cue, label, 'nb-pop-status');
       } else if (cue.kind === 'form') {
         spawnPopup(actor, cue, cue.detail === 'ACTIVE' ? '魔神化' : '魔神化解除', 'nb-pop-form');
       }

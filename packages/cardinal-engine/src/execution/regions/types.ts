@@ -1,6 +1,7 @@
 import type { AreaBoardTileDefinition } from '../NecromanceAreaBoardRules.js';
 import type { NecromanceEnemyTargetRef } from '../NecromanceEnemyCatalog.js';
 import type { BossGuardTuning } from '../NecromanceOpeningBoardRules.js';
+import type { BossFrenzyOverride } from './editions.js';
 import type { OpeningSiteId } from '../NecromanceOpeningRules.js';
 
 export type RegionAreaKind = 'STANDARD' | 'MIDBOSS' | 'REGION_BOSS';
@@ -68,10 +69,18 @@ export interface RegionDefinition {
   readonly art?: RegionArtDefinition;
 }
 
+export type DirectAttackEffectKind = 'slash' | 'claw' | 'blunt' | 'cleave';
+
 export interface AreaEncounterCombatRef {
   readonly hpBps?: number;
   readonly attackBps?: number;
   readonly firstAttackWindup?: boolean;
+  readonly windupCounts?: number;
+  readonly actionPattern?: readonly ('HEAVY' | 'ATTACK')[];
+  readonly directAttackPowerBps?: number;
+  readonly directAttackLabel?: string;
+  readonly directAttackEffect?: DirectAttackEffectKind;
+  readonly frenzy?: BossFrenzyOverride;
   readonly intentLabel?: string;
   readonly enemyGuard?: BossGuardTuning;
 }
@@ -95,6 +104,12 @@ export interface AreaEncounterDefinition {
 
 export interface AreaBossPattern {
   readonly firstAttackWindup?: boolean;
+  readonly windupCounts?: number;
+  readonly actionPattern?: readonly ('HEAVY' | 'ATTACK')[];
+  readonly directAttackPowerBps?: number;
+  readonly directAttackLabel?: string;
+  readonly directAttackEffect?: DirectAttackEffectKind;
+  readonly frenzy?: BossFrenzyOverride;
   readonly intentLabel?: string;
   readonly hasGuard?: boolean;
 }

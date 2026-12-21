@@ -878,6 +878,79 @@
         "campaign": "NB-CAMPAIGN-ENTRY-1.58.0",
         "equipment": "NB-EQUIPMENT-1.47.0"
       }
+    },
+    {
+      "regionId": "NR_BOTTOM_COURT",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.39.0",
+      "breakWeakPoint": {
+        "damageBonusBps": 50000
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "frenzy": {
+          "triggerHeroTurns": 47,
+          "stageIntervalHeroTurns": 3,
+          "minWindupCounts": 4,
+          "stages": [
+            {
+              "directAttackPowerBonusBps": 5000,
+              "actionPattern": [
+                "HEAVY",
+                "ATTACK",
+                "ATTACK"
+              ],
+              "windupReductionCounts": 8,
+              "enemyWaitScaleBps": 5000,
+              "tickDamageBps": 100,
+              "breakThresholdScaleBps": 20000,
+              "bindDelayScaleBps": 0
+            },
+            {
+              "directAttackPowerBonusBps": 10000,
+              "actionPattern": [
+                "ATTACK",
+                "ATTACK",
+                "HEAVY"
+              ],
+              "windupReductionCounts": 12,
+              "enemyWaitScaleBps": 3333,
+              "tickDamageBps": 200,
+              "breakThresholdScaleBps": 20000,
+              "bindDelayScaleBps": 0
+            },
+            {
+              "directAttackPowerBonusBps": 15000,
+              "actionPattern": [
+                "ATTACK",
+                "ATTACK",
+                "ATTACK",
+                "HEAVY"
+              ],
+              "windupReductionCounts": 16,
+              "enemyWaitScaleBps": 2500,
+              "tickDamageBps": 400,
+              "breakThresholdScaleBps": 20000,
+              "bindDelayScaleBps": 0
+            }
+          ]
+        }
+      },
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.56.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.60.0",
+        "equipment": "NB-EQUIPMENT-1.49.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.55.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.59.0",
+        "equipment": "NB-EQUIPMENT-1.48.0"
+      }
     }
   ]
 }

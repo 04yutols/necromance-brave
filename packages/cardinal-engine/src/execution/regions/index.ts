@@ -448,6 +448,57 @@ export function validateAreaDefinitionShape(
       if (!isObject(combat) || ((!isBoss || combat.hpBps !== undefined || combat.attackBps !== undefined) &&
         [combat.hpBps, combat.attackBps].some(bps => typeof bps !== 'number' || !Number.isFinite(bps) || bps <= 0))) {
         errors.push(`encounters[${i}].combat must declare positive HP and attack multipliers together, or omit both for a boss.`);
+      } else {
+        if (combat.actionPattern !== undefined && (!Array.isArray(combat.actionPattern) || combat.actionPattern.length === 0 ||
+          combat.actionPattern.some(step => step !== 'HEAVY' && step !== 'ATTACK'))) {
+          errors.push(`encounters[${i}].combat.actionPattern must be a non-empty array of 'HEAVY' | 'ATTACK'.`);
+        }
+        if (combat.directAttackPowerBps !== undefined && (typeof combat.directAttackPowerBps !== 'number' ||
+          !Number.isInteger(combat.directAttackPowerBps) || combat.directAttackPowerBps <= 0)) {
+          errors.push(`encounters[${i}].combat.directAttackPowerBps must be a positive integer.`);
+        }
+        if (combat.directAttackLabel !== undefined && !isNonEmptyString(combat.directAttackLabel)) {
+          errors.push(`encounters[${i}].combat.directAttackLabel must be a non-empty string.`);
+        }
+        if (combat.directAttackEffect !== undefined && !['slash', 'claw', 'blunt', 'cleave'].includes(String(combat.directAttackEffect))) {
+          errors.push(`encounters[${i}].combat.directAttackEffect must be one of slash, claw, blunt, cleave.`);
+        }
+        if (combat.frenzy !== undefined) {
+          const fr = combat.frenzy;
+          if (!isObject(fr)) {
+            errors.push(`encounters[${i}].combat.frenzy must be an object.`);
+          } else {
+            if (fr.triggerHeroTurns !== undefined && (typeof fr.triggerHeroTurns !== 'number' || !Number.isInteger(fr.triggerHeroTurns) || fr.triggerHeroTurns < 0)) {
+              errors.push(`encounters[${i}].combat.frenzy.triggerHeroTurns must be a non-negative integer.`);
+            }
+            if (fr.stageIntervalHeroTurns !== undefined && (typeof fr.stageIntervalHeroTurns !== 'number' || !Number.isInteger(fr.stageIntervalHeroTurns) || fr.stageIntervalHeroTurns < 0)) {
+              errors.push(`encounters[${i}].combat.frenzy.stageIntervalHeroTurns must be a non-negative integer.`);
+            }
+            if (fr.minWindupCounts !== undefined && (typeof fr.minWindupCounts !== 'number' || !Number.isInteger(fr.minWindupCounts) || fr.minWindupCounts < 1)) {
+              errors.push(`encounters[${i}].combat.frenzy.minWindupCounts must be a positive integer.`);
+            }
+            if (fr.stages !== undefined) {
+              if (!Array.isArray(fr.stages)) {
+                errors.push(`encounters[${i}].combat.frenzy.stages must be an array.`);
+              } else {
+                for (let s = 0; s < fr.stages.length; s++) {
+                  const st = fr.stages[s];
+                  if (!isObject(st) ||
+                    typeof st.directAttackPowerBonusBps !== 'number' || !Number.isInteger(st.directAttackPowerBonusBps) || st.directAttackPowerBonusBps < 0 ||
+                    typeof st.windupReductionCounts !== 'number' || !Number.isInteger(st.windupReductionCounts) || st.windupReductionCounts < 0 ||
+                    (st.enemyWaitScaleBps !== undefined && (typeof st.enemyWaitScaleBps !== 'number' || !Number.isInteger(st.enemyWaitScaleBps) || st.enemyWaitScaleBps < 0)) ||
+                    (st.tickDamageBps !== undefined && (typeof st.tickDamageBps !== 'number' || !Number.isInteger(st.tickDamageBps) || st.tickDamageBps < 0)) ||
+                    (st.breakThresholdScaleBps !== undefined && (typeof st.breakThresholdScaleBps !== 'number' || !Number.isInteger(st.breakThresholdScaleBps) || st.breakThresholdScaleBps < 0)) ||
+                    (st.bindDelayScaleBps !== undefined && (typeof st.bindDelayScaleBps !== 'number' || !Number.isInteger(st.bindDelayScaleBps) || st.bindDelayScaleBps < 0)) ||
+                    !Array.isArray(st.actionPattern) || st.actionPattern.length === 0 ||
+                    st.actionPattern.some((step: unknown) => step !== 'HEAVY' && step !== 'ATTACK')) {
+                    errors.push(`encounters[${i}].combat.frenzy.stages[${s}] is invalid.`);
+                  }
+                }
+              }
+            }
+          }
+        }
       }
       if (encounterIds.has(enc.id)) errors.push(`Duplicate encounter id: ${enc.id}`);
       encounterIds.add(enc.id);

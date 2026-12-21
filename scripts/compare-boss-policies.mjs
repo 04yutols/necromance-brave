@@ -45,6 +45,10 @@ Options (run):
   --baseline-ruleset <ver>   Baseline ruleset (default: ${NECROMANCE_LATEST_EXECUTION_VERSION})
   --candidate-ruleset <ver>  Candidate ruleset (default: ${NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION})
   --weakpoint-bps <list>     Comma-separated damageBonusBps values to test on candidate ruleset
+  --action-pattern <list>    Optional comma-separated HEAVY/ATTACK pattern for Break-F candidate
+  --direct-power-bps <N>     Optional directAttackPowerBps for Break-F candidate
+  --frenzy-turn <N>          Optional frenzyTriggerHeroTurns for Break-F candidate (0 disables)
+  --frenzy-stages <JSON>     Optional JSON array of frenzyStages overrides for Break-F candidate
   --output-dir <DIR>         Optional directory to write comparison.json and comparison.md
   --json                     Print JSON instead of Markdown to stdout
 
@@ -131,10 +135,24 @@ export function main(argv = process.argv.slice(2)) {
     const variants = [
       { id: `baseline-${baselineRuleset}`, label: `基準 ${baselineRuleset}`, ruleset: baselineRuleset },
     ];
+    const breakFExtra = {
+      ...(opts['action-pattern'] ? {
+        bossActionPattern: opts['action-pattern'].split(',').map(s => s.trim()).filter(Boolean),
+      } : {}),
+      ...(opts['direct-power-bps'] !== undefined ? {
+        bossDirectAttackPowerBps: parseIntOpt(opts['direct-power-bps'], undefined, '--direct-power-bps'),
+      } : {}),
+      ...(opts['frenzy-turn'] !== undefined ? {
+        frenzyTriggerHeroTurns: parseIntOpt(opts['frenzy-turn'], undefined, '--frenzy-turn'),
+      } : {}),
+      ...(opts['frenzy-stages'] !== undefined ? {
+        frenzyStages: JSON.parse(opts['frenzy-stages']),
+      } : {}),
+    };
     if (opts['weakpoint-bps']) {
       for (const rawBps of opts['weakpoint-bps'].split(',').map(s => s.trim()).filter(Boolean)) {
         const bps = Number(rawBps);
-        if (!Number.isSafeInteger(bps) || bps < 0 || bps > 20000) {
+        if (!Number.isSafeInteger(bps) || bps < 0 || bps > 100000) {
           throw new Error(`Invalid weakpoint bps: ${rawBps}`);
         }
         variants.push({
@@ -142,6 +160,7 @@ export function main(argv = process.argv.slice(2)) {
           label: `候補 ${candidateRuleset} (+${Math.round(bps / 100)}%)`,
           ruleset: candidateRuleset,
           breakWeakPointDamageBonusBps: bps,
+          ...breakFExtra,
         });
       }
     } else {
@@ -149,6 +168,7 @@ export function main(argv = process.argv.slice(2)) {
         id: `cand-${candidateRuleset}`,
         label: `候補 ${candidateRuleset} (弱点露出)`,
         ruleset: candidateRuleset,
+        ...breakFExtra,
       });
     }
     const report = runFastPolicyComparison({ targets, variants, seeds, policies });

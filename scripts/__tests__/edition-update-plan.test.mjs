@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
+  buildUnifiedUpdatePlan,
   formatEditionsManifest,
   parseEditionsManifest,
   verifyStagedUpdatePlan,
@@ -437,4 +438,78 @@ test('measurement and batch planning pin plan version IDs and never re-resolve l
     }),
     /Version mismatch against plan\.planVersions/,
   );
+});
+
+test('staged editions after latest stay unpromoted on noop depth/region writes and undo-version', async t => {
+  const env = makeEngineScratch(t, null);
+  const before = env.readEditions();
+  const manifest = parseEditionsManifest(before);
+  assert.equal(manifest.latest, 'NB-SUPPLY-CONTACT-1.55.0');
+  assert.equal(manifest.editions.at(-1).versions.supply, 'NB-SUPPLY-CONTACT-1.56.0');
+
+  // 1. Depth CLI version --depth 2 --write must be a no-op and must not promote latest to staged 1.56.0
+  const depthPlanPath = join(env.root, 'depth2-staged-noop.json');
+  const depthRes = env.runDepth(['version', '--depth', '2', '--plan-out', depthPlanPath, '--write']);
+  assert.equal(depthRes.status, 0, depthRes.stderr || depthRes.stdout);
+  assert.match(depthRes.stdout, /no changes/);
+  assert.equal(env.readEditions(), before);
+
+  const depthPlan = JSON.parse(readFileSync(depthPlanPath, 'utf8'));
+  assert.equal(depthPlan.noop, true);
+  assert.equal(depthPlan.counts.editionsAdded, 0);
+  assert.deepEqual(depthPlan.latest, {
+    before: 'NB-SUPPLY-CONTACT-1.55.0',
+    after: 'NB-SUPPLY-CONTACT-1.55.0',
+  });
+  assert.equal(depthPlan.targetVersions.supply, 'NB-SUPPLY-CONTACT-1.55.0');
+
+  // 2. Region CLI version --id bottom-court --write must also stay a no-op with latest preserved
+  const regionPlanPath = join(env.root, 'region-staged-noop.json');
+  const regionRes = env.runRegion(['version', '--id', 'bottom-court', '--plan-out', regionPlanPath, '--write']);
+  assert.equal(regionRes.status, 0, regionRes.stderr || regionRes.stdout);
+  assert.match(regionRes.stdout, /no changes/);
+  assert.equal(env.readEditions(), before);
+
+  const regionPlan = JSON.parse(readFileSync(regionPlanPath, 'utf8'));
+  assert.equal(regionPlan.noop, true);
+  assert.equal(regionPlan.counts.editionsAdded, 0);
+  assert.deepEqual(regionPlan.latest, {
+    before: 'NB-SUPPLY-CONTACT-1.55.0',
+    after: 'NB-SUPPLY-CONTACT-1.55.0',
+  });
+  assert.equal(regionPlan.targetVersions.supply, 'NB-SUPPLY-CONTACT-1.55.0');
+
+  // 3. undo-version keeps latest when latest remains in remaining editions (does not promote staged edition)
+  const engine = await import('../../packages/cardinal-engine/dist/index.js');
+  const stagedTail = manifest.editions.at(-1);
+  const undoStaged = buildUnifiedUpdatePlan({
+    kind: 'undo-version',
+    root: env.root,
+    engine,
+    manifest: {
+      ...manifest,
+      latest: 'NB-SUPPLY-CONTACT-1.54.0',
+    },
+    undoRegionId: stagedTail.regionId,
+  });
+  assert.deepEqual(undoStaged.latest, {
+    before: 'NB-SUPPLY-CONTACT-1.54.0',
+    after: 'NB-SUPPLY-CONTACT-1.54.0',
+  });
+
+  // Undoing the edition that latest points to still rolls latest back to the new tail
+  const undoLatest = buildUnifiedUpdatePlan({
+    kind: 'undo-version',
+    root: env.root,
+    engine,
+    manifest: {
+      ...manifest,
+      latest: stagedTail.versions.supply,
+    },
+    undoRegionId: stagedTail.regionId,
+  });
+  assert.deepEqual(undoLatest.latest, {
+    before: 'NB-SUPPLY-CONTACT-1.56.0',
+    after: 'NB-SUPPLY-CONTACT-1.55.0',
+  });
 });

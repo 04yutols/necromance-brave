@@ -178,13 +178,18 @@ export function battleEnemyHud(save: NecromanceSave, enemy: Participant, enemyLa
   const activeGuard = battle.phase !== 'SETTLED' ? battle.control?.enemyGuard?.active ?? null : null;
   const guardRemaining = activeGuard ? Math.max(0, activeGuard.expiresAtCount - battle.count) : 0;
   const guardPct = activeGuard ? Math.round(activeGuard.reductionBps / 100) : 0;
-  return `<section class="nc-boss-hud nc-ink-frame" data-enemy-hud data-status-actor="${esc(enemy.id)}" data-status-role="ENEMY" data-battle-inspect-actor="${esc(enemy.id)}"${hasBleed ? ' data-status-bleed="true"' : ''} aria-label="敵の状態">
+  const activeFrenzy = battle.phase !== 'SETTLED' && battle.control?.bossFrenzy && battle.control.bossFrenzy.stage > 0
+    ? battle.control.bossFrenzy
+    : null;
+  const frenzyDmgPct = activeFrenzy ? Math.round(activeFrenzy.directAttackPowerBonusBps / 100) : 0;
+  return `<section class="nc-boss-hud nc-ink-frame" data-enemy-hud data-status-actor="${esc(enemy.id)}" data-status-role="ENEMY" data-battle-inspect-actor="${esc(enemy.id)}"${hasBleed ? ' data-status-bleed="true"' : ''}${activeFrenzy ? ` data-boss-frenzy="true" data-boss-frenzy-stage="${activeFrenzy.stage}"` : ''} aria-label="敵の状態">
     <div class="nc-boss-portrait">${battleFace(save, enemy)}${hasBleed ? `<img class="nc-status-bleed-badge" data-battle-effect="bleed" src="${bleedAsset.url}" alt="" aria-hidden="true" decoding="async">` : ''}</div>
     <div class="nc-boss-info">
       <div class="nc-boss-name">
         <small>${boss ? 'BOSS' : '敵'}</small>
         <strong>${esc(enemyLabel)}</strong>
         ${activeGuard ? `<span class="nc-boss-guard-pill" data-enemy-guard="true" data-enemy-guard-remaining="${guardRemaining}" data-enemy-guard-expires="${activeGuard.expiresAtCount}">防護 ${guardPct}%軽減</span>` : ''}
+        ${activeFrenzy ? `<span class="nc-boss-frenzy-pill" data-boss-frenzy-pill="true" data-boss-frenzy-stage="${activeFrenzy.stage}" data-boss-frenzy-max="${activeFrenzy.maxStage}">狂暴化 ${activeFrenzy.stage}</span>` : ''}
       </div>
       <div class="nc-boss-bar" data-primary-vitals>
         <b>HP</b>
@@ -192,6 +197,7 @@ export function battleEnemyHud(save: NecromanceSave, enemy: Participant, enemyLa
         <em>${res.hp} / ${enemy.stats.maxHp}</em>
       </div>
       ${enemySmallBreakGauge(save, boss)}
+      ${activeFrenzy ? `<div class="nc-boss-frenzy-note" data-boss-frenzy-banner="true" data-boss-frenzy-stage="${activeFrenzy.stage}" role="status"><strong>狂暴化 段階${activeFrenzy.stage}</strong><span>直撃+${frenzyDmgPct}% · 溜め短縮-${activeFrenzy.windupReductionCounts}</span></div>` : ''}
     </div>
   </section>`;
 }
@@ -245,11 +251,12 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const enemyTargetHit = Boolean(control?.enemyIntent && !control.enemyIntent.broken && control.enemyIntent.targetId === actor.id);
       const enemyTellWeakened = enemyTell && Boolean(control?.enemyIntent?.weakened);
       const enemyGuarding = actor.role === 'ENEMY' && Boolean(control?.enemyGuard?.active);
+      const enemyFrenzyStage = actor.role === 'ENEMY' && battle.phase !== 'SETTLED' ? (control?.bossFrenzy?.stage ?? 0) : 0;
       const hasBleedStatus = Boolean(control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
         data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${esc(adopted.key)}"` : ''}
         data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-tell-broken="${enemyTellBroken}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
-        data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}"${hasBleedStatus ? ' data-status-bleed="true"' : ''}>
+        data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}"${hasBleedStatus ? ' data-status-bleed="true"' : ''}${enemyFrenzyStage > 0 ? ` data-boss-frenzy-stage="${enemyFrenzyStage}"` : ''}>
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
           <ellipse cx="35" cy="62" rx="15" ry="2.2" class="art-shadow-core"/>

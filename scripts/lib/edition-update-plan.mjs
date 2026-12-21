@@ -334,6 +334,56 @@ function collectEquipmentSets(engine, depthGrowthList, targetDepths) {
   return sets;
 }
 
+function editionCoversNoopTargets(
+  engine,
+  supplyVersion,
+  {
+    targetDepths,
+    activeDepthGrowth,
+    equipmentSets,
+    measurementTargets,
+    touchedRegionEntries,
+    visibleAreas,
+    enabledQuests,
+  },
+) {
+  const resolved = resolveEditionVersions(engine, supplyVersion);
+  if (!resolved) return null;
+  const latestGrowthList = engine.depthGrowthForVersion(resolved.supply);
+  for (const targetDepth of new Set(targetDepths)) {
+    if (targetDepth <= 1) continue;
+    const tipGrowth = activeDepthGrowth.find(g => g.depth === targetDepth);
+    if (!tipGrowth) continue;
+    const latestGrowth = latestGrowthList.find(g => g.depth === targetDepth);
+    if (stable(latestGrowth) !== stable(tipGrowth)) return null;
+  }
+  for (const eq of equipmentSets) {
+    if (engine.equipmentSetForDepth(resolved.supply, eq.depth) !== eq.equipmentSet ||
+        engine.equipmentSetForDepth(resolved.equipment, eq.depth) !== eq.equipmentSet) {
+      return null;
+    }
+  }
+  for (const entry of touchedRegionEntries) {
+    for (const areaId of entry.implementedAreaIds) {
+      if (visibleAreas.has(areaId) && !engine.isDefinitionAreaEnabledForVersion(areaId, resolved.supply)) {
+        return null;
+      }
+    }
+    for (const quest of entry.quests ?? []) {
+      if (enabledQuests.has(quest.id) && !engine.isDefinitionQuestEnabledForVersion(quest.id, resolved.supply)) {
+        return null;
+      }
+    }
+  }
+  for (const target of measurementTargets) {
+    if (!engine.isDefinitionAreaEnabledForVersion(target.areaId, resolved.supply)) return null;
+    if (target.kind === 'elite-quest' && !engine.isDefinitionQuestEnabledForVersion(target.questId, resolved.supply)) {
+      return null;
+    }
+  }
+  return resolved;
+}
+
 /**
  * Builds a single unified Update Plan covering areas, quests, equipment,
  * depthGrowth, balance version, bossBalance, publish targets, and latest pointer.
@@ -363,6 +413,9 @@ export function buildUnifiedUpdatePlan({
     }
     const remaining = existingEditions.slice(0, -1);
     const nextVersions = resolveBaseVersions(engine, remaining);
+    const latestAfter = remaining.some(e => e.versions.supply === latestBefore)
+      ? latestBefore
+      : nextVersions.supply;
     return {
       schemaVersion: EDITION_UPDATE_PLAN_SCHEMA_VERSION,
       kind,
@@ -375,7 +428,7 @@ export function buildUnifiedUpdatePlan({
       targetVersions: nextVersions,
       latest: {
         before: latestBefore,
-        after: nextVersions.supply,
+        after: latestAfter,
       },
       editions: [],
       removedEdition: last,
@@ -560,15 +613,6 @@ export function buildUnifiedUpdatePlan({
     pushEdition(bossBalanceRegionId, { areaIds: [], bossBalance });
   }
 
-  const targetVersions = {
-    supply: cursorParents.supply,
-    campaign: cursorParents.campaign,
-    equipment: cursorParents.equipment,
-    balance: cursorBalance,
-  };
-  const latestAfter = targetVersions.supply;
-  const noop = newEditions.length === 0 && latestBefore === latestAfter;
-
   const targetDepths = [
     ...(depth !== null ? [depth] : []),
     ...touchedRegionEntries.map(e => e.region.depth),
@@ -576,6 +620,28 @@ export function buildUnifiedUpdatePlan({
   ];
   const equipmentSets = collectEquipmentSets(engine, activeDepthGrowth, targetDepths);
   const measurementTargets = buildMeasurementTargetsForRegions(touchedRegionEntries, visibleAreas, enabledQuests);
+
+  const cursorVersions = {
+    supply: cursorParents.supply,
+    campaign: cursorParents.campaign,
+    equipment: cursorParents.equipment,
+    balance: cursorBalance,
+  };
+  const noop = newEditions.length === 0;
+  // Staged editions may be appended after manifest.latest without promoting latest.
+  // A no-op plan must never silently promote latest to an unpromoted staged edition.
+  const latestAfter = noop ? latestBefore : cursorVersions.supply;
+  const targetVersions = noop && latestBefore && latestBefore !== cursorVersions.supply
+    ? (editionCoversNoopTargets(engine, latestBefore, {
+        targetDepths,
+        activeDepthGrowth,
+        equipmentSets,
+        measurementTargets,
+        touchedRegionEntries,
+        visibleAreas,
+        enabledQuests,
+      }) ?? cursorVersions)
+    : cursorVersions;
 
   return {
     schemaVersion: EDITION_UPDATE_PLAN_SCHEMA_VERSION,

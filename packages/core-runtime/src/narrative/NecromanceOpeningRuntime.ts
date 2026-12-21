@@ -1,4 +1,4 @@
-import { necromanceOpeningPreparationRules, openingBalanceForRegionEdition, enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
+import { hasNecromanceBossBreakF, necromanceOpeningPreparationRules, openingBalanceForRegionEdition, enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
 import { getRegisteredDepth, hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules, isRegisteredDefinitionBossEncounterId, hasNecromanceRtrQuestsFull, hasNecromanceRtrQuests, openingBalanceRtrQuestsFullDefinition, openingBalanceRtrQuestsDefinition, enabledDefinitionQuestIdsForVersion, getRegisteredRegionQuests, getRegisteredQuestByTile, getRegisteredQuestByEncounter, hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
 import type { AreaDefinition, QuestDefinition } from '@necromance/cardinal-engine';
@@ -253,6 +253,20 @@ const baselineOpeningEncounterCombatRules = (s: NecromanceSave, definitionId: st
     const { area, encounter } = getRegisteredDefinitionEncounter(definitionId, s.rules.rulesetVersion)!;
     if (!isDefinitionAreaEnabledForVersion(area.areaId, s.rules.rulesetVersion)) return undefined;
     const { hpBps = 10000, attackBps = 10000, ...pattern } = encounter.combat;
+    if (hasNecromanceBossBreakF(s.rules.rulesetVersion) && area.boss.encounterId === definitionId && area.boss.pattern) {
+      const bp = area.boss.pattern;
+      return {
+        hpBps,
+        attackBps,
+        ...(bp.actionPattern !== undefined ? { actionPattern: bp.actionPattern } : {}),
+        ...(bp.directAttackPowerBps !== undefined ? { directAttackPowerBps: bp.directAttackPowerBps } : {}),
+        ...(bp.directAttackLabel !== undefined ? { directAttackLabel: bp.directAttackLabel } : {}),
+        ...(bp.directAttackEffect !== undefined ? { directAttackEffect: bp.directAttackEffect } : {}),
+        ...(bp.frenzy !== undefined ? { frenzy: bp.frenzy } : {}),
+        ...(bp.windupCounts !== undefined ? { windupCounts: bp.windupCounts } : {}),
+        ...pattern,
+      };
+    }
     return { hpBps, attackBps, ...pattern };
   }
   return openingRescueCombatRules(s, definitionId);

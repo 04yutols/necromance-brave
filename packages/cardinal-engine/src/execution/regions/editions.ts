@@ -13,13 +13,49 @@ export interface BreakWeakPointEdition {
   readonly damageBonusBps: number;
 }
 
+export type BossActionKind = 'HEAVY' | 'ATTACK';
+
+export interface BossFrenzyStage {
+  readonly directAttackPowerBonusBps: number;
+  readonly actionPattern: readonly BossActionKind[];
+  readonly windupReductionCounts: number;
+  readonly enemyWaitScaleBps?: number;
+  readonly tickDamageBps?: number;
+  readonly breakThresholdScaleBps?: number;
+  readonly bindDelayScaleBps?: number;
+}
+
+export interface BossFrenzyConfig {
+  readonly triggerHeroTurns: number;
+  readonly stageIntervalHeroTurns: number;
+  readonly minWindupCounts: number;
+  readonly stages: readonly BossFrenzyStage[];
+}
+
+export type BossFrenzyOverride = Partial<BossFrenzyConfig>;
+
+export interface BossBreakFEdition {
+  readonly defaultActionPattern: readonly BossActionKind[];
+  readonly defaultDirectAttackPowerBps: number;
+  readonly decisionIndexedPattern: boolean;
+  readonly frenzy?: BossFrenzyConfig;
+  readonly bossActionPattern?: Readonly<Record<string, readonly BossActionKind[]>>;
+  readonly bossDirectAttackPowerBps?: Readonly<Record<string, number>>;
+  readonly bossFrenzy?: Readonly<Record<string, BossFrenzyOverride>>;
+}
+
 export const NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION = 'NB-SUPPLY-CONTACT-1.55.0';
 export const NECROMANCE_CAMPAIGN_BREAK_WEAK_POINT_VERSION = 'NB-CAMPAIGN-ENTRY-1.59.0';
 export const NECROMANCE_EQUIPMENT_BREAK_WEAK_POINT_VERSION = 'NB-EQUIPMENT-1.48.0';
 
+export const NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION = 'NB-SUPPLY-CONTACT-1.56.0';
+export const NECROMANCE_CAMPAIGN_DEPTH3_BREAK_F_VERSION = 'NB-CAMPAIGN-ENTRY-1.60.0';
+export const NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION = 'NB-EQUIPMENT-1.49.0';
+
 type Edition = {
   readonly depthGrowth?: DepthGrowthEdition;
   readonly breakWeakPoint?: BreakWeakPointEdition;
+  readonly bossBreakF?: BossBreakFEdition;
   readonly regionId: string;
   readonly areaIds: readonly string[];
   readonly funeralProcession?: boolean;
@@ -36,7 +72,41 @@ type Edition = {
   readonly parents: Readonly<Record<'supply' | 'campaign' | 'equipment', string>>;
 };
 
-export const regionEditions: readonly Edition[] = definitions.editions;
+export const regionEditions: readonly Edition[] = definitions.editions as readonly Edition[];
+const isBossActionKind = (value: string): value is BossActionKind => value === 'HEAVY' || value === 'ATTACK';
+for (const edition of regionEditions) {
+  if (edition.bossBreakF) {
+    if (!edition.bossBreakF.defaultActionPattern.length || !edition.bossBreakF.defaultActionPattern.every(isBossActionKind)) {
+      throw new Error(`Invalid bossBreakF.defaultActionPattern in ${edition.versions.supply}`);
+    }
+    for (const [encId, pat] of Object.entries(edition.bossBreakF.bossActionPattern ?? {})) {
+      if (!pat.length || !pat.every(isBossActionKind)) {
+        throw new Error(`Invalid bossBreakF.bossActionPattern[${encId}] in ${edition.versions.supply}`);
+      }
+    }
+    if (edition.bossBreakF.frenzy) {
+      const f = edition.bossBreakF.frenzy;
+      if (!Number.isInteger(f.triggerHeroTurns) || f.triggerHeroTurns < 0 ||
+          !Number.isInteger(f.stageIntervalHeroTurns) || f.stageIntervalHeroTurns < 0 ||
+          !Number.isInteger(f.minWindupCounts) || f.minWindupCounts < 1) {
+        throw new Error(`Invalid bossBreakF.frenzy parameters in ${edition.versions.supply}`);
+      }
+      for (const stage of f.stages) {
+        if (!stage.actionPattern.length || !stage.actionPattern.every(isBossActionKind)) {
+          throw new Error(`Invalid bossBreakF.frenzy stage actionPattern in ${edition.versions.supply}`);
+        }
+        if (
+          (stage.enemyWaitScaleBps !== undefined && (!Number.isInteger(stage.enemyWaitScaleBps) || stage.enemyWaitScaleBps < 0)) ||
+          (stage.tickDamageBps !== undefined && (!Number.isInteger(stage.tickDamageBps) || stage.tickDamageBps < 0)) ||
+          (stage.breakThresholdScaleBps !== undefined && (!Number.isInteger(stage.breakThresholdScaleBps) || stage.breakThresholdScaleBps < 0)) ||
+          (stage.bindDelayScaleBps !== undefined && (!Number.isInteger(stage.bindDelayScaleBps) || stage.bindDelayScaleBps < 0))
+        ) {
+          throw new Error(`Invalid bossBreakF.frenzy stage pressure parameters in ${edition.versions.supply}`);
+        }
+      }
+    }
+  }
+}
 const byVersion = new Map<string, { edition: Edition; parent: string; base: string }>();
 for (const edition of regionEditions) {
   for (const family of ['supply', 'campaign', 'equipment'] as const) {
@@ -96,4 +166,34 @@ export function breakWeakPointForVersion(version: string): BreakWeakPointEdition
 
 export function hasNecromanceBreakWeakPoint(version: string): boolean {
   return breakWeakPointForVersion(version) !== undefined;
+}
+
+export function bossBreakFForVersion(version: string): BossBreakFEdition | undefined {
+  const chain: BossBreakFEdition[] = [];
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.bossBreakF) chain.unshift(entry.edition.bossBreakF);
+  }
+  if (!chain.length) return undefined;
+  let merged: BossBreakFEdition = chain[0];
+  for (let i = 1; i < chain.length; i++) {
+    const next = chain[i];
+    merged = {
+      ...merged,
+      ...next,
+      ...(merged.bossActionPattern || next.bossActionPattern
+        ? { bossActionPattern: { ...merged.bossActionPattern, ...next.bossActionPattern } }
+        : {}),
+      ...(merged.bossDirectAttackPowerBps || next.bossDirectAttackPowerBps
+        ? { bossDirectAttackPowerBps: { ...merged.bossDirectAttackPowerBps, ...next.bossDirectAttackPowerBps } }
+        : {}),
+      ...(merged.bossFrenzy || next.bossFrenzy
+        ? { bossFrenzy: { ...merged.bossFrenzy, ...next.bossFrenzy } }
+        : {}),
+    };
+  }
+  return merged;
+}
+
+export function hasNecromanceBossBreakF(version: string): boolean {
+  return bossBreakFForVersion(version) !== undefined;
 }

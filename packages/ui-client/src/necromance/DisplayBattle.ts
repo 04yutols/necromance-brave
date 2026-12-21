@@ -57,6 +57,7 @@ export function projectDisplayBattle(save: NecromanceSave) {
   }
   const intent = battle.phase === 'SETTLED' ? null : battle.control?.enemyIntent;
   const enemyGuard = battle.phase === 'SETTLED' ? null : battle.control?.enemyGuard?.active ?? null;
+  const bossFrenzy = battle.phase === 'SETTLED' ? null : (battle.control?.bossFrenzy?.stage ? battle.control.bossFrenzy : null);
   const target = intent && battle.participants.find(actor => actor.id === intent.targetId);
   return {
     digest: sha256(canonicalJson(save)), revision: save.revision, encounterId: battle.encounterId,
@@ -73,6 +74,7 @@ export function projectDisplayBattle(save: NecromanceSave) {
       expiresAtCount: enemyGuard.expiresAtCount,
       remainingCounts: Math.max(0, enemyGuard.expiresAtCount - battle.count),
     } : null,
+    bossFrenzy: bossFrenzy ? { ...bossFrenzy } : null,
   };
 }
 
@@ -103,6 +105,9 @@ export function renderDisplayBattle(view: DisplayBattle, resumed: boolean) {
   const guardNotice = view.enemyGuard
     ? `<p class="nb-intent" data-enemy-guard="true" data-enemy-guard-remaining="${view.enemyGuard.remainingCounts}">敵が防護中（被ダメージ ${Math.round(view.enemyGuard.reductionBps / 100)}% 軽減・あと ${view.enemyGuard.remainingCounts} CTB / ${view.enemyGuard.expiresAtCount} CTBまで）。</p>`
     : '';
+  const frenzyNotice = view.bossFrenzy
+    ? `<p class="nb-intent" data-boss-frenzy="true" data-boss-frenzy-stage="${view.bossFrenzy.stage}">狂暴化（段階${view.bossFrenzy.stage}/${view.bossFrenzy.maxStage}・直撃+${Math.round(view.bossFrenzy.directAttackPowerBonusBps / 100)}%・溜め短縮-${view.bossFrenzy.windupReductionCounts}）。</p>`
+    : '';
   const order = view.order.map(actor => `<li data-active="${actor.active}" data-next-at="${actor.nextAt}"><span>${actor.active ? '次' : actor.nextAt}</span><b>${escape(actor.role === 'ENEMY' ? '敵' : actor.role === 'UNDEAD' ? '死霊' : '主人公')}</b></li>`).join('');
   const commands = view.skills.map(skill => {
     const reason = skill.reason ? reasons[skill.reason] ?? '使用不可' : '';
@@ -118,7 +123,7 @@ export function renderDisplayBattle(view: DisplayBattle, resumed: boolean) {
     <section class="nb-order" aria-label="行動順"><span>行動順</span>${order ? `<ol>${order}</ol>` : '<p>戦闘終了</p>'}</section>
     <div class="nb-actors">${combatant(view.hero)}${combatant(view.enemy)}${view.undead.map(combatant).join('')}</div>
     <p class="nb-intent" data-intent>${escape(intent)}</p>
-    ${guardNotice}
+    ${guardNotice}${frenzyNotice}
     <section class="nb-commands" aria-label="主人公の行動">${commands}</section>
   </main>`;
 }

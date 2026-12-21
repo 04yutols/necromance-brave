@@ -1,4 +1,5 @@
 import { regionBossBpsFields, regionEditionForVersion } from './regions/editions.js';
+import type { BossFrenzyConfig, BossFrenzyOverride, BossFrenzyStage } from './regions/editions.js';
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
 import { CardinalFloorScaler } from '../scaling/CardinalFloorScaler.js';
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
@@ -553,10 +554,38 @@ export const openingClueGate = {
   ).level,
 } as const;
 
+export type MutableBossFrenzyStage = {
+  directAttackPowerBonusBps: number;
+  actionPattern: ('HEAVY' | 'ATTACK')[];
+  windupReductionCounts: number;
+  enemyWaitScaleBps?: number;
+  tickDamageBps?: number;
+  breakThresholdScaleBps?: number;
+  bindDelayScaleBps?: number;
+};
+
+export type MutableBossFrenzyConfig = {
+  triggerHeroTurns: number;
+  stageIntervalHeroTurns: number;
+  minWindupCounts: number;
+  stages: MutableBossFrenzyStage[];
+};
+
+export type MutableBossBreakFBalance = {
+  defaultActionPattern: ('HEAVY' | 'ATTACK')[];
+  defaultDirectAttackPowerBps: number;
+  decisionIndexedPattern: boolean;
+  frenzy?: MutableBossFrenzyConfig;
+  bossActionPattern: Record<string, ('HEAVY' | 'ATTACK')[]>;
+  bossDirectAttackPowerBps: Record<string, number>;
+  bossFrenzy: Record<string, Partial<MutableBossFrenzyConfig>>;
+};
+
 type RegionEditionBalance = Omit<typeof openingBalanceBossBreakDefinition, 'version' | 'guardianGate'> & {
   version: string;
   guardianGate: typeof openingBalanceGuardianGateDefinition.guardianGate | typeof openingClueGate;
   breakWeakPoint?: { damageBonusBps: number };
+  bossBreakF?: MutableBossBreakFBalance;
 };
 const regionEditionBalances = new Map<string, RegionEditionBalance>();
 
@@ -569,9 +598,56 @@ export function openingBalanceForRegionEdition(version: string): RegionEditionBa
   const parent = openingBalanceForRegionEdition(entry.parent) ?? openingBalanceBossBreakDefinition;
   const parentWeakPoint = 'breakWeakPoint' in parent ? parent.breakWeakPoint : undefined;
   const breakWeakPoint = entry.edition.breakWeakPoint ?? parentWeakPoint;
+  const parentBreakF = 'bossBreakF' in parent ? parent.bossBreakF : undefined;
+  const editionBreakF = entry.edition.bossBreakF;
+  const cloneFrenzyStage = (st: BossFrenzyStage): MutableBossFrenzyStage => ({
+    directAttackPowerBonusBps: st.directAttackPowerBonusBps,
+    actionPattern: [...st.actionPattern],
+    windupReductionCounts: st.windupReductionCounts,
+    ...(st.enemyWaitScaleBps !== undefined ? { enemyWaitScaleBps: st.enemyWaitScaleBps } : {}),
+    ...(st.tickDamageBps !== undefined ? { tickDamageBps: st.tickDamageBps } : {}),
+    ...(st.breakThresholdScaleBps !== undefined ? { breakThresholdScaleBps: st.breakThresholdScaleBps } : {}),
+    ...(st.bindDelayScaleBps !== undefined ? { bindDelayScaleBps: st.bindDelayScaleBps } : {}),
+  });
+  const cloneFrenzy = (f: BossFrenzyConfig): MutableBossFrenzyConfig => ({
+    triggerHeroTurns: f.triggerHeroTurns,
+    stageIntervalHeroTurns: f.stageIntervalHeroTurns,
+    minWindupCounts: f.minWindupCounts,
+    stages: f.stages.map(cloneFrenzyStage),
+  });
+  const cloneFrenzyOverride = (f: BossFrenzyOverride): Partial<MutableBossFrenzyConfig> => ({
+    ...(f.triggerHeroTurns !== undefined ? { triggerHeroTurns: f.triggerHeroTurns } : {}),
+    ...(f.stageIntervalHeroTurns !== undefined ? { stageIntervalHeroTurns: f.stageIntervalHeroTurns } : {}),
+    ...(f.minWindupCounts !== undefined ? { minWindupCounts: f.minWindupCounts } : {}),
+    ...(f.stages !== undefined ? {
+      stages: f.stages.map(cloneFrenzyStage),
+    } : {}),
+  });
+  const sourceFrenzy = editionBreakF?.frenzy ?? parentBreakF?.frenzy;
+  const bossBreakF: MutableBossBreakFBalance | undefined = editionBreakF || parentBreakF
+    ? {
+        defaultActionPattern: [...(editionBreakF?.defaultActionPattern ?? parentBreakF!.defaultActionPattern)],
+        defaultDirectAttackPowerBps: editionBreakF?.defaultDirectAttackPowerBps ?? parentBreakF!.defaultDirectAttackPowerBps,
+        decisionIndexedPattern: editionBreakF?.decisionIndexedPattern ?? parentBreakF!.decisionIndexedPattern,
+        ...(sourceFrenzy ? { frenzy: cloneFrenzy(sourceFrenzy) } : {}),
+        bossActionPattern: {
+          ...Object.fromEntries(Object.entries(parentBreakF?.bossActionPattern ?? {}).map(([k, v]) => [k, [...v]])),
+          ...Object.fromEntries(Object.entries(editionBreakF?.bossActionPattern ?? {}).map(([k, v]) => [k, [...v]])),
+        },
+        bossDirectAttackPowerBps: {
+          ...(parentBreakF?.bossDirectAttackPowerBps ?? {}),
+          ...(editionBreakF?.bossDirectAttackPowerBps ?? {}),
+        },
+        bossFrenzy: {
+          ...Object.fromEntries(Object.entries(parentBreakF?.bossFrenzy ?? {}).map(([k, v]) => [k, cloneFrenzyOverride(v)])),
+          ...Object.fromEntries(Object.entries(editionBreakF?.bossFrenzy ?? {}).map(([k, v]) => [k, cloneFrenzyOverride(v)])),
+        },
+      }
+    : undefined;
   const balance: RegionEditionBalance = {
     ...parent,
     ...(breakWeakPoint ? { breakWeakPoint: { ...breakWeakPoint } } : {}),
+    ...(bossBreakF ? { bossBreakF } : {}),
     version: balanceVersion,
     guardianGate: entry.edition.openingClueGate ? openingClueGate : parent.guardianGate,
     bossHpBps: { ...parent.bossHpBps },

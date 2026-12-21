@@ -460,6 +460,10 @@ export type OpeningEncounterTuning = {
   readonly windupCounts?: number;
   readonly firstIntentTarget?: 'PROTAGONIST';
   readonly actionPattern?: readonly ('HEAVY' | 'ATTACK')[];
+  readonly directAttackPowerBps?: number;
+  readonly directAttackLabel?: string;
+  readonly directAttackEffect?: 'slash' | 'claw' | 'blunt' | 'cleave';
+  readonly frenzy?: import('./regions/editions.js').BossFrenzyOverride;
   readonly intentLabel?: string;
   readonly enemyGuard?: BossGuardTuning;
   readonly bossBreak?: BossBreakTuning;

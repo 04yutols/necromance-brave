@@ -860,12 +860,58 @@ export function normalizeCondition(raw, cliOptions = {}) {
   if (typeof rawOverrides !== 'object' || Array.isArray(rawOverrides)) {
     throw new Error('overrides must be an object when provided.');
   }
+  const parseOptionalActionPattern = (val, label) => {
+    if (val === undefined || val === null) return null;
+    if (!Array.isArray(val) || val.length === 0 || val.some(step => step !== 'HEAVY' && step !== 'ATTACK')) {
+      throw new Error(`${label} must be a non-empty array of 'HEAVY' | 'ATTACK'.`);
+    }
+    return [...val];
+  };
+  const parseOptionalFrenzyStages = (val, label) => {
+    if (val === undefined || val === null) return null;
+    if (!Array.isArray(val)) throw new Error(`${label} must be an array.`);
+    const allowedStageKeys = new Set([
+      'directAttackPowerBonusBps', 'actionPattern', 'windupReductionCounts',
+      'enemyWaitScaleBps', 'tickDamageBps', 'breakThresholdScaleBps', 'bindDelayScaleBps',
+    ]);
+    return val.map((st, idx) => {
+      if (!st || typeof st !== 'object' || Array.isArray(st)) {
+        throw new Error(`${label}[${idx}] must be an object.`);
+      }
+      for (const key of Object.keys(st)) {
+        if (!allowedStageKeys.has(key)) {
+          throw new Error(`Unknown key "${key}" in ${label}[${idx}]. Supported: ${[...allowedStageKeys].join(', ')}.`);
+        }
+      }
+      const directAttackPowerBonusBps = parseOptionalBoundedInt(st.directAttackPowerBonusBps, `${label}[${idx}].directAttackPowerBonusBps`, 0, 100000);
+      const windupReductionCounts = parseOptionalBoundedInt(st.windupReductionCounts, `${label}[${idx}].windupReductionCounts`, 0, 100);
+      const actionPattern = parseOptionalActionPattern(st.actionPattern, `${label}[${idx}].actionPattern`);
+      if (directAttackPowerBonusBps === null || windupReductionCounts === null || actionPattern === null) {
+        throw new Error(`${label}[${idx}] requires directAttackPowerBonusBps, windupReductionCounts, and actionPattern.`);
+      }
+      const enemyWaitScaleBps = parseOptionalBoundedInt(st.enemyWaitScaleBps, `${label}[${idx}].enemyWaitScaleBps`, 100, 10000);
+      const tickDamageBps = parseOptionalBoundedInt(st.tickDamageBps, `${label}[${idx}].tickDamageBps`, 0, 5000);
+      const breakThresholdScaleBps = parseOptionalBoundedInt(st.breakThresholdScaleBps, `${label}[${idx}].breakThresholdScaleBps`, 10000, 100000);
+      const bindDelayScaleBps = parseOptionalBoundedInt(st.bindDelayScaleBps, `${label}[${idx}].bindDelayScaleBps`, 0, 10000);
+      return {
+        directAttackPowerBonusBps,
+        actionPattern,
+        windupReductionCounts,
+        ...(enemyWaitScaleBps !== null ? { enemyWaitScaleBps } : {}),
+        ...(tickDamageBps !== null ? { tickDamageBps } : {}),
+        ...(breakThresholdScaleBps !== null ? { breakThresholdScaleBps } : {}),
+        ...(bindDelayScaleBps !== null ? { bindDelayScaleBps } : {}),
+      };
+    });
+  };
   const allowedOverrideKeys = new Set([
     'bossHpBps', 'bossAttackBps', 'bossDefBps',
     'guardReductionBps', 'guardDurationCounts', 'guardIntervalActions', 'guardWait',
     'breakThresholdMaxHpBps', 'breakBindGaugeRatioBps', 'breakBindGaugeDexScaleBps',
     'breakBindDelayBaseCounts', 'breakGuardAbsorbCapBps', 'breakGuardAbsorbCapHeavyBps', 'breakGuardPowerScale',
     'breakWeakPointDamageBonusBps',
+    'bossActionPattern', 'bossDirectAttackPowerBps',
+    'frenzyTriggerHeroTurns', 'frenzyStageIntervalHeroTurns', 'frenzyMinWindupCounts', 'frenzyStages',
   ]);
   for (const key of Object.keys(rawOverrides)) {
     if (!allowedOverrideKeys.has(key)) {
@@ -887,7 +933,13 @@ export function normalizeCondition(raw, cliOptions = {}) {
     breakGuardAbsorbCapBps: parseOptionalBoundedInt(rawOverrides.breakGuardAbsorbCapBps, 'overrides.breakGuardAbsorbCapBps', 1, 10000),
     breakGuardAbsorbCapHeavyBps: parseOptionalBoundedInt(rawOverrides.breakGuardAbsorbCapHeavyBps, 'overrides.breakGuardAbsorbCapHeavyBps', 1, 10000),
     breakGuardPowerScale: parseOptionalBoundedInt(rawOverrides.breakGuardPowerScale, 'overrides.breakGuardPowerScale', 1, 100),
-    breakWeakPointDamageBonusBps: parseOptionalBoundedInt(rawOverrides.breakWeakPointDamageBonusBps, 'overrides.breakWeakPointDamageBonusBps', 0, 20000),
+    breakWeakPointDamageBonusBps: parseOptionalBoundedInt(rawOverrides.breakWeakPointDamageBonusBps, 'overrides.breakWeakPointDamageBonusBps', 0, 100000),
+    bossActionPattern: parseOptionalActionPattern(rawOverrides.bossActionPattern, 'overrides.bossActionPattern'),
+    bossDirectAttackPowerBps: parseOptionalBoundedInt(rawOverrides.bossDirectAttackPowerBps, 'overrides.bossDirectAttackPowerBps', 1, 100000),
+    frenzyTriggerHeroTurns: parseOptionalBoundedInt(rawOverrides.frenzyTriggerHeroTurns, 'overrides.frenzyTriggerHeroTurns', 0, 300),
+    frenzyStageIntervalHeroTurns: parseOptionalBoundedInt(rawOverrides.frenzyStageIntervalHeroTurns, 'overrides.frenzyStageIntervalHeroTurns', 0, 100),
+    frenzyMinWindupCounts: parseOptionalBoundedInt(rawOverrides.frenzyMinWindupCounts, 'overrides.frenzyMinWindupCounts', 1, 100),
+    frenzyStages: parseOptionalFrenzyStages(rawOverrides.frenzyStages, 'overrides.frenzyStages'),
   };
   const hasBreakOverrides = overrides.breakThresholdMaxHpBps !== null ||
     overrides.breakBindGaugeRatioBps !== null || overrides.breakBindGaugeDexScaleBps !== null ||
@@ -899,6 +951,15 @@ export function normalizeCondition(raw, cliOptions = {}) {
   const hasWeakPointOverrides = overrides.breakWeakPointDamageBonusBps !== null;
   if (hasWeakPointOverrides && !productionBalance.breakWeakPoint) {
     throw new Error(`breakWeakPointDamageBonusBps override is only supported for rulesets with breakWeakPoint (got "${ruleset}").`);
+  }
+  const hasBreakFOverrides = overrides.bossActionPattern !== null ||
+    overrides.bossDirectAttackPowerBps !== null ||
+    overrides.frenzyTriggerHeroTurns !== null ||
+    overrides.frenzyStageIntervalHeroTurns !== null ||
+    overrides.frenzyMinWindupCounts !== null ||
+    overrides.frenzyStages !== null;
+  if (hasBreakFOverrides && !productionBalance.bossBreakF) {
+    throw new Error(`Break-F overrides are only supported for rulesets with bossBreakF (got "${ruleset}").`);
   }
   const hasGuardOverrides = overrides.guardReductionBps !== null || overrides.guardDurationCounts !== null ||
     overrides.guardIntervalActions !== null || overrides.guardWait !== null;
@@ -1003,6 +1064,35 @@ export function normalizeCondition(raw, cliOptions = {}) {
     damageBonusBps: overrides.breakWeakPointDamageBonusBps ?? productionBreakWeakPoint.damageBonusBps,
   } : null;
 
+  const productionBossBreakF = productionBalance.bossBreakF
+    ? {
+        actionPattern: [...(productionBalance.bossBreakF.bossActionPattern?.[encounterId] ?? productionBalance.bossBreakF.defaultActionPattern)],
+        directAttackPowerBps: productionBalance.bossBreakF.bossDirectAttackPowerBps?.[encounterId] ?? productionBalance.bossBreakF.defaultDirectAttackPowerBps,
+        decisionIndexedPattern: productionBalance.bossBreakF.decisionIndexedPattern,
+        frenzy: productionBalance.bossBreakF.frenzy
+          ? structuredClone({
+              ...productionBalance.bossBreakF.frenzy,
+              ...(productionBalance.bossBreakF.bossFrenzy?.[encounterId] ?? {}),
+            })
+          : null,
+      }
+    : null;
+  const effectiveBossBreakF = productionBossBreakF
+    ? {
+        actionPattern: overrides.bossActionPattern ?? productionBossBreakF.actionPattern,
+        directAttackPowerBps: overrides.bossDirectAttackPowerBps ?? productionBossBreakF.directAttackPowerBps,
+        decisionIndexedPattern: productionBossBreakF.decisionIndexedPattern,
+        frenzy: productionBossBreakF.frenzy
+          ? {
+              triggerHeroTurns: overrides.frenzyTriggerHeroTurns ?? productionBossBreakF.frenzy.triggerHeroTurns,
+              stageIntervalHeroTurns: overrides.frenzyStageIntervalHeroTurns ?? productionBossBreakF.frenzy.stageIntervalHeroTurns,
+              minWindupCounts: overrides.frenzyMinWindupCounts ?? productionBossBreakF.frenzy.minWindupCounts,
+              stages: overrides.frenzyStages ?? productionBossBreakF.frenzy.stages,
+            }
+          : null,
+      }
+    : null;
+
   const arrivalConstructionVersion = arrivalVersionFor(routeMode, bossSpec);
 
   return {
@@ -1030,7 +1120,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
-      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides || hasWeakPointOverrides,
+      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides || hasWeakPointOverrides || hasBreakFOverrides,
       productionBps,
       overrides,
       effectiveBps,
@@ -1039,6 +1129,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       productionBreak,
       effectiveBreak,
       ...(productionBreakWeakPoint ? { productionBreakWeakPoint, effectiveBreakWeakPoint } : {}),
+      ...(productionBossBreakF ? { productionBossBreakF, effectiveBossBreakF } : {}),
     },
     seeds,
     policies,
@@ -2121,10 +2212,11 @@ function applyPassiveRefGear(before, condition) {
 }
 
 function withBossOverrides(condition, fn) {
-  const { ruleset, tuning } = condition;
+  const { encounterId, ruleset, tuning } = condition;
   const { balance } = getMeasurementRules(ruleset);
   const previousBreak = balance.bossBreak ? { ...balance.bossBreak } : null;
   const previousWeakPoint = balance.breakWeakPoint ? { ...balance.breakWeakPoint } : null;
+  const previousBreakF = balance.bossBreakF ? structuredClone(balance.bossBreakF) : null;
   if (previousBreak && tuning.effectiveBreak) {
     balance.bossBreak.thresholdMaxHpBps = tuning.effectiveBreak.thresholdMaxHpBps;
     balance.bossBreak.bindGaugeRatioBps = tuning.effectiveBreak.bindGaugeRatioBps;
@@ -2137,11 +2229,19 @@ function withBossOverrides(condition, fn) {
   if (previousWeakPoint && tuning.effectiveBreakWeakPoint) {
     balance.breakWeakPoint.damageBonusBps = tuning.effectiveBreakWeakPoint.damageBonusBps;
   }
+  if (previousBreakF && tuning.effectiveBossBreakF) {
+    balance.bossBreakF.bossActionPattern[encounterId] = [...tuning.effectiveBossBreakF.actionPattern];
+    balance.bossBreakF.bossDirectAttackPowerBps[encounterId] = tuning.effectiveBossBreakF.directAttackPowerBps;
+    if (tuning.effectiveBossBreakF.frenzy) {
+      balance.bossBreakF.bossFrenzy[encounterId] = structuredClone(tuning.effectiveBossBreakF.frenzy);
+    }
+  }
   try {
     return withBossStatOverrides(condition, fn);
   } finally {
     if (previousBreak) Object.assign(balance.bossBreak, previousBreak);
     if (previousWeakPoint) Object.assign(balance.breakWeakPoint, previousWeakPoint);
+    if (previousBreakF) balance.bossBreakF = previousBreakF;
   }
 }
 
@@ -2272,6 +2372,10 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
       const totalActions = end.combat?.actionCount ?? 0;
       const weakPointTriggers = end.combat?.control?.metrics.weakPointTriggers ?? 0;
       const weakPointBonusDamage = end.combat?.control?.metrics.weakPointBonusDamage ?? 0;
+      const directAttacks = end.combat?.control?.metrics.directAttacks ?? 0;
+      const frenzyMaxStage = end.combat?.control?.metrics.frenzyMaxStage ?? 0;
+      const frenzyActivatedAtHeroTurn = end.combat?.control?.metrics.frenzyActivatedAtHeroTurn ?? null;
+      const frenzyTickDamage = end.combat?.control?.metrics.frenzyTickDamage ?? 0;
       byPolicy[policy] = {
         outcome,
         ...(error ? { error } : {}),
@@ -2289,6 +2393,9 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
         telegraphHits: metrics.telegraphHits,
         weakPointTriggers,
         weakPointBonusDamage,
+        ...(directAttacks > 0 || end.combat?.control?.metrics.directAttacks !== undefined ? { directAttacks } : {}),
+        ...(frenzyMaxStage > 0 ? { frenzyMaxStage, frenzyActivatedAtHeroTurn } : {}),
+        ...(frenzyTickDamage > 0 || end.combat?.control?.metrics.frenzyTickDamage !== undefined ? { frenzyTickDamage } : {}),
         enemyGuards,
         enemyGuardExpired,
         enemyGuardPrevented,
