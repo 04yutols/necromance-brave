@@ -1,5 +1,5 @@
 import { executionTuning, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
-import { abilityUnavailable, actorStats18, hasEquipmentStats, resolveNecromanceHitDamage } from '@necromance/core-runtime';
+import { formActionUnavailable, abilityUnavailable, actorStats18, hasEquipmentStats, resolveNecromanceHitDamage } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 
 export const openingBalancePolicies = ['spam', 'skill', 'reactive'] as const;
@@ -133,6 +133,21 @@ export function openingBalancePolicy(policy: CombatPolicy, candidate?: OpeningBa
             respondedTo = key;
             return act(defense, intent.targetId);
           }
+        }
+      }
+    }
+    // Only explicit job measurements prepare and use the form. Keep reactive responses first.
+    if (s.progression.jobs && s.progression.formLearning?.sourceResultId === 'STANDARD_JOB_FORM') {
+      const form = control.form?.state;
+      if (form?.kind === 'PREPARING' && form.heroActionId && !form.necromancyActionId) {
+        const bind = equipped.find(id => id && F.ability(id).preparationSource === 'NECROMANCY' && F.ability(id).effect === 'BIND');
+        if (bind && legal(bind)) return act(bind);
+      }
+      if (form?.kind === 'READY' || form?.kind === 'ACTIVE') {
+        const mode = form.kind === 'READY' ? 'ACTIVATE' : 'NONE';
+        const abilityId = 'NRA_DEMON_STRIKE';
+        if (!formActionUnavailable(s, mode, abilityId) && !abilityUnavailable(s, hero.id, abilityId, enemy.id, true, true, candidate)) {
+          return { kind: 'ACT_FORM', mode, abilityId, targetId: enemy.id, directive: null, policyChanges: {}, strikeBinding: 'KEEP' };
         }
       }
     }

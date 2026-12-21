@@ -117,7 +117,7 @@ import {
   sha256,
 } from '../packages/cardinal-engine/dist/index.js';
 import {
-  actorStats,
+  actorStats, initialJobProgression, jobThresholds, necromanceJobs, necromanceJobEdition,
   applyNecromanceCommand,
   createNecromanceGame,
   getNecromanceOpeningBoard,
@@ -566,6 +566,19 @@ function parseSeeds(rawSeeds) {
   throw new Error('seeds must be an object { "start": <int>, "count": <int> } or a non-empty array of integers.');
 }
 
+// Explicit measurement-only assumption, shared by all policies and gear variants.
+export function standardJob(value, version) {
+  if (value == null) return undefined;
+  if (!necromanceJobEdition(version) || typeof value !== 'object' || Array.isArray(value) ||
+      Object.keys(value).some(k => !['id', 'stars', 'demon'].includes(k)) ||
+      typeof value.id !== 'string' || necromanceJobs[value.id]?.tier !== 2 ||
+      !Number.isInteger(value.stars) || value.stars < 1 || value.stars > jobThresholds[2].length ||
+      typeof value.demon !== 'boolean') {
+    throw new Error('overrides.job requires edition 1.56.0 and {id: tier-2 job, stars: 1..7, demon: boolean}');
+  }
+  return { id: value.id, stars: value.stars, demon: value.demon };
+}
+
 export function standardStateFor(bossSpec, rulesetVersion) {
   const { region, skeleton } = getRegisteredRegionArea(bossSpec.areaId);
   const level = Math.min(region.levelBand.levelCap, skeleton.targetLevel + 1);
@@ -904,7 +917,11 @@ export function normalizeCondition(raw, cliOptions = {}) {
       };
     });
   };
+  const job = standardJob(rawOverrides.job, bindings.rulesetVersion);
+  if (job && !standard) throw new Error('overrides.job requires standard mode');
+  if (job) standard.job = job;
   const allowedOverrideKeys = new Set([
+    'job',
     'bossHpBps', 'bossAttackBps', 'bossDefBps',
     'guardReductionBps', 'guardDurationCounts', 'guardIntervalActions', 'guardWait',
     'breakThresholdMaxHpBps', 'breakBindGaugeRatioBps', 'breakBindGaugeDexScaleBps',
@@ -919,6 +936,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
     }
   }
   const overrides = {
+    ...(job ? { job } : {}),
     bossHpBps: parseOptionalBps(rawOverrides.bossHpBps, 'overrides.bossHpBps'),
     bossAttackBps: parseOptionalBps(rawOverrides.bossAttackBps, 'overrides.bossAttackBps'),
     bossDefBps: parseOptionalBps(rawOverrides.bossDefBps, 'overrides.bossDefBps'),
@@ -1120,7 +1138,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
-      usesOverrides: overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides || hasWeakPointOverrides || hasBreakFOverrides,
+      usesOverrides: Boolean(job) || overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides || hasWeakPointOverrides || hasBreakFOverrides,
       productionBps,
       overrides,
       effectiveBps,
@@ -1331,6 +1349,11 @@ export function normalizeStandardArrival(before, condition) {
   s.progression.core = 'DOMINION';
   s.progression.linkAllocation = { ...standard.linkAllocation };
   if (s.progression.formLearning !== undefined) s.progression.formLearning = null;
+  if (standard.job) {
+    const { id, stars, demon } = standard.job;
+    s.progression.jobs = { ...initialJobProgression(), gate: 2, current: id, points: { [id]: jobThresholds[2][stars - 1] } };
+    s.progression.formLearning = demon ? { sourceResultId: 'STANDARD_JOB_FORM', scope: 'AUDIT_NOT_STORY_PROGRESS' } : null;
+  }
   s.progression.training = { learned: [], lessonResults: [], loadout: { skills: [...standard.loadout] } };
 
   const undeadById = {};

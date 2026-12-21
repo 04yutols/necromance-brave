@@ -12,6 +12,7 @@ import {
   type NecromanceOperation,
   type NecromanceSave,
 } from '@necromance/core-runtime';
+import { jobProgressionView } from '../src/necromance/JobProgressionView.js';
 import { BattlePlayback, describeBattleCue } from '../src/necromance/BattlePlayback.js';
 import { tacticalBattle } from '../src/necromance/TacticalBattle.js';
 import { projectDisplayBattle, renderDisplayBattle } from '../src/necromance/DisplayBattle.js';
@@ -262,6 +263,8 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
       breakThreshold: 100,
       broken: false,
     };
+    omenState.progression.jobs!.gate = 2;
+    omenState.combat!.control!.form!.state = { kind: 'PREPARING', periodId: 'prep', heroActionId: 'action', necromancyActionId: null };
     const omenHtml = tacticalBattle(omenState, {}, false, new BattlePlayback(), true).html;
     await page.evaluate(html => {
       const root = document.querySelector('#nb-opening')!;
@@ -273,6 +276,11 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     await expect(page.locator('[data-omen-panel]')).toHaveAttribute('data-omen-phase', 'charging');
     await expect(page.locator('[data-break-gauge-remaining="60"]')).toBeVisible();
 
+    const preparation = page.locator('[data-form-preparation]');
+    await expect(preparation).toHaveText('勇済・霊未');
+    await expect(preparation).toBeInViewport();
+    expect((await preparation.boundingBox())!.y).toBeGreaterThanOrEqual(
+      await omen.evaluate(el => el.getBoundingClientRect().bottom));
     const omenMetrics = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
@@ -286,3 +294,46 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     }
   });
 }
+
+for (const [width, height] of [[390, 844], [320, 568]] as const) {
+  test(`base job list fits and can scroll at ${width}x${height}`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/necromance-opening.html');
+    const jobs = createBreakFBattleSave(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION).progression.jobs!;
+    jobs.gate = 2;
+    jobs.current = 'BREAKER_KNIGHT';
+    jobs.points.BREAKER_KNIGHT = 12;
+    await page.evaluate(html => {
+      document.querySelector('#nb-opening')!.innerHTML = `<div class="no-shell" data-tab="prep"><div class="no-body"><main class="no-stage nb-zero-stage" data-screen="prep" data-prep-view="jobs">${html}</main></div></div>`;
+    }, jobProgressionView(jobs, true));
+    await expect(page.locator('[data-job-change]')).toHaveCount(7);
+    await expect(page.locator('[data-job-progress]')).toContainText('★5（68 pt）');
+    await expect(page.locator('[data-job-change="BREAKER_KNIGHT"]')).toBeDisabled();
+    await expect(page.locator('[data-job-art] span')).toHaveCount(2);
+    await page.screenshot({ path: info.outputPath('jobs.png') });
+    const last = page.locator('[data-job-change]').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport();
+    expect(await last.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(width);
+  });
+}
+
+test('job and form controls follow the unlocked state and keep activation attached to the selected skill', () => {
+  const save = createBreakFBattleSave(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION);
+  const jobs = save.progression.jobs!;
+  expect(jobProgressionView(jobs, true)).toBe('');
+  jobs.gate = 2;
+  jobs.current = 'MAGE';
+  const html = jobProgressionView(jobs, true);
+  expect(html.match(/data-job-change=/g)).toHaveLength(7);
+  expect(html).toContain('仮表示');
+  expect(html).toContain('★2（8 pt）');
+  save.progression.formLearning = { scope: 'JOB_TIER_UNLOCKED', sourceResultId: 'gate' };
+  const form = save.combat!.control!.form!;
+  form.state = { kind: 'PREPARING', periodId: 'p', heroActionId: 'h', necromancyActionId: null };
+  expect(tacticalBattle(save, {}, false, new BattlePlayback(), true).html).toContain('勇済・霊未');
+  form.state = { kind: 'READY', periodId: 'p', heroActionId: 'h', necromancyActionId: 'n' };
+  save.inventory.resourcesByOwner[save.identity.protagonistId].sp = 60;
+  const battle = tacticalBattle(save, { battlePanel: 'skills', battleForm: 'ACTIVATE' }, false, new BattlePlayback(), true);
+  expect(battle.commands.get('NRA_DEMON_STRIKE')).toMatchObject({ kind: 'ACT_FORM', mode: 'ACTIVATE' });
+});

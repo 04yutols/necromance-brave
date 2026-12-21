@@ -21,6 +21,7 @@ import {getActiveDefinitionRegionArea,getNecromanceBellTowerRuinsStatus,getNecro
 export interface NecromanceBattleResult {
   id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
   grants:GrowthReceipt[]; spSpent:number; actions:number; count:number;
+  mastery?: { points: number; stars: number };
   body:Opportunity|null;
   drops:{item:NecromanceEquipmentItem; autoDismantled:boolean; colGained:number; remnantsGained:number}[];
 }
@@ -39,6 +40,7 @@ export interface NecromanceJourneyResult {
   areaId?:string; areaLabel?:string; bossDefeated?:boolean; areaCleared?:boolean; areaFirstClear?:boolean;
   regionCleared?:{regionId:string; regionLabel:string}; regionFirstClear?:boolean;
   deploymentUnlocked?:number;
+  jobTierUnlocked?:number;
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
   remnantsFromBoard?:number; remnantsFromBattle?:number; colFromBoard?:number; colFromBattle?:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
@@ -159,7 +161,9 @@ export class NecromanceResultsProjector {
     if(settled&&after.combat?.phase==='SETTLED'&&after.combat.outcome){
       const growth=events.find(e=>e.kind==='GROWTH_GRANTED');
       const reward=growth&&after.progression.rewards[String(growth.payload.rewardId)];
-      battle={id:settled.eventId,encounterId:after.combat.encounterId,outcome:after.combat.outcome,
+      const mastery = events.find(e => e.kind === 'JOB_MASTERY_EARNED')?.payload;
+      battle={...(mastery ? { mastery: { points: Number(mastery.points), stars: Number(mastery.stars) } } : {}),
+        id:settled.eventId,encounterId:after.combat.encounterId,outcome:after.combat.outcome,
         col:after.combat.outcome==='VICTORY'?after.inventory.wallet.col-before.inventory.wallet.col:0,
         xp:reward?after.combat.definition.xp:0,grants:reward?structuredClone(reward.grants):[],
         spSpent:after.combat.control?.metrics.spSpent??0,actions:after.combat.actionCount,count:after.combat.count,
@@ -259,6 +263,8 @@ export class NecromanceResultsProjector {
       const limitBefore=necromanceDeploymentLimit(before),limitAfter=necromanceDeploymentLimit(after);
       if(limitAfter>limitBefore)journey.deploymentUnlocked=limitAfter;
     }
+    const unlocked = events.find(e => e.kind === 'JOB_TIER_UNLOCKED');
+    if (unlocked) journey.jobTierUnlocked = Number(unlocked.payload.tier);
     if(battle?.outcome==='DEFEAT')journey.status='DEFEAT';
     else if(atBase(after)&&!atBase(before))journey.status='RETURNED';
   }

@@ -6628,3 +6628,17 @@
 @media (max-width:340px) {
   #nb-opening .nc-skill-first-choice-grid { grid-template-columns:1fr; }
 }
+
+#nb-opening [data-job-progress] { font-size: .85rem; line-height: 1.5; }
+#nb-opening [data-job-progress] :is(h2,h3,p) { margin: 6px 0; }
+#nb-opening [data-job-progress] h2 { color: #f1d49b; font-size: 1.1rem; }
+#nb-opening .nc-job-art { display: flex; justify-content: center; background: radial-gradient(ellipse,#483b37,transparent 70%); }
+#nb-opening .nc-job-art span { width: min(38vw, 17dvh); aspect-ratio: 1; background: center / contain no-repeat; }
+#nb-opening [data-job-art="WARRIOR"] span:first-child { background-image: url('./art/jobPilot/warrior-normal.webp'); }
+#nb-opening [data-job-art="WARRIOR"] span:last-child { background-image: url('./art/jobPilot/warrior-form.webp'); }
+#nb-opening [data-job-art="BREAKER_KNIGHT"] span:first-child { background-image: url('./art/jobPilot/breaker-knight-normal.webp'); }
+#nb-opening [data-job-art="BREAKER_KNIGHT"] span:last-child { background-image: url('./art/jobPilot/breaker-knight-form.webp'); }
+#nb-opening .nc-job-list { display: grid; gap: 6px; }
+#nb-opening .nc-job-list button { display: grid; gap: 3px; padding: 7px; min-height: 48px; }
+#nb-opening .nc-job-list small { font-size: .75rem; color: #c6d8ce; }
+#nb-opening .nt-tabs [data-form-preparation] { display: block; font-size: 10px; white-space: nowrap; color: #ebcc9d; }

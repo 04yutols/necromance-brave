@@ -393,9 +393,14 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
   const jobEdition = !s.receipts.initial.purpose && necromanceJobEdition(s.rules.rulesetVersion);
   if (jobEdition && atBase(s) && s.expedition.location === 'SAFE') {
     const jobs = s.progression.jobs ??= initialJobProgression();
-    if (hasReturnedAfterClearingDefinitionArea(s, jobEdition.tier2AfterArea)) openJobGate(s, command, 2);
-    if (jobs.gate >= 2 && jobEdition.tier3AfterArea &&
-        hasReturnedAfterClearingDefinitionArea(s, jobEdition.tier3AfterArea)) openJobGate(s, command, 3);
+    const cleared = (depth: number) => jobEdition.doors.some(door => door.depth === depth &&
+      hasReturnedAfterClearingDefinitionArea(s, door.areaId) &&
+      Object.values(s.story?.encounters ?? {}).some(e => e.definitionId === door.encounterId && e.outcome === 'VICTORY'));
+    if (jobs.gate < 2 && cleared(jobEdition.tier2AfterDepth)) {
+      openJobGate(s, command, 2);
+      s.progression.formLearning = { sourceResultId: stableId('job_gate_form', s.worldId), scope: 'JOB_TIER_UNLOCKED' };
+    }
+    if (jobs.gate === 2 && cleared(jobEdition.tier3AfterDepth)) openJobGate(s, command, 3);
   }
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
@@ -480,13 +485,16 @@ function projectJobVictory(s: NecromanceSave, c: Command) {
     const definition = s.story?.encounters[battle.encounterId]?.definitionId;
     if (!edition || !definition || !Object.hasOwn(edition.encounters, definition)) return;
     encounter = edition.encounters[definition];
-    band = edition.initialFrontierBand;
-    for (const milestone of edition.frontierAfterAreas) {
-      if (hasReturnedAfterClearingDefinitionArea(s, milestone.areaId)) band = Math.max(band, milestone.band);
+    band = edition.tier2AfterDepth + 1;
+    for (const door of edition.doors) {
+      if (door.depth >= band && hasReturnedAfterClearingDefinitionArea(s, door.areaId) &&
+          Object.values(s.story?.encounters ?? {}).some(e => e.definitionId === door.encounterId && e.outcome === 'VICTORY')) {
+        band = door.depth + 1;
+      }
     }
   }
   const reward = grantJobVictory(jobs, encounter, band);
-  if (reward) emitNecromanceEvent(s, c, 'JOB_MASTERY_EARNED', reward);
+  if (reward) emitNecromanceEvent(s, c, 'JOB_MASTERY_EARNED', { ...reward, encounterId: battle.encounterId });
 }
 function resolveOperation(s: NecromanceSave, c: Command) {
   const op = c.operation, hero = s.identity.protagonistId;
