@@ -1,8 +1,10 @@
 # Boss measurement workflow:
 # - Supports multi-boss x policy x candidate sweeps in a single run via batch_json.
-# - Supports staged measurement (default: trial 24 seeds -> Wilson 95% pass-band gate -> confirm remaining 72 seeds = 96 total).
-# - Reuses arrival checkpoints across all candidates of the same boss within each shard job.
-# - Runs two seed workers per job by default. See scripts/measure-necromance-boss-batch.md.
+# - Supports staged (trial 24 -> Wilson 95% gate -> confirm 96), anomaly (24-seed screening only,
+#   never used for pass/fail), and single (e.g. 96-seed confirmation) modes.
+# - Enforces concurrency caps on stage job count and (boss parallelism x workers) via max-parallel.
+# - Supports optional exact-key result reuse (reuse_run_id) and outlier-only re-measurement (target_ids).
+# - Records fixed-cost timing breakdown (CI wait, build, arrival prep, combat, aggregation) in summary.
 # - Keeps full backward compatibility with legacy single-condition condition_json input.
 name: measure-boss
 
@@ -10,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       batch_json:
-        description: 'Batch measurement JSON ({ defaults, stage, targets: [{ id, encounterId, bandPreset, candidates }] }). Takes precedence over condition_json.'
+        description: 'Batch measurement JSON ({ defaults, limits, stage, targets: [{ id, encounterId, bandPreset, candidates }] }). Takes precedence over condition_json.'
         required: false
         default: ''
         type: string
@@ -20,42 +22,53 @@ on:
         default: ''
         type: string
       stage_mode:
-        description: 'Stage mode: auto (batch->staged, condition_json->single), staged (trial->gate->confirm), or single'
+        description: 'Stage mode: auto (batch->staged, condition_json->single), staged (trial->gate->confirm), anomaly (24-seed screening only), or single'
         required: true
         default: 'auto'
         type: choice
-        options: ['auto', 'staged', 'single']
+        options: ['auto', 'staged', 'anomaly', 'single']
       trial_count:
-        description: 'Stage 1 trial seed count (used in staged mode)'
+        description: 'Stage 1 trial/anomaly seed count (used in staged/anomaly/single override)'
         required: false
         default: ''
         type: string
       confirm_count:
-        description: 'Stage 2 total confirm seed count including trial seeds (used in staged mode)'
+        description: 'Stage 2 total confirm seed count including trial seeds (used in staged/anomaly mode)'
         required: false
         default: ''
         type: string
       shards:
-        description: 'Parallel seed shards per target (Stage 1 / single mode)'
+        description: 'Parallel seed shards per target (Stage 1 / single / anomaly; auto-capped by maxStageJobs)'
         required: true
         default: '1'
         type: choice
         options: ['1', '2', '4', '8', '16']
       confirm_shards:
-        description: 'Parallel seed shards per surviving target (Stage 2 confirm)'
+        description: 'Parallel seed shards per surviving target (Stage 2 confirm; auto-capped by maxStageJobs)'
         required: true
         default: '1'
         type: choice
         options: ['1', '2', '4', '8', '16']
       workers:
-        description: 'Worker threads per runner (auto = all available CPU cores)'
+        description: 'Worker threads per runner (auto = available CPU cores, capped by maxWorkersPerJob)'
         required: true
         default: '2'
         type: choice
         options: ['auto', '1', '2', '4', '8']
+      target_ids:
+        description: 'Optional comma-separated target IDs to measure (for outlier-only re-measurement)'
+        required: false
+        default: ''
+        type: string
+      reuse_run_id:
+        description: 'Optional previous measure-boss workflow run ID to download batch-summary for exact-key result reuse'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   setup:
@@ -66,6 +79,8 @@ jobs:
       stage_mode: ${{ steps.plan.outputs.stage_mode }}
       legacy_single: ${{ steps.plan.outputs.legacy_single }}
       job_count: ${{ steps.plan.outputs.job_count }}
+      max_parallel: ${{ steps.plan.outputs.max_parallel }}
+      stage1_queued_at_ms: ${{ steps.plan.outputs.stage1_queued_at_ms }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -77,6 +92,7 @@ jobs:
           CONFIRM_COUNT: ${{ inputs.confirm_count }}
           BATCH_JSON: ${{ inputs.batch_json }}
           CONDITION_JSON: ${{ inputs.condition_json }}
+          TARGET_IDS: ${{ inputs.target_ids }}
         run: |
           node scripts/measure-necromance-boss-batch.mjs plan \
             --stage-mode "${{ inputs.stage_mode }}" \
@@ -90,8 +106,20 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(needs.setup.outputs.max_parallel) }}
       matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
+      - name: Record CI wait start
+        id: timing_start
+        env:
+          QUEUED_AT_MS: ${{ needs.setup.outputs.stage1_queued_at_ms }}
+        run: |
+          now_ms=$(date +%s%3N)
+          queued_ms=${QUEUED_AT_MS:-$now_ms}
+          ci_wait_ms=$(( now_ms - queued_ms ))
+          if [ "$ci_wait_ms" -lt 0 ]; then ci_wait_ms=0; fi
+          echo "job_started_ms=$now_ms" >> "$GITHUB_OUTPUT"
+          echo "ci_wait_ms=$ci_wait_ms" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -103,18 +131,48 @@ jobs:
           npm run build -w @necromance/cardinal-engine
           npm run build -w @necromance/core-runtime
           npm run build -w @necromance/cardinal-mcp
+      - name: Download previous batch-summary for exact-key reuse
+        if: ${{ inputs.reuse_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
+        run: |
+          if ! [[ "$REUSE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Invalid reuse_run_id: must contain digits only." >&2
+            exit 1
+          fi
+          mkdir -p reuse-artifacts
+          gh run download "$REUSE_RUN_ID" --name batch-summary --dir reuse-artifacts
+      - name: Record build duration
+        id: timing_build
+        env:
+          JOB_STARTED_MS: ${{ steps.timing_start.outputs.job_started_ms }}
+        run: |
+          now_ms=$(date +%s%3N)
+          build_ms=$(( now_ms - JOB_STARTED_MS ))
+          if [ "$build_ms" -lt 0 ]; then build_ms=0; fi
+          echo "build_ms=$build_ms" >> "$GITHUB_OUTPUT"
       - name: Run Stage 1 shard (shared checkpoints across candidates)
         env:
           PLAN_JSON: ${{ needs.setup.outputs.plan_json }}
+          MEASURE_CI_WAIT_MS: ${{ steps.timing_start.outputs.ci_wait_ms }}
+          MEASURE_BUILD_MS: ${{ steps.timing_build.outputs.build_ms }}
         run: |
+          reuse_args=()
+          if [ -d reuse-artifacts ]; then
+            reuse_args+=(--reuse-dir reuse-artifacts)
+          fi
           node scripts/measure-necromance-boss-batch.mjs run-shard \
+            --stage "${{ matrix.stage }}" \
+            --job-id "${{ matrix.jobId }}" \
             --target-id "${{ matrix.targetId }}" \
             --seed-start "${{ matrix.seedStart }}" \
             --seed-count "${{ matrix.seedCount }}" \
             --candidate-ids "${{ join(matrix.candidateIds, ',') }}" \
             --workers "${{ inputs.workers }}" \
             --output-dir "shard-out" \
-            --checkpoint-dir "shard-checkpoints"
+            --checkpoint-dir "shard-checkpoints" \
+            "${reuse_args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: trial-shard-${{ matrix.jobId }}
@@ -128,6 +186,8 @@ jobs:
       confirm_matrix: ${{ steps.decide.outputs.confirm_matrix }}
       has_confirm: ${{ steps.decide.outputs.has_confirm }}
       confirm_job_count: ${{ steps.decide.outputs.confirm_job_count }}
+      confirm_max_parallel: ${{ steps.decide.outputs.confirm_max_parallel }}
+      stage2_queued_at_ms: ${{ steps.decide.outputs.stage2_queued_at_ms }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -144,6 +204,7 @@ jobs:
           node scripts/measure-necromance-boss-batch.mjs gate \
             --trial-dir trial-shards \
             --confirm-shards "${{ inputs.confirm_shards }}" \
+            --workers "${{ inputs.workers }}" \
             --out-report trial-report.json
       - uses: actions/upload-artifact@v4
         with:
@@ -156,8 +217,20 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(needs.gate.outputs.confirm_max_parallel) }}
       matrix: ${{ fromJSON(needs.gate.outputs.confirm_matrix) }}
     steps:
+      - name: Record CI wait start
+        id: timing_start
+        env:
+          QUEUED_AT_MS: ${{ needs.gate.outputs.stage2_queued_at_ms }}
+        run: |
+          now_ms=$(date +%s%3N)
+          queued_ms=${QUEUED_AT_MS:-$now_ms}
+          ci_wait_ms=$(( now_ms - queued_ms ))
+          if [ "$ci_wait_ms" -lt 0 ]; then ci_wait_ms=0; fi
+          echo "job_started_ms=$now_ms" >> "$GITHUB_OUTPUT"
+          echo "ci_wait_ms=$ci_wait_ms" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -169,18 +242,48 @@ jobs:
           npm run build -w @necromance/cardinal-engine
           npm run build -w @necromance/core-runtime
           npm run build -w @necromance/cardinal-mcp
+      - name: Download previous batch-summary for exact-key reuse
+        if: ${{ inputs.reuse_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
+        run: |
+          if ! [[ "$REUSE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Invalid reuse_run_id: must contain digits only." >&2
+            exit 1
+          fi
+          mkdir -p reuse-artifacts
+          gh run download "$REUSE_RUN_ID" --name batch-summary --dir reuse-artifacts
+      - name: Record build duration
+        id: timing_build
+        env:
+          JOB_STARTED_MS: ${{ steps.timing_start.outputs.job_started_ms }}
+        run: |
+          now_ms=$(date +%s%3N)
+          build_ms=$(( now_ms - JOB_STARTED_MS ))
+          if [ "$build_ms" -lt 0 ]; then build_ms=0; fi
+          echo "build_ms=$build_ms" >> "$GITHUB_OUTPUT"
       - name: Run Stage 2 confirm shard (remaining seeds only)
         env:
           PLAN_JSON: ${{ needs.setup.outputs.plan_json }}
+          MEASURE_CI_WAIT_MS: ${{ steps.timing_start.outputs.ci_wait_ms }}
+          MEASURE_BUILD_MS: ${{ steps.timing_build.outputs.build_ms }}
         run: |
+          reuse_args=()
+          if [ -d reuse-artifacts ]; then
+            reuse_args+=(--reuse-dir reuse-artifacts)
+          fi
           node scripts/measure-necromance-boss-batch.mjs run-shard \
+            --stage "confirm" \
+            --job-id "${{ matrix.jobId }}" \
             --target-id "${{ matrix.targetId }}" \
             --seed-start "${{ matrix.seedStart }}" \
             --seed-count "${{ matrix.seedCount }}" \
             --candidate-ids "${{ join(matrix.candidateIds, ',') }}" \
             --workers "${{ inputs.workers }}" \
             --output-dir "shard-out" \
-            --checkpoint-dir "shard-checkpoints"
+            --checkpoint-dir "shard-checkpoints" \
+            "${reuse_args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: confirm-shard-${{ matrix.jobId }}
@@ -201,6 +304,10 @@ jobs:
           pattern: trial-shard-*
           path: trial-shards
       - uses: actions/download-artifact@v4
+        with:
+          name: trial-report
+          path: trial-report-dir
+      - uses: actions/download-artifact@v4
         if: needs.gate.outputs.has_confirm == 'true'
         with:
           pattern: confirm-shard-*
@@ -213,10 +320,12 @@ jobs:
             node scripts/measure-necromance-boss-batch.mjs merge \
               --trial-dir trial-shards \
               --confirm-dir confirm-shards \
+              --trial-report trial-report-dir/trial-report.json \
               --output-dir merged-out
           else
             node scripts/measure-necromance-boss-batch.mjs merge \
               --trial-dir trial-shards \
+              --trial-report trial-report-dir/trial-report.json \
               --output-dir merged-out
           fi
       - uses: actions/upload-artifact@v4
