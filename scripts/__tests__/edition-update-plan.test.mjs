@@ -4,7 +4,7 @@ import {
   cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   formatEditionsManifest,
@@ -27,7 +27,12 @@ function makeEngineScratch(t, cutoffSupplyVersion) {
   cpSync(
     resolve('packages/cardinal-engine/src'),
     join(scratch, 'packages/cardinal-engine/src'),
-    { recursive: true },
+    {
+      recursive: true,
+      // A parallel test may hold the region CLI lock in the real tree while
+      // this scratch copy is made; the lock is runtime state, not source.
+      filter: source => basename(source) !== '.region-cli-lock',
+    },
   );
   cpSync(resolve('tsconfig.base.json'), join(scratch, 'tsconfig.base.json'));
   cpSync(
