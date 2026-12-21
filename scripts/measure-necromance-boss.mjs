@@ -1897,7 +1897,7 @@ function buildDirectStandardCheckpoint(seed, condition, bindings) {
         path: [preBossTile.id],
         visited: { setValues: [preBossTile.id] },
         arrival: preBossTile.id,
-        cleared: false,
+        cleared: Boolean(spec.depthBoss),
         returnedAfterClear: false,
         clearedResultId: undefined,
         clues: { setValues: allClues },
