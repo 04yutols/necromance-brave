@@ -188,10 +188,15 @@ const depthTwoPressure = Object.fromEntries(
   ['BOTTOMLESS_WELL_TOWN', 'NAME_MARKET_INN', 'INVERTED_CEMETERY', 'BOTTOM_COURT'].flatMap((region, index) =>
     ['01', '03', '04'].map(n => [`ENC_${region}_AREA_${n}_BOSS`, ['反響', '名指し', '土の重み', '判決'][index]])),
 );
-export function pressureLabel(id?: string) { return id && depthTwoPressure[id] || '弔いの圧'; }
+const depthThreePressure = Object.fromEntries(
+  ['ARTISAN_GRAVEYARD', 'MERCENARY_LODGE', 'TRIAL_CORRIDOR', 'DEMON_ALTAR'].flatMap((region, index) =>
+    ['01', '03', '04'].map(n => [`ENC_${region}_AREA_${n}_BOSS`, ['作りかけ', '契約', '格付け', '貸し'][index]])),
+);
+const regionalPressure = { ...depthTwoPressure, ...depthThreePressure };
+export function pressureLabel(id?: string) { return id && regionalPressure[id] || '弔いの圧'; }
 export function funeralPressureBps(version: string, definitionId: string | undefined, opportunities: number) {
   const rules = funeralPressureRules;
-  if (!definitionId || (!rules.bosses.includes(definitionId) && !(depthTwoPressure[definitionId] && enabledDefinitionAreaIdsForVersion(version).has(definitionId.slice(4, -5)))) || !hasFuneralProcession(version)) return undefined;
+  if (!definitionId || (!rules.bosses.includes(definitionId) && !(regionalPressure[definitionId] && enabledDefinitionAreaIdsForVersion(version).has(definitionId.slice(4, -5)))) || !hasFuneralProcession(version)) return undefined;
   return Math.min(rules.maxStage, Math.floor(opportunities / rules.opportunitiesPerStage)) * rules.bonusBps;
 }
 export const hasNecromanceHeroSkillsLv17To20 = (version: string) =>
@@ -210,6 +215,11 @@ const foundationSnapshotForVersion = (version: string) => {
   const full = Foundation.snapshot(hasNecromanceHeroSkillsLv10To13(version), hasNecromanceHeroSkillsLv17To20(version), hasFuneralProcession(version));
   if (depthGrowthForVersion(version).some(g => g.depth === 2)) {
     const extra = Foundation.depthTwo();
+    if (depthGrowthForVersion(version).some(g => g.depth === 3)) {
+      const third = Foundation.depthThree();
+      extra.species.push(...third.species);
+      extra.abilities.push(...third.abilities);
+    }
     return { ...full, species: [...full.species, ...extra.species], abilities: [...full.abilities, ...extra.abilities] };
   }
   if (hasMonsterVarietyPhase1(version)) return full;
@@ -278,7 +288,7 @@ export class NecromanceExecutionRules {
         rulesDigest: sha256(canonicalJson({
           version,
           parentRulesDigest: parent.rulesDigest,
-          ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}) } : {}),
+          ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}), ...(edition.edition.depthGrowth.depth === 3 ? { depthThree: Foundation.depthThree(), depthThreePressure } : {}) } : {}),
           ...(edition.edition.openingShell ? { openingShell: edition.edition.openingShell } : {}),
           ...(edition.edition.breakWeakPoint ? { breakWeakPoint: edition.edition.breakWeakPoint } : {}),
           ...(edition.edition.bossBreakF ? { bossBreakF: edition.edition.bossBreakF } : {}),

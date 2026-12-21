@@ -799,7 +799,7 @@ export function verifyDefinitionRegionGrowthBudgets(
     const total = runTotals.reduce((sum, xp) => sum + xp, 0);
     const beforeLast = entrance + total - runTotals.at(-1)!;
     const last = entrance + total;
-    if (total !== skeleton.xpBudget || !(beforeLast < target && target <= last && last < next && last <= capXp)) {
+    if (total !== skeleton.xpBudget || !((beforeLast < target || (entrance === target && total === 0)) && target <= last && last < next && last <= capXp)) {
       throw new Error(`Invalid definition growth budget: ${skeleton.areaId} (total=${total}, budget=${skeleton.xpBudget}, beforeLast=${beforeLast}, last=${last}, target=${target}, next=${next})`);
     }
     return {

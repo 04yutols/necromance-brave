@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_TC01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "欠けた記録",
+  "areaId": "TRIAL_CORRIDOR_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-TRIAL_CORRIDOR_AREA_01-1.0.0",
+  "recommendedLevel": 69,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "trial_corridor_area_01_stop_03",
+  "tileId": "trial_corridor_area_01_request",
+  "tile": {
+    "label": "試練の門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "trial_corridor_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "trial_corridor_area_01_request_cache",
+  "treasureTile": {
+    "label": "欠けた記録",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "trial_corridor_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "試練の門の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "欠けた記録を回収した。"
+  },
+  "rewardXp": 408,
+  "brief": "欠けた記録を回収する。",
+  "objectiveText": "試練の門の裏手で欠けた記録を回収する。",
+  "completionText": "欠けた記録を回収した。"
+}

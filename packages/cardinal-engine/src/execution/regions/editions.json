@@ -951,6 +951,184 @@
         "campaign": "NB-CAMPAIGN-ENTRY-1.59.0",
         "equipment": "NB-EQUIPMENT-1.48.0"
       }
+    },
+    {
+      "regionId": "NR_ARTISAN_GRAVEYARD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.40.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.57.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.61.0",
+        "equipment": "NB-EQUIPMENT-1.50.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.56.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.60.0",
+        "equipment": "NB-EQUIPMENT-1.49.0"
+      },
+      "depthGrowth": {
+        "depth": 3,
+        "levelCap": 78,
+        "equipmentSet": "NRE_DEPTH_3",
+        "skills": [
+          {
+            "level": 59,
+            "abilityId": "NRA_FINISH_WEDGE"
+          },
+          {
+            "level": 61,
+            "abilityId": "NRA_ARTISAN_ORDER"
+          },
+          {
+            "level": 65,
+            "abilityId": "NRA_CONTRACT_WEDGE"
+          },
+          {
+            "level": 67,
+            "abilityId": "NRA_EMPLOYER_ORDER"
+          },
+          {
+            "level": 70,
+            "abilityId": "NRA_GRADE_WEDGE"
+          },
+          {
+            "level": 72,
+            "abilityId": "NRA_SUCCESSOR_ORDER"
+          },
+          {
+            "level": 75,
+            "abilityId": "NRA_DEBT_WEDGE"
+          },
+          {
+            "level": 77,
+            "abilityId": "NRA_ALL_JOBS_ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_ARTISAN_GRAVEYARD",
+      "areaIds": [
+        "ARTISAN_GRAVEYARD_AREA_01",
+        "ARTISAN_GRAVEYARD_AREA_02",
+        "ARTISAN_GRAVEYARD_AREA_03",
+        "ARTISAN_GRAVEYARD_AREA_04",
+        "ARTISAN_GRAVEYARD_AREA_05",
+        "ARTISAN_GRAVEYARD_AREA_06",
+        "ARTISAN_GRAVEYARD_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.41.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.58.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.62.0",
+        "equipment": "NB-EQUIPMENT-1.51.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.57.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.61.0",
+        "equipment": "NB-EQUIPMENT-1.50.0"
+      },
+      "questIds": [
+        "NBQ_AG01_SIDEPATH_1",
+        "NBQ_AG02_ELITE_HUNT_1",
+        "NBQ_AG03_SIDEPATH_1",
+        "NBQ_AG04_ELITE_HUNT_1",
+        "NBQ_AG05_SIDEPATH_1",
+        "NBQ_AG06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_MERCENARY_LODGE",
+      "areaIds": [
+        "MERCENARY_LODGE_AREA_01",
+        "MERCENARY_LODGE_AREA_02",
+        "MERCENARY_LODGE_AREA_03",
+        "MERCENARY_LODGE_AREA_04",
+        "MERCENARY_LODGE_AREA_05",
+        "MERCENARY_LODGE_AREA_06",
+        "MERCENARY_LODGE_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.42.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.59.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.63.0",
+        "equipment": "NB-EQUIPMENT-1.52.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.58.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.62.0",
+        "equipment": "NB-EQUIPMENT-1.51.0"
+      },
+      "questIds": [
+        "NBQ_ML01_SIDEPATH_1",
+        "NBQ_ML02_ELITE_HUNT_1",
+        "NBQ_ML03_SIDEPATH_1",
+        "NBQ_ML04_ELITE_HUNT_1",
+        "NBQ_ML05_SIDEPATH_1",
+        "NBQ_ML06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_TRIAL_CORRIDOR",
+      "areaIds": [
+        "TRIAL_CORRIDOR_AREA_01",
+        "TRIAL_CORRIDOR_AREA_02",
+        "TRIAL_CORRIDOR_AREA_03",
+        "TRIAL_CORRIDOR_AREA_04",
+        "TRIAL_CORRIDOR_AREA_05",
+        "TRIAL_CORRIDOR_AREA_06",
+        "TRIAL_CORRIDOR_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.43.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.60.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.64.0",
+        "equipment": "NB-EQUIPMENT-1.53.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.59.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.63.0",
+        "equipment": "NB-EQUIPMENT-1.52.0"
+      },
+      "questIds": [
+        "NBQ_TC01_SIDEPATH_1",
+        "NBQ_TC02_ELITE_HUNT_1",
+        "NBQ_TC03_SIDEPATH_1",
+        "NBQ_TC04_ELITE_HUNT_1",
+        "NBQ_TC05_SIDEPATH_1",
+        "NBQ_TC06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_DEMON_ALTAR",
+      "areaIds": [
+        "DEMON_ALTAR_AREA_01",
+        "DEMON_ALTAR_AREA_02",
+        "DEMON_ALTAR_AREA_03",
+        "DEMON_ALTAR_AREA_04",
+        "DEMON_ALTAR_AREA_05",
+        "DEMON_ALTAR_AREA_06",
+        "DEMON_ALTAR_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.44.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.61.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.65.0",
+        "equipment": "NB-EQUIPMENT-1.54.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.60.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.64.0",
+        "equipment": "NB-EQUIPMENT-1.53.0"
+      },
+      "questIds": [
+        "NBQ_DA01_SIDEPATH_1",
+        "NBQ_DA02_ELITE_HUNT_1",
+        "NBQ_DA03_SIDEPATH_1",
+        "NBQ_DA04_ELITE_HUNT_1",
+        "NBQ_DA05_SIDEPATH_1",
+        "NBQ_DA06_ELITE_HUNT_1"
+      ]
     }
   ]
 }

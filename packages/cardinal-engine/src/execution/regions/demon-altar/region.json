@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_DEMON_ALTAR",
+  "label": "魔神の祭壇",
+  "depth": 3,
+  "definitionVersion": "NB-REGION-DEMON_ALTAR-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_TRIAL_CORRIDOR"
+  },
+  "clearAreaId": "DEMON_ALTAR_AREA_07",
+  "levelBand": {
+    "entryLevel": 73,
+    "levelCap": 78
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "DEMON_ALTAR_AREA_01",
+      "label": "祭壇の門",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 73,
+      "targetLevel": 74,
+      "xpBudget": 7300,
+      "equipmentMaxPlusBonus": 9
+    },
+    {
+      "areaId": "DEMON_ALTAR_AREA_02",
+      "label": "借りの廊下",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "DEMON_ALTAR_AREA_01",
+      "entryLevel": 74,
+      "targetLevel": 75,
+      "xpBudget": 7400,
+      "equipmentMaxPlusBonus": 9
+    },
+    {
+      "areaId": "DEMON_ALTAR_AREA_03",
+      "label": "代償の蔵",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "DEMON_ALTAR_AREA_02",
+      "entryLevel": 75,
+      "targetLevel": 76,
+      "xpBudget": 7500,
+      "equipmentMaxPlusBonus": 9
+    },
+    {
+      "areaId": "DEMON_ALTAR_AREA_04",
+      "label": "返しきれなかった者の間",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "DEMON_ALTAR_AREA_03",
+      "entryLevel": 76,
+      "targetLevel": 77,
+      "xpBudget": 7600,
+      "equipmentMaxPlusBonus": 10
+    },
+    {
+      "areaId": "DEMON_ALTAR_AREA_05",
+      "label": "天秤の祭壇",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "DEMON_ALTAR_AREA_04",
+      "entryLevel": 77,
+      "targetLevel": 78,
+      "xpBudget": 7700,
+      "equipmentMaxPlusBonus": 10
+    },
+    {
+      "areaId": "DEMON_ALTAR_AREA_06",
+      "label": "祭具の書庫",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "DEMON_ALTAR_AREA_05",
+      "entryLevel": 78,
+      "targetLevel": 78,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 10
+    },
+    {
+      "areaId": "DEMON_ALTAR_AREA_07",
+      "label": "魔神の祭壇",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "DEMON_ALTAR_AREA_06",
+      "entryLevel": 78,
+      "targetLevel": 78,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 10
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "DEMON_ALTAR_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "DEMON_ALTAR_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "DEMON_ALTAR_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "DEMON_ALTAR_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "DEMON_ALTAR_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "DEMON_ALTAR_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "DEMON_ALTAR_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "DEMON_ALTAR_AREA_01",
+        "to": "DEMON_ALTAR_AREA_02"
+      },
+      {
+        "from": "DEMON_ALTAR_AREA_02",
+        "to": "DEMON_ALTAR_AREA_03"
+      },
+      {
+        "from": "DEMON_ALTAR_AREA_03",
+        "to": "DEMON_ALTAR_AREA_04"
+      },
+      {
+        "from": "DEMON_ALTAR_AREA_04",
+        "to": "DEMON_ALTAR_AREA_05"
+      },
+      {
+        "from": "DEMON_ALTAR_AREA_05",
+        "to": "DEMON_ALTAR_AREA_06"
+      },
+      {
+        "from": "DEMON_ALTAR_AREA_06",
+        "to": "DEMON_ALTAR_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "祭壇の奥で、継承者が待っている。"
+}

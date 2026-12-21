@@ -1,0 +1,440 @@
+{
+  "areaId": "TRIAL_CORRIDOR_AREA_05",
+  "label": "審査の間",
+  "depth": 3,
+  "boardVersion": "NB-AREA-BOARD-TRIAL_CORRIDOR_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "trial_corridor_area_05_entry",
+  "exitTileId": "trial_corridor_area_05_exit",
+  "bossTileId": "trial_corridor_area_05_boss",
+  "tiles": [
+    {
+      "id": "trial_corridor_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "trial_corridor_area_05_stop_04",
+        "trial_corridor_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "trial_corridor_area_05_stop_01",
+      "label": "記録の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "trial_corridor_area_05_stop_02",
+        "trial_corridor_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "審査の間に、審査の鐘が鳴り響く。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_02",
+      "label": "記録の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "trial_corridor_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_03",
+      "label": "記録の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "trial_corridor_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_04",
+      "label": "記録の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "trial_corridor_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "記録の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_05",
+      "label": "記録を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "trial_corridor_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_TC05_WISP"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "trial_corridor_area_05_stop_06",
+      "label": "記録の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "trial_corridor_area_05_stop_07",
+        "trial_corridor_area_05_stop_08",
+        "trial_corridor_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "記録のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_07",
+      "label": "記録を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "trial_corridor_area_05_stop_11",
+        "trial_corridor_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_TC05_WOLF"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_08",
+      "label": "記録を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "trial_corridor_area_05_stop_11",
+        "trial_corridor_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_TC05_SKELETON"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_09",
+      "label": "記録の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "trial_corridor_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_10",
+      "label": "記録の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "trial_corridor_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "記録のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_stop_11",
+      "label": "記録の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "trial_corridor_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「格を示せ」と聞こえた。"
+      },
+      "grantsClue": "TC05_ORDER"
+    },
+    {
+      "id": "trial_corridor_area_05_stop_12",
+      "label": "記録の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "trial_corridor_area_05_boss",
+        "trial_corridor_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "記録の数と、帳面の印が一つ合わない。"
+      },
+      "grantsClue": "TC05_ROSTER"
+    },
+    {
+      "id": "trial_corridor_area_05_stop_13",
+      "label": "記録の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "trial_corridor_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "審査を塞ぐ甲殻の足跡が残る。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_boss",
+      "label": "審査を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "trial_corridor_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_TRIAL_CORRIDOR_AREA_05_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "trial_corridor_area_05_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_TC05_WISP",
+      "label": "記録を守る怨霊",
+      "level": 72,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_TC05_WOLF",
+      "label": "記録を守る怨霊",
+      "level": 72,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_TC05_SKELETON",
+      "label": "記録を守る骸骨",
+      "level": 72,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_TRIAL_CORRIDOR_AREA_05_BOSS",
+      "label": "審査を塞ぐ甲殻",
+      "level": 73,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "格付けの一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_TRIAL_CORRIDOR_AREA_05_BOSS",
+    "name": "審査を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "格付けの一撃"
+    }
+  },
+  "texts": {
+    "description": "審査の間に、審査の鐘が鳴り響く。",
+    "bossCleared": "審査を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "trial_corridor_area_05_stop_01": "審査の間に、審査の鐘が鳴り響く。",
+      "trial_corridor_area_05_stop_02": "包みから物資を回収した。",
+      "trial_corridor_area_05_stop_03": "物陰で傷を手当てした。",
+      "trial_corridor_area_05_stop_04": "記録の数と、帳面の印が一つ合わない。",
+      "trial_corridor_area_05_stop_06": "記録のそばに誰かが座っていた跡がある。",
+      "trial_corridor_area_05_stop_09": "包みから物資を回収した。",
+      "trial_corridor_area_05_stop_10": "記録のそばに誰かが座っていた跡がある。",
+      "trial_corridor_area_05_stop_11": "奥から「格を示せ」と聞こえた。",
+      "trial_corridor_area_05_stop_12": "記録の数と、帳面の印が一つ合わない。",
+      "trial_corridor_area_05_stop_13": "審査を塞ぐ甲殻の足跡が残る。"
+    }
+  },
+  "growth": {
+    "routeId": "P3_TRIAL_CORRIDOR_AREA_05",
+    "rewards": {
+      "ENC_TC05_WISP": {
+        "kind": "ROUTE",
+        "first": 654,
+        "repeat": 654
+      },
+      "ENC_TC05_WOLF": {
+        "kind": "ROUTE",
+        "first": 654,
+        "repeat": 654
+      },
+      "ENC_TC05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 654,
+        "repeat": 654
+      },
+      "ENC_TRIAL_CORRIDOR_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 1314,
+        "repeat": 654
+      }
+    },
+    "runs": [
+      [
+        "ENC_TC05_WISP"
+      ],
+      [
+        "ENC_TC05_WISP",
+        "ENC_TC05_WOLF"
+      ],
+      [
+        "ENC_TC05_WISP",
+        "ENC_TC05_SKELETON"
+      ],
+      [
+        "ENC_TC05_WISP",
+        "ENC_TC05_WOLF"
+      ],
+      [
+        "ENC_TC05_WISP",
+        "ENC_TC05_SKELETON",
+        "ENC_TRIAL_CORRIDOR_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "TC05_ORDER": "記録の裏口",
+    "TC05_ROSTER": "記録の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "trial_corridor_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "trial_corridor_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

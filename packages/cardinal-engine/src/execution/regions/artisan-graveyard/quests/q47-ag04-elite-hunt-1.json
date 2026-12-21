@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_AG04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "倉の職人長",
+  "areaId": "ARTISAN_GRAVEYARD_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-ARTISAN_GRAVEYARD_AREA_04-1.0.0",
+  "recommendedLevel": 61,
+  "requires": {
+    "afterAreaClear": "ARTISAN_GRAVEYARD_AREA_03"
+  },
+  "entryFrom": "artisan_graveyard_area_04_stop_09",
+  "tileId": "artisan_graveyard_area_04_request",
+  "tile": {
+    "label": "未完成の倉の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "artisan_graveyard_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_AG04_QUEST_ELITE",
+    "label": "倉の職人長",
+    "level": 61,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 600,
+    "repeat": 0
+  },
+  "rewardXp": 360,
+  "brief": "倉の職人長を討伐する。",
+  "objectiveText": "未完成の倉の裏手で倉の職人長を討伐する。",
+  "completionText": "倉の職人長を討伐した。"
+}

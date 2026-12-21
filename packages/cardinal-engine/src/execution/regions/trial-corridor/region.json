@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_TRIAL_CORRIDOR",
+  "label": "試練の回廊",
+  "depth": 3,
+  "definitionVersion": "NB-REGION-TRIAL_CORRIDOR-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_MERCENARY_LODGE"
+  },
+  "clearAreaId": "TRIAL_CORRIDOR_AREA_07",
+  "levelBand": {
+    "entryLevel": 68,
+    "levelCap": 73
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "TRIAL_CORRIDOR_AREA_01",
+      "label": "試練の門",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 68,
+      "targetLevel": 69,
+      "xpBudget": 6800,
+      "equipmentMaxPlusBonus": 8
+    },
+    {
+      "areaId": "TRIAL_CORRIDOR_AREA_02",
+      "label": "記録の回廊",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "TRIAL_CORRIDOR_AREA_01",
+      "entryLevel": 69,
+      "targetLevel": 70,
+      "xpBudget": 6900,
+      "equipmentMaxPlusBonus": 8
+    },
+    {
+      "areaId": "TRIAL_CORRIDOR_AREA_03",
+      "label": "失敗作の間",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "TRIAL_CORRIDOR_AREA_02",
+      "entryLevel": 70,
+      "targetLevel": 71,
+      "xpBudget": 7000,
+      "equipmentMaxPlusBonus": 8
+    },
+    {
+      "areaId": "TRIAL_CORRIDOR_AREA_04",
+      "label": "落第者の控え室",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "TRIAL_CORRIDOR_AREA_03",
+      "entryLevel": 71,
+      "targetLevel": 72,
+      "xpBudget": 7100,
+      "equipmentMaxPlusBonus": 9
+    },
+    {
+      "areaId": "TRIAL_CORRIDOR_AREA_05",
+      "label": "審査の間",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "TRIAL_CORRIDOR_AREA_04",
+      "entryLevel": 72,
+      "targetLevel": 73,
+      "xpBudget": 7200,
+      "equipmentMaxPlusBonus": 9
+    },
+    {
+      "areaId": "TRIAL_CORRIDOR_AREA_06",
+      "label": "記録庫",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "TRIAL_CORRIDOR_AREA_05",
+      "entryLevel": 73,
+      "targetLevel": 73,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 9
+    },
+    {
+      "areaId": "TRIAL_CORRIDOR_AREA_07",
+      "label": "すべての試練の間",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "TRIAL_CORRIDOR_AREA_06",
+      "entryLevel": 73,
+      "targetLevel": 73,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 9
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "TRIAL_CORRIDOR_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "TRIAL_CORRIDOR_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "TRIAL_CORRIDOR_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "TRIAL_CORRIDOR_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "TRIAL_CORRIDOR_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "TRIAL_CORRIDOR_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "TRIAL_CORRIDOR_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "TRIAL_CORRIDOR_AREA_01",
+        "to": "TRIAL_CORRIDOR_AREA_02"
+      },
+      {
+        "from": "TRIAL_CORRIDOR_AREA_02",
+        "to": "TRIAL_CORRIDOR_AREA_03"
+      },
+      {
+        "from": "TRIAL_CORRIDOR_AREA_03",
+        "to": "TRIAL_CORRIDOR_AREA_04"
+      },
+      {
+        "from": "TRIAL_CORRIDOR_AREA_04",
+        "to": "TRIAL_CORRIDOR_AREA_05"
+      },
+      {
+        "from": "TRIAL_CORRIDOR_AREA_05",
+        "to": "TRIAL_CORRIDOR_AREA_06"
+      },
+      {
+        "from": "TRIAL_CORRIDOR_AREA_06",
+        "to": "TRIAL_CORRIDOR_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "回廊の先に、祭壇の灯が揺れている。"
+}

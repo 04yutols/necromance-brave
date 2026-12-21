@@ -1,4 +1,4 @@
-import { NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION, getRegisteredRegions, isRegisteredDefinitionBossEncounterId } from '@necromance/cardinal-engine';
+import { hasNecromanceBossBreakF, getRegisteredRegions, isRegisteredDefinitionBossEncounterId } from '@necromance/cardinal-engine';
 import type { NecromanceStats18 } from '@necromance/cardinal-engine';
 
 export const necromanceJobIds = ['WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER', 'TIME_WARDEN', 'SANCTUARY', 'SOUL_MASTER', 'RIFT_KNIGHT', 'GHOST_GENERAL', 'OATH_HERO'] as const;
@@ -70,7 +70,7 @@ function buildJobEdition(): JobEdition {
 }
 const depth3Edition = buildJobEdition();
 export const necromanceJobEdition = (version: string) =>
-  version === NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION ? depth3Edition : undefined;
+  version.startsWith("NB-SUPPLY-CONTACT-") && hasNecromanceBossBreakF(version) ? depth3Edition : undefined;
 
 export function jobStars(state: JobProgression, id: NecromanceJobId): number {
   return jobThresholds[necromanceJobs[id].tier].filter(n => (state.points[id] ?? 0) >= n).length;

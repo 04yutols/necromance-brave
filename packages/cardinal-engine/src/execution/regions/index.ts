@@ -1,3 +1,59 @@
+import regionCli_demon_altar_0 from './demon-altar/region.json' with { type: 'json' };
+import regionCli_demon_altar_1 from './demon-altar/areas/01.json' with { type: 'json' };
+import regionCli_demon_altar_2 from './demon-altar/areas/02.json' with { type: 'json' };
+import regionCli_demon_altar_3 from './demon-altar/areas/03.json' with { type: 'json' };
+import regionCli_demon_altar_4 from './demon-altar/areas/04.json' with { type: 'json' };
+import regionCli_demon_altar_5 from './demon-altar/areas/05.json' with { type: 'json' };
+import regionCli_demon_altar_6 from './demon-altar/areas/06.json' with { type: 'json' };
+import regionCli_demon_altar_7 from './demon-altar/areas/07.json' with { type: 'json' };
+import regionCli_demon_altar_8 from './demon-altar/quests/q62-da01-sidepath-1.json' with { type: 'json' };
+import regionCli_demon_altar_9 from './demon-altar/quests/q63-da02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_demon_altar_10 from './demon-altar/quests/q64-da03-sidepath-1.json' with { type: 'json' };
+import regionCli_demon_altar_11 from './demon-altar/quests/q65-da04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_demon_altar_12 from './demon-altar/quests/q66-da05-sidepath-1.json' with { type: 'json' };
+import regionCli_demon_altar_13 from './demon-altar/quests/q67-da06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_trial_corridor_0 from './trial-corridor/region.json' with { type: 'json' };
+import regionCli_trial_corridor_1 from './trial-corridor/areas/01.json' with { type: 'json' };
+import regionCli_trial_corridor_2 from './trial-corridor/areas/02.json' with { type: 'json' };
+import regionCli_trial_corridor_3 from './trial-corridor/areas/03.json' with { type: 'json' };
+import regionCli_trial_corridor_4 from './trial-corridor/areas/04.json' with { type: 'json' };
+import regionCli_trial_corridor_5 from './trial-corridor/areas/05.json' with { type: 'json' };
+import regionCli_trial_corridor_6 from './trial-corridor/areas/06.json' with { type: 'json' };
+import regionCli_trial_corridor_7 from './trial-corridor/areas/07.json' with { type: 'json' };
+import regionCli_trial_corridor_8 from './trial-corridor/quests/q56-tc01-sidepath-1.json' with { type: 'json' };
+import regionCli_trial_corridor_9 from './trial-corridor/quests/q57-tc02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_trial_corridor_10 from './trial-corridor/quests/q58-tc03-sidepath-1.json' with { type: 'json' };
+import regionCli_trial_corridor_11 from './trial-corridor/quests/q59-tc04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_trial_corridor_12 from './trial-corridor/quests/q60-tc05-sidepath-1.json' with { type: 'json' };
+import regionCli_trial_corridor_13 from './trial-corridor/quests/q61-tc06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_mercenary_lodge_0 from './mercenary-lodge/region.json' with { type: 'json' };
+import regionCli_mercenary_lodge_1 from './mercenary-lodge/areas/01.json' with { type: 'json' };
+import regionCli_mercenary_lodge_2 from './mercenary-lodge/areas/02.json' with { type: 'json' };
+import regionCli_mercenary_lodge_3 from './mercenary-lodge/areas/03.json' with { type: 'json' };
+import regionCli_mercenary_lodge_4 from './mercenary-lodge/areas/04.json' with { type: 'json' };
+import regionCli_mercenary_lodge_5 from './mercenary-lodge/areas/05.json' with { type: 'json' };
+import regionCli_mercenary_lodge_6 from './mercenary-lodge/areas/06.json' with { type: 'json' };
+import regionCli_mercenary_lodge_7 from './mercenary-lodge/areas/07.json' with { type: 'json' };
+import regionCli_mercenary_lodge_8 from './mercenary-lodge/quests/q50-ml01-sidepath-1.json' with { type: 'json' };
+import regionCli_mercenary_lodge_9 from './mercenary-lodge/quests/q51-ml02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_mercenary_lodge_10 from './mercenary-lodge/quests/q52-ml03-sidepath-1.json' with { type: 'json' };
+import regionCli_mercenary_lodge_11 from './mercenary-lodge/quests/q53-ml04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_mercenary_lodge_12 from './mercenary-lodge/quests/q54-ml05-sidepath-1.json' with { type: 'json' };
+import regionCli_mercenary_lodge_13 from './mercenary-lodge/quests/q55-ml06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_artisan_graveyard_0 from './artisan-graveyard/region.json' with { type: 'json' };
+import regionCli_artisan_graveyard_1 from './artisan-graveyard/areas/01.json' with { type: 'json' };
+import regionCli_artisan_graveyard_2 from './artisan-graveyard/areas/02.json' with { type: 'json' };
+import regionCli_artisan_graveyard_3 from './artisan-graveyard/areas/03.json' with { type: 'json' };
+import regionCli_artisan_graveyard_4 from './artisan-graveyard/areas/04.json' with { type: 'json' };
+import regionCli_artisan_graveyard_5 from './artisan-graveyard/areas/05.json' with { type: 'json' };
+import regionCli_artisan_graveyard_6 from './artisan-graveyard/areas/06.json' with { type: 'json' };
+import regionCli_artisan_graveyard_7 from './artisan-graveyard/areas/07.json' with { type: 'json' };
+import regionCli_artisan_graveyard_8 from './artisan-graveyard/quests/q44-ag01-sidepath-1.json' with { type: 'json' };
+import regionCli_artisan_graveyard_9 from './artisan-graveyard/quests/q45-ag02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_artisan_graveyard_10 from './artisan-graveyard/quests/q46-ag03-sidepath-1.json' with { type: 'json' };
+import regionCli_artisan_graveyard_11 from './artisan-graveyard/quests/q47-ag04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_artisan_graveyard_12 from './artisan-graveyard/quests/q48-ag05-sidepath-1.json' with { type: 'json' };
+import regionCli_artisan_graveyard_13 from './artisan-graveyard/quests/q49-ag06-elite-hunt-1.json' with { type: 'json' };
 import regionCli_bottom_court_0 from './bottom-court/region.json' with { type: 'json' };
 import regionCli_bottom_court_1 from './bottom-court/areas/01.json' with { type: 'json' };
 import regionCli_bottom_court_2 from './bottom-court/areas/02.json' with { type: 'json' };
@@ -840,6 +896,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_demon_altar_0.regionId]: buildRegisteredRegionEntry(regionCli_demon_altar_0, [regionCli_demon_altar_1, regionCli_demon_altar_2, regionCli_demon_altar_3, regionCli_demon_altar_4, regionCli_demon_altar_5, regionCli_demon_altar_6, regionCli_demon_altar_7], [regionCli_demon_altar_8, regionCli_demon_altar_9, regionCli_demon_altar_10, regionCli_demon_altar_11, regionCli_demon_altar_12, regionCli_demon_altar_13]),
+  [regionCli_trial_corridor_0.regionId]: buildRegisteredRegionEntry(regionCli_trial_corridor_0, [regionCli_trial_corridor_1, regionCli_trial_corridor_2, regionCli_trial_corridor_3, regionCli_trial_corridor_4, regionCli_trial_corridor_5, regionCli_trial_corridor_6, regionCli_trial_corridor_7], [regionCli_trial_corridor_8, regionCli_trial_corridor_9, regionCli_trial_corridor_10, regionCli_trial_corridor_11, regionCli_trial_corridor_12, regionCli_trial_corridor_13]),
+  [regionCli_mercenary_lodge_0.regionId]: buildRegisteredRegionEntry(regionCli_mercenary_lodge_0, [regionCli_mercenary_lodge_1, regionCli_mercenary_lodge_2, regionCli_mercenary_lodge_3, regionCli_mercenary_lodge_4, regionCli_mercenary_lodge_5, regionCli_mercenary_lodge_6, regionCli_mercenary_lodge_7], [regionCli_mercenary_lodge_8, regionCli_mercenary_lodge_9, regionCli_mercenary_lodge_10, regionCli_mercenary_lodge_11, regionCli_mercenary_lodge_12, regionCli_mercenary_lodge_13]),
+  [regionCli_artisan_graveyard_0.regionId]: buildRegisteredRegionEntry(regionCli_artisan_graveyard_0, [regionCli_artisan_graveyard_1, regionCli_artisan_graveyard_2, regionCli_artisan_graveyard_3, regionCli_artisan_graveyard_4, regionCli_artisan_graveyard_5, regionCli_artisan_graveyard_6, regionCli_artisan_graveyard_7], [regionCli_artisan_graveyard_8, regionCli_artisan_graveyard_9, regionCli_artisan_graveyard_10, regionCli_artisan_graveyard_11, regionCli_artisan_graveyard_12, regionCli_artisan_graveyard_13]),
   [regionCli_bottom_court_0.regionId]: buildRegisteredRegionEntry(regionCli_bottom_court_0, [regionCli_bottom_court_1, regionCli_bottom_court_2, regionCli_bottom_court_3, regionCli_bottom_court_4, regionCli_bottom_court_5, regionCli_bottom_court_6, regionCli_bottom_court_7], [regionCli_bottom_court_8, regionCli_bottom_court_9, regionCli_bottom_court_10, regionCli_bottom_court_11, regionCli_bottom_court_12, regionCli_bottom_court_13]),
   [regionCli_inverted_cemetery_0.regionId]: buildRegisteredRegionEntry(regionCli_inverted_cemetery_0, [regionCli_inverted_cemetery_1, regionCli_inverted_cemetery_2, regionCli_inverted_cemetery_3, regionCli_inverted_cemetery_4, regionCli_inverted_cemetery_5, regionCli_inverted_cemetery_6, regionCli_inverted_cemetery_7], [regionCli_inverted_cemetery_8, regionCli_inverted_cemetery_9, regionCli_inverted_cemetery_10, regionCli_inverted_cemetery_11, regionCli_inverted_cemetery_12, regionCli_inverted_cemetery_13]),
   [regionCli_name_market_inn_0.regionId]: buildRegisteredRegionEntry(regionCli_name_market_inn_0, [regionCli_name_market_inn_1, regionCli_name_market_inn_2, regionCli_name_market_inn_3, regionCli_name_market_inn_4, regionCli_name_market_inn_5, regionCli_name_market_inn_6, regionCli_name_market_inn_7], [regionCli_name_market_inn_8, regionCli_name_market_inn_9, regionCli_name_market_inn_10, regionCli_name_market_inn_11, regionCli_name_market_inn_12, regionCli_name_market_inn_13]),

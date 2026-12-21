@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/region.json": "32d2a8d20d04a25c210c029a467ad275adb05d730e04d055bd64776552fc1d27",
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/areas/01.draft": "c27b2e4934032f35705b608db9f9e19246add294c95dd85f40a9a58be8050bd6",
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/areas/02.draft": "9c2b1783af105c8bc25013f3a7140a29748e6aed4f8805c8f772e60d04a17757",
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/areas/03.draft": "f9028a5b3440ccc361bc4231c3ad25151ebf037a824ddac2bf7ed32abce723bc",
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/areas/04.draft": "8efbace1492059b283ca0a6a44566bf77815aeb7f91940987ef5c0d888f5b46a",
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/areas/05.draft": "fdb68e1e0c5584f4cef1691c52ce7d82d92a3221abffd91183df6af80454a1e1",
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/areas/06.draft": "b9b9ff287d435910ae2e1af575f7c1fa06144e3d8f7f3090140c8a7212482fe8",
+  "packages/cardinal-engine/src/execution/regions/mercenary-lodge/areas/07.draft": "af6a89a09f86439c9816af6a9a3eb6e2219c33e76db2ecb12a752143649eca38"
+}

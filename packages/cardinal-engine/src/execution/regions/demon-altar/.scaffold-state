@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/demon-altar/region.json": "51c01720f2f77aee95cf1c8622312d8f1ad65f01e5307562739097f0601cbdf3",
+  "packages/cardinal-engine/src/execution/regions/demon-altar/areas/01.draft": "ac7258ed3c310598f495ba249e70e5b3710f9d22f14acf8c58672275b7835224",
+  "packages/cardinal-engine/src/execution/regions/demon-altar/areas/02.draft": "dc7286bd08f686e3721072908f6527d3dc0a505de73e59eceb1b07f53b9c7662",
+  "packages/cardinal-engine/src/execution/regions/demon-altar/areas/03.draft": "333a6fd9c490e2abec2355b3cef0b5bce9e5259264b101a2d58a8cb31207aeaf",
+  "packages/cardinal-engine/src/execution/regions/demon-altar/areas/04.draft": "365283cc54837bb34d3aa7b941d277e722e505b00b1b75bb3bd03ee87ac0d56c",
+  "packages/cardinal-engine/src/execution/regions/demon-altar/areas/05.draft": "eb393cdad13a76243cac47e74c2c515e5d79baf44cb6226248d27df53155874f",
+  "packages/cardinal-engine/src/execution/regions/demon-altar/areas/06.draft": "1c9e3843c3d70b476c92f0004246e36bcf8ccdb5a20e2ad8b5a537b50c7be1f0",
+  "packages/cardinal-engine/src/execution/regions/demon-altar/areas/07.draft": "99c5d4967601a3149c0e38aeefa31ee5baca179f1eea19bbfd0c1e7b0133d213"
+}

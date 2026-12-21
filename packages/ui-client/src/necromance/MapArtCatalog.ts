@@ -138,6 +138,14 @@ const depthUiOverlays: Readonly<Partial<Record<number, DepthUiOverlay>>> = {
       road: mapLayerArt('roadTerritory'),
     },
   },
+  3: {
+    paths: [
+      { to: 'NR_ARTISAN_GRAVEYARD', url: basin.route, x: .42, y: .12, width: .14, height: .25, angle: 36 },
+      { to: 'NR_MERCENARY_LODGE', url: basin.route, x: .53, y: .34, width: .13, height: .45, angle: -58, faint: true },
+      { to: 'NR_TRIAL_CORRIDOR', url: basin.route, x: .5, y: .57, width: .13, height: .49, angle: 64, faint: true },
+      { to: 'NR_DEMON_ALTAR', url: basin.route, x: .5, y: .77, width: .13, height: .48, angle: -68, faint: true },
+    ],
+  },
   2: {
     previews: {
       [town]: {

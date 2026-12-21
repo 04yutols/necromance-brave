@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DA01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "落とした供物",
+  "areaId": "DEMON_ALTAR_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_ALTAR_AREA_01-1.0.0",
+  "recommendedLevel": 74,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "demon_altar_area_01_stop_03",
+  "tileId": "demon_altar_area_01_request",
+  "tile": {
+    "label": "祭壇の門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "demon_altar_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "demon_altar_area_01_request_cache",
+  "treasureTile": {
+    "label": "落とした供物",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "demon_altar_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "祭壇の門の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "落とした供物を回収した。"
+  },
+  "rewardXp": 438,
+  "brief": "落とした供物を回収する。",
+  "objectiveText": "祭壇の門の裏手で落とした供物を回収する。",
+  "completionText": "落とした供物を回収した。"
+}

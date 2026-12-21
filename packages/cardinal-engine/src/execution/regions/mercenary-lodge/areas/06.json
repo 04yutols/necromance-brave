@@ -1,0 +1,474 @@
+{
+  "areaId": "MERCENARY_LODGE_AREA_06",
+  "label": "馬小屋の跡",
+  "depth": 3,
+  "boardVersion": "NB-AREA-BOARD-MERCENARY_LODGE_AREA_06-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "mercenary_lodge_area_06_entry",
+  "exitTileId": "mercenary_lodge_area_06_exit",
+  "bossTileId": "mercenary_lodge_area_06_boss",
+  "tiles": [
+    {
+      "id": "mercenary_lodge_area_06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "mercenary_lodge_area_06_stop_01",
+        "mercenary_lodge_area_06_stop_04"
+      ]
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_01",
+      "label": "契約書の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 31,
+      "next": [
+        "mercenary_lodge_area_06_stop_02",
+        "mercenary_lodge_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "馬小屋の跡に、破れた契約書が散っている。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_02",
+      "label": "契約書の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 24,
+      "next": [
+        "mercenary_lodge_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_03",
+      "label": "契約書の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 26,
+      "next": [
+        "mercenary_lodge_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_04",
+      "label": "契約書の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 51,
+      "next": [
+        "mercenary_lodge_area_06_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "契約書の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_05",
+      "label": "契約書を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 51,
+      "next": [
+        "mercenary_lodge_area_06_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ML06_SHELL"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_06",
+      "label": "契約書の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 51,
+      "next": [
+        "mercenary_lodge_area_06_stop_07",
+        "mercenary_lodge_area_06_stop_08",
+        "mercenary_lodge_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "契約書のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_07",
+      "label": "契約書を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 36,
+      "next": [
+        "mercenary_lodge_area_06_stop_13",
+        "mercenary_lodge_area_06_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ML06_ARMOR"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_08",
+      "label": "契約書を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 67,
+      "next": [
+        "mercenary_lodge_area_06_stop_13",
+        "mercenary_lodge_area_06_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ML06_WISP"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_09",
+      "label": "契約書の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 29,
+      "next": [
+        "mercenary_lodge_area_06_stop_10"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_10",
+      "label": "契約書の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 29,
+      "next": [
+        "mercenary_lodge_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_11",
+      "label": "契約書の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 76,
+      "next": [
+        "mercenary_lodge_area_06_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_12",
+      "label": "契約書の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 76,
+      "next": [
+        "mercenary_lodge_area_06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_13",
+      "label": "契約書の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 51,
+      "next": [
+        "mercenary_lodge_area_06_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "馬の名を喰う魔狼の足跡が残る。"
+      },
+      "grantsClue": "ML06_ROLL"
+    },
+    {
+      "id": "mercenary_lodge_area_06_stop_14",
+      "label": "契約書の路地",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 51,
+      "next": [
+        "mercenary_lodge_area_06_boss",
+        "mercenary_lodge_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "契約書のそばに誰かが座っていた跡がある。"
+      },
+      "grantsClue": "ML06_HINGE"
+    },
+    {
+      "id": "mercenary_lodge_area_06_boss",
+      "label": "馬の名を喰う魔狼",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 28,
+      "x": 52,
+      "next": [
+        "mercenary_lodge_area_06_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_MERCENARY_LODGE_AREA_06_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_06_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 32,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_ML06_SHELL",
+      "label": "契約書を守る甲殻",
+      "level": 68,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_ML06_ARMOR",
+      "label": "契約書を守る鎧",
+      "level": 68,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_ML06_WISP",
+      "label": "契約書を守る怨霊",
+      "level": 68,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_MERCENARY_LODGE_AREA_06_BOSS",
+      "label": "馬の名を喰う魔狼",
+      "level": 68,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "契約の一撃",
+        "hpBps": 745000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_MERCENARY_LODGE_AREA_06_BOSS",
+    "name": "馬の名を喰う魔狼",
+    "speciesId": "NRS_WOLF",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "契約の一撃"
+    }
+  },
+  "texts": {
+    "description": "馬小屋の跡に、破れた契約書が散っている。",
+    "bossCleared": "馬の名を喰う魔狼が退き、道が開いた。",
+    "tileEvents": {
+      "mercenary_lodge_area_06_stop_01": "馬小屋の跡に、破れた契約書が散っている。",
+      "mercenary_lodge_area_06_stop_02": "包みから物資を回収した。",
+      "mercenary_lodge_area_06_stop_03": "物陰で傷を手当てした。",
+      "mercenary_lodge_area_06_stop_04": "契約書の数と、帳面の印が一つ合わない。",
+      "mercenary_lodge_area_06_stop_06": "契約書のそばに誰かが座っていた跡がある。",
+      "mercenary_lodge_area_06_stop_09": "包みから物資を回収した。",
+      "mercenary_lodge_area_06_stop_10": "物陰で傷を手当てした。",
+      "mercenary_lodge_area_06_stop_11": "包みから物資を回収した。",
+      "mercenary_lodge_area_06_stop_12": "包みから物資を回収した。",
+      "mercenary_lodge_area_06_stop_13": "馬の名を喰う魔狼の足跡が残る。",
+      "mercenary_lodge_area_06_stop_14": "契約書のそばに誰かが座っていた跡がある。"
+    }
+  },
+  "growth": {
+    "routeId": "P3_MERCENARY_LODGE_AREA_06",
+    "rewards": {
+      "ENC_ML06_SHELL": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_ML06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_ML06_WISP": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_MERCENARY_LODGE_AREA_06_BOSS": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      }
+    },
+    "runs": [
+      [
+        "ENC_ML06_SHELL"
+      ],
+      [
+        "ENC_ML06_SHELL",
+        "ENC_ML06_ARMOR"
+      ],
+      [
+        "ENC_ML06_SHELL",
+        "ENC_ML06_WISP"
+      ],
+      [
+        "ENC_ML06_SHELL",
+        "ENC_ML06_ARMOR"
+      ],
+      [
+        "ENC_ML06_SHELL",
+        "ENC_ML06_WISP",
+        "ENC_MERCENARY_LODGE_AREA_06_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "ML06_ROLL": "契約書の階段",
+    "ML06_HINGE": "契約書の路地"
+  },
+  "supplies": [
+    {
+      "tileId": "mercenary_lodge_area_06_stop_02",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "mercenary_lodge_area_06_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "mercenary_lodge_area_06_stop_11",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "mercenary_lodge_area_06_stop_12",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

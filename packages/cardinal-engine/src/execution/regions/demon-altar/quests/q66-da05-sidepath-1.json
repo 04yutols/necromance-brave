@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DA05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "傾いた天秤",
+  "areaId": "DEMON_ALTAR_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_ALTAR_AREA_05-1.0.0",
+  "recommendedLevel": 78,
+  "requires": {
+    "afterAreaClear": "DEMON_ALTAR_AREA_04"
+  },
+  "entryFrom": "demon_altar_area_05_stop_03",
+  "tileId": "demon_altar_area_05_request",
+  "tile": {
+    "label": "天秤の祭壇の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "demon_altar_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "demon_altar_area_05_request_cache",
+  "treasureTile": {
+    "label": "傾いた天秤",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "demon_altar_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "天秤の祭壇の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "傾いた天秤を回収した。"
+  },
+  "rewardXp": 462,
+  "brief": "傾いた天秤を回収する。",
+  "objectiveText": "天秤の祭壇の裏手で傾いた天秤を回収する。",
+  "completionText": "傾いた天秤を回収した。"
+}

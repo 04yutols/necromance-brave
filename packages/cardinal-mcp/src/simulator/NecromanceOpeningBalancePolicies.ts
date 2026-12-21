@@ -107,7 +107,7 @@ export function openingBalancePolicy(policy: CombatPolicy, candidate?: OpeningBa
 
     if (policy === 'reactive' && intent && !intent.broken && intent.resolveAt >= battle.count) {
       if (bossBreak) {
-        const bind = ['NRA_VERDICT_WEDGE', 'NRA_GRAVE_WEDGE', 'NRA_NAME_WEDGE', 'NRA_ECHO_WEDGE', 'NRA_EMBER_WEDGE', 'NRA_FOUNDRY_WEDGE'].find(id => equipped.includes(id)) ?? 'NRA_BIND';
+        const bind = ['NRA_DEBT_WEDGE', 'NRA_GRADE_WEDGE', 'NRA_CONTRACT_WEDGE', 'NRA_FINISH_WEDGE', 'NRA_VERDICT_WEDGE', 'NRA_GRAVE_WEDGE', 'NRA_NAME_WEDGE', 'NRA_ECHO_WEDGE', 'NRA_EMBER_WEDGE', 'NRA_FOUNDRY_WEDGE'].find(id => equipped.includes(id)) ?? 'NRA_BIND';
         const guard = bestGuard;
         if (battle.count >= control.interruptImmuneUntil && legal(bind)) {
           return act(bind);

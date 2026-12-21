@@ -1,0 +1,405 @@
+{
+  "areaId": "ARTISAN_GRAVEYARD_AREA_01",
+  "label": "工房の門前",
+  "depth": 3,
+  "boardVersion": "NB-AREA-BOARD-ARTISAN_GRAVEYARD_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "artisan_graveyard_area_01_entry",
+  "exitTileId": "artisan_graveyard_area_01_exit",
+  "bossTileId": "artisan_graveyard_area_01_boss",
+  "tiles": [
+    {
+      "id": "artisan_graveyard_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "artisan_graveyard_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_01",
+      "label": "鋳型の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "artisan_graveyard_area_01_stop_02",
+        "artisan_graveyard_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "工房の門前に、鎚の音が響いている。"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_02",
+      "label": "鋳型の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "artisan_graveyard_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "鋳型のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_03",
+      "label": "鋳型の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "artisan_graveyard_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_04",
+      "label": "鋳型を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "artisan_graveyard_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_AG01_WOLF"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_05",
+      "label": "鋳型の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "artisan_graveyard_area_01_stop_06",
+        "artisan_graveyard_area_01_stop_09"
+      ],
+      "grantsClue": "AG01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "作りかけを数える門番の足跡が残る。"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_06",
+      "label": "鋳型の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "artisan_graveyard_area_01_stop_07",
+        "artisan_graveyard_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_07",
+      "label": "鋳型の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "artisan_graveyard_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_08",
+      "label": "鋳型を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "artisan_graveyard_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_AG01_SKELETON"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_09",
+      "label": "鋳型を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "artisan_graveyard_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_AG01_ARMOR"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_10",
+      "label": "鋳型の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "artisan_graveyard_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "鋳型のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_stop_11",
+      "label": "鋳型の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "artisan_graveyard_area_01_boss",
+        "artisan_graveyard_area_01_exit"
+      ],
+      "grantsClue": "AG01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「仕上げろ」と聞こえた。"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_boss",
+      "label": "作りかけを数える門番",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "artisan_graveyard_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ARTISAN_GRAVEYARD_AREA_01_BOSS"
+      }
+    },
+    {
+      "id": "artisan_graveyard_area_01_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_AG01_WOLF",
+      "label": "鋳型を守る魔狼",
+      "level": 57,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_AG01_SKELETON",
+      "label": "鋳型を守る骸骨",
+      "level": 57,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_AG01_ARMOR",
+      "label": "鋳型を守る鎧",
+      "level": 57,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_ARTISAN_GRAVEYARD_AREA_01_BOSS",
+      "label": "作りかけを数える門番",
+      "level": 58,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "作りかけの一撃",
+        "hpBps": 497000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_ARTISAN_GRAVEYARD_AREA_01_BOSS",
+    "name": "作りかけを数える門番",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "作りかけの一撃"
+    }
+  },
+  "texts": {
+    "description": "工房の門前に、鎚の音が響いている。",
+    "bossCleared": "作りかけを数える門番が退き、道が開いた。",
+    "tileEvents": {
+      "artisan_graveyard_area_01_stop_01": "工房の門前に、鎚の音が響いている。",
+      "artisan_graveyard_area_01_stop_02": "鋳型のそばに誰かが座っていた跡がある。",
+      "artisan_graveyard_area_01_stop_03": "包みから物資を回収した。",
+      "artisan_graveyard_area_01_stop_05": "作りかけを数える門番の足跡が残る。",
+      "artisan_graveyard_area_01_stop_06": "包みから物資を回収した。",
+      "artisan_graveyard_area_01_stop_07": "物陰で傷を手当てした。",
+      "artisan_graveyard_area_01_stop_10": "鋳型のそばに誰かが座っていた跡がある。",
+      "artisan_graveyard_area_01_stop_11": "奥から「仕上げろ」と聞こえた。"
+    }
+  },
+  "growth": {
+    "routeId": "P3_ARTISAN_GRAVEYARD_AREA_01",
+    "rewards": {
+      "ENC_AG01_WOLF": {
+        "kind": "ROUTE",
+        "first": 518,
+        "repeat": 518
+      },
+      "ENC_AG01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 518,
+        "repeat": 518
+      },
+      "ENC_AG01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 518,
+        "repeat": 518
+      },
+      "ENC_ARTISAN_GRAVEYARD_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 1038,
+        "repeat": 518
+      }
+    },
+    "runs": [
+      [
+        "ENC_AG01_WOLF"
+      ],
+      [
+        "ENC_AG01_WOLF",
+        "ENC_AG01_SKELETON"
+      ],
+      [
+        "ENC_AG01_WOLF",
+        "ENC_AG01_ARMOR"
+      ],
+      [
+        "ENC_AG01_WOLF",
+        "ENC_AG01_SKELETON"
+      ],
+      [
+        "ENC_AG01_WOLF",
+        "ENC_AG01_SKELETON",
+        "ENC_ARTISAN_GRAVEYARD_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "AG01_BANNER_ORDER": "鋳型の跡",
+    "AG01_GATE_SIGIL": "鋳型の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "artisan_graveyard_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "artisan_graveyard_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

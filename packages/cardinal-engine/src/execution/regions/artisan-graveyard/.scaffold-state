@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/region.json": "6a1eafe7c0d78c1ca82c17a33f209410b15faf0e3f66f499829c7a4453a06c30",
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/areas/01.draft": "d6c03ba1339a70b63dde86c8584027a92ce39fbf273397bf03ebeab278233de7",
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/areas/02.draft": "290e856371bfde077f1cb029ecf844bf5ef5c7225b60743cfc45a0d73fe9382d",
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/areas/03.draft": "de78188211dd84c51e66f78db25eac02bcddd21d2c4211374b944a882dab5781",
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/areas/04.draft": "29275c8c0f5c8ff484c6e611f6a6dfe9126e9392563e9fffdfbdf3f6ed9281f2",
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/areas/05.draft": "c46edfdb819fbc3d181d17f67af202d2bc791515e5def72c1f3a6d621990c97a",
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/areas/06.draft": "babdd76b704b2d721c3a2ccff89fee33a54b9360fd70c31a7c03a14cc785e49c",
+  "packages/cardinal-engine/src/execution/regions/artisan-graveyard/areas/07.draft": "2cfc0619814dbc66361dce2dfc0e9754d013e20da4380526df279494c3c089b0"
+}

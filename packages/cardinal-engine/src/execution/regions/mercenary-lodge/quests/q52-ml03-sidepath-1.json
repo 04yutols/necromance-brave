@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_ML03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "腐った兵糧",
+  "areaId": "MERCENARY_LODGE_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-MERCENARY_LODGE_AREA_03-1.0.0",
+  "recommendedLevel": 66,
+  "requires": {
+    "afterAreaClear": "MERCENARY_LODGE_AREA_02"
+  },
+  "entryFrom": "mercenary_lodge_area_03_stop_03",
+  "tileId": "mercenary_lodge_area_03_request",
+  "tile": {
+    "label": "兵糧の蔵の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "mercenary_lodge_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "mercenary_lodge_area_03_request_cache",
+  "treasureTile": {
+    "label": "腐った兵糧",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "mercenary_lodge_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "兵糧の蔵の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "腐った兵糧を回収した。"
+  },
+  "rewardXp": 390,
+  "brief": "腐った兵糧を回収する。",
+  "objectiveText": "兵糧の蔵の裏手で腐った兵糧を回収する。",
+  "completionText": "腐った兵糧を回収した。"
+}

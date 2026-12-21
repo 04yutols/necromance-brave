@@ -5,6 +5,10 @@ import NR_BOTTOMLESS_WELL_TOWN from './NR_BOTTOMLESS_WELL_TOWN.json' with { type
 import NR_NAME_MARKET_INN from './NR_NAME_MARKET_INN.json' with { type: 'json' };
 import NR_INVERTED_CEMETERY from './NR_INVERTED_CEMETERY.json' with { type: 'json' };
 import NR_BOTTOM_COURT from './NR_BOTTOM_COURT.json' with { type: 'json' };
+import NR_ARTISAN_GRAVEYARD from './NR_ARTISAN_GRAVEYARD.json' with { type: 'json' };
+import NR_MERCENARY_LODGE from './NR_MERCENARY_LODGE.json' with { type: 'json' };
+import NR_TRIAL_CORRIDOR from './NR_TRIAL_CORRIDOR.json' with { type: 'json' };
+import NR_DEMON_ALTAR from './NR_DEMON_ALTAR.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -13,4 +17,8 @@ export default {
   NR_NAME_MARKET_INN,
   NR_INVERTED_CEMETERY,
   NR_BOTTOM_COURT,
+  NR_ARTISAN_GRAVEYARD,
+  NR_MERCENARY_LODGE,
+  NR_TRIAL_CORRIDOR,
+  NR_DEMON_ALTAR,
 };

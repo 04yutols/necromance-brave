@@ -445,9 +445,9 @@ test('staged editions after latest stay unpromoted on noop depth/region writes a
   const before = env.readEditions();
   const manifest = parseEditionsManifest(before);
   assert.equal(manifest.latest, 'NB-SUPPLY-CONTACT-1.55.0');
-  assert.equal(manifest.editions.at(-1).versions.supply, 'NB-SUPPLY-CONTACT-1.56.0');
+  assert.notEqual(manifest.editions.at(-1).versions.supply, manifest.latest);
 
-  // 1. Depth CLI version --depth 2 --write must be a no-op and must not promote latest to staged 1.56.0
+  // 1. Depth CLI version --depth 2 --write must be a no-op and must not promote latest to the staged tail
   const depthPlanPath = join(env.root, 'depth2-staged-noop.json');
   const depthRes = env.runDepth(['version', '--depth', '2', '--plan-out', depthPlanPath, '--write']);
   assert.equal(depthRes.status, 0, depthRes.stderr || depthRes.stdout);
@@ -509,7 +509,7 @@ test('staged editions after latest stay unpromoted on noop depth/region writes a
     undoRegionId: stagedTail.regionId,
   });
   assert.deepEqual(undoLatest.latest, {
-    before: 'NB-SUPPLY-CONTACT-1.56.0',
-    after: 'NB-SUPPLY-CONTACT-1.55.0',
+    before: stagedTail.versions.supply,
+    after: manifest.editions.at(-2).versions.supply,
   });
 });
