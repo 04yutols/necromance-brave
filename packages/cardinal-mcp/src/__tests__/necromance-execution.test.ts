@@ -73,18 +73,19 @@ test('explicit execution declarations and resources preserve older checkpoints a
   assert.equal(capabilities.capabilities.equipmentOverhaulStage1, true);
   assert.equal(capabilities.capabilities.equipmentOverhaulStage2, true);
   assert.equal(capabilities.capabilities.monsterVarietyPhase1, true);
-  const depthTwoVersions = Array.from({ length: 15 }, (_, i) => [
+  const depthTwoVersions = Array.from({ length: 20 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${42 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${46 + i}.0`, `NB-EQUIPMENT-1.${35 + i}.0`,
   ]);
-  assert.equal(capabilities.published.length, 182);
+  assert.equal(capabilities.published.length, 197);
+  const depthThreeVersions = Array.from({ length: 7 }, (_, i) => [
+    `NB-SUPPLY-CONTACT-1.${55 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${59 + i}.0`, `NB-EQUIPMENT-1.${48 + i}.0`,
+  ]).flat();
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('BOSS_BREAK_WEAK_POINT')).map(e => e.binding.rulesetVersion),
-    ['NB-SUPPLY-CONTACT-1.55.0', 'NB-CAMPAIGN-ENTRY-1.59.0', 'NB-EQUIPMENT-1.48.0',
-      'NB-SUPPLY-CONTACT-1.56.0', 'NB-CAMPAIGN-ENTRY-1.60.0', 'NB-EQUIPMENT-1.49.0']);
+    depthThreeVersions);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('BOSS_BREAK_F')).map(e => e.binding.rulesetVersion),
-    ['NB-SUPPLY-CONTACT-1.56.0', 'NB-CAMPAIGN-ENTRY-1.60.0', 'NB-EQUIPMENT-1.49.0']);
+    depthThreeVersions.slice(3));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('EQUIPMENT_INVENTORY_500')).map(e => e.binding.rulesetVersion),
-    ['NB-SUPPLY-CONTACT-1.55.0', 'NB-CAMPAIGN-ENTRY-1.59.0', 'NB-EQUIPMENT-1.48.0',
-      'NB-SUPPLY-CONTACT-1.56.0', 'NB-CAMPAIGN-ENTRY-1.60.0', 'NB-EQUIPMENT-1.49.0']);
+    depthThreeVersions);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('CHECKPOINT')).map(e => e.binding.rulesetVersion),
     ['NB-SUPPLY-CONTACT-1.38.0', 'NB-CAMPAIGN-ENTRY-1.42.0', 'NB-EQUIPMENT-1.31.0',
     'NB-SUPPLY-CONTACT-1.39.0', 'NB-CAMPAIGN-ENTRY-1.43.0', 'NB-EQUIPMENT-1.32.0',
