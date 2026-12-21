@@ -1730,11 +1730,11 @@ function buildDirectStandardCheckpoint(seed, condition, bindings) {
   }
   const allClues = [...new Set([
     ...Object.keys(area.clueLabels ?? {}),
-    ...area.tiles.map(t => t.clue ?? t.clueId).filter(Boolean),
+    ...area.tiles.map(t => t.clue ?? t.clueId ?? t.grantsClue).filter(Boolean),
   ])];
   const allKeys = [...new Set([
     ...Object.keys(area.keyLabels ?? {}),
-    ...area.tiles.map(t => t.key ?? t.keyId).filter(Boolean),
+    ...area.tiles.map(t => t.key ?? t.keyId ?? t.grantsKey).filter(Boolean),
   ])];
   const requiredFacts = [...new Set([
     area.requiresFact,
@@ -1771,25 +1771,58 @@ function buildDirectStandardCheckpoint(seed, condition, bindings) {
   if (!normalized.expedition.visitedSiteIds.includes(area.entrySiteId)) {
     normalized.expedition.visitedSiteIds.push(area.entrySiteId);
   }
-  const board = normalized.openingProgress.board;
-  board.activeArea = condition.target.areaId;
-  board.definitionAreas = {
-    ...(board.definitionAreas ?? {}),
-    [condition.target.areaId]: {
-      sortie: 1,
+  if (normalized.openingProgress) {
+    const board = normalized.openingProgress.board;
+    board.activeArea = condition.target.areaId;
+    board.definitionAreas = {
+      ...(board.definitionAreas ?? {}),
+      [condition.target.areaId]: {
+        sortie: 1,
+        boardVersion: area.boardVersion,
+        path: [preBossTile.id],
+        visited: { setValues: [preBossTile.id] },
+        arrival: preBossTile.id,
+        cleared: false,
+        returnedAfterClear: false,
+        clearedResultId: undefined,
+        clues: { setValues: allClues },
+        keys: { setValues: allKeys },
+        lastClueEvent: undefined,
+        lastKeyEvent: undefined,
+      },
+    };
+  } else {
+    // Pre-checkpoint rulesets have no openingProgress; the board history is
+    // rebuilt from the event outbox, so synthesize the arrival events the
+    // walk would have emitted (entry tile, clues/keys, pre-boss tile).
+    const pushBoardEvent = (kind, payload) => {
+      const eventSeq = normalized.events.nextSeq++;
+      normalized.events.outbox.push({
+        eventId: `measure-direct-standard-${eventSeq}`,
+        seq: eventSeq,
+        causeCommandId: 'measure-direct-standard',
+        kind,
+        payload: { areaId: condition.target.areaId, ownerId: heroId, ...payload },
+        encounterCount: null,
+      });
+    };
+    pushBoardEvent('OPENING_BOARD_ENTERED', {
       boardVersion: area.boardVersion,
-      path: [preBossTile.id],
-      visited: { setValues: [preBossTile.id] },
-      arrival: preBossTile.id,
-      cleared: false,
-      returnedAfterClear: false,
-      clearedResultId: undefined,
-      clues: { setValues: allClues },
-      keys: { setValues: allKeys },
-      lastClueEvent: undefined,
-      lastKeyEvent: undefined,
-    },
-  };
+      tileId: area.entryTileId,
+      observation: area.entryTileId,
+      discoveredClue: false,
+    });
+    for (const clueId of allClues) pushBoardEvent('OPENING_BOARD_CLUE_FOUND', { clueId });
+    for (const keyId of allKeys) pushBoardEvent('OPENING_BOARD_KEY_FOUND', { keyId });
+    if (preBossTile.id !== area.entryTileId) {
+      pushBoardEvent('OPENING_BOARD_ENTERED', {
+        boardVersion: area.boardVersion,
+        tileId: preBossTile.id,
+        observation: preBossTile.id,
+        discoveredClue: false,
+      });
+    }
+  }
   const seq = (normalized.receipts.byProducer.PLAYER?.highWater ?? 0) + 1;
   const entry = {
     producerId: 'PLAYER',
