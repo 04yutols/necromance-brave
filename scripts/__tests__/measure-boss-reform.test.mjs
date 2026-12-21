@@ -666,3 +666,25 @@ test('measure-boss workflow declares bounded max-parallel, anomaly mode, reuse_r
   const inputNames = [...inputsSection.matchAll(/^      ([a-z0-9_]+):$/gm)].map(m => m[1]);
   assert.ok(inputNames.length <= 10, `workflow_dispatch inputs (${inputNames.length}) should stay <= 10`);
 });
+
+test('standard-mode definition boss arrives directly without walking baked prefix bosses', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'nb-measure-direct-standard-'));
+  try {
+    const run = await runMeasurement(normalizeCondition({
+      ruleset: 'NB-SUPPLY-CONTACT-1.55.0',
+      encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS',
+      route: { mode: 'standard', gears: ['budget-max'] },
+      overrides: { breakWeakPointDamageBonusBps: 5000 },
+      seeds: { start: 132, count: 1 },
+      policies: ['skill', 'reactive'],
+      workers: 1,
+    }, { outputDir: join(tmp, 'out'), noCheckpoint: true }));
+    assert.equal(run.rows.length, 1);
+    const gear = run.rows[0].byGear['budget-max'];
+    assert.equal(gear.reached, true);
+    assert.equal(gear.checkpointSource, 'direct-standard');
+    assert.equal(gear.failure, null);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});

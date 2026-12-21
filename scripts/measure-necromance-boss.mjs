@@ -166,7 +166,7 @@ export const SUPPORTED_ROUTE_MODES = ['route', 'standard'];
 export const STANDARD_STATE_VERSION = '1.2.0';
 const STANDARD_UNDEAD_SPECIES = ['NRS_WOLF', 'NRS_SKELETON', 'NRS_ARMOR'];
 const LEGACY_STANDARD_WALK_LEVEL = 15;
-const STANDARD_ARRIVAL_VERSION = '1.11.0';
+const STANDARD_ARRIVAL_VERSION = '1.13.0';
 
 // Definition-driven region areas (region definition files) are appended after the
 // Fallen Capital areas A-G, in region entry-level order (the registry itself is
@@ -1708,6 +1708,104 @@ export function planDefinitionQuestRound(definition, quest, round) {
   return [...route, ...approach, quest.tileId];
 }
 
+// Standard-mode definition bosses: build the normalized arrival directly on
+// the tile before the boss instead of walking every prefix area. The walk
+// only established unlock history (the measured party is rebuilt by
+// normalizeStandardArrival), and once prefix bosses carry baked production
+// values the boosted walk party cannot kill them inside the action cap, so
+// every seed died as UNREACHED before the target (measure-boss #474).
+// Mirrors buildDirectStandardBossStart in lib/compare-boss-policies.mjs.
+function buildDirectStandardCheckpoint(seed, condition, bindings) {
+  const spec = ENCOUNTER_SPEC_BY_ID.get(condition.encounterId);
+  const { region, area } = getRegisteredRegionArea(condition.target.areaId);
+  const initial = createNecromanceGame({
+    seed,
+    worldId: 'OPENING_GROWTH_' + seed,
+    rulesetVersion: bindings.equipmentVersion,
+  });
+  const normalized = normalizeStandardArrival(initial, condition);
+  const preBossTile = area.tiles.find(tile => tile.next.includes(spec.tile));
+  if (!preBossTile) {
+    throw new Error(`Could not locate predecessor tile for boss ${spec.tile} in ${condition.target.areaId}`);
+  }
+  const allClues = [...new Set([
+    ...Object.keys(area.clueLabels ?? {}),
+    ...area.tiles.map(t => t.clue ?? t.clueId).filter(Boolean),
+  ])];
+  const allKeys = [...new Set([
+    ...Object.keys(area.keyLabels ?? {}),
+    ...area.tiles.map(t => t.key ?? t.keyId).filter(Boolean),
+  ])];
+  const requiredFacts = [...new Set([
+    area.requiresFact,
+    ...(area.boss?.requires ?? []),
+    ...(area.depthBoss?.requires ?? []),
+    'NBO_FIRST_LOOP_RETURNED',
+  ].filter(Boolean))];
+  const heroId = normalized.identity.protagonistId;
+  if (normalized.story) {
+    for (const fact of requiredFacts) {
+      if (!normalized.story.facts[fact]) {
+        normalized.story.facts[fact] = { ownerId: heroId, resultId: `direct_fact_${fact}` };
+      }
+    }
+  }
+  if (normalized.knowledge) {
+    normalized.knowledge.factsByViewer[heroId] ??= {};
+    for (const fact of requiredFacts) {
+      if (!normalized.knowledge.factsByViewer[heroId][fact]) {
+        normalized.knowledge.factsByViewer[heroId][fact] = {
+          sourceResultId: `direct_fact_${fact}`,
+          observationId: `direct_obs_${fact}`,
+          observedByCommandId: null,
+          observedAtRevision: 0,
+        };
+      }
+    }
+  }
+  normalized.expedition.id = 'exp_standard_direct_1';
+  normalized.expedition.location = 'FIELD';
+  normalized.expedition.depth = region.depth;
+  normalized.expedition.siteId = area.entrySiteId;
+  if (!normalized.expedition.visitedSiteIds) normalized.expedition.visitedSiteIds = [];
+  if (!normalized.expedition.visitedSiteIds.includes(area.entrySiteId)) {
+    normalized.expedition.visitedSiteIds.push(area.entrySiteId);
+  }
+  const board = normalized.openingProgress.board;
+  board.activeArea = condition.target.areaId;
+  board.definitionAreas = {
+    ...(board.definitionAreas ?? {}),
+    [condition.target.areaId]: {
+      sortie: 1,
+      boardVersion: area.boardVersion,
+      path: [preBossTile.id],
+      visited: { setValues: [preBossTile.id] },
+      arrival: preBossTile.id,
+      cleared: false,
+      returnedAfterClear: false,
+      clearedResultId: undefined,
+      clues: { setValues: allClues },
+      keys: { setValues: allKeys },
+      lastClueEvent: undefined,
+      lastKeyEvent: undefined,
+    },
+  };
+  const seq = (normalized.receipts.byProducer.PLAYER?.highWater ?? 0) + 1;
+  const entry = {
+    producerId: 'PLAYER',
+    actionSeq: seq,
+    commandId: `DIRECT_BOSS_STEP_${seed}_${seq}`,
+    expectedRevision: normalized.revision,
+    operation: { kind: 'OPENING_BOARD_STEP', tileId: spec.tile },
+  };
+  // Validate the entry actually starts the target encounter before caching.
+  const entered = applyNecromanceCommand(structuredClone(normalized), entry).save;
+  if (!entered.combat || entered.story?.encounters[entered.combat.encounterId]?.definitionId !== condition.encounterId) {
+    throw new Error(`Direct standard entry failed to start ${condition.encounterId}`);
+  }
+  return { before: normalized, entry };
+}
+
 function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
   const { steps, targetArea, singleUndead } = condition.route;
   const standardMode = condition.route.mode === 'standard';
@@ -1740,6 +1838,27 @@ function acquireCheckpoint(seed, condition, routeGear, checkpointStats) {
       return { checkpoint: cached, source: 'cache', failure: null };
     }
     checkpointStats.misses++;
+  }
+
+  // Standard-mode definition bosses arrive directly (see
+  // buildDirectStandardCheckpoint); walking prefix areas is neither needed
+  // nor survivable once those bosses carry baked production values.
+  const targetSpec = ENCOUNTER_SPEC_BY_ID.get(condition.encounterId);
+  if (standardMode && targetSpec.kind === 'definition-boss') {
+    try {
+      const checkpoint = buildDirectStandardCheckpoint(seed, condition, bindings);
+      if (enabled) {
+        writeCheckpoint(dir, targetDesc, seed, checkpoint);
+        checkpointStats.written++;
+      }
+      return { checkpoint, source: 'direct-standard', failure: null };
+    } catch (error) {
+      return {
+        checkpoint: null,
+        source: 'direct-standard',
+        failure: { area: targetArea, reason: String(error) },
+      };
+    }
   }
 
   // Try resuming from the deepest existing prefix area/quest checkpoint with matching version & route.
