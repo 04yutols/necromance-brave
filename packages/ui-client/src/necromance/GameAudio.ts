@@ -56,7 +56,7 @@ const LOOP_LOOKAHEAD = 0.5;
 const MIN_LOOP_STEP = 0.25;
 const MIN_TIMER_MS = 50;
 
-// Decoded AudioBuffer cache limits: up to 2 recent BGM scenes + 2 jingles + 13 effects.
+// Decoded AudioBuffer cache limits: up to 2 recent BGM scenes + 2 jingles + 6 effects.
 const MAX_CACHED_MUSIC_BUFFERS = 2;
 const MAX_CACHED_JINGLE_BUFFERS = 2;
 
@@ -504,7 +504,7 @@ export class GameAudio {
     const generation = this.effectGeneration;
     const start = context.currentTime + delay;
     try {
-      const buffer = await this.loadSample(context, audioUrl(`se-${name}.m4a`), this.effectBuffers, 13);
+      const buffer = await this.loadSample(context, audioUrl(`se-${name}.m4a`), this.effectBuffers, 6);
       if (!buffer || generation !== this.effectGeneration || context !== this.context ||
           !this.gain('se') || context.state !== 'running') return;
       const source = context.createBufferSource();
