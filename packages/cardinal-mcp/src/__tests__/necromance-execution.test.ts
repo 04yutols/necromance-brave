@@ -76,7 +76,7 @@ test('explicit execution declarations and resources preserve older checkpoints a
   const depthTwoVersions = Array.from({ length: 20 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${42 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${46 + i}.0`, `NB-EQUIPMENT-1.${35 + i}.0`,
   ]);
-  assert.equal(capabilities.published.length, 197);
+  assert.equal(capabilities.published.length, 200);
   const depthThreeVersions = Array.from({ length: 7 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${55 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${59 + i}.0`, `NB-EQUIPMENT-1.${48 + i}.0`,
   ]).flat();
