@@ -260,7 +260,7 @@ test('(c) old save version IDs remain resolvable with unchanged visibility along
 
   const manifest = parseEditionsManifest(readFileSync(resolve(EDITIONS_REL), 'utf8'));
   assert.equal(manifest.latest, engine.NECROMANCE_LATEST_EXECUTION_VERSION);
-  assert.equal(engine.NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.55.0');
+  assert.equal(engine.NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.61.0');
 
   const legacyVersions = [
     'NB-ACQUISITION-1.0.0',
@@ -308,7 +308,7 @@ test('measurement and batch planning pin plan version IDs and never re-resolve l
   const temp = mkdtempSync(join(tmpdir(), 'nb-plan-measure-'));
   t.after(() => rmSync(temp, { recursive: true, force: true }));
 
-  // Pin an older non-latest edition (1.50.0 while latest is 1.55.0)
+  // Pin an older non-latest edition (1.50.0 with a newer latest edition)
   const pinnedVersions = {
     supply: 'NB-SUPPLY-CONTACT-1.50.0',
     campaign: 'NB-CAMPAIGN-ENTRY-1.54.0',
@@ -335,7 +335,7 @@ test('measurement and batch planning pin plan version IDs and never re-resolve l
   };
   writeFileSync(updatePlanPath, JSON.stringify(updatePlan, null, 2) + '\n');
 
-  // 1. depth CLI measure --plan uses plan's 1.50.0, NOT latest 1.54.0
+  // 1. depth CLI measure --plan uses plan's 1.50.0, NOT latest
   const measureRes = spawnSync(
     process.execPath,
     [DEPTH_CLI, 'measure', '--depth', '2', '--plan', updatePlanPath, '--json'],
@@ -442,6 +442,8 @@ test('measurement and batch planning pin plan version IDs and never re-resolve l
 
 test('staged editions after latest stay unpromoted on noop depth/region writes and undo-version', async t => {
   const env = makeEngineScratch(t, null);
+  const { editions } = parseEditionsManifest(env.readEditions());
+  writeFileSync(env.editionsAbs, formatEditionsManifest('NB-SUPPLY-CONTACT-1.55.0', editions));
   const before = env.readEditions();
   const manifest = parseEditionsManifest(before);
   assert.equal(manifest.latest, 'NB-SUPPLY-CONTACT-1.55.0');
