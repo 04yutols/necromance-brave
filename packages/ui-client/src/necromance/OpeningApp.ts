@@ -17,7 +17,7 @@ import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVariet
 import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, openingEncounterCombatRules, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
-import { gameAudio } from './GameAudio.js';
+import { gameAudio, type JingleName } from './GameAudio.js';
 import { audioControls, bindAudioControls, openingMusic } from './OpeningAudio.js';
 import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
@@ -716,6 +716,7 @@ async function commit(operation?: Operation) {
   let closedStory = false;
   let reconstructedRoster = false;
   let showReturnResults = false;
+  let jingle: JingleName | undefined;
   let committed = false;
   try {
     if (!operation && !save) {
@@ -784,8 +785,18 @@ async function commit(operation?: Operation) {
         tab = 'quests';
         values.questCategory = 'results';
         values.journeyResult = journey?.id ?? '';
+        jingle = 'victory';
       } else if (returned) tab = 'home';
       else if (wasFighting && !battleActive()) tab = 'explore';
+      if (wasFighting && !battleActive()) {
+        if (save.combat?.outcome === 'DEFEAT') jingle = 'defeat';
+        else if (save.combat?.outcome === 'VICTORY') {
+          const battleScene = openingMusic(before, true);
+          if (battleScene === 'battleArea' || battleScene === 'battleRegion' || battleScene === 'battleDepth') {
+            jingle = 'victory';
+          }
+        }
+      }
       if (operation.kind === 'UPGRADE_EXECUTION' && hasNecromanceEquipmentSystem(operation.rulesetVersion) && !hasNecromanceEquipmentSystem(before.rules.rulesetVersion)) {
         tab = 'prep';
         if (values.prepCategory !== 'shop') values.prepCategory = 'equipment';
@@ -948,6 +959,7 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
+    if (committed && jingle && !(play && finishingHit)) void gameAudio.playJingle(jingle);
     if (showReturnResults) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();
     if (closedStory) {
@@ -974,6 +986,7 @@ async function commit(operation?: Operation) {
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
       finishingHit = false;
       render(true);
+      if (committed && jingle) void gameAudio.playJingle(jingle);
     } : undefined);
     scheduleAutomaticTurn();
   }
