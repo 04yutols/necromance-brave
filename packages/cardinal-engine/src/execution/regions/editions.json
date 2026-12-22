@@ -1478,9 +1478,9 @@
           "bossDefBps": 311812
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_05_BOSS": {
-          "bossHpBps": 21151,
-          "bossAttackBps": 42611,
-          "bossDefBps": 171230
+          "bossHpBps": 16900,
+          "bossAttackBps": 40972,
+          "bossDefBps": 282692
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_06_BOSS": {
           "bossHpBps": 26048,
@@ -1505,7 +1505,7 @@
           "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS": 3617,
           "ENC_ASH_PILGRIM_ROAD_AREA_03_BOSS": 4521,
           "ENC_ASH_PILGRIM_ROAD_AREA_04_BOSS": 2854,
-          "ENC_ASH_PILGRIM_ROAD_AREA_05_BOSS": 2854,
+          "ENC_ASH_PILGRIM_ROAD_AREA_05_BOSS": 2782,
           "ENC_ASH_PILGRIM_ROAD_AREA_06_BOSS": 2853,
           "ENC_ASH_PILGRIM_ROAD_AREA_07_BOSS": 1927
         }
@@ -1563,7 +1563,7 @@
           "bossDefBps": 330155
         },
         "ENC_EMBER_HAMLET_AREA_05_BOSS": {
-          "bossHpBps": 17496,
+          "bossHpBps": 17671,
           "bossAttackBps": 43204,
           "bossDefBps": 330880
         },
