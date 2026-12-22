@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { battleMusic } from '../src/necromance/OpeningAudio.js';
 import {
   GameAudio,
+  effectGains, resultEffect,
   defaultJingleTracks,
   defaultMusicTracks,
   type MusicScene,
@@ -578,6 +579,84 @@ test('battle SE starts after unlock and keeps the original hit tone until muted'
     expect(played).toEqual(['triangle']);
     expect(frequencies).toEqual([120, 64]);
   } finally {
+    if (original) Object.defineProperty(globalThis, 'AudioContext', original);
+    else Reflect.deleteProperty(globalThis, 'AudioContext');
+  }
+});
+
+test('one result sound per commit, including dismantled drops and multi-level gains', () => {
+  const drops = (...tiers: string[]) => tiers.map(rarity => ({ item: { rarity }, autoDismantled: true }));
+  expect(resultEffect({})).toBeUndefined();
+  expect(resultEffect({ binding: false })).toBe('necromance-failure');
+  expect(resultEffect({ binding: true })).toBe('necromance-success');
+  expect(resultEffect({ pickup: true })).toBe('chest-open');
+  expect(resultEffect({ drops: drops('NORMAL') })).toBeUndefined();
+  expect(resultEffect({ drops: drops('MAGIC') })).toBe('drop-magic');
+  const loot = drops('RARE', 'MAGIC');
+  expect(resultEffect({ drops: loot })).toBe('drop-rare');
+  expect(resultEffect({ drops: loot, leveled: true })).toBe('level-up');
+  const epic = [...loot, ...drops('EPIC')];
+  expect(resultEffect({ drops: epic, leveled: true })).toBe('drop-epic');
+  const best = [...drops('FLOOR_UNIQUE'), ...epic];
+  expect(resultEffect({ drops: best, leveled: true })).toBe('drop-unique');
+  expect(resultEffect({ drops: best, leveled: true, unlocked: true })).toBe('job-unlock');
+});
+
+test('battle samples and results use the SE bus, bounded cache and independent gains', async () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'AudioContext');
+  const originalFetch = globalThis.fetch;
+  const env = createMockAudioEnv();
+  const requests: string[] = [];
+  try {
+    Object.defineProperty(globalThis, 'AudioContext', { configurable: true, value: env.MockAudioContext });
+    globalThis.fetch = async url => {
+      requests.push(String(url));
+      return new Response(String(url));
+    };
+    const audio = new GameAudio();
+    audio.unlock();
+    expect(requests).toEqual([]);
+    audio.update({ master: 50, se: 80, bgm: 0 });
+    const cue = { eventId: 'e', actorId: null, targetId: null, abilityId: null };
+    await audio.playCue({ ...cue, kind: 'interrupt', detail: 'BOSS_INTENT_BROKEN' });
+    await audio.playCue({ ...cue, kind: 'tell', detail: 'HEX' });
+    await audio.playCue({ ...cue, kind: 'status', detail: 'BOSS_FRENZY:1' });
+    await audio.playCue({ ...cue, kind: 'status', detail: 'BOSS_FRENZY_TICK:1' });
+    await audio.playCue({ ...cue, kind: 'status', detail: 'BOSS_FRENZY:2' });
+    await audio.playCue({ ...cue, kind: 'form', detail: 'ACTIVE' });
+    await audio.playCue({ ...cue, kind: 'form', detail: 'END' });
+    expect(env.sources.map(s => s.buffer?.label)).toEqual(
+      ['break-success', 'omen-warning', 'berserk-start', 'berserk-start', 'demon-transform'].map(n => '/audio/se-' + n + '.m4a'));
+    expect(requests).toHaveLength(4);
+    expect(effectGains).toEqual({
+      'necromance-success': 0.32, 'necromance-failure': 0.29, 'break-success': 0.36,
+      'omen-warning': 0.12, 'berserk-start': 0.32, 'drop-magic': 0.23, 'drop-rare': 0.26,
+      'drop-epic': 0.30, 'drop-unique': 0.36, 'demon-transform': 0.37, 'level-up': 0.32,
+      'chest-open': 0.27, 'job-unlock': 0.14,
+    });
+    for (const name of Object.keys(effectGains) as (keyof typeof effectGains)[]) {
+      await audio.playEffect(name, 0.6);
+      const source = env.sources.at(-1)!;
+      expect(source.buffer?.label).toBe('/audio/se-' + name + '.m4a');
+      expect(source.startedAt).toEqual([10.6]);
+      expect(source.connectedTo?.gain.value).toBe(effectGains[name]);
+      expect(source.connectedTo?.connectedTo[0]).toBe(env.gains[2]);
+    }
+    expect(env.gains[2].gain.value).toBe(0.4);
+    const count = requests.length;
+    await audio.playEffect('necromance-success');
+    expect(requests).toHaveLength(count + 1);
+    audio.update({ muted: true });
+    await audio.playEffect('level-up');
+    audio.update({ muted: false, se: 0 });
+    await audio.playEffect('level-up');
+    expect(requests).toHaveLength(count + 1);
+    audio.update({ se: 100 });
+    globalThis.fetch = async () => { throw Error('offline'); };
+    await audio.playEffect('omen-warning');
+    expect(env.sources).toHaveLength(19);
+  } finally {
+    globalThis.fetch = originalFetch;
     if (original) Object.defineProperty(globalThis, 'AudioContext', original);
     else Reflect.deleteProperty(globalThis, 'AudioContext');
   }
