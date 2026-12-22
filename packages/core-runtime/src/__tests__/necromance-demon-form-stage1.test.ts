@@ -172,8 +172,8 @@ function enterGuardianReadyOnTelegraph(rulesetVersion: string, worldId: string) 
   return r;
 }
 
-test('demonFormStage1 edition registers 1.62.0 lineage without promoting latest or changing 1.61.0', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, LEGACY_SUPPLY);
+test('demonFormStage1 edition promotes 1.62.0 to latest while preserving 1.61.0 lineage', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION);
   assert.equal(NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION, 'NB-SUPPLY-CONTACT-1.62.0');
   assert.equal(NECROMANCE_CAMPAIGN_DEMON_FORM_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.66.0');
   assert.equal(NECROMANCE_EQUIPMENT_DEMON_FORM_STAGE1_VERSION, 'NB-EQUIPMENT-1.55.0');
@@ -233,12 +233,18 @@ test('demonFormStage1 edition registers 1.62.0 lineage without promoting latest 
   );
   assert.ok(necromanceJobEdition(NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION));
 
-  // Explicit upgrade from 1.61.0 -> 1.62.0 replays identically while keeping 1.61.0 save immutable.
+  // Explicit upgrade from decoded 1.61.0 save -> 1.62.0 replays identically while keeping 1.61.0 save immutable.
   const rUpgrade = createRunner(LEGACY_SUPPLY, 'DF_UPGRADE_TEST', 7);
   rUpgrade.send({ kind: 'OPENING_BEGIN' });
   const beforeBytes = encodeNecromanceSave(rUpgrade.s);
+  const decodedLegacy = decodeNecromanceSave(beforeBytes);
+  assert.equal(decodedLegacy.rules.rulesetVersion, LEGACY_SUPPLY);
+  assert.equal(hasNecromanceDemonFormStage1(decodedLegacy.rules.rulesetVersion), false);
+  rUpgrade.s = decodedLegacy;
   rUpgrade.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION });
   assert.equal(rUpgrade.s.rules.rulesetVersion, NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION);
+  assert.equal(hasNecromanceDemonFormStage1(rUpgrade.s.rules.rulesetVersion), true);
+  assert.equal(necromanceFormTuningForVersion(rUpgrade.s.rules.rulesetVersion).opportunities, 4);
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(rUpgrade.s)), rUpgrade.s);
   assert.equal(decodeNecromanceSave(beforeBytes).rules.rulesetVersion, LEGACY_SUPPLY);
 });

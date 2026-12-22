@@ -206,7 +206,7 @@ function collectBossDecisions(
 }
 
 test('Depth 3 F-plan starts at supply 1.56.0 and remains active in latest', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.61.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.62.0');
   assert.equal(hasNecromanceBossBreakF(NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION, 'NB-SUPPLY-CONTACT-1.56.0');
   assert.equal(NECROMANCE_CAMPAIGN_DEPTH3_BREAK_F_VERSION, 'NB-CAMPAIGN-ENTRY-1.60.0');

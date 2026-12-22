@@ -151,7 +151,7 @@ function clearCollapsedRoadAndEnterGuardian(rulesetVersion: string, equipmentVer
 }
 
 test('break weak-point starts at supply 1.55.0 and remains active in latest', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.61.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.62.0');
   assert.equal(hasNecromanceBreakWeakPoint(NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION, 'NB-SUPPLY-CONTACT-1.55.0');
   assert.equal(NECROMANCE_CAMPAIGN_BREAK_WEAK_POINT_VERSION, 'NB-CAMPAIGN-ENTRY-1.59.0');
