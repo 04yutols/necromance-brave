@@ -56,7 +56,7 @@ const LOOP_LOOKAHEAD = 0.5;
 const MIN_LOOP_STEP = 0.25;
 const MIN_TIMER_MS = 50;
 
-// Decoded AudioBuffer cache limits: up to 2 recent BGM scenes + 2 jingles (4 buffers max total).
+// Decoded AudioBuffer cache limits: up to 2 recent BGM scenes + 2 jingles + 13 effects.
 const MAX_CACHED_MUSIC_BUFFERS = 2;
 const MAX_CACHED_JINGLE_BUFFERS = 2;
 
@@ -81,6 +81,33 @@ export const defaultJingleTracks: JingleTracks = {
   victory: { url: audioUrl('jingle-victory.m4a'), gain: 0.60 },
   defeat: { url: audioUrl('jingle-defeat.m4a'), gain: 0.91 },
 };
+
+export const effectGains = {
+  'necromance-success': 0.32, 'necromance-failure': 0.29,
+  'break-success': 0.36, 'omen-warning': 0.12, 'berserk-start': 0.32,
+  'drop-magic': 0.23, 'drop-rare': 0.26, 'drop-epic': 0.30, 'drop-unique': 0.36,
+  'demon-transform': 0.37, 'level-up': 0.32, 'chest-open': 0.27, 'job-unlock': 0.14,
+};
+export type EffectName = keyof typeof effectGains;
+
+// Count the roll even when automatic dismantling consumed the item.
+export function resultEffect({ unlocked, binding, pickup, drops = [], leveled }: {
+  unlocked?: boolean;
+  binding?: boolean;
+  pickup?: boolean;
+  drops?: readonly { item: { rarity: string } }[];
+  leveled?: boolean;
+}): EffectName | undefined {
+  if (unlocked) return 'job-unlock';
+  if (binding !== undefined) return binding ? 'necromance-success' : 'necromance-failure';
+  const rarities = new Set(drops.map(drop => drop.item.rarity));
+  if (rarities.has('FLOOR_UNIQUE')) return 'drop-unique';
+  if (rarities.has('EPIC')) return 'drop-epic';
+  if (leveled) return 'level-up';
+  if (rarities.has('RARE')) return 'drop-rare';
+  if (rarities.has('MAGIC')) return 'drop-magic';
+  if (pickup) return 'chest-open';
+}
 
 function normalize(value: Partial<Settings>): Settings {
   const volume = (n?: number) => typeof n === 'number' && Number.isFinite(n)
@@ -109,6 +136,9 @@ export class GameAudio {
   private loopTimer?: ReturnType<typeof setTimeout>;
   private readonly musicBuffers = new Map<string, AudioBuffer>();
   private readonly jingleBuffers = new Map<string, AudioBuffer>();
+  private readonly effectBuffers = new Map<string, AudioBuffer>();
+  private readonly effects = new Set<AudioBufferSourceNode>();
+  private effectGeneration = 0;
   private activeJingle?: ActiveJingle;
   private jingleSeq = 0;
   private ducked = false;
@@ -137,6 +167,9 @@ export class GameAudio {
     if (this.preferences.muted && !wasMuted) {
       this.stopMusicAndCancelLoop();
       this.stopActiveJingle(true);
+      this.effectGeneration++;
+      for (const source of this.effects) source.stop();
+      this.effects.clear();
     } else if (!this.preferences.muted && wasMuted && this.current && this.context && !this.loopState) {
       void this.transition();
     }
@@ -167,6 +200,8 @@ export class GameAudio {
         this.buses = buses;
         this.musicBuffers.clear();
         this.jingleBuffers.clear();
+        this.effectBuffers.clear();
+        this.effects.clear();
         this.activeVoices.clear();
         this.loopState = undefined;
         this.clearLoopTimer();
@@ -174,6 +209,10 @@ export class GameAudio {
         this.ducked = false;
         this.applyVolumes();
         void this.transition();
+        // Effects are small (about 400KB total); preload so the first omen/break is not late.
+        for (const name of Object.keys(effectGains) as EffectName[]) {
+          void this.loadSample(context, audioUrl(`se-${name}.m4a`), this.effectBuffers, 13).catch(() => {});
+        }
       } else {
         this.ensureLoopScheduled();
       }
@@ -370,17 +409,17 @@ export class GameAudio {
     return buffer;
   }
 
-  private async loadJingleBuffer(context: AudioContext, url: string): Promise<AudioBuffer | undefined> {
-    const cached = this.jingleBuffers.get(url);
+  private async loadSample(context: AudioContext, url: string, cache: Map<string, AudioBuffer>, limit: number): Promise<AudioBuffer | undefined> {
+    const cached = cache.get(url);
     if (cached) {
-      rememberBuffer(this.jingleBuffers, url, cached, MAX_CACHED_JINGLE_BUFFERS);
+      rememberBuffer(cache, url, cached, limit);
       return cached;
     }
     const response = await fetch(url);
     if (!response.ok || this.context !== context) return undefined;
     const buffer = await context.decodeAudioData(await response.arrayBuffer());
     if (this.context !== context) return undefined;
-    rememberBuffer(this.jingleBuffers, url, buffer, MAX_CACHED_JINGLE_BUFFERS);
+    rememberBuffer(cache, url, buffer, limit);
     return buffer;
   }
 
@@ -432,7 +471,7 @@ export class GameAudio {
     const id = ++this.jingleSeq;
     this.activeJingle = { name, id };
     try {
-      const buffer = await this.loadJingleBuffer(context, track.url);
+      const buffer = await this.loadSample(context, track.url, this.jingleBuffers, MAX_CACHED_JINGLE_BUFFERS);
       if (!buffer || this.activeJingle?.id !== id || this.context !== context || this.preferences.muted) {
         if (this.activeJingle?.id === id) this.activeJingle = undefined;
         return;
@@ -462,10 +501,41 @@ export class GameAudio {
     }
   }
 
+  async playEffect(name: EffectName, delay = 0) {
+    const context = this.context;
+    const bus = this.buses?.se;
+    if (!bus || !this.gain('se') || context?.state !== 'running') return;
+    const generation = this.effectGeneration;
+    const start = context.currentTime + delay;
+    try {
+      const buffer = await this.loadSample(context, audioUrl(`se-${name}.m4a`), this.effectBuffers, 13);
+      if (!buffer || generation !== this.effectGeneration || context !== this.context ||
+          !this.gain('se') || context.state !== 'running') return;
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      gain.gain.value = effectGains[name];
+      source.buffer = buffer;
+      source.connect(gain);
+      gain.connect(bus);
+      source.onended = () => {
+        this.effects.delete(source);
+        source.disconnect();
+        gain.disconnect();
+      };
+      source.start(Math.max(start, context.currentTime));
+      this.effects.add(source);
+    } catch { /* Optional samples must never block gameplay. */ }
+  }
+
   playCue(cue: NecromanceCue, save?: NecromanceSave) {
     const context = this.context;
     if (this.buses && this.gain('se') > 0 && context?.state === 'running') {
       try {
+        // Replace the synthetic interrupt accent so the break has a single attack.
+        if (cue.kind === 'interrupt' && cue.detail === 'BOSS_INTENT_BROKEN') return this.playEffect('break-success');
+        if (cue.kind === 'tell') return this.playEffect('omen-warning');
+        if (cue.kind === 'status' && /^BOSS_FRENZY:\d+$/.test(cue.detail ?? '')) return this.playEffect('berserk-start');
+        if (cue.kind === 'form' && cue.detail === 'ACTIVE') return this.playEffect('demon-transform');
         const isDemonActive = save?.combat?.control?.form?.state.kind === 'ACTIVE';
         const isHero = cue.actorId === 'protagonist' || (save && cue.actorId === save.identity.protagonistId);
         let frequency: readonly [number, number] | undefined;

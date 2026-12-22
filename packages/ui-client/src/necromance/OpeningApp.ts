@@ -17,7 +17,7 @@ import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVariet
 import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, openingEncounterCombatRules, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
-import { gameAudio, type JingleName } from './GameAudio.js';
+import { gameAudio, resultEffect, type EffectName, type JingleName } from './GameAudio.js';
 import { audioControls, bindAudioControls, openingMusic } from './OpeningAudio.js';
 import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
@@ -717,6 +717,12 @@ async function commit(operation?: Operation) {
   let reconstructedRoster = false;
   let showReturnResults = false;
   let jingle: JingleName | undefined;
+  let effect: EffectName | undefined;
+  const playResult = () => {
+    if (!committed) return;
+    if (jingle) void gameAudio.playJingle(jingle);
+    if (effect) void gameAudio.playEffect(effect, jingle ? 0.6 : 0);
+  };
   let committed = false;
   try {
     if (!operation && !save) {
@@ -768,7 +774,8 @@ async function commit(operation?: Operation) {
         battleChoices = {};
         battleControlOpener = '';
       }
-      const journey = results.read(save).journeys.at(-1);
+      const report = results.read(save);
+      const journey = report.journeys.at(-1);
       const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === result.revision);
       const beforeBoard = getNecromanceOpeningBoard(before);
       const defExitId = beforeBoard?.areaId ? getRegisteredRegionArea(beforeBoard.areaId)?.area.exitTileId : undefined;
@@ -917,7 +924,7 @@ async function commit(operation?: Operation) {
       }
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPresentHit(save);
-        const battleResult=results.read(save).lastBattle;
+        const battleResult = report.lastBattle;
         notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
         const finalCue = playback.cues.at(-1);
@@ -934,11 +941,23 @@ async function commit(operation?: Operation) {
         notice=body?.bindingAttempt?'':operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
           operation.choice==='MATERIAL'?'研究素材を採取しました。':operation.choice==='PASS'?'身体を見送りました。':'';
       }
-      if (returnedToBase && journey?.baseRecovery?.length || save.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED' && Array.isArray(event.payload.restored) && event.payload.restored.length)) {
+      const newEvents = save.events.outbox.slice(before.events.outbox.length);
+      if (returnedToBase && journey?.baseRecovery?.length || newEvents.some(event => event.kind === 'BASE_RECOVERED' && Array.isArray(event.payload.restored) && event.payload.restored.length)) {
         notice = (notice ? notice + ' ' : '') + '拠点でHPとSPが回復しました。';
       }
       const gate = save.progression.jobs?.gate ?? 1;
-      if (gate > (before.progression.jobs?.gate ?? 1)) {
+      const unlocked = gate > (before.progression.jobs?.gate ?? 1);
+      const won = !!wasFighting && !battleActive() && save.combat?.outcome === 'VICTORY';
+      const acquired = operation.kind === 'ACQUIRE' && operation.choice === 'ACQUIRE'
+        ? save.ownership.opportunities.find(o => o.opportunityId === operation.opportunityId) : undefined;
+      effect = resultEffect({
+        unlocked,
+        binding: acquired?.bindingAttempt?.success ?? (acquired?.individualId ? true : undefined),
+        pickup: newEvents.some(event => event.kind === 'OPENING_BOARD_SUPPLY_FOUND'),
+        drops: won ? report.lastBattle?.drops : undefined,
+        leveled: won && save.progression.hero.level > before.progression.hero.level,
+      });
+      if (unlocked) {
         notice = gate === 3 ? '3次職が解放されました。拠点の「職」で確認できます。'
           : '新しい1次職と2次職が解放され、魔神化を習得しました。拠点の「職」で転職できます。';
       }
@@ -959,7 +978,7 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
-    if (committed && jingle && !(play && finishingHit)) void gameAudio.playJingle(jingle);
+    if (!(play && finishingHit)) playResult();
     if (showReturnResults) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();
     if (closedStory) {
@@ -986,7 +1005,7 @@ async function commit(operation?: Operation) {
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
       finishingHit = false;
       render(true);
-      if (committed && jingle) void gameAudio.playJingle(jingle);
+      playResult();
     } : undefined);
     scheduleAutomaticTurn();
   }
