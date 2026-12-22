@@ -320,6 +320,35 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
   });
 }
 
+test('job portraits load in normal and form order and third-tier jobs keep the placeholder', async ({ page }) => {
+  await page.goto('/necromance-opening.html');
+  await page.waitForLoadState('networkidle');
+  const jobs = createBreakFBattleSave(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION).progression.jobs!;
+  jobs.gate = 3;
+  for (const current of ['WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER'] as const) {
+    await page.locator('#nb-opening').evaluate((root, html) => {
+      root.innerHTML = html;
+    }, jobProgressionView({ ...jobs, current }, true));
+    const portraits = page.locator(`[data-job-art="${current}"] span`);
+    await expect(portraits).toHaveCount(2);
+    const slug = current.toLowerCase().replace('_', '-');
+    for (const [index, state] of ['normal', 'form'].entries()) {
+      const image = await portraits.nth(index).evaluate(async el => {
+        const img = new Image();
+        img.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+        await img.decode();
+        return { src: img.src, width: img.naturalWidth, height: img.naturalHeight };
+      });
+      expect(image).toEqual({ src: expect.stringContaining(`/${slug}-${state}`), width: 480, height: 480 });
+    }
+  }
+  for (const current of ['TIME_WARDEN', 'SANCTUARY', 'SOUL_MASTER', 'RIFT_KNIGHT', 'GHOST_GENERAL', 'OATH_HERO'] as const) {
+    const html = jobProgressionView({ ...jobs, current }, true);
+    expect(html).toContain('立ち絵は準備中です（仮表示）');
+    expect(html).not.toContain('data-job-art');
+  }
+});
+
 test('job and form controls follow the unlocked state and keep activation attached to the selected skill', () => {
   const save = createBreakFBattleSave(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION);
   const jobs = save.progression.jobs!;
@@ -328,7 +357,7 @@ test('job and form controls follow the unlocked state and keep activation attach
   jobs.current = 'MAGE';
   const html = jobProgressionView(jobs, true);
   expect(html.match(/data-job-change=/g)).toHaveLength(7);
-  expect(html).toContain('仮表示');
+  expect(html).toContain('data-job-art="MAGE"');
   expect(html).toContain('★2（8 pt）');
   save.progression.formLearning = { scope: 'JOB_TIER_UNLOCKED', sourceResultId: 'gate' };
   const form = save.combat!.control!.form!;
