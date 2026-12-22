@@ -3186,7 +3186,10 @@ test('first binding, refuge recovery and per-undead presets preserve the command
   r.upgradeSupplyToLatest();
   assert.deepEqual(r.s.ownership, prior.ownership);
   assert.deepEqual(r.s.actors, prior.actors);
-  assert.deepEqual(r.s.progression, prior.progression);
+  assert.deepEqual(r.s.progression, {
+    ...prior.progression,
+    jobs: { current: 'WARRIOR', firstGroups: [], gate: 1, points: {}, recentReplay: {} },
+  });
   assert.deepEqual(r.s.story, prior.story);
   for (const preset of ['SAVE_SP', 'AGGRESSIVE', 'CUSTOM'] as const) {
     r.send({ kind: 'SET_OPENING_TACTIC_PRESET', individualId: legacyId, preset });
