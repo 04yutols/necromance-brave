@@ -209,10 +209,6 @@ export class GameAudio {
         this.ducked = false;
         this.applyVolumes();
         void this.transition();
-        // Effects are small (about 400KB total); preload so the first omen/break is not late.
-        for (const name of Object.keys(effectGains) as EffectName[]) {
-          void this.loadSample(context, audioUrl(`se-${name}.m4a`), this.effectBuffers, 13).catch(() => {});
-        }
       } else {
         this.ensureLoopScheduled();
       }
