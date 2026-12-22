@@ -1035,7 +1035,61 @@
         "NBQ_AG04_ELITE_HUNT_1",
         "NBQ_AG05_SIDEPATH_1",
         "NBQ_AG06_ELITE_HUNT_1"
-      ]
+      ],
+      "bossBalance": {
+        "ENC_ARTISAN_GRAVEYARD_AREA_01_BOSS": {
+          "bossHpBps": 19630,
+          "bossAttackBps": 22539,
+          "bossDefBps": 248205
+        },
+        "ENC_ARTISAN_GRAVEYARD_AREA_02_BOSS": {
+          "bossHpBps": 9001,
+          "bossAttackBps": 30304,
+          "bossDefBps": 171579
+        },
+        "ENC_ARTISAN_GRAVEYARD_AREA_03_BOSS": {
+          "bossHpBps": 20768,
+          "bossAttackBps": 36164,
+          "bossDefBps": 195686
+        },
+        "ENC_ARTISAN_GRAVEYARD_AREA_04_BOSS": {
+          "bossHpBps": 19710,
+          "bossAttackBps": 29972,
+          "bossDefBps": 190303
+        },
+        "ENC_ARTISAN_GRAVEYARD_AREA_05_BOSS": {
+          "bossHpBps": 12513,
+          "bossAttackBps": 36267,
+          "bossDefBps": 220816
+        },
+        "ENC_ARTISAN_GRAVEYARD_AREA_06_BOSS": {
+          "bossHpBps": 17150,
+          "bossAttackBps": 31529,
+          "bossDefBps": 400741
+        },
+        "ENC_ARTISAN_GRAVEYARD_AREA_07_BOSS": {
+          "bossHpBps": 17760,
+          "bossAttackBps": 59667,
+          "bossDefBps": 142807
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_ARTISAN_GRAVEYARD_AREA_01_BOSS": 5760,
+          "ENC_ARTISAN_GRAVEYARD_AREA_02_BOSS": 4605,
+          "ENC_ARTISAN_GRAVEYARD_AREA_03_BOSS": 5754,
+          "ENC_ARTISAN_GRAVEYARD_AREA_04_BOSS": 4508,
+          "ENC_ARTISAN_GRAVEYARD_AREA_05_BOSS": 4512,
+          "ENC_ARTISAN_GRAVEYARD_AREA_06_BOSS": 4512,
+          "ENC_ARTISAN_GRAVEYARD_AREA_07_BOSS": 2433
+        }
+      }
     },
     {
       "regionId": "NR_MERCENARY_LODGE",
@@ -1066,7 +1120,61 @@
         "NBQ_ML04_ELITE_HUNT_1",
         "NBQ_ML05_SIDEPATH_1",
         "NBQ_ML06_ELITE_HUNT_1"
-      ]
+      ],
+      "bossBalance": {
+        "ENC_MERCENARY_LODGE_AREA_01_BOSS": {
+          "bossHpBps": 23005,
+          "bossAttackBps": 24696,
+          "bossDefBps": 272821
+        },
+        "ENC_MERCENARY_LODGE_AREA_02_BOSS": {
+          "bossHpBps": 10350,
+          "bossAttackBps": 33185,
+          "bossDefBps": 190175
+        },
+        "ENC_MERCENARY_LODGE_AREA_03_BOSS": {
+          "bossHpBps": 24473,
+          "bossAttackBps": 39585,
+          "bossDefBps": 216471
+        },
+        "ENC_MERCENARY_LODGE_AREA_04_BOSS": {
+          "bossHpBps": 24888,
+          "bossAttackBps": 32777,
+          "bossDefBps": 186667
+        },
+        "ENC_MERCENARY_LODGE_AREA_05_BOSS": {
+          "bossHpBps": 15078,
+          "bossAttackBps": 43609,
+          "bossDefBps": 223673
+        },
+        "ENC_MERCENARY_LODGE_AREA_06_BOSS": {
+          "bossHpBps": 20124,
+          "bossAttackBps": 34120,
+          "bossDefBps": 405926
+        },
+        "ENC_MERCENARY_LODGE_AREA_07_BOSS": {
+          "bossHpBps": 30343,
+          "bossAttackBps": 60696,
+          "bossDefBps": 243030
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_MERCENARY_LODGE_AREA_01_BOSS": 5637,
+          "ENC_MERCENARY_LODGE_AREA_02_BOSS": 4507,
+          "ENC_MERCENARY_LODGE_AREA_03_BOSS": 5632,
+          "ENC_MERCENARY_LODGE_AREA_04_BOSS": 4411,
+          "ENC_MERCENARY_LODGE_AREA_05_BOSS": 4418,
+          "ENC_MERCENARY_LODGE_AREA_06_BOSS": 4418,
+          "ENC_MERCENARY_LODGE_AREA_07_BOSS": 2382
+        }
+      }
     },
     {
       "regionId": "NR_TRIAL_CORRIDOR",
@@ -1097,7 +1205,61 @@
         "NBQ_TC04_ELITE_HUNT_1",
         "NBQ_TC05_SIDEPATH_1",
         "NBQ_TC06_ELITE_HUNT_1"
-      ]
+      ],
+      "bossBalance": {
+        "ENC_TRIAL_CORRIDOR_AREA_01_BOSS": {
+          "bossHpBps": 27081,
+          "bossAttackBps": 26694,
+          "bossDefBps": 290256
+        },
+        "ENC_TRIAL_CORRIDOR_AREA_02_BOSS": {
+          "bossHpBps": 12374,
+          "bossAttackBps": 35844,
+          "bossDefBps": 202105
+        },
+        "ENC_TRIAL_CORRIDOR_AREA_03_BOSS": {
+          "bossHpBps": 28750,
+          "bossAttackBps": 42732,
+          "bossDefBps": 229804
+        },
+        "ENC_TRIAL_CORRIDOR_AREA_04_BOSS": {
+          "bossHpBps": 27939,
+          "bossAttackBps": 39288,
+          "bossDefBps": 206667
+        },
+        "ENC_TRIAL_CORRIDOR_AREA_05_BOSS": {
+          "bossHpBps": 17403,
+          "bossAttackBps": 47041,
+          "bossDefBps": 241633
+        },
+        "ENC_TRIAL_CORRIDOR_AREA_06_BOSS": {
+          "bossHpBps": 22968,
+          "bossAttackBps": 40895,
+          "bossDefBps": 438519
+        },
+        "ENC_TRIAL_CORRIDOR_AREA_07_BOSS": {
+          "bossHpBps": 31349,
+          "bossAttackBps": 65513,
+          "bossDefBps": 224615
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_TRIAL_CORRIDOR_AREA_01_BOSS": 5515,
+          "ENC_TRIAL_CORRIDOR_AREA_02_BOSS": 4412,
+          "ENC_TRIAL_CORRIDOR_AREA_03_BOSS": 5514,
+          "ENC_TRIAL_CORRIDOR_AREA_04_BOSS": 4313,
+          "ENC_TRIAL_CORRIDOR_AREA_05_BOSS": 4321,
+          "ENC_TRIAL_CORRIDOR_AREA_06_BOSS": 4321,
+          "ENC_TRIAL_CORRIDOR_AREA_07_BOSS": 2328
+        }
+      }
     },
     {
       "regionId": "NR_DEMON_ALTAR",
@@ -1128,7 +1290,67 @@
         "NBQ_DA04_ELITE_HUNT_1",
         "NBQ_DA05_SIDEPATH_1",
         "NBQ_DA06_ELITE_HUNT_1"
-      ]
+      ],
+      "bossBalance": {
+        "ENC_DEMON_ALTAR_AREA_01_BOSS": {
+          "bossHpBps": 30479,
+          "bossAttackBps": 28768,
+          "bossDefBps": 313846
+        },
+        "ENC_DEMON_ALTAR_AREA_02_BOSS": {
+          "bossHpBps": 13830,
+          "bossAttackBps": 38622,
+          "bossDefBps": 218246
+        },
+        "ENC_DEMON_ALTAR_AREA_03_BOSS": {
+          "bossHpBps": 32450,
+          "bossAttackBps": 46000,
+          "bossDefBps": 247843
+        },
+        "ENC_DEMON_ALTAR_AREA_04_BOSS": {
+          "bossHpBps": 31279,
+          "bossAttackBps": 42297,
+          "bossDefBps": 224242
+        },
+        "ENC_DEMON_ALTAR_AREA_05_BOSS": {
+          "bossHpBps": 19779,
+          "bossAttackBps": 50640,
+          "bossDefBps": 259184
+        },
+        "ENC_DEMON_ALTAR_AREA_06_BOSS": {
+          "bossHpBps": 25719,
+          "bossAttackBps": 44024,
+          "bossDefBps": 470370
+        },
+        "ENC_DEMON_ALTAR_AREA_07_BOSS": {
+          "bossHpBps": 26900,
+          "bossAttackBps": 75059,
+          "bossDefBps": 165965
+        },
+        "ENC_DA_DEPTH_3_SUCCESSOR": {
+          "bossHpBps": 23973,
+          "bossAttackBps": 71165,
+          "bossDefBps": 228980
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_DEMON_ALTAR_AREA_01_BOSS": 5398,
+          "ENC_DEMON_ALTAR_AREA_02_BOSS": 4317,
+          "ENC_DEMON_ALTAR_AREA_03_BOSS": 5393,
+          "ENC_DEMON_ALTAR_AREA_04_BOSS": 4218,
+          "ENC_DEMON_ALTAR_AREA_05_BOSS": 4226,
+          "ENC_DEMON_ALTAR_AREA_06_BOSS": 4226,
+          "ENC_DEMON_ALTAR_AREA_07_BOSS": 2277,
+          "ENC_DA_DEPTH_3_SUCCESSOR": 2706
+        }
+      }
     }
   ]
 }
