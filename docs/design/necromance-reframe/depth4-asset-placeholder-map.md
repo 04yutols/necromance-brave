@@ -1,60 +1,39 @@
-# 深度4「残り火の巡礼」素材プレースホルダ対応表（dots 164対象待ち）
+# 深度4「残り火の巡礼」dots素材164対象 組み込み対応表
 
-本ファイルは、深度4骨格量産時点で dots 素材（164対象）が未着のため既存素材流用・プレースホルダとしている箇所と、素材受領後の差し替え口を一覧化する。
+2026-12-22 採用決定（推薦一覧 `depth4-asset-recommendation-20261222.md` の全164対象）に基づき、プレースホルダ差し替え口へ全164点を組み込み済み。
 
-## 合計内訳（164対象）
+## 合計内訳（164 / 164 組み込み完了）
 
-| カテゴリ | 対象数 | 現行の仮表現 | 差し替え口（コード / CLI） |
-| --- | ---: | --- | --- |
-| 地域素材（4地域×24＋深度ボス1） | 97 | 通常種・既存背景・汎用アイコン流用 | `node scripts/create-necromance-region.mjs assets --id <slug> --from <manifest.json> --write` → `packages/ui-client/src/necromance/art/registeredRegionArt/NR_*.json` |
-| 装備アイコン（10種×3レア度、護符分離込み） | 30 | 深度3/1アイコン流用（`placeholder: true`） | `packages/ui-client/src/necromance/art/depth4EquipmentIconData.ts`（護符3点は深度1〜3の `leg:RARE/EPIC/FLOOR_UNIQUE` とも共通差し替え） |
-| 地図まわり（深度3・4 各11対象） | 22 | `adoptedBasinArt`（深度2地図素材）流用 | `packages/cardinal-engine/src/execution/depths/depth-{3,4}/depth.json`、`packages/ui-client/src/necromance/MapArtCatalog.ts`、`packages/ui-client/src/necromance/art/adoptedMapArtData.ts`（または `create-necromance-depth.mjs assets`） |
-| 3次職立ち絵（6職×通常/魔神化） | 12 | 2次/1次職立ち絵の黒シルエット表示 | `packages/ui-client/src/necromance/art/jobPilot/<job>-{normal,form}.webp`、`packages/ui-client/src/necromance/JobProgressionView.ts`、`packages/ui-client/src/necromance/cycle-presentation.css` |
-| 魔神化演出（カットイン背景・残り火の炎・灰の羽） | 3 | 未組み込み（キー予約のみ） | `packages/ui-client/src/necromance/art/depth4PlaceholderCatalog.ts` (`DEPTH4_DEMON_VFX_PLACEHOLDER_KEYS`) → 演出実装時に接続 |
+| カテゴリ | 対象数 | 加工仕様（寸法・透過） | 組み込み先 | 状態 |
+| --- | ---: | --- | --- | --- |
+| 地域素材（4地域×24＋深度ボス1） | 97 | ボス `512x640 RGBA`（黒背景透過・下端基準）、戦闘背景 `432x768 RGB`、小景 `512x512 RGB`、紋章 `512x512 RGBA`（黒背景透過）、スキル `256x256 RGBA`（黒背景透過）、すべて WebP | `packages/ui-client/src/necromance/art/registeredRegionArt/NR_{ASH_PILGRIM_ROAD,EMBER_HAMLET,REVERSE_STYX,NAMELESS_GRAVE_HILL}.json`（`create-necromance-region.mjs assets` 経由で登録） | 組み込み完了 |
+| 装備アイコン（10種×3レア度、護符分離込み） | 30 | `128x128 RGBA` WebP（黒背景フラッドフィル透過・余白トリミング） | `packages/ui-client/src/necromance/art/depth4EquipmentIconData.ts`（護符3点 `leg:RARE/EPIC/FLOOR_UNIQUE` は `EquipmentIconCatalog.ts` で深度1〜4共通遡及適用） | 組み込み完了 |
+| 地図まわり（深度3・4 各11対象） | 22 | 元PNG透過維持 WebP：領地8点 `512px幅 RGBA`（各 `NR_*.json` へ組込）、土台/霧/未踏 `768px幅 RGBA`、出口/道筋 `256px幅 RGBA`、ピン `128x128 RGBA` | 領地8点・地域ピン・霧は `registeredRegionArt/NR_*.json`（深度3・4計8地域）、深度レイヤー14点は `packages/ui-client/src/necromance/art/depth34MapArtData.ts` → `MapArtCatalog.ts` | 組み込み完了（深度ボスピンは `depthBossPinArt(depth)` 経由で提供） |
+| 3次職立ち絵（6職×通常/魔神化） | 12 | `480x480 RGB` バイナリ WebP（既存1・2次職 `jobPilot/*.webp` と同寸・同形式） | `packages/ui-client/src/necromance/art/jobPilot/{rift-knight,ghost-general,time-warden,sanctuary,oath-hero,soul-master}-{normal,form}.webp`、`JobProgressionView.ts`、`cycle-presentation.css` | 組み込み完了（深度4終盤チラ見せは実3次職シルエットのまま、深度5解放後は本表示） |
+| 魔神化演出（カットイン背景E・残り火の炎A・灰の羽C） | 3 | カットイン背景 `768x432 RGB`、残り火の炎 `512x512 RGBA`（黒背景透過）、灰の羽 `512x342 RGBA`（黒背景透過）、バイナリ WebP | `packages/ui-client/src/necromance/art/demonFormVfx/{cutin-bg,ember-flame,ash-feathers}.webp`、`demonFormVfxCatalog.ts`、`opening.css`（`.nt-stage[data-form="ACTIVE"] .nb-tableau::before/::after` へ接続） | 組み込み完了（発動時フルカットイン遷移アニメは将来演出枠） |
 
-## 1. 地域素材 97対象（4地域×24＋深度ボス1）
+## バイナリ素材ファイル一覧（15ファイル、ブラウザアップロード対象）
 
-各地域は `registeredRegionArt` に登録されると自動でプレースホルダより優先される。
+- `packages/ui-client/src/necromance/art/jobPilot/rift-knight-normal.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/rift-knight-form.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/ghost-general-normal.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/ghost-general-form.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/time-warden-normal.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/time-warden-form.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/sanctuary-normal.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/sanctuary-form.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/oath-hero-normal.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/oath-hero-form.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/soul-master-normal.webp`
+- `packages/ui-client/src/necromance/art/jobPilot/soul-master-form.webp`
+- `packages/ui-client/src/necromance/art/demonFormVfx/cutin-bg.webp`
+- `packages/ui-client/src/necromance/art/demonFormVfx/ember-flame.webp`
+- `packages/ui-client/src/necromance/art/demonFormVfx/ash-feathers.webp`
 
-| 地域ID / スラッグ | 対象（各24＋R4深度ボス1） | 素材キープレフィックス / 現行フォールバック |
-| --- | --- | --- |
-| `NR_ASH_PILGRIM_ROAD` (`ash-pilgrim-road`) | ボス7（07専用種 `NRS_ASH_PILGRIM_ROAD_LORD`）、戦闘背景7、小景7、紋章1、スキル2（`NRA_ASH_CLEAR_WEDGE`, `NRA_PILGRIM_ORDER`） | `depth4:boss:ENC_ASH_PILGRIM_ROAD_AREA_07_BOSS` → `NRS_ARMOR` / 背景 → `COLLAPSED_ROAD` / スキル → `bind`,`order` |
-| `NR_EMBER_HAMLET` (`ember-hamlet`) | ボス7（07専用種 `NRS_EMBER_HAMLET_LORD`）、戦闘背景7、小景7、紋章1、スキル2（`NRA_SHARED_FIRE_WEDGE`, `NRA_HAMLET_ORDER`） | `depth4:boss:ENC_EMBER_HAMLET_AREA_07_BOSS` → `NRS_WISP` / 背景 → `OLD_TOWN_GUARDHOUSE` / スキル → `bind`,`order` |
-| `NR_REVERSE_STYX` (`reverse-styx`) | ボス7（07専用種 `NRS_REVERSE_STYX_LORD`）、戦闘背景7、小景7、紋章1、スキル2（`NRA_CURRENT_CUT_WEDGE`, `NRA_FERRY_ORDER`） | `depth4:boss:ENC_REVERSE_STYX_AREA_07_BOSS` → `NRS_SKELETON` / 背景 → `OLD_SLUICE` / スキル → `bind`,`order` |
-| `NR_NAMELESS_GRAVE_HILL` (`nameless-grave-hill`) | ボス7（07専用種 `NRS_NAMELESS_GRAVE_HILL_LORD`）＋深度ボス1（`ENC_NG_DEPTH_4_ASH_PILGRIM` / `NRS_ASH_PILGRIM`）、戦闘背景7、小景7、紋章1、スキル2（`NRA_ENGRAVE_WEDGE`, `NRA_GRAVEKEEPER_ORDER`） | `depth4:boss:ENC_NAMELESS_GRAVE_HILL_AREA_07_BOSS` → `NRS_ARMOR`、`depth4:boss:ENC_NG_DEPTH_4_ASH_PILGRIM` → `NRS_SHELL` / 背景 → `INNER_OSSUARY` / スキル → `bind`,`order` |
+※ 地域素材97点・装備アイコン30点・地図22点は既存深度1〜3と同じく base64 WebP 埋め込み JSON / TS（`registeredRegionArt/NR_*.json`, `depth4EquipmentIconData.ts`, `depth34MapArtData.ts`）として格納。
 
-## 2. 装備アイコン 30対象（護符分離込み）
+## 残タスク・補足
 
-差し替え先：`packages/ui-client/src/necromance/art/depth4EquipmentIconData.ts`
-
-- 武器6種×3レア度（18対象）: `depth4:equip:{sword,staff,bow,axe,spear,dagger}:{RARE,EPIC,FLOOR_UNIQUE}`
-- 防具3種×3レア度（9対象）: `depth4:equip:{head,body,arm}:{RARE,EPIC,FLOOR_UNIQUE}`
-- 護符1種×3レア度（3対象）: `depth4:equip:talisman:{RARE,EPIC,FLOOR_UNIQUE}`（コードキーは `leg:{RARE,EPIC,FLOOR_UNIQUE}`。深度1〜3の遡及護符アイコン差し替えにも共通使用予定。`TALISMAN_RETROACTIVE_ICON_KEYS` に一覧）
-
-## 3. 地図まわり 22対象（深度3・4 各11対象）
-
-既存表示を壊さないため骨格のみ配置し、`depth-3/depth.json` と `depth-4/depth.json` は `adoptedBasinArt`（深度2地図素材）を流用、`MapArtCatalog.ts` の `depthUiOverlays[3]` / `depthUiOverlays[4]` で経路オーバーレイを仮配置している。
-
-- 深度3（11対象）: `map:depth3:{base, territory:NR_ARTISAN_GRAVEYARD, territory:NR_MERCENARY_LODGE, territory:NR_TRIAL_CORRIDOR, territory:NR_DEMON_ALTAR, route, exit, fog, unexplored, regionPin, depthBossPin}`
-- 深度4（11対象）: `map:depth4:{base, territory:NR_ASH_PILGRIM_ROAD, territory:NR_EMBER_HAMLET, territory:NR_REVERSE_STYX, territory:NR_NAMELESS_GRAVE_HILL, route, exit, fog, unexplored, regionPin, depthBossPin}`
-
-## 4. 3次職立ち絵 12対象（6職×通常/魔神化）
-
-差し替え先：`packages/ui-client/src/necromance/art/jobPilot/` + `JobProgressionView.ts` + `cycle-presentation.css`
-
-| 職ID | 職名 | 素材キー | 現行シルエット流用元 |
-| --- | --- | --- | --- |
-| `RIFT_KNIGHT` | 断界騎士 | `tier3:portrait:RIFT_KNIGHT:{normal,form}` | `breaker-knight-normal.webp`（黒シルエット化） |
-| `GHOST_GENERAL` | 幽陣の将 | `tier3:portrait:GHOST_GENERAL:{normal,form}` | `soul-marshal-normal.webp`（黒シルエット化） |
-| `TIME_WARDEN` | 時縛の楔師 | `tier3:portrait:TIME_WARDEN:{normal,form}` | `wedge-normal.webp`（黒シルエット化） |
-| `SANCTUARY` | 聖域の治癒師 | `tier3:portrait:SANCTUARY:{normal,form}` | `healer-normal.webp`（黒シルエット化） |
-| `OATH_HERO` | 冥誓の勇者 | `tier3:portrait:OATH_HERO:{normal,form}` | `warrior-normal.webp`（黒シルエット化） |
-| `SOUL_MASTER` | 死霊統率者 | `tier3:portrait:SOUL_MASTER:{normal,form}` | `mage-normal.webp`（黒シルエット化） |
-
-## 5. 魔神化演出 3対象
-
-コード予約先：`packages/ui-client/src/necromance/art/depth4PlaceholderCatalog.ts` (`DEPTH4_DEMON_VFX_PLACEHOLDER_KEYS`)
-
-- `vfx:demon-form:cutin-bg`: 魔神化カットイン背景
-- `vfx:demon-form:ember-flame`: 残り火の炎
-- `vfx:demon-form:ash-feathers`: 灰の羽
+- 魔神化演出3点は `data-form="ACTIVE"` 時のバトルステージ背景・炎・灰の羽オーバーレイへ接続済み（`opening.css`）および `demonFormVfxCatalog.ts` でキー公開済み。発動瞬間の専用フル画面カットイン演出シーケンスや粒子アニメーションは未実装（次段の演出実装で `DEMON_FORM_VFX_ASSETS` を参照可能）。
+- 地図の深度ボスピン2点（深度3・4）は `depth34MapArtData.ts` と `MapArtCatalog.ts` (`depthBossPinArt(depth)`) に登録済み。現状の地図UIには独立した深度ボスピン専用ノードが存在しないため、必要時に `OpeningView.ts` から呼び出せる状態としている。
+- 薪の山（小景B/背景A）と深度3・4地図の区別は決定通り推薦案のまま採用している。

@@ -6,6 +6,7 @@ import { DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS } from './art/depth4PlaceholderCatal
 
 const jobsWithPortraits = new Set<JobProgression['current']>([
   'WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER',
+  'RIFT_KNIGHT', 'GHOST_GENERAL', 'TIME_WARDEN', 'SANCTUARY', 'OATH_HERO', 'SOUL_MASTER',
 ]);
 
 export const tier3PreviewJobIds: readonly NecromanceJobId[] = [

@@ -986,6 +986,28 @@
 .nt-stage[data-form="ACTIVE"] .nb-tableau {
   border-color: #822244;
   box-shadow: inset 0 0 24px rgba(130, 34, 68, 0.35), 0 0 12px rgba(90, 10, 30, 0.5);
+  overflow: hidden;
+}
+.nt-stage[data-form="ACTIVE"] .nb-tableau::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    center bottom / 64% auto no-repeat url('./art/demonFormVfx/ember-flame.webp'),
+    center / cover no-repeat url('./art/demonFormVfx/cutin-bg.webp');
+  mix-blend-mode: screen;
+  opacity: .34;
+}
+.nt-stage[data-form="ACTIVE"] .nb-tableau::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: center top / 92% auto no-repeat url('./art/demonFormVfx/ash-feathers.webp');
+  opacity: .38;
 }
 
 /* 戦術指示の確定フィードバックプレート */

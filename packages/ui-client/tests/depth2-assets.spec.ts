@@ -155,7 +155,12 @@ test('depth 2 equipment icons cover rare and above, common and magic reuse depth
     for (const rarity of ['RARE', 'EPIC', 'FLOOR_UNIQUE'] as const) {
       const depth2 = resolveAdoptedEquipmentIcon({ slot, archetype, rarity, depth: 2 });
       const depth1 = resolveAdoptedEquipmentIcon({ slot, archetype, rarity, depth: 1 });
-      expect(depth2.url, `${slot}:${rarity}`).not.toBe(depth1.url);
+      if (slot === 'ACCESSORY') {
+        // Adopted talisman icons are retroactively applied to ACCESSORY across Depth 1-4.
+        expect(depth2.url, `${slot}:${rarity}`).toBe(depth1.url);
+      } else {
+        expect(depth2.url, `${slot}:${rarity}`).not.toBe(depth1.url);
+      }
       expect(depth2.url).toContain('data:image/webp');
     }
     for (const rarity of ['COMMON', 'MAGIC'] as const) {

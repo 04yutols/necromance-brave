@@ -154,6 +154,8 @@ export function resolveAdoptedEquipmentIcon(
       ? item.rarity
       : 'COMMON';
   const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
+  // Talisman icons (ACCESSORY / leg, rare-and-above) are retroactively applied across Depth 1-4.
+  if (kind === 'leg' && depth4EquipmentIconData[key]) return depth4EquipmentIconData[key];
   // Depth 2-4 have their own rare-and-above icons; common/magic reuse the depth 1 set.
   if (item.depth === 4) return depth4EquipmentIconData[key] ?? depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 3) return depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];

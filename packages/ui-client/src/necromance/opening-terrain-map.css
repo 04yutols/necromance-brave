@@ -549,21 +549,21 @@
   width: 54px;
 }
 
-#nb-opening [data-terrain-depth="2"] [data-map-layer="unexplored"] {
+#nb-opening :is([data-terrain-depth="2"], [data-terrain-depth="3"], [data-terrain-depth="4"]) [data-map-layer="unexplored"] {
   opacity: .38;
 }
-#nb-opening [data-terrain-depth="2"] [data-map-layer="mist"] {
+#nb-opening :is([data-terrain-depth="2"], [data-terrain-depth="3"], [data-terrain-depth="4"]) [data-map-layer="mist"] {
   opacity: .32;
 }
 
-/* Keep the descent above the town artwork and beneath the exit and pins. */
-#nb-opening [data-terrain-depth="2"] {
+/* Keep the descent above the town/territory artwork and beneath the exit and pins. */
+#nb-opening :is([data-terrain-depth="2"], [data-terrain-depth="3"], [data-terrain-depth="4"]) {
   isolation: isolate;
 }
 #nb-opening [data-terrain-depth="2"] [data-map-route="NR_BOTTOMLESS_WELL_TOWN"] {
   z-index: 1;
   filter: brightness(1.35) drop-shadow(0 1px 1px #080909);
 }
-#nb-opening [data-terrain-depth="2"] :is([data-map-entrance], .nc-s4-pins) {
+#nb-opening :is([data-terrain-depth="2"], [data-terrain-depth="3"], [data-terrain-depth="4"]) :is([data-map-entrance], .nc-s4-pins) {
   z-index: 2;
 }

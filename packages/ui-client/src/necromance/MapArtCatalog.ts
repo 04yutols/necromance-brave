@@ -61,6 +61,7 @@ import {
   adoptedMapLayerData,
   adoptedRegionEmblemData,
 } from './art/adoptedMapArtData.js';
+import { depth34MapArtData } from './art/depth34MapArtData.js';
 
 type MapLayer = keyof typeof adoptedMapLayerData;
 
@@ -140,18 +141,18 @@ const depthUiOverlays: Readonly<Partial<Record<number, DepthUiOverlay>>> = {
   },
   4: {
     paths: [
-      { to: 'NR_ASH_PILGRIM_ROAD', url: basin.route, x: .42, y: .12, width: .14, height: .25, angle: 36 },
-      { to: 'NR_EMBER_HAMLET', url: basin.route, x: .53, y: .34, width: .13, height: .45, angle: -58, faint: true },
-      { to: 'NR_REVERSE_STYX', url: basin.route, x: .5, y: .57, width: .13, height: .49, angle: 64, faint: true },
-      { to: 'NR_NAMELESS_GRAVE_HILL', url: basin.route, x: .5, y: .77, width: .13, height: .48, angle: -68, faint: true },
+      { to: 'NR_ASH_PILGRIM_ROAD', url: depth34MapArtData.DEPTH_4.route.url, x: .42, y: .12, width: .14, height: .25, angle: 36 },
+      { to: 'NR_EMBER_HAMLET', url: depth34MapArtData.DEPTH_4.route.url, x: .53, y: .34, width: .13, height: .45, angle: -58, faint: true },
+      { to: 'NR_REVERSE_STYX', url: depth34MapArtData.DEPTH_4.route.url, x: .5, y: .57, width: .13, height: .49, angle: 64, faint: true },
+      { to: 'NR_NAMELESS_GRAVE_HILL', url: depth34MapArtData.DEPTH_4.route.url, x: .5, y: .77, width: .13, height: .48, angle: -68, faint: true },
     ],
   },
   3: {
     paths: [
-      { to: 'NR_ARTISAN_GRAVEYARD', url: basin.route, x: .42, y: .12, width: .14, height: .25, angle: 36 },
-      { to: 'NR_MERCENARY_LODGE', url: basin.route, x: .53, y: .34, width: .13, height: .45, angle: -58, faint: true },
-      { to: 'NR_TRIAL_CORRIDOR', url: basin.route, x: .5, y: .57, width: .13, height: .49, angle: 64, faint: true },
-      { to: 'NR_DEMON_ALTAR', url: basin.route, x: .5, y: .77, width: .13, height: .48, angle: -68, faint: true },
+      { to: 'NR_ARTISAN_GRAVEYARD', url: depth34MapArtData.DEPTH_3.route.url, x: .42, y: .12, width: .14, height: .25, angle: 36 },
+      { to: 'NR_MERCENARY_LODGE', url: depth34MapArtData.DEPTH_3.route.url, x: .53, y: .34, width: .13, height: .45, angle: -58, faint: true },
+      { to: 'NR_TRIAL_CORRIDOR', url: depth34MapArtData.DEPTH_3.route.url, x: .5, y: .57, width: .13, height: .49, angle: 64, faint: true },
+      { to: 'NR_DEMON_ALTAR', url: depth34MapArtData.DEPTH_3.route.url, x: .5, y: .77, width: .13, height: .48, angle: -68, faint: true },
     ],
   },
   2: {
@@ -175,6 +176,11 @@ const depthUiOverlays: Readonly<Partial<Record<number, DepthUiOverlay>>> = {
 
 function buildDepthMap(def: DepthDefinition): DepthMap {
   const overlay = depthUiOverlays[def.depth];
+  const depth34Art = def.depth === 3
+    ? depth34MapArtData.DEPTH_3
+    : def.depth === 4
+      ? depth34MapArtData.DEPTH_4
+      : undefined;
   const gate = def.unlock.kind === 'DEPTH_BOSS_VICTORY'
     ? (() => {
         const sourceBoss = getRegisteredDepth(def.unlock.depthId)?.depthBoss;
@@ -188,7 +194,7 @@ function buildDepthMap(def: DepthDefinition): DepthMap {
     : undefined;
   const entrance = def.map.entry
     ? {
-        url: resolveDepthArt(def.map.entry.exitArt) ?? '',
+        url: depth34Art?.entrance.url ?? resolveDepthArt(def.map.entry.exitArt) ?? '',
         label: def.map.entry.label,
         x: def.map.entry.pin.x,
         y: def.map.entry.pin.y,
@@ -209,15 +215,21 @@ function buildDepthMap(def: DepthDefinition): DepthMap {
   return {
     depth: def.depth,
     ...(gate ? { gate } : {}),
-    base: resolveDepthArt(def.map.base) ?? '',
-    unexplored: resolveDepthArt(def.map.unexplored) ?? '',
-    fog: resolveDepthArt(def.map.fog) ?? '',
+    base: depth34Art?.base.url ?? resolveDepthArt(def.map.base) ?? '',
+    unexplored: depth34Art?.unexplored.url ?? resolveDepthArt(def.map.unexplored) ?? '',
+    fog: depth34Art?.fog.url ?? resolveDepthArt(def.map.fog) ?? '',
     ...(overlay?.legacy ? { legacy: overlay.legacy } : {}),
     ...(entrance ? { entrance } : {}),
     slots,
     ...(overlay?.paths ? { paths: overlay.paths } : {}),
     ...(overlay?.territories ? { territories: overlay.territories } : {}),
   };
+}
+
+export function depthBossPinArt(depth: number): string | undefined {
+  if (depth === 3) return depth34MapArtData.DEPTH_3.depthBossPin.url;
+  if (depth === 4) return depth34MapArtData.DEPTH_4.depthBossPin.url;
+  return undefined;
 }
 
 export const depthMaps: readonly DepthMap[] = getRegisteredDepths().map(buildDepthMap);

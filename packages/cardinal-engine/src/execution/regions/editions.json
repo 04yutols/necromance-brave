@@ -1458,39 +1458,39 @@
       ],
       "bossBalance": {
         "ENC_ASH_PILGRIM_ROAD_AREA_01_BOSS": {
-          "bossHpBps": 38693,
-          "bossAttackBps": 39227,
+          "bossHpBps": 35063,
+          "bossAttackBps": 36089,
           "bossDefBps": 192308
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS": {
-          "bossHpBps": 15635,
-          "bossAttackBps": 47446,
+          "bossHpBps": 14722,
+          "bossAttackBps": 43650,
           "bossDefBps": 135867
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_03_BOSS": {
-          "bossHpBps": 35359,
-          "bossAttackBps": 56363,
+          "bossHpBps": 31864,
+          "bossAttackBps": 53545,
           "bossDefBps": 167761
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_04_BOSS": {
-          "bossHpBps": 39433,
-          "bossAttackBps": 51316,
-          "bossDefBps": 68636
+          "bossHpBps": 23452,
+          "bossAttackBps": 45158,
+          "bossDefBps": 311812
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_05_BOSS": {
-          "bossHpBps": 24976,
-          "bossAttackBps": 62078,
+          "bossHpBps": 20086,
+          "bossAttackBps": 54629,
           "bossDefBps": 161538
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_06_BOSS": {
-          "bossHpBps": 34194,
-          "bossAttackBps": 54356,
-          "bossDefBps": 297222
+          "bossHpBps": 22990,
+          "bossAttackBps": 47833,
+          "bossDefBps": 405708
         },
         "ENC_ASH_PILGRIM_ROAD_AREA_07_BOSS": {
-          "bossHpBps": 31985,
-          "bossAttackBps": 92554,
-          "bossDefBps": 72533
+          "bossHpBps": 25007,
+          "bossAttackBps": 87926,
+          "bossDefBps": 126643
         }
       },
       "bossBreakF": {
@@ -1543,39 +1543,39 @@
       ],
       "bossBalance": {
         "ENC_EMBER_HAMLET_AREA_01_BOSS": {
-          "bossHpBps": 43384,
-          "bossAttackBps": 41967,
+          "bossHpBps": 37480,
+          "bossAttackBps": 39869,
           "bossDefBps": 210769
         },
         "ENC_EMBER_HAMLET_AREA_02_BOSS": {
-          "bossHpBps": 17133,
-          "bossAttackBps": 50756,
+          "bossHpBps": 15174,
+          "bossAttackBps": 48218,
           "bossDefBps": 160800
         },
         "ENC_EMBER_HAMLET_AREA_03_BOSS": {
-          "bossHpBps": 39622,
-          "bossAttackBps": 60269,
+          "bossHpBps": 35741,
+          "bossAttackBps": 57256,
           "bossDefBps": 182985
         },
         "ENC_EMBER_HAMLET_AREA_04_BOSS": {
-          "bossHpBps": 44929,
-          "bossAttackBps": 54138,
-          "bossDefBps": 50909
+          "bossHpBps": 27370,
+          "bossAttackBps": 47641,
+          "bossDefBps": 330155
         },
         "ENC_EMBER_HAMLET_AREA_05_BOSS": {
-          "bossHpBps": 27959,
-          "bossAttackBps": 65460,
+          "bossHpBps": 22316,
+          "bossAttackBps": 57605,
           "bossDefBps": 176000
         },
         "ENC_EMBER_HAMLET_AREA_06_BOSS": {
-          "bossHpBps": 37697,
-          "bossAttackBps": 56884,
-          "bossDefBps": 317778
+          "bossHpBps": 25193,
+          "bossAttackBps": 50058,
+          "bossDefBps": 480480
         },
         "ENC_EMBER_HAMLET_AREA_07_BOSS": {
-          "bossHpBps": 56963,
-          "bossAttackBps": 100902,
-          "bossDefBps": 134545
+          "bossHpBps": 36862,
+          "bossAttackBps": 88794,
+          "bossDefBps": 321407
         }
       },
       "bossBreakF": {
@@ -1628,39 +1628,39 @@
       ],
       "bossBalance": {
         "ENC_REVERSE_STYX_AREA_01_BOSS": {
-          "bossHpBps": 47877,
-          "bossAttackBps": 43908,
+          "bossHpBps": 42898,
+          "bossAttackBps": 41713,
           "bossDefBps": 222308
         },
         "ENC_REVERSE_STYX_AREA_02_BOSS": {
-          "bossHpBps": 18936,
-          "bossAttackBps": 53081,
+          "bossHpBps": 18200,
+          "bossAttackBps": 50427,
           "bossDefBps": 169600
         },
         "ENC_REVERSE_STYX_AREA_03_BOSS": {
-          "bossHpBps": 43695,
-          "bossAttackBps": 63004,
+          "bossHpBps": 41972,
+          "bossAttackBps": 59854,
           "bossDefBps": 192836
         },
         "ENC_REVERSE_STYX_AREA_04_BOSS": {
-          "bossHpBps": 49132,
-          "bossAttackBps": 56533,
-          "bossDefBps": 51364
+          "bossHpBps": 32741,
+          "bossAttackBps": 49749,
+          "bossDefBps": 330653
         },
         "ENC_REVERSE_STYX_AREA_05_BOSS": {
-          "bossHpBps": 30729,
-          "bossAttackBps": 68329,
-          "bossDefBps": 184000
+          "bossHpBps": 21493,
+          "bossAttackBps": 60130,
+          "bossDefBps": 287500
         },
         "ENC_REVERSE_STYX_AREA_06_BOSS": {
-          "bossHpBps": 41432,
-          "bossAttackBps": 59377,
-          "bossDefBps": 332222
+          "bossHpBps": 27077,
+          "bossAttackBps": 52252,
+          "bossDefBps": 588656
         },
         "ENC_REVERSE_STYX_AREA_07_BOSS": {
-          "bossHpBps": 55388,
-          "bossAttackBps": 105346,
-          "bossDefBps": 117692
+          "bossHpBps": 47473,
+          "bossAttackBps": 100079,
+          "bossDefBps": 182658
         }
       },
       "bossBreakF": {
@@ -1713,43 +1713,43 @@
       ],
       "bossBalance": {
         "ENC_NAMELESS_GRAVE_HILL_AREA_01_BOSS": {
-          "bossHpBps": 51514,
-          "bossAttackBps": 45814,
+          "bossHpBps": 48088,
+          "bossAttackBps": 43523,
           "bossDefBps": 252885
         },
         "ENC_NAMELESS_GRAVE_HILL_AREA_02_BOSS": {
-          "bossHpBps": 20781,
-          "bossAttackBps": 55368,
+          "bossHpBps": 19743,
+          "bossAttackBps": 52600,
           "bossDefBps": 177867
         },
         "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS": {
-          "bossHpBps": 48036,
-          "bossAttackBps": 65701,
+          "bossHpBps": 45971,
+          "bossAttackBps": 62416,
           "bossDefBps": 202090
         },
         "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS": {
-          "bossHpBps": 53578,
-          "bossAttackBps": 58928,
-          "bossDefBps": 48182
+          "bossHpBps": 32024,
+          "bossAttackBps": 51857,
+          "bossDefBps": 420706
         },
         "ENC_NAMELESS_GRAVE_HILL_AREA_05_BOSS": {
-          "bossHpBps": 33790,
-          "bossAttackBps": 71182,
-          "bossDefBps": 190000
+          "bossHpBps": 25040,
+          "bossAttackBps": 62640,
+          "bossDefBps": 286781
         },
         "ENC_NAMELESS_GRAVE_HILL_AREA_06_BOSS": {
-          "bossHpBps": 45557,
-          "bossAttackBps": 61856,
-          "bossDefBps": 343056
+          "bossHpBps": 28465,
+          "bossAttackBps": 54433,
+          "bossDefBps": 648376
         },
         "ENC_NAMELESS_GRAVE_HILL_AREA_07_BOSS": {
-          "bossHpBps": 41926,
-          "bossAttackBps": 105427,
-          "bossDefBps": 82667
+          "bossHpBps": 36833,
+          "bossAttackBps": 100156,
+          "bossDefBps": 126646
         },
         "ENC_NG_DEPTH_4_ASH_PILGRIM": {
-          "bossHpBps": 44729,
-          "bossAttackBps": 111002,
+          "bossHpBps": 33883,
+          "bossAttackBps": 97682,
           "bossDefBps": 146769
         }
       },

@@ -1,5 +1,5 @@
-// Central swap-point and placeholder registry for Depth 4 assets awaiting dots delivery (164 targets).
-// Registered region/depth art always takes precedence over these fallbacks once embedded.
+// Central swap-point and fallback registry for Depth 4 assets (all 164 adopted dots assets integrated).
+// Registered region/depth/equipment/portrait/VFX art takes precedence; entries below remain as fallback/key metadata.
 import type { AdoptedBattleBackgroundKey } from './adoptedBattleEnvData.js';
 import type { adoptedSkillIconData } from './adoptedSkillIconData.js';
 
@@ -59,7 +59,7 @@ export const DEPTH4_ENCOUNTER_BG_FALLBACKS: readonly {
   { prefix: 'ENC_NAMELESS_GRAVE_HILL_', assetKeyPrefix: 'depth4:bg:nameless-grave-hill', fallback: 'INNER_OSSUARY' },
 ];
 
-/** 6 Tier 3 job portrait placeholders (12 dots targets: normal + demon form per job). */
+/** 6 Tier 3 job portrait asset registry (12 adopted WebP portraits: normal + demon form per job). */
 export const DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS: Readonly<Record<string, {
   readonly normalAssetKey: string;
   readonly formAssetKey: string;
@@ -68,32 +68,32 @@ export const DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS: Readonly<Record<string, {
   RIFT_KNIGHT: {
     normalAssetKey: 'tier3:portrait:RIFT_KNIGHT:normal',
     formAssetKey: 'tier3:portrait:RIFT_KNIGHT:form',
-    fallbackSilhouetteSource: './art/jobPilot/breaker-knight-normal.webp',
+    fallbackSilhouetteSource: './art/jobPilot/rift-knight-normal.webp',
   },
   GHOST_GENERAL: {
     normalAssetKey: 'tier3:portrait:GHOST_GENERAL:normal',
     formAssetKey: 'tier3:portrait:GHOST_GENERAL:form',
-    fallbackSilhouetteSource: './art/jobPilot/soul-marshal-normal.webp',
+    fallbackSilhouetteSource: './art/jobPilot/ghost-general-normal.webp',
   },
   TIME_WARDEN: {
     normalAssetKey: 'tier3:portrait:TIME_WARDEN:normal',
     formAssetKey: 'tier3:portrait:TIME_WARDEN:form',
-    fallbackSilhouetteSource: './art/jobPilot/wedge-normal.webp',
+    fallbackSilhouetteSource: './art/jobPilot/time-warden-normal.webp',
   },
   SANCTUARY: {
     normalAssetKey: 'tier3:portrait:SANCTUARY:normal',
     formAssetKey: 'tier3:portrait:SANCTUARY:form',
-    fallbackSilhouetteSource: './art/jobPilot/healer-normal.webp',
+    fallbackSilhouetteSource: './art/jobPilot/sanctuary-normal.webp',
   },
   OATH_HERO: {
     normalAssetKey: 'tier3:portrait:OATH_HERO:normal',
     formAssetKey: 'tier3:portrait:OATH_HERO:form',
-    fallbackSilhouetteSource: './art/jobPilot/warrior-normal.webp',
+    fallbackSilhouetteSource: './art/jobPilot/oath-hero-normal.webp',
   },
   SOUL_MASTER: {
     normalAssetKey: 'tier3:portrait:SOUL_MASTER:normal',
     formAssetKey: 'tier3:portrait:SOUL_MASTER:form',
-    fallbackSilhouetteSource: './art/jobPilot/mage-normal.webp',
+    fallbackSilhouetteSource: './art/jobPilot/soul-master-normal.webp',
   },
 };
 
