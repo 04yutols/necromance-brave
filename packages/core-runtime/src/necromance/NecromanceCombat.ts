@@ -13,7 +13,7 @@ import { NecromanceContractError, NecromanceRules as F, NecromanceExecutionRules
   necromanceBossFrenzyBreakThreshold, necromanceBossFrenzyBindDelay,
   breakWeakPointForVersion, hasNecromanceBreakWeakPoint, necromanceApplyBreakWeakPointDamage, openingBalanceForRegionEdition,
   necromanceEffectiveAbilityTarget,
-  hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules, hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
+  hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules, hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceFormTuningForVersion, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { BossBreakFEdition, BossBreakTuning, BossGuardTuning, BreakWeakPointEdition } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
 import { fail, exact, identifier, member } from './NecromanceValidation.js';
@@ -707,17 +707,21 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   if (hasBattleRedesignStage1(s) && target.role === 'ENEMY' && ctrl.enemyIntent && actual > 0) {
     if (bossBreakConfig(s, b) && ctrl.enemyIntent.breakThreshold !== undefined) {
       if (resource.hp > 0 && !ctrl.enemyIntent.broken) {
+        const strikeBonusBps = actor.role === 'PROTAGONIST' && abilityId === 'NRA_DEMON_STRIKE'
+          ? necromanceFormTuningForVersion(s.rules.rulesetVersion).strikeBreakBonusBps : 0;
+        const strikeBonus = strikeBonusBps > 0
+          ? Math.floor(ctrl.enemyIntent.breakThreshold * strikeBonusBps / 10000) : 0;
         const resonance = s.progression.jobPilot?.current === 'BREAKER_KNIGHT'
           && actor.role === 'PROTAGONIST' && abilityId === 'NRA_DEMON_STRIKE'
           && c.operation.kind === 'ACT_FORM' && c.operation.mode === 'ACTIVATE'
           ? Math.floor(ctrl.enemyIntent.breakThreshold * JOB_PILOT_RESONANCE_BPS / 10000) : 0;
         const before = ctrl.enemyIntent.breakGauge ?? 0;
         const threshold = ctrl.enemyIntent.breakThreshold;
-        const bonus = Math.min(resonance, Math.max(0, threshold - before - actual));
+        const bonus = Math.min(resonance, Math.max(0, threshold - before - actual - strikeBonus));
         if (bonus > 0) emit(s, c, 'JOB_PILOT_RESONANCE', {
-          bonus, decisive: before + actual + bonus === threshold,
+          bonus, decisive: before + actual + strikeBonus + bonus === threshold,
         });
-        advanceBossBreakGauge(s, c, actor, target, abilityId ?? 'ATTACK', actual + bonus);
+        advanceBossBreakGauge(s, c, actor, target, abilityId ?? 'ATTACK', actual + strikeBonus + bonus);
       }
     } else if (isBossOrElite(b)) {
       ctrl.enemyIntent.hitCount = (ctrl.enemyIntent.hitCount ?? 0) + 1;

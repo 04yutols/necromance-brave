@@ -1351,6 +1351,26 @@
           "ENC_DA_DEPTH_3_SUCCESSOR": 2706
         }
       }
+    },
+    {
+      "regionId": "NR_DEMON_ALTAR",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.44.0",
+      "demonFormStage1": {
+        "opportunities": 4,
+        "recoveryNormalActions": 3,
+        "strikeBreakBonusBps": 1000
+      },
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.62.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.66.0",
+        "equipment": "NB-EQUIPMENT-1.55.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.61.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.65.0",
+        "equipment": "NB-EQUIPMENT-1.54.0"
+      }
     }
   ]
 }
