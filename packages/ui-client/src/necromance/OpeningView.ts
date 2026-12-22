@@ -164,6 +164,10 @@ function renderHomePreparationGrid(save: NecromanceSave, hasNewQuest: boolean, a
   const equipLocked = !equipActive && !canUnlockEquip;
   const shopUnlocked = equipActive && hasNecromanceEquipmentStage2(save.rules.rulesetVersion);
 
+  const { jobs } = save.progression;
+  const jobsUnlocked = jobs && jobs.gate >= 2;
+  const jobsCondition = '深度2クリア後の帰還で解放';
+
   const deployedCount = save.ownership.deployedIds.length;
   const deployLimit = necromanceDeploymentLimit(save);
   const ownedCount = save.ownership.ownedIds.length;
@@ -212,6 +216,11 @@ function renderHomePreparationGrid(save: NecromanceSave, hasNewQuest: boolean, a
         <strong>依頼</strong>
         <small>${esc(questMeta)}</small>
       </button>
+      <button type="button" class="nc-s2-prep-tile${jobsUnlocked ? '' : ' is-locked'}" data-tab="prep" data-prep-category="jobs" data-home-tile="jobs"${jobsUnlocked ? '' : ` data-facility-locked="true" disabled aria-description="${jobsCondition}"`}>
+        ${s2Icon(jobsUnlocked ? 'skill-order' : 'lock')}
+        <strong>職</strong>
+        <small>${esc(jobsUnlocked ? necromanceJobs[jobs.current].label : jobsCondition)}</small>
+      </button>
     </div>`;
 }
 
@@ -237,8 +246,6 @@ function renderHomeSubFacilities(save: NecromanceSave) {
 
   return `<div class="nc-s2-sub-facilities" aria-label="その他の拠点施設">
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="recovery"><span>回復</span><small>${esc(recoveryMeta)}</small></button>
-    ${atDepartureHub(save) && save.progression.jobs && save.progression.jobs.gate >= 2
-      ? `<button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="jobs"><span>職</span><small>${necromanceJobs[save.progression.jobs.current].label}</small></button>` : ''}
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="growth"><span>成長</span><small>Lv.${save.progression.hero.level}</small></button>
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="link"${!equipActive ? ' data-facility-locked="true" disabled' : ''}><span>死霊連結</span><small>${equipActive ? Equipment.availableLinkPoints(save.progression.necromancy.level) + '点' : '未解放'}</small></button>
     <button type="button" class="nc-s2-sub-pill" data-tab="prep" data-prep-category="supply"${!hasSupply ? ' data-facility-locked="true" disabled' : ''}><span>補給</span><small>${hasSupply ? `薬${worldView?.contact?.medicine ?? 0}` : '未解放'}</small></button>
