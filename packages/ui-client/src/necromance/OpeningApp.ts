@@ -17,6 +17,8 @@ import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVariet
 import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, openingEncounterCombatRules, projectNecromanceCampaign } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
+import { gameAudio } from './GameAudio.js';
+import { audioControls, bindAudioControls, openingMusic } from './OpeningAudio.js';
 import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
@@ -417,6 +419,10 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   const current = save;
   root.dataset.sessionMotionEnabled = String(playback.motion);
   const showEntry = entryState !== 'ready' || !current;
+  const fighting = Boolean(battleActive() || finishingHit);
+  gameAudio.setScene(!showEntry && current && (fighting || tab === 'explore' && !atDepartureHub(current))
+    ? openingMusic(current, fighting) : 'home');
+  root.dataset.musicScene = gameAudio.scene;
   if (showEntry) {
     closeDistrictFullMap();
     root.dataset.openingEntry = entryState;
@@ -1116,7 +1122,7 @@ async function openSessionSettings() {
   const opener = restoreStage(position);
   if (!opener) return;
   const paused = Boolean(save.world?.manualPause);
-  openDetail(opener, paused ? '中断・設定' : '表示設定', `
+  const sheet = openDetail(opener, paused ? '中断・設定' : '表示設定', `
     ${paused ? '<p>冒険を中断しています。</p>' : ''}
     <label class="nc-session-motion">演出の動き
       <select data-session-motion>
@@ -1125,7 +1131,9 @@ async function openSessionSettings() {
       </select>
     </label>
     ${paused ? '<button type="button" data-resume-session autofocus>冒険を再開</button>' : ''}
+    ${audioControls()}
     ${resetSaveButton}`, !paused);
+  bindAudioControls(sheet.getElement());
 }
 
 async function resetSave() {

@@ -1,3 +1,4 @@
+import { gameAudio, tones } from './GameAudio.js';
 import { hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceBattleCues } from '@necromance/cardinal-engine';
 import type { NecromanceCue } from '@necromance/cardinal-engine';
 import { openingEncounterCombatRules } from '@necromance/core-runtime';
@@ -58,8 +59,6 @@ export function describeBattleCue(
   return skill + '　' + cueLabels[cue.kind] + (target && target !== source ? ' → ' + target : '');
 }
 
-const tones = { hit: [120, 64], guard: [262, 196], support: [392, 523], bind: [294, 185], interrupt: [220, 155],
-  tell: [105, 135], form: [196, 294], status: [155, 123], contribution: [330, 440] } as const;
 const vibrations = { hit: [24], tell: [16, 30, 16], form: [32, 24, 20] } as const;
 const motions = {
   brace: [{ transform: 'scale(1)' }, { transform: 'scale(.92)' }, { transform: 'scale(1)' }],
@@ -169,9 +168,8 @@ function shouldShowBleedSlash(cue: NecromanceCue): boolean {
 export class BattlePlayback {
   cues: NecromanceCue[] = [];
   motion = true;
-  sound = false;
+  get sound() { return gameAudio.settings.se > 0; }
   haptics = false;
-  private context?: AudioContext;
   private readonly sword = new HeroSwordPlayback();
   private mitigation?: { eventId: string; amount: number; capped: boolean };
   private preloadedHitEffects?: HTMLImageElement[];
@@ -255,15 +253,7 @@ export class BattlePlayback {
   set(key: string, value: boolean) {
     if (key === 'motion') this.motion = value;
     if (key === 'haptics') this.haptics = value;
-    if (key === 'sound') {
-      this.sound = value;
-      if (value && typeof AudioContext !== 'undefined') {
-        try {
-          this.context ??= new AudioContext();
-          void this.context.resume().catch(() => {});
-        } catch { /* Audio is optional when the browser rejects it. */ }
-      }
-    }
+    if (key === 'sound') gameAudio.update({ se: value ? gameAudio.settings.se || 100 : 0 });
   }
 
   play(root: HTMLElement, save?: NecromanceSave, complete?: () => void) {
@@ -360,60 +350,7 @@ export class BattlePlayback {
   }
 
   private feedback(cue: NecromanceCue, save?: NecromanceSave) {
-    const context = this.context;
-    if (this.sound && context?.state === 'running') {
-      try {
-        const isDemonActive = save?.combat?.control?.form?.state.kind === 'ACTIVE';
-        const isHero = cue.actorId === 'protagonist' || (save && cue.actorId === save.identity.protagonistId);
-        let frequency: readonly [number, number] | undefined;
-        let waveform: OscillatorType = cue.kind === 'hit' ? 'triangle' : 'sine';
-        let duration = 0.17;
-        let ramp = 0.13;
-
-        if (cue.abilityId === 'NRA_DEMON_STRIKE' || (isHero && isDemonActive && cue.kind === 'hit')) {
-          frequency = [98, 49];
-          waveform = 'sawtooth';
-          duration = 0.14;
-          ramp = 0.11;
-        } else if (cue.abilityId === 'NRA_DEMON_AWAKEN') {
-          frequency = [196, 392];
-          waveform = 'sawtooth';
-          duration = 0.14;
-          ramp = 0.11;
-        } else if (cue.abilityId === 'NRA_HERO_BREAK' || cue.abilityId === 'NRA_RESONANCE') {
-          frequency = [123, 62];
-          waveform = 'triangle';
-          duration = 0.12;
-          ramp = 0.10;
-        } else if (cue.abilityId === 'NRA_WEAPON_APPLICATION') {
-          frequency = [185, 110];
-          waveform = 'triangle';
-          duration = 0.10;
-          ramp = 0.08;
-        } else {
-          frequency = tones[cue.kind as keyof typeof tones];
-          waveform = cue.kind === 'hit' ? 'triangle' : 'sine';
-          duration = 0.17;
-          ramp = 0.13;
-        }
-
-        if (frequency) {
-          const start = context.currentTime;
-          const oscillator = context.createOscillator(), gain = context.createGain();
-          oscillator.type = waveform;
-          oscillator.frequency.setValueAtTime(frequency[0], start);
-          oscillator.frequency.exponentialRampToValueAtTime(frequency[1], start + ramp);
-          gain.gain.setValueAtTime(.0001, start);
-          gain.gain.exponentialRampToValueAtTime(.075, start + .018);
-          gain.gain.exponentialRampToValueAtTime(.0001, start + duration - 0.01);
-          oscillator.connect(gain).connect(context.destination);
-          oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
-          oscillator.start(start);
-          oscillator.stop(start + duration);
-        }
-      } catch { /* Unsupported audio does not affect the committed action. */ }
-    }
-
+    gameAudio.playCue(cue, save);
     const pattern = vibrations[cue.kind as keyof typeof vibrations];
     if (this.haptics && pattern && typeof navigator.vibrate === 'function') {
       try { navigator.vibrate([...pattern]); } catch { /* Device support varies. */ }
