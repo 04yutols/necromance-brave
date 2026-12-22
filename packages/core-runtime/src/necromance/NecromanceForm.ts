@@ -1,4 +1,4 @@
-import { NecromanceRules as F, NecromanceExecutionRules as R, NECROMANCE_FORM_LEARNING_AUDIT_SCENARIO, isNecromanceWorldVersion, hasNecromanceStoryAwakening } from '@necromance/cardinal-engine';
+import { NecromanceRules as F, NecromanceExecutionRules as R, NECROMANCE_FORM_LEARNING_AUDIT_SCENARIO, isNecromanceWorldVersion, hasNecromanceStoryAwakening, necromanceFormTuningForVersion, validateNecromanceFormStateForVersion } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant } from './NecromanceState.js';
 import { fail, member } from './NecromanceValidation.js';
 import { stableId, emitNecromanceEvent as emit } from './NecromanceRuntime.js';
@@ -35,7 +35,7 @@ export function formActionUnavailable(s: NecromanceSave, mode: 'NONE' | 'ACTIVAT
   R.assertAbilityForVersion(s.rules.rulesetVersion, abilityId);
   if (mode === 'DISMISS') return form.state.kind !== 'ACTIVE' || F.ability(abilityId).source === 'DEMON_FORM' ? 'INVALID_DISMISSAL' : null;
   if (form.state.kind !== 'READY') return 'FORM_NOT_READY';
-  const cost = F.snapshot().tuning.form.activationSp + F.ability(abilityId).spCost;
+  const cost = necromanceFormTuningForVersion(s.rules.rulesetVersion).activationSp + F.ability(abilityId).spCost;
   return s.inventory.resourcesByOwner[s.identity.protagonistId].sp < cost ? 'INSUFFICIENT_COMBINED_SP' : null;
 }
 export function applyFormModifier(s: NecromanceSave, c: Command, mode: string, abilityId: string) {
@@ -44,7 +44,7 @@ export function applyFormModifier(s: NecromanceSave, c: Command, mode: string, a
   if (reason) fail(reason);
   const form = s.combat?.control?.form;
   if (!form) return;
-  const before = structuredClone(form.state), tuning = F.snapshot().tuning.form;
+  const before = structuredClone(form.state), tuning = necromanceFormTuningForVersion(s.rules.rulesetVersion);
   if (mode === 'ACTIVATE') {
     const resource = s.inventory.resourcesByOwner[s.identity.protagonistId];
     resource.sp -= tuning.activationSp; s.combat!.control!.metrics.spSpent += tuning.activationSp;
@@ -75,12 +75,12 @@ export function finishFormOpportunity(s: NecromanceSave, c: Command, actor: Part
   const before = structuredClone(form.state);
   if (form.state.kind === 'ACTIVE') {
     if (--form.state.remainingOpportunities === 0) {
-      form.state = { kind: 'RECOVERING', remainingNormalActions: F.snapshot().tuning.form.recoveryNormalActions };
+      form.state = { kind: 'RECOVERING', remainingNormalActions: necromanceFormTuningForVersion(s.rules.rulesetVersion).recoveryNormalActions };
       s.combat!.control!.effects = s.combat!.control!.effects.filter(e => e.scope !== 'FORM_BOUND');
     }
   } else if (form.state.kind === 'RECOVERING' && !skipped && form.lastDismissedCommandId !== c.commandId) {
     if (--form.state.remainingNormalActions === 0) form.state = newPreparation(s);
   }
-  F.validateFormState(form.state);
+  validateNecromanceFormStateForVersion(form.state, s.rules.rulesetVersion);
   if (JSON.stringify(before) !== JSON.stringify(form.state)) emit(s, c, 'FORM_CHANGED', { before, after: structuredClone(form.state), sourceCommandId: c.commandId });
 }

@@ -13,6 +13,12 @@ export interface BreakWeakPointEdition {
   readonly damageBonusBps: number;
 }
 
+export interface DemonFormStage1Edition {
+  readonly opportunities: number;
+  readonly recoveryNormalActions: number;
+  readonly strikeBreakBonusBps: number;
+}
+
 export type BossActionKind = 'HEAVY' | 'ATTACK';
 
 export interface BossFrenzyStage {
@@ -52,10 +58,15 @@ export const NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION = 'NB-SUPPLY-CONTACT-1.56
 export const NECROMANCE_CAMPAIGN_DEPTH3_BREAK_F_VERSION = 'NB-CAMPAIGN-ENTRY-1.60.0';
 export const NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION = 'NB-EQUIPMENT-1.49.0';
 
+export const NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION = 'NB-SUPPLY-CONTACT-1.62.0';
+export const NECROMANCE_CAMPAIGN_DEMON_FORM_STAGE1_VERSION = 'NB-CAMPAIGN-ENTRY-1.66.0';
+export const NECROMANCE_EQUIPMENT_DEMON_FORM_STAGE1_VERSION = 'NB-EQUIPMENT-1.55.0';
+
 type Edition = {
   readonly depthGrowth?: DepthGrowthEdition;
   readonly breakWeakPoint?: BreakWeakPointEdition;
   readonly bossBreakF?: BossBreakFEdition;
+  readonly demonFormStage1?: DemonFormStage1Edition;
   readonly regionId: string;
   readonly areaIds: readonly string[];
   readonly funeralProcession?: boolean;
@@ -104,6 +115,16 @@ for (const edition of regionEditions) {
           throw new Error(`Invalid bossBreakF.frenzy stage pressure parameters in ${edition.versions.supply}`);
         }
       }
+    }
+  }
+  if (edition.demonFormStage1) {
+    const df = edition.demonFormStage1;
+    if (
+      !Number.isInteger(df.opportunities) || df.opportunities < 1 ||
+      !Number.isInteger(df.recoveryNormalActions) || df.recoveryNormalActions < 1 ||
+      !Number.isInteger(df.strikeBreakBonusBps) || df.strikeBreakBonusBps < 0 || df.strikeBreakBonusBps > 10000
+    ) {
+      throw new Error(`Invalid demonFormStage1 parameters in ${edition.versions.supply}`);
     }
   }
 }
@@ -196,4 +217,15 @@ export function bossBreakFForVersion(version: string): BossBreakFEdition | undef
 
 export function hasNecromanceBossBreakF(version: string): boolean {
   return bossBreakFForVersion(version) !== undefined;
+}
+
+export function demonFormStage1ForVersion(version: string): DemonFormStage1Edition | undefined {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.demonFormStage1) return entry.edition.demonFormStage1;
+  }
+  return undefined;
+}
+
+export function hasNecromanceDemonFormStage1(version: string): boolean {
+  return demonFormStage1ForVersion(version) !== undefined;
 }

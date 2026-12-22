@@ -149,6 +149,7 @@ for (const edition of regionEditions) {
       ...(edition.openingShell ? ['OPENING_SHELL'] : []),
       ...(edition.breakWeakPoint ? ['BOSS_BREAK_WEAK_POINT'] : []),
       ...(edition.bossBreakF ? ['BOSS_BREAK_F'] : []),
+      ...(edition.demonFormStage1 ? ['DEMON_FORM_STAGE1'] : []),
     ];
   }
 }
@@ -292,6 +293,7 @@ export class NecromanceExecutionRules {
           ...(edition.edition.openingShell ? { openingShell: edition.edition.openingShell } : {}),
           ...(edition.edition.breakWeakPoint ? { breakWeakPoint: edition.edition.breakWeakPoint } : {}),
           ...(edition.edition.bossBreakF ? { bossBreakF: edition.edition.bossBreakF } : {}),
+          ...(edition.edition.demonFormStage1 ? { demonFormStage1: edition.edition.demonFormStage1 } : {}),
           ...(edition.edition.funeralProcession ? { funeralPressureRules, abilities: Foundation.snapshot(true, true, true).abilities,
             learnSchedule: necromanceSkillLearnSchedule(version) } : {}),
           ...(foundrySkills ? { foundrySkills } : {}),

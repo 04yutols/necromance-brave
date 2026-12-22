@@ -5,7 +5,7 @@ import { adoptedSkillIconImg } from './SkillIconCatalog.js';
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
 import type { NecromanceTacticBias } from '@necromance/cardinal-engine';
 import {openingScene} from './OpeningScenery.js';
-import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceAbilityDescriptionOverride, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceBreakGaugeStage, necromanceBreakGaugeStageLabel, necromanceEffectiveAbilityTarget, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
+import { campaignCommanderRules, campaignFinaleRules, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, hasNecromanceMonsterVarietyVersion, isBellTowerMidbossEncounterId, necromanceAbilityDescriptionOverride, necromanceBellTowerMidbossRules, necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceBreakGaugeStage, necromanceBreakGaugeStageLabel, necromanceEffectiveAbilityTarget, necromanceFormTuningForVersion, NecromanceAuthoring, NecromanceRules as Rules, openingEncounterDefinitionForLegacy, resolveNecromanceEncounterDefinition, executionTuning, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { NecromancePolicy } from '@necromance/cardinal-engine';
 import { abilityUnavailable, canReleaseNecromanceBinding, equippedHeroAbilities, formActionUnavailable, formAllowsDemon,
   hasEquipmentStats, hasOpeningRuntime, getNecromanceOpeningBoard, getNecromanceOpeningProgress, openingEncounterCombatRules, openingRescueCombatRules, projectNecromanceCampaign, predictNecromanceUndeadAction, necromanceIntentBreakRemaining, necromanceOpeningShellState, previewNecromanceCombatOrder, previewNecromanceTacticalAction } from '@necromance/core-runtime';
@@ -18,7 +18,6 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { ActionDeckComponent } from './components/index.js';
 import type { ActionCardItem, ActionCardKind } from './components/index.js';
 
-const formTuning = Rules.snapshot().tuning.form;
 const presentation = NecromanceAuthoring.resources().abilities;
 const abilityPresentation = [...presentation.entries, ...presentation.heroSkillsLv10To13, ...presentation.heroSkillsLv17To20, ...presentation.funeralSkills, ...depthTwoSkills];
 const labels = new Map(abilityPresentation.map(entry => [entry.abilityId, entry.name]));
@@ -69,6 +68,7 @@ function upcomingTurns(save: NecromanceSave, scheduled: ReturnType<typeof previe
 function formSummary(save: NecromanceSave) {
   const state = save.combat!.control!.form?.state;
   if (!state || state.kind === 'UNLEARNED') return '未習得。序盤では発動できません。';
+  const formTuning = necromanceFormTuningForVersion(save.rules.rulesetVersion);
   switch (state.kind) {
     case 'PREPARING': return `準備中。勇者 ${state.heroActionId ? '成立' : '未成立'}／死霊術 ${state.necromancyActionId ? '成立' : '未成立'}。`;
     case 'READY': return `発動可能。起動 ${formTuning.activationSp} SP＋技の費用。本人 ${formTuning.opportunities} 機会。`;
@@ -169,6 +169,7 @@ export function bindBattleTimelinePreview(
 }
 
 export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resumed: boolean, playback: BattlePlayback, automatic = false) {
+  const formTuning = necromanceFormTuningForVersion(save.rules.rulesetVersion);
   const battle = save.combat!, ctrl = battle.control!, hero = save.identity.protagonistId;
   const protagonist = battle.participants.find(actor => actor.role === 'PROTAGONIST')!;
   const enemy = battle.participants.find(actor => actor.role === 'ENEMY')!;
