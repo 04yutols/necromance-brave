@@ -299,6 +299,8 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
   test(`base job list fits and can scroll at ${width}x${height}`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
     await page.goto('/necromance-opening.html');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(600);
     const jobs = createBreakFBattleSave(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION).progression.jobs!;
     jobs.gate = 2;
     jobs.current = 'BREAKER_KNIGHT';

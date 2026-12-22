@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_AG05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "欠けた型",
+  "areaId": "ARTISAN_GRAVEYARD_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-ARTISAN_GRAVEYARD_AREA_05-1.0.0",
+  "recommendedLevel": 62,
+  "requires": {
+    "afterAreaClear": "ARTISAN_GRAVEYARD_AREA_04"
+  },
+  "entryFrom": "artisan_graveyard_area_05_stop_03",
+  "tileId": "artisan_graveyard_area_05_request",
+  "tile": {
+    "label": "型の保管庫の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "artisan_graveyard_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "artisan_graveyard_area_05_request_cache",
+  "treasureTile": {
+    "label": "欠けた型",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "artisan_graveyard_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "型の保管庫の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "欠けた型を回収した。"
+  },
+  "rewardXp": 366,
+  "brief": "欠けた型を回収する。",
+  "objectiveText": "型の保管庫の裏手で欠けた型を回収する。",
+  "completionText": "欠けた型を回収した。"
+}

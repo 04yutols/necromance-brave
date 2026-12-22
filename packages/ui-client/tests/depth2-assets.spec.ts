@@ -46,9 +46,9 @@ function grantClear(save: NecromanceSave, regionId: string, label: string) {
 }
 
 /** Synthetic render state: depth 1 cleared, gate beaten, depth 2 regions unlocked. */
-function depth2Save(): NecromanceSave {
+function depth2Save(rulesetVersion = NECROMANCE_LATEST_EXECUTION_VERSION): NecromanceSave {
   const save = createNecromanceGame({
-    worldId: 'DEPTH2_ASSETS', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION,
+    worldId: 'DEPTH2_ASSETS', seed: 42, rulesetVersion,
   });
   save.progression.hero = { level: 57, xp: 0 };
   save.progression.necromancy = { level: 15, xp: 0 };
@@ -260,3 +260,96 @@ test('depth 2 screens render for visual inspection', async ({ page }) => {
     await shot(page, dir, `depth2-battle-inn-boss-${width}.png`);
   }
 });
+
+test('depth 3 gate, first sortie, direct attack, omen, frenzy and return', async () => {
+  await firstDepthThreeSortie();
+});
+
+test('depth 3 first sortie fits both portrait viewports', async ({ page }) => {
+  test.setTimeout(150000);
+  await firstDepthThreeSortie(page);
+});
+
+async function firstDepthThreeSortie(page?: Page) {
+  let battle = depth2Save('NB-SUPPLY-CONTACT-1.61.0');
+  battle = applyOp(battle, { kind: 'OPENING_BEGIN' });
+  grantClear(battle, 'NR_BOTTOM_COURT', '底の裁判所');
+  const map = () => openingView(battle, 'explore', { mapDepth: '3' }, '').html;
+  expect(map().includes('data-terrain-depth="3"')).toBe(false);
+  battle.story!.encounters.judge = { ...battle.story!.encounters.gate,
+    definitionId: 'ENC_BC_DEPTH_2_JUDGE', instanceId: 'judge', resultId: 'judge-victory' };
+  if (page) await start(page);
+  const inspect = async (html: string, name: string) => {
+    expect(html.length).toBeGreaterThan(100);
+    if (!page) return;
+    for (const [width, height] of [[390, 844], [320, 568]]) {
+      await page.setViewportSize({ width, height });
+      await renderHtml(page, html);
+      await shot(page, process.env.DEPTH3_SHOT_DIR, name + '-' + width + '.png');
+      const overflow = await page.locator('[data-opening-stage] button:visible').evaluateAll(buttons =>
+        buttons.filter(b => {
+          const r = b.getBoundingClientRect();
+          return r.left < -1 || r.right > innerWidth + 1;
+        }).map(b => b.textContent?.trim()));
+      expect(overflow).toEqual([]);
+    }
+  };
+  expect(map().includes('data-terrain-depth="3"')).toBe(true);
+  await inspect(map(), 'map');
+  const area = getRegisteredRegion('NR_ARTISAN_GRAVEYARD')!.areasById.ARTISAN_GRAVEYARD_AREA_01;
+  await inspect(openingView(battle, 'explore', { mapDepth: '3', mapRegion: 'NR_ARTISAN_GRAVEYARD' }, '').html, 'region');
+  battle = applyOp(battle, { kind: 'OPENING_ENTER_AREA', areaId: area.areaId, boardVersion: area.boardVersion });
+  // Walk the entry-to-boss path (the board branches).
+  const byId = new Map(area.tiles.map(tile => [tile.id, tile]));
+  const path: string[] = [];
+  const seen = new Set<string>();
+  const walk = (id: string): boolean => {
+    if (id === area.bossTileId) return true;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    for (const next of byId.get(id)?.next ?? []) {
+      path.push(next);
+      if (walk(next)) return true;
+      path.pop();
+    }
+    return false;
+  };
+  expect(walk(area.entryTileId)).toBe(true);
+  for (const tileId of path) {
+    battle = applyOp(battle, { kind: 'OPENING_BOARD_STEP', tileId });
+    if (battle.combat && battle.combat.phase !== 'SETTLED') {
+      if (tileId === area.bossTileId) break;
+      battle = winCurrentBattle(battle);
+    }
+  }
+  expect(battle.combat?.phase).not.toBe('SETTLED');
+
+  let omen = false, frenzy = false, direct = false;
+  // Keep both actors alive for the presentation checks, independent of tuning.
+  for (let i = 0; i < 500 && battle.combat && battle.combat.phase !== 'SETTLED'; i++) {
+    const combat = battle.combat;
+    const enemy = combat.participants.find(p => p.role === 'ENEMY')!;
+    const html = () => tacticalBattle(battle, { battlePanel: 'actions' }, false, new BattlePlayback(), true).html;
+    if (!omen && combat.control?.enemyIntent) {
+      expect(html().includes('作りかけを数える門番')).toBe(true);
+      await inspect(html(), 'omen');
+      omen = true;
+    }
+    if (!frenzy && combat.control?.bossFrenzy) {
+      expect(combat.control.bossFrenzy.activatedAtHeroTurn).toBe(47);
+      expect(html().includes('data-boss-frenzy-banner')).toBe(true);
+      await inspect(html(), 'frenzy');
+      frenzy = true;
+    }
+    battle.inventory.resourcesByOwner[battle.identity.protagonistId].hp = 999999;
+    battle.inventory.resourcesByOwner[enemy.id].hp = frenzy && direct ? 1 : 999999;
+    battle = applyOp(battle, combat.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } : {
+      kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', targetId: enemy.id, directive: null, policyChanges: {},
+    });
+    direct ||= JSON.stringify(battle.events.outbox).includes('"directAttack":true');
+  }
+  expect({ omen, frenzy, direct }).toEqual({ omen: true, frenzy: true, direct: true });
+  battle = winCurrentBattle(battle);
+  battle = applyOp(battle, { kind: 'RETURN' });
+  expect(battle.expedition.siteId).toBe('B0');
+}

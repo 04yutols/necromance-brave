@@ -205,8 +205,9 @@ function collectBossDecisions(
   return decisions;
 }
 
-test('Depth 3 F-plan edition 1.56.0 is strictly version-gated while latest stays 1.55.0', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.55.0');
+test('Depth 3 F-plan starts at supply 1.56.0 and remains active in latest', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.61.0');
+  assert.equal(hasNecromanceBossBreakF(NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION, 'NB-SUPPLY-CONTACT-1.56.0');
   assert.equal(NECROMANCE_CAMPAIGN_DEPTH3_BREAK_F_VERSION, 'NB-CAMPAIGN-ENTRY-1.60.0');
   assert.equal(NECROMANCE_EQUIPMENT_DEPTH3_BREAK_F_VERSION, 'NB-EQUIPMENT-1.49.0');

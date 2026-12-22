@@ -1,0 +1,441 @@
+{
+  "areaId": "MERCENARY_LODGE_AREA_02",
+  "label": "傭兵の酒場跡",
+  "depth": 3,
+  "boardVersion": "NB-AREA-BOARD-MERCENARY_LODGE_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "mercenary_lodge_area_02_entry",
+  "exitTileId": "mercenary_lodge_area_02_exit",
+  "bossTileId": "mercenary_lodge_area_02_boss",
+  "tiles": [
+    {
+      "id": "mercenary_lodge_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "mercenary_lodge_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_01",
+      "label": "契約書の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "mercenary_lodge_area_02_stop_02",
+        "mercenary_lodge_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "傭兵の酒場跡に、破れた契約書が散っている。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_02",
+      "label": "契約書の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "mercenary_lodge_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "契約書のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_03",
+      "label": "契約書の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "mercenary_lodge_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_04",
+      "label": "契約書を守る粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "mercenary_lodge_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ML02_SLIME"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_05",
+      "label": "契約書の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "mercenary_lodge_area_02_stop_06",
+        "mercenary_lodge_area_02_stop_10"
+      ],
+      "grantsClue": "ML02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "酒代を腕で取る鎧の足跡が残る。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_06",
+      "label": "契約書の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "mercenary_lodge_area_02_stop_07",
+        "mercenary_lodge_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_07",
+      "label": "契約書の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "mercenary_lodge_area_02_stop_08",
+        "mercenary_lodge_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_08",
+      "label": "契約書の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "mercenary_lodge_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_09",
+      "label": "契約書を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "mercenary_lodge_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ML02_SKELETON"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_10",
+      "label": "契約書を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "mercenary_lodge_area_02_stop_11",
+        "mercenary_lodge_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ML02_WOLF"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_11",
+      "label": "契約書の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "mercenary_lodge_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_stop_12",
+      "label": "契約書の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "mercenary_lodge_area_02_boss",
+        "mercenary_lodge_area_02_exit"
+      ],
+      "grantsClue": "ML02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "契約書の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_boss",
+      "label": "酒代を腕で取る鎧",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "mercenary_lodge_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_MERCENARY_LODGE_AREA_02_BOSS"
+      }
+    },
+    {
+      "id": "mercenary_lodge_area_02_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_ML02_SLIME",
+      "label": "契約書を守る粘体",
+      "level": 64,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_ML02_WOLF",
+      "label": "契約書を守る魔狼",
+      "level": 64,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_ML02_SKELETON",
+      "label": "契約書を守る骸骨",
+      "level": 64,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_MERCENARY_LODGE_AREA_02_BOSS",
+      "label": "酒代を腕で取る鎧",
+      "level": 65,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "契約の一撃",
+        "hpBps": 865000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_MERCENARY_LODGE_AREA_02_BOSS",
+    "name": "酒代を腕で取る鎧",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "契約の一撃"
+    }
+  },
+  "texts": {
+    "description": "傭兵の酒場跡に、破れた契約書が散っている。",
+    "bossCleared": "酒代を腕で取る鎧が退き、道が開いた。",
+    "tileEvents": {
+      "mercenary_lodge_area_02_stop_01": "傭兵の酒場跡に、破れた契約書が散っている。",
+      "mercenary_lodge_area_02_stop_02": "契約書のそばに誰かが座っていた跡がある。",
+      "mercenary_lodge_area_02_stop_03": "包みから物資を回収した。",
+      "mercenary_lodge_area_02_stop_05": "酒代を腕で取る鎧の足跡が残る。",
+      "mercenary_lodge_area_02_stop_06": "包みから物資を回収した。",
+      "mercenary_lodge_area_02_stop_07": "物陰で傷を手当てした。",
+      "mercenary_lodge_area_02_stop_08": "包みから物資を回収した。",
+      "mercenary_lodge_area_02_stop_11": "包みから物資を回収した。",
+      "mercenary_lodge_area_02_stop_12": "契約書の数と、帳面の印が一つ合わない。"
+    }
+  },
+  "growth": {
+    "routeId": "P3_MERCENARY_LODGE_AREA_02",
+    "rewards": {
+      "ENC_ML02_SLIME": {
+        "kind": "ROUTE",
+        "first": 581,
+        "repeat": 581
+      },
+      "ENC_ML02_WOLF": {
+        "kind": "ROUTE",
+        "first": 581,
+        "repeat": 581
+      },
+      "ENC_ML02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 581,
+        "repeat": 581
+      },
+      "ENC_MERCENARY_LODGE_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 1171,
+        "repeat": 581
+      }
+    },
+    "runs": [
+      [
+        "ENC_ML02_SLIME"
+      ],
+      [
+        "ENC_ML02_SLIME",
+        "ENC_ML02_WOLF"
+      ],
+      [
+        "ENC_ML02_SLIME",
+        "ENC_ML02_SKELETON"
+      ],
+      [
+        "ENC_ML02_SLIME",
+        "ENC_ML02_WOLF"
+      ],
+      [
+        "ENC_ML02_SLIME",
+        "ENC_ML02_SKELETON",
+        "ENC_MERCENARY_LODGE_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "ML02_RATION_LEDGER": "契約書の跡",
+    "ML02_STOREROOM_SEAL": "契約書の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "mercenary_lodge_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "mercenary_lodge_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "mercenary_lodge_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "mercenary_lodge_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

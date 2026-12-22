@@ -62,7 +62,10 @@ test('a boss break save resumes at the latest foundry edition', async ({ page })
   const migrated = await state(page);
   expect(migrated.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
   expect(migrated.identity).toEqual(old.identity);
-  expect(migrated.progression).toEqual(old.progression);
+  expect(migrated.progression).toEqual({
+    ...old.progression,
+    jobs: { current: 'WARRIOR', firstGroups: [], gate: 1, points: {}, recentReplay: {} },
+  });
 });
 
 for (const [width, height] of [[390, 844], [320, 568]]) {

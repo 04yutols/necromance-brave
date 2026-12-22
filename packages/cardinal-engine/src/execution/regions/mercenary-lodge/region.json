@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_MERCENARY_LODGE",
+  "label": "傭兵の宿場跡",
+  "depth": 3,
+  "definitionVersion": "NB-REGION-MERCENARY_LODGE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_ARTISAN_GRAVEYARD"
+  },
+  "clearAreaId": "MERCENARY_LODGE_AREA_07",
+  "levelBand": {
+    "entryLevel": 63,
+    "levelCap": 68
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "MERCENARY_LODGE_AREA_01",
+      "label": "契約の門前",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 63,
+      "targetLevel": 64,
+      "xpBudget": 6300,
+      "equipmentMaxPlusBonus": 7
+    },
+    {
+      "areaId": "MERCENARY_LODGE_AREA_02",
+      "label": "傭兵の酒場跡",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "MERCENARY_LODGE_AREA_01",
+      "entryLevel": 64,
+      "targetLevel": 65,
+      "xpBudget": 6400,
+      "equipmentMaxPlusBonus": 7
+    },
+    {
+      "areaId": "MERCENARY_LODGE_AREA_03",
+      "label": "兵糧の蔵",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "MERCENARY_LODGE_AREA_02",
+      "entryLevel": 65,
+      "targetLevel": 66,
+      "xpBudget": 6500,
+      "equipmentMaxPlusBonus": 7
+    },
+    {
+      "areaId": "MERCENARY_LODGE_AREA_04",
+      "label": "解雇された者の路地",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "MERCENARY_LODGE_AREA_03",
+      "entryLevel": 66,
+      "targetLevel": 67,
+      "xpBudget": 6600,
+      "equipmentMaxPlusBonus": 8
+    },
+    {
+      "areaId": "MERCENARY_LODGE_AREA_05",
+      "label": "武器庫の跡",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "MERCENARY_LODGE_AREA_04",
+      "entryLevel": 67,
+      "targetLevel": 68,
+      "xpBudget": 6700,
+      "equipmentMaxPlusBonus": 8
+    },
+    {
+      "areaId": "MERCENARY_LODGE_AREA_06",
+      "label": "馬小屋の跡",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "MERCENARY_LODGE_AREA_05",
+      "entryLevel": 68,
+      "targetLevel": 68,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 8
+    },
+    {
+      "areaId": "MERCENARY_LODGE_AREA_07",
+      "label": "すべての傭兵の宿",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "MERCENARY_LODGE_AREA_06",
+      "entryLevel": 68,
+      "targetLevel": 68,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 8
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "MERCENARY_LODGE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "MERCENARY_LODGE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "MERCENARY_LODGE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "MERCENARY_LODGE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "MERCENARY_LODGE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "MERCENARY_LODGE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "MERCENARY_LODGE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "MERCENARY_LODGE_AREA_01",
+        "to": "MERCENARY_LODGE_AREA_02"
+      },
+      {
+        "from": "MERCENARY_LODGE_AREA_02",
+        "to": "MERCENARY_LODGE_AREA_03"
+      },
+      {
+        "from": "MERCENARY_LODGE_AREA_03",
+        "to": "MERCENARY_LODGE_AREA_04"
+      },
+      {
+        "from": "MERCENARY_LODGE_AREA_04",
+        "to": "MERCENARY_LODGE_AREA_05"
+      },
+      {
+        "from": "MERCENARY_LODGE_AREA_05",
+        "to": "MERCENARY_LODGE_AREA_06"
+      },
+      {
+        "from": "MERCENARY_LODGE_AREA_06",
+        "to": "MERCENARY_LODGE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "宿の奥から、試練の回廊へ道が続く。"
+}

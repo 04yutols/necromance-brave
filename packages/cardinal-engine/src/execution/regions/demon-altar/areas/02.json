@@ -1,0 +1,441 @@
+{
+  "areaId": "DEMON_ALTAR_AREA_02",
+  "label": "借りの廊下",
+  "depth": 3,
+  "boardVersion": "NB-AREA-BOARD-DEMON_ALTAR_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "demon_altar_area_02_entry",
+  "exitTileId": "demon_altar_area_02_exit",
+  "bossTileId": "demon_altar_area_02_boss",
+  "tiles": [
+    {
+      "id": "demon_altar_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "demon_altar_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "demon_altar_area_02_stop_01",
+      "label": "供物の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "demon_altar_area_02_stop_02",
+        "demon_altar_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "借りの廊下に、供物の煙が立ち込めている。"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_02",
+      "label": "供物の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "demon_altar_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "供物のそばに誰かが座っていた跡がある。"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_03",
+      "label": "供物の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "demon_altar_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_04",
+      "label": "供物を守る粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "demon_altar_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DA02_SLIME"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_05",
+      "label": "供物の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "demon_altar_area_02_stop_06",
+        "demon_altar_area_02_stop_10"
+      ],
+      "grantsClue": "DA02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "借りを封じる鎧の足跡が残る。"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_06",
+      "label": "供物の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "demon_altar_area_02_stop_07",
+        "demon_altar_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_07",
+      "label": "供物の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "demon_altar_area_02_stop_08",
+        "demon_altar_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_08",
+      "label": "供物の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "demon_altar_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_09",
+      "label": "供物を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "demon_altar_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DA02_SKELETON"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_10",
+      "label": "供物を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "demon_altar_area_02_stop_11",
+        "demon_altar_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DA02_WOLF"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_11",
+      "label": "供物の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "demon_altar_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_altar_area_02_stop_12",
+      "label": "供物の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "demon_altar_area_02_boss",
+        "demon_altar_area_02_exit"
+      ],
+      "grantsClue": "DA02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "供物の数と、帳面の印が一つ合わない。"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_boss",
+      "label": "借りを封じる鎧",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "demon_altar_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEMON_ALTAR_AREA_02_BOSS"
+      }
+    },
+    {
+      "id": "demon_altar_area_02_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DA02_SLIME",
+      "label": "供物を守る粘体",
+      "level": 74,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DA02_WOLF",
+      "label": "供物を守る魔狼",
+      "level": 74,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DA02_SKELETON",
+      "label": "供物を守る骸骨",
+      "level": 74,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEMON_ALTAR_AREA_02_BOSS",
+      "label": "借りを封じる鎧",
+      "level": 75,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "貸しの一撃",
+        "hpBps": 865000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEMON_ALTAR_AREA_02_BOSS",
+    "name": "借りを封じる鎧",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "貸しの一撃"
+    }
+  },
+  "texts": {
+    "description": "借りの廊下に、供物の煙が立ち込めている。",
+    "bossCleared": "借りを封じる鎧が退き、道が開いた。",
+    "tileEvents": {
+      "demon_altar_area_02_stop_01": "借りの廊下に、供物の煙が立ち込めている。",
+      "demon_altar_area_02_stop_02": "供物のそばに誰かが座っていた跡がある。",
+      "demon_altar_area_02_stop_03": "包みから物資を回収した。",
+      "demon_altar_area_02_stop_05": "借りを封じる鎧の足跡が残る。",
+      "demon_altar_area_02_stop_06": "包みから物資を回収した。",
+      "demon_altar_area_02_stop_07": "物陰で傷を手当てした。",
+      "demon_altar_area_02_stop_08": "包みから物資を回収した。",
+      "demon_altar_area_02_stop_11": "包みから物資を回収した。",
+      "demon_altar_area_02_stop_12": "供物の数と、帳面の印が一つ合わない。"
+    }
+  },
+  "growth": {
+    "routeId": "P3_DEMON_ALTAR_AREA_02",
+    "rewards": {
+      "ENC_DA02_SLIME": {
+        "kind": "ROUTE",
+        "first": 672,
+        "repeat": 672
+      },
+      "ENC_DA02_WOLF": {
+        "kind": "ROUTE",
+        "first": 672,
+        "repeat": 672
+      },
+      "ENC_DA02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 672,
+        "repeat": 672
+      },
+      "ENC_DEMON_ALTAR_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 1352,
+        "repeat": 672
+      }
+    },
+    "runs": [
+      [
+        "ENC_DA02_SLIME"
+      ],
+      [
+        "ENC_DA02_SLIME",
+        "ENC_DA02_WOLF"
+      ],
+      [
+        "ENC_DA02_SLIME",
+        "ENC_DA02_SKELETON"
+      ],
+      [
+        "ENC_DA02_SLIME",
+        "ENC_DA02_WOLF"
+      ],
+      [
+        "ENC_DA02_SLIME",
+        "ENC_DA02_SKELETON",
+        "ENC_DEMON_ALTAR_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DA02_RATION_LEDGER": "供物の跡",
+    "DA02_STOREROOM_SEAL": "供物の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "demon_altar_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "demon_altar_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "demon_altar_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "demon_altar_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

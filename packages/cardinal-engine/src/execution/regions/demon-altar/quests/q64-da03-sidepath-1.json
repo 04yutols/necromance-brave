@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DA03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "溶けた代償",
+  "areaId": "DEMON_ALTAR_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_ALTAR_AREA_03-1.0.0",
+  "recommendedLevel": 76,
+  "requires": {
+    "afterAreaClear": "DEMON_ALTAR_AREA_02"
+  },
+  "entryFrom": "demon_altar_area_03_stop_03",
+  "tileId": "demon_altar_area_03_request",
+  "tile": {
+    "label": "代償の蔵の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "demon_altar_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "demon_altar_area_03_request_cache",
+  "treasureTile": {
+    "label": "溶けた代償",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "demon_altar_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "代償の蔵の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "溶けた代償を回収した。"
+  },
+  "rewardXp": 450,
+  "brief": "溶けた代償を回収する。",
+  "objectiveText": "代償の蔵の裏手で溶けた代償を回収する。",
+  "completionText": "溶けた代償を回収した。"
+}

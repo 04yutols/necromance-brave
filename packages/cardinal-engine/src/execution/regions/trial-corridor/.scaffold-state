@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/region.json": "bb2b89c19f3de2e0a0af083fcb0cda67e7e033fe5d6ccb92f4fc782a4141270f",
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/areas/01.draft": "69eedfab212c0e3187ca2e9f8e538f75b0cd6cd90419693af89c0ce613db5872",
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/areas/02.draft": "669e46e20e8bcc1563b60f01552b638282d7183fea13b0a9095ffbfd37b852be",
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/areas/03.draft": "76272c618ede71d900d3634244e6b8d1525b744ff5a732827c2c0fd012e61c48",
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/areas/04.draft": "d7354c3371d164594e01a4e7e0891a39e69ef9094d4423fd9de25bbb2ba48a9b",
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/areas/05.draft": "58af4c77bff128e7e8fc29e509df8f43c595d92942b4e0e2b1fa75738f9a3c90",
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/areas/06.draft": "2778746d6a9af937cf8c786ee3abdd3d9fe40eba8014e4ac6b9c0f99eb216761",
+  "packages/cardinal-engine/src/execution/regions/trial-corridor/areas/07.draft": "f2b0a342d372240f054bb994e134d594d8ba914f49c67848e30259e7382f8ca3"
+}

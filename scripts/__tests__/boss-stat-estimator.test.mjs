@@ -305,9 +305,8 @@ test('Depth 2 calibration keeps holdout bosses separate and stays within accepta
   assert.ok(report.holdoutByRole.region.hpMaePct < 15.0);
 });
 
-test('Depth 3 template plan (Lv.57->78, 4 regions x 7 areas + depth boss) estimates cleanly without registering Depth 3', () => {
-  // Confirm Depth 3 is NOT registered in engine data
-  assert.equal(getRegisteredDepth(3), undefined);
+test('Depth 3 template plan (Lv.57->78, 4 regions x 7 areas + depth boss) estimates cleanly alongside the staged Depth 3', () => {
+  assert.equal(getRegisteredDepth(3).growth.levelCap, 78);
 
   const plan = buildDepth3TemplatePlan();
   assert.equal(plan.depth, 3);
@@ -324,15 +323,15 @@ test('Depth 3 template plan (Lv.57->78, 4 regions x 7 areas + depth boss) estima
   const entries = estimated.results.filter(r => r.role === 'normal' && r.areaOrder === 1);
   assert.equal(entries.length, 4);
   for (const r of entries) {
-    assert.equal(r.targetWinRateBand.min, 0.40);
-    assert.equal(r.targetWinRateBand.max, 0.75);
+    assert.equal(r.targetWinRateBand.min, 0.30);
+    assert.equal(r.targetWinRateBand.max, 0.40);
   }
 
   const depthBoss = estimated.results.find(r => r.role === 'depth');
   assert.ok(depthBoss);
   assert.equal(depthBoss.partySummary.recommendedLevel, 78);
-  assert.equal(depthBoss.targetWinRateBand.min, 0.25);
-  assert.equal(depthBoss.targetWinRateBand.max, 0.35);
+  assert.equal(depthBoss.targetWinRateBand.min, 0.10);
+  assert.equal(depthBoss.targetWinRateBand.max, 0.25);
 
   for (const r of estimated.results) {
     assert.ok(r.estimated.def > 0);

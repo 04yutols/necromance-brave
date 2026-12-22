@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_ML02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "酒場の鎧",
+  "areaId": "MERCENARY_LODGE_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-MERCENARY_LODGE_AREA_02-1.0.0",
+  "recommendedLevel": 65,
+  "requires": {
+    "afterAreaClear": "MERCENARY_LODGE_AREA_01"
+  },
+  "entryFrom": "mercenary_lodge_area_02_stop_05",
+  "tileId": "mercenary_lodge_area_02_request",
+  "tile": {
+    "label": "傭兵の酒場跡の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "mercenary_lodge_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_ML02_QUEST_ELITE",
+    "label": "酒場の鎧",
+    "level": 65,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 640,
+    "repeat": 0
+  },
+  "rewardXp": 384,
+  "brief": "酒場の鎧を討伐する。",
+  "objectiveText": "傭兵の酒場跡の裏手で酒場の鎧を討伐する。",
+  "completionText": "酒場の鎧を討伐した。"
+}

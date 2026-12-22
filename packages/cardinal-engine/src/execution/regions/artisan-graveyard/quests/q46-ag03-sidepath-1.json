@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_AG03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "割れた釉薬",
+  "areaId": "ARTISAN_GRAVEYARD_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-ARTISAN_GRAVEYARD_AREA_03-1.0.0",
+  "recommendedLevel": 60,
+  "requires": {
+    "afterAreaClear": "ARTISAN_GRAVEYARD_AREA_02"
+  },
+  "entryFrom": "artisan_graveyard_area_03_stop_03",
+  "tileId": "artisan_graveyard_area_03_request",
+  "tile": {
+    "label": "釉薬の窯の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "artisan_graveyard_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "artisan_graveyard_area_03_request_cache",
+  "treasureTile": {
+    "label": "割れた釉薬",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "artisan_graveyard_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "釉薬の窯の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "割れた釉薬を回収した。"
+  },
+  "rewardXp": 354,
+  "brief": "割れた釉薬を回収する。",
+  "objectiveText": "釉薬の窯の裏手で割れた釉薬を回収する。",
+  "completionText": "割れた釉薬を回収した。"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_DA02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "廊下の鎧",
+  "areaId": "DEMON_ALTAR_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_ALTAR_AREA_02-1.0.0",
+  "recommendedLevel": 75,
+  "requires": {
+    "afterAreaClear": "DEMON_ALTAR_AREA_01"
+  },
+  "entryFrom": "demon_altar_area_02_stop_05",
+  "tileId": "demon_altar_area_02_request",
+  "tile": {
+    "label": "借りの廊下の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "demon_altar_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_DA02_QUEST_ELITE",
+    "label": "廊下の鎧",
+    "level": 75,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 740,
+    "repeat": 0
+  },
+  "rewardXp": 444,
+  "brief": "廊下の鎧を討伐する。",
+  "objectiveText": "借りの廊下の裏手で廊下の鎧を討伐する。",
+  "completionText": "廊下の鎧を討伐した。"
+}

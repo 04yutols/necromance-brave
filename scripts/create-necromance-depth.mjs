@@ -87,7 +87,7 @@ const usage = `Usage: node scripts/create-necromance-depth.mjs <command> [option
              [--requires-depth-boss <DEPTH_M>] [--requires-region <regionId>] [--requires-area <areaId>] [--write]
   register   --depth <N> [--write]
   add-region --depth <N> --slot <1-4> --id <region-id> [--write]
-  version    --depth <N> [--growth-only] [--plan-out <plan.json>] [--json] [--write]
+  version    --depth <N> [--growth-only] [--keep-latest] [--plan-out <plan.json>] [--json] [--write]
   measure    --depth <N> [--plan <plan.json>] [--ruleset <version>] [--json]
   check      --depth <N> [--json]
   assets      --depth <N> --from <manifest.json> [--write]
@@ -567,7 +567,7 @@ function inspectGrowth(def, engine) {
     ? readJson(previousPath) : engine.getRegisteredDepth(depth - 1);
   const priorCap = previous?.growth.levelCap ?? 0;
   if (growth.levelCap !== null && growth.levelCap < priorCap) errors.push('growth.levelCap below previous depth');
-  const known = [...engine.NecromanceRules.snapshot(true, true, true).abilities, ...engine.NecromanceRules.depthTwo().abilities];
+  const known = [...engine.NecromanceRules.snapshot(true, true, true).abilities, ...engine.NecromanceRules.depthTwo().abilities, ...engine.NecromanceRules.depthThree().abilities];
   const priorSkills = new Set(engine.getRegisteredDepths().filter(d => d.depth < depth)
     .flatMap(d => d.growth.skills.map(s => s.abilityId)));
   for (const skill of growth.skills) {
@@ -693,7 +693,7 @@ async function version(dir, depth, engine, values) {
           }
         }
         return buildUnifiedUpdatePlan({
-          kind: 'depth-version',
+          kind: 'depth-version', keepLatest: Boolean(values['keep-latest']),
           root,
           engine: baseline,
           manifest: stagedManifest,
@@ -740,7 +740,7 @@ async function version(dir, depth, engine, values) {
   const steps = depthRegionSteps(def, engine, Boolean(values['growth-only']));
   const plan = !pending.length
     ? buildUnifiedUpdatePlan({
-        kind: 'depth-version',
+        kind: 'depth-version', keepLatest: Boolean(values['keep-latest']),
         root,
         engine,
         manifest,
@@ -796,7 +796,7 @@ async function version(dir, depth, engine, values) {
   await applyEditionUpdatePlan({
     values,
     buildPlan: ({ baseline, manifest: stagedManifest }) => buildUnifiedUpdatePlan({
-      kind: 'depth-version',
+      kind: 'depth-version', keepLatest: Boolean(values['keep-latest']),
       root,
       engine: baseline,
       manifest: stagedManifest,
@@ -1580,6 +1580,7 @@ async function main() {
   if (!['check', 'measure'].includes(command)) options.write = { type: 'boolean' };
   if (['check', 'measure', 'version'].includes(command)) options.json = { type: 'boolean' };
   if (command === 'version') {
+    options['keep-latest'] = { type: 'boolean' };
     options['growth-only'] = { type: 'boolean' };
     options['plan-out'] = { type: 'string' };
   }

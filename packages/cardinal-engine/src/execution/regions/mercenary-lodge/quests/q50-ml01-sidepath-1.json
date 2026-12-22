@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_ML01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "落とした契約書",
+  "areaId": "MERCENARY_LODGE_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-MERCENARY_LODGE_AREA_01-1.0.0",
+  "recommendedLevel": 64,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "mercenary_lodge_area_01_stop_03",
+  "tileId": "mercenary_lodge_area_01_request",
+  "tile": {
+    "label": "契約の門前の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "mercenary_lodge_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "mercenary_lodge_area_01_request_cache",
+  "treasureTile": {
+    "label": "落とした契約書",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "mercenary_lodge_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "契約の門前の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "落とした契約書を回収した。"
+  },
+  "rewardXp": 378,
+  "brief": "落とした契約書を回収する。",
+  "objectiveText": "契約の門前の裏手で落とした契約書を回収する。",
+  "completionText": "落とした契約書を回収した。"
+}

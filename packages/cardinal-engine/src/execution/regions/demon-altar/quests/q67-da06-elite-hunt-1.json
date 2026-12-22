@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_DA06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "書庫の祭具喰い",
+  "areaId": "DEMON_ALTAR_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_ALTAR_AREA_06-1.0.0",
+  "recommendedLevel": 78,
+  "requires": {
+    "afterAreaClear": "DEMON_ALTAR_AREA_05"
+  },
+  "entryFrom": "demon_altar_area_06_stop_13",
+  "tileId": "demon_altar_area_06_request",
+  "tile": {
+    "label": "祭具の書庫の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "demon_altar_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_DA06_QUEST_ELITE",
+    "label": "書庫の祭具喰い",
+    "level": 78,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 780,
+    "repeat": 0
+  },
+  "rewardXp": 468,
+  "brief": "書庫の祭具喰いを討伐する。",
+  "objectiveText": "祭具の書庫の裏手で書庫の祭具喰いを討伐する。",
+  "completionText": "書庫の祭具喰いを討伐した。"
+}

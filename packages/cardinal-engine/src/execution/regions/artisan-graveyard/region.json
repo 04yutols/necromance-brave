@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_ARTISAN_GRAVEYARD",
+  "label": "職人の墓場",
+  "depth": 3,
+  "definitionVersion": "NB-REGION-ARTISAN_GRAVEYARD-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_BOTTOM_COURT"
+  },
+  "clearAreaId": "ARTISAN_GRAVEYARD_AREA_07",
+  "levelBand": {
+    "entryLevel": 57,
+    "levelCap": 63
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "ARTISAN_GRAVEYARD_AREA_01",
+      "label": "工房の門前",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 57,
+      "targetLevel": 58,
+      "xpBudget": 5700,
+      "equipmentMaxPlusBonus": 6
+    },
+    {
+      "areaId": "ARTISAN_GRAVEYARD_AREA_02",
+      "label": "鍛冶場の跡",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "ARTISAN_GRAVEYARD_AREA_01",
+      "entryLevel": 58,
+      "targetLevel": 59,
+      "xpBudget": 5800,
+      "equipmentMaxPlusBonus": 6
+    },
+    {
+      "areaId": "ARTISAN_GRAVEYARD_AREA_03",
+      "label": "釉薬の窯",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "ARTISAN_GRAVEYARD_AREA_02",
+      "entryLevel": 59,
+      "targetLevel": 60,
+      "xpBudget": 5900,
+      "equipmentMaxPlusBonus": 6
+    },
+    {
+      "areaId": "ARTISAN_GRAVEYARD_AREA_04",
+      "label": "未完成の倉",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "ARTISAN_GRAVEYARD_AREA_03",
+      "entryLevel": 60,
+      "targetLevel": 61,
+      "xpBudget": 6000,
+      "equipmentMaxPlusBonus": 7
+    },
+    {
+      "areaId": "ARTISAN_GRAVEYARD_AREA_05",
+      "label": "型の保管庫",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "ARTISAN_GRAVEYARD_AREA_04",
+      "entryLevel": 61,
+      "targetLevel": 62,
+      "xpBudget": 6100,
+      "equipmentMaxPlusBonus": 7
+    },
+    {
+      "areaId": "ARTISAN_GRAVEYARD_AREA_06",
+      "label": "屑鉄の裏庭",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "ARTISAN_GRAVEYARD_AREA_05",
+      "entryLevel": 62,
+      "targetLevel": 63,
+      "xpBudget": 6200,
+      "equipmentMaxPlusBonus": 7
+    },
+    {
+      "areaId": "ARTISAN_GRAVEYARD_AREA_07",
+      "label": "すべての職人の工房",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "ARTISAN_GRAVEYARD_AREA_06",
+      "entryLevel": 63,
+      "targetLevel": 63,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 7
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "ARTISAN_GRAVEYARD_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "ARTISAN_GRAVEYARD_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ARTISAN_GRAVEYARD_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "ARTISAN_GRAVEYARD_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "ARTISAN_GRAVEYARD_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "ARTISAN_GRAVEYARD_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "ARTISAN_GRAVEYARD_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "ARTISAN_GRAVEYARD_AREA_01",
+        "to": "ARTISAN_GRAVEYARD_AREA_02"
+      },
+      {
+        "from": "ARTISAN_GRAVEYARD_AREA_02",
+        "to": "ARTISAN_GRAVEYARD_AREA_03"
+      },
+      {
+        "from": "ARTISAN_GRAVEYARD_AREA_03",
+        "to": "ARTISAN_GRAVEYARD_AREA_04"
+      },
+      {
+        "from": "ARTISAN_GRAVEYARD_AREA_04",
+        "to": "ARTISAN_GRAVEYARD_AREA_05"
+      },
+      {
+        "from": "ARTISAN_GRAVEYARD_AREA_05",
+        "to": "ARTISAN_GRAVEYARD_AREA_06"
+      },
+      {
+        "from": "ARTISAN_GRAVEYARD_AREA_06",
+        "to": "ARTISAN_GRAVEYARD_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "工房を抜けると、宿場の古い看板が見えた。"
+}

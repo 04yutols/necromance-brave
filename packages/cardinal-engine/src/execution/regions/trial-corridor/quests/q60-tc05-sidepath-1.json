@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_TC05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "止まった審査",
+  "areaId": "TRIAL_CORRIDOR_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-TRIAL_CORRIDOR_AREA_05-1.0.0",
+  "recommendedLevel": 73,
+  "requires": {
+    "afterAreaClear": "TRIAL_CORRIDOR_AREA_04"
+  },
+  "entryFrom": "trial_corridor_area_05_stop_03",
+  "tileId": "trial_corridor_area_05_request",
+  "tile": {
+    "label": "審査の間の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "trial_corridor_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "trial_corridor_area_05_request_cache",
+  "treasureTile": {
+    "label": "止まった審査",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "trial_corridor_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "審査の間の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "止まった審査を回収した。"
+  },
+  "rewardXp": 432,
+  "brief": "止まった審査を回収する。",
+  "objectiveText": "審査の間の裏手で止まった審査を回収する。",
+  "completionText": "止まった審査を回収した。"
+}

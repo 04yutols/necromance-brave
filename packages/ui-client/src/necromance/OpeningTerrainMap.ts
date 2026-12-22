@@ -72,7 +72,9 @@ function isMapSlotRegionUnlocked(save: NecromanceSave, depth: number, regionId: 
 }
 
 export function availableMaps(save: NecromanceSave) {
-  return depthMaps.filter(({ gate }) => !gate || isDepthBossVictorySatisfied(save, gate));
+  return depthMaps.filter(({ gate, depth, slots }) => !gate ||
+    (isDepthBossVictorySatisfied(save, gate) && (depth < 3 || slots.some(slot =>
+      getRegisteredRegion(slot.id)?.implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion))))));
 }
 
 export function observeMapUnlock(before: NecromanceSave, after: NecromanceSave, values: Record<string, string>, returned: boolean) {
@@ -140,6 +142,9 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
 }
 
 export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  if (areaId === 'DEMON_ALTAR_AREA_07') {
+    return firstDepthBossVictory(save, 'ENC_DA_DEPTH_3_SUCCESSOR') ? '継承者に再戦' : '継承者に挑む';
+  }
   if (areaId === 'BOTTOM_COURT_AREA_07') {
     return firstDepthBossVictory(save, 'ENC_BC_DEPTH_2_JUDGE') ? '底の判決者に再戦' : '底の判決者に挑む';
   }

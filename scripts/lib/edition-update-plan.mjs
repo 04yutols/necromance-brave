@@ -400,6 +400,7 @@ export function buildUnifiedUpdatePlan({
   bossBalance = null,
   bossBalanceRegionId = null,
   undoRegionId = null,
+  keepLatest = false,
   requireRegionDirs = true,
 }) {
   const { editions: existingEditions } = manifest;
@@ -630,7 +631,7 @@ export function buildUnifiedUpdatePlan({
   const noop = newEditions.length === 0;
   // Staged editions may be appended after manifest.latest without promoting latest.
   // A no-op plan must never silently promote latest to an unpromoted staged edition.
-  const latestAfter = noop ? latestBefore : cursorVersions.supply;
+  const latestAfter = noop || keepLatest ? latestBefore : cursorVersions.supply;
   const targetVersions = noop && latestBefore && latestBefore !== cursorVersions.supply
     ? (editionCoversNoopTargets(engine, latestBefore, {
         targetDepths,

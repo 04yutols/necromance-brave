@@ -10,6 +10,7 @@ import {
   type AdoptedEquipmentIconKind,
   type AdoptedEquipmentIconRarity,
 } from './art/adoptedEquipmentIconData.js';
+import { depth3EquipmentIconData } from './art/depth3EquipmentIconData.js';
 import { depth2EquipmentIconData } from './art/depth2EquipmentIconData.js';
 
 export type {
@@ -59,6 +60,19 @@ const EQUIPMENT_NAMES: Record<AdoptedEquipmentIconKind, Record<NamedRarity, stri
   leg: { RARE: '凱旋路の脛当て', EPIC: '亡霊狩りの脛当て', FLOOR_UNIQUE: '深淵を踏む墓守脛当て' },
 };
 
+const depthThreeNames: typeof EQUIPMENT_NAMES = {
+  sword: { RARE: '職人の剣', EPIC: '契約を断つ剣', FLOOR_UNIQUE: '作りかけすべてを斬る剣' },
+  staff: { RARE: '審査長の杖', EPIC: '格を上げる杖', FLOOR_UNIQUE: 'すべての職を呼ぶ杖' },
+  bow: { RARE: '傭兵の弓', EPIC: '雇い主を射る弓', FLOOR_UNIQUE: '継ぐ者の名を射抜く弓' },
+  axe: { RARE: '鍛冶場の斧', EPIC: '型を砕く斧', FLOOR_UNIQUE: '未完成すべてを砕く斧' },
+  spear: { RARE: '祭壇の槍', EPIC: '貸しを突く槍', FLOOR_UNIQUE: '返しきれないすべてを突く槍' },
+  dagger: { RARE: '記録庫の短剣', EPIC: '格を剥ぐ短剣', FLOOR_UNIQUE: '落第者の影を断つ短剣' },
+  head: { RARE: '親方の兜', EPIC: '試練を聞く兜', FLOOR_UNIQUE: 'すべての職を被る兜' },
+  body: { RARE: '雇い主の鎧', EPIC: '契約を背負う鎧', FLOOR_UNIQUE: 'すべての貸しを纏う鎧' },
+  arm: { RARE: '祭司の籠手', EPIC: '供物を捧げる籠手', FLOOR_UNIQUE: 'すべての代償を引き受ける籠手' },
+  leg: { RARE: '回廊の脛当て', EPIC: '試練の間を踏む脛当て', FLOOR_UNIQUE: '継承の道を踏む脛当て' },
+};
+
 const depthTwoNames: typeof EQUIPMENT_NAMES = {
   sword: { RARE: '井戸端の剣', EPIC: '名を断つ剣', FLOOR_UNIQUE: '落とされたすべてを斬る剣' },
   staff: { RARE: '宿場の帳面杖', EPIC: '落ちた声を拾う杖', FLOOR_UNIQUE: '帰らない声を呼ぶ杖' },
@@ -77,7 +91,7 @@ export function equipmentDisplayName(
 ): string {
   const { rarity } = item;
   if (rarity !== 'RARE' && rarity !== 'EPIC' && rarity !== 'FLOOR_UNIQUE') return item.name;
-  return (item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
+  return (item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
 }
 
 const WEAPON_KIND_LABEL_JA: Readonly<Record<AdoptedEquipmentIconKind, string>> = {
@@ -127,6 +141,7 @@ export function resolveAdoptedEquipmentIcon(
       : 'COMMON';
   const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
   // Depth 2 has its own rare-and-above icons; common/magic reuse the depth 1 set.
+  if (item.depth === 3) return depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 2) {
     const depth2 = depth2EquipmentIconData[key];
     if (depth2) return depth2;

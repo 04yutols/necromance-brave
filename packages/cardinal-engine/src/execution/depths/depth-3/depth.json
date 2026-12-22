@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_3",
+  "depth": 3,
+  "label": "深度3",
+  "definitionVersion": "NB-DEPTH-3-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度2から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_ARTISAN_GRAVEYARD",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_2",
+          "regionId": "NR_BOTTOM_COURT",
+          "areaId": "BOTTOM_COURT_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_MERCENARY_LODGE",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_ARTISAN_GRAVEYARD"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_ARTISAN_GRAVEYARD"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_TRIAL_CORRIDOR",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_MERCENARY_LODGE"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_MERCENARY_LODGE"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_DEMON_ALTAR",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_TRIAL_CORRIDOR"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_TRIAL_CORRIDOR"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_2",
+    "regionId": "NR_BOTTOM_COURT",
+    "areaId": "BOTTOM_COURT_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_DEMON_ALTAR",
+    "areaId": "DEMON_ALTAR_AREA_07",
+    "encounterId": "ENC_DA_DEPTH_3_SUCCESSOR",
+    "targetWinRate": 0.18,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "継承者を退けた。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 78,
+    "equipmentSet": "NRE_DEPTH_3",
+    "skills": [
+      {
+        "level": 59,
+        "abilityId": "NRA_FINISH_WEDGE"
+      },
+      {
+        "level": 61,
+        "abilityId": "NRA_ARTISAN_ORDER"
+      },
+      {
+        "level": 65,
+        "abilityId": "NRA_CONTRACT_WEDGE"
+      },
+      {
+        "level": 67,
+        "abilityId": "NRA_EMPLOYER_ORDER"
+      },
+      {
+        "level": 70,
+        "abilityId": "NRA_GRADE_WEDGE"
+      },
+      {
+        "level": 72,
+        "abilityId": "NRA_SUCCESSOR_ORDER"
+      },
+      {
+        "level": 75,
+        "abilityId": "NRA_DEBT_WEDGE"
+      },
+      {
+        "level": 77,
+        "abilityId": "NRA_ALL_JOBS_ORDER"
+      }
+    ]
+  }
+}

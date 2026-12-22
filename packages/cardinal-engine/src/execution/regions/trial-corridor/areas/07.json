@@ -1,0 +1,350 @@
+{
+  "areaId": "TRIAL_CORRIDOR_AREA_07",
+  "label": "すべての試練の間",
+  "depth": 3,
+  "boardVersion": "NB-AREA-BOARD-TRIAL_CORRIDOR_AREA_07-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "trial_corridor_area_07_entry",
+  "exitTileId": "trial_corridor_area_07_exit",
+  "bossTileId": "trial_corridor_area_07_boss",
+  "tiles": [
+    {
+      "id": "trial_corridor_area_07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "trial_corridor_area_07_stop_03",
+        "trial_corridor_area_07_stop_01"
+      ]
+    },
+    {
+      "id": "trial_corridor_area_07_stop_01",
+      "label": "記録の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "trial_corridor_area_07_stop_02"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "trial_corridor_area_07_stop_02",
+      "label": "記録の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "trial_corridor_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_07_stop_03",
+      "label": "記録の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "trial_corridor_area_07_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「格を示せ」と聞こえた。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_07_stop_04",
+      "label": "記録を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "trial_corridor_area_07_stop_05",
+        "trial_corridor_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_TC07_ARMOR"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "trial_corridor_area_07_stop_05",
+      "label": "記録の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "trial_corridor_area_07_stop_06",
+        "trial_corridor_area_07_stop_08",
+        "trial_corridor_area_07_stop_07"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "すべての職を格付ける審査長の足跡が残る。"
+      },
+      "grantsClue": "TC07_INSCRIPTION"
+    },
+    {
+      "id": "trial_corridor_area_07_stop_06",
+      "label": "記録を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "trial_corridor_area_07_stop_08"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_TC07_WISP"
+      }
+    },
+    {
+      "id": "trial_corridor_area_07_stop_07",
+      "label": "記録の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "trial_corridor_area_07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "trial_corridor_area_07_stop_08",
+      "label": "記録の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "trial_corridor_area_07_stop_09"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "記録の数と、帳面の印が一つ合わない。"
+      },
+      "grantsClue": "TC07_BANNER"
+    },
+    {
+      "id": "trial_corridor_area_07_stop_09",
+      "label": "記録の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "trial_corridor_area_07_boss",
+        "trial_corridor_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "すべての職を格付ける審査長の足跡が残る。"
+      }
+    },
+    {
+      "id": "trial_corridor_area_07_boss",
+      "label": "すべての職を格付ける審査長",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "trial_corridor_area_07_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_TRIAL_CORRIDOR_AREA_07_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "trial_corridor_area_07_exit",
+      "label": "帰還口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_TC07_ARMOR",
+      "label": "記録を守る鎧",
+      "level": 73,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_TC07_WISP",
+      "label": "記録を守る怨霊",
+      "level": 73,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_TRIAL_CORRIDOR_AREA_07_BOSS",
+      "label": "すべての職を格付ける審査長",
+      "level": 73,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_TRIAL_CORRIDOR_LORD",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "格付けの一撃",
+        "hpBps": 528000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_TRIAL_CORRIDOR_AREA_07_BOSS",
+    "name": "すべての職を格付ける審査長",
+    "speciesId": "NRS_TRIAL_CORRIDOR_LORD",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "格付けの一撃"
+    }
+  },
+  "texts": {
+    "description": "すべての試練の間に、審査の鐘が鳴り響く。",
+    "bossCleared": "すべての職を格付ける審査長が退き、道が開いた。",
+    "tileEvents": {
+      "trial_corridor_area_07_stop_01": "包みから物資を回収した。",
+      "trial_corridor_area_07_stop_02": "物陰で傷を手当てした。",
+      "trial_corridor_area_07_stop_03": "奥から「格を示せ」と聞こえた。",
+      "trial_corridor_area_07_stop_05": "すべての職を格付ける審査長の足跡が残る。",
+      "trial_corridor_area_07_stop_07": "包みから物資を回収した。",
+      "trial_corridor_area_07_stop_08": "記録の数と、帳面の印が一つ合わない。",
+      "trial_corridor_area_07_stop_09": "すべての職を格付ける審査長の足跡が残る。"
+    }
+  },
+  "growth": {
+    "routeId": "P3_TRIAL_CORRIDOR_AREA_07",
+    "rewards": {
+      "ENC_TC07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_TC07_WISP": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_TRIAL_CORRIDOR_AREA_07_BOSS": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      }
+    },
+    "runs": [
+      [
+        "ENC_TC07_ARMOR"
+      ],
+      [
+        "ENC_TC07_ARMOR",
+        "ENC_TC07_WISP"
+      ],
+      [
+        "ENC_TC07_ARMOR",
+        "ENC_TC07_WISP"
+      ],
+      [
+        "ENC_TC07_ARMOR",
+        "ENC_TC07_WISP"
+      ],
+      [
+        "ENC_TC07_ARMOR",
+        "ENC_TC07_WISP",
+        "ENC_TRIAL_CORRIDOR_AREA_07_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "TC07_INSCRIPTION": "記録の跡",
+    "TC07_BANNER": "記録の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "trial_corridor_area_07_stop_01",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "trial_corridor_area_07_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

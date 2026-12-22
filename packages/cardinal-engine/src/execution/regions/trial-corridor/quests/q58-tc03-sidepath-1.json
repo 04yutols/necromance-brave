@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_TC03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "溶けた失敗作",
+  "areaId": "TRIAL_CORRIDOR_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-TRIAL_CORRIDOR_AREA_03-1.0.0",
+  "recommendedLevel": 71,
+  "requires": {
+    "afterAreaClear": "TRIAL_CORRIDOR_AREA_02"
+  },
+  "entryFrom": "trial_corridor_area_03_stop_03",
+  "tileId": "trial_corridor_area_03_request",
+  "tile": {
+    "label": "失敗作の間の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "trial_corridor_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "trial_corridor_area_03_request_cache",
+  "treasureTile": {
+    "label": "溶けた失敗作",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "trial_corridor_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "失敗作の間の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "溶けた失敗作を回収した。"
+  },
+  "rewardXp": 420,
+  "brief": "溶けた失敗作を回収する。",
+  "objectiveText": "失敗作の間の裏手で溶けた失敗作を回収する。",
+  "completionText": "溶けた失敗作を回収した。"
+}

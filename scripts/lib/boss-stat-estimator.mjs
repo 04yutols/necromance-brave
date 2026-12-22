@@ -6,6 +6,7 @@
  * @necromance/cardinal-engine rules (zero hand-approximated game formulas).
  */
 
+import { applyJobStats, initialJobProgression, jobThresholds, necromanceJobs, necromanceJobEdition } from '@necromance/core-runtime';
 import {
   NECROMANCE_EQUIPMENT_ARCHETYPES,
   NECROMANCE_EQUIPMENT_SLOTS,
@@ -104,8 +105,12 @@ export function normalizeBossRole(rawRole, path = 'role') {
   return normalized;
 }
 
-export function resolveTargetWinRateBand(role, areaOrder = null) {
+export function resolveTargetWinRateBand(role, areaOrder = null, depth = 1) {
   const normalizedRole = normalizeBossRole(role);
+  if (depth === 3) {
+    if (normalizedRole === 'depth') return PASS_BAND_PRESETS.depth3Boss;
+    return areaOrder === 1 ? PASS_BAND_PRESETS.depth3Entry : PASS_BAND_PRESETS.depth3Normal;
+  }
   if (normalizedRole === 'depth') return PASS_BAND_PRESETS.depth;
   if (normalizedRole === 'normal' && areaOrder === 1) return PASS_BAND_PRESETS.entry;
   return PASS_BAND_PRESETS.normal;
@@ -179,20 +184,21 @@ export function buildEquipmentLoadoutForEstimator({
       : baseMaxPlus + maxPlusBonus;
 
   const snap = NecromanceEquipmentRules.stage2Snapshot();
-  const depthTwoActive = depth === 2 && equipmentSetForDepth(rulesetVersion, 2) === 'NRE_DEPTH_2';
-  const depthTwoScale = depthTwoActive ? NecromanceRules.depthTwo().equipmentBaseBps : 10000;
+  const set = equipmentSetForDepth(rulesetVersion, depth);
+  const depthScale = set === 'NRE_DEPTH_3' ? NecromanceRules.depthThree().equipmentBaseBps
+    : set === 'NRE_DEPTH_2' ? NecromanceRules.depthTwo().equipmentBaseBps : 10000;
 
   let effectiveBaseScaleBps = baseScaleBps;
   let buildClass = equipmentClass ?? undefined;
   let buildBaseScaleArg;
   if (effectiveBaseScaleBps !== null && effectiveBaseScaleBps !== undefined) {
     buildClass = undefined;
-    buildBaseScaleArg = depthTwoActive
-      ? Math.round((effectiveBaseScaleBps * 10000) / depthTwoScale)
+    buildBaseScaleArg = depthScale !== 10000
+      ? Math.round((effectiveBaseScaleBps * 10000) / depthScale)
       : effectiveBaseScaleBps;
   } else {
     const classMult = buildClass === 'WORN' ? 1250 : 10000;
-    effectiveBaseScaleBps = Math.floor((classMult * depthTwoScale) / 10000);
+    effectiveBaseScaleBps = Math.floor((classMult * depthScale) / 10000);
   }
 
   const canUseDirectBuild = resolvedPlus <= baseMaxPlus;
@@ -352,6 +358,15 @@ export function resolveStandardParty(rawParty, defaultDepth, {
       undefined,
       rulesetVersion,
     );
+  }
+  if (rawParty.job) {
+    const { id, stars, demon } = rawParty.job;
+    if (!necromanceJobEdition(rulesetVersion) || necromanceJobs[id]?.tier !== 2 ||
+        !Number.isInteger(stars) ||
+        stars < 1 || stars > jobThresholds[2].length || typeof demon !== 'boolean') throw new Error('Invalid party.job');
+    const state = { ...initialJobProgression(), gate: 2, current: id, points: { [id]: jobThresholds[2][stars - 1] } };
+    const base = NecromanceEquipmentRules.heroStats18(growth, [], linkAllocation, undefined, rulesetVersion);
+    for (const arch of uniqueArchetypes) heroByArchetype[arch] = applyJobStats(heroByArchetype[arch], base, state);
   }
   const heroStats = heroByArchetype[archetype];
   const undeads = undeadSpecies.map(speciesId => {
@@ -1100,11 +1115,13 @@ export function estimateBossStats(rawSpec, options = {}) {
     ? roleCoeff.heavyDamageFrac
     : assertFiniteNumber(overrides.heavyDamageFrac, 'spec.tuningOverrides.heavyDamageFrac', { min: 0.01, max: 5.0 });
   const targetNormalDamageFrac = overrides.normalDamageFrac === undefined
-    ? roleCoeff.normalDamageFrac
+    ? (depth === 3 ? 0.25 : roleCoeff.normalDamageFrac)
     : assertFiniteNumber(overrides.normalDamageFrac, 'spec.tuningOverrides.normalDamageFrac', { min: 0.01, max: 5.0 });
   const attackMatchMode = overrides.attackMatchMode ?? 'heavy';
   const targetActions = overrides.targetActions === undefined
-    ? roleCoeff.targetActions
+    // Stage A: 70% of the Depth 2 baseline at turn 47, with +500% weakness.
+    // The depth boss retains a larger HP margin. Both are starting hypotheses.
+    ? roleCoeff.targetActions * (depth === 3 ? (role === 'depth' ? 0.8 : 0.7) : 1)
     : assertFiniteNumber(overrides.targetActions, 'spec.tuningOverrides.targetActions', { min: 1, max: 10000 });
 
   // Step 1: DEF first
@@ -1154,7 +1171,14 @@ export function estimateBossStats(rawSpec, options = {}) {
       }
     : null;
 
-  const targetWinRateBand = resolveTargetWinRateBand(role, areaOrder);
+  if (depth === 3 && suggestedBps) {
+    // Direct attacks use a separate power multiplier before defense.
+    const direct = solveBossAttack(party.heroStats, party.arrival.heroHp, {
+      targetHeavyDamageFrac, targetNormalDamageFrac, attackMatchMode: 'normal', pressureBonusBps: 0,
+    });
+    suggestedBps.bossDirectAttackPowerBps = Math.round(direct.atk * 10000 / attackResult.atk);
+  }
+  const targetWinRateBand = resolveTargetWinRateBand(role, areaOrder, depth);
 
   return {
     schemaVersion: ESTIMATOR_SCHEMA_VERSION,
@@ -1334,9 +1358,9 @@ export function buildDepth3TemplatePlan({ equipmentBaseScaleBps = 15625 } = {}) 
   // R1: 58..63 (cap 63), R2: 64..68 (cap 68), R3: 69..73 (cap 73), R4: 74..78 (cap 78)
   const regionConfigs = [
     { regionId: 'D3_PLAN_REGION_1', levels: [58, 59, 60, 61, 62, 63, 63], plusBonuses: [6, 6, 6, 7, 7, 7, 7] },
-    { regionId: 'D3_PLAN_REGION_2', levels: [64, 65, 66, 67, 67, 68, 68], plusBonuses: [7, 7, 7, 8, 8, 8, 8] },
-    { regionId: 'D3_PLAN_REGION_3', levels: [69, 70, 71, 72, 72, 73, 73], plusBonuses: [8, 8, 8, 9, 9, 9, 9] },
-    { regionId: 'D3_PLAN_REGION_4', levels: [74, 75, 76, 77, 77, 78, 78], plusBonuses: [9, 9, 9, 10, 10, 10, 10] },
+    { regionId: 'D3_PLAN_REGION_2', levels: [64, 65, 66, 67, 68, 68, 68], plusBonuses: [7, 7, 7, 8, 8, 8, 8] },
+    { regionId: 'D3_PLAN_REGION_3', levels: [69, 70, 71, 72, 73, 73, 73], plusBonuses: [8, 8, 8, 9, 9, 9, 9] },
+    { regionId: 'D3_PLAN_REGION_4', levels: [74, 75, 76, 77, 78, 78, 78], plusBonuses: [9, 9, 9, 10, 10, 10, 10] },
   ];
   const areaTemplates = [
     { order: 1, role: 'normal', speciesId: 'NRS_SKELETON', hasPressure: true },

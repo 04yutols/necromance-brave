@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_ML05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "錆びた武器",
+  "areaId": "MERCENARY_LODGE_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-MERCENARY_LODGE_AREA_05-1.0.0",
+  "recommendedLevel": 68,
+  "requires": {
+    "afterAreaClear": "MERCENARY_LODGE_AREA_04"
+  },
+  "entryFrom": "mercenary_lodge_area_05_stop_03",
+  "tileId": "mercenary_lodge_area_05_request",
+  "tile": {
+    "label": "武器庫の跡の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "mercenary_lodge_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "mercenary_lodge_area_05_request_cache",
+  "treasureTile": {
+    "label": "錆びた武器",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "mercenary_lodge_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "武器庫の跡の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "錆びた武器を回収した。"
+  },
+  "rewardXp": 402,
+  "brief": "錆びた武器を回収する。",
+  "objectiveText": "武器庫の跡の裏手で錆びた武器を回収する。",
+  "completionText": "錆びた武器を回収した。"
+}

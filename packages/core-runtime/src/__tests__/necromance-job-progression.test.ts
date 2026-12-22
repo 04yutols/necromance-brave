@@ -9,7 +9,8 @@ import {
 
 function start(trial = true) {
   return createNecromanceGame({ worldId: 'JOB_TRIAL_TEST', seed: 20261220,
-    rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION, ...(trial ? { purpose: 'JOB_PROGRESSION_TRIAL' as const } : {}),
+    rulesetVersion: trial ? NECROMANCE_LATEST_EXECUTION_VERSION : 'NB-SUPPLY-CONTACT-1.55.0',
+    ...(trial ? { purpose: 'JOB_PROGRESSION_TRIAL' as const } : {}),
   });
 }
 function command(save: NecromanceSave, operation: Operation) {
@@ -113,7 +114,7 @@ test('fixed passives, capped mastery, prior frontier, repeat memory per job, and
   assert.equal(applyJobStats(equipped, base, jobs).maxSp, 13);
   assert.equal(applyJobStats(equipped, base, jobs).spRegen, 6);
 });
-test('public edition neither unlocks the trial nor changes its legacy saves', () => {
+test('legacy supply 1.55.0 neither unlocks the trial nor changes its legacy saves', () => {
   const original = start(false);
   assert.equal(original.progression.jobs, undefined);
   assert.throws(() => step(original, { kind: 'JOB_TRIAL_BATTLE', encounter: 'GATE' }), /CAPABILITY_UNAVAILABLE/);
@@ -151,7 +152,7 @@ test('normal edition needs the depth boss as well as a return, learns once and a
   assert.throws(() => step(save, { kind: 'JOB_CHANGE', jobId: 'RIFT_KNIGHT' }), /JOB_LOCKED/);
 });
 
-test('upgrade from latest initializes jobs without changing the old save', () => {
+test('upgrade from supply 1.55.0 to 1.56.0 initializes jobs without changing the old save', () => {
   const original = step(start(false), { kind: 'OPENING_BEGIN' });
   const bytes = encodeNecromanceSave(original);
   const upgraded = step(original, { kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-SUPPLY-CONTACT-1.56.0' });

@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_ML04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "路地の解雇者",
+  "areaId": "MERCENARY_LODGE_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-MERCENARY_LODGE_AREA_04-1.0.0",
+  "recommendedLevel": 67,
+  "requires": {
+    "afterAreaClear": "MERCENARY_LODGE_AREA_03"
+  },
+  "entryFrom": "mercenary_lodge_area_04_stop_09",
+  "tileId": "mercenary_lodge_area_04_request",
+  "tile": {
+    "label": "解雇された者の路地の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "mercenary_lodge_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_ML04_QUEST_ELITE",
+    "label": "路地の解雇者",
+    "level": 67,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 660,
+    "repeat": 0
+  },
+  "rewardXp": 396,
+  "brief": "路地の解雇者を討伐する。",
+  "objectiveText": "解雇された者の路地の裏手で路地の解雇者を討伐する。",
+  "completionText": "路地の解雇者を討伐した。"
+}
