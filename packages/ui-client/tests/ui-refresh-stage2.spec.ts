@@ -243,6 +243,36 @@ test('foundry skills render with their names and icons only in the enabled editi
   }
 });
 
+test('home jobs tile shows the unlock condition and opens the current job at gate 2', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const save = createNecromanceGame({ worldId: 'HOME_JOBS', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  const legacy = structuredClone(save);
+  delete legacy.progression.jobs;
+  expect(openingView(legacy, 'home', {}, '').html).toContain('data-home-tile="jobs" data-facility-locked="true" disabled');
+
+  await injectSave(page, save);
+  const tile = page.locator('.nc-s2-prep-grid [data-home-tile="jobs"]');
+  await expect(tile).toBeDisabled();
+  await expect(tile).toHaveClass(/is-locked/);
+  await expect(tile).toHaveAccessibleDescription('深度2クリア後の帰還で解放');
+  await expect(tile.locator('small')).toHaveText('深度2クリア後の帰還で解放');
+  expect(await tile.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await assertCleanLayout(page, 'locked jobs');
+
+  // Render the gate fixture directly because a synthetic gate cannot pass save replay.
+  save.progression.jobs!.gate = 2;
+  await page.locator('.nc-home').evaluate((screen, html) => {
+    const home = new DOMParser().parseFromString(html, 'text/html');
+    screen.replaceWith(home.querySelector('.nc-home')!);
+  }, openingView(save, 'home', {}, '').html);
+  await expect(page.locator('[data-prep-category="jobs"]')).toHaveCount(1);
+  await expect(tile).toBeEnabled();
+  await expect(tile.locator('small')).toHaveText('戦士');
+  await assertCleanLayout(page, 'unlocked jobs');
+  await tile.click();
+  await expect(page.locator('[data-prep-view="jobs"]')).toBeVisible();
+});
+
 test('new save primary flow, all 7 screens interaction, and state coverage at 390x844 and 320x568', async ({ page }, info) => {
   test.setTimeout(120000);
   const errors: string[] = [];

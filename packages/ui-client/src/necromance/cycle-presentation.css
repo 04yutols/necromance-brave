@@ -4090,7 +4090,7 @@
   gap: 5px;
 }
 
-/* Home 3x2 Adventure Prep Grid */
+/* Home Adventure Prep Grid */
 #nb-opening .nc-s2-prep-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4110,6 +4110,12 @@
   justify-content: center;
   gap: 4px;
   text-align: center;
+}
+#nb-opening .nc-s2-prep-tile[data-home-tile="jobs"] {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  min-height: 44px;
+  gap: 8px;
 }
 #nb-opening .nc-s2-prep-tile::before {
   content: "";
