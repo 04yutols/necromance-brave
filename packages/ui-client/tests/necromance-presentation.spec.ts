@@ -157,6 +157,11 @@ test('the normal battle plays only fresh durable events and remains legible with
   await expect(page.locator('[data-shape="hero"][data-adopted-art="hero-04"] .art-adopted-image').first()).toBeVisible();
   const phase = page.locator('[data-phase]');
   await expect(phase).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  await panel(page, 'more').click();
+  await panel(page, 'media').click();
+  await expect(media(page, '効果音')).toHaveValue('on');
+  await media(page, '効果音').selectOption('off');
+  await panel(page, 'actions').click();
   const before = await saveOf(page);
   await command(page, 'NRA_HERO_ATTACK').click();
   await expect.poll(async () => (await saveOf(page)).revision).toBeGreaterThan(before.revision);
