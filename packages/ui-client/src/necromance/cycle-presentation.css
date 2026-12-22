@@ -6638,6 +6638,16 @@
 #nb-opening [data-job-art="WARRIOR"] span:last-child { background-image: url('./art/jobPilot/warrior-form.webp'); }
 #nb-opening [data-job-art="BREAKER_KNIGHT"] span:first-child { background-image: url('./art/jobPilot/breaker-knight-normal.webp'); }
 #nb-opening [data-job-art="BREAKER_KNIGHT"] span:last-child { background-image: url('./art/jobPilot/breaker-knight-form.webp'); }
+#nb-opening [data-job-art="MAGE"] span:first-child { background-image: url('./art/jobPilot/mage-normal.webp'); }
+#nb-opening [data-job-art="MAGE"] span:last-child { background-image: url('./art/jobPilot/mage-form.webp'); }
+#nb-opening [data-job-art="WARDEN"] span:first-child { background-image: url('./art/jobPilot/warden-normal.webp'); }
+#nb-opening [data-job-art="WARDEN"] span:last-child { background-image: url('./art/jobPilot/warden-form.webp'); }
+#nb-opening [data-job-art="SOUL_MARSHAL"] span:first-child { background-image: url('./art/jobPilot/soul-marshal-normal.webp'); }
+#nb-opening [data-job-art="SOUL_MARSHAL"] span:last-child { background-image: url('./art/jobPilot/soul-marshal-form.webp'); }
+#nb-opening [data-job-art="WEDGE"] span:first-child { background-image: url('./art/jobPilot/wedge-normal.webp'); }
+#nb-opening [data-job-art="WEDGE"] span:last-child { background-image: url('./art/jobPilot/wedge-form.webp'); }
+#nb-opening [data-job-art="HEALER"] span:first-child { background-image: url('./art/jobPilot/healer-normal.webp'); }
+#nb-opening [data-job-art="HEALER"] span:last-child { background-image: url('./art/jobPilot/healer-form.webp'); }
 #nb-opening .nc-job-list { display: grid; gap: 6px; }
 #nb-opening .nc-job-list button { display: grid; gap: 3px; padding: 7px; min-height: 48px; }
 #nb-opening .nc-job-list small { font-size: .75rem; color: #c6d8ce; }

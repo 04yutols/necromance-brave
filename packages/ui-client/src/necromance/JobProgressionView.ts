@@ -3,6 +3,10 @@ import {
   necromanceJobIds, necromanceJobs, necromanceJobStatLabels, type JobProgression,
 } from '@necromance/core-runtime';
 
+const jobsWithPortraits = new Set<JobProgression['current']>([
+  'WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER',
+]);
+
 export function jobProgressionView(jobs: JobProgression, canSwitch: boolean): string {
   const current = necromanceJobs[jobs.current];
   if (jobs.gate === 1) return '';
@@ -14,7 +18,7 @@ export function jobProgressionView(jobs: JobProgression, canSwitch: boolean): st
   const currentText = `熟練 ★${stars} ・ ${jobs.points[jobs.current] ?? 0}${target ? ' / ' + target : ''} pt`;
   const bonusText = (id: typeof jobs.current) => Object.entries(jobCurrentBps({ ...jobs, current: id }))
     .map(([stat, bps]) => `${necromanceJobStatLabels[stat as keyof typeof necromanceJobStatLabels]} +${bps / 100}%`).join('　');
-  const portraits = jobs.current === 'WARRIOR' || jobs.current === 'BREAKER_KNIGHT'
+  const portraits = jobsWithPortraits.has(jobs.current)
     ? `<div class="nc-job-art" data-job-art="${jobs.current}"><span role="img" aria-label="通常"></span><span role="img" aria-label="魔神化"></span></div>`
     : '<p>立ち絵は準備中です（仮表示）</p>';
   return `<section class="nc-s2-card" aria-label="職業と熟練" data-job-progress>
