@@ -107,6 +107,10 @@ export function normalizeBossRole(rawRole, path = 'role') {
 
 export function resolveTargetWinRateBand(role, areaOrder = null, depth = 1) {
   const normalizedRole = normalizeBossRole(role);
+  if (depth === 4) {
+    if (normalizedRole === 'depth') return PASS_BAND_PRESETS.depth4Boss;
+    return areaOrder === 1 ? PASS_BAND_PRESETS.depth4Entry : PASS_BAND_PRESETS.depth4Normal;
+  }
   if (depth === 3) {
     if (normalizedRole === 'depth') return PASS_BAND_PRESETS.depth3Boss;
     return areaOrder === 1 ? PASS_BAND_PRESETS.depth3Entry : PASS_BAND_PRESETS.depth3Normal;
@@ -185,7 +189,8 @@ export function buildEquipmentLoadoutForEstimator({
 
   const snap = NecromanceEquipmentRules.stage2Snapshot();
   const set = equipmentSetForDepth(rulesetVersion, depth);
-  const depthScale = set === 'NRE_DEPTH_3' ? NecromanceRules.depthThree().equipmentBaseBps
+  const depthScale = set === 'NRE_DEPTH_4' ? NecromanceRules.depthFour().equipmentBaseBps
+    : set === 'NRE_DEPTH_3' ? NecromanceRules.depthThree().equipmentBaseBps
     : set === 'NRE_DEPTH_2' ? NecromanceRules.depthTwo().equipmentBaseBps : 10000;
 
   let effectiveBaseScaleBps = baseScaleBps;
@@ -1115,13 +1120,13 @@ export function estimateBossStats(rawSpec, options = {}) {
     ? roleCoeff.heavyDamageFrac
     : assertFiniteNumber(overrides.heavyDamageFrac, 'spec.tuningOverrides.heavyDamageFrac', { min: 0.01, max: 5.0 });
   const targetNormalDamageFrac = overrides.normalDamageFrac === undefined
-    ? (depth === 3 ? 0.25 : roleCoeff.normalDamageFrac)
+    ? (depth >= 3 ? 0.25 : roleCoeff.normalDamageFrac)
     : assertFiniteNumber(overrides.normalDamageFrac, 'spec.tuningOverrides.normalDamageFrac', { min: 0.01, max: 5.0 });
   const attackMatchMode = overrides.attackMatchMode ?? 'heavy';
   const targetActions = overrides.targetActions === undefined
     // Stage A: 70% of the Depth 2 baseline at turn 47, with +500% weakness.
     // The depth boss retains a larger HP margin. Both are starting hypotheses.
-    ? roleCoeff.targetActions * (depth === 3 ? (role === 'depth' ? 0.8 : 0.7) : 1)
+    ? roleCoeff.targetActions * (depth >= 3 ? (role === 'depth' ? 0.8 : 0.7) : 1)
     : assertFiniteNumber(overrides.targetActions, 'spec.tuningOverrides.targetActions', { min: 1, max: 10000 });
 
   // Step 1: DEF first
@@ -1171,7 +1176,7 @@ export function estimateBossStats(rawSpec, options = {}) {
       }
     : null;
 
-  if (depth === 3 && suggestedBps) {
+  if (depth >= 3 && suggestedBps) {
     // Direct attacks use a separate power multiplier before defense.
     const direct = solveBossAttack(party.heroStats, party.arrival.heroHp, {
       targetHeavyDamageFrac, targetNormalDamageFrac, attackMatchMode: 'normal', pressureBonusBps: 0,

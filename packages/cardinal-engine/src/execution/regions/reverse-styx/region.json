@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_REVERSE_STYX",
+  "label": "逆流する冥河",
+  "depth": 4,
+  "definitionVersion": "NB-REGION-REVERSE_STYX-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_EMBER_HAMLET"
+  },
+  "clearAreaId": "REVERSE_STYX_AREA_07",
+  "levelBand": {
+    "entryLevel": 89,
+    "levelCap": 94
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "REVERSE_STYX_AREA_01",
+      "label": "冥河の岸辺",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 89,
+      "targetLevel": 90,
+      "xpBudget": 8900,
+      "equipmentMaxPlusBonus": 12
+    },
+    {
+      "areaId": "REVERSE_STYX_AREA_02",
+      "label": "逆巻く浅瀬",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "REVERSE_STYX_AREA_01",
+      "entryLevel": 90,
+      "targetLevel": 91,
+      "xpBudget": 9000,
+      "equipmentMaxPlusBonus": 12
+    },
+    {
+      "areaId": "REVERSE_STYX_AREA_03",
+      "label": "澱みの淵",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "REVERSE_STYX_AREA_02",
+      "entryLevel": 91,
+      "targetLevel": 92,
+      "xpBudget": 9100,
+      "equipmentMaxPlusBonus": 12
+    },
+    {
+      "areaId": "REVERSE_STYX_AREA_04",
+      "label": "渡れなかった者の舟",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "REVERSE_STYX_AREA_03",
+      "entryLevel": 92,
+      "targetLevel": 93,
+      "xpBudget": 9200,
+      "equipmentMaxPlusBonus": 13
+    },
+    {
+      "areaId": "REVERSE_STYX_AREA_05",
+      "label": "岩の堰",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "REVERSE_STYX_AREA_04",
+      "entryLevel": 93,
+      "targetLevel": 94,
+      "xpBudget": 9300,
+      "equipmentMaxPlusBonus": 13
+    },
+    {
+      "areaId": "REVERSE_STYX_AREA_06",
+      "label": "川沿いの獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "REVERSE_STYX_AREA_05",
+      "entryLevel": 94,
+      "targetLevel": 94,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 13
+    },
+    {
+      "areaId": "REVERSE_STYX_AREA_07",
+      "label": "冥河の源",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "REVERSE_STYX_AREA_06",
+      "entryLevel": 94,
+      "targetLevel": 94,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 13
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "REVERSE_STYX_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "REVERSE_STYX_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "REVERSE_STYX_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "REVERSE_STYX_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "REVERSE_STYX_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "REVERSE_STYX_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "REVERSE_STYX_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "REVERSE_STYX_AREA_01",
+        "to": "REVERSE_STYX_AREA_02"
+      },
+      {
+        "from": "REVERSE_STYX_AREA_02",
+        "to": "REVERSE_STYX_AREA_03"
+      },
+      {
+        "from": "REVERSE_STYX_AREA_03",
+        "to": "REVERSE_STYX_AREA_04"
+      },
+      {
+        "from": "REVERSE_STYX_AREA_04",
+        "to": "REVERSE_STYX_AREA_05"
+      },
+      {
+        "from": "REVERSE_STYX_AREA_05",
+        "to": "REVERSE_STYX_AREA_06"
+      },
+      {
+        "from": "REVERSE_STYX_AREA_06",
+        "to": "REVERSE_STYX_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "冥河の源を越えると、名もなき墓標が並ぶ丘が浮かび上がった。"
+}

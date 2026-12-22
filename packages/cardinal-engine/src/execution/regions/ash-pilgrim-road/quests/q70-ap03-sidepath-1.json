@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_AP03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "冷めた灰",
+  "areaId": "ASH_PILGRIM_ROAD_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-ASH_PILGRIM_ROAD_AREA_03-1.0.0",
+  "recommendedLevel": 81,
+  "requires": {
+    "afterAreaClear": "ASH_PILGRIM_ROAD_AREA_02"
+  },
+  "entryFrom": "ash_pilgrim_road_area_03_stop_03",
+  "tileId": "ash_pilgrim_road_area_03_request",
+  "tile": {
+    "label": "灰溜まりの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ash_pilgrim_road_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "ash_pilgrim_road_area_03_request_cache",
+  "treasureTile": {
+    "label": "冷めた灰",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ash_pilgrim_road_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "灰溜まりの裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "冷めた灰を回収した。"
+  },
+  "rewardXp": 486,
+  "brief": "冷めた灰を回収する。",
+  "objectiveText": "灰溜まりの裏手で冷めた灰を回収する。",
+  "completionText": "冷めた灰を回収した。"
+}

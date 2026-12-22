@@ -380,18 +380,31 @@ test('version-gated species and ability validation aligns with foundationSnapsho
     'NRS_TRIAL_CORRIDOR_LORD', 'NRS_DEMON_ALTAR_LORD', 'NRS_SUCCESSOR'];
   const depthThreeAbilities = ['NRA_FINISH_WEDGE', 'NRA_ARTISAN_ORDER', 'NRA_CONTRACT_WEDGE', 'NRA_EMPLOYER_ORDER',
     'NRA_GRADE_WEDGE', 'NRA_SUCCESSOR_ORDER', 'NRA_DEBT_WEDGE', 'NRA_ALL_JOBS_ORDER'];
+  const depthFourSpecies = ['NRS_ASH_PILGRIM_ROAD_LORD', 'NRS_EMBER_HAMLET_LORD',
+    'NRS_REVERSE_STYX_LORD', 'NRS_NAMELESS_GRAVE_HILL_LORD', 'NRS_ASH_PILGRIM'];
+  const depthFourAbilities = ['NRA_ASH_CLEAR_WEDGE', 'NRA_PILGRIM_ORDER', 'NRA_SHARED_FIRE_WEDGE', 'NRA_HAMLET_ORDER',
+    'NRA_CURRENT_CUT_WEDGE', 'NRA_FERRY_ORDER', 'NRA_ENGRAVE_WEDGE', 'NRA_GRAVEKEEPER_ORDER'];
   for (const version of Object.keys(NECROMANCE_EXECUTION_REGISTRY)) {
     const depthTwo = depthGrowthForVersion(version).some(growth => growth.depth === 2);
     const depthThree = depthGrowthForVersion(version).some(growth => growth.depth === 3);
+    const depthFour = depthGrowthForVersion(version).some(growth => growth.depth === 4);
     if (newVersions.has(regionEditionForVersion(version)?.base ?? version)) {
       assert.deepEqual(NecromanceExecutionRules.availableSpeciesIds(version),
-        [...legacySpecies, ...newSpecies, ...(depthTwo ? depthTwoSpecies : []), ...(depthThree ? depthThreeSpecies : [])], version);
-      for (const speciesId of [...legacySpecies, ...newSpecies, ...(depthTwo ? depthTwoSpecies : []), ...(depthThree ? depthThreeSpecies : [])]) {
+        [...legacySpecies, ...newSpecies, ...(depthTwo ? depthTwoSpecies : []), ...(depthThree ? depthThreeSpecies : []), ...(depthFour ? depthFourSpecies : [])], version);
+      for (const speciesId of [...legacySpecies, ...newSpecies, ...(depthTwo ? depthTwoSpecies : []), ...(depthThree ? depthThreeSpecies : []), ...(depthFour ? depthFourSpecies : [])]) {
         const enc = NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version);
         assert.equal(enc.speciesId, speciesId, `${version}:${speciesId}`);
       }
-      for (const abilityId of [...newAbilities, ...(depthTwo ? depthTwoAbilities : []), ...(depthThree ? depthThreeAbilities : [])]) {
+      for (const abilityId of [...newAbilities, ...(depthTwo ? depthTwoAbilities : []), ...(depthThree ? depthThreeAbilities : []), ...(depthFour ? depthFourAbilities : [])]) {
         assert.doesNotThrow(() => NecromanceExecutionRules.assertAbilityForVersion(version, abilityId), `${version}:${abilityId}`);
+      }
+      if (!depthFour) {
+        for (const speciesId of depthFourSpecies) {
+          assert.throws(() => NecromanceExecutionRules.encounter(1, speciesId, 'NORMAL', undefined, version), /UNKNOWN_SPECIES/, `${version}:${speciesId}`);
+        }
+        for (const abilityId of depthFourAbilities) {
+          assert.throws(() => NecromanceExecutionRules.assertAbilityForVersion(version, abilityId), /UNKNOWN_ABILITY/, `${version}:${abilityId}`);
+        }
       }
       if (!depthThree) {
         for (const speciesId of depthThreeSpecies) {

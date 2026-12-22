@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_AP04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "休み場の亡霊",
+  "areaId": "ASH_PILGRIM_ROAD_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-ASH_PILGRIM_ROAD_AREA_04-1.0.0",
+  "recommendedLevel": 82,
+  "requires": {
+    "afterAreaClear": "ASH_PILGRIM_ROAD_AREA_03"
+  },
+  "entryFrom": "ash_pilgrim_road_area_04_stop_09",
+  "tileId": "ash_pilgrim_road_area_04_request",
+  "tile": {
+    "label": "巡礼者の休み場の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "ash_pilgrim_road_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_AP04_QUEST_ELITE",
+    "label": "休み場の亡霊",
+    "level": 82,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 810,
+    "repeat": 0
+  },
+  "rewardXp": 492,
+  "brief": "休み場の亡霊を討伐する。",
+  "objectiveText": "巡礼者の休み場の裏手で休み場の亡霊を討伐する。",
+  "completionText": "休み場の亡霊を討伐した。"
+}

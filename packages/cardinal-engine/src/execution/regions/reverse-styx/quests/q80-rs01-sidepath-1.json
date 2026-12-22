@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RS01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "流された渡し札",
+  "areaId": "REVERSE_STYX_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-REVERSE_STYX_AREA_01-1.0.0",
+  "recommendedLevel": 90,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "reverse_styx_area_01_stop_03",
+  "tileId": "reverse_styx_area_01_request",
+  "tile": {
+    "label": "冥河の岸辺の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "reverse_styx_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "reverse_styx_area_01_request_cache",
+  "treasureTile": {
+    "label": "流された渡し札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "reverse_styx_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "冥河の岸辺の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "流された渡し札を回収した。"
+  },
+  "rewardXp": 540,
+  "brief": "流された渡し札を回収する。",
+  "objectiveText": "冥河の岸辺の裏手で流された渡し札を回収する。",
+  "completionText": "流された渡し札を回収した。"
+}

@@ -536,7 +536,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       power = a.rawPower * (kind === 'GUARD' ? guardScale : C.supportPowerScale) + supportBonus;
     }
     if (abilityId === 'NRA_DEMON_SUPPORT') ctrl.effects = ctrl.effects.filter(e => e.sourceAbilityId !== abilityId);
-    const rally = ['NRA_HAUL_ORDER', 'NRA_NAME_ORDER', 'NRA_ALL_NAMES_ORDER'].includes(abilityId);
+    const rally = ['NRA_HAUL_ORDER', 'NRA_NAME_ORDER', 'NRA_ALL_NAMES_ORDER', 'NRA_PILGRIM_ORDER', 'NRA_HAMLET_ORDER', 'NRA_FERRY_ORDER', 'NRA_GRAVEKEEPER_ORDER'].includes(abilityId);
     const partyOrder = rally || abilityId === 'NRA_FUNERAL_ORDER';
     const targets = partyOrder
       ? b.participants.filter(p => p.role === 'UNDEAD' && alive(s, p.id)).map(p => p.id)

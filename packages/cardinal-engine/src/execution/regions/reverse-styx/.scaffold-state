@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/region.json": "6b24e937164dac924cf688646da3621ec892bbe3f7cae1c3b318e0e2883136ef",
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/areas/01.draft": "3d9864624dee48b415c7f67aa33ad6ec74c689c8f173092883522587fcce9469",
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/areas/02.draft": "9fe19235353a9d11912d7f3dcc2c3170e06c475ee0f1bef7d29e757a7ca7380c",
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/areas/03.draft": "35838fff7eaaf9754ded435de8784d0e2f46af5de8a97a26697fa577783cc9d6",
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/areas/04.draft": "b04ac924ea5b11832b7354f39a709cac79b6c6800e6f1f523a5f4a3d3cfdd768",
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/areas/05.draft": "1f39ba3da6fd18d34a9279cb0584418dcbc6e9dc6984e90d7e705de23a3e1737",
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/areas/06.draft": "086534dfffb2c9abb7ca69784d833a0f0217b9edd072b16bbb22d01798a1c779",
+  "packages/cardinal-engine/src/execution/regions/reverse-styx/areas/07.draft": "e9a1216281bf6a75b71580113279ac65215b66ced3d6fce929aff34257b727f2"
+}

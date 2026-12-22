@@ -1,0 +1,406 @@
+{
+  "areaId": "NAMELESS_GRAVE_HILL_AREA_03",
+  "label": "土に還る場所",
+  "depth": 4,
+  "boardVersion": "NB-AREA-BOARD-NAMELESS_GRAVE_HILL_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "nameless_grave_hill_area_03_entry",
+  "exitTileId": "nameless_grave_hill_area_03_exit",
+  "bossTileId": "nameless_grave_hill_area_03_boss",
+  "tiles": [
+    {
+      "id": "nameless_grave_hill_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_01",
+      "label": "墓標の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_03_stop_02",
+        "nameless_grave_hill_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_02",
+      "label": "墓標の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "nameless_grave_hill_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "土に還る場所に、名なしの気配が満ちている。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_03",
+      "label": "墓標の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "nameless_grave_hill_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_04",
+      "label": "墓標を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG03_SKELETON"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_05",
+      "label": "墓標の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_03_stop_06",
+        "nameless_grave_hill_area_03_stop_09"
+      ],
+      "grantsClue": "DA03_DRILL_BOARD",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_06",
+      "label": "墓標の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "nameless_grave_hill_area_03_stop_07",
+        "nameless_grave_hill_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_07",
+      "label": "墓標の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "nameless_grave_hill_area_03_exit",
+        "nameless_grave_hill_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_08",
+      "label": "墓標を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "nameless_grave_hill_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG03_WOLF"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_09",
+      "label": "墓標を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_03_stop_10",
+        "nameless_grave_hill_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG03_ARMOR"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_10",
+      "label": "墓標を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG03_SKELETON"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_stop_11",
+      "label": "墓標の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_03_boss",
+        "nameless_grave_hill_area_03_exit"
+      ],
+      "grantsClue": "DA03_FORMATION_MARKER",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_boss",
+      "label": "土に溶けた粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "nameless_grave_hill_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_NG03_SKELETON",
+      "label": "墓標を守る骸骨",
+      "level": 96,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NG03_ARMOR",
+      "label": "墓標を守る鎧",
+      "level": 96,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NG03_WOLF",
+      "label": "墓標を守る魔狼",
+      "level": 96,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS",
+      "label": "土に溶けた粘体",
+      "level": 97,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "名なしの一撃",
+        "hpBps": 450000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS",
+    "name": "土に溶けた粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "名なしの一撃"
+    }
+  },
+  "texts": {
+    "description": "土に還る場所に、名なしの気配が満ちている。",
+    "bossCleared": "土に溶けた粘体が退き、道が開いた。",
+    "tileEvents": {
+      "nameless_grave_hill_area_03_stop_01": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。",
+      "nameless_grave_hill_area_03_stop_02": "土に還る場所に、名なしの気配が満ちている。",
+      "nameless_grave_hill_area_03_stop_03": "包みから物資を回収した。",
+      "nameless_grave_hill_area_03_stop_05": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。",
+      "nameless_grave_hill_area_03_stop_06": "包みから物資を回収した。",
+      "nameless_grave_hill_area_03_stop_07": "物陰で傷を手当てした。",
+      "nameless_grave_hill_area_03_stop_11": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
+    }
+  },
+  "growth": {
+    "routeId": "P4_NAMELESS_GRAVE_HILL_AREA_03",
+    "rewards": {
+      "ENC_NG03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 872,
+        "repeat": 872
+      },
+      "ENC_NG03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 872,
+        "repeat": 872
+      },
+      "ENC_NG03_WOLF": {
+        "kind": "ROUTE",
+        "first": 872,
+        "repeat": 872
+      },
+      "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 1752,
+        "repeat": 872
+      }
+    },
+    "runs": [
+      [
+        "ENC_NG03_SKELETON"
+      ],
+      [
+        "ENC_NG03_SKELETON",
+        "ENC_NG03_ARMOR"
+      ],
+      [
+        "ENC_NG03_SKELETON",
+        "ENC_NG03_WOLF"
+      ],
+      [
+        "ENC_NG03_SKELETON",
+        "ENC_NG03_ARMOR"
+      ],
+      [
+        "ENC_NG03_SKELETON",
+        "ENC_NG03_WOLF",
+        "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "NG03_DRILL_BOARD": "墓標の跡",
+    "NG03_FORMATION_MARKER": "墓標の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "nameless_grave_hill_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "nameless_grave_hill_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

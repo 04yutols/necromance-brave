@@ -1,4 +1,5 @@
 import { registeredBossArt } from './MapArtCatalog.js';
+import { DEPTH4_BOSS_SPECIES_FALLBACKS } from './art/depth4PlaceholderCatalog.js';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import {
   adoptedEnemyArtData,
@@ -88,7 +89,8 @@ export function resolveAdoptedArtForProtagonist(): AdoptedEnemyArtAsset {
 
 export function resolveAdoptedArtForSpecies(speciesId?: string | null): AdoptedEnemyArtAsset | undefined {
   if (!speciesId) return undefined;
-  const key = NORMAL_ENEMY_ART_BY_SPECIES_ID[speciesId];
+  const resolvedSpeciesId = DEPTH4_BOSS_SPECIES_FALLBACKS[speciesId]?.fallbackSpeciesId ?? speciesId;
+  const key = NORMAL_ENEMY_ART_BY_SPECIES_ID[resolvedSpeciesId];
   return key ? adoptedEnemyArtData[key] : undefined;
 }
 

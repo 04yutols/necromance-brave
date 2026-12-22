@@ -1,5 +1,6 @@
 import { getRegisteredDefinitionEncounter } from '@necromance/cardinal-engine';
 import { registeredAreaBackground, depthBackground } from './MapArtCatalog.js';
+import { DEPTH4_AREA_BG_FALLBACKS, DEPTH4_ENCOUNTER_BG_FALLBACKS } from './art/depth4PlaceholderCatalog.js';
 import {
   getActiveDefinitionRegionArea,
   getNecromanceOpeningBoard,
@@ -89,8 +90,12 @@ export function resolveBattleBackgroundByAreaId(
   areaId?: string | null,
 ): AdoptedBattleEnvAsset | undefined {
   if (!areaId) return undefined;
+  const registered = registeredAreaBackground(areaId);
+  if (registered) return registered;
   const key = BACKGROUND_BY_AREA_ID[areaId];
-  return registeredAreaBackground(areaId) ?? (key ? adoptedBattleBackgroundData[key] : undefined);
+  if (key) return adoptedBattleBackgroundData[key];
+  const depth4 = DEPTH4_AREA_BG_FALLBACKS.find(entry => areaId.startsWith(entry.prefix));
+  return depth4 ? adoptedBattleBackgroundData[depth4.fallback] : undefined;
 }
 
 export function resolveBattleBackgroundByEncounterId(
@@ -105,7 +110,8 @@ export function resolveBattleBackgroundByEncounterId(
   for (const [prefix, key] of BACKGROUND_BY_ENCOUNTER_PREFIX) {
     if (definitionId.startsWith(prefix)) return adoptedBattleBackgroundData[key];
   }
-  return undefined;
+  const depth4 = DEPTH4_ENCOUNTER_BG_FALLBACKS.find(entry => definitionId.startsWith(entry.prefix));
+  return depth4 ? adoptedBattleBackgroundData[depth4.fallback] : undefined;
 }
 
 export function resolveBattleBackgroundForSave(

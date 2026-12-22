@@ -1,0 +1,441 @@
+{
+  "areaId": "ASH_PILGRIM_ROAD_AREA_02",
+  "label": "燻る石畳",
+  "depth": 4,
+  "boardVersion": "NB-AREA-BOARD-ASH_PILGRIM_ROAD_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "ash_pilgrim_road_area_02_entry",
+  "exitTileId": "ash_pilgrim_road_area_02_exit",
+  "bossTileId": "ash_pilgrim_road_area_02_boss",
+  "tiles": [
+    {
+      "id": "ash_pilgrim_road_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_01",
+      "label": "鋳型の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_02",
+        "ash_pilgrim_road_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「残り火を消すな」と聞こえた。"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_02",
+      "label": "鋳型の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "燻る石畳に、残り香の気配が満ちている。"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_03",
+      "label": "鋳型の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "ash_pilgrim_road_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_04",
+      "label": "鋳型を守る粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_AP02_SLIME"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_05",
+      "label": "鋳型の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_06",
+        "ash_pilgrim_road_area_02_stop_10"
+      ],
+      "grantsClue": "AG02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「残り火を消すな」と聞こえた。"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_06",
+      "label": "鋳型の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_07",
+        "ash_pilgrim_road_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_07",
+      "label": "鋳型の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_08",
+        "ash_pilgrim_road_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_08",
+      "label": "鋳型の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "ash_pilgrim_road_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_09",
+      "label": "鋳型を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_AP02_SKELETON"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_10",
+      "label": "鋳型を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_11",
+        "ash_pilgrim_road_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_AP02_WOLF"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_11",
+      "label": "鋳型の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "ash_pilgrim_road_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_stop_12",
+      "label": "鋳型の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "ash_pilgrim_road_area_02_boss",
+        "ash_pilgrim_road_area_02_exit"
+      ],
+      "grantsClue": "AG02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「残り火を消すな」と聞こえた。"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_boss",
+      "label": "灰を纏う鎧",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "ash_pilgrim_road_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS"
+      }
+    },
+    {
+      "id": "ash_pilgrim_road_area_02_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_AP02_SLIME",
+      "label": "鋳型を守る粘体",
+      "level": 79,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_AP02_WOLF",
+      "label": "鋳型を守る魔狼",
+      "level": 79,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_AP02_SKELETON",
+      "label": "鋳型を守る骸骨",
+      "level": 79,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS",
+      "label": "灰を纏う鎧",
+      "level": 80,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "残り香の一撃",
+        "hpBps": 865000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS",
+    "name": "灰を纏う鎧",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "残り香の一撃"
+    }
+  },
+  "texts": {
+    "description": "燻る石畳に、残り香の気配が満ちている。",
+    "bossCleared": "灰を纏う鎧が退き、道が開いた。",
+    "tileEvents": {
+      "ash_pilgrim_road_area_02_stop_01": "奥から「残り火を消すな」と聞こえた。",
+      "ash_pilgrim_road_area_02_stop_02": "燻る石畳に、残り香の気配が満ちている。",
+      "ash_pilgrim_road_area_02_stop_03": "包みから物資を回収した。",
+      "ash_pilgrim_road_area_02_stop_05": "奥から「残り火を消すな」と聞こえた。",
+      "ash_pilgrim_road_area_02_stop_06": "包みから物資を回収した。",
+      "ash_pilgrim_road_area_02_stop_07": "物陰で傷を手当てした。",
+      "ash_pilgrim_road_area_02_stop_08": "包みから物資を回収した。",
+      "ash_pilgrim_road_area_02_stop_11": "包みから物資を回収した。",
+      "ash_pilgrim_road_area_02_stop_12": "奥から「残り火を消すな」と聞こえた。"
+    }
+  },
+  "growth": {
+    "routeId": "P4_ASH_PILGRIM_ROAD_AREA_02",
+    "rewards": {
+      "ENC_AP02_SLIME": {
+        "kind": "ROUTE",
+        "first": 718,
+        "repeat": 718
+      },
+      "ENC_AP02_WOLF": {
+        "kind": "ROUTE",
+        "first": 718,
+        "repeat": 718
+      },
+      "ENC_AP02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 718,
+        "repeat": 718
+      },
+      "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 1438,
+        "repeat": 718
+      }
+    },
+    "runs": [
+      [
+        "ENC_AP02_SLIME"
+      ],
+      [
+        "ENC_AP02_SLIME",
+        "ENC_AP02_WOLF"
+      ],
+      [
+        "ENC_AP02_SLIME",
+        "ENC_AP02_SKELETON"
+      ],
+      [
+        "ENC_AP02_SLIME",
+        "ENC_AP02_WOLF"
+      ],
+      [
+        "ENC_AP02_SLIME",
+        "ENC_AP02_SKELETON",
+        "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "AP02_RATION_LEDGER": "鋳型の跡",
+    "AP02_STOREROOM_SEAL": "鋳型の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "ash_pilgrim_road_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "ash_pilgrim_road_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "ash_pilgrim_road_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "ash_pilgrim_road_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

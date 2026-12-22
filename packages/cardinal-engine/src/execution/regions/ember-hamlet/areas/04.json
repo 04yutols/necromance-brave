@@ -1,0 +1,466 @@
+{
+  "areaId": "EMBER_HAMLET_AREA_04",
+  "label": "火を分けすぎた家",
+  "depth": 4,
+  "boardVersion": "NB-AREA-BOARD-EMBER_HAMLET_AREA_04-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "ember_hamlet_area_04_entry",
+  "exitTileId": "ember_hamlet_area_04_exit",
+  "bossTileId": "ember_hamlet_area_04_boss",
+  "tiles": [
+    {
+      "id": "ember_hamlet_area_04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "ember_hamlet_area_04_stop_01"
+      ]
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_01",
+      "label": "鋳型の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "ember_hamlet_area_04_stop_02",
+        "ember_hamlet_area_04_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「火種を絶やすな」と聞こえた。"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_02",
+      "label": "鋳型の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "ember_hamlet_area_04_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "火を分けすぎた家に、分け火の気配が満ちている。"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_03",
+      "label": "鋳型の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "ember_hamlet_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_04",
+      "label": "鋳型を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "ember_hamlet_area_04_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EH04_ARMOR"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_05",
+      "label": "鋳型の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "ember_hamlet_area_04_stop_06",
+        "ember_hamlet_area_04_stop_10",
+        "ember_hamlet_area_04_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「火種を絶やすな」と聞こえた。"
+      },
+      "grantsClue": "AG04_BALLISTA_MARK"
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_06",
+      "label": "鋳型を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "ember_hamlet_area_04_stop_07",
+        "ember_hamlet_area_04_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EH04_SKELETON"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_07",
+      "label": "鋳型の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "ember_hamlet_area_04_stop_08"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_08",
+      "label": "鋳型の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "ember_hamlet_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_09",
+      "label": "鋳型の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "ember_hamlet_area_04_stop_14"
+      ],
+      "grantsClue": "AG04_CATAPULT_PLATE",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「火種を絶やすな」と聞こえた。"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_10",
+      "label": "鋳型を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "ember_hamlet_area_04_stop_12",
+        "ember_hamlet_area_04_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EH04_SHELL"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_11",
+      "label": "鋳型の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "ember_hamlet_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_12",
+      "label": "鋳型の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "ember_hamlet_area_04_stop_13",
+        "ember_hamlet_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「火種を絶やすな」と聞こえた。"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_13",
+      "label": "鋳型を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "ember_hamlet_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EH04_ARMOR"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_stop_14",
+      "label": "鋳型の路地",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "ember_hamlet_area_04_boss",
+        "ember_hamlet_area_04_exit"
+      ],
+      "grantsClue": "AG04_SAPPER_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「火種を絶やすな」と聞こえた。"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_boss",
+      "label": "燃え残る亡霊",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "ember_hamlet_area_04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EMBER_HAMLET_AREA_04_BOSS"
+      }
+    },
+    {
+      "id": "ember_hamlet_area_04_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_EH04_ARMOR",
+      "label": "鋳型を守る鎧",
+      "level": 87,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_EH04_SKELETON",
+      "label": "鋳型を守る骸骨",
+      "level": 87,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_EH04_SHELL",
+      "label": "鋳型を守る甲殻",
+      "level": 87,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_EMBER_HAMLET_AREA_04_BOSS",
+      "label": "燃え残る亡霊",
+      "level": 88,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "分け火の一撃",
+        "hpBps": 704000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_EMBER_HAMLET_AREA_04_BOSS",
+    "name": "燃え残る亡霊",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "分け火の一撃"
+    }
+  },
+  "texts": {
+    "description": "火を分けすぎた家に、分け火の気配が満ちている。",
+    "bossCleared": "燃え残る亡霊が退き、道が開いた。",
+    "tileEvents": {
+      "ember_hamlet_area_04_stop_01": "奥から「火種を絶やすな」と聞こえた。",
+      "ember_hamlet_area_04_stop_02": "火を分けすぎた家に、分け火の気配が満ちている。",
+      "ember_hamlet_area_04_stop_03": "包みから物資を回収した。",
+      "ember_hamlet_area_04_stop_05": "奥から「火種を絶やすな」と聞こえた。",
+      "ember_hamlet_area_04_stop_07": "包みから物資を回収した。",
+      "ember_hamlet_area_04_stop_08": "物陰で傷を手当てした。",
+      "ember_hamlet_area_04_stop_09": "奥から「火種を絶やすな」と聞こえた。",
+      "ember_hamlet_area_04_stop_11": "包みから物資を回収した。",
+      "ember_hamlet_area_04_stop_12": "奥から「火種を絶やすな」と聞こえた。",
+      "ember_hamlet_area_04_stop_14": "奥から「火種を絶やすな」と聞こえた。"
+    }
+  },
+  "growth": {
+    "routeId": "P4_EMBER_HAMLET_AREA_04",
+    "rewards": {
+      "ENC_EH04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 790,
+        "repeat": 790
+      },
+      "ENC_EH04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 790,
+        "repeat": 790
+      },
+      "ENC_EH04_SHELL": {
+        "kind": "ROUTE",
+        "first": 790,
+        "repeat": 790
+      },
+      "ENC_EMBER_HAMLET_AREA_04_BOSS": {
+        "kind": "BOSS",
+        "first": 1590,
+        "repeat": 790
+      }
+    },
+    "runs": [
+      [
+        "ENC_EH04_ARMOR"
+      ],
+      [
+        "ENC_EH04_ARMOR",
+        "ENC_EH04_SKELETON"
+      ],
+      [
+        "ENC_EH04_ARMOR",
+        "ENC_EH04_SHELL"
+      ],
+      [
+        "ENC_EH04_ARMOR",
+        "ENC_EH04_SKELETON"
+      ],
+      [
+        "ENC_EH04_ARMOR",
+        "ENC_EH04_SHELL",
+        "ENC_EMBER_HAMLET_AREA_04_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "EH04_BALLISTA_MARK": "鋳型の跡",
+    "EH04_CATAPULT_PLATE": "鋳型の通路",
+    "EH04_SAPPER_TAG": "鋳型の路地"
+  },
+  "supplies": [
+    {
+      "tileId": "ember_hamlet_area_04_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "ember_hamlet_area_04_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "ember_hamlet_area_04_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_EMBER_HAMLET",
+  "label": "残り火の集落",
+  "depth": 4,
+  "definitionVersion": "NB-REGION-EMBER_HAMLET-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_ASH_PILGRIM_ROAD"
+  },
+  "clearAreaId": "EMBER_HAMLET_AREA_07",
+  "levelBand": {
+    "entryLevel": 84,
+    "levelCap": 89
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "EMBER_HAMLET_AREA_01",
+      "label": "集落の門前",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 84,
+      "targetLevel": 85,
+      "xpBudget": 8400,
+      "equipmentMaxPlusBonus": 11
+    },
+    {
+      "areaId": "EMBER_HAMLET_AREA_02",
+      "label": "炉端の広場",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "EMBER_HAMLET_AREA_01",
+      "entryLevel": 85,
+      "targetLevel": 86,
+      "xpBudget": 8500,
+      "equipmentMaxPlusBonus": 11
+    },
+    {
+      "areaId": "EMBER_HAMLET_AREA_03",
+      "label": "煤の蔵",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "EMBER_HAMLET_AREA_02",
+      "entryLevel": 86,
+      "targetLevel": 87,
+      "xpBudget": 8600,
+      "equipmentMaxPlusBonus": 11
+    },
+    {
+      "areaId": "EMBER_HAMLET_AREA_04",
+      "label": "火を分けすぎた家",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "EMBER_HAMLET_AREA_03",
+      "entryLevel": 87,
+      "targetLevel": 88,
+      "xpBudget": 8700,
+      "equipmentMaxPlusBonus": 12
+    },
+    {
+      "areaId": "EMBER_HAMLET_AREA_05",
+      "label": "薪の山",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "EMBER_HAMLET_AREA_04",
+      "entryLevel": 88,
+      "targetLevel": 89,
+      "xpBudget": 8800,
+      "equipmentMaxPlusBonus": 12
+    },
+    {
+      "areaId": "EMBER_HAMLET_AREA_06",
+      "label": "集落の裏山",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "EMBER_HAMLET_AREA_05",
+      "entryLevel": 89,
+      "targetLevel": 89,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 12
+    },
+    {
+      "areaId": "EMBER_HAMLET_AREA_07",
+      "label": "残り火の炉",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "EMBER_HAMLET_AREA_06",
+      "entryLevel": 89,
+      "targetLevel": 89,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 12
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "EMBER_HAMLET_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "EMBER_HAMLET_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "EMBER_HAMLET_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "EMBER_HAMLET_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "EMBER_HAMLET_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "EMBER_HAMLET_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "EMBER_HAMLET_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "EMBER_HAMLET_AREA_01",
+        "to": "EMBER_HAMLET_AREA_02"
+      },
+      {
+        "from": "EMBER_HAMLET_AREA_02",
+        "to": "EMBER_HAMLET_AREA_03"
+      },
+      {
+        "from": "EMBER_HAMLET_AREA_03",
+        "to": "EMBER_HAMLET_AREA_04"
+      },
+      {
+        "from": "EMBER_HAMLET_AREA_04",
+        "to": "EMBER_HAMLET_AREA_05"
+      },
+      {
+        "from": "EMBER_HAMLET_AREA_05",
+        "to": "EMBER_HAMLET_AREA_06"
+      },
+      {
+        "from": "EMBER_HAMLET_AREA_06",
+        "to": "EMBER_HAMLET_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "集落の炉を過ぎると、逆向きに流れる冥河の瀬音が聞こえた。"
+}

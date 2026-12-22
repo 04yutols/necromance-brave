@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RS03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "澱んだ水",
+  "areaId": "REVERSE_STYX_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-REVERSE_STYX_AREA_03-1.0.0",
+  "recommendedLevel": 92,
+  "requires": {
+    "afterAreaClear": "REVERSE_STYX_AREA_02"
+  },
+  "entryFrom": "reverse_styx_area_03_stop_03",
+  "tileId": "reverse_styx_area_03_request",
+  "tile": {
+    "label": "澱みの淵の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "reverse_styx_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "reverse_styx_area_03_request_cache",
+  "treasureTile": {
+    "label": "澱んだ水",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "reverse_styx_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "澱みの淵の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "澱んだ水を回収した。"
+  },
+  "rewardXp": 552,
+  "brief": "澱んだ水を回収する。",
+  "objectiveText": "澱みの淵の裏手で澱んだ水を回収する。",
+  "completionText": "澱んだ水を回収した。"
+}

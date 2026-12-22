@@ -20,6 +20,15 @@ export const DEFAULT_MAX_TOTAL_WORKERS = 32;
 export const DEFAULT_MAX_WORKERS_PER_JOB = 8;
 
 export const PASS_BAND_PRESETS = Object.freeze({
+  depth4Entry: Object.freeze({
+    preset: 'depth4Entry', min: 0.30, max: 0.40, policy: 'skill', gear: 'budget-max', label: '深度4入口 技能型 30-40%',
+  }),
+  depth4Normal: Object.freeze({
+    preset: 'depth4Normal', min: 0.30, max: 0.40, policy: 'skill', gear: 'budget-max', label: '深度4通常 技能型 30-40%',
+  }),
+  depth4Boss: Object.freeze({
+    preset: 'depth4Boss', min: 0.10, max: 0.25, policy: 'skill', gear: 'budget-max', label: '深度4の深度ボス 技能型 10-25%',
+  }),
   depth3Entry: Object.freeze({
     preset: 'depth3Entry', min: 0.30, max: 0.40, policy: 'skill', gear: 'budget-max', label: '深度3入口 技能型 30-40%',
   }),

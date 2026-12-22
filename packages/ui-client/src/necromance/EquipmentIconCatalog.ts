@@ -10,6 +10,7 @@ import {
   type AdoptedEquipmentIconKind,
   type AdoptedEquipmentIconRarity,
 } from './art/adoptedEquipmentIconData.js';
+import { depth4EquipmentIconData } from './art/depth4EquipmentIconData.js';
 import { depth3EquipmentIconData } from './art/depth3EquipmentIconData.js';
 import { depth2EquipmentIconData } from './art/depth2EquipmentIconData.js';
 
@@ -57,7 +58,20 @@ const EQUIPMENT_NAMES: Record<AdoptedEquipmentIconKind, Record<NamedRarity, stri
   head: { RARE: '番所の兜', EPIC: '鐘鳴りの兜', FLOOR_UNIQUE: '深淵を覗く墓守兜' },
   body: { RARE: '兵舎の鎧', EPIC: '鎖縛の鎧', FLOOR_UNIQUE: '死者の魂を纏う墓守鎧' },
   arm: { RARE: '水門の籠手', EPIC: '魂結びの籠手', FLOOR_UNIQUE: '影を掴む墓守籠手' },
-  leg: { RARE: '凱旋路の脛当て', EPIC: '亡霊狩りの脛当て', FLOOR_UNIQUE: '深淵を踏む墓守脛当て' },
+  leg: { RARE: '凱旋路の護符', EPIC: '亡霊狩りの護符', FLOOR_UNIQUE: '深淵を守る墓守護符' },
+};
+
+const depthFourNames: typeof EQUIPMENT_NAMES = {
+  sword: { RARE: '巡礼路の剣', EPIC: '灰を払う剣', FLOOR_UNIQUE: '残り火すべてを斬る剣' },
+  staff: { RARE: '炉守りの杖', EPIC: '火を分ける杖', FLOOR_UNIQUE: 'すべての残り火を呼ぶ杖' },
+  bow: { RARE: '渡し場の弓', EPIC: '流れを射る弓', FLOOR_UNIQUE: '逆流の先を射抜く弓' },
+  axe: { RARE: '薪割りの斧', EPIC: '堰を砕く斧', FLOOR_UNIQUE: '逆流すべてを砕く斧' },
+  spear: { RARE: '冥河の槍', EPIC: '流れを突く槍', FLOOR_UNIQUE: '渡れなかったすべてを突く槍' },
+  dagger: { RARE: '墓守の短剣', EPIC: '名を剥ぐ短剣', FLOOR_UNIQUE: '名なしの影を断つ短剣' },
+  head: { RARE: '巡礼者の兜', EPIC: '灰を聞く兜', FLOOR_UNIQUE: 'すべての巡礼者を被る兜' },
+  body: { RARE: '集落の鎧', EPIC: '火を背負う鎧', FLOOR_UNIQUE: 'すべての残り火を纏う鎧' },
+  arm: { RARE: '川守りの籠手', EPIC: '流れを受け止める籠手', FLOOR_UNIQUE: 'すべての逆流を引き受ける籠手' },
+  leg: { RARE: '巡礼札の護符', EPIC: '名を刻む護符', FLOOR_UNIQUE: '名なしすべてを守る護符' },
 };
 
 const depthThreeNames: typeof EQUIPMENT_NAMES = {
@@ -70,7 +84,7 @@ const depthThreeNames: typeof EQUIPMENT_NAMES = {
   head: { RARE: '親方の兜', EPIC: '試練を聞く兜', FLOOR_UNIQUE: 'すべての職を被る兜' },
   body: { RARE: '雇い主の鎧', EPIC: '契約を背負う鎧', FLOOR_UNIQUE: 'すべての貸しを纏う鎧' },
   arm: { RARE: '祭司の籠手', EPIC: '供物を捧げる籠手', FLOOR_UNIQUE: 'すべての代償を引き受ける籠手' },
-  leg: { RARE: '回廊の脛当て', EPIC: '試練の間を踏む脛当て', FLOOR_UNIQUE: '継承の道を踏む脛当て' },
+  leg: { RARE: '回廊の護符', EPIC: '試練の間を結ぶ護符', FLOOR_UNIQUE: '継承の道を守る護符' },
 };
 
 const depthTwoNames: typeof EQUIPMENT_NAMES = {
@@ -83,7 +97,7 @@ const depthTwoNames: typeof EQUIPMENT_NAMES = {
   head: { RARE: '埋葬人の兜', EPIC: '反響を聞く兜', FLOOR_UNIQUE: '落とされた声を被る兜' },
   body: { RARE: '名なしの鎧', EPIC: '土を背負う鎧', FLOOR_UNIQUE: '底に残るすべてを纏う鎧' },
   arm: { RARE: '裁判所の籠手', EPIC: '供物を引き上げる籠手', FLOOR_UNIQUE: '落とされたすべてを引き上げる籠手' },
-  leg: { RARE: '逆さ墓標の脛当て', EPIC: '判決の広間を踏む脛当て', FLOOR_UNIQUE: '帰らない道を踏む脛当て' },
+  leg: { RARE: '逆さ墓標の護符', EPIC: '判決の広間を記す護符', FLOOR_UNIQUE: '帰らない道を守る護符' },
 };
 
 export function equipmentDisplayName(
@@ -91,7 +105,7 @@ export function equipmentDisplayName(
 ): string {
   const { rarity } = item;
   if (rarity !== 'RARE' && rarity !== 'EPIC' && rarity !== 'FLOOR_UNIQUE') return item.name;
-  return (item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
+  return (item.depth === 4 ? depthFourNames : item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
 }
 
 const WEAPON_KIND_LABEL_JA: Readonly<Record<AdoptedEquipmentIconKind, string>> = {
@@ -140,7 +154,8 @@ export function resolveAdoptedEquipmentIcon(
       ? item.rarity
       : 'COMMON';
   const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
-  // Depth 2 has its own rare-and-above icons; common/magic reuse the depth 1 set.
+  // Depth 2-4 have their own rare-and-above icons; common/magic reuse the depth 1 set.
+  if (item.depth === 4) return depth4EquipmentIconData[key] ?? depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 3) return depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 2) {
     const depth2 = depth2EquipmentIconData[key];

@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/region.json": "ca3fad44ecd00ef2a8a87eecc7968d944e291fb51bdd1ea59c9e0a3c82d0c642",
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/01.draft": "e48eb7351af0be04605a12da66e1eadc8a6fd0154c37e8a4184c94b6e704a158",
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/02.draft": "9e8e492805f1f6fc6aca10177c75432d780c62fa8ee517f691392afc8d89e824",
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/03.draft": "a05f96b419e9187392e1e4c5946fec292687c40bb121b4a3130fd35aec7e3841",
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/04.draft": "ee5b04a1afa3ea08aed51cb08cd164b9650c808c4f91b8c0e838d01b4c3f6b4d",
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/05.draft": "0926f114ff20213ef4f69e16972e432667b6ed9178826cd9f8ff5747a16a3280",
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/06.draft": "00fd0603f4627116ec313232716454082d5c561ef28f4c170296f4b3dfa33464",
+  "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/07.draft": "cd83390a99829a33ba37f9042561fa0054a62803bcbb7de1a26b97b0e6cfc58b"
+}

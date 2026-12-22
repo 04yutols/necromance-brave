@@ -142,6 +142,9 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
 }
 
 export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  if (areaId === 'NAMELESS_GRAVE_HILL_AREA_07') {
+    return firstDepthBossVictory(save, 'ENC_NG_DEPTH_4_ASH_PILGRIM') ? '灰の巡礼者に再戦' : '灰の巡礼者に挑む';
+  }
   if (areaId === 'DEMON_ALTAR_AREA_07') {
     return firstDepthBossVictory(save, 'ENC_DA_DEPTH_3_SUCCESSOR') ? '継承者に再戦' : '継承者に挑む';
   }

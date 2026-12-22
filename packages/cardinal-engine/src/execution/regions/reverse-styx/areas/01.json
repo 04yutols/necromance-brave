@@ -1,0 +1,405 @@
+{
+  "areaId": "REVERSE_STYX_AREA_01",
+  "label": "冥河の岸辺",
+  "depth": 4,
+  "boardVersion": "NB-AREA-BOARD-REVERSE_STYX_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "reverse_styx_area_01_entry",
+  "exitTileId": "reverse_styx_area_01_exit",
+  "bossTileId": "reverse_styx_area_01_boss",
+  "tiles": [
+    {
+      "id": "reverse_styx_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "reverse_styx_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "reverse_styx_area_01_stop_01",
+      "label": "鋳型の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "reverse_styx_area_01_stop_02",
+        "reverse_styx_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「流れに逆らうな」と聞こえた。"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_02",
+      "label": "鋳型の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "reverse_styx_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "冥河の岸辺に、逆流の気配が満ちている。"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_03",
+      "label": "鋳型の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "reverse_styx_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_04",
+      "label": "鋳型を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "reverse_styx_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RS01_WOLF"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_05",
+      "label": "鋳型の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "reverse_styx_area_01_stop_06",
+        "reverse_styx_area_01_stop_09"
+      ],
+      "grantsClue": "AG01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「流れに逆らうな」と聞こえた。"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_06",
+      "label": "鋳型の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "reverse_styx_area_01_stop_07",
+        "reverse_styx_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_07",
+      "label": "鋳型の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "reverse_styx_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_08",
+      "label": "鋳型を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "reverse_styx_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RS01_SKELETON"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_09",
+      "label": "鋳型を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "reverse_styx_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RS01_ARMOR"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_10",
+      "label": "鋳型の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "reverse_styx_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「流れに逆らうな」と聞こえた。"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_stop_11",
+      "label": "鋳型の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "reverse_styx_area_01_boss",
+        "reverse_styx_area_01_exit"
+      ],
+      "grantsClue": "AG01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "奥から「流れに逆らうな」と聞こえた。"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_boss",
+      "label": "流れを数える渡し守",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "reverse_styx_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_REVERSE_STYX_AREA_01_BOSS"
+      }
+    },
+    {
+      "id": "reverse_styx_area_01_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RS01_WOLF",
+      "label": "鋳型を守る魔狼",
+      "level": 89,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RS01_SKELETON",
+      "label": "鋳型を守る骸骨",
+      "level": 89,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RS01_ARMOR",
+      "label": "鋳型を守る鎧",
+      "level": 89,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_REVERSE_STYX_AREA_01_BOSS",
+      "label": "流れを数える渡し守",
+      "level": 90,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "逆流の一撃",
+        "hpBps": 497000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_REVERSE_STYX_AREA_01_BOSS",
+    "name": "流れを数える渡し守",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "逆流の一撃"
+    }
+  },
+  "texts": {
+    "description": "冥河の岸辺に、逆流の気配が満ちている。",
+    "bossCleared": "流れを数える渡し守が退き、道が開いた。",
+    "tileEvents": {
+      "reverse_styx_area_01_stop_01": "奥から「流れに逆らうな」と聞こえた。",
+      "reverse_styx_area_01_stop_02": "冥河の岸辺に、逆流の気配が満ちている。",
+      "reverse_styx_area_01_stop_03": "包みから物資を回収した。",
+      "reverse_styx_area_01_stop_05": "奥から「流れに逆らうな」と聞こえた。",
+      "reverse_styx_area_01_stop_06": "包みから物資を回収した。",
+      "reverse_styx_area_01_stop_07": "物陰で傷を手当てした。",
+      "reverse_styx_area_01_stop_10": "奥から「流れに逆らうな」と聞こえた。",
+      "reverse_styx_area_01_stop_11": "奥から「流れに逆らうな」と聞こえた。"
+    }
+  },
+  "growth": {
+    "routeId": "P4_REVERSE_STYX_AREA_01",
+    "rewards": {
+      "ENC_RS01_WOLF": {
+        "kind": "ROUTE",
+        "first": 809,
+        "repeat": 809
+      },
+      "ENC_RS01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 809,
+        "repeat": 809
+      },
+      "ENC_RS01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 809,
+        "repeat": 809
+      },
+      "ENC_REVERSE_STYX_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 1619,
+        "repeat": 809
+      }
+    },
+    "runs": [
+      [
+        "ENC_RS01_WOLF"
+      ],
+      [
+        "ENC_RS01_WOLF",
+        "ENC_RS01_SKELETON"
+      ],
+      [
+        "ENC_RS01_WOLF",
+        "ENC_RS01_ARMOR"
+      ],
+      [
+        "ENC_RS01_WOLF",
+        "ENC_RS01_SKELETON"
+      ],
+      [
+        "ENC_RS01_WOLF",
+        "ENC_RS01_SKELETON",
+        "ENC_REVERSE_STYX_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RS01_BANNER_ORDER": "鋳型の跡",
+    "RS01_GATE_SIGIL": "鋳型の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "reverse_styx_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "reverse_styx_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

@@ -1371,6 +1371,406 @@
         "campaign": "NB-CAMPAIGN-ENTRY-1.65.0",
         "equipment": "NB-EQUIPMENT-1.54.0"
       }
+    },
+    {
+      "regionId": "NR_ASH_PILGRIM_ROAD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.45.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.63.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.67.0",
+        "equipment": "NB-EQUIPMENT-1.56.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.62.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.66.0",
+        "equipment": "NB-EQUIPMENT-1.55.0"
+      },
+      "depthGrowth": {
+        "depth": 4,
+        "levelCap": 99,
+        "equipmentSet": "NRE_DEPTH_4",
+        "skills": [
+          {
+            "level": 80,
+            "abilityId": "NRA_ASH_CLEAR_WEDGE"
+          },
+          {
+            "level": 82,
+            "abilityId": "NRA_PILGRIM_ORDER"
+          },
+          {
+            "level": 86,
+            "abilityId": "NRA_SHARED_FIRE_WEDGE"
+          },
+          {
+            "level": 88,
+            "abilityId": "NRA_HAMLET_ORDER"
+          },
+          {
+            "level": 91,
+            "abilityId": "NRA_CURRENT_CUT_WEDGE"
+          },
+          {
+            "level": 93,
+            "abilityId": "NRA_FERRY_ORDER"
+          },
+          {
+            "level": 96,
+            "abilityId": "NRA_ENGRAVE_WEDGE"
+          },
+          {
+            "level": 98,
+            "abilityId": "NRA_GRAVEKEEPER_ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_ASH_PILGRIM_ROAD",
+      "areaIds": [
+        "ASH_PILGRIM_ROAD_AREA_01",
+        "ASH_PILGRIM_ROAD_AREA_02",
+        "ASH_PILGRIM_ROAD_AREA_03",
+        "ASH_PILGRIM_ROAD_AREA_04",
+        "ASH_PILGRIM_ROAD_AREA_05",
+        "ASH_PILGRIM_ROAD_AREA_06",
+        "ASH_PILGRIM_ROAD_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.46.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.64.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.68.0",
+        "equipment": "NB-EQUIPMENT-1.57.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.63.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.67.0",
+        "equipment": "NB-EQUIPMENT-1.56.0"
+      },
+      "questIds": [
+        "NBQ_AP01_SIDEPATH_1",
+        "NBQ_AP02_ELITE_HUNT_1",
+        "NBQ_AP03_SIDEPATH_1",
+        "NBQ_AP04_ELITE_HUNT_1",
+        "NBQ_AP05_SIDEPATH_1",
+        "NBQ_AP06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_ASH_PILGRIM_ROAD_AREA_01_BOSS": {
+          "bossHpBps": 38693,
+          "bossAttackBps": 39227,
+          "bossDefBps": 192308
+        },
+        "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS": {
+          "bossHpBps": 15635,
+          "bossAttackBps": 47446,
+          "bossDefBps": 135867
+        },
+        "ENC_ASH_PILGRIM_ROAD_AREA_03_BOSS": {
+          "bossHpBps": 35359,
+          "bossAttackBps": 56363,
+          "bossDefBps": 167761
+        },
+        "ENC_ASH_PILGRIM_ROAD_AREA_04_BOSS": {
+          "bossHpBps": 39433,
+          "bossAttackBps": 51316,
+          "bossDefBps": 68636
+        },
+        "ENC_ASH_PILGRIM_ROAD_AREA_05_BOSS": {
+          "bossHpBps": 24976,
+          "bossAttackBps": 62078,
+          "bossDefBps": 161538
+        },
+        "ENC_ASH_PILGRIM_ROAD_AREA_06_BOSS": {
+          "bossHpBps": 34194,
+          "bossAttackBps": 54356,
+          "bossDefBps": 297222
+        },
+        "ENC_ASH_PILGRIM_ROAD_AREA_07_BOSS": {
+          "bossHpBps": 31985,
+          "bossAttackBps": 92554,
+          "bossDefBps": 72533
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_ASH_PILGRIM_ROAD_AREA_01_BOSS": 4521,
+          "ENC_ASH_PILGRIM_ROAD_AREA_02_BOSS": 3617,
+          "ENC_ASH_PILGRIM_ROAD_AREA_03_BOSS": 4521,
+          "ENC_ASH_PILGRIM_ROAD_AREA_04_BOSS": 3567,
+          "ENC_ASH_PILGRIM_ROAD_AREA_05_BOSS": 3567,
+          "ENC_ASH_PILGRIM_ROAD_AREA_06_BOSS": 3566,
+          "ENC_ASH_PILGRIM_ROAD_AREA_07_BOSS": 1927
+        }
+      }
+    },
+    {
+      "regionId": "NR_EMBER_HAMLET",
+      "areaIds": [
+        "EMBER_HAMLET_AREA_01",
+        "EMBER_HAMLET_AREA_02",
+        "EMBER_HAMLET_AREA_03",
+        "EMBER_HAMLET_AREA_04",
+        "EMBER_HAMLET_AREA_05",
+        "EMBER_HAMLET_AREA_06",
+        "EMBER_HAMLET_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.47.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.65.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.69.0",
+        "equipment": "NB-EQUIPMENT-1.58.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.64.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.68.0",
+        "equipment": "NB-EQUIPMENT-1.57.0"
+      },
+      "questIds": [
+        "NBQ_EH01_SIDEPATH_1",
+        "NBQ_EH02_ELITE_HUNT_1",
+        "NBQ_EH03_SIDEPATH_1",
+        "NBQ_EH04_ELITE_HUNT_1",
+        "NBQ_EH05_SIDEPATH_1",
+        "NBQ_EH06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_EMBER_HAMLET_AREA_01_BOSS": {
+          "bossHpBps": 43384,
+          "bossAttackBps": 41967,
+          "bossDefBps": 210769
+        },
+        "ENC_EMBER_HAMLET_AREA_02_BOSS": {
+          "bossHpBps": 17133,
+          "bossAttackBps": 50756,
+          "bossDefBps": 160800
+        },
+        "ENC_EMBER_HAMLET_AREA_03_BOSS": {
+          "bossHpBps": 39622,
+          "bossAttackBps": 60269,
+          "bossDefBps": 182985
+        },
+        "ENC_EMBER_HAMLET_AREA_04_BOSS": {
+          "bossHpBps": 44929,
+          "bossAttackBps": 54138,
+          "bossDefBps": 50909
+        },
+        "ENC_EMBER_HAMLET_AREA_05_BOSS": {
+          "bossHpBps": 27959,
+          "bossAttackBps": 65460,
+          "bossDefBps": 176000
+        },
+        "ENC_EMBER_HAMLET_AREA_06_BOSS": {
+          "bossHpBps": 37697,
+          "bossAttackBps": 56884,
+          "bossDefBps": 317778
+        },
+        "ENC_EMBER_HAMLET_AREA_07_BOSS": {
+          "bossHpBps": 56963,
+          "bossAttackBps": 100902,
+          "bossDefBps": 134545
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_EMBER_HAMLET_AREA_01_BOSS": 4455,
+          "ENC_EMBER_HAMLET_AREA_02_BOSS": 3563,
+          "ENC_EMBER_HAMLET_AREA_03_BOSS": 4452,
+          "ENC_EMBER_HAMLET_AREA_04_BOSS": 3559,
+          "ENC_EMBER_HAMLET_AREA_05_BOSS": 3560,
+          "ENC_EMBER_HAMLET_AREA_06_BOSS": 3560,
+          "ENC_EMBER_HAMLET_AREA_07_BOSS": 1922
+        }
+      }
+    },
+    {
+      "regionId": "NR_REVERSE_STYX",
+      "areaIds": [
+        "REVERSE_STYX_AREA_01",
+        "REVERSE_STYX_AREA_02",
+        "REVERSE_STYX_AREA_03",
+        "REVERSE_STYX_AREA_04",
+        "REVERSE_STYX_AREA_05",
+        "REVERSE_STYX_AREA_06",
+        "REVERSE_STYX_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.48.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.66.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.70.0",
+        "equipment": "NB-EQUIPMENT-1.59.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.65.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.69.0",
+        "equipment": "NB-EQUIPMENT-1.58.0"
+      },
+      "questIds": [
+        "NBQ_RS01_SIDEPATH_1",
+        "NBQ_RS02_ELITE_HUNT_1",
+        "NBQ_RS03_SIDEPATH_1",
+        "NBQ_RS04_ELITE_HUNT_1",
+        "NBQ_RS05_SIDEPATH_1",
+        "NBQ_RS06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_REVERSE_STYX_AREA_01_BOSS": {
+          "bossHpBps": 47877,
+          "bossAttackBps": 43908,
+          "bossDefBps": 222308
+        },
+        "ENC_REVERSE_STYX_AREA_02_BOSS": {
+          "bossHpBps": 18936,
+          "bossAttackBps": 53081,
+          "bossDefBps": 169600
+        },
+        "ENC_REVERSE_STYX_AREA_03_BOSS": {
+          "bossHpBps": 43695,
+          "bossAttackBps": 63004,
+          "bossDefBps": 192836
+        },
+        "ENC_REVERSE_STYX_AREA_04_BOSS": {
+          "bossHpBps": 49132,
+          "bossAttackBps": 56533,
+          "bossDefBps": 51364
+        },
+        "ENC_REVERSE_STYX_AREA_05_BOSS": {
+          "bossHpBps": 30729,
+          "bossAttackBps": 68329,
+          "bossDefBps": 184000
+        },
+        "ENC_REVERSE_STYX_AREA_06_BOSS": {
+          "bossHpBps": 41432,
+          "bossAttackBps": 59377,
+          "bossDefBps": 332222
+        },
+        "ENC_REVERSE_STYX_AREA_07_BOSS": {
+          "bossHpBps": 55388,
+          "bossAttackBps": 105346,
+          "bossDefBps": 117692
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_REVERSE_STYX_AREA_01_BOSS": 4448,
+          "ENC_REVERSE_STYX_AREA_02_BOSS": 3558,
+          "ENC_REVERSE_STYX_AREA_03_BOSS": 4446,
+          "ENC_REVERSE_STYX_AREA_04_BOSS": 3555,
+          "ENC_REVERSE_STYX_AREA_05_BOSS": 3556,
+          "ENC_REVERSE_STYX_AREA_06_BOSS": 3556,
+          "ENC_REVERSE_STYX_AREA_07_BOSS": 1920
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [
+        "NAMELESS_GRAVE_HILL_AREA_01",
+        "NAMELESS_GRAVE_HILL_AREA_02",
+        "NAMELESS_GRAVE_HILL_AREA_03",
+        "NAMELESS_GRAVE_HILL_AREA_04",
+        "NAMELESS_GRAVE_HILL_AREA_05",
+        "NAMELESS_GRAVE_HILL_AREA_06",
+        "NAMELESS_GRAVE_HILL_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.49.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.67.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.71.0",
+        "equipment": "NB-EQUIPMENT-1.60.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.66.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.70.0",
+        "equipment": "NB-EQUIPMENT-1.59.0"
+      },
+      "questIds": [
+        "NBQ_NG01_SIDEPATH_1",
+        "NBQ_NG02_ELITE_HUNT_1",
+        "NBQ_NG03_SIDEPATH_1",
+        "NBQ_NG04_ELITE_HUNT_1",
+        "NBQ_NG05_SIDEPATH_1",
+        "NBQ_NG06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_NAMELESS_GRAVE_HILL_AREA_01_BOSS": {
+          "bossHpBps": 51514,
+          "bossAttackBps": 45814,
+          "bossDefBps": 252885
+        },
+        "ENC_NAMELESS_GRAVE_HILL_AREA_02_BOSS": {
+          "bossHpBps": 20781,
+          "bossAttackBps": 55368,
+          "bossDefBps": 177867
+        },
+        "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS": {
+          "bossHpBps": 48036,
+          "bossAttackBps": 65701,
+          "bossDefBps": 202090
+        },
+        "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS": {
+          "bossHpBps": 53578,
+          "bossAttackBps": 58928,
+          "bossDefBps": 48182
+        },
+        "ENC_NAMELESS_GRAVE_HILL_AREA_05_BOSS": {
+          "bossHpBps": 33790,
+          "bossAttackBps": 71182,
+          "bossDefBps": 190000
+        },
+        "ENC_NAMELESS_GRAVE_HILL_AREA_06_BOSS": {
+          "bossHpBps": 45557,
+          "bossAttackBps": 61856,
+          "bossDefBps": 343056
+        },
+        "ENC_NAMELESS_GRAVE_HILL_AREA_07_BOSS": {
+          "bossHpBps": 41926,
+          "bossAttackBps": 105427,
+          "bossDefBps": 82667
+        },
+        "ENC_NG_DEPTH_4_ASH_PILGRIM": {
+          "bossHpBps": 44729,
+          "bossAttackBps": 111002,
+          "bossDefBps": 146769
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_NAMELESS_GRAVE_HILL_AREA_01_BOSS": 4444,
+          "ENC_NAMELESS_GRAVE_HILL_AREA_02_BOSS": 3555,
+          "ENC_NAMELESS_GRAVE_HILL_AREA_03_BOSS": 4442,
+          "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS": 3551,
+          "ENC_NAMELESS_GRAVE_HILL_AREA_05_BOSS": 3554,
+          "ENC_NAMELESS_GRAVE_HILL_AREA_06_BOSS": 3554,
+          "ENC_NAMELESS_GRAVE_HILL_AREA_07_BOSS": 1918,
+          "ENC_NG_DEPTH_4_ASH_PILGRIM": 2279
+        }
+      }
     }
   ]
 }

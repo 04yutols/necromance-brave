@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_4",
+  "depth": 4,
+  "label": "深度4",
+  "definitionVersion": "NB-DEPTH-4-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度3から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_ASH_PILGRIM_ROAD",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_3",
+          "regionId": "NR_DEMON_ALTAR",
+          "areaId": "DEMON_ALTAR_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_EMBER_HAMLET",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_ASH_PILGRIM_ROAD"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_ASH_PILGRIM_ROAD"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_REVERSE_STYX",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_EMBER_HAMLET"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_EMBER_HAMLET"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_NAMELESS_GRAVE_HILL",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_REVERSE_STYX"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_REVERSE_STYX"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_3",
+    "regionId": "NR_DEMON_ALTAR",
+    "areaId": "DEMON_ALTAR_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_NAMELESS_GRAVE_HILL",
+    "areaId": "NAMELESS_GRAVE_HILL_AREA_07",
+    "encounterId": "ENC_NG_DEPTH_4_ASH_PILGRIM",
+    "targetWinRate": 0.18,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "灰の巡礼者を退けた。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 99,
+    "equipmentSet": "NRE_DEPTH_4",
+    "skills": [
+      {
+        "level": 80,
+        "abilityId": "NRA_ASH_CLEAR_WEDGE"
+      },
+      {
+        "level": 82,
+        "abilityId": "NRA_PILGRIM_ORDER"
+      },
+      {
+        "level": 86,
+        "abilityId": "NRA_SHARED_FIRE_WEDGE"
+      },
+      {
+        "level": 88,
+        "abilityId": "NRA_HAMLET_ORDER"
+      },
+      {
+        "level": 91,
+        "abilityId": "NRA_CURRENT_CUT_WEDGE"
+      },
+      {
+        "level": 93,
+        "abilityId": "NRA_FERRY_ORDER"
+      },
+      {
+        "level": 96,
+        "abilityId": "NRA_ENGRAVE_WEDGE"
+      },
+      {
+        "level": 98,
+        "abilityId": "NRA_GRAVEKEEPER_ORDER"
+      }
+    ]
+  }
+}
