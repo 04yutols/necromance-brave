@@ -9,6 +9,10 @@ import NR_ARTISAN_GRAVEYARD from './NR_ARTISAN_GRAVEYARD.json' with { type: 'jso
 import NR_MERCENARY_LODGE from './NR_MERCENARY_LODGE.json' with { type: 'json' };
 import NR_TRIAL_CORRIDOR from './NR_TRIAL_CORRIDOR.json' with { type: 'json' };
 import NR_DEMON_ALTAR from './NR_DEMON_ALTAR.json' with { type: 'json' };
+import NR_ASH_PILGRIM_ROAD from './NR_ASH_PILGRIM_ROAD.json' with { type: 'json' };
+import NR_EMBER_HAMLET from './NR_EMBER_HAMLET.json' with { type: 'json' };
+import NR_REVERSE_STYX from './NR_REVERSE_STYX.json' with { type: 'json' };
+import NR_NAMELESS_GRAVE_HILL from './NR_NAMELESS_GRAVE_HILL.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -21,4 +25,8 @@ export default {
   NR_MERCENARY_LODGE,
   NR_TRIAL_CORRIDOR,
   NR_DEMON_ALTAR,
+  NR_ASH_PILGRIM_ROAD,
+  NR_EMBER_HAMLET,
+  NR_REVERSE_STYX,
+  NR_NAMELESS_GRAVE_HILL,
 };
