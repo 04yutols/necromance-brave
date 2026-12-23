@@ -792,7 +792,7 @@
     "packages/ui-client/src/necromance/zero-base-components.css": "f1d9096dd2c646477b8cc0306f9ea16df75a4f850acb26b7fd891f41989b0bbc",
     "packages/ui-client/src/necromance/zero-base-tokens.css": "81dfd55a3b3551c033c6e1089398ab5b49b0d18bc361444d993456e11d051ccb",
     "packages/ui-client/src/renderer/CombatMaterials.ts": "19c1703beffbfee00638e63c972c2db3e111d4b2d3ca37b966030f76c4aaa74d",
-    "packages/ui-client/tests/cycle-test-driver.ts": "68c6e558f32cbe50a354c74c011b0e314022fa7dda30495dd7476b71f1753b3e",
+    "packages/ui-client/tests/cycle-test-driver.ts": "a736a4ca5e34910050cf3e3b7dd6e3f11d36181cd24db50960fd8238bbce5e9f",
     "packages/ui-client/tests/necromance-battle-cycle.spec.ts": "6d8d41b6cb713aafb6dc52dd433341ec3049bcc2d882635fc7c512f0701969a8",
     "packages/ui-client/tests/necromance-bell-midboss.spec.ts": "06523e7355b0f5c26994cede0cd3cbe9292292def2ad901079d5e44ad262a058",
     "packages/ui-client/tests/necromance-cycle-input.spec.ts": "fe8c6ff204cd364ab15d88758f880c816b3a464ef60dd4f12d1d65fc20c630fd",
@@ -955,6 +955,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "8de3f40b0e932268e7dfdc2068ed00ff3012c492838ce41e1bbef96d6e379c28",
-  "buildInputDigest": "69006a0aa9ecae75a4d46b436146b6f8cce29aad691456212764fe4308ac932f",
-  "digest": "603a7954d4e3860581937007a65eaf75c025061c4077b941ad062d90296fc035"
+  "buildInputDigest": "307199829cdd973f80d0b311c7485640dd111c750d1f24a365042d77a7756a81",
+  "digest": "fdc2feaf3650783686c2520f46cd1ac9b7b761faf89f75e747d71d85c7627352"
 }
