@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.75.0",
+  "latest": "NB-SUPPLY-CONTACT-1.76.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -2385,6 +2385,95 @@
         "ENC_WAILING_BASIN_AREA_07_BOSS": {
           "bossHpBps": 68291,
           "bossDefBps": 51613
+        }
+      }
+    },
+    {
+      "regionId": "NR_WAILING_BASIN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.57.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.76.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.80.0",
+        "equipment": "NB-EQUIPMENT-1.69.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "bossBalance": {
+        "ENC_GHOST_CITY_AREA_02_BOSS": {
+          "bossHpBps": 24539
+        },
+        "ENC_GHOST_CITY_AREA_03_BOSS": {
+          "bossHpBps": 57044
+        },
+        "ENC_GHOST_CITY_AREA_04_BOSS": {
+          "bossHpBps": 50083
+        },
+        "ENC_GHOST_CITY_AREA_05_BOSS": {
+          "bossHpBps": 34398
+        },
+        "ENC_GHOST_CITY_AREA_06_BOSS": {
+          "bossHpBps": 44442
+        },
+        "ENC_GHOST_CITY_AREA_07_BOSS": {
+          "bossHpBps": 48002
+        },
+        "ENC_ROT_FOREST_AREA_01_BOSS": {
+          "bossHpBps": 65309
+        },
+        "ENC_ROT_FOREST_AREA_02_BOSS": {
+          "bossHpBps": 26164
+        },
+        "ENC_ROT_FOREST_AREA_03_BOSS": {
+          "bossHpBps": 60259
+        },
+        "ENC_ROT_FOREST_AREA_04_BOSS": {
+          "bossHpBps": 52709
+        },
+        "ENC_ROT_FOREST_AREA_05_BOSS": {
+          "bossHpBps": 41978
+        },
+        "ENC_ROT_FOREST_AREA_06_BOSS": {
+          "bossHpBps": 48407
+        },
+        "ENC_ROT_FOREST_AREA_07_BOSS": {
+          "bossHpBps": 70126
+        },
+        "ENC_OBLIVION_RIDGE_AREA_01_BOSS": {
+          "bossHpBps": 71555
+        },
+        "ENC_OBLIVION_RIDGE_AREA_02_BOSS": {
+          "bossHpBps": 28948
+        },
+        "ENC_OBLIVION_RIDGE_AREA_03_BOSS": {
+          "bossHpBps": 66488
+        },
+        "ENC_OBLIVION_RIDGE_AREA_05_BOSS": {
+          "bossHpBps": 47154
+        },
+        "ENC_OBLIVION_RIDGE_AREA_06_BOSS": {
+          "bossHpBps": 55087
+        },
+        "ENC_WAILING_BASIN_AREA_02_BOSS": {
+          "bossHpBps": 37502
+        },
+        "ENC_WAILING_BASIN_AREA_03_BOSS": {
+          "bossHpBps": 86155
+        },
+        "ENC_WAILING_BASIN_AREA_04_BOSS": {
+          "bossHpBps": 80421
+        },
+        "ENC_WAILING_BASIN_AREA_05_BOSS": {
+          "bossHpBps": 61321
+        },
+        "ENC_WAILING_BASIN_AREA_06_BOSS": {
+          "bossHpBps": 72245
+        },
+        "ENC_WAILING_BASIN_AREA_07_BOSS": {
+          "bossHpBps": 67047
         }
       }
     }
