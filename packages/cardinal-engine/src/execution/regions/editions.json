@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.76.0",
+  "latest": "NB-SUPPLY-CONTACT-1.77.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -2474,6 +2474,59 @@
         },
         "ENC_WAILING_BASIN_AREA_07_BOSS": {
           "bossHpBps": 67047
+        }
+      }
+    },
+    {
+      "regionId": "NR_WAILING_BASIN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.58.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.77.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.81.0",
+        "equipment": "NB-EQUIPMENT-1.70.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.76.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.80.0",
+        "equipment": "NB-EQUIPMENT-1.69.0"
+      },
+      "bossBalance": {
+        "ENC_GHOST_CITY_AREA_02_BOSS": {
+          "bossHpBps": 24313
+        },
+        "ENC_GHOST_CITY_AREA_03_BOSS": {
+          "bossHpBps": 55937
+        },
+        "ENC_GHOST_CITY_AREA_04_BOSS": {
+          "bossHpBps": 49416
+        },
+        "ENC_GHOST_CITY_AREA_05_BOSS": {
+          "bossHpBps": 34070
+        },
+        "ENC_GHOST_CITY_AREA_07_BOSS": {
+          "bossHpBps": 47351
+        },
+        "ENC_ROT_FOREST_AREA_03_BOSS": {
+          "bossHpBps": 60500
+        },
+        "ENC_ROT_FOREST_AREA_05_BOSS": {
+          "bossHpBps": 42272
+        },
+        "ENC_ROT_FOREST_AREA_06_BOSS": {
+          "bossHpBps": 48919
+        },
+        "ENC_WAILING_BASIN_AREA_03_BOSS": {
+          "bossHpBps": 85706
+        },
+        "ENC_WAILING_BASIN_AREA_04_BOSS": {
+          "bossHpBps": 81733
+        },
+        "ENC_WAILING_BASIN_AREA_05_BOSS": {
+          "bossHpBps": 61635
+        },
+        "ENC_WAILING_BASIN_AREA_07_BOSS": {
+          "bossHpBps": 67390
         }
       }
     }

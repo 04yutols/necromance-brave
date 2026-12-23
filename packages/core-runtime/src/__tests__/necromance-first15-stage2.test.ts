@@ -67,7 +67,7 @@ function createRunner(rulesetVersion: string, worldId: string, seed = 42) {
 }
 
 test('Item 5: intro prologue dismissal records optional save flag cleanly and preserves legacy save compatibility', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.76.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.77.0');
   assert.equal(hasNecromanceOpeningIntroPrologue(NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(hasNecromanceOpeningIntroPrologue('NB-SUPPLY-CONTACT-1.68.0'), false);
 
@@ -92,7 +92,7 @@ test('Item 5: intro prologue dismissal records optional save flag cleanly and pr
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(legacy.s)), legacy.s);
 
   // Legacy-started save upgraded at base through 1.69.0 to latest retains initial version 1.68.0 (unknown history -> safe side).
-  for (let minor = 69; minor <= 76; minor++) {
+  for (let minor = 69; minor <= 77; minor++) {
     legacy.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: `NB-SUPPLY-CONTACT-1.${minor}.0` });
   }
   assert.equal(legacy.s.rules.rulesetVersion, NECROMANCE_LATEST_EXECUTION_VERSION);

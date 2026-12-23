@@ -500,3 +500,26 @@ test('Depth 5 #495 reproduces only the 24 out-of-band HP changes and keeps the f
   assert.deepEqual(after, { ...before, version: 'NB-OPENING-BALANCE-1.57.0', bossHpBps: hp });
   assert.throws(() => runCli(['--depth5-measured', '--depth5-revision']), /Specify only one/);
 });
+
+test('Depth 5 #496 changes only the twelve out-of-band HP multipliers', async () => {
+  const { openingBalanceForRegionEdition } = await import('@necromance/cardinal-engine');
+  const { sourceVersion, bossBalance } = JSON.parse(runCli(['--depth5-measured=496']).text);
+  assert.equal(sourceVersion, 'NB-SUPPLY-CONTACT-1.76.0');
+  const before = openingBalanceForRegionEdition(sourceVersion);
+  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.77.0');
+  const samples = JSON.parse(readFileSync(new URL('../lib/depth5-measure-496.json', import.meta.url)));
+  assert.equal(Object.keys(samples).length, 29);
+  assert.equal(Object.keys(bossBalance).length, 12);
+  const hp = { ...before.bossHpBps };
+  for (const [id, { wins }] of Object.entries(samples)) {
+    if (id === 'ENC_WB_DEPTH_5_GATEKEEPER' || (wins >= 29 && wins <= 38)) {
+      assert.equal(bossBalance[id], undefined);
+    } else {
+      hp[id] = bossBalance[id].bossHpBps;
+      assert.equal(Math.sign(hp[id] - before.bossHpBps[id]), Math.sign(wins - 34), id);
+    }
+  }
+  assert.equal(samples.ENC_WAILING_BASIN_AREA_04_BOSS.projectedP65, 994294);
+  assert.deepEqual(after, { ...before, version: 'NB-OPENING-BALANCE-1.58.0', bossHpBps: hp });
+  assert.throws(() => runCli(['--depth5-measured=495', '--depth5-measured=496']), /only one/);
+});

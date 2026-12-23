@@ -336,7 +336,7 @@ test('all pre-monster-variety execution versions preserve exact 8f92743 foundati
   for (const [version, expectedRulesDigest] of Object.entries(newRegionRulesDigests)) {
     assert.equal(NecromanceExecutionRules.binding(version).rulesDigest, expectedRulesDigest, version);
   }
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.76.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.77.0');
   assert.equal(Object.keys(NECROMANCE_EXECUTION_REGISTRY).filter(version => !regionEditionForVersion(version)).length,
     Object.keys(baselineRulesDigests).length + newVersions.length);
   for (const version of newVersions) {

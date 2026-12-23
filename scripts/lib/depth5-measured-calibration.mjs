@@ -1,4 +1,4 @@
-// Offline recalibration from measure-boss #495. Never invokes the simulator.
+// Offline recalibration from measure-boss #495 and #496. Never invokes the simulator.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { extractStandardBossDataset } from './boss-stat-estimator.mjs';
@@ -12,7 +12,7 @@ function percentile(values, fraction) {
 
 // Keep sufficient statistics only. The public batch summary omits per-seed
 // damage, and confirmed runs append 72 seeds to the initial 24.
-export function summarize495(root) {
+function readSamples(root, version) {
   const { entries } = JSON.parse(readFileSync(join(root, 'batch-summary/batch-summary.json'), 'utf8'));
   const samples = new Map();
   for (const { targetId, encounterId, stage, summary } of entries) {
@@ -27,12 +27,17 @@ export function summarize495(root) {
     }
     const rows = [...seeds.values()].map(r => r.byPolicy.skill);
     const wins = rows.filter(r => r.outcome === 'VICTORY').length;
-    if (summary.version.rulesetVersion !== measuredVersion || cell.reached !== rows.length ||
+    if (summary.version.rulesetVersion !== version || cell.reached !== rows.length ||
         cell.wins !== wins || cell.defeats !== rows.length - wins || samples.has(encounterId)) {
-      throw new Error(`Inconsistent #495 sample: ${encounterId}`);
+      throw new Error(`Inconsistent ${version} sample: ${encounterId}`);
     }
     samples.set(encounterId, { rows, wins, hp: seeds.values().next().value.enemy.maxHp });
   }
+  return samples;
+}
+
+export function summarize495(root) {
+  const samples = readSamples(root, measuredVersion);
   // Three-interrupt references near the band. Use a typical time window,
   // not the most favorable tail of the survival distribution.
   const referenceCtb = percentile(['ENC_OBLIVION_RIDGE_AREA_07_BOSS', 'ENC_WAILING_BASIN_AREA_01_BOSS']
@@ -73,6 +78,49 @@ export function estimateMeasuredRevision({ result } = JSON.parse(readFileSync(sn
       : damageP65 / actual.maxHp;
     if (!Number.isFinite(ratio) || ratio <= 0) throw new Error(`Invalid #495 ratio: ${encounterId}`);
     overrides[encounterId] = { bossHpBps: Math.round(bakedBps.bossHpBps * ratio) };
+  }
+  return overrides;
+}
+
+export const confirmedVersion = 'NB-SUPPLY-CONTACT-1.76.0';
+const confirmedSnapshot = new URL('./depth5-measure-496.json', import.meta.url);
+
+export function summarize496(root) {
+  const result = {};
+  for (const [id, { rows, wins, hp }] of readSamples(root, confirmedVersion)) {
+    if (rows.length !== 96) throw new Error(`Expected 96 seeds for ${id}`);
+    const damage = r => r.heroDamageDealt + r.undeadDamageDealt;
+    const stats = { hp, wins };
+    if (id === 'ENC_WAILING_BASIN_AREA_04_BOSS') {
+      // Most wins end before the second direct hit. Extend only the censored
+      // part, retaining the actual weak-point bonus and all observed losses.
+      stats.referenceCtb = percentile(rows.filter(r => r.directAttacks === 2).map(r => r.ctb), 0.5);
+      stats.projectedP65 = Math.round(percentile(rows.map(r => {
+        if (r.outcome !== 'VICTORY' || r.ctb >= stats.referenceCtb) return damage(r);
+        return (damage(r) - r.weakPointBonusDamage) * stats.referenceCtb / r.ctb + r.weakPointBonusDamage;
+      }), 0.65));
+    } else if (wins / 96 > 0.4) {
+      stats.nearMisses = rows.filter(r => r.outcome === 'DEFEAT' && damage(r) >= hp * 0.98).length;
+    } else if (wins / 96 < 0.3 && id !== 'ENC_WB_DEPTH_5_GATEKEEPER') {
+      stats.damageP65 = percentile(rows.map(damage), 0.65);
+    }
+    result[id] = stats;
+  }
+  return result;
+}
+
+export function estimateConfirmedRevision(samples = JSON.parse(readFileSync(confirmedSnapshot, 'utf8'))) {
+  const overrides = {};
+  for (const { encounterId, actual, bakedBps, role } of extractStandardBossDataset(5, confirmedVersion)) {
+    const sample = samples[encounterId];
+    if (sample?.hp !== actual.maxHp) throw new Error(`Stale #496 HP: ${encounterId}`);
+    const { wins, damageP65, projectedP65, nearMisses } = sample;
+    if (role === 'depth' || (wins / 96 >= 0.3 && wins / 96 <= 0.4)) continue;
+    // The five small overshoots are within 9 wins of target. Use the
+    // defeat density immediately below the cap (last 2% of HP).
+    const target = damageP65 ?? projectedP65 ?? actual.maxHp * (1 + 0.02 * (wins - 96 * 0.35) / nearMisses);
+    if (!Number.isFinite(target) || target <= 0) throw new Error(`Invalid #496 target: ${encounterId}`);
+    overrides[encounterId] = { bossHpBps: Math.round(bakedBps.bossHpBps * target / actual.maxHp) };
   }
   return overrides;
 }
