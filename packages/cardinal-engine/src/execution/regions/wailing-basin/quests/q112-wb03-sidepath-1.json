@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_WB03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "涙の澱み",
+  "areaId": "WAILING_BASIN_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-WAILING_BASIN_AREA_03-1.0.0",
+  "recommendedLevel": 118,
+  "requires": {
+    "afterAreaClear": "WAILING_BASIN_AREA_02"
+  },
+  "entryFrom": "wailing_basin_area_03_stop_03",
+  "tileId": "wailing_basin_area_03_request",
+  "tile": {
+    "label": "涙の澱みの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "wailing_basin_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "wailing_basin_area_03_request_cache",
+  "treasureTile": {
+    "label": "澱みに沈んだ涙石",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "wailing_basin_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "涙の澱みの裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "澱みに沈んだ涙石を回収した。"
+  },
+  "rewardXp": 708,
+  "brief": "澱みに沈んだ涙石を回収する。",
+  "objectiveText": "涙の澱みの裏手で澱みに沈んだ涙石を回収する。",
+  "completionText": "澱みに沈んだ涙石を回収した。"
+}

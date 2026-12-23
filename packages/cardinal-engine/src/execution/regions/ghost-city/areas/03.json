@@ -1,0 +1,406 @@
+{
+  "areaId": "GHOST_CITY_AREA_03",
+  "label": "澱む水路",
+  "depth": 5,
+  "boardVersion": "NB-AREA-BOARD-GHOST_CITY_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "ghost_city_area_03_entry",
+  "exitTileId": "ghost_city_area_03_exit",
+  "bossTileId": "ghost_city_area_03_boss",
+  "tiles": [
+    {
+      "id": "ghost_city_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "ghost_city_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "ghost_city_area_03_stop_01",
+      "label": "街区の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "ghost_city_area_03_stop_02",
+        "ghost_city_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "足音が途切れた。通りの向こうに人影だけが並んでいる。"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_02",
+      "label": "街区の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "ghost_city_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "澱む水路に、静寂の気配が満ちている。"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_03",
+      "label": "街区の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "ghost_city_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_04",
+      "label": "街区を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "ghost_city_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_GC03_SKELETON"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_05",
+      "label": "街区の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "ghost_city_area_03_stop_06",
+        "ghost_city_area_03_stop_09"
+      ],
+      "grantsClue": "GC03_DRILL_BOARD",
+      "event": {
+        "kind": "RECORD",
+        "label": "足音が途切れた。通りの向こうに人影だけが並んでいる。"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_06",
+      "label": "街区の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "ghost_city_area_03_stop_07",
+        "ghost_city_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_07",
+      "label": "街区の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "ghost_city_area_03_exit",
+        "ghost_city_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_08",
+      "label": "街区を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "ghost_city_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_GC03_WOLF"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_09",
+      "label": "街区を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "ghost_city_area_03_stop_10",
+        "ghost_city_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_GC03_ARMOR"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_10",
+      "label": "街区を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "ghost_city_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_GC03_SKELETON"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_stop_11",
+      "label": "街区の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "ghost_city_area_03_boss",
+        "ghost_city_area_03_exit"
+      ],
+      "grantsClue": "GC03_FORMATION_MARKER",
+      "event": {
+        "kind": "RECORD",
+        "label": "足音が途切れた。通りの向こうに人影だけが並んでいる。"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_boss",
+      "label": "水路に溶けた粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "ghost_city_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_GHOST_CITY_AREA_03_BOSS"
+      }
+    },
+    {
+      "id": "ghost_city_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_GC03_SKELETON",
+      "label": "街区を守る骸骨",
+      "level": 101,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_GC03_ARMOR",
+      "label": "街区を守る鎧",
+      "level": 101,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_GC03_WOLF",
+      "label": "街区を守る魔狼",
+      "level": 101,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_GHOST_CITY_AREA_03_BOSS",
+      "label": "水路に溶けた粘体",
+      "level": 102,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "静寂の一撃",
+        "hpBps": 450000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_GHOST_CITY_AREA_03_BOSS",
+    "name": "水路に溶けた粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "静寂の一撃"
+    }
+  },
+  "texts": {
+    "description": "澱む水路に、静寂の気配が満ちている。",
+    "bossCleared": "水路に溶けた粘体が退き、道が開いた。",
+    "tileEvents": {
+      "ghost_city_area_03_stop_01": "足音が途切れた。通りの向こうに人影だけが並んでいる。",
+      "ghost_city_area_03_stop_02": "澱む水路に、静寂の気配が満ちている。",
+      "ghost_city_area_03_stop_03": "包みから物資を回収した。",
+      "ghost_city_area_03_stop_05": "足音が途切れた。通りの向こうに人影だけが並んでいる。",
+      "ghost_city_area_03_stop_06": "包みから物資を回収した。",
+      "ghost_city_area_03_stop_07": "物陰で傷を手当てした。",
+      "ghost_city_area_03_stop_11": "足音が途切れた。通りの向こうに人影だけが並んでいる。"
+    }
+  },
+  "growth": {
+    "routeId": "P5_GHOST_CITY_AREA_03",
+    "rewards": {
+      "ENC_GC03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 918,
+        "repeat": 918
+      },
+      "ENC_GC03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 918,
+        "repeat": 918
+      },
+      "ENC_GC03_WOLF": {
+        "kind": "ROUTE",
+        "first": 918,
+        "repeat": 918
+      },
+      "ENC_GHOST_CITY_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 1838,
+        "repeat": 918
+      }
+    },
+    "runs": [
+      [
+        "ENC_GC03_SKELETON"
+      ],
+      [
+        "ENC_GC03_SKELETON",
+        "ENC_GC03_ARMOR"
+      ],
+      [
+        "ENC_GC03_SKELETON",
+        "ENC_GC03_WOLF"
+      ],
+      [
+        "ENC_GC03_SKELETON",
+        "ENC_GC03_ARMOR"
+      ],
+      [
+        "ENC_GC03_SKELETON",
+        "ENC_GC03_WOLF",
+        "ENC_GHOST_CITY_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "GC03_DRILL_BOARD": "街区の跡",
+    "GC03_FORMATION_MARKER": "街区の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "ghost_city_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "ghost_city_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

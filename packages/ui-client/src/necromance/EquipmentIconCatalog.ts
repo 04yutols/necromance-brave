@@ -74,6 +74,19 @@ const depthFourNames: typeof EQUIPMENT_NAMES = {
   leg: { RARE: '巡礼札の護符', EPIC: '名を刻む護符', FLOOR_UNIQUE: '名なしすべてを守る護符' },
 };
 
+const depthFiveNames: typeof EQUIPMENT_NAMES = {
+  sword: { RARE: '幽霊都市の剣', EPIC: '静寂を裂く剣', FLOOR_UNIQUE: '外周すべてを斬る剣' },
+  staff: { RARE: '森の主の杖', EPIC: '腐敗を祓う杖', FLOOR_UNIQUE: 'すべての静寂を呼ぶ杖' },
+  bow: { RARE: '山稜の弓', EPIC: '霧を射る弓', FLOOR_UNIQUE: '忘却の先を射抜く弓' },
+  axe: { RARE: '腐海の斧', EPIC: '根を砕く斧', FLOOR_UNIQUE: '腐海すべてを砕く斧' },
+  spear: { RARE: '都市の槍', EPIC: '静寂を突く槍', FLOOR_UNIQUE: '関門の先を突く槍' },
+  dagger: { RARE: '山稜の短剣', EPIC: '忘却を断つ短剣', FLOOR_UNIQUE: 'すべての名を断つ短剣' },
+  head: { RARE: '門衛の兜', EPIC: '静寂を聞く兜', FLOOR_UNIQUE: 'すべての静寂を被る兜' },
+  body: { RARE: '腐海の鎧', EPIC: '腐敗を背負う鎧', FLOOR_UNIQUE: 'すべての腐海を纏う鎧' },
+  arm: { RARE: '山の籠手', EPIC: '風を受け止める籠手', FLOOR_UNIQUE: 'すべての忘却を引き受ける籠手' },
+  leg: { RARE: '地層の護符', EPIC: '名を守る護符', FLOOR_UNIQUE: 'すべての名を守る護符' },
+};
+
 const depthThreeNames: typeof EQUIPMENT_NAMES = {
   sword: { RARE: '職人の剣', EPIC: '契約を断つ剣', FLOOR_UNIQUE: '作りかけすべてを斬る剣' },
   staff: { RARE: '審査長の杖', EPIC: '格を上げる杖', FLOOR_UNIQUE: 'すべての職を呼ぶ杖' },
@@ -105,7 +118,7 @@ export function equipmentDisplayName(
 ): string {
   const { rarity } = item;
   if (rarity !== 'RARE' && rarity !== 'EPIC' && rarity !== 'FLOOR_UNIQUE') return item.name;
-  return (item.depth === 4 ? depthFourNames : item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
+  return (item.depth === 5 ? depthFiveNames : item.depth === 4 ? depthFourNames : item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
 }
 
 const WEAPON_KIND_LABEL_JA: Readonly<Record<AdoptedEquipmentIconKind, string>> = {
@@ -157,7 +170,8 @@ export function resolveAdoptedEquipmentIcon(
   // Talisman icons (ACCESSORY / leg, rare-and-above) are retroactively applied across Depth 1-4.
   if (kind === 'leg' && depth4EquipmentIconData[key]) return depth4EquipmentIconData[key];
   // Depth 2-4 have their own rare-and-above icons; common/magic reuse the depth 1 set.
-  if (item.depth === 4) return depth4EquipmentIconData[key] ?? depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
+  // Temporary Depth 5 art, including the separate charm shapes.
+  if (item.depth === 5 || item.depth === 4) return depth4EquipmentIconData[key] ?? depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 3) return depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 2) {
     const depth2 = depth2EquipmentIconData[key];

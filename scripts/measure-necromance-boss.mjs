@@ -44,6 +44,7 @@
  * - This CLI does not modify any game balance numbers, specs, or version identifiers.
  */
 
+import { standardBossJobState } from './lib/boss-stat-estimator.mjs';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -117,7 +118,7 @@ import {
   sha256,
 } from '../packages/cardinal-engine/dist/index.js';
 import {
-  actorStats, initialJobProgression, jobThresholds, necromanceJobs, necromanceJobEdition,
+  actorStats, jobThresholds, necromanceJobs, necromanceJobEdition,
   applyNecromanceCommand,
   createNecromanceGame,
   getNecromanceOpeningBoard,
@@ -571,10 +572,11 @@ export function standardJob(value, version) {
   if (value == null) return undefined;
   if (!necromanceJobEdition(version) || typeof value !== 'object' || Array.isArray(value) ||
       Object.keys(value).some(k => !['id', 'stars', 'demon'].includes(k)) ||
-      typeof value.id !== 'string' || necromanceJobs[value.id]?.tier !== 2 ||
-      !Number.isInteger(value.stars) || value.stars < 1 || value.stars > jobThresholds[2].length ||
+      typeof value.id !== 'string' || !(necromanceJobs[value.id]?.tier === 2 ||
+        (necromanceJobs[value.id]?.tier === 3 && depthGrowthForVersion(version).some(g => g.depth === 5))) ||
+      !Number.isInteger(value.stars) || value.stars < 1 || value.stars > jobThresholds[necromanceJobs[value.id].tier].length ||
       typeof value.demon !== 'boolean') {
-    throw new Error('overrides.job requires edition 1.56.0 and {id: tier-2 job, stars: 1..7, demon: boolean}');
+    throw new Error('overrides.job requires edition 1.56.0 and {id: tier-2 job or depth-5 tier-3 job, stars: 1..7, demon: boolean}');
   }
   return { id: value.id, stars: value.stars, demon: value.demon };
 }
@@ -597,7 +599,7 @@ export function standardStateFor(bossSpec, rulesetVersion) {
   const guard = equippable.has('NRA_BURIAL_GUARD') ? 'NRA_BURIAL_GUARD' : equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
   const bind = [...equippable].reverse().find(id => id.endsWith('_WEDGE')) ?? 'NRA_BIND';
   const loadout = ['NRA_HERO_BREAK', guard, bind].filter(id => equippable.has(id));
-  for (const id of ['NRA_GRAVEKEEPER_ORDER', 'NRA_FERRY_ORDER', 'NRA_HAMLET_ORDER', 'NRA_PILGRIM_ORDER', 'NRA_ALL_JOBS_ORDER', 'NRA_SUCCESSOR_ORDER', 'NRA_EMPLOYER_ORDER', 'NRA_ARTISAN_ORDER', 'NRA_ALL_NAMES_ORDER', 'NRA_NAME_ORDER', 'NRA_HAUL_ORDER', 'NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
+  for (const id of ['NRA_BASIN_ORDER', 'NRA_RIDGE_ORDER', 'NRA_FOREST_ORDER', 'NRA_CITY_ORDER', 'NRA_GRAVEKEEPER_ORDER', 'NRA_FERRY_ORDER', 'NRA_HAMLET_ORDER', 'NRA_PILGRIM_ORDER', 'NRA_ALL_JOBS_ORDER', 'NRA_SUCCESSOR_ORDER', 'NRA_EMPLOYER_ORDER', 'NRA_ARTISAN_ORDER', 'NRA_ALL_NAMES_ORDER', 'NRA_NAME_ORDER', 'NRA_HAUL_ORDER', 'NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
     if (equippable.has(id) && loadout.length < necromanceSkillSlotLimit(level)) loadout.push(id);
   }
   const linkPoints = Math.max(0, level - 5);
@@ -1351,7 +1353,7 @@ export function normalizeStandardArrival(before, condition) {
   if (s.progression.formLearning !== undefined) s.progression.formLearning = null;
   if (standard.job) {
     const { id, stars, demon } = standard.job;
-    s.progression.jobs = { ...initialJobProgression(), gate: 2, current: id, points: { [id]: jobThresholds[2][stars - 1] } };
+    s.progression.jobs = standardBossJobState(id, stars);
     s.progression.formLearning = demon ? { sourceResultId: 'STANDARD_JOB_FORM', scope: 'AUDIT_NOT_STORY_PROGRESS' } : null;
   }
   s.progression.training = { learned: [], lessonResults: [], loadout: { skills: [...standard.loadout] } };

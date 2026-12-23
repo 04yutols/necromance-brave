@@ -13,7 +13,7 @@ import {
   getRegisteredRegion,
   isDefinitionAreaEnabledForVersion,
   necromanceEquippableAbilitiesForLevel,
-  pressureLabel,
+  pressureLabel, bossBreakFForVersion, openingBalanceForRegionEdition,
 } from '@necromance/cardinal-engine';
 import {
   applyNecromanceCommand,
@@ -22,6 +22,7 @@ import {
   isDefinitionRegionUnlocked,
 } from '../index.js';
 import type { NecromanceSave, Operation } from '../index.js';
+import { openingEncounterCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
 
 const DEPTH4_STAGED_VERSION = 'NB-SUPPLY-CONTACT-1.67.0';
 
@@ -123,8 +124,8 @@ function seedEndOfDepth3Save(rulesetVersion: string): NecromanceSave {
   return save;
 }
 
-test('Depth 4 editions promote latest to 1.68.0 and expose Lv99, NRE_DEPTH_4, 8 skills, and pressure labels', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.69.0');
+test('Depth 4 editions retain Lv99, NRE_DEPTH_4, 8 skills, and pressure labels', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.74.0');
   assert.equal(isDefinitionAreaEnabledForVersion('ASH_PILGRIM_ROAD_AREA_01', NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(isDefinitionAreaEnabledForVersion('ASH_PILGRIM_ROAD_AREA_01', DEPTH4_STAGED_VERSION), true);
   assert.equal(isDefinitionAreaEnabledForVersion('NAMELESS_GRAVE_HILL_AREA_07', DEPTH4_STAGED_VERSION), true);
@@ -182,7 +183,11 @@ test('Depth 3 clear -> return -> Depth 4 unlock -> Ash Pilgrim Road 01 boss sort
   recordVictoryEncounter(save, 'd3_successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
   assert.equal(isDefinitionRegionUnlocked(save, 'NR_ASH_PILGRIM_ROAD'), true);
 
-  const area = getRegisteredRegion('NR_ASH_PILGRIM_ROAD')!.areasById.ASH_PILGRIM_ROAD_AREA_01;
+  clearFirstArea(save, 'NR_ASH_PILGRIM_ROAD', 'ASH_PILGRIM_ROAD_AREA_01');
+});
+
+function clearFirstArea(save: NecromanceSave, regionId: string, areaId: string) {
+  const area = getRegisteredRegion(regionId)!.areasById[areaId];
   save = applyOp(save, { kind: 'OPENING_ENTER_AREA', areaId: area.areaId, boardVersion: area.boardVersion });
 
   const byId = new Map(area.tiles.map(t => [t.id, t]));
@@ -209,13 +214,44 @@ test('Depth 3 clear -> return -> Depth 4 unlock -> Ash Pilgrim Road 01 boss sort
     }
   }
   assert.ok(save.combat && save.combat.phase !== 'SETTLED');
-  assert.equal(save.story!.encounters[save.combat.encounterId]?.definitionId, 'ENC_ASH_PILGRIM_ROAD_AREA_01_BOSS');
+  assert.equal(save.story!.encounters[save.combat.encounterId]?.definitionId, area.boss.encounterId);
   assert.equal(save.combat.definition.speciesId, 'NRS_SKELETON');
 
   save = winCurrentBattle(save);
   save = applyOp(save, { kind: 'RETURN' });
   assert.equal(save.expedition.siteId, 'B0');
-  assert.equal(hasReturnedAfterClearingDefinitionArea(save, 'ASH_PILGRIM_ROAD_AREA_01'), true);
+  assert.equal(hasReturnedAfterClearingDefinitionArea(save, areaId), true);
+  return save;
+}
+
+test('Depth 5 opens with tier 3 on return, supports a city sortie and re-entry', () => {
+  let save = seedEndOfDepth3Save(NECROMANCE_LATEST_EXECUTION_VERSION);
+  grantRegionClear(save, 'NR_DEMON_ALTAR', '魔神の祭壇');
+  recordVictoryEncounter(save, 'd3_successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
+  for (const slot of getRegisteredDepth(4)!.map.slots) {
+    const region = getRegisteredRegion(slot.regionId!)!.region;
+    grantRegionClear(save, region.regionId, region.label);
+  }
+  save.progression.hero.level = 99;
+  save.progression.jobs = { current: 'BREAKER_KNIGHT', gate: 2, points: { BREAKER_KNIGHT: 68 }, firstGroups: [], recentReplay: {} };
+  const door = getRegisteredRegion('NR_NAMELESS_GRAVE_HILL')!.areasById.NAMELESS_GRAVE_HILL_AREA_07;
+  (save.openingProgress!.board.definitionAreas as Record<string, unknown>)[door.areaId] = {
+    sortie: 1, boardVersion: door.boardVersion, path: [], visited: { setValues: [] },
+    cleared: true, returnedAfterClear: true, clues: { setValues: [] }, keys: { setValues: [] },
+  };
+  const road = getRegisteredRegion('NR_ASH_PILGRIM_ROAD')!.areasById.ASH_PILGRIM_ROAD_AREA_01;
+  save = applyOp(save, { kind: 'OPENING_ENTER_AREA', areaId: road.areaId, boardVersion: road.boardVersion });
+  assert.equal(isDefinitionRegionUnlocked(save, 'NR_GHOST_CITY'), false);
+  recordVictoryEncounter(save, 'd4_gate', door.depthBoss!.encounterId);
+  assert.equal(save.progression.jobs!.gate, 2);
+  save = applyOp(save, { kind: 'RETURN' });
+  assert.equal(save.progression.jobs!.gate, 3);
+  assert.equal(isDefinitionRegionUnlocked(save, 'NR_GHOST_CITY'), true);
+  save = applyOp(save, { kind: 'JOB_CHANGE', jobId: 'RIFT_KNIGHT' });
+  save = clearFirstArea(save, 'NR_GHOST_CITY', 'GHOST_CITY_AREA_01');
+  const city = getRegisteredRegion('NR_GHOST_CITY')!.areasById.GHOST_CITY_AREA_01;
+  save = applyOp(save, { kind: 'OPENING_ENTER_AREA', areaId: city.areaId, boardVersion: city.boardVersion });
+  assert.equal(save.progression.jobs!.current, 'RIFT_KNIGHT');
 });
 
 test('Depth 4 ORDER skills advance undead CTB and recover SP, while Tier 3 jobs unlock only after Depth 4 depth boss return', () => {
@@ -350,4 +386,54 @@ test('Depth 4 ORDER skills advance undead CTB and recover SP, while Tier 3 jobs 
   save = applyOp(save, { kind: 'RETURN' });
   assert.equal(hasReturnedAfterClearingDefinitionArea(save, area07.areaId), true);
   assert.equal(save.progression.jobs!.gate, 3);
+});
+
+test('Depth 5 growth, pressure, equipment and isolated gatekeeper overrides', () => {
+  const version = NECROMANCE_LATEST_EXECUTION_VERSION;
+  const previous = 'NB-SUPPLY-CONTACT-1.69.0';
+  const depth = getRegisteredDepth(5)!;
+  assert.equal(getEditionLevelCap(version), 120);
+  assert.equal(getEditionLevelCap(previous), 99);
+  assert.equal(depth.growth.skills.length, 8);
+  for (const { level, abilityId } of depth.growth.skills) {
+    assert.ok(!necromanceEquippableAbilitiesForLevel(level - 1, version).includes(abilityId));
+    assert.ok(necromanceEquippableAbilitiesForLevel(level, version).includes(abilityId));
+  }
+  for (const [i, slot] of depth.map.slots.entries()) {
+    const entry = getRegisteredRegion(slot.regionId!)!;
+    assert.equal(entry.quests.length, 6);
+    assert.equal(entry.region.areas.length, 7);
+    for (const area of entry.region.areas) {
+      assert.ok(!isDefinitionAreaEnabledForVersion(area.areaId, previous));
+      assert.ok(isDefinitionAreaEnabledForVersion(area.areaId, version));
+      assert.equal(area.equipmentMaxPlusBonus, (area.order < 4 ? 14 : 15) + i);
+      const id = entry.areasById[area.areaId].boss.encounterId;
+      assert.equal(pressureLabel(id), [1, 3, 4].includes(area.order) ? ['静寂', '腐海', '忘却', '慟哭'][i] : '弔いの圧');
+    }
+  }
+  const id = depth.depthBoss!.encounterId!;
+  const save = seedEndOfDepth3Save(version);
+  const gatekeeper = openingEncounterCombatRules(save, id)!;
+  assert.equal(gatekeeper.bossBreak?.thresholdMaxHpBps, 673);
+  assert.equal(openingEncounterCombatRules(save, 'ENC_WAILING_BASIN_AREA_07_BOSS')?.bossBreak?.thresholdMaxHpBps, 518);
+  assert.equal(depth.depthBoss!.rematchable, true);
+  assert.equal(depth.depthBoss!.necromancyRate, 0.1);
+  const cfg = bossBreakFForVersion(version)!;
+  assert.deepEqual(cfg.bossActionPattern?.[id], ['HEAVY', 'ATTACK', 'ATTACK']);
+  assert.equal(cfg.bossFrenzy?.[id].triggerHeroTurns, 44);
+  const stages = cfg.bossFrenzy?.[id].stages;
+  assert.ok(stages && stages.length === cfg.frenzy?.stages.length);
+  for (const stage of stages) assert.deepEqual(stage.actionPattern, ['HEAVY', 'ATTACK', 'ATTACK']);
+  assert.equal(cfg.frenzy?.triggerHeroTurns, 47);
+  for (const key of ['bossHpBps', 'bossAttackBps', 'bossDefBps'] as const) {
+    const old = openingBalanceForRegionEdition(previous)![key];
+    const current = openingBalanceForRegionEdition(version)![key];
+    for (const [boss, value] of Object.entries(old)) assert.equal(current[boss], value);
+  }
+  for (const rarity of ['COMMON', 'MAGIC', 'RARE', 'EPIC', 'FLOOR_UNIQUE'] as const) {
+    const attack = (depth: number) => NecromanceEquipmentRules.buildItem({
+      id: `gear_${depth}_${rarity}`, slot: 'WEAPON', archetype: 'BASTION', rarity, depth, plusLevel: 0, rulesetVersion: version,
+    }).stats.patk;
+    assert.ok(attack(5) > attack(4));
+  }
 });

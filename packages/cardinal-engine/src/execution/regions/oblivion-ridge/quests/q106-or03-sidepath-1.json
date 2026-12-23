@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_OR03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "晴れない霧",
+  "areaId": "OBLIVION_RIDGE_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-OBLIVION_RIDGE_AREA_03-1.0.0",
+  "recommendedLevel": 113,
+  "requires": {
+    "afterAreaClear": "OBLIVION_RIDGE_AREA_02"
+  },
+  "entryFrom": "oblivion_ridge_area_03_stop_03",
+  "tileId": "oblivion_ridge_area_03_request",
+  "tile": {
+    "label": "霧の鞍部の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "oblivion_ridge_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "oblivion_ridge_area_03_request_cache",
+  "treasureTile": {
+    "label": "霧の中の道しるべ",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "oblivion_ridge_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "霧の鞍部の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "霧の中の道しるべを回収した。"
+  },
+  "rewardXp": 678,
+  "brief": "霧の中の道しるべを回収する。",
+  "objectiveText": "霧の鞍部の裏手で霧の中の道しるべを回収する。",
+  "completionText": "霧の中の道しるべを回収した。"
+}

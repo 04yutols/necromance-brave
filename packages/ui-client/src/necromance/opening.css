@@ -2688,3 +2688,47 @@
 #nb-opening .nc-roster-cards article > small { display:block; }
 #nb-opening .nc-roster-pager { display:flex; align-items:center; gap:.3rem; }
 #nb-opening .nc-roster-pager button { flex:1; }
+
+/* Temporary flash and particles reuse the adopted demon-form illustrations. */
+.nc-form-cutin {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #cc88ff44, #10051ada), url('./art/demonFormVfx/cutin-bg.webp') center / cover;
+  animation: nc-form-reveal .92s ease-out both;
+}
+.nc-form-cutin strong {
+  color: #fff1df;
+  font: 800 clamp(36px, 12vw, 78px) serif;
+  letter-spacing: .16em;
+  text-shadow: 0 0 14px #d67aff, 0 3px 6px #13091c;
+}
+.nc-form-cutin i {
+  position: absolute;
+  width: min(38vw, 24vh);
+  aspect-ratio: 1;
+  background: url('./art/demonFormVfx/ember-flame.webp') center / contain no-repeat;
+  animation: nc-form-scatter .84s ease-out both;
+}
+.nc-form-cutin i:nth-of-type(even) { background-image: url('./art/demonFormVfx/ash-feathers.webp'); }
+.nc-form-cutin i:nth-of-type(1) { --angle: -40deg; }
+.nc-form-cutin i:nth-of-type(2) { --angle: 22deg; }
+.nc-form-cutin i:nth-of-type(3) { --angle: 80deg; }
+.nc-form-cutin i:nth-of-type(4) { --angle: 142deg; }
+.nc-form-cutin i:nth-of-type(5) { --angle: 198deg; }
+.nc-form-cutin i:nth-of-type(6) { --angle: 260deg; }
+@keyframes nc-form-reveal {
+  0% { opacity: 0; clip-path: inset(48% 0); }
+  18% { opacity: 1; clip-path: inset(0); filter: brightness(1.8); }
+  45%, 68% { opacity: 1; filter: brightness(1); }
+  100% { opacity: 0; }
+}
+@keyframes nc-form-scatter {
+  from { opacity: 0; transform: rotate(var(--angle)) translateY(-6vh) scale(.25); }
+  30% { opacity: .95; }
+  to { opacity: 0; transform: rotate(var(--angle)) translateY(-48vh) rotate(55deg); }
+}

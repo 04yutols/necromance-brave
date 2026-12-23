@@ -73,7 +73,8 @@ function isMapSlotRegionUnlocked(save: NecromanceSave, depth: number, regionId: 
 
 export function availableMaps(save: NecromanceSave) {
   return depthMaps.filter(({ gate, depth, slots }) => !gate ||
-    (isDepthBossVictorySatisfied(save, gate) && (depth < 3 || slots.some(slot =>
+    ((depth !== 5 || save.progression.jobs?.gate === 3) &&
+      isDepthBossVictorySatisfied(save, gate) && (depth < 3 || slots.some(slot =>
       getRegisteredRegion(slot.id)?.implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion))))));
 }
 
@@ -142,6 +143,9 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
 }
 
 export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  if (areaId === 'WAILING_BASIN_AREA_07') {
+    return firstDepthBossVictory(save, 'ENC_WB_DEPTH_5_GATEKEEPER') ? '直轄深域の関門守に再戦' : '直轄深域の関門守に挑む';
+  }
   if (areaId === 'NAMELESS_GRAVE_HILL_AREA_07') {
     return firstDepthBossVictory(save, 'ENC_NG_DEPTH_4_ASH_PILGRIM') ? '灰の巡礼者に再戦' : '灰の巡礼者に挑む';
   }

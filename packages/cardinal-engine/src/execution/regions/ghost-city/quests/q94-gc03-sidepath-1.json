@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_GC03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "澱んだ水路",
+  "areaId": "GHOST_CITY_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-GHOST_CITY_AREA_03-1.0.0",
+  "recommendedLevel": 102,
+  "requires": {
+    "afterAreaClear": "GHOST_CITY_AREA_02"
+  },
+  "entryFrom": "ghost_city_area_03_stop_03",
+  "tileId": "ghost_city_area_03_request",
+  "tile": {
+    "label": "澱む水路の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ghost_city_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "ghost_city_area_03_request_cache",
+  "treasureTile": {
+    "label": "水路の格子に残った鍵",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ghost_city_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "澱む水路の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "水路の格子に残った鍵を回収した。"
+  },
+  "rewardXp": 612,
+  "brief": "水路の格子に残った鍵を回収する。",
+  "objectiveText": "澱む水路の裏手で水路の格子に残った鍵を回収する。",
+  "completionText": "水路の格子に残った鍵を回収した。"
+}

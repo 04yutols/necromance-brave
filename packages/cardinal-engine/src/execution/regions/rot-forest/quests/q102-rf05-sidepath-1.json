@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RF05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "絡まる根",
+  "areaId": "ROT_FOREST_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-ROT_FOREST_AREA_05-1.0.0",
+  "recommendedLevel": 110,
+  "requires": {
+    "afterAreaClear": "ROT_FOREST_AREA_04"
+  },
+  "entryFrom": "rot_forest_area_05_stop_03",
+  "tileId": "rot_forest_area_05_request",
+  "tile": {
+    "label": "絡まる根の壁の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "rot_forest_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "rot_forest_area_05_request_cache",
+  "treasureTile": {
+    "label": "根に絡まった荷袋",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "rot_forest_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "絡まる根の壁の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "根に絡まった荷袋を回収した。"
+  },
+  "rewardXp": 660,
+  "brief": "根に絡まった荷袋を回収する。",
+  "objectiveText": "絡まる根の壁の裏手で根に絡まった荷袋を回収する。",
+  "completionText": "根に絡まった荷袋を回収した。"
+}

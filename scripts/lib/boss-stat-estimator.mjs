@@ -105,8 +105,19 @@ export function normalizeBossRole(rawRole, path = 'role') {
   return normalized;
 }
 
+export function standardBossJobState(id, stars) {
+  const job = necromanceJobs[id];
+  // Use the minimum legal parent mastery, including its fixed inherited bonuses.
+  const points = { [id]: jobThresholds[job.tier][stars - 1] };
+  for (const [parent, required] of job.prerequisites ?? []) {
+    points[parent] = jobThresholds[necromanceJobs[parent].tier][required - 1];
+  }
+  return { ...initialJobProgression(), gate: job.tier, current: id, points };
+}
+
 export function resolveTargetWinRateBand(role, areaOrder = null, depth = 1) {
   const normalizedRole = normalizeBossRole(role);
+  if (depth === 5) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth5Boss : PASS_BAND_PRESETS.depth5Normal;
   if (depth === 4) {
     if (normalizedRole === 'depth') return PASS_BAND_PRESETS.depth4Boss;
     return areaOrder === 1 ? PASS_BAND_PRESETS.depth4Entry : PASS_BAND_PRESETS.depth4Normal;
@@ -189,7 +200,8 @@ export function buildEquipmentLoadoutForEstimator({
 
   const snap = NecromanceEquipmentRules.stage2Snapshot();
   const set = equipmentSetForDepth(rulesetVersion, depth);
-  const depthScale = set === 'NRE_DEPTH_4' ? NecromanceRules.depthFour().equipmentBaseBps
+  const depthScale = set === 'NRE_DEPTH_5' ? NecromanceRules.depthFive().equipmentBaseBps
+    : set === 'NRE_DEPTH_4' ? NecromanceRules.depthFour().equipmentBaseBps
     : set === 'NRE_DEPTH_3' ? NecromanceRules.depthThree().equipmentBaseBps
     : set === 'NRE_DEPTH_2' ? NecromanceRules.depthTwo().equipmentBaseBps : 10000;
 
@@ -366,10 +378,11 @@ export function resolveStandardParty(rawParty, defaultDepth, {
   }
   if (rawParty.job) {
     const { id, stars, demon } = rawParty.job;
-    if (!necromanceJobEdition(rulesetVersion) || necromanceJobs[id]?.tier !== 2 ||
+    const job = necromanceJobs[id];
+    if (!necromanceJobEdition(rulesetVersion) || ![2, 3].includes(job?.tier) ||
         !Number.isInteger(stars) ||
-        stars < 1 || stars > jobThresholds[2].length || typeof demon !== 'boolean') throw new Error('Invalid party.job');
-    const state = { ...initialJobProgression(), gate: 2, current: id, points: { [id]: jobThresholds[2][stars - 1] } };
+        stars < 1 || stars > jobThresholds[job.tier].length || typeof demon !== 'boolean') throw new Error('Invalid party.job');
+    const state = standardBossJobState(id, stars);
     const base = NecromanceEquipmentRules.heroStats18(growth, [], linkAllocation, undefined, rulesetVersion);
     for (const arch of uniqueArchetypes) heroByArchetype[arch] = applyJobStats(heroByArchetype[arch], base, state);
   }

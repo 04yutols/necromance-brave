@@ -87,8 +87,18 @@ export function resolveAdoptedArtForProtagonist(): AdoptedEnemyArtAsset {
   return adoptedEnemyArtData[HERO_ART_KEY];
 }
 
+const depthFiveBossEncounters: Record<string, string> = {
+  NRS_GHOST_CITY_LORD: 'ENC_GHOST_CITY_AREA_07_BOSS',
+  NRS_ROT_FOREST_LORD: 'ENC_ROT_FOREST_AREA_07_BOSS',
+  NRS_OBLIVION_RIDGE_LORD: 'ENC_OBLIVION_RIDGE_AREA_07_BOSS',
+  NRS_WAILING_BASIN_LORD: 'ENC_WAILING_BASIN_AREA_07_BOSS',
+  NRS_GATEKEEPER: 'ENC_WB_DEPTH_5_GATEKEEPER',
+};
+
 export function resolveAdoptedArtForSpecies(speciesId?: string | null): AdoptedEnemyArtAsset | undefined {
   if (!speciesId) return undefined;
+  const boss = depthFiveBossEncounters[speciesId];
+  if (boss) return registeredBossArt(boss);
   const resolvedSpeciesId = DEPTH4_BOSS_SPECIES_FALLBACKS[speciesId]?.fallbackSpeciesId ?? speciesId;
   const key = NORMAL_ENEMY_ART_BY_SPECIES_ID[resolvedSpeciesId];
   return key ? adoptedEnemyArtData[key] : undefined;

@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.69.0",
+  "latest": "NB-SUPPLY-CONTACT-1.74.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -1809,6 +1809,459 @@
       },
       "openingIntroPrologue": true,
       "collapsedRoadGatePassThrough": true
+    },
+    {
+      "regionId": "NR_GHOST_CITY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.51.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.69.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.73.0",
+        "equipment": "NB-EQUIPMENT-1.62.0"
+      },
+      "depthGrowth": {
+        "depth": 5,
+        "levelCap": 120,
+        "equipmentSet": "NRE_DEPTH_5",
+        "skills": [
+          {
+            "level": 101,
+            "abilityId": "NRA_SILENCE_WEDGE"
+          },
+          {
+            "level": 103,
+            "abilityId": "NRA_CITY_ORDER"
+          },
+          {
+            "level": 107,
+            "abilityId": "NRA_ROT_WEDGE"
+          },
+          {
+            "level": 109,
+            "abilityId": "NRA_FOREST_ORDER"
+          },
+          {
+            "level": 112,
+            "abilityId": "NRA_OBLIVION_WEDGE"
+          },
+          {
+            "level": 114,
+            "abilityId": "NRA_RIDGE_ORDER"
+          },
+          {
+            "level": 117,
+            "abilityId": "NRA_WAILING_WEDGE"
+          },
+          {
+            "level": 119,
+            "abilityId": "NRA_BASIN_ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_GHOST_CITY",
+      "areaIds": [
+        "GHOST_CITY_AREA_01",
+        "GHOST_CITY_AREA_02",
+        "GHOST_CITY_AREA_03",
+        "GHOST_CITY_AREA_04",
+        "GHOST_CITY_AREA_05",
+        "GHOST_CITY_AREA_06",
+        "GHOST_CITY_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.52.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.71.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.75.0",
+        "equipment": "NB-EQUIPMENT-1.64.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "questIds": [
+        "NBQ_GC01_SIDEPATH_1",
+        "NBQ_GC02_ELITE_HUNT_1",
+        "NBQ_GC03_SIDEPATH_1",
+        "NBQ_GC04_ELITE_HUNT_1",
+        "NBQ_GC05_SIDEPATH_1",
+        "NBQ_GC06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_GHOST_CITY_AREA_01_BOSS": {
+          "bossHpBps": 58880,
+          "bossAttackBps": 47780,
+          "bossDefBps": 106875
+        },
+        "ENC_GHOST_CITY_AREA_02_BOSS": {
+          "bossHpBps": 23726,
+          "bossAttackBps": 57617,
+          "bossDefBps": 75699
+        },
+        "ENC_GHOST_CITY_AREA_03_BOSS": {
+          "bossHpBps": 54529,
+          "bossAttackBps": 68279,
+          "bossDefBps": 86190
+        },
+        "ENC_GHOST_CITY_AREA_04_BOSS": {
+          "bossHpBps": 54269,
+          "bossAttackBps": 61273,
+          "bossDefBps": 1
+        },
+        "ENC_GHOST_CITY_AREA_05_BOSS": {
+          "bossHpBps": 37398,
+          "bossAttackBps": 74019,
+          "bossDefBps": 83704
+        },
+        "ENC_GHOST_CITY_AREA_06_BOSS": {
+          "bossHpBps": 51136,
+          "bossAttackBps": 64736,
+          "bossDefBps": 153778
+        },
+        "ENC_GHOST_CITY_AREA_07_BOSS": {
+          "bossHpBps": 46251,
+          "bossAttackBps": 109786,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_GHOST_CITY_AREA_01_BOSS": 4496,
+          "ENC_GHOST_CITY_AREA_02_BOSS": 3596,
+          "ENC_GHOST_CITY_AREA_03_BOSS": 4494,
+          "ENC_GHOST_CITY_AREA_04_BOSS": 3599,
+          "ENC_GHOST_CITY_AREA_05_BOSS": 3595,
+          "ENC_GHOST_CITY_AREA_06_BOSS": 3594,
+          "ENC_GHOST_CITY_AREA_07_BOSS": 1947
+        }
+      }
+    },
+    {
+      "regionId": "NR_ROT_FOREST",
+      "areaIds": [
+        "ROT_FOREST_AREA_01",
+        "ROT_FOREST_AREA_02",
+        "ROT_FOREST_AREA_03",
+        "ROT_FOREST_AREA_04",
+        "ROT_FOREST_AREA_05",
+        "ROT_FOREST_AREA_06",
+        "ROT_FOREST_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.53.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.72.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.76.0",
+        "equipment": "NB-EQUIPMENT-1.65.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.71.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.75.0",
+        "equipment": "NB-EQUIPMENT-1.64.0"
+      },
+      "questIds": [
+        "NBQ_RF03_SIDEPATH_1",
+        "NBQ_RF04_ELITE_HUNT_1",
+        "NBQ_RF05_SIDEPATH_1",
+        "NBQ_RF06_ELITE_HUNT_1",
+        "NBQ_RF01_SIDEPATH_1",
+        "NBQ_RF02_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_ROT_FOREST_AREA_01_BOSS": {
+          "bossHpBps": 64640,
+          "bossAttackBps": 49879,
+          "bossDefBps": 110625
+        },
+        "ENC_ROT_FOREST_AREA_02_BOSS": {
+          "bossHpBps": 26047,
+          "bossAttackBps": 60133,
+          "bossDefBps": 78065
+        },
+        "ENC_ROT_FOREST_AREA_03_BOSS": {
+          "bossHpBps": 59898,
+          "bossAttackBps": 71244,
+          "bossDefBps": 87857
+        },
+        "ENC_ROT_FOREST_AREA_04_BOSS": {
+          "bossHpBps": 59219,
+          "bossAttackBps": 63902,
+          "bossDefBps": 1
+        },
+        "ENC_ROT_FOREST_AREA_05_BOSS": {
+          "bossHpBps": 41877,
+          "bossAttackBps": 77176,
+          "bossDefBps": 68889
+        },
+        "ENC_ROT_FOREST_AREA_06_BOSS": {
+          "bossHpBps": 56462,
+          "bossAttackBps": 67116,
+          "bossDefBps": 124000
+        },
+        "ENC_ROT_FOREST_AREA_07_BOSS": {
+          "bossHpBps": 80775,
+          "bossAttackBps": 118709,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_ROT_FOREST_AREA_01_BOSS": 4492,
+          "ENC_ROT_FOREST_AREA_02_BOSS": 3592,
+          "ENC_ROT_FOREST_AREA_03_BOSS": 4488,
+          "ENC_ROT_FOREST_AREA_04_BOSS": 3594,
+          "ENC_ROT_FOREST_AREA_05_BOSS": 3592,
+          "ENC_ROT_FOREST_AREA_06_BOSS": 3592,
+          "ENC_ROT_FOREST_AREA_07_BOSS": 1945
+        }
+      }
+    },
+    {
+      "regionId": "NR_OBLIVION_RIDGE",
+      "areaIds": [
+        "OBLIVION_RIDGE_AREA_01",
+        "OBLIVION_RIDGE_AREA_02",
+        "OBLIVION_RIDGE_AREA_03",
+        "OBLIVION_RIDGE_AREA_04",
+        "OBLIVION_RIDGE_AREA_05",
+        "OBLIVION_RIDGE_AREA_06",
+        "OBLIVION_RIDGE_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.54.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.73.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.77.0",
+        "equipment": "NB-EQUIPMENT-1.66.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.72.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.76.0",
+        "equipment": "NB-EQUIPMENT-1.65.0"
+      },
+      "questIds": [
+        "NBQ_OR01_SIDEPATH_1",
+        "NBQ_OR02_ELITE_HUNT_1",
+        "NBQ_OR03_SIDEPATH_1",
+        "NBQ_OR04_ELITE_HUNT_1",
+        "NBQ_OR05_SIDEPATH_1",
+        "NBQ_OR06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_OBLIVION_RIDGE_AREA_01_BOSS": {
+          "bossHpBps": 71431,
+          "bossAttackBps": 51707,
+          "bossDefBps": 89375
+        },
+        "ENC_OBLIVION_RIDGE_AREA_02_BOSS": {
+          "bossHpBps": 28743,
+          "bossAttackBps": 62308,
+          "bossDefBps": 63011
+        },
+        "ENC_OBLIVION_RIDGE_AREA_03_BOSS": {
+          "bossHpBps": 66151,
+          "bossAttackBps": 73807,
+          "bossDefBps": 71190
+        },
+        "ENC_OBLIVION_RIDGE_AREA_04_BOSS": {
+          "bossHpBps": 63395,
+          "bossAttackBps": 66182,
+          "bossDefBps": 1
+        },
+        "ENC_OBLIVION_RIDGE_AREA_05_BOSS": {
+          "bossHpBps": 46922,
+          "bossAttackBps": 79899,
+          "bossDefBps": 31358
+        },
+        "ENC_OBLIVION_RIDGE_AREA_06_BOSS": {
+          "bossHpBps": 63263,
+          "bossAttackBps": 69484,
+          "bossDefBps": 56444
+        },
+        "ENC_OBLIVION_RIDGE_AREA_07_BOSS": {
+          "bossHpBps": 76919,
+          "bossAttackBps": 122925,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_OBLIVION_RIDGE_AREA_01_BOSS": 4489,
+          "ENC_OBLIVION_RIDGE_AREA_02_BOSS": 3590,
+          "ENC_OBLIVION_RIDGE_AREA_03_BOSS": 4486,
+          "ENC_OBLIVION_RIDGE_AREA_04_BOSS": 3592,
+          "ENC_OBLIVION_RIDGE_AREA_05_BOSS": 3589,
+          "ENC_OBLIVION_RIDGE_AREA_06_BOSS": 3589,
+          "ENC_OBLIVION_RIDGE_AREA_07_BOSS": 1943
+        }
+      }
+    },
+    {
+      "regionId": "NR_WAILING_BASIN",
+      "areaIds": [
+        "WAILING_BASIN_AREA_01",
+        "WAILING_BASIN_AREA_02",
+        "WAILING_BASIN_AREA_03",
+        "WAILING_BASIN_AREA_04",
+        "WAILING_BASIN_AREA_05",
+        "WAILING_BASIN_AREA_06",
+        "WAILING_BASIN_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.55.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.74.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.78.0",
+        "equipment": "NB-EQUIPMENT-1.67.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.73.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.77.0",
+        "equipment": "NB-EQUIPMENT-1.66.0"
+      },
+      "questIds": [
+        "NBQ_WB01_SIDEPATH_1",
+        "NBQ_WB02_ELITE_HUNT_1",
+        "NBQ_WB03_SIDEPATH_1",
+        "NBQ_WB04_ELITE_HUNT_1",
+        "NBQ_WB05_SIDEPATH_1",
+        "NBQ_WB06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_WAILING_BASIN_AREA_01_BOSS": {
+          "bossHpBps": 79875,
+          "bossAttackBps": 53522,
+          "bossDefBps": 41875
+        },
+        "ENC_WAILING_BASIN_AREA_02_BOSS": {
+          "bossHpBps": 32157,
+          "bossAttackBps": 64488,
+          "bossDefBps": 30323
+        },
+        "ENC_WAILING_BASIN_AREA_03_BOSS": {
+          "bossHpBps": 73823,
+          "bossAttackBps": 76380,
+          "bossDefBps": 35238
+        },
+        "ENC_WAILING_BASIN_AREA_04_BOSS": {
+          "bossHpBps": 67795,
+          "bossAttackBps": 68456,
+          "bossDefBps": 1
+        },
+        "ENC_WAILING_BASIN_AREA_05_BOSS": {
+          "bossHpBps": 51728,
+          "bossAttackBps": 82621,
+          "bossDefBps": 1
+        },
+        "ENC_WAILING_BASIN_AREA_06_BOSS": {
+          "bossHpBps": 69743,
+          "bossAttackBps": 71851,
+          "bossDefBps": 1
+        },
+        "ENC_WAILING_BASIN_AREA_07_BOSS": {
+          "bossHpBps": 56863,
+          "bossAttackBps": 121932,
+          "bossDefBps": 1
+        },
+        "ENC_WB_DEPTH_5_GATEKEEPER": {
+          "bossHpBps": 65332,
+          "bossAttackBps": 128566,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_WAILING_BASIN_AREA_01_BOSS": 4485,
+          "ENC_WAILING_BASIN_AREA_02_BOSS": 3587,
+          "ENC_WAILING_BASIN_AREA_03_BOSS": 4483,
+          "ENC_WAILING_BASIN_AREA_04_BOSS": 3589,
+          "ENC_WAILING_BASIN_AREA_05_BOSS": 3586,
+          "ENC_WAILING_BASIN_AREA_06_BOSS": 3586,
+          "ENC_WAILING_BASIN_AREA_07_BOSS": 1941,
+          "ENC_WB_DEPTH_5_GATEKEEPER": 2684
+        },
+        "bossActionPattern": {
+          "ENC_WB_DEPTH_5_GATEKEEPER": [
+            "HEAVY",
+            "ATTACK",
+            "ATTACK"
+          ]
+        },
+        "bossFrenzy": {
+          "ENC_WB_DEPTH_5_GATEKEEPER": {
+            "triggerHeroTurns": 44,
+            "stages": [
+              {
+                "directAttackPowerBonusBps": 5000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 8,
+                "enemyWaitScaleBps": 5000,
+                "tickDamageBps": 100,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 10000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 12,
+                "enemyWaitScaleBps": 3333,
+                "tickDamageBps": 200,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 15000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 16,
+                "enemyWaitScaleBps": 2500,
+                "tickDamageBps": 400,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              }
+            ]
+          }
+        }
+      }
     }
   ]
 }

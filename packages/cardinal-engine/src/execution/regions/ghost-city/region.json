@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_GHOST_CITY",
+  "label": "幽霊都市",
+  "depth": 5,
+  "definitionVersion": "NB-REGION-GHOST_CITY-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_NAMELESS_GRAVE_HILL"
+  },
+  "clearAreaId": "GHOST_CITY_AREA_07",
+  "levelBand": {
+    "entryLevel": 99,
+    "levelCap": 105
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "GHOST_CITY_AREA_01",
+      "label": "静寂の門前",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 99,
+      "targetLevel": 100,
+      "xpBudget": 9900,
+      "equipmentMaxPlusBonus": 14
+    },
+    {
+      "areaId": "GHOST_CITY_AREA_02",
+      "label": "灯らない大通り",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "GHOST_CITY_AREA_01",
+      "entryLevel": 100,
+      "targetLevel": 101,
+      "xpBudget": 10000,
+      "equipmentMaxPlusBonus": 14
+    },
+    {
+      "areaId": "GHOST_CITY_AREA_03",
+      "label": "澱む水路",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "GHOST_CITY_AREA_02",
+      "entryLevel": 101,
+      "targetLevel": 102,
+      "xpBudget": 10100,
+      "equipmentMaxPlusBonus": 14
+    },
+    {
+      "areaId": "GHOST_CITY_AREA_04",
+      "label": "誰もいない劇場",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "GHOST_CITY_AREA_03",
+      "entryLevel": 102,
+      "targetLevel": 103,
+      "xpBudget": 10200,
+      "equipmentMaxPlusBonus": 15
+    },
+    {
+      "areaId": "GHOST_CITY_AREA_05",
+      "label": "閉ざされた市場門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "GHOST_CITY_AREA_04",
+      "entryLevel": 103,
+      "targetLevel": 104,
+      "xpBudget": 10300,
+      "equipmentMaxPlusBonus": 15
+    },
+    {
+      "areaId": "GHOST_CITY_AREA_06",
+      "label": "路地裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "GHOST_CITY_AREA_05",
+      "entryLevel": 104,
+      "targetLevel": 105,
+      "xpBudget": 10400,
+      "equipmentMaxPlusBonus": 15
+    },
+    {
+      "areaId": "GHOST_CITY_AREA_07",
+      "label": "都市の中心広場",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "GHOST_CITY_AREA_06",
+      "entryLevel": 105,
+      "targetLevel": 105,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 15
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "GHOST_CITY_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "GHOST_CITY_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "GHOST_CITY_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "GHOST_CITY_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "GHOST_CITY_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "GHOST_CITY_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "GHOST_CITY_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "GHOST_CITY_AREA_01",
+        "to": "GHOST_CITY_AREA_02"
+      },
+      {
+        "from": "GHOST_CITY_AREA_02",
+        "to": "GHOST_CITY_AREA_03"
+      },
+      {
+        "from": "GHOST_CITY_AREA_03",
+        "to": "GHOST_CITY_AREA_04"
+      },
+      {
+        "from": "GHOST_CITY_AREA_04",
+        "to": "GHOST_CITY_AREA_05"
+      },
+      {
+        "from": "GHOST_CITY_AREA_05",
+        "to": "GHOST_CITY_AREA_06"
+      },
+      {
+        "from": "GHOST_CITY_AREA_06",
+        "to": "GHOST_CITY_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "広場の先に、腐海の森が広がる。"
+}

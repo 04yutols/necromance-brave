@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_WB04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "埋もれた村",
+  "areaId": "WAILING_BASIN_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-WAILING_BASIN_AREA_04-1.0.0",
+  "recommendedLevel": 119,
+  "requires": {
+    "afterAreaClear": "WAILING_BASIN_AREA_03"
+  },
+  "entryFrom": "wailing_basin_area_04_stop_09",
+  "tileId": "wailing_basin_area_04_request",
+  "tile": {
+    "label": "埋もれた村の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "wailing_basin_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_WB04_QUEST_ELITE",
+    "label": "村をさまよう怨霊",
+    "level": 119,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1180,
+    "repeat": 0
+  },
+  "rewardXp": 714,
+  "brief": "村をさまよう怨霊を討伐する。",
+  "objectiveText": "埋もれた村の裏手で村をさまよう怨霊を討伐する。",
+  "completionText": "村をさまよう怨霊を討伐した。"
+}

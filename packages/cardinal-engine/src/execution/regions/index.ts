@@ -1,3 +1,59 @@
+import regionCli_wailing_basin_0 from './wailing-basin/region.json' with { type: 'json' };
+import regionCli_wailing_basin_1 from './wailing-basin/areas/01.json' with { type: 'json' };
+import regionCli_wailing_basin_2 from './wailing-basin/areas/02.json' with { type: 'json' };
+import regionCli_wailing_basin_3 from './wailing-basin/areas/03.json' with { type: 'json' };
+import regionCli_wailing_basin_4 from './wailing-basin/areas/04.json' with { type: 'json' };
+import regionCli_wailing_basin_5 from './wailing-basin/areas/05.json' with { type: 'json' };
+import regionCli_wailing_basin_6 from './wailing-basin/areas/06.json' with { type: 'json' };
+import regionCli_wailing_basin_7 from './wailing-basin/areas/07.json' with { type: 'json' };
+import regionCli_wailing_basin_8 from './wailing-basin/quests/q110-wb01-sidepath-1.json' with { type: 'json' };
+import regionCli_wailing_basin_9 from './wailing-basin/quests/q111-wb02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_wailing_basin_10 from './wailing-basin/quests/q112-wb03-sidepath-1.json' with { type: 'json' };
+import regionCli_wailing_basin_11 from './wailing-basin/quests/q113-wb04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_wailing_basin_12 from './wailing-basin/quests/q114-wb05-sidepath-1.json' with { type: 'json' };
+import regionCli_wailing_basin_13 from './wailing-basin/quests/q115-wb06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_oblivion_ridge_0 from './oblivion-ridge/region.json' with { type: 'json' };
+import regionCli_oblivion_ridge_1 from './oblivion-ridge/areas/01.json' with { type: 'json' };
+import regionCli_oblivion_ridge_2 from './oblivion-ridge/areas/02.json' with { type: 'json' };
+import regionCli_oblivion_ridge_3 from './oblivion-ridge/areas/03.json' with { type: 'json' };
+import regionCli_oblivion_ridge_4 from './oblivion-ridge/areas/04.json' with { type: 'json' };
+import regionCli_oblivion_ridge_5 from './oblivion-ridge/areas/05.json' with { type: 'json' };
+import regionCli_oblivion_ridge_6 from './oblivion-ridge/areas/06.json' with { type: 'json' };
+import regionCli_oblivion_ridge_7 from './oblivion-ridge/areas/07.json' with { type: 'json' };
+import regionCli_oblivion_ridge_8 from './oblivion-ridge/quests/q104-or01-sidepath-1.json' with { type: 'json' };
+import regionCli_oblivion_ridge_9 from './oblivion-ridge/quests/q105-or02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_oblivion_ridge_10 from './oblivion-ridge/quests/q106-or03-sidepath-1.json' with { type: 'json' };
+import regionCli_oblivion_ridge_11 from './oblivion-ridge/quests/q107-or04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_oblivion_ridge_12 from './oblivion-ridge/quests/q108-or05-sidepath-1.json' with { type: 'json' };
+import regionCli_oblivion_ridge_13 from './oblivion-ridge/quests/q109-or06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_rot_forest_0 from './rot-forest/region.json' with { type: 'json' };
+import regionCli_rot_forest_1 from './rot-forest/areas/01.json' with { type: 'json' };
+import regionCli_rot_forest_2 from './rot-forest/areas/02.json' with { type: 'json' };
+import regionCli_rot_forest_3 from './rot-forest/areas/03.json' with { type: 'json' };
+import regionCli_rot_forest_4 from './rot-forest/areas/04.json' with { type: 'json' };
+import regionCli_rot_forest_5 from './rot-forest/areas/05.json' with { type: 'json' };
+import regionCli_rot_forest_6 from './rot-forest/areas/06.json' with { type: 'json' };
+import regionCli_rot_forest_7 from './rot-forest/areas/07.json' with { type: 'json' };
+import regionCli_rot_forest_8 from './rot-forest/quests/q100-rf03-sidepath-1.json' with { type: 'json' };
+import regionCli_rot_forest_9 from './rot-forest/quests/q101-rf04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_rot_forest_10 from './rot-forest/quests/q102-rf05-sidepath-1.json' with { type: 'json' };
+import regionCli_rot_forest_11 from './rot-forest/quests/q103-rf06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_rot_forest_12 from './rot-forest/quests/q98-rf01-sidepath-1.json' with { type: 'json' };
+import regionCli_rot_forest_13 from './rot-forest/quests/q99-rf02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ghost_city_0 from './ghost-city/region.json' with { type: 'json' };
+import regionCli_ghost_city_1 from './ghost-city/areas/01.json' with { type: 'json' };
+import regionCli_ghost_city_2 from './ghost-city/areas/02.json' with { type: 'json' };
+import regionCli_ghost_city_3 from './ghost-city/areas/03.json' with { type: 'json' };
+import regionCli_ghost_city_4 from './ghost-city/areas/04.json' with { type: 'json' };
+import regionCli_ghost_city_5 from './ghost-city/areas/05.json' with { type: 'json' };
+import regionCli_ghost_city_6 from './ghost-city/areas/06.json' with { type: 'json' };
+import regionCli_ghost_city_7 from './ghost-city/areas/07.json' with { type: 'json' };
+import regionCli_ghost_city_8 from './ghost-city/quests/q92-gc01-sidepath-1.json' with { type: 'json' };
+import regionCli_ghost_city_9 from './ghost-city/quests/q93-gc02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ghost_city_10 from './ghost-city/quests/q94-gc03-sidepath-1.json' with { type: 'json' };
+import regionCli_ghost_city_11 from './ghost-city/quests/q95-gc04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ghost_city_12 from './ghost-city/quests/q96-gc05-sidepath-1.json' with { type: 'json' };
+import regionCli_ghost_city_13 from './ghost-city/quests/q97-gc06-elite-hunt-1.json' with { type: 'json' };
 import regionCli_nameless_grave_hill_0 from './nameless-grave-hill/region.json' with { type: 'json' };
 import regionCli_nameless_grave_hill_1 from './nameless-grave-hill/areas/01.json' with { type: 'json' };
 import regionCli_nameless_grave_hill_2 from './nameless-grave-hill/areas/02.json' with { type: 'json' };
@@ -952,6 +1008,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_wailing_basin_0.regionId]: buildRegisteredRegionEntry(regionCli_wailing_basin_0, [regionCli_wailing_basin_1, regionCli_wailing_basin_2, regionCli_wailing_basin_3, regionCli_wailing_basin_4, regionCli_wailing_basin_5, regionCli_wailing_basin_6, regionCli_wailing_basin_7], [regionCli_wailing_basin_8, regionCli_wailing_basin_9, regionCli_wailing_basin_10, regionCli_wailing_basin_11, regionCli_wailing_basin_12, regionCli_wailing_basin_13]),
+  [regionCli_oblivion_ridge_0.regionId]: buildRegisteredRegionEntry(regionCli_oblivion_ridge_0, [regionCli_oblivion_ridge_1, regionCli_oblivion_ridge_2, regionCli_oblivion_ridge_3, regionCli_oblivion_ridge_4, regionCli_oblivion_ridge_5, regionCli_oblivion_ridge_6, regionCli_oblivion_ridge_7], [regionCli_oblivion_ridge_8, regionCli_oblivion_ridge_9, regionCli_oblivion_ridge_10, regionCli_oblivion_ridge_11, regionCli_oblivion_ridge_12, regionCli_oblivion_ridge_13]),
+  [regionCli_rot_forest_0.regionId]: buildRegisteredRegionEntry(regionCli_rot_forest_0, [regionCli_rot_forest_1, regionCli_rot_forest_2, regionCli_rot_forest_3, regionCli_rot_forest_4, regionCli_rot_forest_5, regionCli_rot_forest_6, regionCli_rot_forest_7], [regionCli_rot_forest_8, regionCli_rot_forest_9, regionCli_rot_forest_10, regionCli_rot_forest_11, regionCli_rot_forest_12, regionCli_rot_forest_13]),
+  [regionCli_ghost_city_0.regionId]: buildRegisteredRegionEntry(regionCli_ghost_city_0, [regionCli_ghost_city_1, regionCli_ghost_city_2, regionCli_ghost_city_3, regionCli_ghost_city_4, regionCli_ghost_city_5, regionCli_ghost_city_6, regionCli_ghost_city_7], [regionCli_ghost_city_8, regionCli_ghost_city_9, regionCli_ghost_city_10, regionCli_ghost_city_11, regionCli_ghost_city_12, regionCli_ghost_city_13]),
   [regionCli_nameless_grave_hill_0.regionId]: buildRegisteredRegionEntry(regionCli_nameless_grave_hill_0, [regionCli_nameless_grave_hill_1, regionCli_nameless_grave_hill_2, regionCli_nameless_grave_hill_3, regionCli_nameless_grave_hill_4, regionCli_nameless_grave_hill_5, regionCli_nameless_grave_hill_6, regionCli_nameless_grave_hill_7], [regionCli_nameless_grave_hill_8, regionCli_nameless_grave_hill_9, regionCli_nameless_grave_hill_10, regionCli_nameless_grave_hill_11, regionCli_nameless_grave_hill_12, regionCli_nameless_grave_hill_13]),
   [regionCli_reverse_styx_0.regionId]: buildRegisteredRegionEntry(regionCli_reverse_styx_0, [regionCli_reverse_styx_1, regionCli_reverse_styx_2, regionCli_reverse_styx_3, regionCli_reverse_styx_4, regionCli_reverse_styx_5, regionCli_reverse_styx_6, regionCli_reverse_styx_7], [regionCli_reverse_styx_8, regionCli_reverse_styx_9, regionCli_reverse_styx_10, regionCli_reverse_styx_11, regionCli_reverse_styx_12, regionCli_reverse_styx_13]),
   [regionCli_ember_hamlet_0.regionId]: buildRegisteredRegionEntry(regionCli_ember_hamlet_0, [regionCli_ember_hamlet_1, regionCli_ember_hamlet_2, regionCli_ember_hamlet_3, regionCli_ember_hamlet_4, regionCli_ember_hamlet_5, regionCli_ember_hamlet_6, regionCli_ember_hamlet_7], [regionCli_ember_hamlet_8, regionCli_ember_hamlet_9, regionCli_ember_hamlet_10, regionCli_ember_hamlet_11, regionCli_ember_hamlet_12, regionCli_ember_hamlet_13]),

@@ -20,6 +20,7 @@ import {
   estimateBossStats,
   estimateDepthPlan,
   resolveTargetWinRateBand,
+  standardBossJobState,
 } from '../lib/boss-stat-estimator.mjs';
 import { runCli } from '../estimate-necromance-boss.mjs';
 
@@ -427,4 +428,16 @@ test('CLI supports --calibrate, --depth3-sample, JSON spec/plan files, --output,
 
   assert.throws(() => runCli(['--calibrate', '--depth3-sample']), /Specify only one/);
   assert.throws(() => runCli(['--unknown-flag']), /Unknown option/);
+});
+
+test('Depth 5 uses legal starting mastery and separate skill win bands', () => {
+  const knight = standardBossJobState('RIFT_KNIGHT', 1);
+  assert.equal(knight.gate, 3);
+  assert.deepEqual(knight.points, { BREAKER_KNIGHT: 68, RIFT_KNIGHT: 0 });
+  assert.deepEqual(standardBossJobState('OATH_HERO', 5).points,
+    { BREAKER_KNIGHT: 44, SOUL_MARSHAL: 44, OATH_HERO: 80 });
+  for (const role of ['normal', 'mid', 'region', 'depth']) {
+    const { min, max } = resolveTargetWinRateBand(role, 7, 5);
+    assert.deepEqual([min, max], role === 'depth' ? [0.08, 0.15] : [0.30, 0.40]);
+  }
 });

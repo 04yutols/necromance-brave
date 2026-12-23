@@ -70,7 +70,9 @@ function buildJobEdition(): JobEdition {
 }
 const depth3Edition = buildJobEdition();
 export const necromanceJobEdition = (version: string) =>
-  (version.startsWith('NB-SUPPLY-CONTACT-') || (version.startsWith('NB-CAMPAIGN-ENTRY-') && depthGrowthForVersion(version).some(g => g.depth === 4)))
+  (version.startsWith('NB-SUPPLY-CONTACT-') ||
+    (version.startsWith('NB-CAMPAIGN-ENTRY-') && depthGrowthForVersion(version).some(g => g.depth === 4)) ||
+    (version.startsWith('NB-EQUIPMENT-') && depthGrowthForVersion(version).some(g => g.depth === 5)))
   && hasNecromanceBossBreakF(version) ? depth3Edition : undefined;
 
 export function jobStars(state: JobProgression, id: NecromanceJobId): number {
