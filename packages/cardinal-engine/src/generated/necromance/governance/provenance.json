@@ -795,7 +795,7 @@
     "packages/ui-client/tests/cycle-test-driver.ts": "e53d7347ad466cf956034577517871c7c2561c29dd6c9d9d1eb6e9d35dae9ec6",
     "packages/ui-client/tests/necromance-battle-cycle.spec.ts": "6d8d41b6cb713aafb6dc52dd433341ec3049bcc2d882635fc7c512f0701969a8",
     "packages/ui-client/tests/necromance-bell-midboss.spec.ts": "06523e7355b0f5c26994cede0cd3cbe9292292def2ad901079d5e44ad262a058",
-    "packages/ui-client/tests/necromance-cycle-input.spec.ts": "60eac281b09acc574af9b51158d2c8645bd57ef0ba8b8b68f8923fa6247a5549",
+    "packages/ui-client/tests/necromance-cycle-input.spec.ts": "a8146ad77c6dbd5fb3f364fab85d41807ae745a22abaa4c58fdd5e8544d5a0ba",
     "packages/ui-client/tests/necromance-cycle-presentation.spec.ts": "7e48a5e4955bb216e950766b564dfee096be757a674fe20aefa087e3eec519cb",
     "packages/ui-client/tests/necromance-device-accessibility.spec.ts": "23f07ee3df3d6fab96befd7514e1d208aa34fad0a85006915ce775b308e39308",
     "packages/ui-client/tests/necromance-device-metrics.spec.ts": "3471a89b74dcddcff9620ee4a750bf92a9b6e0e9d346128c188d3d6292713768",
@@ -955,6 +955,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "e410079812c382acc222ce3d5cd713550548b6b50bf60ce80eece4a13a1a50c9",
-  "buildInputDigest": "aa9c45536285f877ef63e01b3165f4ac13f0bd569014e7e50f088e00c432cf53",
-  "digest": "3f9fefcdc11b68563b292d5be04d03ea2cc38171ed7a83f40de9381c225cfc1c"
+  "buildInputDigest": "535c54d95a885cecbbd00f81d11bb41c466a294235d93141309c193362aa7067",
+  "digest": "11e613c35fc47e2dce2c7a669b0defad2c98e3dba491a8bafea3b98ff1310bb9"
 }
