@@ -1,0 +1,121 @@
+{
+  "ENC_GHOST_CITY_AREA_01_BOSS": {
+    "hp": 509408,
+    "wins": 35
+  },
+  "ENC_GHOST_CITY_AREA_02_BOSS": {
+    "hp": 590543,
+    "wins": 36
+  },
+  "ENC_GHOST_CITY_AREA_03_BOSS": {
+    "hp": 598078,
+    "wins": 28,
+    "damageP65": 597141
+  },
+  "ENC_GHOST_CITY_AREA_04_BOSS": {
+    "hp": 601151,
+    "wins": 36
+  },
+  "ENC_GHOST_CITY_AREA_05_BOSS": {
+    "hp": 554397,
+    "wins": 33
+  },
+  "ENC_GHOST_CITY_AREA_06_BOSS": {
+    "hp": 536370,
+    "wins": 38
+  },
+  "ENC_GHOST_CITY_AREA_07_BOSS": {
+    "hp": 702035,
+    "wins": 33
+  },
+  "ENC_ROT_FOREST_AREA_01_BOSS": {
+    "hp": 630989,
+    "wins": 36
+  },
+  "ENC_ROT_FOREST_AREA_02_BOSS": {
+    "hp": 635503,
+    "wins": 36
+  },
+  "ENC_ROT_FOREST_AREA_03_BOSS": {
+    "hp": 646866,
+    "wins": 38
+  },
+  "ENC_ROT_FOREST_AREA_04_BOSS": {
+    "hp": 641210,
+    "wins": 35
+  },
+  "ENC_ROT_FOREST_AREA_05_BOSS": {
+    "hp": 687863,
+    "wins": 32
+  },
+  "ENC_ROT_FOREST_AREA_06_BOSS": {
+    "hp": 590403,
+    "wins": 34
+  },
+  "ENC_ROT_FOREST_AREA_07_BOSS": {
+    "hp": 639816,
+    "wins": 35
+  },
+  "ENC_OBLIVION_RIDGE_AREA_01_BOSS": {
+    "hp": 691336,
+    "wins": 33
+  },
+  "ENC_OBLIVION_RIDGE_AREA_02_BOSS": {
+    "hp": 703124,
+    "wins": 34
+  },
+  "ENC_OBLIVION_RIDGE_AREA_03_BOSS": {
+    "hp": 710890,
+    "wins": 37
+  },
+  "ENC_OBLIVION_RIDGE_AREA_04_BOSS": {
+    "hp": 711050,
+    "wins": 32
+  },
+  "ENC_OBLIVION_RIDGE_AREA_05_BOSS": {
+    "hp": 767304,
+    "wins": 33
+  },
+  "ENC_OBLIVION_RIDGE_AREA_06_BOSS": {
+    "hp": 664845,
+    "wins": 34
+  },
+  "ENC_OBLIVION_RIDGE_AREA_07_BOSS": {
+    "hp": 789520,
+    "wins": 35
+  },
+  "ENC_WAILING_BASIN_AREA_01_BOSS": {
+    "hp": 883234,
+    "wins": 37
+  },
+  "ENC_WAILING_BASIN_AREA_02_BOSS": {
+    "hp": 910894,
+    "wins": 32
+  },
+  "ENC_WAILING_BASIN_AREA_03_BOSS": {
+    "hp": 916369,
+    "wins": 33
+  },
+  "ENC_WAILING_BASIN_AREA_04_BOSS": {
+    "hp": 994290,
+    "wins": 46,
+    "nearMisses1Pct": 17
+  },
+  "ENC_WAILING_BASIN_AREA_05_BOSS": {
+    "hp": 1002943,
+    "wins": 29
+  },
+  "ENC_WAILING_BASIN_AREA_06_BOSS": {
+    "hp": 871925,
+    "wins": 37
+  },
+  "ENC_WAILING_BASIN_AREA_07_BOSS": {
+    "hp": 999138,
+    "wins": 27,
+    "damageP65": 995916
+  },
+  "ENC_WB_DEPTH_5_GATEKEEPER": {
+    "hp": 951835,
+    "wins": 12
+  }
+}

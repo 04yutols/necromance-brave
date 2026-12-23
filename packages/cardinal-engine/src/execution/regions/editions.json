@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.77.0",
+  "latest": "NB-SUPPLY-CONTACT-1.78.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -2527,6 +2527,32 @@
         },
         "ENC_WAILING_BASIN_AREA_07_BOSS": {
           "bossHpBps": 67390
+        }
+      }
+    },
+    {
+      "regionId": "NR_WAILING_BASIN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.59.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.78.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.82.0",
+        "equipment": "NB-EQUIPMENT-1.71.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.77.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.81.0",
+        "equipment": "NB-EQUIPMENT-1.70.0"
+      },
+      "bossBalance": {
+        "ENC_GHOST_CITY_AREA_03_BOSS": {
+          "bossHpBps": 55849
+        },
+        "ENC_WAILING_BASIN_AREA_04_BOSS": {
+          "bossHpBps": 82329
+        },
+        "ENC_WAILING_BASIN_AREA_07_BOSS": {
+          "bossHpBps": 67173
         }
       }
     }

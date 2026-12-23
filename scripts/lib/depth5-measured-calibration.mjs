@@ -1,4 +1,4 @@
-// Offline recalibration from measure-boss #495 and #496. Never invokes the simulator.
+// Offline recalibration from measure-boss #495, #496, and #497. Never invokes the simulator.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { extractStandardBossDataset } from './boss-stat-estimator.mjs';
@@ -120,6 +120,41 @@ export function estimateConfirmedRevision(samples = JSON.parse(readFileSync(conf
     // defeat density immediately below the cap (last 2% of HP).
     const target = damageP65 ?? projectedP65 ?? actual.maxHp * (1 + 0.02 * (wins - 96 * 0.35) / nearMisses);
     if (!Number.isFinite(target) || target <= 0) throw new Error(`Invalid #496 target: ${encounterId}`);
+    overrides[encounterId] = { bossHpBps: Math.round(bakedBps.bossHpBps * target / actual.maxHp) };
+  }
+  return overrides;
+}
+
+export const finalConfirmedVersion = 'NB-SUPPLY-CONTACT-1.77.0';
+const finalConfirmedSnapshot = new URL('./depth5-measure-497.json', import.meta.url);
+
+export function summarize497(root) {
+  const result = {};
+  for (const [id, { rows, wins, hp }] of readSamples(root, finalConfirmedVersion)) {
+    if (rows.length !== 96) throw new Error(`Expected 96 seeds for ${id}`);
+    const damage = r => r.heroDamageDealt + r.undeadDamageDealt;
+    const stats = { hp, wins };
+    if (wins / 96 > 0.4) {
+      // Wailing Basin #496->#497 showed steeper local density near the mode (15.9-25.4 wins/1% HP)
+      // than the 2% average. Use the top-1% near-miss density immediately below HP.
+      stats.nearMisses1Pct = rows.filter(r => r.outcome === 'DEFEAT' && damage(r) >= hp * 0.99).length;
+    } else if (wins / 96 < 0.3 && id !== 'ENC_WB_DEPTH_5_GATEKEEPER') {
+      stats.damageP65 = percentile(rows.map(damage), 0.65);
+    }
+    result[id] = stats;
+  }
+  return result;
+}
+
+export function estimateFinalConfirmedRevision(samples = JSON.parse(readFileSync(finalConfirmedSnapshot, 'utf8'))) {
+  const overrides = {};
+  for (const { encounterId, actual, bakedBps, role } of extractStandardBossDataset(5, finalConfirmedVersion)) {
+    const sample = samples[encounterId];
+    if (sample?.hp !== actual.maxHp) throw new Error(`Stale #497 HP: ${encounterId}`);
+    const { wins, damageP65, nearMisses1Pct } = sample;
+    if (role === 'depth' || (wins / 96 >= 0.3 && wins / 96 <= 0.4)) continue;
+    const target = damageP65 ?? actual.maxHp * (1 + 0.01 * (wins - 96 * 0.35) / nearMisses1Pct);
+    if (!Number.isFinite(target) || target <= 0) throw new Error(`Invalid #497 target: ${encounterId}`);
     overrides[encounterId] = { bossHpBps: Math.round(bakedBps.bossHpBps * target / actual.maxHp) };
   }
   return overrides;
