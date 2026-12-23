@@ -120,7 +120,11 @@ for(const [width,height] of [[320,568],[390,844]]){
     const id=warned.identity.protagonistId;
     expect(warned.inventory.resourcesByOwner[id].hp).toBe(before.inventory.resourcesByOwner[id].hp);
     // Ignore the first omen so the enemy lands its attack before retreat.
-    await page.locator('[data-command="NRA_HERO_ATTACK"]').click();
+    const attack=page.locator('[data-command="NRA_HERO_ATTACK"]');
+    await expect(page.locator('#nb-opening')).not.toHaveAttribute('aria-busy','true');
+    await expect(attack).toBeEnabled();
+    await attack.focus();
+    await page.keyboard.press('Enter');
     await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(warned.revision);
     await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');
     const damaged=await stored(page);
