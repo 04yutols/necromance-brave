@@ -146,10 +146,10 @@ function advanceUntil(r: ReturnType<typeof createRunner>, predicate: (s: Necroma
   }
 }
 
-test('the first wolf can be interrupted after its tell, even after taking the first heavy hit', () => {
+test('1.67 retains both opportunities to interrupt the first wolf, including after the first heavy hit', () => {
   for (const seed of [1, 7, 42, 99]) {
     for (const allowFirstHit of [false, true]) {
-      const r = createRunner(NECROMANCE_LATEST_EXECUTION_VERSION, 'P0_WOLF', seed);
+      const r = createRunner('NB-SUPPLY-CONTACT-1.67.0', 'P0_WOLF', seed);
       r.send({ kind: 'OPENING_BEGIN' });
       r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
       r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
@@ -244,7 +244,7 @@ test('boss break pure rules and presentation helpers match design constants', ()
 });
 
 test('boss break version registry, capabilities, upgrade chain, and boss-only combat rules', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.67.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.68.0');
   assert.equal(hasNecromanceBossBreak(NECROMANCE_OPENING_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION), true);
@@ -658,4 +658,43 @@ test('opening shell mitigation follows the actual windup and old Guardian histor
   assert.ok(guardUses > 0);
   assert.ok(latest.s.combat!.outcome === 'DEFEAT' ||
     abilityUnavailable(latest.s, hero, guard.abilityId, hero) === 'INSUFFICIENT_OWN_SP');
+});
+
+test('first gate wolf offers a break and keeps ordinary attacks viable across saves', t => {
+  const legacy = createRunner('NB-SUPPLY-CONTACT-1.67.0', 'FIRST_GATE');
+  legacy.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+  legacy.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+  assert.equal(legacy.s.combat!.definition.maxHp, 217);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(legacy.s)), legacy.s);
+  for (const bind of [false, true]) {
+    const r = createRunner(NECROMANCE_LATEST_EXECUTION_VERSION, 'FIRST_GATE');
+    const hero = r.s.identity.protagonistId;
+    const startHp = r.s.inventory.resourcesByOwner[hero].hp;
+    for (const id of ['NBO_ENCOUNTER_WOLF_REVISIT', 'NBO_ENCOUNTER_GUARDIAN']) {
+      assert.deepEqual(openingEncounterCombatRules(r.s, id), openingEncounterCombatRules(legacy.s, id));
+    }
+    r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
+    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    let turns = 0, omens = 0, steps = 0;
+    while (r.s.combat!.phase !== 'SETTLED') {
+      const battle = r.s.combat!;
+      assert.ok(++steps < 40);
+      if (battle.phase === 'AUTO_PENDING') {
+        r.send({ kind: 'ADVANCE' });
+        continue;
+      }
+      turns++;
+      const intent = battle.control!.enemyIntent;
+      if (intent && !intent.broken) omens++;
+      const abilityId = bind && intent && !r.s.progression.firstBreakSucceeded ? 'NRA_BIND' : 'NRA_HERO_ATTACK';
+      r.send({ kind: 'ACT', abilityId, targetId: battle.participants.find(p => p.role === 'ENEMY')!.id });
+      if (abilityId === 'NRA_BIND') assert.equal(r.s.progression.firstBreakSucceeded, true);
+    }
+    const hp = r.s.inventory.resourcesByOwner[hero].hp;
+    t.diagnostic(JSON.stringify({ seed: 42, bind, turns, startHp, hp, omens }));
+    assert.equal(r.s.combat!.outcome, 'VICTORY');
+    assert.ok(omens >= 1 && hp * 2 >= startHp);
+    if (!bind) assert.ok(turns === 5 || turns === 6);
+    assert.equal(Boolean(decodeNecromanceSave(encodeNecromanceSave(r.s)).progression.firstBreakSucceeded), bind);
+  }
 });

@@ -1,5 +1,5 @@
 import { depthTwoSkills } from './DisplayBattle.js';
-import { funeralPressureBps, pressureLabel } from '@necromance/cardinal-engine';
+import { NECROMANCE_EXECUTION_REGISTRY, funeralPressureBps, pressureLabel } from '@necromance/cardinal-engine';
 import { hasNecromanceOpeningPreparation } from '@necromance/cardinal-engine';
 import { adoptedSkillIconImg } from './SkillIconCatalog.js';
 import { hasNecromanceBattleRedesignStage2, necromancePotencyTierLabel, necromanceSkillBasisLabel, necromanceUndeadTacticsRules } from '@necromance/cardinal-engine';
@@ -558,6 +558,11 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     ...Object.entries(policyChanges).map(([id,p])=>name(id)+'の方針を'+policyNames[p]+'へ変更'),
     mode==='ACTIVATE'?'魔神化を起動（起動 '+formTuning.activationSp+' SPを各技の表示費用に含む）':mode==='DISMISS'?'魔神化を解除':''].filter(Boolean).join('。');
   const interruptImmune = ctrl.interruptImmuneUntil > battle.count;
+  // Older checkpoints may have folded away every previous break event.
+  const guideBind = ready && intent && !intent.broken && !interruptImmune &&
+    !save.progression.firstBreakSucceeded &&
+    NECROMANCE_EXECUTION_REGISTRY[save.receipts.initial.rulesetVersion]?.includes('FIRST_ENCOUNTER_BREAK') &&
+    equipped.includes('NRA_BIND') && !abilityUnavailable(save, hero, 'NRA_BIND', enemy.id);
   const interruptible = Boolean(intent && !interruptImmune);
   const tunedRescue = ctrl.objective === 'RESCUE' && openingRescueCombatRules(save, save.story?.encounters[battle.encounterId]?.definitionId);
   const interruptUnavailable = equippedInterrupt ? abilityUnavailable(save, hero, equippedInterrupt, enemy.id) : 'NOT_EQUIPPED';
@@ -675,7 +680,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const liveActionButtons = field === 'actions'
     ? `<div class="nc-battle-actions" role="group" aria-label="主人公の行動">
         <button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-command="NRA_HERO_ATTACK"${!ready || attackCard.disabled ? ' disabled' : ''}>攻撃</button>
-        <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-battle-panel="skills"${!ready ? ' disabled' : ''}>スキル</button>
+        <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-battle-panel="skills"${guideBind ? ' data-guide-bind' : ''}${!ready ? ' disabled' : ''}>スキル</button>
       </div>`
     : skillTargetStep
       ? `<div class="nc-battle-actions" role="group" aria-label="スキルの実行">
@@ -759,7 +764,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       <b class="nc-omen-badge">${esc(omenBadge)}</b>
     </div>
     ${breakGaugeBanner || idleBreakBar}
-    <p class="nc-omen-hint"${enemyRule ? ' data-enemy-counter-rule' : ''}${intent ? ' data-intent-response' : ''}>${esc(enemyRule || omenHint)}</p>
+    <p class="nc-omen-hint"${enemyRule ? ' data-enemy-counter-rule' : ''}${intent ? ' data-intent-response' : ''}>${esc(guideBind ? '楔でゲージを削って止めよう' : enemyRule || omenHint)}</p>
     ${duelProgress}
   </section>`;
   const threatDetails = `

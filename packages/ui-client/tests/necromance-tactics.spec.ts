@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {commit, finish, first, route, routeCommitSelector, openFacility, start, state as saveState} from './cycle-test-driver.js';
+import {battleCommandSelector, commit, finish, first, route, routeCommitSelector, openFacility, start, state as saveState} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -179,6 +179,9 @@ test('first undead can be deployed at the refuge and its next tactic is visible'
   expect(id).toBeTruthy();
   expect(prepared.inventory.wallet).toEqual(refuge.inventory.wallet);
   const layoutFits = () => page.locator('[data-opening-stage]').evaluate(el => el.scrollWidth <= el.clientWidth);
+  await expect(page.getByText('作戦が解禁されました')).toBeVisible();
+  await expect(page.locator('[data-route-choice="board-barracks"]')).toBeEnabled();
+  await page.getByRole('button', { name: '死霊の作戦を選ぶ' }).click();
   const presets = page.locator('[data-opening-presets]');
   await expect(presets.getByRole('button', { name: '積極攻撃' })).toBeDisabled();
   await expect(presets.getByRole('button', { name: 'SP温存' })).toBeEnabled();
@@ -235,6 +238,10 @@ test('opening presets project selection for zero, one and three undead and show 
   const refuge = openingView(snapshot, 'explore', {}, '');
   expect(refuge.commands.get('refuge-prepare')).toEqual({ kind: 'PREPARE_FIRST_UNDEAD', individualId: id });
   send({ kind: 'PREPARE_FIRST_UNDEAD', individualId: id });
+  const deployed = openingView(snapshot, 'explore', {}, '作戦が解禁されました');
+  expect(deployed.html).toContain('作戦が解禁されました');
+  expect(deployed.html).toContain('data-route-choice="board-barracks"');
+  expect(deployed.html).not.toContain('data-opening-presets');
   send({ kind: 'SET_OPENING_TACTIC_PRESET', individualId: id, preset: 'SAVE_SP' });
   const one = openingView(snapshot, 'tactics', {}, '');
   expect(one.html.match(/data-tactic-unit=/g)).toHaveLength(1);
@@ -259,4 +266,40 @@ test('opening presets project selection for zero, one and three undead and show 
   expect(projection(24)).toContain('骨牙の追撃（次の1回分のSPが残る）');
   expect(projection(12)).toContain('通常攻撃（SP温存）');
   expect(projection(11)).toContain('通常攻撃（技のSP不足）');
+
+  // The first wolf was defeated without breaking. The next omen still offers guidance.
+  for (let step = 0; step < 30; step++) {
+    const battle = snapshot.combat!;
+    if (battle.phase === 'WAITING_INPUT' && battle.control!.enemyIntent) break;
+    send(battle.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } :
+      { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: battle.participants.find(p => p.role === 'ENEMY')!.id });
+  }
+  const render = () => tacticalBattle(snapshot, {}, false, new BattlePlayback(), true).html;
+  expect(render()).toContain('data-guide-bind');
+  expect(render()).toContain('楔でゲージを削って止めよう');
+  const hero = snapshot.inventory.resourcesByOwner[snapshot.identity.protagonistId];
+  const sp = hero.sp;
+  hero.sp = 0;
+  expect(render()).not.toContain('data-guide-bind');
+  hero.sp = sp;
+  snapshot.progression.firstBreakSucceeded = true;
+  expect(render()).not.toContain('data-guide-bind');
+});
+
+test('first omen highlights the optional wedge until a successful break', async ({ page }) => {
+  test.setTimeout(90000);
+  await start(page, 42);
+  await first(page);
+  await commit(page, '[data-command="NRA_HERO_ATTACK"]');
+  const guide = page.locator('[data-guide-bind]');
+  await expect(guide).toBeEnabled();
+  await expect(page.locator('.nc-omen-hint')).toHaveText('楔でゲージを削って止めよう');
+  await expect(cmd(page, 'NRA_HERO_ATTACK')).toBeEnabled();
+  const enemy = (await saveState(page)).combat!.participants.find(p => p.role === 'ENEMY')!;
+  await commit(page, await battleCommandSelector(page, 'NRA_BIND', enemy.id));
+  await expect.poll(async () => (await saveState(page)).progression.firstBreakSucceeded).toBe(true);
+  await page.reload();
+  await expect(page.locator('[data-live-battle]')).toBeVisible();
+  await expect(guide).toHaveCount(0);
+  expect((await stored(page)).progression.firstBreakSucceeded).toBe(true);
 });

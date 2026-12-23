@@ -862,9 +862,8 @@ async function commit(operation?: Operation) {
         lastUpgradeReport = undefined;
       }
       else if (operation.kind === 'PREPARE_FIRST_UNDEAD') {
-        tab = 'tactics';
-        values.tacticUnit = operation.individualId;
-        notice = save.actors.undeadById[operation.individualId].name + 'を配備し、HPとSPを全回復しました。';
+        tab = 'explore';
+        notice = '作戦が解禁されました';
       }
       else if (operation.kind === 'SET_OPENING_TACTIC_PRESET') {
         notice = '使う作戦を切り替えました。';

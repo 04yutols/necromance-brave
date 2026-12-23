@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.67.0",
+  "latest": "NB-SUPPLY-CONTACT-1.68.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -1770,6 +1770,27 @@
           "ENC_NAMELESS_GRAVE_HILL_AREA_07_BOSS": 1918,
           "ENC_NG_DEPTH_4_ASH_PILGRIM": 2507
         }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.68.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.72.0",
+        "equipment": "NB-EQUIPMENT-1.61.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.67.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.71.0",
+        "equipment": "NB-EQUIPMENT-1.60.0"
+      },
+      "firstEncounter": {
+        "hpBps": 3800,
+        "attackBps": 5000,
+        "thresholdMaxHpBps": 4000,
+        "bindGaugeRatioBps": 10000
       }
     }
   ]

@@ -1,3 +1,4 @@
+import { NECROMANCE_EXECUTION_REGISTRY } from '@necromance/cardinal-engine';
 import { JOB_PILOT_BREAK_THRESHOLD_BPS, JOB_PILOT_RESONANCE_BPS } from './NecromanceJobPilot.js';
 import { funeralPressureBps } from '@necromance/cardinal-engine';
 import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalanceCandidateFor } from './NecromanceOpeningBalanceCandidate.js';
@@ -301,6 +302,9 @@ function advanceBossBreakGauge(
   intent.breakGauge = next;
   if (next >= threshold) {
     intent.broken = true;
+    if (NECROMANCE_EXECUTION_REGISTRY[s.rules.rulesetVersion]?.includes('FIRST_ENCOUNTER_BREAK')) {
+      s.progression.firstBreakSucceeded = true;
+    }
     ctrl.metrics.interrupts++;
     const weakPointCfg = breakWeakPointConfig(s, s.combat!);
     const weakPointOpened = Boolean(weakPointCfg && weakPointCfg.damageBonusBps > 0);
