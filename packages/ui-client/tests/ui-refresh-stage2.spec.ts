@@ -15,7 +15,7 @@ import {
   projectNecromanceResults,
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
-import { restoreRecord, start, state, tab } from './cycle-test-driver.js';
+import { dismissIntroIfPresent, restoreRecord, start, state, tab } from './cycle-test-driver.js';
 import { depthDoorLabel, departureRegions, observeMapUnlock } from '../src/necromance/OpeningTerrainMap.js';
 import { openingView } from '../src/necromance/OpeningView.js';
 
@@ -144,6 +144,7 @@ async function injectSave(page: Page, save: NecromanceSave) {
   await page.goto('/necromance-opening.html');
   await restoreRecord(page, { current: encodeNecromanceSave(save), generation: 1, backups: [], archives: [] });
   await page.reload();
+  await dismissIntroIfPresent(page);
   await expect(tab(page, 'home')).toBeVisible();
 }
 
@@ -257,8 +258,7 @@ test('home jobs tile shows the unlock condition and opens the current job at gat
   expect(openingView(legacy, 'home', {}, '').html).toContain('data-home-tile="jobs" data-facility-locked="true" disabled');
 
   await injectSave(page, save);
-  const introSkip = page.locator('[data-intro-skip]');
-  if (await introSkip.isVisible()) await introSkip.click();
+  await dismissIntroIfPresent(page);
   const tile = page.locator('.nc-s2-prep-grid [data-home-tile="jobs"]');
   await expect(tile).toBeDisabled();
   await expect(tile).toHaveClass(/is-locked/);

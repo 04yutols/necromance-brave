@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {battleCommandSelector, commit, finish, first, route, routeCommitSelector, openFacility, start, state as saveState} from './cycle-test-driver.js';
+import {battleCommandSelector, commit, dismissIntroIfPresent, finish, first, route, routeCommitSelector, openFacility, start, state as saveState} from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -129,6 +129,7 @@ test('three undead intent orders and form controls remain reachable at four port
 test('ordinary entry compares learned requirements and weapon values without writing or learning the form', async ({ page }) => {
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
+  await dismissIntroIfPresent(page);
   await expect(page.locator('nav [data-tab="home"]')).toBeVisible();
   const before = await stored(page);
   expect(before.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
