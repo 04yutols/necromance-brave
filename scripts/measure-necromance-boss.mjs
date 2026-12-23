@@ -597,7 +597,7 @@ export function standardStateFor(bossSpec, rulesetVersion) {
   const guard = equippable.has('NRA_BURIAL_GUARD') ? 'NRA_BURIAL_GUARD' : equippable.has('NRA_FOUNDRY_AEGIS') ? 'NRA_FOUNDRY_AEGIS' : 'NRA_HERO_GUARD';
   const bind = [...equippable].reverse().find(id => id.endsWith('_WEDGE')) ?? 'NRA_BIND';
   const loadout = ['NRA_HERO_BREAK', guard, bind].filter(id => equippable.has(id));
-  for (const id of ['NRA_ALL_JOBS_ORDER', 'NRA_SUCCESSOR_ORDER', 'NRA_EMPLOYER_ORDER', 'NRA_ARTISAN_ORDER', 'NRA_ALL_NAMES_ORDER', 'NRA_NAME_ORDER', 'NRA_HAUL_ORDER', 'NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
+  for (const id of ['NRA_GRAVEKEEPER_ORDER', 'NRA_FERRY_ORDER', 'NRA_HAMLET_ORDER', 'NRA_PILGRIM_ORDER', 'NRA_ALL_JOBS_ORDER', 'NRA_SUCCESSOR_ORDER', 'NRA_EMPLOYER_ORDER', 'NRA_ARTISAN_ORDER', 'NRA_ALL_NAMES_ORDER', 'NRA_NAME_ORDER', 'NRA_HAUL_ORDER', 'NRA_FUNERAL_ORDER', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER']) {
     if (equippable.has(id) && loadout.length < necromanceSkillSlotLimit(level)) loadout.push(id);
   }
   const linkPoints = Math.max(0, level - 5);

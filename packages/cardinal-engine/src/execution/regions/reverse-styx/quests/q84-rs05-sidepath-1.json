@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RS05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "崩れた堰",
+  "areaId": "REVERSE_STYX_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-REVERSE_STYX_AREA_05-1.0.0",
+  "recommendedLevel": 94,
+  "requires": {
+    "afterAreaClear": "REVERSE_STYX_AREA_04"
+  },
+  "entryFrom": "reverse_styx_area_05_stop_03",
+  "tileId": "reverse_styx_area_05_request",
+  "tile": {
+    "label": "岩の堰の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "reverse_styx_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "reverse_styx_area_05_request_cache",
+  "treasureTile": {
+    "label": "崩れた堰",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "reverse_styx_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "岩の堰の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "崩れた堰を回収した。"
+  },
+  "rewardXp": 564,
+  "brief": "崩れた堰を回収する。",
+  "objectiveText": "岩の堰の裏手で崩れた堰を回収する。",
+  "completionText": "崩れた堰を回収した。"
+}

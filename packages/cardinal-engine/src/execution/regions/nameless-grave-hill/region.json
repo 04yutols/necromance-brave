@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_NAMELESS_GRAVE_HILL",
+  "label": "名もなき墓守の丘",
+  "depth": 4,
+  "definitionVersion": "NB-REGION-NAMELESS_GRAVE_HILL-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_REVERSE_STYX"
+  },
+  "clearAreaId": "NAMELESS_GRAVE_HILL_AREA_07",
+  "levelBand": {
+    "entryLevel": 94,
+    "levelCap": 99
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "NAMELESS_GRAVE_HILL_AREA_01",
+      "label": "丘の麓",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 94,
+      "targetLevel": 95,
+      "xpBudget": 9400,
+      "equipmentMaxPlusBonus": 13
+    },
+    {
+      "areaId": "NAMELESS_GRAVE_HILL_AREA_02",
+      "label": "名なしの墓標群",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "NAMELESS_GRAVE_HILL_AREA_01",
+      "entryLevel": 95,
+      "targetLevel": 96,
+      "xpBudget": 9500,
+      "equipmentMaxPlusBonus": 13
+    },
+    {
+      "areaId": "NAMELESS_GRAVE_HILL_AREA_03",
+      "label": "土に還る場所",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "NAMELESS_GRAVE_HILL_AREA_02",
+      "entryLevel": 96,
+      "targetLevel": 97,
+      "xpBudget": 9600,
+      "equipmentMaxPlusBonus": 13
+    },
+    {
+      "areaId": "NAMELESS_GRAVE_HILL_AREA_04",
+      "label": "先達の墓",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "NAMELESS_GRAVE_HILL_AREA_03",
+      "entryLevel": 97,
+      "targetLevel": 98,
+      "xpBudget": 9700,
+      "equipmentMaxPlusBonus": 14
+    },
+    {
+      "areaId": "NAMELESS_GRAVE_HILL_AREA_05",
+      "label": "丘の岩場",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "NAMELESS_GRAVE_HILL_AREA_04",
+      "entryLevel": 98,
+      "targetLevel": 99,
+      "xpBudget": 9800,
+      "equipmentMaxPlusBonus": 14
+    },
+    {
+      "areaId": "NAMELESS_GRAVE_HILL_AREA_06",
+      "label": "丘の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "NAMELESS_GRAVE_HILL_AREA_05",
+      "entryLevel": 99,
+      "targetLevel": 99,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 14
+    },
+    {
+      "areaId": "NAMELESS_GRAVE_HILL_AREA_07",
+      "label": "墓守の丘の頂",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "NAMELESS_GRAVE_HILL_AREA_06",
+      "entryLevel": 99,
+      "targetLevel": 99,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 14
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "NAMELESS_GRAVE_HILL_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "NAMELESS_GRAVE_HILL_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "NAMELESS_GRAVE_HILL_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "NAMELESS_GRAVE_HILL_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "NAMELESS_GRAVE_HILL_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "NAMELESS_GRAVE_HILL_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "NAMELESS_GRAVE_HILL_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "NAMELESS_GRAVE_HILL_AREA_01",
+        "to": "NAMELESS_GRAVE_HILL_AREA_02"
+      },
+      {
+        "from": "NAMELESS_GRAVE_HILL_AREA_02",
+        "to": "NAMELESS_GRAVE_HILL_AREA_03"
+      },
+      {
+        "from": "NAMELESS_GRAVE_HILL_AREA_03",
+        "to": "NAMELESS_GRAVE_HILL_AREA_04"
+      },
+      {
+        "from": "NAMELESS_GRAVE_HILL_AREA_04",
+        "to": "NAMELESS_GRAVE_HILL_AREA_05"
+      },
+      {
+        "from": "NAMELESS_GRAVE_HILL_AREA_05",
+        "to": "NAMELESS_GRAVE_HILL_AREA_06"
+      },
+      {
+        "from": "NAMELESS_GRAVE_HILL_AREA_06",
+        "to": "NAMELESS_GRAVE_HILL_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "墓守の丘の頂の先に、灰の巡礼者が待っている。"
+}

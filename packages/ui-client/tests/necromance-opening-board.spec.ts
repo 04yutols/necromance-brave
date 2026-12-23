@@ -33,7 +33,7 @@ test('hex projection preserves each area node and quest connection', () => {
   const quests = getRegisteredRegionQuests(undefined, NECROMANCE_LATEST_EXECUTION_VERSION);
   const roads = getRegisteredRegions().flatMap(({ region, areasById }) =>
     Object.values(areasById).map(area => overlayQuestTilesOnAreaBoard(region, area, quests)));
-  expect([...capital, ...roads]).toHaveLength(84);
+  expect([...capital, ...roads]).toHaveLength(112);
   const terrainKeys = new Set<string>();
   for (const board of [...capital, ...roads]) {
     const boss = board.tiles.find(tile => tile.role === 'BOSS');

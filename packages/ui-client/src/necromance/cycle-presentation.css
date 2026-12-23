@@ -6654,7 +6654,30 @@
 #nb-opening [data-job-art="WEDGE"] span:last-child { background-image: url('./art/jobPilot/wedge-form.webp'); }
 #nb-opening [data-job-art="HEALER"] span:first-child { background-image: url('./art/jobPilot/healer-normal.webp'); }
 #nb-opening [data-job-art="HEALER"] span:last-child { background-image: url('./art/jobPilot/healer-form.webp'); }
+#nb-opening [data-job-art="RIFT_KNIGHT"] span:first-child { background-image: url('./art/jobPilot/rift-knight-normal.webp'); }
+#nb-opening [data-job-art="RIFT_KNIGHT"] span:last-child { background-image: url('./art/jobPilot/rift-knight-form.webp'); }
+#nb-opening [data-job-art="GHOST_GENERAL"] span:first-child { background-image: url('./art/jobPilot/ghost-general-normal.webp'); }
+#nb-opening [data-job-art="GHOST_GENERAL"] span:last-child { background-image: url('./art/jobPilot/ghost-general-form.webp'); }
+#nb-opening [data-job-art="TIME_WARDEN"] span:first-child { background-image: url('./art/jobPilot/time-warden-normal.webp'); }
+#nb-opening [data-job-art="TIME_WARDEN"] span:last-child { background-image: url('./art/jobPilot/time-warden-form.webp'); }
+#nb-opening [data-job-art="SANCTUARY"] span:first-child { background-image: url('./art/jobPilot/sanctuary-normal.webp'); }
+#nb-opening [data-job-art="SANCTUARY"] span:last-child { background-image: url('./art/jobPilot/sanctuary-form.webp'); }
+#nb-opening [data-job-art="OATH_HERO"] span:first-child { background-image: url('./art/jobPilot/oath-hero-normal.webp'); }
+#nb-opening [data-job-art="OATH_HERO"] span:last-child { background-image: url('./art/jobPilot/oath-hero-form.webp'); }
+#nb-opening [data-job-art="SOUL_MASTER"] span:first-child { background-image: url('./art/jobPilot/soul-master-normal.webp'); }
+#nb-opening [data-job-art="SOUL_MASTER"] span:last-child { background-image: url('./art/jobPilot/soul-master-form.webp'); }
 #nb-opening .nc-job-list { display: grid; gap: 6px; }
 #nb-opening .nc-job-list button { display: grid; gap: 3px; padding: 7px; min-height: 48px; }
 #nb-opening .nc-job-list small { font-size: .75rem; color: #c6d8ce; }
+#nb-opening .nc-job-locked-preview { opacity: .78; border-style: dashed; text-align: left; }
+#nb-opening .nc-job-preview-row { display: flex; align-items: center; gap: 10px; }
+#nb-opening .nc-job-preview-copy { display: grid; gap: 2px; }
+#nb-opening .nc-job-silhouette { display: inline-block; width: 42px; height: 42px; flex: 0 0 42px; background: center / contain no-repeat; filter: grayscale(1) brightness(.22) contrast(2.2); border: 1px solid rgba(241, 212, 155, .24); border-radius: 6px; }
+#nb-opening .nc-job-art-placeholder .nc-job-silhouette { width: min(38vw, 17dvh); height: auto; flex: none; aspect-ratio: 1; }
+#nb-opening [data-job-silhouette="RIFT_KNIGHT"] { background-image: url('./art/jobPilot/rift-knight-normal.webp'); }
+#nb-opening [data-job-silhouette="GHOST_GENERAL"] { background-image: url('./art/jobPilot/ghost-general-normal.webp'); }
+#nb-opening [data-job-silhouette="TIME_WARDEN"] { background-image: url('./art/jobPilot/time-warden-normal.webp'); }
+#nb-opening [data-job-silhouette="SANCTUARY"] { background-image: url('./art/jobPilot/sanctuary-normal.webp'); }
+#nb-opening [data-job-silhouette="OATH_HERO"] { background-image: url('./art/jobPilot/oath-hero-normal.webp'); }
+#nb-opening [data-job-silhouette="SOUL_MASTER"] { background-image: url('./art/jobPilot/soul-master-normal.webp'); }
 #nb-opening .nt-tabs [data-form-preparation] { display: block; font-size: 10px; white-space: nowrap; color: #ebcc9d; }

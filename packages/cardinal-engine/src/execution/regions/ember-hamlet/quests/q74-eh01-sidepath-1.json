@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_EH01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "落とした火種",
+  "areaId": "EMBER_HAMLET_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-EMBER_HAMLET_AREA_01-1.0.0",
+  "recommendedLevel": 85,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "ember_hamlet_area_01_stop_03",
+  "tileId": "ember_hamlet_area_01_request",
+  "tile": {
+    "label": "集落の門前の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ember_hamlet_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "ember_hamlet_area_01_request_cache",
+  "treasureTile": {
+    "label": "落とした火種",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ember_hamlet_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "集落の門前の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "落とした火種を回収した。"
+  },
+  "rewardXp": 510,
+  "brief": "落とした火種を回収する。",
+  "objectiveText": "集落の門前の裏手で落とした火種を回収する。",
+  "completionText": "落とした火種を回収した。"
+}

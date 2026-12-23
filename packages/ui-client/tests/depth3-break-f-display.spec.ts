@@ -320,12 +320,16 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
   });
 }
 
-test('job portraits load in normal and form order and third-tier jobs keep the placeholder', async ({ page }) => {
+test('job portraits load in normal and form order including third-tier jobs and gated tier-3 teaser silhouettes', async ({ page }) => {
   await page.goto('/necromance-opening.html');
   await page.waitForLoadState('networkidle');
   const jobs = createBreakFBattleSave(NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION).progression.jobs!;
+  const tier12Jobs = ['WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER'] as const;
+  const tier3Jobs = ['TIME_WARDEN', 'SANCTUARY', 'SOUL_MASTER', 'RIFT_KNIGHT', 'GHOST_GENERAL', 'OATH_HERO'] as const;
+
+  // Unlocked (gate 3): all 13 jobs (1st/2nd/3rd tier) render full normal and demon-form 480x480 portraits.
   jobs.gate = 3;
-  for (const current of ['WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER'] as const) {
+  for (const current of [...tier12Jobs, ...tier3Jobs] as const) {
     await page.locator('#nb-opening').evaluate((root, html) => {
       root.innerHTML = html;
     }, jobProgressionView({ ...jobs, current }, true));
@@ -342,10 +346,29 @@ test('job portraits load in normal and form order and third-tier jobs keep the p
       expect(image).toEqual({ src: expect.stringContaining(`/${slug}-${state}`), width: 480, height: 480 });
     }
   }
-  for (const current of ['TIME_WARDEN', 'SANCTUARY', 'SOUL_MASTER', 'RIFT_KNIGHT', 'GHOST_GENERAL', 'OATH_HERO'] as const) {
-    const html = jobProgressionView({ ...jobs, current }, true);
-    expect(html).toContain('立ち絵は準備中です（仮表示）');
-    expect(html).not.toContain('data-job-art');
+
+  // Gate 2 before Region 4 Area 04 return: no third-tier preview tiles shown.
+  const gate2NoPreview = jobProgressionView({ ...jobs, gate: 2, current: 'BREAKER_KNIGHT' }, true);
+  expect(gate2NoPreview).not.toContain('data-job-tier3-preview');
+
+  // Gate 2 after Region 4 Area 04 return (tier3Preview: true): 6 locked teaser tiles with real silhouette images.
+  await page.locator('#nb-opening').evaluate((root, html) => {
+    root.innerHTML = html;
+  }, jobProgressionView({ ...jobs, gate: 2, current: 'BREAKER_KNIGHT' }, true, { tier3Preview: true }));
+  await expect(page.locator('[data-job-tier3-preview]')).toHaveCount(1);
+  await expect(page.locator('[data-job-locked-tier="3"]')).toHaveCount(6);
+  for (const id of tier3Jobs) {
+    const tile = page.locator(`[data-job-preview="${id}"]`);
+    await expect(tile).toBeDisabled();
+    await expect(tile).toContainText('深度5で解放');
+    const slug = id.toLowerCase().replace('_', '-');
+    const silImage = await page.locator(`[data-job-silhouette="${id}"]`).evaluate(async el => {
+      const img = new Image();
+      img.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+      await img.decode();
+      return { src: img.src, width: img.naturalWidth, height: img.naturalHeight };
+    });
+    expect(silImage).toEqual({ src: expect.stringContaining(`/${slug}-normal`), width: 480, height: 480 });
   }
 });
 

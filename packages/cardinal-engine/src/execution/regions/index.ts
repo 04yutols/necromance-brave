@@ -1,3 +1,59 @@
+import regionCli_nameless_grave_hill_0 from './nameless-grave-hill/region.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_1 from './nameless-grave-hill/areas/01.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_2 from './nameless-grave-hill/areas/02.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_3 from './nameless-grave-hill/areas/03.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_4 from './nameless-grave-hill/areas/04.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_5 from './nameless-grave-hill/areas/05.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_6 from './nameless-grave-hill/areas/06.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_7 from './nameless-grave-hill/areas/07.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_8 from './nameless-grave-hill/quests/q86-ng01-sidepath-1.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_9 from './nameless-grave-hill/quests/q87-ng02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_10 from './nameless-grave-hill/quests/q88-ng03-sidepath-1.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_11 from './nameless-grave-hill/quests/q89-ng04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_12 from './nameless-grave-hill/quests/q90-ng05-sidepath-1.json' with { type: 'json' };
+import regionCli_nameless_grave_hill_13 from './nameless-grave-hill/quests/q91-ng06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_reverse_styx_0 from './reverse-styx/region.json' with { type: 'json' };
+import regionCli_reverse_styx_1 from './reverse-styx/areas/01.json' with { type: 'json' };
+import regionCli_reverse_styx_2 from './reverse-styx/areas/02.json' with { type: 'json' };
+import regionCli_reverse_styx_3 from './reverse-styx/areas/03.json' with { type: 'json' };
+import regionCli_reverse_styx_4 from './reverse-styx/areas/04.json' with { type: 'json' };
+import regionCli_reverse_styx_5 from './reverse-styx/areas/05.json' with { type: 'json' };
+import regionCli_reverse_styx_6 from './reverse-styx/areas/06.json' with { type: 'json' };
+import regionCli_reverse_styx_7 from './reverse-styx/areas/07.json' with { type: 'json' };
+import regionCli_reverse_styx_8 from './reverse-styx/quests/q80-rs01-sidepath-1.json' with { type: 'json' };
+import regionCli_reverse_styx_9 from './reverse-styx/quests/q81-rs02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_reverse_styx_10 from './reverse-styx/quests/q82-rs03-sidepath-1.json' with { type: 'json' };
+import regionCli_reverse_styx_11 from './reverse-styx/quests/q83-rs04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_reverse_styx_12 from './reverse-styx/quests/q84-rs05-sidepath-1.json' with { type: 'json' };
+import regionCli_reverse_styx_13 from './reverse-styx/quests/q85-rs06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ember_hamlet_0 from './ember-hamlet/region.json' with { type: 'json' };
+import regionCli_ember_hamlet_1 from './ember-hamlet/areas/01.json' with { type: 'json' };
+import regionCli_ember_hamlet_2 from './ember-hamlet/areas/02.json' with { type: 'json' };
+import regionCli_ember_hamlet_3 from './ember-hamlet/areas/03.json' with { type: 'json' };
+import regionCli_ember_hamlet_4 from './ember-hamlet/areas/04.json' with { type: 'json' };
+import regionCli_ember_hamlet_5 from './ember-hamlet/areas/05.json' with { type: 'json' };
+import regionCli_ember_hamlet_6 from './ember-hamlet/areas/06.json' with { type: 'json' };
+import regionCli_ember_hamlet_7 from './ember-hamlet/areas/07.json' with { type: 'json' };
+import regionCli_ember_hamlet_8 from './ember-hamlet/quests/q74-eh01-sidepath-1.json' with { type: 'json' };
+import regionCli_ember_hamlet_9 from './ember-hamlet/quests/q75-eh02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ember_hamlet_10 from './ember-hamlet/quests/q76-eh03-sidepath-1.json' with { type: 'json' };
+import regionCli_ember_hamlet_11 from './ember-hamlet/quests/q77-eh04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ember_hamlet_12 from './ember-hamlet/quests/q78-eh05-sidepath-1.json' with { type: 'json' };
+import regionCli_ember_hamlet_13 from './ember-hamlet/quests/q79-eh06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_0 from './ash-pilgrim-road/region.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_1 from './ash-pilgrim-road/areas/01.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_2 from './ash-pilgrim-road/areas/02.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_3 from './ash-pilgrim-road/areas/03.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_4 from './ash-pilgrim-road/areas/04.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_5 from './ash-pilgrim-road/areas/05.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_6 from './ash-pilgrim-road/areas/06.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_7 from './ash-pilgrim-road/areas/07.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_8 from './ash-pilgrim-road/quests/q68-ap01-sidepath-1.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_9 from './ash-pilgrim-road/quests/q69-ap02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_10 from './ash-pilgrim-road/quests/q70-ap03-sidepath-1.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_11 from './ash-pilgrim-road/quests/q71-ap04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_12 from './ash-pilgrim-road/quests/q72-ap05-sidepath-1.json' with { type: 'json' };
+import regionCli_ash_pilgrim_road_13 from './ash-pilgrim-road/quests/q73-ap06-elite-hunt-1.json' with { type: 'json' };
 import regionCli_demon_altar_0 from './demon-altar/region.json' with { type: 'json' };
 import regionCli_demon_altar_1 from './demon-altar/areas/01.json' with { type: 'json' };
 import regionCli_demon_altar_2 from './demon-altar/areas/02.json' with { type: 'json' };
@@ -896,6 +952,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_nameless_grave_hill_0.regionId]: buildRegisteredRegionEntry(regionCli_nameless_grave_hill_0, [regionCli_nameless_grave_hill_1, regionCli_nameless_grave_hill_2, regionCli_nameless_grave_hill_3, regionCli_nameless_grave_hill_4, regionCli_nameless_grave_hill_5, regionCli_nameless_grave_hill_6, regionCli_nameless_grave_hill_7], [regionCli_nameless_grave_hill_8, regionCli_nameless_grave_hill_9, regionCli_nameless_grave_hill_10, regionCli_nameless_grave_hill_11, regionCli_nameless_grave_hill_12, regionCli_nameless_grave_hill_13]),
+  [regionCli_reverse_styx_0.regionId]: buildRegisteredRegionEntry(regionCli_reverse_styx_0, [regionCli_reverse_styx_1, regionCli_reverse_styx_2, regionCli_reverse_styx_3, regionCli_reverse_styx_4, regionCli_reverse_styx_5, regionCli_reverse_styx_6, regionCli_reverse_styx_7], [regionCli_reverse_styx_8, regionCli_reverse_styx_9, regionCli_reverse_styx_10, regionCli_reverse_styx_11, regionCli_reverse_styx_12, regionCli_reverse_styx_13]),
+  [regionCli_ember_hamlet_0.regionId]: buildRegisteredRegionEntry(regionCli_ember_hamlet_0, [regionCli_ember_hamlet_1, regionCli_ember_hamlet_2, regionCli_ember_hamlet_3, regionCli_ember_hamlet_4, regionCli_ember_hamlet_5, regionCli_ember_hamlet_6, regionCli_ember_hamlet_7], [regionCli_ember_hamlet_8, regionCli_ember_hamlet_9, regionCli_ember_hamlet_10, regionCli_ember_hamlet_11, regionCli_ember_hamlet_12, regionCli_ember_hamlet_13]),
+  [regionCli_ash_pilgrim_road_0.regionId]: buildRegisteredRegionEntry(regionCli_ash_pilgrim_road_0, [regionCli_ash_pilgrim_road_1, regionCli_ash_pilgrim_road_2, regionCli_ash_pilgrim_road_3, regionCli_ash_pilgrim_road_4, regionCli_ash_pilgrim_road_5, regionCli_ash_pilgrim_road_6, regionCli_ash_pilgrim_road_7], [regionCli_ash_pilgrim_road_8, regionCli_ash_pilgrim_road_9, regionCli_ash_pilgrim_road_10, regionCli_ash_pilgrim_road_11, regionCli_ash_pilgrim_road_12, regionCli_ash_pilgrim_road_13]),
   [regionCli_demon_altar_0.regionId]: buildRegisteredRegionEntry(regionCli_demon_altar_0, [regionCli_demon_altar_1, regionCli_demon_altar_2, regionCli_demon_altar_3, regionCli_demon_altar_4, regionCli_demon_altar_5, regionCli_demon_altar_6, regionCli_demon_altar_7], [regionCli_demon_altar_8, regionCli_demon_altar_9, regionCli_demon_altar_10, regionCli_demon_altar_11, regionCli_demon_altar_12, regionCli_demon_altar_13]),
   [regionCli_trial_corridor_0.regionId]: buildRegisteredRegionEntry(regionCli_trial_corridor_0, [regionCli_trial_corridor_1, regionCli_trial_corridor_2, regionCli_trial_corridor_3, regionCli_trial_corridor_4, regionCli_trial_corridor_5, regionCli_trial_corridor_6, regionCli_trial_corridor_7], [regionCli_trial_corridor_8, regionCli_trial_corridor_9, regionCli_trial_corridor_10, regionCli_trial_corridor_11, regionCli_trial_corridor_12, regionCli_trial_corridor_13]),
   [regionCli_mercenary_lodge_0.regionId]: buildRegisteredRegionEntry(regionCli_mercenary_lodge_0, [regionCli_mercenary_lodge_1, regionCli_mercenary_lodge_2, regionCli_mercenary_lodge_3, regionCli_mercenary_lodge_4, regionCli_mercenary_lodge_5, regionCli_mercenary_lodge_6, regionCli_mercenary_lodge_7], [regionCli_mercenary_lodge_8, regionCli_mercenary_lodge_9, regionCli_mercenary_lodge_10, regionCli_mercenary_lodge_11, regionCli_mercenary_lodge_12, regionCli_mercenary_lodge_13]),

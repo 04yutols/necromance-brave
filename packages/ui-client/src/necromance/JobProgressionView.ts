@@ -1,13 +1,23 @@
 import {
   canChangeNecromanceJob, jobInheritedBps, jobCurrentBps, jobThresholds, jobNextInherited, jobStars,
-  necromanceJobIds, necromanceJobs, necromanceJobStatLabels, type JobProgression,
+  necromanceJobIds, necromanceJobs, necromanceJobStatLabels, type JobProgression, type NecromanceJobId,
 } from '@necromance/core-runtime';
+import { DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS } from './art/depth4PlaceholderCatalog.js';
 
 const jobsWithPortraits = new Set<JobProgression['current']>([
   'WARRIOR', 'MAGE', 'WARDEN', 'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER',
+  'RIFT_KNIGHT', 'GHOST_GENERAL', 'TIME_WARDEN', 'SANCTUARY', 'OATH_HERO', 'SOUL_MASTER',
 ]);
 
-export function jobProgressionView(jobs: JobProgression, canSwitch: boolean): string {
+export const tier3PreviewJobIds: readonly NecromanceJobId[] = [
+  'RIFT_KNIGHT', 'GHOST_GENERAL', 'TIME_WARDEN', 'SANCTUARY', 'OATH_HERO', 'SOUL_MASTER',
+];
+
+export function jobProgressionView(
+  jobs: JobProgression,
+  canSwitch: boolean,
+  options?: { readonly tier3Preview?: boolean },
+): string {
   const current = necromanceJobs[jobs.current];
   if (jobs.gate === 1) return '';
   const inherited = Object.entries(jobInheritedBps(jobs)).map(([stat, bps]) =>
@@ -18,9 +28,20 @@ export function jobProgressionView(jobs: JobProgression, canSwitch: boolean): st
   const currentText = `熟練 ★${stars} ・ ${jobs.points[jobs.current] ?? 0}${target ? ' / ' + target : ''} pt`;
   const bonusText = (id: typeof jobs.current) => Object.entries(jobCurrentBps({ ...jobs, current: id }))
     .map(([stat, bps]) => `${necromanceJobStatLabels[stat as keyof typeof necromanceJobStatLabels]} +${bps / 100}%`).join('　');
+  const tier3ArtMeta = DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS[jobs.current];
   const portraits = jobsWithPortraits.has(jobs.current)
     ? `<div class="nc-job-art" data-job-art="${jobs.current}"><span role="img" aria-label="通常"></span><span role="img" aria-label="魔神化"></span></div>`
-    : '<p>立ち絵は準備中です（仮表示）</p>';
+    : tier3ArtMeta
+      ? `<div class="nc-job-art nc-job-art-placeholder" data-job-art="${jobs.current}" data-portrait-placeholder="${tier3ArtMeta.normalAssetKey}"><span class="nc-job-silhouette" data-job-silhouette="${jobs.current}" role="img" aria-label="通常（シルエット仮表示）"></span><span class="nc-job-silhouette" data-job-silhouette="${jobs.current}" role="img" aria-label="魔神化（シルエット仮表示）"></span></div>`
+      : '<p>立ち絵は準備中です（仮表示）</p>';
+  const tier3PreviewHtml = jobs.gate === 2 && options?.tier3Preview
+    ? `<h3>3次職（予告）</h3><div class="nc-job-list nc-job-tier3-preview" data-job-tier3-preview>${tier3PreviewJobIds.map(id => {
+        const job = necromanceJobs[id];
+        const prereq = job.prerequisites?.map(([parent, stars]) => `${necromanceJobs[parent].label}★${stars}`).join(' ＋ ');
+        const artKey = DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS[id]?.normalAssetKey ?? `tier3:portrait:${id}:normal`;
+        return `<button type="button" class="nc-s2-btn-secondary nc-job-locked-preview" data-job-preview="${id}" data-job-locked-tier="3" data-portrait-placeholder="${artKey}" disabled aria-description="深度5で解放"><span class="nc-job-preview-row"><span class="nc-job-silhouette" data-job-silhouette="${id}" aria-hidden="true"></span><span class="nc-job-preview-copy"><strong>3次　${job.label}</strong><small>深度5で解放${prereq ? `　前提：${prereq}` : ''}</small></span></span></button>`;
+      }).join('')}</div>`
+    : '';
   return `<section class="nc-s2-card" aria-label="職業と熟練" data-job-progress>
     ${portraits}
     <h2>現職　${current.label} <small>${current.tier}次職</small></h2>
@@ -34,5 +55,6 @@ export function jobProgressionView(jobs: JobProgression, canSwitch: boolean): st
       const needed = !available && job.prerequisites?.map(([parent, stars]) => `${necromanceJobs[parent].label}★${stars}`).join(' ＋ ');
       return `<button type="button" class="nc-s2-btn-secondary" data-job-change="${id}" ${!canSwitch || !available || jobs.current === id ? 'disabled' : ''}><span>${job.tier}次　${job.label}${jobs.current === id ? '（現在）' : needed ? `（${needed}）` : 'に転職'}</span><small>★${jobStars(jobs, id)}　${bonusText(id)}</small></button>`;
     }).join('')}</div>
+    ${tier3PreviewHtml}
   </section>`;
 }

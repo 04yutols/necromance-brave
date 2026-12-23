@@ -42,7 +42,7 @@ test('equipment names follow icon kind and rarity while preserving saved names',
     ['HEAD', 'BASTION', '番所の兜', '鐘鳴りの兜', '深淵を覗く墓守兜'],
     ['BODY', 'BASTION', '兵舎の鎧', '鎖縛の鎧', '死者の魂を纏う墓守鎧'],
     ['ARM', 'BASTION', '水門の籠手', '魂結びの籠手', '影を掴む墓守籠手'],
-    ['ACCESSORY', 'BASTION', '凱旋路の脛当て', '亡霊狩りの脛当て', '深淵を踏む墓守脛当て'],
+    ['ACCESSORY', 'BASTION', '凱旋路の護符', '亡霊狩りの護符', '深淵を守る墓守護符'],
     ['WEAPON', 'HEXBINDER', '鐘鳴りの杖', '魂結びの杖', '死者の灯を喰らう墓灯杖'],
   ] as const;
   for (const [slot, archetype, rare, epic, unique] of cases) {
@@ -85,7 +85,7 @@ test('equipment names follow icon kind and rarity while preserving saved names',
     id: 'T_ACC_UNIQUE', slot: 'ACCESSORY', archetype: 'ASSASSIN', rarity: 'FLOOR_UNIQUE', depth: 1, plusLevel: 0,
     rulesetVersion: NECROMANCE_EQUIPMENT_STAGE2_VERSION,
   });
-  expect(equipmentNameWithType(accUnique)).toBe('深淵を踏む墓守脛当て（会心・装飾品）');
+  expect(equipmentNameWithType(accUnique)).toBe('深淵を守る墓守護符（会心・装飾品）');
 });
 
 const FORBIDDEN_PATTERN = /前衛|後衛|連携効果|霊力|再使用|18\/40|1,280 G|灯油|崩落王道|王都大門前|所持品\s+\d+\s*\/\s*\d+\s*枠/;
@@ -765,7 +765,7 @@ test('proper equipment names render without clipping at 390x844 and 320x568 incl
     await expect(page.locator('.nc-s3-preview-name')).toHaveText('死者の灯を喰らう墓灯杖');
     await expect(page.locator('.nc-s3-preview-sub')).toContainText('破呪');
     await expect(page.locator('[data-s3-screen="gear"]')).toContainText('死者の魂を纏う墓守鎧');
-    await expect(page.locator('[data-s3-screen="gear"]')).toContainText('深淵を踏む墓守脛当て');
+    await expect(page.locator('[data-s3-screen="gear"]')).toContainText('深淵を守る墓守護符');
     await assertCleanLayout(page, `equip-names-gear-${w}`);
     await assertNoTextClipping('.nc-s3-slot-name, .nc-s3-preview-name', `gear-${w}`);
     await saveShot(page, `gear-overview-${w}.png`, shotDir);

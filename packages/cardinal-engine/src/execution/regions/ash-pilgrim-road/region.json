@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_ASH_PILGRIM_ROAD",
+  "label": "灰かぶりの巡礼路",
+  "depth": 4,
+  "definitionVersion": "NB-REGION-ASH_PILGRIM_ROAD-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_DEMON_ALTAR"
+  },
+  "clearAreaId": "ASH_PILGRIM_ROAD_AREA_07",
+  "levelBand": {
+    "entryLevel": 78,
+    "levelCap": 84
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "ASH_PILGRIM_ROAD_AREA_01",
+      "label": "灰の門前",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 78,
+      "targetLevel": 79,
+      "xpBudget": 7800,
+      "equipmentMaxPlusBonus": 10
+    },
+    {
+      "areaId": "ASH_PILGRIM_ROAD_AREA_02",
+      "label": "燻る石畳",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "ASH_PILGRIM_ROAD_AREA_01",
+      "entryLevel": 79,
+      "targetLevel": 80,
+      "xpBudget": 7900,
+      "equipmentMaxPlusBonus": 10
+    },
+    {
+      "areaId": "ASH_PILGRIM_ROAD_AREA_03",
+      "label": "灰溜まり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "ASH_PILGRIM_ROAD_AREA_02",
+      "entryLevel": 80,
+      "targetLevel": 81,
+      "xpBudget": 8000,
+      "equipmentMaxPlusBonus": 10
+    },
+    {
+      "areaId": "ASH_PILGRIM_ROAD_AREA_04",
+      "label": "巡礼者の休み場",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "ASH_PILGRIM_ROAD_AREA_03",
+      "entryLevel": 81,
+      "targetLevel": 82,
+      "xpBudget": 8100,
+      "equipmentMaxPlusBonus": 11
+    },
+    {
+      "areaId": "ASH_PILGRIM_ROAD_AREA_05",
+      "label": "灰の関",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "ASH_PILGRIM_ROAD_AREA_04",
+      "entryLevel": 82,
+      "targetLevel": 83,
+      "xpBudget": 8200,
+      "equipmentMaxPlusBonus": 11
+    },
+    {
+      "areaId": "ASH_PILGRIM_ROAD_AREA_06",
+      "label": "灰の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "ASH_PILGRIM_ROAD_AREA_05",
+      "entryLevel": 83,
+      "targetLevel": 84,
+      "xpBudget": 8300,
+      "equipmentMaxPlusBonus": 11
+    },
+    {
+      "areaId": "ASH_PILGRIM_ROAD_AREA_07",
+      "label": "巡礼路の果て",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "ASH_PILGRIM_ROAD_AREA_06",
+      "entryLevel": 84,
+      "targetLevel": 84,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 11
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "ASH_PILGRIM_ROAD_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "ASH_PILGRIM_ROAD_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ASH_PILGRIM_ROAD_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "ASH_PILGRIM_ROAD_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "ASH_PILGRIM_ROAD_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "ASH_PILGRIM_ROAD_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "ASH_PILGRIM_ROAD_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "ASH_PILGRIM_ROAD_AREA_01",
+        "to": "ASH_PILGRIM_ROAD_AREA_02"
+      },
+      {
+        "from": "ASH_PILGRIM_ROAD_AREA_02",
+        "to": "ASH_PILGRIM_ROAD_AREA_03"
+      },
+      {
+        "from": "ASH_PILGRIM_ROAD_AREA_03",
+        "to": "ASH_PILGRIM_ROAD_AREA_04"
+      },
+      {
+        "from": "ASH_PILGRIM_ROAD_AREA_04",
+        "to": "ASH_PILGRIM_ROAD_AREA_05"
+      },
+      {
+        "from": "ASH_PILGRIM_ROAD_AREA_05",
+        "to": "ASH_PILGRIM_ROAD_AREA_06"
+      },
+      {
+        "from": "ASH_PILGRIM_ROAD_AREA_06",
+        "to": "ASH_PILGRIM_ROAD_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "巡礼路を抜けると、残り火の煙が立ち昇る集落が見えた。"
+}

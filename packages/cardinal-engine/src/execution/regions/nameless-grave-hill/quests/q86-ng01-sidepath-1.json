@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_NG01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "欠けた墓標",
+  "areaId": "NAMELESS_GRAVE_HILL_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-NAMELESS_GRAVE_HILL_AREA_01-1.0.0",
+  "recommendedLevel": 95,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "nameless_grave_hill_area_01_stop_03",
+  "tileId": "nameless_grave_hill_area_01_request",
+  "tile": {
+    "label": "丘の麓の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "nameless_grave_hill_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "nameless_grave_hill_area_01_request_cache",
+  "treasureTile": {
+    "label": "欠けた墓標",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "nameless_grave_hill_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "丘の麓の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "欠けた墓標を回収した。"
+  },
+  "rewardXp": 570,
+  "brief": "欠けた墓標を回収する。",
+  "objectiveText": "丘の麓の裏手で欠けた墓標を回収する。",
+  "completionText": "欠けた墓標を回収した。"
+}

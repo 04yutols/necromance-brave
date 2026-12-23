@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_NG03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "還らない土",
+  "areaId": "NAMELESS_GRAVE_HILL_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-NAMELESS_GRAVE_HILL_AREA_03-1.0.0",
+  "recommendedLevel": 97,
+  "requires": {
+    "afterAreaClear": "NAMELESS_GRAVE_HILL_AREA_02"
+  },
+  "entryFrom": "nameless_grave_hill_area_03_stop_03",
+  "tileId": "nameless_grave_hill_area_03_request",
+  "tile": {
+    "label": "土に還る場所の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "nameless_grave_hill_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "nameless_grave_hill_area_03_request_cache",
+  "treasureTile": {
+    "label": "還らない土",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "nameless_grave_hill_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "土に還る場所の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "還らない土を回収した。"
+  },
+  "rewardXp": 582,
+  "brief": "還らない土を回収する。",
+  "objectiveText": "土に還る場所の裏手で還らない土を回収する。",
+  "completionText": "還らない土を回収した。"
+}

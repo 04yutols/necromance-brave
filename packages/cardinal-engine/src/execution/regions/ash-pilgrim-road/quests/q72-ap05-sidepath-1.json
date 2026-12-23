@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_AP05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "欠けた関札",
+  "areaId": "ASH_PILGRIM_ROAD_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-ASH_PILGRIM_ROAD_AREA_05-1.0.0",
+  "recommendedLevel": 83,
+  "requires": {
+    "afterAreaClear": "ASH_PILGRIM_ROAD_AREA_04"
+  },
+  "entryFrom": "ash_pilgrim_road_area_05_stop_03",
+  "tileId": "ash_pilgrim_road_area_05_request",
+  "tile": {
+    "label": "灰の関の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ash_pilgrim_road_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "ash_pilgrim_road_area_05_request_cache",
+  "treasureTile": {
+    "label": "欠けた関札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ash_pilgrim_road_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "灰の関の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "欠けた関札を回収した。"
+  },
+  "rewardXp": 498,
+  "brief": "欠けた関札を回収する。",
+  "objectiveText": "灰の関の裏手で欠けた関札を回収する。",
+  "completionText": "欠けた関札を回収した。"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_EH03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "湿った薪",
+  "areaId": "EMBER_HAMLET_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-EMBER_HAMLET_AREA_03-1.0.0",
+  "recommendedLevel": 87,
+  "requires": {
+    "afterAreaClear": "EMBER_HAMLET_AREA_02"
+  },
+  "entryFrom": "ember_hamlet_area_03_stop_03",
+  "tileId": "ember_hamlet_area_03_request",
+  "tile": {
+    "label": "煤の蔵の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ember_hamlet_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "ember_hamlet_area_03_request_cache",
+  "treasureTile": {
+    "label": "湿った薪",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ember_hamlet_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "煤の蔵の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "湿った薪を回収した。"
+  },
+  "rewardXp": 522,
+  "brief": "湿った薪を回収する。",
+  "objectiveText": "煤の蔵の裏手で湿った薪を回収する。",
+  "completionText": "湿った薪を回収した。"
+}

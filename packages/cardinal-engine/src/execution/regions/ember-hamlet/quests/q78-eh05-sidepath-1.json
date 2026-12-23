@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_EH05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "崩れた薪山",
+  "areaId": "EMBER_HAMLET_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-EMBER_HAMLET_AREA_05-1.0.0",
+  "recommendedLevel": 89,
+  "requires": {
+    "afterAreaClear": "EMBER_HAMLET_AREA_04"
+  },
+  "entryFrom": "ember_hamlet_area_05_stop_03",
+  "tileId": "ember_hamlet_area_05_request",
+  "tile": {
+    "label": "薪の山の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ember_hamlet_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "ember_hamlet_area_05_request_cache",
+  "treasureTile": {
+    "label": "崩れた薪山",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ember_hamlet_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "薪の山の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "崩れた薪山を回収した。"
+  },
+  "rewardXp": 534,
+  "brief": "崩れた薪山を回収する。",
+  "objectiveText": "薪の山の裏手で崩れた薪山を回収する。",
+  "completionText": "崩れた薪山を回収した。"
+}

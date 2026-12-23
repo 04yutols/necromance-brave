@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_NG05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "崩れた岩場",
+  "areaId": "NAMELESS_GRAVE_HILL_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-NAMELESS_GRAVE_HILL_AREA_05-1.0.0",
+  "recommendedLevel": 99,
+  "requires": {
+    "afterAreaClear": "NAMELESS_GRAVE_HILL_AREA_04"
+  },
+  "entryFrom": "nameless_grave_hill_area_05_stop_03",
+  "tileId": "nameless_grave_hill_area_05_request",
+  "tile": {
+    "label": "丘の岩場の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "nameless_grave_hill_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "nameless_grave_hill_area_05_request_cache",
+  "treasureTile": {
+    "label": "崩れた岩場",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "nameless_grave_hill_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "丘の岩場の裏手に包みがある。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "崩れた岩場を回収した。"
+  },
+  "rewardXp": 594,
+  "brief": "崩れた岩場を回収する。",
+  "objectiveText": "丘の岩場の裏手で崩れた岩場を回収する。",
+  "completionText": "崩れた岩場を回収した。"
+}

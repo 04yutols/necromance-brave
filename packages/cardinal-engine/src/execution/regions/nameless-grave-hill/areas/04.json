@@ -1,0 +1,466 @@
+{
+  "areaId": "NAMELESS_GRAVE_HILL_AREA_04",
+  "label": "先達の墓",
+  "depth": 4,
+  "boardVersion": "NB-AREA-BOARD-NAMELESS_GRAVE_HILL_AREA_04-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "nameless_grave_hill_area_04_entry",
+  "exitTileId": "nameless_grave_hill_area_04_exit",
+  "bossTileId": "nameless_grave_hill_area_04_boss",
+  "tiles": [
+    {
+      "id": "nameless_grave_hill_area_04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_04_stop_01"
+      ]
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_01",
+      "label": "墓標の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_04_stop_02",
+        "nameless_grave_hill_area_04_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_02",
+      "label": "墓標の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "nameless_grave_hill_area_04_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "先達の墓に、名なしの気配が満ちている。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_03",
+      "label": "墓標の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "nameless_grave_hill_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_04",
+      "label": "墓標を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "nameless_grave_hill_area_04_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG04_ARMOR"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_05",
+      "label": "墓標の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "nameless_grave_hill_area_04_stop_06",
+        "nameless_grave_hill_area_04_stop_10",
+        "nameless_grave_hill_area_04_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
+      },
+      "grantsClue": "DA04_BALLISTA_MARK"
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_06",
+      "label": "墓標を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "nameless_grave_hill_area_04_stop_07",
+        "nameless_grave_hill_area_04_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG04_SKELETON"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_07",
+      "label": "墓標の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "nameless_grave_hill_area_04_stop_08"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_08",
+      "label": "墓標の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "nameless_grave_hill_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_09",
+      "label": "墓標の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "nameless_grave_hill_area_04_stop_14"
+      ],
+      "grantsClue": "DA04_CATAPULT_PLATE",
+      "event": {
+        "kind": "RECORD",
+        "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_10",
+      "label": "墓標を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "nameless_grave_hill_area_04_stop_12",
+        "nameless_grave_hill_area_04_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG04_SHELL"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_11",
+      "label": "墓標の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "nameless_grave_hill_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_12",
+      "label": "墓標の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "nameless_grave_hill_area_04_stop_13",
+        "nameless_grave_hill_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_13",
+      "label": "墓標を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "nameless_grave_hill_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NG04_ARMOR"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_stop_14",
+      "label": "墓標の路地",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_04_boss",
+        "nameless_grave_hill_area_04_exit"
+      ],
+      "grantsClue": "DA04_SAPPER_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_boss",
+      "label": "名を残さなかった亡霊",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "nameless_grave_hill_area_04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS"
+      }
+    },
+    {
+      "id": "nameless_grave_hill_area_04_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_NG04_ARMOR",
+      "label": "墓標を守る鎧",
+      "level": 97,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NG04_SKELETON",
+      "label": "墓標を守る骸骨",
+      "level": 97,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NG04_SHELL",
+      "label": "墓標を守る甲殻",
+      "level": 97,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS",
+      "label": "名を残さなかった亡霊",
+      "level": 98,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "名なしの一撃",
+        "hpBps": 704000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS",
+    "name": "名を残さなかった亡霊",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "名なしの一撃"
+    }
+  },
+  "texts": {
+    "description": "先達の墓に、名なしの気配が満ちている。",
+    "bossCleared": "名を残さなかった亡霊が退いた。碑には「この先に、まだ継がれぬ上位の職がある」と刻まれている。",
+    "tileEvents": {
+      "nameless_grave_hill_area_04_stop_01": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。",
+      "nameless_grave_hill_area_04_stop_02": "先達の墓に、名なしの気配が満ちている。",
+      "nameless_grave_hill_area_04_stop_03": "包みから物資を回収した。",
+      "nameless_grave_hill_area_04_stop_05": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。",
+      "nameless_grave_hill_area_04_stop_07": "包みから物資を回収した。",
+      "nameless_grave_hill_area_04_stop_08": "物陰で傷を手当てした。",
+      "nameless_grave_hill_area_04_stop_09": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。",
+      "nameless_grave_hill_area_04_stop_11": "包みから物資を回収した。",
+      "nameless_grave_hill_area_04_stop_12": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。",
+      "nameless_grave_hill_area_04_stop_14": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
+    }
+  },
+  "growth": {
+    "routeId": "P4_NAMELESS_GRAVE_HILL_AREA_04",
+    "rewards": {
+      "ENC_NG04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 881,
+        "repeat": 881
+      },
+      "ENC_NG04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 881,
+        "repeat": 881
+      },
+      "ENC_NG04_SHELL": {
+        "kind": "ROUTE",
+        "first": 881,
+        "repeat": 881
+      },
+      "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS": {
+        "kind": "BOSS",
+        "first": 1771,
+        "repeat": 881
+      }
+    },
+    "runs": [
+      [
+        "ENC_NG04_ARMOR"
+      ],
+      [
+        "ENC_NG04_ARMOR",
+        "ENC_NG04_SKELETON"
+      ],
+      [
+        "ENC_NG04_ARMOR",
+        "ENC_NG04_SHELL"
+      ],
+      [
+        "ENC_NG04_ARMOR",
+        "ENC_NG04_SKELETON"
+      ],
+      [
+        "ENC_NG04_ARMOR",
+        "ENC_NG04_SHELL",
+        "ENC_NAMELESS_GRAVE_HILL_AREA_04_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "NG04_BALLISTA_MARK": "墓標の跡",
+    "NG04_CATAPULT_PLATE": "墓標の通路",
+    "NG04_SAPPER_TAG": "墓標の路地"
+  },
+  "supplies": [
+    {
+      "tileId": "nameless_grave_hill_area_04_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "nameless_grave_hill_area_04_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "nameless_grave_hill_area_04_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}
