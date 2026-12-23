@@ -172,8 +172,8 @@ function enterGuardianReadyOnTelegraph(rulesetVersion: string, worldId: string) 
   return r;
 }
 
-test('demonFormStage1 edition promotes 1.62.0 to latest while preserving 1.61.0 lineage', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION);
+test('demonFormStage1 edition 1.62.0 remains in lineage while latest has moved on', () => {
+  assert.equal(hasNecromanceDemonFormStage1(NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION, 'NB-SUPPLY-CONTACT-1.62.0');
   assert.equal(NECROMANCE_CAMPAIGN_DEMON_FORM_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.66.0');
   assert.equal(NECROMANCE_EQUIPMENT_DEMON_FORM_STAGE1_VERSION, 'NB-EQUIPMENT-1.55.0');

@@ -134,7 +134,7 @@ function depth3ClearedSave(rulesetVersion: string): NecromanceSave {
 test('depth 4 gate, first sortie to Ash Pilgrim Road 01, omen, frenzy 47, direct attack, and return', () => {
   const latestSave = depth3ClearedSave(NECROMANCE_LATEST_EXECUTION_VERSION);
   recordVictoryEncounter(latestSave, 'successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
-  expect(openingView(latestSave, 'explore', { mapDepth: '4' }, '').html.includes('data-terrain-depth="4"')).toBe(false);
+  expect(openingView(latestSave, 'explore', { mapDepth: '4' }, '').html.includes('data-terrain-depth="4"')).toBe(true);
 
   let battle = depth3ClearedSave(DEPTH4_STAGED_VERSION);
   const mapHtml = () => openingView(battle, 'explore', { mapDepth: '4' }, '').html;
