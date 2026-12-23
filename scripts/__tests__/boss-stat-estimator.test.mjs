@@ -441,3 +441,38 @@ test('Depth 5 uses legal starting mastery and separate skill win bands', () => {
     assert.deepEqual([min, max], role === 'depth' ? [0.08, 0.15] : [0.30, 0.40]);
   }
 });
+
+test('Depth 5 #494 correction reproduces the edition and preserves other encounters', async () => {
+  const { openingBalanceForRegionEdition, necromanceBossBreakThreshold } = await import('@necromance/cardinal-engine');
+  const { extractStandardBossDataset } = await import('../lib/boss-stat-estimator.mjs');
+  const { estimateDepth5Revision, sourceVersion } = await import('../lib/depth5-boss-calibration.mjs');
+  const before = openingBalanceForRegionEdition(sourceVersion);
+  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.75.0');
+  const rows = extractStandardBossDataset(5, sourceVersion);
+  assert.equal(rows.length, 29);
+  const changes = estimateDepth5Revision();
+  assert.deepEqual(JSON.parse(runCli(['--depth5-revision']).text), { sourceVersion, bossBalance: changes });
+  assert.equal(Object.keys(changes).length, 27);
+  assert.equal(changes.ENC_OBLIVION_RIDGE_AREA_07_BOSS, undefined);
+  assert.equal(changes.ENC_WB_DEPTH_5_GATEKEEPER, undefined);
+  for (const field of ['bossHpBps', 'bossAttackBps', 'bossDefBps']) {
+    const expected = { ...before[field] };
+    for (const [id, values] of Object.entries(changes)) {
+      assert.ok(rows.some(row => row.encounterId === id));
+      if (values[field] !== undefined) expected[id] = values[field];
+    }
+    assert.deepEqual(after[field], expected);
+  }
+  assert.deepEqual(after.bossBreakF, before.bossBreakF);
+  const gate = rows.at(-1);
+  assert.equal(gate.party.heroStats.matk, 1879);
+  assert.equal(gate.party.equipment.plusLevel, 23);
+  assert.equal(rows[0].recommendedLevel, 101);
+  assert.equal(rows[6].recommendedLevel, 105);
+  const estimate = estimateBossStats({
+    depth: 5, id: gate.encounterId, role: 'depth',
+    party: { recommendedLevel: 120, equipment: { depth: 5, maxPlusBonus: 18 } },
+    boss: { speciesId: gate.speciesId },
+  });
+  assert.equal(estimate.diagnostics.breakThreshold, necromanceBossBreakThreshold(estimate.estimated.maxHp, 673));
+});

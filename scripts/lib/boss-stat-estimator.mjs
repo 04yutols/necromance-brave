@@ -759,13 +759,19 @@ function mean(values) {
  * and observed combat ratios.
  */
 export function extractDepth2BossDataset(rulesetVersion = NECROMANCE_LATEST_EXECUTION_VERSION) {
-  const depth2 = getRegisteredDepth(2);
-  if (!depth2) throw new Error('Depth 2 definition is not registered.');
+  return extractStandardBossDataset(2, rulesetVersion);
+}
+
+// Match the standard route (no optional job/form override), including the
+// regional level cap and the equipment limit of the actual arrival area.
+export function extractStandardBossDataset(depth, rulesetVersion) {
+  const definition = getRegisteredDepth(depth);
+  if (!definition) throw new Error(`Depth ${depth} definition is not registered.`);
   const balance = openingBalanceForRegionEdition(rulesetVersion);
   if (!balance) throw new Error(`No region edition balance found for ${rulesetVersion}.`);
 
   const rows = [];
-  for (const slot of depth2.map.slots) {
+  for (const slot of definition.map.slots) {
     if (!slot.regionId) continue;
     const regionEntry = getRegisteredRegion(slot.regionId);
     const { region, areasById } = regionEntry;
@@ -1178,7 +1184,14 @@ export function estimateBossStats(rawSpec, options = {}) {
   const enemyWait = NecromanceExecutionRules.wait(executionTuning.enemyWait, bossAgi);
   const enemyCycleCtb = windupCounts + enemyWait;
   const estimatedEnemyActions = estimatedBattleCtb / enemyCycleCtb;
-  const breakThreshold = necromanceBossBreakThreshold(maxHp, necromanceBossBreakRules.thresholdMaxHpBps);
+  const depthBossCombat = role === 'depth' && depth === 5
+    ? getRegisteredDepth(depth)?.map.slots.flatMap(slot =>
+        Object.values(getRegisteredRegion(slot.regionId)?.areasById ?? {})
+          .flatMap(area => area.encounters)).find(encounter => encounter.id === id)?.combat
+    : undefined;
+  const breakThreshold = necromanceBossBreakThreshold(
+    maxHp, depthBossCombat?.bossBreak?.thresholdMaxHpBps ?? necromanceBossBreakRules.thresholdMaxHpBps,
+  );
   const breakFillCtb = breakThreshold / Math.max(1e-9, damageModel.partyDamagePerCtb);
 
   const suggestedBps = baseEncounter
