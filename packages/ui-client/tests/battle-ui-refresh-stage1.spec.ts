@@ -263,16 +263,19 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     expect(layout06.minHeight).toBeGreaterThanOrEqual(44);
 
     await page.locator('[data-battle-close]').click();
-    for (let i = 0; i < 2; i++) {
-      await commit(page, '[data-command="NRA_HERO_ATTACK"]');
-      await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeEnabled();
-    }
+    await commit(page, '[data-command="NRA_HERO_ATTACK"]');
+    await expect(page.locator('[data-command="NRA_HERO_ATTACK"]')).toBeEnabled();
+    await expect(page.locator('[data-guide-bind]')).toBeEnabled();
     await expect(page.locator('[data-omen-landing]')).toBeVisible();
     await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
     await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
     await expect(page.locator('[data-omen-forecast]')).toContainText('この一手で中断');
     const confirmed = await commit(page, '.nc-battle-actions [data-command="NRA_BIND"]');
-    expect(confirmed.combat!.control!.enemyIntent).toBeNull();
+    expect(confirmed.progression.firstBreakSucceeded).toBe(true);
+    // The broken intent is cleared by the enemy's automatic skipped turn.
+    await expect.poll(async () => (await state(page)).combat!.phase).toBe('WAITING_INPUT');
+    expect((await state(page)).combat!.control!.enemyIntent).toBeNull();
+    await expect(page.locator('[data-guide-bind]')).toHaveCount(0);
     await expect(page.locator('[data-omen-landing]')).toHaveCount(0);
 
     expect(errors).toEqual([]);

@@ -84,11 +84,13 @@ test('collapsed road renders distinct branch signs and gate guidance before disc
   });
   const board = openingDistrictBoard(getNecromanceOpeningBoard(save)!, '', false);
   for (const [label, purpose] of [['兵舎跡', '戦闘'], ['水路脇', '会話'], ['荷車置場', '補給']]) {
-    expect(board).toContain(`aria-label="${label}、${purpose}、未開拓の区画`);
+    expect(board).not.toContain(`aria-label="${label}、`);
     expect(board).toContain(`data-branch-purpose aria-hidden="true">${purpose}</span>`);
   }
   expect(board).toContain('手掛かりあと3件');
-  expect(board).toContain('石垣の陰から兵舎跡・水路脇・荷車置場へ');
+  expect(board).toContain('崩れた門へ進んでください。');
+  expect(board).toContain('class="nc-next-place" aria-hidden="true">崩れた門');
+  expect(board).not.toContain('石垣の陰');
   expect(board).toContain('推奨 Lv.4');
   expect(board).not.toContain('勇者の累積XP');
 });
@@ -117,7 +119,7 @@ test('normal opening uses the district board and shows branch purposes and missi
   await confirmation.getByRole('button', { name: '探索を続ける' }).click();
   await expect(confirmation).toHaveCount(0);
   const gate = board.locator('[data-district-tile="wolf"]');
-  await expect(gate).toHaveText('?');
+  await expect(gate).toHaveText('崩れた門');
   await expect(gate).toHaveAccessibleName(/未開拓の区画/);
   await expect(board.locator('[data-district-tile="exit"]')).toHaveText('?');
   await expect(board.locator('[data-district-tile="deepest"]')).toHaveCount(0);
@@ -127,7 +129,7 @@ test('normal opening uses the district board and shows branch purposes and missi
   await expect(board.locator('.nc-district-distance')).toHaveText('あと2マス');
   await expect(board.locator('[data-preview-edge]')).toHaveCount(2);
   await expect(refuge).toHaveText('?');
-  await expect(gate).toHaveText('?');
+  await expect(gate).toHaveText('崩れた門');
   await refuge.click();
   await expect(board.locator('.nc-district-distance')).toHaveCount(0);
   await refuge.click();
@@ -188,6 +190,7 @@ test('normal opening uses the district board and shows branch purposes and missi
       ['barracks', '兵舎跡', '戦闘'], ['canal', '水路脇', '会話'], ['wagon', '荷車置場', '補給'],
     ]) {
       const tile = board.locator(`[data-district-tile="${id}"]`);
+      await expect(tile).toContainText(name);
       await expect(tile.locator('[data-branch-purpose]')).toHaveText(purpose);
       await expect(tile).toHaveAccessibleName(new RegExp(`${name}.*${purpose}`));
     }
@@ -374,7 +377,7 @@ test('the accepted canal request adds a hidden encounter, then records the rescu
   await expect(board.locator('button[data-route-choice]')).toHaveCount(3);
   await expect(board.locator('[data-route-choice="board-chapel"]')).toBeEnabled();
   await expect(board.locator('[data-route-choice="board-cistern"]')).toBeEnabled();
-  await expect(sluice).toHaveText('?');
+  await expect(sluice).toHaveText('崩れた水門');
   await expect(sluice).toBeEnabled();
   await hexBounds(board);
   await expect(board.locator('[data-district-tile="canal"] [data-quest-entrance]')).toHaveCount(1);
@@ -516,7 +519,7 @@ test('the barracks hunt and canal rescue can coexist and finish independently', 
   await hexBounds(board);
   await expect(board.locator('[data-district-tile="barracks"] [data-quest-entrance]')).toHaveCount(1);
   const armory = board.locator('button[data-route-choice="board-armory"]');
-  await expect(armory).toHaveText('?');
+  await expect(armory).toHaveText('武器庫跡');
   await expect(armory).toHaveAccessibleName(/未開拓の区画・依頼/);
   await expect(board.locator('button[data-route-choice="board-sluice"]')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('two-request-branches-320.png') });
