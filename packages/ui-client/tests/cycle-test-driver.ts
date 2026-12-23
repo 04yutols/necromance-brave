@@ -14,7 +14,8 @@ export async function record(page:Page):Promise<StoredNecromance>{return page.ev
 export const raw=async(p:Page)=>(await record(p)).current!;
 /** Fast UI polling. Codec replay is still required for every recorded checkpoint. */
 export const state=async(p:Page)=>JSON.parse(await raw(p)) as NecromanceSave;
-export async function start(p:Page,seed=42){await p.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);await p.goto('/necromance-opening.html');await p.locator('[data-start]').click();await expect(tab(p,'home')).toBeVisible();}
+export async function dismissIntroIfPresent(p:Page){const introSkip=p.locator('[data-intro-skip]');await expect(introSkip.or(tab(p,'home'))).toBeVisible();if(await introSkip.isVisible()){await introSkip.click();await expect(tab(p,'home')).toBeVisible();}}
+export async function start(p:Page,seed=42){await p.addInitScript(seed=>{const get=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){if(a instanceof Uint32Array&&a.length===1){a[0]=seed;return a;}return get(a);};},seed);await p.goto('/necromance-opening.html');await p.locator('[data-start]').click();await dismissIntroIfPresent(p);await expect(tab(p,'home')).toBeVisible();}
 export async function resumeLegacyOpening(p:Page,seed=42,worldId='LEGACY_OPENING_BROWSER') {
   await expect(p.locator('[data-start]')).toBeVisible();
   const current = encodeNecromanceSave(createNecromanceGame({worldId,seed,rulesetVersion:NECROMANCE_OPENING_CYCLE_VERSION}));

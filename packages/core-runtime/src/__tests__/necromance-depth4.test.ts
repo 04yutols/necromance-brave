@@ -124,7 +124,7 @@ function seedEndOfDepth3Save(rulesetVersion: string): NecromanceSave {
 }
 
 test('Depth 4 editions promote latest to 1.68.0 and expose Lv99, NRE_DEPTH_4, 8 skills, and pressure labels', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.68.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.69.0');
   assert.equal(isDefinitionAreaEnabledForVersion('ASH_PILGRIM_ROAD_AREA_01', NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(isDefinitionAreaEnabledForVersion('ASH_PILGRIM_ROAD_AREA_01', DEPTH4_STAGED_VERSION), true);
   assert.equal(isDefinitionAreaEnabledForVersion('NAMELESS_GRAVE_HILL_AREA_07', DEPTH4_STAGED_VERSION), true);

@@ -147,6 +147,8 @@ for (const edition of regionEditions) {
       ...(edition.checkpoint ? ['CHECKPOINT'] : []),
       ...(edition.equipmentInventory500 ? ['EQUIPMENT_INVENTORY_500'] : []),
       ...(edition.firstEncounter ? ['FIRST_ENCOUNTER_BREAK'] : []),
+      ...(edition.openingIntroPrologue ? ['OPENING_INTRO_PROLOGUE'] : []),
+      ...(edition.collapsedRoadGatePassThrough ? ['COLLAPSED_ROAD_GATE_PASS_THROUGH'] : []),
       ...(edition.openingShell ? ['OPENING_SHELL'] : []),
       ...(edition.breakWeakPoint ? ['BOSS_BREAK_WEAK_POINT'] : []),
       ...(edition.bossBreakF ? ['BOSS_BREAK_F'] : []),
@@ -180,6 +182,10 @@ export const hasNecromanceRustedTriumphalRoadAreas0507 = (version: string) =>
   executionHasCapability(version, 'RTR_AREAS_05_07');
 export const hasNecromanceHeroSkillsLv10To13 = (version: string) =>
   executionHasCapability(version, 'HERO_SKILLS_LV10_13');
+export const hasNecromanceOpeningIntroPrologue = (version: string) =>
+  executionHasCapability(version, 'OPENING_INTRO_PROLOGUE');
+export const hasNecromanceCollapsedRoadGatePassThrough = (version: string) =>
+  executionHasCapability(version, 'COLLAPSED_ROAD_GATE_PASS_THROUGH');
 
 export const hasFuneralProcession = (version: string) => executionHasCapability(version, 'FUNERAL_PROCESSION');
 export const funeralPressureRules = {
@@ -301,6 +307,8 @@ export class NecromanceExecutionRules {
           parentRulesDigest: parent.rulesDigest,
           ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}), ...(edition.edition.depthGrowth.depth === 3 ? { depthThree: Foundation.depthThree(), depthThreePressure } : {}), ...(edition.edition.depthGrowth.depth === 4 ? { depthFour: Foundation.depthFour(), depthFourPressure } : {}) } : {}),
           ...(edition.edition.firstEncounter ? { firstEncounter: edition.edition.firstEncounter } : {}),
+          ...(edition.edition.openingIntroPrologue ? { openingIntroPrologue: edition.edition.openingIntroPrologue } : {}),
+          ...(edition.edition.collapsedRoadGatePassThrough ? { collapsedRoadGatePassThrough: edition.edition.collapsedRoadGatePassThrough } : {}),
           ...(edition.edition.openingShell ? { openingShell: edition.edition.openingShell } : {}),
           ...(edition.edition.breakWeakPoint ? { breakWeakPoint: edition.edition.breakWeakPoint } : {}),
           ...(edition.edition.bossBreakF ? { bossBreakF: edition.edition.bossBreakF } : {}),

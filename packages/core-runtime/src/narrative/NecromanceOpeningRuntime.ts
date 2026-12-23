@@ -1,4 +1,4 @@
-import { regionEditionForVersion } from '@necromance/cardinal-engine';
+import { regionEditionForVersion, hasNecromanceOpeningIntroPrologue, hasNecromanceCollapsedRoadGatePassThrough } from '@necromance/cardinal-engine';
 import { hasNecromanceBossBreakF, necromanceOpeningPreparationRules, openingBalanceForRegionEdition, enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
 import { getRegisteredDepth, hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules, isRegisteredDefinitionBossEncounterId, hasNecromanceRtrQuestsFull, hasNecromanceRtrQuests, openingBalanceRtrQuestsFullDefinition, openingBalanceRtrQuestsDefinition, enabledDefinitionQuestIdsForVersion, getRegisteredRegionQuests, getRegisteredQuestByTile, getRegisteredQuestByEncounter, hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
@@ -2172,6 +2172,12 @@ function enterStandardAreaTile(
   }
 }
 
+export function isCollapsedRoadGateWolfPassThrough(s: NecromanceSave): boolean {
+  return hasNecromanceCollapsedRoadGatePassThrough(s.rules.rulesetVersion) &&
+    known(s, 'NBO_BODY_DECIDED') &&
+    !known(s, 'NBO_GUARDIAN_DEFEATED');
+}
+
 function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEncounter, tileId: string) {
   const history = openingBoardHistory(s);
   if (history.activeArea === 'OLD_SLUICE') {
@@ -2268,16 +2274,20 @@ function enterBoardTile(s: NecromanceSave, c: Command, beginEncounter: BeginEnco
     enter(s, c, 'D1_STREET');
     commitIfAbsent(s, c, 'NBO_SURVEY', [stableId('route_result', s.worldId, c.commandId, 'D1_STREET')]);
   }
+  const passThroughWolf = id === 'wolf' && isCollapsedRoadGateWolfPassThrough(s);
   emit(s, c, 'OPENING_BOARD_ENTERED', {
     ...(history.boardVersion !== NECROMANCE_COLLAPSED_ROAD_BOARD_V1_VERSION ? { boardVersion: history.boardVersion } : {}),
     tileId: id,
     observation,
     discoveredClue: Boolean(tile.clue && !history.clues.has(id)),
+    ...(passThroughWolf ? { passedThrough: true } : {}),
   });
   const enteredEventId = s.events.outbox.at(-1)!.eventId;
   if (s.expedition.siteId !== tile.siteId) enter(s, c, tile.siteId);
   if (id === 'wolf') {
-    startOpeningEncounter(s, c, beginEncounter, known(s, 'NBO_BODY_DECIDED') ? 'NBO_ENCOUNTER_WOLF_REVISIT' : 'NBO_ENCOUNTER_FIRST');
+    if (!passThroughWolf) {
+      startOpeningEncounter(s, c, beginEncounter, known(s, 'NBO_BODY_DECIDED') ? 'NBO_ENCOUNTER_WOLF_REVISIT' : 'NBO_ENCOUNTER_FIRST');
+    }
   } else if (id === 'deepest') {
     if (!known(s, 'NBO_GUARDIAN_DEFEATED') || known(s, 'NBO_PASSAGE_CONFIRMED'))
       startOpeningEncounter(s, c, beginEncounter, 'NBO_ENCOUNTER_GUARDIAN', true);
@@ -2494,6 +2504,7 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
   const row3 = roadRow3Branches.filter(id => visibleIds.has(id));
   const branches = requestBranches.filter(id => visibleIds.has(id));
   const request = current ? requestByTile.get(current) : undefined;
+  const gateWolfPassThrough = isCollapsedRoadGateWolfPassThrough(s);
   return { areaId: 'COLLAPSED_ROAD' as string, areaLabel: '崩落街道', boardVersion: history.boardVersion as string,
     sortie: history.sortie, current: current as string | undefined, path: history.path as string[], next: next as string[], unlocked, requiredClues, unitedFlow, cleared: unitedFlow && known(s, 'NBO_GUARDIAN_DEFEATED'),
     ...(growthGate ? { growthGate } : {}),
@@ -2507,15 +2518,20 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
       const id = selected as OpeningBoardTileId;
       const event = boardEvent(history, id, persistent);
       const request = requestByTile.get(id);
-      const encounterId = id === 'wolf' ? (known(s, 'NBO_BODY_DECIDED') ? 'NBO_ENCOUNTER_WOLF_REVISIT' : 'NBO_ENCOUNTER_FIRST')
+      const passThroughWolf = id === 'wolf' && gateWolfPassThrough;
+      const encounterId = id === 'wolf' ? (passThroughWolf ? undefined : known(s, 'NBO_BODY_DECIDED') ? 'NBO_ENCOUNTER_WOLF_REVISIT' : 'NBO_ENCOUNTER_FIRST')
         : id === 'deepest' ? 'NBO_ENCOUNTER_GUARDIAN' : (request && 'encounter' in request ? request.encounter.id : undefined) ?? (event?.kind === 'BATTLE' ? event.encounterId : undefined);
       const seen = history.seen.has(id + ':' + boardObservation(id, event));
       const supply = roadRequestSupply(id) ?? (persistent ? discoverySupplies[id] :
         event?.kind === 'SUPPLIES' && !seen ? { item: 'REMNANT' as const, quantity: necromanceOpeningBoardRules.firstSupplyRemnants } : undefined);
-      return boardStepPreview(s, boardKind(id, event), event, encounterId,
-        Boolean(openingBoardTiles[id].clue && !history.clues.has(id)), supply, id === 'wolf');
+      const previewEvent: OpeningDistrictEvent | undefined = passThroughWolf
+        ? { kind: 'QUIET', label: '魔狼は退いている。戦闘なしで通過できる。' }
+        : event;
+      return boardStepPreview(s, passThroughWolf ? 'QUIET' : boardKind(id, event), previewEvent, encounterId,
+        Boolean(openingBoardTiles[id].clue && !history.clues.has(id)), supply, id === 'wolf' && !passThroughWolf);
     }) } : {}),
     observation: request && history.completed.has(request.id) ? request.completionText :
+      current === 'wolf' && arrival?.payload.passedThrough === true ? '崩れた門を魔狼と戦わず通過した。' :
       discovered && discovered.kind !== 'BATTLE' ? discovered.label : undefined,
     supplies: Boolean(supply),
     ...(supply ? { pickup: { item: supply.payload.item === 'MEDICINE' ? 'MEDICINE' : 'REMNANT', quantity: Number(supply.payload.quantity) } as const } : {}),
@@ -2541,7 +2557,9 @@ export function getNecromanceOpeningBoard(s: NecromanceSave, candidate?: Opening
         explored, locked: false, ...(pickupItem ? { pickupItem } : {}),
         next: boardNext(history, id, victoryExit, unlocked), clueKnown: history.clues.has(id),
         status: id === current ? 'current' : next.includes(id) ? 'open' : history.path.includes(id) ? 'visited' : remaining.has(id) ? 'future' : 'bypassed',
-        kind: seen || id === 'entry' || !persistent && id === 'exit' || Boolean(requestKind) ? boardKind(id, event) : 'UNKNOWN' as const };
+        kind: seen || id === 'entry' || !persistent && id === 'exit' || Boolean(requestKind)
+          ? (id === 'wolf' && gateWolfPassThrough ? 'QUIET' as const : boardKind(id, event))
+          : 'UNKNOWN' as const };
     }) };
 }
 
@@ -2589,6 +2607,11 @@ export function resolveOpeningOperation(s: NecromanceSave, c: Command, beginEnco
   switch (op.kind) {
     case 'OPENING_BEGIN': {
       idle(s); if (s.expedition.siteId !== 'B0') fail('WRONG_STORY_LOCATION'); commit(s, c, 'NBO_BEGIN'); return true;
+    }
+    case 'OPENING_DISMISS_PROLOGUE': {
+      if (!hasNecromanceOpeningIntroPrologue(s.rules.rulesetVersion)) fail('CAPABILITY_UNAVAILABLE');
+      s.progression.introPrologueSeen = true;
+      return true;
     }
     case 'OPENING_MOVE': {
       idle(s); const destination = R.site(op.destinationId);

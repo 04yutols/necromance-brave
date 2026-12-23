@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { battleCommandSelector, route } from './cycle-test-driver.js';
+import { battleCommandSelector, dismissIntroIfPresent, route } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -150,6 +150,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   }).__mediaCounts);
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
+  await dismissIntroIfPresent(page);
   await page.locator('nav [data-tab="explore"]').click();
   await route(page, 'D1_ENTRY');
   await route(page, 'board-wolf');
@@ -322,6 +323,7 @@ test('the original sword rig reaches the committed target and finishes the battl
   }).__swordImpacts);
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
+  await dismissIntroIfPresent(page);
   await page.locator('nav [data-tab="explore"]').click();
   await route(page, 'D1_ENTRY');
   await route(page, 'board-wolf');

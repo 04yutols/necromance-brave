@@ -109,15 +109,21 @@ function clearCollapsedRoadAndReturn(rulesetVersion: string, worldId: string, se
   winCombat();
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
   r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
-  // Sorties 3-5: canal clue + XP for guardian gate
+  // Sortie 3: canal clue; Sorties 4-5: barracks combat XP for guardian gate
   for (let i = 0; i < 3; i++) {
     r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
     r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
     winCombat();
     r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
-    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
-    winCombat();
-    r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    if (i === 0) {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+      winCombat();
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    } else {
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+      winCombat();
+      r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    }
     r.send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
   }
   // Sortie 6: defeat guardian boss and return
@@ -244,7 +250,7 @@ test('boss break pure rules and presentation helpers match design constants', ()
 });
 
 test('boss break version registry, capabilities, upgrade chain, and boss-only combat rules', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.68.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.69.0');
   assert.equal(hasNecromanceBossBreak(NECROMANCE_OPENING_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION), true);
   assert.equal(hasNecromanceBossBreak(NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION), true);

@@ -261,7 +261,7 @@ function validateCommand(c: Command) {
     WORLD_CONTACT_SUPPLY: [], WORLD_BUY_MEDICINE: [], WORLD_USE_MEDICINE: [],
     WORLD_OBSERVE_FACTIONS: [], WORLD_UNDERTAKE_TRIAL: [],
     STORY_OPEN: ['entryId', 'pageIndex'], STORY_NEXT: [], STORY_CLOSE: [], STORY_SKIP: ['entryId'], STORY_SET_MODE: ['mode'],
-    OPENING_BEGIN: [], OPENING_MOVE: ['destinationId'], OPENING_ENTER_AREA: ['areaId'], OPENING_BOARD_STEP: ['tileId'], OPENING_ACCEPT_REQUEST: ['requestId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
+    OPENING_BEGIN: [], OPENING_DISMISS_PROLOGUE: [], OPENING_MOVE: ['destinationId'], OPENING_ENTER_AREA: ['areaId'], OPENING_BOARD_STEP: ['tileId'], OPENING_ACCEPT_REQUEST: ['requestId'], OPENING_ENCOUNTER: ['definitionId'], OPENING_INVESTIGATE: ['investigationId'], OPENING_ACKNOWLEDGE: ['resultId'],
     PREPARE_FIRST_UNDEAD: ['individualId'], SET_OPENING_TACTIC_PRESET: ['individualId', 'preset'],
     SET_UNDEAD_TACTICS: ['individualId', 'rows'], SET_TACTIC_BIAS: ['bias'],
     CHECKPOINT: [], PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],

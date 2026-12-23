@@ -75,6 +75,8 @@ type Edition = {
   readonly openingPreparation?: boolean;
   readonly openingClueGate?: boolean;
   readonly firstEncounter?: { readonly hpBps: number; readonly attackBps: number; readonly thresholdMaxHpBps: number; readonly bindGaugeRatioBps: number };
+  readonly openingIntroPrologue?: boolean;
+  readonly collapsedRoadGatePassThrough?: boolean;
   readonly openingShell?: { readonly encounterIds: readonly string[]; readonly closedReductionBps: number };
   readonly heroSkillsLv17To20?: boolean;
   readonly questIds?: readonly string[];

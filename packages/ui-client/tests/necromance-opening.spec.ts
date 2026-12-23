@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { resumeLegacyOpening, battleCommandSelector, deployUndead, removeUndead, routeCommitSelector, openFacility, openMapRegion, record, restoreRecord } from './cycle-test-driver.js';
+import { dismissIntroIfPresent, resumeLegacyOpening, battleCommandSelector, deployUndead, removeUndead, routeCommitSelector, openFacility, openMapRegion, record, restoreRecord } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -913,17 +913,19 @@ for (const [version, settings] of [
     expect(await record(page)).toBeUndefined();
     await expect(reset).toHaveCount(0);
     await start.click();
+    await dismissIntroIfPresent(page);
     await expect(screen(page, 'home')).toBeVisible();
     const fresh = await stored(page);
     expect(fresh.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
     expect(fresh.worldId).not.toBe(worldId);
-    expect(fresh.revision).toBe(0);
+    expect(fresh.revision).toBe(1); // intro prologue dismissal is the first recorded command
   });
 }
 
 test('a second tab reloads the durable save after a write conflict', async ({ context, page }) => {
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
+  await dismissIntroIfPresent(page);
   await expect(screen(page, 'home')).toBeVisible();
   const other = await context.newPage();
   await other.goto('/necromance-opening.html');
@@ -935,7 +937,7 @@ test('a second tab reloads the durable save after a write conflict', async ({ co
   await expect(other.getByText('別のタブで進行が更新されました。')).toBeVisible();
   await other.getByRole('button', { name: '保存を読み直す' }).click();
   await expect(other.locator('[data-route-choice="board-wolf"]')).toBeVisible();
-  expect((await stored(other)).revision).toBe(1);
+  expect((await stored(other)).revision).toBe(2); // intro dismissal + first route
 });
 
 test('the cached opening entry starts and reloads offline under the game service worker', async ({ context, page }) => {
@@ -944,6 +946,7 @@ test('the cached opening entry starts and reloads offline under the game service
   await context.setOffline(true);
   await page.getByRole('link', { name: '魔界の序盤を始める・再開する' }).click();
   await page.getByRole('button', { name: '冒険を始める' }).click();
+  await dismissIntroIfPresent(page);
   await expect(screen(page, 'home')).toBeVisible();
   const checkpoint = await stored(page);
   await page.reload();

@@ -4153,6 +4153,37 @@
   border-color: rgba(104, 87, 61, 0.4);
   cursor: default;
 }
+#nb-opening .nc-s2-prep-folded {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 6px;
+}
+#nb-opening .nc-s2-prep-tile.is-folded {
+  min-height: 44px;
+  padding: 5px 4px;
+  gap: 2px;
+  opacity: 0.42;
+  background: rgba(18, 22, 20, 0.72);
+  border-color: rgba(104, 87, 61, 0.28);
+  box-shadow: none;
+}
+#nb-opening .nc-s2-prep-tile.is-folded::before {
+  display: none;
+}
+#nb-opening .nc-s2-prep-tile.is-folded .nc-s2-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--s2-muted);
+}
+#nb-opening .nc-s2-prep-tile.is-folded strong {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--s2-muted);
+}
+#nb-opening .nc-s2-prep-tile.is-folded small {
+  font-size: 0.6rem;
+}
 #nb-opening .nc-s2-prep-tile-dot {
   position: absolute;
   top: 6px;
@@ -5105,8 +5136,15 @@
     min-height: 62px;
     padding: 6px 4px;
   }
+  #nb-opening .nc-s2-prep-tile.is-folded {
+    min-height: 44px;
+    padding: 4px 3px;
+  }
   #nb-opening .nc-s2-prep-tile strong {
     font-size: 0.78rem;
+  }
+  #nb-opening .nc-s2-prep-tile.is-folded strong {
+    font-size: 0.72rem;
   }
   #nb-opening .nc-s2-unit-card {
     min-height: 172px;
@@ -6686,4 +6724,123 @@
   outline: 2px solid #ffe29b;
   outline-offset: -3px;
   box-shadow: inset 0 0 14px #eeb94e99, 0 0 8px #ffc55c99;
+}
+
+/* First-time 3-line intro prologue before entering home */
+#nb-opening .nc-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  min-height: 100%;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 24%, rgba(56, 46, 30, 0.42), rgba(11, 14, 13, 0.96) 72%);
+  color: var(--s2-text, #ece5d5);
+}
+#nb-opening .nc-intro-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+}
+#nb-opening .nc-intro-scene svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#nb-opening .nc-intro-header,
+#nb-opening .nc-intro-body,
+#nb-opening .nc-intro-footer {
+  position: relative;
+  z-index: 1;
+}
+#nb-opening .nc-intro-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#nb-opening .nc-intro-eyebrow {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--s2-gold-bright, #edd097);
+}
+#nb-opening .nc-intro-skip {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(154, 132, 92, 0.5);
+  background: rgba(18, 22, 20, 0.82);
+  color: var(--s2-text, #ece5d5);
+  font-size: 0.78rem;
+}
+#nb-opening .nc-intro-skip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#nb-opening .nc-intro-body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+#nb-opening .nc-intro-lines {
+  list-style: none;
+  margin: 0;
+  padding: 18px 14px;
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  border: 1px solid rgba(173, 146, 98, 0.45);
+  border-radius: 10px;
+  background: rgba(16, 20, 18, 0.86);
+  box-sizing: border-box;
+}
+#nb-opening .nc-intro-line {
+  font-family: var(--s2-mincho, serif);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #f6eedc;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-intro-line.is-past {
+  color: rgba(230, 220, 200, 0.72);
+}
+#nb-opening .nc-intro-footer {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+#nb-opening .nc-intro-progress {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--s2-muted, #aba395);
+}
+#nb-opening .nc-intro-next {
+  width: 100%;
+  min-height: 46px;
+}
+#nb-opening .nc-intro-next:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 359px) {
+  #nb-opening .nc-intro {
+    padding: 10px 10px max(12px, env(safe-area-inset-bottom));
+  }
+  #nb-opening .nc-intro-lines {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  #nb-opening .nc-intro-line {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
 }
