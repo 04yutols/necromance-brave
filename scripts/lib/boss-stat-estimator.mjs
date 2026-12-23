@@ -105,8 +105,19 @@ export function normalizeBossRole(rawRole, path = 'role') {
   return normalized;
 }
 
+export function standardBossJobState(id, stars) {
+  const job = necromanceJobs[id];
+  // Use the minimum legal parent mastery, including its fixed inherited bonuses.
+  const points = { [id]: jobThresholds[job.tier][stars - 1] };
+  for (const [parent, required] of job.prerequisites ?? []) {
+    points[parent] = jobThresholds[necromanceJobs[parent].tier][required - 1];
+  }
+  return { ...initialJobProgression(), gate: job.tier, current: id, points };
+}
+
 export function resolveTargetWinRateBand(role, areaOrder = null, depth = 1) {
   const normalizedRole = normalizeBossRole(role);
+  if (depth === 5) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth5Boss : PASS_BAND_PRESETS.depth5Normal;
   if (depth === 4) {
     if (normalizedRole === 'depth') return PASS_BAND_PRESETS.depth4Boss;
     return areaOrder === 1 ? PASS_BAND_PRESETS.depth4Entry : PASS_BAND_PRESETS.depth4Normal;
@@ -189,7 +200,8 @@ export function buildEquipmentLoadoutForEstimator({
 
   const snap = NecromanceEquipmentRules.stage2Snapshot();
   const set = equipmentSetForDepth(rulesetVersion, depth);
-  const depthScale = set === 'NRE_DEPTH_4' ? NecromanceRules.depthFour().equipmentBaseBps
+  const depthScale = set === 'NRE_DEPTH_5' ? NecromanceRules.depthFive().equipmentBaseBps
+    : set === 'NRE_DEPTH_4' ? NecromanceRules.depthFour().equipmentBaseBps
     : set === 'NRE_DEPTH_3' ? NecromanceRules.depthThree().equipmentBaseBps
     : set === 'NRE_DEPTH_2' ? NecromanceRules.depthTwo().equipmentBaseBps : 10000;
 
@@ -366,10 +378,11 @@ export function resolveStandardParty(rawParty, defaultDepth, {
   }
   if (rawParty.job) {
     const { id, stars, demon } = rawParty.job;
-    if (!necromanceJobEdition(rulesetVersion) || necromanceJobs[id]?.tier !== 2 ||
+    const job = necromanceJobs[id];
+    if (!necromanceJobEdition(rulesetVersion) || ![2, 3].includes(job?.tier) ||
         !Number.isInteger(stars) ||
-        stars < 1 || stars > jobThresholds[2].length || typeof demon !== 'boolean') throw new Error('Invalid party.job');
-    const state = { ...initialJobProgression(), gate: 2, current: id, points: { [id]: jobThresholds[2][stars - 1] } };
+        stars < 1 || stars > jobThresholds[job.tier].length || typeof demon !== 'boolean') throw new Error('Invalid party.job');
+    const state = standardBossJobState(id, stars);
     const base = NecromanceEquipmentRules.heroStats18(growth, [], linkAllocation, undefined, rulesetVersion);
     for (const arch of uniqueArchetypes) heroByArchetype[arch] = applyJobStats(heroByArchetype[arch], base, state);
   }
@@ -746,13 +759,19 @@ function mean(values) {
  * and observed combat ratios.
  */
 export function extractDepth2BossDataset(rulesetVersion = NECROMANCE_LATEST_EXECUTION_VERSION) {
-  const depth2 = getRegisteredDepth(2);
-  if (!depth2) throw new Error('Depth 2 definition is not registered.');
+  return extractStandardBossDataset(2, rulesetVersion);
+}
+
+// Match the standard route (no optional job/form override), including the
+// regional level cap and the equipment limit of the actual arrival area.
+export function extractStandardBossDataset(depth, rulesetVersion) {
+  const definition = getRegisteredDepth(depth);
+  if (!definition) throw new Error(`Depth ${depth} definition is not registered.`);
   const balance = openingBalanceForRegionEdition(rulesetVersion);
   if (!balance) throw new Error(`No region edition balance found for ${rulesetVersion}.`);
 
   const rows = [];
-  for (const slot of depth2.map.slots) {
+  for (const slot of definition.map.slots) {
     if (!slot.regionId) continue;
     const regionEntry = getRegisteredRegion(slot.regionId);
     const { region, areasById } = regionEntry;
@@ -1165,7 +1184,14 @@ export function estimateBossStats(rawSpec, options = {}) {
   const enemyWait = NecromanceExecutionRules.wait(executionTuning.enemyWait, bossAgi);
   const enemyCycleCtb = windupCounts + enemyWait;
   const estimatedEnemyActions = estimatedBattleCtb / enemyCycleCtb;
-  const breakThreshold = necromanceBossBreakThreshold(maxHp, necromanceBossBreakRules.thresholdMaxHpBps);
+  const depthBossCombat = role === 'depth' && depth === 5
+    ? getRegisteredDepth(depth)?.map.slots.flatMap(slot =>
+        Object.values(getRegisteredRegion(slot.regionId)?.areasById ?? {})
+          .flatMap(area => area.encounters)).find(encounter => encounter.id === id)?.combat
+    : undefined;
+  const breakThreshold = necromanceBossBreakThreshold(
+    maxHp, depthBossCombat?.bossBreak?.thresholdMaxHpBps ?? necromanceBossBreakRules.thresholdMaxHpBps,
+  );
   const breakFillCtb = breakThreshold / Math.max(1e-9, damageModel.partyDamagePerCtb);
 
   const suggestedBps = baseEncounter

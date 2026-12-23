@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_WB05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "崩れた岩壁",
+  "areaId": "WAILING_BASIN_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-WAILING_BASIN_AREA_05-1.0.0",
+  "recommendedLevel": 120,
+  "requires": {
+    "afterAreaClear": "WAILING_BASIN_AREA_04"
+  },
+  "entryFrom": "wailing_basin_area_05_stop_03",
+  "tileId": "wailing_basin_area_05_request",
+  "tile": {
+    "label": "堆積の岩壁の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "wailing_basin_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "wailing_basin_area_05_request_cache",
+  "treasureTile": {
+    "label": "岩壁の下の採掘具",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "wailing_basin_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "堆積の岩壁の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "岩壁の下の採掘具を回収した。"
+  },
+  "rewardXp": 720,
+  "brief": "岩壁の下の採掘具を回収する。",
+  "objectiveText": "堆積の岩壁の裏手で岩壁の下の採掘具を回収する。",
+  "completionText": "岩壁の下の採掘具を回収した。"
+}

@@ -1,0 +1,405 @@
+{
+  "areaId": "WAILING_BASIN_AREA_01",
+  "label": "盆地の縁",
+  "depth": 5,
+  "boardVersion": "NB-AREA-BOARD-WAILING_BASIN_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "wailing_basin_area_01_entry",
+  "exitTileId": "wailing_basin_area_01_exit",
+  "bossTileId": "wailing_basin_area_01_boss",
+  "tiles": [
+    {
+      "id": "wailing_basin_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "wailing_basin_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "wailing_basin_area_01_stop_01",
+      "label": "地層の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "wailing_basin_area_01_stop_02",
+        "wailing_basin_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_02",
+      "label": "地層の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "wailing_basin_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "盆地の縁に、慟哭の気配が満ちている。"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_03",
+      "label": "地層の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "wailing_basin_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_04",
+      "label": "地層を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "wailing_basin_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_WB01_WOLF"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_05",
+      "label": "地層の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "wailing_basin_area_01_stop_06",
+        "wailing_basin_area_01_stop_09"
+      ],
+      "grantsClue": "WB01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_06",
+      "label": "地層の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "wailing_basin_area_01_stop_07",
+        "wailing_basin_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_07",
+      "label": "地層の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "wailing_basin_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_08",
+      "label": "地層を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "wailing_basin_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_WB01_SKELETON"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_09",
+      "label": "地層を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "wailing_basin_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_WB01_ARMOR"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_10",
+      "label": "地層の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "wailing_basin_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_stop_11",
+      "label": "地層の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "wailing_basin_area_01_boss",
+        "wailing_basin_area_01_exit"
+      ],
+      "grantsClue": "WB01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_boss",
+      "label": "地層を数える掘削者",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "wailing_basin_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_WAILING_BASIN_AREA_01_BOSS"
+      }
+    },
+    {
+      "id": "wailing_basin_area_01_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_WB01_WOLF",
+      "label": "地層を守る魔狼",
+      "level": 115,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_WB01_SKELETON",
+      "label": "地層を守る骸骨",
+      "level": 115,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_WB01_ARMOR",
+      "label": "地層を守る鎧",
+      "level": 115,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_WAILING_BASIN_AREA_01_BOSS",
+      "label": "地層を数える掘削者",
+      "level": 116,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "慟哭の一撃",
+        "hpBps": 497000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_WAILING_BASIN_AREA_01_BOSS",
+    "name": "地層を数える掘削者",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "慟哭の一撃"
+    }
+  },
+  "texts": {
+    "description": "盆地の縁に、慟哭の気配が満ちている。",
+    "bossCleared": "地層を数える掘削者が退き、道が開いた。",
+    "tileEvents": {
+      "wailing_basin_area_01_stop_01": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。",
+      "wailing_basin_area_01_stop_02": "盆地の縁に、慟哭の気配が満ちている。",
+      "wailing_basin_area_01_stop_03": "包みから物資を回収した。",
+      "wailing_basin_area_01_stop_05": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。",
+      "wailing_basin_area_01_stop_06": "包みから物資を回収した。",
+      "wailing_basin_area_01_stop_07": "物陰で傷を手当てした。",
+      "wailing_basin_area_01_stop_10": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。",
+      "wailing_basin_area_01_stop_11": "岩の縞に耳を寄せると、泣き声が重なって聞こえる。"
+    }
+  },
+  "growth": {
+    "routeId": "P5_WAILING_BASIN_AREA_01",
+    "rewards": {
+      "ENC_WB01_WOLF": {
+        "kind": "ROUTE",
+        "first": 1045,
+        "repeat": 1045
+      },
+      "ENC_WB01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1045,
+        "repeat": 1045
+      },
+      "ENC_WB01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1045,
+        "repeat": 1045
+      },
+      "ENC_WAILING_BASIN_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 2095,
+        "repeat": 1045
+      }
+    },
+    "runs": [
+      [
+        "ENC_WB01_WOLF"
+      ],
+      [
+        "ENC_WB01_WOLF",
+        "ENC_WB01_SKELETON"
+      ],
+      [
+        "ENC_WB01_WOLF",
+        "ENC_WB01_ARMOR"
+      ],
+      [
+        "ENC_WB01_WOLF",
+        "ENC_WB01_SKELETON"
+      ],
+      [
+        "ENC_WB01_WOLF",
+        "ENC_WB01_SKELETON",
+        "ENC_WAILING_BASIN_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "WB01_BANNER_ORDER": "地層の跡",
+    "WB01_GATE_SIGIL": "地層の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "wailing_basin_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "wailing_basin_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

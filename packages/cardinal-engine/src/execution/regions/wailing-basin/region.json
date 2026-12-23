@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_WAILING_BASIN",
+  "label": "慟哭の堆積盆地",
+  "depth": 5,
+  "definitionVersion": "NB-REGION-WAILING_BASIN-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_OBLIVION_RIDGE"
+  },
+  "clearAreaId": "WAILING_BASIN_AREA_07",
+  "levelBand": {
+    "entryLevel": 115,
+    "levelCap": 120
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "WAILING_BASIN_AREA_01",
+      "label": "盆地の縁",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 115,
+      "targetLevel": 116,
+      "xpBudget": 11500,
+      "equipmentMaxPlusBonus": 17
+    },
+    {
+      "areaId": "WAILING_BASIN_AREA_02",
+      "label": "泣き声の地層",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "WAILING_BASIN_AREA_01",
+      "entryLevel": 116,
+      "targetLevel": 117,
+      "xpBudget": 11600,
+      "equipmentMaxPlusBonus": 17
+    },
+    {
+      "areaId": "WAILING_BASIN_AREA_03",
+      "label": "涙の澱み",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "WAILING_BASIN_AREA_02",
+      "entryLevel": 117,
+      "targetLevel": 118,
+      "xpBudget": 11700,
+      "equipmentMaxPlusBonus": 17
+    },
+    {
+      "areaId": "WAILING_BASIN_AREA_04",
+      "label": "埋もれた村",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "WAILING_BASIN_AREA_03",
+      "entryLevel": 118,
+      "targetLevel": 119,
+      "xpBudget": 11800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WAILING_BASIN_AREA_05",
+      "label": "堆積の岩壁",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "WAILING_BASIN_AREA_04",
+      "entryLevel": 119,
+      "targetLevel": 120,
+      "xpBudget": 11900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WAILING_BASIN_AREA_06",
+      "label": "盆地の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "WAILING_BASIN_AREA_05",
+      "entryLevel": 120,
+      "targetLevel": 120,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WAILING_BASIN_AREA_07",
+      "label": "盆地の最深部",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "WAILING_BASIN_AREA_06",
+      "entryLevel": 120,
+      "targetLevel": 120,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "WAILING_BASIN_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "WAILING_BASIN_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "WAILING_BASIN_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "WAILING_BASIN_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "WAILING_BASIN_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "WAILING_BASIN_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "WAILING_BASIN_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "WAILING_BASIN_AREA_01",
+        "to": "WAILING_BASIN_AREA_02"
+      },
+      {
+        "from": "WAILING_BASIN_AREA_02",
+        "to": "WAILING_BASIN_AREA_03"
+      },
+      {
+        "from": "WAILING_BASIN_AREA_03",
+        "to": "WAILING_BASIN_AREA_04"
+      },
+      {
+        "from": "WAILING_BASIN_AREA_04",
+        "to": "WAILING_BASIN_AREA_05"
+      },
+      {
+        "from": "WAILING_BASIN_AREA_05",
+        "to": "WAILING_BASIN_AREA_06"
+      },
+      {
+        "from": "WAILING_BASIN_AREA_06",
+        "to": "WAILING_BASIN_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "盆地の奥で、直轄深域の関門守が待っている。"
+}

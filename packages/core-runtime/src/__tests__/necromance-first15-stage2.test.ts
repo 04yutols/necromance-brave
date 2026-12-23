@@ -67,7 +67,7 @@ function createRunner(rulesetVersion: string, worldId: string, seed = 42) {
 }
 
 test('Item 5: intro prologue dismissal records optional save flag cleanly and preserves legacy save compatibility', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.69.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.78.0');
   assert.equal(hasNecromanceOpeningIntroPrologue(NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(hasNecromanceOpeningIntroPrologue('NB-SUPPLY-CONTACT-1.68.0'), false);
 
@@ -91,8 +91,10 @@ test('Item 5: intro prologue dismissal records optional save flag cleanly and pr
   assert.equal(legacy.s.progression.introPrologueSeen, undefined);
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(legacy.s)), legacy.s);
 
-  // Legacy-started save upgraded at base to 1.69.0 retains initial version 1.68.0 (unknown history -> safe side).
-  legacy.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+  // Legacy-started save upgraded at base through 1.69.0 to latest retains initial version 1.68.0 (unknown history -> safe side).
+  for (let minor = 69; minor <= 78; minor++) {
+    legacy.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: `NB-SUPPLY-CONTACT-1.${minor}.0` });
+  }
   assert.equal(legacy.s.rules.rulesetVersion, NECROMANCE_LATEST_EXECUTION_VERSION);
   assert.equal(legacy.s.receipts.initial.rulesetVersion, 'NB-SUPPLY-CONTACT-1.68.0');
   assert.equal(hasNecromanceOpeningIntroPrologue(legacy.s.receipts.initial.rulesetVersion), false);
@@ -119,7 +121,7 @@ test('Item 6: gate wolf passes through without battle during clue gathering, gra
   assert.equal(legacy.s.story!.encounters[legacy.s.combat!.encounterId].definitionId, 'NBO_ENCOUNTER_WOLF_REVISIT');
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(legacy.s)), legacy.s);
 
-  // 2. Latest 1.69.0: first wolf encounter still triggers normally.
+  // 2. Latest: first wolf encounter still triggers normally.
   const r = createRunner(NECROMANCE_LATEST_EXECUTION_VERSION, 'FIRST15_WOLF_LATEST', 42);
   r.send({ kind: 'OPENING_DISMISS_PROLOGUE' });
   r.send({ kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });

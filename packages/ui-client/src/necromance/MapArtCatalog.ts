@@ -26,7 +26,28 @@ type RegionArt = Readonly<{
   }>;
 }>;
 
-const regions: Readonly<Record<string, RegionArt>> = registeredArt;
+// Temporary Depth 5 artwork. Keep encounter and area keys local to Depth 5.
+// Registered replacements take precedence as soon as the art arrives.
+const regions: Record<string, RegionArt> = { ...registeredArt };
+const placeholderRegions = [
+  ['GHOST_CITY', 'ASH_PILGRIM_ROAD'],
+  ['ROT_FOREST', 'EMBER_HAMLET'],
+  ['OBLIVION_RIDGE', 'REVERSE_STYX'],
+  ['WAILING_BASIN', 'NAMELESS_GRAVE_HILL'],
+] as const;
+for (const [target, source] of placeholderRegions) {
+  const original = regions['NR_' + source];
+  if (!original || regions['NR_' + target]) continue;
+  const temporaryAreas = Object.fromEntries(Object.entries(original.areas).map(([id, area]) => [
+    id.replace(source, target),
+    { ...area, boss: { ...area.boss, key: area.boss.key.replace(source, target) } },
+  ]));
+  const depthBoss = original.depthBoss;
+  regions['NR_' + target] = {
+    ...original, areas: temporaryAreas, skills: {}, route: undefined,
+    ...(depthBoss ? { depthBoss: { ...depthBoss, boss: { ...depthBoss.boss, key: 'ENC_WB_DEPTH_5_GATEKEEPER' } } } : {}),
+  };
+}
 const areas = new Map(Object.values(regions).flatMap(region => Object.entries(region.areas)));
 const bossArt = new Map([...areas.values()].map(area => [area.boss.key, area.boss]));
 
@@ -40,7 +61,17 @@ for (const region of Object.values(regions)) {
   }
   for (const [id, url] of Object.entries(region.skills ?? {})) skillIcons.set(id, url);
 }
-export const registeredSkillIcon = (id: string) => skillIcons.get(id);
+const temporarySkillIcons: Record<string, string> = {
+  NRA_SILENCE_WEDGE: 'NRA_ASH_CLEAR_WEDGE',
+  NRA_CITY_ORDER: 'NRA_PILGRIM_ORDER',
+  NRA_ROT_WEDGE: 'NRA_SHARED_FIRE_WEDGE',
+  NRA_FOREST_ORDER: 'NRA_HAMLET_ORDER',
+  NRA_OBLIVION_WEDGE: 'NRA_CURRENT_CUT_WEDGE',
+  NRA_RIDGE_ORDER: 'NRA_FERRY_ORDER',
+  NRA_WAILING_WEDGE: 'NRA_ENGRAVE_WEDGE',
+  NRA_BASIN_ORDER: 'NRA_GRAVEKEEPER_ORDER',
+};
+export const registeredSkillIcon = (id: string) => skillIcons.get(id) ?? skillIcons.get(temporarySkillIcons[id]);
 export const depthBackground = (id: string) => depthBackgrounds.get(id);
 
 export function registeredRegionArt(regionId: string): RegionArt | undefined {
@@ -139,6 +170,14 @@ const depthUiOverlays: Readonly<Partial<Record<number, DepthUiOverlay>>> = {
       road: mapLayerArt('roadTerritory'),
     },
   },
+  5: {
+    paths: [
+      { to: 'NR_GHOST_CITY', url: depth34MapArtData.DEPTH_4.route.url, x: .42, y: .12, width: .14, height: .25, angle: 36 },
+      { to: 'NR_ROT_FOREST', url: depth34MapArtData.DEPTH_4.route.url, x: .53, y: .34, width: .13, height: .45, angle: -58, faint: true },
+      { to: 'NR_OBLIVION_RIDGE', url: depth34MapArtData.DEPTH_4.route.url, x: .5, y: .57, width: .13, height: .49, angle: 64, faint: true },
+      { to: 'NR_WAILING_BASIN', url: depth34MapArtData.DEPTH_4.route.url, x: .5, y: .77, width: .13, height: .48, angle: -68, faint: true },
+    ],
+  },
   4: {
     paths: [
       { to: 'NR_ASH_PILGRIM_ROAD', url: depth34MapArtData.DEPTH_4.route.url, x: .42, y: .12, width: .14, height: .25, angle: 36 },
@@ -178,7 +217,7 @@ function buildDepthMap(def: DepthDefinition): DepthMap {
   const overlay = depthUiOverlays[def.depth];
   const depth34Art = def.depth === 3
     ? depth34MapArtData.DEPTH_3
-    : def.depth === 4
+    : def.depth === 4 || def.depth === 5
       ? depth34MapArtData.DEPTH_4
       : undefined;
   const gate = def.unlock.kind === 'DEPTH_BOSS_VICTORY'
@@ -228,7 +267,7 @@ function buildDepthMap(def: DepthDefinition): DepthMap {
 
 export function depthBossPinArt(depth: number): string | undefined {
   if (depth === 3) return depth34MapArtData.DEPTH_3.depthBossPin.url;
-  if (depth === 4) return depth34MapArtData.DEPTH_4.depthBossPin.url;
+  if (depth === 4 || depth === 5) return depth34MapArtData.DEPTH_4.depthBossPin.url;
   return undefined;
 }
 

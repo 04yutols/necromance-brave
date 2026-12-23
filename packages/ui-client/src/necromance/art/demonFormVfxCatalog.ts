@@ -1,6 +1,6 @@
 // Adopted Depth 4 demon-form VFX assets (3 binary WebP files).
 // Bundled by Vite via opening.css (`.nt-stage[data-form="ACTIVE"] .nb-tableau::before/::after`);
-// key metadata and relative asset paths are exported here for future full cut-in animation sequence.
+// key metadata and relative asset paths are exported here for the activation cut-in and particle animation.
 
 export interface DemonFormVfxAsset {
   readonly assetKey: string;

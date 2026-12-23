@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/ghost-city/region.json": "5e25289d9586aac7ac60818b17c0140f575898a53bb405466d5a8f8cf53564e4",
+  "packages/cardinal-engine/src/execution/regions/ghost-city/areas/01.draft": "ff2ffd977f791521d782257b1ae46a5e5af36cb9cdd801b553e75aff45ef5b59",
+  "packages/cardinal-engine/src/execution/regions/ghost-city/areas/02.draft": "07525fbf39caa5c10a69c6555322537edf02e3cd1298dcc3e6256bb814a2ccee",
+  "packages/cardinal-engine/src/execution/regions/ghost-city/areas/03.draft": "bce11e198cd9b940bed6e16e415e1e4c6674a584e1aa94ccb1dd9cf9852d7a6e",
+  "packages/cardinal-engine/src/execution/regions/ghost-city/areas/04.draft": "51c823defa8fe2356d1bd8058fc668c507cf8f91bafcf23dc8f3c4a88bd2c58a",
+  "packages/cardinal-engine/src/execution/regions/ghost-city/areas/05.draft": "11361ddbc53e31a3ad7859216c0599ea2228409d49392c2073920c408947cd1d",
+  "packages/cardinal-engine/src/execution/regions/ghost-city/areas/06.draft": "4ec4c9160506a196d0bb0c34d497d47444ad6ed24d2f1e08536760e30a2dd749",
+  "packages/cardinal-engine/src/execution/regions/ghost-city/areas/07.draft": "105662e96f870477af720d30654a55eab735a614aaf118557017eb0e8538fe97"
+}

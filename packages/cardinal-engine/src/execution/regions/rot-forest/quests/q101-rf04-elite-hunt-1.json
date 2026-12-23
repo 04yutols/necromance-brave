@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_RF04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "沈んだ集落",
+  "areaId": "ROT_FOREST_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-ROT_FOREST_AREA_04-1.0.0",
+  "recommendedLevel": 109,
+  "requires": {
+    "afterAreaClear": "ROT_FOREST_AREA_03"
+  },
+  "entryFrom": "rot_forest_area_04_stop_09",
+  "tileId": "rot_forest_area_04_request",
+  "tile": {
+    "label": "沈んだ集落跡の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "rot_forest_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_RF04_QUEST_ELITE",
+    "label": "集落をさまよう怨霊",
+    "level": 109,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1080,
+    "repeat": 0
+  },
+  "rewardXp": 654,
+  "brief": "集落をさまよう怨霊を討伐する。",
+  "objectiveText": "沈んだ集落跡の裏手で集落をさまよう怨霊を討伐する。",
+  "completionText": "集落をさまよう怨霊を討伐した。"
+}

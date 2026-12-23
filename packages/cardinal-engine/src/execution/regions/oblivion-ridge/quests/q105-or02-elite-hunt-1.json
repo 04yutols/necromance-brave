@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_OR02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "石段の鎧",
+  "areaId": "OBLIVION_RIDGE_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-OBLIVION_RIDGE_AREA_02-1.0.0",
+  "recommendedLevel": 112,
+  "requires": {
+    "afterAreaClear": "OBLIVION_RIDGE_AREA_01"
+  },
+  "entryFrom": "oblivion_ridge_area_02_stop_05",
+  "tileId": "oblivion_ridge_area_02_request",
+  "tile": {
+    "label": "風化した石段の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "oblivion_ridge_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_OR02_QUEST_ELITE",
+    "label": "石段の鎧",
+    "level": 112,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1110,
+    "repeat": 0
+  },
+  "rewardXp": 672,
+  "brief": "石段の鎧を討伐する。",
+  "objectiveText": "風化した石段の裏手で石段の鎧を討伐する。",
+  "completionText": "石段の鎧を討伐した。"
+}

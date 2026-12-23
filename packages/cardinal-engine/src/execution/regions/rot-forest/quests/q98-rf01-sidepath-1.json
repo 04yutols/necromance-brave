@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RF01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "朽ちた標識",
+  "areaId": "ROT_FOREST_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-ROT_FOREST_AREA_01-1.0.0",
+  "recommendedLevel": 106,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "rot_forest_area_01_stop_03",
+  "tileId": "rot_forest_area_01_request",
+  "tile": {
+    "label": "森の入口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "rot_forest_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "rot_forest_area_01_request_cache",
+  "treasureTile": {
+    "label": "朽ちた標識の破片",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "rot_forest_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "森の入口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "朽ちた標識の破片を回収した。"
+  },
+  "rewardXp": 636,
+  "brief": "朽ちた標識の破片を回収する。",
+  "objectiveText": "森の入口の裏手で朽ちた標識の破片を回収する。",
+  "completionText": "朽ちた標識の破片を回収した。"
+}

@@ -998,7 +998,7 @@ async function commit(operation?: Operation) {
         leveled: won && save.progression.hero.level > before.progression.hero.level,
       });
       if (unlocked) {
-        notice = gate === 3 ? '3次職が解放されました。拠点の「職」で確認できます。'
+        notice = gate === 3 ? (availableMaps(save).some(map => map.depth === 5) ? '深度5「直轄深域の外周」と3次職が解放されました。拠点の「職」で転職条件を確認できます。' : '3次職が解放されました。拠点の「職」で確認できます。')
           : '新しい1次職と2次職が解放され、魔神化を習得しました。拠点の「職」で転職できます。';
       }
       if (operation.kind === 'JOB_CHANGE') notice = necromanceJobs[operation.jobId].label + 'に転職しました。';
@@ -1018,6 +1018,14 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
+    if (committed && operation?.kind === 'ACT_FORM' && operation.mode === 'ACTIVATE' && !isReducedMotion()) {
+      const cutin = document.createElement('div');
+      cutin.className = 'nc-form-cutin';
+      cutin.setAttribute('aria-hidden', 'true');
+      cutin.innerHTML = '<strong>魔神化</strong>' + '<i></i>'.repeat(6);
+      document.body.append(cutin);
+      window.setTimeout(() => cutin.remove(), 1000);
+    }
     if (!(play && finishingHit)) playResult();
     if (showReturnResults) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();

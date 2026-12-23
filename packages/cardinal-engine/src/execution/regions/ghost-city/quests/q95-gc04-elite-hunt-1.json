@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_GC04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "劇場の亡霊",
+  "areaId": "GHOST_CITY_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-GHOST_CITY_AREA_04-1.0.0",
+  "recommendedLevel": 103,
+  "requires": {
+    "afterAreaClear": "GHOST_CITY_AREA_03"
+  },
+  "entryFrom": "ghost_city_area_04_stop_09",
+  "tileId": "ghost_city_area_04_request",
+  "tile": {
+    "label": "誰もいない劇場の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "ghost_city_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_GC04_QUEST_ELITE",
+    "label": "劇場の亡霊",
+    "level": 103,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1020,
+    "repeat": 0
+  },
+  "rewardXp": 618,
+  "brief": "劇場の亡霊を討伐する。",
+  "objectiveText": "誰もいない劇場の裏手で劇場の亡霊を討伐する。",
+  "completionText": "劇場の亡霊を討伐した。"
+}

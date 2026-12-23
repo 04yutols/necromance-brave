@@ -343,7 +343,9 @@ export class NecromanceEquipmentRules {
     const equipDef = isStage1 ? openingBalanceEquipmentStage1Definition.equipment : openingBalanceDefinition.equipment;
     const { wornBaseBps, shopBaseBps } = equipDef;
     const classScale = equipmentClass === 'WORN' ? wornBaseBps : equipmentClass === 'SHOP' ? shopBaseBps : params.baseScaleBps ?? 10000;
-    const baseScaleBps = depth === 4 && rulesetVersion && equipmentSetForDepth(rulesetVersion, depth) === 'NRE_DEPTH_4'
+    const baseScaleBps = depth === 5 && rulesetVersion && equipmentSetForDepth(rulesetVersion, depth) === 'NRE_DEPTH_5'
+      ? scaleBps(classScale, Foundation.depthFive().equipmentBaseBps)
+      : depth === 4 && rulesetVersion && equipmentSetForDepth(rulesetVersion, depth) === 'NRE_DEPTH_4'
       ? scaleBps(classScale, Foundation.depthFour().equipmentBaseBps)
       : depth === 3 && rulesetVersion && equipmentSetForDepth(rulesetVersion, depth) === 'NRE_DEPTH_3'
       ? scaleBps(classScale, Foundation.depthThree().equipmentBaseBps)
@@ -778,6 +780,7 @@ export class NecromanceEquipmentRules {
 /** Register only implemented equipment sets here. Planned IDs stay in depth.json. */
 export const depthEquipmentSets = {
   NRE_DEPTH_4: { depth: 4, rules: NecromanceEquipmentRules.stage2Version },
+  NRE_DEPTH_5: { depth: 5, rules: NecromanceEquipmentRules.stage2Version },
   NRE_DEPTH_3: { depth: 3, rules: NecromanceEquipmentRules.stage2Version },
   NRE_DEPTH_2: { depth: 2, rules: NecromanceEquipmentRules.stage2Version },
   NRE_DEPTH_1: { depth: 1, rules: NecromanceEquipmentRules.stage2Version },

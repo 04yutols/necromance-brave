@@ -116,13 +116,16 @@ test('DEPTH_2 definition registers the four linked regions, separate boss and gr
   assert.ok(depth3, 'DEPTH_3 should be registered');
   const depth4 = engine.getRegisteredDepth(4);
   assert.ok(depth4, 'DEPTH_4 should be registered');
-  assert.equal(engine.getEditionLevelCap(latest), 99);
+  const depth5 = engine.getRegisteredDepth(5);
+  assert.ok(depth5, 'DEPTH_5 should be registered');
+  assert.equal(engine.getEditionLevelCap(latest), 120);
   assert.equal(engine.equipmentSetForDepth(latest, 1), 'NRE_DEPTH_1');
   assert.equal(engine.equipmentSetForDepth(latest, 2), 'NRE_DEPTH_2');
   assert.deepEqual(engine.depthGrowthForVersion(latest), [
     { depth: 2, ...depth2.growth },
     { depth: 3, ...depth3.growth },
     { depth: 4, ...depth4.growth },
+    { depth: 5, ...depth5.growth },
   ]);
 });
 

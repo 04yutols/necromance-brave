@@ -11,9 +11,17 @@
  *   node scripts/estimate-necromance-boss.mjs <spec-or-plan.json> [--json] [--output <path>]
  *   node scripts/estimate-necromance-boss.mjs --calibrate [--holdout-region <REGION_ID>] [--json] [--output <path>]
  *   node scripts/estimate-necromance-boss.mjs --depth3-sample [--equipment-base-bps <N>] [--emit-plan] [--json] [--output <path>]
+ *   node scripts/estimate-necromance-boss.mjs --depth5-revision [--output <path>]
+ *   node scripts/estimate-necromance-boss.mjs --depth5-measured[=495|=496|=497] [--output <path>]
  *   node scripts/estimate-necromance-boss.mjs --help
  */
 
+import {
+  estimateMeasuredRevision, measuredVersion,
+  estimateConfirmedRevision, confirmedVersion,
+  estimateFinalConfirmedRevision, finalConfirmedVersion,
+} from './lib/depth5-measured-calibration.mjs';
+import { estimateDepth5Revision, sourceVersion } from './lib/depth5-boss-calibration.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -32,6 +40,8 @@ const USAGE_TEXT = `Usage:
   node scripts/estimate-necromance-boss.mjs <spec-or-plan.json> [--json] [--output <path>]
   node scripts/estimate-necromance-boss.mjs --calibrate [--holdout-region <REGION_ID>] [--json] [--output <path>]
   node scripts/estimate-necromance-boss.mjs --depth3-sample [--equipment-base-bps <N>] [--emit-plan] [--json] [--output <path>]
+  node scripts/estimate-necromance-boss.mjs --depth5-revision [--output <path>]
+  node scripts/estimate-necromance-boss.mjs --depth5-measured[=495|=496|=497] [--output <path>]
   node scripts/estimate-necromance-boss.mjs --help
 
 Options:
@@ -50,6 +60,8 @@ export function parseCliArgs(argv) {
     inputPath: null,
     calibrate: false,
     depth3Sample: false,
+    depth5Revision: false,
+    depth5Measured: false,
     emitPlan: false,
     equipmentBaseBps: 15625,
     holdoutRegions: [],
@@ -66,6 +78,11 @@ export function parseCliArgs(argv) {
       args.calibrate = true;
     } else if (token === '--depth3-sample') {
       args.depth3Sample = true;
+    } else if (token === '--depth5-revision') {
+      args.depth5Revision = true;
+    } else if (['--depth5-measured', '--depth5-measured=495', '--depth5-measured=496', '--depth5-measured=497'].includes(token)) {
+      if (args.depth5Measured) throw new Error('Specify only one measurement run.');
+      args.depth5Measured = token.endsWith('=497') ? 497 : token.endsWith('=496') ? 496 : 495;
     } else if (token === '--emit-plan') {
       args.emitPlan = true;
     } else if (token === '--json') {
@@ -104,17 +121,25 @@ function writeIfRequested(outputPath, content) {
 
 export function runCli(argv = process.argv.slice(2)) {
   const args = parseCliArgs(argv);
-  if (args.help || (!args.calibrate && !args.depth3Sample && !args.inputPath)) {
+  if (args.help || (!args.calibrate && !args.depth3Sample && !args.depth5Revision && !args.depth5Measured && !args.inputPath)) {
     return { exitCode: 0, text: USAGE_TEXT };
   }
 
-  const modeCount = [args.calibrate, args.depth3Sample, Boolean(args.inputPath)].filter(Boolean).length;
+  const modeCount = [args.calibrate, args.depth3Sample, args.depth5Revision, args.depth5Measured, Boolean(args.inputPath)].filter(Boolean).length;
   if (modeCount > 1) {
-    throw new Error('Specify only one of <spec-or-plan.json>, --calibrate, or --depth3-sample.');
+    throw new Error('Specify only one of <spec-or-plan.json>, --calibrate, --depth3-sample, --depth5-revision, or --depth5-measured.');
   }
 
   let text;
-  if (args.calibrate) {
+  if (args.depth5Measured === 497) {
+    text = JSON.stringify({ sourceVersion: finalConfirmedVersion, bossBalance: estimateFinalConfirmedRevision() }, null, 2);
+  } else if (args.depth5Measured === 496) {
+    text = JSON.stringify({ sourceVersion: confirmedVersion, bossBalance: estimateConfirmedRevision() }, null, 2);
+  } else if (args.depth5Measured === 495) {
+    text = JSON.stringify({ sourceVersion: measuredVersion, bossBalance: estimateMeasuredRevision() }, null, 2);
+  } else if (args.depth5Revision) {
+    text = JSON.stringify({ sourceVersion, bossBalance: estimateDepth5Revision() }, null, 2);
+  } else if (args.calibrate) {
     const report = calibrateBossEstimatorFromDepth2({
       ...(args.holdoutRegions.length ? { holdoutRegionIds: args.holdoutRegions } : {}),
     });

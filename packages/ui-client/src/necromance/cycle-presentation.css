@@ -6712,12 +6712,12 @@
 #nb-opening .nc-job-preview-copy { display: grid; gap: 2px; }
 #nb-opening .nc-job-silhouette { display: inline-block; width: 42px; height: 42px; flex: 0 0 42px; background: center / contain no-repeat; filter: grayscale(1) brightness(.22) contrast(2.2); border: 1px solid rgba(241, 212, 155, .24); border-radius: 6px; }
 #nb-opening .nc-job-art-placeholder .nc-job-silhouette { width: min(38vw, 17dvh); height: auto; flex: none; aspect-ratio: 1; }
-#nb-opening [data-job-silhouette="RIFT_KNIGHT"] { background-image: url('./art/jobPilot/rift-knight-normal.webp'); }
-#nb-opening [data-job-silhouette="GHOST_GENERAL"] { background-image: url('./art/jobPilot/ghost-general-normal.webp'); }
-#nb-opening [data-job-silhouette="TIME_WARDEN"] { background-image: url('./art/jobPilot/time-warden-normal.webp'); }
-#nb-opening [data-job-silhouette="SANCTUARY"] { background-image: url('./art/jobPilot/sanctuary-normal.webp'); }
-#nb-opening [data-job-silhouette="OATH_HERO"] { background-image: url('./art/jobPilot/oath-hero-normal.webp'); }
-#nb-opening [data-job-silhouette="SOUL_MASTER"] { background-image: url('./art/jobPilot/soul-master-normal.webp'); }
+#nb-opening [data-job-silhouette="RIFT_KNIGHT"], #nb-opening [data-job-portrait="RIFT_KNIGHT"] { background-image: url('./art/jobPilot/rift-knight-normal.webp'); }
+#nb-opening [data-job-silhouette="GHOST_GENERAL"], #nb-opening [data-job-portrait="GHOST_GENERAL"] { background-image: url('./art/jobPilot/ghost-general-normal.webp'); }
+#nb-opening [data-job-silhouette="TIME_WARDEN"], #nb-opening [data-job-portrait="TIME_WARDEN"] { background-image: url('./art/jobPilot/time-warden-normal.webp'); }
+#nb-opening [data-job-silhouette="SANCTUARY"], #nb-opening [data-job-portrait="SANCTUARY"] { background-image: url('./art/jobPilot/sanctuary-normal.webp'); }
+#nb-opening [data-job-silhouette="OATH_HERO"], #nb-opening [data-job-portrait="OATH_HERO"] { background-image: url('./art/jobPilot/oath-hero-normal.webp'); }
+#nb-opening [data-job-silhouette="SOUL_MASTER"], #nb-opening [data-job-portrait="SOUL_MASTER"] { background-image: url('./art/jobPilot/soul-master-normal.webp'); }
 #nb-opening .nt-tabs [data-form-preparation] { display: block; font-size: 10px; white-space: nowrap; color: #ebcc9d; }
 
 #nb-opening [data-live-battle] button[data-guide-bind] {
@@ -6844,3 +6844,4 @@
     line-height: 1.65;
   }
 }
+#nb-opening .nc-job-revealed { width: 48px; height: 48px; flex: 0 0 48px; background-position: center; background-size: cover; border-radius: 6px; }
