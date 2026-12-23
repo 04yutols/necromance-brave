@@ -152,15 +152,21 @@ function buildCanonicalClearedRoadSave(seed = 42): NecromanceSave {
   s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
   s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
 
-  // Sorties 3-5: canal + chapel to grow & collect col/remnants
+  // Sortie 3: canal clue; Sorties 4-5: barracks combat to grow & collect col/remnants
   for (let i = 0; i < 3; i++) {
     s = applyOp(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
     s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
     s = winCurrentBattle(s, 'MATERIAL');
     s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
-    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
-    s = winCurrentBattle(s, 'MATERIAL');
-    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    if (i === 0) {
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+      s = winCurrentBattle(s, 'MATERIAL');
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    } else {
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+      s = winCurrentBattle(s, 'MATERIAL');
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    }
     s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
   }
 

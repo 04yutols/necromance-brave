@@ -40,7 +40,10 @@ test('keyboard commits real operations and accessible names identify state witho
      return getRandomValues(array);
    };
  });
- await page.goto('/necromance-opening.html');await keyboardTo(page,'[data-start]');await page.keyboard.press('Enter');await expect(tab(page,'home')).toBeVisible();
+ await page.goto('/necromance-opening.html');await keyboardTo(page,'[data-start]');await page.keyboard.press('Enter');
+ await expect(page.locator('[data-intro-skip]')).toBeEnabled();
+ await keyboardTo(page,'[data-intro-skip]');await page.keyboard.press('Enter');
+ await expect(tab(page,'home')).toBeVisible();
  await keyboardTo(page,'[data-prep-category="recovery"]');await page.keyboard.press('Enter');await expect(page.locator('h1')).toBeFocused();
  await expect(page.locator('main[data-prep-view]')).toHaveAttribute('data-prep-view','recovery');
  await keyboardTo(page,'[data-primary-action="primary-recover"]');const outline=await page.locator('[data-primary-action="primary-recover"]').evaluate(e=>({style:getComputedStyle(e).outlineStyle,width:parseFloat(getComputedStyle(e).outlineWidth)}));expect(outline.style).not.toBe('none');expect(outline.width).toBeGreaterThanOrEqual(2);

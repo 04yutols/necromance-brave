@@ -105,7 +105,7 @@ test('normal opening uses the district board and shows branch purposes and missi
   await expect(page.getByRole('button', { name: '王都への旅を始める' })).toHaveCount(0);
   await expect(page.locator('[data-map-confirm]')).toBeEnabled();
   const departed = await route(page, 'D1_ENTRY');
-  expect(departed.receipts.commands.map(command => command.operation.kind)).toEqual(['OPENING_MOVE']);
+  expect(departed.receipts.commands.map(command => command.operation.kind)).toEqual(['OPENING_DISMISS_PROLOGUE', 'OPENING_MOVE']);
   const board = page.getByRole('region', { name: '崩落街道の区画タイル' });
   await expect(board.locator('[aria-current="location"]')).toContainText('王都の入口');
   await expect(board.locator('[data-district-tile]')).toHaveCount(10);
@@ -220,10 +220,13 @@ test('normal opening uses the district board and shows branch purposes and missi
 
   await tab(page, 'explore').click();
   await route(page, 'D1_ENTRY');
-  await expect(gate).toHaveAccessibleName(/戦闘/);
+  await expect(gate).toHaveAccessibleName(/何もなし/);
   await expect(canal).toHaveAccessibleName(/会話/);
   await expect(board.locator('[data-district-tile="exit"]')).toHaveAccessibleName(/帰還/);
-  await wolf();
+  const passedWolf = await route(page, 'board-wolf');
+  expect(passedWolf.combat).toBeNull();
+  await expect(board.locator('[data-district-observation]')).toContainText('崩れた門を魔狼と戦わず通過した。');
+  await route(page, 'board-refuge');
   await recover(page);
   await tab(page, 'explore').click();
   await route(page, 'board-barracks');

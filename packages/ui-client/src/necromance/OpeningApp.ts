@@ -23,6 +23,7 @@ import { BattlePlayback } from './BattlePlayback.js';
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
+import { INTRO_PROLOGUE_GUARD_MS, INTRO_PROLOGUE_LINES, renderIntroPrologue, shouldShowIntroPrologue } from './IntroPrologue.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
 import { canOpenTactics } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
@@ -98,6 +99,35 @@ let forgeSheet: { sheet: BottomSheetComponent; operation: ForgeOperation } | und
 let highlightedEquipSlot: NecromanceEquipmentSlot | undefined;
 let highlightEquipTimer: number | undefined;
 let storyReturn: { tab: Tab; position: ReturnType<typeof stagePosition> } | undefined;
+let introStep = 0;
+let introWorldId: string | undefined;
+let introGuardActive = false;
+let introGuardTimer: number | undefined;
+
+function clearIntroGuard() {
+  window.clearTimeout(introGuardTimer);
+  introGuardTimer = undefined;
+  introGuardActive = false;
+}
+
+function armIntroPrologue(worldId: string) {
+  if (introWorldId === worldId) return;
+  clearIntroGuard();
+  introWorldId = worldId;
+  introStep = 0;
+  introGuardActive = true;
+  introGuardTimer = window.setTimeout(() => {
+    introGuardTimer = undefined;
+    introGuardActive = false;
+    if (!shouldShowIntroPrologue(save)) return;
+    const main = root.querySelector<HTMLElement>('[data-intro-prologue]');
+    if (!main) return;
+    main.dataset.introGuarded = 'false';
+    main.querySelectorAll<HTMLButtonElement>('[data-intro-next], [data-intro-skip]').forEach(btn => {
+      btn.disabled = false;
+    });
+  }, INTRO_PROLOGUE_GUARD_MS);
+}
 
 interface DistrictAutoWalkRun {
   readonly id: number;
@@ -419,15 +449,25 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   const current = save;
   root.dataset.sessionMotionEnabled = String(playback.motion);
   const showEntry = entryState !== 'ready' || !current;
-  const fighting = Boolean(battleActive() || finishingHit);
-  gameAudio.setScene(!showEntry && current && (fighting || tab === 'explore' && !atDepartureHub(current))
+  const showIntro = !showEntry && shouldShowIntroPrologue(current);
+  const fighting = Boolean(!showIntro && (battleActive() || finishingHit));
+  gameAudio.setScene(!showEntry && !showIntro && current && (fighting || tab === 'explore' && !atDepartureHub(current))
     ? openingMusic(current, fighting) : 'home');
   root.dataset.musicScene = gameAudio.scene;
   if (showEntry) {
+    clearIntroGuard();
+    introWorldId = undefined;
+    introStep = 0;
     closeDistrictFullMap();
     root.dataset.openingEntry = entryState;
     root.innerHTML = renderEntry();
+  } else if (showIntro) {
+    closeDistrictFullMap();
+    armIntroPrologue(current.worldId);
+    root.dataset.openingEntry = 'prologue';
+    root.innerHTML = renderIntroPrologue(introStep, introGuardActive);
   } else if (battleActive() || finishingHit) {
+    clearIntroGuard();
     closeDistrictFullMap();
     delete root.dataset.openingEntry;
     const view = tacticalBattle(current, battleChoices, resumed, playback, true);
@@ -436,6 +476,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
     paintBattleTarget(view.highlightedTarget, view.targetCandidates);
     playback.attachSword(root, current);
   } else {
+    clearIntroGuard();
     delete root.dataset.openingEntry;
     const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot, {
       selectedTileId: selectedDistrictTile,
@@ -475,7 +516,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
     hexViewport.scrollTop = hexBoard?.dataset.hexPosition === oldHexPosition && oldHexScroll !== undefined
       ? oldHexScroll : hexCurrent.offsetTop - hexViewport.clientHeight * .69;
   }
-  if(!showEntry && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
+  if(!showEntry && !showIntro && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const replacementList = root.querySelector<HTMLElement>('[data-stage4-list]');
   if (replacementList && listScroll !== undefined) replacementList.scrollTop = listScroll;
   else if (replacementList) {
@@ -1447,6 +1488,24 @@ root.addEventListener('click', event => {
   if (entryState !== 'ready') return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
+  if (shouldShowIntroPrologue(save)) {
+    if (introGuardActive) return;
+    if ('introSkip' in target.dataset) {
+      void commit({ kind: 'OPENING_DISMISS_PROLOGUE' });
+      return;
+    }
+    if ('introNext' in target.dataset) {
+      if (introStep + 1 < INTRO_PROLOGUE_LINES.length) {
+        introStep++;
+        render(false);
+        root.querySelector<HTMLElement>('[data-intro-next]')?.focus({ preventScroll: true });
+      } else {
+        void commit({ kind: 'OPENING_DISMISS_PROLOGUE' });
+      }
+      return;
+    }
+    return;
+  }
   if (detailSheet?.getElement().open) {
     if (target.hasAttribute('data-return-cancel') && detailSheet.getElement().contains(target)) {
       detailSheet.close();

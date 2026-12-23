@@ -189,11 +189,13 @@ for (const route of runs) test.fixme(`normal opening journey ${route.id}`, async
     await player.open();
     await player.click(page.getByRole('link', { name: '魔界の序盤を始める・再開する' }));
     await player.click(page.locator('[data-start]'));
+    await expect(page.locator('[data-intro-skip]')).toBeEnabled();
+    await player.click(page.locator('[data-intro-skip]'));
     await expect(stage(page)).toContainText('現在の目的');
     const initial = decodeNecromanceSave(await durable(page));
     expect(initial.rules.rulesetVersion).toBe(NECROMANCE_LATEST_EXECUTION_VERSION);
     expect(initial.ownership.ownedIds).toEqual([]);
-    expect(initial.receipts.commands).toEqual([]);
+    expect(initial.receipts.commands.map(c => c.operation.kind)).toEqual(['OPENING_DISMISS_PROLOGUE']);
     expect(initial.progression.hero.level).toBe(1);
     expect(initial.progression.necromancy.level).toBe(1);
     expect(initial.progression.formLearning).toBeNull();
@@ -264,8 +266,10 @@ for (const route of runs) test.fixme(`normal opening journey ${route.id}`, async
       await player.click(tab(page, '探索'));
       await player.explore('D1_ENTRY');
       await player.explore('board-wolf');
-      await player.fight();
-      await player.click(page.locator('[data-route-choice$="_PASS"]'));
+      if (await phase(page).isVisible()) {
+        await player.fight();
+        await player.click(page.locator('[data-route-choice$="_PASS"]'));
+      }
       await player.explore('board-refuge');
       await player.recover();
     };

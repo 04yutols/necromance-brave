@@ -3197,7 +3197,7 @@ test('first binding, refuge recovery and per-undead presets preserve the command
     assert.deepEqual(r.s.ownership, prior.ownership);
   }
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
-  r.move('D1_ENTRY'); step('wolf'); r.finishBattle(true);
+  r.move('D1_ENTRY'); step('wolf'); step('refuge'); step('barracks'); r.finishBattle(true);
   assert.equal(chance(), 8000);
 });
 
@@ -3251,7 +3251,11 @@ for (const previousVersion of [undefined, 'NB-SUPPLY-CONTACT-1.35.0']) {
     const depart = (first = false) => {
       r.move('D1_ENTRY');
       step('wolf');
-      win(first);
+      if (first || previousVersion) {
+        win(first);
+      } else {
+        assert.equal(r.s.combat, null);
+      }
       step('refuge');
       r.send({ kind: 'RECOVER' });
     };

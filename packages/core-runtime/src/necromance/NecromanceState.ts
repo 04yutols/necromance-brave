@@ -45,6 +45,7 @@ export type Operation =
   | { kind: 'STORY_SKIP'; entryId: string }
   | { kind: 'STORY_SET_MODE'; mode: 'NORMAL' | 'FAST' }
   | { kind: 'OPENING_BEGIN' }
+  | { kind: 'OPENING_DISMISS_PROLOGUE' }
   | { kind: 'OPENING_MOVE'; destinationId: string; boardVersion?: string }
   | { kind: 'OPENING_ENTER_AREA'; areaId: string; boardVersion?: string }
   | { kind: 'OPENING_BOARD_STEP'; tileId: string }
@@ -135,7 +136,7 @@ export interface NecromanceSave {
   ownership: { ownedIds: string[]; deployedIds: string[]; opportunities: Opportunity[] };
   inventory: { resourcesByOwner: Record<string, Resource>; wallet: { col: number; researchRemnants: number }; weapon: { id: string; depth: number };
     equipment?: { items: NecromanceEquipmentItem[]; equipped: NecromanceEquippedLoadout; lottery: NecromanceUniqueLotteryState } };
-  progression: { firstBreakSucceeded?: true; jobPilot?: JobPilotProgress; jobs?: JobProgression; hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; linkAllocation?: NecromanceLinkAllocation; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' | 'STORY_COOPERATION' | 'JOB_TIER_UNLOCKED' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout }; regionClears?: Record<string, RegionClearRecord> };
+  progression: { firstBreakSucceeded?: true; introPrologueSeen?: true; jobPilot?: JobPilotProgress; jobs?: JobProgression; hero: NecromanceGrowth; necromancy: NecromanceGrowth; core: NecromanceCore; highestSafeDepth: number; rewards: Record<string, { preAcquisitionOwnedIds: string[]; grants: GrowthReceipt[] }>; linkAllocation?: NecromanceLinkAllocation; auditProfile?: { id: string; scope: 'AUDIT_NOT_NORMAL_PROGRESS' }; formLearning?: { sourceResultId: string; scope: 'AUDIT_NOT_STORY_PROGRESS' | 'STORY_COOPERATION' | 'JOB_TIER_UNLOCKED' } | null; training?: { learned: string[]; lessonResults: string[]; loadout: Loadout }; regionClears?: Record<string, RegionClearRecord> };
   expedition: { id: string | null; serial: number; location: 'SAFE' | 'FIELD'; depth: number; registeredSafeDepths: number[]; encounterSerial: number;
     siteId?: OpeningSiteId; visitedSiteIds?: OpeningSiteId[]; registeredSafeSiteIds?: OpeningSiteId[] };
   story?: OpeningStory; knowledge?: OpeningKnowledge; presentation?: { acknowledgedResultIds: string[]; narrative?: NarrativePresentation };

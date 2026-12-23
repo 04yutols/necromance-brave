@@ -61,9 +61,15 @@ function buildCanonicalSave(targetLevel: number, minUndead = 2, seed = 42): Necr
     s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
     s = winCurrentBattle(s, s.ownership.ownedIds.length < minUndead ? 'ACQUIRE' : 'MATERIAL');
     s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
-    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
-    s = winCurrentBattle(s, s.ownership.ownedIds.length < minUndead ? 'ACQUIRE' : 'MATERIAL');
-    s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+    if (sortie === 0) {
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'wagon' });
+      s = winCurrentBattle(s, s.ownership.ownedIds.length < minUndead ? 'ACQUIRE' : 'MATERIAL');
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'cistern' });
+    } else {
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+      s = winCurrentBattle(s, s.ownership.ownedIds.length < minUndead ? 'ACQUIRE' : 'MATERIAL');
+      s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    }
     s = applyOp(s, { kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
     if (s.ownership.deployedIds.length === 0 && s.ownership.ownedIds.length >= 1) {
       s = applyOp(s, { kind: 'PREPARE', core: s.progression.core, deployedIds: [s.ownership.ownedIds[0]] });
@@ -251,6 +257,8 @@ test('home jobs tile shows the unlock condition and opens the current job at gat
   expect(openingView(legacy, 'home', {}, '').html).toContain('data-home-tile="jobs" data-facility-locked="true" disabled');
 
   await injectSave(page, save);
+  const introSkip = page.locator('[data-intro-skip]');
+  if (await introSkip.isVisible()) await introSkip.click();
   const tile = page.locator('.nc-s2-prep-grid [data-home-tile="jobs"]');
   await expect(tile).toBeDisabled();
   await expect(tile).toHaveClass(/is-locked/);

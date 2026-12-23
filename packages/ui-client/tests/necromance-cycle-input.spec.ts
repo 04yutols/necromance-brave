@@ -38,6 +38,9 @@ async function begin(page:Page,width:number,height:number){
     if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return random(a);
   };});
   await page.goto('/necromance-opening.html');await page.locator('[data-start]').click();
+  const introSkip=page.locator('[data-intro-skip]');
+  await expect(introSkip.or(page.locator('nav [data-tab="explore"]'))).toBeVisible();
+  if(await introSkip.isVisible())await introSkip.click();
   await expect(page.locator('nav [data-tab="explore"]')).toBeVisible();
   await page.locator('nav [data-tab="explore"]').click();
 }

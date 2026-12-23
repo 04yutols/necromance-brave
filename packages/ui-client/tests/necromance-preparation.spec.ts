@@ -820,9 +820,15 @@ test('latest version supports tactics condition editing, battle bias persistence
     send({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
     winCombat();
     send({ kind: 'OPENING_BOARD_STEP', tileId: 'refuge' });
-    send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
-    winCombat();
-    send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    if (i === 0) {
+      send({ kind: 'OPENING_BOARD_STEP', tileId: 'canal' });
+      winCombat();
+      send({ kind: 'OPENING_BOARD_STEP', tileId: 'chapel' });
+    } else {
+      send({ kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+      winCombat();
+      send({ kind: 'OPENING_BOARD_STEP', tileId: 'bridge' });
+    }
     send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
   }
 
@@ -836,7 +842,7 @@ test('latest version supports tactics condition editing, battle bias persistence
   send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
   winCombat();
   send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
-  expect(save.rules.rulesetVersion).toBe('NB-CAMPAIGN-ENTRY-1.72.0');
+  expect(save.rules.rulesetVersion).toBe('NB-CAMPAIGN-ENTRY-1.73.0');
   expect(save.inventory.equipment?.items).toHaveLength(5);
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -866,7 +872,7 @@ test('latest version supports tactics condition editing, battle bias persistence
   await expect(page.locator('[data-run="enable-equipment"]')).toBeVisible();
   await click(page, '[data-run="enable-equipment"]');
   const unlocked = await stored(page);
-  expect(unlocked.rules.rulesetVersion).toBe('NB-EQUIPMENT-1.61.0');
+  expect(unlocked.rules.rulesetVersion).toBe('NB-EQUIPMENT-1.62.0');
   await expect(page.locator('.no-notice')).toContainText('切替前の保存を保管し、武具・強化・店を利用できるようにしました。');
   await expect(page.locator('[data-s3-screen="gear"]')).toBeVisible();
   await openFacility(page, 'shop');

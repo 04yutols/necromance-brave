@@ -182,45 +182,63 @@ function renderHomePreparationGrid(save: NecromanceSave, hasNewQuest: boolean, a
   const skillMeta = stage2Skills ? `装着 ${equippedSkillCount}/${skillLimit}` : '習得・装着';
   const questMeta = availQuestCount > 0 ? `新着 ${availQuestCount}件` : acceptedQuestCount > 0 ? `進行中 ${acceptedQuestCount}件` : '依頼帳';
 
-  return `
-    ${s2SectionHead('冒険の支度')}
-    <div class="nc-s2-prep-grid" aria-label="冒険の支度">
-      <button type="button" class="nc-s2-prep-tile" data-tab="roster" data-home-tile="party">
+  const partyTile = `<button type="button" class="nc-s2-prep-tile" data-tab="roster" data-home-tile="party">
         ${s2Icon('party')}
         <strong>編成</strong>
         <small>死霊 ${deployedCount}/${deployLimit}</small>
-      </button>
-      <button type="button" class="nc-s2-prep-tile${tacticsAvailable ? '' : ' is-locked'}" data-tab="tactics" data-home-tile="tactics"${tacticsAvailable ? '' : ` disabled aria-description="${esc(tacticsLockReason)}"`}>
+      </button>`;
+  const tacticsTile = `<button type="button" class="nc-s2-prep-tile${tacticsAvailable ? '' : ' is-locked is-folded'}" data-tab="tactics" data-home-tile="tactics"${tacticsAvailable ? '' : ` data-home-folded="true" disabled aria-description="${esc(tacticsLockReason)}"`}>
         ${s2Icon(tacticsAvailable ? 'tactics' : 'lock')}
         <strong>作戦</strong>
         <small>${esc(tacticsAvailable ? '死霊の行動' : tacticsLockReason)}</small>
-      </button>
-      <button type="button" class="nc-s2-prep-tile${equipLocked ? ' is-locked' : ''}" data-tab="prep" data-prep-category="equipment" data-home-tile="gear"${equipLocked ? ' data-facility-locked="true" disabled aria-description="崩落街道を突破して帰還で解放"' : ''}>
+      </button>`;
+  const gearTile = `<button type="button" class="nc-s2-prep-tile${equipLocked ? ' is-locked is-folded' : ''}" data-tab="prep" data-prep-category="equipment" data-home-tile="gear"${equipLocked ? ' data-facility-locked="true" data-home-folded="true" disabled aria-description="崩落街道を突破して帰還で解放"' : ''}>
         ${s2Icon(equipLocked ? 'lock' : 'gear')}
         <strong>武具</strong>
         <small>${esc(equipLocked ? '突破帰還で解放' : equipActive ? '装備・鍛冶' : 'タップで解放')}</small>
-      </button>
-      <button type="button" class="nc-s2-prep-tile" data-tab="prep" data-prep-category="training" data-home-tile="skills">
+      </button>`;
+  const skillsTile = `<button type="button" class="nc-s2-prep-tile" data-tab="prep" data-prep-category="training" data-home-tile="skills">
         ${s2Icon('skills')}
         <strong>スキル</strong>
         <small>${esc(skillMeta)}</small>
-      </button>
-      <button type="button" class="nc-s2-prep-tile${shopUnlocked ? '' : ' is-locked'}" data-tab="prep" data-prep-category="shop" data-home-tile="shop"${shopUnlocked ? '' : ' data-facility-locked="true" disabled aria-description="武具を解放すると利用できます"'}>
+      </button>`;
+  const shopTile = `<button type="button" class="nc-s2-prep-tile${shopUnlocked ? '' : ' is-locked is-folded'}" data-tab="prep" data-prep-category="shop" data-home-tile="shop"${shopUnlocked ? '' : ' data-facility-locked="true" data-home-folded="true" disabled aria-description="武具を解放すると利用できます"'}>
         ${s2Icon(shopUnlocked ? 'shop' : 'lock')}
         <strong>商店</strong>
         <small>${esc(shopUnlocked ? '武具の購入' : '武具解放後')}</small>
-      </button>
-      <button type="button" class="nc-s2-prep-tile" data-tab="quests" data-home-tile="quests">
+      </button>`;
+  const questsTile = `<button type="button" class="nc-s2-prep-tile" data-tab="quests" data-home-tile="quests">
         ${hasNewQuest ? '<span class="nc-s2-prep-tile-dot" aria-hidden="true"></span>' : ''}
         ${s2Icon('quests')}
         <strong>依頼</strong>
         <small>${esc(questMeta)}</small>
-      </button>
-      <button type="button" class="nc-s2-prep-tile${jobsUnlocked ? '' : ' is-locked'}" data-tab="prep" data-prep-category="jobs" data-home-tile="jobs"${jobsUnlocked ? '' : ` data-facility-locked="true" disabled aria-description="${jobsCondition}"`}>
+      </button>`;
+  const jobsTile = `<button type="button" class="nc-s2-prep-tile${jobsUnlocked ? '' : ' is-locked'}" data-tab="prep" data-prep-category="jobs" data-home-tile="jobs"${jobsUnlocked ? '' : ` data-facility-locked="true" disabled aria-description="${jobsCondition}"`}>
         ${s2Icon(jobsUnlocked ? 'skill-order' : 'lock')}
         <strong>職</strong>
         <small>${esc(jobsUnlocked ? necromanceJobs[jobs.current].label : jobsCondition)}</small>
-      </button>
+      </button>`;
+
+  const activeTiles = [
+    partyTile,
+    ...(tacticsAvailable ? [tacticsTile] : []),
+    ...(!equipLocked ? [gearTile] : []),
+    skillsTile,
+    ...(shopUnlocked ? [shopTile] : []),
+    questsTile,
+  ];
+  const foldedLockedTiles = [
+    ...(!tacticsAvailable ? [tacticsTile] : []),
+    ...(equipLocked ? [gearTile] : []),
+    ...(!shopUnlocked ? [shopTile] : []),
+  ];
+
+  return `
+    ${s2SectionHead('冒険の支度')}
+    <div class="nc-s2-prep-grid" aria-label="冒険の支度">
+      ${activeTiles.join('\n      ')}
+      ${foldedLockedTiles.length ? `<div class="nc-s2-prep-folded" data-home-locked-strip aria-label="未解禁の項目">${foldedLockedTiles.join('\n        ')}</div>` : ''}
+      ${jobsTile}
     </div>`;
 }
 
