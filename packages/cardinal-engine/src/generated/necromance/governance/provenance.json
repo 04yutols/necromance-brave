@@ -584,7 +584,7 @@
     "packages/cardinal-engine/src/world/NecromanceWorldRules.ts": "4ee06ea84c23e038be394deb48bd89cfd953506662c4315e637abe75464c9aad",
     "packages/cardinal-engine/tsconfig.json": "da2ff8a895c92033a1cb06dcdeedc3a077acf1ba12951eb9b95b059a7218bda2",
     "packages/cardinal-mcp/package.json": "6a081ee10a4cd052b2d9b43f392e285e893234ccbd8ae2c61c82a8d9821fb78b",
-    "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts": "9c11ea2ba96c3e0fd238c4f0cca9c88b84567d3dfd054733d2cf7ff3f25b2f92",
+    "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts": "8539c420884a1431c8cc0d23e87fe57b0b74cad1539408bacd07098add54242f",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance-optimizer.test.ts": "d59f7b92d54184d63c921d7fa1a015343a0d4c7c870545a1668dadf381936e7e",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance-step3.test.ts": "749a721ff5d6a44045c8bcba8a964f71856849e926c77a83b95f839c88575b9f",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance.test.ts": "2da9cdb1e50fa74eaf4a1e4f92acfbc7c3c40337155841fc2ebd774591a1c999",
@@ -795,7 +795,7 @@
     "packages/ui-client/tests/cycle-test-driver.ts": "e53d7347ad466cf956034577517871c7c2561c29dd6c9d9d1eb6e9d35dae9ec6",
     "packages/ui-client/tests/necromance-battle-cycle.spec.ts": "6d8d41b6cb713aafb6dc52dd433341ec3049bcc2d882635fc7c512f0701969a8",
     "packages/ui-client/tests/necromance-bell-midboss.spec.ts": "06523e7355b0f5c26994cede0cd3cbe9292292def2ad901079d5e44ad262a058",
-    "packages/ui-client/tests/necromance-cycle-input.spec.ts": "195b93906aed3b6a4a330ed52caecdfa29b98b62895fab78ccfd6a7bff3acd29",
+    "packages/ui-client/tests/necromance-cycle-input.spec.ts": "60eac281b09acc574af9b51158d2c8645bd57ef0ba8b8b68f8923fa6247a5549",
     "packages/ui-client/tests/necromance-cycle-presentation.spec.ts": "7e48a5e4955bb216e950766b564dfee096be757a674fe20aefa087e3eec519cb",
     "packages/ui-client/tests/necromance-device-accessibility.spec.ts": "23f07ee3df3d6fab96befd7514e1d208aa34fad0a85006915ce775b308e39308",
     "packages/ui-client/tests/necromance-device-metrics.spec.ts": "3471a89b74dcddcff9620ee4a750bf92a9b6e0e9d346128c188d3d6292713768",
@@ -811,7 +811,7 @@
     "scripts/audit-necromance-authoring.mjs": "a056d31545263b5fb240dd2418a25d22e866fc236d7e76826176c6b71012b8ee",
     "scripts/audit-necromance-campaign.mjs": "df407b868c9e4710bdb5bf6a8dc7f92f219b45f3268a9e28286054901241c26a",
     "scripts/audit-necromance-combat.mjs": "61305ae07a724596814c0ee6e5015bb27b43f105be84ea2ad7ab8240ba7fcb8a",
-    "scripts/audit-necromance-display.mjs": "245961a8699ba03b159ecb787ee1c4f14c9db424b563f7b35eb0743f8884f5cd",
+    "scripts/audit-necromance-display.mjs": "f239c1063e8ccb2875b58c08669508b7f31b50718d979b1f35c87bcfa89fe77a",
     "scripts/audit-necromance-foundation.mjs": "be147b1d3a9087157b5d04c3ea55883bca56498fe0b6e41682f838cf3e1eecd3",
     "scripts/audit-necromance-legacy-ledger.mjs": "1586fa0aa9ae2a481744b32a5fd699d7232a12ae238e192436933d5de91f8914",
     "scripts/audit-necromance-mcp.mjs": "3e9d56434b7846dbc3d76573733cd1937d590de958230f04704e4171356b64db",
@@ -955,6 +955,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "e410079812c382acc222ce3d5cd713550548b6b50bf60ce80eece4a13a1a50c9",
-  "buildInputDigest": "62906a66bc659c1c88cf63df32c8d65fea9ad8d4e26f401fe7cb157ad1fa9b12",
-  "digest": "1590b10197477c5fcca1a70bf95bb857fbc2a10d750fc4c2fa2c78db856c4cec"
+  "buildInputDigest": "aa9c45536285f877ef63e01b3165f4ac13f0bd569014e7e50f088e00c432cf53",
+  "digest": "3f9fefcdc11b68563b292d5be04d03ea2cc38171ed7a83f40de9381c225cfc1c"
 }

@@ -173,7 +173,7 @@ try {
         frame.contentWidth === frame.stageWidth && frame.scrollable && frame.scrollBottomReachable && frame.controlsReachable === frame.visibleControls && frame.controlsReachable > 0).length === 1 &&
       byName(`${scenario}-${size}.png`)?.bytes > 0));
     const complete = passed && completeFrames && visual.pageErrors.length === 0 && cue?.version === 'nb-opening-presentation-1.0.0' &&
-      cue.optInAudioCalls === 1 && cue.optInVibrationCalls === 1 && cue.reducedMotionCalls === 0 && cue.replayedCalls === 0 && cue.motionCalls > 0 &&
+      cue.optInAudioCalls === 2 && cue.optInVibrationCalls === 2 && cue.reducedMotionCalls === 0 && cue.replayedCalls === 0 && cue.motionCalls > 0 &&
       sword?.damage > 0 && sword.firstHitEventId !== sword.settledHitEventId && sword.continuedAfterReload && !sword.errors.length &&
       byName('hero-sword-idle-320x568.png')?.bytes > 0 && byName('hero-sword-impact.png')?.bytes > 0;
     console.log(JSON.stringify({ scope: settings.scope, suite, passed: complete, tests: tests.length, statistics: report.stats,

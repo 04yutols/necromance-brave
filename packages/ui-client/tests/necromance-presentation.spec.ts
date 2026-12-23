@@ -166,15 +166,12 @@ test('the normal battle plays only fresh durable events and remains legible with
   await command(page, 'NRA_HERO_ATTACK').click();
   await expect.poll(async () => (await saveOf(page)).revision).toBeGreaterThan(before.revision);
   await expect(phase).toHaveAttribute('data-phase', 'WAITING_INPUT');
-  await expect(result(page)).toHaveAttribute('data-cue-kind', 'hit');
+  await expect(result(page)).toHaveAttribute('data-cue-kind', 'tell');
   const after = await saveOf(page);
   expect(after.receipts.commands[before.receipts.commands.length].operation).toMatchObject({ abilityId: 'NRA_HERO_ATTACK' });
-  const eventId = await result(page).getAttribute('data-cue-id');
-  const hit = after.events.outbox.find(event => event.eventId === eventId)!;
-  expect(hit.kind).toBe('ACTION_RESOLVED');
-  const expectedSkill = hit.payload.abilityId === 'ENEMY_ATTACK' ? '敵の攻撃' : '武器攻撃';
-  await expect(result(page)).toContainText(`（${expectedSkill}）`);
-  await expect(result(page)).toContainText('被害 ' + hit.payload.damage);
+  const tell = after.events.outbox.slice(before.events.outbox.length).find(event => event.kind === 'ENEMY_PREPARED')!;
+  await expect(result(page)).toHaveAttribute('data-cue-id', tell.eventId);
+  await expect(result(page)).toHaveText('強撃の構え → 主人公');
   expect(await readCounts()).toEqual({ motion: 0, audio: 0, haptics: 0 });
   await panel(page, 'more').click();
   await panel(page, 'media').click();
@@ -184,9 +181,22 @@ test('the normal battle plays only fresh durable events and remains legible with
   expect(await saveOf(page)).toEqual(after);
   expect(await readCounts()).toEqual({ motion: 0, audio: 0, haptics: 0 });
   await command(page, 'NRA_HERO_ATTACK').click();
-  await expect.poll(readCounts).toEqual({ motion: 0, audio: 1, haptics: 1 });
+  // The hero's attack and the wolf's uninterrupted heavy hit each play once.
+  await expect.poll(readCounts).toEqual({ motion: 0, audio: 2, haptics: 2 });
   await expect(phase).toHaveAttribute('data-phase', 'WAITING_INPUT');
+  await expect(result(page)).toHaveAttribute('data-cue-kind', 'hit');
   const checkpoint = await saveOf(page);
+  const counts = await readCounts();
+  const fresh = checkpoint.events.outbox.slice(after.events.outbox.length);
+  const hits = fresh.filter(event => event.kind === 'ACTION_RESOLVED');
+  expect(hits.map(event => event.payload.abilityId)).toEqual(['NRA_HERO_ATTACK', 'HEAVY']);
+  const hit = hits[1];
+  const eventId = hit.eventId;
+  await expect(result(page)).toHaveAttribute('data-cue-id', eventId);
+  expect(hit.payload.targetId).toBe(checkpoint.identity.protagonistId);
+  await expect(result(page)).toContainText('（強撃）');
+  await expect(result(page)).toContainText('被害 ' + hit.payload.damage);
+
   await page.reload();
   await expect(page.getByText('保存した行動順で再開。')).toBeVisible();
   expect(await saveOf(page)).toEqual(checkpoint);
@@ -202,7 +212,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   expect((await readCounts()).motion).toBe(motionCalls);
   await writeFile(info.outputPath('committed-cue.json'), JSON.stringify({
     version: NECROMANCE_BATTLE_PRESENTATION_VERSION, cueEventId: eventId, hit: hit.payload,
-    optInAudioCalls: 1, optInVibrationCalls: 1, reducedMotionCalls: 0, replayedCalls: 0, motionCalls
+    optInAudioCalls: counts.audio, optInVibrationCalls: counts.haptics, reducedMotionCalls: counts.motion, replayedCalls: 0, motionCalls
   }, null, 2) + '\n');
 });
 

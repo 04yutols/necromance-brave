@@ -115,7 +115,16 @@ for(const [width,height] of [[320,568],[390,844]]){
     const before=await stored(page);await page.locator('[data-command="NRA_HERO_ATTACK"]').click();
     await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(before.revision);
     await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');
-    const damaged=await stored(page);expect(damaged.revision).toBeGreaterThan(before.revision);
+    const warned=await stored(page);
+    expect(warned.combat!.control!.enemyIntent).toBeTruthy();
+    const id=warned.identity.protagonistId;
+    expect(warned.inventory.resourcesByOwner[id].hp).toBe(before.inventory.resourcesByOwner[id].hp);
+    // Ignore the first omen so the enemy lands its attack before retreat.
+    await page.locator('[data-command="NRA_HERO_ATTACK"]').click();
+    await expect.poll(async()=>(await stored(page)).revision).toBeGreaterThan(warned.revision);
+    await expect.poll(async()=>(await stored(page)).combat!.phase).toBe('WAITING_INPUT');
+    const damaged=await stored(page);
+    expect(damaged.inventory.resourcesByOwner[id].hp).toBeLessThan(warned.inventory.resourcesByOwner[id].hp);
     expect(damaged.inventory.resourcesByOwner[damaged.identity.protagonistId].hp).toBeLessThan(damaged.combat!.participants.find(p=>p.role==='PROTAGONIST')!.stats.maxHp);
     await page.locator('[data-battle-panel="more"]').click();
     await page.locator('[data-command="retreat"]').click();
