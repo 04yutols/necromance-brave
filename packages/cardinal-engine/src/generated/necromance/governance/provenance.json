@@ -788,7 +788,7 @@
     "packages/ui-client/src/necromance/cycle-presentation.css": "81e768f7b60810180941832f108d7f58694a3392d12df33614ca198f0bf242c6",
     "packages/ui-client/src/necromance/display.css": "cf519dde8a7611b504a53357953621bb2c5324beeab9cb1d3f7aad0ff34b75bd",
     "packages/ui-client/src/necromance/final-vfx.css": "0588922a212b6e4854059dfaec8b9cfeb2200e34aee74ad28d9cacf0b10e2b53",
-    "packages/ui-client/src/necromance/opening-district-board.css": "37f92ec4909a428bb96685badffa61877fc03648027a5b551abe0fefe5e8c7a7",
+    "packages/ui-client/src/necromance/opening-district-board.css": "16431497982740c76d87a7af777533fd233c42f6b6f25333e2619d0daad27d18",
     "packages/ui-client/src/necromance/opening-terrain-map.css": "d08374ce2e79bac2d22c3502ff3de0149e620f3f598f2715441f414bde7d5c85",
     "packages/ui-client/src/necromance/opening.css": "8f75b6419da90e9db5125b10e58519cbfcd50cace0d8f67455537c900d3ac0b9",
     "packages/ui-client/src/necromance/zero-base-components.css": "f1d9096dd2c646477b8cc0306f9ea16df75a4f850acb26b7fd891f41989b0bbc",
@@ -958,6 +958,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "8de3f40b0e932268e7dfdc2068ed00ff3012c492838ce41e1bbef96d6e379c28",
-  "buildInputDigest": "0e09d943c83e05f337322e01b675a517ce82da8d1cc84081a6048e6d42329e4b",
-  "digest": "a723db71064adeb2e870d0db5e9bc17fbd21e843470905a9ee0ff88112b53d3b"
+  "buildInputDigest": "aba4155531b6f1f46b2d6d63e165fae7c64e45935af351b928cbdaf9e711e177",
+  "digest": "4e48dfaac4491b99eb893e59fb77efe409ab2e5f289d39d7c24f56050042294a"
 }
