@@ -22,6 +22,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import './display.css';
 import './opening.css';
 import './cycle-presentation.css';
+import './final-vfx.css';
 
 type PresetId =
   | 'geared-solo'

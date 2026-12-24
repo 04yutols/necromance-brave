@@ -20,6 +20,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { gameAudio, resultEffect, type EffectName, type JingleName } from './GameAudio.js';
 import { audioControls, bindAudioControls, openingMusic } from './OpeningAudio.js';
 import { BattlePlayback } from './BattlePlayback.js';
+import { FinalVfx, acquiredDropItems, featuredDropEffect, type FinalDrop } from './FinalVfx.js';
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
@@ -45,6 +46,7 @@ import '../style.css';
 import './display.css';
 import './opening.css';
 import './cycle-presentation.css';
+import './final-vfx.css';
 import './opening-terrain-map.css';
 import './opening-district-board.css';
 
@@ -71,6 +73,8 @@ if (root) root.classList.add('nb-zero-base-root');
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
 const values: Selections = {};
 const playback = new BattlePlayback();
+const finalDropVfx = new FinalVfx();
+const presentationLocked = () => playback.cinematicLocked || finalDropVfx.locked;
 const motionSettingKey = 'necromance-opening-motion';
 try {
   playback.set('motion', localStorage.getItem(motionSettingKey) !== 'off');
@@ -279,11 +283,11 @@ Object.defineProperty(window, '__nbOpeningMetrics', {
 
 function scheduleAutomaticTurn() {
   window.clearTimeout(automaticTurn);
-  if (busy || entryState !== 'ready' || document.hidden || save?.world?.manualPause ||
+  if (busy || presentationLocked() || entryState !== 'ready' || document.hidden || save?.world?.manualPause ||
     save?.presentation?.narrative?.cursor || save?.combat?.phase !== 'AUTO_PENDING') return;
   const revision = save.revision;
   const advance = () => {
-    if (!busy && entryState === 'ready' && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
+    if (!busy && !presentationLocked() && entryState === 'ready' && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
       !save.presentation?.narrative?.cursor && save.combat?.phase === 'AUTO_PENDING') {
       const remaining = playback.hitEffectRemaining;
       if (remaining > 0) automaticTurn = window.setTimeout(advance, remaining);
@@ -298,6 +302,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     hiddenPauses++;
     playback.stopSword();
+    finalDropVfx.clear();
     if (cancelDistrictAutoWalk('paused') && !busy && !finishingHit && save && tab === 'explore' && !battleActive()) {
       render(false);
     }
@@ -305,6 +310,9 @@ document.addEventListener('visibilitychange', () => {
     resumes++;
   }
   scheduleAutomaticTurn();
+});
+window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', event => {
+  if (event.matches) { playback.stopSword(); finalDropVfx.clear(); scheduleAutomaticTurn(); }
 });
 
 // Older/insecure browser contexts may expose getRandomValues without randomUUID.
@@ -732,7 +740,7 @@ function reviewBackup(opener: HTMLButtonElement, index: number) {
 }
 
 async function commit(operation?: Operation) {
-  if (busy || entryState !== 'ready') return false;
+  if (busy || presentationLocked() || finishingHit || entryState !== 'ready') return false;
   const restricted = trialRestrictionReason(operation, allowLegacyCampaign);
   if (restricted) {
     notice = restricted;
@@ -752,6 +760,7 @@ async function commit(operation?: Operation) {
   notice = '';
   window.clearTimeout(automaticTurn);
   playback.stopSword();
+  finalDropVfx.clear();
   store.setWorldHidden(document.hidden);
   let play = false;
   let closedStory = false;
@@ -759,10 +768,20 @@ async function commit(operation?: Operation) {
   let showReturnResults = false;
   let jingle: JingleName | undefined;
   let effect: EffectName | undefined;
-  const playResult = () => {
-    if (!committed) return;
+  let resultDrops: FinalDrop[] = [];
+  const playResult = (restored: () => void) => {
+    if (!committed) { restored(); return; }
     if (jingle) void gameAudio.playJingle(jingle);
+    const motion = !isReducedMotion() && !document.hidden;
+    // Preserve the one-result-SE-per-command contract and existing priority.
+    // A featured drop schedules that sample once at its approved impact timing.
+    const synchronizedDrop = effect !== undefined && effect === featuredDropEffect(resultDrops);
+    if (motion && finalDropVfx.drop(root, resultDrops, synchronizedDrop, restored)) {
+      if (effect && !synchronizedDrop) void gameAudio.playEffect(effect, jingle ? 0.6 : 0);
+      return;
+    }
     if (effect) void gameAudio.playEffect(effect, jingle ? 0.6 : 0);
+    restored();
   };
   let committed = false;
   try {
@@ -990,6 +1009,7 @@ async function commit(operation?: Operation) {
       const won = !!wasFighting && !battleActive() && save.combat?.outcome === 'VICTORY';
       const acquired = operation.kind === 'ACQUIRE' && operation.choice === 'ACQUIRE'
         ? save.ownership.opportunities.find(o => o.opportunityId === operation.opportunityId) : undefined;
+      resultDrops = won ? acquiredDropItems(report.lastBattle?.drops ?? []) : [];
       effect = resultEffect({
         unlocked,
         binding: acquired?.bindingAttempt?.success ?? (acquired?.individualId ? true : undefined),
@@ -1018,7 +1038,6 @@ async function commit(operation?: Operation) {
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
-    if (!(play && finishingHit)) playResult();
     if (showReturnResults) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();
     if (closedStory) {
@@ -1041,12 +1060,21 @@ async function commit(operation?: Operation) {
       revision: save?.revision ?? 0,
     };
     samples.push(sample);
-    if (play) playback.play(root, save, finishingHit ? () => {
+    const restored = () => {
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
-      finishingHit = false;
-      render(true);
-      playResult();
+      scheduleAutomaticTurn();
+    };
+    const finishedBattlePresentation = play && finishingHit;
+    if (play) playback.play(root, save, finishedBattlePresentation || playback.willPlayMajor ? () => {
+      if (finishedBattlePresentation) {
+        finishingHit = false;
+        render(true);
+        playResult(restored);
+      } else restored();
     } : undefined);
+    if (!finishedBattlePresentation) playResult(() => {
+      if (!playback.cinematicLocked) restored();
+    });
     scheduleAutomaticTurn();
   }
   return committed;
@@ -1416,7 +1444,7 @@ root.addEventListener('click', event => {
     }
     return;
   }
-  if (busy || finishingHit) return;
+  if (busy || finishingHit || presentationLocked()) return;
   const hit = rawHit;
   if (districtFullMapOpen && !detailSheet && !worldSheet && !forgeSheet) {
     const closeBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-close]');
@@ -2343,7 +2371,7 @@ root.addEventListener('keydown', event => {
     }
     return;
   }
-  if (busy) return;
+  if (busy || presentationLocked() || finishingHit) return;
   if (districtFullMapOpen) {
     event.preventDefault();
     showDistrictFullMap(false, undefined, '[data-minimap-open]');
@@ -2368,7 +2396,7 @@ root.addEventListener('toggle', event => {
 }, true);
 
 root.addEventListener('change', event => {
-  if (busy || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement)) return;
+  if (busy || presentationLocked() || finishingHit || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement)) return;
   if (detailSheet?.getElement().open) {
     if ('sessionMotion' in event.target.dataset && detailSheet.getElement().contains(event.target)) setMotion(event.target.value === 'on');
     return;

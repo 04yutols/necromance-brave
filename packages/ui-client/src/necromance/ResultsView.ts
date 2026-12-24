@@ -30,6 +30,7 @@ import { abilityName } from './TacticalBattle.js';
 import { undeadRoleDetail, undeadRoleLabel } from './PreparationViews.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { equipmentIconImg } from './EquipmentIconCatalog.js';
+import { finalDropCards } from './FinalVfx.js';
 import { equipmentNameWithType, EQUIPMENT_RARITY_LABELS } from './EquipmentPresentation.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2SectionHead } from './Stage2UiKit.js';
 
@@ -243,7 +244,7 @@ export function battleSettlementView(b: NecromanceBattleResult, save: Necromance
     <section aria-label="獲得した戦利品">
       <h3>戦利品${masteryGain(b)}</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
       ${skillGrowthNotices([b], save)}
-      ${loot ? '<p class="nc-settlement-loot">' + esc(loot) + '</p>' : ''}
+      ${loot ? '<div class="nc-settlement-loot" data-final-drop-cards>' + finalDropCards(currentDrops) + '</div>' : ''}
       ${autoDismantledLoot ? '<p class="nc-settlement-loot" data-auto-dismantled-loot>' + esc(autoDismantledLoot) + '</p>' : ''}
       <details><summary>戦利品と成長の内訳</summary>${growth([b], save)}${drops([b], save)}</details>
     </section>
