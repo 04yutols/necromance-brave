@@ -1,3 +1,4 @@
+import { revealDistrictDetails, closeDistrictDetails } from './cycle-test-driver.js';
 import {test,expect} from '@playwright/test';
 import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
@@ -51,6 +52,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     const opportunity=won.ownership.opportunities.find(o=>o.choice===null)!;await route(page,opportunity.opportunityId+'_ACQUIRE');
     const acquired=await stored(page),id=acquired.ownership.ownedIds[0];
     expect(acquired.ownership.opportunities[0].bindingAttempt?.success).toBe(true);
+    await revealDistrictDetails(page);
     await expect(page.locator('[data-binding-result]')).toContainText('を死霊として迎えました');
     await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
     await page.locator('[data-battle-result] summary').click();await expect(page.locator('[data-battle-result]')).toContainText('待機中');
@@ -140,13 +142,16 @@ test('a failed binding remains resolved after reload and still opens the prepara
   expect(failed.ownership.ownedIds).toEqual([]);
   expect(failed.inventory.wallet).toEqual(won.inventory.wallet);
   expect(failed.progression.rewards).toEqual(won.progression.rewards);
+  await revealDistrictDetails(page);
   await expect(page.locator('[data-binding-result]')).toHaveText('死霊化できませんでした。戦利品は受け取り済みです。');
   await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('binding-failed.png')});
   await page.reload();
+  await revealDistrictDetails(page);
   await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
   expect(await stored(page)).toEqual(failed);
   await expect(page.locator('[data-battle-settlement]')).toHaveCount(0);
+  await closeDistrictDetails(page);
   await route(page,'D1_SAFE');
   await expect(page.locator('[data-binding-result]')).toHaveCount(0);
   const continued=await stored(page);

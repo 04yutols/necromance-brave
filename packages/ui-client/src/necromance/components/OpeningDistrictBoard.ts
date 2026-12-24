@@ -397,10 +397,20 @@ export function openingDistrictFullMap(
         <div><small>黒曜石の見取り図</small><h2 id="nc-fullmap-title">${esc(board.areaLabel)}</h2></div>
         <button type="button" class="nc-fullmap-close" data-fullmap-close>閉じる</button>
       </header>
-      <div class="nc-fullmap-canvas nc-hex-overview"${route.length ? ' data-fullmap-has-route="true"' : ''} style="--hex-ratio:${DISTRICT_HEX_WIDTH}/${layout.height};--hex-scale:${DISTRICT_HEX_WIDTH / layout.height}">
-        <svg class="nc-fullmap-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
-        ${nodes}
-        ${distancePlaque}
+      <nav class="nc-fullmap-zoom" aria-label="表示倍率">
+        <button type="button" data-fullmap-zoom="fit" aria-pressed="true">全体表示</button>
+        <button type="button" data-fullmap-zoom="75" aria-pressed="false">75%</button>
+        <button type="button" data-fullmap-zoom="100" aria-pressed="false">100%</button>
+        <output data-fullmap-scale aria-live="polite">全体</output>
+      </nav>
+      <div class="nc-fullmap-viewport" data-fullmap-viewport tabindex="0" aria-label="探索全体図">
+        <div class="nc-fullmap-stage" data-fullmap-stage>
+          <div class="nc-fullmap-canvas nc-hex-overview" data-fullmap-aspect="${layout.height / DISTRICT_HEX_WIDTH}"${route.length ? ' data-fullmap-has-route="true"' : ''} style="--hex-ratio:${DISTRICT_HEX_WIDTH}/${layout.height};--hex-scale:${DISTRICT_HEX_WIDTH / layout.height}">
+            <svg class="nc-fullmap-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
+            ${nodes}
+            ${distancePlaque}
+          </div>
+        </div>
       </div>
       <div class="nc-fullmap-legend" aria-hidden="true">
         <span><i class="nc-legend-dot is-current"></i>現在地</span>
@@ -425,6 +435,7 @@ export function openingDistrictBoard(
   questEntrances: ReadonlySet<string> = new Set(),
   pickupKey?: string,
   canReturn = false,
+  mobile?: { readonly quickActions: string; readonly details: string; readonly detailsLabel: string; readonly feedback?: string },
 ) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const current = board.current ? byId.get(board.current) : undefined;
@@ -440,9 +451,11 @@ export function openingDistrictBoard(
   const route = selected && !showsCard ? previewDistrictRoute(board, selected.id, byId, false) : [];
   const routeTiles = new Set(route);
   let card = '';
+  let selectedHint = '';
 
-  const stepCard = (tile: BoardTile, kind: BoardTile['kind'], name: string, hint: string) =>
-    `<section class="nc-district-step" id="nc-district-step" aria-labelledby="nc-district-step-title">
+  const stepCard = (tile: BoardTile, kind: BoardTile['kind'], name: string, hint: string) => {
+    selectedHint = hint;
+    return `<section class="nc-district-step" id="nc-district-step" aria-labelledby="nc-district-step-title">
       ${tileMarkSvg(kind, { requestKind: tile.requestKind, pickupItem: tile.pickupItem, sidePathOpen: tile.status === 'open' || tile.status === 'current' || tile.explored })}
       <div><h3 id="nc-district-step-title">${esc(name)}</h3><p>${esc(hint)}</p></div>
       <div class="nc-district-step-actions">
@@ -450,6 +463,7 @@ export function openingDistrictBoard(
         <button type="button" data-district-cancel aria-describedby="nc-district-step-title">やめる</button>
       </div>
     </section>`;
+  };
 
   const layout = districtHexLayout(board, board.tiles.find(tile => isBossTile(tile, board))?.id);
   const position = (tile: BoardTile) => {
@@ -767,14 +781,23 @@ export function openingDistrictBoard(
   const allies = party?.slice(1) ?? [];
   const heroPct = hero && hero.maxHp > 0 ? Math.max(0, Math.min(100, Math.round((hero.hp / hero.maxHp) * 100))) : 100;
   const heroTone = heroPct <= 40 ? 'low' : heroPct <= 75 ? 'mid' : 'high';
-  const vitalsHtml = hero ? `<div class="nc-district-vitals" data-district-vitals aria-label="現在の消耗">
+  const spPct = hero && hero.maxSp > 0 ? Math.max(0, Math.min(100, Math.round((hero.sp / hero.maxSp) * 100))) : 0;
+  const vitalsHtml = hero && mobile ? `<div class="nc-district-vitals" data-district-vitals aria-label="現在の消耗">
+    <div class="nc-district-vitals-mobile">
+      <div class="nc-district-meter"><span>HP <strong data-district-hero-hp="${hero.hp}/${hero.maxHp}" data-hp-tone="${heroTone}">${hero.hp} / ${hero.maxHp}</strong></span>
+        <span class="nc-district-hp-bar" aria-hidden="true"><span data-hp-tone="${heroTone}" style="width:${heroPct}%"></span></span></div>
+      <div class="nc-district-meter"><span>SP <strong>${hero.sp} / ${hero.maxSp}</strong></span>
+        <span class="nc-district-sp-bar" aria-hidden="true"><span style="width:${spPct}%"></span></span></div>
+      <small>${medicine !== undefined ? `薬 ${medicine} · ` : ''}死霊 ${allies.length}体</small>
+    </div>
+  </div>` : hero ? `<div class="nc-district-vitals" data-district-vitals aria-label="現在の消耗">
     <div class="nc-district-vitals-hero">
       <span class="nc-district-vitals-label">現在HP</span>
       <strong data-district-hero-hp="${hero.hp}/${hero.maxHp}" data-hp-tone="${heroTone}">${hero.hp} / ${hero.maxHp}</strong>
       <span class="nc-district-hp-bar" aria-hidden="true"><span data-hp-tone="${heroTone}" style="width:${heroPct}%"></span></span>
-      <small>SP ${hero.sp}/${hero.maxSp}${medicine !== undefined ? ` · 薬 ${medicine}` : ''}</small>
+      <small>SP ${hero.sp}/${hero.maxSp}${medicine !== undefined ? ` · 薬 ${medicine}` : ''}${mobile && allies.length ? ` · 死霊 ${allies.length}体` : ''}</small>
     </div>
-    ${allies.length ? `<div class="nc-district-vitals-allies">${allies.map(unit => `<span>${esc(unit.name)} ${unit.hp}/${unit.maxHp}</span>`).join('')}</div>` : ''}
+    ${!mobile && allies.length ? `<div class="nc-district-vitals-allies">${allies.map(unit => `<span>${esc(unit.name)} ${unit.hp}/${unit.maxHp}</span>`).join('')}</div>` : ''}
   </div>` : '';
 
   const branchSignsHtml = isGuardhouse && board.current === 'guardhouse_courtyard' ? `<ul class="nc-district-branch-signs" data-branch-signs aria-label="各方向の気配">
@@ -809,27 +832,37 @@ export function openingDistrictBoard(
   </section>` : '';
   const region = defAreaEntry?.region.label ?? '陥没した王都';
 
-  return `<section class="nc-district" data-district-area="${esc(board.areaId)}" data-hex-board data-hex-position="${esc([board.areaId, board.sortie, board.current].join(':'))}" aria-label="${esc(board.areaLabel)}の区画タイル">
-    <div class="nc-district-cover">${scenery}<div><small>${esc(region)} · 第${board.sortie}回の探索</small>
-      <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>
-    <div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>
-    ${autoWalkBarHtml}
-    <nav class="nc-hex-tools" aria-label="盤面の操作">${canReturn ? '<button type="button" class="nc-s2-btn-secondary" data-route-detail="return" aria-haspopup="dialog">拠点へ帰還する</button>' : ''}<button type="button" class="nc-s2-btn-secondary" data-minimap-open aria-haspopup="dialog" aria-label="全体図を開く">全体図</button></nav>
-    <div class="nc-hex-viewport" data-hex-viewport tabindex="0" aria-label="探索盤面">
+  const cover = `<div class="nc-district-cover">${scenery}<div><small>${esc(region)} · 第${board.sortie}回の探索</small>
+      <h2>${esc(board.areaLabel)}</h2><p>現在地 <strong data-exploration-location>${esc(current ? current.label : '縁辺の拠点')}</strong></p></div></div>`;
+  const statusHtml = `<div class="nc-district-status"><strong data-district-clues>${status}</strong><span role="status">${esc(message)}</span></div>`;
+  const tools = `<nav class="nc-hex-tools" aria-label="盤面の操作">${canReturn ? `<button type="button" class="nc-s2-btn-secondary" data-route-detail="return" aria-haspopup="dialog" aria-label="拠点へ帰還する">${mobile ? '帰還' : '拠点へ帰還する'}</button>` : ''}${mobile ? '<button type="button" class="nc-s2-btn-secondary" data-district-recenter aria-label="現在地へ移動">現在地</button>' : ''}<button type="button" class="nc-s2-btn-secondary" data-minimap-open aria-haspopup="dialog" aria-label="全体図を開く">全体図</button></nav>`;
+  const grid = `<div class="nc-hex-viewport" data-hex-viewport tabindex="0" aria-label="探索盤面">
     <div class="nc-district-grid" data-district-interactive="${!paused && !walking}"${route.length ? ' data-route-preview' : ''}${walking ? ' data-autowalk-active="true"' : ''} style="--hex-ratio:${DISTRICT_HEX_WIDTH}/${layout.height}">
       ${terrain}<svg class="nc-district-paths" viewBox="0 0 ${DISTRICT_HEX_WIDTH} ${layout.height}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${tiles}
       ${selected && !showsCard ? `<span class="nc-district-distance" role="status"
         style="--preview-offset:${isBossTile(selected, board) ? 36 : 25}px;--preview-x:var(--tile-x);--preview-y:var(--tile-y);${position(selected)}">${route.length ? `あと${route.length - 1}マス` : '進める経路なし'}</span>` : ''}
-    </div></div>
-    ${card || chestCard}
-    ${vitalsHtml}
-    <div class="nc-district-event" aria-live="polite">
+    </div></div>`;
+  const event = `<div class="nc-district-event" aria-live="polite">
       ${board.observation ? `<p data-district-observation>${esc(board.observation)}${effect ? ` <strong>${esc(effect)}</strong>` : ''}</p>` : ''}
       ${branchSignsHtml}
       ${gateGuidance}${guidance}
-    </div>
-    ${board.requiredClues > 0 ? `<details class="nc-district-record"><summary>${clueRecordTitle}</summary>
+    </div>`;
+  const record = board.requiredClues > 0 ? `<details class="nc-district-record"><summary>${clueRecordTitle}</summary>
       ${board.clues.length ? `<ul>${board.clues.map(clue => `<li>${esc(clue)}</li>`).join('')}</ul>` : `<p>${clueEmptyText}</p>`}
-    </details>` : ''}
+    </details>` : '';
+  const selectionPlaceholder = `<div class="nc-district-selection-idle" role="status"><strong>${walking ? '自動で歩いています' : paused ? '冒険を中断中' : selected ? (route.length ? `あと${route.length - 1}マス` : '進める経路なし') : '次の区画を選択'}</strong><p>${esc(selected ? '地図で経路を確認できます。' : mobile?.feedback || board.observation || message || '進める区画を選んでください。')}</p><button type="button" class="nb-primary-btn" disabled>進む</button></div>`;
+  const mobileFooter = mobile ? `<div class="nc-district-fixed-footer">
+      <div class="nc-district-resources-row">${vitalsHtml}<details class="nc-district-more" data-district-more>
+        <summary aria-label="${esc(mobile.detailsLabel)}">${esc(mobile.detailsLabel)}</summary>
+        <div class="nc-district-more-panel" aria-label="探索の詳細と準備">
+          ${selectedHint ? `<p class="nc-district-selected-hint">${esc(selectedHint)}</p>` : ''}${event}${record}${mobile.details}
+        </div>
+      </details></div>
+      ${mobile.quickActions ? `<div class="nc-district-quick-actions">${mobile.quickActions}</div>` : ''}
+      <div class="nc-district-action-slot">${card || chestCard || selectionPlaceholder}</div>
+    </div>` : '';
+  return `<section class="nc-district" data-district-area="${esc(board.areaId)}" data-hex-board data-hex-position="${esc([board.areaId, board.sortie, board.current].join(':'))}"${mobile ? ' data-district-fixed' : ''} aria-label="${esc(board.areaLabel)}の区画タイル">
+    ${cover}
+    ${mobile ? `<div class="nc-district-topline">${statusHtml}${tools}</div>${autoWalkBarHtml}${grid}${mobileFooter}` : `${statusHtml}${autoWalkBarHtml}${tools}${grid}${card || chestCard}${vitalsHtml}${event}${record}`}
   </section>`;
 }

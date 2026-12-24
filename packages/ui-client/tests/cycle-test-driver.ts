@@ -5,6 +5,15 @@ import {createNecromanceGame,decodeNecromanceSave,encodeNecromanceSave,NECROMANC
 import {NECROMANCE_OPENING_CYCLE_VERSION} from '@necromance/cardinal-engine';
 import type {NecromanceSave,StoredNecromance} from '@necromance/core-runtime';
 import {chooseOpeningAuditInput} from '../../cardinal-mcp/dist/simulator/NecromanceOpeningAuditor.js';
+/** Open the fixed exploration disclosure only when the desired detail is hidden. */
+export async function revealDistrictDetails(page: Page) {
+  const details = page.locator('[data-district-more]');
+  if (await details.count() && await details.getAttribute('open') === null) await details.locator(':scope > summary').click();
+}
+export async function closeDistrictDetails(page: Page) {
+  const details = page.locator('[data-district-more][open]');
+  if (await details.count()) await details.locator(':scope > summary').click();
+}
 export const tab=(p:Page,id:string)=>p.locator('nav [data-tab="'+id+'"]');
 export const run=(p:Page,id:string)=>p.locator('[data-run="'+id+'"]');
 export const select=(p:Page,name:string)=>p.getByRole('combobox',{name,exact:true});
@@ -36,6 +45,7 @@ export async function openMapRegion(page: Page, continuation = false) {
   if (await page.locator('[data-map-areas]').count()) await page.locator('[data-map-areas]').click();
 }
 export async function routeCommitSelector(page: Page, id: string) {
+  if (id.startsWith('board-') || id === 'return') await closeDistrictDetails(page);
   await openMapRegion(page, id === 'campaign-enter' || id === 'campaign-update');
   if (id === 'begin') {
     await page.locator('[data-map-area-intro]').click();

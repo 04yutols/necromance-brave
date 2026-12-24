@@ -7,7 +7,7 @@ import { openingDistrictBoard } from '../src/necromance/components/OpeningDistri
 import { NECROMANCE_LATEST_EXECUTION_VERSION, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_COLLAPSED_ROAD_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V1_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V2_VERSION, NECROMANCE_OLD_SLUICE_BOARD_V3_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V1_VERSION, NECROMANCE_OLD_TOWN_GUARDHOUSE_BOARD_V3_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V1_VERSION, NECROMANCE_BELL_TOWER_RUINS_BOARD_V2_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, campaignCycleVersionFor, necromanceBarracksHuntRules, necromanceRoadSidepathRules } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, getNecromanceBellTowerRuinsStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningRequest, getNecromanceOpeningRequests, projectNecromanceWorld } from '@necromance/core-runtime';
 import { explorationChoices, trialRestrictionReason } from '../src/necromance/OpeningChoices.js';
-import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
+import { battleCommandSelector, category, commit, finish, openMapRegion, raw, record, recover, restoreRecord, route, start, state, tab, revealDistrictDetails, closeDistrictDetails } from './cycle-test-driver.js';
 
 async function hexBounds(board: Locator) {
   const result = await board.locator('.nc-district-grid').evaluate(grid => {
@@ -246,6 +246,7 @@ test('normal opening uses the district board and shows branch purposes and missi
   await route(page, 'board-chapel');
   await expect(board.locator('[data-route-choice="board-exit"]')).toBeVisible();
   await expect(board.locator('[data-route-choice="board-deepest"]')).toHaveCount(0);
+  await revealDistrictDetails(page);
   await expect(board.locator('[data-guardian-gate-status]')).toBeVisible();
   await page.screenshot({ path: info.outputPath('guardian-gate-locked.png') });
 });
@@ -754,6 +755,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   expect(projectNecromanceWorld(await state(page)).contact!.medicine).toBe(medBefore2 + 1);
 
   // Use the picked-up medicine in the field via the supply/medicine panel (wounded from patrol, bypassed recovery)
+  await revealDistrictDetails(page);
   await page.locator('[data-open-world="field"]').click();
   await page.locator('[data-world-choice="use"]').click();
   await commit(page, '[data-world-commit="use"]');
@@ -828,6 +830,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   await route(page, 'board-sluice_approach_west');
   await route(page, 'board-sluice_shell_nest');
   await endBattle();
+  await revealDistrictDetails(page);
   await page.locator('[data-open-world="field"]').click();
   await page.locator('[data-world-choice="use"]').click();
   await commit(page, '[data-world-commit="use"]');
@@ -1183,6 +1186,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await expect(ghBoard.locator('[data-district-hero-hp]')).toBeVisible();
   await expect(ghBoard.locator('[data-branch-signs] li')).toHaveCount(3);
   const vitalsBox = await ghBoard.locator('[data-district-vitals]').boundingBox();
+  await revealDistrictDetails(page);
   const signsBox = await ghBoard.locator('[data-branch-signs]').boundingBox();
   // 下端上限780px(844-64)は日本語フォント環境での「下部ナビに重ならない」基準。CIはフォント差で
   // 文字が折り返し816.6pxまで伸びるため、CIでは画面内(844px)に収まることだけを確認し、
@@ -1192,6 +1196,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   expect(signsBox && signsBox.y + signsBox.height).toBeLessThanOrEqual(bottomLimit);
   await hexBounds(ghBoard);
   await page.screenshot({ path: info.outputPath('guardhouse-board-courtyard-390.png') });
+  await closeDistrictDetails(page);
 
   await route(page, 'board-guardhouse_loading_bay');
   await expect(ghBoard.locator('[aria-current="location"]')).toContainText('荷捌き場');
@@ -1252,6 +1257,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
 
   // Use medicine before boss if wounded
   if (projectNecromanceWorld(await state(page)).contact!.treatment > 0) {
+    await revealDistrictDetails(page);
     await page.locator('[data-open-world="field"]').click();
     await page.locator('[data-world-choice="use"]').click();
     await commit(page, '[data-world-commit="use"]');
@@ -1558,7 +1564,9 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   await route(page, 'board-c_plaque1');
   await expect(bellBoard.locator('[data-district-clues]')).toContainText('鐘の銘板 1 / 3（残り 2）');
   await route(page, 'board-c_mid_plaza');
+  await revealDistrictDetails(page);
   await expect(bellBoard.locator('[data-branch-signs]')).toBeVisible();
+  await closeDistrictDetails(page);
   await expect(bellBoard.locator('[data-route-choice="board-c_front_landing"]')).toBeVisible();
   await expect(bellBoard.locator('[data-route-choice="board-c_back_entrance"]')).toBeVisible();
   await route(page, 'board-c_front_landing');

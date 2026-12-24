@@ -147,6 +147,7 @@ interface DistrictAutoWalkRun {
 }
 let districtFullMapOpen = false;
 let districtFullMapSelected: string | undefined;
+let districtFullMapZoom: 'fit' | '75' | '100' = 'fit';
 let districtAutoWalk: DistrictAutoWalkRun | undefined;
 let districtAutoWalkSeq = 0;
 
@@ -157,6 +158,7 @@ function isReducedMotion(): boolean {
 function closeDistrictFullMap() {
   districtFullMapOpen = false;
   districtFullMapSelected = undefined;
+  districtFullMapZoom = 'fit';
 }
 
 function cancelDistrictAutoWalk(reason: AutoWalkStopReason = 'user'): boolean {
@@ -431,12 +433,73 @@ function renderEntry() {
     </main>`;
 }
 
+/** Full map is a uniformly scaled view of the real exploration board. Its
+ * viewport owns overflow; changing a route never changes the fit rectangle. */
+function layoutDistrictFullMap(scroll?: { top: number; left: number }) {
+  const viewport = root.querySelector<HTMLElement>('[data-fullmap-viewport]');
+  const stage = viewport?.querySelector<HTMLElement>('[data-fullmap-stage]');
+  const canvas = stage?.querySelector<HTMLElement>('[data-fullmap-aspect]');
+  if (!viewport || !stage || !canvas || !viewport.clientWidth || !viewport.clientHeight) return;
+  const ratio = Number(canvas.dataset.fullmapAspect);
+  const baseWidth = root.querySelector<HTMLElement>('[data-hex-board] .nc-district-grid')?.clientWidth || root.clientWidth;
+  if (!(ratio > 0 && baseWidth > 0)) return;
+  const baseHeight = baseWidth * ratio;
+  // Remove old zoom overflow before calculating the fit so scrollbars cannot
+  // make the next fit smaller than the actual available rectangle.
+  if (districtFullMapZoom === 'fit') {
+    stage.style.width = '0px';
+    stage.style.height = '0px';
+  }
+  const pad = 6;
+  const fit = Math.min(1, Math.max(.05, Math.min(
+    (viewport.clientWidth - pad * 2) / baseWidth, (viewport.clientHeight - pad * 2) / baseHeight)));
+  const scale = districtFullMapZoom === 'fit' ? fit : Number(districtFullMapZoom) / 100;
+  stage.style.width = `${Math.ceil(baseWidth * scale + pad * 2)}px`;
+  stage.style.height = `${Math.ceil(baseHeight * scale + pad * 2)}px`;
+  canvas.style.width = `${baseWidth}px`;
+  canvas.style.height = `${baseHeight}px`;
+  canvas.style.left = `${pad}px`;
+  canvas.style.top = `${pad}px`;
+  canvas.style.transform = `scale(${scale})`;
+  root.querySelectorAll<HTMLButtonElement>('[data-fullmap-zoom]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.fullmapZoom === districtFullMapZoom)));
+  const scaleLabel = root.querySelector<HTMLElement>('[data-fullmap-scale]');
+  if (scaleLabel) scaleLabel.textContent = `${Math.round(scale * 100)}%`;
+  if (scroll) {
+    viewport.scrollTop = scroll.top;
+    viewport.scrollLeft = scroll.left;
+  } else if (districtFullMapZoom !== 'fit') {
+    const current = canvas.querySelector<HTMLElement>('[data-fullmap-current="true"]');
+    if (current) {
+      viewport.scrollTop = pad + current.offsetTop * scale - viewport.clientHeight / 2;
+      viewport.scrollLeft = pad + current.offsetLeft * scale - viewport.clientWidth / 2;
+    }
+  } else {
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+  }
+}
+
+function measureDistrictFooter() {
+  const board = root.querySelector<HTMLElement>('[data-district-fixed]');
+  const footer = board?.querySelector<HTMLElement>('.nc-district-fixed-footer');
+  if (board && footer) board.style.setProperty('--district-footer-height', `${footer.offsetHeight}px`);
+}
+window.addEventListener('resize', () => {
+  measureDistrictFooter();
+  if (!districtFullMapOpen) return;
+  const viewport = root.querySelector<HTMLElement>('[data-fullmap-viewport]');
+  layoutDistrictFullMap(viewport && districtFullMapZoom !== 'fit' ? { top: viewport.scrollTop, left: viewport.scrollLeft } : undefined);
+});
+
 let dismissedDistrictPickup: string | undefined;
 
 function render(preserveFocus = false, selectedDistrictTile?: string) {
   const oldHexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
   const oldHexScroll = oldHexBoard?.querySelector<HTMLElement>('[data-hex-viewport]')?.scrollTop;
   const oldHexPosition = oldHexBoard?.dataset.hexPosition;
+  const previousFullMap = root.querySelector<HTMLElement>('[data-fullmap-viewport]');
+  const oldFullMapScroll = previousFullMap ? { top: previousFullMap.scrollTop, left: previousFullMap.scrollLeft } : undefined;
   const oldRoster = preserveFocus && tab === 'roster' ? root.querySelector('[data-screen="roster"]') : null;
   const growthView = preserveFocus && tab === 'prep' && values.prepCategory === 'link' ? root.querySelector('.nc-link-growth') : null;
   const stageScroll = (oldRoster ?? growthView)?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
@@ -524,6 +587,8 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
     hexViewport.scrollTop = hexBoard?.dataset.hexPosition === oldHexPosition && oldHexScroll !== undefined
       ? oldHexScroll : hexCurrent.offsetTop - hexViewport.clientHeight * .69;
   }
+  measureDistrictFooter();
+  if (districtFullMapOpen) layoutDistrictFullMap(oldFullMapScroll);
   if(!showEntry && !showIntro && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const replacementList = root.querySelector<HTMLElement>('[data-stage4-list]');
   if (replacementList && listScroll !== undefined) replacementList.scrollTop = listScroll;
@@ -1318,7 +1383,7 @@ function showDistrictSelection(selected?: string, focusTile?: string) {
   const card = root.querySelector<HTMLElement>('.nc-district-step');
   if (card) {
     card.querySelector('button')?.focus({ preventScroll: true });
-    card.scrollIntoView({ block: 'nearest' });
+    if (!card.closest('[data-district-fixed]')) card.scrollIntoView({ block: 'nearest' });
   } else if (focusTile) {
     root.querySelector<HTMLElement>(`[data-district-tile="${CSS.escape(focusTile)}"]`)?.focus({ preventScroll: true });
   }
@@ -1326,6 +1391,7 @@ function showDistrictSelection(selected?: string, focusTile?: string) {
 
 function showDistrictFullMap(open: boolean, selectedId?: string, focusSelector?: string) {
   const stageScroll = root.querySelector<HTMLElement>('[data-opening-stage]')?.scrollTop;
+  if (!open || !districtFullMapOpen) districtFullMapZoom = 'fit';
   districtFullMapOpen = open;
   districtFullMapSelected = open ? selectedId : undefined;
   render(false);
@@ -1450,6 +1516,13 @@ root.addEventListener('click', event => {
     const closeBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-close]');
     if (closeBtn) {
       showDistrictFullMap(false, undefined, '[data-minimap-open]');
+      return;
+    }
+    const zoomBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-zoom]');
+    const zoom = zoomBtn?.dataset.fullmapZoom;
+    if (zoom === 'fit' || zoom === '75' || zoom === '100') {
+      districtFullMapZoom = zoom;
+      layoutDistrictFullMap();
       return;
     }
     const walkBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-autowalk]');
@@ -1577,6 +1650,13 @@ root.addEventListener('click', event => {
   if (target.hasAttribute('data-district-chest-close')) {
     dismissedDistrictPickup = target.closest<HTMLElement>('[data-district-chest]')?.dataset.districtChest;
     showDistrictSelection(undefined, getNecromanceOpeningBoard(save)?.current);
+    return;
+  }
+  if ('districtRecenter' in target.dataset) {
+    const board = root.querySelector<HTMLElement>('[data-hex-board]');
+    const viewport = board?.querySelector<HTMLElement>('[data-hex-viewport]');
+    const current = board?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (viewport && current) viewport.scrollTop = current.offsetTop - viewport.clientHeight * .69;
     return;
   }
   if ('minimapOpen' in target.dataset && tab === 'explore' && !battleActive() && !save.campaign?.active) {

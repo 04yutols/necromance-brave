@@ -1860,7 +1860,7 @@ function districtQuestEntrances(save: NecromanceSave, board: DistrictBoard): Rea
     .map(request => request.entryFrom));
 }
 
-function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false, districtUi?: DistrictBoardUiState) {
+function exploration(save: NecromanceSave, button: Button, results:NecromanceResults, storyHtml: string, allowLegacyCampaign = false, districtUi?: DistrictBoardUiState, fieldContext?: { notice: string; bindingResult: string; recovery: string }) {
   const lastBattle = results.lastBattle;
   const sameSite = lastBattle && save.combat?.encounterId === lastBattle.encounterId && (save.campaign?.active ?
     save.campaign.depth === save.combat.depth : save.story?.encounters[lastBattle.encounterId]?.siteId === save.expedition.siteId);
@@ -1883,13 +1883,13 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     const doorAction = door && board.next.includes(door.tileId)
       ? button('depth-boss', depthDoorLabel(save, board.areaId), { kind: 'OPENING_BOARD_STEP', tileId: door.tileId }) : '';
     const recruit = openingRefugeRecruit(save);
-    const refuge = atOpeningRefuge(save) ? panel(`
+    const refugeInfo = atOpeningRefuge(save) ? `<p>ここで費用なしでHPとSPを全回復できます。${recruit ? esc(save.actors.undeadById[recruit].name) + 'を配備すると、次の戦闘から一緒に戦えます。' : ''}</p>` : '';
+    const refuge = atOpeningRefuge(save) ? `
       <section data-opening-refuge aria-label="石垣の陰での準備">
-        <p>ここで費用なしでHPとSPを全回復できます。${recruit ? esc(save.actors.undeadById[recruit].name) + 'を配備すると、次の戦闘から一緒に戦えます。' : ''}</p>
         ${recruit ? button('refuge-prepare', '無料で全回復して配備する', { kind: 'PREPARE_FIRST_UNDEAD', individualId: recruit })
           : button('refuge-recover', '無料で全回復する', { kind: 'RECOVER' })}
         ${save.ownership.deployedIds.length ? '<button type="button" class="nc-s2-btn-secondary" data-tab="tactics">死霊の作戦を選ぶ</button>' : ''}
-      </section>`) : '';
+      </section>` : '';
     const autoWalkShortcuts = (() => {
       if (save.world?.manualPause || districtUi?.autoWalk) return '';
       const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
@@ -1906,14 +1906,18 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
           `<button type="button" class="nc-s2-sub-pill" data-autowalk-destination="${esc(tile.id)}">${esc(tile.label)}まで自動で歩く（あと${plan.steps}マス）</button>`).join('')}</div>
       </section>`;
     })();
-    return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="深度1の探索">
-      ${refuge}${doorAction}
-      ${autoWalkShortcuts}
+    const eventActions = events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : '';
+    const detailsHtml = [
+      fieldContext?.notice ? `<p class="no-notice" role="status">${esc(fieldContext.notice)}</p>` : '',
+      fieldContext?.bindingResult ?? '', fieldContext?.recovery ?? '', refugeInfo, autoWalkShortcuts, resultHtml, storyHtml,
+      AbyssDescentComponent.resources(party), worldEntry(save, 'field'),
+    ].join('');
+    return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="区画の探索">
       ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk,
         districtQuestEntrances(save, board), pickupKey === districtUi?.dismissedPickup ? undefined : pickupKey,
-        Boolean(returnChoice && !exitOpen))}
-      ${events.length ? `<div class="nc-choice-list">${events.map(choice => button(choice.id, choice.label, choice.operation)).join('')}</div>` : ''}
-      ${resultHtml}${storyHtml}${AbyssDescentComponent.resources(party)}${worldEntry(save, 'field')}
+        Boolean(returnChoice && !exitOpen), { quickActions: refuge + doorAction + eventActions, details: detailsHtml,
+          detailsLabel: fieldContext?.recovery ? '再挑戦の準備' : fieldContext?.bindingResult ? '死霊化・詳細' : '詳細・準備',
+          feedback: fieldContext?.bindingResult ? (lastBattle?.body?.bindingAttempt?.success ? '死霊化成功。詳細から結果を確認できます。' : '死霊化失敗。戦利品は受け取り済みです。') : fieldContext?.notice || undefined })}
     </section>`;
   }
   const arrival = openingArrival(save);
@@ -2008,6 +2012,19 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       </main>` };
   }
 
+  const failed=save.combat?.phase==='SETTLED'&&['DEFEAT','RETREAT'].includes(save.combat.outcome??'');
+  const recovery=failed&&['home','explore'].includes(tab)?`<section class="nc-recovery" aria-label="再挑戦の準備">
+    <h2>${save.combat!.outcome==='DEFEAT'?'敗北後の立て直し':'撤退後の立て直し'}</h2>
+    <p>現在地：${esc(site)} / ${save.expedition.location==='SAFE'?'安全点':'遠征中'}。${hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点に着くとHPとSPが回復します。' : '帰還・再読込だけでは回復しません。'}</p>
+    <p>所持死霊 ${save.ownership.ownedIds.length}体 / ${save.inventory.wallet.col} Col。個体と育成は保存されています。</p>
+    ${stats(save,save.identity.protagonistId)}
+    <p>${save.expedition.location==='SAFE'?'回復・必要な再構成と準備を済ませ、探索から再挑戦できます。':'戦闘から退いただけで、まだ遠征中です。安全点への帰還を選んでください。'}</p>
+    ${controls(save.expedition.location==='FIELD'?button('recovery-return','帰還して準備する',{kind:save.campaign?.active?'CAMPAIGN_RETURN':'RETURN'}):
+      '<button type="button" data-recovery-go="recovery">回復・再構成を確認</button>',
+      '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
+    </section>`:'';
+  const bindingResult = tab === 'explore' && results.lastBattle ? bindingResultView(results.lastBattle, save) : '';
+
   switch (tab) {
     case 'roster': {
       content = roster(save, values, button);
@@ -2057,7 +2074,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         content = battleSettlementView(results.lastBattle, save, actions, pendingBody.bindingChanceBps);
         break;
       }
-      content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign, districtUi);
+      content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign, districtUi, { notice, bindingResult, recovery });
       if (!allowLegacyCampaign && save.campaign?.active && !pendingBody) {
         primaryAction = { id: 'primary-return-home', label: '拠点へ帰還する', operation: { kind: 'CAMPAIGN_RETURN' } };
       }
@@ -2183,24 +2200,14 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     }
   }
 
-  const failed=save.combat?.phase==='SETTLED'&&['DEFEAT','RETREAT'].includes(save.combat.outcome??'');
-  const recovery=failed&&['home','explore'].includes(tab)?`<section class="nc-recovery" aria-label="再挑戦の準備">
-    <h2>${save.combat!.outcome==='DEFEAT'?'敗北後の立て直し':'撤退後の立て直し'}</h2>
-    <p>現在地：${esc(site)} / ${save.expedition.location==='SAFE'?'安全点':'遠征中'}。${hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点に着くとHPとSPが回復します。' : '帰還・再読込だけでは回復しません。'}</p>
-    <p>所持死霊 ${save.ownership.ownedIds.length}体 / ${save.inventory.wallet.col} Col。個体と育成は保存されています。</p>
-    ${stats(save,save.identity.protagonistId)}
-    <p>${save.expedition.location==='SAFE'?'回復・必要な再構成と準備を済ませ、探索から再挑戦できます。':'戦闘から退いただけで、まだ遠征中です。安全点への帰還を選んでください。'}</p>
-    ${controls(save.expedition.location==='FIELD'?button('recovery-return','帰還して準備する',{kind:save.campaign?.active?'CAMPAIGN_RETURN':'RETURN'}):
-      '<button type="button" data-recovery-go="recovery">回復・再構成を確認</button>',
-      '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
-    </section>`:'';
   const choosingBody = tab === 'explore' && progress.pendingAcquisitions.length > 0;
   const activeJourney = tab === 'quests' && values.questCategory === 'results'
     ? (results.journeys.find(j => j.id === values.journeyResult) ?? results.journeys.at(-1))
     : undefined;
   const showingJourney = Boolean(activeJourney);
   const showingInProgressJourney = activeJourney?.status === 'IN_PROGRESS';
-  const usesS2Header = (tab === 'explore' && atDepartureHub(save)) ||
+  const fixedDistrict = tab === 'explore' && content.includes('data-district-fixed');
+  const usesS2Header = fixedDistrict || (tab === 'explore' && atDepartureHub(save)) ||
     (tab === 'quests' && values.questCategory !== 'story' && values.questCategory !== 'results') || tab === 'home' || tab === 'roster' || tab === 'tactics' ||
     (tab === 'quests' && values.questCategory === 'results') ||
     (tab === 'prep' && (facility === 'equipment' || facility === 'forge' || facility === 'shop')) ||
@@ -2211,7 +2218,6 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     (tab === 'prep' && facility === 'equipment' && values.gearView === 'enhance-result' && (notice.includes('強化しました') || notice.includes('作り直しました'))) ||
     (tab === 'prep' && facility === 'shop' && Boolean(values.lastBoughtItemId || values.lastBoughtMedicine) && (notice.includes('購入しました') || notice.includes('買いました')));
   const visibleNotice = returnOnHome || redundantStage3Notice || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
-  const bindingResult = tab === 'explore' && results.lastBattle ? bindingResultView(results.lastBattle, save) : '';
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
@@ -2230,15 +2236,16 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     commands,
     primaryAction,
     fullMapHtml,
-    html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
+    html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${fixedDistrict ? ' data-mobile-district' : ''}${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
+      ${fixedDistrict ? '<h1 class="nb-visually-hidden" tabindex="-1">探索</h1>' : ''}
       ${usesS2Header ? '' : `<header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'prep' || showingJourney || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
         <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? (showingInProgressJourney ? '冒険の記録' : '帰還精算') : tab === 'prep' ? (hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) && facility === 'loadout' ? '技' : facilityTitles[facility]) : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>
         ${tab === 'prep' ? facilityNavigation(facility, atDepartureHub(save), hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion)) : ''}
       </header>`}
-      <div role="status" class="no-notice" ${visibleNotice ? '' : 'hidden'}>${esc(visibleNotice)}</div>
-      ${bindingResult}
-      ${tab !== 'home' ? recovery : ''}
+      <div role="status" class="no-notice" ${visibleNotice && !fixedDistrict ? '' : 'hidden'}>${esc(visibleNotice)}</div>
+      ${fixedDistrict ? '' : bindingResult}
+      ${tab !== 'home' && !fixedDistrict ? recovery : ''}
       ${content}
       ${tab === 'home' ? recovery : ''}
     </main>`,
