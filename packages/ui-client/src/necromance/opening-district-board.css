@@ -2854,3 +2854,382 @@
   white-space: nowrap;
 }
 #nb-opening .nc-next-place small { display: block; color: #e4ddd0; font-size: 10px; }
+
+/* Mobile exploration C: only the map scrolls. The outer stage, status and
+   thumb controls are fixed; details move into a separately scrollable panel. */
+#nb-opening:has([data-mobile-district]) [data-opening-stage].nb-zero-stage-container {
+  overflow: hidden;
+  min-height: 0;
+}
+#nb-opening main[data-mobile-district].nb-zero-stage {
+  height: 100%;
+  min-height: 0;
+  padding: 3px 5px 4px;
+  gap: 0;
+  overflow: hidden;
+}
+#nb-opening main[data-mobile-district] > [data-exploration-mode="district-board"] {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+}
+#nb-opening [data-district-fixed] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+#nb-opening [data-district-fixed] .nc-district-cover {
+  flex: none;
+  min-height: 0;
+  max-height: 16dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#nb-opening [data-district-fixed] .nc-district-cover > div:last-child {
+  padding: 4px 8px;
+}
+#nb-opening [data-district-fixed] .nc-district-cover h2 {
+  font-size: 1.08rem;
+  line-height: 1.2;
+}
+#nb-opening [data-district-fixed] .nc-district-cover small,
+#nb-opening [data-district-fixed] .nc-district-cover p {
+  font-size: .68rem;
+  line-height: 1.25;
+}
+#nb-opening [data-district-fixed] .nc-district-topline {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d1519;
+  border-bottom: 1px solid #323b40;
+}
+#nb-opening [data-district-fixed] .nc-district-status {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 0;
+  line-height: 1.2;
+  padding: 3px 6px;
+  font-size: .67rem;
+  border: 0;
+  background: transparent;
+}
+#nb-opening [data-district-fixed] .nc-district-status span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening [data-district-fixed] .nc-hex-tools {
+  flex: 0 0 auto;
+  padding: 3px 4px;
+  gap: 3px;
+}
+#nb-opening [data-district-fixed] .nc-hex-tools button {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 3px 5px;
+  font-size: .69rem;
+  white-space: nowrap;
+}
+#nb-opening [data-district-fixed] .nc-hex-tools [data-route-detail="return"] {
+  margin: 0;
+  max-width: 76px;
+  white-space: normal;
+  line-height: 1.2;
+}
+#nb-opening [data-district-fixed] .nc-hex-viewport,
+#nb-opening [data-district-fixed]:has(.nc-district-step, .nc-hex-chest, [data-branch-signs]) .nc-hex-viewport {
+  flex: 1 1 0;
+  min-height: min(168px, 32dvh);
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  touch-action: pan-y;
+}
+#nb-opening [data-district-fixed] .nc-district-autowalk {
+  flex: none;
+  padding: 3px 6px;
+}
+#nb-opening .nc-district-fixed-footer {
+  flex: none;
+  max-height: 34dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #10181c;
+  border-top: 1px solid #313e42;
+}
+#nb-opening .nc-district-resources-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: stretch;
+  gap: 4px;
+  padding: 4px 5px 0;
+}
+#nb-opening .nc-district-resources-row .nc-district-vitals {
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid #364348;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+#nb-opening .nc-district-resources-row .nc-district-vitals-hero {
+  display: grid;
+  grid-template-columns: auto auto minmax(25px,1fr);
+  gap: 2px 4px;
+}
+#nb-opening .nc-district-resources-row .nc-district-vitals-hero small { grid-column: 1 / -1; }
+#nb-opening .nc-district-resources-row .nc-district-hp-bar { min-width: 25px; max-width: none; width: 100%; }
+#nb-opening .nc-district-more { position: static; }
+#nb-opening .nc-district-more summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 42px;
+  max-width: 104px;
+  padding: 4px 7px;
+  border: 1px solid #536057;
+  border-radius: 4px;
+  color: #e7d9bc;
+  background: #202c2d;
+  font-size: .75rem;
+  cursor: pointer;
+}
+#nb-opening .nc-district-more summary::-webkit-details-marker { display: none; }
+#nb-opening .nc-district-more[open] summary { border-color: #d5b779; color: #f9e0a6; }
+#nb-opening .nc-district-more-panel {
+  position: absolute;
+  inset: 4px 4px auto;
+  bottom: max(136px, 20%);
+  z-index: 30;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid #a89165;
+  background: #10191ded;
+  box-shadow: 0 8px 24px #000c;
+  border-radius: 5px;
+}
+#nb-opening .nc-district-more:not([open]) .nc-district-more-panel { display: none; }
+#nb-opening .nc-district-more-panel > * { flex: none; }
+#nb-opening .nc-district-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px 0;
+}
+#nb-opening .nc-district-quick-actions > :is([data-opening-refuge],.nc-choice-list) {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 0;
+  gap: 4px;
+  min-width: 0;
+}
+#nb-opening .nc-district-quick-actions .no-action {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+#nb-opening .nc-district-quick-actions button {
+  min-height: 40px;
+  width: 100%;
+  padding: 4px;
+  font-size: .7rem;
+  line-height: 1.2;
+  white-space: normal;
+}
+#nb-opening .nc-district-action-slot {
+  height: 94px;
+  padding: 4px 5px 5px;
+}
+#nb-opening [data-district-fixed] .nc-district-action-slot :is(.nc-district-step,.nc-hex-chest,.nc-district-selection-idle) {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: minmax(0,1fr) 42px;
+  gap: 2px 5px;
+  margin: 0;
+  height: 100%;
+  padding: 4px 5px;
+  border: 1px solid #4d5a59;
+  border-radius: 4px;
+  background: #172022;
+  box-shadow: none;
+  overflow: hidden;
+}
+#nb-opening [data-district-fixed] .nc-district-step > svg { display: none; }
+#nb-opening [data-district-fixed] .nc-district-step > div:first-of-type { grid-column: 1 / -1; min-width: 0; overflow: hidden; }
+#nb-opening [data-district-fixed] .nc-district-step h3,
+#nb-opening [data-district-fixed] .nc-district-selection-idle strong,
+#nb-opening [data-district-fixed] .nc-hex-chest h3 {
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #e8d8b2;
+}
+#nb-opening [data-district-fixed] .nc-district-step p,
+#nb-opening [data-district-fixed] .nc-district-selection-idle p,
+#nb-opening [data-district-fixed] .nc-hex-chest p {
+  margin: 1px 0 0;
+  padding: 0;
+  font-size: .67rem;
+  line-height: 1.25;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #d2c7b2;
+}
+#nb-opening [data-district-fixed] .nc-district-step-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  flex-direction: row-reverse;
+}
+#nb-opening [data-district-fixed] .nc-district-step-actions button {
+  min-height: 42px;
+  font-size: .85rem;
+}
+#nb-opening [data-district-fixed] .nc-district-step-actions [data-district-confirm] { flex: 1 1 auto; }
+#nb-opening [data-district-fixed] .nc-district-selection-idle {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto minmax(0,1fr) 42px;
+}
+#nb-opening [data-district-fixed] .nc-district-selection-idle button { min-height: 42px; }
+#nb-opening [data-district-fixed] .nc-hex-chest {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto minmax(0,1fr) 42px;
+}
+#nb-opening [data-district-fixed] .nc-hex-chest button { grid-column: 1 / -1; min-height: 42px; }
+
+/* Fit both dimensions together based on actual viewport bounds, not a
+   fixed dvh approximation. The stage owns scrolling after zoom. */
+#nb-opening .nc-fullmap-zoom {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #2b343d;
+}
+#nb-opening .nc-fullmap-zoom button {
+  min-height: 40px;
+  flex: 1 1 0;
+  padding: 3px 6px;
+  font-size: .75rem;
+  color: #e8e1d3;
+  border: 1px solid #4a545e;
+  background: #10191d;
+}
+#nb-opening .nc-fullmap-zoom button[aria-pressed="true"] {
+  color: #17140d;
+  background: #d5b779;
+  border-color: #efd59a;
+}
+#nb-opening .nc-fullmap-zoom output { flex: none; min-width: 36px; text-align: center; font-size: .7rem; color: #efd59a; font-variant-numeric: tabular-nums; }
+#nb-opening .nc-fullmap-viewport {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  background: #070b0f;
+}
+#nb-opening .nc-fullmap-stage {
+  position: relative;
+  flex: none;
+  margin: auto;
+  overflow: hidden;
+}
+#nb-opening .nc-fullmap-stage .nc-fullmap-canvas.nc-hex-overview {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  min-width: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  transform-origin: 0 0;
+  flex: none;
+  overflow: visible;
+}
+#nb-opening .nc-fullmap-footer {
+  height: clamp(76px, 13dvh, 100px);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media(max-height: 640px) {
+  #nb-opening [data-district-fixed] .nc-district-cover > div:last-child { padding: 3px 6px; }
+  #nb-opening .nc-district-action-slot { height: 87px; }
+  #nb-opening .nc-district-quick-actions button { min-height: 36px; }
+  #nb-opening [data-district-fixed] .nc-district-topline .nc-hex-tools button { min-height: 36px; }
+  #nb-opening .nc-district-more-panel { bottom: 125px; }
+}
+/* Keep the Details trigger reachable when the panel overlays the board. */
+#nb-opening [data-district-fixed] .nc-district-more-panel {
+  bottom: var(--district-footer-height, 142px);
+}
+#nb-opening [data-district-fixed] .nc-district-more summary {
+  position: relative;
+  z-index: 31;
+}
+#nb-opening [data-district-fixed] .nc-district-action-slot .nc-district-selection-idle,
+#nb-opening [data-district-fixed] .nc-district-action-slot .nc-hex-chest {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto minmax(0,1fr) 42px;
+}
+#nb-opening .nc-district-vitals-mobile {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 3px 7px;
+  line-height: 1.15;
+  font-size: .68rem;
+}
+#nb-opening .nc-district-vitals-mobile small {
+  grid-column: 1 / -1;
+  color: var(--w4-bone-muted);
+  font-size: .65rem;
+}
+#nb-opening .nc-district-meter { min-width: 0; display: grid; gap: 2px; }
+#nb-opening .nc-district-meter > span:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  white-space: nowrap;
+  gap: 2px;
+}
+#nb-opening .nc-district-meter strong {
+  font-size: .71rem;
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening .nc-district-meter strong[data-hp-tone="low"] { color: #d98c7c; }
+#nb-opening .nc-district-meter strong[data-hp-tone="mid"] { color: #d5b779; }
+#nb-opening .nc-district-sp-bar {
+  width: 100%;
+  height: 6px;
+  background: #06090c;
+  border: 1px solid #303942;
+  overflow: hidden;
+}
+#nb-opening .nc-district-sp-bar > span { display: block; height: 100%; background: #82b9d0; }
+#nb-opening [data-district-fixed] .nc-district-action-slot { height: 94px; }
