@@ -1,0 +1,193 @@
+# Wedge / Break / Job Balance Redesign v0.1 Stage 2/3 parallel measurement workflow.
+# - Shards Round 2 (6 bosses x 4 jobs x new_off/new_job x skill/reactive + job candidates + controls)
+#   or Round 3 (96-seed confirmation on selected target cells) across parallel GitHub Actions runners.
+# - Each shard runs worker-parallel battles and uploads shard-results.json + shard-summary.csv.
+# - Final merge job re-aggregates exact per-seed statistics (Wilson 95% CI, medians, p90, means)
+#   and uploads summary.json + summary.csv as a single artifact.
+name: measure-wedge
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Measurement mode: round2 (24 seeds, 6 bosses + candidates + controls) or round3 (96 seeds confirmation)'
+        required: true
+        default: 'round2'
+        type: choice
+        options: ['round2', 'round3']
+      shards:
+        description: 'Number of parallel matrix shards (capped automatically to total work units)'
+        required: true
+        default: '8'
+        type: choice
+        options: ['1', '2', '4', '8', '16']
+      workers:
+        description: 'Worker processes per shard runner (auto = available CPU cores)'
+        required: true
+        default: 'auto'
+        type: choice
+        options: ['auto', '1', '2', '4']
+      max_parallel:
+        description: 'Maximum concurrent shard jobs'
+        required: true
+        default: '8'
+        type: choice
+        options: ['4', '8', '16']
+      seed_start:
+        description: 'Starting seed (default 132)'
+        required: false
+        default: '132'
+        type: string
+      seed_count:
+        description: 'Seed count override (blank = 24 for round2, 96 for round3)'
+        required: false
+        default: ''
+        type: string
+      config_json:
+        description: 'Optional JSON config ({ baseEdition, bosses, jobs, modes, policies, healerCandidates, marshalCandidates, breakerCandidates, includeControls, cells, seedChunkSize })'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      plan_json: ${{ steps.plan.outputs.plan_json }}
+      shard_total: ${{ steps.plan.outputs.shard_total }}
+      total_battles: ${{ steps.plan.outputs.total_battles }}
+      effective_seed_count: ${{ steps.plan.outputs.effective_seed_count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build measurement dependencies
+        run: |
+          npm run build -w @necromance/cardinal-engine
+          npm run build -w @necromance/core-runtime
+          npm run build -w @necromance/cardinal-mcp
+      - name: Build shard plan
+        id: plan
+        env:
+          CONFIG_JSON: ${{ inputs.config_json }}
+          MODE: ${{ inputs.mode }}
+          SEED_START: ${{ inputs.seed_start }}
+          SEED_COUNT: ${{ inputs.seed_count }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          seed_count="$SEED_COUNT"
+          if [ -z "$seed_count" ]; then
+            if [ "$MODE" = "round3" ]; then
+              seed_count="96"
+            else
+              seed_count="24"
+            fi
+          fi
+          echo "effective_seed_count=$seed_count" >> "$GITHUB_OUTPUT"
+          node scripts/measure-wedge-redesign-stage2.mjs plan \
+            --mode "$MODE" \
+            --seed-start "${SEED_START:-132}" \
+            --seed-count "$seed_count" \
+            --shards "$SHARDS"
+
+  measure:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build measurement dependencies
+        run: |
+          npm run build -w @necromance/cardinal-engine
+          npm run build -w @necromance/core-runtime
+          npm run build -w @necromance/cardinal-mcp
+      - name: Run shard ${{ matrix.shardIndex }} / ${{ matrix.shardTotal }}
+        env:
+          CONFIG_JSON: ${{ inputs.config_json }}
+          MODE: ${{ inputs.mode }}
+          SEED_START: ${{ inputs.seed_start }}
+          SEED_COUNT: ${{ needs.plan.outputs.effective_seed_count }}
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          node scripts/measure-wedge-redesign-stage2.mjs run-shard \
+            --mode "$MODE" \
+            --seed-start "${SEED_START:-132}" \
+            --seed-count "$SEED_COUNT" \
+            --shard-index "${{ matrix.shardIndex }}" \
+            --shard-total "${{ matrix.shardTotal }}" \
+            --workers "$WORKERS" \
+            --output "shard-out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wedge-shard-${{ inputs.mode }}-${{ matrix.shardIndex }}
+          path: shard-out
+          if-no-files-found: error
+
+  merge:
+    needs: [plan, measure]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build measurement dependencies
+        run: |
+          npm run build -w @necromance/cardinal-engine
+          npm run build -w @necromance/core-runtime
+          npm run build -w @necromance/cardinal-mcp
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wedge-shard-${{ inputs.mode }}-*
+          path: all-shards
+      - name: Merge shard outputs
+        run: |
+          node scripts/measure-wedge-redesign-stage2.mjs merge \
+            --input-dir all-shards \
+            --output merged-out
+      - name: Write workflow summary
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const data = JSON.parse(fs.readFileSync("merged-out/summary.json", "utf8"));
+            const lines = [
+              `## Wedge Redesign Measurement (${data.mode})`,
+              ``,
+              `- Shards: ${data.shardCount}`,
+              `- Cells: ${data.totalCells}`,
+              `- Battles: ${data.totalBattles}`,
+              `- Errors: ${data.totalErrors} / Aborts: ${data.totalAborts} / Invariant violations: ${data.totalViolations}`,
+              `- Max shard wall time: ${(data.maxShardWallMs / 1000).toFixed(1)}s`,
+              ``,
+              `| group | boss | job | edition | mode | policy | n | winRate | 95% CI | breakRate | directHits | heroDmgMed |`,
+              `|---|---|---|---|---|---|---:|---:|---|---:|---:|---:|`,
+            ];
+            for (const r of data.results) {
+              const s = r.summary;
+              const ci = s.wilson95 ? `[${(s.wilson95.lower * 100).toFixed(1)}%, ${(s.wilson95.upper * 100).toFixed(1)}%]` : "-";
+              lines.push(`| ${r.group} | ${r.bossId} | ${r.jobId} | ${r.editionId} | ${r.modeId} | ${r.policy} | ${s.n} | ${s.winRatePct} | ${ci} | ${s.breakRatePct} | ${s.directHitsMean ?? "-"} | ${s.heroDmgMedian ?? "-"} |`);
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wedge-summary-${{ inputs.mode }}
+          path: merged-out
+          if-no-files-found: error
