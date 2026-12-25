@@ -723,7 +723,7 @@
     "packages/ui-client/src/necromance/DisplayBattle.ts": "74e09cb528bfe4d64ee2562fefa51da18fd80bae7e8156ead3495a642c14ec7f",
     "packages/ui-client/src/necromance/DisplayFixtures.ts": "15b18c1fa080a71a094810591e6ad7a19a5950fea0fce414b339d99486c66343",
     "packages/ui-client/src/necromance/DisplayStudy.ts": "92e255db1ff9214ecb079412de1ff4a47d9502a9ed79f5fc2bb03c5c84453d49",
-    "packages/ui-client/src/necromance/EnemyArtCatalog.ts": "b6ed76c813209d263679b40b46d5308bb2aeec3dd5a4da655a46ee9b3823488e",
+    "packages/ui-client/src/necromance/EnemyArtCatalog.ts": "2fd9126d46f367f7215070c7a343a372aaa4270a54d4c28989fbfdf7a772251c",
     "packages/ui-client/src/necromance/EquipmentIconCatalog.ts": "eed2ff20402cc8800dfc3c0ecbe4fa5fd8d40f73feb7c8afa28c9968d3cc5a05",
     "packages/ui-client/src/necromance/FinalVfx.ts": "630b16603647f03cda729119af4505bec17d2178254685efd73756040768c53c",
     "packages/ui-client/src/necromance/HeroSwordPlayback.ts": "5688c2ec1fc372989ccd6cdac3dba82353929b2ad003ce2a4532768130759275",
@@ -788,7 +788,7 @@
     "packages/ui-client/src/necromance/components/SoulForgeComponent.ts": "8d3fca58c530eee7a28e1509075858eabeecd33572dedf9a75c9b682d0d5936f",
     "packages/ui-client/src/necromance/components/StrongholdHubComponent.ts": "90508ac066f6b730bee699bd3b39bd02aaaafaada4243a165818170301724b66",
     "packages/ui-client/src/necromance/components/index.ts": "0b23d9a440108ccb8599eb38fd74552cc230a420ec4ad8d21938042625b2539a",
-    "packages/ui-client/src/necromance/cycle-presentation.css": "cec0d9ec38d79b57b93cfee0d1e53e9ceacd33524df34a1493409aca4bc3747e",
+    "packages/ui-client/src/necromance/cycle-presentation.css": "22d0b9f965664ebb26c29104498d51df36993625689c7adf2c63d5e70ce300e2",
     "packages/ui-client/src/necromance/display.css": "cf519dde8a7611b504a53357953621bb2c5324beeab9cb1d3f7aad0ff34b75bd",
     "packages/ui-client/src/necromance/final-vfx.css": "0588922a212b6e4854059dfaec8b9cfeb2200e34aee74ad28d9cacf0b10e2b53",
     "packages/ui-client/src/necromance/opening-district-board.css": "16431497982740c76d87a7af777533fd233c42f6b6f25333e2619d0daad27d18",
@@ -962,6 +962,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "8817dad19854adb68d8eea4ce4ed6605dde2511d99fbc9019b415762c18c8b2d",
-  "buildInputDigest": "7e2a11754a0c68a5e03ae1f221cc4803d30fb0ab477c1c2fed62e5276f4074d1",
-  "digest": "4e8ec8ae97e817399a07057f694e9c1e6baaa6059fb9cdc3aad3395a3eda9ca0"
+  "buildInputDigest": "3bd5345c7235f3d42f8c2e663f0bdade788c9b2132fc17b152599d2cf244dcf3",
+  "digest": "dca4462c7e03c4004a4b20c43c3c5e28a79c410ed731665bc0881691ed82e79c"
 }

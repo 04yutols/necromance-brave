@@ -2335,7 +2335,7 @@
 /* Horizontal side-by-side battlefield staging: Allies left, Enemy/Boss right (matching sample) */
 #nb-opening [data-live-battle] .nc-arena-allies {
   position: absolute;
-  inset: auto 48% 5% 2%;
+  inset: auto 44% 5% 2%;
   height: 70cqh;
   display: flex;
   align-items: flex-end;
@@ -6931,4 +6931,7 @@
   color: #fff5ff;
   border: 1px solid #d5a6ff;
   vertical-align: 1px;
+}
+#nb-opening [data-live-battle]:is([data-form="READY"],[data-form="ACTIVE"],[data-form-window="true"]) .nc-arena-allies:not([data-party-size="1"]) {
+  inset-inline-end: 48%;
 }

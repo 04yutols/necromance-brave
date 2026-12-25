@@ -145,7 +145,7 @@ export function resolveAdoptedArtForBattleActor(
   const battle = save.combat;
   if (!battle) return undefined;
   if (actor.role === 'PROTAGONIST') {
-    if (hasNecromanceDemonFormInterrupt(save.rules.rulesetVersion)) {
+    if (save.rules?.rulesetVersion && hasNecromanceDemonFormInterrupt(save.rules.rulesetVersion)) {
       const jobId = save.progression.jobs?.current ?? 'WARRIOR';
       const demonActive = battle.control?.form?.state.kind === 'ACTIVE';
       if (demonActive) {
