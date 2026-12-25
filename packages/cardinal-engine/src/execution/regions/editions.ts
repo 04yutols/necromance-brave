@@ -19,6 +19,50 @@ export interface DemonFormStage1Edition {
   readonly strikeBreakBonusBps: number;
 }
 
+// Provisional P0 trial settings (feature-gated edition, not yet promoted to latest).
+export type DemonFormInterruptTurnOrderMode = 'BORROW_NEXT_HERO_TURN';
+export type DemonFormInterruptWindowTrigger = 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE';
+
+export interface DemonFormInterruptEdition {
+  readonly enabled: boolean;
+  readonly turnOrderMode: DemonFormInterruptTurnOrderMode;
+  readonly windowTriggers: readonly DemonFormInterruptWindowTrigger[];
+}
+
+export type DemonFormJobSkillTarget = 'ENEMY' | 'SELF' | 'ALLY' | 'DEPLOYED_UNDEAD';
+export type DemonFormJobSkillEffect = 'DAMAGE' | 'GUARD' | 'INTERRUPT' | 'BIND' | 'SUPPORT';
+export type DemonFormJobSkillDamageKind = 'PHYSICAL' | 'MAGIC';
+
+export interface DemonFormJobSkillEntry {
+  readonly abilityId: string;
+  readonly jobId: string;
+  readonly name: string;
+  readonly description: string;
+  readonly shortDescription: string;
+  readonly target: DemonFormJobSkillTarget;
+  readonly effect: DemonFormJobSkillEffect;
+  readonly damageKind: DemonFormJobSkillDamageKind;
+  readonly spCost: number;
+  readonly nextWait: number;
+  readonly potencyBps: number;
+  readonly breakBonusBps?: number;
+  readonly followUpBonusBps?: number;
+  readonly attackBonusBps?: number;
+  readonly delayCounts?: number;
+  readonly maxDelaysPerOmen?: number;
+  readonly healBps?: number;
+  readonly oneHitWard?: boolean;
+  readonly durationOpportunities: number;
+  readonly maxStacks: number;
+  readonly provisional: boolean;
+}
+
+export interface DemonFormJobSkillsEdition {
+  readonly provisionalTag: string;
+  readonly sharedOmenDelayCap: number;
+  readonly skills: readonly DemonFormJobSkillEntry[];
+}
+
 export type BossActionKind = 'HEAVY' | 'ATTACK';
 
 export interface BossFrenzyStage {
@@ -62,11 +106,17 @@ export const NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION = 'NB-SUPPLY-CONTACT-1
 export const NECROMANCE_CAMPAIGN_DEMON_FORM_STAGE1_VERSION = 'NB-CAMPAIGN-ENTRY-1.66.0';
 export const NECROMANCE_EQUIPMENT_DEMON_FORM_STAGE1_VERSION = 'NB-EQUIPMENT-1.55.0';
 
+export const NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION = 'NB-SUPPLY-CONTACT-1.70.0';
+export const NECROMANCE_CAMPAIGN_DEMON_FORM_INTERRUPT_TRIAL_VERSION = 'NB-CAMPAIGN-ENTRY-1.74.0';
+export const NECROMANCE_EQUIPMENT_DEMON_FORM_INTERRUPT_TRIAL_VERSION = 'NB-EQUIPMENT-1.63.0';
+
 type Edition = {
   readonly depthGrowth?: DepthGrowthEdition;
   readonly breakWeakPoint?: BreakWeakPointEdition;
   readonly bossBreakF?: BossBreakFEdition;
   readonly demonFormStage1?: DemonFormStage1Edition;
+  readonly demonFormInterrupt?: DemonFormInterruptEdition;
+  readonly demonFormJobSkills?: DemonFormJobSkillsEdition;
   readonly regionId: string;
   readonly areaIds: readonly string[];
   readonly funeralProcession?: boolean;
@@ -128,6 +178,55 @@ for (const edition of regionEditions) {
       !Number.isInteger(df.strikeBreakBonusBps) || df.strikeBreakBonusBps < 0 || df.strikeBreakBonusBps > 10000
     ) {
       throw new Error(`Invalid demonFormStage1 parameters in ${edition.versions.supply}`);
+    }
+  }
+  if (edition.demonFormInterrupt) {
+    const dfi = edition.demonFormInterrupt;
+    const validTriggers = new Set<string>(['READY_BEFORE_AUTO', 'OMEN_BEFORE_RESOLVE']);
+    if (
+      typeof dfi.enabled !== 'boolean' ||
+      dfi.turnOrderMode !== 'BORROW_NEXT_HERO_TURN' ||
+      !Array.isArray(dfi.windowTriggers) ||
+      dfi.windowTriggers.some(trigger => !validTriggers.has(trigger)) ||
+      new Set(dfi.windowTriggers).size !== dfi.windowTriggers.length
+    ) {
+      throw new Error(`Invalid demonFormInterrupt parameters in ${edition.versions.supply}`);
+    }
+  }
+  if (edition.demonFormJobSkills) {
+    const dfjs = edition.demonFormJobSkills;
+    const validTargets = new Set<string>(['ENEMY', 'SELF', 'ALLY', 'DEPLOYED_UNDEAD']);
+    const validEffects = new Set<string>(['DAMAGE', 'GUARD', 'INTERRUPT', 'BIND', 'SUPPORT']);
+    const validDamageKinds = new Set<string>(['PHYSICAL', 'MAGIC']);
+    const seenIds = new Set<string>();
+    if (
+      typeof dfjs.provisionalTag !== 'string' || !dfjs.provisionalTag.length ||
+      !Number.isInteger(dfjs.sharedOmenDelayCap) || dfjs.sharedOmenDelayCap < 1 ||
+      !Array.isArray(dfjs.skills) || !dfjs.skills.length
+    ) {
+      throw new Error(`Invalid demonFormJobSkills header in ${edition.versions.supply}`);
+    }
+    for (const skill of dfjs.skills) {
+      if (
+        typeof skill.abilityId !== 'string' || !/^NRA_DEMON_JOB_[A-Z0-9_]+$/.test(skill.abilityId) ||
+        seenIds.has(skill.abilityId) ||
+        typeof skill.jobId !== 'string' || !skill.jobId.length ||
+        typeof skill.name !== 'string' || !skill.name.length ||
+        typeof skill.description !== 'string' || !skill.description.length ||
+        typeof skill.shortDescription !== 'string' || !skill.shortDescription.length ||
+        !validTargets.has(skill.target) ||
+        !validEffects.has(skill.effect) ||
+        !validDamageKinds.has(skill.damageKind) ||
+        !Number.isInteger(skill.spCost) || skill.spCost < 0 || skill.spCost > 100 ||
+        !Number.isInteger(skill.nextWait) || skill.nextWait < 1 || skill.nextWait > 1000 ||
+        !Number.isInteger(skill.potencyBps) || skill.potencyBps < 1 || skill.potencyBps > 100000 ||
+        !Number.isInteger(skill.durationOpportunities) || skill.durationOpportunities < 0 ||
+        !Number.isInteger(skill.maxStacks) || skill.maxStacks < 1 ||
+        typeof skill.provisional !== 'boolean'
+      ) {
+        throw new Error(`Invalid demonFormJobSkills entry ${skill.abilityId} in ${edition.versions.supply}`);
+      }
+      seenIds.add(skill.abilityId);
     }
   }
 }
@@ -231,4 +330,32 @@ export function demonFormStage1ForVersion(version: string): DemonFormStage1Editi
 
 export function hasNecromanceDemonFormStage1(version: string): boolean {
   return demonFormStage1ForVersion(version) !== undefined;
+}
+
+export function demonFormInterruptForVersion(version: string): DemonFormInterruptEdition | undefined {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.demonFormInterrupt) return entry.edition.demonFormInterrupt;
+  }
+  return undefined;
+}
+
+export function hasNecromanceDemonFormInterrupt(version: string): boolean {
+  return demonFormInterruptForVersion(version)?.enabled === true;
+}
+
+export function demonFormJobSkillsForVersion(version: string): DemonFormJobSkillsEdition | undefined {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.demonFormJobSkills) return entry.edition.demonFormJobSkills;
+  }
+  return undefined;
+}
+
+export function allRegisteredDemonFormJobSkills(): readonly DemonFormJobSkillEntry[] {
+  const byId = new Map<string, DemonFormJobSkillEntry>();
+  for (const edition of regionEditions) {
+    for (const skill of edition.demonFormJobSkills?.skills ?? []) {
+      byId.set(skill.abilityId, skill);
+    }
+  }
+  return [...byId.values()];
 }

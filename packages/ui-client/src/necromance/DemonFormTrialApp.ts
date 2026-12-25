@@ -1,0 +1,420 @@
+import {
+  NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION,
+  necromanceDemonFormJobSkillsForJob,
+} from '@necromance/cardinal-engine';
+import {
+  actorStats18,
+  applyNecromanceCommand,
+  createNecromanceGame,
+  decodeNecromanceSave,
+  encodeNecromanceSave,
+  necromanceJobs,
+  type JobTrialEncounterId,
+  type NecromanceJobId,
+  type NecromanceSave,
+  type Operation,
+} from '@necromance/core-runtime';
+import { uiEscape as esc } from '../UIPrimitives.js';
+import { BattlePlayback } from './BattlePlayback.js';
+import { openingError } from './OpeningChoices.js';
+import { bindBattleTimelinePreview, tacticalBattle, type BattleChoices } from './TacticalBattle.js';
+import './zero-base-tokens.css';
+import './zero-base-components.css';
+import '../ui-theme.css';
+import '../style.css';
+import './display.css';
+import './opening.css';
+import './cycle-presentation.css';
+import './final-vfx.css';
+
+const TRIAL_JOBS: readonly NecromanceJobId[] = ['BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER'];
+const STORAGE_KEY = 'necromance-demon-form-trial-v1';
+const PRODUCER_ID = 'DEMON_TRIAL_UI';
+const AUTO_TURN_DELAY_MS = 280;
+
+const root = document.querySelector<HTMLDivElement>('#nb-opening')!;
+root.classList.add('nb-zero-base-root');
+
+const playback = new BattlePlayback();
+let save: NecromanceSave;
+let battleChoices: BattleChoices = {};
+let battleControlOpener = '';
+let commands = new Map<string, Operation>();
+let busy = false;
+let automaticTurn: number | undefined;
+let notice = '';
+let resumed = false;
+
+function nextCommand(state: NecromanceSave, operation: Operation) {
+  const seq = (state.receipts.byProducer[PRODUCER_ID]?.highWater ?? 0) + 1;
+  return {
+    producerId: PRODUCER_ID,
+    actionSeq: seq,
+    commandId: `${PRODUCER_ID}_${seq}`,
+    expectedRevision: state.revision,
+    operation,
+  };
+}
+
+function createFreshTrial(jobId?: NecromanceJobId, deployUndead = true): NecromanceSave {
+  let state = createNecromanceGame({
+    worldId: 'DEMON_FORM_TRIAL_P0',
+    seed: 20261225,
+    rulesetVersion: NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION,
+    purpose: 'DEMON_FORM_TRIAL',
+  });
+  if (jobId && TRIAL_JOBS.includes(jobId) && jobId !== state.progression.jobs?.current) {
+    state = applyNecromanceCommand(state, nextCommand(state, { kind: 'JOB_CHANGE', jobId })).save;
+  }
+  if (!deployUndead) {
+    state = applyNecromanceCommand(state, nextCommand(state, {
+      kind: 'PREPARE',
+      deployedIds: [],
+      core: state.progression.core,
+    })).save;
+  }
+  return state;
+}
+
+function battleActive(): boolean {
+  return Boolean(save.combat && save.combat.phase !== 'SETTLED');
+}
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, encodeNecromanceSave(save));
+  } catch {
+    /* Detached trial storage is best-effort. */
+  }
+}
+
+function scheduleAutomaticTurn() {
+  window.clearTimeout(automaticTurn);
+  if (busy || playback.cinematicLocked || document.hidden || save.combat?.phase !== 'AUTO_PENDING') return;
+  const revision = save.revision;
+  const advance = () => {
+    if (!busy && !playback.cinematicLocked && !document.hidden && save.revision === revision && save.combat?.phase === 'AUTO_PENDING') {
+      const remaining = playback.hitEffectRemaining;
+      if (remaining > 0) {
+        automaticTurn = window.setTimeout(advance, remaining);
+      } else {
+        dispatch({ kind: 'ADVANCE' });
+      }
+    }
+  };
+  automaticTurn = window.setTimeout(advance, AUTO_TURN_DELAY_MS);
+}
+
+function paintBattleTarget(highlightedTarget: string, candidates: readonly string[]) {
+  const allowed = new Set(candidates);
+  for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-arena-target]'))) {
+    const id = button.dataset.arenaTarget ?? '';
+    button.hidden = !allowed.has(id);
+    button.setAttribute('aria-pressed', String(Boolean(highlightedTarget && id === highlightedTarget)));
+  }
+}
+
+function refreshBattleControls(focusSelector?: string, resetScroll = false) {
+  const battle = root.querySelector<HTMLElement>('[data-live-battle]');
+  const controls = battle?.querySelector<HTMLElement>('[data-battle-inputs]');
+  const sheetHost = battle?.querySelector<HTMLElement>('[data-battle-sheet-host]');
+  if (!battle || !controls || !battleActive()) return;
+  const oldScroll = (sheetHost ?? controls).querySelector('.nc-battle-sheet-body')?.scrollTop ?? 0;
+  const view = tacticalBattle(save, battleChoices, resumed, playback, true);
+  commands = view.commands;
+  const order = battle.querySelector<HTMLElement>('.nb-order');
+  if (order) order.outerHTML = view.timelineHtml;
+  if (sheetHost) sheetHost.innerHTML = view.sheetHtml;
+  controls.innerHTML = view.controlsHtml;
+  battle.dataset.battleSheetOpen = String(view.sheetOpen);
+  paintBattleTarget(view.highlightedTarget, view.targetCandidates);
+  const body = (sheetHost ?? controls).querySelector('.nc-battle-sheet-body');
+  if (body && !resetScroll) body.scrollTop = oldScroll;
+  if (focusSelector) battle.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+}
+
+function closeBattleControls() {
+  battleChoices = Object.fromEntries(Object.entries(battleChoices).filter(([key]) =>
+    key === 'battleDirective' || key.startsWith('directiveAbility-') || key.startsWith('directiveTarget-')));
+  const opener = battleControlOpener || '[data-battle-panel="skills"]';
+  refreshBattleControls(opener, true);
+  battleControlOpener = '';
+}
+
+function renderBase(): string {
+  const jobs = save.progression.jobs!;
+  const currentJob = jobs.current;
+  const stats = actorStats18(save, save.identity.protagonistId);
+  const heroRes = save.inventory.resourcesByOwner[save.identity.protagonistId];
+  const deployed = save.ownership.deployedIds.length > 0;
+  const jobSkills = necromanceDemonFormJobSkillsForJob(save.rules.rulesetVersion, currentJob);
+  const battle = save.combat;
+  const settledLabel = battle?.phase === 'SETTLED'
+    ? (battle.outcome === 'VICTORY' ? '勝利しました。拠点へ戻れます。' : battle.outcome === 'DEFEAT' ? '敗北しました。拠点へ戻れます。' : '撤退しました。拠点へ戻れます。')
+    : '';
+  return `<header class="nb-frame-header nc-battle-header">
+    <div class="nc-battle-header-title">
+      <small>P0 試遊版 (${esc(save.rules.rulesetVersion)})</small>
+      <h1 tabindex="-1">魔神化・4職専用技 試遊</h1>
+    </div>
+    <button type="button" class="nc-session-button" data-trial-reset>初期化</button>
+  </header>
+  <div data-opening-stage class="nb-zero-stage-container">
+    <main class="no-stage" style="padding:10px 12px; display:grid; gap:10px; overflow-y:auto;">
+      ${battle?.phase === 'SETTLED' ? `<section class="nc-ink-frame" style="padding:10px; background:#231b2d; border:1px solid #b77cf2;">
+        <p role="status" data-trial-settled style="margin:0 0 8px;">${esc(settledLabel)}</p>
+        <button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-trial-return style="width:100%;">拠点へ戻る</button>
+      </section>` : ''}
+      <section class="nc-ink-frame" style="padding:10px; background:#1b1e22; border:1px solid #6a5a44;">
+        <h2 style="margin:0 0 6px; font-size:0.95rem;">1. 職業を選ぶ（2次職 4職）</h2>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px;" role="group" aria-label="2次職の切替">
+          ${TRIAL_JOBS.map(id => `<button type="button" class="nc-battle-btn ${currentJob === id ? 'nc-battle-btn-demon' : 'nc-battle-btn-soft'} nc-ink-frame" data-trial-job="${id}" ${currentJob === id ? 'data-demon-ready="true" aria-pressed="true"' : 'aria-pressed="false"'}${battle ? ' disabled' : ''}>${esc(necromanceJobs[id].label)}</button>`).join('')}
+        </div>
+        <p style="margin:8px 0 4px; font-size:0.8rem; color:#d8cbb0;">Lv.${save.progression.hero.level} · HP ${heroRes.hp}/${stats.maxHp} · SP ${heroRes.sp}/${stats.maxSp} · 物攻 ${stats.patk} / 魔攻 ${stats.matk} / 器用 ${stats.dex}</p>
+        <ul style="margin:4px 0 0; padding-left:1.1rem; font-size:0.78rem; color:#e6d5f7;" data-trial-job-skills>
+          ${jobSkills.map(skill => `<li><strong>${esc(skill.name)}</strong>（SP ${skill.spCost} / 仮設定）: ${esc(skill.shortDescription)}</li>`).join('')}
+        </ul>
+      </section>
+      <section class="nc-ink-frame" style="padding:10px; background:#1b1e22; border:1px solid #6a5a44;">
+        <h2 style="margin:0 0 6px; font-size:0.95rem;">2. 編成（死霊の同行）</h2>
+        <div style="display:flex; gap:6px;" role="group" aria-label="死霊の同行切替">
+          <button type="button" class="nc-battle-btn ${deployed ? 'nc-battle-btn-main' : 'nc-battle-btn-soft'} nc-ink-frame" data-trial-undead="1" aria-pressed="${deployed}"${battle ? ' disabled' : ''}>死霊1体と出撃</button>
+          <button type="button" class="nc-battle-btn ${!deployed ? 'nc-battle-btn-main' : 'nc-battle-btn-soft'} nc-ink-frame" data-trial-undead="0" aria-pressed="${!deployed}"${battle ? ' disabled' : ''}>主人公単独で出撃</button>
+        </div>
+      </section>
+      <section class="nc-ink-frame" style="padding:10px; background:#1b1e22; border:1px solid #6a5a44;">
+        <h2 style="margin:0 0 6px; font-size:0.95rem;">3. 試遊戦闘を開始</h2>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="nc-battle-btn nc-battle-btn-demon nc-ink-frame" data-demon-ready="true" data-trial-fight="C"${battle ? ' disabled' : ''}>エリアボス戦（予兆あり）</button>
+          <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-trial-fight="A"${battle ? ' disabled' : ''}>哨戒戦</button>
+        </div>
+      </section>
+      ${notice ? `<p role="status" data-trial-notice style="margin:0; font-size:0.82rem; color:#f2d596;">${esc(notice)}</p>` : ''}
+    </main>
+  </div>
+  <footer class="nb-frame-footer"></footer>`;
+}
+
+function render() {
+  if (battleActive()) {
+    const view = tacticalBattle(save, battleChoices, resumed, playback, true);
+    commands = view.commands;
+    const jobLabel = necromanceJobs[save.progression.jobs!.current].label;
+    root.innerHTML = `<header class="nb-frame-header nc-battle-header">
+      <div class="nc-battle-header-title">
+        <small>${esc(jobLabel)} · P0試遊</small>
+        <h1 tabindex="-1">戦闘</h1>
+      </div>
+      <span data-count="${view.count}" hidden></span>
+      <button type="button" class="nc-session-button" data-trial-motion>${playback.motion ? '演出あり' : '演出なし'}</button>
+    </header>
+    <div data-opening-stage class="nb-zero-stage-container">${view.html}</div>
+    <footer class="nb-frame-footer"></footer>`;
+    paintBattleTarget(view.highlightedTarget, view.targetCandidates);
+    void playback.attachSword(root, save);
+  } else {
+    commands = new Map();
+    root.innerHTML = renderBase();
+  }
+}
+
+function dispatch(operation: Operation): boolean {
+  if (busy || playback.cinematicLocked) return false;
+  busy = true;
+  root.setAttribute('aria-busy', 'true');
+  window.clearTimeout(automaticTurn);
+  playback.stopSword();
+  notice = '';
+  let play = false;
+  try {
+    const before = save;
+    const res = applyNecromanceCommand(save, nextCommand(save, operation));
+    save = res.save;
+    playback.record(before, save, res.result);
+    play = playback.cues.length > 0;
+    if (operation.kind === 'JOB_TRIAL_BATTLE' || operation.kind.startsWith('ACT') || operation.kind === 'FORM_PASS') {
+      battleChoices = {};
+      battleControlOpener = '';
+    } else if (operation.kind === 'FORM_ACTIVATE') {
+      battleChoices = playback.willPlayMajor ? {} : { battlePanel: 'skills' };
+      battleControlOpener = '';
+    }
+    resumed = false;
+    persist();
+  } catch (error) {
+    notice = openingError(error);
+    busy = false;
+    root.removeAttribute('aria-busy');
+    render();
+    scheduleAutomaticTurn();
+    return false;
+  }
+  busy = false;
+  root.removeAttribute('aria-busy');
+  render();
+  const afterPlayback = () => {
+    if (operation.kind === 'FORM_ACTIVATE' && battleActive() && save.combat?.control?.form?.state.kind === 'ACTIVE') {
+      battleChoices = { battlePanel: 'skills' };
+      refreshBattleControls('.nc-battle-sheet h2', true);
+    }
+    scheduleAutomaticTurn();
+  };
+  if (play) {
+    playback.play(root, save, playback.willPlayMajor ? afterPlayback : undefined);
+    if (!playback.willPlayMajor) afterPlayback();
+  } else {
+    afterPlayback();
+  }
+  return true;
+}
+
+root.addEventListener('click', event => {
+  const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button') : null;
+  if (!target || target.disabled || busy || playback.cinematicLocked) return;
+
+  if ('trialReset' in target.dataset) {
+    localStorage.removeItem(STORAGE_KEY);
+    save = createFreshTrial(save.progression.jobs?.current, save.ownership.deployedIds.length > 0);
+    battleChoices = {};
+    playback.cues = [];
+    notice = '試遊データを初期化しました。';
+    persist();
+    render();
+    return;
+  }
+  if ('trialMotion' in target.dataset) {
+    playback.set('motion', !playback.motion);
+    render();
+    return;
+  }
+  if (target.dataset.trialJob && TRIAL_JOBS.includes(target.dataset.trialJob as NecromanceJobId)) {
+    dispatch({ kind: 'JOB_CHANGE', jobId: target.dataset.trialJob as NecromanceJobId });
+    return;
+  }
+  if (target.dataset.trialUndead !== undefined) {
+    const deploy = target.dataset.trialUndead === '1';
+    dispatch({
+      kind: 'PREPARE',
+      deployedIds: deploy ? [...save.ownership.ownedIds] : [],
+      core: save.progression.core,
+    });
+    return;
+  }
+  if (target.dataset.trialFight) {
+    dispatch({ kind: 'JOB_TRIAL_BATTLE', encounter: target.dataset.trialFight as JobTrialEncounterId });
+    return;
+  }
+  if ('trialReturn' in target.dataset) {
+    dispatch({ kind: 'JOB_TRIAL_RETURN' });
+    return;
+  }
+
+  const registeredOp = commands.get(target.dataset.command ?? '');
+  if (registeredOp) {
+    dispatch(registeredOp);
+    return;
+  }
+  if ('battleClose' in target.dataset && battleActive()) {
+    closeBattleControls();
+    return;
+  }
+  if (target.dataset.battlePanel && battleActive()) {
+    const { battlePanel } = target.dataset;
+    const selector = `[data-battle-panel="${CSS.escape(battlePanel)}"]`;
+    if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = selector;
+    delete battleChoices.battleSkillPicked;
+    battleChoices.battlePanel = battlePanel;
+    refreshBattleControls(battlePanel === 'actions' ? battleControlOpener || '[data-battle-panel="skills"]' : '.nc-battle-sheet h2', true);
+    return;
+  }
+  if (target.dataset.battleSelectSkill && battleActive()) {
+    battleChoices.battleSkill = target.dataset.battleSelectSkill;
+    battleChoices.battleSkillPicked = '1';
+    battleChoices.battlePanel = 'skills';
+    refreshBattleControls('.nc-battle-sheet h2', true);
+    return;
+  }
+  if ('battleSkillBack' in target.dataset && battleActive()) {
+    delete battleChoices.battleSkillPicked;
+    battleChoices.battlePanel = 'skills';
+    refreshBattleControls('.nc-battle-sheet h2', true);
+    return;
+  }
+  if (target.dataset.battleChooseTarget && target.dataset.battleTargetKey && battleActive()) {
+    battleChoices[target.dataset.battleTargetKey] = target.dataset.battleChooseTarget;
+    refreshBattleControls();
+    return;
+  }
+  if (target.dataset.battleInspectActor && battleActive()) {
+    const alreadyStatus = battleChoices.battlePanel === 'status';
+    if (!battleChoices.battlePanel || battleChoices.battlePanel === 'actions') battleControlOpener = '[data-battle-panel="status"]';
+    delete battleChoices.battleSkillPicked;
+    battleChoices.battleStatus = target.dataset.battleInspectActor;
+    battleChoices.battlePanel = 'status';
+    refreshBattleControls(alreadyStatus ? undefined : '.nc-battle-sheet h2', !alreadyStatus);
+    return;
+  }
+});
+
+root.addEventListener('change', event => {
+  if (busy || playback.cinematicLocked || !(event.target instanceof HTMLSelectElement)) return;
+  const key = event.target.dataset.select;
+  if (!key) return;
+  if (key.startsWith('media-')) playback.set(key.slice(6), event.target.value === 'on');
+  else battleChoices[key] = event.target.value;
+  if (battleActive()) refreshBattleControls(`[data-select="${CSS.escape(key)}"]`);
+});
+
+bindBattleTimelinePreview(root, () => ({
+  save,
+  choice: battleChoices,
+  resumed,
+  playback,
+  automatic: true,
+  active: Boolean(!busy && !playback.cinematicLocked && battleActive()),
+}));
+
+// Initialize from URL parameters or localStorage.
+const params = new URLSearchParams(window.location.search);
+if (params.get('motion') === 'off') playback.set('motion', false);
+const paramJob = params.get('job') as NecromanceJobId | null;
+const paramUndead = params.get('undead');
+const resetRequested = params.get('reset') === '1' || Boolean(paramJob || paramUndead !== null);
+const stored = !resetRequested ? localStorage.getItem(STORAGE_KEY) : null;
+if (stored) {
+  try {
+    const restored = decodeNecromanceSave(stored);
+    if (restored.receipts.initial.purpose === 'DEMON_FORM_TRIAL') {
+      save = restored;
+      resumed = true;
+    } else {
+      save = createFreshTrial();
+    }
+  } catch {
+    save = createFreshTrial();
+  }
+} else {
+  save = createFreshTrial(
+    paramJob && TRIAL_JOBS.includes(paramJob) ? paramJob : 'BREAKER_KNIGHT',
+    paramUndead !== '0',
+  );
+}
+
+if (params.get('autoStart') === '1' && !save.combat) {
+  const enc = (params.get('encounter') === 'A' ? 'A' : 'C') as JobTrialEncounterId;
+  save = applyNecromanceCommand(save, nextCommand(save, { kind: 'JOB_TRIAL_BATTLE', encounter: enc })).save;
+}
+persist();
+
+// Read-only test/QA inspection hook (never mutates runtime state).
+Object.defineProperty(window, '__demonFormTrial', {
+  configurable: true,
+  value: {
+    snapshot: () => structuredClone(save),
+    cinematicLocked: () => playback.cinematicLocked,
+    lastCues: () => structuredClone(playback.cues),
+  },
+});
+
+render();
+scheduleAutomaticTurn();

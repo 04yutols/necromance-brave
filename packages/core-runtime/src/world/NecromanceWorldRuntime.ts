@@ -303,7 +303,7 @@ export function settleNecromanceWorld(before: NecromanceSave, s: NecromanceSave,
   const recoveredAtBase = s.events.outbox.slice(before.events.outbox.length).some(event => event.kind === 'BASE_RECOVERED' &&
     Array.isArray(event.payload.restored) && event.payload.restored.length > 0);
   const elapsed = actionTicks(before, op) + converted.ticks + (recoveredAtBase ? T.preparationTicks : 0);
-  const battleAction = ['OPENING_ENCOUNTER', 'OPENING_ENTER_AREA', 'OPENING_BOARD_STEP', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'ADVANCE', 'RETREAT'].includes(op.kind);
+  const battleAction = ['OPENING_ENCOUNTER', 'OPENING_ENTER_AREA', 'OPENING_BOARD_STEP', 'CAMPAIGN_HUNT', 'CAMPAIGN_CONFRONT', 'ACT', 'ACT_TACTICAL', 'ACT_FORM', 'FORM_ACTIVATE', 'FORM_PASS', 'ADVANCE', 'RETREAT'].includes(op.kind);
   if (elapsed || battleAction) {
     if (world.manualPause) fail('WORLD_MANUALLY_PAUSED');
     if (before.presentation?.narrative?.cursor) fail('WORLD_READING_PAUSED');
@@ -495,7 +495,7 @@ export function projectNecromanceWorld(s: NecromanceSave, candidate = openingBal
   return {
     scope: 'OPENING_WORLD_PLAYER_VIEW', tick: world.tick, ctbCarry: world.ctbCarry,
     pauseReasons: [...(world.manualPause ? ['MANUAL'] : []), ...(s.presentation?.narrative?.cursor ? ['READING'] : []),
-      ...(s.combat?.phase === 'WAITING_INPUT' ? ['INPUT_WAIT'] : [])],
+      ...(s.combat?.phase === 'WAITING_INPUT' || s.combat?.phase === 'FORM_WINDOW' ? ['INPUT_WAIT'] : [])],
     b0Stock: current?.stock ?? null, reportAvailable: !!current?.report && current.report.resultId !== world.observation?.resultId,
     report: current?.report && current.report.resultId === world.observation?.resultId ? { ...current.report, ...world.observation } : null,
     optional: structuredClone(world.optional), stateChanged: false,

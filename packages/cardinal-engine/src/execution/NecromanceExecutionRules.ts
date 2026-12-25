@@ -1,5 +1,5 @@
 import { depthGrowthForVersion } from './regions/editions.js';
-import { hasNecromanceOpeningPreparation, latestRegionEditionVersion, regionEditionBaseVersion, regionEditionForVersion, regionEditions } from './regions/editions.js';
+import { demonFormJobSkillsForVersion, hasNecromanceDemonFormInterrupt, hasNecromanceOpeningPreparation, latestRegionEditionVersion, regionEditionBaseVersion, regionEditionForVersion, regionEditions } from './regions/editions.js';
 import { necromanceSkillLearnSchedule, necromanceSkillRefreshRules, necromanceUndeadTacticsRules } from './NecromanceCombatRules.js';
 import { NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE2_VERSION, NECROMANCE_EQUIPMENT_STAGE2_VERSION, NECROMANCE_CAMPAIGN_EQUIPMENT_STAGE1_VERSION, NECROMANCE_EQUIPMENT_STAGE1_VERSION, NECROMANCE_CAMPAIGN_REGION_G_VERSION, NECROMANCE_EQUIPMENT_REGION_G_VERSION, NECROMANCE_CAMPAIGN_REGION_EF_VERSION, NECROMANCE_EQUIPMENT_REGION_EF_VERSION, NECROMANCE_CAMPAIGN_GUARDIAN_GATE_VERSION, NECROMANCE_EQUIPMENT_GUARDIAN_GATE_VERSION, NECROMANCE_CAMPAIGN_BALANCED_VERSION, NECROMANCE_EQUIPMENT_BALANCED_VERSION, NECROMANCE_CAMPAIGN_GROWTH_VERSION, NECROMANCE_EQUIPMENT_GROWTH_VERSION } from '../story/NecromanceCampaignPackage.js';
 import { hasNecromanceBossBreak, NECROMANCE_OPENING_BOSS_BREAK_VERSION, hasNecromanceRtrQuestsFull, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, hasNecromanceRtrQuests, NECROMANCE_OPENING_RTR_QUESTS_VERSION, hasNecromanceRustedTriumphalRoadAreas0204, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, hasNecromanceRustedTriumphalRoadArea01Tuning, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, hasNecromanceRustedTriumphalRoadStage1, NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, hasNecromanceBattleRedesignStage2, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION, hasNecromanceBattleRedesignStage1, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, hasNecromanceEquipmentStage2, NECROMANCE_OPENING_EQUIPMENT_STAGE2_VERSION, hasNecromanceEquipmentStage1, NECROMANCE_OPENING_EQUIPMENT_STAGE1_VERSION, hasNecromanceRegionG, NECROMANCE_OPENING_REGION_G_VERSION, hasNecromanceRegionEf, NECROMANCE_OPENING_REGION_EF_VERSION, hasNecromanceGuardianGate, NECROMANCE_OPENING_GUARDIAN_GATE_VERSION, hasNecromanceOpeningBalance, NECROMANCE_OPENING_BALANCED_VERSION, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth } from '../world/NecromanceWorldRules.js';
@@ -14,7 +14,7 @@ import { CardinalFloorScaler as Scaler } from '../scaling/CardinalFloorScaler.js
 import { CardinalProgressionRules as Progression } from '../scaling/CardinalProgressionRules.js';
 import { NecromanceRules as Foundation, necromanceFail } from '../necromance/NecromanceRules.js';
 import { necromanceAuditProfiles, necromanceAuditedCombatTuning } from './NecromanceAuditRules.js';
-import { necromanceFormTuning } from './NecromanceFormRules.js';
+import { necromanceFormTuning, resolveNecromanceAbility } from './NecromanceFormRules.js';
 import { necromanceBattleRedesignStage1Rules, necromanceBossBreakRules, necromanceCombatTuning } from './NecromanceCombatRules.js';
 import { NECROMANCE_OPENING_VERSION, NecromanceOpeningRules } from './NecromanceOpeningRules.js';
 import { necromanceOpeningBoardRules, necromanceOpeningFlowRules, necromanceOpeningRequestRules, necromanceCanalRescueCombatRules, necromanceBarracksHuntRules, necromanceDistrictDiscoveryRules, necromanceOldSluiceAreaRulesV2, necromanceOldTownGuardhouseAreaRules, necromanceBellTowerRuinsAreaRules, necromanceCollapsedBarracksAreaRules, necromanceInnerOssuaryAreaRules, necromanceExecutionHallAreaRules, legacyOldSluiceAreaRules, legacyOldSluiceAreaRulesV2, legacyOldTownGuardhouseAreaRules, legacyBellTowerRuinsAreaRules } from './NecromanceOpeningBoardRules.js';
@@ -153,6 +153,7 @@ for (const edition of regionEditions) {
       ...(edition.breakWeakPoint ? ['BOSS_BREAK_WEAK_POINT'] : []),
       ...(edition.bossBreakF ? ['BOSS_BREAK_F'] : []),
       ...(edition.demonFormStage1 ? ['DEMON_FORM_STAGE1'] : []),
+      ...(edition.demonFormInterrupt?.enabled ? ['DEMON_FORM_INTERRUPT_TRIAL'] : []),
     ];
   }
 }
@@ -313,6 +314,8 @@ export class NecromanceExecutionRules {
           ...(edition.edition.breakWeakPoint ? { breakWeakPoint: edition.edition.breakWeakPoint } : {}),
           ...(edition.edition.bossBreakF ? { bossBreakF: edition.edition.bossBreakF } : {}),
           ...(edition.edition.demonFormStage1 ? { demonFormStage1: edition.edition.demonFormStage1 } : {}),
+          ...(edition.edition.demonFormInterrupt ? { demonFormInterrupt: edition.edition.demonFormInterrupt } : {}),
+          ...(edition.edition.demonFormJobSkills ? { demonFormJobSkills: edition.edition.demonFormJobSkills } : {}),
           ...(edition.edition.funeralProcession ? { funeralPressureRules, abilities: Foundation.snapshot(true, true, true).abilities,
             learnSchedule: necromanceSkillLearnSchedule(version) } : {}),
           ...(foundrySkills ? { foundrySkills } : {}),
@@ -402,8 +405,16 @@ export class NecromanceExecutionRules {
     if (!Object.hasOwn(NECROMANCE_EXECUTION_REGISTRY, version)) {
       necromanceFail('UNSUPPORTED_EXECUTION_RULESET', 'rulesetVersion', 'AUTH-02', 'Unknown execution version');
     }
-    const ids = foundationSnapshotForVersion(version).abilities.map(a => a.id);
+    const baseIds = foundationSnapshotForVersion(version).abilities.map(a => a.id);
+    const jobDemonIds = hasNecromanceDemonFormInterrupt(version)
+      ? (demonFormJobSkillsForVersion(version)?.skills.map(s => s.abilityId) ?? [])
+      : [];
+    const ids = [...baseIds, ...jobDemonIds];
     return hasNecromanceBattleRedesignStage1(version) ? ids.filter(id => id !== 'NRA_HERO_DEFEND') : ids;
+  }
+  static ability(abilityId: string, version?: string) {
+    if (version !== undefined) this.assertAbilityForVersion(version, abilityId);
+    return resolveNecromanceAbility(abilityId, version);
   }
   static openingShell(version: string, encounterId: string) {
     for (let entry = regionEditionForVersion(version); entry; entry = regionEditionForVersion(entry.parent)) {

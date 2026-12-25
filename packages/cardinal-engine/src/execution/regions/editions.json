@@ -1809,6 +1809,124 @@
       },
       "openingIntroPrologue": true,
       "collapsedRoadGatePassThrough": true
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "demonFormInterrupt": {
+        "enabled": true,
+        "turnOrderMode": "BORROW_NEXT_HERO_TURN",
+        "windowTriggers": [
+          "READY_BEFORE_AUTO",
+          "OMEN_BEFORE_RESOLVE"
+        ]
+      },
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.69.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.73.0",
+        "equipment": "NB-EQUIPMENT-1.62.0"
+      },
+      "demonFormJobSkills": {
+        "provisionalTag": "P0_PROVISIONAL_JOB_SKILL",
+        "sharedOmenDelayCap": 1,
+        "skills": [
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_GREATSWORD",
+            "jobId": "BREAKER_KNIGHT",
+            "name": "冥裂の大剣",
+            "description": "物理の一撃で予兆ゲージを大きく削る。本人がブレイクを成立させた時のみ、次の味方攻撃1回の追撃を強化（予兆ごと一度）。",
+            "shortDescription": "敵単体・大削り＋本人ブレイクで次攻撃強化",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "breakBonusBps": 2500,
+            "followUpBonusBps": 3500,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_DECREE",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥軍の号令",
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を大きく強化する（即時追加行動なし・重ね掛け不可・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃強化（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 18000,
+            "attackBonusBps": 4000,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_SOUL_BOLT",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥魂魔弾",
+            "description": "死霊がいない状況でも使える魔攻技。術攻撃をもとに敵一体へ闇の魔弾を放つ。",
+            "shortDescription": "敵単体・魔攻ダメージ（死霊なし可）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 17000,
+            "breakBonusBps": 1000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_ECLIPSE_WEDGE",
+            "jobId": "WEDGE",
+            "name": "時蝕の楔",
+            "description": "予兆中の敵の予定時刻を規定量だけ遅らせ、ブレイクゲージを削る。予兆ごとの遅延上限を共有し、連続遅延は不可。",
+            "shortDescription": "敵単体・予兆遅延（予兆ごと1回）＋削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 16000,
+            "delayCounts": 16,
+            "breakBonusBps": 2000,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_AEGIS_WARD",
+            "jobId": "HEALER",
+            "name": "冥護の結界",
+            "description": "指定した味方のHPを回復し、次の一撃に限定した護りを付与する（重ね掛け不可・効果期限あり）。",
+            "shortDescription": "味方単体・HP回復＋次の一撃限定護り",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 7500,
+            "healBps": 2200,
+            "oneHitWard": true,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          }
+        ]
+      }
     }
   ]
 }

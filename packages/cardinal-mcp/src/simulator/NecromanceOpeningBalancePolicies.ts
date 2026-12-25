@@ -1,11 +1,32 @@
-import { executionTuning, hasNecromanceBattleRedesignStage1, hasNecromanceBossBreak, NecromanceExecutionRules as R, NecromanceRules as F } from '@necromance/cardinal-engine';
-import { formActionUnavailable, abilityUnavailable, actorStats18, hasEquipmentStats, resolveNecromanceHitDamage } from '@necromance/core-runtime';
+import {
+  executionTuning,
+  hasNecromanceBattleRedesignStage1,
+  hasNecromanceBossBreak,
+  necromanceDemonFormJobSkillsForVersion,
+  necromanceFormTuningForVersion,
+  NecromanceExecutionRules as R,
+  NecromanceRules as F,
+} from '@necromance/cardinal-engine';
+import {
+  activeFormActivationWindow,
+  canActivateForm,
+  formActionUnavailable,
+  hasFormInterruptRuntime,
+  abilityUnavailable,
+  actorStats18,
+  hasEquipmentStats,
+  resolveNecromanceHitDamage,
+} from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 
 export const openingBalancePolicies = ['spam', 'skill', 'reactive'] as const;
 export const extendedCombatPolicies = [...openingBalancePolicies, 'mixed', 'guard'] as const;
 export type OpeningBalancePolicy = typeof openingBalancePolicies[number];
 export type CombatPolicy = typeof extendedCombatPolicies[number];
+export type DemonFormPolicyMode = 'auto' | 'pass' | 'common-only' | 'wedge-spam';
+export interface OpeningBalancePolicyOptions {
+  readonly demonFormMode?: DemonFormPolicyMode;
+}
 
 // DisplayBattle shows the enemy's HP, species name and location/depth. The
 // species ID backs that name. Published encounter rules give the same defense
@@ -42,8 +63,13 @@ function basicAttackEstimate(s: NecromanceSave, evaluateCritical: boolean, candi
     : Math.min(minimum, applyEnemyGuard(resolveNecromanceHitDamage(power, defense, firstNoncritical, critical)));
 }
 
-export function openingBalancePolicy(policy: CombatPolicy, candidate?: OpeningBalanceCandidate) {
+export function openingBalancePolicy(
+  policy: CombatPolicy,
+  candidate?: OpeningBalanceCandidate,
+  options?: OpeningBalancePolicyOptions,
+) {
   let respondedTo: string | undefined;
+  const demonFormMode: DemonFormPolicyMode = options?.demonFormMode ?? 'auto';
   return (s: NecromanceSave): Operation => {
     const battle = s.combat!;
     const control = battle.control!;
@@ -51,10 +77,136 @@ export function openingBalancePolicy(policy: CombatPolicy, candidate?: OpeningBa
     const enemy = battle.participants.find(p => p.role === 'ENEMY' && s.inventory.resourcesByOwner[p.id].hp > 0)!;
     const attack = 'NRA_HERO_ATTACK';
     const act = (abilityId: string, targetId = enemy.id): Operation => ({ kind: 'ACT', abilityId, targetId });
+    const actForm = (abilityId: string, targetId = enemy.id, mode: 'NONE' | 'ACTIVATE' | 'DISMISS' = 'NONE'): Operation =>
+      ({ kind: 'ACT_FORM', mode, abilityId, targetId, directive: null, policyChanges: {}, strikeBinding: 'KEEP' });
     const legal = (abilityId: string, targetId = enemy.id) => !abilityUnavailable(s, hero.id, abilityId, targetId, true, false, candidate);
+    const isJobFormEnabled = Boolean(s.progression.jobs && s.progression.formLearning?.sourceResultId === 'STANDARD_JOB_FORM');
+    const interruptRuntime = hasFormInterruptRuntime(s);
+    const intent = control.enemyIntent;
+    const unbrokenIntent = Boolean(intent && !intent.broken && intent.resolveAt >= battle.count);
+    const aliveAllies = battle.participants.filter(
+      p => (p.role === 'PROTAGONIST' || p.role === 'UNDEAD') && (s.inventory.resourcesByOwner[p.id]?.hp ?? 0) > 0,
+    );
+    const aliveUndead = aliveAllies.filter(p => p.role === 'UNDEAD');
+    const heroRes = s.inventory.resourcesByOwner[hero.id];
+    const shouldActivateInterruptForm = (trigger: 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE' | 'HERO_TURN') => {
+      if (!isJobFormEnabled || policy === 'spam' || demonFormMode === 'pass') return false;
+      const jobId = s.progression.jobs!.current;
+      const tuning = necromanceFormTuningForVersion(s.rules.rulesetVersion);
+      const useCommonOnly = demonFormMode === 'common-only';
+      const minSkillSp = useCommonOnly
+        ? F.ability('NRA_DEMON_STRIKE').spCost
+        : (jobId === 'SOUL_MARSHAL' && aliveUndead.length > 0 ? 18 : 20);
+      if (heroRes.sp < tuning.activationSp + minSkillSp) return false;
+      if (useCommonOnly || jobId === 'BREAKER_KNIGHT' || jobId === 'SOUL_MARSHAL') return true;
+      if (jobId === 'WEDGE') {
+        if (trigger === 'OMEN_BEFORE_RESOLVE') return true;
+        if (!unbrokenIntent || !intent) return false;
+        const catalog = necromanceDemonFormJobSkillsForVersion(s.rules.rulesetVersion);
+        const omenId = intent.omenId ?? '';
+        const usedDelays = omenId ? (control.form?.omenDelayCounts?.[omenId] ?? 0) : 0;
+        return demonFormMode === 'wedge-spam' || (usedDelays < catalog.sharedOmenDelayCap && battle.count >= control.interruptImmuneUntil);
+      }
+      if (jobId === 'HEALER') {
+        if (trigger === 'OMEN_BEFORE_RESOLVE' || unbrokenIntent || policy === 'guard') return true;
+        if (heroRes.hp * 100 <= hero.stats.maxHp * 85) return true;
+        return aliveUndead.some(u => (s.inventory.resourcesByOwner[u.id]?.hp ?? 0) * 100 <= u.stats.maxHp * 75);
+      }
+      return true;
+    };
+
+    if (battle.phase === 'FORM_WINDOW') {
+      const win = activeFormActivationWindow(s)!;
+      if (canActivateForm(s, win.windowId) && shouldActivateInterruptForm(win.trigger)) {
+        return { kind: 'FORM_ACTIVATE', windowId: win.windowId };
+      }
+      return { kind: 'FORM_PASS', windowId: win.windowId };
+    }
+
     if (policy === 'spam') return act(attack);
 
-    const intent = control.enemyIntent;
+    if (interruptRuntime && isJobFormEnabled) {
+      const form = control.form?.state;
+      if (form?.kind === 'READY') {
+        const ownWin = activeFormActivationWindow(s);
+        if (ownWin && canActivateForm(s, ownWin.windowId) && shouldActivateInterruptForm(ownWin.trigger)) {
+          return { kind: 'FORM_ACTIVATE', windowId: ownWin.windowId };
+        }
+      }
+      if (form?.kind === 'ACTIVE') {
+        const jobId = s.progression.jobs!.current;
+        if (demonFormMode === 'common-only') {
+          if (policy === 'guard') {
+            const targetId = unbrokenIntent && intent && (s.inventory.resourcesByOwner[intent.targetId]?.hp ?? 0) > 0
+              ? intent.targetId
+              : hero.id;
+            if (!abilityUnavailable(s, hero.id, 'NRA_DEMON_GUARD', targetId, true, true, candidate)) {
+              return actForm('NRA_DEMON_GUARD', targetId, 'NONE');
+            }
+          } else if (!abilityUnavailable(s, hero.id, 'NRA_DEMON_STRIKE', enemy.id, true, true, candidate)) {
+            return actForm('NRA_DEMON_STRIKE', enemy.id, 'NONE');
+          }
+        } else if (jobId === 'BREAKER_KNIGHT') {
+          if (!abilityUnavailable(s, hero.id, 'NRA_DEMON_JOB_RIFT_GREATSWORD', enemy.id, true, true, candidate)) {
+            return actForm('NRA_DEMON_JOB_RIFT_GREATSWORD', enemy.id, 'NONE');
+          }
+        } else if (jobId === 'SOUL_MARSHAL') {
+          const decreedIds = new Set(
+            control.effects.filter(e => e.sourceAbilityId === 'NRA_DEMON_JOB_NETHER_DECREE').map(e => e.targetId),
+          );
+          const atkOf = (p: typeof aliveUndead[number]) => p.stats18?.patk ?? p.stats.atk;
+          const maxUndeadAtk = aliveUndead.reduce((m, u) => Math.max(m, atkOf(u)), 0);
+          const unbuffedAttackers = aliveUndead
+            .filter(u => !decreedIds.has(u.id) && atkOf(u) * 100 >= maxUndeadAtk * 85)
+            .sort((a, z) => atkOf(z) - atkOf(a) || a.nextAt - z.nextAt || a.tieKey - z.tieKey);
+          if (unbuffedAttackers.length > 0 && !abilityUnavailable(s, hero.id, 'NRA_DEMON_JOB_NETHER_DECREE', unbuffedAttackers[0].id, true, true, candidate)) {
+            return actForm('NRA_DEMON_JOB_NETHER_DECREE', unbuffedAttackers[0].id, 'NONE');
+          }
+          if (!abilityUnavailable(s, hero.id, 'NRA_DEMON_JOB_SOUL_BOLT', enemy.id, true, true, candidate)) {
+            return actForm('NRA_DEMON_JOB_SOUL_BOLT', enemy.id, 'NONE');
+          }
+          const anyUnbuffed = aliveUndead
+            .filter(u => !decreedIds.has(u.id))
+            .sort((a, z) => atkOf(z) - atkOf(a) || a.nextAt - z.nextAt || a.tieKey - z.tieKey)[0];
+          if (anyUnbuffed && !abilityUnavailable(s, hero.id, 'NRA_DEMON_JOB_NETHER_DECREE', anyUnbuffed.id, true, true, candidate)) {
+            return actForm('NRA_DEMON_JOB_NETHER_DECREE', anyUnbuffed.id, 'NONE');
+          }
+        } else if (jobId === 'WEDGE') {
+          if (unbrokenIntent && intent && !abilityUnavailable(s, hero.id, 'NRA_DEMON_JOB_ECLIPSE_WEDGE', enemy.id, true, true, candidate)) {
+            const catalog = necromanceDemonFormJobSkillsForVersion(s.rules.rulesetVersion);
+            const omenId = intent.omenId ?? '';
+            const usedDelays = omenId ? (control.form?.omenDelayCounts?.[omenId] ?? 0) : 0;
+            const canDelay = usedDelays < catalog.sharedOmenDelayCap && battle.count >= control.interruptImmuneUntil;
+            if (demonFormMode === 'wedge-spam' || canDelay) {
+              return actForm('NRA_DEMON_JOB_ECLIPSE_WEDGE', enemy.id, 'NONE');
+            }
+          }
+        } else if (jobId === 'HEALER') {
+          const hasAegisWard = (targetId: string) =>
+            control.effects.some(e => e.sourceAbilityId === 'NRA_DEMON_JOB_AEGIS_WARD' && e.targetId === targetId);
+          let wardTarget: string | null = null;
+          if (unbrokenIntent && intent && (s.inventory.resourcesByOwner[intent.targetId]?.hp ?? 0) > 0 && !hasAegisWard(intent.targetId)) {
+            wardTarget = intent.targetId;
+          } else if (heroRes.hp * 100 < hero.stats.maxHp * 85 && !hasAegisWard(hero.id)) {
+            wardTarget = hero.id;
+          } else {
+            const wounded = aliveAllies
+              .filter(p => (s.inventory.resourcesByOwner[p.id]?.hp ?? 0) * 100 < p.stats.maxHp * 85 && !hasAegisWard(p.id))
+              .sort((a, z) => {
+                const ar = (s.inventory.resourcesByOwner[a.id].hp * z.stats.maxHp);
+                const zr = (s.inventory.resourcesByOwner[z.id].hp * a.stats.maxHp);
+                return ar - zr || a.tieKey - z.tieKey;
+              })[0];
+            if (wounded) wardTarget = wounded.id;
+            else if (policy === 'guard' && !hasAegisWard(hero.id)) wardTarget = hero.id;
+          }
+          if (wardTarget && !abilityUnavailable(s, hero.id, 'NRA_DEMON_JOB_AEGIS_WARD', wardTarget, true, true, candidate)) {
+            return actForm('NRA_DEMON_JOB_AEGIS_WARD', wardTarget, 'NONE');
+          }
+        }
+      }
+    }
+
     const stage1 = hasNecromanceBattleRedesignStage1(s.rules.rulesetVersion);
     const bossBreak = hasNecromanceBossBreak(s.rules.rulesetVersion);
     const loadout = s.progression.training?.loadout;
@@ -68,6 +220,18 @@ export function openingBalancePolicy(policy: CombatPolicy, candidate?: OpeningBa
     // and keeps guard up on the protagonist even outside telegraphs, spending SP on offense
     // only while guarded with sufficient SP reserved for the next guard.
     if (policy === 'guard') {
+      if (!interruptRuntime && isJobFormEnabled && demonFormMode !== 'pass') {
+        const form = control.form?.state;
+        if (form?.kind === 'READY' || form?.kind === 'ACTIVE') {
+          const mode = form.kind === 'READY' ? 'ACTIVATE' : 'NONE';
+          const targetId = unbrokenIntent && intent && (s.inventory.resourcesByOwner[intent.targetId]?.hp ?? 0) > 0
+            ? intent.targetId
+            : hero.id;
+          if (!hasActiveGuard(targetId) && !formActionUnavailable(s, mode, 'NRA_DEMON_GUARD') && !abilityUnavailable(s, hero.id, 'NRA_DEMON_GUARD', targetId, true, true, candidate)) {
+            return actForm('NRA_DEMON_GUARD', targetId, mode);
+          }
+        }
+      }
       if (intent && !intent.broken && intent.resolveAt >= battle.count) {
         if (!hasActiveGuard(intent.targetId) && legal(bestGuard, intent.targetId)) {
           return act(bestGuard, intent.targetId);
@@ -137,17 +301,17 @@ export function openingBalancePolicy(policy: CombatPolicy, candidate?: OpeningBa
       }
     }
     // Only explicit job measurements prepare and use the form. Keep reactive responses first.
-    if (s.progression.jobs && s.progression.formLearning?.sourceResultId === 'STANDARD_JOB_FORM') {
+    if (isJobFormEnabled && demonFormMode !== 'pass') {
       const form = control.form?.state;
       if (form?.kind === 'PREPARING' && form.heroActionId && !form.necromancyActionId) {
         const bind = equipped.find(id => id && F.ability(id).preparationSource === 'NECROMANCY' && F.ability(id).effect === 'BIND');
         if (bind && legal(bind)) return act(bind);
       }
-      if (form?.kind === 'READY' || form?.kind === 'ACTIVE') {
+      if (!interruptRuntime && (form?.kind === 'READY' || form?.kind === 'ACTIVE')) {
         const mode = form.kind === 'READY' ? 'ACTIVATE' : 'NONE';
         const abilityId = 'NRA_DEMON_STRIKE';
         if (!formActionUnavailable(s, mode, abilityId) && !abilityUnavailable(s, hero.id, abilityId, enemy.id, true, true, candidate)) {
-          return { kind: 'ACT_FORM', mode, abilityId, targetId: enemy.id, directive: null, policyChanges: {}, strikeBinding: 'KEEP' };
+          return actForm(abilityId, enemy.id, mode);
         }
       }
     }

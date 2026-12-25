@@ -71,7 +71,7 @@ export class IndexedDbNecromanceAdapter implements NecromanceSaveAdapter {
 }
 /** Publishes a candidate and its outbox only after the CAS transaction completes. */
 function isDetachedTrial(purpose?: NewNecromanceGame['purpose']) {
-  return purpose === 'TRIAL' || purpose === 'JOB_PILOT' || purpose === 'JOB_PROGRESSION_TRIAL';
+  return purpose === 'TRIAL' || purpose === 'JOB_PILOT' || purpose === 'JOB_PROGRESSION_TRIAL' || purpose === 'DEMON_FORM_TRIAL';
 }
 export class NecromanceSaveStore {
   private record?: StoredNecromance;

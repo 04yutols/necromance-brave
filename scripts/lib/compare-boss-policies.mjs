@@ -264,6 +264,19 @@ function findDefinitionBossSpec(encounterId) {
           regionId: entry.region.regionId,
           region: entry.region,
           area,
+          tileId: area.bossTileId,
+          depthBoss: false,
+        };
+      }
+      if (area.depthBoss?.encounterId === encounterId) {
+        return {
+          encounterId,
+          areaId,
+          regionId: entry.region.regionId,
+          region: entry.region,
+          area,
+          tileId: area.depthBoss.tileId,
+          depthBoss: true,
         };
       }
     }
@@ -300,22 +313,24 @@ export function buildDirectStandardBossStart(encounterId, supplyRulesetVersion, 
 
   // Position the save on the ante-chamber tile right before the boss tile so
   // the real OPENING_BOARD_STEP command invokes startOpeningEncounter.
-  const preBossTile = area.tiles.find(tile => tile.next.includes(area.bossTileId));
+  const preBossTile = area.tiles.find(tile => tile.next.includes(spec.tileId))
+    ?? (spec.depthBoss ? area.tiles.find(tile => tile.id === area.bossTileId) : undefined);
   if (!preBossTile) {
-    throw new Error(`Could not locate predecessor tile for boss ${area.bossTileId} in ${spec.areaId}`);
+    throw new Error(`Could not locate predecessor tile for boss ${spec.tileId} in ${spec.areaId}`);
   }
   const allClues = [...new Set([
     ...Object.keys(area.clueLabels ?? {}),
-    ...area.tiles.map(t => t.clue ?? t.clueId).filter(Boolean),
+    ...area.tiles.map(t => t.clue ?? t.clueId ?? t.grantsClue).filter(Boolean),
   ])];
   const allKeys = [...new Set([
     ...Object.keys(area.keyLabels ?? {}),
-    ...area.tiles.map(t => t.key ?? t.keyId).filter(Boolean),
+    ...area.tiles.map(t => t.key ?? t.keyId ?? t.grantsKey).filter(Boolean),
   ])];
 
   const requiredFacts = [...new Set([
     area.requiresFact,
     ...(area.boss?.requires ?? []),
+    ...(area.depthBoss?.requires ?? []),
     'NBO_FIRST_LOOP_RETURNED',
   ].filter(Boolean))];
   const heroId = normalized.identity.protagonistId;
@@ -358,7 +373,7 @@ export function buildDirectStandardBossStart(encounterId, supplyRulesetVersion, 
       path: [preBossTile.id],
       visited: { setValues: [preBossTile.id] },
       arrival: preBossTile.id,
-      cleared: false,
+      cleared: Boolean(spec.depthBoss),
       returnedAfterClear: false,
       clearedResultId: undefined,
       clues: { setValues: allClues },
@@ -374,7 +389,7 @@ export function buildDirectStandardBossStart(encounterId, supplyRulesetVersion, 
     actionSeq: seq,
     commandId: `DIRECT_BOSS_STEP_${seed}_${seq}`,
     expectedRevision: normalized.revision,
-    operation: { kind: 'OPENING_BOARD_STEP', tileId: area.bossTileId },
+    operation: { kind: 'OPENING_BOARD_STEP', tileId: spec.tileId },
   }).save;
 
   if (!entered.combat || entered.story?.encounters[entered.combat.encounterId]?.definitionId !== encounterId) {

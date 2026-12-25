@@ -895,8 +895,11 @@ async function commit(operation?: Operation) {
         playback.cues.every(cue => ['hit', 'guard', 'support', 'ineffective'].includes(cue.kind));
       if (!toggledPause) automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
       play = !toggledPause && playback.cues.length > 0 && !routineUndead;
-      if (operation.kind === 'OPENING_ENCOUNTER' || !wasFighting && battleActive() || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) {
+      if (operation.kind === 'OPENING_ENCOUNTER' || !wasFighting && battleActive() || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT') || operation.kind === 'FORM_PASS') {
         battleChoices = {};
+        battleControlOpener = '';
+      } else if (operation.kind === 'FORM_ACTIVATE') {
+        battleChoices = playback.willPlayMajor ? {} : { battlePanel: 'skills' };
         battleControlOpener = '';
       }
       const report = results.read(save);
@@ -1127,6 +1130,10 @@ async function commit(operation?: Operation) {
     samples.push(sample);
     const restored = () => {
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
+      if (operation?.kind === 'FORM_ACTIVATE' && battleActive() && save?.combat?.control?.form?.state.kind === 'ACTIVE') {
+        battleChoices = { battlePanel: 'skills' };
+        refreshBattleControls('.nc-battle-sheet h2', true);
+      }
       scheduleAutomaticTurn();
     };
     const finishedBattlePresentation = play && finishingHit;

@@ -254,10 +254,11 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const enemyFrenzyStage = actor.role === 'ENEMY' && battle.phase !== 'SETTLED' ? (control?.bossFrenzy?.stage ?? 0) : 0;
       const hasBleedStatus = Boolean(control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
-        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${esc(adopted.key)}"` : ''}
+        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${esc(adopted.key)}"${adopted.key.startsWith('job-') ? ' data-job-portrait="true"' : ''}` : ''}
         data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-tell-broken="${enemyTellBroken}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}"${hasBleedStatus ? ' data-status-bleed="true"' : ''}${enemyFrenzyStage > 0 ? ` data-boss-frenzy-stage="${enemyFrenzyStage}"` : ''}>
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">
+          ${adopted?.key.startsWith('job-') ? `<defs><filter id="nb-job-keyout" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  18 18 18 0 -0.45"/></filter></defs>` : ''}
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
           <ellipse cx="35" cy="62" rx="15" ry="2.2" class="art-shadow-core"/>
           ${shape === 'demon' ? `<g class="art-demon-flame" aria-hidden="true">
@@ -267,7 +268,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
           ${actor.role === 'ENEMY' ? `<g class="art-enemy-aura" aria-hidden="true">
             <path class="art-dread-wave" d="M9 58Q5 32 24 16Q35 6 48 12Q64 20 65 58"/>
           </g>` : ''}
-          <g class="art-unit-shape">${adopted ? (actor.role === 'UNDEAD' ? `<g transform="translate(72 0) scale(-1 1)"><image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/></g>` : `<image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/>`) : shapes[shape]}</g>
+          <g class="art-unit-shape">${adopted ? (actor.role === 'UNDEAD' ? `<g transform="translate(72 0) scale(-1 1)"><image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/></g>` : `<image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"${adopted.key.startsWith('job-') ? ' filter="url(#nb-job-keyout)"' : ''}/>`) : shapes[shape]}</g>
           <g class="art-sigil">
             <circle cx="35" cy="39" r="26" class="art-sigil-outer"/>
             <ellipse cx="35" cy="39" rx="25" ry="23"/>

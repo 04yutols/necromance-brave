@@ -2,7 +2,7 @@ import { NECROMANCE_EXECUTION_REGISTRY } from '@necromance/cardinal-engine';
 import { JOB_PILOT_BREAK_THRESHOLD_BPS, JOB_PILOT_RESONANCE_BPS } from './NecromanceJobPilot.js';
 import { funeralPressureBps } from '@necromance/cardinal-engine';
 import { openingBalanceAbilityRules, openingBalanceBreakOverride, openingBalanceCandidateFor } from './NecromanceOpeningBalanceCandidate.js';
-import { hasFormRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle } from './NecromanceForm.js';
+import { hasFormRuntime, hasFormInterruptRuntime, formAllowsDemon, applyFormModifier, registerFormSource, acceptFormContribution, finishFormOpportunity, resetFormBattle, activeFormActivationWindow, formActivateUnavailable, maybeOpenFormInterruptWindow, applyFormActivate, applyFormPass } from './NecromanceForm.js';
 import { NecromanceContractError, NecromanceRules as F, NecromanceExecutionRules as R, executionTuning as T, necromanceCombatTuning as C,
   necromanceBattleRedesignStage1Rules as BR1, hasNecromanceBattleRedesignStage1,
   hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules,
@@ -14,6 +14,10 @@ import { NecromanceContractError, NecromanceRules as F, NecromanceExecutionRules
   necromanceBossFrenzyBreakThreshold, necromanceBossFrenzyBindDelay,
   breakWeakPointForVersion, hasNecromanceBreakWeakPoint, necromanceApplyBreakWeakPointDamage, openingBalanceForRegionEdition,
   necromanceEffectiveAbilityTarget,
+  resolveNecromanceAbility,
+  calculateNecromanceAbilityForVersion,
+  necromanceDemonFormJobSkillSpec,
+  necromanceDemonFormJobSkillsForVersion,
   hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules, hasNecromanceBattleRedesignStage2, necromanceTacticOption, necromanceTacticPreset, necromanceSkillRefreshRules, necromanceLearnedAbilitiesForLevel, necromanceEquippableAbilitiesForLevel, necromanceInterruptDelay, necromanceSkillSlotLimit, chooseNecromanceAutonomy, SeededPRNG, necromanceFormTuning as FT, necromanceFormTuningForVersion, necromanceAuditedCombatTuning as AC, campaignCommanderRules, NECROMANCE_REGIONAL_VERSION, isNecromanceWorldVersion, emptyStats18 } from '@necromance/cardinal-engine';
 import type { BossBreakFEdition, BossBreakTuning, BossGuardTuning, BreakWeakPointEdition } from '@necromance/cardinal-engine';
 import type { NecromanceSave, Command, Participant, Directive, CombatControl, Loadout, LegacyLoadout, FreeSlotLoadout, Operation, Battle } from './NecromanceState.js';
@@ -237,7 +241,7 @@ export function prepareTactics(s: NecromanceSave, loadout: Loadout, policies: Re
       R.assertAbilityForVersion(s.rules.rulesetVersion, id);
       if (!learned.includes(id)) fail('NOT_LEARNED');
       if (necromanceSkillRefreshRules.alwaysAvailable.includes(id)) fail('INELIGIBLE_LOADOUT');
-      const a = F.ability(id);
+      const a = resolveNecromanceAbility(id, s.rules.rulesetVersion);
       if (a.user !== 'PROTAGONIST' || a.requiredForm !== 'ANY') fail('INELIGIBLE_LOADOUT');
     }
     s.progression.training!.loadout = { skills: [...next.skills] };
@@ -248,7 +252,7 @@ export function prepareTactics(s: NecromanceSave, loadout: Loadout, policies: Re
   if (!Array.isArray(legacy.hero) || legacy.hero.length > 2) fail('INVALID_LOADOUT');
   const ids = [...legacy.hero, ...[legacy.necromancy, legacy.free].filter((id): id is string => id !== null)];
   if (new Set(ids).size !== ids.length) fail('DUPLICATE_LOADOUT');
-  for (const id of ids) { R.assertAbilityForVersion(s.rules.rulesetVersion, id); if (!learned.includes(id)) fail('NOT_LEARNED'); const a = F.ability(id);
+  for (const id of ids) { R.assertAbilityForVersion(s.rules.rulesetVersion, id); if (!learned.includes(id)) fail('NOT_LEARNED'); const a = resolveNecromanceAbility(id, s.rules.rulesetVersion);
     if (a.user !== 'PROTAGONIST' || a.requiredForm !== 'ANY' || a.requiredCore && a.requiredCore !== s.progression.core) fail('INELIGIBLE_LOADOUT'); }
   if (legacy.hero.some(id => F.ability(id).source !== 'HERO') || legacy.necromancy && F.ability(legacy.necromancy).source !== 'NECROMANCY' || legacy.free && !['WEAPON', 'HERO', 'NECROMANCY', 'RESONANCE'].includes(F.ability(legacy.free).source)) fail('INVALID_SLOT_SOURCE');
   s.progression.training!.loadout = structuredClone(legacy);
@@ -333,17 +337,26 @@ export function abilityUnavailable(s: NecromanceSave, actorId: string, abilityId
   if (!p || !alive(s, actorId) || p.role === 'RESCUE' || p.role === 'ENEMY') return 'INELIGIBLE_USER';
   if (hasBattleRedesignStage1(s) && abilityId === 'NRA_HERO_DEFEND') return 'NOT_LEARNED';
   R.assertAbilityForVersion(s.rules.rulesetVersion, abilityId);
-  const a = { ...F.ability(abilityId), ...openingBalanceBreakOverride(abilityId, candidate) };
+  const resolvedAbility = resolveNecromanceAbility(abilityId, s.rules.rulesetVersion);
+  const a = { ...resolvedAbility, ...openingBalanceBreakOverride(abilityId, candidate) };
+  const jobSkillSpec = necromanceDemonFormJobSkillSpec(s.rules.rulesetVersion, abilityId);
   if (p.role === 'PROTAGONIST') {
     if (a.user !== 'PROTAGONIST') return 'INELIGIBLE_USER';
-    const tr = s.progression.training!;
-    const stage2 = hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion);
-    const demon = a.source === 'DEMON_FORM' && hasFormRuntime(s) && s.progression.formLearning !== null;
-    if (!demon && !learnedHeroAbilities(s).includes(abilityId)) return 'NOT_LEARNED';
-    const basics = stage2 ? necromanceSkillRefreshRules.alwaysAvailable : ['NRA_HERO_ATTACK', ...(hasBattleRedesignStage1(s) ? [] : ['NRA_HERO_DEFEND'])];
-    if (!demon && !basics.includes(abilityId) && !equippedHeroAbilities(tr.loadout).includes(abilityId)) return 'NOT_EQUIPPED';
-    if (!stage2 && a.requiredCore && a.requiredCore !== s.progression.core) return 'WRONG_CORE';
-    if (a.requiredForm === 'ACTIVE' && !formOverride && !formAllowsDemon(s, 'NONE')) return 'FORM_REQUIRED';
+    if (jobSkillSpec) {
+      if (!hasFormInterruptRuntime(s)) return 'CAPABILITY_UNAVAILABLE';
+      if (s.progression.formLearning === null) return 'NOT_LEARNED';
+      if (!s.progression.jobs || s.progression.jobs.current !== jobSkillSpec.jobId) return 'WRONG_JOB';
+      if (!formOverride && !formAllowsDemon(s, 'NONE')) return 'FORM_REQUIRED';
+    } else {
+      const tr = s.progression.training!;
+      const stage2 = hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion);
+      const demon = a.source === 'DEMON_FORM' && hasFormRuntime(s) && s.progression.formLearning !== null;
+      if (!demon && !learnedHeroAbilities(s).includes(abilityId)) return 'NOT_LEARNED';
+      const basics = stage2 ? necromanceSkillRefreshRules.alwaysAvailable : ['NRA_HERO_ATTACK', ...(hasBattleRedesignStage1(s) ? [] : ['NRA_HERO_DEFEND'])];
+      if (!demon && !basics.includes(abilityId) && !equippedHeroAbilities(tr.loadout).includes(abilityId)) return 'NOT_EQUIPPED';
+      if (!stage2 && a.requiredCore && a.requiredCore !== s.progression.core) return 'WRONG_CORE';
+      if (a.requiredForm === 'ACTIVE' && !formOverride && !formAllowsDemon(s, 'NONE')) return 'FORM_REQUIRED';
+    }
   } else {
     const u = s.actors.undeadById[actorId]; if (!u || !['NRA_UNDEAD_ATTACK', 'NRA_UNDEAD_GUARD', F.species(u.origin.speciesId).abilityId].includes(abilityId)) return 'SPECIES_ABILITY_REQUIRED';
   }
@@ -453,11 +466,20 @@ export function resolveTacticalInput(s: NecromanceSave, c: Command, abilityId: s
   }
   executeFriendly(s, c, b.participants.find(p => p.id === hero)!, abilityId, targetId, 'PLAYER', null, strikeBinding);
 }
+export function resolveFormActivate(s: NecromanceSave, c: Command, windowId: string) {
+  applyFormActivate(s, c, windowId);
+}
+export function resolveFormPass(s: NecromanceSave, c: Command, windowId: string) {
+  applyFormPass(s, c, windowId);
+  selectTacticalNext(s, c);
+}
 export function advanceTactical(s: NecromanceSave, c: Command) {
   const b = s.combat!, ctrl = b.control!;
+  if (b.phase === 'FORM_WINDOW') fail('FORM_WINDOW_PENDING');
   if (b.phase !== 'AUTO_PENDING' || !b.activeId) fail('NOT_AUTOMATIC_TURN');
   const actor = b.participants.find(p => p.id === b.activeId)!;
   if (ctrl.skipActorId === actor.id) {
+    ctrl.skipActorId = null;
     if (ctrl.pendingDirective?.actorId === actor.id) expireDirective(s, c, 'OPPORTUNITY_SKIPPED');
     emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, abilityId: 'SKIP', opportunitySeq: actor.opportunitySeq, effective: false });
     ctrl.effects = ctrl.effects.filter(e => !(e.consumable && e.targetId === actor.id));
@@ -495,32 +517,167 @@ function expireDirective(s: NecromanceSave, c: Command, reason: string) {
 function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abilityId: string, targetId: string, reason: string, fallbackReason: string | null, strikeBinding = 'KEEP', advanceTurn = true) {
   const b = s.combat!, ctrl = b.control!, target = b.participants.find(p => p.id === targetId)!;
   const u = s.actors.undeadById[actor.id];
+  const jobSkillSpec = necromanceDemonFormJobSkillSpec(s.rules.rulesetVersion, abilityId);
   const rules = openingBalanceAbilityRules(abilityId, openingBalanceCandidateFor(s));
-  const a = rules.calculateAbility(abilityId, s.progression, s.inventory.weapon.depth,
-    u ? { speciesId: u.origin.speciesId, level: u.growth.level } : undefined);
+  const a = jobSkillSpec
+    ? calculateNecromanceAbilityForVersion(abilityId, s.progression, s.inventory.weapon.depth, s.rules.rulesetVersion)
+    : rules.calculateAbility(abilityId, s.progression, s.inventory.weapon.depth,
+        u ? { speciesId: u.origin.speciesId, level: u.growth.level } : undefined);
   registerFormSource(s, c, actor, abilityId);
   const oneUseSupport = ctrl.effects.find(e => e.kind === 'SUPPORT' && e.consumable && e.targetId === actor.id);
   const speciesAction = u && abilityId === F.species(u.origin.speciesId).abilityId;
   const supportBonus = speciesAction ? oneUseSupport?.power ?? 0 : 0;
   const resource = s.inventory.resourcesByOwner[actor.id]; resource.sp -= a.spCost; ctrl.metrics.spSpent += a.spCost;
-  const isMagic = ['NRA_RESONANCE', 'NRA_BIND', 'NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD', 'NRA_DISRUPT', 'NRA_DEMON_SUPPORT', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER'].includes(abilityId);
+  const isMagic = jobSkillSpec
+    ? jobSkillSpec.damageKind === 'MAGIC'
+    : ['NRA_RESONANCE', 'NRA_BIND', 'NRA_DOMINION', 'NRA_BINDING', 'NRA_WARD', 'NRA_DISRUPT', 'NRA_DEMON_SUPPORT', 'NRA_COUNTER_ORDER', 'NRA_TRIUMPH_ORDER'].includes(abilityId);
   const equipActive = hasEquipmentStats(s) && Boolean(actor.stats18);
   // A break weak-point window lasts for strictly the next ally action (consumed whether the ally attacks or guards/supports).
   const pendingWeakPoint = ctrl.breakWeakPoint ?? null;
   if (pendingWeakPoint) ctrl.breakWeakPoint = null;
-  let effective = false, damage = 0, weakPointTriggeredBps = 0;
+  let effective = false, damage = 0, weakPointTriggeredBps = 0, healed = 0, delayApplied = 0, delayCapped = false, riftFollowUpGranted = false, followUpTriggeredBps = 0, decreeTriggeredBps = 0;
   if (a.effect === 'DAMAGE') {
-    const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
+    const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && !e.consumable && !e.consumeOnAttack && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
+    const decreeEffect = u ? ctrl.effects.find(e => e.kind === 'SUPPORT' && e.consumeOnAttack && e.attackBonusBps && e.targetId === actor.id) : undefined;
+    const followUpEffect = (actor.role === 'PROTAGONIST' || actor.role === 'UNDEAD') && ctrl.demonJobFollowUp && ctrl.demonJobFollowUp.targetId === targetId
+      ? ctrl.demonJobFollowUp : null;
     const released = strikeBinding === 'RELEASE';
     if (released) ctrl.binding = null;
     const basePower = equipActive
       ? Math.floor((isMagic ? actor.stats18!.matk : actor.stats18!.patk) * a.potencyBps / 10000)
       : a.rawPower;
+    let attackPower = Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000);
+    if (decreeEffect?.attackBonusBps) {
+      attackPower = Math.floor(attackPower * (10000 + decreeEffect.attackBonusBps) / 10000);
+    }
+    if (followUpEffect) {
+      attackPower = Math.floor(attackPower * (10000 + followUpEffect.bonusBps) / 10000);
+    }
     const damageKind: 'PHYSICAL' | 'MAGIC' = isMagic ? 'MAGIC' : 'PHYSICAL';
     const weakPointBonusBps = pendingWeakPoint && pendingWeakPoint.targetId === targetId ? pendingWeakPoint.damageBonusBps : 0;
-    damage = hit(s, c, actor, target, Math.floor((basePower + support + supportBonus) * (released ? FT.releasedStrikePowerBps : 10000) / 10000), released, damageKind, abilityId, weakPointBonusBps);
+    const wasEnemyIntentBroken = Boolean(target.role === 'ENEMY' && ctrl.enemyIntent?.broken);
+    const preHitOmenId = target.role === 'ENEMY' && ctrl.enemyIntent
+      ? (ctrl.enemyIntent.omenId ?? stableId('omen_fallback', b.encounterId, ctrl.enemyIntent.resolveAt))
+      : null;
+    damage = hit(s, c, actor, target, attackPower, released, damageKind, abilityId, weakPointBonusBps);
     if (weakPointBonusBps > 0 && damage > 0) weakPointTriggeredBps = weakPointBonusBps;
+    if (damage > 0) {
+      if (decreeEffect?.attackBonusBps) {
+        decreeTriggeredBps = decreeEffect.attackBonusBps;
+        ctrl.effects = ctrl.effects.filter(e => e.id !== decreeEffect.id);
+      }
+      if (followUpEffect) {
+        followUpTriggeredBps = followUpEffect.bonusBps;
+        ctrl.demonJobFollowUp = null;
+      }
+    }
+    if (
+      jobSkillSpec?.abilityId === 'NRA_DEMON_JOB_RIFT_GREATSWORD' &&
+      jobSkillSpec.followUpBonusBps &&
+      actor.role === 'PROTAGONIST' &&
+      target.role === 'ENEMY' &&
+      !wasEnemyIntentBroken &&
+      ctrl.enemyIntent?.broken &&
+      preHitOmenId
+    ) {
+      const consumedFollowUps = (ctrl.form!.consumedFollowUpOmenIds ??= []);
+      if (!consumedFollowUps.includes(preHitOmenId)) {
+        consumedFollowUps.push(preHitOmenId);
+        ctrl.demonJobFollowUp = {
+          id: stableId('demon_followup', c.commandId),
+          targetId: target.id,
+          ownerId: actor.id,
+          omenId: preHitOmenId,
+          bonusBps: jobSkillSpec.followUpBonusBps,
+          expiresAtOpportunity: actor.opportunitySeq + Math.max(1, jobSkillSpec.durationOpportunities),
+          sourceActionId: c.commandId,
+          sourceAbilityId: abilityId,
+        };
+        riftFollowUpGranted = true;
+      }
+    }
     effective = damage > 0;
+  } else if (jobSkillSpec?.abilityId === 'NRA_DEMON_JOB_NETHER_DECREE') {
+    // Non-stacking next-attack enhancement for one deployed undead; never grants an immediate extra turn.
+    ctrl.effects = ctrl.effects.filter(e => !(e.sourceAbilityId === abilityId && e.targetId === targetId));
+    ctrl.effects.push({
+      id: stableId('effect', c.commandId, actor.id, targetId),
+      kind: 'SUPPORT',
+      targetId,
+      ownerId: actor.id,
+      sourceActionId: c.commandId,
+      sourceAbilityId: abilityId,
+      power: 0,
+      attackBonusBps: jobSkillSpec.attackBonusBps ?? 4000,
+      consumeOnAttack: true,
+      expiresAtOpportunity: actor.opportunitySeq + Math.max(1, jobSkillSpec.durationOpportunities),
+      scope: 'SKILL_DEADLINE',
+    });
+    effective = true;
+  } else if (jobSkillSpec?.abilityId === 'NRA_DEMON_JOB_AEGIS_WARD') {
+    const breakCfg = hasBossBreak(s) ? bossBreakConfig(s, b) : undefined;
+    const guardScale = hasBossBreak(s)
+      ? (breakCfg?.guardPowerScale ?? necromanceBossBreakRules.guardPowerScale)
+      : (hasAuditedCombat(s) ? AC.guardPowerScale : C.guardPowerScale);
+    const power = equipActive
+      ? Math.floor(Math.floor(actor.stats18!.mdef * a.potencyBps / 10000) * guardScale * actor.stats18!.guardBps / 10000)
+      : a.rawPower * guardScale;
+    const targetRes = s.inventory.resourcesByOwner[targetId];
+    const healAmount = jobSkillSpec.healBps
+      ? Math.max(1, Math.floor(target.stats.maxHp * jobSkillSpec.healBps / 10000))
+      : 0;
+    healed = Math.min(target.stats.maxHp - targetRes.hp, healAmount);
+    if (healed > 0) targetRes.hp += healed;
+    // Non-stacking one-hit ward with finite deadline.
+    ctrl.effects = ctrl.effects.filter(e => !(e.sourceAbilityId === abilityId && e.targetId === targetId));
+    const existingGuard = ctrl.effects.find(e => e.kind === 'GUARD' && e.targetId === targetId);
+    let wardApplied = false;
+    if (!existingGuard || existingGuard.power <= power) {
+      if (existingGuard) ctrl.effects = ctrl.effects.filter(e => e.id !== existingGuard.id);
+      ctrl.effects.push({
+        id: stableId('effect', c.commandId, actor.id, targetId),
+        kind: 'GUARD',
+        targetId,
+        ownerId: actor.id,
+        sourceActionId: c.commandId,
+        sourceAbilityId: abilityId,
+        power,
+        expiresAtOpportunity: actor.opportunitySeq + Math.max(1, jobSkillSpec.durationOpportunities),
+        scope: 'SKILL_DEADLINE',
+        remainingPool: power,
+        oneHit: jobSkillSpec.oneHitWard === true,
+      });
+      wardApplied = true;
+    }
+    effective = healed > 0 || wardApplied;
+  } else if (jobSkillSpec?.abilityId === 'NRA_DEMON_JOB_ECLIPSE_WEDGE') {
+    const catalog = necromanceDemonFormJobSkillsForVersion(s.rules.rulesetVersion);
+    const sharedCap = Math.min(jobSkillSpec.maxDelaysPerOmen ?? catalog.sharedOmenDelayCap, catalog.sharedOmenDelayCap);
+    const intent = ctrl.enemyIntent;
+    if (target.role === 'ENEMY' && intent && !intent.broken) {
+      const omenId = intent.omenId ?? stableId('omen_fallback', b.encounterId, intent.resolveAt);
+      const delayMap = (ctrl.form!.omenDelayCounts ??= {});
+      const usedDelays = delayMap[omenId] ?? 0;
+      if (usedDelays < sharedCap && b.count >= ctrl.interruptImmuneUntil) {
+        const baseDelay = jobSkillSpec.delayCounts ?? 0;
+        const delay = necromanceBossFrenzyBindDelay(baseDelay, activeBossFrenzyStage(s, b));
+        if (delay > 0) {
+          target.nextAt += delay;
+          intent.resolveAt = target.nextAt;
+          delayMap[omenId] = usedDelays + 1;
+          ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+          delayApplied = delay;
+          effective = true;
+        }
+      } else if (usedDelays >= sharedCap) {
+        delayCapped = true;
+      }
+      if (intent.breakThreshold !== undefined && (jobSkillSpec.breakBonusBps ?? 0) > 0) {
+        const gaugeAdvance = Math.max(1, Math.floor(intent.breakThreshold * jobSkillSpec.breakBonusBps! / 10000));
+        advanceBossBreakGauge(s, c, actor, target, abilityId, gaugeAdvance);
+        effective = true;
+      }
+    }
   } else if (a.effect === 'GUARD' || a.effect === 'SUPPORT') {
     const kind = a.effect;
     const breakCfg = hasBossBreak(s) ? bossBreakConfig(s, b) : undefined;
@@ -554,7 +711,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
         resources.sp = Math.min(ally.stats.maxSp, resources.sp + advance);
         effective = true;
       }
-      const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === recipient);
+      const existing = ctrl.effects.find(e => e.kind === kind && e.targetId === recipient && !e.consumeOnAttack);
       if (!existing || existing.power < power) {
         if (existing) ctrl.effects = ctrl.effects.filter(e => e.id !== existing.id);
         const duration = a.duration.unit === 'ACTOR_OPPORTUNITY' ? a.duration.opportunities : 1;
@@ -577,10 +734,23 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       : baseDelay;
     if (breakCfg) {
       if (ctrl.enemyIntent !== null) {
-        const nextAt = target.nextAt + delay;
-        target.nextAt = nextAt;
-        ctrl.enemyIntent.resolveAt = nextAt;
-        ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+        const sharedCap = hasFormInterruptRuntime(s) ? necromanceDemonFormJobSkillsForVersion(s.rules.rulesetVersion).sharedOmenDelayCap : 0;
+        const omenId = hasFormInterruptRuntime(s) && ctrl.form && !ctrl.enemyIntent.broken
+          ? (ctrl.enemyIntent.omenId ?? stableId('omen_fallback', b.encounterId, ctrl.enemyIntent.resolveAt))
+          : null;
+        const delayMap = omenId && ctrl.form ? (ctrl.form.omenDelayCounts ??= {}) : null;
+        const usedDelays = omenId && delayMap ? (delayMap[omenId] ?? 0) : 0;
+        const allowDelay = !omenId || sharedCap <= 0 || usedDelays < sharedCap;
+        if (allowDelay) {
+          const nextAt = target.nextAt + delay;
+          target.nextAt = nextAt;
+          ctrl.enemyIntent.resolveAt = nextAt;
+          if (omenId && delayMap) delayMap[omenId] = usedDelays + 1;
+          ctrl.interruptImmuneUntil = b.count + C.interruptImmunityCounts;
+          delayApplied = delay;
+        } else {
+          delayCapped = true;
+        }
         if (hasFormRuntime(s) && a.effect === 'BIND') ctrl.binding = { effectId: stableId('binding', c.commandId), targetId, ownerId: actor.id, expiresAtCount: b.count + FT.bindingCounts };
         if (!ctrl.enemyIntent.broken && ctrl.enemyIntent.breakThreshold !== undefined) {
           const gaugeAdvance = necromanceBindBreakGaugeAdvance(
@@ -643,7 +813,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     const spRecovery = equipActive ? actor.stats18!.spRegen : T.basicSpRecovery;
     resource.sp = Math.min(actor.stats.maxSp, resource.sp + spRecovery);
   }
-  emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective, ...(weakPointTriggeredBps > 0 ? { weakPointTriggered: true, weakPointBonusBps: weakPointTriggeredBps } : {}) });
+  emit(s, c, 'ACTION_RESOLVED', { actorId: actor.id, targetId, abilityId, opportunitySeq: actor.opportunitySeq, reason, fallbackReason, spCost: a.spCost, damage, effective, ...(weakPointTriggeredBps > 0 ? { weakPointTriggered: true, weakPointBonusBps: weakPointTriggeredBps } : {}), ...(healed > 0 ? { healed } : {}), ...(delayApplied > 0 ? { delayApplied } : {}), ...(delayCapped ? { delayCapped: true } : {}), ...(riftFollowUpGranted ? { riftFollowUpGranted: true, followUpBonusBps: jobSkillSpec!.followUpBonusBps } : {}), ...(followUpTriggeredBps > 0 ? { followUpTriggeredBps } : {}), ...(decreeTriggeredBps > 0 ? { decreeTriggeredBps } : {}) });
   endOpportunity(s, c, actor, a.nextWait, false, advanceTurn);
 }
 /** Resolve a physical or magical hit after ability and resistance modifiers. */
@@ -703,16 +873,24 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   if (guard) {
     const prevented = afterWeakPoint - damage; ctrl.metrics.prevented += prevented;
     if (prevented > 0) acceptFormContribution(s, c, guard.sourceActionId);
-    if (guard.remainingPool !== undefined) { guard.remainingPool -= prevented; if (guard.remainingPool <= 0) ctrl.effects = ctrl.effects.filter(e => e.id !== guard.id); }
+    if (guard.oneHit) {
+      ctrl.effects = ctrl.effects.filter(e => e.id !== guard.id);
+    } else if (guard.remainingPool !== undefined) {
+      guard.remainingPool -= prevented;
+      if (guard.remainingPool <= 0) ctrl.effects = ctrl.effects.filter(e => e.id !== guard.id);
+    }
   }
-  const support = ctrl.effects.find(e => e.kind === 'SUPPORT' && !e.consumable && e.targetId === actor.id);
+  const support = ctrl.effects.find(e => e.kind === 'SUPPORT' && !e.consumable && !e.consumeOnAttack && e.targetId === actor.id);
   if (support) acceptFormContribution(s, c, support.sourceActionId);
   resource.hp -= actual;
   if (hasBattleRedesignStage1(s) && target.role === 'ENEMY' && ctrl.enemyIntent && actual > 0) {
     if (bossBreakConfig(s, b) && ctrl.enemyIntent.breakThreshold !== undefined) {
       if (resource.hp > 0 && !ctrl.enemyIntent.broken) {
+        const jobSkillSpec = actor.role === 'PROTAGONIST' && abilityId
+          ? necromanceDemonFormJobSkillSpec(s.rules.rulesetVersion, abilityId) : undefined;
         const strikeBonusBps = actor.role === 'PROTAGONIST' && abilityId === 'NRA_DEMON_STRIKE'
-          ? necromanceFormTuningForVersion(s.rules.rulesetVersion).strikeBreakBonusBps : 0;
+          ? necromanceFormTuningForVersion(s.rules.rulesetVersion).strikeBreakBonusBps
+          : (jobSkillSpec?.breakBonusBps ?? 0);
         const strikeBonus = strikeBonusBps > 0
           ? Math.floor(ctrl.enemyIntent.breakThreshold * strikeBonusBps / 10000) : 0;
         const resonance = s.progression.jobPilot?.current === 'BREAKER_KNIGHT'
@@ -821,6 +999,7 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
         kind,
         targetId: target.id,
         resolveAt,
+        ...(hasFormInterruptRuntime(s) ? { omenId: stableId('omen', b.encounterId, c.commandId) } : {}),
         ...(breakThreshold !== undefined ? { breakGauge: 0, breakThreshold, broken: false } : {}),
       };
       actor.nextAt = resolveAt;
@@ -898,7 +1077,16 @@ function endOpportunity(s: NecromanceSave, c: Command, actor: Participant, wait:
   const effectiveWait = actor.role === 'ENEMY'
     ? necromanceBossFrenzyEnemyWait(baseWait, activeBossFrenzyStage(s, s.combat!), T.minimumWait)
     : baseWait;
-  actor.nextAt = s.combat!.count + effectiveWait; s.combat!.actionCount++;
+  const pendingInterrupt = actor.role === 'PROTAGONIST' ? s.combat!.control!.form?.pendingInterrupt : null;
+  if (pendingInterrupt) {
+    // Provisional P0 borrowed-turn formula: recompute nextAt from max(count, originalHeroNextAt) + wait.
+    const baseCount = Math.max(s.combat!.count, pendingInterrupt.originalHeroNextAt);
+    actor.nextAt = baseCount + effectiveWait;
+    s.combat!.control!.form!.pendingInterrupt = null;
+  } else {
+    actor.nextAt = s.combat!.count + effectiveWait;
+  }
+  s.combat!.actionCount++;
   if (s.combat!.control!.form && checkEnd(s, c)) return;
   finishFormOpportunity(s, c, actor, skipped); if (advanceTurn) selectTacticalNext(s, c);
 }
@@ -918,6 +1106,7 @@ function checkEnd(s: NecromanceSave, c: Command) {
 export function selectTacticalNext(s: NecromanceSave, c: Command) {
   const b = s.combat!, ctrl = b.control!; if (checkEnd(s, c)) return;
   const next = b.participants.filter(p => p.role !== 'RESCUE' && alive(s, p.id)).sort((a, z) => a.nextAt - z.nextAt || a.tieKey - z.tieKey)[0];
+  if (maybeOpenFormInterruptWindow(s, c, next)) return;
   b.count = next.nextAt; if (ctrl.binding && ctrl.binding.expiresAtCount <= b.count) ctrl.binding = null;
   if (ctrl.enemyGuard?.active && ctrl.enemyGuard.active.expiresAtCount <= b.count) {
     const expired = ctrl.enemyGuard.active;
@@ -933,6 +1122,9 @@ export function selectTacticalNext(s: NecromanceSave, c: Command) {
   }
   next.opportunitySeq++; ctrl.skipActorId = null;
   ctrl.effects = ctrl.effects.filter(e => e.ownerId !== next.id || e.expiresAtOpportunity > next.opportunitySeq);
+  if (ctrl.demonJobFollowUp && ctrl.demonJobFollowUp.ownerId === next.id && ctrl.demonJobFollowUp.expiresAtOpportunity <= next.opportunitySeq) {
+    ctrl.demonJobFollowUp = null;
+  }
   for (const e of ctrl.statuses.filter(e => e.ownerId === next.id).sort((a, z) => a.id.localeCompare(z.id))) {
     if (e.kind === 'STUN' && (e.targetId === next.id || hasAuditedCombat(s))) { if (e.targetId === next.id) ctrl.skipActorId = next.id; }
     else { const target = b.participants.find(p => p.id === e.targetId)!; const r = s.inventory.resourcesByOwner[target.id]; r.hp = Math.max(0, r.hp - e.power); if (r.hp === 0 && target.role === 'UNDEAD') { s.actors.undeadById[target.id].dispersedExpeditionId = s.expedition.id; ctrl.metrics.dispersed++; if (hasFormRuntime(s)) ctrl.effects = ctrl.effects.filter(e => e.targetId !== target.id && e.ownerId !== target.id); if (ctrl.pendingDirective?.actorId === target.id) expireDirective(s, c, 'DISPERSED'); } }
@@ -979,9 +1171,14 @@ export function previewNecromanceTacticalAction(save: NecromanceSave, action: Ne
   const before = necromanceIntentBreakRemaining(originalIntent);
   const after = necromanceIntentBreakRemaining(nextIntent);
   const interrupted = Boolean(originalIntent && !originalIntent.broken && (nextIntent?.broken || !nextIntent));
-  const effect = F.ability(action.abilityId).effect;
+  const resolvedActionEvent = copy.events.outbox.slice(save.events.outbox.length).find(e => e.kind === 'ACTION_RESOLVED' && e.payload.actorId === heroId);
+  const effect = resolveNecromanceAbility(action.abilityId, save.rules.rulesetVersion).effect;
   const immune = Boolean(originalIntent && !originalIntent.broken && (effect === 'BIND' || effect === 'INTERRUPT') &&
     battle.count < battle.control.interruptImmuneUntil);
+  const delayedCounts = typeof resolvedActionEvent?.payload.delayApplied === 'number' ? resolvedActionEvent.payload.delayApplied : 0;
+  const delayCapped = resolvedActionEvent?.payload.delayCapped === true;
+  const healed = typeof resolvedActionEvent?.payload.healed === 'number' ? resolvedActionEvent.payload.healed : 0;
+  const riftFollowUpGranted = resolvedActionEvent?.payload.riftFollowUpGranted === true;
   const outcome = nextBattle.outcome;
   let omenGuard: 'COVERS' | 'EXPIRES' | 'OTHER_TARGET' | 'NO_EFFECT' | undefined;
   if (effect === 'GUARD' && nextIntent && !nextIntent.broken && !outcome) {
@@ -1003,6 +1200,10 @@ export function previewNecromanceTacticalAction(save: NecromanceSave, action: Ne
     breakRemoved: before !== undefined && after !== undefined ? before - after : undefined,
     weakPointOpen: Boolean(nextBattle.control!.breakWeakPoint),
     spAfter: copy.inventory.resourcesByOwner[heroId].sp,
+    ...(delayedCounts > 0 ? { delayedCounts } : {}),
+    ...(delayCapped ? { delayCapped: true } : {}),
+    ...(healed > 0 ? { healed } : {}),
+    ...(riftFollowUpGranted ? { riftFollowUpGranted: true } : {}),
   };
 }
 
@@ -1012,12 +1213,48 @@ export interface CombatTimelineEntry {
   readonly nextAt: number;
   readonly active: boolean;
   readonly previewed: boolean;
+  readonly interrupted?: boolean;
+}
+/** Forecast FORM_ACTIVATE on an isolated state without mutating live combat or RNG. */
+export function previewNecromanceFormActivation(save: NecromanceSave, windowId?: string) {
+  const win = activeFormActivationWindow(save);
+  const effectiveWindowId = windowId ?? win?.windowId;
+  if (!win || !effectiveWindowId || formActivateUnavailable(save, effectiveWindowId) !== null) return undefined;
+  const copy = structuredClone(save);
+  const heroId = copy.identity.protagonistId;
+  const originalHeroNextAt = copy.combat!.participants.find(p => p.id === heroId)!.nextAt;
+  const tuning = necromanceFormTuningForVersion(copy.rules.rulesetVersion);
+  const command: Command = {
+    producerId: 'form_preview',
+    actionSeq: 1,
+    commandId: `form_preview_${save.revision}`,
+    expectedRevision: save.revision,
+    operation: { kind: 'FORM_ACTIVATE', windowId: effectiveWindowId },
+  };
+  try {
+    applyFormActivate(copy, command, effectiveWindowId);
+  } catch (error) {
+    if (error instanceof NecromanceContractError) return undefined;
+    throw error;
+  }
+  const activeState = copy.combat!.control!.form!.state;
+  return {
+    windowId: effectiveWindowId,
+    trigger: win.trigger,
+    interrupted: win.isInterrupt,
+    activationSp: tuning.activationSp,
+    spAfter: copy.inventory.resourcesByOwner[heroId].sp,
+    remainingOpportunities: activeState.kind === 'ACTIVE' ? activeState.remainingOpportunities : 0,
+    originalHeroNextAt,
+    order: previewNecromanceCombatOrder(copy),
+  };
 }
 /** Compute display-only turn order without mutating combat state; optionally previews protagonist's nextAt for abilityId. */
 export function previewNecromanceCombatOrder(save: NecromanceSave, abilityId?: string): CombatTimelineEntry[] {
   const battle = save.combat;
   if (!battle || battle.phase === 'SETTLED') return [];
   const alive = battle.participants.filter(actor => actor.role !== 'RESCUE' && (save.inventory.resourcesByOwner[actor.id]?.hp ?? 0) > 0);
+  const pendingInterrupt = battle.control?.form?.pendingInterrupt ?? null;
   const canPreview = Boolean(abilityId) && battle.phase === 'WAITING_INPUT' && !save.world?.manualPause;
   let previewNextAt: number | null = null;
   if (canPreview && abilityId) {
@@ -1026,10 +1263,13 @@ export function previewNecromanceCombatOrder(save: NecromanceSave, abilityId?: s
       try {
         // The preview has no chosen target or form operation yet.
         const available = !hasBattleRedesignStage1(save) || alive.some(target =>
-          abilityUnavailable(save, protagonist.id, abilityId, target.id, false, true) === null);
+          abilityUnavailable(save, protagonist.id, abilityId, target.id, false, !hasFormInterruptRuntime(save)) === null);
         if (available) {
-          const wait = R.wait(F.ability(abilityId).nextWait, protagonist.stats.agi);
-          previewNextAt = battle.count + wait;
+          const wait = R.wait(resolveNecromanceAbility(abilityId, save.rules.rulesetVersion).nextWait, protagonist.stats.agi);
+          const baseCount = pendingInterrupt
+            ? Math.max(battle.count, pendingInterrupt.originalHeroNextAt)
+            : battle.count;
+          previewNextAt = baseCount + wait;
         }
       } catch {
         previewNextAt = null;
@@ -1037,13 +1277,31 @@ export function previewNecromanceCombatOrder(save: NecromanceSave, abilityId?: s
     }
   }
   const isPreview = previewNextAt !== null;
+  if (pendingInterrupt && !isPreview && battle.phase === 'WAITING_INPUT') {
+    const protagonist = alive.find(actor => actor.role === 'PROTAGONIST');
+    const others = alive
+      .filter(actor => actor.role !== 'PROTAGONIST')
+      .map(actor => ({
+        id: actor.id,
+        role: actor.role,
+        tieKey: actor.tieKey,
+        nextAt: actor.nextAt,
+        active: false,
+        previewed: false,
+      }))
+      .sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey)
+      .map(({ id, role, nextAt, active, previewed }) => ({ id, role, nextAt, active, previewed }));
+    return protagonist
+      ? [{ id: protagonist.id, role: protagonist.role, nextAt: battle.count, active: true, previewed: false, interrupted: true }, ...others]
+      : others;
+  }
   return alive
     .map(actor => ({
       id: actor.id,
       role: actor.role,
       tieKey: actor.tieKey,
       nextAt: isPreview && actor.role === 'PROTAGONIST' ? previewNextAt! : actor.nextAt,
-      active: !isPreview && actor.id === battle.activeId,
+      active: !isPreview && battle.phase !== 'FORM_WINDOW' && actor.id === battle.activeId,
       previewed: isPreview && actor.role === 'PROTAGONIST',
     }))
     .sort((a, b) => a.nextAt - b.nextAt || a.tieKey - b.tieKey)

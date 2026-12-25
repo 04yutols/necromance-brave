@@ -9,7 +9,7 @@ import { NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import type { OpeningSiteId } from '@necromance/cardinal-engine';
 import type { JobPilotId, JobPilotProgress } from './NecromanceJobPilot.js';
 import type { JobProgression, JobTrialEncounterId, NecromanceJobId } from './NecromanceJobProgression.js';
-export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' | 'JOB_PILOT' | 'JOB_PROGRESSION_TRIAL' }
+export interface NewNecromanceGame { worldId: string; seed: number; rulesetVersion: string; purpose?: 'AUDIT' | 'TRIAL' | 'JOB_PILOT' | 'JOB_PROGRESSION_TRIAL' | 'DEMON_FORM_TRIAL' }
 export interface Command { producerId: string; actionSeq: number; commandId: string; expectedRevision: number; operation: Operation }
 export type Operation =
   | { kind: 'JOB_CHANGE'; jobId: NecromanceJobId }
@@ -63,6 +63,8 @@ export type Operation =
   | { kind: 'TACTICAL_ENCOUNTER'; speciesId: string; rank: 'NORMAL' | 'ELITE'; objective: 'DEFEAT' | 'RESCUE'; hazard: 'NONE' | 'POISON' | 'STUN'; enemyInitiative: boolean }
   | { kind: 'ACT_TACTICAL'; abilityId: string; targetId: string; directive: Directive | 'CANCEL' | null; policyChanges: Record<string, NecromancePolicy> }
   | { kind: 'ACT_FORM'; abilityId: string; targetId: string; mode: 'NONE' | 'ACTIVATE' | 'DISMISS'; strikeBinding: 'KEEP' | 'RELEASE'; directive: Directive | 'CANCEL' | null; policyChanges: Record<string, NecromancePolicy> }
+  | { kind: 'FORM_ACTIVATE'; windowId: string }
+  | { kind: 'FORM_PASS'; windowId: string }
   | { kind: 'AUDIT_BATTLE_PROFILE'; profileId: string }
   | { kind: 'AUDIT_FORM_LEARNING'; scenarioId: 'COOPERATION_LEARNED' }
   | { kind: 'RETREAT' }
@@ -84,7 +86,7 @@ export interface Resource { hp: number; sp: number }
 export interface Participant { id: string; role: 'PROTAGONIST' | 'UNDEAD' | 'ENEMY' | 'RESCUE'; tieKey: number; nextAt: number; opportunitySeq: number; stats: NecromanceStats; stats18?: NecromanceStats18; guardUntilSeq: number; guardPower: number }
 export interface Battle {
   encounterId: string; definition: ReturnType<typeof NecromanceExecutionRules.encounter>; depth: number; count: number;
-  participants: Participant[]; phase: 'WAITING_INPUT' | 'AUTO_PENDING' | 'SETTLED'; activeId: string | null;
+  participants: Participant[]; phase: 'WAITING_INPUT' | 'AUTO_PENDING' | 'FORM_WINDOW' | 'SETTLED'; activeId: string | null;
   storyActor?: { origin: { kind: 'PERSON' | 'TRANSFORMED_PERSON' | 'PERSONALITY_BOUND'; sourceId: string }; label: string; commanderIntervened?: boolean };
   jobTrialEncounter?: JobTrialEncounterId;
   control?: CombatControl;
@@ -164,15 +166,42 @@ export interface LegacyLoadout { hero: string[]; necromancy: string | null; free
 export interface FreeSlotLoadout { skills: string[] }
 export type Loadout = LegacyLoadout | FreeSlotLoadout;
 export interface Directive { actorId: string; abilityId: string; targetId: string }
-export interface CombatEffect { id: string; kind: 'GUARD' | 'SUPPORT'; targetId: string; ownerId: string; sourceActionId: string; sourceAbilityId: string; power: number; expiresAtOpportunity: number; scope: 'SKILL_DEADLINE' | 'FORM_BOUND'; consumable?: boolean; remainingPool?: number }
+export interface CombatEffect { id: string; kind: 'GUARD' | 'SUPPORT'; targetId: string; ownerId: string; sourceActionId: string; sourceAbilityId: string; power: number; expiresAtOpportunity: number; scope: 'SKILL_DEADLINE' | 'FORM_BOUND'; consumable?: boolean; remainingPool?: number; attackBonusBps?: number; consumeOnAttack?: boolean; oneHit?: boolean }
 export interface CombatStatus { id: string; kind: 'POISON' | 'STUN'; targetId: string; ownerId: string; remainingOpportunities: number; power: number }
+export type FormActivationWindowTrigger = 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE' | 'HERO_TURN';
+export interface FormInterruptWindow {
+  windowId: string;
+  trigger: 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE';
+  periodId: string;
+  omenId: string | null;
+  upcomingActorId: string;
+  upcomingAt: number;
+}
+export interface PendingFormInterrupt {
+  windowId: string;
+  trigger: 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE';
+  interruptedActorId: string;
+  originalHeroNextAt: number;
+}
 export interface CombatControl {
-  form?: { state: NecromanceFormState; periodSerial: number; lastDismissedCommandId: string | null; sources: Record<string, { source: 'HERO' | 'NECROMANCY'; periodId: string | null; actorId: string; opportunitySeq: number }> };
+  form?: {
+    state: NecromanceFormState;
+    periodSerial: number;
+    lastDismissedCommandId: string | null;
+    sources: Record<string, { source: 'HERO' | 'NECROMANCY'; periodId: string | null; actorId: string; opportunitySeq: number }>;
+    interruptWindow?: FormInterruptWindow | null;
+    pendingInterrupt?: PendingFormInterrupt | null;
+    consumedPeriodIds?: string[];
+    consumedOmenIds?: string[];
+    consumedFollowUpOmenIds?: string[];
+    omenDelayCounts?: Record<string, number>;
+  };
+  demonJobFollowUp?: { id: string; targetId: string; ownerId: string; omenId: string; bonusBps: number; expiresAtOpportunity: number; sourceActionId: string; sourceAbilityId: string } | null;
   binding?: { effectId: string; targetId: string; ownerId: string; expiresAtCount: number } | null;
   objective: 'DEFEAT' | 'RESCUE'; hazard: 'NONE' | 'POISON' | 'STUN';
   tacticBias?: NecromanceTacticBias;
   pendingDirective: (Directive & { sourceCommandId: string }) | null; policies: Record<string, NecromancePolicy>;
-  enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; hitCount?: number; weakened?: boolean; breakGauge?: number; breakThreshold?: number; broken?: boolean } | null;
+  enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; omenId?: string; hitCount?: number; weakened?: boolean; breakGauge?: number; breakThreshold?: number; broken?: boolean } | null;
   breakWeakPoint?: { targetId: string; damageBonusBps: number; sourceActorId: string; sourceCommandId: string } | null;
   intentCrushes?: number;
   enemyDecisionSeq?: number;

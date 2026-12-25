@@ -469,8 +469,8 @@ export function necromanceSkillBasisLabel(
     return bare.attack;
   }
   if (ability.effect === 'GUARD') {
-    return ability.id === 'NRA_WARD' ? equipped.magicGuard : equipped.physicalGuard;
+    return ability.id === 'NRA_WARD' || ability.id === 'NRA_DEMON_JOB_AEGIS_WARD' ? equipped.magicGuard : equipped.physicalGuard;
   }
   if (ability.effect === 'BIND' || ability.effect === 'SUPPORT' || ability.effect === 'INTERRUPT') return equipped.dexterity;
-  return ability.id === 'NRA_RESONANCE' ? equipped.magicAttack : equipped.physicalAttack;
+  return ability.id === 'NRA_RESONANCE' || ability.id === 'NRA_DEMON_JOB_SOUL_BOLT' ? equipped.magicAttack : equipped.physicalAttack;
 }

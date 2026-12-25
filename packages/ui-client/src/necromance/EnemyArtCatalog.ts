@@ -1,4 +1,15 @@
+import { hasNecromanceDemonFormInterrupt } from '@necromance/cardinal-engine';
 import { registeredBossArt } from './MapArtCatalog.js';
+
+const warriorFormUrl = new URL('./art/jobPilot/warrior-form.webp', import.meta.url).href;
+const breakerKnightNormalUrl = new URL('./art/jobPilot/breaker-knight-normal.webp', import.meta.url).href;
+const breakerKnightFormUrl = new URL('./art/jobPilot/breaker-knight-form.webp', import.meta.url).href;
+const soulMarshalNormalUrl = new URL('./art/jobPilot/soul-marshal-normal.webp', import.meta.url).href;
+const soulMarshalFormUrl = new URL('./art/jobPilot/soul-marshal-form.webp', import.meta.url).href;
+const wedgeNormalUrl = new URL('./art/jobPilot/wedge-normal.webp', import.meta.url).href;
+const wedgeFormUrl = new URL('./art/jobPilot/wedge-form.webp', import.meta.url).href;
+const healerNormalUrl = new URL('./art/jobPilot/healer-normal.webp', import.meta.url).href;
+const healerFormUrl = new URL('./art/jobPilot/healer-form.webp', import.meta.url).href;
 import { DEPTH4_BOSS_SPECIES_FALLBACKS } from './art/depth4PlaceholderCatalog.js';
 import type { NecromanceSave, Participant } from '@necromance/core-runtime';
 import {
@@ -79,7 +90,23 @@ export function adoptedArtByKey(key: AdoptedEnemyArtKey): AdoptedEnemyArtAsset {
   return adoptedEnemyArtData[key];
 }
 
+const JOB_NORMAL_ART: Partial<Record<string, string>> = {
+  BREAKER_KNIGHT: breakerKnightNormalUrl,
+  SOUL_MARSHAL: soulMarshalNormalUrl,
+  WEDGE: wedgeNormalUrl,
+  HEALER: healerNormalUrl,
+};
+
+const JOB_FORM_ART: Partial<Record<string, string>> = {
+  WARRIOR: warriorFormUrl,
+  BREAKER_KNIGHT: breakerKnightFormUrl,
+  SOUL_MARSHAL: soulMarshalFormUrl,
+  WEDGE: wedgeFormUrl,
+  HEALER: healerFormUrl,
+};
+
 export function adoptedArtFacePosition(key: string): string {
+  if (key.startsWith('job-')) return '50% 22%';
   return Object.hasOwn(FACE_POSITION_BY_KEY, key) ? FACE_POSITION_BY_KEY[key as AdoptedEnemyArtKey] : '50% 50%';
 }
 
@@ -118,6 +145,18 @@ export function resolveAdoptedArtForBattleActor(
   const battle = save.combat;
   if (!battle) return undefined;
   if (actor.role === 'PROTAGONIST') {
+    if (hasNecromanceDemonFormInterrupt(save.rules.rulesetVersion)) {
+      const jobId = save.progression.jobs?.current ?? 'WARRIOR';
+      const demonActive = battle.control?.form?.state.kind === 'ACTIVE';
+      if (demonActive) {
+        const url = JOB_FORM_ART[jobId] ?? warriorFormUrl;
+        return { key: `job-${jobId}-form` as AdoptedEnemyArtKey, url, width: 480, height: 480 };
+      }
+      const normalUrl = JOB_NORMAL_ART[jobId];
+      if (normalUrl) {
+        return { key: `job-${jobId}-normal` as AdoptedEnemyArtKey, url: normalUrl, width: 480, height: 480 };
+      }
+    }
     return resolveAdoptedArtForProtagonist();
   }
   if (actor.role === 'UNDEAD') {
