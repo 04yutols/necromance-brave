@@ -6,6 +6,8 @@ import {
   demonFormInterruptForVersion,
   demonFormJobSkillsForVersion,
   demonFormStage1ForVersion,
+  necromanceResolveWedgeSkillPower,
+  wedgeRedesignForVersion,
 } from './regions/editions.js';
 import type {
   DemonFormInterruptTurnOrderMode,
@@ -125,7 +127,13 @@ export function resolveNecromanceAbility(abilityId: string, version?: string): N
     ? necromanceDemonFormJobSkillSpec(version, abilityId)
     : necromanceDemonFormJobSkillSpecAny(abilityId);
   if (jobSpec) return necromanceDemonFormJobSkillToAbility(jobSpec);
-  return F.ability(abilityId);
+  const ability = F.ability(abilityId);
+  const wr = version !== undefined ? wedgeRedesignForVersion(version) : undefined;
+  if (wr && (ability.effect === 'BIND' || ability.effect === 'INTERRUPT')) {
+    const { delayPowerBps, gaugePowerBps } = necromanceResolveWedgeSkillPower(ability.id, ability.potencyBps, wr);
+    return { ...ability, delayPowerBps, gaugePowerBps };
+  }
+  return ability;
 }
 
 export function calculateNecromanceAbilityForVersion(

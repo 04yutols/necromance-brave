@@ -37,6 +37,7 @@ export function resetFormBattle(s: NecromanceSave) {
     form.consumedOmenIds = [];
     form.consumedFollowUpOmenIds = [];
     form.omenDelayCounts = {};
+    if ('aegisOmenCasts' in form) delete form.aegisOmenCasts;
     if ('demonJobFollowUp' in ctrl) ctrl.demonJobFollowUp = null;
   }
   ctrl.effects = ctrl.effects.filter(e => e.scope !== 'FORM_BOUND' && !e.sourceAbilityId.startsWith('NRA_DEMON_JOB_'));
@@ -73,7 +74,7 @@ export function applyFormModifier(s: NecromanceSave, c: Command, mode: string, a
     form.state = { kind: 'ACTIVE', activationResultId: stableId('activation', c.commandId), remainingOpportunities: tuning.opportunities };
   } else if (mode === 'DISMISS') {
     form.state = { kind: 'RECOVERING', remainingNormalActions: tuning.recoveryNormalActions }; form.lastDismissedCommandId = c.commandId;
-    s.combat!.control!.effects = s.combat!.control!.effects.filter(e => e.scope !== 'FORM_BOUND' && !e.sourceAbilityId.startsWith('NRA_DEMON_JOB_'));
+    s.combat!.control!.effects = s.combat!.control!.effects.filter(e => e.boundOmenId ? true : (e.scope !== 'FORM_BOUND' && !e.sourceAbilityId.startsWith('NRA_DEMON_JOB_')));
     if ('demonJobFollowUp' in s.combat!.control!) s.combat!.control!.demonJobFollowUp = null;
   }
   if (mode !== 'NONE') emit(s, c, 'FORM_CHANGED', { before, after: structuredClone(form.state), sourceCommandId: c.commandId });

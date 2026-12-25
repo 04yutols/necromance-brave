@@ -166,7 +166,7 @@ export interface LegacyLoadout { hero: string[]; necromancy: string | null; free
 export interface FreeSlotLoadout { skills: string[] }
 export type Loadout = LegacyLoadout | FreeSlotLoadout;
 export interface Directive { actorId: string; abilityId: string; targetId: string }
-export interface CombatEffect { id: string; kind: 'GUARD' | 'SUPPORT'; targetId: string; ownerId: string; sourceActionId: string; sourceAbilityId: string; power: number; expiresAtOpportunity: number; scope: 'SKILL_DEADLINE' | 'FORM_BOUND'; consumable?: boolean; remainingPool?: number; attackBonusBps?: number; consumeOnAttack?: boolean; oneHit?: boolean }
+export interface CombatEffect { id: string; kind: 'GUARD' | 'SUPPORT'; targetId: string; ownerId: string; sourceActionId: string; sourceAbilityId: string; power: number; expiresAtOpportunity: number; scope: 'SKILL_DEADLINE' | 'FORM_BOUND'; consumable?: boolean; remainingPool?: number; attackBonusBps?: number; consumeOnAttack?: boolean; oneHit?: boolean; boundOmenId?: string; omenReductionBps?: number }
 export interface CombatStatus { id: string; kind: 'POISON' | 'STUN'; targetId: string; ownerId: string; remainingOpportunities: number; power: number }
 export type FormActivationWindowTrigger = 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE' | 'HERO_TURN';
 export interface FormInterruptWindow {
@@ -195,13 +195,14 @@ export interface CombatControl {
     consumedOmenIds?: string[];
     consumedFollowUpOmenIds?: string[];
     omenDelayCounts?: Record<string, number>;
+    aegisOmenCasts?: Record<string, string[]>;
   };
   demonJobFollowUp?: { id: string; targetId: string; ownerId: string; omenId: string; bonusBps: number; expiresAtOpportunity: number; sourceActionId: string; sourceAbilityId: string } | null;
   binding?: { effectId: string; targetId: string; ownerId: string; expiresAtCount: number } | null;
   objective: 'DEFEAT' | 'RESCUE'; hazard: 'NONE' | 'POISON' | 'STUN';
   tacticBias?: NecromanceTacticBias;
   pendingDirective: (Directive & { sourceCommandId: string }) | null; policies: Record<string, NecromancePolicy>;
-  enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; omenId?: string; hitCount?: number; weakened?: boolean; breakGauge?: number; breakThreshold?: number; broken?: boolean } | null;
+  enemyIntent: { kind: 'HEAVY' | 'HEX'; targetId: string; resolveAt: number; omenId?: string; initialWindup?: number; initialResolveAt?: number; initialBreakThreshold?: number; disruptionUsed?: boolean; hitCount?: number; weakened?: boolean; breakGauge?: number; breakThreshold?: number; broken?: boolean } | null;
   breakWeakPoint?: { targetId: string; damageBonusBps: number; sourceActorId: string; sourceCommandId: string } | null;
   intentCrushes?: number;
   enemyDecisionSeq?: number;

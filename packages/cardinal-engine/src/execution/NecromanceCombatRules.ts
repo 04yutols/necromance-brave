@@ -1,5 +1,5 @@
-import { depthGrowthForVersion } from './regions/editions.js';
-import type { BossFrenzyConfig, BossFrenzyOverride, BossFrenzyStage } from './regions/editions.js';
+import { depthGrowthForVersion, necromanceDeriveWedgeSkillPower, necromanceResolveWedgeSkillPower } from './regions/editions.js';
+import type { BossFrenzyConfig, BossFrenzyOverride, BossFrenzyStage, WedgeRedesignEdition } from './regions/editions.js';
 import { executionTuning, hasFuneralProcession, hasNecromanceHeroSkillsLv10To13, hasNecromanceHeroSkillsLv17To20 } from './NecromanceExecutionRules.js';
 import { hasNecromanceBossBreak } from '../world/NecromanceWorldRules.js';
 /** Shared, versioned execution coefficients; no UI/MCP calculation copies. */
@@ -202,6 +202,203 @@ export function necromanceBossBreakBindDelay(
     Math.floor(interruptDex / Math.max(10, targetPoise) * 4),
   );
   return necromanceInterruptDelay(base, potencyBps) + dexBonus + supportBonus;
+}
+
+export type NecromanceOmenDisruptionBlockedReason =
+  | 'OMEN_ALREADY_BROKEN'
+  | 'OMEN_DISRUPTION_USED'
+  | 'INTERRUPT_IMMUNE'
+  | 'OMEN_REQUIRED'
+  | 'FRENZY_DELAY_BLOCKED'
+  | 'DISRUPTION_NO_EFFECT';
+
+export interface NecromanceOmenDisruptionInput {
+  readonly abilityId: string;
+  readonly effect: 'BIND' | 'INTERRUPT';
+  readonly potencyBps: number;
+  readonly delayPowerBps?: number;
+  readonly gaugePowerBps?: number;
+  readonly isEclipseWedge: boolean;
+  readonly count: number;
+  readonly interruptImmuneUntil: number;
+  readonly targetNextAt: number;
+  readonly interruptDex: number;
+  readonly actorDex: number;
+  readonly targetPoise: number;
+  readonly supportBonus: number;
+  readonly hasBossBreak: boolean;
+  readonly bindDelayBaseCounts?: number;
+  readonly bindGaugeRatioBps?: number;
+  readonly bindGaugeDexScaleBps?: number;
+  readonly firstEncounterSpecial?: boolean;
+  readonly frenzyStage?: BossFrenzyStage;
+  readonly intent: {
+    readonly omenId?: string;
+    readonly resolveAt: number;
+    readonly initialWindup?: number;
+    readonly initialBreakThreshold?: number;
+    readonly breakGauge?: number;
+    readonly breakThreshold?: number;
+    readonly broken?: boolean;
+    readonly disruptionUsed?: boolean;
+  } | null;
+  readonly usedOmenDisruptions: number;
+  readonly wedgeRedesign: WedgeRedesignEdition;
+}
+
+export interface NecromanceOmenDisruptionResult {
+  readonly allowed: boolean;
+  readonly blockedReason: NecromanceOmenDisruptionBlockedReason | null;
+  readonly delayCandidate: number;
+  readonly delayApplied: number;
+  readonly gaugeCandidate: number;
+  readonly gaugeApplied: number;
+  readonly consumesOmenDisruption: boolean;
+  readonly isNonOmenDelay: boolean;
+  readonly frenzyDelayBlocked: boolean;
+  readonly delayPowerBps: number;
+  readonly gaugePowerBps: number;
+}
+
+/**
+ * Single authoritative Rules/Runtime API for wedge/disruption delay and break-gauge math.
+ * Covers normal BIND/INTERRUPT (hero, undead, reserved directive) and Eclipse Wedge uniformly.
+ */
+export function evaluateNecromanceOmenDisruption(
+  input: NecromanceOmenDisruptionInput,
+): NecromanceOmenDisruptionResult {
+  const { wedgeRedesign, intent, count, interruptImmuneUntil, frenzyStage } = input;
+  const resolvedPower = input.isEclipseWedge
+    ? { delayPowerBps: input.potencyBps, gaugePowerBps: input.potencyBps }
+    : (input.delayPowerBps !== undefined && input.gaugePowerBps !== undefined)
+      ? { delayPowerBps: input.delayPowerBps, gaugePowerBps: input.gaugePowerBps }
+      : necromanceResolveWedgeSkillPower(input.abilityId, input.potencyBps, wedgeRedesign);
+  const frenzyDelayBlocked = Boolean(frenzyStage?.bindDelayScaleBps !== undefined && frenzyStage.bindDelayScaleBps <= 0);
+  const blocked = (reason: NecromanceOmenDisruptionBlockedReason): NecromanceOmenDisruptionResult => ({
+    allowed: false,
+    blockedReason: reason,
+    delayCandidate: 0,
+    delayApplied: 0,
+    gaugeCandidate: 0,
+    gaugeApplied: 0,
+    consumesOmenDisruption: false,
+    isNonOmenDelay: false,
+    frenzyDelayBlocked,
+    delayPowerBps: resolvedPower.delayPowerBps,
+    gaugePowerBps: resolvedPower.gaugePowerBps,
+  });
+
+  if (intent !== null) {
+    if (intent.broken) return blocked('OMEN_ALREADY_BROKEN');
+    if (intent.disruptionUsed || input.usedOmenDisruptions >= wedgeRedesign.sharedOmenDisruptionCap) {
+      return blocked('OMEN_DISRUPTION_USED');
+    }
+    if (count < interruptImmuneUntil) return blocked('INTERRUPT_IMMUNE');
+
+    const initialW = Math.max(0, intent.initialWindup ?? Math.max(0, intent.resolveAt - count));
+    const initialG = intent.initialBreakThreshold ?? intent.breakThreshold ?? 0;
+    const remainingGauge = intent.breakThreshold !== undefined
+      ? Math.max(0, intent.breakThreshold - (intent.breakGauge ?? 0))
+      : 0;
+
+    let delayCandidate: number;
+    let delayApplied: number;
+    let gaugeCandidate: number;
+    let gaugeApplied: number;
+
+    if (input.isEclipseWedge) {
+      const ew = wedgeRedesign.eclipseWedge;
+      delayCandidate = Math.max(0, necromanceBossFrenzyBindDelay(ew.maxDelayCounts, frenzyStage));
+      const windupCap = Math.floor(initialW * ew.maxDelayWindupRatioBps / 10000);
+      delayApplied = Math.max(0, Math.min(delayCandidate, windupCap, ew.maxDelayCounts));
+      gaugeCandidate = initialG > 0 ? Math.floor(initialG * ew.gaugeRatioBps / 10000) : 0;
+      gaugeApplied = Math.max(0, Math.min(gaugeCandidate, remainingGauge));
+    } else {
+      const nw = wedgeRedesign.normalWedge;
+      const rawDelay = necromanceBossBreakBindDelay(
+        resolvedPower.delayPowerBps,
+        input.interruptDex,
+        input.targetPoise,
+        input.supportBonus,
+        input.bindDelayBaseCounts,
+      );
+      delayCandidate = Math.max(0, necromanceBossFrenzyBindDelay(rawDelay, frenzyStage));
+      const windupCap = Math.floor(initialW * nw.maxDelayWindupRatioBps / 10000);
+      delayApplied = Math.max(0, Math.min(delayCandidate, windupCap, nw.maxDelayCounts));
+      if (input.hasBossBreak && initialG > 0 && remainingGauge > 0) {
+        gaugeCandidate = necromanceBindBreakGaugeAdvance(
+          initialG,
+          resolvedPower.gaugePowerBps,
+          input.bindGaugeRatioBps,
+          input.actorDex,
+          input.bindGaugeDexScaleBps,
+        );
+        if (input.firstEncounterSpecial) {
+          gaugeApplied = Math.max(0, Math.min(gaugeCandidate, remainingGauge));
+        } else {
+          const gaugeCap = Math.floor(initialG * nw.maxGaugeRatioBps / 10000);
+          gaugeApplied = Math.max(0, Math.min(gaugeCandidate, gaugeCap, remainingGauge));
+        }
+      } else {
+        gaugeCandidate = 0;
+        gaugeApplied = 0;
+      }
+    }
+
+    if (delayApplied <= 0 && gaugeApplied <= 0) {
+      return blocked(frenzyDelayBlocked ? 'FRENZY_DELAY_BLOCKED' : 'DISRUPTION_NO_EFFECT');
+    }
+
+    return {
+      allowed: true,
+      blockedReason: null,
+      delayCandidate,
+      delayApplied,
+      gaugeCandidate,
+      gaugeApplied,
+      consumesOmenDisruption: true,
+      isNonOmenDelay: false,
+      frenzyDelayBlocked,
+      delayPowerBps: resolvedPower.delayPowerBps,
+      gaugePowerBps: resolvedPower.gaugePowerBps,
+    };
+  }
+
+  // Non-omen case (intent === null):
+  // Eclipse Wedge and pure INTERRUPT require an active omen.
+  if (input.isEclipseWedge || input.effect === 'INTERRUPT') {
+    return blocked('OMEN_REQUIRED');
+  }
+  if (count < interruptImmuneUntil) return blocked('INTERRUPT_IMMUNE');
+
+  const nw = wedgeRedesign.normalWedge;
+  const rawDelay = necromanceBossBreakBindDelay(
+    resolvedPower.delayPowerBps,
+    input.interruptDex,
+    input.targetPoise,
+    input.supportBonus,
+    input.bindDelayBaseCounts,
+  );
+  const delayCandidate = Math.max(0, necromanceBossFrenzyBindDelay(rawDelay, frenzyStage));
+  const boundedDelay = Math.max(0, Math.min(delayCandidate, nw.maxDelayCounts));
+  const nextAt = Math.max(input.targetNextAt, count + boundedDelay);
+  const actualShift = Math.max(0, nextAt - input.targetNextAt);
+  if (actualShift <= 0) {
+    return blocked(frenzyDelayBlocked ? 'FRENZY_DELAY_BLOCKED' : 'DISRUPTION_NO_EFFECT');
+  }
+  return {
+    allowed: true,
+    blockedReason: null,
+    delayCandidate,
+    delayApplied: actualShift,
+    gaugeCandidate: 0,
+    gaugeApplied: 0,
+    consumesOmenDisruption: false,
+    isNonOmenDelay: true,
+    frenzyDelayBlocked,
+    delayPowerBps: resolvedPower.delayPowerBps,
+    gaugePowerBps: resolvedPower.gaugePowerBps,
+  };
 }
 export function necromanceBreakGaugeStage(current: number, threshold: number): NecromanceBreakGaugeStage {
   if (threshold <= 0 || current >= threshold) return 'BROKEN';

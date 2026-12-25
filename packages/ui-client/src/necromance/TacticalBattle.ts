@@ -43,6 +43,13 @@ const reasons: Record<string, string> = {
   WRONG_JOB: '現在の職業では使えない', FORM_WINDOW_UNAVAILABLE: '割込窓が開いていない',
   INSUFFICIENT_ACTIVATION_SP: '起動SPが不足', USE_FORM_ACTIVATE: '魔神化ボタンから起動',
   NO_EFFECTIVE_POLICY_ACTION: '方針に合う有効な行動がない',
+  OMEN_DISRUPTION_USED: 'この予兆は妨害済み',
+  INTERRUPT_IMMUNE: '耐性中',
+  OMEN_ALREADY_BROKEN: '予兆は破壊済み',
+  OMEN_REQUIRED: '予兆中のみ使用可',
+  FRENZY_DELAY_BLOCKED: '狂暴化で遅延不可',
+  DISRUPTION_NO_EFFECT: '妨害効果なし',
+  OMEN_AEGIS_ALREADY_CAST: 'この予兆の同対象には詠唱済み',
 };
 
 type Option = readonly [string, string];
@@ -312,25 +319,32 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const statuses = ctrl.statuses.filter(status => status.targetId === statusId).map(status =>
     (status.kind === 'POISON' ? '毒' : '行動阻害') + ' 残り ' + status.remainingOpportunities + ' 機会');
   const effects = ctrl.effects.filter(effect => effect.targetId === statusId).map(effect =>
-    (effect.kind === 'GUARD' ? '防護' : '支援') + ' ' + (effect.remainingPool ?? effect.power) +
-    ' / ' + name(effect.ownerId) + 'の機会 ' + effect.expiresAtOpportunity + ' で終了');
+    effect.boundOmenId && effect.omenReductionBps
+      ? `冥護の結界（この予兆の大技 ${Math.round(effect.omenReductionBps / 100)}% 軽減・1回・汎用護りと非加算）`
+      : effect.sourceAbilityId === 'NRA_DEMON_JOB_NETHER_DECREE' && effect.attackBonusBps
+        ? `冥軍の号令（次回攻撃 +${Math.round(effect.attackBonusBps / 100)}% / ${name(effect.ownerId)}の機会 ${effect.expiresAtOpportunity} で終了）`
+        : (effect.kind === 'GUARD' ? '防護' : '支援') + ' ' + (effect.remainingPool ?? effect.power) +
+          ' / ' + name(effect.ownerId) + 'の機会 ' + effect.expiresAtOpportunity + ' で終了');
   const activeEnemyGuard = battle.phase !== 'SETTLED' ? ctrl.enemyGuard?.active ?? null : null;
   if (activeEnemyGuard && statusId === enemy.id) {
     effects.push(`自己防護（被ダメージ ${Math.round(activeEnemyGuard.reductionBps / 100)}% 軽減）`);
   }
   const activeBossFrenzy = battle.phase !== 'SETTLED' && ctrl.bossFrenzy && ctrl.bossFrenzy.stage > 0 ? ctrl.bossFrenzy : null;
+  const frenzyDelayBlocked = Boolean(activeBossFrenzy && activeBossFrenzy.bindDelayScaleBps !== undefined && activeBossFrenzy.bindDelayScaleBps <= 0);
   if (activeBossFrenzy && statusId === enemy.id) {
     const dmgPct = Math.round(activeBossFrenzy.directAttackPowerBonusBps / 100);
-    effects.push(`狂暴化（段階${activeBossFrenzy.stage}/${activeBossFrenzy.maxStage}・直撃+${dmgPct}%・溜め短縮-${activeBossFrenzy.windupReductionCounts}）`);
+    effects.push(`狂暴化（段階${activeBossFrenzy.stage}/${activeBossFrenzy.maxStage}・直撃+${dmgPct}%・溜め短縮-${activeBossFrenzy.windupReductionCounts}${frenzyDelayBlocked ? '・狂暴化で遅延不可' : ''}）`);
   }
   const hasBossBreakUi = hasNecromanceBossBreak(save.rules.rulesetVersion);
   const breakIntent = battle.phase !== 'SETTLED' && hasBossBreakUi && intent?.breakThreshold !== undefined ? intent : null;
+  const omenDisrupted = Boolean(intent && !intent.broken && (intent.disruptionUsed || (intent.omenId && (ctrl.form?.omenDelayCounts?.[intent.omenId] ?? 0) >= 1)));
   if (breakIntent && statusId === enemy.id) {
     const current = breakIntent.breakGauge ?? 0;
     const threshold = breakIntent.breakThreshold!;
     const remaining = necromanceIntentBreakRemaining(breakIntent)!;
     const stage = necromanceBreakGaugeStage(current, threshold);
     effects.push(`ブレイクゲージ 残り ${remaining}/${threshold}（${necromanceBreakGaugeStageLabel(stage)}）`);
+    if (omenDisrupted) effects.push('妨害済み');
   }
   if (battle.phase !== 'SETTLED' && ctrl.breakWeakPoint?.targetId === statusId) {
     effects.push('弱点露出（次の味方行動のダメージ増加）');
@@ -463,13 +477,15 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       : guard === 'NO_EFFECT' ? '大技への護りは強まらない'
       : newlyBefore.length ? `${newlyBefore.map(entry => name(entry.id)).join('、')}が大技の前に行動予定`
       : landing === 0 && remaining !== undefined && remaining > 0 ? '次の味方手番は大技に間に合わない'
-      : preview.delayCapped ? 'この予兆は遅延上限済'
+      : preview.delayCapped ? 'この予兆は妨害済み'
+      : preview.frenzyDelayBlocked && !preview.delayedCounts ? '狂暴化で遅延不可'
       : preview.delayedCounts ? `大技を${preview.delayedCounts}遅らせる`
       : liveIntent && preview.intent && preview.intent.resolveAt > liveIntent.resolveAt ? '大技を遅らせる'
       : '';
     return [
       heroPosition >= 0 ? `${compact ? '次手番' : '主人公の次手番は'}${heroPosition + 1}番目` : '',
       preview.healed ? `HP +${preview.healed} 回復` : '',
+      preview.aegisOmenBound ? `予兆結界 ${Math.round((preview.omenReductionBps ?? 5500) / 100)}%軽減` : '',
       remaining !== undefined && preview.breakRemoved !== undefined ? `ブレイク ${preview.breakRemoved}削り・残り${remaining}` : '',
       preview.riftFollowUpGranted ? '次攻撃強化' : '',
       !guard && !preview.interrupted && !preview.immune && remaining !== undefined && remaining > 0 ? '削りが足りない' : '',
@@ -494,7 +510,14 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       : chooseTarget
         ? selectedValue([['','対象を選ぶ'],...possible], choice[targetKey])
         : selectedValue(possible, automatic || a.target === 'DEPLOYED_UNDEAD' && ally === hero ? undefined : ally);
-    const reasonCode = abilityUnavailable(save, hero, id, targetId || possible[0]?.[0] || '', true, demon) ?? formActionUnavailable(save, mode, id);
+    const fallbackReasonTarget = a.target === 'ALLY'
+      ? (liveIntent?.targetId && alive.some(actor => actor.id === liveIntent.targetId) ? liveIntent.targetId : hero)
+      : a.target === 'ENEMY'
+        ? enemy.id
+        : a.target === 'SELF'
+          ? hero
+          : '';
+    const reasonCode = abilityUnavailable(save, hero, id, targetId || possible[0]?.[0] || fallbackReasonTarget, true, demon) ?? formActionUnavailable(save, mode, id);
     const reason = reasonCode ? reasons[reasonCode] ?? '現在は使用不可' : receiver && !directive ? '指示の対象なし' : '';
     const actionForTarget = (targetId: string): NecromanceTacticalAction => ctrl.form
       ? {kind:'ACT_FORM',abilityId:id,targetId,mode,directive,policyChanges,
@@ -678,7 +701,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     const spText = card.disabled && card.reason === 'SP不足' ? `SP ${card.spCost ?? 0} · 不足` : `SP ${card.spCost ?? 0}`;
     return `<button type="button" class="nc-skill-sheet-row nc-ink-frame" data-battle-select-skill="${esc(card.id)}"${directExecute ? ` data-command="${esc(card.id)}" data-battle-direct-skill="${esc(card.id)}"` : ''} data-skill-kind="${card.kind}"${isJobDemon ? ' data-demon-job-skill="true"' : ''} aria-pressed="${selected}"${card.disabled ? ' disabled data-skill-unavailable="true"' : ''}>
       ${adoptedSkillIconImg(card.id)}
-      <span class="nc-skill-sheet-main"><strong>${isJobDemon ? '<em class="nc-demon-job-pill">専用</em> ' : ''}${esc(card.title)}${card.tierLabel ? ` <em class="nc-skill-tier-pill">${esc(card.tierLabel)}</em>` : ''}</strong><small${forecast ? ' data-omen-option' : ''}>${esc(forecast ?? card.shortDescription ?? card.description ?? '')}</small></span>
+      <span class="nc-skill-sheet-main"><strong>${isJobDemon ? '<em class="nc-demon-job-pill">専用</em> ' : ''}${esc(card.title)}${card.tierLabel ? ` <em class="nc-skill-tier-pill">${esc(card.tierLabel)}</em>` : ''}</strong><small${forecast ? ' data-omen-option' : ''}>${esc(card.disabled && card.reason && card.reason !== 'SP不足' ? card.reason : (forecast ?? card.shortDescription ?? card.description ?? ''))}</small></span>
       <b class="nc-skill-sheet-cost">${esc(spText)}</b>
     </button>`;
   }).join('')}</div>` : '';
@@ -767,9 +790,18 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     </div>`;
   }
   const intentIcon = `<svg class="nc-intent-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${intent?.broken || intent?.weakened ? 'M4 6l6 6 6-6m-9 7 3 3 3-3' : intent?.kind === 'HEX' ? 'M10 2l7 8-7 8-7-8zM10 6v5m0 2v1' : 'M5 15L15 5l2-2-1 6-8 8M4 12l5 5m-5 0-2 2'}"/></svg>`;
-  const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}" data-intent-broken="${Boolean(intent.broken)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}>
+  const activeOmenWard = intent && !intent.broken
+    ? ctrl.effects.find(e => e.boundOmenId && e.boundOmenId === intent.omenId && (e.omenReductionBps ?? 0) > 0)
+    : undefined;
+  const omenFlagItems: string[] = [];
+  if (omenDisrupted) omenFlagItems.push('<span class="nc-omen-flag is-disrupted" data-omen-disrupted="true">妨害済み</span>');
+  if (interruptImmune) omenFlagItems.push('<span class="nc-omen-flag is-immune" data-omen-immune="true">耐性中</span>');
+  if (frenzyDelayBlocked && intent && !intent.broken) omenFlagItems.push('<span class="nc-omen-flag is-frenzy-no-delay" data-omen-frenzy-no-delay="true">狂暴化で遅延不可</span>');
+  if (activeOmenWard) omenFlagItems.push(`<span class="nc-omen-flag is-aegis-bound" data-omen-aegis-bound="true">冥護結界 ${Math.round(activeOmenWard.omenReductionBps! / 100)}%軽減 → ${esc(name(activeOmenWard.targetId))}</span>`);
+  const omenFlagsMarkup = omenFlagItems.length ? `<div class="nc-omen-flags" data-omen-flags>${omenFlagItems.join('')}</div>` : '';
+  const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}" data-intent-broken="${Boolean(intent.broken)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}${omenDisrupted ? ' data-omen-disrupted="true"' : ''}${frenzyDelayBlocked && !intent.broken ? ' data-omen-frenzy-no-delay="true"' : ''}>
     ${intentIcon}<strong>${esc(intent.broken ? threatTitle + 'を止めた' : intent.weakened ? threatTitle + 'が弱まった' : threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong>
-    ${intent.broken ? '<span class="nc-intent-broken" data-intent-broken="true">ブレイク済</span>' : ''}${interruptImmune ? '<span class="nc-intent-immune" data-intent-immune="true">中断耐性中</span>' : ''}</p>` : '';
+    ${intent.broken ? '<span class="nc-intent-broken" data-intent-broken="true">ブレイク済</span>' : ''}${omenDisrupted ? '<span class="nc-intent-disrupted" data-omen-disrupted="true">妨害済み</span>' : ''}${interruptImmune ? '<span class="nc-intent-immune" data-interrupt-immune="true">耐性中</span>' : ''}${frenzyDelayBlocked && !intent.broken ? '<span class="nc-intent-frenzy-no-delay" data-omen-frenzy-no-delay="true">狂暴化で遅延不可</span>' : ''}</p>` : '';
   const omenPhase: 'charging' | 'broken' | 'idle' = breakIntent
     ? (breakIntent.broken ? 'broken' : 'charging')
     : intent ? 'charging' : 'idle';
@@ -810,11 +842,12 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const idleBreakBar = !breakIntent && hasBossBreakUi
     ? '<div class="nc-break-gauge-bar is-idle" aria-hidden="true"><i style="width:0%"></i></div>'
     : '';
-  const liveOmenGauge = `<section class="nc-battle-threat nc-omen-gauge nc-ink-frame" data-omen-panel data-omen-phase="${omenPhase}" aria-label="戦況と対処" aria-live="polite">
+  const liveOmenGauge = `<section class="nc-battle-threat nc-omen-gauge nc-ink-frame" data-omen-panel data-omen-phase="${omenPhase}"${omenDisrupted ? ' data-omen-disrupted="true"' : ''}${interruptImmune ? ' data-omen-immune="true"' : ''}${frenzyDelayBlocked && intent && !intent.broken ? ' data-omen-frenzy-no-delay="true"' : ''}${activeOmenWard ? ' data-omen-aegis-bound="true"' : ''} aria-label="戦況と対処" aria-live="polite">
     <div class="nc-omen-head">
       <strong class="nc-omen-title"${intent ? ` data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}" data-intent-broken="${Boolean(intent.broken)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}` : ''}>${omenBannerTitle}</strong>
       <b class="nc-omen-badge">${esc(omenBadge)}</b>
     </div>
+    ${omenFlagsMarkup}
     ${breakGaugeBanner || idleBreakBar}
     <p class="nc-omen-hint"${enemyRule ? ' data-enemy-counter-rule' : ''}${intent ? ' data-intent-response' : ''}>${esc(guideBind ? '楔でゲージを削って止めよう' : enemyRule || omenHint)}</p>
     ${duelProgress}

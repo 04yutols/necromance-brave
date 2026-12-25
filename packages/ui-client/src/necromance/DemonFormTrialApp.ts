@@ -1,5 +1,8 @@
 import {
   NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION,
+  NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION,
+  NECROMANCE_WEDGE_REDESIGN_CANDIDATE_VERSIONS,
+  NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS,
   necromanceDemonFormJobSkillsForJob,
 } from '@necromance/cardinal-engine';
 import {
@@ -56,11 +59,30 @@ function nextCommand(state: NecromanceSave, operation: Operation) {
   };
 }
 
+function selectedTrialRulesetVersion(): string {
+  const raw = new URLSearchParams(window.location.search).get('candidate')?.trim();
+  const upper = raw?.toUpperCase();
+  if (upper === 'A' || upper === 'B' || upper === 'C') {
+    return NECROMANCE_WEDGE_REDESIGN_CANDIDATE_VERSIONS[upper];
+  }
+  if (upper === 'B_FIX') {
+    return NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION;
+  }
+  if (upper === 'STAGE2' || upper === 'STAGE2_BASE') {
+    return NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS.base;
+  }
+  const lower = raw?.toLowerCase();
+  if (lower && Object.hasOwn(NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS, lower)) {
+    return NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS[lower as keyof typeof NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS];
+  }
+  return NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION;
+}
+
 function createFreshTrial(jobId?: NecromanceJobId, deployUndead = true): NecromanceSave {
   let state = createNecromanceGame({
     worldId: 'DEMON_FORM_TRIAL_P0',
     seed: 20261225,
-    rulesetVersion: NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION,
+    rulesetVersion: selectedTrialRulesetVersion(),
     purpose: 'DEMON_FORM_TRIAL',
   });
   if (jobId && TRIAL_JOBS.includes(jobId) && jobId !== state.progression.jobs?.current) {

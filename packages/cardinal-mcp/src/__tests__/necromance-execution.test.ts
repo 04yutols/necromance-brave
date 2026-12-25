@@ -73,23 +73,39 @@ test('explicit execution declarations and resources preserve older checkpoints a
   assert.equal(capabilities.capabilities.equipmentOverhaulStage1, true);
   assert.equal(capabilities.capabilities.equipmentOverhaulStage2, true);
   assert.equal(capabilities.capabilities.monsterVarietyPhase1, true);
-  const depthTwoVersions = Array.from({ length: 29 }, (_, i) => [
+  const depthTwoVersions = Array.from({ length: 32 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${42 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${46 + i}.0`, `NB-EQUIPMENT-1.${35 + i}.0`,
   ]);
-  assert.equal(capabilities.published.length, 224);
+  assert.equal(capabilities.published.length, 233);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('FIRST_ENCOUNTER_BREAK')).map(e => e.binding.rulesetVersion),
     ['NB-SUPPLY-CONTACT-1.68.0', 'NB-CAMPAIGN-ENTRY-1.72.0', 'NB-EQUIPMENT-1.61.0',
       'NB-SUPPLY-CONTACT-1.69.0', 'NB-CAMPAIGN-ENTRY-1.73.0', 'NB-EQUIPMENT-1.62.0',
-      'NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0']);
+      'NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0',
+      'NB-SUPPLY-CONTACT-1.71.0', 'NB-CAMPAIGN-ENTRY-1.75.0', 'NB-EQUIPMENT-1.64.0',
+      'NB-SUPPLY-CONTACT-1.72.0', 'NB-CAMPAIGN-ENTRY-1.76.0', 'NB-EQUIPMENT-1.65.0',
+      'NB-SUPPLY-CONTACT-1.73.0', 'NB-CAMPAIGN-ENTRY-1.77.0', 'NB-EQUIPMENT-1.66.0']);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('OPENING_INTRO_PROLOGUE')).map(e => e.binding.rulesetVersion),
     ['NB-SUPPLY-CONTACT-1.69.0', 'NB-CAMPAIGN-ENTRY-1.73.0', 'NB-EQUIPMENT-1.62.0',
-      'NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0']);
+      'NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0',
+      'NB-SUPPLY-CONTACT-1.71.0', 'NB-CAMPAIGN-ENTRY-1.75.0', 'NB-EQUIPMENT-1.64.0',
+      'NB-SUPPLY-CONTACT-1.72.0', 'NB-CAMPAIGN-ENTRY-1.76.0', 'NB-EQUIPMENT-1.65.0',
+      'NB-SUPPLY-CONTACT-1.73.0', 'NB-CAMPAIGN-ENTRY-1.77.0', 'NB-EQUIPMENT-1.66.0']);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('COLLAPSED_ROAD_GATE_PASS_THROUGH')).map(e => e.binding.rulesetVersion),
     ['NB-SUPPLY-CONTACT-1.69.0', 'NB-CAMPAIGN-ENTRY-1.73.0', 'NB-EQUIPMENT-1.62.0',
-      'NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0']);
+      'NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0',
+      'NB-SUPPLY-CONTACT-1.71.0', 'NB-CAMPAIGN-ENTRY-1.75.0', 'NB-EQUIPMENT-1.64.0',
+      'NB-SUPPLY-CONTACT-1.72.0', 'NB-CAMPAIGN-ENTRY-1.76.0', 'NB-EQUIPMENT-1.65.0',
+      'NB-SUPPLY-CONTACT-1.73.0', 'NB-CAMPAIGN-ENTRY-1.77.0', 'NB-EQUIPMENT-1.66.0']);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_INTERRUPT_TRIAL')).map(e => e.binding.rulesetVersion),
-    ['NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0']);
-  const depthThreeVersions = Array.from({ length: 16 }, (_, i) => [
+    ['NB-SUPPLY-CONTACT-1.70.0', 'NB-CAMPAIGN-ENTRY-1.74.0', 'NB-EQUIPMENT-1.63.0',
+      'NB-SUPPLY-CONTACT-1.71.0', 'NB-CAMPAIGN-ENTRY-1.75.0', 'NB-EQUIPMENT-1.64.0',
+      'NB-SUPPLY-CONTACT-1.72.0', 'NB-CAMPAIGN-ENTRY-1.76.0', 'NB-EQUIPMENT-1.65.0',
+      'NB-SUPPLY-CONTACT-1.73.0', 'NB-CAMPAIGN-ENTRY-1.77.0', 'NB-EQUIPMENT-1.66.0']);
+  assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('WEDGE_BREAK_REDESIGN_V1')).map(e => e.binding.rulesetVersion),
+    ['NB-SUPPLY-CONTACT-1.71.0', 'NB-CAMPAIGN-ENTRY-1.75.0', 'NB-EQUIPMENT-1.64.0',
+      'NB-SUPPLY-CONTACT-1.72.0', 'NB-CAMPAIGN-ENTRY-1.76.0', 'NB-EQUIPMENT-1.65.0',
+      'NB-SUPPLY-CONTACT-1.73.0', 'NB-CAMPAIGN-ENTRY-1.77.0', 'NB-EQUIPMENT-1.66.0']);
+  const depthThreeVersions = Array.from({ length: 19 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${55 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${59 + i}.0`, `NB-EQUIPMENT-1.${48 + i}.0`,
   ]).flat();
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('BOSS_BREAK_WEAK_POINT')).map(e => e.binding.rulesetVersion),
