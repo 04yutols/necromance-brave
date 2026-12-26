@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NECROMANCE_LATEST_EXECUTION_VERSION as latest, SeededPRNG } from '@necromance/cardinal-engine';
+import { NECROMANCE_LATEST_EXECUTION_VERSION as latest, nextRegionUpgradeVersion, SeededPRNG } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, MemoryNecromanceAdapter,
   NecromanceSaveStore, projectNecromanceResults, type NecromanceSave, type Operation } from '../index.js';
 import { rebuildOpeningProgress, advanceOpeningProgress } from '../narrative/NecromanceOpeningRuntime.js';
@@ -111,5 +111,74 @@ test('incremental board, medicine and clear sets equal a full scan at every rand
     const {collected,...progress} = rebuildOpeningProgress(s.events.outbox);
     assert.deepEqual(s.openingProgress,progress);
     assert.equal(s.world?.contact?.collected,collected);
+  }
+});
+
+function nextUpgrade(s: NecromanceSave) {
+  const rulesetVersion = nextRegionUpgradeVersion(s.rules.rulesetVersion);
+  return rulesetVersion ? command(s, { kind: 'UPGRADE_EXECUTION', rulesetVersion }) : undefined;
+}
+
+test('v50 resumes a returned party with an acquired undead in one write, including legacy checkpoint migration', async () => {
+  for (const minor of [37, 62, 69]) {
+    const adapter = new MemoryNecromanceAdapter();
+    const store = new NecromanceSaveStore(adapter);
+    await store.start({ ...initial, worldId: 'V50_RETURN', rulesetVersion: 'NB-SUPPLY-CONTACT-1.' + minor + '.0' });
+    const run = (op: Operation) => store.dispatch(command(store.snapshot(), op));
+    await run(depart);
+    await run({ kind: 'OPENING_BOARD_STEP', tileId: 'wolf' });
+    for (let i = 0; i < 60; i++) {
+      const battle = store.snapshot().combat!;
+      if (battle.phase === 'SETTLED') break;
+      await run(battle.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } : {
+        kind: 'ACT_TACTICAL', abilityId: 'NRA_HERO_ATTACK', directive: null, policyChanges: {},
+        targetId: battle.participants.find(p => p.role === 'ENEMY')!.id,
+      });
+    }
+    const body = store.snapshot().ownership.opportunities.find(o => o.choice === null)!;
+    await run({ kind: 'ACQUIRE', opportunityId: body.opportunityId, choice: 'ACQUIRE' });
+    await run(home);
+    await run({ kind: 'PREPARE', deployedIds: store.snapshot().ownership.ownedIds, core: 'DOMINION' });
+    const original = await adapter.read();
+    const before = (await store.load())!;
+    assert.equal(!!before.openingProgress, minor !== 37);
+    assert.equal(before.ownership.deployedIds.length, 1);
+    await store.migrateAtBase(nextUpgrade, s => projectNecromanceResults(s));
+    const after = (await new NecromanceSaveStore(adapter).load())!;
+    assert.equal(after.rules.rulesetVersion, latest);
+    assert.equal(after.expedition.siteId, 'B0');
+    assert.deepEqual(after.ownership, before.ownership);
+    assert.deepEqual(after.inventory, before.inventory);
+    if (minor !== 37) assert.deepEqual(after.progression.jobs, before.progression.jobs);
+    assert.equal(adapter.backend.record.generation, original.generation + 1);
+    assert.equal(adapter.backend.record.backups[0], original.current);
+    assert.deepEqual(decodeNecromanceSave(adapter.backend.record.archives.at(-1)!.raw), before);
+    assert.equal(await store.migrateAtBase(nextUpgrade, s => projectNecromanceResults(s)), false);
+    assert.equal(adapter.backend.record.generation, original.generation + 1);
+  }
+});
+
+test('late upgrade, projection and storage failures leave every byte intact across reloads', async () => {
+  const adapter = new MemoryNecromanceAdapter();
+  const store = new NecromanceSaveStore(adapter);
+  const before = await store.start({ ...initial, rulesetVersion: 'NB-SUPPLY-CONTACT-1.62.0' });
+  const original = await adapter.read();
+  for (const failure of ['upgrade', 'projection', 'storage']) {
+    const reader = new NecromanceSaveStore(adapter);
+    await reader.load();
+    let steps = 0;
+    if (failure === 'storage') adapter.compareAndSwap = async () => { throw new Error('QuotaExceededError'); };
+    await assert.rejects(reader.migrateAtBase(s => {
+      const next = nextUpgrade(s);
+      if (next && ++steps === 11 && failure === 'upgrade') reader.setWorldHidden(true);
+      return next;
+    }, () => {
+      if (failure === 'projection') throw new Error('projection');
+    }), failure === 'upgrade' ? /WORLD_HIDDEN_PAUSED/ : failure === 'projection' ? /projection/ : /QuotaExceededError/);
+    assert.equal(steps, 11);
+    assert.deepEqual(reader.snapshot(), before);
+    assert.deepEqual(await adapter.read(), original);
+    assert.deepEqual(await reader.load(), before);
+    assert.deepEqual(reader.worldSessionStops().filter(stop => stop !== 'HIDDEN'), []);
   }
 });

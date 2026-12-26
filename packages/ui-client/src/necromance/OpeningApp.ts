@@ -661,11 +661,12 @@ function closeBattleControls() {
 }
 
 function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined {
-  if (!atDepartureHub(candidate)) return undefined;
+  if (!atDepartureHub(candidate) || candidate.expedition.location !== 'SAFE') return undefined;
   if (candidate.combat && candidate.combat.phase !== 'SETTLED') return undefined;
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
+  if (version === NECROMANCE_OPENING_BOARD_VERSION) return NECROMANCE_OPENING_REQUEST_VERSION;
   const nextEdition = nextRegionUpgradeVersion(version);
   if (nextEdition) return nextEdition;
   if (version === NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION) return NECROMANCE_OPENING_BOSS_BREAK_VERSION;
@@ -698,19 +699,28 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   return undefined;
 }
 
-async function upgradeAtBase(candidate: NecromanceSave): Promise<NecromanceSave> {
-  if (!candidate.openingProgress && autoUpgradeTargetAtBase(candidate) && await store.migrateAtBase(state => {
-    const version = autoUpgradeTargetAtBase(state);
-    return version ? openingCommand(state, { kind: 'UPGRADE_EXECUTION', rulesetVersion: version }) : undefined;
-  })) return store.snapshot();
-  let target = autoUpgradeTargetAtBase(candidate);
-  while (target) {
-    await store.dispatch(openingCommand(candidate, { kind: 'UPGRADE_EXECUTION', rulesetVersion: target }));
-    candidate = store.snapshot()!;
-    target = autoUpgradeTargetAtBase(candidate);
-    if (target && !regionEditionForVersion(target)) break;
+async function autoUpgrade(candidate: NecromanceSave, trigger: 'load' | 'command'): Promise<NecromanceSave> {
+  // The original board supports a single in-sortie upgrade on reload.
+  const resumeBoard = trigger === 'load' && candidate.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION;
+  if (!resumeBoard && !autoUpgradeTargetAtBase(candidate)) return candidate;
+  let target: string | undefined;
+  let resumed: NecromanceSave | undefined;
+  try {
+    await store.migrateAtBase(state => {
+      if (resumeBoard && state.revision !== candidate.revision) return undefined;
+      target = resumeBoard ? NECROMANCE_OPENING_REQUEST_VERSION : autoUpgradeTargetAtBase(state);
+      if (!target || (state.revision !== candidate.revision && !regionEditionForVersion(target))) return undefined;
+      return openingCommand(state, { kind: 'UPGRADE_EXECUTION', rulesetVersion: target });
+    }, state => {
+      openingView(state, resumeBoard && !atDepartureHub(state) ? 'explore' : 'home', {}, '', results.read(state), allowLegacyCampaign);
+      resumed = state;
+    });
+    return resumed ?? candidate;
+  } catch (error) {
+    if (diagnostic(error) === 'STORAGE_CONFLICT') throw error;
+    console.warn('Opening migration deferred', candidate.rules.rulesetVersion, target, error);
+    return candidate;
   }
-  return candidate;
 }
 
 async function load(restoreFocus = false, backupIndex?: number) {
@@ -723,12 +733,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
   render(restoreFocus);
   try {
     let loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
-    if (loaded?.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION) {
-      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION }));
-      loaded = store.snapshot();
-    } else if (loaded) {
-      loaded = await upgradeAtBase(loaded);
-    }
+    if (loaded) loaded = await autoUpgrade(loaded, 'load');
     delete values.mapDestination;
     delete values.mapConfirm;
     delete values.mapRegion;
@@ -764,6 +769,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
       }
     }
   } catch (error) {
+    console.warn('Opening load failed', error);
     save = undefined;
     entryState = 'recovery';
     if (backupIndex === undefined) {
@@ -905,7 +911,7 @@ async function commit(operation?: Operation) {
         operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit' || operation.tileId === 'guardhouse_exit' || operation.tileId === 'c_exit' || (defExitId !== undefined && operation.tileId === defExitId));
       if (operation.kind !== 'UPGRADE_EXECUTION') {
         const beforeUpgrade = save;
-        save = await upgradeAtBase(save);
+        save = await autoUpgrade(save, 'command');
         if (save !== beforeUpgrade) results.observe(beforeUpgrade, save);
       }
       observeMapUnlock(before, save, values, returned);
