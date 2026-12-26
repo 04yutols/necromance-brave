@@ -139,7 +139,9 @@ function shake(sequence: Sequence, kind: FinalBattleEffect | 'rare' | 'epic' | '
   const scale = { break: 1, demon: 1.15, rare: .25, epic: .5, unique: .85 }[kind];
   const amp = 22 * scale, duration = 320 * { break: 1, demon: 1.15, rare: .5, epic: .7, unique: .9 }[kind];
   const offsets = [[0,0], [1,-.25], [-.78,.45], [.55,-.3], [-.3,.15], [.16,-.06], [-.06,.03], [0,0]];
-  sequence.animate(sequence.root, offsets.map(([x,y]) => ({
+  // Shake the live battlefield artwork without moving the HUD or its hit targets.
+  const surface = sequence.root.querySelector('[data-live-battle] .nc-battle-art .nb-tableau') ?? sequence.root;
+  sequence.animate(surface, offsets.map(([x,y]) => ({
     transform: `translate(${x*amp}px,${y*amp}px) scale(${x === 0 ? 1 : 1+.02*scale*Math.abs(x)})`,
   })), duration, { easing: 'linear', fill: 'none' });
 }
