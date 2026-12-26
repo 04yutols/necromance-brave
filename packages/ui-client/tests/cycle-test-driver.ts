@@ -100,7 +100,10 @@ export async function battleCommandSelector(page: Page, id: string, targetId: st
     }
     await page.locator('[data-battle-panel="skills"]').click();
   }
+  if (await selectSkill.getAttribute('data-command') === id) return command;
   await selectSkill.click();
+  const immediate = `[data-battle-choose-target="${targetId}"][data-command]`;
+  if (await page.locator(immediate).count()) return immediate;
   const targetCard = page.locator(`[data-battle-choose-target="${targetId}"]`);
   if (await targetCard.count() && await targetCard.getAttribute('aria-pressed') !== 'true') {
     await targetCard.click();

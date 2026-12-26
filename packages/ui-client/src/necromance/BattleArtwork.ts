@@ -1,3 +1,4 @@
+import { battleMusic } from './OpeningAudio.js';
 import { necromanceIntentBreakRemaining } from '@necromance/core-runtime';
 import { campaignCommanderRules, hasNecromanceBossBreak, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
@@ -218,12 +219,14 @@ export function battlePartyHud(save: NecromanceSave, allies: readonly Participan
         const label = labelOf(actor);
         const down = res.hp === 0 ? (actor.role === 'UNDEAD' ? '離散' : '戦闘不能') : '';
         const hasBleed = Boolean(control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
+        const conditions = control?.statuses.filter(status => status.targetId === actor.id)
+          .map(status => status.kind === 'POISON' ? '毒' : '阻害').join('・');
         const isTargeted = Boolean(control?.enemyIntent && !control.enemyIntent.broken && control.enemyIntent.targetId === actor.id);
         const vitalsAttr = isLeader ? 'data-primary-vitals' : 'data-companion-vitals';
         return `<button type="button" class="nc-party-unit nc-ink-frame${isLeader ? ' is-leader' : ''}${down ? ' is-down' : ''}" data-status-actor="${esc(actor.id)}" data-status-role="${actor.role}" data-battle-inspect-actor="${esc(actor.id)}"${isTargeted ? ' data-enemy-target="true"' : ''}${hasBleed ? ' data-status-bleed="true"' : ''} aria-label="${esc(label)}の状態">
           <span class="nc-party-unit-face">${battleFace(save, actor)}${hasBleed ? `<img class="nc-status-bleed-badge" data-battle-effect="bleed" src="${bleedAsset.url}" alt="" aria-hidden="true" decoding="async">` : ''}</span>
           <span class="nc-party-unit-info" ${vitalsAttr}>
-            <strong>${esc(label)}${down ? ` <em class="nc-unit-down">${down}</em>` : ''}</strong>
+            <strong>${down || conditions ? `<em class="nc-unit-down">${down || conditions}</em> ` : ''}${esc(label)}</strong>
             <span class="nc-party-meter"><b>HP</b><em>${res.hp} / ${maxHp}</em>${resourceBar('HP', res.hp, maxHp, label)}</span>
             ${actor.role !== 'RESCUE' ? `<span class="nc-party-meter"><b>SP</b><em>${res.sp} / ${maxSp}</em>${resourceBar('SP', res.sp, maxSp, label)}</span>` : ''}
           </span>
@@ -285,17 +288,23 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
           <span>HP ${resource.hp}</span>
           ${dispersed ? '<strong>離散</strong>' : actor.role === 'UNDEAD' ? `<span>SP ${resource.sp}</span>` : resource.hp === 0 ? '<strong>戦闘不能</strong>' : ''}
         </div>` : ''}
+        ${stage ? `<span class="nc-foot-ring" aria-hidden="true"></span>` : ''}
+        ${stage && (actor.id === battle.activeId || enemyTargetHit) ? `<figcaption class="nc-field-name">${esc(name(actor.id))}<b>${actor.id === battle.activeId ? '行動' : ''}${enemyTargetHit ? ' 対象' : ''}</b></figcaption>` : ''}
         ${stage && enemyTargetHit ? '<span class="nc-target-seep" aria-hidden="true"></span>' : ''}
         ${stage ? `<button type="button" class="nc-arena-target" data-arena-target="${esc(actor.id)}"
           aria-label="${esc(name(actor.id))}を対象に選ぶ" hidden></button>` : ''}
       </figure>`;
   };
   if (!stage) return `<div class="nb-tableau" aria-label="戦場の配置">${order.map(unit).join('')}</div>`;
+  const definitionId = save.story?.encounters[battle.encounterId]?.definitionId;
+  const scene = definitionId && battleMusic(definitionId);
+  const grade = scene === 'battleDepth' ? 'depth' : scene === 'battleRegion' ? 'region'
+    : scene === 'battleArea' || battle.definition.rank === 'ELITE' || battle.storyActor ? 'area' : 'normal';
   const allies = order.filter(actor => actor.role !== 'ENEMY');
   const enemy = order.find(actor => actor.role === 'ENEMY')!;
   return `<div class="nb-tableau" aria-label="戦場の配置">
     <div class="nc-arena-allies" data-party-size="${allies.length}">${allies.map(unit).join('')}</div>
-    <div class="nc-arena-enemy">${abyss ? '<span class="nc-abyss-seep" aria-hidden="true"></span>' : ''}<img class="nc-battle-floor-mark" data-battle-effect="floor-mark" src="${floorMarkAsset.url}" alt="" aria-hidden="true" decoding="async">${unit(enemy)}</div>
+    <div class="nc-arena-enemy" data-enemy-grade="${grade}">${abyss ? '<span class="nc-abyss-seep" aria-hidden="true"></span>' : ''}<img class="nc-battle-floor-mark" data-battle-effect="floor-mark" src="${floorMarkAsset.url}" alt="" aria-hidden="true" decoding="async">${unit(enemy)}</div>
     ${tell}
   </div>`;
 }

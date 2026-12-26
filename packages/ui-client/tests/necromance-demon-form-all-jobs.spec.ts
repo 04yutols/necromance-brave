@@ -95,7 +95,6 @@ async function advanceToFormWindow(page: Page, wantChargingOmen = false) {
         const bindRow = page.locator('[data-battle-select-skill="NRA_BIND"]');
         if (await bindRow.isEnabled()) {
           await bindRow.click();
-          await page.locator('.nc-battle-actions [data-command="NRA_BIND"]').click();
           await expect(battle).toHaveAttribute('data-phase', /^(FORM_WINDOW|WAITING_INPUT)$/);
           continue;
         }
@@ -173,7 +172,6 @@ for (const viewport of [
     await expect(page.locator('[data-battle-target-sheet="true"]')).toBeVisible();
     expect(await page.locator('[data-battle-choose-target]').count()).toBe(2);
     await page.locator('[data-battle-choose-target]').first().click();
-    await page.locator('.nc-battle-actions [data-command="NRA_DEMON_JOB_DEMON_SHIELD"]').click();
     await expect(battle).toHaveAttribute('data-phase', 'WAITING_INPUT');
 
     // 2. Tier 3 representative: RIFT_KNIGHT (断界騎士) — interrupt window + purple 断界斬 skill sheet + 2-tap direct execute
@@ -256,7 +254,6 @@ test('remaining new jobs (WARRIOR, MAGE, GHOST_GENERAL, TIME_WARDEN, SOUL_MASTER
   await expect(page.locator('[data-battle-target-sheet="true"]')).toBeVisible();
   expect(await page.locator('[data-battle-choose-target]').count()).toBe(2);
   await page.locator('[data-battle-choose-target]').first().click();
-  await page.locator('.nc-battle-actions [data-command="NRA_DEMON_JOB_UNDEAD_COMMAND"]').click();
   await waitAfterSkillCast(page);
 
   // SOUL_MASTER solo (0 undead) -> 死霊軍令 disabled, 統率の冥槍 usable

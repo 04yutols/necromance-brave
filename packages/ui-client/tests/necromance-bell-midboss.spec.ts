@@ -248,7 +248,8 @@ async function runTrialAction(page: import('@playwright/test').Page, abilityId: 
     return;
   }
   await openTrialSkills(page);
-  await page.locator(`[data-battle-select-skill="${abilityId}"]`).click();
+  const row = page.locator(`[data-battle-select-skill="${abilityId}"]`);
+  if (!await row.getAttribute('data-command')) await row.click();
   await page.locator(`button[data-command="${abilityId}"]`).click();
 }
 
