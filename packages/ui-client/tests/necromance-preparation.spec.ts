@@ -842,7 +842,7 @@ test('latest version supports tactics condition editing, battle bias persistence
   send({ kind: 'OPENING_BOARD_STEP', tileId: 'deepest' });
   winCombat();
   send({ kind: 'OPENING_BOARD_STEP', tileId: 'exit' });
-  expect(save.rules.rulesetVersion).toBe('NB-CAMPAIGN-ENTRY-1.73.0');
+  expect(save.rules.rulesetVersion).toBe('NB-CAMPAIGN-ENTRY-1.87.0');
   expect(save.inventory.equipment?.items).toHaveLength(5);
 
   await page.setViewportSize({ width: 390, height: 844 });

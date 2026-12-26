@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { NECROMANCE_LATEST_EXECUTION_VERSION, emptyStats18 } from '@necromance/cardinal-engine';
+import { emptyStats18 } from '@necromance/cardinal-engine';
 import {
   abilityUnavailable, actorStats18, applyJobStats, applyNecromanceCommand, canChangeNecromanceJob,
   createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, formActionUnavailable, grantJobVictory,
   initialJobProgression, jobInheritedBps, jobStars, MemoryNecromanceAdapter, NecromanceSaveStore, type JobTrialEncounterId, type NecromanceSave, type Operation,
 } from '../index.js';
 
+// These trials activate the form on the hero turn, before interrupt windows were introduced.
 function start(trial = true) {
   return createNecromanceGame({ worldId: 'JOB_TRIAL_TEST', seed: 20261220,
-    rulesetVersion: trial ? NECROMANCE_LATEST_EXECUTION_VERSION : 'NB-SUPPLY-CONTACT-1.55.0',
+    rulesetVersion: trial ? 'NB-SUPPLY-CONTACT-1.69.0' : 'NB-SUPPLY-CONTACT-1.55.0',
     ...(trial ? { purpose: 'JOB_PROGRESSION_TRIAL' as const } : {}),
   });
 }

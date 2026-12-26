@@ -620,7 +620,7 @@
     "packages/core-runtime/src/__tests__/necromance-demon-form-all-jobs.test.ts": "c64f8dcdbf46c6076b3a8ea8aa139fb34b76d6bb02f285be48bacacf46feaf63",
     "packages/core-runtime/src/__tests__/necromance-demon-form-job-skills.test.ts": "697e5f4170886bfa4d3c928e4a84c7c6c87dcc4c851827c5de447f5ef725a595",
     "packages/core-runtime/src/__tests__/necromance-equipment-runtime.test.ts": "84b7c5225f8e1840c6666243c1b0d2ec9992916c9380109321edbbbdcff85b20",
-    "packages/core-runtime/src/__tests__/necromance-opening.test.ts": "13db65138be6bebc7bbcd9b29d9c0f130e9797a5d1b29cfeea5f48223adb6865",
+    "packages/core-runtime/src/__tests__/necromance-opening.test.ts": "09cdb66678d170236b988273ad8f53327c0756a656e367924eb0717a09b4f25d",
     "packages/core-runtime/src/__tests__/necromance-regional.test.ts": "d292276ac76630a3b364c8bed00c4fced8606f21578e600d3c368040f51ba37d",
     "packages/core-runtime/src/__tests__/necromance-results.test.ts": "9b57b48bab56cdc0dae45e3379b0b4a70510d99d3f4b49fc661e9eb26e5a49d6",
     "packages/core-runtime/src/__tests__/necromance-rusted-triumphal-road.test.ts": "e57b893fa84436300b42cb16fe3b03f48c3d42de6d97b4847745f538c09b1067",
@@ -810,7 +810,7 @@
     "packages/ui-client/tests/necromance-device-accessibility.spec.ts": "8487350cace6be9855e66e3b161a3f57b24ab4cd8eeca97072c7851cf00c993c",
     "packages/ui-client/tests/necromance-device-metrics.spec.ts": "3471a89b74dcddcff9620ee4a750bf92a9b6e0e9d346128c188d3d6292713768",
     "packages/ui-client/tests/necromance-exploration.spec.ts": "dd05ab3975622c018230dbda8d3462390b794e415f8e2a1a1db81cb6baff372a",
-    "packages/ui-client/tests/necromance-preparation.spec.ts": "951ce12e0fa0e1649b35d77e69d0be48fc42155d08046c922b7dbcc972de615d",
+    "packages/ui-client/tests/necromance-preparation.spec.ts": "ebd0640f612106171b6e5c548171df2f31b1f93a56303927a6d77ed1510bd39d",
     "packages/ui-client/tests/necromance-release-recovery.spec.ts": "9c2b60f1ae28227ff257176553ed719685daf9223c29e33ad66184dd220b7d97",
     "packages/ui-client/tests/necromance-results.spec.ts": "a23aa42ec4e3bdb421d1b7107af9630ba2db8ea2b7768dd93036466c8fc2816c",
     "packages/ui-client/tests/necromance-soak.spec.ts": "8bcd81cea5b1ac2417df0215db0df739ec0bdaa376ad13a332c2618eb81c84fd",
@@ -966,6 +966,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "3f7d7611de0ffa51be42d47fb0392ffbfa5b790faf12f8a69e5465374e306ad3",
-  "buildInputDigest": "80625b084f208fb043cbd0fd158075eb4e0d23f0d17936ed617df9fd29003ea7",
-  "digest": "d2f726737650535592a3e6897a0976576f68f318e937817de55ee40eb7bc7035"
+  "buildInputDigest": "f8153257637f60b298a27437a5b4468e5ccb8c7865f37ea2ce4407d76a15e006",
+  "digest": "d204fd4a537d80ba0f974c087f90479112e3869a87aa0a89752c1b2fc5add519"
 }
