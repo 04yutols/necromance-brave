@@ -157,43 +157,58 @@ export class NecromanceSaveStore {
     }
     return candidate.result;
   }
-  /** Stage the normal version steps in memory so a failed migration keeps the original bytes. */
-  async migrateAtBase(next: (state: NecromanceSave) => Command | undefined) {
+  /** With a resume check, stage the entire UI route, including any legacy checkpoint, in one CAS. */
+  async migrateAtBase(next: (state: NecromanceSave) => Command | undefined,
+    checkResume?: (state: NecromanceSave) => void) {
     if (this.busy || this.stopped || !this.state) fail('STORE_STOPPED');
     const original = this.state;
-    if (original.receipts.initial.purpose || original.receipts.base ||
-        !original.events.outbox.some(event => event.kind === 'BASE_RECOVERED')) return false;
+    const legacyReturn = !original.openingProgress && !original.receipts.base &&
+      original.events.outbox.some(event => event.kind === 'BASE_RECOVERED');
+    if (original.receipts.initial.purpose || (!checkResume && !legacyReturn)) return false;
     const deferred = this.deferredMigration;
     if (deferred?.worldId === original.worldId && deferred.sortie === original.expedition.serial) return true;
     let candidate = original;
+    const visited = new Set<string>();
     try {
-      while (!candidate.openingProgress) {
+      while (checkResume || !candidate.openingProgress) {
         const command = next(candidate);
-        if (command?.operation.kind !== 'UPGRADE_EXECUTION') return false;
-        const after = applyNecromanceCommand(candidate, command).save;
-        if (after === candidate) fail('UNSUPPORTED_UPGRADE');
-        candidate = after;
+        if (!command) break;
+        if (command.operation.kind !== 'UPGRADE_EXECUTION' || visited.has(candidate.rules.rulesetVersion)) fail('UNSUPPORTED_UPGRADE');
+        if (candidate.world && this.hidden) fail('WORLD_HIDDEN_PAUSED');
+        visited.add(candidate.rules.rulesetVersion);
+        candidate = applyNecromanceCommand(candidate, command).save;
       }
-      if (!canCheckpoint(candidate)) return false;
-      if (await this.tryCheckpoint(candidate, true)) return true;
+      if (candidate === original) return false;
+      const fold = legacyReturn && canCheckpoint(candidate);
+      if (!checkResume && !fold) return false;
+      if (fold) candidate = this.foldReturn(candidate);
+      const verified = decodeNecromanceSave(strictJson(candidate));
+      checkResume?.(structuredClone(verified));
+      await this.commit(verified, fold ? 'CHECKPOINT_MIGRATION' : 'UPGRADE_WORLD_EXECUTION');
+      return true;
     } catch (error) {
       if (this.stopReason === 'SAVE_CONFLICT') throw error;
+      this.stopped = false;
+      this.stopReason = null;
+      this.deferredMigration = { worldId: original.worldId, sortie: original.expedition.serial };
+      if (checkResume) throw error;
+      return true;
     }
-    // Handled even on failure: the UI must not fall through to individual upgrade writes.
-    this.deferredMigration = { worldId: original.worldId, sortie: original.expedition.serial };
-    return true;
   }
 
-  private async tryCheckpoint(state: NecromanceSave, migration: boolean) {
+  private foldReturn(state: NecromanceSave) {
     const producerId = 'CHECKPOINT';
     const epoch = state.receipts.base?.epoch ?? 0;
     const actionSeq = (state.receipts.byProducer[producerId]?.highWater ?? 0) + 1;
+    return applyNecromanceCommand(state, {
+      producerId, actionSeq, commandId: 'E' + epoch + '_CHECKPOINT_' + actionSeq,
+      expectedRevision: state.revision, operation: { kind: 'CHECKPOINT' },
+    }).save;
+  }
+
+  private async tryCheckpoint(state: NecromanceSave, migration: boolean) {
     try {
-      const folded = applyNecromanceCommand(state, {
-        producerId, actionSeq, commandId: 'E' + epoch + '_CHECKPOINT_' + actionSeq,
-        expectedRevision: state.revision, operation: { kind: 'CHECKPOINT' },
-      }).save;
-      await this.commit(folded, migration ? 'CHECKPOINT_MIGRATION' : undefined);
+      await this.commit(this.foldReturn(state), migration ? 'CHECKPOINT_MIGRATION' : undefined);
       return true;
     } catch (error) {
       if (this.stopReason === 'SAVE_CONFLICT') throw error;
