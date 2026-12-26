@@ -497,6 +497,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       compact ? `使用後SP ${preview.spAfter}` : '',
     ].filter(Boolean).join('。');
   };
+  const directSkills = new Set<string>();
+  let instantTarget = false;
   const skillForecasts = new Map<string, string>();
   const deckCards: ActionCardItem[] = skillIds.map(id => {
     const a = resolveNecromanceAbility(id, save.rules.rulesetVersion);
@@ -528,11 +530,12 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     if (ready && targetId && !reason && (!chooseTarget || field === 'skills' && skillId === id)) {
       commands.set(id, actionForTarget(targetId));
     }
-    if (ready && liveIntent && field === 'skills' && !skillTargetStep && !reason) {
+    if (ready && field === 'skills' && !skillTargetStep && !reason) {
       const forecastTarget = guardTarget || targetId || possible[0]?.[0];
       const preview = forecastTarget ? previewNecromanceTacticalAction(save, actionForTarget(forecastTarget)) : undefined;
+      if (preview && !partyOrder && possible.length === 1 && commands.has(id)) directSkills.add(id);
       if (preview && id === 'NRA_HERO_ATTACK') standardNextAt = preview.order.find(entry => entry.id === hero)?.nextAt;
-      if (preview) skillForecasts.set(id, (chooseTarget ? `${name(forecastTarget)}に使用時。` : '') + forecastText(preview, true));
+      if (preview && liveIntent) skillForecasts.set(id, (chooseTarget ? `${name(forecastTarget)}に使用時。` : '') + forecastText(preview, true));
     }
     const cost = a.spCost + (mode === 'ACTIVATE' ? formTuning.activationSp : 0);
     const waitLabel = '選択時に手番の並びを予告';
@@ -550,15 +553,22 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       skillCost = skillTargetStep
         ? `${abilityName(id)} · SP ${cost}${directive === 'CANCEL' ? ' · 指示を取消' : directive ? ' · 指示あり' : ''}`
         : `SP ${heroResource.sp} / ${protagonist.stats.maxSp}${directive === 'CANCEL' ? ' · 指示を取消' : directive ? ' · 指示あり' : ''}`;
+      instantTarget = skillTargetStep && chooseTarget;
       const targetCards = partyOrder ? '<p>対象 · 出撃中の死霊全員</p>' : skillTargetStep ? `<div class="nc-target-cards" data-target-picker-cards role="group" aria-label="スキル対象を選択">${possible.map(([candidateId, candidateName]) => {
         const candidateActor = battle.participants.find(actor => actor.id === candidateId);
         const candidateRes = save.inventory.resourcesByOwner[candidateId];
         const displayTargetName = candidateActor?.role === 'ENEMY' ? enemyLabel : candidateName;
         const selected = candidateId === targetId;
-        return `<button type="button" class="nc-target-card nc-ink-frame" data-battle-choose-target="${esc(candidateId)}" data-battle-target-key="${esc(targetKey)}" aria-pressed="${selected}">
+        const candidate = actionForTarget(candidateId);
+        const prediction = ready && (!receiver || directive) && !formActionUnavailable(save, mode, id)
+          && !abilityUnavailable(save, hero, id, candidateId, true, demon)
+          ? previewNecromanceTacticalAction(save, candidate) : undefined;
+        const key = `target:${save.revision}:${id}:${candidateId}`;
+        if (prediction && instantTarget) commands.set(key, candidate);
+        return `<button type="button" class="nc-target-card nc-ink-frame"${instantTarget ? prediction ? ` data-command="${esc(key)}"` : ' disabled' : ''} data-battle-choose-target="${esc(candidateId)}" data-battle-target-key="${esc(targetKey)}" aria-pressed="${selected}">
           ${candidateActor ? `<span class="nc-target-card-face">${battleFace(save, candidateActor)}</span>` : ''}
-          <span class="nc-target-card-info"><strong>${esc(displayTargetName)}</strong>${candidateActor && candidateRes && candidateActor.role !== 'ENEMY' ? `<small>HP ${candidateRes.hp} / ${candidateActor.stats.maxHp}</small>` : ''}</span>
-          <b class="nc-target-card-badge">${selected ? '選択中' : ''}</b>
+          <span class="nc-target-card-info"><strong>${esc(displayTargetName)}</strong>${candidateActor && candidateRes && candidateActor.role !== 'ENEMY' ? `<small>HP ${candidateRes.hp} / ${candidateActor.stats.maxHp} · SP ${candidateRes.sp}</small>` : ''}</span>
+          <b class="nc-target-card-badge">${instantTarget ? prediction ? esc(forecastText(prediction, true)) : '使用不可' : selected ? '選択中' : ''}</b>
         </button>`;
       }).join('')}</div>` : '';
       const selectedTargetActor = battle.participants.find(actor => actor.id === targetId);
@@ -699,7 +709,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     const selected = card.id === skillId && choice.battleSkill === card.id;
     const forecast = skillForecasts.get(card.id);
     const isJobDemon = jobDemonIds.includes(card.id);
-    const directExecute = hasInterrupt && form?.kind === 'ACTIVE' && !card.chooseTarget && !card.disabled && commands.has(card.id);
+    const directExecute = directSkills.has(card.id);
     const spText = card.disabled && card.reason === 'SP不足' ? `SP ${card.spCost ?? 0} · 不足` : `SP ${card.spCost ?? 0}`;
     return `<button type="button" class="nc-skill-sheet-row nc-ink-frame" data-battle-select-skill="${esc(card.id)}"${directExecute ? ` data-command="${esc(card.id)}" data-battle-direct-skill="${esc(card.id)}"` : ''} data-skill-kind="${card.kind}"${isJobDemon ? ' data-demon-job-skill="true"' : ''} aria-pressed="${selected}"${card.disabled ? ' disabled data-skill-unavailable="true"' : ''}>
       ${adoptedSkillIconImg(card.id)}
@@ -722,7 +732,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     </section>` : '';
   const outcome = battle.phase === 'SETTLED' && battle.outcome ? { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' }[battle.outcome] : '';
   const rescue = automatic && ctrl.objective === 'RESCUE';
-  const formBadge = !outcome && (form?.kind === 'READY' ? '魔神化可能' :
+  const formBadge = !outcome && (form?.kind === 'READY' ? (hasInterrupt && !canFormActivate ? '魔神化可能・次の割込で発動' : '魔神化可能') :
     form?.kind === 'ACTIVE' ? '魔神化中・残り' + form.remainingOpportunities + '手' : '');
   const formWindowTriggerLabel = formWindow?.trigger === 'OMEN_BEFORE_RESOLVE'
     ? '大技直前'
@@ -748,7 +758,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
         ${paused?'<button type="button" data-command="world-pause">世界時間を再開</button>':''}
       </section>`;
   const showDemonActionBtn = hasInterrupt && form && form.kind !== 'UNLEARNED' && form.kind !== 'ACTIVE';
-  const liveActionButtons = isFormWindow
+  const liveActionButtons = isFormWindow && !sheetOpen
     ? `<div class="nc-battle-actions nc-form-window-actions" role="group" aria-label="魔神化割込の選択" data-form-window-controls="true">
         <button type="button" class="nc-battle-btn nc-battle-btn-demon nc-ink-frame" data-command="form-activate" data-demon-ready="${canFormActivate}" data-form-window-activate="true"${!canFormActivate ? ' disabled' : ''}>魔神化</button>
         <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-command="form-pass" data-form-window-pass="true"${!canFormPass ? ' disabled' : ''}>そのまま進む</button>
@@ -762,7 +772,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     : skillTargetStep
       ? `<div class="nc-battle-actions" role="group" aria-label="スキルの実行">
           <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-battle-skill-back>戻る</button>
-          <button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-command="${esc(skillId)}"${skillConfirmDisabled ? ' disabled' : ''}>${adoptedSkillIconImg(skillId)}${esc(skillConfirmLabel)}</button>
+          ${instantTarget ? '<button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-battle-close data-battle-panel="actions">閉じる</button>' : `<button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-command="${esc(skillId)}"${skillConfirmDisabled ? ' disabled' : ''}>${adoptedSkillIconImg(skillId)}${esc(skillConfirmLabel)}</button>`}
         </div>`
       : `<div class="nc-battle-actions" role="group" aria-label="閉じる">
           <button type="button" class="nc-battle-btn nc-battle-btn-soft nc-ink-frame" data-battle-close data-battle-panel="actions">${field === 'status' ? '戦闘に戻る' : '閉じる'}</button>
@@ -930,7 +940,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const partyHudHtml = automatic ? battlePartyHud(save, allies, actorLabel) : '';
   return {ready,commands,cueText,monarchBattle,controlsHtml,sheetHtml,timelineHtml:timeline,highlightedTarget,targetCandidates,sheetOpen,where,count:battle.count,
     get html() { return `<main class="no-stage nt-stage nc-battle"${automatic ? ` data-live-battle data-battle-sheet-open="${sheetOpen}"` : ''}${monarchBattle?' data-monarch-layout':''} data-motion-enabled="${playback.motion}" data-phase="${battle.phase}" data-revision="${save.revision}" data-form="${form?.kind??''}" data-form-window="${isFormWindow}" data-interrupt-pending="${interruptPending}" data-intent-kind="${intent?.kind??'NONE'}">
-      ${automatic ? `${timeline}<div class="nc-battle-field-wrap">${art}<div class="nc-battle-sheet-host" data-battle-sheet-host>${sheetHtml}</div></div>${enemyHudHtml}${partyHudHtml}${liveOmenGauge}<div data-battle-controls>${cueMarkup}<div data-battle-inputs>${controlsHtml}</div></div>` :
+      ${automatic ? `${timeline}<div class="nc-battle-field-wrap">${art}</div><div class="nc-battle-sheet-host" data-battle-sheet-host>${sheetHtml}</div>${enemyHudHtml}${partyHudHtml}${liveOmenGauge}<div data-battle-controls>${cueMarkup}<div data-battle-inputs>${controlsHtml}</div></div>` :
         `<header class="nb-location nc-battle-location"><h1 tabindex="-1">${esc(where)}</h1><span data-count="${battle.count}" hidden></span></header>
         ${resources}${timeline}${art}<div class="nc-arena-hud">${decision}${threat}</div>${cueMarkup}${controlsHtml}`}
     </main>`; }};

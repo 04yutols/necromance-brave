@@ -76,7 +76,6 @@ async function advanceToFormReadyOrWindow(page: Page) {
     if (phase === 'FORM_WINDOW' || formState === 'READY') break;
     await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
     await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
-    await page.locator('.nc-battle-actions [data-command="NRA_BIND"]').click();
     await expect(battle).toHaveAttribute('data-phase', /^(FORM_WINDOW|WAITING_INPUT)$/);
   }
 }
@@ -152,15 +151,15 @@ for (const viewport of [
     await expect(battle).toHaveAttribute('data-form', 'ACTIVE');
     await expect(battle).toHaveAttribute('data-interrupt-pending', 'true');
 
-    // Verify skill sheet overlays inside the field container without pushing the battlefield down.
+    // Verify skill sheet overlays the battle viewport without pushing the battlefield down.
     const duringSheetMetrics = await assertOneScreenNoOverlap(page, viewport.width, viewport.height);
     expect(duringSheetMetrics.artRect!.top).toBeLessThanOrEqual(beforeSheetMetrics.artRect!.top + 2);
-    const sheetOverlayInsideField = await page.evaluate(() => {
+    const sheetOverlayInsideViewport = await page.evaluate(() => {
       const sheet = document.querySelector<HTMLElement>('.nc-battle-sheet')?.getBoundingClientRect();
-      const wrap = document.querySelector<HTMLElement>('.nc-battle-field-wrap')?.getBoundingClientRect();
+      const wrap = document.querySelector<HTMLElement>('[data-live-battle]')?.getBoundingClientRect();
       return Boolean(sheet && wrap && sheet.top >= wrap.top - 2 && sheet.bottom <= wrap.bottom + 2);
     });
-    expect(sheetOverlayInsideField).toBe(true);
+    expect(sheetOverlayInsideViewport).toBe(true);
 
     // Verify top skill is purple BREAKER_KNIGHT job skill + SP and remaining turns shown.
     const firstSkill = page.locator('.nc-skill-sheet-list .nc-skill-sheet-row').first();
@@ -247,9 +246,8 @@ test('HEALER multi-target selection, SOUL_MARSHAL (with & without undead), and W
   await expect(page.locator('[data-battle-target-sheet="true"]')).toBeVisible();
   const targetCards = page.locator('[data-battle-choose-target]');
   expect(await targetCards.count()).toBe(2);
-  await targetCards.first().click();
   const revBeforeHeal = Number(await battle.getAttribute('data-revision'));
-  await page.locator('.nc-battle-actions [data-command="NRA_DEMON_JOB_AEGIS_WARD"]').click();
+  await targetCards.first().click();
   await expect.poll(async () => Number(await battle.getAttribute('data-revision'))).toBeGreaterThan(revBeforeHeal);
   await expect(battle).toHaveAttribute('data-phase', 'WAITING_INPUT');
 

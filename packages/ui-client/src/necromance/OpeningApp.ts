@@ -2377,6 +2377,8 @@ root.addEventListener('click', event => {
     void commit({ kind: 'EQUIP_ITEM', itemId: target.dataset.equipItemId });
     return;
   }
+  const liveBattle = target.closest<HTMLElement>('[data-live-battle]');
+  if (liveBattle && target.dataset.command && liveBattle.dataset.revision !== String(save.revision)) return;
   const registeredOp = commands.get((battleActive() ? target.dataset.command : target.dataset.run) ?? '');
   if (registeredOp) {
     if (tab === 'roster' && target.dataset.run === 'policy') target.focus({ preventScroll: true });

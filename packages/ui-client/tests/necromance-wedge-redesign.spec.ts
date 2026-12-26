@@ -76,7 +76,6 @@ for (const viewport of [
     // Cast normal wedge (NRA_BIND) on the active omen
     await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
     await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
-    await page.locator('.nc-battle-actions [data-command="NRA_BIND"]').click();
 
     // Advance past any FORM_WINDOW to next WAITING_INPUT while omen is still charging
     await expect(battle).toHaveAttribute('data-phase', /^(FORM_WINDOW|WAITING_INPUT)$/);
@@ -167,7 +166,6 @@ for (const viewport of [
         const bindRow = page.locator('[data-battle-select-skill="NRA_BIND"]');
         if (await bindRow.count() && await bindRow.isEnabled()) {
           await bindRow.click();
-          await page.locator('.nc-battle-actions [data-command="NRA_BIND"]').click();
           await expect(battle).toHaveAttribute('data-phase', /^(FORM_WINDOW|WAITING_INPUT)$/);
           continue;
         }
