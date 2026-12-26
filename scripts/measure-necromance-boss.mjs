@@ -97,6 +97,7 @@ import {
   isDefinitionQuestEnabledForVersion,
   isDefinitionAreaEnabledForVersion,
   hasNecromanceBattleRedesignStage2,
+  hasNecromanceDemonFormAllJobs,
   necromanceEquippableAbilitiesForLevel,
   necromanceSkillSlotLimit,
   necromanceTacticPreset,
@@ -569,12 +570,18 @@ function parseSeeds(rawSeeds) {
 // Explicit measurement-only assumption, shared by all policies and gear variants.
 export function standardJob(value, version) {
   if (value == null) return undefined;
+  const allowAllTiers = hasNecromanceDemonFormAllJobs(version);
+  const jobDef = typeof value?.id === 'string' ? necromanceJobs[value.id] : undefined;
+  const tierAllowed = jobDef && (allowAllTiers || jobDef.tier === 2);
+  const maxStars = jobDef ? jobThresholds[jobDef.tier].length : 0;
   if (!necromanceJobEdition(version) || typeof value !== 'object' || Array.isArray(value) ||
       Object.keys(value).some(k => !['id', 'stars', 'demon'].includes(k)) ||
-      typeof value.id !== 'string' || necromanceJobs[value.id]?.tier !== 2 ||
-      !Number.isInteger(value.stars) || value.stars < 1 || value.stars > jobThresholds[2].length ||
+      !tierAllowed ||
+      !Number.isInteger(value.stars) || value.stars < 1 || value.stars > maxStars ||
       typeof value.demon !== 'boolean') {
-    throw new Error('overrides.job requires edition 1.56.0 and {id: tier-2 job, stars: 1..7, demon: boolean}');
+    throw new Error(allowAllTiers
+      ? 'overrides.job requires edition 1.83.0+ and {id: valid job, stars: 1..7, demon: boolean}'
+      : 'overrides.job requires edition 1.56.0 and {id: tier-2 job, stars: 1..7, demon: boolean}');
   }
   return { id: value.id, stars: value.stars, demon: value.demon };
 }
@@ -1351,7 +1358,8 @@ export function normalizeStandardArrival(before, condition) {
   if (s.progression.formLearning !== undefined) s.progression.formLearning = null;
   if (standard.job) {
     const { id, stars, demon } = standard.job;
-    s.progression.jobs = { ...initialJobProgression(), gate: 2, current: id, points: { [id]: jobThresholds[2][stars - 1] } };
+    const tier = necromanceJobs[id].tier;
+    s.progression.jobs = { ...initialJobProgression(), gate: tier === 3 ? 3 : 2, current: id, points: { [id]: jobThresholds[tier][stars - 1] } };
     s.progression.formLearning = demon ? { sourceResultId: 'STANDARD_JOB_FORM', scope: 'AUDIT_NOT_STORY_PROGRESS' } : null;
   }
   s.progression.training = { learned: [], lessonResults: [], loadout: { skills: [...standard.loadout] } };

@@ -449,6 +449,7 @@ export type BossBreakTuning = {
   readonly guardAbsorbCapBps: number;
   readonly guardAbsorbCapHeavyBps: number;
   readonly guardPowerScale: number;
+  readonly firstEncounterSpecial?: boolean;
 };
 export type OpeningEncounterTuning = {
   readonly hpBps: number;

@@ -1,6 +1,6 @@
 import type { JobTrialEncounterId } from './NecromanceJobProgression.js';
 import { applyJobStats, canChangeNecromanceJob, grantJobVictory, initialJobProgression, jobTrialEncounters, necromanceJobEdition, necromanceJobIds } from './NecromanceJobProgression.js';
-import { NECROMANCE_EXECUTION_REGISTRY, hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules as openingPreparation, enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
+import { NECROMANCE_EXECUTION_REGISTRY, hasNecromanceDemonFormAllJobs, hasNecromanceDemonFormInterrupt, hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules as openingPreparation, enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, hasNecromanceBossBreak, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, hasNecromanceRtrQuestsFull, NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, hasNecromanceRtrQuests,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
@@ -18,7 +18,7 @@ import { hasFormRuntime, beginFormBattle, learnFormForAudit, resetFormBattle } f
 import { hasNarrativeRuntime, initializeNecromanceStory, captureNecromanceStory, resolveNecromanceStoryOperation, upgradeNecromanceStory } from '../narrative/NecromanceStoryRuntime.js';
 import { checkpointResults } from './NecromanceResults.js';
 import { hasOpeningRuntime, advanceOpeningProgress, rebuildOpeningProgress, initializeOpening, resolveOpeningOperation, observeOpeningOperation, openingBodyEligible, depthBossBindingChance, reconcileOpeningFlow, getNecromanceOpeningBoard, getDefinitionRegionAreaStatus, hasReturnedAfterClearingDefinitionArea, openingEncounterCombatRules } from '../narrative/NecromanceOpeningRuntime.js';
-import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
+import { hasTacticalCombat, initialTraining, migrateLoadoutToStage2, trainNecromance, prepareTactics, beginTacticalEncounter, resolveTacticalInput, resolveFormActivate, resolveFormPass, advanceTactical, selectTacticalNext } from './NecromanceCombat.js';
 import { NecromanceRules as Foundation, NecromanceExecutionRules as Rules, executionTuning as T,
   NECROMANCE_EQUIPMENT_SLOTS, NECROMANCE_EQUIPMENT_ARCHETYPES, NecromanceEquipmentRules, necromanceEquipmentTuning, necromanceEquipmentInventoryLimit, isNecromanceEquipmentAutoDismantleProtected, hasNecromanceEquipmentSystem, emptyStats18,
   NECROMANCE_WORLD_FACTIONS_VERSION, hasNecromanceWorldFactions,
@@ -43,6 +43,9 @@ export function necromanceEffectiveLevelCap(s: NecromanceSave): number {
 }
 export function necromanceDeploymentLimit(s: NecromanceSave) {
   const version = s.rules.rulesetVersion;
+  if (s.receipts.initial.purpose === 'DEMON_FORM_TRIAL' && hasNecromanceDemonFormAllJobs(version)) {
+    return 2;
+  }
   let limit: number = hasNecromanceOpeningBalance(version)
     ? openingBalanceDefinition.deployment.maxUndead : standardDeploymentLimit;
   if (hasNecromanceRustedTriumphalRoadStage1(version)) {
@@ -173,9 +176,12 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
   exact(input, ['worldId', 'seed', 'rulesetVersion', ...(Object.hasOwn(input, 'purpose') ? ['purpose'] : [])]);
   const validAuditPurpose = input.purpose === 'AUDIT' && ['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(input.rulesetVersion);
   const validTrialPurpose = input.purpose === 'TRIAL' && hasNecromanceGuardhouseVersion(input.rulesetVersion);
-  const jobPilot = input.purpose === 'JOB_PILOT' && input.rulesetVersion === NECROMANCE_LATEST_EXECUTION_VERSION;
-  const jobTrial = input.purpose === 'JOB_PROGRESSION_TRIAL' && input.rulesetVersion === NECROMANCE_LATEST_EXECUTION_VERSION;
-  if (Object.hasOwn(input, 'purpose') && !jobTrial && !validAuditPurpose && !validTrialPurpose && !jobPilot) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
+  // Replay reconstructs trial saves with the ruleset that originally admitted them.
+  const jobTrialBase = input.rulesetVersion === NECROMANCE_LATEST_EXECUTION_VERSION || input.rulesetVersion === 'NB-SUPPLY-CONTACT-1.69.0';
+  const jobPilot = input.purpose === 'JOB_PILOT' && jobTrialBase;
+  const jobTrial = input.purpose === 'JOB_PROGRESSION_TRIAL' && (jobTrialBase || hasNecromanceDemonFormInterrupt(input.rulesetVersion));
+  const demonFormTrial = input.purpose === 'DEMON_FORM_TRIAL' && hasNecromanceDemonFormInterrupt(input.rulesetVersion);
+  if (Object.hasOwn(input, 'purpose') && !jobTrial && !demonFormTrial && !validAuditPurpose && !validTrialPurpose && !jobPilot) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
   if (candidate && (candidate.diff.guardianGate
     ? input.rulesetVersion !== NECROMANCE_OPENING_BALANCED_VERSION
     : hasNecromanceOpeningBalance(input.rulesetVersion))) throw new Error('Opening balance candidate baseline version mismatch');
@@ -194,14 +200,73 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
   if (hasNarrativeRuntime(save)) initializeNecromanceStory(save);
   if (hasNecromanceWorld(save)) initializeNecromanceWorld(save);
   if (isNecromanceCampaignVersion(input.rulesetVersion)) initializeNecromanceCampaign(save);
-  if (jobTrial || (!input.purpose && necromanceJobEdition(input.rulesetVersion))) save.progression.jobs = initialJobProgression();
-  if (jobPilot || jobTrial) {
+  if (jobTrial || demonFormTrial || (!input.purpose && necromanceJobEdition(input.rulesetVersion))) save.progression.jobs = initialJobProgression();
+  if (jobPilot || jobTrial || demonFormTrial) {
     if (jobPilot) save.progression.jobPilot = initialJobPilot();
     // Fixed comparison level. The legacy input to formulas shares the same value.
     save.progression.hero = { level: 8, xp: 0 };
     save.progression.necromancy = { ...save.progression.hero };
-    if (jobTrial) save.progression.training!.loadout = { skills: ['NRA_BIND', 'NRA_HERO_GUARD'] };
+    if (jobTrial || demonFormTrial) save.progression.training!.loadout = { skills: ['NRA_BIND', 'NRA_HERO_GUARD'] };
     save.progression.formLearning = { sourceResultId: stableId('job_pilot_form', save.worldId), scope: 'AUDIT_NOT_STORY_PROGRESS' };
+    if (demonFormTrial) {
+      const allJobsTrial = hasNecromanceDemonFormAllJobs(input.rulesetVersion);
+      save.progression.jobs = allJobsTrial
+        ? {
+            current: 'BREAKER_KNIGHT',
+            gate: 3,
+            points: { BREAKER_KNIGHT: 68, SOUL_MARSHAL: 68, WEDGE: 68, HEALER: 68 },
+            firstGroups: [],
+            recentReplay: {},
+          }
+        : { current: 'BREAKER_KNIGHT', gate: 2, points: {}, firstGroups: [], recentReplay: {} };
+      const trialUndeadId = stableId('individual', save.worldId, 'DEMON_FORM_TRIAL_ALLY');
+      const trialCoreId = stableId('core', save.worldId, 'DEMON_FORM_TRIAL_ALLY');
+      save.actors.undeadById[trialUndeadId] = {
+        individualId: trialUndeadId,
+        coreId: trialCoreId,
+        name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(parseInt(sha256(trialUndeadId).slice(0, 8), 16))),
+        origin: {
+          kind: 'ECOLOGICAL_MONSTER',
+          speciesId: 'NRS_WOLF',
+          encounterId: stableId('trial_encounter', save.worldId),
+          bodyId: stableId('trial_body', save.worldId),
+          opportunityId: stableId('trial_opportunity', save.worldId),
+          victoryResultId: stableId('trial_victory', save.worldId),
+        },
+        growth: { level: 8, xp: 0 },
+        policy: 'ASSAULT',
+        favorite: false,
+        dispersedExpeditionId: null,
+      };
+      save.ownership.ownedIds.push(trialUndeadId);
+      save.ownership.deployedIds.push(trialUndeadId);
+      const uStats = Foundation.undeadStats('NRS_WOLF', 8, 8).effective;
+      save.inventory.resourcesByOwner[trialUndeadId] = { hp: uStats.maxHp, sp: uStats.maxSp };
+      if (allJobsTrial) {
+        const trialUndeadId2 = stableId('individual', save.worldId, 'DEMON_FORM_TRIAL_ALLY_2');
+        const trialCoreId2 = stableId('core', save.worldId, 'DEMON_FORM_TRIAL_ALLY_2');
+        save.actors.undeadById[trialUndeadId2] = {
+          individualId: trialUndeadId2,
+          coreId: trialCoreId2,
+          name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(parseInt(sha256(trialUndeadId2).slice(0, 8), 16))),
+          origin: {
+            kind: 'ECOLOGICAL_MONSTER',
+            speciesId: 'NRS_SKELETON',
+            encounterId: stableId('trial_encounter_2', save.worldId),
+            bodyId: stableId('trial_body_2', save.worldId),
+            opportunityId: stableId('trial_opportunity_2', save.worldId),
+            victoryResultId: stableId('trial_victory_2', save.worldId),
+          },
+          growth: { level: 8, xp: 0 },
+          policy: 'ASSAULT',
+          favorite: false,
+          dispersedExpeditionId: null,
+        };
+        save.ownership.ownedIds.push(trialUndeadId2);
+        const uStats2 = Foundation.undeadStats('NRS_SKELETON', 8, 8).effective;
+        save.inventory.resourcesByOwner[trialUndeadId2] = { hp: uStats2.maxHp, sp: uStats2.maxSp };
+      }
+    }
   }
   if (hasEquipmentStats(save, candidate)) initializeNecromanceEquipment(save, candidate);
   initializeCheckpointSchema(save);
@@ -266,7 +331,7 @@ function validateCommand(c: Command) {
     SET_UNDEAD_TACTICS: ['individualId', 'rows'], SET_TACTIC_BIAS: ['bias'],
     CHECKPOINT: [], PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
     ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
-    AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
+    AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], FORM_ACTIVATE: ['windowId'], FORM_PASS: ['windowId'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
     TACTICAL_ENCOUNTER: ['speciesId', 'rank', 'objective', 'hazard', 'enemyInitiative'], ACT_TACTICAL: ['abilityId', 'targetId', 'directive', 'policyChanges'], TRAIN: ['lessonId'], PREPARE_TACTICS: ['loadout', 'policies'],
     FAVORITE: ['individualId', 'value'], RELEASE: ['individualId', 'confirmedId'],
   };
@@ -499,11 +564,12 @@ function projectJobVictory(s: NecromanceSave, c: Command) {
 function resolveOperation(s: NecromanceSave, c: Command) {
   const op = c.operation, hero = s.identity.protagonistId;
   const jobTrial = s.receipts.initial.purpose === 'JOB_PROGRESSION_TRIAL';
+  const demonFormTrial = s.receipts.initial.purpose === 'DEMON_FORM_TRIAL';
   if (op.kind === 'JOB_CHANGE') {
     const jobs = s.progression.jobs;
-    if (!jobs || (!jobTrial && !necromanceJobEdition(s.rules.rulesetVersion))) fail('CAPABILITY_UNAVAILABLE');
+    if (!jobs || (!jobTrial && !demonFormTrial && !necromanceJobEdition(s.rules.rulesetVersion))) fail('CAPABILITY_UNAVAILABLE');
     safe(s);
-    if (!atBase(s) || (jobTrial && s.combat)) fail('JOB_CHANGE_REQUIRES_BASE');
+    if (!atBase(s) || ((jobTrial || demonFormTrial) && s.combat)) fail('JOB_CHANGE_REQUIRES_BASE');
     noPending(s);
     member(op.jobId, necromanceJobIds);
     if (!canChangeNecromanceJob(jobs, op.jobId)) fail('JOB_LOCKED');
@@ -516,13 +582,16 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     emitNecromanceEvent(s, c, 'JOB_CHANGED', { before, after: jobs.current });
     return;
   }
-  if (jobTrial) {
+  if (jobTrial || demonFormTrial) {
     switch (op.kind) {
       case 'JOB_TRIAL_BATTLE': {
         safe(s);
         if (s.combat) fail('JOB_TRIAL_RETURN_REQUIRED');
         member(op.encounter, ['GATE', 'A', 'B', 'C']);
         if ((op.encounter === 'GATE') !== (s.progression.jobs!.gate === 1)) fail('JOB_TRIAL_ROUTE_LOCKED');
+        if (demonFormTrial) {
+          for (const id of s.ownership.ownedIds) s.actors.undeadById[id].dispersedExpeditionId = null;
+        }
         recoverParty(s);
         s.identity.prngStates.combat = s.identity.seed;
         const boss = jobTrialEncounters[op.encounter].kind === 'BOSS';
@@ -537,15 +606,21 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       }
       case 'JOB_TRIAL_RETURN': {
         if (s.combat?.phase !== 'SETTLED') fail('JOB_TRIAL_RETURN_UNAVAILABLE');
-        const milestoneCleared = s.combat.jobTrialEncounter === 'GATE' && s.combat.outcome === 'VICTORY';
+        const milestoneCleared = jobTrial && s.combat.jobTrialEncounter === 'GATE' && s.combat.outcome === 'VICTORY';
         s.expedition.location = 'SAFE';
         s.expedition.id = null;
         s.combat = null;
+        if (demonFormTrial) {
+          for (const id of s.ownership.ownedIds) s.actors.undeadById[id].dispersedExpeditionId = null;
+        }
         recoverParty(s);
         if (milestoneCleared) openJobGate(s, c, 2);
         return;
       }
-      case 'ACT_FORM': case 'ADVANCE': break;
+      case 'ACT_FORM': case 'FORM_ACTIVATE': case 'FORM_PASS': case 'ADVANCE': break;
+      case 'PREPARE': case 'RETREAT': case 'SET_TACTIC_BIAS': case 'WORLD_SET_PAUSE':
+        if (!demonFormTrial) fail('JOB_TRIAL_ONLY');
+        break;
       default: fail('JOB_TRIAL_ONLY');
     }
   } else if (op.kind === 'JOB_TRIAL_BATTLE' || op.kind === 'JOB_TRIAL_RETURN') fail('CAPABILITY_UNAVAILABLE');
@@ -880,6 +955,8 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       emitNecromanceEvent(s, c, 'COMBAT_SETTLED', { encounterId: s.combat.encounterId, outcome: 'RETREAT' }); break;
     }
     case 'ACT_FORM': { if (!hasFormRuntime(s) || !s.combat?.control?.form) fail('CAPABILITY_UNAVAILABLE'); resolveTacticalInput(s, c, op.abilityId, op.targetId, op.directive, op.policyChanges, op.mode, op.strikeBinding); break; }
+    case 'FORM_ACTIVATE': { resolveFormActivate(s, c, op.windowId); break; }
+    case 'FORM_PASS': { resolveFormPass(s, c, op.windowId); break; }
     case 'TRAIN': { safe(s); if (!hasTacticalCombat(s) || hasNecromanceBattleRedesignStage2(s.rules.rulesetVersion)) fail('CAPABILITY_UNAVAILABLE'); trainNecromance(s, c, op.lessonId); break; }
     case 'PREPARE_FIRST_UNDEAD': {
       safe(s); noPending(s);
@@ -1078,8 +1155,8 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
     s.expedition.id = null;
     return;
   }
-  if (s.receipts.initial.purpose === 'JOB_PROGRESSION_TRIAL') {
-    projectJobVictory(s, c);
+  if (s.receipts.initial.purpose === 'JOB_PROGRESSION_TRIAL' || s.receipts.initial.purpose === 'DEMON_FORM_TRIAL') {
+    if (s.receipts.initial.purpose === 'JOB_PROGRESSION_TRIAL') projectJobVictory(s, c);
     return; // The test route never writes ordinary XP, inventory or story rewards.
   }
   const b = s.combat!, victoryResultId = stableId('victory', b.encounterId), rewardId = stableId('reward', b.encounterId);

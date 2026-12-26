@@ -10,7 +10,7 @@ import {
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
-  getRegisteredRegionArea, regionEditionForVersion, regionEditions } from '@necromance/cardinal-engine';
+  getRegisteredRegionArea, regionEditionForVersion, nextRegionUpgradeVersion } from '@necromance/cardinal-engine';
 import { NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot, NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
@@ -666,14 +666,8 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
-  const latestEdition = regionEditionForVersion(NECROMANCE_LATEST_EXECUTION_VERSION)?.edition;
-  const latestVersions = latestEdition ? new Set(Object.values(latestEdition.versions)) : undefined;
-  if (latestVersions?.has(version)) return undefined;
-  for (const { parents, versions } of regionEditions) {
-    for (const family of ['supply', 'campaign', 'equipment'] as const) {
-      if (parents[family] === version) return versions[family];
-    }
-  }
+  const nextEdition = nextRegionUpgradeVersion(version);
+  if (nextEdition) return nextEdition;
   if (version === NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION) return NECROMANCE_OPENING_BOSS_BREAK_VERSION;
   if (version === NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION) return NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION;
   if (version === NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION) return NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION;
@@ -895,8 +889,11 @@ async function commit(operation?: Operation) {
         playback.cues.every(cue => ['hit', 'guard', 'support', 'ineffective'].includes(cue.kind));
       if (!toggledPause) automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
       play = !toggledPause && playback.cues.length > 0 && !routineUndead;
-      if (operation.kind === 'OPENING_ENCOUNTER' || !wasFighting && battleActive() || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) {
+      if (operation.kind === 'OPENING_ENCOUNTER' || !wasFighting && battleActive() || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT') || operation.kind === 'FORM_PASS') {
         battleChoices = {};
+        battleControlOpener = '';
+      } else if (operation.kind === 'FORM_ACTIVATE') {
+        battleChoices = playback.willPlayMajor ? {} : { battlePanel: 'skills' };
         battleControlOpener = '';
       }
       const report = results.read(save);
@@ -1127,6 +1124,10 @@ async function commit(operation?: Operation) {
     samples.push(sample);
     const restored = () => {
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
+      if (operation?.kind === 'FORM_ACTIVATE' && battleActive() && save?.combat?.control?.form?.state.kind === 'ACTIVE') {
+        battleChoices = { battlePanel: 'skills' };
+        refreshBattleControls('.nc-battle-sheet h2', true);
+      }
       scheduleAutomaticTurn();
     };
     const finishedBattlePresentation = play && finishingHit;

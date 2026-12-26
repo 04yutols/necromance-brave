@@ -3486,6 +3486,18 @@
   #nb-opening [data-live-battle] .nb-order-label {
     flex: none;
   }
+  /* The interrupt replaces a short prompt with a longer ally forecast.
+     Keep it on the same line and let wider names scroll within the note. */
+  #nb-opening [data-live-battle][data-interrupt-pending="true"] .nb-order-note:has([data-undead-forecast]) {
+    min-width: 0;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #nb-opening [data-live-battle][data-interrupt-pending="true"] .nb-order-note [data-undead-forecast] {
+    font-size: inherit;
+    line-height: inherit;
+  }
   /* Let the arena absorb changes in forecast height while the sheet body scrolls. */
   #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-field-wrap {
     flex: 1 1 0;
@@ -6842,5 +6854,164 @@
   #nb-opening .nc-intro-line {
     font-size: 0.88rem;
     line-height: 1.65;
+  }
+}
+
+/* === P0 Demon Form Interrupt & 4-Job Skills UI === */
+#nb-opening [data-live-battle] .nb-unit[data-art-role="PROTAGONIST"][data-shape="demon"] {
+  filter: drop-shadow(0 0 8px rgba(177, 108, 245, 0.72));
+}
+#nb-opening [data-live-battle] .nb-order ol li[data-demon-active="true"],
+#nb-opening [data-live-battle] .nb-order ol li[data-demon-interrupt="true"] {
+  background: #2f1a46;
+  border-color: #c285ff;
+  color: #f8ebff;
+  box-shadow: 0 0 8px rgba(182, 114, 248, 0.45);
+}
+#nb-opening [data-live-battle] .nb-order ol li[data-demon-active="true"] .nc-order-tag,
+#nb-opening [data-live-battle] .nb-order ol li[data-demon-interrupt="true"] .nc-order-tag {
+  color: #e6b8ff;
+}
+#nb-opening [data-live-battle] .nc-form-badge[data-form-state="ACTIVE"] {
+  border-color: #b77cf2;
+  color: #f6e7ff;
+  background: #351d4d;
+}
+#nb-opening [data-live-battle] .nc-form-badge[data-form-state="READY"] {
+  border-color: #d7a6ff;
+  color: #fff2ff;
+  background: #40205c;
+}
+#nb-opening [data-live-battle] .nc-battle-decision[data-form-window="true"] {
+  border-color: #b77cf2;
+  background: linear-gradient(90deg, rgba(57, 27, 84, 0.92), rgba(31, 23, 44, 0.92));
+}
+#nb-opening [data-live-battle] .nc-battle-decision[data-form-window="true"] h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening [data-live-battle] .nc-form-window-note {
+  display: inline-block;
+  margin-inline-start: 0;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #e4c7ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening [data-live-battle] .nc-battle-btn-demon {
+  background: #2a1d38;
+  color: #e8d8f7;
+  border-color: #7c56a4;
+}
+#nb-opening [data-live-battle] .nc-battle-btn-demon[data-demon-ready="true"]:not(:disabled),
+#nb-opening [data-live-battle] .nc-battle-btn-demon[data-demon-skills-btn="true"]:not(:disabled) {
+  background: linear-gradient(135deg, #6e2ea8, #4b1d78);
+  color: #fff6ff;
+  border-color: #e0b3ff;
+  box-shadow: 0 0 10px rgba(188, 114, 255, 0.55);
+}
+#nb-opening .nc-skill-sheet-row[data-skill-kind="demon"] {
+  border-color: #9e66d8;
+  background: linear-gradient(135deg, #2d1b40, #21152f);
+  color: #f6ebff;
+}
+#nb-opening .nc-skill-sheet-row[data-demon-job-skill="true"] {
+  border-color: #cc94ff;
+  background: linear-gradient(135deg, #3c1f59, #241438);
+  box-shadow: inset 0 0 0 1px rgba(224, 179, 255, 0.25);
+}
+#nb-opening .nc-skill-sheet-row[data-demon-job-skill="true"] .nc-skill-sheet-main strong {
+  color: #fbf2ff;
+}
+#nb-opening .nc-skill-sheet-row[data-demon-job-skill="true"] .nc-skill-sheet-cost {
+  color: #e6b8ff;
+}
+#nb-opening .nc-demon-job-pill {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: #6c2ca8;
+  color: #fff5ff;
+  border: 1px solid #d5a6ff;
+  vertical-align: 1px;
+}
+#nb-opening [data-live-battle]:is([data-form="READY"],[data-form="ACTIVE"],[data-form-window="true"]) .nc-arena-allies:not([data-party-size="1"]) {
+  inset-inline-end: 48%;
+}
+#nb-opening [data-live-battle] .nc-omen-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.15rem;
+}
+#nb-opening [data-live-battle] .nc-omen-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(34, 29, 44, 0.88);
+  color: #f3e8ff;
+}
+#nb-opening [data-live-battle] .nc-omen-flag.is-disrupted {
+  border-color: #d8a25e;
+  background: rgba(68, 43, 18, 0.9);
+  color: #ffe2b8;
+}
+#nb-opening [data-live-battle] .nc-omen-flag.is-immune {
+  border-color: #88a9d4;
+  background: rgba(24, 42, 66, 0.9);
+  color: #d7e9ff;
+}
+#nb-opening [data-live-battle] .nc-omen-flag.is-frenzy-no-delay {
+  border-color: #e4726b;
+  background: rgba(78, 22, 24, 0.92);
+  color: #ffd6d4;
+}
+#nb-opening [data-live-battle] .nc-omen-flag.is-aegis-bound {
+  border-color: #6fd3b8;
+  background: rgba(18, 56, 50, 0.92);
+  color: #d7fff2;
+}
+@media (max-height: 620px) {
+  #nb-opening [data-live-battle] .nc-omen-flags {
+    margin-top: 0;
+    gap: 0.2rem;
+  }
+  #nb-opening [data-live-battle] .nc-omen-flag {
+    font-size: 0.58rem;
+    padding: 0 0.28rem;
+    line-height: 1.25;
+  }
+  #nb-opening [data-live-battle] .nc-omen-gauge:has([data-omen-flags]) .nc-omen-hint {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #nb-opening [data-live-battle][data-battle-sheet-open="false"]:has([data-omen-flags]) .nc-battle-field-wrap {
+    min-height: 74px;
+  }
+  #nb-opening [data-live-battle]:has([data-omen-flags]) .nt-cue {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (min-height: 621px) {
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"]:has(.nc-party-unit:nth-child(3)) .nc-battle-field-wrap {
+    min-height: 140px;
   }
 }

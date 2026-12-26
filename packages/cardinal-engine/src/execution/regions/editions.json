@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.69.0",
+  "latest": "NB-SUPPLY-CONTACT-1.83.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -1809,6 +1809,1458 @@
       },
       "openingIntroPrologue": true,
       "collapsedRoadGatePassThrough": true
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "demonFormInterrupt": {
+        "enabled": true,
+        "turnOrderMode": "BORROW_NEXT_HERO_TURN",
+        "windowTriggers": [
+          "READY_BEFORE_AUTO",
+          "OMEN_BEFORE_RESOLVE"
+        ]
+      },
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.69.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.73.0",
+        "equipment": "NB-EQUIPMENT-1.62.0"
+      },
+      "demonFormJobSkills": {
+        "provisionalTag": "P0_PROVISIONAL_JOB_SKILL",
+        "sharedOmenDelayCap": 1,
+        "skills": [
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_GREATSWORD",
+            "jobId": "BREAKER_KNIGHT",
+            "name": "冥裂の大剣",
+            "description": "物理の一撃で予兆ゲージを大きく削る。本人がブレイクを成立させた時のみ、次の味方攻撃1回の追撃を強化（予兆ごと一度）。",
+            "shortDescription": "敵単体・大削り＋本人ブレイクで次攻撃強化",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "breakBonusBps": 2500,
+            "followUpBonusBps": 3500,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_DECREE",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥軍の号令",
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を大きく強化する（即時追加行動なし・重ね掛け不可・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃強化（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 18000,
+            "attackBonusBps": 4000,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_SOUL_BOLT",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥魂魔弾",
+            "description": "死霊がいない状況でも使える魔攻技。術攻撃をもとに敵一体へ闇の魔弾を放つ。",
+            "shortDescription": "敵単体・魔攻ダメージ（死霊なし可）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 17000,
+            "breakBonusBps": 1000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_ECLIPSE_WEDGE",
+            "jobId": "WEDGE",
+            "name": "時蝕の楔",
+            "description": "予兆中の敵の予定時刻を規定量だけ遅らせ、ブレイクゲージを削る。予兆ごとの遅延上限を共有し、連続遅延は不可。",
+            "shortDescription": "敵単体・予兆遅延（予兆ごと1回）＋削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 16000,
+            "delayCounts": 16,
+            "breakBonusBps": 2000,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_AEGIS_WARD",
+            "jobId": "HEALER",
+            "name": "冥護の結界",
+            "description": "指定した味方のHPを回復し、次の一撃に限定した護りを付与する（重ね掛け不可・効果期限あり）。",
+            "shortDescription": "味方単体・HP回復＋次の一撃限定護り",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 7500,
+            "healBps": 2200,
+            "oneHitWard": true,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.71.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.75.0",
+        "equipment": "NB-EQUIPMENT-1.64.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "demonFormJobSkills": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_CANDIDATE_A",
+        "sharedOmenDelayCap": 1,
+        "skills": [
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_GREATSWORD",
+            "jobId": "BREAKER_KNIGHT",
+            "name": "冥裂の大剣",
+            "description": "物理の一撃で予兆ゲージを大きく削る。本人がブレイクを成立させた時のみ、次の味方攻撃1回の追撃を強化（予兆ごと一度）。",
+            "shortDescription": "敵単体・大削り＋本人ブレイクで次攻撃強化",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "breakBonusBps": 2500,
+            "followUpBonusBps": 3500,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_DECREE",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥軍の号令",
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を大きく強化する（即時追加行動なし・重ね掛け不可・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃強化（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 18000,
+            "attackBonusBps": 4000,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_SOUL_BOLT",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥魂魔弾",
+            "description": "死霊がいない状況でも使える魔攻技。術攻撃をもとに敵一体へ闇の魔弾を放つ。",
+            "shortDescription": "敵単体・魔攻ダメージ（死霊なし可）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 17000,
+            "breakBonusBps": 1000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_ECLIPSE_WEDGE",
+            "jobId": "WEDGE",
+            "name": "時蝕の楔",
+            "description": "予兆中の敵の予定時刻を規定量だけ遅らせ、ブレイクゲージを削る。予兆ごとの遅延上限を共有し、連続遅延は不可。",
+            "shortDescription": "敵単体・予兆遅延（予兆ごと1回）＋削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 16000,
+            "delayCounts": 22,
+            "breakBonusBps": 1200,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_AEGIS_WARD",
+            "jobId": "HEALER",
+            "name": "冥護の結界",
+            "description": "指定した味方のHPを回復し、次の一撃に限定した護りを付与する（重ね掛け不可・効果期限あり）。",
+            "shortDescription": "味方単体・HP回復＋次の一撃限定護り",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 7500,
+            "healBps": 2200,
+            "oneHitWard": true,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          }
+        ]
+      },
+      "wedgeRedesign": {
+        "candidateId": "A",
+        "label": "MILD",
+        "provisional": true,
+        "sharedOmenDisruptionCap": 1,
+        "normalWedge": {
+          "delayGrowthRateBps": 5000,
+          "delayBonusCapBps": 10000,
+          "gaugeGrowthRateBps": 5000,
+          "maxDelayWindupRatioBps": 5000,
+          "maxDelayCounts": 18,
+          "maxGaugeRatioBps": 1800
+        },
+        "eclipseWedge": {
+          "maxDelayWindupRatioBps": 6500,
+          "maxDelayCounts": 22,
+          "gaugeRatioBps": 1200
+        },
+        "skillPowers": {
+          "NRA_DISRUPT": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_ADHERE": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_BIND": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_COUNTER_ORDER": {
+            "delayPowerBps": 10500,
+            "gaugePowerBps": 10500
+          },
+          "NRA_BINDING": {
+            "delayPowerBps": 11250,
+            "gaugePowerBps": 11250
+          },
+          "NRA_FOUNDRY_WEDGE": {
+            "delayPowerBps": 11750,
+            "gaugePowerBps": 11750
+          },
+          "NRA_EMBER_WEDGE": {
+            "delayPowerBps": 12750,
+            "gaugePowerBps": 12750
+          },
+          "NRA_ECHO_WEDGE": {
+            "delayPowerBps": 13750,
+            "gaugePowerBps": 13750
+          },
+          "NRA_NAME_WEDGE": {
+            "delayPowerBps": 14750,
+            "gaugePowerBps": 14750
+          },
+          "NRA_GRAVE_WEDGE": {
+            "delayPowerBps": 15750,
+            "gaugePowerBps": 15750
+          },
+          "NRA_VERDICT_WEDGE": {
+            "delayPowerBps": 16750,
+            "gaugePowerBps": 16750
+          },
+          "NRA_FINISH_WEDGE": {
+            "delayPowerBps": 17750,
+            "gaugePowerBps": 17750
+          },
+          "NRA_CONTRACT_WEDGE": {
+            "delayPowerBps": 18750,
+            "gaugePowerBps": 18750
+          },
+          "NRA_GRADE_WEDGE": {
+            "delayPowerBps": 19750,
+            "gaugePowerBps": 19750
+          },
+          "NRA_DEBT_WEDGE": {
+            "delayPowerBps": 20000,
+            "gaugePowerBps": 20750
+          },
+          "NRA_ASH_CLEAR_WEDGE": {
+            "delayPowerBps": 20000,
+            "gaugePowerBps": 21750
+          },
+          "NRA_SHARED_FIRE_WEDGE": {
+            "delayPowerBps": 20000,
+            "gaugePowerBps": 22750
+          },
+          "NRA_CURRENT_CUT_WEDGE": {
+            "delayPowerBps": 20000,
+            "gaugePowerBps": 23750
+          },
+          "NRA_ENGRAVE_WEDGE": {
+            "delayPowerBps": 20000,
+            "gaugePowerBps": 24750
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.72.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.76.0",
+        "equipment": "NB-EQUIPMENT-1.65.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "demonFormJobSkills": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_CANDIDATE_B",
+        "sharedOmenDelayCap": 1,
+        "skills": [
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_GREATSWORD",
+            "jobId": "BREAKER_KNIGHT",
+            "name": "冥裂の大剣",
+            "description": "物理の一撃で予兆ゲージを大きく削る。本人がブレイクを成立させた時のみ、次の味方攻撃1回の追撃を強化（予兆ごと一度）。",
+            "shortDescription": "敵単体・大削り＋本人ブレイクで次攻撃強化",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "breakBonusBps": 2500,
+            "followUpBonusBps": 3500,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_DECREE",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥軍の号令",
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を大きく強化する（即時追加行動なし・重ね掛け不可・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃強化（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 18000,
+            "attackBonusBps": 4000,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_SOUL_BOLT",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥魂魔弾",
+            "description": "死霊がいない状況でも使える魔攻技。術攻撃をもとに敵一体へ闇の魔弾を放つ。",
+            "shortDescription": "敵単体・魔攻ダメージ（死霊なし可）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 17000,
+            "breakBonusBps": 1000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_ECLIPSE_WEDGE",
+            "jobId": "WEDGE",
+            "name": "時蝕の楔",
+            "description": "予兆中の敵の予定時刻を規定量だけ遅らせ、ブレイクゲージを削る。予兆ごとの遅延上限を共有し、連続遅延は不可。",
+            "shortDescription": "敵単体・予兆遅延（予兆ごと1回）＋削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 16000,
+            "delayCounts": 16,
+            "breakBonusBps": 800,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_AEGIS_WARD",
+            "jobId": "HEALER",
+            "name": "冥護の結界",
+            "description": "指定した味方のHPを回復し、次の一撃に限定した護りを付与する（重ね掛け不可・効果期限あり）。",
+            "shortDescription": "味方単体・HP回復＋次の一撃限定護り",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 7500,
+            "healBps": 2200,
+            "oneHitWard": true,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          }
+        ]
+      },
+      "wedgeRedesign": {
+        "candidateId": "B",
+        "label": "ROLE_SPLIT",
+        "provisional": true,
+        "sharedOmenDisruptionCap": 1,
+        "normalWedge": {
+          "delayGrowthRateBps": 2000,
+          "delayBonusCapBps": 5000,
+          "gaugeGrowthRateBps": 2500,
+          "maxDelayWindupRatioBps": 3500,
+          "maxDelayCounts": 14,
+          "maxGaugeRatioBps": 1200
+        },
+        "eclipseWedge": {
+          "maxDelayWindupRatioBps": 5000,
+          "maxDelayCounts": 16,
+          "gaugeRatioBps": 800
+        },
+        "skillPowers": {
+          "NRA_DISRUPT": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_ADHERE": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_BIND": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_COUNTER_ORDER": {
+            "delayPowerBps": 10200,
+            "gaugePowerBps": 10250
+          },
+          "NRA_BINDING": {
+            "delayPowerBps": 10500,
+            "gaugePowerBps": 10625
+          },
+          "NRA_FOUNDRY_WEDGE": {
+            "delayPowerBps": 10700,
+            "gaugePowerBps": 10875
+          },
+          "NRA_EMBER_WEDGE": {
+            "delayPowerBps": 11100,
+            "gaugePowerBps": 11375
+          },
+          "NRA_ECHO_WEDGE": {
+            "delayPowerBps": 11500,
+            "gaugePowerBps": 11875
+          },
+          "NRA_NAME_WEDGE": {
+            "delayPowerBps": 11900,
+            "gaugePowerBps": 12375
+          },
+          "NRA_GRAVE_WEDGE": {
+            "delayPowerBps": 12300,
+            "gaugePowerBps": 12875
+          },
+          "NRA_VERDICT_WEDGE": {
+            "delayPowerBps": 12700,
+            "gaugePowerBps": 13375
+          },
+          "NRA_FINISH_WEDGE": {
+            "delayPowerBps": 13100,
+            "gaugePowerBps": 13875
+          },
+          "NRA_CONTRACT_WEDGE": {
+            "delayPowerBps": 13500,
+            "gaugePowerBps": 14375
+          },
+          "NRA_GRADE_WEDGE": {
+            "delayPowerBps": 13900,
+            "gaugePowerBps": 14875
+          },
+          "NRA_DEBT_WEDGE": {
+            "delayPowerBps": 14300,
+            "gaugePowerBps": 15375
+          },
+          "NRA_ASH_CLEAR_WEDGE": {
+            "delayPowerBps": 14700,
+            "gaugePowerBps": 15875
+          },
+          "NRA_SHARED_FIRE_WEDGE": {
+            "delayPowerBps": 15000,
+            "gaugePowerBps": 16375
+          },
+          "NRA_CURRENT_CUT_WEDGE": {
+            "delayPowerBps": 15000,
+            "gaugePowerBps": 16875
+          },
+          "NRA_ENGRAVE_WEDGE": {
+            "delayPowerBps": 15000,
+            "gaugePowerBps": 17375
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.73.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.77.0",
+        "equipment": "NB-EQUIPMENT-1.66.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "demonFormJobSkills": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_CANDIDATE_C",
+        "sharedOmenDelayCap": 1,
+        "skills": [
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_GREATSWORD",
+            "jobId": "BREAKER_KNIGHT",
+            "name": "冥裂の大剣",
+            "description": "物理の一撃で予兆ゲージを大きく削る。本人がブレイクを成立させた時のみ、次の味方攻撃1回の追撃を強化（予兆ごと一度）。",
+            "shortDescription": "敵単体・大削り＋本人ブレイクで次攻撃強化",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "breakBonusBps": 2500,
+            "followUpBonusBps": 3500,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_DECREE",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥軍の号令",
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を大きく強化する（即時追加行動なし・重ね掛け不可・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃強化（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 18000,
+            "attackBonusBps": 4000,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_SOUL_BOLT",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥魂魔弾",
+            "description": "死霊がいない状況でも使える魔攻技。術攻撃をもとに敵一体へ闇の魔弾を放つ。",
+            "shortDescription": "敵単体・魔攻ダメージ（死霊なし可）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 17000,
+            "breakBonusBps": 1000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_ECLIPSE_WEDGE",
+            "jobId": "WEDGE",
+            "name": "時蝕の楔",
+            "description": "予兆中の敵の予定時刻を規定量だけ遅らせ、ブレイクゲージを削る。予兆ごとの遅延上限を共有し、連続遅延は不可。",
+            "shortDescription": "敵単体・予兆遅延（予兆ごと1回）＋削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 16000,
+            "delayCounts": 14,
+            "breakBonusBps": 500,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_AEGIS_WARD",
+            "jobId": "HEALER",
+            "name": "冥護の結界",
+            "description": "指定した味方のHPを回復し、次の一撃に限定した護りを付与する（重ね掛け不可・効果期限あり）。",
+            "shortDescription": "味方単体・HP回復＋次の一撃限定護り",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 7500,
+            "healBps": 2200,
+            "oneHitWard": true,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          }
+        ]
+      },
+      "wedgeRedesign": {
+        "candidateId": "C",
+        "label": "STRONG_CAP",
+        "provisional": true,
+        "sharedOmenDisruptionCap": 1,
+        "normalWedge": {
+          "delayGrowthRateBps": 1000,
+          "delayBonusCapBps": 2500,
+          "gaugeGrowthRateBps": 1500,
+          "maxDelayWindupRatioBps": 2500,
+          "maxDelayCounts": 10,
+          "maxGaugeRatioBps": 800
+        },
+        "eclipseWedge": {
+          "maxDelayWindupRatioBps": 4000,
+          "maxDelayCounts": 14,
+          "gaugeRatioBps": 500
+        },
+        "skillPowers": {
+          "NRA_DISRUPT": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_ADHERE": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_BIND": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_COUNTER_ORDER": {
+            "delayPowerBps": 10100,
+            "gaugePowerBps": 10150
+          },
+          "NRA_BINDING": {
+            "delayPowerBps": 10250,
+            "gaugePowerBps": 10375
+          },
+          "NRA_FOUNDRY_WEDGE": {
+            "delayPowerBps": 10350,
+            "gaugePowerBps": 10525
+          },
+          "NRA_EMBER_WEDGE": {
+            "delayPowerBps": 10550,
+            "gaugePowerBps": 10825
+          },
+          "NRA_ECHO_WEDGE": {
+            "delayPowerBps": 10750,
+            "gaugePowerBps": 11125
+          },
+          "NRA_NAME_WEDGE": {
+            "delayPowerBps": 10950,
+            "gaugePowerBps": 11425
+          },
+          "NRA_GRAVE_WEDGE": {
+            "delayPowerBps": 11150,
+            "gaugePowerBps": 11725
+          },
+          "NRA_VERDICT_WEDGE": {
+            "delayPowerBps": 11350,
+            "gaugePowerBps": 12025
+          },
+          "NRA_FINISH_WEDGE": {
+            "delayPowerBps": 11550,
+            "gaugePowerBps": 12325
+          },
+          "NRA_CONTRACT_WEDGE": {
+            "delayPowerBps": 11750,
+            "gaugePowerBps": 12625
+          },
+          "NRA_GRADE_WEDGE": {
+            "delayPowerBps": 11950,
+            "gaugePowerBps": 12925
+          },
+          "NRA_DEBT_WEDGE": {
+            "delayPowerBps": 12150,
+            "gaugePowerBps": 13225
+          },
+          "NRA_ASH_CLEAR_WEDGE": {
+            "delayPowerBps": 12350,
+            "gaugePowerBps": 13525
+          },
+          "NRA_SHARED_FIRE_WEDGE": {
+            "delayPowerBps": 12500,
+            "gaugePowerBps": 13825
+          },
+          "NRA_CURRENT_CUT_WEDGE": {
+            "delayPowerBps": 12500,
+            "gaugePowerBps": 14125
+          },
+          "NRA_ENGRAVE_WEDGE": {
+            "delayPowerBps": 12500,
+            "gaugePowerBps": 14425
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.74.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.78.0",
+        "equipment": "NB-EQUIPMENT-1.67.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.70.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.74.0",
+        "equipment": "NB-EQUIPMENT-1.63.0"
+      },
+      "demonFormJobSkills": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_CANDIDATE_B_SKIP_FIX",
+        "sharedOmenDelayCap": 1,
+        "skills": [
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_GREATSWORD",
+            "jobId": "BREAKER_KNIGHT",
+            "name": "冥裂の大剣",
+            "description": "物理の一撃で予兆ゲージを大きく削る。本人がブレイクを成立させた時のみ、次の味方攻撃1回の追撃を強化（予兆ごと一度）。",
+            "shortDescription": "敵単体・大削り＋本人ブレイクで次攻撃強化",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "breakBonusBps": 2500,
+            "followUpBonusBps": 3500,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_DECREE",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥軍の号令",
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を大きく強化する（即時追加行動なし・重ね掛け不可・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃強化（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 18000,
+            "attackBonusBps": 4000,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_SOUL_BOLT",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥魂魔弾",
+            "description": "死霊がいない状況でも使える魔攻技。術攻撃をもとに敵一体へ闇の魔弾を放つ。",
+            "shortDescription": "敵単体・魔攻ダメージ（死霊なし可）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 17000,
+            "breakBonusBps": 1000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_ECLIPSE_WEDGE",
+            "jobId": "WEDGE",
+            "name": "時蝕の楔",
+            "description": "予兆中の敵の予定時刻を規定量だけ遅らせ、ブレイクゲージを削る。予兆ごとの遅延上限を共有し、連続遅延は不可。",
+            "shortDescription": "敵単体・予兆遅延（予兆ごと1回）＋削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 16000,
+            "delayCounts": 16,
+            "breakBonusBps": 800,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_AEGIS_WARD",
+            "jobId": "HEALER",
+            "name": "冥護の結界",
+            "description": "指定した味方のHPを回復し、次の一撃に限定した護りを付与する（重ね掛け不可・効果期限あり）。",
+            "shortDescription": "味方単体・HP回復＋次の一撃限定護り",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 7500,
+            "healBps": 2200,
+            "oneHitWard": true,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          }
+        ]
+      },
+      "wedgeRedesign": {
+        "candidateId": "B",
+        "label": "ROLE_SPLIT_SKIP_FIX",
+        "provisional": true,
+        "sharedOmenDisruptionCap": 1,
+        "normalWedge": {
+          "delayGrowthRateBps": 2000,
+          "delayBonusCapBps": 5000,
+          "gaugeGrowthRateBps": 2500,
+          "maxDelayWindupRatioBps": 3500,
+          "maxDelayCounts": 14,
+          "maxGaugeRatioBps": 1200
+        },
+        "eclipseWedge": {
+          "maxDelayWindupRatioBps": 5000,
+          "maxDelayCounts": 16,
+          "gaugeRatioBps": 800
+        },
+        "skillPowers": {
+          "NRA_DISRUPT": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_ADHERE": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_BIND": {
+            "delayPowerBps": 10000,
+            "gaugePowerBps": 10000
+          },
+          "NRA_COUNTER_ORDER": {
+            "delayPowerBps": 10200,
+            "gaugePowerBps": 10250
+          },
+          "NRA_BINDING": {
+            "delayPowerBps": 10500,
+            "gaugePowerBps": 10625
+          },
+          "NRA_FOUNDRY_WEDGE": {
+            "delayPowerBps": 10700,
+            "gaugePowerBps": 10875
+          },
+          "NRA_EMBER_WEDGE": {
+            "delayPowerBps": 11100,
+            "gaugePowerBps": 11375
+          },
+          "NRA_ECHO_WEDGE": {
+            "delayPowerBps": 11500,
+            "gaugePowerBps": 11875
+          },
+          "NRA_NAME_WEDGE": {
+            "delayPowerBps": 11900,
+            "gaugePowerBps": 12375
+          },
+          "NRA_GRAVE_WEDGE": {
+            "delayPowerBps": 12300,
+            "gaugePowerBps": 12875
+          },
+          "NRA_VERDICT_WEDGE": {
+            "delayPowerBps": 12700,
+            "gaugePowerBps": 13375
+          },
+          "NRA_FINISH_WEDGE": {
+            "delayPowerBps": 13100,
+            "gaugePowerBps": 13875
+          },
+          "NRA_CONTRACT_WEDGE": {
+            "delayPowerBps": 13500,
+            "gaugePowerBps": 14375
+          },
+          "NRA_GRADE_WEDGE": {
+            "delayPowerBps": 13900,
+            "gaugePowerBps": 14875
+          },
+          "NRA_DEBT_WEDGE": {
+            "delayPowerBps": 14300,
+            "gaugePowerBps": 15375
+          },
+          "NRA_ASH_CLEAR_WEDGE": {
+            "delayPowerBps": 14700,
+            "gaugePowerBps": 15875
+          },
+          "NRA_SHARED_FIRE_WEDGE": {
+            "delayPowerBps": 15000,
+            "gaugePowerBps": 16375
+          },
+          "NRA_CURRENT_CUT_WEDGE": {
+            "delayPowerBps": 15000,
+            "gaugePowerBps": 16875
+          },
+          "NRA_ENGRAVE_WEDGE": {
+            "delayPowerBps": 15000,
+            "gaugePowerBps": 17375
+          }
+        },
+        "restoreSkipResolveAtOnBreak": true
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.74.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.78.0",
+        "equipment": "NB-EQUIPMENT-1.67.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_BASE",
+        "skills": {
+          "NRA_DEMON_JOB_AEGIS_WARD": {
+            "description": "味方1体のHPを22%回復。未破壊予兆の対象を指定時は予兆紐付け結界を展開し、大技解決時に1回だけ被ダメージを55%軽減（汎用護りと非加算・高い方・最低1ダメ、同一予兆の同対象へ再詠唱不可）。非予兆時は汎用護りを付与。",
+            "shortDescription": "味方単体・22%回復＋予兆結界55%軽減",
+            "omenWardReductionBps": 5500
+          },
+          "NRA_DEMON_JOB_NETHER_DECREE": {
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を+70%強化する（即時追加行動なし・再付与での重複と期限延長なし・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃+70%（追加行動なし）",
+            "attackBonusBps": 7000,
+            "maxTargets": 1,
+            "noRefreshOnRecast": true
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.76.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.80.0",
+        "equipment": "NB-EQUIPMENT-1.69.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_HEALER_45",
+        "skills": {
+          "NRA_DEMON_JOB_AEGIS_WARD": {
+            "description": "味方1体のHPを22%回復。未破壊予兆の対象を指定時は予兆紐付け結界を展開し、大技解決時に1回だけ被ダメージを45%軽減（汎用護りと非加算・高い方・最低1ダメ、同一予兆の同対象へ再詠唱不可）。非予兆時は汎用護りを付与。",
+            "shortDescription": "味方単体・22%回復＋予兆結界45%軽減",
+            "omenWardReductionBps": 4500
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.77.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.81.0",
+        "equipment": "NB-EQUIPMENT-1.70.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_HEALER_65",
+        "skills": {
+          "NRA_DEMON_JOB_AEGIS_WARD": {
+            "description": "味方1体のHPを22%回復。未破壊予兆の対象を指定時は予兆紐付け結界を展開し、大技解決時に1回だけ被ダメージを65%軽減（汎用護りと非加算・高い方・最低1ダメ、同一予兆の同対象へ再詠唱不可）。非予兆時は汎用護りを付与。",
+            "shortDescription": "味方単体・22%回復＋予兆結界65%軽減",
+            "omenWardReductionBps": 6500
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.78.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.82.0",
+        "equipment": "NB-EQUIPMENT-1.71.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_MARSHAL_50",
+        "skills": {
+          "NRA_DEMON_JOB_NETHER_DECREE": {
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を+50%強化する（即時追加行動なし・再付与での重複と期限延長なし・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃+50%（追加行動なし）",
+            "attackBonusBps": 5000,
+            "maxTargets": 1,
+            "noRefreshOnRecast": true
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.79.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.83.0",
+        "equipment": "NB-EQUIPMENT-1.72.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_MARSHAL_90",
+        "skills": {
+          "NRA_DEMON_JOB_NETHER_DECREE": {
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を+90%強化する（即時追加行動なし・再付与での重複と期限延長なし・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃+90%（追加行動なし）",
+            "attackBonusBps": 9000,
+            "maxTargets": 1,
+            "noRefreshOnRecast": true
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.80.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.84.0",
+        "equipment": "NB-EQUIPMENT-1.73.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_MARSHAL_2X45",
+        "skills": {
+          "NRA_DEMON_JOB_NETHER_DECREE": {
+            "description": "指定した死霊と次に有効攻撃を行う未強化死霊の計最大2体の次回攻撃を+45%強化する（即時追加行動なし・再付与での重複と期限延長なし・効果期限あり）。",
+            "shortDescription": "死霊最大2体・次回攻撃+45%（追加行動なし）",
+            "attackBonusBps": 4500,
+            "maxTargets": 2,
+            "noRefreshOnRecast": true
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.81.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.85.0",
+        "equipment": "NB-EQUIPMENT-1.74.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_BREAKER_20",
+        "skills": {
+          "NRA_DEMON_JOB_RIFT_GREATSWORD": {
+            "breakBonusBps": 2000
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.82.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.86.0",
+        "equipment": "NB-EQUIPMENT-1.75.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkillOverrides": {
+        "provisionalTag": "WEDGE_REDESIGN_V1_STAGE2_BREAKER_15",
+        "skills": {
+          "NRA_DEMON_JOB_RIFT_GREATSWORD": {
+            "breakBonusBps": 1500
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_NAMELESS_GRAVE_HILL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.50.0",
+      "demonFormAllJobs": true,
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.83.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.87.0",
+        "equipment": "NB-EQUIPMENT-1.76.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.75.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.79.0",
+        "equipment": "NB-EQUIPMENT-1.68.0"
+      },
+      "demonFormJobSkills": {
+        "provisionalTag": "PR_C_ALL_13_JOBS_PROVISIONAL_V1",
+        "sharedOmenDelayCap": 1,
+        "skills": [
+          {
+            "abilityId": "NRA_DEMON_JOB_DEMON_BLADE",
+            "jobId": "WARRIOR",
+            "name": "魔刃",
+            "description": "低い消費と速い戻りで放つ闇の単体物理斬撃（ブレイク追加削りなし・仮数値）。",
+            "shortDescription": "敵単体・速攻物理斬撃（低SP・追加削りなし）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 15500,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_FLAME",
+            "jobId": "MAGE",
+            "name": "冥炎",
+            "description": "術攻撃をもとに敵一体へ冥炎を放つ単体魔攻（高物防貫通・ブレイク追加削りなし・仮数値）。",
+            "shortDescription": "敵単体・魔攻ダメージ（追加削りなし）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 17,
+            "potencyBps": 15000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_DEMON_SHIELD",
+            "jobId": "WARDEN",
+            "name": "冥盾",
+            "description": "指定した味方1体へ回復なしの純軽減盾を展開。未破壊予兆の対象を指定時は大技解決時に1回だけ被ダメージを40%軽減（汎用護りと非加算・同予兆同対象へ再詠唱不可・仮数値）。非予兆時は物防基準の1撃護りを付与。",
+            "shortDescription": "味方単体・予兆結界40%軽減（回復なし）",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "PHYSICAL",
+            "spCost": 18,
+            "nextWait": 17,
+            "potencyBps": 7000,
+            "oneHitWard": true,
+            "omenWardReductionBps": 4000,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_GREATSWORD",
+            "jobId": "BREAKER_KNIGHT",
+            "name": "冥裂の大剣",
+            "description": "物理の一撃で予兆ゲージを大きく削る。本人がブレイクを成立させた時のみ、次の味方攻撃1回の追撃を強化（予兆ごと一度）。",
+            "shortDescription": "敵単体・大削り＋本人ブレイクで次攻撃強化",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "breakBonusBps": 2500,
+            "followUpBonusBps": 3500,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_DECREE",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥軍の号令",
+            "description": "出撃中の死霊1体を指定し、次回の有効な攻撃を+70%強化する（即時追加行動なし・再付与での重複と期限延長なし・効果期限あり）。",
+            "shortDescription": "死霊単体・次回攻撃+70%（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 18,
+            "nextWait": 16,
+            "potencyBps": 18000,
+            "attackBonusBps": 7000,
+            "maxTargets": 1,
+            "noRefreshOnRecast": true,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_SOUL_BOLT",
+            "jobId": "SOUL_MARSHAL",
+            "name": "冥魂魔弾",
+            "description": "死霊がいない状況でも使える魔攻技。術攻撃をもとに敵一体へ闇の魔弾を放つ。",
+            "shortDescription": "敵単体・魔攻ダメージ（死霊なし可）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 17000,
+            "breakBonusBps": 1000,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_ECLIPSE_WEDGE",
+            "jobId": "WEDGE",
+            "name": "時蝕の楔",
+            "description": "予兆中の敵の予定時刻を初期風溜め50%・最大16カウントまで遅らせ、初期閾値の8%だけブレイクゲージを削る。通常楔と同一予兆の妨害上限（1回）を共有し、耐性中・妨害済みでは使用不可。",
+            "shortDescription": "敵単体・予兆遅延（最大16c・1予兆1妨害共有）＋小削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 16000,
+            "delayCounts": 16,
+            "breakBonusBps": 800,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_AEGIS_WARD",
+            "jobId": "HEALER",
+            "name": "冥護の結界",
+            "description": "味方1体のHPを22%回復。未破壊予兆の対象を指定時は予兆紐付け結界を展開し、大技解決時に1回だけ被ダメージを55%軽減（汎用護りと非加算・高い方・最低1ダメ、同一予兆の同対象へ再詠唱不可）。非予兆時は汎用護りを付与。",
+            "shortDescription": "味方単体・22%回復＋予兆結界55%軽減",
+            "target": "ALLY",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 7500,
+            "healBps": 2200,
+            "oneHitWard": true,
+            "omenWardReductionBps": 5500,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_RIFT_CLEAVE",
+            "jobId": "RIFT_KNIGHT",
+            "name": "断界斬",
+            "description": "ブレイク追加削りを持たない代わりに、敵の予兆ブレイク中または弱点露出中のみ威力が+65%跳ね上がる決戦追撃（通常時は控えめ・仮数値）。",
+            "shortDescription": "敵単体・ブレイク/弱点中のみ威力+65%追撃",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 22,
+            "nextWait": 20,
+            "potencyBps": 15500,
+            "brokenTargetBonusBps": 6500,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_PHANTOM_FORMATION",
+            "jobId": "GHOST_GENERAL",
+            "name": "幽冥陣",
+            "description": "敵一体へ魔攻を放ちつつ、生存中の全出撃死霊（最大3体）の次回攻撃を+30%強化する（即時追加行動なし・再付与延長なし・ブレイク追加削りなし・死霊不在時も魔攻単独で使用可・仮数値）。",
+            "shortDescription": "敵単体魔攻＋全出撃死霊の次回攻撃+30%",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 22,
+            "nextWait": 19,
+            "potencyBps": 14500,
+            "allUndeadAttackBonusBps": 3000,
+            "maxTargets": 3,
+            "noRefreshOnRecast": true,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_CHRONO_CHAINS",
+            "jobId": "TIME_WARDEN",
+            "name": "時縛鎖",
+            "description": "速い戻りで予兆中の敵を初期風溜め35%・最大12カウントまで短遅延し、初期閾値の12%だけブレイクゲージを削る。通常楔・時蝕の楔と1予兆1妨害上限と耐性を共有し、狂暴化時は遅延不可（仮数値）。",
+            "shortDescription": "敵単体・高速短遅延（最大12c・1予兆1妨害共有）＋中削り",
+            "target": "ENEMY",
+            "effect": "BIND",
+            "damageKind": "MAGIC",
+            "spCost": 22,
+            "nextWait": 14,
+            "potencyBps": 16000,
+            "delayCounts": 12,
+            "delayWindupRatioBps": 3500,
+            "breakBonusBps": 1200,
+            "maxDelaysPerOmen": 1,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_NETHER_SANCTUARY",
+            "jobId": "SANCTUARY",
+            "name": "冥聖域",
+            "description": "生存中の味方全員のHPを14%回復。未破壊予兆中は予兆対象へ大技38%軽減の予兆結界、他味方へ1撃護りを展開する（汎用護りと非加算・同一予兆中の再詠唱不可・仮数値）。",
+            "shortDescription": "味方全体・14%回復＋予兆結界38%軽減",
+            "target": "SELF",
+            "effect": "GUARD",
+            "damageKind": "MAGIC",
+            "spCost": 24,
+            "nextWait": 20,
+            "potencyBps": 6500,
+            "healBps": 1400,
+            "oneHitWard": true,
+            "omenWardReductionBps": 3800,
+            "partyWideWard": true,
+            "durationOpportunities": 1,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_UNDEAD_COMMAND",
+            "jobId": "SOUL_MASTER",
+            "name": "死霊軍令",
+            "description": "指定した死霊を含む生存中の出撃死霊最大3体の次回有効攻撃を+45%強化する（即時追加行動なし・再付与での重複と期限延長なし・効果期限あり・仮数値）。",
+            "shortDescription": "死霊最大3体・次回攻撃+45%（追加行動なし）",
+            "target": "DEPLOYED_UNDEAD",
+            "effect": "SUPPORT",
+            "damageKind": "MAGIC",
+            "spCost": 22,
+            "nextWait": 18,
+            "potencyBps": 18000,
+            "attackBonusBps": 4500,
+            "maxTargets": 3,
+            "noRefreshOnRecast": true,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_COMMAND_LANCE",
+            "jobId": "SOUL_MASTER",
+            "name": "統率の冥槍",
+            "description": "死霊がいない状況でも使える控えめな代替魔攻（ブレイク追加削りなし・仮数値）。",
+            "shortDescription": "敵単体・代替魔攻（死霊なし可・追加削りなし）",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "MAGIC",
+            "spCost": 20,
+            "nextWait": 18,
+            "potencyBps": 15500,
+            "durationOpportunities": 0,
+            "maxStacks": 1,
+            "provisional": true
+          },
+          {
+            "abilityId": "NRA_DEMON_JOB_OATH_TWIN_STRIKE",
+            "jobId": "OATH_HERO",
+            "name": "冥誓双撃",
+            "description": "物理斬撃＋予兆ゲージ10%追加削り。生存中の死霊が1体以上おり連携条件（死霊の行動済みまたは未破壊予兆中）を満たすと本体威力+20%＆次行動の死霊1体の次回攻撃+35%（追加行動なし・死霊不在時は単独斬撃・仮数値）。",
+            "shortDescription": "敵単体・死霊連携で威力+20%＆次死霊+35%",
+            "target": "ENEMY",
+            "effect": "DAMAGE",
+            "damageKind": "PHYSICAL",
+            "spCost": 22,
+            "nextWait": 19,
+            "potencyBps": 15500,
+            "breakBonusBps": 1000,
+            "oathLinkBonusBps": 2000,
+            "allUndeadAttackBonusBps": 3500,
+            "maxTargets": 1,
+            "noRefreshOnRecast": true,
+            "durationOpportunities": 2,
+            "maxStacks": 1,
+            "provisional": true
+          }
+        ]
+      }
     }
   ]
 }

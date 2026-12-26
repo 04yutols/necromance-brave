@@ -11,7 +11,7 @@ import {
   resolveNecromanceUpgradeAreaId, isNecromanceShopSlotUnlocked, resolveNecromanceShopDepth, openingShopCappedRebuildCost,
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
-import { openingBalancePolicy, type CombatPolicy, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
+import { openingBalancePolicy, type CombatPolicy, type OpeningBalancePolicy, type OpeningBalancePolicyOptions } from './NecromanceOpeningBalancePolicies.js';
 
 export const openingBalanceDigest = (value: unknown) => sha256(canonicalJson(value));
 export const openingBalanceTargets = {
@@ -42,15 +42,18 @@ export class OpeningBalanceRun {
   }
 
   fight(policy: CombatPolicy, observe?: (before: NecromanceSave, after: NecromanceSave, operation: Operation) => void,
-    chooseOverride?: (save: NecromanceSave) => Operation) {
-    const choose = chooseOverride ?? openingBalancePolicy(policy, this.candidate);
-    for (let count = 0; count < 300; count++) {
+    chooseOverride?: (save: NecromanceSave) => Operation,
+    policyOptions?: OpeningBalancePolicyOptions) {
+    const choose = chooseOverride ?? openingBalancePolicy(policy, this.candidate, policyOptions);
+    let actions = 0;
+    for (let commands = 0; commands < 600 && actions < 300; commands++) {
       const battle = this.save.combat!;
       if (battle.phase === 'SETTLED') return battle.outcome;
       const before = this.save;
       const operation: Operation = battle.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' } : choose(before);
       this.send(operation);
       observe?.(before, this.save, operation);
+      if (operation.kind !== 'FORM_ACTIVATE' && operation.kind !== 'FORM_PASS') actions++;
     }
     return this.save.combat!.outcome ?? 'ABORT';
   }

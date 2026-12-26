@@ -19,6 +19,94 @@ export interface DemonFormStage1Edition {
   readonly strikeBreakBonusBps: number;
 }
 
+// Provisional P0 trial settings (feature-gated since 1.70.0).
+export type DemonFormInterruptTurnOrderMode = 'BORROW_NEXT_HERO_TURN';
+export type DemonFormInterruptWindowTrigger = 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE';
+
+export interface DemonFormInterruptEdition {
+  readonly enabled: boolean;
+  readonly turnOrderMode: DemonFormInterruptTurnOrderMode;
+  readonly windowTriggers: readonly DemonFormInterruptWindowTrigger[];
+}
+
+export type DemonFormJobSkillTarget = 'ENEMY' | 'SELF' | 'ALLY' | 'DEPLOYED_UNDEAD';
+export type DemonFormJobSkillEffect = 'DAMAGE' | 'GUARD' | 'INTERRUPT' | 'BIND' | 'SUPPORT';
+export type DemonFormJobSkillDamageKind = 'PHYSICAL' | 'MAGIC';
+
+export interface DemonFormJobSkillEntry {
+  readonly abilityId: string;
+  readonly jobId: string;
+  readonly name: string;
+  readonly description: string;
+  readonly shortDescription: string;
+  readonly target: DemonFormJobSkillTarget;
+  readonly effect: DemonFormJobSkillEffect;
+  readonly damageKind: DemonFormJobSkillDamageKind;
+  readonly spCost: number;
+  readonly nextWait: number;
+  readonly potencyBps: number;
+  readonly breakBonusBps?: number;
+  readonly followUpBonusBps?: number;
+  readonly attackBonusBps?: number;
+  readonly maxTargets?: number;
+  readonly noRefreshOnRecast?: boolean;
+  readonly delayCounts?: number;
+  readonly maxDelaysPerOmen?: number;
+  readonly healBps?: number;
+  readonly oneHitWard?: boolean;
+  readonly omenWardReductionBps?: number;
+  readonly partyWideWard?: boolean;
+  readonly brokenTargetBonusBps?: number;
+  readonly allUndeadAttackBonusBps?: number;
+  readonly oathLinkBonusBps?: number;
+  readonly delayWindupRatioBps?: number;
+  readonly durationOpportunities: number;
+  readonly maxStacks: number;
+  readonly provisional: boolean;
+}
+
+export interface DemonFormJobSkillOverridesEdition {
+  readonly provisionalTag?: string;
+  readonly skills?: Readonly<Record<string, Partial<DemonFormJobSkillEntry>>>;
+}
+
+export interface DemonFormJobSkillsEdition {
+  readonly provisionalTag: string;
+  readonly sharedOmenDelayCap: number;
+  readonly skills: readonly DemonFormJobSkillEntry[];
+}
+
+export interface WedgeRedesignNormalConfig {
+  readonly delayGrowthRateBps: number;
+  readonly delayBonusCapBps: number;
+  readonly gaugeGrowthRateBps: number;
+  readonly maxDelayWindupRatioBps: number;
+  readonly maxDelayCounts: number;
+  readonly maxGaugeRatioBps: number;
+}
+
+export interface WedgeRedesignEclipseConfig {
+  readonly maxDelayWindupRatioBps: number;
+  readonly maxDelayCounts: number;
+  readonly gaugeRatioBps: number;
+}
+
+export interface WedgeRedesignSkillPower {
+  readonly delayPowerBps: number;
+  readonly gaugePowerBps: number;
+}
+
+export interface WedgeRedesignEdition {
+  readonly candidateId: 'A' | 'B' | 'C';
+  readonly label: string;
+  readonly provisional: boolean;
+  readonly sharedOmenDisruptionCap: number;
+  readonly restoreSkipResolveAtOnBreak?: boolean;
+  readonly normalWedge: WedgeRedesignNormalConfig;
+  readonly eclipseWedge: WedgeRedesignEclipseConfig;
+  readonly skillPowers: Readonly<Record<string, WedgeRedesignSkillPower>>;
+}
+
 export type BossActionKind = 'HEAVY' | 'ATTACK';
 
 export interface BossFrenzyStage {
@@ -62,11 +150,73 @@ export const NECROMANCE_OPENING_DEMON_FORM_STAGE1_VERSION = 'NB-SUPPLY-CONTACT-1
 export const NECROMANCE_CAMPAIGN_DEMON_FORM_STAGE1_VERSION = 'NB-CAMPAIGN-ENTRY-1.66.0';
 export const NECROMANCE_EQUIPMENT_DEMON_FORM_STAGE1_VERSION = 'NB-EQUIPMENT-1.55.0';
 
+export const NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION = 'NB-SUPPLY-CONTACT-1.70.0';
+export const NECROMANCE_CAMPAIGN_DEMON_FORM_INTERRUPT_TRIAL_VERSION = 'NB-CAMPAIGN-ENTRY-1.74.0';
+export const NECROMANCE_EQUIPMENT_DEMON_FORM_INTERRUPT_TRIAL_VERSION = 'NB-EQUIPMENT-1.63.0';
+
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_A_VERSION = 'NB-SUPPLY-CONTACT-1.71.0';
+export const NECROMANCE_CAMPAIGN_WEDGE_REDESIGN_CANDIDATE_A_VERSION = 'NB-CAMPAIGN-ENTRY-1.75.0';
+export const NECROMANCE_EQUIPMENT_WEDGE_REDESIGN_CANDIDATE_A_VERSION = 'NB-EQUIPMENT-1.64.0';
+
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_VERSION = 'NB-SUPPLY-CONTACT-1.72.0';
+export const NECROMANCE_CAMPAIGN_WEDGE_REDESIGN_CANDIDATE_B_VERSION = 'NB-CAMPAIGN-ENTRY-1.76.0';
+export const NECROMANCE_EQUIPMENT_WEDGE_REDESIGN_CANDIDATE_B_VERSION = 'NB-EQUIPMENT-1.65.0';
+
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_C_VERSION = 'NB-SUPPLY-CONTACT-1.73.0';
+export const NECROMANCE_CAMPAIGN_WEDGE_REDESIGN_CANDIDATE_C_VERSION = 'NB-CAMPAIGN-ENTRY-1.77.0';
+export const NECROMANCE_EQUIPMENT_WEDGE_REDESIGN_CANDIDATE_C_VERSION = 'NB-EQUIPMENT-1.66.0';
+
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION = 'NB-SUPPLY-CONTACT-1.74.0';
+export const NECROMANCE_CAMPAIGN_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION = 'NB-CAMPAIGN-ENTRY-1.78.0';
+export const NECROMANCE_EQUIPMENT_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION = 'NB-EQUIPMENT-1.67.0';
+
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BASE_VERSION = 'NB-SUPPLY-CONTACT-1.75.0';
+export const NECROMANCE_CAMPAIGN_WEDGE_REDESIGN_STAGE2_BASE_VERSION = 'NB-CAMPAIGN-ENTRY-1.79.0';
+export const NECROMANCE_EQUIPMENT_WEDGE_REDESIGN_STAGE2_BASE_VERSION = 'NB-EQUIPMENT-1.68.0';
+
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_HEALER_45_VERSION = 'NB-SUPPLY-CONTACT-1.76.0';
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_HEALER_65_VERSION = 'NB-SUPPLY-CONTACT-1.77.0';
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_50_VERSION = 'NB-SUPPLY-CONTACT-1.78.0';
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_90_VERSION = 'NB-SUPPLY-CONTACT-1.79.0';
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_2X45_VERSION = 'NB-SUPPLY-CONTACT-1.80.0';
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_20_VERSION = 'NB-SUPPLY-CONTACT-1.81.0';
+export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_15_VERSION = 'NB-SUPPLY-CONTACT-1.82.0';
+
+// Provisional PR C all-13-jobs trial & measurement edition (based on stage2_base = 1.75.0).
+export const NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION = 'NB-SUPPLY-CONTACT-1.83.0';
+export const NECROMANCE_CAMPAIGN_DEMON_FORM_ALL_JOBS_VERSION = 'NB-CAMPAIGN-ENTRY-1.87.0';
+export const NECROMANCE_EQUIPMENT_DEMON_FORM_ALL_JOBS_VERSION = 'NB-EQUIPMENT-1.76.0';
+
+export const NECROMANCE_WEDGE_REDESIGN_CANDIDATE_VERSIONS = {
+  A: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_A_VERSION,
+  B: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_VERSION,
+  C: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_C_VERSION,
+} as const;
+
+export const NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS = {
+  base: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BASE_VERSION,
+  healer_45: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_HEALER_45_VERSION,
+  healer_55: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BASE_VERSION,
+  healer_65: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_HEALER_65_VERSION,
+  marshal_50: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_50_VERSION,
+  marshal_70: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BASE_VERSION,
+  marshal_90: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_90_VERSION,
+  marshal_2x45: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_2X45_VERSION,
+  breaker_25: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BASE_VERSION,
+  breaker_20: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_20_VERSION,
+  breaker_15: NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_15_VERSION,
+} as const;
+
 type Edition = {
   readonly depthGrowth?: DepthGrowthEdition;
   readonly breakWeakPoint?: BreakWeakPointEdition;
   readonly bossBreakF?: BossBreakFEdition;
   readonly demonFormStage1?: DemonFormStage1Edition;
+  readonly demonFormInterrupt?: DemonFormInterruptEdition;
+  readonly demonFormAllJobs?: boolean;
+  readonly demonFormJobSkills?: DemonFormJobSkillsEdition;
+  readonly demonFormJobSkillOverrides?: DemonFormJobSkillOverridesEdition;
+  readonly wedgeRedesign?: WedgeRedesignEdition;
   readonly regionId: string;
   readonly areaIds: readonly string[];
   readonly funeralProcession?: boolean;
@@ -130,6 +280,94 @@ for (const edition of regionEditions) {
       throw new Error(`Invalid demonFormStage1 parameters in ${edition.versions.supply}`);
     }
   }
+  if (edition.demonFormInterrupt) {
+    const dfi = edition.demonFormInterrupt;
+    const validTriggers = new Set<string>(['READY_BEFORE_AUTO', 'OMEN_BEFORE_RESOLVE']);
+    if (
+      typeof dfi.enabled !== 'boolean' ||
+      dfi.turnOrderMode !== 'BORROW_NEXT_HERO_TURN' ||
+      !Array.isArray(dfi.windowTriggers) ||
+      dfi.windowTriggers.some(trigger => !validTriggers.has(trigger)) ||
+      new Set(dfi.windowTriggers).size !== dfi.windowTriggers.length
+    ) {
+      throw new Error(`Invalid demonFormInterrupt parameters in ${edition.versions.supply}`);
+    }
+  }
+  if (edition.demonFormJobSkills) {
+    const dfjs = edition.demonFormJobSkills;
+    const validTargets = new Set<string>(['ENEMY', 'SELF', 'ALLY', 'DEPLOYED_UNDEAD']);
+    const validEffects = new Set<string>(['DAMAGE', 'GUARD', 'INTERRUPT', 'BIND', 'SUPPORT']);
+    const validDamageKinds = new Set<string>(['PHYSICAL', 'MAGIC']);
+    const seenIds = new Set<string>();
+    if (
+      typeof dfjs.provisionalTag !== 'string' || !dfjs.provisionalTag.length ||
+      !Number.isInteger(dfjs.sharedOmenDelayCap) || dfjs.sharedOmenDelayCap < 1 ||
+      !Array.isArray(dfjs.skills) || !dfjs.skills.length
+    ) {
+      throw new Error(`Invalid demonFormJobSkills header in ${edition.versions.supply}`);
+    }
+    for (const skill of dfjs.skills) {
+      if (
+        typeof skill.abilityId !== 'string' || !/^NRA_DEMON_JOB_[A-Z0-9_]+$/.test(skill.abilityId) ||
+        seenIds.has(skill.abilityId) ||
+        typeof skill.jobId !== 'string' || !skill.jobId.length ||
+        typeof skill.name !== 'string' || !skill.name.length ||
+        typeof skill.description !== 'string' || !skill.description.length ||
+        typeof skill.shortDescription !== 'string' || !skill.shortDescription.length ||
+        !validTargets.has(skill.target) ||
+        !validEffects.has(skill.effect) ||
+        !validDamageKinds.has(skill.damageKind) ||
+        !Number.isInteger(skill.spCost) || skill.spCost < 0 || skill.spCost > 100 ||
+        !Number.isInteger(skill.nextWait) || skill.nextWait < 1 || skill.nextWait > 1000 ||
+        !Number.isInteger(skill.potencyBps) || skill.potencyBps < 1 || skill.potencyBps > 100000 ||
+        !Number.isInteger(skill.durationOpportunities) || skill.durationOpportunities < 0 ||
+        !Number.isInteger(skill.maxStacks) || skill.maxStacks < 1 ||
+        (skill.maxTargets !== undefined && (!Number.isInteger(skill.maxTargets) || skill.maxTargets < 1 || skill.maxTargets > 4)) ||
+        (skill.noRefreshOnRecast !== undefined && typeof skill.noRefreshOnRecast !== 'boolean') ||
+        (skill.omenWardReductionBps !== undefined && (!Number.isInteger(skill.omenWardReductionBps) || skill.omenWardReductionBps < 0 || skill.omenWardReductionBps > 10000)) ||
+        (skill.partyWideWard !== undefined && typeof skill.partyWideWard !== 'boolean') ||
+        (skill.brokenTargetBonusBps !== undefined && (!Number.isInteger(skill.brokenTargetBonusBps) || skill.brokenTargetBonusBps < 0 || skill.brokenTargetBonusBps > 50000)) ||
+        (skill.allUndeadAttackBonusBps !== undefined && (!Number.isInteger(skill.allUndeadAttackBonusBps) || skill.allUndeadAttackBonusBps < 0 || skill.allUndeadAttackBonusBps > 50000)) ||
+        (skill.oathLinkBonusBps !== undefined && (!Number.isInteger(skill.oathLinkBonusBps) || skill.oathLinkBonusBps < 0 || skill.oathLinkBonusBps > 50000)) ||
+        (skill.delayWindupRatioBps !== undefined && (!Number.isInteger(skill.delayWindupRatioBps) || skill.delayWindupRatioBps < 0 || skill.delayWindupRatioBps > 10000)) ||
+        typeof skill.provisional !== 'boolean'
+      ) {
+        throw new Error(`Invalid demonFormJobSkills entry ${skill.abilityId} in ${edition.versions.supply}`);
+      }
+      seenIds.add(skill.abilityId);
+    }
+  }
+  if (edition.wedgeRedesign) {
+    const wr = edition.wedgeRedesign;
+    const nw = wr.normalWedge;
+    const ew = wr.eclipseWedge;
+    if (
+      !['A', 'B', 'C'].includes(wr.candidateId) ||
+      typeof wr.label !== 'string' || !wr.label.length ||
+      typeof wr.provisional !== 'boolean' ||
+      (wr.restoreSkipResolveAtOnBreak !== undefined && typeof wr.restoreSkipResolveAtOnBreak !== 'boolean') ||
+      !Number.isInteger(wr.sharedOmenDisruptionCap) || wr.sharedOmenDisruptionCap < 1 ||
+      !Number.isInteger(nw.delayGrowthRateBps) || nw.delayGrowthRateBps < 0 || nw.delayGrowthRateBps > 10000 ||
+      !Number.isInteger(nw.delayBonusCapBps) || nw.delayBonusCapBps < 0 || nw.delayBonusCapBps > 100000 ||
+      !Number.isInteger(nw.gaugeGrowthRateBps) || nw.gaugeGrowthRateBps < 0 || nw.gaugeGrowthRateBps > 10000 ||
+      !Number.isInteger(nw.maxDelayWindupRatioBps) || nw.maxDelayWindupRatioBps < 0 || nw.maxDelayWindupRatioBps > 10000 ||
+      !Number.isInteger(nw.maxDelayCounts) || nw.maxDelayCounts < 0 || nw.maxDelayCounts > 100 ||
+      !Number.isInteger(nw.maxGaugeRatioBps) || nw.maxGaugeRatioBps < 0 || nw.maxGaugeRatioBps > 10000 ||
+      !Number.isInteger(ew.maxDelayWindupRatioBps) || ew.maxDelayWindupRatioBps < 0 || ew.maxDelayWindupRatioBps > 10000 ||
+      !Number.isInteger(ew.maxDelayCounts) || ew.maxDelayCounts < 0 || ew.maxDelayCounts > 100 ||
+      !Number.isInteger(ew.gaugeRatioBps) || ew.gaugeRatioBps < 0 || ew.gaugeRatioBps > 10000
+    ) {
+      throw new Error(`Invalid wedgeRedesign parameters in ${edition.versions.supply}`);
+    }
+    for (const [abilityId, power] of Object.entries(wr.skillPowers ?? {})) {
+      if (
+        !Number.isInteger(power.delayPowerBps) || power.delayPowerBps < 1 || power.delayPowerBps > 100000 ||
+        !Number.isInteger(power.gaugePowerBps) || power.gaugePowerBps < 1 || power.gaugePowerBps > 100000
+      ) {
+        throw new Error(`Invalid wedgeRedesign.skillPowers[${abilityId}] in ${edition.versions.supply}`);
+      }
+    }
+  }
 }
 const byVersion = new Map<string, { edition: Edition; parent: string; base: string }>();
 for (const edition of regionEditions) {
@@ -162,6 +400,19 @@ export function hasNecromanceOpeningPreparation(version: string): boolean {
 export function hasNecromanceEquipmentInventory500(version: string): boolean {
   const entry = byVersion.get(version);
   return entry !== undefined && (entry.edition.equipmentInventory500 === true || hasNecromanceEquipmentInventory500(entry.parent));
+}
+
+// Follow the promoted ancestry so sibling trial editions cannot divert a save.
+export function nextRegionUpgradeVersion(version: string): string | undefined {
+  const latest = byVersion.get(latestRegionEditionVersion);
+  if (!latest) return undefined;
+  for (let child of Object.values(latest.edition.versions)) {
+    for (let entry = byVersion.get(child); entry; entry = byVersion.get(child)) {
+      if (entry.parent === version) return child;
+      child = entry.parent;
+    }
+  }
+  return undefined;
 }
 
 export function regionEditionForVersion(version: string) {
@@ -231,4 +482,122 @@ export function demonFormStage1ForVersion(version: string): DemonFormStage1Editi
 
 export function hasNecromanceDemonFormStage1(version: string): boolean {
   return demonFormStage1ForVersion(version) !== undefined;
+}
+
+export function demonFormInterruptForVersion(version: string): DemonFormInterruptEdition | undefined {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.demonFormInterrupt) return entry.edition.demonFormInterrupt;
+  }
+  return undefined;
+}
+
+export function hasNecromanceDemonFormInterrupt(version: string): boolean {
+  return demonFormInterruptForVersion(version)?.enabled === true;
+}
+
+export function hasNecromanceDemonFormAllJobs(version: string): boolean {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.demonFormAllJobs === true) return true;
+  }
+  return false;
+}
+
+export function demonFormJobSkillsForVersion(version: string): DemonFormJobSkillsEdition | undefined {
+  const chain: Edition[] = [];
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    chain.unshift(entry.edition);
+  }
+  let resolved: DemonFormJobSkillsEdition | undefined;
+  for (const ed of chain) {
+    if (ed.demonFormJobSkills) {
+      resolved = ed.demonFormJobSkills;
+    }
+    if (ed.demonFormJobSkillOverrides && resolved) {
+      const ov = ed.demonFormJobSkillOverrides;
+      const skillOverrides = ov.skills ?? {};
+      resolved = {
+        ...resolved,
+        ...(ov.provisionalTag ? { provisionalTag: ov.provisionalTag } : {}),
+        skills: resolved.skills.map(skill =>
+          Object.hasOwn(skillOverrides, skill.abilityId)
+            ? { ...skill, ...skillOverrides[skill.abilityId] }
+            : skill,
+        ),
+      };
+    }
+  }
+  return resolved;
+}
+
+for (const edition of regionEditions) {
+  if (!edition.demonFormJobSkillOverrides) continue;
+  const resolved = demonFormJobSkillsForVersion(edition.versions.supply);
+  if (!resolved) {
+    throw new Error(`demonFormJobSkillOverrides without base demonFormJobSkills in ${edition.versions.supply}`);
+  }
+  for (const abilityId of Object.keys(edition.demonFormJobSkillOverrides.skills ?? {})) {
+    if (!resolved.skills.some(s => s.abilityId === abilityId)) {
+      throw new Error(`Unknown demonFormJobSkillOverrides abilityId ${abilityId} in ${edition.versions.supply}`);
+    }
+  }
+  for (const skill of resolved.skills) {
+    if (
+      !Number.isInteger(skill.spCost) || skill.spCost < 0 || skill.spCost > 100 ||
+      !Number.isInteger(skill.nextWait) || skill.nextWait < 1 || skill.nextWait > 1000 ||
+      !Number.isInteger(skill.potencyBps) || skill.potencyBps < 1 || skill.potencyBps > 100000 ||
+      (skill.breakBonusBps !== undefined && (!Number.isInteger(skill.breakBonusBps) || skill.breakBonusBps < 0 || skill.breakBonusBps > 10000)) ||
+      (skill.attackBonusBps !== undefined && (!Number.isInteger(skill.attackBonusBps) || skill.attackBonusBps < 0 || skill.attackBonusBps > 50000)) ||
+      (skill.maxTargets !== undefined && (!Number.isInteger(skill.maxTargets) || skill.maxTargets < 1 || skill.maxTargets > 4)) ||
+      (skill.noRefreshOnRecast !== undefined && typeof skill.noRefreshOnRecast !== 'boolean') ||
+      (skill.omenWardReductionBps !== undefined && (!Number.isInteger(skill.omenWardReductionBps) || skill.omenWardReductionBps < 0 || skill.omenWardReductionBps > 10000))
+    ) {
+      throw new Error(`Invalid resolved demonFormJobSkills entry ${skill.abilityId} in ${edition.versions.supply}`);
+    }
+  }
+}
+
+export function wedgeRedesignForVersion(version: string): WedgeRedesignEdition | undefined {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.wedgeRedesign) return entry.edition.wedgeRedesign;
+  }
+  return undefined;
+}
+
+export function hasNecromanceWedgeRedesign(version: string): boolean {
+  return wedgeRedesignForVersion(version) !== undefined;
+}
+
+export function necromanceDeriveWedgeSkillPower(
+  potencyBps: number,
+  normalConfig: Pick<WedgeRedesignNormalConfig, 'delayGrowthRateBps' | 'delayBonusCapBps' | 'gaugeGrowthRateBps'>,
+): WedgeRedesignSkillPower {
+  const base = Math.min(potencyBps, 10000);
+  const excess = Math.max(0, potencyBps - 10000);
+  const delayPowerBps = base + Math.min(normalConfig.delayBonusCapBps, Math.floor(excess * normalConfig.delayGrowthRateBps / 10000));
+  const gaugePowerBps = base + Math.floor(excess * normalConfig.gaugeGrowthRateBps / 10000);
+  return { delayPowerBps, gaugePowerBps };
+}
+
+export function necromanceResolveWedgeSkillPower(
+  abilityId: string,
+  potencyBps: number,
+  versionOrConfig: string | WedgeRedesignEdition | undefined,
+): WedgeRedesignSkillPower {
+  const cfg = typeof versionOrConfig === 'string' ? wedgeRedesignForVersion(versionOrConfig) : versionOrConfig;
+  if (!cfg) return { delayPowerBps: potencyBps, gaugePowerBps: potencyBps };
+  const registered = Object.hasOwn(cfg.skillPowers, abilityId) ? cfg.skillPowers[abilityId] : undefined;
+  if (registered) return registered;
+  return necromanceDeriveWedgeSkillPower(potencyBps, cfg.normalWedge);
+}
+
+export function allRegisteredDemonFormJobSkills(): readonly DemonFormJobSkillEntry[] {
+  const byId = new Map<string, DemonFormJobSkillEntry>();
+  for (const edition of regionEditions) {
+    for (const skill of edition.demonFormJobSkills?.skills ?? []) {
+      if (!byId.has(skill.abilityId)) {
+        byId.set(skill.abilityId, skill);
+      }
+    }
+  }
+  return [...byId.values()];
 }

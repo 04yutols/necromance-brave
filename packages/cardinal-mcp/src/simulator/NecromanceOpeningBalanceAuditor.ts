@@ -3,7 +3,7 @@ import { performance } from 'node:perf_hooks';
 import { canonicalJson, hasNecromanceBattleRedesignStage1, NecromanceExecutionRules, NecromanceRules, MASTER_PROVENANCE, NECROMANCE_CAMPAIGN_MONSTER_VARIETY_VERSION, sha256 } from '@necromance/cardinal-engine';
 import { abilityUnavailable, applyNecromanceCommand, createNecromanceGame, encodeNecromanceSave, equippedHeroAbilities, createOpeningBalanceSaveVerifier, openingBalanceBaseline } from '@necromance/core-runtime';
 import type { NecromanceSave, OpeningBalanceCandidate, Operation } from '@necromance/core-runtime';
-import { openingBalancePolicies, type CombatPolicy, type OpeningBalancePolicy } from './NecromanceOpeningBalancePolicies.js';
+import { openingBalancePolicies, type CombatPolicy, type OpeningBalancePolicy, type OpeningBalancePolicyOptions } from './NecromanceOpeningBalancePolicies.js';
 import { OpeningBalanceRun, type OpeningBalanceRouteCache, openingBalanceDigest, openingBalanceTargets, reachOpeningBalanceCheckpoints, measureOpeningHp } from './NecromanceOpeningBalanceRoutes.js';
 
 export const openingBalanceSeeds = [42, 43, 44, 48, 50, 52, 53, 55] as const;
@@ -168,7 +168,7 @@ export class OpeningBattleInstrumentation {
   }
 }
 
-export function evaluateOpeningBalanceBattle(start: NecromanceSave, policy: CombatPolicy, candidate?: OpeningBalanceCandidate, measureFeel = false, instrument = false) {
+export function evaluateOpeningBalanceBattle(start: NecromanceSave, policy: CombatPolicy, candidate?: OpeningBalanceCandidate, measureFeel = false, instrument = false, policyOptions?: OpeningBalancePolicyOptions) {
   const instrumentation = instrument ? new OpeningBattleInstrumentation(candidate) : undefined;
   const run = new OpeningBalanceRun(start, candidate);
   const heroId = start.identity.protagonistId;
@@ -212,7 +212,7 @@ export function evaluateOpeningBalanceBattle(start: NecromanceSave, policy: Comb
     outcome = run.fight(policy, measureFeel || instrumentation ? (before, after, operation) => {
       if (measureFeel) observe(before, after);
       instrumentation?.observe(before, after, operation);
-    } : undefined);
+    } : undefined, undefined, policyOptions);
   } catch (cause) {
     outcome = 'ERROR';
     error = String(cause);

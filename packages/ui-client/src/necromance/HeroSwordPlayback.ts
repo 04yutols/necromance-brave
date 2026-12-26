@@ -69,10 +69,21 @@ export function mapProtagonistSkill(abilityId?: string): 'FIRE_SWEEP' | 'THUNDER
   if (abilityId === 'FIRE_SWEEP' || abilityId === 'THUNDER_THRUST' || abilityId === 'HEAVY_CLEAVE') {
     return abilityId;
   }
-  if (abilityId === 'NRA_HERO_BREAK' || abilityId === 'NRA_RESONANCE' || abilityId === 'NRA_DEMON_STRIKE') {
+  if (
+    abilityId === 'NRA_HERO_BREAK' ||
+    abilityId === 'NRA_RESONANCE' ||
+    abilityId === 'NRA_DEMON_STRIKE' ||
+    abilityId === 'NRA_DEMON_JOB_RIFT_GREATSWORD' ||
+    abilityId === 'NRA_DEMON_JOB_SOUL_BOLT' ||
+    abilityId === 'NRA_DEMON_JOB_NETHER_FLAME' ||
+    abilityId === 'NRA_DEMON_JOB_RIFT_CLEAVE' ||
+    abilityId === 'NRA_DEMON_JOB_PHANTOM_FORMATION' ||
+    abilityId === 'NRA_DEMON_JOB_COMMAND_LANCE' ||
+    abilityId === 'NRA_DEMON_JOB_OATH_TWIN_STRIKE'
+  ) {
     return 'HEAVY_CLEAVE';
   }
-  if (abilityId === 'NRA_WEAPON_APPLICATION') {
+  if (abilityId === 'NRA_WEAPON_APPLICATION' || abilityId === 'NRA_DEMON_JOB_DEMON_BLADE') {
     return 'THUNDER_THRUST';
   }
   return 'FIRE_SWEEP';
@@ -311,6 +322,33 @@ export class HeroSwordPlayback {
           return;
         }
         octx.drawImage(img, 0, 0, w, h);
+        if (asset.key.startsWith('job-')) {
+          const imgData = octx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+          const visited = new Uint8Array(w * h);
+          const queue = new Int32Array(w * h);
+          let head = 0, tail = 0;
+          const isBlack = (idx: number) => data[idx] <= 18 && data[idx + 1] <= 18 && data[idx + 2] <= 18;
+          const enqueue = (x: number, y: number) => {
+            const p = y * w + x;
+            if (visited[p]) return;
+            if (!isBlack(p * 4)) return;
+            visited[p] = 1;
+            queue[tail++] = p;
+          };
+          for (let x = 0; x < w; x++) { enqueue(x, 0); enqueue(x, h - 1); }
+          for (let y = 0; y < h; y++) { enqueue(0, y); enqueue(w - 1, y); }
+          while (head < tail) {
+            const p = queue[head++];
+            data[p * 4 + 3] = 0;
+            const x = p % w, y = (p - x) / w;
+            if (x > 0) enqueue(x - 1, y);
+            if (x + 1 < w) enqueue(x + 1, y);
+            if (y > 0) enqueue(x, y - 1);
+            if (y + 1 < h) enqueue(x, y + 1);
+          }
+          octx.putImageData(imgData, 0, 0);
+        }
         this.adoptedArtCache.set(asset.key, offscreen);
         resolve(offscreen);
         if (this.tableau?.isConnected && this.motion && this.canvas && this.raf === undefined) {
@@ -755,7 +793,8 @@ export class HeroSwordPlayback {
         }
         const renderX = originX + (contactX - originX) * approach;
         const renderY = originY + (contactY - originY) * approach;
-        const baseSprite = motion.isDemon
+        const isDedicatedDemonPortrait = heroAdopted.key.startsWith('job-') && heroAdopted.key.endsWith('-form');
+        const baseSprite = motion.isDemon && !isDedicatedDemonPortrait
           ? this.demonTintImage(heroAdopted.key, heroAdoptedCanvas)
           : heroAdoptedCanvas;
         const sprite = hero === this.flashTarget ? this.whiteFlashImage(heroAdoptedCanvas) : baseSprite;
@@ -764,8 +803,8 @@ export class HeroSwordPlayback {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         if (motion.isDemon && hero !== this.flashTarget) {
-          ctx.shadowColor = 'rgba(217, 72, 59, 0.72)';
-          ctx.shadowBlur = 8;
+          ctx.shadowColor = isDedicatedDemonPortrait ? 'rgba(176, 108, 245, 0.85)' : 'rgba(217, 72, 59, 0.72)';
+          ctx.shadowBlur = isDedicatedDemonPortrait ? 12 : 8;
         }
         ctx.drawImage(sprite, 0, 0, sw, sh, Math.round(renderX), Math.round(renderY), Math.round(renderW), Math.round(renderH));
         ctx.restore();

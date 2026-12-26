@@ -56,6 +56,9 @@ export function describeBattleCue(
   }
   if (cue.kind === 'guard' && cue.detail === 'ENEMY_GUARD') return `${source || '敵'}が身を守った`;
   if (cue.kind === 'skip') return cue.detail === 'BOSS_BROKEN' ? `${source}は大技を止められ、体勢を立て直している` : source + '　行動不能';
+  if (cue.kind === 'guard' && typeof cue.healed === 'number' && cue.healed > 0) {
+    return `${skillName || source}　HP +${cue.healed} 回復・護りを展開${target && target !== source ? ' → ' + target : ''}`;
+  }
   const skill = skillName || source;
   return skill + '　' + cueLabels[cue.kind] + (target && target !== source ? ' → ' + target : '');
 }
@@ -160,6 +163,10 @@ function shouldShowBleedSlash(cue: NecromanceCue): boolean {
     case 'NRA_PURSUIT':
     case 'NRA_HERO_BREAK':
     case 'NRA_DEMON_STRIKE':
+    case 'NRA_DEMON_JOB_RIFT_GREATSWORD':
+    case 'NRA_DEMON_JOB_DEMON_BLADE':
+    case 'NRA_DEMON_JOB_RIFT_CLEAVE':
+    case 'NRA_DEMON_JOB_OATH_TWIN_STRIKE':
       return true;
     default:
       return false;
@@ -353,7 +360,12 @@ export class BattlePlayback {
           target.classList.remove('nb-hit-shake', 'nb-hit-flash');
         }, 340);
       } else if (cue.kind === 'guard') {
-        spawnPopup(target ?? actor, cue, '防護', 'nb-pop-guard');
+        const label = typeof cue.healed === 'number' && cue.healed > 0 ? `+${cue.healed} 護り` : '防護';
+        spawnPopup(target ?? actor, cue, label, 'nb-pop-guard');
+      } else if (cue.kind === 'support' && (cue.abilityId === 'NRA_DEMON_JOB_NETHER_DECREE' || cue.abilityId === 'NRA_DEMON_JOB_UNDEAD_COMMAND')) {
+        spawnPopup(target ?? actor, cue, cue.abilityId === 'NRA_DEMON_JOB_UNDEAD_COMMAND' ? '死霊軍令' : '冥軍の号令', 'nb-pop-form');
+      } else if (cue.kind === 'bind' && (cue.abilityId === 'NRA_DEMON_JOB_ECLIPSE_WEDGE' || cue.abilityId === 'NRA_DEMON_JOB_CHRONO_CHAINS')) {
+        spawnPopup(target ?? actor, cue, cue.abilityId === 'NRA_DEMON_JOB_CHRONO_CHAINS' ? '時縛遅延' : '時蝕遅延', 'nb-pop-interrupt');
       } else if (cue.kind === 'interrupt') {
         spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {

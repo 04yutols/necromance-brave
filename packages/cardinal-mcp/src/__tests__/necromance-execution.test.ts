@@ -73,18 +73,29 @@ test('explicit execution declarations and resources preserve older checkpoints a
   assert.equal(capabilities.capabilities.equipmentOverhaulStage1, true);
   assert.equal(capabilities.capabilities.equipmentOverhaulStage2, true);
   assert.equal(capabilities.capabilities.monsterVarietyPhase1, true);
-  const depthTwoVersions = Array.from({ length: 28 }, (_, i) => [
+  const depthTwoVersions = Array.from({ length: 42 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${42 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${46 + i}.0`, `NB-EQUIPMENT-1.${35 + i}.0`,
   ]);
-  assert.equal(capabilities.published.length, 221);
+  const versionsFromSupply = (startMinor: number, endMinor: number) =>
+    Array.from({ length: endMinor - startMinor + 1 }, (_, i) => [
+      `NB-SUPPLY-CONTACT-1.${startMinor + i}.0`,
+      `NB-CAMPAIGN-ENTRY-1.${startMinor + 4 + i}.0`,
+      `NB-EQUIPMENT-1.${startMinor - 7 + i}.0`,
+    ]).flat();
+  assert.equal(capabilities.published.length, 263);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('FIRST_ENCOUNTER_BREAK')).map(e => e.binding.rulesetVersion),
-    ['NB-SUPPLY-CONTACT-1.68.0', 'NB-CAMPAIGN-ENTRY-1.72.0', 'NB-EQUIPMENT-1.61.0',
-      'NB-SUPPLY-CONTACT-1.69.0', 'NB-CAMPAIGN-ENTRY-1.73.0', 'NB-EQUIPMENT-1.62.0']);
+    versionsFromSupply(68, 83));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('OPENING_INTRO_PROLOGUE')).map(e => e.binding.rulesetVersion),
-    ['NB-SUPPLY-CONTACT-1.69.0', 'NB-CAMPAIGN-ENTRY-1.73.0', 'NB-EQUIPMENT-1.62.0']);
+    versionsFromSupply(69, 83));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('COLLAPSED_ROAD_GATE_PASS_THROUGH')).map(e => e.binding.rulesetVersion),
-    ['NB-SUPPLY-CONTACT-1.69.0', 'NB-CAMPAIGN-ENTRY-1.73.0', 'NB-EQUIPMENT-1.62.0']);
-  const depthThreeVersions = Array.from({ length: 15 }, (_, i) => [
+    versionsFromSupply(69, 83));
+  assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_INTERRUPT_TRIAL')).map(e => e.binding.rulesetVersion),
+    versionsFromSupply(70, 83));
+  assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('WEDGE_BREAK_REDESIGN_V1')).map(e => e.binding.rulesetVersion),
+    versionsFromSupply(71, 83));
+  assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_ALL_JOBS_TRIAL')).map(e => e.binding.rulesetVersion),
+    versionsFromSupply(83, 83));
+  const depthThreeVersions = Array.from({ length: 29 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${55 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${59 + i}.0`, `NB-EQUIPMENT-1.${48 + i}.0`,
   ]).flat();
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('BOSS_BREAK_WEAK_POINT')).map(e => e.binding.rulesetVersion),
@@ -377,7 +388,7 @@ async function exercise(client: Client) {
   const progressArgs = { apiVersion: '1.0.0', checkpoint: opening };
   const progress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: progressArgs });
   assert.equal(progress.isError, undefined); assert.deepEqual(progress.structuredContent, callExecutionTool('cardinal_get_necromance_opening_progress', progressArgs));
-  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.69.0');
+  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.83.0');
   const executionHallBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'REGION_BOSS_AREA', board: necromanceExecutionHallBoardDefinition } });
   assert.equal(executionHallBoard.isError, undefined);
   assert.equal((executionHallBoard.structuredContent as Record<string, unknown>).valid, true);

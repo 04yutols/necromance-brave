@@ -18,6 +18,14 @@ const iconByAbilityId = new Map<string, keyof typeof adoptedSkillIconData>([
   ['NRA_COUNTER_ORDER', 'order'],
   ['NRA_HERO_GUARD', 'guard'],
   ['NRA_WARD', 'guard'],
+  ['NRA_DEMON_JOB_NETHER_DECREE', 'order'],
+  ['NRA_DEMON_JOB_ECLIPSE_WEDGE', 'bind'],
+  ['NRA_DEMON_JOB_AEGIS_WARD', 'guard'],
+  ['NRA_DEMON_JOB_DEMON_SHIELD', 'guard'],
+  ['NRA_DEMON_JOB_NETHER_SANCTUARY', 'guard'],
+  ['NRA_DEMON_JOB_CHRONO_CHAINS', 'bind'],
+  ['NRA_DEMON_JOB_UNDEAD_COMMAND', 'order'],
+  ['NRA_DEMON_JOB_PHANTOM_FORMATION', 'order'],
 ]);
 
 export function resolveAdoptedSkillIcon(abilityId: string): string | undefined {

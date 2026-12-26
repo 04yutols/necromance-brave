@@ -155,7 +155,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   await route(page, 'D1_ENTRY');
   await route(page, 'board-wolf');
   await expect(page.locator('[data-shape="wolf"][data-art-role="ENEMY"]')).toBeVisible();
-  await expect(page.locator('[data-shape="hero"][data-adopted-art="hero-04"] .art-adopted-image').first()).toBeVisible();
+  await expect(page.locator('[data-shape="hero"][data-adopted-art="job-WARRIOR-normal"] .art-adopted-image').first()).toBeVisible();
   const phase = page.locator('[data-phase]');
   await expect(phase).toHaveAttribute('data-phase', 'WAITING_INPUT');
   await panel(page, 'more').click();

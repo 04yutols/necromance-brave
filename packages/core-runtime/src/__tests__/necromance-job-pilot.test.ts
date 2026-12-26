@@ -6,9 +6,10 @@ import {
   encodeNecromanceSave, formActionUnavailable, type NecromanceSave, type Operation,
 } from '../index.js';
 
+// These trials activate the form on the hero turn, before interrupt windows were introduced.
 function start(pilot = true) {
   return createNecromanceGame({
-    worldId: 'JOB_PILOT_TEST', seed: 20261220, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION,
+    worldId: 'JOB_PILOT_TEST', seed: 20261220, rulesetVersion: pilot ? 'NB-SUPPLY-CONTACT-1.69.0' : NECROMANCE_LATEST_EXECUTION_VERSION,
     ...(pilot ? { purpose: 'JOB_PILOT' as const } : {}),
   });
 }
