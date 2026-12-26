@@ -1,3 +1,5 @@
+import { fieldGrowth, growthFrame, journeyGrowth, masteryStep } from '../src/necromance/ResultGrowthPresentation.js';
+import { initialJobProgression, jobThresholds, necromanceJobs } from '@necromance/core-runtime';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
@@ -817,4 +819,61 @@ test('proper equipment names render without clipping at 390x844 and 320x568 incl
   }
 
   expect(errors).toEqual([]);
+});
+
+test('growth uses canonical tier steps, including unlocked first jobs, and collapses rank transitions', () => {
+  const save = createNecromanceGame({worldId: 'GROWTH_VIEW', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION});
+  const jobs = save.progression.jobs = initialJobProgression();
+  expect(fieldGrowth(save)).toHaveLength(1);
+  jobs.gate = 3;
+  for (const current of ['WARRIOR', 'SOUL_MARSHAL', 'GHOST_GENERAL'] as const) {
+    jobs.current = current;
+    const steps = jobThresholds[necromanceJobs[current].tier];
+    for (const [i, pt] of steps.entries()) {
+      jobs.points[current] = pt;
+      const step = masteryStep(jobs);
+      expect(step).toEqual({rank: i + 1, value: 0, need: (steps[i + 1] ?? pt) - pt});
+      expect(fieldGrowth(save)[1].after).toEqual(step);
+    }
+  }
+  const gauge = {label: 'EXP', before: {rank: 1, need: 100, value: 50}, after: {rank: 4, need: 400, value: 30}, gain: 580};
+  expect(growthFrame(gauge, .5)).toEqual({...gauge.before, value: 100});
+  expect(growthFrame(gauge, .55)).toEqual({...gauge.after, value: 0});
+  expect(growthFrame(gauge, 1)).toEqual(gauge.after);
+});
+
+test('journey uses historical HERO receipts, separates discarded XP and keeps each job independent', () => {
+  const save = buildEquipmentUnlockedSave();
+  const report = projectNecromanceResults(save);
+  const journey = report.journeys.find(j => j.battles.some(b => b.grants.some(g => g.track === 'HERO')))!;
+  const battle = journey.battles.find(b => b.grants.some(g => g.track === 'HERO'))!;
+  const hero = battle.grants.find(g => g.track === 'HERO')!;
+  const view = journeyGrowth(journey);
+  expect(view.xp!.gain).toBe(journey.battles.reduce((n,b) => n + b.grants.filter(g => g.track === 'HERO').reduce((sum,g) => sum + b.xp - g.discardedXp, 0), 0));
+  const old = {...journey, growth: undefined, additionalGrowth: undefined, battles: [battle]};
+  const quest = {...hero, before: {level: 1, xp: 0}, after: {level: 1, xp: 7}, discardedXp: 0};
+  const stacked = journeyGrowth({...old, additionalGrowth: [{afterBattles: 1, grants: [quest]}]});
+  expect(stacked.xp!.gain).toBe(journeyGrowth(old).xp!.gain + 7);
+  expect(journeyGrowth(old).xp!.before.rank).toBe(hero.before.level);
+  expect(journeyGrowth({...old,battles: []}).xp).toBeUndefined();
+  expect(journeyGrowth({...journey,battles: []}).xp!.gain).toBe(0);
+  const capped = {...battle, grants: [{...hero, cap: hero.after.level, discardedXp: battle.xp}]};
+  const mixed = journeyGrowth({...old, battles: [
+    {...capped, mastery: {jobId: 'SOUL_MARSHAL', before: 11, after: 14, points: 3, stars: 2}},
+    {...capped, mastery: {jobId: 'WARRIOR', before: 6, after: 50, points: 44, stars: 5}},
+    {...capped, mastery: {points: 1, stars: 1}},
+  ]});
+  expect(mixed.xp!.after.need).toBe(0);
+  expect(mixed.xp!.gain).toBe(0);
+  expect(mixed.xp!.discarded).toBe(battle.xp * 3);
+  expect(mixed.jobs.map(g => g.gain)).toEqual([3,44]);
+  expect(mixed.jobs[0].effect).toContain('魔防 +2%');
+  expect(mixed.jobs[0].after).toEqual({rank: 2, value: 2, need: 14});
+  expect(mixed.jobs[1].after.rank).toBe(5);
+  expect(mixed.unknown).toBe(1);
+  const render = () => openingView(save, 'quests', {questCategory: 'results', journeyResult: journey.id}, '', report).html
+    .match(/<article class="nc-s2-card nc-s3-xp-card[^]*?<\/article>/)![0];
+  const original = render();
+  save.progression.hero.level++;
+  expect(render()).toBe(original);
 });

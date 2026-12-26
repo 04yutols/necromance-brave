@@ -1,5 +1,5 @@
+import { journeyGrowth, journeyReceipts } from './ResultGrowthPresentation.js';
 import {
-  CardinalProgressionRules,
   executionTuning,
   NecromanceRules,
   getRegisteredRegion,
@@ -19,7 +19,6 @@ import {
   equippedHeroAbilities,
   getNecromanceOpeningRequests,
   hasNecromanceOpeningFlow,
-  necromanceEffectiveLevelCap,
   projectNecromanceCampaign,
   projectNecromanceStory,
 } from '@necromance/core-runtime';
@@ -31,8 +30,8 @@ import { undeadRoleDetail, undeadRoleLabel } from './PreparationViews.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { equipmentIconImg } from './EquipmentIconCatalog.js';
 import { finalDropCards } from './FinalVfx.js';
-import { equipmentNameWithType, EQUIPMENT_RARITY_LABELS } from './EquipmentPresentation.js';
-import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2SectionHead } from './Stage2UiKit.js';
+import { equipmentNameWithType, EQUIPMENT_RARITY_RANK, EQUIPMENT_RARITY_LABELS } from './EquipmentPresentation.js';
+import { s2Header, s2HeroArtImg, s2Icon, s2GrowthGauge, s2UndeadArt, s2SectionHead } from './Stage2UiKit.js';
 
 const outcomes = { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' };
 const states = { IN_PROGRESS: '冒険中', RETURNED: '帰還', DEFEAT: '敗北・安全点へ退避' };
@@ -106,7 +105,7 @@ const go = (id: string, label: string, itemId?: string) =>
 
 export const bodyChoiceLabels = { ACQUIRE: '死霊にする', MATERIAL: '素材を採る', PASS: '見送る' } as const;
 
-function skillGrowthNotices(battles: NecromanceBattleResult[], save: NecromanceSave): string {
+function skillGrowthNotices(battles: ReturnType<typeof journeyReceipts>, save: NecromanceSave): string {
   if (!hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion)) return '';
   let beforeLevel: number | undefined;
   let afterLevel: number | undefined;
@@ -127,7 +126,7 @@ function skillGrowthNotices(battles: NecromanceBattleResult[], save: NecromanceS
   return `<div class="nc-skill-growth-notices" data-skill-growth-notices role="status">${learned.map(id => `<p data-skill-learned="${esc(id)}">${esc(abilityName(id))}を覚えた！</p>`).join('')}${slotGrew ? `<p data-skill-slot-grew="${nextSlots}">持っていける技が増えた！（${nextSlots}枠）</p>` : ''}${hasEmptySlot && learned.length ? `<p data-skill-equip-guide>空き枠があります。費用なしで装着できます。${go('training', '技を選んで装着する')}</p>` : ''}</div>`;
 }
 
-const growth = (battles: NecromanceBattleResult[], save: NecromanceSave) => {
+const growth = (battles: ReturnType<typeof journeyReceipts>, save: NecromanceSave) => {
   const rows = new Map<string, { name: string; before: { level: number; xp: number }; after: { level: number; xp: number }; xp: number; discarded: number }>();
   for (const b of battles) {
     for (const g of b.grants) {
@@ -137,7 +136,7 @@ const growth = (battles: NecromanceBattleResult[], save: NecromanceSave) => {
         name: g.track === 'HERO' ? '勇者' : g.track === 'NECROMANCY' ? '死霊術' : save.actors.undeadById[g.recipientId]?.name ?? '育成した個体',
         before: old?.before ?? g.before,
         after: g.after,
-        xp: (old?.xp ?? 0) + b.xp,
+        xp: (old?.xp ?? 0) + Math.max(0, b.xp - g.discardedXp),
         discarded: (old?.discarded ?? 0) + g.discardedXp,
       });
     }
@@ -282,7 +281,7 @@ function investigationRecordsView(save: NecromanceSave): string {
   </section>`;
 }
 
-export function resultHistoryView(save: NecromanceSave, results: NecromanceResults, id?: string, allowLegacyCampaign = false) {
+export function resultHistoryView(save: NecromanceSave, results: NecromanceResults, id?: string, allowLegacyCampaign = false, navigation = '') {
   const investigationRecords = investigationRecordsView(save);
   const journey = results.journeys.find(j => j.id === id) ?? results.journeys.at(-1);
   if (!journey) {
@@ -302,7 +301,7 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
   const atHub = atDepartureHub(save);
   const areaMeta = resolveAreaMeta(journey);
   const areaLabel = areaMeta.label;
-  const growthRows = growth(journey.battles, save);
+  const growthRows = growth(journeyReceipts(journey), save);
   const last = journey.battles.at(-1);
   const resultIds = new Set(journey.storyResults.map(r => r.resultId));
   const definitions = new Set(journey.storyResults.map(r => r.definitionId));
@@ -338,13 +337,6 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
   const colBoard = journey.colFromBoard ?? 0;
   const colBattle = journey.colFromBattle ?? Math.max(0, colFound - colBoard);
 
-  const remBefore = journey.inventory?.remnants.before ?? Math.max(0, save.inventory.wallet.researchRemnants - (remFound - remUsed));
-  const remAfter = journey.inventory?.remnants.after ?? save.inventory.wallet.researchRemnants;
-  const medBefore = journey.inventory?.medicine.before ?? 0;
-  const medAfter = journey.inventory?.medicine.after ?? Math.max(0, medBefore + medFound - medUsed);
-  const colBefore = journey.inventory?.col.before ?? Math.max(0, save.inventory.wallet.col - (colFound - colUsed));
-  const colAfter = journey.inventory?.col.after ?? save.inventory.wallet.col;
-
   const statusBadge = inProgress
     ? states.IN_PROGRESS
     : journey.status === 'DEFEAT'
@@ -359,27 +351,38 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
               ? '早帰り'
               : states[journey.status];
 
-  const heroLevel = save.progression.hero.level;
-  const levelCap = necromanceEffectiveLevelCap(save);
-  const atLevelCap = heroLevel >= levelCap;
-  const heroXp = save.progression.hero.xp;
-  const reqXp = atLevelCap ? 0 : CardinalProgressionRules.requiredXp(heroLevel);
-  const xpRatio = atLevelCap ? 100 : reqXp > 0 ? Math.max(0, Math.min(100, (heroXp / reqXp) * 100)) : 0;
-  const mastery = journey.battles.reduce((sum, b) => sum + (b.mastery?.points ?? 0), 0);
-  const totalBattleXp = journey.battles.reduce((sum, b) => sum + (b.outcome === 'VICTORY' ? b.xp : 0), 0);
-
+  const {xp, jobs, unknown, unlocks} = journeyGrowth(journey);
   const allDrops = journey.battles.flatMap(b => b.drops);
+  const acquired = allDrops.filter(d => !d.autoDismantled)
+    .sort((a,b) => EQUIPMENT_RARITY_RANK[b.item.rarity] - EQUIPMENT_RARITY_RANK[a.item.rarity]);
+  const featured = acquired[0];
+  const counts = new Map<string, number>();
+  for (const {item} of acquired) {
+    const label = EQUIPMENT_RARITY_LABELS[item.rarity];
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  const recruits = journey.battles.flatMap(({body}) => body?.choice === 'ACQUIRE' && body.individualId ? [body] : []);
+  const recruit = recruits[0];
+  const milestones = [
+    regionCleared && regionCleared.regionLabel + '制覇',
+    journey.areaFirstClear && areaMeta.nextUnlock && areaMeta.nextUnlock + '開放',
+    journey.deploymentUnlocked && '編成枠 ' + journey.deploymentUnlocked + '体',
+    unlocks.length && '転職解放 ' + unlocks.length + '職',
+    journey.jobTierUnlocked && journey.jobTierUnlocked + '次職解放',
+    last?.outcome === 'RETREAT' && '撤退',
+    journey.completedRequests?.length && '依頼完了 ' + journey.completedRequests?.length + '件',
+  ].filter(Boolean);
   const bg = resolveBattleBackgroundByAreaId(journey.areaId) ?? adoptedBattleBackgroundByKey('COLLAPSED_ROAD');
 
   // Build "獲得したもの" card grid (real data only: drops, remnants, col, medicine)
   const lootCards: string[] = [];
-  for (const d of allDrops) {
+  for (const d of acquired.slice(1)) {
     const isUnique = d.item.rarity === 'FLOOR_UNIQUE';
     lootCards.push(`<article class="nc-s2-card nc-s3-loot-card${isUnique ? ' is-unique' : ''}" data-result-loot-item="${esc(d.item.id)}" data-rarity="${d.item.rarity}">
       <div class="nc-s3-loot-icon" data-rarity="${d.item.rarity}">${equipmentIconImg(d.item, 'nc-s3-equip-icon-md')}</div>
       <strong class="nc-s3-loot-name">${esc(equipmentNameWithType(d.item))}</strong>
       <span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="${d.item.rarity}">${EQUIPMENT_RARITY_LABELS[d.item.rarity]}</span>
-      <small class="nc-s3-loot-qty">${d.autoDismantled ? '所持上限のため自動分解' : '× 1'}</small>
+      <small class="nc-s3-loot-qty">× 1</small>
     </article>`);
   }
   if (remFound > 0) {
@@ -416,9 +419,9 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
   }).join('');
 
   const rows = [
-    { id: 'remnants' as const, name: '研究残滓', usage: '武具を強化する素材', found: remFound, used: remUsed, carried: remCarried, net: remNet, before: remBefore, after: remAfter, board: remBoard, battle: remBattle },
-    { id: 'medicine' as const, name: '携行薬', usage: '探索中の手当て道具', found: medFound, used: medUsed, carried: medCarried, net: medNet, before: medBefore, after: medAfter, board: medFound, battle: 0 },
-    { id: 'col' as const, name: 'Col', usage: '店や強化の費用', found: colFound, used: colUsed, carried: colCarried, net: colNet, before: colBefore, after: colAfter, board: colBoard, battle: colBattle },
+    { id: 'remnants' as const, name: '研究残滓', usage: '武具を強化する素材', found: remFound, used: remUsed, carried: remCarried, net: remNet, stock: journey.inventory?.remnants, board: remBoard, battle: remBattle },
+    { id: 'medicine' as const, name: '携行薬', usage: '探索中の手当て道具', found: medFound, used: medUsed, carried: medCarried, net: medNet, stock: journey.inventory?.medicine, board: medFound, battle: 0 },
+    { id: 'col' as const, name: 'Col', usage: '店や強化の費用', found: colFound, used: colUsed, carried: colCarried, net: colNet, stock: journey.inventory?.col, board: colBoard, battle: colBattle },
   ];
 
   const originsHtml = (r: typeof rows[number]) => {
@@ -449,45 +452,51 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
       backLabel: atHub ? '拠点へ戻る' : '探索へ戻る',
       metaHtml: `<strong>${esc(areaLabel)}</strong>`,
     })}
-    <article class="nc-s2-card nc-s3-result-scene-card">
-      <div class="nc-s3-result-scene-visual">
-        <img class="nc-s3-result-scene-bg" src="${bg.url}" alt="" aria-hidden="true" decoding="async">
-        <div class="nc-s3-result-scene-scrim" aria-hidden="true"></div>
-        ${s2HeroArtImg('nc-s3-result-scene-hero')}
+    <div class="nc-result-summary">
+      <article class="nc-s2-card nc-s3-result-scene-card">
+        <div class="nc-s3-result-scene-visual">
+          <img class="nc-s3-result-scene-bg" src="${bg.url}" alt="" aria-hidden="true" decoding="async">
+          <div class="nc-s3-result-scene-scrim" aria-hidden="true"></div>
+          ${s2HeroArtImg('nc-s3-result-scene-hero')}
+        </div>
+        <div class="nc-s3-result-scene-foot" data-result-area>
+          <strong class="nc-s3-result-scene-title">${esc(areaLabel)} · ${esc(statusBadge)}</strong>
+          <span class="nc-s3-result-scene-meta">戦闘 ${journey.battles.length}回 · ${wins}戦勝利</span>
+        </div>
+      </article>
+      <article class="nc-s2-card nc-s3-xp-card nc-growth-summary" aria-label="冒険中の成長">
+        ${xp ? s2GrowthGauge(xp) : '<span>EXP 記録なし</span>'}
+        ${jobs.length ? s2GrowthGauge(jobs[0]) : unknown ? `<span>職の熟練 +${unknown} pt（職の記録なし）</span>` : ''}
+      </article>
+      <div class="nc-result-totals">
+        <div>${rows.map(r => `<span>${r.name} <b>+${r.found}</b>${r.used ? ' / −' + r.used : ''}</span>`).join('')}</div>
+        <p>装備 ${acquired.length}件　${[...counts].map(([label,n]) => label + n).join(' ')}${allDrops.length > acquired.length ? '　自動分解 ' + (allDrops.length - acquired.length) + '件' : ''}</p>
+        ${jobs[0]?.effect ? `<p class="nc-result-effect">${esc(jobs[0].effect)}</p>` : ''}
+        ${milestones.length ? `<p class="nc-result-milestones">${esc(milestones.join('・'))}</p>` : ''}
       </div>
-      <div class="nc-s3-result-scene-foot" data-result-area>
-        <strong class="nc-s3-result-scene-title">${esc(areaLabel)} · ${esc(statusBadge)}</strong>
-        <span class="nc-s3-result-scene-meta">戦闘 ${journey.battles.length}回 · ${wins}戦勝利</span>
-      </div>
-    </article>
+      ${featured || recruit ? `<div class="nc-result-highlights">
+        ${featured ? `<article class="nc-s2-card" data-result-loot-item="${esc(featured.item.id)}" data-rarity="${featured.item.rarity}">
+          ${equipmentIconImg(featured.item, 'nc-s3-equip-icon-md')}<div>${EQUIPMENT_RARITY_LABELS[featured.item.rarity]}<strong>${esc(equipmentNameWithType(featured.item))}</strong></div></article>` : ''}
+        ${recruit ? `<article class="nc-s2-card">${s2UndeadArt(recruit.speciesId, 'reserve')}<div>新規死霊 ${recruits.length}体<strong>${esc(NecromanceRules.species(recruit.speciesId).skeletonDefinition.nameJa)}</strong></div></article>` : ''}
+      </div>` : ''}
+    </div>
+    <div class="nc-result-panels">
+    <details name="journey" data-journey-detail class="nc-s3-disclosure nc-settlement-detail">
+      <summary>報酬明細</summary>
+      <div class="nc-s3-detail-body">
+        ${jobs.map(g => `<p>${esc(g.label)} ★${g.before.rank} → ★${g.after.rank}　+${g.gain}pt　${esc(g.effect ?? '')}</p>`).join('')}
+        ${unknown ? `<p>職の記録なし +${unknown}pt</p>` : ''}
+        ${unlocks.length ? `<p>転職解放　${esc(unlocks.join('・'))}</p>` : ''}
     ${inProgress && bossDefeated ? `<p class="nc-s3-milestone-banner">${esc(areaLabel)}のボスを撃破した。拠点へ戻ると精算される。</p>` : ''}
     ${regionCleared ? `<p class="nc-s3-milestone-banner" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。${esc(regionClearText ?? '深淵執行者を退け、この地域の踏破を記録しています。')}</p>` : ''}
     ${journey.jobTierUnlocked ? `<p class="nc-s3-milestone-banner" data-result-job-unlock role="status">${journey.jobTierUnlocked === 2 ? '新しい1次職と2次職が解放され、魔神化を習得しました。' : '3次職が解放されました。'}拠点の「職」で転職できます。</p>` : ''}
-    ${mastery ? `<p data-result-mastery>職の熟練 +${mastery} pt</p>` : ''}
     ${!inProgress && journey.deploymentUnlocked ? `<p class="nc-s3-milestone-banner" data-result-deployment-unlock="${journey.deploymentUnlocked}" role="status">隊を率いる資格を得た。死霊の編成枠が${journey.deploymentUnlocked}体になった。編成で次の死霊を置ける。</p>` : ''}
-    <article class="nc-s2-card nc-s3-xp-card" aria-label="獲得経験値">
-      <div class="nc-s3-xp-head">
-        <strong>${esc(save.identity.name)} ${esc(s2LevelText(heroLevel, levelCap))}</strong>
-        <span class="nc-s3-xp-gain" data-result-xp>${totalBattleXp > 0 ? `経験値 +${totalBattleXp}` : atLevelCap ? 'レベル上限' : '経験値 +0'}</span>
-      </div>
-      <div class="nc-s3-xp-track" role="meter" aria-label="経験値進捗" aria-valuemin="0" aria-valuemax="${atLevelCap ? 100 : reqXp}" aria-valuenow="${atLevelCap ? 100 : heroXp}">
-        <i style="width:${xpRatio}%"></i>
-      </div>
-      <div class="nc-s3-xp-foot">
-        <span>${atLevelCap ? '最大レベル到達' : `${heroXp} / ${reqXp}`}</span>
-        <span>${atLevelCap ? `Lv.${levelCap} 上限` : `次のレベルまで ${Math.max(0, reqXp - heroXp)}`}</span>
-      </div>
-      ${skillGrowthNotices(journey.battles, save)}
-    </article>
-    ${s2SectionHead('獲得したもの', lootCards.length ? `${lootCards.length} 種類` : 'なし')}
+    ${s2SectionHead('その他の獲得品', lootCards.length ? `${lootCards.length} 種類` : 'なし')}
     ${lootCards.length
       ? `<div class="nc-s3-loot-grid" data-result-loot-grid>${lootCards.join('')}</div>`
-      : `<article class="nc-s2-card nc-s3-loot-empty"><p class="nc-s3-muted-note">${inProgress ? '現在の獲得品はありません。' : '持ち帰った獲得品はありません。'}</p></article>`}
+      : featured || recruit ? '' : `<article class="nc-s2-card nc-s3-loot-empty"><p class="nc-s3-muted-note">${inProgress ? '現在の獲得品はありません。' : '持ち帰った獲得品はありません。'}</p></article>`}
     ${completedReqCards ? `<section class="nc-s2-card nc-s3-quest-rewards" aria-label="完了した依頼の報酬">${completedReqCards}</section>` : ''}
     ${unlockLine}
-    <details data-journey-detail class="nc-s3-disclosure nc-settlement-detail">
-      <summary>報酬明細（収支・成長・獲得武具）</summary>
-      <div class="nc-s3-detail-body">
         <table class="nc-settlement-ledger" aria-label="物資の収支">
           <thead>
             <tr>
@@ -509,7 +518,7 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
                 <td data-ledger-found>${ledgerFound(r.found)}</td>
                 <td data-ledger-used class="${r.used > 0 ? 'is-used-num' : ''}">${ledgerUsed(r.used)}</td>
                 <td data-ledger-carried class="is-carried-col${delta > 0 ? ' is-gain' : delta < 0 ? ' is-used-num' : ''}"><strong>${ledgerCarried(delta)}</strong></td>
-                <td data-ledger-stock>${r.before}→<strong>${r.after}</strong></td>
+                <td data-ledger-stock>${r.stock ? `${r.stock.before}→<strong>${r.stock.after}</strong>` : '記録なし'}</td>
               </tr>`;
             }).join('')}
           </tbody>
@@ -525,12 +534,15 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
         <ul>${journey.resources.map(r => `<li>${esc(r.name)}：${r.before ? '出発時 HP ' + r.before.hp + ' / SP ' + r.before.sp : '今回の新規個体'} → ${inProgress ? '現在' : '終了時'} HP ${r.after.hp}/${r.maxHp} / SP ${r.after.sp}/${r.maxSp}${r.dispersed ? ' / 離散' : ''}</li>`).join('')}</ul>
         <details><summary>進行の詳細（${achievements.length}件）</summary>${achievements.length ? '<ul>' + achievements.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul>' : '<p>新しく確定した本人の調査・事件はありません。</p>'}</details>
         <p>現在の次の目的：${esc(save.campaign?.active ? (!allowLegacyCampaign ? '拠点へ帰還して深度1のエリアを選ぶ' : projectNecromanceCampaign(save).label + 'で探索を続ける') : objective(save, allowLegacyCampaign))}</p>
+        ${investigationRecords}
+        ${navigation}
         <div class="nc-settlement-detail-links">${go('equipment', '武具へ')}${go('formation', '編成へ')}${go('explore', atHub ? 'マップへ' : '探索へ')}${go('recovery', '回復・再構成へ')}</div>
       </div>
     </details>
+    ${results.journeys.length > 1 ? `<details name="journey" class="nc-s3-disclosure"><summary>過去の冒険（${results.journeys.length}件）</summary><div class="nc-s3-past-journeys">${[...results.journeys].reverse().map(j => `<button type="button" class="nc-s2-sub-pill" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(resolveAreaMeta(j).label)} / ${j.battles.length}戦</button>`).join('')}</div></details>` : ''}
+    </div>
     <div class="nc-s2-footer-actions nc-s3-footer-actions nc-settlement-confirm-wrap${justClearedOpening && atHub ? '' : ' is-single'}">
       ${confirmButtons}
     </div>
-    ${results.journeys.length > 1 ? `<details class="nc-s3-disclosure"><summary>過去の冒険を見直す（${results.journeys.length}件）</summary><div class="nc-s3-past-journeys">${[...results.journeys].reverse().map(j => `<button type="button" class="nc-s2-sub-pill" data-result-open="${esc(j.id)}">${states[j.status]} / ${esc(resolveAreaMeta(j).label)} / ${j.battles.length}戦</button>`).join('')}</div></details>` : ''}
-  </section>${investigationRecords}`;
+  </section>`;
 }

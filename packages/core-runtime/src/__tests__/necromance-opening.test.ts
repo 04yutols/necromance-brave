@@ -2202,6 +2202,11 @@ test('exploration stage 4: Q1-Q4 cross-area quest chain (sidepath treasure + eli
   assert.equal(reqById(necromanceSluiceEliteHuntRules.id)?.status, 'COMPLETED', 'Q2 must complete on victory');
   const q2ReturnJourney = projectNecromanceResults(r.s).journeys.at(-1)!;
   assert.equal(q2ReturnJourney.status, 'RETURNED');
+  const requestGrant = q2ReturnJourney.additionalGrowth?.flatMap(row => row.grants).find(g => g.track === 'HERO');
+  assert.ok(requestGrant);
+  const totalXp = (g: {level: number; xp: number}) => CardinalProgressionRules.cumulativeXp(g.level) + g.xp;
+  assert.equal(totalXp(requestGrant.after) - totalXp(requestGrant.before) + requestGrant.discardedXp,
+    necromanceSluiceEliteHuntRules.rewardXp);
   assert.equal(q2ReturnJourney.bossDefeated, undefined, 'Defeating Q2 ELITE request must not mark bossDefeated');
   assert.ok(q2ReturnJourney.completedRequests?.includes(necromanceSluiceEliteHuntRules.title));
   const guardianJourney = projectNecromanceResults(r.s).journeys.find(j => j.areaFirstClear);

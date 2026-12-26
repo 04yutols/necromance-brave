@@ -20,6 +20,10 @@ test('cold and incremental result readers agree through safe points, body choice
   assert.equal(main.battles.filter(b=>b.body?.choice==='ACQUIRE').length,2);
   for(const journey of cold.journeys){
     const start=states.get(journey.startRevision)!,end=states.get(journey.endRevision)!;
+    for(const [point,state] of [[journey.growth!.before,start],[journey.growth!.after,end]] as const){
+      assert.equal(point.level,state.progression.hero.level);
+      assert.equal(point.xp,state.progression.hero.xp);
+    }
     assert.equal(journey.colGained-journey.colSpent,end.inventory.wallet.col-start.inventory.wallet.col);
     assert.equal(journey.remnantsGained-journey.remnantsSpent,end.inventory.wallet.researchRemnants-start.inventory.wallet.researchRemnants);
     for(const resource of journey.resources)assert.deepEqual(resource.after,end.inventory.resourcesByOwner[resource.ownerId]);
