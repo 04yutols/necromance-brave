@@ -1,3 +1,4 @@
+import { animateGrowth } from './Stage2UiKit.js';
 import { necromanceJobs, necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
 import {
@@ -79,6 +80,7 @@ const motionSettingKey = 'necromance-opening-motion';
 try {
   playback.set('motion', localStorage.getItem(motionSettingKey) !== 'off');
 } catch { /* Keep the default when the browser blocks presentation preferences. */ }
+let pendingGrowthBattle: string | undefined;
 const results = new NecromanceResultsProjector();
 let battleChoices: BattleChoices = {};
 let battleControlOpener = '';
@@ -495,6 +497,7 @@ window.addEventListener('resize', () => {
 let dismissedDistrictPickup: string | undefined;
 
 function render(preserveFocus = false, selectedDistrictTile?: string) {
+  const previousJourney = root.querySelector<HTMLElement>('[data-journey-result]')?.dataset.journeyResult;
   const oldHexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
   const oldHexScroll = oldHexBoard?.querySelector<HTMLElement>('[data-hex-viewport]')?.scrollTop;
   const oldHexPosition = oldHexBoard?.dataset.hexPosition;
@@ -579,6 +582,12 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
         nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`) +
       (view.fullMapHtml ?? '');
+  }
+  const journeyId = root.querySelector<HTMLElement>('[data-journey-result]')?.dataset.journeyResult;
+  if (journeyId && journeyId !== previousJourney) animateGrowth(root, false, isReducedMotion);
+  if (pendingGrowthBattle && save && root.querySelector('.nc-field-growth')) {
+    if (results.read(save).lastBattle?.id === pendingGrowthBattle) animateGrowth(root, true, isReducedMotion);
+    pendingGrowthBattle = undefined;
   }
   const hexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
   const hexViewport = hexBoard?.querySelector<HTMLElement>('[data-hex-viewport]');
@@ -903,6 +912,9 @@ async function commit(operation?: Operation) {
         battleControlOpener = '';
       }
       const report = results.read(save);
+      if (report.lastBattle && save.events.outbox.slice(before.events.outbox.length).some(e => e.eventId === report.lastBattle!.id)) {
+        pendingGrowthBattle = document.hidden || isReducedMotion() ? undefined : report.lastBattle.id;
+      }
       const journey = report.journeys.at(-1);
       const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === result.revision);
       const beforeBoard = getNecromanceOpeningBoard(before);

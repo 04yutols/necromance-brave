@@ -1,3 +1,5 @@
+import { fieldGrowth } from './ResultGrowthPresentation.js';
+import { s2GrowthGauge } from './Stage2UiKit.js';
 import { jobProgressionView } from './JobProgressionView.js';
 import { necromanceJobs } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
@@ -1280,7 +1282,9 @@ function quests(save: NecromanceSave, values: Selections, button: Button, result
   const category = selected(categories, normalizedCategory);
   const top = `<div class="nc-q-tabs" role="tablist" aria-label="依頼の切り替え">${categories.map(([id, label]) =>
     `<button type="button" role="tab" class="nc-q-tab" data-quest-category="${id}" aria-selected="${category === id}">${esc(label)}</button>`).join('')}</div>`;
-  if (category === 'results') return resultHistoryView(save, results, values.journeyResult, allowLegacyCampaign) + top;
+  if (category === 'results') return results.journeys.length
+    ? resultHistoryView(save, results, values.journeyResult, allowLegacyCampaign, top)
+    : resultHistoryView(save, results, values.journeyResult, allowLegacyCampaign) + top;
   if (category === 'journal') {
     const allRequests = getNecromanceOpeningRequests(save);
     const selectedRequest = allRequests.find(request => request.id === values.selectedRequestId);
@@ -1915,7 +1919,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
     return `<section class="nc-exploration" data-exploration-mode="district-board" aria-label="区画の探索">
       ${openingDistrictBoard(board, sceneryBanner(save), Boolean(save.world?.manualPause), party, medicine, selectedDistrictTile, districtUi?.autoWalk,
         districtQuestEntrances(save, board), pickupKey === districtUi?.dismissedPickup ? undefined : pickupKey,
-        Boolean(returnChoice && !exitOpen), { quickActions: refuge + doorAction + eventActions, details: detailsHtml,
+        Boolean(returnChoice && !exitOpen), { growth: fieldGrowth(save, lastBattle ?? undefined).map(g => s2GrowthGauge(g, true)).join(''), quickActions: refuge + doorAction + eventActions, details: detailsHtml,
           detailsLabel: fieldContext?.recovery ? '再挑戦の準備' : fieldContext?.bindingResult ? '死霊化・詳細' : '詳細・準備',
           feedback: fieldContext?.bindingResult ? (lastBattle?.body?.bindingAttempt?.success ? '死霊化成功。詳細から結果を確認できます。' : '死霊化失敗。戦利品は受け取り済みです。') : fieldContext?.notice || undefined })}
     </section>`;

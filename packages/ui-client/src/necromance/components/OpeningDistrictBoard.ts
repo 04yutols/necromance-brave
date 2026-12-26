@@ -435,7 +435,7 @@ export function openingDistrictBoard(
   questEntrances: ReadonlySet<string> = new Set(),
   pickupKey?: string,
   canReturn = false,
-  mobile?: { readonly quickActions: string; readonly details: string; readonly detailsLabel: string; readonly feedback?: string },
+  mobile?: { readonly growth: string; readonly quickActions: string; readonly details: string; readonly detailsLabel: string; readonly feedback?: string },
 ) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const current = board.current ? byId.get(board.current) : undefined;
@@ -863,6 +863,6 @@ export function openingDistrictBoard(
     </div>` : '';
   return `<section class="nc-district" data-district-area="${esc(board.areaId)}" data-hex-board data-hex-position="${esc([board.areaId, board.sortie, board.current].join(':'))}"${mobile ? ' data-district-fixed' : ''} aria-label="${esc(board.areaLabel)}の区画タイル">
     ${cover}
-    ${mobile ? `<div class="nc-district-topline">${statusHtml}${tools}</div>${autoWalkBarHtml}${grid}${mobileFooter}` : `${statusHtml}${autoWalkBarHtml}${tools}${grid}${card || chestCard}${vitalsHtml}${event}${record}`}
+    ${mobile ? `<div class="nc-district-topline">${statusHtml}${tools}</div><div class="nc-field-growth">${mobile.growth}</div>${autoWalkBarHtml}${grid}${mobileFooter}` : `${statusHtml}${autoWalkBarHtml}${tools}${grid}${card || chestCard}${vitalsHtml}${event}${record}`}
   </section>`;
 }

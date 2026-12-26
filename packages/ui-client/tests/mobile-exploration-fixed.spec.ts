@@ -10,6 +10,8 @@ for (const [width, height] of [[320, 568], [390, 844]] as const) {
     await route(page, 'D1_ENTRY');
     const board = page.locator('[data-district-fixed]');
     await expect(board).toBeVisible();
+    await expect(board.locator('.nc-field-growth [role="meter"]')).toHaveCount(1);
+    await expect(board.locator('.nc-field-growth')).toBeInViewport({ ratio: 1 });
     const snapshot = async () => board.evaluate(el => {
       const viewport = el.querySelector<HTMLElement>('[data-hex-viewport]')!;
       const footer = el.querySelector<HTMLElement>('.nc-district-fixed-footer')!;

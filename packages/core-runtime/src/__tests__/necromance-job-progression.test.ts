@@ -4,7 +4,7 @@ import { emptyStats18 } from '@necromance/cardinal-engine';
 import {
   abilityUnavailable, actorStats18, applyJobStats, applyNecromanceCommand, canChangeNecromanceJob,
   createNecromanceGame, decodeNecromanceSave, encodeNecromanceSave, formActionUnavailable, grantJobVictory,
-  initialJobProgression, jobInheritedBps, jobStars, MemoryNecromanceAdapter, NecromanceSaveStore, type JobTrialEncounterId, type NecromanceSave, type Operation,
+  projectNecromanceResults, initialJobProgression, jobInheritedBps, jobStars, MemoryNecromanceAdapter, NecromanceSaveStore, type JobTrialEncounterId, type NecromanceSave, type Operation,
 } from '../index.js';
 
 // These trials activate the form on the hero turn, before interrupt windows were introduced.
@@ -58,7 +58,12 @@ test('real fight and replay: first tier learns after return, gate opens only on 
   const unlocked = back(wonGate);
   assert.equal(unlocked.progression.jobs!.gate, 2);
   assert.equal(unlocked.progression.jobs!.current, 'WARRIOR');
-  const warriorWon = back(fight(unlocked, 'A'));
+  const victory = fight(unlocked, 'A');
+  const event = victory.events.outbox.find(e => e.kind === 'JOB_MASTERY_EARNED')!;
+  const battle = projectNecromanceResults(victory).lastBattle!;
+  assert.deepEqual({...battle.mastery, encounterId: battle.encounterId}, event.payload);
+  assert.equal(battle.mastery?.first, true);
+  const warriorWon = back(victory);
   assert.equal(warriorWon.progression.jobs!.points.WARRIOR, 3);
   const promoted = step(unlocked, knight);
   assert.ok(actorStats18(promoted, hero).patk > actorStats18(warriorWon, hero).patk);
