@@ -3486,6 +3486,18 @@
   #nb-opening [data-live-battle] .nb-order-label {
     flex: none;
   }
+  /* The interrupt replaces a short prompt with a longer ally forecast.
+     Keep it on the same line and let wider names scroll within the note. */
+  #nb-opening [data-live-battle][data-interrupt-pending="true"] .nb-order-note:has([data-undead-forecast]) {
+    min-width: 0;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #nb-opening [data-live-battle][data-interrupt-pending="true"] .nb-order-note [data-undead-forecast] {
+    font-size: inherit;
+    line-height: inherit;
+  }
   /* Let the arena absorb changes in forecast height while the sheet body scrolls. */
   #nb-opening [data-live-battle][data-battle-sheet-open="true"] .nc-battle-field-wrap {
     flex: 1 1 0;
