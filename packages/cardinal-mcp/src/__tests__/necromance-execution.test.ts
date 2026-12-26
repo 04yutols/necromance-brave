@@ -388,7 +388,7 @@ async function exercise(client: Client) {
   const progressArgs = { apiVersion: '1.0.0', checkpoint: opening };
   const progress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: progressArgs });
   assert.equal(progress.isError, undefined); assert.deepEqual(progress.structuredContent, callExecutionTool('cardinal_get_necromance_opening_progress', progressArgs));
-  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.69.0');
+  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.83.0');
   const executionHallBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'REGION_BOSS_AREA', board: necromanceExecutionHallBoardDefinition } });
   assert.equal(executionHallBoard.isError, undefined);
   assert.equal((executionHallBoard.structuredContent as Record<string, unknown>).valid, true);

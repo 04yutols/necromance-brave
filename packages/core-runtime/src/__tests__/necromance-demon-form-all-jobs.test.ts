@@ -168,8 +168,8 @@ function reachActiveDemonForm(
   return r;
 }
 
-test('PR C all-13-jobs edition (1.83.0) registers unique digests, provisional metadata, and preserves legacy latest/editions', () => {
-  assert.equal(latestRegionEditionVersion, LEGACY_LATEST);
+test('PR C all-13-jobs edition (1.83.0) registers unique digests, provisional metadata, and preserves legacy editions', () => {
+  assert.equal(latestRegionEditionVersion, 'NB-SUPPLY-CONTACT-1.83.0');
   assert.equal(ALL_JOBS_VERSION, 'NB-SUPPLY-CONTACT-1.83.0');
   assert.equal(NECROMANCE_CAMPAIGN_DEMON_FORM_ALL_JOBS_VERSION, 'NB-CAMPAIGN-ENTRY-1.87.0');
   assert.equal(NECROMANCE_EQUIPMENT_DEMON_FORM_ALL_JOBS_VERSION, 'NB-EQUIPMENT-1.76.0');

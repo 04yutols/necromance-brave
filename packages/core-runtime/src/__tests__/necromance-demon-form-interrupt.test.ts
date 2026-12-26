@@ -12,6 +12,9 @@ import {
   canonicalJson,
   demonFormInterruptForVersion,
   hasNecromanceDemonFormInterrupt,
+  nextRegionUpgradeVersion,
+  hasNecromanceWedgeRedesign,
+  necromanceDemonFormJobSkillsForVersion,
   necromanceBattleCues,
   necromanceFormInterruptPolicyForVersion,
   necromanceFormTuningForVersion,
@@ -196,8 +199,7 @@ function startTrialBattleWithUndead(worldId: string, seed = 42, rulesetVersion =
 }
 
 test('feature gate, versioned tuning inheritance, common demon skills preservation, and legacy rulesDigest invariance', () => {
-  // Latest pointer remains 1.69.0 until PR C promotes the full 13-job edition.
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, LEGACY_LATEST);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.83.0');
   assert.equal(TRIAL_SUPPLY, 'NB-SUPPLY-CONTACT-1.70.0');
   assert.equal(TRIAL_CAMPAIGN, 'NB-CAMPAIGN-ENTRY-1.74.0');
   assert.equal(TRIAL_EQUIPMENT, 'NB-EQUIPMENT-1.63.0');
@@ -251,6 +253,27 @@ test('feature gate, versioned tuning inheritance, common demon skills preservati
   assert.equal(hasNecromanceDemonFormInterrupt(r.s.rules.rulesetVersion), true);
   assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
   assert.equal(decodeNecromanceSave(beforeBytes).rules.rulesetVersion, LEGACY_LATEST);
+});
+
+test('normal saves upgrade along the promoted branch and replay with all demon form features', () => {
+  const r = createRunner(LEGACY_LATEST, 'DF_LATEST_UPGRADE', 11);
+  r.send({ kind: 'OPENING_DISMISS_PROLOGUE' });
+  const original = encodeNecromanceSave(r.s);
+  for (const expected of ['1.70.0', '1.74.0', '1.75.0', '1.83.0']) {
+    const rulesetVersion = nextRegionUpgradeVersion(r.s.rules.rulesetVersion);
+    assert.equal(rulesetVersion, 'NB-SUPPLY-CONTACT-' + expected);
+    r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });
+    assert.equal(r.s.rules.rulesetVersion, rulesetVersion);
+  }
+  assert.equal(nextRegionUpgradeVersion(r.s.rules.rulesetVersion), undefined);
+  assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
+  assert.equal(decodeNecromanceSave(original).rules.rulesetVersion, LEGACY_LATEST);
+  const fresh = createRunner(NECROMANCE_LATEST_EXECUTION_VERSION, 'DF_LATEST_NEW', 12);
+  for (const { rules } of [fresh.s, r.s]) {
+    assert.equal(hasNecromanceDemonFormInterrupt(rules.rulesetVersion), true);
+    assert.equal(hasNecromanceWedgeRedesign(rules.rulesetVersion), true);
+    assert.equal(new Set(necromanceDemonFormJobSkillsForVersion(rules.rulesetVersion).skills.map(skill => skill.jobId)).size, 13);
+  }
 });
 
 test('two distinct preparation marks reach READY and separate FORM_ACTIVATE works on hero own turn without adding an extra slot', () => {

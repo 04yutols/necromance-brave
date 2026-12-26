@@ -161,7 +161,7 @@ function createTrialRunner(
 }
 
 test('candidate A/B/C version isolation, provisional flags, and plan Chapter 3 worked math', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, LEGACY_LATEST);
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.83.0');
   assert.equal(hasNecromanceWedgeRedesign(LEGACY_LATEST), false);
   assert.equal(hasNecromanceWedgeRedesign(OLD_P0), false);
   assert.equal(hasNecromanceWedgeRedesign(CAND_A), true);
@@ -635,7 +635,7 @@ test('old P0 (1.70.0) baseline behavior and replay remain intact', () => {
 });
 
 test('Stage 2 versioned editions (1.74.0..1.82.0) register unique digests, provisional flags, and parameter switching', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, LEGACY_LATEST, 'latest must remain untouched');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.83.0');
   const stage2Versions = [
     NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION,
     NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BASE_VERSION,

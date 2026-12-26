@@ -19,7 +19,7 @@ export interface DemonFormStage1Edition {
   readonly strikeBreakBonusBps: number;
 }
 
-// Provisional P0 trial settings (feature-gated edition, not yet promoted to latest).
+// Provisional P0 trial settings (feature-gated since 1.70.0).
 export type DemonFormInterruptTurnOrderMode = 'BORROW_NEXT_HERO_TURN';
 export type DemonFormInterruptWindowTrigger = 'READY_BEFORE_AUTO' | 'OMEN_BEFORE_RESOLVE';
 
@@ -182,7 +182,7 @@ export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_2X45_VERSION = 'NB
 export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_20_VERSION = 'NB-SUPPLY-CONTACT-1.81.0';
 export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_15_VERSION = 'NB-SUPPLY-CONTACT-1.82.0';
 
-// Provisional PR C all-13-jobs trial & measurement edition (based on stage2_base = 1.75.0, not promoted to latest).
+// Provisional PR C all-13-jobs trial & measurement edition (based on stage2_base = 1.75.0).
 export const NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION = 'NB-SUPPLY-CONTACT-1.83.0';
 export const NECROMANCE_CAMPAIGN_DEMON_FORM_ALL_JOBS_VERSION = 'NB-CAMPAIGN-ENTRY-1.87.0';
 export const NECROMANCE_EQUIPMENT_DEMON_FORM_ALL_JOBS_VERSION = 'NB-EQUIPMENT-1.76.0';
@@ -400,6 +400,19 @@ export function hasNecromanceOpeningPreparation(version: string): boolean {
 export function hasNecromanceEquipmentInventory500(version: string): boolean {
   const entry = byVersion.get(version);
   return entry !== undefined && (entry.edition.equipmentInventory500 === true || hasNecromanceEquipmentInventory500(entry.parent));
+}
+
+// Follow the promoted ancestry so sibling trial editions cannot divert a save.
+export function nextRegionUpgradeVersion(version: string): string | undefined {
+  const latest = byVersion.get(latestRegionEditionVersion);
+  if (!latest) return undefined;
+  for (let child of Object.values(latest.edition.versions)) {
+    for (let entry = byVersion.get(child); entry; entry = byVersion.get(child)) {
+      if (entry.parent === version) return child;
+      child = entry.parent;
+    }
+  }
+  return undefined;
 }
 
 export function regionEditionForVersion(version: string) {

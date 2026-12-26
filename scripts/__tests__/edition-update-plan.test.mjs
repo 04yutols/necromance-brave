@@ -260,7 +260,7 @@ test('(c) old save version IDs remain resolvable with unchanged visibility along
 
   const manifest = parseEditionsManifest(readFileSync(resolve(EDITIONS_REL), 'utf8'));
   assert.equal(manifest.latest, engine.NECROMANCE_LATEST_EXECUTION_VERSION);
-  assert.equal(engine.NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.69.0');
+  assert.equal(engine.NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.83.0');
 
   const legacyVersions = [
     'NB-ACQUISITION-1.0.0',
@@ -274,6 +274,7 @@ test('(c) old save version IDs remain resolvable with unchanged visibility along
     'NB-SUPPLY-CONTACT-1.50.0',
     'NB-SUPPLY-CONTACT-1.54.0',
     'NB-SUPPLY-CONTACT-1.61.0',
+    'NB-SUPPLY-CONTACT-1.69.0',
     'NB-CAMPAIGN-ENTRY-1.45.0',
     'NB-EQUIPMENT-1.34.0',
   ];

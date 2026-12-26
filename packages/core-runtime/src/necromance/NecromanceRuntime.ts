@@ -176,8 +176,10 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
   exact(input, ['worldId', 'seed', 'rulesetVersion', ...(Object.hasOwn(input, 'purpose') ? ['purpose'] : [])]);
   const validAuditPurpose = input.purpose === 'AUDIT' && ['NB-FORM-1.0.0', 'NB-AUDIT-1.0.0', NECROMANCE_REGIONAL_VERSION].includes(input.rulesetVersion);
   const validTrialPurpose = input.purpose === 'TRIAL' && hasNecromanceGuardhouseVersion(input.rulesetVersion);
-  const jobPilot = input.purpose === 'JOB_PILOT' && input.rulesetVersion === NECROMANCE_LATEST_EXECUTION_VERSION;
-  const jobTrial = input.purpose === 'JOB_PROGRESSION_TRIAL' && (input.rulesetVersion === NECROMANCE_LATEST_EXECUTION_VERSION || hasNecromanceDemonFormInterrupt(input.rulesetVersion));
+  // Replay reconstructs trial saves with the ruleset that originally admitted them.
+  const jobTrialBase = input.rulesetVersion === NECROMANCE_LATEST_EXECUTION_VERSION || input.rulesetVersion === 'NB-SUPPLY-CONTACT-1.69.0';
+  const jobPilot = input.purpose === 'JOB_PILOT' && jobTrialBase;
+  const jobTrial = input.purpose === 'JOB_PROGRESSION_TRIAL' && (jobTrialBase || hasNecromanceDemonFormInterrupt(input.rulesetVersion));
   const demonFormTrial = input.purpose === 'DEMON_FORM_TRIAL' && hasNecromanceDemonFormInterrupt(input.rulesetVersion);
   if (Object.hasOwn(input, 'purpose') && !jobTrial && !demonFormTrial && !validAuditPurpose && !validTrialPurpose && !jobPilot) fail('INVALID_PURPOSE'); identifier(input.worldId); integer(input.seed, 0, 0xffffffff);
   if (candidate && (candidate.diff.guardianGate
