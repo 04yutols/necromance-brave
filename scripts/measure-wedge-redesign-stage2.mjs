@@ -23,10 +23,12 @@ import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 
 import {
+  NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION,
   NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_VERSION,
   NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION,
   NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS,
   NecromanceExecutionRules,
+  necromanceDemonFormJobSkillSpec,
   necromanceFormTuningForVersion,
   wedgeRedesignForVersion,
 } from '../packages/cardinal-engine/dist/index.js';
@@ -90,12 +92,18 @@ export const SIX_REPRESENTATIVE_BOSSES = Object.freeze([
 
 export const BOSS_BY_ID = Object.fromEntries(SIX_REPRESENTATIVE_BOSSES.map(b => [b.id, b]));
 export const ALL_FOUR_JOBS = Object.freeze(['WEDGE', 'BREAKER_KNIGHT', 'HEALER', 'SOUL_MARSHAL']);
+export const ALL_THIRTEEN_JOBS = Object.freeze([
+  'WARRIOR', 'MAGE', 'WARDEN',
+  'BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER',
+  'RIFT_KNIGHT', 'GHOST_GENERAL', 'TIME_WARDEN', 'SANCTUARY', 'SOUL_MASTER', 'OATH_HERO',
+]);
 export const CONTROL_BOSS_IDS = Object.freeze(['ag01', 'ag07', 'd4boss']);
 
 export const EDITION_CATALOG = Object.freeze({
   cand_b: Object.freeze({ id: 'cand_b', label: '候補B単独 (1.72.0)', ruleset: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_VERSION }),
   cand_b_fix: Object.freeze({ id: 'cand_b_fix', label: '候補B+構造修正 (1.74.0)', ruleset: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION }),
   stage2_base: Object.freeze({ id: 'stage2_base', label: 'Stage2基準 (1.75.0: B+Fix/治癒55/冥将+70/破陣25)', ruleset: NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS.base }),
+  prc_all13: Object.freeze({ id: 'prc_all13', label: 'PR C 全13職仮数値 (1.83.0: stage2_base + 9職展開)', ruleset: NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION }),
   healer_45: Object.freeze({ id: 'healer_45', label: '治癒45% (1.76.0)', ruleset: NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS.healer_45 }),
   healer_55: Object.freeze({ id: 'healer_55', label: '治癒55% (1.75.0)', ruleset: NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS.healer_55 }),
   healer_65: Object.freeze({ id: 'healer_65', label: '治癒65% (1.77.0)', ruleset: NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS.healer_65 }),
@@ -145,6 +153,7 @@ function p90Of(values) {
 function isDisruptionAbility(abilityId) {
   if (typeof abilityId !== 'string') return false;
   return abilityId === 'NRA_DEMON_JOB_ECLIPSE_WEDGE' ||
+    abilityId === 'NRA_DEMON_JOB_CHRONO_CHAINS' ||
     abilityId === 'NRA_BIND' ||
     abilityId === 'NRA_BINDING' ||
     abilityId === 'NRA_COUNTER_ORDER' ||
@@ -318,15 +327,21 @@ export function analyzeBattleTrial(bossStart, policy, demonFormMode, policyExtra
               if (curOmen.disruptions.length > wr.sharedOmenDisruptionCap) {
                 invariantViolations.push(`OMEN_CAP_EXCEEDED:${curOmen.omenId}:count=${curOmen.disruptions.length}`);
               }
+              const jobBindSpec = !isEclipse ? necromanceDemonFormJobSkillSpec(ruleset, p.abilityId) : undefined;
+              const isJobBind = Boolean(jobBindSpec && jobBindSpec.effect === 'BIND' && jobBindSpec.delayCounts !== undefined);
               const maxWDelay = isEclipse
                 ? Math.min(Math.floor(curOmen.initialW * wr.eclipseWedge.maxDelayWindupRatioBps / 10000), wr.eclipseWedge.maxDelayCounts)
-                : Math.min(Math.floor(curOmen.initialW * wr.normalWedge.maxDelayWindupRatioBps / 10000), wr.normalWedge.maxDelayCounts);
+                : isJobBind
+                  ? Math.min(Math.floor(curOmen.initialW * (jobBindSpec.delayWindupRatioBps ?? wr.eclipseWedge.maxDelayWindupRatioBps) / 10000), jobBindSpec.delayCounts)
+                  : Math.min(Math.floor(curOmen.initialW * wr.normalWedge.maxDelayWindupRatioBps / 10000), wr.normalWedge.maxDelayCounts);
               if (delayApplied > maxWDelay) {
                 invariantViolations.push(`DELAY_CAP_EXCEEDED:${p.abilityId}:${delayApplied}>${maxWDelay}`);
               }
               const maxG = isEclipse
                 ? Math.floor(curOmen.initialG * wr.eclipseWedge.gaugeRatioBps / 10000)
-                : Math.floor(curOmen.initialG * wr.normalWedge.maxGaugeRatioBps / 10000);
+                : isJobBind
+                  ? Math.floor(curOmen.initialG * (jobBindSpec.breakBonusBps ?? 0) / 10000)
+                  : Math.floor(curOmen.initialG * wr.normalWedge.maxGaugeRatioBps / 10000);
               if (gaugeApplied > maxG) {
                 invariantViolations.push(`GAUGE_CAP_EXCEEDED:${p.abilityId}:${gaugeApplied}>${maxG}`);
               }
@@ -425,6 +440,9 @@ export function analyzeBattleTrial(bossStart, policy, demonFormMode, policyExtra
     aegisWardUses: abilityCounts.NRA_DEMON_JOB_AEGIS_WARD ?? 0,
     decreeUses: abilityCounts.NRA_DEMON_JOB_NETHER_DECREE ?? 0,
     soulBoltUses: abilityCounts.NRA_DEMON_JOB_SOUL_BOLT ?? 0,
+    jobDemonSkillUses: Object.entries(abilityCounts)
+      .filter(([id]) => id.startsWith('NRA_DEMON_JOB_'))
+      .reduce((sum, [, count]) => sum + count, 0),
     invariantViolations,
     ...(includeOmenDetails ? { omens } : {}),
   };
@@ -595,7 +613,7 @@ export function buildMeasurementCells(mode, config = {}, stars = 2) {
 
   if (mode === 'round2') {
     const bosses = config.bosses ?? SIX_REPRESENTATIVE_BOSSES.map(b => b.id);
-    const jobs = config.jobs ?? [...ALL_FOUR_JOBS];
+    const jobs = config.jobs === 'all13' ? [...ALL_THIRTEEN_JOBS] : (config.jobs ?? [...ALL_FOUR_JOBS]);
     const modes = config.modes ?? ['new_off', 'new_job'];
     const policies = config.policies ?? ['skill', 'reactive'];
     // 1. Main Round 2 grid: 6 bosses x 4 jobs x new_off/new_job x skill/reactive = 96 cells (2,304 battles @ 24 seeds)
@@ -644,11 +662,14 @@ export function buildMeasurementCells(mode, config = {}, stars = 2) {
           pushCell('control_spam', bossId, jobId, baseEdition.id, 'new_off', 'spam');
         }
         pushCell('control_wedge_spam', bossId, 'WEDGE', baseEdition.id, 'wedge_spam', 'reactive');
+        if (jobs.includes('TIME_WARDEN')) {
+          pushCell('control_wedge_spam', bossId, 'TIME_WARDEN', baseEdition.id, 'wedge_spam', 'reactive');
+        }
       }
     }
   } else if (mode === 'round3') {
     const bosses = config.bosses ?? ['ag01', 'ag07', 'd3boss', 'd4boss'];
-    const jobs = config.jobs ?? [...ALL_FOUR_JOBS];
+    const jobs = config.jobs === 'all13' ? [...ALL_THIRTEEN_JOBS] : (config.jobs ?? [...ALL_FOUR_JOBS]);
     const modes = config.modes ?? ['new_job'];
     const policies = config.policies ?? ['skill', 'reactive'];
     const editions = config.editions ?? [baseEdition.id];

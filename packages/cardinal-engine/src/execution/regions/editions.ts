@@ -55,6 +55,11 @@ export interface DemonFormJobSkillEntry {
   readonly healBps?: number;
   readonly oneHitWard?: boolean;
   readonly omenWardReductionBps?: number;
+  readonly partyWideWard?: boolean;
+  readonly brokenTargetBonusBps?: number;
+  readonly allUndeadAttackBonusBps?: number;
+  readonly oathLinkBonusBps?: number;
+  readonly delayWindupRatioBps?: number;
   readonly durationOpportunities: number;
   readonly maxStacks: number;
   readonly provisional: boolean;
@@ -177,6 +182,11 @@ export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_MARSHAL_2X45_VERSION = 'NB
 export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_20_VERSION = 'NB-SUPPLY-CONTACT-1.81.0';
 export const NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BREAKER_15_VERSION = 'NB-SUPPLY-CONTACT-1.82.0';
 
+// Provisional PR C all-13-jobs trial & measurement edition (based on stage2_base = 1.75.0, not promoted to latest).
+export const NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION = 'NB-SUPPLY-CONTACT-1.83.0';
+export const NECROMANCE_CAMPAIGN_DEMON_FORM_ALL_JOBS_VERSION = 'NB-CAMPAIGN-ENTRY-1.87.0';
+export const NECROMANCE_EQUIPMENT_DEMON_FORM_ALL_JOBS_VERSION = 'NB-EQUIPMENT-1.76.0';
+
 export const NECROMANCE_WEDGE_REDESIGN_CANDIDATE_VERSIONS = {
   A: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_A_VERSION,
   B: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_VERSION,
@@ -203,6 +213,7 @@ type Edition = {
   readonly bossBreakF?: BossBreakFEdition;
   readonly demonFormStage1?: DemonFormStage1Edition;
   readonly demonFormInterrupt?: DemonFormInterruptEdition;
+  readonly demonFormAllJobs?: boolean;
   readonly demonFormJobSkills?: DemonFormJobSkillsEdition;
   readonly demonFormJobSkillOverrides?: DemonFormJobSkillOverridesEdition;
   readonly wedgeRedesign?: WedgeRedesignEdition;
@@ -314,6 +325,11 @@ for (const edition of regionEditions) {
         (skill.maxTargets !== undefined && (!Number.isInteger(skill.maxTargets) || skill.maxTargets < 1 || skill.maxTargets > 4)) ||
         (skill.noRefreshOnRecast !== undefined && typeof skill.noRefreshOnRecast !== 'boolean') ||
         (skill.omenWardReductionBps !== undefined && (!Number.isInteger(skill.omenWardReductionBps) || skill.omenWardReductionBps < 0 || skill.omenWardReductionBps > 10000)) ||
+        (skill.partyWideWard !== undefined && typeof skill.partyWideWard !== 'boolean') ||
+        (skill.brokenTargetBonusBps !== undefined && (!Number.isInteger(skill.brokenTargetBonusBps) || skill.brokenTargetBonusBps < 0 || skill.brokenTargetBonusBps > 50000)) ||
+        (skill.allUndeadAttackBonusBps !== undefined && (!Number.isInteger(skill.allUndeadAttackBonusBps) || skill.allUndeadAttackBonusBps < 0 || skill.allUndeadAttackBonusBps > 50000)) ||
+        (skill.oathLinkBonusBps !== undefined && (!Number.isInteger(skill.oathLinkBonusBps) || skill.oathLinkBonusBps < 0 || skill.oathLinkBonusBps > 50000)) ||
+        (skill.delayWindupRatioBps !== undefined && (!Number.isInteger(skill.delayWindupRatioBps) || skill.delayWindupRatioBps < 0 || skill.delayWindupRatioBps > 10000)) ||
         typeof skill.provisional !== 'boolean'
       ) {
         throw new Error(`Invalid demonFormJobSkills entry ${skill.abilityId} in ${edition.versions.supply}`);
@@ -464,6 +480,13 @@ export function demonFormInterruptForVersion(version: string): DemonFormInterrup
 
 export function hasNecromanceDemonFormInterrupt(version: string): boolean {
   return demonFormInterruptForVersion(version)?.enabled === true;
+}
+
+export function hasNecromanceDemonFormAllJobs(version: string): boolean {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.demonFormAllJobs === true) return true;
+  }
+  return false;
 }
 
 export function demonFormJobSkillsForVersion(version: string): DemonFormJobSkillsEdition | undefined {

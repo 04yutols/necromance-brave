@@ -320,9 +320,9 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
     (status.kind === 'POISON' ? '毒' : '行動阻害') + ' 残り ' + status.remainingOpportunities + ' 機会');
   const effects = ctrl.effects.filter(effect => effect.targetId === statusId).map(effect =>
     effect.boundOmenId && effect.omenReductionBps
-      ? `冥護の結界（この予兆の大技 ${Math.round(effect.omenReductionBps / 100)}% 軽減・1回・汎用護りと非加算）`
-      : effect.sourceAbilityId === 'NRA_DEMON_JOB_NETHER_DECREE' && effect.attackBonusBps
-        ? `冥軍の号令（次回攻撃 +${Math.round(effect.attackBonusBps / 100)}% / ${name(effect.ownerId)}の機会 ${effect.expiresAtOpportunity} で終了）`
+      ? `${abilityName(effect.sourceAbilityId)}（この予兆の大技 ${Math.round(effect.omenReductionBps / 100)}% 軽減・1回・汎用護りと非加算）`
+      : effect.consumeOnAttack && effect.attackBonusBps
+        ? `${abilityName(effect.sourceAbilityId)}（次回攻撃 +${Math.round(effect.attackBonusBps / 100)}% / ${name(effect.ownerId)}の機会 ${effect.expiresAtOpportunity} で終了）`
         : (effect.kind === 'GUARD' ? '防護' : '支援') + ' ' + (effect.remainingPool ?? effect.power) +
           ' / ' + name(effect.ownerId) + 'の機会 ' + effect.expiresAtOpportunity + ' で終了');
   const activeEnemyGuard = battle.phase !== 'SETTLED' ? ctrl.enemyGuard?.active ?? null : null;
@@ -486,6 +486,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       heroPosition >= 0 ? `${compact ? '次手番' : '主人公の次手番は'}${heroPosition + 1}番目` : '',
       preview.healed ? `HP +${preview.healed} 回復` : '',
       preview.aegisOmenBound ? `予兆結界 ${Math.round((preview.omenReductionBps ?? 5500) / 100)}%軽減` : '',
+      preview.brokenBonusTriggeredBps ? `ブレイク追撃 +${Math.round(preview.brokenBonusTriggeredBps / 100)}%` : '',
+      preview.oathLinkTriggered ? '死霊連携成立' : '',
       remaining !== undefined && preview.breakRemoved !== undefined ? `ブレイク ${preview.breakRemoved}削り・残り${remaining}` : '',
       preview.riftFollowUpGranted ? '次攻撃強化' : '',
       !guard && !preview.interrupted && !preview.immune && remaining !== undefined && remaining > 0 ? '削りが足りない' : '',
@@ -797,7 +799,12 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   if (omenDisrupted) omenFlagItems.push('<span class="nc-omen-flag is-disrupted" data-omen-disrupted="true">妨害済み</span>');
   if (interruptImmune) omenFlagItems.push('<span class="nc-omen-flag is-immune" data-omen-immune="true">耐性中</span>');
   if (frenzyDelayBlocked && intent && !intent.broken) omenFlagItems.push('<span class="nc-omen-flag is-frenzy-no-delay" data-omen-frenzy-no-delay="true">狂暴化で遅延不可</span>');
-  if (activeOmenWard) omenFlagItems.push(`<span class="nc-omen-flag is-aegis-bound" data-omen-aegis-bound="true">冥護結界 ${Math.round(activeOmenWard.omenReductionBps! / 100)}%軽減 → ${esc(name(activeOmenWard.targetId))}</span>`);
+  if (activeOmenWard) {
+    const wardLabel = activeOmenWard.sourceAbilityId === 'NRA_DEMON_JOB_AEGIS_WARD'
+      ? '冥護結界'
+      : `${abilityName(activeOmenWard.sourceAbilityId)}結界`;
+    omenFlagItems.push(`<span class="nc-omen-flag is-aegis-bound" data-omen-aegis-bound="true">${esc(wardLabel)} ${Math.round(activeOmenWard.omenReductionBps! / 100)}%軽減 → ${esc(name(activeOmenWard.targetId))}</span>`);
+  }
   const omenFlagsMarkup = omenFlagItems.length ? `<div class="nc-omen-flags" data-omen-flags>${omenFlagItems.join('')}</div>` : '';
   const tell = intent ? `<p data-intent data-intent-kind="${intent.kind}" data-intent-weakened="${Boolean(intent.weakened)}" data-intent-broken="${Boolean(intent.broken)}"${interruptImmune ? ' data-interrupt-immune="true"' : ''}${omenDisrupted ? ' data-omen-disrupted="true"' : ''}${frenzyDelayBlocked && !intent.broken ? ' data-omen-frenzy-no-delay="true"' : ''}>
     ${intentIcon}<strong>${esc(intent.broken ? threatTitle + 'を止めた' : intent.weakened ? threatTitle + 'が弱まった' : threatTitle)} → <span data-intent-target="${esc(intent.targetId)}">${esc(name(intent.targetId))}</span></strong>

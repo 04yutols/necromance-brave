@@ -274,9 +274,23 @@ test('HEALER multi-target selection, SOUL_MARSHAL (with & without undead), and W
   await page.locator('[data-battle-direct-skill="NRA_DEMON_JOB_SOUL_BOLT"]').click();
   await expect(battle).toHaveAttribute('data-phase', 'WAITING_INPUT');
 
-  // 4. WEDGE -> Eclipse Wedge at top and usable.
+  // 4. WEDGE -> Eclipse Wedge at top and usable during an active charging omen.
   await page.goto('/demon-form-trial.html?job=WEDGE&undead=1&encounter=C&autoStart=1&reset=1&motion=off');
   await advanceToFormReadyOrWindow(page);
+  for (let i = 0; i < 8; i++) {
+    const omenPhase = await page.locator('[data-omen-panel]').getAttribute('data-omen-phase');
+    const phase = await battle.getAttribute('data-phase');
+    if (omenPhase === 'charging' && (phase === 'FORM_WINDOW' || await battle.getAttribute('data-form') === 'READY')) {
+      break;
+    }
+    if (phase === 'FORM_WINDOW') {
+      await page.locator('[data-form-window-pass="true"]').click();
+      await expect(battle).toHaveAttribute('data-phase', /^(FORM_WINDOW|WAITING_INPUT)$/);
+      continue;
+    }
+    await page.locator('.nc-battle-actions [data-command="NRA_HERO_ATTACK"]').click();
+    await expect(battle).toHaveAttribute('data-phase', /^(FORM_WINDOW|WAITING_INPUT)$/);
+  }
   await page.locator('[data-command="form-activate"]').click();
   const wedgeRow = page.locator('.nc-skill-sheet-list .nc-skill-sheet-row').first();
   await expect(wedgeRow).toHaveAttribute('data-battle-select-skill', 'NRA_DEMON_JOB_ECLIPSE_WEDGE');

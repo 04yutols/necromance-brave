@@ -69,10 +69,21 @@ export function mapProtagonistSkill(abilityId?: string): 'FIRE_SWEEP' | 'THUNDER
   if (abilityId === 'FIRE_SWEEP' || abilityId === 'THUNDER_THRUST' || abilityId === 'HEAVY_CLEAVE') {
     return abilityId;
   }
-  if (abilityId === 'NRA_HERO_BREAK' || abilityId === 'NRA_RESONANCE' || abilityId === 'NRA_DEMON_STRIKE' || abilityId === 'NRA_DEMON_JOB_RIFT_GREATSWORD' || abilityId === 'NRA_DEMON_JOB_SOUL_BOLT') {
+  if (
+    abilityId === 'NRA_HERO_BREAK' ||
+    abilityId === 'NRA_RESONANCE' ||
+    abilityId === 'NRA_DEMON_STRIKE' ||
+    abilityId === 'NRA_DEMON_JOB_RIFT_GREATSWORD' ||
+    abilityId === 'NRA_DEMON_JOB_SOUL_BOLT' ||
+    abilityId === 'NRA_DEMON_JOB_NETHER_FLAME' ||
+    abilityId === 'NRA_DEMON_JOB_RIFT_CLEAVE' ||
+    abilityId === 'NRA_DEMON_JOB_PHANTOM_FORMATION' ||
+    abilityId === 'NRA_DEMON_JOB_COMMAND_LANCE' ||
+    abilityId === 'NRA_DEMON_JOB_OATH_TWIN_STRIKE'
+  ) {
     return 'HEAVY_CLEAVE';
   }
-  if (abilityId === 'NRA_WEAPON_APPLICATION') {
+  if (abilityId === 'NRA_WEAPON_APPLICATION' || abilityId === 'NRA_DEMON_JOB_DEMON_BLADE') {
     return 'THUNDER_THRUST';
   }
   return 'FIRE_SWEEP';

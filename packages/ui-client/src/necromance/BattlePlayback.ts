@@ -164,6 +164,9 @@ function shouldShowBleedSlash(cue: NecromanceCue): boolean {
     case 'NRA_HERO_BREAK':
     case 'NRA_DEMON_STRIKE':
     case 'NRA_DEMON_JOB_RIFT_GREATSWORD':
+    case 'NRA_DEMON_JOB_DEMON_BLADE':
+    case 'NRA_DEMON_JOB_RIFT_CLEAVE':
+    case 'NRA_DEMON_JOB_OATH_TWIN_STRIKE':
       return true;
     default:
       return false;
@@ -359,10 +362,10 @@ export class BattlePlayback {
       } else if (cue.kind === 'guard') {
         const label = typeof cue.healed === 'number' && cue.healed > 0 ? `+${cue.healed} 護り` : '防護';
         spawnPopup(target ?? actor, cue, label, 'nb-pop-guard');
-      } else if (cue.kind === 'support' && cue.abilityId === 'NRA_DEMON_JOB_NETHER_DECREE') {
-        spawnPopup(target ?? actor, cue, '冥軍の号令', 'nb-pop-form');
-      } else if (cue.kind === 'bind' && cue.abilityId === 'NRA_DEMON_JOB_ECLIPSE_WEDGE') {
-        spawnPopup(target ?? actor, cue, '時蝕遅延', 'nb-pop-interrupt');
+      } else if (cue.kind === 'support' && (cue.abilityId === 'NRA_DEMON_JOB_NETHER_DECREE' || cue.abilityId === 'NRA_DEMON_JOB_UNDEAD_COMMAND')) {
+        spawnPopup(target ?? actor, cue, cue.abilityId === 'NRA_DEMON_JOB_UNDEAD_COMMAND' ? '死霊軍令' : '冥軍の号令', 'nb-pop-form');
+      } else if (cue.kind === 'bind' && (cue.abilityId === 'NRA_DEMON_JOB_ECLIPSE_WEDGE' || cue.abilityId === 'NRA_DEMON_JOB_CHRONO_CHAINS')) {
+        spawnPopup(target ?? actor, cue, cue.abilityId === 'NRA_DEMON_JOB_CHRONO_CHAINS' ? '時縛遅延' : '時蝕遅延', 'nb-pop-interrupt');
       } else if (cue.kind === 'interrupt') {
         spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {

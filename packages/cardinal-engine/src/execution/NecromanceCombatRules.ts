@@ -1,4 +1,4 @@
-import { depthGrowthForVersion, necromanceDeriveWedgeSkillPower, necromanceResolveWedgeSkillPower } from './regions/editions.js';
+import { allRegisteredDemonFormJobSkills, demonFormJobSkillsForVersion, depthGrowthForVersion, necromanceDeriveWedgeSkillPower, necromanceResolveWedgeSkillPower } from './regions/editions.js';
 import type { BossFrenzyConfig, BossFrenzyOverride, BossFrenzyStage, WedgeRedesignEdition } from './regions/editions.js';
 import { executionTuning, hasFuneralProcession, hasNecromanceHeroSkillsLv10To13, hasNecromanceHeroSkillsLv17To20 } from './NecromanceExecutionRules.js';
 import { hasNecromanceBossBreak } from '../world/NecromanceWorldRules.js';
@@ -219,6 +219,11 @@ export interface NecromanceOmenDisruptionInput {
   readonly delayPowerBps?: number;
   readonly gaugePowerBps?: number;
   readonly isEclipseWedge: boolean;
+  readonly jobBindOverride?: {
+    readonly maxDelayWindupRatioBps: number;
+    readonly maxDelayCounts: number;
+    readonly gaugeRatioBps: number;
+  };
   readonly count: number;
   readonly interruptImmuneUntil: number;
   readonly targetNextAt: number;
@@ -268,7 +273,8 @@ export function evaluateNecromanceOmenDisruption(
   input: NecromanceOmenDisruptionInput,
 ): NecromanceOmenDisruptionResult {
   const { wedgeRedesign, intent, count, interruptImmuneUntil, frenzyStage } = input;
-  const resolvedPower = input.isEclipseWedge
+  const isJobOmenBind = input.isEclipseWedge || Boolean(input.jobBindOverride);
+  const resolvedPower = isJobOmenBind
     ? { delayPowerBps: input.potencyBps, gaugePowerBps: input.potencyBps }
     : (input.delayPowerBps !== undefined && input.gaugePowerBps !== undefined)
       ? { delayPowerBps: input.delayPowerBps, gaugePowerBps: input.gaugePowerBps }
@@ -306,8 +312,8 @@ export function evaluateNecromanceOmenDisruption(
     let gaugeCandidate: number;
     let gaugeApplied: number;
 
-    if (input.isEclipseWedge) {
-      const ew = wedgeRedesign.eclipseWedge;
+    if (isJobOmenBind) {
+      const ew = input.jobBindOverride ?? wedgeRedesign.eclipseWedge;
       delayCandidate = Math.max(0, necromanceBossFrenzyBindDelay(ew.maxDelayCounts, frenzyStage));
       const windupCap = Math.floor(initialW * ew.maxDelayWindupRatioBps / 10000);
       delayApplied = Math.max(0, Math.min(delayCandidate, windupCap, ew.maxDelayCounts));
@@ -365,8 +371,8 @@ export function evaluateNecromanceOmenDisruption(
   }
 
   // Non-omen case (intent === null):
-  // Eclipse Wedge and pure INTERRUPT require an active omen.
-  if (input.isEclipseWedge || input.effect === 'INTERRUPT') {
+  // Job-specific omen binds (Eclipse Wedge / Chrono Chains) and pure INTERRUPT require an active omen.
+  if (isJobOmenBind || input.effect === 'INTERRUPT') {
     return blocked('OMEN_REQUIRED');
   }
   if (count < interruptImmuneUntil) return blocked('INTERRUPT_IMMUNE');
@@ -657,7 +663,7 @@ export function necromanceSpeedLabel(nextWait: number): string {
 export function necromanceSkillBasisLabel(
   ability: { id: string; effect: 'DAMAGE' | 'GUARD' | 'BIND' | 'SUPPORT' | 'INTERRUPT' },
   equipActive: boolean,
-  _rulesetVersion?: string,
+  rulesetVersion?: string,
 ): string {
   const { bare, equipped } = necromanceSkillRefreshRules.basisLabels;
   if (!equipActive) {
@@ -665,9 +671,13 @@ export function necromanceSkillBasisLabel(
     if (ability.effect === 'BIND' || ability.effect === 'SUPPORT' || ability.effect === 'INTERRUPT') return bare.dexterity;
     return bare.attack;
   }
+  const jobSpec = (rulesetVersion ? demonFormJobSkillsForVersion(rulesetVersion)?.skills.find(s => s.abilityId === ability.id) : undefined)
+    ?? allRegisteredDemonFormJobSkills().find(s => s.abilityId === ability.id);
   if (ability.effect === 'GUARD') {
-    return ability.id === 'NRA_WARD' || ability.id === 'NRA_DEMON_JOB_AEGIS_WARD' ? equipped.magicGuard : equipped.physicalGuard;
+    if (jobSpec) return jobSpec.damageKind === 'MAGIC' ? equipped.magicGuard : equipped.physicalGuard;
+    return ability.id === 'NRA_WARD' ? equipped.magicGuard : equipped.physicalGuard;
   }
   if (ability.effect === 'BIND' || ability.effect === 'SUPPORT' || ability.effect === 'INTERRUPT') return equipped.dexterity;
-  return ability.id === 'NRA_RESONANCE' || ability.id === 'NRA_DEMON_JOB_SOUL_BOLT' ? equipped.magicAttack : equipped.physicalAttack;
+  if (jobSpec) return jobSpec.damageKind === 'MAGIC' ? equipped.magicAttack : equipped.physicalAttack;
+  return ability.id === 'NRA_RESONANCE' ? equipped.magicAttack : equipped.physicalAttack;
 }

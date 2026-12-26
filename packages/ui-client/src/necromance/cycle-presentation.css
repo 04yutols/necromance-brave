@@ -6998,3 +6998,8 @@
     text-overflow: ellipsis;
   }
 }
+@media (min-height: 621px) {
+  #nb-opening [data-live-battle][data-battle-sheet-open="true"]:has(.nc-party-unit:nth-child(3)) .nc-battle-field-wrap {
+    min-height: 140px;
+  }
+}
