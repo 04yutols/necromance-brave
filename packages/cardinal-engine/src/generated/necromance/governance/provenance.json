@@ -733,7 +733,7 @@
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
     "packages/ui-client/src/necromance/JobProgressionView.ts": "4de3f8e9b694cf682e5a4cee2a819dd55aba2b34b4ccebe7b55ca7aa19495534",
     "packages/ui-client/src/necromance/MapArtCatalog.ts": "91efe4d26327731fd11597a243e6b52ccef9689846364303bcf950bb0fc1426a",
-    "packages/ui-client/src/necromance/OpeningApp.ts": "93e2f179b8ca66d2f46bd85884d1ddc7353bd3a64aa79bf85071b9f6daed1ca5",
+    "packages/ui-client/src/necromance/OpeningApp.ts": "e9e685bb942e6799ad918ef92e7eb1969fe22d5ae9dbe46f715948e1e363ea81",
     "packages/ui-client/src/necromance/OpeningChoices.ts": "98eb5203ae8aa4cbd7647405bba93749b3ddf77e82081641a0a8680768595234",
     "packages/ui-client/src/necromance/OpeningScenery.ts": "2606348cb4e9fedb62bace2f6ef5d045ad0be88bad7fb0686d7baa7830b4fd44",
     "packages/ui-client/src/necromance/OpeningTerrainMap.ts": "2cf1d678622632897744d46987afdc75bd4c8d7d5a14c0ecbe605ff9ab26fa4a",
@@ -966,6 +966,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "5e288f414c6abfbf1323e92d099f3376d51dd531a7537f29bd58049c537fa78b",
-  "buildInputDigest": "3a29096face6620f676b9c2ce010a5ecd4efde14dbd625d9a8e0a84fb6fb2e21",
-  "digest": "9d46f8ba2b6311364531c654105cdbd24f88a4f57ceeec324ec248ce38d1ab8a"
+  "buildInputDigest": "39a4e40606cb00ce4950a306d6b7189fe572f65ec1b66ccc71b25c428b075504",
+  "digest": "63992d79ab3ef2350a5ce87462299cc734c995149f557a112c7ed34ad59726df"
 }

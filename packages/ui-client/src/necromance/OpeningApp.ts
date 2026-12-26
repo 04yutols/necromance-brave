@@ -699,17 +699,20 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   return undefined;
 }
 
-async function upgradeAtBase(candidate: NecromanceSave): Promise<NecromanceSave> {
-  if (!autoUpgradeTargetAtBase(candidate)) return candidate;
+async function autoUpgrade(candidate: NecromanceSave, trigger: 'load' | 'command'): Promise<NecromanceSave> {
+  // The original board supports a single in-sortie upgrade on reload.
+  const resumeBoard = trigger === 'load' && candidate.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION;
+  if (!resumeBoard && !autoUpgradeTargetAtBase(candidate)) return candidate;
   let target: string | undefined;
   let resumed: NecromanceSave | undefined;
   try {
     await store.migrateAtBase(state => {
-      target = autoUpgradeTargetAtBase(state);
+      if (resumeBoard && state.revision !== candidate.revision) return undefined;
+      target = resumeBoard ? NECROMANCE_OPENING_REQUEST_VERSION : autoUpgradeTargetAtBase(state);
       if (!target || (state.revision !== candidate.revision && !regionEditionForVersion(target))) return undefined;
       return openingCommand(state, { kind: 'UPGRADE_EXECUTION', rulesetVersion: target });
     }, state => {
-      openingView(state, 'home', {}, '', results.read(state), allowLegacyCampaign);
+      openingView(state, resumeBoard && !atDepartureHub(state) ? 'explore' : 'home', {}, '', results.read(state), allowLegacyCampaign);
       resumed = state;
     });
     return resumed ?? candidate;
@@ -730,7 +733,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
   render(restoreFocus);
   try {
     let loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
-    if (loaded) loaded = await upgradeAtBase(loaded);
+    if (loaded) loaded = await autoUpgrade(loaded, 'load');
     delete values.mapDestination;
     delete values.mapConfirm;
     delete values.mapRegion;
@@ -908,7 +911,7 @@ async function commit(operation?: Operation) {
         operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit' || operation.tileId === 'guardhouse_exit' || operation.tileId === 'c_exit' || (defExitId !== undefined && operation.tileId === defExitId));
       if (operation.kind !== 'UPGRADE_EXECUTION') {
         const beforeUpgrade = save;
-        save = await upgradeAtBase(save);
+        save = await autoUpgrade(save, 'command');
         if (save !== beforeUpgrade) results.observe(beforeUpgrade, save);
       }
       observeMapUnlock(before, save, values, returned);
