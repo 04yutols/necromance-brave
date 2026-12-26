@@ -69,12 +69,19 @@ for(const [width,height] of [[320,568],[390,844]]){
     const report=page.getByRole('region',{name:'冒険の成果'});
     await expect(report).toBeVisible();
     await expect(report).toContainText('踏破');
+    const home = page.locator('nav [data-tab="home"]');
+    const explore = page.locator('nav [data-tab="explore"]');
+    await home.click({trial: true});
+    await explore.click({trial: true});
     const confirm = report.locator('.nc-settlement-confirm');
     await expect(confirm).toBeInViewport({ratio: 1});
     expect((await confirm.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     expect(await report.evaluate(el => [el, el.closest('[data-opening-stage]')!, document.documentElement]
       .every(node => node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1))).toBe(true);
     await report.locator('[data-journey-detail] > summary').click();
+    await home.click({trial: true});
+    await explore.click({trial: true});
+    await report.locator('[data-tab="home"]').click({trial: true});
     await expect(confirm).toBeInViewport({ratio: 1});
     await report.locator('[data-journey-detail] > summary').click();
     await report.locator('[data-result-go="home"]').click();

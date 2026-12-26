@@ -452,32 +452,34 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
       backLabel: atHub ? '拠点へ戻る' : '探索へ戻る',
       metaHtml: `<strong>${esc(areaLabel)}</strong>`,
     })}
-    <article class="nc-s2-card nc-s3-result-scene-card">
-      <div class="nc-s3-result-scene-visual">
-        <img class="nc-s3-result-scene-bg" src="${bg.url}" alt="" aria-hidden="true" decoding="async">
-        <div class="nc-s3-result-scene-scrim" aria-hidden="true"></div>
-        ${s2HeroArtImg('nc-s3-result-scene-hero')}
+    <div class="nc-result-summary">
+      <article class="nc-s2-card nc-s3-result-scene-card">
+        <div class="nc-s3-result-scene-visual">
+          <img class="nc-s3-result-scene-bg" src="${bg.url}" alt="" aria-hidden="true" decoding="async">
+          <div class="nc-s3-result-scene-scrim" aria-hidden="true"></div>
+          ${s2HeroArtImg('nc-s3-result-scene-hero')}
+        </div>
+        <div class="nc-s3-result-scene-foot" data-result-area>
+          <strong class="nc-s3-result-scene-title">${esc(areaLabel)} · ${esc(statusBadge)}</strong>
+          <span class="nc-s3-result-scene-meta">戦闘 ${journey.battles.length}回 · ${wins}戦勝利</span>
+        </div>
+      </article>
+      <article class="nc-s2-card nc-s3-xp-card nc-growth-summary" aria-label="冒険中の成長">
+        ${xp ? s2GrowthGauge(xp) : '<span>EXP 記録なし</span>'}
+        ${jobs.length ? s2GrowthGauge(jobs[0]) : unknown ? `<span>職の熟練 +${unknown} pt（職の記録なし）</span>` : ''}
+      </article>
+      <div class="nc-result-totals">
+        <div>${rows.map(r => `<span>${r.name} <b>+${r.found}</b>${r.used ? ' / −' + r.used : ''}</span>`).join('')}</div>
+        <p>装備 ${acquired.length}件　${[...counts].map(([label,n]) => label + n).join(' ')}${allDrops.length > acquired.length ? '　自動分解 ' + (allDrops.length - acquired.length) + '件' : ''}</p>
+        ${jobs[0]?.effect ? `<p class="nc-result-effect">${esc(jobs[0].effect)}</p>` : ''}
+        ${milestones.length ? `<p class="nc-result-milestones">${esc(milestones.join('・'))}</p>` : ''}
       </div>
-      <div class="nc-s3-result-scene-foot" data-result-area>
-        <strong class="nc-s3-result-scene-title">${esc(areaLabel)} · ${esc(statusBadge)}</strong>
-        <span class="nc-s3-result-scene-meta">戦闘 ${journey.battles.length}回 · ${wins}戦勝利</span>
-      </div>
-    </article>
-    <article class="nc-s2-card nc-s3-xp-card nc-growth-summary" aria-label="冒険中の成長">
-      ${xp ? s2GrowthGauge(xp) : '<span>EXP 記録なし</span>'}
-      ${jobs.length ? s2GrowthGauge(jobs[0]) : unknown ? `<span>職の熟練 +${unknown} pt（職の記録なし）</span>` : ''}
-    </article>
-    <div class="nc-result-totals">
-      <div>${rows.map(r => `<span>${r.name} <b>+${r.found}</b>${r.used ? ' / −' + r.used : ''}</span>`).join('')}</div>
-      <p>装備 ${acquired.length}件　${[...counts].map(([label,n]) => label + n).join(' ')}${allDrops.length > acquired.length ? '　自動分解 ' + (allDrops.length - acquired.length) + '件' : ''}</p>
-      ${jobs[0]?.effect ? `<p class="nc-result-effect">${esc(jobs[0].effect)}</p>` : ''}
-      ${milestones.length ? `<p class="nc-result-milestones">${esc(milestones.join('・'))}</p>` : ''}
+      ${featured || recruit ? `<div class="nc-result-highlights">
+        ${featured ? `<article class="nc-s2-card" data-result-loot-item="${esc(featured.item.id)}" data-rarity="${featured.item.rarity}">
+          ${equipmentIconImg(featured.item, 'nc-s3-equip-icon-md')}<div>${EQUIPMENT_RARITY_LABELS[featured.item.rarity]}<strong>${esc(equipmentNameWithType(featured.item))}</strong></div></article>` : ''}
+        ${recruit ? `<article class="nc-s2-card">${s2UndeadArt(recruit.speciesId, 'reserve')}<div>新規死霊 ${recruits.length}体<strong>${esc(NecromanceRules.species(recruit.speciesId).skeletonDefinition.nameJa)}</strong></div></article>` : ''}
+      </div>` : ''}
     </div>
-    ${featured || recruit ? `<div class="nc-result-highlights">
-      ${featured ? `<article class="nc-s2-card" data-result-loot-item="${esc(featured.item.id)}" data-rarity="${featured.item.rarity}">
-        ${equipmentIconImg(featured.item, 'nc-s3-equip-icon-md')}<div>${EQUIPMENT_RARITY_LABELS[featured.item.rarity]}<strong>${esc(equipmentNameWithType(featured.item))}</strong></div></article>` : ''}
-      ${recruit ? `<article class="nc-s2-card">${s2UndeadArt(recruit.speciesId, 'reserve')}<div>新規死霊 ${recruits.length}体<strong>${esc(NecromanceRules.species(recruit.speciesId).skeletonDefinition.nameJa)}</strong></div></article>` : ''}
-    </div>` : ''}
     <div class="nc-result-panels">
     <details name="journey" data-journey-detail class="nc-s3-disclosure nc-settlement-detail">
       <summary>報酬明細</summary>

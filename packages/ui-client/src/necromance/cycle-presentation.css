@@ -7215,6 +7215,16 @@
   padding: 6px;
   background: #101b20;
 }
+/* Keep the header, disclosures, actions and frame navigation reachable on short screens. */
+#nb-opening .nc-result-summary {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  gap: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
 #nb-opening [data-journey-result] .nc-s3-result-scene-card { position: relative; flex: 1 1 110px; min-height: 46px; max-height: 144px; }
 #nb-opening [data-journey-result] .nc-s3-result-scene-visual { position: absolute; inset: 0; height: auto; }
 #nb-opening [data-journey-result] .nc-s3-result-scene-hero { height: 100%; }
@@ -7250,7 +7260,7 @@
 #nb-opening .nc-result-panels { margin-top: auto; min-height: 46px; }
 #nb-opening .nc-result-panels > details { margin: 0; flex: 1 1 0; padding: 0 8px; min-width: 0; }
 #nb-opening .nc-result-panels > details > summary { min-height: 44px; font-size: 13px; padding: 0; }
-#nb-opening [data-journey-result]:has(.nc-result-panels > [open]) > :is(.nc-s3-result-scene-card,.nc-growth-summary,.nc-result-totals,.nc-result-highlights),
+#nb-opening [data-journey-result]:has(.nc-result-panels > [open]) > .nc-result-summary,
 #nb-opening .nc-result-panels:has(> [open]) > :not([open]) { display: none; }
 #nb-opening .nc-result-panels:has(> [open]) { flex: 1 1 0; position: relative; }
 #nb-opening .nc-result-panels > details[open] { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; }
@@ -7275,8 +7285,4 @@
   #nb-opening [data-journey-result] .nc-s2-header-meta { display: none; }
   #nb-opening [data-journey-result] .nc-result-panels > details > summary::after { content: ''; }
   #nb-opening [data-journey-result] .nc-result-panels > details[open] > summary::after { content: '閉じる'; }
-}
-@media (max-height: 650px) {
-  #nb-opening:has([data-return-settlement]) .nb-frame-footer { display: none; }
-  #nb-opening:has([data-return-settlement]) [data-opening-stage] { padding-bottom: env(safe-area-inset-bottom,0px); }
 }
