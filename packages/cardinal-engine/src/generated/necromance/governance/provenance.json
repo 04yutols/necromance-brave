@@ -877,7 +877,7 @@
     "packages/ui-client/tests/necromance-device-accessibility.spec.ts": "8487350cace6be9855e66e3b161a3f57b24ab4cd8eeca97072c7851cf00c993c",
     "packages/ui-client/tests/necromance-device-metrics.spec.ts": "3471a89b74dcddcff9620ee4a750bf92a9b6e0e9d346128c188d3d6292713768",
     "packages/ui-client/tests/necromance-exploration.spec.ts": "dd05ab3975622c018230dbda8d3462390b794e415f8e2a1a1db81cb6baff372a",
-    "packages/ui-client/tests/necromance-preparation.spec.ts": "25dafe2715805200281dd21ff9bb4e385e00d9656871026d49048c132dc0dde0",
+    "packages/ui-client/tests/necromance-preparation.spec.ts": "898b05967ce309a310d5b33d714e60ff486e8327a5d1692390af9e97fbeb669b",
     "packages/ui-client/tests/necromance-release-recovery.spec.ts": "9c2b60f1ae28227ff257176553ed719685daf9223c29e33ad66184dd220b7d97",
     "packages/ui-client/tests/necromance-results.spec.ts": "2c427957db247248f5f32d400aaa72deee24886bb664b8620305f3995ee11cae",
     "packages/ui-client/tests/necromance-soak.spec.ts": "8bcd81cea5b1ac2417df0215db0df739ec0bdaa376ad13a332c2618eb81c84fd",
@@ -1033,6 +1033,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "29b051db8bf3387ccfba8b53147e885612d1a7aadb658cd1d14d25956ec9a2c7",
-  "buildInputDigest": "d1ffd3a29f250aad5914b1d162dd4be4d5aba11f497ccebd533c7044b38cc0d9",
-  "digest": "9859d20588b23006592938346ff7178012bc0b196e606adc6266ab510e6869d1"
+  "buildInputDigest": "92e24699191de8a8439bec1937f24bc2472b6d78db4ccbace76e3cf9f38cce03",
+  "digest": "f6cd9b3211836ecb9266b6b7848f65cd70dad8d5c30e03c8d3acd240372642e1"
 }
