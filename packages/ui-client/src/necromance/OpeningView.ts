@@ -55,6 +55,7 @@ export interface PendingSettlementViewState {
   readonly battleId: string;
   readonly firstClear?: BattleFirstClearInfo;
   readonly growthLines?: readonly string[];
+  readonly protectionReason?: { readonly code: string; readonly label: string };
 }
 
 export interface DistrictBoardUiState {
@@ -2106,6 +2107,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
           firstClear: settlementCtx?.firstClear,
           growthLines: settlementCtx?.growthLines,
           paused: Boolean(save.world?.manualPause),
+          protectionReason: hasBody ? settlementCtx?.protectionReason : undefined,
         });
         break;
       }

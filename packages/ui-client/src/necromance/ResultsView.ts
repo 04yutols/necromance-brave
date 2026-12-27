@@ -152,6 +152,7 @@ export interface BattleSettlementViewOptions {
   readonly firstClear?: BattleFirstClearInfo;
   readonly growthLines?: readonly string[];
   readonly paused?: boolean;
+  readonly protectionReason?: { readonly code: string; readonly label: string };
 }
 
 const DEPTH_BOSS_NAMES: Readonly<Record<string, string>> = {
@@ -618,6 +619,7 @@ export function battleSettlementView(
       <h3>${esc(species)}</h3>
       <p class="nc-soul-role">役割：${esc(undeadRoleLabel(speciesId))}</p>
       <p class="nc-soul-skill">固有技：${esc(abilityName(abilityId))}</p>
+      ${options?.protectionReason ? `<p class="nc-soul-protected" data-discovery-protected="${esc(options.protectionReason.code)}" role="status">保護により手動確認：${esc(options.protectionReason.label)}</p>` : ''}
       ${isFullRoster ? '<p class="nc-soul-full" role="status">所持枠がいっぱいです。</p>' : chance}
     </div>
   </article>` : '';
