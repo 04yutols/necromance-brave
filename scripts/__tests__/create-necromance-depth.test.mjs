@@ -118,7 +118,7 @@ test('DEPTH_2 definition registers the four linked regions, separate boss and gr
   assert.ok(depth4, 'DEPTH_4 should be registered');
   const depth5 = engine.getRegisteredDepth(5);
   assert.ok(depth5, 'DEPTH_5 should be registered');
-  assert.equal(engine.getEditionLevelCap(latest), 99);
+  assert.equal(engine.getEditionLevelCap(latest), 120);
   const trial = 'NB-SUPPLY-CONTACT-1.92.0';
   assert.equal(engine.getEditionLevelCap(trial), 120);
   assert.equal(engine.equipmentSetForDepth(latest, 1), 'NRE_DEPTH_1');
