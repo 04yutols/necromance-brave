@@ -995,8 +995,8 @@
   pointer-events: none;
   z-index: 0;
   background:
-    center bottom / 64% auto no-repeat url('./art/demonFormVfx/ember-flame.webp'),
-    center / cover no-repeat url('./art/demonFormVfx/cutin-bg.webp');
+    center bottom / 64% auto no-repeat var(--demon-ember-flame),
+    center / cover no-repeat var(--demon-cutin-bg);
   mix-blend-mode: screen;
   opacity: .34;
 }
@@ -1006,7 +1006,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  background: center top / 92% auto no-repeat url('./art/demonFormVfx/ash-feathers.webp');
+  background: center top / 92% auto no-repeat var(--demon-ash-feathers);
   opacity: .38;
 }
 
@@ -2698,7 +2698,7 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse, #cc88ff44, #10051ada), url('./art/demonFormVfx/cutin-bg.webp') center / cover;
+  background: radial-gradient(ellipse, #cc88ff44, #10051ada), var(--demon-cutin-bg) center / cover;
   animation: nc-form-reveal .92s ease-out both;
 }
 .nc-form-cutin strong {
@@ -2711,10 +2711,10 @@
   position: absolute;
   width: min(38vw, 24vh);
   aspect-ratio: 1;
-  background: url('./art/demonFormVfx/ember-flame.webp') center / contain no-repeat;
+  background: var(--demon-ember-flame) center / contain no-repeat;
   animation: nc-form-scatter .84s ease-out both;
 }
-.nc-form-cutin i:nth-of-type(even) { background-image: url('./art/demonFormVfx/ash-feathers.webp'); }
+.nc-form-cutin i:nth-of-type(even) { background-image: var(--demon-ash-feathers); }
 .nc-form-cutin i:nth-of-type(1) { --angle: -40deg; }
 .nc-form-cutin i:nth-of-type(2) { --angle: 22deg; }
 .nc-form-cutin i:nth-of-type(3) { --angle: 80deg; }
