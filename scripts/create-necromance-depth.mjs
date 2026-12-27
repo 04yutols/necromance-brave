@@ -567,7 +567,7 @@ function inspectGrowth(def, engine) {
     ? readJson(previousPath) : engine.getRegisteredDepth(depth - 1);
   const priorCap = previous?.growth.levelCap ?? 0;
   if (growth.levelCap !== null && growth.levelCap < priorCap) errors.push('growth.levelCap below previous depth');
-  const known = [...engine.NecromanceRules.snapshot(true, true, true).abilities, ...engine.NecromanceRules.depthTwo().abilities, ...engine.NecromanceRules.depthThree().abilities, ...engine.NecromanceRules.depthFour().abilities];
+  const known = [...engine.NecromanceRules.snapshot(true, true, true).abilities, ...engine.NecromanceRules.depthTwo().abilities, ...engine.NecromanceRules.depthThree().abilities, ...engine.NecromanceRules.depthFour().abilities, ...engine.NecromanceRules.depthFive().abilities];
   const priorSkills = new Set(engine.getRegisteredDepths().filter(d => d.depth < depth)
     .flatMap(d => d.growth.skills.map(s => s.abilityId)));
   for (const skill of growth.skills) {
@@ -860,8 +860,8 @@ function measure(dir, depth, engine, values) {
       !engine.isDefinitionAreaEnabledForVersion(boss.areaId, ruleset)) {
     throw new Error(`Invalid or unavailable depthBoss area (${boss.areaId}) under ruleset ${ruleset}`);
   }
-  const band = PASS_BAND_PRESETS.depth;
-  if (boss.targetWinRate !== (band.min + band.max) / 2) throw new Error('targetWinRate does not match depth band');
+  const band = depth === 5 ? PASS_BAND_PRESETS.depth5Boss : PASS_BAND_PRESETS.depth;
+  if (boss.targetWinRate !== (depth === 5 ? 0.10 : (band.min + band.max) / 2)) throw new Error('targetWinRate does not match depth band');
   const batch = {
     defaults: {
       ruleset,
@@ -870,7 +870,7 @@ function measure(dir, depth, engine, values) {
       policies: ['skill', 'reactive'],
     },
     stage: { mode: 'staged', seedStart: DEFAULT_SEED_START, trialCount: DEFAULT_TRIAL_COUNT, confirmCount: DEFAULT_CONFIRM_COUNT },
-    targets: [{ id: 'depth-' + depth, encounterId: boss.encounterId, bandPreset: 'depth' }],
+    targets: [{ id: 'depth-' + depth, encounterId: boss.encounterId, bandPreset: band.preset }],
   };
   normalizeBatchSpec(batch);
   if (!asJson) {

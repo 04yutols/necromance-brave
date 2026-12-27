@@ -1,0 +1,179 @@
+{
+  "referenceCtb": 117,
+  "result": {
+    "ENC_GHOST_CITY_AREA_01_BOSS": {
+      "hp": 509408,
+      "n": 96,
+      "wins": 35,
+      "damageP65": 509408
+    },
+    "ENC_GHOST_CITY_AREA_02_BOSS": {
+      "hp": 607691,
+      "n": 96,
+      "wins": 11,
+      "damageP65": 596035
+    },
+    "ENC_GHOST_CITY_AREA_03_BOSS": {
+      "hp": 624359,
+      "n": 24,
+      "wins": 1,
+      "damageP65": 609911
+    },
+    "ENC_GHOST_CITY_AREA_04_BOSS": {
+      "hp": 599739,
+      "n": 96,
+      "wins": 39,
+      "nearMisses": 17
+    },
+    "ENC_GHOST_CITY_AREA_05_BOSS": {
+      "hp": 547482,
+      "n": 96,
+      "wins": 43,
+      "nearMisses": 21
+    },
+    "ENC_GHOST_CITY_AREA_06_BOSS": {
+      "hp": 532014,
+      "n": 96,
+      "wins": 39,
+      "nearMisses": 33
+    },
+    "ENC_GHOST_CITY_AREA_07_BOSS": {
+      "hp": 726543,
+      "n": 24,
+      "wins": 1,
+      "damageP65": 711683
+    },
+    "ENC_ROT_FOREST_AREA_01_BOSS": {
+      "hp": 640004,
+      "n": 96,
+      "wins": 24,
+      "damageP65": 630985
+    },
+    "ENC_ROT_FOREST_AREA_02_BOSS": {
+      "hp": 664164,
+      "n": 24,
+      "wins": 1,
+      "damageP65": 635503
+    },
+    "ENC_ROT_FOREST_AREA_03_BOSS": {
+      "hp": 683561,
+      "n": 24,
+      "wins": 0,
+      "damageP65": 644284
+    },
+    "ENC_ROT_FOREST_AREA_04_BOSS": {
+      "hp": 633960,
+      "n": 96,
+      "wins": 40,
+      "nearMisses": 28
+    },
+    "ENC_ROT_FOREST_AREA_05_BOSS": {
+      "hp": 640543,
+      "n": 24,
+      "wins": 24,
+      "projectedP65": 683081
+    },
+    "ENC_ROT_FOREST_AREA_06_BOSS": {
+      "hp": 606479,
+      "n": 96,
+      "wins": 25,
+      "damageP65": 584226
+    },
+    "ENC_ROT_FOREST_AREA_07_BOSS": {
+      "hp": 633064,
+      "n": 96,
+      "wins": 40,
+      "nearMisses": 30
+    },
+    "ENC_OBLIVION_RIDGE_AREA_01_BOSS": {
+      "hp": 702273,
+      "n": 96,
+      "wins": 14,
+      "damageP65": 691339
+    },
+    "ENC_OBLIVION_RIDGE_AREA_02_BOSS": {
+      "hp": 728409,
+      "n": 24,
+      "wins": 1,
+      "damageP65": 703115
+    },
+    "ENC_OBLIVION_RIDGE_AREA_03_BOSS": {
+      "hp": 750290,
+      "n": 24,
+      "wins": 0,
+      "damageP65": 710895
+    },
+    "ENC_OBLIVION_RIDGE_AREA_04_BOSS": {
+      "hp": 711050,
+      "n": 96,
+      "wins": 32,
+      "damageP65": 708733
+    },
+    "ENC_OBLIVION_RIDGE_AREA_05_BOSS": {
+      "hp": 725354,
+      "n": 24,
+      "wins": 24,
+      "projectedP65": 767301
+    },
+    "ENC_OBLIVION_RIDGE_AREA_06_BOSS": {
+      "hp": 687173,
+      "n": 96,
+      "wins": 24,
+      "damageP65": 664850
+    },
+    "ENC_OBLIVION_RIDGE_AREA_07_BOSS": {
+      "hp": 789520,
+      "n": 96,
+      "wins": 35,
+      "damageP65": 789520
+    },
+    "ENC_WAILING_BASIN_AREA_01_BOSS": {
+      "hp": 883234,
+      "n": 96,
+      "wins": 37,
+      "damageP65": 883234
+    },
+    "ENC_WAILING_BASIN_AREA_02_BOSS": {
+      "hp": 916383,
+      "n": 96,
+      "wins": 25,
+      "damageP65": 910890
+    },
+    "ENC_WAILING_BASIN_AREA_03_BOSS": {
+      "hp": 941944,
+      "n": 24,
+      "wins": 2,
+      "damageP65": 921173
+    },
+    "ENC_WAILING_BASIN_AREA_04_BOSS": {
+      "hp": 877262,
+      "n": 24,
+      "wins": 24,
+      "projectedP65": 978333
+    },
+    "ENC_WAILING_BASIN_AREA_05_BOSS": {
+      "hp": 911428,
+      "n": 24,
+      "wins": 24,
+      "projectedP65": 997837
+    },
+    "ENC_WAILING_BASIN_AREA_06_BOSS": {
+      "hp": 864394,
+      "n": 96,
+      "wins": 39,
+      "nearMisses": 31
+    },
+    "ENC_WAILING_BASIN_AREA_07_BOSS": {
+      "hp": 1012496,
+      "n": 24,
+      "wins": 2,
+      "damageP65": 994053
+    },
+    "ENC_WB_DEPTH_5_GATEKEEPER": {
+      "hp": 951835,
+      "n": 96,
+      "wins": 12,
+      "damageP65": 909002
+    }
+  }
+}

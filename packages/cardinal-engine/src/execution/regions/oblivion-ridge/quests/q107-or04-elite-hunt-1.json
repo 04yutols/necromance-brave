@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_OR04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "名を忘れた小屋",
+  "areaId": "OBLIVION_RIDGE_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-OBLIVION_RIDGE_AREA_04-1.0.0",
+  "recommendedLevel": 114,
+  "requires": {
+    "afterAreaClear": "OBLIVION_RIDGE_AREA_03"
+  },
+  "entryFrom": "oblivion_ridge_area_04_stop_09",
+  "tileId": "oblivion_ridge_area_04_request",
+  "tile": {
+    "label": "名を忘れた小屋の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "oblivion_ridge_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_OR04_QUEST_ELITE",
+    "label": "小屋に潜む怨霊",
+    "level": 114,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1130,
+    "repeat": 0
+  },
+  "rewardXp": 684,
+  "brief": "小屋に潜む怨霊を討伐する。",
+  "objectiveText": "名を忘れた小屋の裏手で小屋に潜む怨霊を討伐する。",
+  "completionText": "小屋に潜む怨霊を討伐した。"
+}

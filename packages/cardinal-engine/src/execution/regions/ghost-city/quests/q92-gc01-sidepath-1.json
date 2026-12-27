@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_GC01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "消えた街灯",
+  "areaId": "GHOST_CITY_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-GHOST_CITY_AREA_01-1.0.0",
+  "recommendedLevel": 100,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "ghost_city_area_01_stop_03",
+  "tileId": "ghost_city_area_01_request",
+  "tile": {
+    "label": "静寂の門前の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ghost_city_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "ghost_city_area_01_request_cache",
+  "treasureTile": {
+    "label": "街灯の芯",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ghost_city_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "静寂の門前の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "街灯の芯を回収した。"
+  },
+  "rewardXp": 600,
+  "brief": "街灯の芯を回収する。",
+  "objectiveText": "静寂の門前の裏手で街灯の芯を回収する。",
+  "completionText": "街灯の芯を回収した。"
+}

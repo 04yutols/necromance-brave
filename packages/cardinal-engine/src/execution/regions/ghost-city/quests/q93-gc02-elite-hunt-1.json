@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_GC02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "大通りの鎧",
+  "areaId": "GHOST_CITY_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-GHOST_CITY_AREA_02-1.0.0",
+  "recommendedLevel": 101,
+  "requires": {
+    "afterAreaClear": "GHOST_CITY_AREA_01"
+  },
+  "entryFrom": "ghost_city_area_02_stop_05",
+  "tileId": "ghost_city_area_02_request",
+  "tile": {
+    "label": "灯らない大通りの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "ghost_city_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_GC02_QUEST_ELITE",
+    "label": "大通りの鎧",
+    "level": 101,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1000,
+    "repeat": 0
+  },
+  "rewardXp": 606,
+  "brief": "大通りの鎧を討伐する。",
+  "objectiveText": "灯らない大通りの裏手で大通りの鎧を討伐する。",
+  "completionText": "大通りの鎧を討伐した。"
+}

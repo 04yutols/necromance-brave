@@ -1,10 +1,11 @@
-// Adopted Depth 4 demon-form VFX assets (3 binary WebP files).
-// Bundled by Vite via opening.css (`.nt-stage[data-form="ACTIVE"] .nb-tableau::before/::after`);
-// key metadata and relative asset paths are exported here for future full cut-in animation sequence.
+import { depth5DemonFormVfxData } from './depth5DemonFormVfxData.js';
 
+// The original demonFormVfx/*.webp files remain for snapshot compatibility only.
+// Runtime styles use the embedded Depth 5 images and preserve the shared asset keys.
 export interface DemonFormVfxAsset {
   readonly assetKey: string;
-  readonly relativePath: string;
+  readonly url: string;
+  readonly cssProperty: string;
   readonly width: number;
   readonly height: number;
   readonly alpha: boolean;
@@ -17,23 +18,20 @@ export const DEMON_FORM_VFX_ASSETS: Readonly<{
 }> = {
   cutinBg: {
     assetKey: 'depth4:vfx:demon-cutin-bg',
-    relativePath: './art/demonFormVfx/cutin-bg.webp',
-    width: 768,
-    height: 432,
-    alpha: false,
+    ...depth5DemonFormVfxData.cutinBg,
+    cssProperty: '--demon-cutin-bg',
+    alpha: true,
   },
   emberFlame: {
     assetKey: 'depth4:vfx:demon-ember-flame',
-    relativePath: './art/demonFormVfx/ember-flame.webp',
-    width: 512,
-    height: 512,
+    ...depth5DemonFormVfxData.emberFlame,
+    cssProperty: '--demon-ember-flame',
     alpha: true,
   },
   ashFeathers: {
     assetKey: 'depth4:vfx:demon-ash-feathers',
-    relativePath: './art/demonFormVfx/ash-feathers.webp',
-    width: 512,
-    height: 342,
+    ...depth5DemonFormVfxData.ashFeathers,
+    cssProperty: '--demon-ash-feathers',
     alpha: true,
   },
 };

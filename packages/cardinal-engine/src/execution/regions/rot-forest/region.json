@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_ROT_FOREST",
+  "label": "腐海の森",
+  "depth": 5,
+  "definitionVersion": "NB-REGION-ROT_FOREST-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_GHOST_CITY"
+  },
+  "clearAreaId": "ROT_FOREST_AREA_07",
+  "levelBand": {
+    "entryLevel": 105,
+    "levelCap": 110
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "ROT_FOREST_AREA_01",
+      "label": "森の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 105,
+      "targetLevel": 106,
+      "xpBudget": 10500,
+      "equipmentMaxPlusBonus": 15
+    },
+    {
+      "areaId": "ROT_FOREST_AREA_02",
+      "label": "朽ちた大樹の道",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "ROT_FOREST_AREA_01",
+      "entryLevel": 106,
+      "targetLevel": 107,
+      "xpBudget": 10600,
+      "equipmentMaxPlusBonus": 15
+    },
+    {
+      "areaId": "ROT_FOREST_AREA_03",
+      "label": "腐る沼地",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "ROT_FOREST_AREA_02",
+      "entryLevel": 107,
+      "targetLevel": 108,
+      "xpBudget": 10700,
+      "equipmentMaxPlusBonus": 15
+    },
+    {
+      "areaId": "ROT_FOREST_AREA_04",
+      "label": "沈んだ集落跡",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "ROT_FOREST_AREA_03",
+      "entryLevel": 108,
+      "targetLevel": 109,
+      "xpBudget": 10800,
+      "equipmentMaxPlusBonus": 16
+    },
+    {
+      "areaId": "ROT_FOREST_AREA_05",
+      "label": "絡まる根の壁",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "ROT_FOREST_AREA_04",
+      "entryLevel": 109,
+      "targetLevel": 110,
+      "xpBudget": 10900,
+      "equipmentMaxPlusBonus": 16
+    },
+    {
+      "areaId": "ROT_FOREST_AREA_06",
+      "label": "獣の腐海",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "ROT_FOREST_AREA_05",
+      "entryLevel": 110,
+      "targetLevel": 110,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 16
+    },
+    {
+      "areaId": "ROT_FOREST_AREA_07",
+      "label": "腐海の心臓",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "ROT_FOREST_AREA_06",
+      "entryLevel": 110,
+      "targetLevel": 110,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 16
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "ROT_FOREST_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "ROT_FOREST_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ROT_FOREST_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "ROT_FOREST_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "ROT_FOREST_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "ROT_FOREST_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "ROT_FOREST_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "ROT_FOREST_AREA_01",
+        "to": "ROT_FOREST_AREA_02"
+      },
+      {
+        "from": "ROT_FOREST_AREA_02",
+        "to": "ROT_FOREST_AREA_03"
+      },
+      {
+        "from": "ROT_FOREST_AREA_03",
+        "to": "ROT_FOREST_AREA_04"
+      },
+      {
+        "from": "ROT_FOREST_AREA_04",
+        "to": "ROT_FOREST_AREA_05"
+      },
+      {
+        "from": "ROT_FOREST_AREA_05",
+        "to": "ROT_FOREST_AREA_06"
+      },
+      {
+        "from": "ROT_FOREST_AREA_06",
+        "to": "ROT_FOREST_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "腐海を抜けると、霧の山稜が見えた。"
+}

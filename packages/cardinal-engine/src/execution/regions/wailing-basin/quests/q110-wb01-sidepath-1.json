@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_WB01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "欠けた地層",
+  "areaId": "WAILING_BASIN_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-WAILING_BASIN_AREA_01-1.0.0",
+  "recommendedLevel": 116,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "wailing_basin_area_01_stop_03",
+  "tileId": "wailing_basin_area_01_request",
+  "tile": {
+    "label": "盆地の縁の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "wailing_basin_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "wailing_basin_area_01_request_cache",
+  "treasureTile": {
+    "label": "地層から剥がれた石片",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "wailing_basin_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "盆地の縁の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "地層から剥がれた石片を回収した。"
+  },
+  "rewardXp": 696,
+  "brief": "地層から剥がれた石片を回収する。",
+  "objectiveText": "盆地の縁の裏手で地層から剥がれた石片を回収する。",
+  "completionText": "地層から剥がれた石片を回収した。"
+}

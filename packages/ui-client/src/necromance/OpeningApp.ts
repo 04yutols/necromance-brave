@@ -45,7 +45,7 @@ import './zero-base-components.css';
 import '../ui-theme.css';
 import '../style.css';
 import './display.css';
-import './opening.css';
+import './openingStyles.js';
 import './cycle-presentation.css';
 import './final-vfx.css';
 import './opening-terrain-map.css';
@@ -1278,7 +1278,7 @@ async function commit(operation?: Operation) {
         leveled: won && (save.progression.hero.level > before.progression.hero.level || jobStarUp),
       });
       if (unlocked) {
-        notice = gate === 3 ? '3次職が解放されました。拠点の「職」で確認できます。'
+        notice = gate === 3 ? (availableMaps(save).some(map => map.depth === 5) ? '深度5「直轄深域の外周」と3次職が解放されました。拠点の「職」で転職条件を確認できます。' : '3次職が解放されました。拠点の「職」で確認できます。')
           : '新しい1次職と2次職が解放され、魔神化を習得しました。拠点の「職」で転職できます。';
       }
       if (operation.kind === 'JOB_CHANGE') notice = necromanceJobs[operation.jobId].label + 'に転職しました。';
