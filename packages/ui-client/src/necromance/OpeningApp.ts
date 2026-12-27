@@ -59,6 +59,7 @@ import '../style.css';
 import './display.css';
 import './openingStyles.js';
 import './cycle-presentation.css';
+import './equipment-mobile.css';
 import './final-vfx.css';
 import './opening-terrain-map.css';
 import './opening-district-board.css';
@@ -699,6 +700,8 @@ window.addEventListener('resize', () => {
 let dismissedDistrictPickup: string | undefined;
 
 function render(preserveFocus = false, selectedDistrictTile?: string) {
+  const previousInventory = root.querySelector<HTMLElement>('.nc-s3-inv-list');
+  const inventoryOffset = previousInventory?.scrollTop ?? 0;
   const previousJourney = root.querySelector<HTMLElement>('[data-journey-result]')?.dataset.journeyResult;
   const oldHexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
   const oldHexScroll = oldHexBoard?.querySelector<HTMLElement>('[data-hex-viewport]')?.scrollTop;
@@ -816,6 +819,12 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   measureDistrictFooter();
   if (districtFullMapOpen) layoutDistrictFullMap(oldFullMapScroll);
   if(!showEntry && !showIntro && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
+  const inventory = root.querySelector<HTMLElement>('.nc-s3-inv-list');
+  if (inventory) {
+    const item = inventory.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (item) inventory.scrollTop = inventoryOffset;
+    if (item) item.scrollIntoView({ block: 'nearest' });
+  }
   const replacementList = root.querySelector<HTMLElement>('[data-stage4-list]');
   if (replacementList && listScroll !== undefined) replacementList.scrollTop = listScroll;
   else if (replacementList) {
@@ -1236,7 +1245,7 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
           : '武具を強化しました。';
       }
       else if (operation.kind === 'DISMANTLE_ITEM') {
-        delete values.gearSelectedItem;
+        values.gearSelectedItem = '';
         lastUpgradeReport = undefined;
       }
       else if (operation.kind === 'PREPARE_FIRST_UNDEAD') {
@@ -2493,6 +2502,8 @@ root.addEventListener('click', event => {
       tab='prep';values.prepCategory=go === 'forge' ? 'equipment' : go;
       if (go === 'equipment' || go === 'forge' || go === 'shop') {
         values.gearMode = go === 'shop' ? 'shop' : 'equip';
+        delete values.inventoryRarity;
+        delete values.gearReturn;
         const item = save.inventory.equipment?.items.find(i => i.id === target.dataset.resultItem);
         if (item) {
           values.equipmentSlot = item.slot;
@@ -2887,6 +2898,7 @@ root.addEventListener('click', event => {
       values.inventoryFilter = slot;
     }
     values.gearView = 'inventory';
+    delete values.inventoryRarity;
     delete values.gearSelectedItem;
     clearHighlightedEquipSlot();
     notice = '';
@@ -2912,6 +2924,7 @@ root.addEventListener('click', event => {
     return;
   }
   if (target.dataset.gearOpenEnhance) {
+    values.gearReturn = target.closest('[data-s3-screen="inventory"]') ? 'inventory' : 'overview';
     const itemId = target.dataset.gearOpenEnhance;
     const item = save.inventory.equipment?.items.find(i => i.id === itemId);
     if (item) values.equipmentSlot = item.slot;
@@ -2958,6 +2971,7 @@ root.addEventListener('click', event => {
       values.equipmentSlot = slot;
       values.inventoryFilter = slot;
     }
+    delete values.inventoryRarity;
     values.gearSelectedItem = itemId;
     values.gearView = 'compare';
     delete values.lastBoughtItemId;
@@ -3106,6 +3120,7 @@ root.addEventListener('change', event => {
   }
   const key = event.target.dataset.select;
   if (!key) return;
+  if (key === 'inventoryRarity') delete values.gearSelectedItem;
   if(key==='rosterCategory')values.rosterPage='0';
   if (key === 'media-motion' && battleActive()) setMotion(event.target.value === 'on');
   else if (key.startsWith('media-') && battleActive()) playback.set(key.slice(6), event.target.value === 'on');

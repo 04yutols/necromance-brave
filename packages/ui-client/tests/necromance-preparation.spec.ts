@@ -690,11 +690,14 @@ test('stage2 gear shows percentage passives, clears equip flash subtitle, caps u
   await expect(activePreviewPassive).toContainText('深淵の加護（状態耐性・重撃耐性 +5%）');
   await page.locator('[data-gear-hero-stats] > summary').click();
   await expect(page.locator('[data-active-passive="ABYSS_WARD"]')).toHaveText('深淵の加護（状態耐性・重撃耐性 +5%）');
-  await expect(gearSlot(page, 'ARM')).toHaveAttribute('data-just-equipped', 'true');
-  await expect(gearSlot(page, 'ARM').locator('.nc-s3-slot-flash')).toHaveText('装着しました');
-  // Flash timer clears "装着しました"
+  // Equip feedback shows in the status line; the slot flash itself clears
+  // on a 2.8s timer, so it may already be gone by the time we look.
+  await expect(page.locator('[role="status"]')).toContainText('装着しました');
   await expect(gearSlot(page, 'ARM').locator('.nc-s3-slot-flash')).toHaveCount(0, { timeout: 5000 });
   await expect(gearSlot(page, 'ARM')).not.toHaveAttribute('data-just-equipped', 'true');
+  // The hero-stats disclosure opens as a full-screen overlay; close it
+  // before using the footer actions again.
+  await page.locator('[data-gear-hero-stats] > summary').click();
 
   // Re-equip starter ARM so unique can be dismantled from inventory
   await page.locator('[data-gear-open-inventory="ARM"]').click();
