@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_OR01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "欠けた標",
+  "areaId": "OBLIVION_RIDGE_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-OBLIVION_RIDGE_AREA_01-1.0.0",
+  "recommendedLevel": 111,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "oblivion_ridge_area_01_stop_03",
+  "tileId": "oblivion_ridge_area_01_request",
+  "tile": {
+    "label": "山麓の標の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "oblivion_ridge_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "oblivion_ridge_area_01_request_cache",
+  "treasureTile": {
+    "label": "欠けた道標の石片",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "oblivion_ridge_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "山麓の標の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "欠けた道標の石片を回収した。"
+  },
+  "rewardXp": 666,
+  "brief": "欠けた道標の石片を回収する。",
+  "objectiveText": "山麓の標の裏手で欠けた道標の石片を回収する。",
+  "completionText": "欠けた道標の石片を回収した。"
+}

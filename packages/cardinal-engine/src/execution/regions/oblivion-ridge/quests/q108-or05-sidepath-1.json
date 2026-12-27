@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_OR05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "崩れた稜線",
+  "areaId": "OBLIVION_RIDGE_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-OBLIVION_RIDGE_AREA_05-1.0.0",
+  "recommendedLevel": 115,
+  "requires": {
+    "afterAreaClear": "OBLIVION_RIDGE_AREA_04"
+  },
+  "entryFrom": "oblivion_ridge_area_05_stop_03",
+  "tileId": "oblivion_ridge_area_05_request",
+  "tile": {
+    "label": "崩れた稜線の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "oblivion_ridge_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "oblivion_ridge_area_05_request_cache",
+  "treasureTile": {
+    "label": "崩れた稜線に残る登山具",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "oblivion_ridge_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "崩れた稜線の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "崩れた稜線に残る登山具を回収した。"
+  },
+  "rewardXp": 690,
+  "brief": "崩れた稜線に残る登山具を回収する。",
+  "objectiveText": "崩れた稜線の裏手で崩れた稜線に残る登山具を回収する。",
+  "completionText": "崩れた稜線に残る登山具を回収した。"
+}

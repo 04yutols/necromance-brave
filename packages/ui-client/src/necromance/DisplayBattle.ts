@@ -5,6 +5,14 @@ import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
 
 const presentation = NecromanceAuthoring.resources().abilities;
 export const depthTwoSkills = [
+  { abilityId: 'NRA_SILENCE_WEDGE', name: '静寂を裂く楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_CITY_ORDER', name: '都市の号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_ROT_WEDGE', name: '腐敗を断つ楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_FOREST_ORDER', name: '森の号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_OBLIVION_WEDGE', name: '忘却を刻む楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_RIDGE_ORDER', name: '山稜の号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_WAILING_WEDGE', name: '慟哭を断つ楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_BASIN_ORDER', name: '盆地の号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
   { abilityId: 'NRA_ASH_CLEAR_WEDGE', name: '灰を払う楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
   { abilityId: 'NRA_PILGRIM_ORDER', name: '巡礼の号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
   { abilityId: 'NRA_SHARED_FIRE_WEDGE', name: '火を分ける楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },

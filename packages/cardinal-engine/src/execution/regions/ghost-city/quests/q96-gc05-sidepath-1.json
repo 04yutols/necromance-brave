@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_GC05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "閉ざされた市場",
+  "areaId": "GHOST_CITY_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-GHOST_CITY_AREA_05-1.0.0",
+  "recommendedLevel": 104,
+  "requires": {
+    "afterAreaClear": "GHOST_CITY_AREA_04"
+  },
+  "entryFrom": "ghost_city_area_05_stop_03",
+  "tileId": "ghost_city_area_05_request",
+  "tile": {
+    "label": "閉ざされた市場門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ghost_city_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "ghost_city_area_05_request_cache",
+  "treasureTile": {
+    "label": "市場の通行札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ghost_city_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "閉ざされた市場門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "市場の通行札を回収した。"
+  },
+  "rewardXp": 624,
+  "brief": "市場の通行札を回収する。",
+  "objectiveText": "閉ざされた市場門の裏手で市場の通行札を回収する。",
+  "completionText": "市場の通行札を回収した。"
+}

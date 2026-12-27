@@ -26,7 +26,7 @@ import { abilityDescription, abilityName, coreNames, effectNames, policyNames, s
 import { atDepartureHub, departureDestinationTitle, explorationChoices, explorationKind, individualNumber, isDepartureDestination,
   openingAreaName, openingAreaProgress, openingArrival, openingReturnStops, recommendedExplorationChoice, objective, streetFootprint, unavailable } from './OpeningChoices.js';
 import { shapes, undeadArtworkSvg } from './BattleArtwork.js';
-import { areaSceneryArt, mapLayerArt, regionEmblemArt, registeredRegionArt } from './MapArtCatalog.js';
+import { areaSceneryArt, depthBossPinArt, mapLayerArt, regionEmblemArt, registeredRegionArt } from './MapArtCatalog.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
 import { resolveAdoptedArtForEncounter } from './EnemyArtCatalog.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2SkillIcon, s2UndeadArt } from './Stage2UiKit.js';
@@ -1668,8 +1668,12 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   });
   const region = regionViews.find(item => item.id === values.mapRegion);
   const section = (level: string, html: string) => `<section class="nc-s4 nc-departure-map" aria-label="マップ" data-map-level="${level}">${html}</section>`;
-  const pinArt = (regionId: string, state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') =>
-    `<img class="nc-s4-pin-art" src="${registeredRegionArt(regionId)?.pinIcons[state] ?? mapLayerArt(state)}" alt="" decoding="async">`;
+  const pinArt = (regionId: string, state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') => {
+    const art = registeredRegionArt(regionId);
+    const gate = map.depth === 5 && art?.depthBoss && state === 'clearedPin'
+      ? depthBossPinArt(map.depth) : undefined;
+    return `<img class="nc-s4-pin-art" src="${gate ?? art?.pinIcons[state] ?? mapLayerArt(state)}" alt="" decoding="async">`;
+  };
   const pinPosition = (item: { id: string }) => {
     const point = map.slots.find(slot => slot.id === item.id)?.pin;
     return point ? ` style="left:${point.x * 100}%;top:${point.y * 100}%"` : ' data-map-pin-legacy';

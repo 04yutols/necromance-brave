@@ -1,0 +1,405 @@
+{
+  "areaId": "OBLIVION_RIDGE_AREA_01",
+  "label": "山麓の標",
+  "depth": 5,
+  "boardVersion": "NB-AREA-BOARD-OBLIVION_RIDGE_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "oblivion_ridge_area_01_entry",
+  "exitTileId": "oblivion_ridge_area_01_exit",
+  "bossTileId": "oblivion_ridge_area_01_boss",
+  "tiles": [
+    {
+      "id": "oblivion_ridge_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "oblivion_ridge_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_01",
+      "label": "山道の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "oblivion_ridge_area_01_stop_02",
+        "oblivion_ridge_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "道標に刻まれた名が、読むそばから薄れていく。"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_02",
+      "label": "山道の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "oblivion_ridge_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "山麓の標に、忘却の気配が満ちている。"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_03",
+      "label": "山道の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "oblivion_ridge_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_04",
+      "label": "山道を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "oblivion_ridge_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_OR01_WOLF"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_05",
+      "label": "山道の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "oblivion_ridge_area_01_stop_06",
+        "oblivion_ridge_area_01_stop_09"
+      ],
+      "grantsClue": "OR01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "道標に刻まれた名が、読むそばから薄れていく。"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_06",
+      "label": "山道の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "oblivion_ridge_area_01_stop_07",
+        "oblivion_ridge_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_07",
+      "label": "山道の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "oblivion_ridge_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_08",
+      "label": "山道を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "oblivion_ridge_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_OR01_SKELETON"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_09",
+      "label": "山道を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "oblivion_ridge_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_OR01_ARMOR"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_10",
+      "label": "山道の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "oblivion_ridge_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "道標に刻まれた名が、読むそばから薄れていく。"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_stop_11",
+      "label": "山道の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "oblivion_ridge_area_01_boss",
+        "oblivion_ridge_area_01_exit"
+      ],
+      "grantsClue": "OR01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "道標に刻まれた名が、読むそばから薄れていく。"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_boss",
+      "label": "標を数える登山者",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "oblivion_ridge_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_OBLIVION_RIDGE_AREA_01_BOSS"
+      }
+    },
+    {
+      "id": "oblivion_ridge_area_01_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_OR01_WOLF",
+      "label": "山道を守る魔狼",
+      "level": 110,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_OR01_SKELETON",
+      "label": "山道を守る骸骨",
+      "level": 110,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_OR01_ARMOR",
+      "label": "山道を守る鎧",
+      "level": 110,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_OBLIVION_RIDGE_AREA_01_BOSS",
+      "label": "標を数える登山者",
+      "level": 111,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "忘却の一撃",
+        "hpBps": 497000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_OBLIVION_RIDGE_AREA_01_BOSS",
+    "name": "標を数える登山者",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "忘却の一撃"
+    }
+  },
+  "texts": {
+    "description": "山麓の標に、忘却の気配が満ちている。",
+    "bossCleared": "標を数える登山者が退き、道が開いた。",
+    "tileEvents": {
+      "oblivion_ridge_area_01_stop_01": "道標に刻まれた名が、読むそばから薄れていく。",
+      "oblivion_ridge_area_01_stop_02": "山麓の標に、忘却の気配が満ちている。",
+      "oblivion_ridge_area_01_stop_03": "包みから物資を回収した。",
+      "oblivion_ridge_area_01_stop_05": "道標に刻まれた名が、読むそばから薄れていく。",
+      "oblivion_ridge_area_01_stop_06": "包みから物資を回収した。",
+      "oblivion_ridge_area_01_stop_07": "物陰で傷を手当てした。",
+      "oblivion_ridge_area_01_stop_10": "道標に刻まれた名が、読むそばから薄れていく。",
+      "oblivion_ridge_area_01_stop_11": "道標に刻まれた名が、読むそばから薄れていく。"
+    }
+  },
+  "growth": {
+    "routeId": "P5_OBLIVION_RIDGE_AREA_01",
+    "rewards": {
+      "ENC_OR01_WOLF": {
+        "kind": "ROUTE",
+        "first": 1000,
+        "repeat": 1000
+      },
+      "ENC_OR01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1000,
+        "repeat": 1000
+      },
+      "ENC_OR01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1000,
+        "repeat": 1000
+      },
+      "ENC_OBLIVION_RIDGE_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 2000,
+        "repeat": 1000
+      }
+    },
+    "runs": [
+      [
+        "ENC_OR01_WOLF"
+      ],
+      [
+        "ENC_OR01_WOLF",
+        "ENC_OR01_SKELETON"
+      ],
+      [
+        "ENC_OR01_WOLF",
+        "ENC_OR01_ARMOR"
+      ],
+      [
+        "ENC_OR01_WOLF",
+        "ENC_OR01_SKELETON"
+      ],
+      [
+        "ENC_OR01_WOLF",
+        "ENC_OR01_SKELETON",
+        "ENC_OBLIVION_RIDGE_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "OR01_BANNER_ORDER": "山道の跡",
+    "OR01_GATE_SIGIL": "山道の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "oblivion_ridge_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "oblivion_ridge_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

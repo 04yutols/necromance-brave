@@ -1,3 +1,4 @@
+import depthCli_depth_5 from './depth-5/depth.json' with { type: 'json' };
 import depthCli_depth_4 from './depth-4/depth.json' with { type: 'json' };
 import depthCli_depth_3 from './depth-3/depth.json' with { type: 'json' };
 import depthCli_depth_2 from './depth-2/depth.json' with { type: 'json' };
@@ -306,6 +307,7 @@ export const NECROMANCE_DEPTH_REGISTRY: Readonly<Record<string, DepthDefinition>
   [depthCli_depth_2.depthId]: validateRegisteredDepth(depthCli_depth_2),
   [depthCli_depth_3.depthId]: validateRegisteredDepth(depthCli_depth_3),
   [depthCli_depth_4.depthId]: validateRegisteredDepth(depthCli_depth_4),
+  [depthCli_depth_5.depthId]: validateRegisteredDepth(depthCli_depth_5),
   // depthCli:entries
 };
 

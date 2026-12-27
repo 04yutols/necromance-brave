@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_OBLIVION_RIDGE",
+  "label": "忘却の山稜",
+  "depth": 5,
+  "definitionVersion": "NB-REGION-OBLIVION_RIDGE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_ROT_FOREST"
+  },
+  "clearAreaId": "OBLIVION_RIDGE_AREA_07",
+  "levelBand": {
+    "entryLevel": 110,
+    "levelCap": 115
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "OBLIVION_RIDGE_AREA_01",
+      "label": "山麓の標",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 110,
+      "targetLevel": 111,
+      "xpBudget": 11000,
+      "equipmentMaxPlusBonus": 16
+    },
+    {
+      "areaId": "OBLIVION_RIDGE_AREA_02",
+      "label": "風化した石段",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "OBLIVION_RIDGE_AREA_01",
+      "entryLevel": 111,
+      "targetLevel": 112,
+      "xpBudget": 11100,
+      "equipmentMaxPlusBonus": 16
+    },
+    {
+      "areaId": "OBLIVION_RIDGE_AREA_03",
+      "label": "霧の鞍部",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "OBLIVION_RIDGE_AREA_02",
+      "entryLevel": 112,
+      "targetLevel": 113,
+      "xpBudget": 11200,
+      "equipmentMaxPlusBonus": 16
+    },
+    {
+      "areaId": "OBLIVION_RIDGE_AREA_04",
+      "label": "名を忘れた小屋",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "OBLIVION_RIDGE_AREA_03",
+      "entryLevel": 113,
+      "targetLevel": 114,
+      "xpBudget": 11300,
+      "equipmentMaxPlusBonus": 17
+    },
+    {
+      "areaId": "OBLIVION_RIDGE_AREA_05",
+      "label": "崩れた稜線",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "OBLIVION_RIDGE_AREA_04",
+      "entryLevel": 114,
+      "targetLevel": 115,
+      "xpBudget": 11400,
+      "equipmentMaxPlusBonus": 17
+    },
+    {
+      "areaId": "OBLIVION_RIDGE_AREA_06",
+      "label": "山の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "OBLIVION_RIDGE_AREA_05",
+      "entryLevel": 115,
+      "targetLevel": 115,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 17
+    },
+    {
+      "areaId": "OBLIVION_RIDGE_AREA_07",
+      "label": "忘却の頂",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "OBLIVION_RIDGE_AREA_06",
+      "entryLevel": 115,
+      "targetLevel": 115,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 17
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "OBLIVION_RIDGE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "OBLIVION_RIDGE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "OBLIVION_RIDGE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "OBLIVION_RIDGE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "OBLIVION_RIDGE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "OBLIVION_RIDGE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "OBLIVION_RIDGE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "OBLIVION_RIDGE_AREA_01",
+        "to": "OBLIVION_RIDGE_AREA_02"
+      },
+      {
+        "from": "OBLIVION_RIDGE_AREA_02",
+        "to": "OBLIVION_RIDGE_AREA_03"
+      },
+      {
+        "from": "OBLIVION_RIDGE_AREA_03",
+        "to": "OBLIVION_RIDGE_AREA_04"
+      },
+      {
+        "from": "OBLIVION_RIDGE_AREA_04",
+        "to": "OBLIVION_RIDGE_AREA_05"
+      },
+      {
+        "from": "OBLIVION_RIDGE_AREA_05",
+        "to": "OBLIVION_RIDGE_AREA_06"
+      },
+      {
+        "from": "OBLIVION_RIDGE_AREA_06",
+        "to": "OBLIVION_RIDGE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "霧の下から、幾重もの泣き声が響く。"
+}

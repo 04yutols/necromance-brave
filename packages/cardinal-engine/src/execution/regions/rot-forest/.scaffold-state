@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/rot-forest/region.json": "a8043d762d124053824b6fa9fd3a5ee227683905efc4714c769a539065013314",
+  "packages/cardinal-engine/src/execution/regions/rot-forest/areas/01.draft": "a0803c9440814920bdb3420242c4812d04a59d3bc81365e1a9a005d88bb4c6aa",
+  "packages/cardinal-engine/src/execution/regions/rot-forest/areas/02.draft": "144794ddc238f5d580e0567c5a82ca0635b3441dcb622a97ca337c3d8cd327ba",
+  "packages/cardinal-engine/src/execution/regions/rot-forest/areas/03.draft": "03649a1c9e6a19c19723e0e5c016fb41c540e77405a5f35647ecdcb4a09f447c",
+  "packages/cardinal-engine/src/execution/regions/rot-forest/areas/04.draft": "28deb43702f03ac5482d06fdbcdfe6c17f7782793662044dcda59edc97284ce6",
+  "packages/cardinal-engine/src/execution/regions/rot-forest/areas/05.draft": "8fe5a744e7177c507ab0284a16cb75a84d6d04844f1d482923b3f3b13dfa003b",
+  "packages/cardinal-engine/src/execution/regions/rot-forest/areas/06.draft": "fb71230e1bf86b641dce68e7144ee0f8299d54f3394364dedfaf3e1f2e4e0966",
+  "packages/cardinal-engine/src/execution/regions/rot-forest/areas/07.draft": "8deeda79514a411ecca279ceec936723c83f96fb1316a34f1aa38af9d17b316f"
+}

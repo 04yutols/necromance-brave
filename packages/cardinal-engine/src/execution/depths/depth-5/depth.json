@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_5",
+  "depth": 5,
+  "label": "直轄深域の外周",
+  "definitionVersion": "NB-DEPTH-5-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度4から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_GHOST_CITY",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_4",
+          "regionId": "NR_NAMELESS_GRAVE_HILL",
+          "areaId": "NAMELESS_GRAVE_HILL_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_ROT_FOREST",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_GHOST_CITY"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_GHOST_CITY"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_OBLIVION_RIDGE",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_ROT_FOREST"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_ROT_FOREST"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_WAILING_BASIN",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_OBLIVION_RIDGE"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_OBLIVION_RIDGE"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_4",
+    "regionId": "NR_NAMELESS_GRAVE_HILL",
+    "areaId": "NAMELESS_GRAVE_HILL_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_WAILING_BASIN",
+    "areaId": "WAILING_BASIN_AREA_07",
+    "encounterId": "ENC_WB_DEPTH_5_GATEKEEPER",
+    "targetWinRate": 0.1,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "直轄深域の関門守を退けた。直轄深域への道が開いた。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 120,
+    "equipmentSet": "NRE_DEPTH_5",
+    "skills": [
+      {
+        "level": 101,
+        "abilityId": "NRA_SILENCE_WEDGE"
+      },
+      {
+        "level": 103,
+        "abilityId": "NRA_CITY_ORDER"
+      },
+      {
+        "level": 107,
+        "abilityId": "NRA_ROT_WEDGE"
+      },
+      {
+        "level": 109,
+        "abilityId": "NRA_FOREST_ORDER"
+      },
+      {
+        "level": 112,
+        "abilityId": "NRA_OBLIVION_WEDGE"
+      },
+      {
+        "level": 114,
+        "abilityId": "NRA_RIDGE_ORDER"
+      },
+      {
+        "level": 117,
+        "abilityId": "NRA_WAILING_WEDGE"
+      },
+      {
+        "level": 119,
+        "abilityId": "NRA_BASIN_ORDER"
+      }
+    ]
+  }
+}

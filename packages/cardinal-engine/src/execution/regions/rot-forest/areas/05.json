@@ -1,0 +1,440 @@
+{
+  "areaId": "ROT_FOREST_AREA_05",
+  "label": "絡まる根の壁",
+  "depth": 5,
+  "boardVersion": "NB-AREA-BOARD-ROT_FOREST_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rot_forest_area_05_entry",
+  "exitTileId": "rot_forest_area_05_exit",
+  "bossTileId": "rot_forest_area_05_boss",
+  "tiles": [
+    {
+      "id": "rot_forest_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rot_forest_area_05_stop_04",
+        "rot_forest_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "rot_forest_area_05_stop_01",
+      "label": "大樹の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "rot_forest_area_05_stop_02",
+        "rot_forest_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "樹皮の下から、濁った水が湧き出している。"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_02",
+      "label": "大樹の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "rot_forest_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_03",
+      "label": "大樹の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "rot_forest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_04",
+      "label": "大樹の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "rot_forest_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "樹皮の下から、濁った水が湧き出している。"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_05",
+      "label": "大樹を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "rot_forest_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RF05_WISP"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "rot_forest_area_05_stop_06",
+      "label": "大樹の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "rot_forest_area_05_stop_07",
+        "rot_forest_area_05_stop_08",
+        "rot_forest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "樹皮の下から、濁った水が湧き出している。"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_07",
+      "label": "大樹を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "rot_forest_area_05_stop_11",
+        "rot_forest_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RF05_WOLF"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_08",
+      "label": "大樹を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "rot_forest_area_05_stop_11",
+        "rot_forest_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RF05_SKELETON"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_09",
+      "label": "大樹の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "rot_forest_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_10",
+      "label": "大樹の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "rot_forest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "樹皮の下から、濁った水が湧き出している。"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_stop_11",
+      "label": "大樹の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "rot_forest_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "樹皮の下から、濁った水が湧き出している。"
+      },
+      "grantsClue": "RF05_ORDER"
+    },
+    {
+      "id": "rot_forest_area_05_stop_12",
+      "label": "大樹の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "rot_forest_area_05_boss",
+        "rot_forest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "樹皮の下から、濁った水が湧き出している。"
+      },
+      "grantsClue": "RF05_ROSTER"
+    },
+    {
+      "id": "rot_forest_area_05_stop_13",
+      "label": "大樹の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "rot_forest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "樹皮の下から、濁った水が湧き出している。"
+      }
+    },
+    {
+      "id": "rot_forest_area_05_boss",
+      "label": "根の壁を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "rot_forest_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_ROT_FOREST_AREA_05_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "rot_forest_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RF05_WISP",
+      "label": "大樹を守る怨霊",
+      "level": 109,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RF05_WOLF",
+      "label": "大樹を守る怨霊",
+      "level": 109,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RF05_SKELETON",
+      "label": "大樹を守る骸骨",
+      "level": 109,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_ROT_FOREST_AREA_05_BOSS",
+      "label": "根の壁を塞ぐ甲殻",
+      "level": 110,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "腐海の一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_ROT_FOREST_AREA_05_BOSS",
+    "name": "根の壁を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "腐海の一撃"
+    }
+  },
+  "texts": {
+    "description": "絡まる根の壁に、腐海の気配が満ちている。",
+    "bossCleared": "根の壁を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "rot_forest_area_05_stop_01": "樹皮の下から、濁った水が湧き出している。",
+      "rot_forest_area_05_stop_02": "包みから物資を回収した。",
+      "rot_forest_area_05_stop_03": "物陰で傷を手当てした。",
+      "rot_forest_area_05_stop_04": "樹皮の下から、濁った水が湧き出している。",
+      "rot_forest_area_05_stop_06": "樹皮の下から、濁った水が湧き出している。",
+      "rot_forest_area_05_stop_09": "包みから物資を回収した。",
+      "rot_forest_area_05_stop_10": "樹皮の下から、濁った水が湧き出している。",
+      "rot_forest_area_05_stop_11": "樹皮の下から、濁った水が湧き出している。",
+      "rot_forest_area_05_stop_12": "樹皮の下から、濁った水が湧き出している。",
+      "rot_forest_area_05_stop_13": "樹皮の下から、濁った水が湧き出している。"
+    }
+  },
+  "growth": {
+    "routeId": "P5_ROT_FOREST_AREA_05",
+    "rewards": {
+      "ENC_RF05_WISP": {
+        "kind": "ROUTE",
+        "first": 990,
+        "repeat": 990
+      },
+      "ENC_RF05_WOLF": {
+        "kind": "ROUTE",
+        "first": 990,
+        "repeat": 990
+      },
+      "ENC_RF05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 990,
+        "repeat": 990
+      },
+      "ENC_ROT_FOREST_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 1990,
+        "repeat": 990
+      }
+    },
+    "runs": [
+      [
+        "ENC_RF05_WISP"
+      ],
+      [
+        "ENC_RF05_WISP",
+        "ENC_RF05_WOLF"
+      ],
+      [
+        "ENC_RF05_WISP",
+        "ENC_RF05_SKELETON"
+      ],
+      [
+        "ENC_RF05_WISP",
+        "ENC_RF05_WOLF"
+      ],
+      [
+        "ENC_RF05_WISP",
+        "ENC_RF05_SKELETON",
+        "ENC_ROT_FOREST_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RF05_ORDER": "大樹の裏口",
+    "RF05_ROSTER": "大樹の壁際"
+  },
+  "supplies": [
+    {
+      "tileId": "rot_forest_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rot_forest_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

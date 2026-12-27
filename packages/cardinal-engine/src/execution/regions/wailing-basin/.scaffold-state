@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/region.json": "886d7a2ba7b74f22cac05c739fed35a3f6a4410e19dfc11ab8b17f8e884a025d",
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/areas/01.draft": "77ca8526a3d11ef34366573253f4fb689ee6c32dc04347ca7c811575e7a68540",
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/areas/02.draft": "daf0f1f78879642e7d65b6907dd081f5ed2b1892d6480486b82075883a82cb4f",
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/areas/03.draft": "50acc14c634c9cef783c043c22b4ec6489ae9081e16a3ae899e1245a77547f69",
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/areas/04.draft": "5334d455e3f26cc425a4134ceca301d6941a61848b739fc63e22a067484b14fd",
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/areas/05.draft": "e291098134a8e629b9b6d552a0dd2a7c70ac0f14300ae3e156abb0b75f57716a",
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/areas/06.draft": "7124bf15898d4cc7d2fa8849d6f555ec16541d18406588ae7c8d03e4ece6ae37",
+  "packages/cardinal-engine/src/execution/regions/wailing-basin/areas/07.draft": "f6a12c8bb27357ffe8f948b9e34463e48bf1ca3220367bcf14bdfa4ffab3e814"
+}

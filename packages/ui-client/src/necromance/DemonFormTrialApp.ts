@@ -29,7 +29,7 @@ import './zero-base-components.css';
 import '../ui-theme.css';
 import '../style.css';
 import './display.css';
-import './opening.css';
+import './openingStyles.js';
 import './cycle-presentation.css';
 import './final-vfx.css';
 
