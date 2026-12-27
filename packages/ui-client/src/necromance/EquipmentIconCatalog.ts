@@ -10,6 +10,7 @@ import {
   type AdoptedEquipmentIconKind,
   type AdoptedEquipmentIconRarity,
 } from './art/adoptedEquipmentIconData.js';
+import { depth5EquipmentIconData } from './art/depth5EquipmentIconData.js';
 import { depth4EquipmentIconData } from './art/depth4EquipmentIconData.js';
 import { depth3EquipmentIconData } from './art/depth3EquipmentIconData.js';
 import { depth2EquipmentIconData } from './art/depth2EquipmentIconData.js';
@@ -167,11 +168,11 @@ export function resolveAdoptedEquipmentIcon(
       ? item.rarity
       : 'COMMON';
   const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
+  if (item.depth === 5) return depth5EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   // Talisman icons (ACCESSORY / leg, rare-and-above) are retroactively applied across Depth 1-4.
   if (kind === 'leg' && depth4EquipmentIconData[key]) return depth4EquipmentIconData[key];
   // Depth 2-4 have their own rare-and-above icons; common/magic reuse the depth 1 set.
-  // Temporary Depth 5 art, including the separate charm shapes.
-  if (item.depth === 5 || item.depth === 4) return depth4EquipmentIconData[key] ?? depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
+  if (item.depth === 4) return depth4EquipmentIconData[key] ?? depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 3) return depth3EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 2) {
     const depth2 = depth2EquipmentIconData[key];
