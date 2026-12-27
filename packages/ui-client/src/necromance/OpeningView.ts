@@ -14,7 +14,8 @@ import type { NecromanceCore, NecromanceEquipmentSlot } from '@necromance/cardin
 import { necromanceDeploymentLimit, necromanceEffectiveLevelCap, actorStats, equippedHeroAbilities, hasEquipmentStats, hasReturnedAfterClearingDefinitionArea, isFreeSlotLoadout, learnedHeroAbilities, getDefinitionRegionAreaStatus, getNecromanceBellTowerRuinsStatus, getNecromanceCollapsedBarracksStatus, getNecromanceExecutionHallStatus, getNecromanceInnerOssuaryStatus, getNecromanceOldSluiceStatus, getNecromanceOldTownGuardhouseStatus, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, getNecromanceRegionClear, projectNecromanceStory, projectNecromanceWorld, projectNecromanceCampaign, necromanceLessons,
   projectNecromanceResults } from '@necromance/core-runtime';
 import type { LegacyLoadout, Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
-import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,journeyResultCard,resultHistoryView} from './ResultsView.js';
+import { executionTuning } from '@necromance/cardinal-engine';
+import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,classifyBattleOutcome,journeyResultCard,resultHistoryView,type BattleFirstClearInfo} from './ResultsView.js';
 import {openingHeroPortrait,openingScene,sceneryBanner} from './OpeningScenery.js';
 import { availableMaps, depthDoorLabel, campaignMapRegion, definitionRegionUnlockText, departureRegions, lockedMapRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
@@ -50,12 +51,19 @@ export type Selections = Record<string, string>;
 type Button = (id: string, label: string, operation: Operation, reason?: string) => string;
 type Option = readonly [string, string];
 
+export interface PendingSettlementViewState {
+  readonly battleId: string;
+  readonly firstClear?: BattleFirstClearInfo;
+  readonly growthLines?: readonly string[];
+}
+
 export interface DistrictBoardUiState {
   readonly selectedTileId?: string;
   readonly fullMapOpen?: boolean;
   readonly fullMapSelectedId?: string;
   readonly autoWalk?: DistrictAutoWalkView;
   readonly dismissedPickup?: string;
+  readonly settlement?: PendingSettlementViewState;
 }
 
 export interface PrimaryAction {
@@ -2065,17 +2073,40 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
         break;
       }
       const pendingBody = progress.pendingAcquisitions[0];
-      if (pendingBody && results.lastBattle?.body?.opportunityId === pendingBody.opportunityId) {
+      const lastBattle = results.lastBattle;
+      const settlementCtx = districtUi?.settlement && lastBattle && districtUi.settlement.battleId === lastBattle.id
+        ? districtUi.settlement
+        : undefined;
+      const hasBody = Boolean(pendingBody && lastBattle?.body?.opportunityId === pendingBody.opportunityId);
+      const settlementPlan = classifyBattleOutcome(lastBattle, { hasPendingBody: hasBody, firstClear: settlementCtx?.firstClear });
+      if (lastBattle && (hasBody || (settlementCtx && settlementPlan.showPanel))) {
         const blocked = save.world?.manualPause ? '冒険を再開してから選べます。' : '';
-        const actions = pendingBody.choices.map(bodyChoice => {
-          const label = bodyChoiceLabels[bodyChoice];
+        const actions = hasBody && pendingBody ? pendingBody.choices.map(bodyChoice => {
+          const label = bodyChoice === 'ACQUIRE'
+            ? (pendingBody.bindingChanceBps === 10000
+              ? '死霊化（確定）'
+              : pendingBody.bindingChanceBps !== undefined
+                ? `死霊化 ${pendingBody.bindingChanceBps / 100}%`
+                : bodyChoiceLabels.ACQUIRE)
+            : bodyChoice === 'MATERIAL'
+              ? `${bodyChoiceLabels.MATERIAL} +${executionTuning.materialPerBody}`
+              : bodyChoiceLabels.PASS;
+          const btnClass = bodyChoice === 'ACQUIRE'
+            ? 'nc-s2-btn-primary nc-settlement-btn-bind'
+            : bodyChoice === 'MATERIAL'
+              ? 'nc-s2-btn-secondary nc-settlement-btn-material'
+              : 'nc-settlement-btn-pass';
           const operation = { kind: 'ACQUIRE', opportunityId: pendingBody.opportunityId, choice: bodyChoice } as const;
           if (campaign) return button('campaign-body-' + bodyChoice, label, operation, blocked);
           const id = pendingBody.opportunityId + '_' + bodyChoice;
-          return '<button type="button" data-route-choice="' + esc(id) + '" data-choice-kind="身体の扱い"' +
+          return '<button type="button" class="' + btnClass + '" data-route-choice="' + esc(id) + '" data-choice-kind="身体の扱い"' +
             (blocked ? ' disabled aria-description="' + esc(blocked) + '"' : '') + '>' + esc(label) + '</button>';
-        }).join('');
-        content = battleSettlementView(results.lastBattle, save, actions, pendingBody.bindingChanceBps);
+        }).join('') : '';
+        content = battleSettlementView(lastBattle, save, actions, hasBody ? pendingBody?.bindingChanceBps : undefined, {
+          firstClear: settlementCtx?.firstClear,
+          growthLines: settlementCtx?.growthLines,
+          paused: Boolean(save.world?.manualPause),
+        });
         break;
       }
       content = exploration(save, button, results, localStory(story, siteId, button), allowLegacyCampaign, districtUi, { notice, bindingResult, recovery });
@@ -2204,24 +2235,24 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     }
   }
 
-  const choosingBody = tab === 'explore' && progress.pendingAcquisitions.length > 0;
+  const showingSettlement = tab === 'explore' && content.includes('data-battle-settlement');
   const activeJourney = tab === 'quests' && values.questCategory === 'results'
     ? (results.journeys.find(j => j.id === values.journeyResult) ?? results.journeys.at(-1))
     : undefined;
   const showingJourney = Boolean(activeJourney);
   const showingInProgressJourney = activeJourney?.status === 'IN_PROGRESS';
   const fixedDistrict = tab === 'explore' && content.includes('data-district-fixed');
-  const usesS2Header = fixedDistrict || (tab === 'explore' && atDepartureHub(save)) ||
+  const usesS2Header = fixedDistrict || showingSettlement || (tab === 'explore' && atDepartureHub(save)) ||
     (tab === 'quests' && values.questCategory !== 'story' && values.questCategory !== 'results') || tab === 'home' || tab === 'roster' || tab === 'tactics' ||
     (tab === 'quests' && values.questCategory === 'results') ||
     (tab === 'prep' && (facility === 'equipment' || facility === 'forge' || facility === 'shop')) ||
     (tab === 'prep' && (facility === 'training' || facility === 'loadout') && hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion));
-  const compactStageTitle = choosingBody;
+  const compactStageTitle = showingSettlement;
   const returnOnHome = tab === 'home' && atDepartureHub(save) && results.journeys.length > 0 && notice.startsWith('拠点へ帰還しました。');
   const redundantStage3Notice =
     (tab === 'prep' && facility === 'equipment' && values.gearView === 'enhance-result' && (notice.includes('強化しました') || notice.includes('作り直しました'))) ||
     (tab === 'prep' && facility === 'shop' && Boolean(values.lastBoughtItemId || values.lastBoughtMedicine) && (notice.includes('購入しました') || notice.includes('買いました')));
-  const visibleNotice = returnOnHome || redundantStage3Notice || showingJourney && notice.startsWith('拠点へ帰還しました。') || choosingBody && notice.startsWith('勝利') ? '' : notice;
+  const visibleNotice = returnOnHome || redundantStage3Notice || showingJourney && notice.startsWith('拠点へ帰還しました。') || showingSettlement ? '' : notice;
 
   // primaryAction のコマンド登録
   if (primaryAction?.operation) {
@@ -2231,7 +2262,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   }
 
   const fullMapHtml = tab === 'explore' && !atDepartureHub(save) && !save.campaign?.active &&
-    !progress.pendingAcquisitions.length && board?.current && districtUi?.fullMapOpen
+    !showingSettlement && board?.current && districtUi?.fullMapOpen
     ? openingDistrictFullMap(board, Boolean(save.world?.manualPause), districtUi.fullMapSelectedId, districtQuestEntrances(save, board))
     : '';
 
@@ -2240,8 +2271,9 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
     commands,
     primaryAction,
     fullMapHtml,
-    html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${fixedDistrict ? ' data-mobile-district' : ''}${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
-      ${fixedDistrict ? '<h1 class="nb-visually-hidden" tabindex="-1">探索</h1>' : ''}
+    showingSettlement,
+    html: `<main class="no-stage nb-zero-stage" data-screen="${tab}"${fixedDistrict ? ' data-mobile-district' : ''}${showingSettlement ? ' data-settlement-active="true"' : ''}${tab === 'prep' ? ` data-prep-view="${facility}"` : ''}>
+      ${fixedDistrict ? '<h1 class="nb-visually-hidden" tabindex="-1">探索</h1>' : showingSettlement ? '<h1 class="nb-visually-hidden" tabindex="-1">戦闘結果</h1>' : ''}
       ${usesS2Header ? '' : `<header class="nb-stage-header ${compactStageTitle ? 'nb-visually-hidden' : ''}">
         ${tab === 'prep' || showingJourney || tab === 'explore' && atDepartureHub(save) ? '' : `<small class="nb-stage-badge">${tabs[tab]}</small>`}
         <h1 tabindex="-1" class="nb-stage-title">${showingJourney ? (showingInProgressJourney ? '冒険の記録' : '帰還精算') : tab === 'prep' ? (hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) && facility === 'loadout' ? '技' : facilityTitles[facility]) : tab === 'explore' && atDepartureHub(save) ? 'マップ' : esc(site)}</h1>

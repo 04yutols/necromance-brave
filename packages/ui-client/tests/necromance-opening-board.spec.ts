@@ -571,6 +571,7 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
     await finish(page);
     const body = (await state(page)).ownership.opportunities.find(op => op.choice === null);
     if (body) await route(page, body.opportunityId + '_MATERIAL');
+    else if (await page.locator('[data-settlement-continue]').count()) await page.locator('[data-settlement-continue]').click();
   };
   const enterRoad = async () => {
     if (!await page.locator('[data-map-level="region"]').count()) await tab(page, 'explore').click();
@@ -801,6 +802,8 @@ test('old sluice opens after collapsed road return in the prior growth edition, 
   expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_WISP', rank: 'ELITE', maxHp: 1163, atk: 244 });
   await expect(page.locator('[data-live-battle]')).toContainText('水門の怨霊騎士 Lv.2');
   await finish(page);
+  await expect(page.locator('[data-battle-settlement][data-settlement-mode="boss"]')).toBeVisible();
+  await page.locator('[data-settlement-continue]').click();
   await expect(sluiceBoard.locator('[data-district-clues]')).toHaveText('旧水門跡を突破');
   await expect(sluiceBoard.locator('[data-route-choice="board-sluice_exit"]')).toBeVisible();
   await expect(page.locator('[data-run="local-story"]')).toHaveCount(0);
@@ -1128,6 +1131,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await route(page, 'board-chapel');
   await route(page, 'board-deepest');
   await finish(page);
+  if (await page.locator('[data-settlement-continue]').count()) await page.locator('[data-settlement-continue]').click();
   await route(page, 'board-exit');
   await page.locator('[data-return-settlement="COLLAPSED_ROAD"] [data-result-go="home"]').click();
 
@@ -1145,6 +1149,7 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   await route(page, 'board-sluice_sluicegate');
   await route(page, 'board-sluice_boss');
   await finish(page);
+  if (await page.locator('[data-settlement-continue]').count()) await page.locator('[data-settlement-continue]').click();
   await route(page, 'board-sluice_exit');
   await page.locator('[data-return-settlement="OLD_SLUICE"] [data-result-go="home"]').click();
 
@@ -1276,6 +1281,8 @@ test('area 3 old town guardhouse opens after old sluice clear (the prior growth 
   expect(bossBattle.combat?.definition).toMatchObject({ speciesId: 'NRS_SHELL', rank: 'ELITE', maxHp: 1480, atk: 209 });
   await expect(page.locator('[data-live-battle]')).toContainText('番所の重殻蟲 Lv.3');
   await finish(page);
+  await expect(page.locator('[data-battle-settlement][data-settlement-mode="boss"]')).toBeVisible();
+  await page.locator('[data-settlement-continue]').click();
   await expect(ghBoard.locator('[data-district-clues]')).toHaveText('旧市街の番所（仮）を突破');
   await expect(ghBoard.locator('[data-route-choice="board-guardhouse_exit"]')).toBeVisible();
   await page.screenshot({ path: info.outputPath('guardhouse-board-cleared-390.png') });
@@ -1634,6 +1641,8 @@ test('bell tower ruins (plan C) unlocks after guardhouse return, tracks 3 plaque
   const bossBattle = await route(page, 'board-c_boss');
   expect(bossBattle.combat?.definition.rank).toBe('ELITE');
   await finish(page);
+  await expect(page.locator('[data-battle-settlement][data-settlement-mode="boss"]')).toBeVisible();
+  await page.locator('[data-settlement-continue]').click();
   await expect(bellBoard.locator('[data-route-choice="board-c_exit"]')).toBeVisible();
   await route(page, 'board-c_exit');
 

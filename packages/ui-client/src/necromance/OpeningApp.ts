@@ -1,5 +1,5 @@
 import { animateGrowth } from './Stage2UiKit.js';
-import { necromanceJobs, necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
+import { jobStars, necromanceJobs, necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
@@ -12,7 +12,7 @@ import {
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
   getRegisteredRegionArea, regionEditionForVersion, nextRegionUpgradeVersion } from '@necromance/cardinal-engine';
-import { NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
+import { executionTuning, NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot, NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, openingEncounterCombatRules, projectNecromanceCampaign } from '@necromance/core-runtime';
@@ -39,7 +39,7 @@ import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSiz
 import type { ForgeOperation, GearUpgradeReport } from './PreparationViews.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
-import {battleResultText} from './ResultsView.js';
+import { battleGrowthToastLines, battleResultText, classifyBattleOutcome, detectFirstClear, type BattleFirstClearInfo } from './ResultsView.js';
 import './zero-base-tokens.css';
 import './zero-base-components.css';
 import '../ui-theme.css';
@@ -81,6 +81,112 @@ try {
   playback.set('motion', localStorage.getItem(motionSettingKey) !== 'off');
 } catch { /* Keep the default when the browser blocks presentation preferences. */ }
 let pendingGrowthBattle: string | undefined;
+let resultPresentationPending = false;
+interface PendingSettlementState {
+  readonly worldId: string;
+  readonly battleId: string;
+  readonly journeyId?: string;
+  readonly firstClear?: BattleFirstClearInfo;
+  readonly growthLines?: readonly string[];
+}
+const pendingSettlementStorageKey = 'necromance-pending-settlement-v1';
+let pendingSettlement: PendingSettlementState | undefined;
+let pendingGrowthToast: { readonly battleId: string; readonly lines: readonly string[] } | undefined;
+let pendingBindingToast: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string } | undefined;
+let growthToastTimer: number | undefined;
+let bindingToastTimer: number | undefined;
+
+function clearResultToasts() {
+  window.clearTimeout(growthToastTimer);
+  growthToastTimer = undefined;
+  window.clearTimeout(bindingToastTimer);
+  bindingToastTimer = undefined;
+  root.querySelector('[data-growth-toast]')?.remove();
+  root.querySelector('[data-binding-feedback-toast]')?.remove();
+}
+
+function persistPendingSettlement(state: PendingSettlementState | undefined) {
+  pendingSettlement = state;
+  try {
+    if (state) sessionStorage.setItem(pendingSettlementStorageKey, JSON.stringify(state));
+    else sessionStorage.removeItem(pendingSettlementStorageKey);
+  } catch { /* Storage unavailability must not block gameplay. */ }
+}
+
+function readStoredPendingSettlement(current: NecromanceSave): PendingSettlementState | undefined {
+  try {
+    const raw = sessionStorage.getItem(pendingSettlementStorageKey);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as Partial<PendingSettlementState>;
+    if (!parsed || typeof parsed.worldId !== 'string' || typeof parsed.battleId !== 'string') return undefined;
+    if (parsed.worldId !== current.worldId) return undefined;
+    const lastBattle = results.read(current).lastBattle;
+    if (!lastBattle || lastBattle.id !== parsed.battleId || lastBattle.outcome !== 'VICTORY') return undefined;
+    if (atDepartureHub(current) || (current.combat && current.combat.phase !== 'SETTLED')) return undefined;
+    return {
+      worldId: parsed.worldId,
+      battleId: parsed.battleId,
+      journeyId: typeof parsed.journeyId === 'string' ? parsed.journeyId : undefined,
+      firstClear: parsed.firstClear,
+      growthLines: Array.isArray(parsed.growthLines) ? parsed.growthLines.filter((x): x is string => typeof x === 'string') : undefined,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+function isSettlementBlocking(current: NecromanceSave | undefined): boolean {
+  if (!current || atDepartureHub(current) || (current.combat && current.combat.phase !== 'SETTLED')) return false;
+  const lastBattle = results.read(current).lastBattle;
+  if (!lastBattle) return false;
+  const pendingBody = getNecromanceOpeningProgress(current).pendingAcquisitions[0];
+  const hasBody = Boolean(pendingBody && lastBattle.body?.opportunityId === pendingBody.opportunityId);
+  if (hasBody) return true;
+  if (!pendingSettlement || pendingSettlement.worldId !== current.worldId || pendingSettlement.battleId !== lastBattle.id) return false;
+  return classifyBattleOutcome(lastBattle, { hasPendingBody: false, firstClear: pendingSettlement.firstClear }).showPanel;
+}
+
+function showGrowthToast(lines: readonly string[]) {
+  if (!lines.length || document.hidden) return;
+  window.clearTimeout(growthToastTimer);
+  root.querySelector('[data-growth-toast]')?.remove();
+  const el = document.createElement('div');
+  el.className = 'nc-growth-toast';
+  el.dataset.growthToast = 'true';
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = lines.map((line, idx) =>
+    `<div class="${idx === 0 ? 'nc-growth-toast-main' : 'nc-growth-toast-sub'}">${esc(line)}</div>`).join('');
+  root.append(el);
+  growthToastTimer = window.setTimeout(() => {
+    growthToastTimer = undefined;
+    el.remove();
+  }, 1100);
+}
+
+function showBindingFeedbackToast(feedback: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string }) {
+  if (document.hidden) return;
+  window.clearTimeout(bindingToastTimer);
+  root.querySelector('[data-binding-feedback-toast]')?.remove();
+  const el = document.createElement('div');
+  el.className = `nc-binding-toast is-${feedback.tone}`;
+  el.dataset.bindingFeedbackToast = feedback.tone;
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<strong>${esc(feedback.title)}</strong>${feedback.detail ? `<p>${esc(feedback.detail)}</p>` : ''}`;
+  root.append(el);
+  bindingToastTimer = window.setTimeout(() => {
+    bindingToastTimer = undefined;
+    el.remove();
+  }, 1100);
+}
+
+function flushFieldGrowthAnimation() {
+  if (pendingGrowthBattle && save && !finalDropVfx.locked && root.querySelector('.nc-field-growth')) {
+    if (results.read(save).lastBattle?.id === pendingGrowthBattle) animateGrowth(root, true, isReducedMotion);
+    pendingGrowthBattle = undefined;
+  }
+}
 const results = new NecromanceResultsProjector();
 let battleChoices: BattleChoices = {};
 let battleControlOpener = '';
@@ -307,6 +413,7 @@ document.addEventListener('visibilitychange', () => {
     hiddenPauses++;
     playback.stopSword();
     finalDropVfx.clear();
+    clearResultToasts();
     if (cancelDistrictAutoWalk('paused') && !busy && !finishingHit && save && tab === 'explore' && !battleActive()) {
       render(false);
     }
@@ -552,12 +659,16 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   } else {
     clearIntroGuard();
     delete root.dataset.openingEntry;
+    const activeSettlement = pendingSettlement && pendingSettlement.worldId === current.worldId
+      ? { battleId: pendingSettlement.battleId, firstClear: pendingSettlement.firstClear, growthLines: pendingSettlement.growthLines }
+      : undefined;
     const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot, {
       selectedTileId: selectedDistrictTile,
       fullMapOpen: districtFullMapOpen,
       fullMapSelectedId: districtFullMapSelected,
       autoWalk: currentAutoWalkView(current),
       dismissedPickup: dismissedDistrictPickup,
+      settlement: activeSettlement,
     }, lastUpgradeReport);
     if (tab === 'explore' && atDepartureHub(current) && !values.mapRegion) {
       delete values.mapNotice;
@@ -578,17 +689,14 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       primaryHtml = `<div class="nb-primary-action-deck${cancel ? ' nc-s4-confirm-actions' : ''}">${cancel}<button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     const hasNewQuest = getNecromanceOpeningRequests(current).some(request => request.status === 'AVAILABLE');
-    root.innerHTML = frame(view.html,
+    const footerHtml = view.showingSettlement ? '' :
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
-        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`) +
-      (view.fullMapHtml ?? '');
+        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`;
+    root.innerHTML = frame(view.html, footerHtml) + (view.fullMapHtml ?? '');
   }
   const journeyId = root.querySelector<HTMLElement>('[data-journey-result]')?.dataset.journeyResult;
   if (journeyId && journeyId !== previousJourney) animateGrowth(root, false, isReducedMotion);
-  if (pendingGrowthBattle && save && root.querySelector('.nc-field-growth')) {
-    if (results.read(save).lastBattle?.id === pendingGrowthBattle) animateGrowth(root, true, isReducedMotion);
-    pendingGrowthBattle = undefined;
-  }
+  if (!busy && !finishingHit && !finalDropVfx.locked && !resultPresentationPending) flushFieldGrowthAnimation();
   const hexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
   const hexViewport = hexBoard?.querySelector<HTMLElement>('[data-hex-viewport]');
   const hexCurrent = hexBoard?.querySelector<HTMLElement>('[aria-current="location"]');
@@ -754,15 +862,26 @@ async function load(restoreFocus = false, backupIndex?: number) {
     playback.cues = [];
     battleChoices = {};
     battleControlOpener = '';
+    pendingGrowthBattle = undefined;
+    pendingGrowthToast = undefined;
+    pendingBindingToast = undefined;
+    clearResultToasts();
     for (const key of Object.keys(values)) {
       if (key.startsWith('mapLastRegion') || ['mapDepth', 'mapArrival', 'mapNotice', 'pendingDepth'].includes(key)) delete values[key];
     }
     save = loaded;
     if (loaded && !supportsOpening(loaded)) {
+      persistPendingSettlement(undefined);
       entryState = 'unsupported';
       notice = 'この保存の実行版に対応する画面で開いてください。';
     } else {
-      if (loaded) results.read(loaded);
+      if (loaded) {
+        results.read(loaded);
+        const restoredSettlement = readStoredPendingSettlement(loaded);
+        persistPendingSettlement(restoredSettlement);
+      } else {
+        persistPendingSettlement(undefined);
+      }
       entryState = 'ready';
       notice = backupIndex === undefined ? '' : 'バックアップから冒険を復元しました。';
       resumed = Boolean(battleActive());
@@ -815,6 +934,9 @@ function reviewBackup(opener: HTMLButtonElement, index: number) {
 
 async function commit(operation?: Operation) {
   if (busy || presentationLocked() || finishingHit || entryState !== 'ready') return false;
+  if (operation && save && isSettlementBlocking(save) && !['ACQUIRE', 'WORLD_SET_PAUSE'].includes(operation.kind)) {
+    return false;
+  }
   const restricted = trialRestrictionReason(operation, allowLegacyCampaign);
   if (restricted) {
     notice = restricted;
@@ -835,6 +957,9 @@ async function commit(operation?: Operation) {
   window.clearTimeout(automaticTurn);
   playback.stopSword();
   finalDropVfx.clear();
+  clearResultToasts();
+  pendingGrowthToast = undefined;
+  pendingBindingToast = undefined;
   store.setWorldHidden(document.hidden);
   let play = false;
   let closedStory = false;
@@ -1064,6 +1189,29 @@ async function commit(operation?: Operation) {
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPresentHit(save);
         const battleResult = report.lastBattle;
+        const settledVictory = save.combat?.outcome === 'VICTORY' && Boolean(battleResult);
+        if (settledVictory && battleResult) {
+          const firstClear = detectFirstClear(before, save, battleResult);
+          const growthLines = battleGrowthToastLines(before, save, battleResult);
+          const hasPendingBody = getNecromanceOpeningProgress(save).pendingAcquisitions.some(
+            item => item.opportunityId === battleResult.body?.opportunityId,
+          );
+          const plan = classifyBattleOutcome(battleResult, { hasPendingBody, firstClear });
+          if (plan.showPanel) {
+            persistPendingSettlement({
+              worldId: save.worldId,
+              battleId: battleResult.id,
+              journeyId: journey?.id,
+              firstClear,
+              growthLines: growthLines.length ? growthLines : undefined,
+            });
+          } else {
+            persistPendingSettlement(undefined);
+          }
+          if (growthLines.length) pendingGrowthToast = { battleId: battleResult.id, lines: growthLines };
+        } else {
+          persistPendingSettlement(undefined);
+        }
         notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
         const finalCue = playback.cues.at(-1);
@@ -1077,9 +1225,36 @@ async function commit(operation?: Operation) {
         }
       } else if (operation.kind === 'ACQUIRE') {
         const body=save.ownership.opportunities.find(o=>o.opportunityId===operation.opportunityId);
+        if (getNecromanceOpeningProgress(save).pendingAcquisitions.length === 0) {
+          persistPendingSettlement(undefined);
+        }
+        if (operation.choice === 'ACQUIRE') {
+          const boundName = body?.individualId ? save.actors.undeadById[body.individualId]?.name : undefined;
+          const succeeded = body?.bindingAttempt ? body.bindingAttempt.success : Boolean(boundName);
+          pendingBindingToast = succeeded
+            ? {
+                tone: 'success',
+                title: '死霊化 成功',
+                detail: boundName
+                  ? (body?.bindingAttempt?.chanceBps === 10000 && save.expedition.siteId === 'D1_ENTRY'
+                    ? `${boundName}を迎えました（石垣の陰で配備）`
+                    : `${boundName}を迎えました（安全点で配備）`)
+                  : '新しい死霊を迎えました',
+              }
+            : {
+                tone: 'failure',
+                title: '死霊化 失敗',
+                detail: '戦利品は受け取り済みです',
+              };
+        } else if (operation.choice === 'MATERIAL') {
+          pendingBindingToast = { tone: 'neutral', title: '素材化', detail: `研究残滓 +${executionTuning.materialPerBody}` };
+        } else if (operation.choice === 'PASS') {
+          pendingBindingToast = { tone: 'neutral', title: '見送り', detail: '身体を見送りました' };
+        }
         notice=body?.bindingAttempt?'':operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
           operation.choice==='MATERIAL'?'研究素材を採取しました。':operation.choice==='PASS'?'身体を見送りました。':'';
       }
+      if (returned || battleActive()) persistPendingSettlement(undefined);
       const newEvents = save.events.outbox.slice(before.events.outbox.length);
       if (returnedToBase && journey?.baseRecovery?.length || newEvents.some(event => event.kind === 'BASE_RECOVERED' && Array.isArray(event.payload.restored) && event.payload.restored.length)) {
         notice = (notice ? notice + ' ' : '') + '拠点でHPとSPが回復しました。';
@@ -1090,12 +1265,17 @@ async function commit(operation?: Operation) {
       const acquired = operation.kind === 'ACQUIRE' && operation.choice === 'ACQUIRE'
         ? save.ownership.opportunities.find(o => o.opportunityId === operation.opportunityId) : undefined;
       resultDrops = won ? acquiredDropItems(report.lastBattle?.drops ?? []) : [];
+      const masteryJobId = report.lastBattle?.mastery?.jobId ?? save.progression.jobs?.current;
+      const jobStarUp = Boolean(
+        won && masteryJobId && before.progression.jobs && save.progression.jobs &&
+        jobStars(save.progression.jobs, masteryJobId) > jobStars(before.progression.jobs, masteryJobId),
+      );
       effect = resultEffect({
         unlocked,
         binding: acquired?.bindingAttempt?.success ?? (acquired?.individualId ? true : undefined),
         pickup: newEvents.some(event => event.kind === 'OPENING_BOARD_SUPPLY_FOUND'),
-        drops: won ? report.lastBattle?.drops : undefined,
-        leveled: won && save.progression.hero.level > before.progression.hero.level,
+        drops: won ? resultDrops : undefined,
+        leveled: won && (save.progression.hero.level > before.progression.hero.level || jobStarUp),
       });
       if (unlocked) {
         notice = gate === 3 ? '3次職が解放されました。拠点の「職」で確認できます。'
@@ -1115,6 +1295,7 @@ async function commit(operation?: Operation) {
       code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
   } finally {
     busy = false;
+    resultPresentationPending = true;
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
@@ -1141,10 +1322,24 @@ async function commit(operation?: Operation) {
     };
     samples.push(sample);
     const restored = () => {
+      resultPresentationPending = false;
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
       if (operation?.kind === 'FORM_ACTIVATE' && battleActive() && save?.combat?.control?.form?.state.kind === 'ACTIVE') {
         battleChoices = { battlePanel: 'skills' };
         refreshBattleControls('.nc-battle-sheet h2', true);
+      }
+      flushFieldGrowthAnimation();
+      if (pendingGrowthToast && save && results.read(save).lastBattle?.id === pendingGrowthToast.battleId) {
+        const lines = pendingGrowthToast.lines;
+        pendingGrowthToast = undefined;
+        showGrowthToast(lines);
+      } else {
+        pendingGrowthToast = undefined;
+      }
+      if (pendingBindingToast) {
+        const feedback = pendingBindingToast;
+        pendingBindingToast = undefined;
+        showBindingFeedbackToast(feedback);
       }
       scheduleAutomaticTurn();
     };
@@ -1328,6 +1523,7 @@ async function resetSave() {
   busy = true;
   window.clearTimeout(automaticTurn);
   try {
+    persistPendingSettlement(undefined);
     await store.deleteSave();
     window.location.reload();
   } catch (error) {
@@ -1421,6 +1617,7 @@ function showDistrictFullMap(open: boolean, selectedId?: string, focusSelector?:
 
 function startDistrictAutoWalk(destinationId: string) {
   if (busy || finishingHit || entryState !== 'ready' || !save || tab !== 'explore' || battleActive() ||
+    isSettlementBlocking(save) ||
     save.campaign?.active || save.world?.manualPause || save.presentation?.narrative?.cursor) return;
   const board = getNecromanceOpeningBoard(save);
   if (!board?.current) return;
@@ -1457,7 +1654,7 @@ async function runDistrictAutoWalkStep(runId: number) {
   if (!walk || walk.id !== runId || walk.cancelled) return;
   walk.timer = undefined;
   if (busy || finishingHit || entryState !== 'ready' || document.hidden || !save ||
-    tab !== 'explore' || battleActive() || save.campaign?.active || save.world?.manualPause ||
+    tab !== 'explore' || battleActive() || isSettlementBlocking(save) || save.campaign?.active || save.world?.manualPause ||
     save.presentation?.narrative?.cursor || detailSheet || worldSheet || forgeSheet) {
     districtAutoWalk = undefined;
     if (save && tab === 'explore' && !battleActive() && !finishingHit) render(false);
@@ -1692,6 +1889,22 @@ root.addEventListener('click', event => {
   if (target.dataset.openWorldReport) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'report'); return; }
   if (target.dataset.openWorldShop) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'shop'); return; }
   if (target.dataset.openWorld) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'summary'); return; }
+  if ('settlementDetail' in target.dataset && tab === 'explore' && !battleActive()) {
+    const template = root.querySelector<HTMLTemplateElement>('[data-settlement-detail-content]');
+    if (template) openDetail(target, '戦利品・成長の詳細', template.innerHTML, true);
+    return;
+  }
+  if ('settlementContinue' in target.dataset && tab === 'explore' && !battleActive()) {
+    if (save.world?.manualPause || getNecromanceOpeningProgress(save).pendingAcquisitions.length > 0) return;
+    persistPendingSettlement(undefined);
+    notice = '';
+    render(true);
+    flushFieldGrowthAnimation();
+    return;
+  }
+  if (tab === 'explore' && isSettlementBlocking(save) && !target.closest('[data-battle-settlement]')) {
+    return;
+  }
   if (target.dataset.forgeAction) { openForgePanel(save, target); return; }
   if ('storyJournal' in target.dataset) {
     cancelDistrictAutoWalk('left-board');
@@ -2473,6 +2686,7 @@ root.addEventListener('keydown', event => {
     return;
   }
   if (busy || presentationLocked() || finishingHit) return;
+  if (tab === 'explore' && isSettlementBlocking(save)) return;
   if (districtFullMapOpen) {
     event.preventDefault();
     showDistrictFullMap(false, undefined, '[data-minimap-open]');

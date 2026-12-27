@@ -309,6 +309,8 @@ for (const route of runs) test.fixme(`normal opening journey ${route.id}`, async
       player.section='guardian';
       await player.explore('board-deepest');
     }
+    const firstClearConfirm = page.locator('[data-settlement-continue]');
+    if (await firstClearConfirm.count()) await player.click(firstClearConfirm);
     await expect(page.locator('[data-district-clues]')).toHaveText('崩落街道を突破');
     await expect(button(page, /亡骸を調べる|周囲を見渡す|街道の先を確かめる/)).toHaveCount(0);
     await page.screenshot({ path: info.outputPath('guardian-clear.png') });
