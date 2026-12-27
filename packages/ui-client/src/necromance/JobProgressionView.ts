@@ -1,5 +1,6 @@
 import { masteryStep } from './ResultGrowthPresentation.js';
 import {
+  currentJobDemonFormSkills, type NecromanceSave,
   canChangeNecromanceJob, jobInheritedBps, jobCurrentBps, jobNextInherited, jobStars,
   necromanceJobIds, necromanceJobs, necromanceJobStatLabels, type JobProgression, type NecromanceJobId,
 } from '@necromance/core-runtime';
@@ -22,9 +23,10 @@ const tier3Roles: Partial<Record<NecromanceJobId, string>> = {
 export function jobProgressionView(
   jobs: JobProgression,
   canSwitch: boolean,
-  options?: { readonly tier3Preview?: boolean },
+  options?: { readonly tier3Preview?: boolean; readonly save?: NecromanceSave },
 ): string {
   const current = necromanceJobs[jobs.current];
+  const save = options?.save;
   if (jobs.gate === 1) return '';
   const inherited = Object.entries(jobInheritedBps(jobs)).map(([stat, bps]) =>
     `${necromanceJobStatLabels[stat as keyof typeof necromanceJobStatLabels]} +${bps / 100}%`).join(' ／ ');
@@ -50,6 +52,7 @@ export function jobProgressionView(
   return `<section class="nc-s2-card" aria-label="職業と熟練" data-job-progress>
     ${portraits}
     <h2>現職　${current.label} <small>${current.tier}次職</small></h2>
+    ${save ? `<p>全職共通 Lv.${save.progression.hero.level}　熟練度は職ごとに維持</p>` : ''}
     <p>${currentText}</p><p>現職補正　${bonusText(jobs.current)}</p>
     ${next ? `<p>次の継承：★${next.stars}（${next.points} pt）で全職の${necromanceJobStatLabels[next.stat]} +${next.bps / 100}%</p>` : '<p>この職の固定継承は取得済みです。</p>'}
     <p>固定継承：${inherited || 'まだなし'}</p>
@@ -57,10 +60,14 @@ export function jobProgressionView(
     <div class="nc-job-list">${necromanceJobIds.filter(id => necromanceJobs[id].tier <= jobs.gate).sort((a,b) => necromanceJobs[a].tier - necromanceJobs[b].tier).map(id => {
       const job = necromanceJobs[id];
       const available = canChangeNecromanceJob(jobs, id);
+      const form = save ? currentJobDemonFormSkills({
+        ...save, progression: { ...save.progression, jobs: { ...jobs, current: id } },
+      }).map(skill => skill.name).join('・') : '';
       const needed = !available && job.prerequisites?.map(([parent, stars]) => `${necromanceJobs[parent].label}★${stars}`).join(' ＋ ');
       return `<button type="button" class="nc-s2-btn-secondary" data-job-change="${id}" ${!canSwitch || !available || jobs.current === id ? 'disabled' : ''}>
         ${job.tier === 3 ? `<span class="nc-job-preview-row"><span class="nc-job-revealed" data-job-portrait="${id}" aria-hidden="true"></span><strong>${tier3Roles[id]}</strong></span>` : ''}
         <span>${job.tier}次　${job.label}${jobs.current === id ? '（現在）' : needed ? `（${needed}）` : 'に転職'}</span><small>★${jobStars(jobs, id)}　${bonusText(id)}</small>
+        ${form ? `<small>魔神化　${form}</small>` : ''}
         ${job.tier === 3 ? `<small>固定継承　${job.inherited?.map(([stars, stat, bps]) => `★${stars} ${necromanceJobStatLabels[stat]} +${bps / 100}%`).join('　')}</small>` : ''}</button>`;
     }).join('')}</div>
     ${tier3PreviewHtml}

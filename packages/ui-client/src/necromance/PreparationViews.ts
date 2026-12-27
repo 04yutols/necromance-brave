@@ -10,6 +10,7 @@ import {
   actorStats18,
 } from '@necromance/core-runtime';
 import {
+  getRegisteredRegions, isDefinitionAreaEnabledForVersion,
   hasNecromanceBossBreak, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
   hasNecromanceRtrQuestsFull, NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION,
   hasNecromanceRtrQuests, NECROMANCE_EQUIPMENT_RTR_QUESTS_VERSION,
@@ -1369,6 +1370,30 @@ function renderRosterDetailPanel(save: NecromanceSave, values: Values, button: B
   </section>`;
 }
 
+function slotRequirement(save: NecromanceSave, slot: number, compact = false) {
+  for (const { region } of getRegisteredRegions()) {
+    const rule = region.deploymentUnlocks.find(u => u.slots === slot);
+    if (!rule || !isDefinitionAreaEnabledForVersion(rule.afterAreaClear, save.rules.rulesetVersion)) continue;
+    const area = region.areas.find(a => a.areaId === rule.afterAreaClear);
+    if (area) return compact ? area.label : region.label + '「' + area.label + '」を突破して帰還';
+  }
+  return compact ? '未対応' : 'この進行版では未対応';
+}
+
+function partyRoles(save: NecromanceSave, ids: readonly string[]) {
+  const roles = ids.flatMap(id => {
+    const u = save.actors.undeadById[id];
+    return u && u.dispersedExpeditionId === null ? [undeadRoleLabel(u.origin.speciesId)] : [];
+  });
+  if (!roles.length) return '行動できる死霊は未配置';
+  const missing = [
+    !roles.some(role => role === '強打' || role === '追撃') && '攻め',
+    !roles.includes('庇う') && '守り',
+    !roles.some(role => role === '予兆妨害' || role === '着弾遅延') && '妨害',
+  ].filter(Boolean);
+  return missing.length ? '死霊に' + missing.join('・') + '役なし' : '死霊の攻め・守り・妨害が揃っています';
+}
+
 function renderRosterSwapScreen(save: NecromanceSave, values: Values, button: Button): string {
   const limit = necromanceDeploymentLimit(save);
   const { ownedIds, deployedIds } = save.ownership;
@@ -1394,8 +1419,8 @@ function renderRosterSwapScreen(save: NecromanceSave, values: Values, button: Bu
     : defaultCandidate;
 
   const lockSummaryParts: string[] = [];
-  if (limit < 2) lockSummaryParts.push('枠2：錆びた凱旋路エリア01クリア＋帰還で解禁');
-  if (limit < 3) lockSummaryParts.push('枠3：未解禁');
+  if (limit < 2) lockSummaryParts.push('枠2：' + slotRequirement(save, 2));
+  if (limit < 3) lockSummaryParts.push('枠3：' + slotRequirement(save, 3));
 
   const slotCardsHtml = [
     `<div class="nc-s2-card nc-s2-swap-slot is-hero" data-swap-slot-card="hero" aria-label="${esc(save.identity.name)}（固定・入れ替え不可）">
@@ -1414,7 +1439,7 @@ function renderRosterSwapScreen(save: NecromanceSave, values: Values, button: Bu
           <span class="nc-s2-swap-slot-top">枠 ${slotNum}</span>
           <div class="nc-s2-swap-slot-art">${s2Icon('lock')}</div>
           <strong class="nc-s2-swap-slot-name">未解禁</strong>
-          <div class="nc-s2-swap-slot-nums"><span>${slotNum === 2 ? '凱旋路01' : '準備中'}</span></div>
+          <div class="nc-s2-swap-slot-nums"><span>${esc(slotRequirement(save, slotNum, true))}</span></div>
         </button>`;
       }
       const actorId = deployedIds[slotNum - 1];
@@ -1561,6 +1586,7 @@ function renderRosterSwapScreen(save: NecromanceSave, values: Values, button: Bu
       ${removeOptionHtml}
     </div>
     ${previewHtml}
+    ${nextDeployedIds ? `<p class="nc-s2-empty-note" data-party-role-preview>変更後　${esc(partyRoles(save, nextDeployedIds))}</p>` : ''}
     <div class="nc-s2-footer-actions">
       <button type="button" class="nc-s2-btn-secondary" data-roster-view="overview">キャンセル</button>
       ${button('swap-commit', commitLabel, swapOp, finalReason)}
@@ -1612,7 +1638,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
   const undeadSlotCardsHtml = ([1, 2, 3] as const).map(slotNum => {
     const unlocked = slotNum <= limit;
     if (!unlocked) {
-      const reason = slotNum === 2 ? '錆びた凱旋路エリア01クリア＋帰還で解禁' : '未解禁';
+      const reason = slotRequirement(save, slotNum);
       return `<article class="nc-s2-card nc-s2-unit-card is-locked" data-party-slot="${slotNum}" data-slot-locked="true" aria-label="死霊枠${slotNum} ${esc(reason)}">
         <div class="nc-s2-unit-card-top">
           <span class="nc-s2-slot-tag">枠 ${slotNum}</span>
@@ -1692,6 +1718,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
       metaHtml: `<span>出撃人数</span><strong>${1 + deployedIds.length} / ${1 + limit}</strong>`,
     })}
     ${s2SectionHead('隊列', `主人公＋死霊最大3体（現在${limit}枠解禁）`)}
+    <p class="nc-s2-empty-note" data-party-roles>${esc(partyRoles(save, deployedIds))}</p>
     <div class="nc-s2-party-grid" role="group" aria-label="出撃パーティ4枠">
       ${heroCardHtml}
       ${undeadSlotCardsHtml}

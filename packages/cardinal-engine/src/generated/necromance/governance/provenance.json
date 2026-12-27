@@ -789,14 +789,14 @@
     "packages/ui-client/src/necromance/HeroSwordPlayback.ts": "102c32666d3a7761c03390a3195ef7aee7a92bd47c4cae997623f2c46be3aeab",
     "packages/ui-client/src/necromance/JobPilotApp.ts": "413f90e7c8dc67969a7d9f6cb13c6ecd1e8c65310239971d4625dbabd3026052",
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
-    "packages/ui-client/src/necromance/JobProgressionView.ts": "3218ae7144682551cb6421a4d298cb3844e648745ee3512ee2a2ac60b60db8ec",
+    "packages/ui-client/src/necromance/JobProgressionView.ts": "aa05d219355b97fc386a201f78d9a680977f990ebb8da85632e6b4b9c65eb1c9",
     "packages/ui-client/src/necromance/MapArtCatalog.ts": "826267c973b8b9837a20cab9ff159c0b237b5a5da2fb553d600cf0c38d6656af",
     "packages/ui-client/src/necromance/OpeningApp.ts": "95e9359f5039d2915c4bbc47d2dd5ccaa77d383c0a670ba1767c72f86c12654c",
     "packages/ui-client/src/necromance/OpeningChoices.ts": "98eb5203ae8aa4cbd7647405bba93749b3ddf77e82081641a0a8680768595234",
     "packages/ui-client/src/necromance/OpeningScenery.ts": "2606348cb4e9fedb62bace2f6ef5d045ad0be88bad7fb0686d7baa7830b4fd44",
     "packages/ui-client/src/necromance/OpeningTerrainMap.ts": "1ea2f45f7902045b454f5105d4cef6578ddf9bb1d8d072942e08d0622480b966",
-    "packages/ui-client/src/necromance/OpeningView.ts": "dabb4e3285adb9a5a4834516ad2e83f45ec930865377b701a470cdf39aff7bb8",
-    "packages/ui-client/src/necromance/PreparationViews.ts": "8c2dd7b6cc47a41202ab0bc106bd46b912af7e5d9786c42369ab30fb848e7cda",
+    "packages/ui-client/src/necromance/OpeningView.ts": "dd363123b9fc29b5ec901a778aeba08d101f95dd13de039f99089772bc0f7d84",
+    "packages/ui-client/src/necromance/PreparationViews.ts": "4e484ecedcf34e5bc6beff3d5e8e35a762631a41e2788489e8ab950704f2e931",
     "packages/ui-client/src/necromance/ResultGrowthPresentation.ts": "33498990a7fa773994972f252166a555a8baf0c05ccbece4235c71c676bdcf8e",
     "packages/ui-client/src/necromance/ResultsView.ts": "03288350f2447f1c8947783001ea5b6c74ae011e9980b2493420afe4e13beded",
     "packages/ui-client/src/necromance/SkillIconCatalog.ts": "6513e7fc078056b60f58670fc4376cf7400416207f8ef495e6cf717a0901cbe3",
@@ -1033,6 +1033,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "29b051db8bf3387ccfba8b53147e885612d1a7aadb658cd1d14d25956ec9a2c7",
-  "buildInputDigest": "91790f0be657a11483e88edaae3306ac584b93301fb7ca3988bec549b0a04b8b",
-  "digest": "dc267365442f37a55bd54c894b74f4735e9cd5c6953ef9aa9001901f99e15ace"
+  "buildInputDigest": "df05f1ae2f5da040944a320d0db9da54c5d5a1ece03cce1a68f0b841ba002dca",
+  "digest": "026c77fc03273b72fa4dd81138435281e56a0a714a597eac84bb4b86925e5792"
 }
