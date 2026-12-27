@@ -840,7 +840,7 @@
     "packages/ui-client/src/necromance/art/registeredRegionArt/NR_TRIAL_CORRIDOR.json": "59f45a64a52d29aa5e8d197eed18d424f9e4e2552b511d938daf13c861d3728c",
     "packages/ui-client/src/necromance/art/registeredRegionArt/NR_UNCOOLING_FOUNDRY.json": "dcd209432b315897a9412ef8b90a65c7066e1feab0eb2d3c3913fa43357df518",
     "packages/ui-client/src/necromance/art/registeredRegionArt/NR_WAILING_BASIN.json": "bbd993a242aa543a3d1101723cfe8dc11a93432d18432e876c505e0a7d2498a7",
-    "packages/ui-client/src/necromance/art/registeredRegionArt/index.ts": "89622bd2be719a139a0d2c0ad9850ab73e34af39a03c94adeb122007be1abda7",
+    "packages/ui-client/src/necromance/art/registeredRegionArt/index.ts": "ad1f6fc0d22bff8d6fc67fc29455e496fe1f0aebeacc981453675dce4e43ab4e",
     "packages/ui-client/src/necromance/art/ruins-corridor.jpg": "03a807bf84bcc983df8480fc2e8eb7a9371a769eb51cfa4eeb40d61540ba5a99",
     "packages/ui-client/src/necromance/components/AbyssDescentComponent.ts": "6069e7c5c28d2027de81aeb5610b47461283dec89fd0f97d9368f0b19f8b69bb",
     "packages/ui-client/src/necromance/components/ActionDeckComponent.ts": "ed08fc60cecddc199791cba7b3b33c3e04565e249d884393e19e07be2df6f196",
@@ -1032,6 +1032,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "50de40054ff69c7d6eb047f63054a49f81d36d1e3bb38ea4800cee2dcbaad141",
-  "buildInputDigest": "33e022f044152f0c7207e30c106dd2326a47b10873785992e76c7dab5a26b9e8",
-  "digest": "de8bde4ea12df43a2b6f950b94e500c4dee8ad1ed1edb0ebe0a0a44564274e7f"
+  "buildInputDigest": "036d82ddc2c6f17d13b20c34df0ccf74819a17ff14a54cc6a2a867a01586e4d2",
+  "digest": "6b2ce7a81b044408583db0b2cb71fa7509f784be23b48c791690ccd764522aa8"
 }
