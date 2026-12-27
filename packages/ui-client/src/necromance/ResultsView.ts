@@ -2,8 +2,10 @@ import { journeyGrowth, journeyReceipts } from './ResultGrowthPresentation.js';
 import {
   executionTuning,
   NecromanceRules,
+  getRegisteredDefinitionEncounter,
   getRegisteredRegion,
   getRegisteredRegionArea,
+  getRegisteredRegions,
   hasNecromanceBattleRedesignStage2,
   necromanceNewlyLearnedSkills,
   necromanceSkillSlotLimit,
@@ -17,20 +19,39 @@ import type {
 } from '@necromance/core-runtime';
 import {
   equippedHeroAbilities,
+  firstDepthBossVictory,
   getNecromanceOpeningRequests,
   hasNecromanceOpeningFlow,
+  jobInheritedBps,
+  jobStars,
+  necromanceJobs,
+  necromanceJobStatLabels,
   projectNecromanceCampaign,
   projectNecromanceStory,
 } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { ItemComparisonComponent } from './components/ItemComparisonComponent.js';
 import { atDepartureHub, completedObjectives, objective } from './OpeningChoices.js';
+import { availableMaps } from './OpeningTerrainMap.js';
 import { abilityName } from './TacticalBattle.js';
 import { undeadRoleDetail, undeadRoleLabel } from './PreparationViews.js';
 import { adoptedBattleBackgroundByKey, resolveBattleBackgroundByAreaId } from './BattleEnvCatalog.js';
-import { equipmentIconImg } from './EquipmentIconCatalog.js';
-import { finalDropCards } from './FinalVfx.js';
-import { equipmentNameWithType, EQUIPMENT_RARITY_RANK, EQUIPMENT_RARITY_LABELS } from './EquipmentPresentation.js';
+import { resolveAdoptedArtForEncounter, resolveAdoptedArtForSpecies } from './EnemyArtCatalog.js';
+import { undeadArtworkSvg } from './BattleArtwork.js';
+import { equipmentIconImg, resolveAdoptedEquipmentIcon } from './EquipmentIconCatalog.js';
+import { acquiredDropItems, finalDropCards } from './FinalVfx.js';
+import {
+  areEquipmentPassivesActive,
+  displayEquipmentItemStats,
+  EQUIPMENT_RARITY_LABELS,
+  EQUIPMENT_RARITY_RANK,
+  EQUIPMENT_SLOT_PRIORITY_STATS,
+  EQUIPMENT_STAT_LABELS,
+  equipmentNameWithType,
+  formatEquipmentPassiveForVersion,
+  formatEquipmentStatAmount,
+  formatEquipmentStatDelta,
+} from './EquipmentPresentation.js';
 import { s2Header, s2HeroArtImg, s2Icon, s2GrowthGauge, s2UndeadArt, s2SectionHead } from './Stage2UiKit.js';
 
 const outcomes = { VICTORY: '勝利', DEFEAT: '敗北', RETREAT: '撤退' };
@@ -103,7 +124,222 @@ export const battleResultText = (b: NecromanceBattleResult) =>
 const go = (id: string, label: string, itemId?: string) =>
   `<button type="button" data-result-go="${id}"${itemId ? ' data-result-item="' + esc(itemId) + '"' : ''}>${esc(label)}</button>`;
 
-export const bodyChoiceLabels = { ACQUIRE: '死霊にする', MATERIAL: '素材を採る', PASS: '見送る' } as const;
+export const bodyChoiceLabels = { ACQUIRE: '死霊化', MATERIAL: '素材化', PASS: '見送る' } as const;
+
+export interface BattleFirstClearInfo {
+  readonly kind: 'area' | 'region' | 'depth';
+  readonly eventId: string;
+  readonly areaId?: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly bossName: string;
+  readonly unlockText: string;
+  readonly artUrl?: string;
+}
+
+export type BattleSettlementMode = 'auto-explore' | 'unique' | 'boss' | 'body' | 'combined';
+
+export interface BattleSettlementPlan {
+  readonly mode: BattleSettlementMode;
+  readonly showPanel: boolean;
+  readonly requiredTaps: 0 | 1;
+  readonly hasBody: boolean;
+  readonly hasAcquiredUnique: boolean;
+  readonly hasFirstClear: boolean;
+}
+
+export interface BattleSettlementViewOptions {
+  readonly firstClear?: BattleFirstClearInfo;
+  readonly growthLines?: readonly string[];
+  readonly paused?: boolean;
+}
+
+const DEPTH_BOSS_NAMES: Readonly<Record<string, string>> = {
+  ENC_FP_DEPTH_1_GATEKEEPER: '底への門番',
+  ENC_BC_DEPTH_2_JUDGE: '底の判決者',
+  ENC_DA_DEPTH_3_SUCCESSOR: '継承者',
+  ENC_NG_DEPTH_4_ASH_PILGRIM: '灰の巡礼者',
+};
+
+const AREA_BOSS_NAMES: Readonly<Record<string, string>> = {
+  COLLAPSED_ROAD: '崩落街道の守護者',
+  OLD_SLUICE: '水門の怨霊騎士',
+  OLD_TOWN_GUARDHOUSE: '番所の重殻蟲',
+  BELL_TOWER_RUINS: '鐘守の怨霊',
+  COLLAPSED_BARRACKS: '骸骨隊長',
+  INNER_OSSUARY: '重殻蟲',
+  EXECUTION_HALL: '深淵執行者',
+};
+
+function nextRegionLabelAfter(regionId: string): string | undefined {
+  return getRegisteredRegions().find(entry => entry.region.unlock.requiresRegionClear === regionId)?.region.label;
+}
+
+/**
+ * Detect whether the exact battle victory transitioning `before -> after`
+ * represents a FIRST clear of an area, region, or depth boss.
+ * Uses committed events / first-victory evidence only; rematches return undefined.
+ */
+export function detectFirstClear(
+  before: NecromanceSave,
+  after: NecromanceSave,
+  battle: NecromanceBattleResult | null | undefined,
+): BattleFirstClearInfo | undefined {
+  if (!battle || battle.outcome !== 'VICTORY' || after.combat?.phase !== 'SETTLED') return undefined;
+  const newEvents = after.events.outbox.slice(before.events.outbox.length);
+  const settled = newEvents.find(e => e.kind === 'COMBAT_SETTLED' && e.eventId === battle.id);
+  if (!settled) return undefined;
+
+  const defId = after.story?.encounters[battle.encounterId]?.definitionId;
+  const regEnc = defId ? getRegisteredDefinitionEncounter(defId) : undefined;
+  const isDepthBoss = Boolean(
+    defId && ((regEnc?.area.depthBoss && regEnc.area.depthBoss.encounterId === defId) || Object.hasOwn(DEPTH_BOSS_NAMES, defId)),
+  );
+  if (defId && isDepthBoss && !firstDepthBossVictory(before, defId) && firstDepthBossVictory(after, defId)?.instanceId === battle.encounterId) {
+    const beforeMaps = availableMaps(before);
+    const newlyOpened = availableMaps(after).find(map => map.gate && !beforeMaps.some(prev => prev.depth === map.depth));
+    const bossName = regEnc?.encounter.label ?? DEPTH_BOSS_NAMES[defId] ?? '深度ボス';
+    const unlockText = newlyOpened?.gate?.notice
+      ?? (defId === 'ENC_FP_DEPTH_1_GATEKEEPER'
+        ? '深度2への道が開いた。帰還後、魔界の地図から底なしの井戸町へ降りられる。'
+        : '深度ボスを初回撃破しました。帰還すると記録が確定します。');
+    return {
+      kind: 'depth',
+      eventId: settled.eventId,
+      areaId: regEnc?.area.areaId,
+      title: newlyOpened ? `深度${newlyOpened.depth}への道 開放` : `${bossName} 撃破`,
+      subtitle: '深度ボス · 初回撃破',
+      bossName,
+      unlockText,
+      artUrl: resolveAdoptedArtForEncounter(defId, after.combat.definition.speciesId)?.url,
+    };
+  }
+
+  const areaClearedEvt = newEvents.find(e => e.kind === 'OPENING_AREA_CLEARED');
+  if (areaClearedEvt && typeof areaClearedEvt.payload.areaId === 'string') {
+    const areaId = areaClearedEvt.payload.areaId;
+    const wasClearedBefore = Boolean(before.openingProgress?.clearedAreas.includes(areaId)) ||
+      before.events.outbox.some(e => e.kind === 'OPENING_AREA_CLEARED' && e.payload.areaId === areaId);
+    if (!wasClearedBefore) {
+      const regArea = getRegisteredRegionArea(areaId);
+      const isRegionBoss = areaId === 'EXECUTION_HALL' || regArea?.skeleton.kind === 'REGION_BOSS' || regArea?.region.clearAreaId === areaId;
+      const meta = AREA_META[areaId];
+      const areaLabel = regArea?.area.label ?? meta?.label ?? areaId;
+      const regionLabel = regArea?.region.label ?? meta?.region ?? '魔界';
+      const bossName = regArea?.area.boss.name ?? AREA_BOSS_NAMES[areaId] ?? 'エリアボス';
+      const artUrl = resolveAdoptedArtForEncounter(defId, after.combat.definition.speciesId)?.url;
+      if (isRegionBoss) {
+        const nextRegion = regArea ? nextRegionLabelAfter(regArea.region.regionId) : meta?.nextUnlock;
+        return {
+          kind: 'region',
+          eventId: areaClearedEvt.eventId,
+          areaId,
+          title: `${regionLabel} 制覇`,
+          subtitle: `${areaLabel} · 地域ボス初回撃破`,
+          bossName,
+          unlockText: nextRegion
+            ? `帰還すると地域制覇が確定し、次の地域「${nextRegion}」への道が開きます。`
+            : '帰還すると地域制覇が記録されます。',
+          artUrl,
+        };
+      }
+      const nextArea = regArea
+        ? regArea.region.areas[regArea.region.areas.findIndex(a => a.areaId === areaId) + 1]?.label
+        : meta?.nextUnlock;
+      return {
+        kind: 'area',
+        eventId: areaClearedEvt.eventId,
+        areaId,
+        title: `${areaLabel} 突破`,
+        subtitle: `${regionLabel} · 初回クリア`,
+        bossName,
+        unlockText: nextArea
+          ? `帰還後、次のエリア「${nextArea}」へ出発できます。`
+          : 'エリアの最奥を突破しました。帰還口から拠点へ戻れます。',
+        artUrl,
+      };
+    }
+  }
+
+  if (!before.story?.results.NBO_GUARDIAN && Boolean(after.story?.results.NBO_GUARDIAN) && hasNecromanceOpeningFlow(after)) {
+    const storyEvt = newEvents.find(e => e.kind === 'STORY_RESULT_COMMITTED' && e.payload.definitionId === 'NBO_GUARDIAN');
+    return {
+      kind: 'area',
+      eventId: storyEvt?.eventId ?? settled.eventId,
+      areaId: 'COLLAPSED_ROAD',
+      title: '崩落街道 突破',
+      subtitle: '陥没した王都 · 初回クリア',
+      bossName: '崩落街道の守護者',
+      unlockText: '帰還後、次のエリア「旧水門跡」へ出発できます。',
+      artUrl: resolveAdoptedArtForEncounter('NBO_ENCOUNTER_GUARDIAN')?.url,
+    };
+  }
+
+  return undefined;
+}
+
+export function classifyBattleOutcome(
+  battle: NecromanceBattleResult | null | undefined,
+  options: { hasPendingBody: boolean; firstClear?: BattleFirstClearInfo },
+): BattleSettlementPlan {
+  if (!battle || battle.outcome !== 'VICTORY') {
+    return { mode: 'auto-explore', showPanel: false, requiredTaps: 0, hasBody: false, hasAcquiredUnique: false, hasFirstClear: false };
+  }
+  const hasBody = options.hasPendingBody && Boolean(battle.body);
+  const hasAcquiredUnique = acquiredDropItems(battle.drops).some(drop => drop.item.rarity === 'FLOOR_UNIQUE');
+  const hasFirstClear = Boolean(options.firstClear);
+  if (hasBody) {
+    return {
+      mode: hasAcquiredUnique || hasFirstClear ? 'combined' : 'body',
+      showPanel: true,
+      requiredTaps: 1,
+      hasBody,
+      hasAcquiredUnique,
+      hasFirstClear,
+    };
+  }
+  if (hasFirstClear) {
+    return { mode: 'boss', showPanel: true, requiredTaps: 1, hasBody, hasAcquiredUnique, hasFirstClear };
+  }
+  if (hasAcquiredUnique) {
+    return { mode: 'unique', showPanel: true, requiredTaps: 1, hasBody, hasAcquiredUnique, hasFirstClear };
+  }
+  return { mode: 'auto-explore', showPanel: false, requiredTaps: 0, hasBody, hasAcquiredUnique, hasFirstClear };
+}
+
+/** Combine simultaneous hero Lv-up and job ★ rank-up into one concise toast payload. */
+export function battleGrowthToastLines(
+  before: NecromanceSave,
+  after: NecromanceSave,
+  battle?: NecromanceBattleResult | null,
+): string[] {
+  const lines: string[] = [];
+  const prevLv = before.progression.hero.level;
+  const nextLv = after.progression.hero.level;
+  if (nextLv > prevLv) {
+    lines.push(`Lv.${prevLv} → Lv.${nextLv}`);
+    if (hasNecromanceBattleRedesignStage2(after.rules.rulesetVersion)) {
+      const learned = necromanceNewlyLearnedSkills(prevLv, nextLv, after.rules.rulesetVersion);
+      if (learned.length) lines.push(`新技：${learned.map(abilityName).join('・')}`);
+      const nextSlots = necromanceSkillSlotLimit(nextLv);
+      if (nextSlots > necromanceSkillSlotLimit(prevLv)) lines.push(`技枠 ${nextSlots}枠に拡張`);
+    }
+  }
+  if (before.progression.jobs && after.progression.jobs) {
+    const jobId = battle?.mastery?.jobId ?? after.progression.jobs.current;
+    const prevStars = jobStars(before.progression.jobs, jobId);
+    const nextStars = jobStars(after.progression.jobs, jobId);
+    if (nextStars > prevStars) {
+      const from = jobInheritedBps(before.progression.jobs);
+      const to = jobInheritedBps(after.progression.jobs);
+      const bonuses = (Object.keys(to) as (keyof typeof to)[])
+        .filter(stat => (to[stat] ?? 0) > (from[stat] ?? 0))
+        .map(stat => `継承 ${necromanceJobStatLabels[stat]} +${((to[stat] ?? 0) - (from[stat] ?? 0)) / 100}%`);
+      lines.push(`${necromanceJobs[jobId].label} ★${prevStars} → ★${nextStars}${bonuses.length ? '・' + bonuses.join(' ') : ''}`);
+    }
+  }
+  return lines;
+}
 
 function skillGrowthNotices(battles: ReturnType<typeof journeyReceipts>, save: NecromanceSave): string {
   if (!hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion)) return '';
@@ -220,46 +456,209 @@ function masteryGain(b: NecromanceBattleResult) {
 }
 
 export function battleResultView(b: NecromanceBattleResult, save: NecromanceSave) {
-  return `<details class="nc-battle-result" data-battle-result="${esc(b.id)}"><summary>直前の戦闘：${esc(battleResultText(b))}${masteryGain(b)}</summary>
+  const acquired = acquiredDropItems(b.drops);
+  const dismantledCount = b.drops.length - acquired.length;
+  const lootBadge = acquired.length
+    ? ` / 装備 ${acquired.length}点`
+    : dismantledCount > 0
+      ? ` / 自動分解 ${dismantledCount}点`
+      : '';
+  return `<details class="nc-battle-result" data-battle-result="${esc(b.id)}"><summary>直前の戦闘：${esc(battleResultText(b))}${masteryGain(b)}${esc(lootBadge)}</summary>
     ${growth([b], save)}<p>戦闘のSP支出 ${b.spSpent} / 解決行動 ${b.actions}回。</p>
     ${bodies([b], save)}${drops([b], save)}${b.outcome === 'VICTORY' ? '<p>戦利品と成長は受け取り済みです。</p>' : ''}</details>`;
 }
 
-export function battleSettlementView(b: NecromanceBattleResult, save: NecromanceSave, actions: string, chanceBps?: number) {
-  const species = NecromanceRules.species(b.body!.speciesId).skeletonDefinition.nameJa;
-  const gateVictory = save.story?.encounters[b.encounterId]?.definitionId === 'ENC_FP_DEPTH_1_GATEKEEPER' &&
-    b.outcome === 'VICTORY';
-  const currentDrops = b.drops.filter(drop => !drop.autoDismantled);
-  const loot = currentDrops.map(drop => equipmentNameWithType(drop.item)).join('、');
-  const autoDismantledLoot = b.drops.filter(drop => drop.autoDismantled)
-    .map(drop => `「${equipmentNameWithType(drop.item)}」は所持上限のため自動分解`).join('、');
+function uniquePrimaryStatLine(save: NecromanceSave, item: NecromanceBattleResult['drops'][number]['item']): string {
+  const eq = save.inventory.equipment;
+  const current = eq ? eq.items.find(i => i.id === eq.equipped[item.slot]) : undefined;
+  const rv = save.rules.rulesetVersion;
+  const nextStats = displayEquipmentItemStats(item, rv);
+  const curStats = current ? displayEquipmentItemStats(current, rv) : undefined;
+  const keys = EQUIPMENT_SLOT_PRIORITY_STATS[item.slot];
+  const primaryKey = keys.find(k => nextStats[k] > 0) ?? keys[0];
+  const val = formatEquipmentStatAmount(primaryKey, nextStats[primaryKey]);
+  const delta = curStats ? nextStats[primaryKey] - curStats[primaryKey] : undefined;
+  const deltaHtml = delta !== undefined && delta !== 0
+    ? ` <span class="nc-unique-delta ${delta > 0 ? 'is-up' : 'is-down'}">(${formatEquipmentStatDelta(primaryKey, delta)})</span>`
+    : '';
+  const passiveHtml = item.signaturePassive && areEquipmentPassivesActive(rv)
+    ? `<small class="nc-unique-passive">固有特性：${esc(formatEquipmentPassiveForVersion(item.signaturePassive, rv))}</small>`
+    : '';
+  return `<p class="nc-unique-stat">${esc(EQUIPMENT_STAT_LABELS[primaryKey])} <strong>${esc(val)}</strong>${deltaHtml}</p>${passiveHtml}`;
+}
+
+export function battleSettlementView(
+  b: NecromanceBattleResult,
+  save: NecromanceSave,
+  actions: string,
+  chanceBps?: number,
+  options?: BattleSettlementViewOptions,
+) {
+  const hasBody = Boolean(b.body && actions);
+  const currentDrops = acquiredDropItems(b.drops);
+  const dismantledDrops = b.drops.filter(drop => drop.autoDismantled);
+  const uniqueDrops = currentDrops.filter(drop => drop.item.rarity === 'FLOOR_UNIQUE');
+  const encounterDefId = save.story?.encounters[b.encounterId]?.definitionId;
+  const gateVictory = encounterDefId === 'ENC_FP_DEPTH_1_GATEKEEPER' && b.outcome === 'VICTORY';
+  const firstClear = options?.firstClear ?? (gateVictory ? {
+    kind: 'depth' as const,
+    eventId: b.id,
+    title: '深度2への道 開放',
+    subtitle: '深度ボス · 撃破',
+    bossName: '底への門番',
+    unlockText: '深度2への道が開いた。帰還後、魔界の地図から底なしの井戸町へ降りられる。',
+    artUrl: resolveAdoptedArtForEncounter(encounterDefId)?.url,
+  } : undefined);
+  const mode: Exclude<BattleSettlementMode, 'auto-explore'> = hasBody
+    ? (uniqueDrops.length > 0 || firstClear ? 'combined' : 'body')
+    : firstClear
+      ? 'boss'
+      : uniqueDrops.length > 0
+        ? 'unique'
+        : 'body';
+  const speciesId = b.body?.speciesId;
+  const species = speciesId ? NecromanceRules.species(speciesId).skeletonDefinition.nameJa : '';
+  const abilityId = speciesId ? NecromanceRules.species(speciesId).abilityId : undefined;
+  const ownedCount = save.ownership.ownedIds.length;
+  const isFullRoster = ownedCount >= 12;
+  const isNewSpecies = Boolean(
+    speciesId && !save.ownership.ownedIds.some(id => save.actors.undeadById[id]?.origin.speciesId === speciesId),
+  );
+  const autoDismantledLoot = dismantledDrops
+    .map(drop => `「${equipmentNameWithType(drop.item)}」は所持上限のため自動分解（+${drop.colGained} Col / 残滓 +${drop.remnantsGained}）`)
+    .join('、');
   const chance = chanceBps === undefined
     ? ''
-    : chanceBps === 10000 ? '<p data-binding-chance="10000">初めての死霊化は必ず成功します。</p>'
-    : `<p data-binding-chance="${chanceBps}">死霊化の成功率 ${chanceBps / 100}%。失敗すると身体は失われます。</p>`;
-  return `<section class="nc-battle-settlement" data-battle-settlement aria-label="戦利品と身体の扱い">
-    <header><h2>勝利</h2><p>${gateVictory ? '底への門番 · ' : ''}${esc(species)}</p></header>
-    ${gateVictory ? '<p>深度2への道が開いた。帰還後、魔界の地図から底なしの井戸町へ降りられる。</p>' : ''}
-    <section aria-label="獲得した戦利品">
-      <h3>戦利品${masteryGain(b)}</h3><p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span></p>
-      ${skillGrowthNotices([b], save)}
-      ${loot ? '<div class="nc-settlement-loot" data-final-drop-cards>' + finalDropCards(currentDrops) + '</div>' : ''}
-      ${autoDismantledLoot ? '<p class="nc-settlement-loot" data-auto-dismantled-loot>' + esc(autoDismantledLoot) + '</p>' : ''}
-      <details><summary>戦利品と成長の内訳</summary>${growth([b], save)}${drops([b], save)}</details>
-    </section>
-    <section aria-label="身体の扱い"><h3>身体の扱い <small>所持 ${save.ownership.ownedIds.length} / 12体</small></h3>
-      ${chance}${save.ownership.ownedIds.length >= 1 ? (() => {
-        const speciesId = b.body!.speciesId;
-        const abilityId = NecromanceRules.species(speciesId).abilityId;
-        return `<dl class="nc-settlement-compare" data-settlement-compare>
-          <div><dt>死霊にする</dt><dd>${chanceBps === undefined ? '成功率は表示されません。' : chanceBps === 10000 ? '必ず成功します。' : `成功率 ${chanceBps / 100}%。失敗すると身体は失われます。`}
-            固有技は${esc(abilityName(abilityId))}（役割：${esc(undeadRoleLabel(speciesId))}${undeadRoleDetail(speciesId) ? '。' + esc(undeadRoleDetail(speciesId)) : ''}）。</dd></div>
-          <div><dt>素材を採る</dt><dd>研究残滓 +${executionTuning.materialPerBody}。研究残滓は武具の強化に使います。</dd></div>
-          <div><dt>見送る</dt><dd>何も受け取りません。</dd></div>
-        </dl>`;
-      })() : ''}${save.ownership.ownedIds.length >= 12 ? '<p>所持枠がいっぱいです。</p>' : ''}
-      <div class="nc-settlement-actions">${actions}</div>
-    </section>
+    : chanceBps === 10000
+      ? '<p class="nc-soul-chance" data-binding-chance="10000"><strong>100%</strong> 初めての死霊化は必ず成功します。</p>'
+      : `<p class="nc-soul-chance" data-binding-chance="${chanceBps}">死霊化の成功率 <strong>${chanceBps / 100}%</strong>。失敗すると身体は失われます。</p>`;
+  const speciesArt = speciesId ? (() => {
+    const adopted = resolveAdoptedArtForEncounter(encounterDefId, speciesId) ?? resolveAdoptedArtForSpecies(speciesId);
+    if (adopted) {
+      return `<img class="nc-soul-art" data-soul-art data-adopted-art="${esc(adopted.key)}" src="${adopted.url}" alt="${esc(species)}" decoding="async">`;
+    }
+    return undeadArtworkSvg(speciesId, 'reserve');
+  })() : '';
+
+  const growthLinesHtml = options?.growthLines?.length
+    ? `<div class="nc-settlement-growth-mini" data-settlement-growth role="status">${esc(options.growthLines.join(' ／ '))}</div>`
+    : '';
+  const skillNoticesHtml = skillGrowthNotices([b], save);
+
+  const compareHtml = hasBody && speciesId && abilityId && ownedCount >= 1 ? `<dl class="nc-settlement-compare" data-settlement-compare>
+    <div><dt>死霊化</dt><dd>${chanceBps === undefined ? '成功率は表示されません。' : chanceBps === 10000 ? '必ず成功します。' : `成功率 ${chanceBps / 100}%。失敗すると身体は失われます。`}
+      固有技は${esc(abilityName(abilityId))}（役割：${esc(undeadRoleLabel(speciesId))}${undeadRoleDetail(speciesId) ? '。' + esc(undeadRoleDetail(speciesId)) : ''}）。</dd></div>
+    <div><dt>素材化</dt><dd>研究残滓 +${executionTuning.materialPerBody}。研究残滓は武具の強化に使います。</dd></div>
+    <div><dt>見送る</dt><dd>何も受け取りません。</dd></div>
+  </dl>` : '';
+
+  const detailContentHtml = `<div class="nc-settlement-sheet-detail">
+    <section><h3>獲得と成長</h3>${growth([b], save)}${b.mastery ? `<p>熟練 +${b.mastery.points} pt（★${b.mastery.stars}）</p>` : ''}</section>
+    <section><h3>武具ドロップ</h3>${drops([b], save)}</section>
+    ${compareHtml ? `<section><h3>身体の扱い比較</h3>${compareHtml}</section>` : ''}
+  </div>`;
+
+  const eyebrow = hasBody
+    ? (firstClear ? `${firstClear.kind === 'region' ? '地域制覇' : firstClear.kind === 'depth' ? '深度突破' : '初回突破'} · 身体の扱い` : uniqueDrops.length ? '勝利 · ユニーク＆身体' : '勝利 · 身体の扱い')
+    : firstClear
+      ? (firstClear.kind === 'region' ? 'REGION CLEAR' : firstClear.kind === 'depth' ? 'DEPTH CLEAR' : 'AREA CLEAR')
+      : '勝利 · 戦利品';
+  const heading = hasBody
+    ? '勝利'
+    : firstClear
+      ? firstClear.title
+      : 'ユニーク装備獲得';
+  const subheading = hasBody
+    ? `${firstClear ? firstClear.bossName + ' · ' : ''}${species}`
+    : firstClear
+      ? `${firstClear.bossName} 撃破`
+      : '';
+
+  const featuredUnique = uniqueDrops[0];
+  const uniqueHeroHtml = !hasBody && !firstClear && featuredUnique ? (() => {
+    const asset = resolveAdoptedEquipmentIcon(featuredUnique.item);
+    const otherCount = currentDrops.length - 1;
+    return `<article class="nc-s2-card nc-settlement-unique-hero" data-final-drop-cards data-acquired-drop="${esc(featuredUnique.item.id)}" data-rarity="FLOOR_UNIQUE">
+      <div class="nc-unique-hero-icon"><img src="${asset.url}" alt="" width="96" height="96"></div>
+      <span class="nc-s3-rarity-badge nc-rarity-badge" data-rarity="FLOOR_UNIQUE">UNIQUE · 獲得済み</span>
+      <h3>${esc(equipmentNameWithType(featuredUnique.item))}</h3>
+      ${uniquePrimaryStatLine(save, featuredUnique.item)}
+      ${otherCount > 0 ? `<small class="nc-unique-more">ほか ${otherCount} 点獲得</small>` : ''}
+    </article>`;
+  })() : '';
+
+  const bossHeroHtml = !hasBody && firstClear ? `<article class="nc-s2-card nc-settlement-boss-hero" data-first-clear="${firstClear.kind}" data-first-clear-event="${esc(firstClear.eventId)}">
+    ${firstClear.artUrl ? `<div class="nc-settlement-boss-art"><img src="${firstClear.artUrl}" alt="${esc(firstClear.bossName)}" decoding="async"></div>` : ''}
+    <div class="nc-settlement-boss-copy">
+      <small>${esc(firstClear.subtitle)}</small>
+      <strong>${esc(firstClear.bossName)}</strong>
+    </div>
+    <p class="nc-settlement-unlock" data-settlement-unlock>${esc(firstClear.unlockText)}</p>
+  </article>` : '';
+
+  const compactUnlockHtml = hasBody && firstClear
+    ? `<p class="nc-settlement-unlock is-compact" data-first-clear="${firstClear.kind}" data-first-clear-event="${esc(firstClear.eventId)}" data-settlement-unlock>${esc(firstClear.unlockText)}</p>`
+    : '';
+
+  const dropListHtml = !uniqueHeroHtml && currentDrops.length
+    ? `<div class="nc-settlement-loot" data-final-drop-cards>${finalDropCards(currentDrops)}</div>`
+    : '';
+
+  const dismantledHtml = autoDismantledLoot
+    ? `<p class="nc-settlement-dismantled" data-auto-dismantled-loot>${esc(autoDismantledLoot)}</p>`
+    : '';
+
+  const bodyCardHtml = hasBody && speciesId && abilityId ? `<article class="nc-s2-card nc-soul-card" data-soul-card>
+    <div class="nc-soul-art-frame" data-soul-art-frame>${speciesArt}</div>
+    <div class="nc-soul-info">
+      <div class="nc-soul-tags">
+        <span class="nc-soul-tag">${isNewSpecies ? '未獲得種' : '獲得済み種'}</span>
+        <span class="nc-soul-slots">所持 ${ownedCount} / 12体</span>
+      </div>
+      <h3>${esc(species)}</h3>
+      <p class="nc-soul-role">役割：${esc(undeadRoleLabel(speciesId))}</p>
+      <p class="nc-soul-skill">固有技：${esc(abilityName(abilityId))}</p>
+      ${isFullRoster ? '<p class="nc-soul-full" role="status">所持枠がいっぱいです。</p>' : chance}
+    </div>
+  </article>` : '';
+
+  const footerHtml = hasBody
+    ? `<section class="nc-settlement-body-section" aria-label="身体の扱い">
+        ${isFullRoster ? '<p class="nc-settlement-full-alert" role="status">所持枠が満杯（12/12）のため死霊化できません。</p>' : ''}
+        <div class="nc-settlement-actions${isFullRoster ? ' is-full' : ''}">
+          ${isFullRoster ? '<button type="button" class="nc-s2-btn-primary nc-settlement-btn-bind" disabled>死霊化（満杯）</button>' : ''}
+          ${actions}
+        </div>
+      </section>`
+    : `<div class="nc-settlement-confirm-row">
+        <button type="button" class="nc-s2-btn-secondary" data-settlement-detail="battle" aria-haspopup="dialog">${uniqueDrops.length ? '装備詳細' : '戦闘詳細'}</button>
+        <button type="button" class="nc-s2-btn-primary" data-settlement-continue${options?.paused ? ' disabled aria-description="冒険を再開してから進められます。"' : ''}>${firstClear ? '進む' : '探索へ戻る'}</button>
+      </div>`;
+
+  return `<section class="nc-battle-settlement" data-battle-settlement data-settlement-mode="${mode}" data-settlement-battle="${esc(b.id)}" aria-label="${hasBody ? '戦利品と身体の扱い' : firstClear ? '初突破の報告' : '戦利品の確認'}">
+    <header class="nc-settlement-header">
+      <div class="nc-settlement-title-group">
+        <small class="nc-s2-eyebrow">${esc(eyebrow)}</small>
+        <h2${mode === 'unique' ? ' class="is-unique"' : ''}>${esc(heading)}</h2>
+        ${subheading ? `<p class="nc-settlement-sub">${esc(subheading)}</p>` : ''}
+      </div>
+      <div class="nc-settlement-header-right">
+        <p class="nc-settlement-rewards"><span>+${b.col} Col</span><span>+${b.xp} XP</span>${b.mastery ? `<span>熟練 +${b.mastery.points}pt</span>` : ''}</p>
+        ${hasBody ? '<button type="button" class="nc-s2-btn-secondary nc-settlement-detail-btn" data-settlement-detail="battle" aria-haspopup="dialog">詳細</button>' : ''}
+      </div>
+    </header>
+    <div class="nc-settlement-body">
+      ${bossHeroHtml}
+      ${compactUnlockHtml}
+      ${uniqueHeroHtml}
+      ${dropListHtml}
+      ${dismantledHtml}
+      ${growthLinesHtml}
+      ${skillNoticesHtml}
+      ${bodyCardHtml}
+    </div>
+    <template data-settlement-detail-content>${detailContentHtml}</template>
+    <footer class="nc-settlement-footer">${footerHtml}</footer>
   </section>`;
 }
 
