@@ -19,24 +19,24 @@ import { chooseOpeningAuditInput } from '../../cardinal-mcp/dist/simulator/Necro
 import {
   DISCOVERY_PRIORITY_STORAGE_KEY,
   DISCOVERY_PRIORITY_VERSION,
+  clearDiscoveryPrioritySettings,
   defaultDiscoveryPrioritySettings,
   evaluateAutoMaterialization,
   normalizeDiscoveryPrioritySettings,
   readDiscoveryPrioritySettings,
+  updateSpeciesPreference,
   writeDiscoveryPrioritySettings,
   type DiscoveryPrioritySettings,
 } from '../src/necromance/DiscoveryPriority.js';
 import { battleSettlementView } from '../src/necromance/ResultsView.js';
 import {
   battleCommandSelector,
-  commit,
   dismissIntroIfPresent,
   finish,
   raw,
   restoreRecord,
   route,
   state,
-  tab,
 } from './cycle-test-driver.js';
 
 function applyOp(save: NecromanceSave, operation: Operation): NecromanceSave {
@@ -112,13 +112,22 @@ function buildSettledKnownShellSave(worldId = 'PRC_UNIT_SHELL'): NecromanceSave 
 }
 
 /** Builds a save poised on the exact final winning hero command against repeatable NORMAL NRS_SHELL. */
-function buildPreWinningBlowSave(worldId: string): { save: NecromanceSave; finalOp: Operation } {
-  let cur = applyOp(buildSortie2AtRefuge(worldId, { recruitShell: true }), { kind: 'OPENING_BOARD_STEP', tileId: 'barracks' });
+function buildPreWinningBlowSave(
+  worldId: string,
+  options: { recruitShell?: boolean } = {},
+): { save: NecromanceSave; finalOp: Extract<Operation, { kind: 'ACT_TACTICAL' | 'ACT' }> } {
+  let cur = applyOp(
+    buildSortie2AtRefuge(worldId, { recruitShell: options.recruitShell ?? true }),
+    { kind: 'OPENING_BOARD_STEP', tileId: 'barracks' },
+  );
   for (let i = 0; i < 600 && cur.combat && cur.combat.phase !== 'SETTLED'; i++) {
     const nextOp = cur.combat.phase === 'AUTO_PENDING' ? { kind: 'ADVANCE' as const } : chooseOpeningAuditInput(cur);
     const nextState = applyOp(cur, nextOp);
     if (nextState.combat?.phase === 'SETTLED') {
       expect(nextState.combat.outcome).toBe('VICTORY');
+      if (nextOp.kind !== 'ACT_TACTICAL' && nextOp.kind !== 'ACT') {
+        throw new Error(`Expected hero command for winning blow, got ${nextOp.kind}`);
+      }
       return { save: cur, finalOp: nextOp };
     }
     cur = nextState;
@@ -141,7 +150,9 @@ function makeMemoryStorage(): Storage {
 async function loadSaveIntoPage(page: Page, save: NecromanceSave, viewport: { width: number; height: number } = { width: 390, height: 844 }) {
   await page.setViewportSize(viewport);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/necromance-opening.html');
+  if (!page.url().includes('/necromance-opening.html')) {
+    await page.goto('/necromance-opening.html', { waitUntil: 'domcontentloaded' });
+  }
   await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
   await restoreRecord(page, { current: encodeNecromanceSave(save), generation: save.revision, backups: [], archives: [] });
   await page.reload();
@@ -163,6 +174,38 @@ async function seedOptInSpecies(page: Page, worldId: string, autoMaterialSpecies
   }, { key: DISCOVERY_PRIORITY_STORAGE_KEY, version: DISCOVERY_PRIORITY_VERSION, worldId, autoMaterialSpeciesIds, wishlistSpeciesIds });
 }
 
+interface DiscoveryLogView {
+  outcome: string;
+  reason: string;
+  opportunityId: string | null;
+  remnantsDelta: number;
+  errorCode?: string;
+}
+
+async function readDiscoveryLog(page: Page): Promise<DiscoveryLogView[]> {
+  return page.evaluate(() => (window as unknown as {
+    __nbDiscoveryPriority: { log(): DiscoveryLogView[] };
+  }).__nbDiscoveryPriority.log());
+}
+
+/** Waits until any armed/in-flight auto-materialization settles and flushes two animation frames (no fixed sleeps). */
+async function waitForDiscoveryIdle(page: Page) {
+  await expect.poll(() => page.evaluate(() => {
+    const api = (window as unknown as {
+      __nbDiscoveryPriority?: { armed: unknown; inFlight: unknown };
+    }).__nbDiscoveryPriority;
+    return Boolean(api) && api!.armed === null && api!.inFlight === null;
+  })).toBe(true);
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+}
+
+async function playWinningBlow(page: Page, finalOp: Extract<Operation, { kind: 'ACT_TACTICAL' | 'ACT' }>) {
+  const sel = await battleCommandSelector(page, finalOp.abilityId, finalOp.targetId);
+  await page.locator(sel).click();
+}
+
 test('PR C pure evaluator & storage: manual default, opt-in, wishlist, unacquired, strong/elite, unknown info, full roster, open slots, boss, multiple candidates', () => {
   const base = buildSettledKnownShellSave();
   const opp = base.ownership.opportunities.find(o => o.choice === null)!;
@@ -175,7 +218,7 @@ test('PR C pure evaluator & storage: manual default, opt-in, wishlist, unacquire
     wishlistSpeciesIds: [],
   };
 
-  // 1. Storage defaults to manual; corrupt / wrong version / unavailable fails closed
+  // 1. Storage defaults to manual; corrupt / wrong version / unavailable fails closed; preference updates & clear work
   const storage = makeMemoryStorage();
   expect(readDiscoveryPrioritySettings(base.worldId, storage)).toEqual({
     settings: defaultDiscoveryPrioritySettings(),
@@ -186,6 +229,15 @@ test('PR C pure evaluator & storage: manual default, opt-in, wishlist, unacquire
     settings: optInShell,
     status: 'OK',
   });
+  expect(updateSpeciesPreference(optInShell, 'NRS_SHELL', 'wishlist')).toEqual({
+    version: DISCOVERY_PRIORITY_VERSION,
+    enabled: true,
+    autoMaterialSpeciesIds: [],
+    wishlistSpeciesIds: ['NRS_SHELL'],
+  });
+  expect(updateSpeciesPreference(optInShell, 'NRS_WELL_LORD', 'auto').autoMaterialSpeciesIds).toEqual(['NRS_SHELL']);
+  clearDiscoveryPrioritySettings(base.worldId, storage);
+  expect(readDiscoveryPrioritySettings(base.worldId, storage).status).toBe('DEFAULT');
   storage.setItem(DISCOVERY_PRIORITY_STORAGE_KEY, '{broken-json');
   expect(readDiscoveryPrioritySettings(base.worldId, storage).status).toBe('INVALID');
   storage.setItem(DISCOVERY_PRIORITY_STORAGE_KEY, JSON.stringify({ version: 'WRONG-VERSION', byWorldId: {} }));
@@ -230,6 +282,30 @@ test('PR C pure evaluator & storage: manual default, opt-in, wishlist, unacquire
     speciesId: 'NRS_SHELL',
     bodyId: opp.bodyId,
   });
+
+  // 5b. Runtime state guards: paused world, active combat, already-resolved opportunity -> MANUAL
+  const paused = structuredClone(base);
+  if (paused.world) paused.world.manualPause = true;
+  if (paused.world) {
+    expect(evaluateAutoMaterialization({
+      save: paused,
+      settings: optInShell,
+      opportunityId: opp.opportunityId,
+    })).toMatchObject({ action: 'MANUAL', reason: 'WORLD_PAUSED' });
+  }
+  const activeCombat = structuredClone(base);
+  activeCombat.combat!.phase = 'WAITING_INPUT';
+  expect(evaluateAutoMaterialization({
+    save: activeCombat,
+    settings: optInShell,
+    opportunityId: opp.opportunityId,
+  })).toMatchObject({ action: 'MANUAL', reason: 'COMBAT_ACTIVE' });
+  const resolvedSave = applyOp(base, { kind: 'ACQUIRE', opportunityId: opp.opportunityId, choice: 'MATERIAL' });
+  expect(evaluateAutoMaterialization({
+    save: resolvedSave,
+    settings: optInShell,
+    opportunityId: opp.opportunityId,
+  })).toMatchObject({ action: 'MANUAL', reason: 'OPPORTUNITY_ALREADY_RESOLVED' });
 
   // 6. Wishlist overrides opt-in -> MANUAL
   expect(evaluateAutoMaterialization({
@@ -402,16 +478,15 @@ test('PR C pure evaluator & storage: manual default, opt-in, wishlist, unacquire
   })).toMatchObject({ action: 'MANUAL', reason: 'MULTIPLE_PENDING_OPPORTUNITIES' });
 });
 
-test('PR C E2E: manual default -> opt-in auto-materialization once, reload safety, history verification, wishlist & unacquired protection, and 320x568 / 390x844 settings layout', async ({ page }) => {
-  test.setTimeout(120_000);
+test('PR C E2E: manual default pauses for confirmation without remnant gain and 320x568 / 390x844 settings layout stays intact', async ({ page }) => {
+  test.setTimeout(60_000);
   const errors: string[] = [];
   page.on('pageerror', err => errors.push(err.message));
 
-  const s = buildSortie2AtRefuge('PRC_E2E_MAIN', { recruitShell: true });
-  await loadSaveIntoPage(page, s, { width: 320, height: 568 });
-  await expect(page.locator('[data-district-fixed]')).toBeVisible();
+  const cp = buildPreWinningBlowSave('PRC_E2E_MANUAL', { recruitShell: true });
+  await loadSaveIntoPage(page, cp.save, { width: 320, height: 568 });
 
-  // Check Settings UI at 320x568 (default OFF = manual)
+  // Check Settings UI at 320x568 & 390x844 (default OFF = manual)
   await page.locator('[data-session-settings]').click();
   const sheet = page.locator('dialog.nb-bottom-sheet[open]');
   await expect(sheet).toBeVisible();
@@ -420,7 +495,6 @@ test('PR C E2E: manual default -> opt-in auto-materialization once, reload safet
   await expect(sheet.locator('[data-discovery-species="NRS_WOLF"]')).toBeVisible();
   await expect(sheet.locator('[data-discovery-species="NRS_SHELL"]')).toBeVisible();
 
-  // Verify 320x568 & 390x844 layout: no external scroll, >=44px touch targets, fixed bottom resume button
   for (const vp of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(vp);
     const metrics = await page.evaluate(() => {
@@ -449,34 +523,34 @@ test('PR C E2E: manual default -> opt-in auto-materialization once, reload safet
     expect(metrics.minPrefH, `${vp.width}x${vp.height} prefH`).toBeGreaterThanOrEqual(44);
   }
 
-  // Close settings with mode still OFF (manual default)
+  // Close settings with mode still OFF -> winning blow MUST pause for manual confirmation without remnant gain
   await sheet.locator('[data-resume-session]').click();
   await expect(sheet).toHaveCount(0);
 
-  // Fight barracks (NRS_SHELL) with mode OFF -> MUST pause for manual confirmation and NOT increment remnants yet
   const beforeManualRemnants = (await state(page)).inventory.wallet.researchRemnants;
-  await route(page, 'board-barracks');
-  await finish(page);
+  await playWinningBlow(page, cp.finalOp);
   await expect(page.locator('[data-battle-settlement][data-settlement-mode="body"]')).toBeVisible();
+  await waitForDiscoveryIdle(page);
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(beforeManualRemnants);
+
   const manualOpp = (await state(page)).ownership.opportunities.find(o => o.choice === null)!;
   await route(page, `${manualOpp.opportunityId}_PASS`);
   await expect(page.locator('[data-battle-settlement]')).toHaveCount(0);
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(beforeManualRemnants);
+  expect(errors).toEqual([]);
+});
 
-  // Return to base, opt-in NRS_SHELL via Settings UI, then re-enter D1_ENTRY
-  await route(page, 'board-bridge');
-  await route(page, 'board-exit');
-  await expect(page.getByRole('region', { name: '冒険の成果' })).toBeVisible();
-  await page.locator('[data-result-go="home"]').click();
-  const atHub = await state(page);
-  if (atHub.ownership.deployedIds.some(id => atHub.actors.undeadById[id]?.dispersedExpeditionId !== null)) {
-    await page.locator('[data-prep-category="recovery"]').click();
-    await commit(page, '[data-run^="recovery-reconstruct-"]');
-  }
+test('PR C E2E: opt-in auto-materialization commits once, survives reload without double credit, and records journey history', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  page.on('pageerror', err => errors.push(err.message));
 
-  // Open settings, opt-in Discovery Priority Mode + NRS_SHELL auto-materialization
+  const cp = buildPreWinningBlowSave('PRC_E2E_AUTO', { recruitShell: true });
+  await loadSaveIntoPage(page, cp.save);
+
+  // Opt-in Discovery Priority Mode + NRS_SHELL via real Settings UI
   await page.locator('[data-session-settings]').click();
+  const sheet = page.locator('dialog.nb-bottom-sheet[open]');
   await expect(sheet).toBeVisible();
   await sheet.locator('[data-discovery-enabled]').check();
   await sheet.locator('[data-discovery-species-id="NRS_SHELL"][data-discovery-species-mode="auto"]').click();
@@ -484,23 +558,18 @@ test('PR C E2E: manual default -> opt-in auto-materialization once, reload safet
   await sheet.locator('[data-resume-session]').click();
   await expect(sheet).toHaveCount(0);
 
-  // Enter D1_ENTRY, reach refuge, and fight barracks (NRS_SHELL) -> auto-materializes ONCE and returns to explore
-  await tab(page, 'explore').click();
-  await route(page, 'D1_ENTRY');
-  await route(page, 'board-wolf');
-  await route(page, 'board-refuge');
   const preAutoState = await state(page);
   const preRemnants = preAutoState.inventory.wallet.researchRemnants;
   const preOwned = [...preAutoState.ownership.ownedIds];
   const preDeployed = [...preAutoState.ownership.deployedIds];
 
-  await route(page, 'board-barracks');
-  await finish(page);
+  await playWinningBlow(page, cp.finalOp);
 
   // Canonical ACQUIRE(MATERIAL) commits automatically once and closes settlement panel
   await expect.poll(async () => (await state(page)).ownership.opportunities.filter(o => o.choice === null).length).toBe(0);
   await expect(page.locator('[data-battle-settlement]')).toHaveCount(0);
   await expect(page.locator('[data-district-fixed]')).toBeVisible();
+  await waitForDiscoveryIdle(page);
 
   const postAutoState = await state(page);
   const autoOpp = postAutoState.ownership.opportunities.at(-1)!;
@@ -511,7 +580,7 @@ test('PR C E2E: manual default -> opt-in auto-materialization once, reload safet
   expect(postAutoState.ownership.ownedIds).toEqual(preOwned);
   expect(postAutoState.ownership.deployedIds).toEqual(preDeployed);
 
-  // Verify exactly ONE canonical ACQUIRE command for this opportunityId and full replay validity
+  // Exactly ONE canonical ACQUIRE command for this opportunityId + full replay validity
   const matchingAcquireCmds = postAutoState.receipts.commands.filter(
     c => c.operation.kind === 'ACQUIRE' && c.operation.opportunityId === autoOpp.opportunityId,
   );
@@ -519,15 +588,15 @@ test('PR C E2E: manual default -> opt-in auto-materialization once, reload safet
   expect(matchingAcquireCmds[0].operation).toEqual({ kind: 'ACQUIRE', opportunityId: autoOpp.opportunityId, choice: 'MATERIAL' });
   decodeNecromanceSave(await raw(page));
 
-  // Decision log captures COMMITTED with remnantsDelta === 1
-  const log = await page.evaluate(() => (window as unknown as { __nbDiscoveryPriority: { log(): Array<{ outcome: string; opportunityId: string; remnantsDelta: number }> } }).__nbDiscoveryPriority.log());
+  // Decision log captures COMMITTED with remnantsDelta === materialPerBody
+  const log = await readDiscoveryLog(page);
   expect(log.some(e => e.outcome === 'COMMITTED' && e.opportunityId === autoOpp.opportunityId && e.remnantsDelta === executionTuning.materialPerBody)).toBe(true);
 
   // Reload stability: NO extra commit, NO double remnant gain
   const revAfterAuto = postAutoState.revision;
   await page.reload();
   await expect(page.locator('[data-district-fixed]')).toBeVisible();
-  await page.waitForTimeout(250);
+  await waitForDiscoveryIdle(page);
   const afterReload = await state(page);
   expect(afterReload.revision).toBe(revAfterAuto);
   expect(afterReload.inventory.wallet.researchRemnants).toBe(preRemnants + executionTuning.materialPerBody);
@@ -535,87 +604,122 @@ test('PR C E2E: manual default -> opt-in auto-materialization once, reload safet
   // Return to base and verify journey result history records auto-materialized battle accurately
   await route(page, 'board-bridge');
   await route(page, 'board-exit');
-  const report = page.getByRole('region', { name: '冒険の成果' });
-  await expect(report).toBeVisible();
+  await expect(page.getByRole('region', { name: '冒険の成果' })).toBeVisible();
   const projected = projectNecromanceResults(await state(page));
   const latestJourney = projected.journeys.at(-1)!;
   const shellBattle = latestJourney.battles.find(b => b.body?.opportunityId === autoOpp.opportunityId)!;
   expect(shellBattle.body?.choice).toBe('MATERIAL');
   expect(latestJourney.remnantsGained).toBeGreaterThanOrEqual(executionTuning.materialPerBody);
+  expect(errors).toEqual([]);
+});
 
-  // Unacquired species protection E2E: save where NRS_SHELL is NOT owned, mode ON with NRS_WOLF opted-in
-  const unacqSave = buildSortie2AtRefuge('PRC_E2E_UNACQ', { recruitShell: false });
-  await loadSaveIntoPage(page, unacqSave);
-  await seedOptInSpecies(page, unacqSave.worldId, ['NRS_WOLF']);
+test('PR C E2E: unacquired species stay protected in manual confirmation without remnant gain', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  page.on('pageerror', err => errors.push(err.message));
+
+  // 1. Unacquired species protection: NRS_SHELL is NOT owned, mode ON with NRS_WOLF opted-in
+  const unacqCp = buildPreWinningBlowSave('PRC_E2E_UNACQ', { recruitShell: false });
+  await loadSaveIntoPage(page, unacqCp.save);
+  await seedOptInSpecies(page, unacqCp.save.worldId, ['NRS_WOLF']);
   const remBeforeUnacq = (await state(page)).inventory.wallet.researchRemnants;
-  await route(page, 'board-barracks');
-  await finish(page);
+  await playWinningBlow(page, unacqCp.finalOp);
   await expect(page.locator('[data-battle-settlement][data-settlement-mode="body"]')).toBeVisible();
   await expect(page.locator('[data-discovery-protected="SPECIES_NOT_OPTED_IN"]')).toBeVisible();
+  await waitForDiscoveryIdle(page);
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remBeforeUnacq);
 
-  // Even if NRS_SHELL is forcefully injected into autoMaterialSpeciesIds while unowned -> UNACQUIRED_SPECIES protects!
-  const unacqInjected = buildSortie2AtRefuge('PRC_E2E_UNACQ_INJECTED', { recruitShell: false });
-  await loadSaveIntoPage(page, unacqInjected);
-  await seedOptInSpecies(page, unacqInjected.worldId, ['NRS_SHELL']);
+  // 2. Forcefully injected unowned NRS_SHELL into autoMaterialSpeciesIds -> UNACQUIRED_SPECIES protects
+  const unacqInjectedCp = buildPreWinningBlowSave('PRC_E2E_UNACQ_INJECTED', { recruitShell: false });
+  await loadSaveIntoPage(page, unacqInjectedCp.save);
+  await seedOptInSpecies(page, unacqInjectedCp.save.worldId, ['NRS_SHELL']);
   const remBeforeUnacq2 = (await state(page)).inventory.wallet.researchRemnants;
-  await route(page, 'board-barracks');
-  await finish(page);
+  await playWinningBlow(page, unacqInjectedCp.finalOp);
   await expect(page.locator('[data-battle-settlement][data-settlement-mode="body"]')).toBeVisible();
   await expect(page.locator('[data-discovery-protected="UNACQUIRED_SPECIES"]')).toBeVisible();
+  await waitForDiscoveryIdle(page);
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remBeforeUnacq2);
+  expect(errors).toEqual([]);
+});
 
-  // Wishlist protection E2E via Settings UI: NRS_SHELL owned, marked as 希望種 -> WISHLIST_SPECIES protects!
-  const wishSave = buildSortie2AtRefuge('PRC_E2E_WISHLIST', { recruitShell: true });
-  await loadSaveIntoPage(page, wishSave);
+test('PR C E2E: wishlist species marked in settings stay protected in manual confirmation without remnant gain', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  page.on('pageerror', err => errors.push(err.message));
+
+  const wishCp = buildPreWinningBlowSave('PRC_E2E_WISHLIST', { recruitShell: true });
+  await loadSaveIntoPage(page, wishCp.save);
   await page.locator('[data-session-settings]').click();
+  const sheet = page.locator('dialog.nb-bottom-sheet[open]');
   await expect(sheet).toBeVisible();
   await sheet.locator('[data-discovery-enabled]').check();
   await sheet.locator('[data-discovery-species-id="NRS_SHELL"][data-discovery-species-mode="wishlist"]').click();
   await sheet.locator('[data-resume-session]').click();
   await expect(sheet).toHaveCount(0);
   const remBeforeWish = (await state(page)).inventory.wallet.researchRemnants;
-  await route(page, 'board-barracks');
-  await finish(page);
+  await playWinningBlow(page, wishCp.finalOp);
   await expect(page.locator('[data-battle-settlement][data-settlement-mode="body"]')).toBeVisible();
   await expect(page.locator('[data-discovery-protected="WISHLIST_SPECIES"]')).toBeVisible();
+  await waitForDiscoveryIdle(page);
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remBeforeWish);
-
   expect(errors).toEqual([]);
 });
 
-test('PR C E2E concurrency: tab hidden aborts safely to manual, rapid clicks never double-commit, and save CAS conflict recovers cleanly to manual', async ({ page }) => {
-  test.setTimeout(120_000);
+test('PR C E2E concurrency (tab hidden): aborts auto-materialization safely to manual without remnant gain', async ({ page }) => {
+  test.setTimeout(60_000);
   const errors: string[] = [];
   page.on('pageerror', err => errors.push(err.message));
 
-  // --- Scenario A: Tab Hidden right when victory settles -> aborts auto-materialization safely ---
   const hiddenCp = buildPreWinningBlowSave('PRC_CONCURRENCY_HIDDEN');
   await loadSaveIntoPage(page, hiddenCp.save);
   await seedOptInSpecies(page, hiddenCp.save.worldId, ['NRS_SHELL']);
 
-  const remBeforeHidden = (await state(page)).inventory.wallet.researchRemnants;
-  if (hiddenCp.finalOp.kind === 'ACT_TACTICAL' || hiddenCp.finalOp.kind === 'ACT') {
-    const sel = await battleCommandSelector(page, hiddenCp.finalOp.abilityId, hiddenCp.finalOp.targetId);
-    await page.locator(sel).click();
-  }
+  // Deterministically flip document.hidden to true right as the winning SETTLED save commits to IndexedDB
+  // (avoids CDP round-trip races against reduced-motion microtask auto-materialization).
   await page.evaluate(() => {
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
-    document.dispatchEvent(new Event('visibilitychange'));
+    let triggered = false;
+    const origPut = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (this: IDBObjectStore, value: unknown, key?: IDBValidKey) {
+      const req = origPut.call(this, value, key);
+      if (!triggered && this.name === 'save' && key === 'current' && value && typeof value === 'object') {
+        const stored = value as StoredNecromance;
+        if (stored.current && stored.current.includes('"phase":"SETTLED"')) {
+          triggered = true;
+          Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+          document.dispatchEvent(new Event('visibilitychange'));
+        }
+      }
+      return req;
+    };
   });
+
+  const remBeforeHidden = (await state(page)).inventory.wallet.researchRemnants;
+  await playWinningBlow(page, hiddenCp.finalOp);
   await expect.poll(async () => (await state(page)).combat?.phase).toBe('SETTLED');
-  await page.waitForTimeout(250);
+  await expect.poll(async () => (await readDiscoveryLog(page)).some(
+    e => e.outcome === 'ABORTED_HIDDEN' && e.reason === 'TAB_HIDDEN' && e.remnantsDelta === 0,
+  )).toBe(true);
+  await waitForDiscoveryIdle(page);
 
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
     document.dispatchEvent(new Event('visibilitychange'));
   });
+  await waitForDiscoveryIdle(page);
+
   const afterHidden = await state(page);
   expect(afterHidden.ownership.opportunities.filter(o => o.choice === null)).toHaveLength(1);
   expect(afterHidden.inventory.wallet.researchRemnants).toBe(remBeforeHidden);
   await expect(page.locator('[data-battle-settlement][data-settlement-mode="body"]')).toBeVisible();
+  await expect(page.locator('[data-discovery-protected="TAB_HIDDEN"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
 
-  // --- Scenario B: Save CAS conflict during auto-materialization -> does not silently credit, reloads cleanly to manual ---
+test('PR C E2E concurrency (CAS conflict): fails safely without remnant credit and recovers cleanly to manual on reload', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  page.on('pageerror', err => errors.push(err.message));
+
   const conflictCp = buildPreWinningBlowSave('PRC_CONCURRENCY_CONFLICT');
   await loadSaveIntoPage(page, conflictCp.save);
   await seedOptInSpecies(page, conflictCp.save.worldId, ['NRS_SHELL']);
@@ -637,13 +741,10 @@ test('PR C E2E concurrency: tab hidden aborts safely to manual, rapid clicks nev
   }, NECROMANCE_DATABASE);
 
   const remBeforeConflict = (await state(page)).inventory.wallet.researchRemnants;
-  if (conflictCp.finalOp.kind === 'ACT_TACTICAL' || conflictCp.finalOp.kind === 'ACT') {
-    const sel = await battleCommandSelector(page, conflictCp.finalOp.abilityId, conflictCp.finalOp.targetId);
-    await page.locator(sel).click();
-  }
+  await playWinningBlow(page, conflictCp.finalOp);
   await expect(page.locator('[data-reload]')).toBeVisible();
-  const conflictLog = await page.evaluate(() => (window as unknown as { __nbDiscoveryPriority: { log(): Array<{ outcome: string; errorCode?: string }> } }).__nbDiscoveryPriority.log());
-  expect(conflictLog.some(e => e.outcome === 'COMMIT_FAILED' && e.errorCode === 'STORAGE_CONFLICT')).toBe(true);
+  const conflictLog = await readDiscoveryLog(page);
+  expect(conflictLog.some(e => e.outcome === 'COMMIT_FAILED' && e.errorCode === 'STORAGE_CONFLICT' && e.remnantsDelta === 0)).toBe(true);
 
   const persisted = await state(page);
   expect(persisted.ownership.opportunities.filter(o => o.choice === null)).toHaveLength(1);
@@ -651,26 +752,42 @@ test('PR C E2E concurrency: tab hidden aborts safely to manual, rapid clicks nev
 
   await page.locator('[data-reload]').click();
   await expect(page.locator('[data-battle-settlement][data-settlement-mode="body"]')).toBeVisible();
-  await page.waitForTimeout(250);
+  await waitForDiscoveryIdle(page);
   expect((await state(page)).ownership.opportunities.filter(o => o.choice === null)).toHaveLength(1);
   expect((await state(page)).inventory.wallet.researchRemnants).toBe(remBeforeConflict);
+  expect(errors).toEqual([]);
+});
 
-  // --- Scenario C: Rapid clicking during winning blow never double-commits or loops ---
+test('PR C E2E concurrency (rapid clicks): never double-commits or credits remnants twice', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  page.on('pageerror', err => errors.push(err.message));
+
   const rapidCp = buildPreWinningBlowSave('PRC_CONCURRENCY_RAPID');
   await loadSaveIntoPage(page, rapidCp.save);
   await seedOptInSpecies(page, rapidCp.save.worldId, ['NRS_SHELL']);
 
   const remBeforeRapid = (await state(page)).inventory.wallet.researchRemnants;
-  if (rapidCp.finalOp.kind === 'ACT_TACTICAL' || rapidCp.finalOp.kind === 'ACT') {
-    const sel = await battleCommandSelector(page, rapidCp.finalOp.abilityId, rapidCp.finalOp.targetId);
-    await Promise.all([
-      page.locator(sel).click().catch(() => {}),
-      page.locator(sel).click({ force: true }).catch(() => {}),
-      page.locator(sel).click({ force: true }).catch(() => {}),
-    ]);
-  }
+  const sel = await battleCommandSelector(page, rapidCp.finalOp.abilityId, rapidCp.finalOp.targetId);
+
+  // Fire 5 synchronous DOM clicks on the winning-blow button in one turn so rapid clicks
+  // hit the busy/autoMaterialInFlight guards directly without hanging on detached locators.
+  const dispatchedClicks = await page.evaluate(selector => {
+    const button = document.querySelector<HTMLButtonElement>(selector);
+    if (!button) throw new Error(`Missing winning-blow button: ${selector}`);
+    let fired = 0;
+    for (let i = 0; i < 5; i++) {
+      button.click();
+      fired++;
+    }
+    return fired;
+  }, sel);
+  expect(dispatchedClicks).toBe(5);
+
   await expect.poll(async () => (await state(page)).ownership.opportunities.filter(o => o.choice === null).length).toBe(0);
-  await page.waitForTimeout(350);
+  await expect(page.locator('[data-district-fixed]')).toBeVisible();
+  await waitForDiscoveryIdle(page);
+
   const afterRapid = await state(page);
   const rapidOpp = afterRapid.ownership.opportunities.at(-1)!;
   expect(rapidOpp.choice).toBe('MATERIAL');
@@ -679,18 +796,18 @@ test('PR C E2E concurrency: tab hidden aborts safely to manual, rapid clicks nev
     c => c.operation.kind === 'ACQUIRE' && c.operation.opportunityId === rapidOpp.opportunityId,
   );
   expect(rapidAcquireCmds).toHaveLength(1);
+  expect(rapidAcquireCmds[0].operation).toEqual({ kind: 'ACQUIRE', opportunityId: rapidOpp.opportunityId, choice: 'MATERIAL' });
   decodeNecromanceSave(await raw(page));
 
   // Verify revision stays completely stable (no recursive commit on render / busy release)
   const stableRev = afterRapid.revision;
-  await page.waitForTimeout(300);
+  await waitForDiscoveryIdle(page);
   expect((await state(page)).revision).toBe(stableRev);
-
   expect(errors).toEqual([]);
 });
 
 test('PR C E2E: auto-walk stops cleanly on encounter, opt-in auto-materialization resolves once without auto-resuming walk, and full-roster protection layout stays intact', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(60_000);
   const errors: string[] = [];
   page.on('pageerror', err => errors.push(err.message));
 
@@ -715,7 +832,7 @@ test('PR C E2E: auto-walk stops cleanly on encounter, opt-in auto-materializatio
   await expect.poll(async () => (await state(page)).ownership.opportunities.filter(o => o.choice === null).length).toBe(0);
   await expect(page.locator('[data-district-fixed]')).toBeVisible();
   await expect(page.locator('[data-autowalk-stop]')).toHaveCount(0);
-  await page.waitForTimeout(350);
+  await waitForDiscoveryIdle(page);
   const afterWalk = await state(page);
   expect(afterWalk.inventory.wallet.researchRemnants).toBe(remBefore + executionTuning.materialPerBody);
   const boardPos = await page.locator('[data-hex-board]').getAttribute('data-hex-position');
