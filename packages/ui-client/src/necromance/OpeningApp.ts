@@ -40,6 +40,18 @@ import type { ForgeOperation, GearUpgradeReport } from './PreparationViews.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
 import { battleGrowthToastLines, battleResultText, classifyBattleOutcome, detectFirstClear, type BattleFirstClearInfo } from './ResultsView.js';
+import {
+  DISCOVERY_PRIORITY_STORAGE_KEY,
+  DISCOVERY_PRIORITY_VERSION,
+  clearDiscoveryPrioritySettings,
+  evaluateAutoMaterialization,
+  readDiscoveryPrioritySettings,
+  renderDiscoveryPrioritySettingsSection,
+  updateSpeciesPreference,
+  writeDiscoveryPrioritySettings,
+  type DiscoveryDecisionLogEntry,
+  type SpeciesHandlingPreference,
+} from './DiscoveryPriority.js';
 import './zero-base-tokens.css';
 import './zero-base-components.css';
 import '../ui-theme.css';
@@ -92,9 +104,62 @@ interface PendingSettlementState {
 const pendingSettlementStorageKey = 'necromance-pending-settlement-v1';
 let pendingSettlement: PendingSettlementState | undefined;
 let pendingGrowthToast: { readonly battleId: string; readonly lines: readonly string[] } | undefined;
-let pendingBindingToast: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string } | undefined;
+let pendingBindingToast: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string; readonly autoMaterialOpportunityId?: string } | undefined;
 let growthToastTimer: number | undefined;
 let bindingToastTimer: number | undefined;
+
+interface ArmedAutoMaterialCandidate {
+  readonly worldId: string;
+  readonly battleId: string;
+  readonly opportunityId: string;
+  readonly expectedRevision: number;
+  readonly firstClear?: BattleFirstClearInfo;
+}
+let armedAutoMaterial: ArmedAutoMaterialCandidate | undefined;
+let autoMaterialInFlight: string | null = null;
+const autoMaterialAttempted = new Set<string>();
+const discoveryDecisionLog: DiscoveryDecisionLogEntry[] = [];
+let discoveryDecisionSeq = 0;
+let lastProtectedSettlement: {
+  readonly worldId: string;
+  readonly opportunityId: string;
+  readonly code: string;
+  readonly label: string;
+} | undefined;
+
+function recordDiscoveryLog(entry: Omit<DiscoveryDecisionLogEntry, 'seq'>) {
+  discoveryDecisionLog.unshift({ seq: ++discoveryDecisionSeq, ...entry });
+  if (discoveryDecisionLog.length > 40) discoveryDecisionLog.length = 40;
+}
+
+function safeSpeciesName(speciesId: string | null | undefined): string | null {
+  if (!speciesId) return null;
+  try {
+    return NecromanceRules.species(speciesId).skeletonDefinition.nameJa;
+  } catch {
+    return speciesId;
+  }
+}
+
+Object.defineProperty(window, '__nbDiscoveryPriority', {
+  configurable: true,
+  value: {
+    version: DISCOVERY_PRIORITY_VERSION,
+    storageKey: DISCOVERY_PRIORITY_STORAGE_KEY,
+    readSettings(worldId?: string) {
+      return readDiscoveryPrioritySettings(worldId ?? save?.worldId);
+    },
+    log() {
+      return structuredClone(discoveryDecisionLog);
+    },
+    get armed() {
+      return armedAutoMaterial ? { ...armedAutoMaterial } : null;
+    },
+    get inFlight() {
+      return autoMaterialInFlight;
+    },
+  },
+});
 
 function clearResultToasts() {
   window.clearTimeout(growthToastTimer);
@@ -137,6 +202,8 @@ function readStoredPendingSettlement(current: NecromanceSave): PendingSettlement
 
 function isSettlementBlocking(current: NecromanceSave | undefined): boolean {
   if (!current || atDepartureHub(current) || (current.combat && current.combat.phase !== 'SETTLED')) return false;
+  if (autoMaterialInFlight !== null) return true;
+  if (armedAutoMaterial && armedAutoMaterial.worldId === current.worldId) return true;
   const lastBattle = results.read(current).lastBattle;
   if (!lastBattle) return false;
   const pendingBody = getNecromanceOpeningProgress(current).pendingAcquisitions[0];
@@ -164,13 +231,14 @@ function showGrowthToast(lines: readonly string[]) {
   }, 1100);
 }
 
-function showBindingFeedbackToast(feedback: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string }) {
+function showBindingFeedbackToast(feedback: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string; readonly autoMaterialOpportunityId?: string }) {
   if (document.hidden) return;
   window.clearTimeout(bindingToastTimer);
   root.querySelector('[data-binding-feedback-toast]')?.remove();
   const el = document.createElement('div');
-  el.className = `nc-binding-toast is-${feedback.tone}`;
+  el.className = `nc-binding-toast is-${feedback.tone}${feedback.autoMaterialOpportunityId ? ' is-auto-material' : ''}`;
   el.dataset.bindingFeedbackToast = feedback.tone;
+  if (feedback.autoMaterialOpportunityId) el.dataset.autoMaterialized = feedback.autoMaterialOpportunityId;
   el.setAttribute('role', 'status');
   el.setAttribute('aria-live', 'polite');
   el.innerHTML = `<strong>${esc(feedback.title)}</strong>${feedback.detail ? `<p>${esc(feedback.detail)}</p>` : ''}`;
@@ -414,6 +482,33 @@ document.addEventListener('visibilitychange', () => {
     playback.stopSword();
     finalDropVfx.clear();
     clearResultToasts();
+    if (armedAutoMaterial) {
+      const candidate = armedAutoMaterial;
+      armedAutoMaterial = undefined;
+      autoMaterialAttempted.add(`${candidate.worldId}:${candidate.opportunityId}`);
+      const opp = save?.ownership.opportunities.find(o => o.opportunityId === candidate.opportunityId);
+      const readRes = readDiscoveryPrioritySettings(candidate.worldId);
+      if (readRes.settings.enabled) {
+        lastProtectedSettlement = {
+          worldId: candidate.worldId,
+          opportunityId: candidate.opportunityId,
+          code: 'TAB_HIDDEN',
+          label: 'タブ非表示のため手動確認へ戻しました',
+        };
+      }
+      recordDiscoveryLog({
+        worldId: candidate.worldId,
+        revision: save?.revision ?? candidate.expectedRevision,
+        opportunityId: candidate.opportunityId,
+        speciesId: opp?.speciesId ?? null,
+        speciesName: safeSpeciesName(opp?.speciesId),
+        action: 'MANUAL',
+        outcome: 'ABORTED_HIDDEN',
+        reason: 'TAB_HIDDEN',
+        reasonLabel: 'タブ非表示のため自動素材化を中止し手動確認へ戻しました',
+        remnantsDelta: 0,
+      });
+    }
     if (cancelDistrictAutoWalk('paused') && !busy && !finishingHit && save && tab === 'explore' && !battleActive()) {
       render(false);
     }
@@ -659,10 +754,24 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   } else {
     clearIntroGuard();
     delete root.dataset.openingEntry;
-    const activeSettlement = pendingSettlement && pendingSettlement.worldId === current.worldId
-      ? { battleId: pendingSettlement.battleId, firstClear: pendingSettlement.firstClear, growthLines: pendingSettlement.growthLines }
+    const currentResults = results.read(current);
+    const pendingBodyOpp = current.story ? getNecromanceOpeningProgress(current).pendingAcquisitions[0] : undefined;
+    const protectionReason = lastProtectedSettlement &&
+      lastProtectedSettlement.worldId === current.worldId &&
+      pendingBodyOpp?.opportunityId === lastProtectedSettlement.opportunityId
+      ? { code: lastProtectedSettlement.code, label: lastProtectedSettlement.label }
       : undefined;
-    const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot, {
+    const activeSettlement = pendingSettlement && pendingSettlement.worldId === current.worldId
+      ? {
+          battleId: pendingSettlement.battleId,
+          firstClear: pendingSettlement.firstClear,
+          growthLines: pendingSettlement.growthLines,
+          protectionReason,
+        }
+      : protectionReason && currentResults.lastBattle
+        ? { battleId: currentResults.lastBattle.id, protectionReason }
+        : undefined;
+    const view = openingView(current, tab, values, notice, currentResults, allowLegacyCampaign, highlightedEquipSlot, {
       selectedTileId: selectedDistrictTile,
       fullMapOpen: districtFullMapOpen,
       fullMapSelectedId: districtFullMapSelected,
@@ -865,6 +974,9 @@ async function load(restoreFocus = false, backupIndex?: number) {
     pendingGrowthBattle = undefined;
     pendingGrowthToast = undefined;
     pendingBindingToast = undefined;
+    armedAutoMaterial = undefined;
+    autoMaterialInFlight = null;
+    lastProtectedSettlement = undefined;
     clearResultToasts();
     for (const key of Object.keys(values)) {
       if (key.startsWith('mapLastRegion') || ['mapDepth', 'mapArrival', 'mapNotice', 'pendingDepth'].includes(key)) delete values[key];
@@ -932,8 +1044,9 @@ function reviewBackup(opener: HTMLButtonElement, index: number) {
     <button type="button" data-restore-backup="${index}">このバックアップに戻す</button>`);
 }
 
-async function commit(operation?: Operation) {
+async function commit(operation?: Operation, options?: { readonly source?: 'USER' | 'AUTO_DISCOVERY'; readonly autoSpeciesId?: string }) {
   if (busy || presentationLocked() || finishingHit || entryState !== 'ready') return false;
+  if (autoMaterialInFlight !== null && options?.source !== 'AUTO_DISCOVERY') return false;
   if (operation && save && isSettlementBlocking(save) && !['ACQUIRE', 'WORLD_SET_PAUSE'].includes(operation.kind)) {
     return false;
   }
@@ -1190,6 +1303,7 @@ async function commit(operation?: Operation) {
         finishingHit = tab === 'explore' && playback.canPresentHit(save);
         const battleResult = report.lastBattle;
         const settledVictory = save.combat?.outcome === 'VICTORY' && Boolean(battleResult);
+        lastProtectedSettlement = undefined;
         if (settledVictory && battleResult) {
           const firstClear = detectFirstClear(before, save, battleResult);
           const growthLines = battleGrowthToastLines(before, save, battleResult);
@@ -1208,8 +1322,18 @@ async function commit(operation?: Operation) {
           } else {
             persistPendingSettlement(undefined);
           }
+          armedAutoMaterial = hasPendingBody && battleResult.body
+            ? {
+                worldId: save.worldId,
+                battleId: battleResult.id,
+                opportunityId: battleResult.body.opportunityId,
+                expectedRevision: save.revision,
+                firstClear,
+              }
+            : undefined;
           if (growthLines.length) pendingGrowthToast = { battleId: battleResult.id, lines: growthLines };
         } else {
+          armedAutoMaterial = undefined;
           persistPendingSettlement(undefined);
         }
         notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
@@ -1225,8 +1349,21 @@ async function commit(operation?: Operation) {
         }
       } else if (operation.kind === 'ACQUIRE') {
         const body=save.ownership.opportunities.find(o=>o.opportunityId===operation.opportunityId);
-        if (getNecromanceOpeningProgress(save).pendingAcquisitions.length === 0) {
-          persistPendingSettlement(undefined);
+        lastProtectedSettlement = undefined;
+        if (armedAutoMaterial?.opportunityId === operation.opportunityId) armedAutoMaterial = undefined;
+        const remainingPending = getNecromanceOpeningProgress(save).pendingAcquisitions.length;
+        if (remainingPending === 0) {
+          if (options?.source === 'AUTO_DISCOVERY') {
+            const keepPanel = Boolean(
+              pendingSettlement &&
+              pendingSettlement.worldId === save.worldId &&
+              report.lastBattle?.id === pendingSettlement.battleId &&
+              classifyBattleOutcome(report.lastBattle, { hasPendingBody: false, firstClear: pendingSettlement.firstClear }).showPanel,
+            );
+            if (!keepPanel) persistPendingSettlement(undefined);
+          } else {
+            persistPendingSettlement(undefined);
+          }
         }
         if (operation.choice === 'ACQUIRE') {
           const boundName = body?.individualId ? save.actors.undeadById[body.individualId]?.name : undefined;
@@ -1247,12 +1384,27 @@ async function commit(operation?: Operation) {
                 detail: '戦利品は受け取り済みです',
               };
         } else if (operation.choice === 'MATERIAL') {
-          pendingBindingToast = { tone: 'neutral', title: '素材化', detail: `研究残滓 +${executionTuning.materialPerBody}` };
+          const remnantsDelta = save.inventory.wallet.researchRemnants - before.inventory.wallet.researchRemnants;
+          if (options?.source === 'AUTO_DISCOVERY') {
+            const speciesName = safeSpeciesName(body?.speciesId ?? options.autoSpeciesId) ?? '既知種';
+            pendingBindingToast = {
+              tone: 'neutral',
+              title: '発見優先 · 自動素材化',
+              detail: `${speciesName} → 研究残滓 +${remnantsDelta}`,
+              autoMaterialOpportunityId: operation.opportunityId,
+            };
+          } else {
+            pendingBindingToast = { tone: 'neutral', title: '素材化', detail: `研究残滓 +${remnantsDelta}` };
+          }
         } else if (operation.choice === 'PASS') {
           pendingBindingToast = { tone: 'neutral', title: '見送り', detail: '身体を見送りました' };
         }
         notice=body?.bindingAttempt?'':operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
-          operation.choice==='MATERIAL'?'研究素材を採取しました。':operation.choice==='PASS'?'身体を見送りました。':'';
+          operation.choice==='MATERIAL'
+            ? (options?.source === 'AUTO_DISCOVERY'
+                ? `${safeSpeciesName(body?.speciesId ?? options.autoSpeciesId) ?? '既知種'}を自動素材化しました（研究残滓 +${save.inventory.wallet.researchRemnants - before.inventory.wallet.researchRemnants}）。`
+                : '研究素材を採取しました。')
+            : operation.choice==='PASS'?'身体を見送りました。':'';
       }
       if (returned || battleActive()) persistPendingSettlement(undefined);
       const newEvents = save.events.outbox.slice(before.events.outbox.length);
@@ -1287,11 +1439,40 @@ async function commit(operation?: Operation) {
     }
   } catch (error) {
     const code = diagnostic(error);
+    const isQuotaError = error instanceof DOMException && error.name === 'QuotaExceededError';
     const mustReload = !operation || !code || ['STORAGE_CONFLICT', 'STORE_STOPPED', 'SUPPLY_SIMULATION_FAULT'].includes(code) ||
+      isQuotaError ||
       operation.kind === 'ADVANCE' && code !== 'WORLD_HIDDEN_PAUSED';
+    if (options?.source === 'AUTO_DISCOVERY' && operation?.kind === 'ACQUIRE') {
+      recordDiscoveryLog({
+        worldId: save?.worldId ?? '',
+        revision: save?.revision ?? 0,
+        opportunityId: operation.opportunityId,
+        speciesId: options.autoSpeciesId ?? null,
+        speciesName: safeSpeciesName(options.autoSpeciesId),
+        action: 'MANUAL',
+        outcome: 'COMMIT_FAILED',
+        reason: code ?? (error instanceof Error ? error.name : 'SAVE_FAILED'),
+        reasonLabel: mustReload
+          ? '保存競合または保存失敗のため自動素材化を中止しました'
+          : '自動素材化を確定できないため手動確認へ戻しました',
+        remnantsDelta: 0,
+        errorCode: code ?? (error instanceof Error ? error.name : 'SAVE_FAILED'),
+      });
+      if (!mustReload && save) {
+        lastProtectedSettlement = {
+          worldId: save.worldId,
+          opportunityId: operation.opportunityId,
+          code: code ?? 'COMMIT_FAILED',
+          label: '自動素材化を中止し手動確認へ戻しました',
+        };
+      }
+    }
     if (mustReload) entryState = 'recovery';
-    notice = error instanceof DOMException && error.name === 'QuotaExceededError' ?
+    notice = isQuotaError ?
       '端末の保存容量が足りません。空き容量を確認してから、保存を読み直してください。' :
+      options?.source === 'AUTO_DISCOVERY' && !mustReload ?
+        '自動素材化を確定できませんでした。手動で選択してください。' :
       code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
   } finally {
     busy = false;
@@ -1342,6 +1523,9 @@ async function commit(operation?: Operation) {
         showBindingFeedbackToast(feedback);
       }
       scheduleAutomaticTurn();
+      if (operation?.kind !== 'ACQUIRE' && armedAutoMaterial) {
+        queueMicrotask(() => { void maybeExecuteAutoMaterialization(); });
+      }
     };
     const finishedBattlePresentation = play && finishingHit;
     if (play) playback.play(root, save, finishedBattlePresentation || playback.willPlayMajor ? () => {
@@ -1357,6 +1541,158 @@ async function commit(operation?: Operation) {
     scheduleAutomaticTurn();
   }
   return committed;
+}
+
+/**
+ * Re-verifies the latest revision, opportunityId, settings, and input-resume conditions
+ * after finishingHit + FinalVfx have completed, then issues canonical ACQUIRE(MATERIAL) at most once.
+ * Never triggered from render() or busy release.
+ */
+async function maybeExecuteAutoMaterialization() {
+  const candidate = armedAutoMaterial;
+  if (!candidate) return;
+  armedAutoMaterial = undefined;
+  const attemptKey = `${candidate.worldId}:${candidate.opportunityId}`;
+  if (autoMaterialAttempted.has(attemptKey)) {
+    recordDiscoveryLog({
+      worldId: candidate.worldId,
+      revision: save?.revision ?? candidate.expectedRevision,
+      opportunityId: candidate.opportunityId,
+      speciesId: null,
+      speciesName: null,
+      action: 'MANUAL',
+      outcome: 'ABORTED_DUPLICATE',
+      reason: 'ALREADY_ATTEMPTED',
+      reasonLabel: '同一候補への二重実行を防止しました',
+      remnantsDelta: 0,
+    });
+    return;
+  }
+  autoMaterialAttempted.add(attemptKey);
+
+  if (document.hidden) {
+    const opp = save?.ownership.opportunities.find(o => o.opportunityId === candidate.opportunityId);
+    const readRes = readDiscoveryPrioritySettings(candidate.worldId);
+    if (readRes.settings.enabled) {
+      lastProtectedSettlement = {
+        worldId: candidate.worldId,
+        opportunityId: candidate.opportunityId,
+        code: 'TAB_HIDDEN',
+        label: 'タブ非表示のため手動確認へ戻しました',
+      };
+    }
+    recordDiscoveryLog({
+      worldId: candidate.worldId,
+      revision: save?.revision ?? candidate.expectedRevision,
+      opportunityId: candidate.opportunityId,
+      speciesId: opp?.speciesId ?? null,
+      speciesName: safeSpeciesName(opp?.speciesId),
+      action: 'MANUAL',
+      outcome: 'ABORTED_HIDDEN',
+      reason: 'TAB_HIDDEN',
+      reasonLabel: 'タブ非表示のため自動素材化を中止し手動確認へ戻しました',
+      remnantsDelta: 0,
+    });
+    if (save && !busy && !finishingHit && !battleActive()) render(false);
+    return;
+  }
+
+  if (busy || finishingHit || presentationLocked() || entryState !== 'ready' || !save ||
+    detailSheet?.getElement().open || worldSheet || forgeSheet || autoMaterialInFlight !== null) {
+    recordDiscoveryLog({
+      worldId: candidate.worldId,
+      revision: save?.revision ?? candidate.expectedRevision,
+      opportunityId: candidate.opportunityId,
+      speciesId: null,
+      speciesName: null,
+      action: 'MANUAL',
+      outcome: 'ABORTED_BUSY_OR_MODAL',
+      reason: 'INPUT_NOT_READY',
+      reasonLabel: '入力再開条件が成立していないため手動確認へ戻しました',
+      remnantsDelta: 0,
+    });
+    return;
+  }
+
+  if (save.worldId !== candidate.worldId || save.revision !== candidate.expectedRevision) {
+    recordDiscoveryLog({
+      worldId: candidate.worldId,
+      revision: save.revision,
+      opportunityId: candidate.opportunityId,
+      speciesId: null,
+      speciesName: null,
+      action: 'MANUAL',
+      outcome: 'ABORTED_STALE',
+      reason: 'REVISION_CHANGED',
+      reasonLabel: '最新revisionが更新されたため自動素材化を中止しました',
+      remnantsDelta: 0,
+    });
+    return;
+  }
+
+  const readRes = readDiscoveryPrioritySettings(save.worldId);
+  const currentBattle = results.read(save).lastBattle;
+  const evalResult = evaluateAutoMaterialization({
+    save,
+    settings: readRes.settings,
+    settingsStatus: readRes.status,
+    opportunityId: candidate.opportunityId,
+    battle: currentBattle,
+    firstClear: candidate.firstClear,
+  });
+
+  if (evalResult.action !== 'AUTO_MATERIAL') {
+    recordDiscoveryLog({
+      worldId: save.worldId,
+      revision: save.revision,
+      opportunityId: evalResult.opportunityId,
+      speciesId: evalResult.speciesId,
+      speciesName: safeSpeciesName(evalResult.speciesId),
+      action: 'MANUAL',
+      outcome: 'PROTECTED_MANUAL',
+      reason: evalResult.reason,
+      reasonLabel: evalResult.reasonLabel,
+      remnantsDelta: 0,
+    });
+    if (readRes.settings.enabled && evalResult.reason !== 'MODE_MANUAL' && evalResult.opportunityId) {
+      lastProtectedSettlement = {
+        worldId: save.worldId,
+        opportunityId: evalResult.opportunityId,
+        code: evalResult.reason,
+        label: evalResult.reasonLabel,
+      };
+      render(false);
+    }
+    return;
+  }
+
+  const beforeRev = save.revision;
+  const beforeRemnants = save.inventory.wallet.researchRemnants;
+  autoMaterialInFlight = candidate.opportunityId;
+  try {
+    const ok = await commit(
+      { kind: 'ACQUIRE', opportunityId: candidate.opportunityId, choice: 'MATERIAL' },
+      { source: 'AUTO_DISCOVERY', autoSpeciesId: evalResult.speciesId ?? undefined },
+    );
+    if (ok && save) {
+      const gained = save.inventory.wallet.researchRemnants - beforeRemnants;
+      recordDiscoveryLog({
+        worldId: save.worldId,
+        revision: beforeRev,
+        afterRevision: save.revision,
+        opportunityId: candidate.opportunityId,
+        speciesId: evalResult.speciesId,
+        speciesName: safeSpeciesName(evalResult.speciesId),
+        action: 'AUTO_MATERIAL',
+        outcome: 'COMMITTED',
+        reason: evalResult.reason,
+        reasonLabel: evalResult.reasonLabel,
+        remnantsDelta: gained,
+      });
+    }
+  } finally {
+    autoMaterialInFlight = null;
+  }
 }
 
 
@@ -1500,19 +1836,66 @@ async function openSessionSettings() {
   if (entryState !== 'ready' || !save || save.world && !save.world.manualPause) return;
   const opener = restoreStage(position);
   if (!opener) return;
-  const paused = Boolean(save.world?.manualPause);
+  const currentSave = save;
+  const paused = Boolean(currentSave.world?.manualPause);
+  const discoveryHtml = () => renderDiscoveryPrioritySettingsSection(
+    save ?? currentSave,
+    readDiscoveryPrioritySettings((save ?? currentSave).worldId),
+    discoveryDecisionLog.filter(entry => entry.worldId === (save ?? currentSave).worldId),
+  );
   const sheet = openDetail(opener, paused ? '中断・設定' : '表示設定', `
-    ${paused ? '<p>冒険を中断しています。</p>' : ''}
+    ${paused ? '<p class="nc-session-paused-note">冒険を中断しています。</p>' : ''}
     <label class="nc-session-motion">演出の動き
       <select data-session-motion>
         <option value="on"${playback.motion ? ' selected' : ''}>あり</option>
         <option value="off"${playback.motion ? '' : ' selected'}>なし</option>
       </select>
     </label>
-    ${paused ? '<button type="button" data-resume-session autofocus>冒険を再開</button>' : ''}
+    ${discoveryHtml()}
     ${audioControls()}
-    ${resetSaveButton}`, !paused);
-  bindAudioControls(sheet.getElement());
+    ${resetSaveButton}`, !paused, paused ? '<button type="button" class="nc-s2-btn-primary" data-resume-session autofocus>冒険を再開</button>' : undefined);
+  const sheetEl = sheet.getElement();
+  bindAudioControls(sheetEl);
+  const refreshDiscoverySection = (focusSelector?: string) => {
+    const existing = sheetEl.querySelector('[data-discovery-settings]');
+    if (!existing) return;
+    const wasLogOpen = existing.querySelector<HTMLDetailsElement>('[data-discovery-log]')?.open ?? false;
+    const body = sheetEl.querySelector<HTMLElement>('.nb-sheet-body');
+    const prevScroll = body?.scrollTop ?? 0;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = discoveryHtml();
+    const nextNode = tpl.content.firstElementChild;
+    if (nextNode) {
+      if (wasLogOpen) {
+        const nextLog = nextNode.querySelector<HTMLDetailsElement>('[data-discovery-log]');
+        if (nextLog) nextLog.open = true;
+      }
+      existing.replaceWith(nextNode);
+    }
+    if (body) body.scrollTop = prevScroll;
+    if (focusSelector) sheetEl.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+  };
+  sheetEl.addEventListener('change', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !('discoveryEnabled' in input.dataset)) return;
+    const active = save ?? currentSave;
+    const readRes = readDiscoveryPrioritySettings(active.worldId);
+    const next = { ...readRes.settings, enabled: input.checked };
+    writeDiscoveryPrioritySettings(active.worldId, next);
+    refreshDiscoverySection('[data-discovery-enabled]');
+  });
+  sheetEl.addEventListener('click', event => {
+    const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-discovery-species-mode]') : null;
+    if (!btn || btn.disabled) return;
+    const speciesId = btn.dataset.discoverySpeciesId;
+    const mode = btn.dataset.discoverySpeciesMode as SpeciesHandlingPreference | undefined;
+    if (!speciesId || (mode !== 'manual' && mode !== 'wishlist' && mode !== 'auto')) return;
+    const active = save ?? currentSave;
+    const readRes = readDiscoveryPrioritySettings(active.worldId);
+    const next = updateSpeciesPreference(readRes.settings, speciesId, mode);
+    writeDiscoveryPrioritySettings(active.worldId, next);
+    refreshDiscoverySection(`[data-discovery-species-id="${CSS.escape(speciesId)}"][data-discovery-species-mode="${mode}"]`);
+  });
 }
 
 async function resetSave() {
@@ -1523,6 +1906,11 @@ async function resetSave() {
   busy = true;
   window.clearTimeout(automaticTurn);
   try {
+    clearDiscoveryPrioritySettings(save?.worldId);
+    armedAutoMaterial = undefined;
+    autoMaterialInFlight = null;
+    autoMaterialAttempted.clear();
+    lastProtectedSettlement = undefined;
     persistPendingSettlement(undefined);
     await store.deleteSave();
     window.location.reload();
