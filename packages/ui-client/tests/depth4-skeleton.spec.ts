@@ -333,11 +333,11 @@ test('depth 4 adopted 164 assets are registered across regions, maps, tier 3 por
 
   // Demon-form VFX assets catalog
   expect(DEMON_FORM_VFX_ASSETS.cutinBg.assetKey).toBe('depth4:vfx:demon-cutin-bg');
-  expect(DEMON_FORM_VFX_ASSETS.cutinBg.relativePath).toBe('./art/demonFormVfx/cutin-bg.webp');
+  expect(DEMON_FORM_VFX_ASSETS.cutinBg.url).toMatch(/^data:image\/webp;base64,/);
   expect(DEMON_FORM_VFX_ASSETS.emberFlame.assetKey).toBe('depth4:vfx:demon-ember-flame');
-  expect(DEMON_FORM_VFX_ASSETS.emberFlame.relativePath).toBe('./art/demonFormVfx/ember-flame.webp');
+  expect(DEMON_FORM_VFX_ASSETS.emberFlame.url).toMatch(/^data:image\/webp;base64,/);
   expect(DEMON_FORM_VFX_ASSETS.ashFeathers.assetKey).toBe('depth4:vfx:demon-ash-feathers');
-  expect(DEMON_FORM_VFX_ASSETS.ashFeathers.relativePath).toBe('./art/demonFormVfx/ash-feathers.webp');
+  expect(DEMON_FORM_VFX_ASSETS.ashFeathers.url).toMatch(/^data:image\/webp;base64,/);
 });
 
 async function renderHtml(page: Page, html: string) {
@@ -482,4 +482,55 @@ test('depth 4 first sortie renders cleanly at 390x844 and 320x568 with screensho
   const returnHtml = openingView(returnSave, 'home', {}, '灰の門前を突破して拠点へ帰還した。').html;
   expect(returnHtml).toContain('灰の門前を突破して拠点へ帰還した。');
   await inspectAndShot(page, dir, 'return', returnHtml);
+});
+
+test('depth 5 map, adopted art and revealed tier 3 roles use the new IDs', () => {
+  const save = depth3ClearedSave('NB-SUPPLY-CONTACT-1.92.0');
+  recordVictoryEncounter(save, 'successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
+  grantClear(save, 'NR_NAMELESS_GRAVE_HILL', '名もなき墓守の丘');
+  const map = () => openingView(save, 'explore', { mapDepth: '5' }, '').html;
+  expect(map().includes('data-terrain-depth="5"')).toBe(false);
+  recordVictoryEncounter(save, 'pilgrim', 'ENC_NG_DEPTH_4_ASH_PILGRIM');
+  expect(map().includes('data-terrain-depth="5"')).toBe(false);
+  save.progression.jobs!.gate = 3;
+  expect(map().includes('data-terrain-depth="5"')).toBe(true);
+  expect(map().includes('幽霊都市')).toBe(true);
+  const depth5 = depthMaps.find(m => m.depth === 5)!;
+  expect(map().includes(depth5.base)).toBe(true);
+  expect(map().includes(depthMaps.find(m => m.depth === 4)!.base)).toBe(false);
+  expect(map().includes(registeredRegionArt('NR_GHOST_CITY')!.territory.url)).toBe(true);
+  const jobs = openingView(save, 'prep', { prepCategory: 'jobs' }, '').html;
+  expect(jobs.match(/data-job-portrait=/g)).toHaveLength(6);
+  expect(jobs.includes('data-job-silhouette')).toBe(false);
+  for (const role of ['物攻', '魔攻', '楔・遅延', '護り・回復', '物魔融合', '死霊特化']) {
+    expect(jobs.includes(role)).toBe(true);
+  }
+  for (const slot of depthMaps.find(m => m.depth === 5)!.slots) {
+    for (const area of Object.values(getRegisteredRegion(slot.id)!.areasById)) {
+      expect(registeredBossArt(area.boss.encounterId)?.key).toBe(area.boss.encounterId);
+      expect(registeredRegionArt(slot.id)?.areas[area.areaId]?.scenery).toBeTruthy();
+    }
+  }
+  expect(registeredBossArt('ENC_WB_DEPTH_5_GATEKEEPER')?.key).toBe('ENC_WB_DEPTH_5_GATEKEEPER');
+  expect(resolveAdoptedSkillIcon('NRA_SILENCE_WEDGE')).toBeTruthy();
+  expect(equipmentDisplayName({ slot: 'ACCESSORY', archetype: 'BASTION', rarity: 'FLOOR_UNIQUE', name: 'x', depth: 5 }))
+    .toBe('すべての名を守る護符');
+});
+
+test('depth 5 map and job portraits fit both phone sizes', async ({ page }) => {
+  test.setTimeout(120000);
+  const save = depth3ClearedSave('NB-SUPPLY-CONTACT-1.92.0');
+  recordVictoryEncounter(save, 'successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
+  grantClear(save, 'NR_NAMELESS_GRAVE_HILL', '名もなき墓守の丘');
+  recordVictoryEncounter(save, 'pilgrim', 'ENC_NG_DEPTH_4_ASH_PILGRIM');
+  save.progression.jobs!.gate = 3;
+  await start(page);
+  await inspectAndShot(page, undefined, 'depth5-map', openingView(save, 'explore', { mapDepth: '5' }, '').html);
+  await inspectAndShot(page, undefined, 'depth5-jobs', openingView(save, 'prep', { prepCategory: 'jobs' }, '').html);
+  const portraits = page.locator('[data-job-portrait]');
+  await expect(portraits).toHaveCount(6);
+  expect(await portraits.evaluateAll(elements => elements.every(element => {
+    const style = getComputedStyle(element);
+    return style.filter === 'none' && style.backgroundImage !== 'none' && element.clientWidth > 0;
+  }))).toBe(true);
 });

@@ -13,6 +13,10 @@ import NR_ASH_PILGRIM_ROAD from './NR_ASH_PILGRIM_ROAD.json' with { type: 'json'
 import NR_EMBER_HAMLET from './NR_EMBER_HAMLET.json' with { type: 'json' };
 import NR_REVERSE_STYX from './NR_REVERSE_STYX.json' with { type: 'json' };
 import NR_NAMELESS_GRAVE_HILL from './NR_NAMELESS_GRAVE_HILL.json' with { type: 'json' };
+import NR_GHOST_CITY from './NR_GHOST_CITY.json' with { type: 'json' };
+import NR_ROT_FOREST from './NR_ROT_FOREST.json' with { type: 'json' };
+import NR_OBLIVION_RIDGE from './NR_OBLIVION_RIDGE.json' with { type: 'json' };
+import NR_WAILING_BASIN from './NR_WAILING_BASIN.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -29,4 +33,8 @@ export default {
   NR_EMBER_HAMLET,
   NR_REVERSE_STYX,
   NR_NAMELESS_GRAVE_HILL,
+  NR_GHOST_CITY,
+  NR_ROT_FOREST,
+  NR_OBLIVION_RIDGE,
+  NR_WAILING_BASIN,
 };

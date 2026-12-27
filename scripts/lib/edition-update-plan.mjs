@@ -281,7 +281,7 @@ export function buildMeasurementTargetsForRegions(regionEntries, visibleAreas, e
         areaId: area.areaId,
         encounterId: area.boss.encounterId,
         kind: 'boss',
-        bandPreset: skeleton.order === 1 ? 'entry' : 'normal',
+        bandPreset: entry.region.depth === 5 ? 'depth5Normal' : skeleton.order === 1 ? 'entry' : 'normal',
       });
       if (area.depthBoss) {
         targets.push({
@@ -290,7 +290,7 @@ export function buildMeasurementTargetsForRegions(regionEntries, visibleAreas, e
           areaId: area.areaId,
           encounterId: area.depthBoss.encounterId,
           kind: 'depth-boss',
-          bandPreset: 'depth',
+          bandPreset: entry.region.depth === 5 ? 'depth5Boss' : 'depth',
         });
       }
     }
