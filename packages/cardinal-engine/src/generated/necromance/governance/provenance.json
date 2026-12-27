@@ -791,12 +791,12 @@
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
     "packages/ui-client/src/necromance/JobProgressionView.ts": "aa05d219355b97fc386a201f78d9a680977f990ebb8da85632e6b4b9c65eb1c9",
     "packages/ui-client/src/necromance/MapArtCatalog.ts": "826267c973b8b9837a20cab9ff159c0b237b5a5da2fb553d600cf0c38d6656af",
-    "packages/ui-client/src/necromance/OpeningApp.ts": "95e9359f5039d2915c4bbc47d2dd5ccaa77d383c0a670ba1767c72f86c12654c",
+    "packages/ui-client/src/necromance/OpeningApp.ts": "7cbdf6ea572fbef5f5b5be7b6dac1bd81a6db3d2853b336e189ad07360e580f0",
     "packages/ui-client/src/necromance/OpeningChoices.ts": "98eb5203ae8aa4cbd7647405bba93749b3ddf77e82081641a0a8680768595234",
     "packages/ui-client/src/necromance/OpeningScenery.ts": "2606348cb4e9fedb62bace2f6ef5d045ad0be88bad7fb0686d7baa7830b4fd44",
     "packages/ui-client/src/necromance/OpeningTerrainMap.ts": "1ea2f45f7902045b454f5105d4cef6578ddf9bb1d8d072942e08d0622480b966",
     "packages/ui-client/src/necromance/OpeningView.ts": "dd363123b9fc29b5ec901a778aeba08d101f95dd13de039f99089772bc0f7d84",
-    "packages/ui-client/src/necromance/PreparationViews.ts": "4e484ecedcf34e5bc6beff3d5e8e35a762631a41e2788489e8ab950704f2e931",
+    "packages/ui-client/src/necromance/PreparationViews.ts": "cd322c38d687029aec7a29129a7fca0a48699230dda90346a665a0c643509c00",
     "packages/ui-client/src/necromance/ResultGrowthPresentation.ts": "33498990a7fa773994972f252166a555a8baf0c05ccbece4235c71c676bdcf8e",
     "packages/ui-client/src/necromance/ResultsView.ts": "03288350f2447f1c8947783001ea5b6c74ae011e9980b2493420afe4e13beded",
     "packages/ui-client/src/necromance/SkillIconCatalog.ts": "6513e7fc078056b60f58670fc4376cf7400416207f8ef495e6cf717a0901cbe3",
@@ -1033,6 +1033,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "29b051db8bf3387ccfba8b53147e885612d1a7aadb658cd1d14d25956ec9a2c7",
-  "buildInputDigest": "df05f1ae2f5da040944a320d0db9da54c5d5a1ece03cce1a68f0b841ba002dca",
-  "digest": "026c77fc03273b72fa4dd81138435281e56a0a714a597eac84bb4b86925e5792"
+  "buildInputDigest": "d1ffd3a29f250aad5914b1d162dd4be4d5aba11f497ccebd533c7044b38cc0d9",
+  "digest": "9859d20588b23006592938346ff7178012bc0b196e606adc6266ab510e6869d1"
 }

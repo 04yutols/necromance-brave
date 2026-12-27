@@ -877,3 +877,51 @@ test('journey uses historical HERO receipts, separates discarded XP and keeps ea
   save.progression.hero.level++;
   expect(render()).toBe(original);
 });
+
+test('mobile equipment keeps actions visible, previews safely and equips the chosen ID', async ({ page }) => {
+  test.setTimeout(240000);
+  const save = applyOp(buildEquipmentUnlockedSave(), { kind: 'BUY_ITEM', slot: 'WEAPON', archetype: 'EXECUTIONER' });
+  const item = save.inventory.equipment!.items.at(-1)!;
+  const selected = page.locator(`[data-gear-select-item="${item.id}"]`);
+  const fitsStage = async () => {
+    const bounds = await page.locator('[data-opening-stage]').evaluate(stage => ({
+      x: stage.scrollWidth - stage.clientWidth,
+      y: stage.scrollHeight - stage.clientHeight,
+    }));
+    expect(bounds.x).toBeLessThanOrEqual(1);
+    expect(bounds.y).toBeLessThanOrEqual(1);
+    await expect(page.locator('.eq-mobile .nc-s2-footer-actions')).toBeInViewport({ ratio: 0.99 });
+  };
+  await injectSave(page, save);
+  for (const [width, height] of [[320, 568], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await openFacility(page, 'equipment');
+    await fitsStage();
+    await page.locator('[data-gear-open-inventory="WEAPON"]').click();
+    await page.locator('[data-select="inventorySort"]').selectOption('plus');
+    await page.locator('[data-select="inventoryRarity"]').selectOption('COMMON');
+    await selected.click();
+    await fitsStage();
+    await page.locator('[data-gear-open-compare]').click();
+    await fitsStage();
+    await page.locator('[data-gear-view="inventory"]').first().click();
+    await page.locator('[data-gear-open-enhance]').click();
+    await fitsStage();
+    await page.locator('[data-gear-back]').click();
+    await expect(selected).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-forge-action="DISMANTLE_ITEM"]').click();
+    await expect(page.locator('[data-forge-gain]')).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: '閉じる' }).click();
+    expect((await state(page)).revision).toBe(save.revision);
+    if (width === 320) await page.locator('[data-gear-back]').click();
+  }
+  await page.locator('[data-run="equip-item"]').click();
+  await expect.poll(async () => (await state(page)).inventory.equipment!.equipped.WEAPON).toBe(item.id);
+  await fitsStage();
+  await page.locator('[data-gear-open-inventory="WEAPON"]').click();
+  await selected.click();
+  await expect(page.locator('[data-forge-action="DISMANTLE_ITEM"]')).toHaveCount(0);
+  await page.reload();
+  await expect(tab(page, 'home')).toBeVisible();
+  expect((await state(page)).inventory.equipment!.equipped.WEAPON).toBe(item.id);
+});
