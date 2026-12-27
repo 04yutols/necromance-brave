@@ -8,8 +8,9 @@ import { bindBattleTimelinePreview, restoreFocusWithoutTimelinePreview, tactical
 import type { BattleChoices } from './TacticalBattle.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import './display.css';
-import './opening.css';
+import './openingStyles.js';
 import './cycle-presentation.css';
+import './final-vfx.css';
 
 const active = decodeNecromanceSave(checkpoint);
 let rescueBase = active;

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION,
+  getRegisteredRegions,
 } from '@necromance/cardinal-engine';
 import {
   createNecromanceGame,
@@ -199,7 +200,7 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     await expect(page.locator('.nc-battle-actions [data-battle-panel="skills"]')).toBeVisible();
     await expect(page.locator('[data-hero-sp-readout]')).toBeVisible();
 
-    // Sample-aligned vertical order: Turn Order -> Battlefield -> Enemy HUD -> Party HUD -> Omen Gauge -> Action Label -> Action Buttons
+    // Sample-aligned vertical order: Turn Order -> Enemy HUD -> Omen Gauge -> Battlefield -> Party HUD -> Action Label -> Action Buttons
     const boxes = await page.locator('[data-live-battle]').evaluate(root => {
       const topOf = (sel: string) => root.querySelector(sel)!.getBoundingClientRect();
       return {
@@ -212,11 +213,15 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
         actions: topOf('.nc-battle-actions'),
       };
     });
-    expect(boxes.order.bottom).toBeLessThanOrEqual(boxes.field.top + 2);
-    expect(boxes.field.bottom).toBeLessThanOrEqual(boxes.enemyHud.top + 2);
-    expect(boxes.enemyHud.bottom).toBeLessThanOrEqual(boxes.partyHud.top + 2);
-    expect(boxes.partyHud.bottom).toBeLessThanOrEqual(boxes.omen.top + 2);
-    expect(boxes.omen.bottom).toBeLessThanOrEqual(boxes.decision.top + 2);
+    for (const metrics of await page.locator('html, [data-opening-stage], [data-live-battle]').evaluateAll(nodes =>
+      nodes.map(n => [n.scrollHeight - n.clientHeight, n.scrollWidth - n.clientWidth]))) {
+      expect(Math.max(...metrics)).toBeLessThanOrEqual(1);
+    }
+    expect(boxes.order.bottom).toBeLessThanOrEqual(boxes.enemyHud.top + 2);
+    expect(boxes.enemyHud.bottom).toBeLessThanOrEqual(boxes.omen.top + 2);
+    expect(boxes.omen.bottom).toBeLessThanOrEqual(boxes.field.top + 2);
+    expect(boxes.field.bottom).toBeLessThanOrEqual(boxes.partyHud.top + 2);
+    expect(boxes.partyHud.bottom).toBeLessThanOrEqual(boxes.decision.top + 2);
     expect(boxes.decision.bottom).toBeLessThanOrEqual(boxes.actions.top + 2);
 
     const layout05 = await visibleLayout(page);
@@ -237,16 +242,7 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     expect(layout05a.minWidth).toBeGreaterThanOrEqual(44);
     expect(layout05a.minHeight).toBeGreaterThanOrEqual(44);
 
-    // Select a skill via the list button -> opens target/confirm step with SP after preview & Back/Cast buttons
-    await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
-    await expect(page.locator('[data-battle-target-sheet="true"]')).toBeVisible();
-    await expect(page.locator('[data-skill-detail-box="NRA_BIND"]')).toBeVisible();
-    await expect(page.locator('[data-sp-after-preview]')).toContainText('使用後 SP');
-    await expect(page.locator('[data-battle-skill-back]')).toHaveText('戻る');
-    await expect(page.locator('.nc-battle-actions [data-command="NRA_BIND"]')).toBeEnabled();
-
-    // Return from target step to skill list, then close to battle
-    await page.locator('[data-battle-skill-back]').click();
+    await expect(page.locator('[data-battle-direct-skill="NRA_BIND"]')).toBeEnabled();
     await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
 
     // Peripheral 06 Unit detail sheet via tapping the protagonist party card
@@ -268,9 +264,8 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     await expect(page.locator('[data-guide-bind]')).toBeEnabled();
     await expect(page.locator('[data-omen-landing]')).toBeVisible();
     await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
-    await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
-    await expect(page.locator('[data-omen-forecast]')).toContainText('この一手で中断');
-    const confirmed = await commit(page, '.nc-battle-actions [data-command="NRA_BIND"]');
+    await expect(page.locator('[data-battle-direct-skill="NRA_BIND"]')).toContainText('この一手で中断');
+    const confirmed = await commit(page, '[data-battle-direct-skill="NRA_BIND"]');
     expect(confirmed.progression.firstBreakSucceeded).toBe(true);
     // The broken intent is cleared by the enemy's automatic skipped turn.
     await expect.poll(async () => (await state(page)).combat!.phase).toBe('WAITING_INPUT');
@@ -325,11 +320,9 @@ test('peripheral 05 target selection cards and SP after preview work in real all
   await expect(page.locator('[data-target-picker-cards] .nc-target-card')).toHaveCount(2);
   await expect(page.locator('[data-sp-after-preview]')).toContainText('使用後 SP');
 
-  // Select the undead target via card button
-  await page.locator(`[data-battle-choose-target="${allyId}"]`).click();
-  await expect(page.locator(`[data-battle-choose-target="${allyId}"]`)).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator(`[data-art-actor="${allyId}"]`)).toHaveAttribute('data-battle-targeted', '');
-  await expect(page.locator('.nc-battle-actions button[data-command="NRA_HERO_GUARD"]')).toBeEnabled();
+  const allyCard = page.locator(`[data-battle-choose-target="${allyId}"]`);
+  await expect(allyCard).toHaveAttribute('data-command', /target:/);
+  await expect(allyCard).toContainText('使用後SP');
   await page.screenshot({ path: info.outputPath('05-target-select-390x844.png'), animations: 'disabled' });
 
   const layoutTarget = await visibleLayout(page);
@@ -543,11 +536,15 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
         actions: r('.nc-battle-actions'),
       };
     });
-    expect(boxes.order.bottom).toBeLessThanOrEqual(boxes.field.top + 2);
-    expect(boxes.field.bottom).toBeLessThanOrEqual(boxes.enemyHud.top + 2);
-    expect(boxes.enemyHud.bottom).toBeLessThanOrEqual(boxes.partyHud.top + 2);
-    expect(boxes.partyHud.bottom).toBeLessThanOrEqual(boxes.omen.top + 2);
-    expect(boxes.omen.bottom).toBeLessThanOrEqual(boxes.decision.top + 2);
+    for (const metrics of await page.locator('html, [data-opening-stage], [data-live-battle]').evaluateAll(nodes =>
+      nodes.map(n => [n.scrollHeight - n.clientHeight, n.scrollWidth - n.clientWidth]))) {
+      expect(Math.max(...metrics)).toBeLessThanOrEqual(1);
+    }
+    expect(boxes.order.bottom).toBeLessThanOrEqual(boxes.enemyHud.top + 2);
+    expect(boxes.enemyHud.bottom).toBeLessThanOrEqual(boxes.omen.top + 2);
+    expect(boxes.omen.bottom).toBeLessThanOrEqual(boxes.field.top + 2);
+    expect(boxes.field.bottom).toBeLessThanOrEqual(boxes.partyHud.top + 2);
+    expect(boxes.partyHud.bottom).toBeLessThanOrEqual(boxes.decision.top + 2);
     expect(boxes.decision.bottom).toBeLessThanOrEqual(boxes.actions.top + 2);
     expect(await page.locator('.nc-battle').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 
@@ -588,3 +585,24 @@ for (const [width, height] of [[390, 844], [320, 568]] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+
+test('J artwork uses registered boss grades and preserves dispersed slots', () => {
+  const save = buildBattleSave(false);
+  const encounter = save.story!.encounters[save.combat!.encounterId];
+  const depth = getRegisteredRegions().flatMap(region => Object.values(region.areasById))
+    .find(area => area.depthBoss)!.depthBoss!;
+  for (const [grade, definitionId] of [
+    ['normal', encounter.definitionId], ['area', 'NBO_ENCOUNTER_GUARDIAN'],
+    ['region', 'ENC_EXECUTION_HALL_BOSS'], ['depth', depth.encounterId],
+  ]) {
+    encounter.definitionId = definitionId;
+    expect(battleArtwork(save, id => id, true)).toContain(`data-enemy-grade="${grade}"`);
+  }
+  const {save: party} = buildPartyBossBattleSave();
+  const slots = () => battleArtwork(party, id => id, true).match(/data-art-actor="[^"]+"/g);
+  const before = slots();
+  party.inventory.resourcesByOwner.U_ALLY_2.hp = 0;
+  expect(slots()).toEqual(before);
+  expect(battleArtwork(party, id => id, true)).toMatch(/data-art-actor="U_ALLY_2"[^>]*data-down="true"/);
+});

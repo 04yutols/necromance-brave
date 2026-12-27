@@ -1,4 +1,5 @@
-import { necromanceJobs, necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
+import { animateGrowth } from './Stage2UiKit.js';
+import { jobStars, necromanceJobs, necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
 import {
   NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
@@ -10,8 +11,8 @@ import {
   NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_OPENING_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_CAMPAIGN_BATTLE_REDESIGN_STAGE2_VERSION,
   NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE1_VERSION, NECROMANCE_EQUIPMENT_BATTLE_REDESIGN_STAGE2_VERSION,
-  getRegisteredRegionArea, regionEditionForVersion, regionEditions } from '@necromance/cardinal-engine';
-import { NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
+  getRegisteredRegionArea, regionEditionForVersion, nextRegionUpgradeVersion } from '@necromance/cardinal-engine';
+import { executionTuning, NECROMANCE_EQUIPMENT_ARCHETYPES, NECROMANCE_LATEST_EXECUTION_VERSION, necromanceEquipmentTuning, NecromanceRules, necromanceTacticOptionForVersion, necromanceTacticPreset } from '@necromance/cardinal-engine';
 import type { NecromanceEquipmentSlot, NecromanceTacticCondition, NecromanceTacticRow } from '@necromance/cardinal-engine';
 import { campaignFinaleRules, campaignThroneApproachRules, campaignMonsterVarietyVersionFor, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, NECROMANCE_CAMPAIGN_CYCLE_VERSION, NECROMANCE_EQUIPMENT_CYCLE_VERSION, NECROMANCE_FACTIONS_CYCLE_VERSION, NECROMANCE_CAMPAIGN_GUARDHOUSE_VERSION, NECROMANCE_EQUIPMENT_GUARDHOUSE_VERSION, NECROMANCE_FACTIONS_GUARDHOUSE_VERSION, NECROMANCE_CAMPAIGN_BELL_TOWER_VERSION, NECROMANCE_EQUIPMENT_BELL_TOWER_VERSION, NECROMANCE_FACTIONS_BELL_TOWER_VERSION, hasNecromanceCycleRewards, hasNecromanceEquipmentSystem, NECROMANCE_EQUIPMENT_SLOTS, isNecromanceWorldVersion } from '@necromance/cardinal-engine';
 import { actorStats, getNecromanceOpeningBoard, getNecromanceOpeningProgress, getNecromanceOpeningRequests, hasNecromanceOpeningFlow, IndexedDbNecromanceAdapter, necromanceEffectiveLevelCap, NecromanceSaveStore, NecromanceResultsProjector, openingEncounterCombatRules, projectNecromanceCampaign } from '@necromance/core-runtime';
@@ -20,6 +21,7 @@ import { uiEscape as esc } from '../UIPrimitives.js';
 import { gameAudio, resultEffect, type EffectName, type JingleName } from './GameAudio.js';
 import { audioControls, bindAudioControls, openingMusic } from './OpeningAudio.js';
 import { BattlePlayback } from './BattlePlayback.js';
+import { FinalVfx, acquiredDropItems, featuredDropEffect, type FinalDrop } from './FinalVfx.js';
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
@@ -37,14 +39,15 @@ import { forgeConfirmation, forgeResult, rosterFormationOperation, rosterPageSiz
 import type { ForgeOperation, GearUpgradeReport } from './PreparationViews.js';
 import {scenerySvg} from './OpeningScenery.js';
 import {mountPreparationPortraits} from '../renderer/PreparationPortrait.js';
-import {battleResultText} from './ResultsView.js';
+import { battleGrowthToastLines, battleResultText, classifyBattleOutcome, detectFirstClear, type BattleFirstClearInfo } from './ResultsView.js';
 import './zero-base-tokens.css';
 import './zero-base-components.css';
 import '../ui-theme.css';
 import '../style.css';
 import './display.css';
-import './opening.css';
+import './openingStyles.js';
 import './cycle-presentation.css';
+import './final-vfx.css';
 import './opening-terrain-map.css';
 import './opening-district-board.css';
 
@@ -71,10 +74,119 @@ if (root) root.classList.add('nb-zero-base-root');
 const store = new NecromanceSaveStore(new IndexedDbNecromanceAdapter(indexedDB));
 const values: Selections = {};
 const playback = new BattlePlayback();
+const finalDropVfx = new FinalVfx();
+const presentationLocked = () => playback.cinematicLocked || finalDropVfx.locked;
 const motionSettingKey = 'necromance-opening-motion';
 try {
   playback.set('motion', localStorage.getItem(motionSettingKey) !== 'off');
 } catch { /* Keep the default when the browser blocks presentation preferences. */ }
+let pendingGrowthBattle: string | undefined;
+let resultPresentationPending = false;
+interface PendingSettlementState {
+  readonly worldId: string;
+  readonly battleId: string;
+  readonly journeyId?: string;
+  readonly firstClear?: BattleFirstClearInfo;
+  readonly growthLines?: readonly string[];
+}
+const pendingSettlementStorageKey = 'necromance-pending-settlement-v1';
+let pendingSettlement: PendingSettlementState | undefined;
+let pendingGrowthToast: { readonly battleId: string; readonly lines: readonly string[] } | undefined;
+let pendingBindingToast: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string } | undefined;
+let growthToastTimer: number | undefined;
+let bindingToastTimer: number | undefined;
+
+function clearResultToasts() {
+  window.clearTimeout(growthToastTimer);
+  growthToastTimer = undefined;
+  window.clearTimeout(bindingToastTimer);
+  bindingToastTimer = undefined;
+  root.querySelector('[data-growth-toast]')?.remove();
+  root.querySelector('[data-binding-feedback-toast]')?.remove();
+}
+
+function persistPendingSettlement(state: PendingSettlementState | undefined) {
+  pendingSettlement = state;
+  try {
+    if (state) sessionStorage.setItem(pendingSettlementStorageKey, JSON.stringify(state));
+    else sessionStorage.removeItem(pendingSettlementStorageKey);
+  } catch { /* Storage unavailability must not block gameplay. */ }
+}
+
+function readStoredPendingSettlement(current: NecromanceSave): PendingSettlementState | undefined {
+  try {
+    const raw = sessionStorage.getItem(pendingSettlementStorageKey);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as Partial<PendingSettlementState>;
+    if (!parsed || typeof parsed.worldId !== 'string' || typeof parsed.battleId !== 'string') return undefined;
+    if (parsed.worldId !== current.worldId) return undefined;
+    const lastBattle = results.read(current).lastBattle;
+    if (!lastBattle || lastBattle.id !== parsed.battleId || lastBattle.outcome !== 'VICTORY') return undefined;
+    if (atDepartureHub(current) || (current.combat && current.combat.phase !== 'SETTLED')) return undefined;
+    return {
+      worldId: parsed.worldId,
+      battleId: parsed.battleId,
+      journeyId: typeof parsed.journeyId === 'string' ? parsed.journeyId : undefined,
+      firstClear: parsed.firstClear,
+      growthLines: Array.isArray(parsed.growthLines) ? parsed.growthLines.filter((x): x is string => typeof x === 'string') : undefined,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+function isSettlementBlocking(current: NecromanceSave | undefined): boolean {
+  if (!current || atDepartureHub(current) || (current.combat && current.combat.phase !== 'SETTLED')) return false;
+  const lastBattle = results.read(current).lastBattle;
+  if (!lastBattle) return false;
+  const pendingBody = getNecromanceOpeningProgress(current).pendingAcquisitions[0];
+  const hasBody = Boolean(pendingBody && lastBattle.body?.opportunityId === pendingBody.opportunityId);
+  if (hasBody) return true;
+  if (!pendingSettlement || pendingSettlement.worldId !== current.worldId || pendingSettlement.battleId !== lastBattle.id) return false;
+  return classifyBattleOutcome(lastBattle, { hasPendingBody: false, firstClear: pendingSettlement.firstClear }).showPanel;
+}
+
+function showGrowthToast(lines: readonly string[]) {
+  if (!lines.length || document.hidden) return;
+  window.clearTimeout(growthToastTimer);
+  root.querySelector('[data-growth-toast]')?.remove();
+  const el = document.createElement('div');
+  el.className = 'nc-growth-toast';
+  el.dataset.growthToast = 'true';
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = lines.map((line, idx) =>
+    `<div class="${idx === 0 ? 'nc-growth-toast-main' : 'nc-growth-toast-sub'}">${esc(line)}</div>`).join('');
+  root.append(el);
+  growthToastTimer = window.setTimeout(() => {
+    growthToastTimer = undefined;
+    el.remove();
+  }, 1100);
+}
+
+function showBindingFeedbackToast(feedback: { readonly tone: 'success' | 'failure' | 'neutral'; readonly title: string; readonly detail: string }) {
+  if (document.hidden) return;
+  window.clearTimeout(bindingToastTimer);
+  root.querySelector('[data-binding-feedback-toast]')?.remove();
+  const el = document.createElement('div');
+  el.className = `nc-binding-toast is-${feedback.tone}`;
+  el.dataset.bindingFeedbackToast = feedback.tone;
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<strong>${esc(feedback.title)}</strong>${feedback.detail ? `<p>${esc(feedback.detail)}</p>` : ''}`;
+  root.append(el);
+  bindingToastTimer = window.setTimeout(() => {
+    bindingToastTimer = undefined;
+    el.remove();
+  }, 1100);
+}
+
+function flushFieldGrowthAnimation() {
+  if (pendingGrowthBattle && save && !finalDropVfx.locked && root.querySelector('.nc-field-growth')) {
+    if (results.read(save).lastBattle?.id === pendingGrowthBattle) animateGrowth(root, true, isReducedMotion);
+    pendingGrowthBattle = undefined;
+  }
+}
 const results = new NecromanceResultsProjector();
 let battleChoices: BattleChoices = {};
 let battleControlOpener = '';
@@ -143,6 +255,7 @@ interface DistrictAutoWalkRun {
 }
 let districtFullMapOpen = false;
 let districtFullMapSelected: string | undefined;
+let districtFullMapZoom: 'fit' | '75' | '100' = 'fit';
 let districtAutoWalk: DistrictAutoWalkRun | undefined;
 let districtAutoWalkSeq = 0;
 
@@ -153,6 +266,7 @@ function isReducedMotion(): boolean {
 function closeDistrictFullMap() {
   districtFullMapOpen = false;
   districtFullMapSelected = undefined;
+  districtFullMapZoom = 'fit';
 }
 
 function cancelDistrictAutoWalk(reason: AutoWalkStopReason = 'user'): boolean {
@@ -279,11 +393,11 @@ Object.defineProperty(window, '__nbOpeningMetrics', {
 
 function scheduleAutomaticTurn() {
   window.clearTimeout(automaticTurn);
-  if (busy || entryState !== 'ready' || document.hidden || save?.world?.manualPause ||
+  if (busy || presentationLocked() || entryState !== 'ready' || document.hidden || save?.world?.manualPause ||
     save?.presentation?.narrative?.cursor || save?.combat?.phase !== 'AUTO_PENDING') return;
   const revision = save.revision;
   const advance = () => {
-    if (!busy && entryState === 'ready' && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
+    if (!busy && !presentationLocked() && entryState === 'ready' && !document.hidden && save?.revision === revision && !save.world?.manualPause &&
       !save.presentation?.narrative?.cursor && save.combat?.phase === 'AUTO_PENDING') {
       const remaining = playback.hitEffectRemaining;
       if (remaining > 0) automaticTurn = window.setTimeout(advance, remaining);
@@ -298,6 +412,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     hiddenPauses++;
     playback.stopSword();
+    finalDropVfx.clear();
+    clearResultToasts();
     if (cancelDistrictAutoWalk('paused') && !busy && !finishingHit && save && tab === 'explore' && !battleActive()) {
       render(false);
     }
@@ -305,6 +421,9 @@ document.addEventListener('visibilitychange', () => {
     resumes++;
   }
   scheduleAutomaticTurn();
+});
+window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', event => {
+  if (event.matches) { playback.stopSword(); finalDropVfx.clear(); scheduleAutomaticTurn(); }
 });
 
 // Older/insecure browser contexts may expose getRandomValues without randomUUID.
@@ -423,12 +542,74 @@ function renderEntry() {
     </main>`;
 }
 
+/** Full map is a uniformly scaled view of the real exploration board. Its
+ * viewport owns overflow; changing a route never changes the fit rectangle. */
+function layoutDistrictFullMap(scroll?: { top: number; left: number }) {
+  const viewport = root.querySelector<HTMLElement>('[data-fullmap-viewport]');
+  const stage = viewport?.querySelector<HTMLElement>('[data-fullmap-stage]');
+  const canvas = stage?.querySelector<HTMLElement>('[data-fullmap-aspect]');
+  if (!viewport || !stage || !canvas || !viewport.clientWidth || !viewport.clientHeight) return;
+  const ratio = Number(canvas.dataset.fullmapAspect);
+  const baseWidth = root.querySelector<HTMLElement>('[data-hex-board] .nc-district-grid')?.clientWidth || root.clientWidth;
+  if (!(ratio > 0 && baseWidth > 0)) return;
+  const baseHeight = baseWidth * ratio;
+  // Remove old zoom overflow before calculating the fit so scrollbars cannot
+  // make the next fit smaller than the actual available rectangle.
+  if (districtFullMapZoom === 'fit') {
+    stage.style.width = '0px';
+    stage.style.height = '0px';
+  }
+  const pad = 6;
+  const fit = Math.min(1, Math.max(.05, Math.min(
+    (viewport.clientWidth - pad * 2) / baseWidth, (viewport.clientHeight - pad * 2) / baseHeight)));
+  const scale = districtFullMapZoom === 'fit' ? fit : Number(districtFullMapZoom) / 100;
+  stage.style.width = `${Math.ceil(baseWidth * scale + pad * 2)}px`;
+  stage.style.height = `${Math.ceil(baseHeight * scale + pad * 2)}px`;
+  canvas.style.width = `${baseWidth}px`;
+  canvas.style.height = `${baseHeight}px`;
+  canvas.style.left = `${pad}px`;
+  canvas.style.top = `${pad}px`;
+  canvas.style.transform = `scale(${scale})`;
+  root.querySelectorAll<HTMLButtonElement>('[data-fullmap-zoom]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.fullmapZoom === districtFullMapZoom)));
+  const scaleLabel = root.querySelector<HTMLElement>('[data-fullmap-scale]');
+  if (scaleLabel) scaleLabel.textContent = `${Math.round(scale * 100)}%`;
+  if (scroll) {
+    viewport.scrollTop = scroll.top;
+    viewport.scrollLeft = scroll.left;
+  } else if (districtFullMapZoom !== 'fit') {
+    const current = canvas.querySelector<HTMLElement>('[data-fullmap-current="true"]');
+    if (current) {
+      viewport.scrollTop = pad + current.offsetTop * scale - viewport.clientHeight / 2;
+      viewport.scrollLeft = pad + current.offsetLeft * scale - viewport.clientWidth / 2;
+    }
+  } else {
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+  }
+}
+
+function measureDistrictFooter() {
+  const board = root.querySelector<HTMLElement>('[data-district-fixed]');
+  const footer = board?.querySelector<HTMLElement>('.nc-district-fixed-footer');
+  if (board && footer) board.style.setProperty('--district-footer-height', `${footer.offsetHeight}px`);
+}
+window.addEventListener('resize', () => {
+  measureDistrictFooter();
+  if (!districtFullMapOpen) return;
+  const viewport = root.querySelector<HTMLElement>('[data-fullmap-viewport]');
+  layoutDistrictFullMap(viewport && districtFullMapZoom !== 'fit' ? { top: viewport.scrollTop, left: viewport.scrollLeft } : undefined);
+});
+
 let dismissedDistrictPickup: string | undefined;
 
 function render(preserveFocus = false, selectedDistrictTile?: string) {
+  const previousJourney = root.querySelector<HTMLElement>('[data-journey-result]')?.dataset.journeyResult;
   const oldHexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
   const oldHexScroll = oldHexBoard?.querySelector<HTMLElement>('[data-hex-viewport]')?.scrollTop;
   const oldHexPosition = oldHexBoard?.dataset.hexPosition;
+  const previousFullMap = root.querySelector<HTMLElement>('[data-fullmap-viewport]');
+  const oldFullMapScroll = previousFullMap ? { top: previousFullMap.scrollTop, left: previousFullMap.scrollLeft } : undefined;
   const oldRoster = preserveFocus && tab === 'roster' ? root.querySelector('[data-screen="roster"]') : null;
   const growthView = preserveFocus && tab === 'prep' && values.prepCategory === 'link' ? root.querySelector('.nc-link-growth') : null;
   const stageScroll = (oldRoster ?? growthView)?.closest<HTMLElement>('[data-opening-stage]')?.scrollTop;
@@ -478,12 +659,16 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
   } else {
     clearIntroGuard();
     delete root.dataset.openingEntry;
+    const activeSettlement = pendingSettlement && pendingSettlement.worldId === current.worldId
+      ? { battleId: pendingSettlement.battleId, firstClear: pendingSettlement.firstClear, growthLines: pendingSettlement.growthLines }
+      : undefined;
     const view = openingView(current, tab, values, notice, results.read(current), allowLegacyCampaign, highlightedEquipSlot, {
       selectedTileId: selectedDistrictTile,
       fullMapOpen: districtFullMapOpen,
       fullMapSelectedId: districtFullMapSelected,
       autoWalk: currentAutoWalkView(current),
       dismissedPickup: dismissedDistrictPickup,
+      settlement: activeSettlement,
     }, lastUpgradeReport);
     if (tab === 'explore' && atDepartureHub(current) && !values.mapRegion) {
       delete values.mapNotice;
@@ -504,11 +689,14 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       primaryHtml = `<div class="nb-primary-action-deck${cancel ? ' nc-s4-confirm-actions' : ''}">${cancel}<button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     const hasNewQuest = getNecromanceOpeningRequests(current).some(request => request.status === 'AVAILABLE');
-    root.innerHTML = frame(view.html,
+    const footerHtml = view.showingSettlement ? '' :
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
-        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`) +
-      (view.fullMapHtml ?? '');
+        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`;
+    root.innerHTML = frame(view.html, footerHtml) + (view.fullMapHtml ?? '');
   }
+  const journeyId = root.querySelector<HTMLElement>('[data-journey-result]')?.dataset.journeyResult;
+  if (journeyId && journeyId !== previousJourney) animateGrowth(root, false, isReducedMotion);
+  if (!busy && !finishingHit && !finalDropVfx.locked && !resultPresentationPending) flushFieldGrowthAnimation();
   const hexBoard = root.querySelector<HTMLElement>('[data-hex-board]');
   const hexViewport = hexBoard?.querySelector<HTMLElement>('[data-hex-viewport]');
   const hexCurrent = hexBoard?.querySelector<HTMLElement>('[aria-current="location"]');
@@ -516,6 +704,8 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
     hexViewport.scrollTop = hexBoard?.dataset.hexPosition === oldHexPosition && oldHexScroll !== undefined
       ? oldHexScroll : hexCurrent.offsetTop - hexViewport.clientHeight * .69;
   }
+  measureDistrictFooter();
+  if (districtFullMapOpen) layoutDistrictFullMap(oldFullMapScroll);
   if(!showEntry && !showIntro && !battleActive() && !finishingHit) void mountPreparationPortraits(root);
   const replacementList = root.querySelector<HTMLElement>('[data-stage4-list]');
   if (replacementList && listScroll !== undefined) replacementList.scrollTop = listScroll;
@@ -588,19 +778,14 @@ function closeBattleControls() {
 }
 
 function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined {
-  if (!atDepartureHub(candidate)) return undefined;
+  if (!atDepartureHub(candidate) || candidate.expedition.location !== 'SAFE') return undefined;
   if (candidate.combat && candidate.combat.phase !== 'SETTLED') return undefined;
   if (candidate.world?.manualPause || candidate.presentation?.narrative?.cursor) return undefined;
   if (candidate.ownership.opportunities.some(opportunity => opportunity.choice === null)) return undefined;
   const version = candidate.rules.rulesetVersion;
-  const latestEdition = regionEditionForVersion(NECROMANCE_LATEST_EXECUTION_VERSION)?.edition;
-  const latestVersions = latestEdition ? new Set(Object.values(latestEdition.versions)) : undefined;
-  if (latestVersions?.has(version)) return undefined;
-  for (const { parents, versions } of regionEditions) {
-    for (const family of ['supply', 'campaign', 'equipment'] as const) {
-      if (parents[family] === version) return versions[family];
-    }
-  }
+  if (version === NECROMANCE_OPENING_BOARD_VERSION) return NECROMANCE_OPENING_REQUEST_VERSION;
+  const nextEdition = nextRegionUpgradeVersion(version);
+  if (nextEdition) return nextEdition;
   if (version === NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION) return NECROMANCE_OPENING_BOSS_BREAK_VERSION;
   if (version === NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION) return NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION;
   if (version === NECROMANCE_EQUIPMENT_RTR_QUESTS_FULL_VERSION) return NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION;
@@ -631,19 +816,28 @@ function autoUpgradeTargetAtBase(candidate: NecromanceSave): string | undefined 
   return undefined;
 }
 
-async function upgradeAtBase(candidate: NecromanceSave): Promise<NecromanceSave> {
-  if (!candidate.openingProgress && autoUpgradeTargetAtBase(candidate) && await store.migrateAtBase(state => {
-    const version = autoUpgradeTargetAtBase(state);
-    return version ? openingCommand(state, { kind: 'UPGRADE_EXECUTION', rulesetVersion: version }) : undefined;
-  })) return store.snapshot();
-  let target = autoUpgradeTargetAtBase(candidate);
-  while (target) {
-    await store.dispatch(openingCommand(candidate, { kind: 'UPGRADE_EXECUTION', rulesetVersion: target }));
-    candidate = store.snapshot()!;
-    target = autoUpgradeTargetAtBase(candidate);
-    if (target && !regionEditionForVersion(target)) break;
+async function autoUpgrade(candidate: NecromanceSave, trigger: 'load' | 'command'): Promise<NecromanceSave> {
+  // The original board supports a single in-sortie upgrade on reload.
+  const resumeBoard = trigger === 'load' && candidate.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION;
+  if (!resumeBoard && !autoUpgradeTargetAtBase(candidate)) return candidate;
+  let target: string | undefined;
+  let resumed: NecromanceSave | undefined;
+  try {
+    await store.migrateAtBase(state => {
+      if (resumeBoard && state.revision !== candidate.revision) return undefined;
+      target = resumeBoard ? NECROMANCE_OPENING_REQUEST_VERSION : autoUpgradeTargetAtBase(state);
+      if (!target || (state.revision !== candidate.revision && !regionEditionForVersion(target))) return undefined;
+      return openingCommand(state, { kind: 'UPGRADE_EXECUTION', rulesetVersion: target });
+    }, state => {
+      openingView(state, resumeBoard && !atDepartureHub(state) ? 'explore' : 'home', {}, '', results.read(state), allowLegacyCampaign);
+      resumed = state;
+    });
+    return resumed ?? candidate;
+  } catch (error) {
+    if (diagnostic(error) === 'STORAGE_CONFLICT') throw error;
+    console.warn('Opening migration deferred', candidate.rules.rulesetVersion, target, error);
+    return candidate;
   }
-  return candidate;
 }
 
 async function load(restoreFocus = false, backupIndex?: number) {
@@ -656,12 +850,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
   render(restoreFocus);
   try {
     let loaded = backupIndex === undefined ? await store.load() : await store.restoreBackup(backupIndex);
-    if (loaded?.rules.rulesetVersion === NECROMANCE_OPENING_BOARD_VERSION) {
-      await store.dispatch(openingCommand(loaded, { kind: 'UPGRADE_EXECUTION', rulesetVersion: NECROMANCE_OPENING_REQUEST_VERSION }));
-      loaded = store.snapshot();
-    } else if (loaded) {
-      loaded = await upgradeAtBase(loaded);
-    }
+    if (loaded) loaded = await autoUpgrade(loaded, 'load');
     delete values.mapDestination;
     delete values.mapConfirm;
     delete values.mapRegion;
@@ -673,15 +862,26 @@ async function load(restoreFocus = false, backupIndex?: number) {
     playback.cues = [];
     battleChoices = {};
     battleControlOpener = '';
+    pendingGrowthBattle = undefined;
+    pendingGrowthToast = undefined;
+    pendingBindingToast = undefined;
+    clearResultToasts();
     for (const key of Object.keys(values)) {
       if (key.startsWith('mapLastRegion') || ['mapDepth', 'mapArrival', 'mapNotice', 'pendingDepth'].includes(key)) delete values[key];
     }
     save = loaded;
     if (loaded && !supportsOpening(loaded)) {
+      persistPendingSettlement(undefined);
       entryState = 'unsupported';
       notice = 'この保存の実行版に対応する画面で開いてください。';
     } else {
-      if (loaded) results.read(loaded);
+      if (loaded) {
+        results.read(loaded);
+        const restoredSettlement = readStoredPendingSettlement(loaded);
+        persistPendingSettlement(restoredSettlement);
+      } else {
+        persistPendingSettlement(undefined);
+      }
       entryState = 'ready';
       notice = backupIndex === undefined ? '' : 'バックアップから冒険を復元しました。';
       resumed = Boolean(battleActive());
@@ -697,6 +897,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
       }
     }
   } catch (error) {
+    console.warn('Opening load failed', error);
     save = undefined;
     entryState = 'recovery';
     if (backupIndex === undefined) {
@@ -732,7 +933,10 @@ function reviewBackup(opener: HTMLButtonElement, index: number) {
 }
 
 async function commit(operation?: Operation) {
-  if (busy || entryState !== 'ready') return false;
+  if (busy || presentationLocked() || finishingHit || entryState !== 'ready') return false;
+  if (operation && save && isSettlementBlocking(save) && !['ACQUIRE', 'WORLD_SET_PAUSE'].includes(operation.kind)) {
+    return false;
+  }
   const restricted = trialRestrictionReason(operation, allowLegacyCampaign);
   if (restricted) {
     notice = restricted;
@@ -752,6 +956,10 @@ async function commit(operation?: Operation) {
   notice = '';
   window.clearTimeout(automaticTurn);
   playback.stopSword();
+  finalDropVfx.clear();
+  clearResultToasts();
+  pendingGrowthToast = undefined;
+  pendingBindingToast = undefined;
   store.setWorldHidden(document.hidden);
   let play = false;
   let closedStory = false;
@@ -759,10 +967,20 @@ async function commit(operation?: Operation) {
   let showReturnResults = false;
   let jingle: JingleName | undefined;
   let effect: EffectName | undefined;
-  const playResult = () => {
-    if (!committed) return;
+  let resultDrops: FinalDrop[] = [];
+  const playResult = (restored: () => void) => {
+    if (!committed) { restored(); return; }
     if (jingle) void gameAudio.playJingle(jingle);
+    const motion = !isReducedMotion() && !document.hidden;
+    // Preserve the one-result-SE-per-command contract and existing priority.
+    // A featured drop schedules that sample once at its approved impact timing.
+    const synchronizedDrop = effect !== undefined && effect === featuredDropEffect(resultDrops);
+    if (motion && finalDropVfx.drop(root, resultDrops, synchronizedDrop, restored)) {
+      if (effect && !synchronizedDrop) void gameAudio.playEffect(effect, jingle ? 0.6 : 0);
+      return;
+    }
     if (effect) void gameAudio.playEffect(effect, jingle ? 0.6 : 0);
+    restored();
   };
   let committed = false;
   try {
@@ -811,11 +1029,17 @@ async function commit(operation?: Operation) {
         playback.cues.every(cue => ['hit', 'guard', 'support', 'ineffective'].includes(cue.kind));
       if (!toggledPause) automaticTurnDelay = routineUndead ? routineUndeadDelay : standardTurnDelay;
       play = !toggledPause && playback.cues.length > 0 && !routineUndead;
-      if (operation.kind === 'OPENING_ENCOUNTER' || !wasFighting && battleActive() || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT')) {
+      if (operation.kind === 'OPENING_ENCOUNTER' || !wasFighting && battleActive() || operation.kind === 'CAMPAIGN_HUNT' || operation.kind === 'CAMPAIGN_CONFRONT' || operation.kind.startsWith('ACT') || operation.kind === 'FORM_PASS') {
         battleChoices = {};
+        battleControlOpener = '';
+      } else if (operation.kind === 'FORM_ACTIVATE') {
+        battleChoices = playback.willPlayMajor ? {} : { battlePanel: 'skills' };
         battleControlOpener = '';
       }
       const report = results.read(save);
+      if (report.lastBattle && save.events.outbox.slice(before.events.outbox.length).some(e => e.eventId === report.lastBattle!.id)) {
+        pendingGrowthBattle = document.hidden || isReducedMotion() ? undefined : report.lastBattle.id;
+      }
       const journey = report.journeys.at(-1);
       const returnedToBase = Boolean(journey?.status === 'RETURNED' && journey.endRevision === result.revision);
       const beforeBoard = getNecromanceOpeningBoard(before);
@@ -824,7 +1048,7 @@ async function commit(operation?: Operation) {
         operation.kind === 'OPENING_BOARD_STEP' && (operation.tileId === 'exit' || operation.tileId === 'sluice_exit' || operation.tileId === 'guardhouse_exit' || operation.tileId === 'c_exit' || (defExitId !== undefined && operation.tileId === defExitId));
       if (operation.kind !== 'UPGRADE_EXECUTION') {
         const beforeUpgrade = save;
-        save = await upgradeAtBase(save);
+        save = await autoUpgrade(save, 'command');
         if (save !== beforeUpgrade) results.observe(beforeUpgrade, save);
       }
       observeMapUnlock(before, save, values, returned);
@@ -965,6 +1189,29 @@ async function commit(operation?: Operation) {
       else if (wasFighting && !battleActive()) {
         finishingHit = tab === 'explore' && playback.canPresentHit(save);
         const battleResult = report.lastBattle;
+        const settledVictory = save.combat?.outcome === 'VICTORY' && Boolean(battleResult);
+        if (settledVictory && battleResult) {
+          const firstClear = detectFirstClear(before, save, battleResult);
+          const growthLines = battleGrowthToastLines(before, save, battleResult);
+          const hasPendingBody = getNecromanceOpeningProgress(save).pendingAcquisitions.some(
+            item => item.opportunityId === battleResult.body?.opportunityId,
+          );
+          const plan = classifyBattleOutcome(battleResult, { hasPendingBody, firstClear });
+          if (plan.showPanel) {
+            persistPendingSettlement({
+              worldId: save.worldId,
+              battleId: battleResult.id,
+              journeyId: journey?.id,
+              firstClear,
+              growthLines: growthLines.length ? growthLines : undefined,
+            });
+          } else {
+            persistPendingSettlement(undefined);
+          }
+          if (growthLines.length) pendingGrowthToast = { battleId: battleResult.id, lines: growthLines };
+        } else {
+          persistPendingSettlement(undefined);
+        }
         notice = save.combat?.outcome === 'VICTORY' && battleResult ? battleResultText(battleResult) :
           save.combat?.outcome === 'DEFEAT' ? '安全点に退避しました。準備で回復できます。' : '戦闘から退きました。';
         const finalCue = playback.cues.at(-1);
@@ -978,9 +1225,36 @@ async function commit(operation?: Operation) {
         }
       } else if (operation.kind === 'ACQUIRE') {
         const body=save.ownership.opportunities.find(o=>o.opportunityId===operation.opportunityId);
+        if (getNecromanceOpeningProgress(save).pendingAcquisitions.length === 0) {
+          persistPendingSettlement(undefined);
+        }
+        if (operation.choice === 'ACQUIRE') {
+          const boundName = body?.individualId ? save.actors.undeadById[body.individualId]?.name : undefined;
+          const succeeded = body?.bindingAttempt ? body.bindingAttempt.success : Boolean(boundName);
+          pendingBindingToast = succeeded
+            ? {
+                tone: 'success',
+                title: '死霊化 成功',
+                detail: boundName
+                  ? (body?.bindingAttempt?.chanceBps === 10000 && save.expedition.siteId === 'D1_ENTRY'
+                    ? `${boundName}を迎えました（石垣の陰で配備）`
+                    : `${boundName}を迎えました（安全点で配備）`)
+                  : '新しい死霊を迎えました',
+              }
+            : {
+                tone: 'failure',
+                title: '死霊化 失敗',
+                detail: '戦利品は受け取り済みです',
+              };
+        } else if (operation.choice === 'MATERIAL') {
+          pendingBindingToast = { tone: 'neutral', title: '素材化', detail: `研究残滓 +${executionTuning.materialPerBody}` };
+        } else if (operation.choice === 'PASS') {
+          pendingBindingToast = { tone: 'neutral', title: '見送り', detail: '身体を見送りました' };
+        }
         notice=body?.bindingAttempt?'':operation.choice==='ACQUIRE'&&body?.individualId?save.actors.undeadById[body.individualId].name+'を獲得しました。安全点で配備できます。':
           operation.choice==='MATERIAL'?'研究素材を採取しました。':operation.choice==='PASS'?'身体を見送りました。':'';
       }
+      if (returned || battleActive()) persistPendingSettlement(undefined);
       const newEvents = save.events.outbox.slice(before.events.outbox.length);
       if (returnedToBase && journey?.baseRecovery?.length || newEvents.some(event => event.kind === 'BASE_RECOVERED' && Array.isArray(event.payload.restored) && event.payload.restored.length)) {
         notice = (notice ? notice + ' ' : '') + '拠点でHPとSPが回復しました。';
@@ -990,12 +1264,18 @@ async function commit(operation?: Operation) {
       const won = !!wasFighting && !battleActive() && save.combat?.outcome === 'VICTORY';
       const acquired = operation.kind === 'ACQUIRE' && operation.choice === 'ACQUIRE'
         ? save.ownership.opportunities.find(o => o.opportunityId === operation.opportunityId) : undefined;
+      resultDrops = won ? acquiredDropItems(report.lastBattle?.drops ?? []) : [];
+      const masteryJobId = report.lastBattle?.mastery?.jobId ?? save.progression.jobs?.current;
+      const jobStarUp = Boolean(
+        won && masteryJobId && before.progression.jobs && save.progression.jobs &&
+        jobStars(save.progression.jobs, masteryJobId) > jobStars(before.progression.jobs, masteryJobId),
+      );
       effect = resultEffect({
         unlocked,
         binding: acquired?.bindingAttempt?.success ?? (acquired?.individualId ? true : undefined),
         pickup: newEvents.some(event => event.kind === 'OPENING_BOARD_SUPPLY_FOUND'),
-        drops: won ? report.lastBattle?.drops : undefined,
-        leveled: won && save.progression.hero.level > before.progression.hero.level,
+        drops: won ? resultDrops : undefined,
+        leveled: won && (save.progression.hero.level > before.progression.hero.level || jobStarUp),
       });
       if (unlocked) {
         notice = gate === 3 ? (availableMaps(save).some(map => map.depth === 5) ? '深度5「直轄深域の外周」と3次職が解放されました。拠点の「職」で転職条件を確認できます。' : '3次職が解放されました。拠点の「職」で確認できます。')
@@ -1015,18 +1295,10 @@ async function commit(operation?: Operation) {
       code ? openingError(error) : '保存を確定できませんでした。保存を読み直してください。';
   } finally {
     busy = false;
+    resultPresentationPending = true;
     root.removeAttribute('aria-busy');
     root.removeAttribute('aria-disabled');
     render(true);
-    if (committed && operation?.kind === 'ACT_FORM' && operation.mode === 'ACTIVATE' && !isReducedMotion()) {
-      const cutin = document.createElement('div');
-      cutin.className = 'nc-form-cutin';
-      cutin.setAttribute('aria-hidden', 'true');
-      cutin.innerHTML = '<strong>魔神化</strong>' + '<i></i>'.repeat(6);
-      document.body.append(cutin);
-      window.setTimeout(() => cutin.remove(), 1000);
-    }
-    if (!(play && finishingHit)) playResult();
     if (showReturnResults) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();
     if (closedStory) {
@@ -1049,12 +1321,39 @@ async function commit(operation?: Operation) {
       revision: save?.revision ?? 0,
     };
     samples.push(sample);
-    if (play) playback.play(root, save, finishingHit ? () => {
+    const restored = () => {
+      resultPresentationPending = false;
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
-      finishingHit = false;
-      render(true);
-      playResult();
+      if (operation?.kind === 'FORM_ACTIVATE' && battleActive() && save?.combat?.control?.form?.state.kind === 'ACTIVE') {
+        battleChoices = { battlePanel: 'skills' };
+        refreshBattleControls('.nc-battle-sheet h2', true);
+      }
+      flushFieldGrowthAnimation();
+      if (pendingGrowthToast && save && results.read(save).lastBattle?.id === pendingGrowthToast.battleId) {
+        const lines = pendingGrowthToast.lines;
+        pendingGrowthToast = undefined;
+        showGrowthToast(lines);
+      } else {
+        pendingGrowthToast = undefined;
+      }
+      if (pendingBindingToast) {
+        const feedback = pendingBindingToast;
+        pendingBindingToast = undefined;
+        showBindingFeedbackToast(feedback);
+      }
+      scheduleAutomaticTurn();
+    };
+    const finishedBattlePresentation = play && finishingHit;
+    if (play) playback.play(root, save, finishedBattlePresentation || playback.willPlayMajor ? () => {
+      if (finishedBattlePresentation) {
+        finishingHit = false;
+        render(true);
+        playResult(restored);
+      } else restored();
     } : undefined);
+    if (!finishedBattlePresentation) playResult(() => {
+      if (!playback.cinematicLocked) restored();
+    });
     scheduleAutomaticTurn();
   }
   return committed;
@@ -1224,6 +1523,7 @@ async function resetSave() {
   busy = true;
   window.clearTimeout(automaticTurn);
   try {
+    persistPendingSettlement(undefined);
     await store.deleteSave();
     window.location.reload();
   } catch (error) {
@@ -1298,7 +1598,7 @@ function showDistrictSelection(selected?: string, focusTile?: string) {
   const card = root.querySelector<HTMLElement>('.nc-district-step');
   if (card) {
     card.querySelector('button')?.focus({ preventScroll: true });
-    card.scrollIntoView({ block: 'nearest' });
+    if (!card.closest('[data-district-fixed]')) card.scrollIntoView({ block: 'nearest' });
   } else if (focusTile) {
     root.querySelector<HTMLElement>(`[data-district-tile="${CSS.escape(focusTile)}"]`)?.focus({ preventScroll: true });
   }
@@ -1306,6 +1606,7 @@ function showDistrictSelection(selected?: string, focusTile?: string) {
 
 function showDistrictFullMap(open: boolean, selectedId?: string, focusSelector?: string) {
   const stageScroll = root.querySelector<HTMLElement>('[data-opening-stage]')?.scrollTop;
+  if (!open || !districtFullMapOpen) districtFullMapZoom = 'fit';
   districtFullMapOpen = open;
   districtFullMapSelected = open ? selectedId : undefined;
   render(false);
@@ -1316,6 +1617,7 @@ function showDistrictFullMap(open: boolean, selectedId?: string, focusSelector?:
 
 function startDistrictAutoWalk(destinationId: string) {
   if (busy || finishingHit || entryState !== 'ready' || !save || tab !== 'explore' || battleActive() ||
+    isSettlementBlocking(save) ||
     save.campaign?.active || save.world?.manualPause || save.presentation?.narrative?.cursor) return;
   const board = getNecromanceOpeningBoard(save);
   if (!board?.current) return;
@@ -1352,7 +1654,7 @@ async function runDistrictAutoWalkStep(runId: number) {
   if (!walk || walk.id !== runId || walk.cancelled) return;
   walk.timer = undefined;
   if (busy || finishingHit || entryState !== 'ready' || document.hidden || !save ||
-    tab !== 'explore' || battleActive() || save.campaign?.active || save.world?.manualPause ||
+    tab !== 'explore' || battleActive() || isSettlementBlocking(save) || save.campaign?.active || save.world?.manualPause ||
     save.presentation?.narrative?.cursor || detailSheet || worldSheet || forgeSheet) {
     districtAutoWalk = undefined;
     if (save && tab === 'explore' && !battleActive() && !finishingHit) render(false);
@@ -1424,12 +1726,19 @@ root.addEventListener('click', event => {
     }
     return;
   }
-  if (busy || finishingHit) return;
+  if (busy || finishingHit || presentationLocked()) return;
   const hit = rawHit;
   if (districtFullMapOpen && !detailSheet && !worldSheet && !forgeSheet) {
     const closeBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-close]');
     if (closeBtn) {
       showDistrictFullMap(false, undefined, '[data-minimap-open]');
+      return;
+    }
+    const zoomBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-zoom]');
+    const zoom = zoomBtn?.dataset.fullmapZoom;
+    if (zoom === 'fit' || zoom === '75' || zoom === '100') {
+      districtFullMapZoom = zoom;
+      layoutDistrictFullMap();
       return;
     }
     const walkBtn = hit?.closest<HTMLButtonElement>('[data-fullmap-autowalk]');
@@ -1559,6 +1868,13 @@ root.addEventListener('click', event => {
     showDistrictSelection(undefined, getNecromanceOpeningBoard(save)?.current);
     return;
   }
+  if ('districtRecenter' in target.dataset) {
+    const board = root.querySelector<HTMLElement>('[data-hex-board]');
+    const viewport = board?.querySelector<HTMLElement>('[data-hex-viewport]');
+    const current = board?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (viewport && current) viewport.scrollTop = current.offsetTop - viewport.clientHeight * .69;
+    return;
+  }
   if ('minimapOpen' in target.dataset && tab === 'explore' && !battleActive() && !save.campaign?.active) {
     cancelDistrictAutoWalk('user');
     showDistrictFullMap(true, undefined, '[data-fullmap-close]');
@@ -1573,6 +1889,22 @@ root.addEventListener('click', event => {
   if (target.dataset.openWorldReport) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'report'); return; }
   if (target.dataset.openWorldShop) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'shop'); return; }
   if (target.dataset.openWorld) { cancelDistrictAutoWalk('left-board'); openWorldPanel(target, '', 'summary'); return; }
+  if ('settlementDetail' in target.dataset && tab === 'explore' && !battleActive()) {
+    const template = root.querySelector<HTMLTemplateElement>('[data-settlement-detail-content]');
+    if (template) openDetail(target, '戦利品・成長の詳細', template.innerHTML, true);
+    return;
+  }
+  if ('settlementContinue' in target.dataset && tab === 'explore' && !battleActive()) {
+    if (save.world?.manualPause || getNecromanceOpeningProgress(save).pendingAcquisitions.length > 0) return;
+    persistPendingSettlement(undefined);
+    notice = '';
+    render(true);
+    flushFieldGrowthAnimation();
+    return;
+  }
+  if (tab === 'explore' && isSettlementBlocking(save) && !target.closest('[data-battle-settlement]')) {
+    return;
+  }
   if (target.dataset.forgeAction) { openForgePanel(save, target); return; }
   if ('storyJournal' in target.dataset) {
     cancelDistrictAutoWalk('left-board');
@@ -2270,6 +2602,8 @@ root.addEventListener('click', event => {
     void commit({ kind: 'EQUIP_ITEM', itemId: target.dataset.equipItemId });
     return;
   }
+  const liveBattle = target.closest<HTMLElement>('[data-live-battle]');
+  if (liveBattle && target.dataset.command && liveBattle.dataset.revision !== String(save.revision)) return;
   const registeredOp = commands.get((battleActive() ? target.dataset.command : target.dataset.run) ?? '');
   if (registeredOp) {
     if (tab === 'roster' && target.dataset.run === 'policy') target.focus({ preventScroll: true });
@@ -2351,7 +2685,8 @@ root.addEventListener('keydown', event => {
     }
     return;
   }
-  if (busy) return;
+  if (busy || presentationLocked() || finishingHit) return;
+  if (tab === 'explore' && isSettlementBlocking(save)) return;
   if (districtFullMapOpen) {
     event.preventDefault();
     showDistrictFullMap(false, undefined, '[data-minimap-open]');
@@ -2376,7 +2711,7 @@ root.addEventListener('toggle', event => {
 }, true);
 
 root.addEventListener('change', event => {
-  if (busy || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement)) return;
+  if (busy || presentationLocked() || finishingHit || entryState !== 'ready' || !(event.target instanceof HTMLSelectElement)) return;
   if (detailSheet?.getElement().open) {
     if ('sessionMotion' in event.target.dataset && detailSheet.getElement().contains(event.target)) setMotion(event.target.value === 'on');
     return;

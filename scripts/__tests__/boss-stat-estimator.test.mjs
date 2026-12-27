@@ -447,7 +447,7 @@ test('Depth 5 #494 correction reproduces the edition and preserves other encount
   const { extractStandardBossDataset } = await import('../lib/boss-stat-estimator.mjs');
   const { estimateDepth5Revision, sourceVersion } = await import('../lib/depth5-boss-calibration.mjs');
   const before = openingBalanceForRegionEdition(sourceVersion);
-  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.75.0');
+  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.89.0');
   const rows = extractStandardBossDataset(5, sourceVersion);
   assert.equal(rows.length, 29);
   const changes = estimateDepth5Revision();
@@ -470,7 +470,7 @@ test('Depth 5 #494 correction reproduces the edition and preserves other encount
   assert.equal(rows[0].recommendedLevel, 101);
   assert.equal(rows[6].recommendedLevel, 105);
   const estimate = estimateBossStats({
-    depth: 5, id: gate.encounterId, role: 'depth',
+    rulesetVersion: sourceVersion, depth: 5, id: gate.encounterId, role: 'depth',
     party: { recommendedLevel: 120, equipment: { depth: 5, maxPlusBonus: 18 } },
     boss: { speciesId: gate.speciesId },
   });
@@ -480,9 +480,9 @@ test('Depth 5 #494 correction reproduces the edition and preserves other encount
 test('Depth 5 #495 reproduces only the 24 out-of-band HP changes and keeps the full parent balance', async () => {
   const { openingBalanceForRegionEdition } = await import('@necromance/cardinal-engine');
   const { sourceVersion, bossBalance } = JSON.parse(runCli(['--depth5-measured']).text);
-  assert.equal(sourceVersion, 'NB-SUPPLY-CONTACT-1.75.0');
+  assert.equal(sourceVersion, 'NB-SUPPLY-CONTACT-1.89.0');
   const before = openingBalanceForRegionEdition(sourceVersion);
-  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.76.0');
+  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.90.0');
   const { result, referenceCtb } = JSON.parse(readFileSync(new URL('../lib/depth5-measure-495.json', import.meta.url)));
   assert.equal(referenceCtb, 117);
   assert.equal(Object.keys(result).length, 29);
@@ -504,9 +504,9 @@ test('Depth 5 #495 reproduces only the 24 out-of-band HP changes and keeps the f
 test('Depth 5 #496 changes only the twelve out-of-band HP multipliers', async () => {
   const { openingBalanceForRegionEdition } = await import('@necromance/cardinal-engine');
   const { sourceVersion, bossBalance } = JSON.parse(runCli(['--depth5-measured=496']).text);
-  assert.equal(sourceVersion, 'NB-SUPPLY-CONTACT-1.76.0');
+  assert.equal(sourceVersion, 'NB-SUPPLY-CONTACT-1.90.0');
   const before = openingBalanceForRegionEdition(sourceVersion);
-  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.77.0');
+  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.91.0');
   const samples = JSON.parse(readFileSync(new URL('../lib/depth5-measure-496.json', import.meta.url)));
   assert.equal(Object.keys(samples).length, 29);
   assert.equal(Object.keys(bossBalance).length, 12);
@@ -527,9 +527,9 @@ test('Depth 5 #496 changes only the twelve out-of-band HP multipliers', async ()
 test('Depth 5 #497 changes only the three out-of-band HP multipliers', async () => {
   const { openingBalanceForRegionEdition } = await import('@necromance/cardinal-engine');
   const { sourceVersion, bossBalance } = JSON.parse(runCli(['--depth5-measured=497']).text);
-  assert.equal(sourceVersion, 'NB-SUPPLY-CONTACT-1.77.0');
+  assert.equal(sourceVersion, 'NB-SUPPLY-CONTACT-1.91.0');
   const before = openingBalanceForRegionEdition(sourceVersion);
-  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.78.0');
+  const after = openingBalanceForRegionEdition('NB-SUPPLY-CONTACT-1.92.0');
   const samples = JSON.parse(readFileSync(new URL('../lib/depth5-measure-497.json', import.meta.url)));
   assert.equal(Object.keys(samples).length, 29);
   assert.equal(Object.keys(bossBalance).length, 3);

@@ -333,11 +333,11 @@ test('depth 4 adopted 164 assets are registered across regions, maps, tier 3 por
 
   // Demon-form VFX assets catalog
   expect(DEMON_FORM_VFX_ASSETS.cutinBg.assetKey).toBe('depth4:vfx:demon-cutin-bg');
-  expect(DEMON_FORM_VFX_ASSETS.cutinBg.relativePath).toBe('./art/demonFormVfx/cutin-bg.webp');
+  expect(DEMON_FORM_VFX_ASSETS.cutinBg.url).toMatch(/^data:image\/webp;base64,/);
   expect(DEMON_FORM_VFX_ASSETS.emberFlame.assetKey).toBe('depth4:vfx:demon-ember-flame');
-  expect(DEMON_FORM_VFX_ASSETS.emberFlame.relativePath).toBe('./art/demonFormVfx/ember-flame.webp');
+  expect(DEMON_FORM_VFX_ASSETS.emberFlame.url).toMatch(/^data:image\/webp;base64,/);
   expect(DEMON_FORM_VFX_ASSETS.ashFeathers.assetKey).toBe('depth4:vfx:demon-ash-feathers');
-  expect(DEMON_FORM_VFX_ASSETS.ashFeathers.relativePath).toBe('./art/demonFormVfx/ash-feathers.webp');
+  expect(DEMON_FORM_VFX_ASSETS.ashFeathers.url).toMatch(/^data:image\/webp;base64,/);
 });
 
 async function renderHtml(page: Page, html: string) {
@@ -484,8 +484,8 @@ test('depth 4 first sortie renders cleanly at 390x844 and 320x568 with screensho
   await inspectAndShot(page, dir, 'return', returnHtml);
 });
 
-test('depth 5 map, temporary art and revealed tier 3 roles use the new IDs', () => {
-  const save = depth3ClearedSave(NECROMANCE_LATEST_EXECUTION_VERSION);
+test('depth 5 map, adopted art and revealed tier 3 roles use the new IDs', () => {
+  const save = depth3ClearedSave('NB-SUPPLY-CONTACT-1.92.0');
   recordVictoryEncounter(save, 'successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
   grantClear(save, 'NR_NAMELESS_GRAVE_HILL', '名もなき墓守の丘');
   const map = () => openingView(save, 'explore', { mapDepth: '5' }, '').html;
@@ -495,6 +495,10 @@ test('depth 5 map, temporary art and revealed tier 3 roles use the new IDs', () 
   save.progression.jobs!.gate = 3;
   expect(map().includes('data-terrain-depth="5"')).toBe(true);
   expect(map().includes('幽霊都市')).toBe(true);
+  const depth5 = depthMaps.find(m => m.depth === 5)!;
+  expect(map().includes(depth5.base)).toBe(true);
+  expect(map().includes(depthMaps.find(m => m.depth === 4)!.base)).toBe(false);
+  expect(map().includes(registeredRegionArt('NR_GHOST_CITY')!.territory.url)).toBe(true);
   const jobs = openingView(save, 'prep', { prepCategory: 'jobs' }, '').html;
   expect(jobs.match(/data-job-portrait=/g)).toHaveLength(6);
   expect(jobs.includes('data-job-silhouette')).toBe(false);
@@ -515,7 +519,7 @@ test('depth 5 map, temporary art and revealed tier 3 roles use the new IDs', () 
 
 test('depth 5 map and job portraits fit both phone sizes', async ({ page }) => {
   test.setTimeout(120000);
-  const save = depth3ClearedSave(NECROMANCE_LATEST_EXECUTION_VERSION);
+  const save = depth3ClearedSave('NB-SUPPLY-CONTACT-1.92.0');
   recordVictoryEncounter(save, 'successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
   grantClear(save, 'NR_NAMELESS_GRAVE_HILL', '名もなき墓守の丘');
   recordVictoryEncounter(save, 'pilgrim', 'ENC_NG_DEPTH_4_ASH_PILGRIM');

@@ -20,8 +20,9 @@ import { abilityName, bindBattleTimelinePreview, restoreFocusWithoutTimelinePrev
 import type { BattleChoices } from './TacticalBattle.js';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import './display.css';
-import './opening.css';
+import './openingStyles.js';
 import './cycle-presentation.css';
+import './final-vfx.css';
 
 type PresetId =
   | 'geared-solo'
@@ -537,14 +538,14 @@ root.addEventListener('click', event => {
   } else if (target.dataset.battlePanel) {
     delete choices.battleSkillPicked;
     choices.battlePanel = target.dataset.battlePanel;
-  } else if (target.dataset.battleSelectSkill) {
+  } else if (target.dataset.battleSelectSkill && !target.dataset.command) {
     choices.battleSkill = target.dataset.battleSelectSkill;
     choices.battleSkillPicked = '1';
     choices.battlePanel = 'skills';
   } else if (target.hasAttribute('data-battle-skill-back')) {
     delete choices.battleSkillPicked;
     choices.battlePanel = 'skills';
-  } else if (target.dataset.battleChooseTarget && target.dataset.battleTargetKey) {
+  } else if (!target.dataset.command && target.dataset.battleChooseTarget && target.dataset.battleTargetKey) {
     choices[target.dataset.battleTargetKey] = target.dataset.battleChooseTarget;
   } else if (target.dataset.battleInspectActor) {
     delete choices.battleSkillPicked;

@@ -1,3 +1,4 @@
+import { revealDistrictDetails, closeDistrictDetails } from './cycle-test-driver.js';
 import {test,expect} from '@playwright/test';
 import { startLegacyOpening, battleCommandSelector, routeCommitSelector, openFacility, facilityView} from './cycle-test-driver.js';
 import type {Page,TestInfo} from '@playwright/test';
@@ -51,6 +52,7 @@ for(const [width,height] of [[320,568],[390,844]]){
     const opportunity=won.ownership.opportunities.find(o=>o.choice===null)!;await route(page,opportunity.opportunityId+'_ACQUIRE');
     const acquired=await stored(page),id=acquired.ownership.ownedIds[0];
     expect(acquired.ownership.opportunities[0].bindingAttempt?.success).toBe(true);
+    await revealDistrictDetails(page);
     await expect(page.locator('[data-binding-result]')).toContainText('を死霊として迎えました');
     await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
     await page.locator('[data-battle-result] summary').click();await expect(page.locator('[data-battle-result]')).toContainText('待機中');
@@ -67,6 +69,21 @@ for(const [width,height] of [[320,568],[390,844]]){
     const report=page.getByRole('region',{name:'冒険の成果'});
     await expect(report).toBeVisible();
     await expect(report).toContainText('踏破');
+    const home = page.locator('nav [data-tab="home"]');
+    const explore = page.locator('nav [data-tab="explore"]');
+    await home.click({trial: true});
+    await explore.click({trial: true});
+    const confirm = report.locator('.nc-settlement-confirm');
+    await expect(confirm).toBeInViewport({ratio: 1});
+    expect((await confirm.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(await report.evaluate(el => [el, el.closest('[data-opening-stage]')!, document.documentElement]
+      .every(node => node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1))).toBe(true);
+    await report.locator('[data-journey-detail] > summary').click();
+    await home.click({trial: true});
+    await explore.click({trial: true});
+    await report.locator('[data-tab="home"]').click({trial: true});
+    await expect(confirm).toBeInViewport({ratio: 1});
+    await report.locator('[data-journey-detail] > summary').click();
     await report.locator('[data-result-go="home"]').click();
     for (const control of await page.getByRole('button',{name:'今回の成果・消耗を確認',exact:true}).or(page.locator('.nc-home .nc-facility-grid > button')).all()) {
       await control.scrollIntoViewIfNeeded();
@@ -140,13 +157,16 @@ test('a failed binding remains resolved after reload and still opens the prepara
   expect(failed.ownership.ownedIds).toEqual([]);
   expect(failed.inventory.wallet).toEqual(won.inventory.wallet);
   expect(failed.progression.rewards).toEqual(won.progression.rewards);
+  await revealDistrictDetails(page);
   await expect(page.locator('[data-binding-result]')).toHaveText('死霊化できませんでした。戦利品は受け取り済みです。');
   await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('binding-failed.png')});
   await page.reload();
+  await revealDistrictDetails(page);
   await expect(page.locator('[data-binding-result]')).toBeInViewport({ratio:1});
   expect(await stored(page)).toEqual(failed);
   await expect(page.locator('[data-battle-settlement]')).toHaveCount(0);
+  await closeDistrictDetails(page);
   await route(page,'D1_SAFE');
   await expect(page.locator('[data-binding-result]')).toHaveCount(0);
   const continued=await stored(page);

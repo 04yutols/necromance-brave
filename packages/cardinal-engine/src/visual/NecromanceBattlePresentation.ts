@@ -1,4 +1,5 @@
 import { NecromanceRules } from '../necromance/NecromanceRules.js';
+import { necromanceDemonFormJobSkillSpecAny } from '../execution/NecromanceFormRules.js';
 import { resolveNecromanceEnemyTarget } from '../execution/NecromanceEnemyCatalog.js';
 import type { NecromanceEnemyTargetRef } from '../execution/NecromanceEnemyCatalog.js';
 
@@ -22,6 +23,7 @@ export interface NecromanceCue {
   abilityId: string | null;
   kind: 'hit' | 'guard' | 'support' | 'bind' | 'interrupt' | 'tell' | 'form' | 'contribution' | 'status' | 'ineffective' | 'skip';
   damage?: number;
+  healed?: number;
   detail?: string;
 }
 const abilities = new Map(NecromanceRules.snapshot().abilities.map(ability => [ability.id, ability]));
@@ -62,8 +64,11 @@ export function necromanceBattleCues(events: readonly RecordedEvent[], heroId: s
     if (typeof p.damage === 'number' && p.damage > 0) {
       return [{ ...cue, kind: 'hit', damage: p.damage, ...(p.directAttack === true ? { detail: 'DIRECT_ATTACK' } : {}) }];
     }
-    const effect = cue.abilityId ? abilities.get(cue.abilityId)?.effect : undefined;
-    if (p.effective === true && effect && effect !== 'DAMAGE') return [{ ...cue, kind: effectCues[effect] }];
+    const effect = cue.abilityId ? (abilities.get(cue.abilityId)?.effect ?? necromanceDemonFormJobSkillSpecAny(cue.abilityId)?.effect) : undefined;
+    const healed = typeof p.healed === 'number' && p.healed > 0 ? p.healed : undefined;
+    if (p.effective === true && effect && effect !== 'DAMAGE') {
+      return [{ ...cue, kind: effectCues[effect], ...(healed !== undefined ? { healed } : {}) }];
+    }
     return cue.abilityId ? [{ ...cue, kind: 'ineffective' }] : [];
   });
 }

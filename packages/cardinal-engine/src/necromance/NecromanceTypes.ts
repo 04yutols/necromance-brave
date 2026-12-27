@@ -11,7 +11,7 @@ export interface NecromanceAbility {
   id: string; source: NecromanceSkillSource; user: 'PROTAGONIST' | 'UNDEAD';
   target: 'ENEMY' | 'SELF' | 'ALLY' | 'DEPLOYED_UNDEAD';
   effect: 'DAMAGE' | 'GUARD' | 'INTERRUPT' | 'BIND' | 'SUPPORT';
-  spCost: number; nextWait: number; potencyBps: number; duration: NecromanceDuration;
+  spCost: number; nextWait: number; potencyBps: number; delayPowerBps?: number; gaugePowerBps?: number; duration: NecromanceDuration;
   requiredCore: NecromanceCore | null; requiredForm: 'NORMAL' | 'ACTIVE' | 'ANY';
   preparationSource: 'HERO' | 'NECROMANCY' | null;
 }

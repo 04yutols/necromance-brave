@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { extractStandardBossDataset } from './boss-stat-estimator.mjs';
 
-export const measuredVersion = 'NB-SUPPLY-CONTACT-1.75.0';
+export const measuredVersion = 'NB-SUPPLY-CONTACT-1.89.0';
 const snapshot = new URL('./depth5-measure-495.json', import.meta.url);
 
 function percentile(values, fraction) {
@@ -82,7 +82,7 @@ export function estimateMeasuredRevision({ result } = JSON.parse(readFileSync(sn
   return overrides;
 }
 
-export const confirmedVersion = 'NB-SUPPLY-CONTACT-1.76.0';
+export const confirmedVersion = 'NB-SUPPLY-CONTACT-1.90.0';
 const confirmedSnapshot = new URL('./depth5-measure-496.json', import.meta.url);
 
 export function summarize496(root) {
@@ -125,7 +125,7 @@ export function estimateConfirmedRevision(samples = JSON.parse(readFileSync(conf
   return overrides;
 }
 
-export const finalConfirmedVersion = 'NB-SUPPLY-CONTACT-1.77.0';
+export const finalConfirmedVersion = 'NB-SUPPLY-CONTACT-1.91.0';
 const finalConfirmedSnapshot = new URL('./depth5-measure-497.json', import.meta.url);
 
 export function summarize497(root) {

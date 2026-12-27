@@ -66,7 +66,7 @@ for (const depth of [96, 100]) {
         return put.call(this, value, key);
       };
       document.addEventListener('click', event => {
-        if (event.target instanceof Element && event.target.closest('[data-command^="NRA_"]')) input = performance.now();
+        if (event.target instanceof Element && event.target.closest('[data-command^="NRA_"], [data-battle-choose-target][data-command^="target:"]')) input = performance.now();
       }, true);
       new MutationObserver(changes => {
         if (changes.some(change => change.attributeName === 'aria-busy' && change.oldValue === null)) start = performance.now();

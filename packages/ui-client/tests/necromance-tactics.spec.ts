@@ -180,7 +180,7 @@ test('first undead can be deployed at the refuge and its next tactic is visible'
   expect(id).toBeTruthy();
   expect(prepared.inventory.wallet).toEqual(refuge.inventory.wallet);
   const layoutFits = () => page.locator('[data-opening-stage]').evaluate(el => el.scrollWidth <= el.clientWidth);
-  await expect(page.getByText('作戦が解禁されました')).toBeVisible();
+  await expect(page.locator('[data-district-fixed] p:visible', { hasText: '作戦が解禁されました' }).first()).toBeVisible();
   await expect(page.locator('[data-route-choice="board-barracks"]')).toBeEnabled();
   await page.getByRole('button', { name: '死霊の作戦を選ぶ' }).click();
   const presets = page.locator('[data-opening-presets]');

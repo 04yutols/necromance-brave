@@ -1,3 +1,4 @@
+import { battleMusic } from './OpeningAudio.js';
 import { necromanceIntentBreakRemaining } from '@necromance/core-runtime';
 import { campaignCommanderRules, hasNecromanceBossBreak, isRegisteredDefinitionEncounterId, resolveNecromanceEncounterDefinition, necromanceSilhouette } from '@necromance/cardinal-engine';
 import type { NecromanceSilhouette } from '@necromance/cardinal-engine';
@@ -218,12 +219,14 @@ export function battlePartyHud(save: NecromanceSave, allies: readonly Participan
         const label = labelOf(actor);
         const down = res.hp === 0 ? (actor.role === 'UNDEAD' ? '離散' : '戦闘不能') : '';
         const hasBleed = Boolean(control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
+        const conditions = control?.statuses.filter(status => status.targetId === actor.id)
+          .map(status => status.kind === 'POISON' ? '毒' : '阻害').join('・');
         const isTargeted = Boolean(control?.enemyIntent && !control.enemyIntent.broken && control.enemyIntent.targetId === actor.id);
         const vitalsAttr = isLeader ? 'data-primary-vitals' : 'data-companion-vitals';
         return `<button type="button" class="nc-party-unit nc-ink-frame${isLeader ? ' is-leader' : ''}${down ? ' is-down' : ''}" data-status-actor="${esc(actor.id)}" data-status-role="${actor.role}" data-battle-inspect-actor="${esc(actor.id)}"${isTargeted ? ' data-enemy-target="true"' : ''}${hasBleed ? ' data-status-bleed="true"' : ''} aria-label="${esc(label)}の状態">
           <span class="nc-party-unit-face">${battleFace(save, actor)}${hasBleed ? `<img class="nc-status-bleed-badge" data-battle-effect="bleed" src="${bleedAsset.url}" alt="" aria-hidden="true" decoding="async">` : ''}</span>
           <span class="nc-party-unit-info" ${vitalsAttr}>
-            <strong>${esc(label)}${down ? ` <em class="nc-unit-down">${down}</em>` : ''}</strong>
+            <strong>${down || conditions ? `<em class="nc-unit-down">${down || conditions}</em> ` : ''}${esc(label)}</strong>
             <span class="nc-party-meter"><b>HP</b><em>${res.hp} / ${maxHp}</em>${resourceBar('HP', res.hp, maxHp, label)}</span>
             ${actor.role !== 'RESCUE' ? `<span class="nc-party-meter"><b>SP</b><em>${res.sp} / ${maxSp}</em>${resourceBar('SP', res.sp, maxSp, label)}</span>` : ''}
           </span>
@@ -254,10 +257,11 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
       const enemyFrenzyStage = actor.role === 'ENEMY' && battle.phase !== 'SETTLED' ? (control?.bossFrenzy?.stage ?? 0) : 0;
       const hasBleedStatus = Boolean(control?.statuses.some(status => status.targetId === actor.id && status.kind === 'POISON'));
       return `<figure class="nb-unit" aria-label="${esc(roleLabels[actor.role] + '　' + name(actor.id))}"
-        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${esc(adopted.key)}"` : ''}
+        data-art-actor="${esc(actor.id)}" data-art-role="${actor.role}" data-shape="${shape}"${adopted ? ` data-adopted-art="${esc(adopted.key)}"${adopted.key.startsWith('job-') ? ' data-job-portrait="true"' : ''}` : ''}
         data-down="${resource.hp === 0}" data-tell="${enemyTell}" data-tell-weakened="${enemyTellWeakened}" data-tell-broken="${enemyTellBroken}" data-enemy-guard="${enemyGuarding}" data-target="${enemyTargetHit}"
         data-active="${actor.id === battle.activeId}" data-directive="${Boolean(control?.pendingDirective && control.pendingDirective.actorId === actor.id)}"${hasBleedStatus ? ' data-status-bleed="true"' : ''}${enemyFrenzyStage > 0 ? ` data-boss-frenzy-stage="${enemyFrenzyStage}"` : ''}>
         <svg class="nb-silhouette" viewBox="0 0 72 68"${stage ? ' preserveAspectRatio="xMidYMax meet"' : ''} aria-hidden="true">
+          ${adopted?.key.startsWith('job-') ? `<defs><filter id="nb-job-keyout" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  18 18 18 0 -0.45"/></filter></defs>` : ''}
           <ellipse cx="35" cy="62" rx="26" ry="4" class="art-shadow"/>
           <ellipse cx="35" cy="62" rx="15" ry="2.2" class="art-shadow-core"/>
           ${shape === 'demon' ? `<g class="art-demon-flame" aria-hidden="true">
@@ -267,7 +271,7 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
           ${actor.role === 'ENEMY' ? `<g class="art-enemy-aura" aria-hidden="true">
             <path class="art-dread-wave" d="M9 58Q5 32 24 16Q35 6 48 12Q64 20 65 58"/>
           </g>` : ''}
-          <g class="art-unit-shape">${adopted ? (actor.role === 'UNDEAD' ? `<g transform="translate(72 0) scale(-1 1)"><image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/></g>` : `<image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/>`) : shapes[shape]}</g>
+          <g class="art-unit-shape">${adopted ? (actor.role === 'UNDEAD' ? `<g transform="translate(72 0) scale(-1 1)"><image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"/></g>` : `<image class="art-adopted-image" href="${adopted.url}" x="2" y="2" width="68" height="62" preserveAspectRatio="xMidYMax meet"${adopted.key.startsWith('job-') ? ' filter="url(#nb-job-keyout)"' : ''}/>`) : shapes[shape]}</g>
           <g class="art-sigil">
             <circle cx="35" cy="39" r="26" class="art-sigil-outer"/>
             <ellipse cx="35" cy="39" rx="25" ry="23"/>
@@ -284,17 +288,23 @@ export function battleArtwork(save: NecromanceSave, name: (id: string) => string
           <span>HP ${resource.hp}</span>
           ${dispersed ? '<strong>離散</strong>' : actor.role === 'UNDEAD' ? `<span>SP ${resource.sp}</span>` : resource.hp === 0 ? '<strong>戦闘不能</strong>' : ''}
         </div>` : ''}
+        ${stage ? `<span class="nc-foot-ring" aria-hidden="true"></span>` : ''}
+        ${stage && (actor.id === battle.activeId || enemyTargetHit) ? `<figcaption class="nc-field-name">${esc(name(actor.id))}<b>${actor.id === battle.activeId ? '行動' : ''}${enemyTargetHit ? ' 対象' : ''}</b></figcaption>` : ''}
         ${stage && enemyTargetHit ? '<span class="nc-target-seep" aria-hidden="true"></span>' : ''}
         ${stage ? `<button type="button" class="nc-arena-target" data-arena-target="${esc(actor.id)}"
           aria-label="${esc(name(actor.id))}を対象に選ぶ" hidden></button>` : ''}
       </figure>`;
   };
   if (!stage) return `<div class="nb-tableau" aria-label="戦場の配置">${order.map(unit).join('')}</div>`;
+  const definitionId = save.story?.encounters[battle.encounterId]?.definitionId;
+  const scene = definitionId && battleMusic(definitionId);
+  const grade = scene === 'battleDepth' ? 'depth' : scene === 'battleRegion' ? 'region'
+    : scene === 'battleArea' || battle.definition.rank === 'ELITE' || battle.storyActor ? 'area' : 'normal';
   const allies = order.filter(actor => actor.role !== 'ENEMY');
   const enemy = order.find(actor => actor.role === 'ENEMY')!;
   return `<div class="nb-tableau" aria-label="戦場の配置">
     <div class="nc-arena-allies" data-party-size="${allies.length}">${allies.map(unit).join('')}</div>
-    <div class="nc-arena-enemy">${abyss ? '<span class="nc-abyss-seep" aria-hidden="true"></span>' : ''}<img class="nc-battle-floor-mark" data-battle-effect="floor-mark" src="${floorMarkAsset.url}" alt="" aria-hidden="true" decoding="async">${unit(enemy)}</div>
+    <div class="nc-arena-enemy" data-enemy-grade="${grade}">${abyss ? '<span class="nc-abyss-seep" aria-hidden="true"></span>' : ''}<img class="nc-battle-floor-mark" data-battle-effect="floor-mark" src="${floorMarkAsset.url}" alt="" aria-hidden="true" decoding="async">${unit(enemy)}</div>
     ${tell}
   </div>`;
 }

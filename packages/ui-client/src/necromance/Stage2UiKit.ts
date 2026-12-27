@@ -1,3 +1,4 @@
+import { growthFrame, type Gauge, type Step } from './ResultGrowthPresentation.js';
 import { adoptedSkillIconImg } from './SkillIconCatalog.js';
 import { resolveAdoptedArtForProtagonist, resolveAdoptedArtForSpecies } from './EnemyArtCatalog.js';
 import { undeadArtworkSvg } from './BattleArtwork.js';
@@ -163,4 +164,44 @@ export function s2UndeadArt(speciesId: string, state: 'deployed' | 'reserve' | '
 
 export function s2LevelText(level: number, cap: number): string {
   return level >= cap ? `Lv.${level} (上限)` : `Lv.${level}`;
+}
+
+function gaugeContent(g: Gauge, step: Step, compact: boolean) {
+  const xp = g.label === 'EXP', prefix = xp ? 'Lv.' : '★', unit = xp ? 'EXP' : 'pt';
+  const {rank, value, need} = step;
+  const progress = need ? value + '/' + need : 'MAX';
+  const remaining = need ? prefix + (rank + 1) + 'まであと' + (need - value) + unit : 'MAX';
+  const title = g.label + ' ' + (compact ? '' : prefix + g.before.rank + ' → ') + prefix + rank;
+  return `<div class="nc-growth-heading"><b>${esc(title)}</b><span>${compact ? progress : '+' + g.gain + unit}</span></div>
+    <div class="nc-s3-xp-track" role="meter" aria-label="${esc(g.label)}" aria-valuemin="0" aria-valuemax="${need || 1}" aria-valuenow="${need ? value : 1}" aria-valuetext="${remaining}">
+      <i style="width:${need ? Math.min(100, value / need * 100) : 100}%"></i>
+    </div>${compact ? '' : `<div class="nc-growth-foot">${progress}${need ? '　' + remaining : ''}${g.discarded ? '　上限で破棄 ' + g.discarded + 'EXP' : ''}</div>`}`;
+}
+
+export function s2GrowthGauge(g: Gauge, compact = false) {
+  return `<div class="nc-growth-meter" ${g.label === 'EXP' ? 'data-result-xp' : 'data-result-mastery'} data-growth="${esc(JSON.stringify(g))}">${gaugeContent(g, g.after, compact)}</div>`;
+}
+
+export function animateGrowth(root: HTMLElement, compact: boolean, reduced: () => boolean) {
+  if (document.hidden || reduced()) return;
+  const meters = Array.from(root.querySelectorAll<HTMLElement>('[data-growth]'), el =>
+    ({el, gauge: JSON.parse(el.dataset.growth!) as Gauge})).filter(({gauge}) => gauge.gain > 0);
+  if (!meters.length) return;
+  const start = performance.now();
+  let frame = 0;
+  function update() {
+    const t = document.hidden || reduced() ? 1 : Math.min(1, (performance.now() - start) / (compact ? 460 : 1000));
+    const active = meters[0].el.isConnected;
+    if (active) for (const {el, gauge} of meters) el.innerHTML = gaugeContent(gauge, growthFrame(gauge, t), compact);
+    if (active && t < 1) frame = requestAnimationFrame(update);
+    else document.removeEventListener('visibilitychange', finish);
+  }
+  function finish() {
+    if (!document.hidden) return;
+    cancelAnimationFrame(frame);
+    for (const {el, gauge} of meters) el.innerHTML = gaugeContent(gauge, gauge.after, compact);
+    document.removeEventListener('visibilitychange', finish);
+  }
+  document.addEventListener('visibilitychange', finish);
+  update();
 }

@@ -2,7 +2,7 @@
 // Pin the input edition so that a re-run never compounds its own correction.
 import { computePartyEffectiveDamagePerAction, extractStandardBossDataset } from './boss-stat-estimator.mjs';
 
-export const sourceVersion = 'NB-SUPPLY-CONTACT-1.74.0';
+export const sourceVersion = 'NB-SUPPLY-CONTACT-1.88.0';
 
 // Rows are area 01..07. Each tuple is [damage budget relative to old HP,
 // extra DEF, attack scale]. Uncensored skill damage uses its 65th percentile.

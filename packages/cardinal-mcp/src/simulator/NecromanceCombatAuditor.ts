@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { NecromanceExecutionRules as R, NECROMANCE_EXECUTION_VERSION, NecromanceRules as F,
   canonicalJson, sha256, SeededPRNG, MASTER_PROVENANCE } from '@necromance/cardinal-engine';
-import { createNecromanceGame, applyNecromanceCommand, decodeNecromanceSave, abilityUnavailable } from '@necromance/core-runtime';
+import { createNecromanceGame, applyNecromanceCommand, decodeNecromanceSave, abilityUnavailable, activeFormActivationWindow, canActivateForm } from '@necromance/core-runtime';
 import type { NecromanceSave, Command, Operation, NewNecromanceGame } from '@necromance/core-runtime';
 
 export const NECROMANCE_AUDIT_CONTRACT = {
@@ -38,6 +38,13 @@ class Driver {
 function chooseInput(d: Driver, configuration: Configuration): Operation {
   const s = d.s, b = s.combat!, ctrl = b.control!, hero = s.identity.protagonistId, enemy = d.enemy(), sp = s.inventory.resourcesByOwner[hero].sp;
   if (b.phase === 'AUTO_PENDING') return { kind: 'ADVANCE' };
+  if (b.phase === 'FORM_WINDOW') {
+    const win = activeFormActivationWindow(s)!;
+    if (configuration.scenario.form && configuration.strategy !== 'NO_HERO' && configuration.strategy !== 'ATTACK_ONLY' && canActivateForm(s, win.windowId) && sp >= 40) {
+      return { kind: 'FORM_ACTIVATE', windowId: win.windowId };
+    }
+    return { kind: 'FORM_PASS', windowId: win.windowId };
+  }
   if (configuration.strategy === 'NO_HERO') return { kind: 'ACT', abilityId: 'NRA_HERO_DEFEND', targetId: hero };
   if (configuration.strategy === 'ATTACK_ONLY') return { kind: 'ACT', abilityId: 'NRA_HERO_ATTACK', targetId: enemy };
   let abilityId = 'NRA_HERO_ATTACK', targetId = enemy;

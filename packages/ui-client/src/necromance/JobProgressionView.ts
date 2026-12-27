@@ -1,5 +1,6 @@
+import { masteryStep } from './ResultGrowthPresentation.js';
 import {
-  canChangeNecromanceJob, jobInheritedBps, jobCurrentBps, jobThresholds, jobNextInherited, jobStars,
+  canChangeNecromanceJob, jobInheritedBps, jobCurrentBps, jobNextInherited, jobStars,
   necromanceJobIds, necromanceJobs, necromanceJobStatLabels, type JobProgression, type NecromanceJobId,
 } from '@necromance/core-runtime';
 import { DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS } from './art/depth4PlaceholderCatalog.js';
@@ -28,9 +29,8 @@ export function jobProgressionView(
   const inherited = Object.entries(jobInheritedBps(jobs)).map(([stat, bps]) =>
     `${necromanceJobStatLabels[stat as keyof typeof necromanceJobStatLabels]} +${bps / 100}%`).join(' ／ ');
   const next = jobNextInherited(jobs, jobs.current);
-  const stars = jobStars(jobs, jobs.current);
-  const target = jobThresholds[current.tier][stars];
-  const currentText = `熟練 ★${stars} ・ ${jobs.points[jobs.current] ?? 0}${target ? ' / ' + target : ''} pt`;
+  const {rank, value, need} = masteryStep(jobs);
+  const currentText = `熟練 ★${rank} ・ ${need ? value + ' / ' + need + ' pt' : 'MAX'}`;
   const bonusText = (id: typeof jobs.current) => Object.entries(jobCurrentBps({ ...jobs, current: id }))
     .map(([stat, bps]) => `${necromanceJobStatLabels[stat as keyof typeof necromanceJobStatLabels]} +${bps / 100}%`).join('　');
   const tier3ArtMeta = DEPTH4_TIER3_PORTRAIT_PLACEHOLDERS[jobs.current];

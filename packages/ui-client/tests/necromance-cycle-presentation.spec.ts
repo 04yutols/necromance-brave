@@ -50,8 +50,8 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   await page.locator('.nc-battle-actions [data-battle-panel="skills"]').click();
   await expect(page.locator('[data-skill-sheet-list]')).toBeVisible();
   await expect(page.locator('[data-battle-select-skill="NRA_BIND"] img[data-skill-icon="NRA_BIND"]')).toHaveJSProperty('naturalWidth', 128);
-  await page.locator('[data-battle-select-skill="NRA_BIND"]').click();
-  await expect(page.locator('[data-skill-detail-box="NRA_BIND"]')).toBeVisible();
+  await expect(page.locator('[data-battle-direct-skill="NRA_BIND"]')).toBeEnabled();
+  await page.locator('[data-battle-close]').click();
   expect(await stored(page)).toBe(before);
   const accessibility=await visibleLayout(page);expect(accessibility.controlsReachable).toBeGreaterThan(5);await page.reload();expect(await stored(page)).toBe(before);expect(errors).toEqual([]);
   await proof(page,info,'VISIBLE_NEW_SAVE_SCENE_LAYOUT_AND_EXISTING_PIXEL_MATERIALS_NOT_HUMAN_REVIEW',{width,height,header,geometry,accessibility,errors});

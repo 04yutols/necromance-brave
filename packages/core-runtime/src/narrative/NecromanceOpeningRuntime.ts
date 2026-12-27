@@ -334,7 +334,7 @@ export function openingEncounterCombatRules(s: NecromanceSave, definitionId: str
       const tuning = entry.edition.firstEncounter;
       if (!tuning) continue;
       const { hpBps, attackBps, ...gauge } = tuning;
-      return { ...baseline, hpBps, attackBps, bossBreak: { ...openingBalanceBossBreakDefinition.bossBreak, ...gauge } };
+      return { ...baseline, hpBps, attackBps, bossBreak: { ...openingBalanceBossBreakDefinition.bossBreak, ...gauge, firstEncounterSpecial: true } };
     }
   }
   const scale = definitionId && (adopted ? openingBalanceDefinition.encounters[definitionId] : diff?.encounterScales?.[definitionId]);

@@ -6,6 +6,7 @@ import type { CommandResult, NecromanceSave } from '@necromance/core-runtime';
 import { HeroSwordPlayback, mapProtagonistSkill } from './HeroSwordPlayback.js';
 import { battleHitEffectUrls } from './art/battleHitEffectData.js';
 import { adoptedBattleEffectByKey } from './BattleEnvCatalog.js';
+import { FinalVfx, finalBattleEffects, finalBattleTimings } from './FinalVfx.js';
 
 function committedBattleCues(before: NecromanceSave, after: NecromanceSave, result: CommandResult) {
   if (result.revision !== after.revision || result.revision <= before.revision) return [];
@@ -55,6 +56,9 @@ export function describeBattleCue(
   }
   if (cue.kind === 'guard' && cue.detail === 'ENEMY_GUARD') return `${source || '敵'}が身を守った`;
   if (cue.kind === 'skip') return cue.detail === 'BOSS_BROKEN' ? `${source}は大技を止められ、体勢を立て直している` : source + '　行動不能';
+  if (cue.kind === 'guard' && typeof cue.healed === 'number' && cue.healed > 0) {
+    return `${skillName || source}　HP +${cue.healed} 回復・護りを展開${target && target !== source ? ' → ' + target : ''}`;
+  }
   const skill = skillName || source;
   return skill + '　' + cueLabels[cue.kind] + (target && target !== source ? ' → ' + target : '');
 }
@@ -159,6 +163,10 @@ function shouldShowBleedSlash(cue: NecromanceCue): boolean {
     case 'NRA_PURSUIT':
     case 'NRA_HERO_BREAK':
     case 'NRA_DEMON_STRIKE':
+    case 'NRA_DEMON_JOB_RIFT_GREATSWORD':
+    case 'NRA_DEMON_JOB_DEMON_BLADE':
+    case 'NRA_DEMON_JOB_RIFT_CLEAVE':
+    case 'NRA_DEMON_JOB_OATH_TWIN_STRIKE':
       return true;
     default:
       return false;
@@ -171,6 +179,9 @@ export class BattlePlayback {
   get sound() { return gameAudio.settings.se > 0; }
   haptics = false;
   private readonly sword = new HeroSwordPlayback();
+  private readonly finalVfx = new FinalVfx();
+  get cinematicLocked() { return this.finalVfx.locked; }
+  get willPlayMajor() { return this.showMotion && !document.hidden && finalBattleEffects(this.cues).length > 0; }
   private mitigation?: { eventId: string; amount: number; capped: boolean };
   private preloadedHitEffects?: HTMLImageElement[];
   private hitEffectUntil = 0;
@@ -220,7 +231,9 @@ export class BattlePlayback {
   }
 
   private get cue() {
-    return this.cues.find(item => item.kind === 'form') ??
+    return this.cues.find(item => item.kind === 'form' && item.detail === 'ACTIVE') ??
+      this.cues.find(item => item.kind === 'interrupt' && item.detail === 'BOSS_INTENT_BROKEN') ??
+      this.cues.find(item => item.kind === 'form') ??
       this.cues.find(item => Object.hasOwn(tones, item.kind) && item.kind !== 'contribution') ??
       this.cues.find(item => item.kind === 'contribution');
   }
@@ -237,7 +250,7 @@ export class BattlePlayback {
     this.sword.attach(root, save);
   }
 
-  stopSword() { this.sword.stop(); }
+  stopSword() { this.sword.stop(); this.finalVfx.clear(); }
 
   canPlaySword(save: NecromanceSave) {
     const cue = this.cue;
@@ -245,13 +258,13 @@ export class BattlePlayback {
   }
 
   canPresentHit(save: NecromanceSave) {
-    return this.canPlaySword(save) || (this.showMotion && !document.hidden &&
+    return this.willPlayMajor || this.canPlaySword(save) || (this.showMotion && !document.hidden &&
       this.cue?.kind === 'hit' && this.cue.abilityId !== 'HEX' &&
       hasNecromanceBattleRedesignStage1(save.rules.rulesetVersion));
   }
 
   set(key: string, value: boolean) {
-    if (key === 'motion') this.motion = value;
+    if (key === 'motion') { this.motion = value; if (!value) this.finalVfx.clear(); }
     if (key === 'haptics') this.haptics = value;
     if (key === 'sound') gameAudio.update({ se: value ? gameAudio.settings.se || 100 : 0 });
   }
@@ -259,6 +272,32 @@ export class BattlePlayback {
   play(root: HTMLElement, save?: NecromanceSave, complete?: () => void) {
     const cue = this.cue;
     if (!cue) { complete?.(); return; }
+    const effects = finalBattleEffects(this.cues);
+    if (this.willPlayMajor) {
+      // Committed major cues take precedence over the ordinary one-hit presentation.
+      // Both can be emitted by one command; neither is lost to the first-hit selection.
+      this.hitEffectUntil = performance.now() + effects.reduce((ms, kind) => ms + finalBattleTimings[kind].unlock, 0);
+      const run = (index: number) => {
+        if (index >= effects.length || document.hidden || !this.showMotion) {
+          this.hitEffectUntil = 0;
+          complete?.();
+          return;
+        }
+        const kind = effects[index];
+        const event = this.cues.find(c => kind === 'break'
+          ? c.kind === 'interrupt' && c.detail === 'BOSS_INTENT_BROKEN'
+          : c.kind === 'form' && c.detail === 'ACTIVE');
+        const began = this.finalVfx.battle(root, kind, () => {
+          if (event) this.vibrate(event);
+        }, () => run(index + 1));
+        if (!began) {
+          if (event) this.feedback(event, save);
+          run(index + 1);
+        }
+      };
+      run(0);
+      return;
+    }
     const tableau = root.querySelector('.nb-tableau');
     const unitFor = (id: string | null) => id ? tableau?.querySelector<HTMLElement>(`[data-art-actor="${CSS.escape(id)}"]`) ?? null : null;
     const actor = unitFor(cue.actorId), target = unitFor(cue.targetId);
@@ -321,7 +360,12 @@ export class BattlePlayback {
           target.classList.remove('nb-hit-shake', 'nb-hit-flash');
         }, 340);
       } else if (cue.kind === 'guard') {
-        spawnPopup(target ?? actor, cue, '防護', 'nb-pop-guard');
+        const label = typeof cue.healed === 'number' && cue.healed > 0 ? `+${cue.healed} 護り` : '防護';
+        spawnPopup(target ?? actor, cue, label, 'nb-pop-guard');
+      } else if (cue.kind === 'support' && (cue.abilityId === 'NRA_DEMON_JOB_NETHER_DECREE' || cue.abilityId === 'NRA_DEMON_JOB_UNDEAD_COMMAND')) {
+        spawnPopup(target ?? actor, cue, cue.abilityId === 'NRA_DEMON_JOB_UNDEAD_COMMAND' ? '死霊軍令' : '冥軍の号令', 'nb-pop-form');
+      } else if (cue.kind === 'bind' && (cue.abilityId === 'NRA_DEMON_JOB_ECLIPSE_WEDGE' || cue.abilityId === 'NRA_DEMON_JOB_CHRONO_CHAINS')) {
+        spawnPopup(target ?? actor, cue, cue.abilityId === 'NRA_DEMON_JOB_CHRONO_CHAINS' ? '時縛遅延' : '時蝕遅延', 'nb-pop-interrupt');
       } else if (cue.kind === 'interrupt') {
         spawnPopup(target ?? actor, cue, cue.detail === 'BOSS_INTENT_BROKEN' ? 'ブレイク' : '妨害', 'nb-pop-interrupt');
       } else if (cue.kind === 'status') {
@@ -351,6 +395,10 @@ export class BattlePlayback {
 
   private feedback(cue: NecromanceCue, save?: NecromanceSave) {
     gameAudio.playCue(cue, save);
+    this.vibrate(cue);
+  }
+
+  private vibrate(cue: NecromanceCue) {
     const pattern = vibrations[cue.kind as keyof typeof vibrations];
     if (this.haptics && pattern && typeof navigator.vibrate === 'function') {
       try { navigator.vibrate([...pattern]); } catch { /* Device support varies. */ }

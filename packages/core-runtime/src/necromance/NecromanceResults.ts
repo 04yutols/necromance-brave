@@ -12,7 +12,8 @@ import {
   openingBoardRequests,
 } from '@necromance/cardinal-engine';
 import type {NecromanceEquipmentItem} from '@necromance/cardinal-engine';
-import {checkpointOrigin,applyNecromanceCommand,actorStats,necromanceDeploymentLimit} from './NecromanceRuntime.js';
+import type {JobProgression,NecromanceJobId} from "./NecromanceJobProgression.js";
+import {necromanceEffectiveLevelCap,checkpointOrigin,applyNecromanceCommand,actorStats,necromanceDeploymentLimit} from './NecromanceRuntime.js';
 import type {NecromanceSave,Command,GrowthReceipt,Opportunity,Resource} from './NecromanceState.js';
 import {projectNecromanceWorld} from '../world/NecromanceWorldRuntime.js';
 import {projectNecromanceCampaign} from '../narrative/NecromanceCampaignRuntime.js';
@@ -21,7 +22,7 @@ import {getActiveDefinitionRegionArea,getNecromanceBellTowerRuinsStatus,getNecro
 export interface NecromanceBattleResult {
   id:string; encounterId:string; outcome:'VICTORY'|'DEFEAT'|'RETREAT'; col:number; xp:number;
   grants:GrowthReceipt[]; spSpent:number; actions:number; count:number;
-  mastery?: { points: number; stars: number };
+  mastery?: { points: number; stars: number; jobId?: NecromanceJobId; before?: number; after?: number; first?: boolean; group?: string };
   body:Opportunity|null;
   drops:{item:NecromanceEquipmentItem; autoDismantled:boolean; colGained:number; remnantsGained:number}[];
 }
@@ -33,7 +34,17 @@ export interface NecromanceJourneyInventory {
   remnants:{before:number;after:number};
   medicine:{before:number;after:number};
 }
+// Optional for checkpoints folded before growth history was available.
+function growthSnapshot(save: NecromanceSave) {
+  const {hero, jobs} = save.progression;
+  return {
+    level: hero.level, xp: hero.xp, cap: necromanceEffectiveLevelCap(save),
+    ...(jobs ? {jobs: {current: jobs.current, gate: jobs.gate, points: {...jobs.points}} as Pick<JobProgression, 'current'|'gate'|'points'>} : {}),
+  };
+}
 export interface NecromanceJourneyResult {
+  additionalGrowth?: {afterBattles: number; grants: GrowthReceipt[]}[];
+  growth?: { before: ReturnType<typeof growthSnapshot>; after: ReturnType<typeof growthSnapshot> };
   /** The departure's existing command ID identifies this derived view, not a new reward. */
   id:string; startRevision:number; endRevision:number; status:'IN_PROGRESS'|'RETURNED'|'DEFEAT';
   from:string; location:string; highestDepth:number; startTick:number|null; endTick:number|null;
@@ -143,6 +154,7 @@ export class NecromanceResultsProjector {
     if(departing&&journey?.status!=='IN_PROGRESS'){
       const area=areaInfo(after);
       journey={id:command.commandId,startRevision:before.revision,endRevision:after.revision,status:'IN_PROGRESS',
+        growth:{before:growthSnapshot(before),after:growthSnapshot(after)},
         from:location(before),location:location(after),highestDepth:after.expedition.depth,
         startTick:before.world?.tick??null,endTick:after.world?.tick??null,
         areaId:area.id,areaLabel:area.label,
@@ -157,12 +169,15 @@ export class NecromanceResultsProjector {
       this.startingResources=structuredClone(before.inventory.resourcesByOwner);this.data.journeys.push(journey);
     }
     const settled=events.find(e=>e.kind==='COMBAT_SETTLED');
+    const growthEvents = events.filter(e => e.kind === 'GROWTH_GRANTED');
     let battle:NecromanceBattleResult|undefined;
     if(settled&&after.combat?.phase==='SETTLED'&&after.combat.outcome){
-      const growth=events.find(e=>e.kind==='GROWTH_GRANTED');
+      const growth=growthEvents[0];
       const reward=growth&&after.progression.rewards[String(growth.payload.rewardId)];
       const mastery = events.find(e => e.kind === 'JOB_MASTERY_EARNED')?.payload;
-      battle={...(mastery ? { mastery: { points: Number(mastery.points), stars: Number(mastery.stars) } } : {}),
+      battle={...(mastery ? { mastery: { points: Number(mastery.points), stars: Number(mastery.stars),
+        jobId: mastery.jobId as NecromanceJobId, first: mastery.first as boolean, group: mastery.group as string,
+        before: mastery.before as number, after: mastery.after as number } } : {}),
         id:settled.eventId,encounterId:after.combat.encounterId,outcome:after.combat.outcome,
         col:after.combat.outcome==='VICTORY'?after.inventory.wallet.col-before.inventory.wallet.col:0,
         xp:reward?after.combat.definition.xp:0,grants:reward?structuredClone(reward.grants):[],
@@ -173,12 +188,20 @@ export class NecromanceResultsProjector {
       this.data.lastBattle=battle;
     }
     if(journey?.status!=='IN_PROGRESS')return;
+    if(journey.growth) journey.growth.after=growthSnapshot(after);
     if(battle){
       journey.battles.push(battle);
       const encounterDefId = after.story?.encounters[battle.encounterId]?.definitionId;
       const isCanonicalBoss = Boolean(after.combat?.storyActor) ||
         (encounterDefId !== undefined && (CANONICAL_BOSS_ENCOUNTER_IDS.has(encounterDefId) || isRegisteredDefinitionBossEncounterId(encounterDefId)));
       if(battle.outcome==='VICTORY'&&isCanonicalBoss)journey.bossDefeated=true;
+    }
+    // Request completion can grant a second receipt on the same victory, or grant outside combat.
+    for (const event of growthEvents.slice(battle ? 1 : 0)) {
+      const reward = after.progression.rewards[String(event.payload.rewardId)];
+      if (reward) (journey.additionalGrowth ??= []).push({
+        afterBattles: journey.battles.length, grants: structuredClone(reward.grants),
+      });
     }
     let boardRemnants = 0, boardCol = 0;
     for (const event of events) {

@@ -124,8 +124,8 @@ function seedEndOfDepth3Save(rulesetVersion: string): NecromanceSave {
   return save;
 }
 
-test('Depth 4 editions retain Lv99, NRE_DEPTH_4, 8 skills, and pressure labels', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.78.0');
+test('Depth 4 editions promote latest to 1.68.0 and expose Lv99, NRE_DEPTH_4, 8 skills, and pressure labels', () => {
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.83.0');
   assert.equal(isDefinitionAreaEnabledForVersion('ASH_PILGRIM_ROAD_AREA_01', NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(isDefinitionAreaEnabledForVersion('ASH_PILGRIM_ROAD_AREA_01', DEPTH4_STAGED_VERSION), true);
   assert.equal(isDefinitionAreaEnabledForVersion('NAMELESS_GRAVE_HILL_AREA_07', DEPTH4_STAGED_VERSION), true);
@@ -225,7 +225,7 @@ function clearFirstArea(save: NecromanceSave, regionId: string, areaId: string) 
 }
 
 test('Depth 5 opens with tier 3 on return, supports a city sortie and re-entry', () => {
-  let save = seedEndOfDepth3Save(NECROMANCE_LATEST_EXECUTION_VERSION);
+  let save = seedEndOfDepth3Save('NB-SUPPLY-CONTACT-1.92.0');
   grantRegionClear(save, 'NR_DEMON_ALTAR', '魔神の祭壇');
   recordVictoryEncounter(save, 'd3_successor', 'ENC_DA_DEPTH_3_SUCCESSOR');
   for (const slot of getRegisteredDepth(4)!.map.slots) {
@@ -389,8 +389,8 @@ test('Depth 4 ORDER skills advance undead CTB and recover SP, while Tier 3 jobs 
 });
 
 test('Depth 5 growth, pressure, equipment and isolated gatekeeper overrides', () => {
-  const version = NECROMANCE_LATEST_EXECUTION_VERSION;
-  const previous = 'NB-SUPPLY-CONTACT-1.69.0';
+  const version = 'NB-SUPPLY-CONTACT-1.92.0';
+  const previous = 'NB-SUPPLY-CONTACT-1.83.0';
   const depth = getRegisteredDepth(5)!;
   assert.equal(getEditionLevelCap(version), 120);
   assert.equal(getEditionLevelCap(previous), 99);
