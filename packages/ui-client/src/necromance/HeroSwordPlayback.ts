@@ -276,6 +276,25 @@ export class HeroSwordPlayback {
       }
     };
 
+    // The dedicated form sprite replaces the pose bitmap. Reuse the exact
+    // equipment/skill geometry, otherwise building a second director and
+    // rasterizing every attack pose can block the entire awakening on mobile.
+    if (isDemon && !this.motionCache.has(key)) {
+      const normal = this.motionCache.get(motionKey(save, 'FIRE_SWEEP', false));
+      const actor = save.combat?.participants.find(unit => unit.role === 'PROTAGONIST');
+      const art = actor && resolveAdoptedArtForBattleActor(save, actor);
+      if (normal && art?.key.startsWith('job-') && art.key.endsWith('-form')) {
+        this.requested = key;
+        this.motion = undefined;
+        void this.loadAdoptedArtCanvas(art).then(image => {
+          if (!image || this.tableau !== tableau || !tableau.isConnected || this.requested !== key) return;
+          this.motionCache.set(key, { ...normal, key, isDemon: true });
+          if (this.raf === undefined) mount();
+        });
+        return;
+      }
+    }
+
     if (this.motionCache.has(key)) {
       this.motion = this.motionCache.get(key);
       mount();

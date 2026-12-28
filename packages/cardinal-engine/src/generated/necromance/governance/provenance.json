@@ -785,8 +785,8 @@
     "packages/ui-client/src/necromance/DisplayStudy.ts": "92e255db1ff9214ecb079412de1ff4a47d9502a9ed79f5fc2bb03c5c84453d49",
     "packages/ui-client/src/necromance/EnemyArtCatalog.ts": "86c1a5e74d206d01c4afadbfe8d4175119e6caeb77bb72d0900a03ae034f0048",
     "packages/ui-client/src/necromance/EquipmentIconCatalog.ts": "158cffc218c26eeaaf24fd17cc036b0eb9ae71936f3d276fff5b6b72fe5bdfde",
-    "packages/ui-client/src/necromance/FinalVfx.ts": "efbdb899aac90208969d62c6aa795513a8f1ea0936ab23c33d1f96c5b350182d",
-    "packages/ui-client/src/necromance/HeroSwordPlayback.ts": "102c32666d3a7761c03390a3195ef7aee7a92bd47c4cae997623f2c46be3aeab",
+    "packages/ui-client/src/necromance/FinalVfx.ts": "88f2b961f2e6bb501ee873f2f9b0aeb76893cd34c01114829d5d1250caaa8966",
+    "packages/ui-client/src/necromance/HeroSwordPlayback.ts": "e113feb501e33b5ed8031849ad0af01716800cdbce56ec2e3b34688c2fb27f4d",
     "packages/ui-client/src/necromance/JobPilotApp.ts": "413f90e7c8dc67969a7d9f6cb13c6ecd1e8c65310239971d4625dbabd3026052",
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
     "packages/ui-client/src/necromance/JobProgressionView.ts": "aa05d219355b97fc386a201f78d9a680977f990ebb8da85632e6b4b9c65eb1c9",
@@ -858,7 +858,7 @@
     "packages/ui-client/src/necromance/components/index.ts": "0b23d9a440108ccb8599eb38fd74552cc230a420ec4ad8d21938042625b2539a",
     "packages/ui-client/src/necromance/cycle-presentation.css": "e88a8fefcde525632bcad9c48b24b4611dde3e0593509024083d52444c1bcca6",
     "packages/ui-client/src/necromance/display.css": "cf519dde8a7611b504a53357953621bb2c5324beeab9cb1d3f7aad0ff34b75bd",
-    "packages/ui-client/src/necromance/final-vfx.css": "0588922a212b6e4854059dfaec8b9cfeb2200e34aee74ad28d9cacf0b10e2b53",
+    "packages/ui-client/src/necromance/final-vfx.css": "83615b9c6ccc545fdd9773787ed1ab8b22533fdb5277bf2f7a620fac68ab38d3",
     "packages/ui-client/src/necromance/opening-district-board.css": "16431497982740c76d87a7af777533fd233c42f6b6f25333e2619d0daad27d18",
     "packages/ui-client/src/necromance/opening-terrain-map.css": "d08374ce2e79bac2d22c3502ff3de0149e620f3f598f2715441f414bde7d5c85",
     "packages/ui-client/src/necromance/opening.css": "e8028e34834ea18e7a5e7fb6da4599b2880d9082549c27078ba299e00858d9ec",
@@ -1033,6 +1033,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "29b051db8bf3387ccfba8b53147e885612d1a7aadb658cd1d14d25956ec9a2c7",
-  "buildInputDigest": "92e24699191de8a8439bec1937f24bc2472b6d78db4ccbace76e3cf9f38cce03",
-  "digest": "f6cd9b3211836ecb9266b6b7848f65cd70dad8d5c30e03c8d3acd240372642e1"
+  "buildInputDigest": "72b92f7350174bc2c8205fba5f4080fd35295442c6247f4e672a1e85e324a8ab",
+  "digest": "de952b0a58f3b00ca947b7d8529c2ed4fb187ed7d98aa5ae3416dc42023db404"
 }

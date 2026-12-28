@@ -15,23 +15,37 @@
 .nc-vfx-ring { left:16%; top:28%; width:68%; aspect-ratio:1; z-index:10; border:3px solid #ffe2aa; border-radius:50%; box-shadow:0 0 16px #edc477, inset 0 0 8px #edc477; }
 .nc-vfx-title { left:0; right:0; top:39%; text-align:center; z-index:18; font-weight:1000; font-size:clamp(34px,11vw,56px); color:#fff1bf; text-shadow:0 3px 0 #513921,0 0 16px #eeb45b; letter-spacing:.09em; }
 .nc-vfx-title small { display:block; font-size:14px; letter-spacing:.08em; }
-.nc-vfx-dark { inset:0; z-index:1; background:radial-gradient(ellipse at 50% 48%,#150a20,#040106 52%,#010103 88%); }
-.nc-vfx-heart { left:24%; top:28%; width:52%; height:39%; z-index:4; filter:drop-shadow(0 0 9px #7a329e); transform-origin:50% 50%; }
-.nc-vfx-heart .heart-rim-fire,.nc-vfx-heart .heart-rim-line { transform-box:fill-box; transform-origin:center; }
-.nc-vfx-vortex,.nc-vfx-warp { inset:8% 0; z-index:6; transform-origin:50% 50%; }
-.nc-vfx-demon-caption { left:4%; right:4%; top:20%; z-index:13; color:#eed1ff; text-shadow:0 0 8px #7c3ea5; font-size:16px; text-align:center; letter-spacing:.13em; font-weight:bold; }
-.nc-vfx-demon-caption.nc-vfx-caption-dark { color:#260d37; text-shadow:none; }
-.nc-vfx-glow { left:22%; top:28%; width:56%; aspect-ratio:1; z-index:7; border-radius:50%; background:radial-gradient(#b06eea61,#3a145e31 38%,transparent 73%); }
-.nc-vfx-white { inset:0; z-index:9; background:#fffdf9; }
-.nc-vfx-seed { left:calc(50% - 13px); top:calc(50% - 13px); width:26px; height:26px; border-radius:50%; background:#07000c; border:2px solid #511480; z-index:11; box-shadow:0 0 14px #7739a8; }
-.nc-vfx-warp { z-index:10; }
-.nc-vfx-dark-release { inset:0; z-index:8; filter:drop-shadow(0 0 12px #7231aa); transform-origin:center; }
-.nc-vfx-ring-dark { border-color:#8d43cc; box-shadow:0 0 18px #4d1786; }
-[data-final-vfx="demon"] .nc-vfx-title { color:#efcffd; text-shadow:0 3px 0 #291038,0 0 18px #a15de7; }
-#nb-opening .nt-stage[data-form="ACTIVE"] .nb-unit[data-art-role="PROTAGONIST"]::before {
-  content:''; position:absolute; inset:4% 4% 0; pointer-events:none; background:radial-gradient(ellipse at 50% 83%,#090111bd 6%,#3b0f609c 33%,transparent 66%);
-  filter:blur(4px); z-index:-1; animation:nc-final-aura-pulse 1.8s ease-in-out infinite alternate;
+.nc-vfx-dark { inset:0; z-index:1; background:radial-gradient(ellipse at 50% 46%,#220833,#08030e 49%,#010103 88%); }
+.nc-vfx-heart { left:50%; top:46%; width:min(52%,30vh); aspect-ratio:8/9; translate:-49% -49.5%; z-index:4; }
+.nc-vfx-heart .vein-live { animation:nc-soul-current 772ms linear both; }
+@keyframes nc-soul-current { 0%,53% {opacity:.18} 66%,100% {opacity:1} }
+[data-final-vfx="demon"] canvas { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
+[data-final-vfx="demon"] .nc-vfx-title {
+  top:21%; color:#fff3da; font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  letter-spacing:.2em; text-indent:.2em; text-shadow:0 2px 2px #08000f,0 0 8px #190522,0 0 21px #bb72ff;
 }
+[data-final-vfx="demon"] .nc-vfx-title small { margin-top:4px; color:#f1d8ff; letter-spacing:.24em; }
+/* Keep the live battle readable. The mantle follows the actor, including
+ * when the formation changes, instead of burning at the arena centre. */
+#nb-opening .nt-stage[data-form="ACTIVE"] .nb-tableau::before {
+  background:radial-gradient(ellipse at 50% 45%,transparent 38%,#250444 100%);
+  mix-blend-mode:normal; opacity:.64;
+}
+#nb-opening .nt-stage[data-form="ACTIVE"] .nb-tableau::after { opacity:.16; }
+#nb-opening .nt-stage[data-form="ACTIVE"] .nb-unit[data-art-role="PROTAGONIST"]::before {
+  content:''; position:absolute; inset:auto -3% 0; aspect-ratio:1 / 1.15; max-height:104%; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse at 50% 84%,#090111 18%,#370854 47%,#a552f0 66%,#270448 83%);
+  clip-path:polygon(8% 78%,0 44%,20% 60%,13% 18%,32% 49%,43% 8%,56% 40%,78% 0,73% 54%,94% 24%,85% 69%,100% 55%,83% 86%,52% 97%,21% 92%);
+  transform-origin:50% 90%;
+}
+#nb-opening .nt-stage[data-form="ACTIVE"][data-motion-enabled="true"] .nb-unit[data-art-role="PROTAGONIST"]::before {
+  animation:nc-demon-mantle 1.15s ease-in-out infinite alternate;
+}
+@keyframes nc-demon-mantle {
+  from { opacity:.68; transform:scale(.86,.83) skewX(-3deg); }
+  to { opacity:.98; transform:scale(.95,1.05) skewX(4deg); }
+}
+
 #nb-opening .nt-stage[data-form="ACTIVE"] .nb-unit[data-art-role="PROTAGONIST"] { isolation:isolate; filter:drop-shadow(0 0 6px #6820a0) drop-shadow(0 0 2px #1d052b); }
 @keyframes nc-final-aura-pulse { from{opacity:.68;transform:scale(.96)} to{opacity:.98;transform:scale(1.09)} }
 #nb-opening .nc-vfx-loot-scene { background:radial-gradient(ellipse at 50% 44%,var(--nc-r-bg),#020205 70%); --loot-tone:var(--nc-r-text); --loot-edge:var(--nc-r-border); }
