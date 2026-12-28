@@ -363,7 +363,7 @@
     "packages/cardinal-engine/src/execution/regions/demon-altar/quests/q66-da05-sidepath-1.json": "2c7f04d76bedc6d9f47618747796d9c251170a90fdf9c9f252e50797fda1445a",
     "packages/cardinal-engine/src/execution/regions/demon-altar/quests/q67-da06-elite-hunt-1.json": "1fe33b3a6961a62af7a9df013e67cdf41525acd7d4008eeaf9c5b12872aa1bc9",
     "packages/cardinal-engine/src/execution/regions/demon-altar/region.json": "3d19a458db1633c1ad9634531f4b6a3e11dbf96f50c9844f7812b63ff378404a",
-    "packages/cardinal-engine/src/execution/regions/editions.json": "390d899883df7014737631c83af4fae20820c42ae7709748ff68f9d99041e1ca",
+    "packages/cardinal-engine/src/execution/regions/editions.json": "3f5fb89daff8ad57359708024e047445b7008a66b73643919c06b85bd1ab85f5",
     "packages/cardinal-engine/src/execution/regions/editions.ts": "413efd01c6159f7e73d2f90d44162bd0a57f804d04707f6c926c40a89abd389f",
     "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/01.json": "8eb1d51c4976c569439b3b7368ca939d6a8da275a92ad98286400e72bbf90bd5",
     "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/02.json": "cb347ab450f9abd0dc08875811d440095bf2cc6ad025b4e2461ad8caa4511be4",
@@ -1032,7 +1032,7 @@
     }
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
-  "productionSourceDigest": "29b051db8bf3387ccfba8b53147e885612d1a7aadb658cd1d14d25956ec9a2c7",
+  "productionSourceDigest": "83a57fe3250f0b25e7cb2832544b04fa025850cba6f23cd80dc983f9ccf09a70",
   "buildInputDigest": "6dbe8a1d3c6bd3b933bcc19aec538b694eec88a37246f1c91f2be2dffa3d1382",
-  "digest": "463e525fcbaa36487bc3740bce04517e61413098af92e1483d9650597e864a9a"
+  "digest": "fd5e468feaf12fec36773e4f9e6682b4e8c28e74e2cdaca65477b1611485be43"
 }

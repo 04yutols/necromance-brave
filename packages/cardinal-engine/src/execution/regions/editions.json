@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.92.0",
+  "latest": "NB-SUPPLY-CONTACT-1.93.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -4005,6 +4005,84 @@
         },
         "ENC_WAILING_BASIN_AREA_07_BOSS": {
           "bossHpBps": 67173
+        }
+      }
+    },
+    {
+      "regionId": "NR_WAILING_BASIN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.60.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.93.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.97.0",
+        "equipment": "NB-EQUIPMENT-1.86.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.92.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.96.0",
+        "equipment": "NB-EQUIPMENT-1.85.0"
+      },
+      "bossBalance": {
+        "ENC_WB_DEPTH_5_GATEKEEPER": {
+          "bossHpBps": 60000,
+          "bossAttackBps": 135000
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_WB_DEPTH_5_GATEKEEPER": 3200
+        },
+        "bossFrenzy": {
+          "ENC_WB_DEPTH_5_GATEKEEPER": {
+            "triggerHeroTurns": 40,
+            "stages": [
+              {
+                "directAttackPowerBonusBps": 5000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 8,
+                "enemyWaitScaleBps": 5000,
+                "tickDamageBps": 100,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 10000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 12,
+                "enemyWaitScaleBps": 3333,
+                "tickDamageBps": 200,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 15000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 16,
+                "enemyWaitScaleBps": 2500,
+                "tickDamageBps": 400,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              }
+            ]
+          }
         }
       }
     }
