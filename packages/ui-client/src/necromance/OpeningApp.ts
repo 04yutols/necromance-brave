@@ -2688,7 +2688,9 @@ root.addEventListener('click', event => {
     return;
   }
   if (tab === 'prep' && target.dataset.skillPickCandidate !== undefined) {
-    const slotKey = values.slot && /^slot[1-4]$/.test(values.slot) ? values.slot : 'slot1';
+    const slotKey = target.closest<HTMLElement>('[data-skill-target-slot]')?.dataset.skillTargetSlot;
+    if (!slotKey || !/^slot[1-4]$/.test(slotKey)) return;
+    values.slot = slotKey;
     values['loadout-' + slotKey] = target.dataset.skillPickCandidate;
     render(true);
     return;

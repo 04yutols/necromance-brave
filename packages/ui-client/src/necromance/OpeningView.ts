@@ -818,7 +818,11 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     };
 
     const slotOptions: Option[] = Array.from({ length: slotLimit }, (_, index) => ['slot' + (index + 1), '枠 ' + (index + 1)] as const);
-    const slot = selected(slotOptions, values.slot);
+    // 初回二択は空き枠に追加する。通常一覧では明示された差し替え先を使う。
+    const firstChoiceSlot = heroLevel === 2 && emptySlots > 0
+      && ['NRA_HERO_BREAK', 'NRA_DOMINION'].every(id => equippableLearned.includes(id) && !equipped.includes(id))
+      ? slotOptions[equipped.length][0] : undefined;
+    const slot = selected(slotOptions, values.slot ?? firstChoiceSlot);
     const slotIndex = Math.max(0, Number(slot.replace('slot', '')) - 1);
     const slotNum = slotIndex + 1;
     const current = equipped[slotIndex] ?? '';
@@ -1010,24 +1014,23 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
       ${emptySlots > 0 ? `<p class="nc-skill-empty-notice" data-empty-slots="${emptySlots}">空き枠が ${emptySlots} つあります。</p>` : ''}
       <div class="nc-s2-skill-slots" role="group" aria-label="現在の装着枠">${renderSlotCards(true)}</div>
       ${alwaysSkillsHtml}
-      ${heroLevel === 2 && emptySlots > 0 && equippableLearned.includes('NRA_HERO_BREAK') && equippableLearned.includes('NRA_DOMINION')
-        && !equipped.includes('NRA_HERO_BREAK') && !equipped.includes('NRA_DOMINION') ? `<section class="nc-s2-card nc-skill-first-choice" data-skill-first-choice aria-label="最初の技の選択">
+      ${firstChoiceSlot ? `<section class="nc-s2-card nc-skill-first-choice" data-skill-first-choice data-skill-target-slot="${firstChoiceSlot}" aria-label="最初の技の選択">
         <h3>最初の選択：空き枠にどちらを入れますか</h3>
         <p>費用はかかりません。装着済みの技はそのまま残ります。あとから付け替えもできます。</p>
         <div class="nc-skill-first-choice-grid">
-          <button type="button" class="nc-s2-card nc-skill-choice-card" data-skill-pick-candidate="NRA_HERO_BREAK" aria-pressed="${candidate === 'NRA_HERO_BREAK'}">
+          <button type="button" class="nc-s2-card nc-skill-choice-card" data-skill-pick-candidate="NRA_HERO_BREAK" aria-pressed="${slot === firstChoiceSlot && candidate === 'NRA_HERO_BREAK'}">
             <strong>攻撃寄り：${esc(abilityName('NRA_HERO_BREAK'))}</strong>
             <small>勇者本人で押し切る選択。本人の攻撃で敵一体を攻めます。死霊がいなくても使えます。</small>
           </button>
-          <button type="button" class="nc-s2-card nc-skill-choice-card" data-skill-pick-candidate="NRA_DOMINION" aria-pressed="${candidate === 'NRA_DOMINION'}">
+          <button type="button" class="nc-s2-card nc-skill-choice-card" data-skill-pick-candidate="NRA_DOMINION" aria-pressed="${slot === firstChoiceSlot && candidate === 'NRA_DOMINION'}">
             <strong>支援寄り：${esc(abilityName('NRA_DOMINION'))}</strong>
             <small>死霊術で味方を活かす選択。出撃中の死霊一体の働きを支えます。死霊を配備しているときに活きます。</small>
           </button>
         </div>
-        <p class="nc-s2-empty-note">選んだら下の「枠${slotNum}に装備する」で確定します。</p>
+        <p class="nc-s2-empty-note">選んだら下の「枠${equipped.length + 1}に装備する」で確認へ進みます。</p>
       </section>` : ''}
       ${s2SectionHead('付け替え候補', `変更先 枠${slotNum}`)}
-      <div class="nc-s2-skill-candidates" role="radiogroup" aria-label="覚えた技の一覧">${candidateRowsHtml}</div>
+      <div class="nc-s2-skill-candidates" data-skill-target-slot="${slot}" role="radiogroup" aria-label="覚えた技の一覧">${candidateRowsHtml}</div>
       <article class="nc-s2-card nc-s2-skill-effect-card" data-skill-effect-preview>
         <div class="nc-s2-skill-effect-head">
           <div>

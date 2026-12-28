@@ -31,7 +31,7 @@ import {
 } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { ItemComparisonComponent } from './components/ItemComparisonComponent.js';
-import { atDepartureHub, completedObjectives, objective } from './OpeningChoices.js';
+import { atDepartureHub, completedObjectives, objective, unavailable } from './OpeningChoices.js';
 import { availableMaps } from './OpeningTerrainMap.js';
 import { abilityName } from './TacticalBattle.js';
 import { undeadRoleDetail, undeadRoleLabel } from './PreparationViews.js';
@@ -359,8 +359,11 @@ function skillGrowthNotices(battles: ReturnType<typeof journeyReceipts>, save: N
   const slotGrew = nextSlots > necromanceSkillSlotLimit(beforeLevel);
   if (!learned.length && !slotGrew) return '';
   const equippedCount = save.progression.training ? equippedHeroAbilities(save.progression.training.loadout).length : 0;
-  const hasEmptySlot = equippedCount < nextSlots;
-  return `<div class="nc-skill-growth-notices" data-skill-growth-notices role="status">${learned.map(id => `<p data-skill-learned="${esc(id)}">${esc(abilityName(id))}を覚えた！</p>`).join('')}${slotGrew ? `<p data-skill-slot-grew="${nextSlots}">持っていける技が増えた！（${nextSlots}枠）</p>` : ''}${hasEmptySlot && learned.length ? `<p data-skill-equip-guide>空き枠があります。費用なしで装着できます。${go('training', '技を選んで装着する')}</p>` : ''}</div>`;
+  const loadout = save.progression.training?.loadout;
+  const canEquip = equippedCount < nextSlots && learned.length > 0 && loadout
+    && save.expedition.location === 'SAFE'
+    && !unavailable(save, { kind: 'PREPARE_TACTICS', loadout, policies: {} });
+  return `<div class="nc-skill-growth-notices" data-skill-growth-notices role="status">${learned.map(id => `<p data-skill-learned="${esc(id)}">${esc(abilityName(id))}を覚えた！</p>`).join('')}${slotGrew ? `<p data-skill-slot-grew="${nextSlots}">持っていける技が増えた！（${nextSlots}枠）</p>` : ''}${canEquip ? `<p data-skill-equip-guide>空き枠があります。費用なしで装着できます。${go('training', '技を選んで装着する')}</p>` : ''}</div>`;
 }
 
 const growth = (battles: ReturnType<typeof journeyReceipts>, save: NecromanceSave) => {
