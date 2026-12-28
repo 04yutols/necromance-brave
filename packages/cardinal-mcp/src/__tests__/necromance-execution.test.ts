@@ -82,19 +82,19 @@ test('explicit execution declarations and resources preserve older checkpoints a
       `NB-CAMPAIGN-ENTRY-1.${startMinor + 4 + i}.0`,
       `NB-EQUIPMENT-1.${startMinor - 7 + i}.0`,
     ]).flat();
-  assert.equal(capabilities.published.length, 290);
+  assert.equal(capabilities.published.length, 293);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('FIRST_ENCOUNTER_BREAK')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(68, 92));
+    versionsFromSupply(68, 93));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('OPENING_INTRO_PROLOGUE')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(69, 92));
+    versionsFromSupply(69, 93));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('COLLAPSED_ROAD_GATE_PASS_THROUGH')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(69, 92));
+    versionsFromSupply(69, 93));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_INTERRUPT_TRIAL')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(70, 92));
+    versionsFromSupply(70, 93));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('WEDGE_BREAK_REDESIGN_V1')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(71, 92));
+    versionsFromSupply(71, 93));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_ALL_JOBS_TRIAL')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(83, 92));
+    versionsFromSupply(83, 93));
   const depthThreeVersions = Array.from({ length: 38 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${55 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${59 + i}.0`, `NB-EQUIPMENT-1.${48 + i}.0`,
   ]).flat();
