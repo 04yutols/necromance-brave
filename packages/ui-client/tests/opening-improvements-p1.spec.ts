@@ -13,7 +13,7 @@ import { openingView } from '../src/necromance/OpeningView.js';
 import { equipmentRoleLines } from '../src/necromance/PreparationViews.js';
 import { battleSettlementView, bindingResultView } from '../src/necromance/ResultsView.js';
 import { worldPanel } from '../src/necromance/WorldPanel.js';
-import { restoreRecord, start, tab } from './cycle-test-driver.js';
+import { commit, finish, raw, restoreRecord, route, start, state, tab } from './cycle-test-driver.js';
 
 function freshSave(): NecromanceSave {
   return createNecromanceGame({ worldId: 'P1_TEST', seed: 42, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
@@ -215,7 +215,8 @@ test('P1-3 first return keeps requests, recovery and explored tiles; re-sortie o
   expect(explore).toContain('自動で歩く');
 });
 
-test('P1-2/P1-3 browser flow at 320 and 390px: direct departure and skill choice without overflow', async ({ page }) => {
+test('P1-2/P1-3 browser flow at 320 and 390px: first skill fills the empty slot and survives reload', async ({ page }) => {
+  test.setTimeout(90_000);
   // 実操作でLv.2・帰還済みのセーブを作る
   let s = freshSave();
   s = applyOp(s, { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' });
@@ -241,14 +242,70 @@ test('P1-2/P1-3 browser flow at 320 and 390px: direct departure and skill choice
       return stage.scrollWidth > stage.clientWidth + 1;
     });
     expect(overflow, `horizontal overflow at ${width}px`).toBe(false);
-    if (width === 390) {
-      await page.locator('[data-skill-first-choice] [data-skill-pick-candidate="NRA_DOMINION"]').click();
-      await page.locator('[data-skill-open-confirm]').click();
-      await page.locator('[data-run="equip-slot"]').click();
-      await expect(page.locator('[data-skill-first-choice]')).toHaveCount(0);
-    }
+    const ability = width === 390 ? 'NRA_DOMINION' : 'NRA_HERO_BREAK';
+    const initial = await raw(page);
+    await expect(page.locator('[data-skill-slot="2"]')).toHaveAttribute('aria-pressed', 'true');
+    // Even after inspecting the occupied slot, the first-choice shortcut only fills the empty one.
+    if (width === 320) await page.locator('[data-skill-pick-slot="1"]').click();
+    await page.locator(`[data-skill-first-choice] [data-skill-pick-candidate="${ability}"]`).click();
+    await page.locator('[data-skill-open-confirm]').click();
+    await expect(page.locator('[data-skill-confirm-diff]')).toContainText('空き枠');
+    await expect(page.locator('[data-run="equip-slot"]')).toHaveText('枠2に装備する');
+    await page.getByRole('button', { name: 'キャンセル' }).click();
+    expect(await raw(page)).toBe(initial);
+    await page.locator('[data-skill-open-confirm]').click();
+    const saved = await commit(page, '[data-run="equip-slot"]');
+    expect(saved.progression.training!.loadout).toEqual({ skills: ['NRA_BIND', ability] });
+    await expect(page.locator('[data-skill-first-choice]')).toHaveCount(0);
+    await page.reload();
+    await expect(tab(page, 'home')).toBeVisible();
+    expect((await state(page)).progression.training!.loadout).toEqual(saved.progression.training!.loadout);
+    // An intentional replacement in the regular list must still use the selected slot.
+    await page.locator('[data-home-tile="skills"]').click();
+    await page.locator('[data-skill-pick-slot="1"]').click();
+    await page.locator(`[data-learned-skill="${ability}"]`).click();
+    await expect(page.locator('[data-skill-open-confirm]')).toBeDisabled();
+    const other = width === 390 ? 'NRA_HERO_BREAK' : 'NRA_DOMINION';
+    await page.locator(`[data-learned-skill="${other}"]`).click();
+    await page.locator('[data-skill-open-confirm]').click();
+    await expect(page.locator('[data-run="equip-slot"]')).toHaveText('枠1を差し替える');
+    const changed = await commit(page, '[data-run="equip-slot"]');
+    expect(changed.progression.training!.loadout).toEqual({ skills: [other, ability] });
   }
 });
+
+for (const [width, height] of [[320, 568], [390, 844]] as const) {
+  test(`first victory at ${width}: learn now, equip only at a safe point`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width, height });
+    await start(page, 42);
+    await page.locator('[data-depart-direct="D1_ENTRY"]').click();
+    await commit(page, '[data-primary-action="depart-map"]');
+    await route(page, 'board-wolf');
+    await finish(page);
+    const settlement = page.locator('[data-battle-settlement]');
+    await expect(settlement.locator('[data-skill-learned]')).toHaveCount(2);
+    await expect(settlement.locator('[data-result-go="training"]')).toHaveCount(0);
+    await page.reload();
+    await expect(settlement).toBeVisible();
+    await expect(settlement.locator('[data-result-go="training"]')).toHaveCount(0);
+    const pending = (await state(page)).ownership.opportunities.find(o => o.choice === null)!;
+    const bound = await route(page, pending.opportunityId + '_ACQUIRE');
+    await route(page, 'board-refuge');
+    const deployed = await commit(page, '[data-run="refuge-prepare"]');
+    expect(deployed.ownership.deployedIds).toEqual([bound.ownership.ownedIds[0]]);
+    await expect(page.locator('[data-exploration-location]')).toHaveText('石垣の陰');
+    await route(page, 'board-canal');
+    await route(page, 'board-chapel');
+    await route(page, 'board-exit');
+    const report = page.getByRole('region', { name: '冒険の成果' });
+    await expect(report.locator('[data-result-go="home"]')).toBeInViewport({ ratio: 1 });
+    await report.locator('[data-journey-detail] > summary').click();
+    await report.locator('[data-result-go="training"]').click();
+    await expect(page.locator('[data-skill-first-choice]')).toBeVisible();
+    await expect(page.locator('[data-skill-open-confirm]')).toBeEnabled();
+  });
+}
 
 test('P1-3 browser: first departure button lands on the confirmation screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

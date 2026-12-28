@@ -791,14 +791,14 @@
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
     "packages/ui-client/src/necromance/JobProgressionView.ts": "aa05d219355b97fc386a201f78d9a680977f990ebb8da85632e6b4b9c65eb1c9",
     "packages/ui-client/src/necromance/MapArtCatalog.ts": "826267c973b8b9837a20cab9ff159c0b237b5a5da2fb553d600cf0c38d6656af",
-    "packages/ui-client/src/necromance/OpeningApp.ts": "7cbdf6ea572fbef5f5b5be7b6dac1bd81a6db3d2853b336e189ad07360e580f0",
+    "packages/ui-client/src/necromance/OpeningApp.ts": "752eadfd5ef162c1d08a002e6182aa89728a8809cc8363d22b45e90104862fff",
     "packages/ui-client/src/necromance/OpeningChoices.ts": "98eb5203ae8aa4cbd7647405bba93749b3ddf77e82081641a0a8680768595234",
     "packages/ui-client/src/necromance/OpeningScenery.ts": "2606348cb4e9fedb62bace2f6ef5d045ad0be88bad7fb0686d7baa7830b4fd44",
     "packages/ui-client/src/necromance/OpeningTerrainMap.ts": "1ea2f45f7902045b454f5105d4cef6578ddf9bb1d8d072942e08d0622480b966",
-    "packages/ui-client/src/necromance/OpeningView.ts": "dd363123b9fc29b5ec901a778aeba08d101f95dd13de039f99089772bc0f7d84",
+    "packages/ui-client/src/necromance/OpeningView.ts": "7d4754f61f3912e8efea21b4c065b8afeb2eb7283eb65eb494e6992993da7868",
     "packages/ui-client/src/necromance/PreparationViews.ts": "cd322c38d687029aec7a29129a7fca0a48699230dda90346a665a0c643509c00",
     "packages/ui-client/src/necromance/ResultGrowthPresentation.ts": "33498990a7fa773994972f252166a555a8baf0c05ccbece4235c71c676bdcf8e",
-    "packages/ui-client/src/necromance/ResultsView.ts": "03288350f2447f1c8947783001ea5b6c74ae011e9980b2493420afe4e13beded",
+    "packages/ui-client/src/necromance/ResultsView.ts": "f6929e1e4767e793b2a74358d0e1fe44d150ef57d814fd50d8786919142b08bc",
     "packages/ui-client/src/necromance/SkillIconCatalog.ts": "6513e7fc078056b60f58670fc4376cf7400416207f8ef495e6cf717a0901cbe3",
     "packages/ui-client/src/necromance/Stage2UiKit.ts": "0076c3283afbefed9d4f4809fe3d67d77460e359f305f9c96fe6984fa936ac89",
     "packages/ui-client/src/necromance/StoryView.ts": "e190e57800b19feab5f1e5d979dff262163c7e40cb49a0164835a36a14507686",
@@ -1033,6 +1033,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "29b051db8bf3387ccfba8b53147e885612d1a7aadb658cd1d14d25956ec9a2c7",
-  "buildInputDigest": "72b92f7350174bc2c8205fba5f4080fd35295442c6247f4e672a1e85e324a8ab",
-  "digest": "de952b0a58f3b00ca947b7d8529c2ed4fb187ed7d98aa5ae3416dc42023db404"
+  "buildInputDigest": "6dbe8a1d3c6bd3b933bcc19aec538b694eec88a37246f1c91f2be2dffa3d1382",
+  "digest": "463e525fcbaa36487bc3740bce04517e61413098af92e1483d9650597e864a9a"
 }
