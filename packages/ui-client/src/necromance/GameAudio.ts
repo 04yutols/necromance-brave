@@ -497,7 +497,37 @@ export class GameAudio {
     }
   }
 
-  async playEffect(name: EffectName, delay = 0) {
+  /** A short descending impulse, with a softer second contact. Uses the SE
+   * bus so the existing volume, mute and suspension controls always apply. */
+  demonPulse(delay: number, level: number, signal: AbortSignal) {
+    const context = this.context, bus = this.buses?.se;
+    if (!bus || !this.gain('se') || context?.state !== 'running' || signal.aborted) return;
+    try {
+      const start = context.currentTime + Math.max(0, delay);
+      for (const offset of [0, .068]) {
+        const at = start + offset;
+        const oscillator = context.createOscillator(), gain = context.createGain();
+        oscillator.frequency.setValueAtTime(offset ? 112 : 160, at);
+        oscillator.frequency.exponentialRampToValueAtTime(45, at + .104);
+        gain.gain.setValueAtTime(0, at);
+        gain.gain.linearRampToValueAtTime(offset ? level * .42 : level, at + .007);
+        gain.gain.exponentialRampToValueAtTime(.0001, at + .134);
+        oscillator.connect(gain).connect(bus);
+        const stop = () => oscillator.stop();
+        signal.addEventListener('abort', stop, {once:true});
+        oscillator.onended = () => {
+          signal.removeEventListener('abort', stop);
+          oscillator.disconnect();
+          gain.disconnect();
+        };
+        oscillator.start(at);
+        oscillator.stop(at + .14);
+      }
+    } catch { /* The visual timeline is independent of Web Audio. */ }
+  }
+
+
+  async playEffect(name: EffectName, delay = 0, signal?: AbortSignal) {
     const context = this.context;
     const bus = this.buses?.se;
     if (!bus || !this.gain('se') || context?.state !== 'running') return;
@@ -505,20 +535,27 @@ export class GameAudio {
     const start = context.currentTime + delay;
     try {
       const buffer = await this.loadSample(context, audioUrl(`se-${name}.m4a`), this.effectBuffers, 6);
-      if (!buffer || generation !== this.effectGeneration || context !== this.context ||
+      if (signal?.aborted || !buffer || generation !== this.effectGeneration || context !== this.context ||
           !this.gain('se') || context.state !== 'running') return;
+      // Skip the missed lead-in on a cold decode to preserve the impact anchor.
+      const late = signal ? Math.max(0, context.currentTime - start) : 0;
+      if (signal && late >= buffer.duration) return;
       const source = context.createBufferSource();
       const gain = context.createGain();
       gain.gain.value = effectGains[name];
       source.buffer = buffer;
       source.connect(gain);
       gain.connect(bus);
+      const stop = () => source.stop();
+      signal?.addEventListener('abort', stop, {once:true});
       source.onended = () => {
+        signal?.removeEventListener('abort', stop);
         this.effects.delete(source);
         source.disconnect();
         gain.disconnect();
       };
-      source.start(Math.max(start, context.currentTime));
+      if (signal) source.start(Math.max(start, context.currentTime), late);
+      else source.start(Math.max(start, context.currentTime));
       this.effects.add(source);
     } catch { /* Optional samples must never block gameplay. */ }
   }

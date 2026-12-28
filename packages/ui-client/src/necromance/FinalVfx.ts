@@ -73,6 +73,7 @@ type AnimationOptions = KeyframeAnimationOptions;
  * or hiding the page never replays a committed event or leaves input locked. */
 class Sequence {
   readonly overlay: HTMLDivElement;
+  cleanup?: () => void;
   private timers: number[] = [];
   private animations: Animation[] = [];
   private released = false;
@@ -130,6 +131,7 @@ class Sequence {
     this.disposed = true;
     this.timers.forEach(clearTimeout);
     this.animations.forEach(animation => animation.cancel());
+    this.cleanup?.();
     this.overlay.remove();
     this.release();
   }
@@ -252,26 +254,38 @@ function playBreak(sequence: Sequence, onImpact: () => void) {
   sequence.complete(unlock, 500);
 }
 
-// Adopted preview v1.0 vector art; the heart is a replaceable interim asset.
-function igniteHeartMarkup(){
- // More organic, sculpted black-stone heart with an ancient gilt cage and a soul gem.
+function igniteHeartMarkup() {
+// Two curved, gilt bindings close over the stone without crossing the soul.
+ const ribs = [0,1,2].map(i => `<g transform="translate(${i*8} ${i*20}) rotate(${-i*7} 107 202)">
+   <path d="M46 125Q55 167 114 175L115 193Q57 176 46 125" fill="url(#ih-metal)" stroke="#160e18" stroke-width="2"/>
+   <path d="M49 137Q66 167 110 176" fill="none" stroke="#ffecbc" stroke-width="1.6"/>
+   <path d="M60 159Q85 180 107 181" fill="none" stroke="#442535" stroke-width="2"/>
+ </g>`).join('');
+ const seal = Array.from({length:24}, (_,i) => `<path transform="rotate(${15*i} 157 178)"
+    d="M154 124L157 ${i%3 ? 116 : 105} 160 124 157 129Z" fill="url(#ih-metal)" stroke="#170c21"/>`).join('');
+ const filigree = `<g>${ribs}<g transform="translate(314 0) scale(-1 1)">${ribs}</g>${seal}
+ <path d="M120 246 Q148 267 157 319 Q167 259 217 232 L174 256 157 231 145 254Z" fill="url(#ih-metal)" stroke="#25111c" stroke-width="2"/>
+ <path d="M157 245l7 15-7 30-6-30Z" fill="#180a25" stroke="#ffe6a9"/>
+ <path d="M102 94Q148 108 157 131 Q178 99 213 86 L174 99 157 66 144 103Z" fill="url(#ih-metal)" stroke="#2e1623" stroke-width="2"/>
+ <path d="M157 85l6 20-6 9-6-9Z" fill="#2c102f" stroke="#ffe6a9"/></g>`;
+
  return `<svg viewBox="0 0 320 360" aria-hidden="true"><defs>
  <linearGradient id="ih-metal" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#e6c78b"/><stop offset=".17" stop-color="#a48655"/><stop offset=".35" stop-color="#574333"/><stop offset=".56" stop-color="#c3a371"/><stop offset=".72" stop-color="#65523a"/><stop offset="1" stop-color="#312a27"/></linearGradient>
- <linearGradient id="ih-edge" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#645b68"/><stop offset=".33" stop-color="#3b3644"/><stop offset=".7" stop-color="#171721"/><stop offset="1" stop-color="#08090e"/></linearGradient>
+ <linearGradient id="ih-edge" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#b7a2bc"/><stop offset=".33" stop-color="#483255"/><stop offset=".7" stop-color="#110a19"/><stop offset="1" stop-color="#08090e"/></linearGradient>
  <radialGradient id="ih-stone" cx=".39" cy=".3" r=".85"><stop stop-color="#55505c"/><stop offset=".35" stop-color="#2d2b37"/><stop offset=".75" stop-color="#171720"/><stop offset="1" stop-color="#09090d"/></radialGradient>
- <radialGradient id="ih-gem" cx=".37" cy=".28"><stop stop-color="#fff6cb"/><stop offset=".24" stop-color="#e6c37b"/><stop offset=".66" stop-color="#9a6a41"/><stop offset="1" stop-color="#482d4e"/></radialGradient>
+ <radialGradient id="ih-jewel" cx=".47" cy=".46" r=".54"><stop stop-color="#fffcee"/><stop offset=".24" stop-color="#f79e4b"/><stop offset=".54" stop-color="#932876"/><stop offset=".82" stop-color="#30093e"/><stop offset="1" stop-color="#0d031a"/></radialGradient>
  <radialGradient id="ih-glow"><stop stop-color="#e9c1ff"/><stop offset=".22" stop-color="#b26cf6a0"/><stop offset="1" stop-color="#a145eb00"/></radialGradient>
  <clipPath id="ih-outline"><path d="M128 306C101 277 80 250 59 213 40 184 34 146 49 117 65 89 85 87 109 91 109 70 98 55 100 36L117 15 137 30 140 60 152 83C155 50 165 26 184 20L205 29 202 48 190 61 187 83 221 57 249 77 247 103 270 121C291 150 284 186 266 219 245 256 207 302 168 335L144 346Z"/></clipPath>
  </defs>
  <path d="M128 306C101 277 80 250 59 213 40 184 34 146 49 117 65 89 85 87 109 91 109 70 98 55 100 36L117 15 137 30 140 60 152 83C155 50 165 26 184 20L205 29 202 48 190 61 187 83 221 57 249 77 247 103 270 121C291 150 284 186 266 219 245 256 207 302 168 335L144 346Z" fill="url(#ih-stone)" stroke="#0a0910" stroke-width="12" stroke-linejoin="round"/>
  <g clip-path="url(#ih-outline)">
  <path d="M105 30 118 24 132 39 132 73 153 101 129 125 109 91 109 70Z" fill="url(#ih-edge)" stroke="#0f1018" stroke-width="3"/>
- <path d="M154 83 167 46 185 28 201 32 191 49 178 82 172 115 150 133 140 113Z" fill="#44404a" stroke="#14131a" stroke-width="3"/>
- <path d="M188 82 218 64 242 81 230 105 202 132 170 115Z" fill="#3d3845" stroke="#14131a" stroke-width="3"/>
- <path d="M45 121Q68 88 109 99L131 129 99 158 74 199 56 181 43 159Z" fill="#34313c" stroke="#17151e" stroke-width="3"/>
- <path d="M131 127Q150 109 178 122L196 151 175 202 140 219 101 184 99 158Z" fill="#292733" stroke="#15131b" stroke-width="3"/>
- <path d="M196 151 207 122 242 109 269 132 277 158 254 180 230 217 175 202Z" fill="#38333f" stroke="#17151e" stroke-width="3"/>
- <path d="M75 199 99 180 139 219 122 264 89 250 61 211Z" fill="#292830" stroke="#16141d" stroke-width="3"/>
+ <path d="M154 83 167 46 185 28 201 32 191 49 178 82 172 115 150 133 140 113Z" fill="url(#ih-edge)" stroke="#14131a" stroke-width="3"/>
+ <path d="M188 82 218 64 242 81 230 105 202 132 170 115Z" fill="url(#ih-edge)" stroke="#14131a" stroke-width="3"/>
+ <path d="M45 121Q68 88 109 99L131 129 99 158 74 199 56 181 43 159Z" fill="url(#ih-edge)" stroke="#17151e" stroke-width="3"/>
+ <path d="M131 127Q150 109 178 122L196 151 175 202 140 219 101 184 99 158Z" fill="url(#ih-edge)" stroke="#15131b" stroke-width="3"/>
+ <path d="M196 151 207 122 242 109 269 132 277 158 254 180 230 217 175 202Z" fill="url(#ih-edge)" stroke="#17151e" stroke-width="3"/>
+ <path d="M75 199 99 180 139 219 122 264 89 250 61 211Z" fill="url(#ih-edge)" stroke="#16141d" stroke-width="3"/>
  <path d="M139 219 175 202 230 217 208 259 167 302 143 338 121 264Z" fill="#20212b" stroke="#15131b" stroke-width="3"/>
  <path d="M230 217 254 180 277 158Q283 194 264 219L230 263 167 335 167 302 208 259Z" fill="#131720" stroke="#11111a" stroke-width="3"/>
  <g stroke="#81747a" stroke-width="1.5" fill="none" opacity=".66"><path d="M66 122 89 111 110 121 99 131M52 148 63 142 76 155M73 211 96 196 103 209M113 242 100 236 92 242M207 131l27-17 24 20M223 153l24-14 14 12M223 221l-23 13-11 22M161 280l-12 22 6 15M119 46l4 17 14 20M182 39l-9 17-4 24"/></g>
@@ -293,62 +307,18 @@ function igniteHeartMarkup(){
  </g>
  <g stroke="#e6c891" stroke-width="1.8" fill="none" opacity=".8"><path d="M57 117 69 104 77 103M253 122l13 9 6 14M89 217l21 27 18 26M242 226l-20 24-26 21-27 28M110 40l15-2 5 7M176 40l15-4"/></g>
  <g fill="#1a1520" stroke="#9c7d55" stroke-width="1.7"><circle cx="65" cy="136" r="5"/><circle cx="267" cy="149" r="5"/><circle cx="110" cy="253" r="5"/><circle cx="211" cy="266" r="5"/></g>
- <!-- Soul reliquary and gilded prongs. -->
- <path d="M157 122 184 136 207 165 203 194 181 220 157 232 127 216 106 190 110 160 131 135Z" fill="#16131b" stroke="#242027" stroke-width="8"/>
- <path d="M157 122 184 136 207 165 203 194 181 220 157 232 127 216 106 190 110 160 131 135Z" fill="#27222e" stroke="url(#ih-metal)" stroke-width="4"/>
- <path d="M157 134 180 147 193 178 178 205 157 217 135 203 120 178 134 147Z" fill="url(#ih-gem)" stroke="#e5c68e" stroke-width="2.5"/>
- <path d="M157 134 157 178 134 147Z" fill="#f8dca0"/><path d="M157 134 180 147 157 178Z" fill="#d6ad67"/><path d="M120 178 157 178 135 203Z" fill="#a4714c"/><path d="M157 178 193 178 178 205Z" fill="#825c73"/><path d="M157 178 178 205 157 217Z" fill="#684b6c"/>
- <path d="M157 115l8 10-8 13-8-13ZM100 179l11-9 15 9-15 8ZM214 179l-11-9-15 9 15 8ZM157 242l8-10-8-16-8 16Z" fill="url(#ih-metal)" stroke="#5c4939" stroke-width="1.7"/>
- <g class="vein-live"><circle cx="157" cy="179" r="61" fill="url(#ih-glow)"/><path d="M157 145 175 177 157 210 139 177Z" fill="#e4adff" opacity=".85"/><path d="M157 158 168 178 157 197 146 178Z" fill="#fff0d6"/></g>
- <g fill="none" stroke="#8f775a" stroke-width="4" stroke-linecap="round"><path d="M50 147Q85 169 106 180M208 180Q235 171 278 146"/><path d="M118 266Q135 255 145 233M189 234Q207 223 229 214"/></g>
+ ${filigree}
+ <g transform="translate(157 178)">
+   <circle r="50" fill="#100819" stroke="url(#ih-metal)" stroke-width="6"/>
+   <circle r="43" fill="url(#ih-jewel)" stroke="#edc17d" stroke-width="2"/>
+   <path d="M-39 -11Q-25 -50 16 -36 Q-16 -30 -39 -11M38 8Q29 41 -10 39Q20 32 38 8" fill="#fff1ce" opacity=".73"/>
+   <path d="M0 -44Q5 -5 32 0Q5 4 0 44Q-6 4 -32 0Q-5 -5 0 -44Z" fill="#ffca6f"/>
+   <path d="M0 -28L11 0 0 30 -11 0Z" fill="#fffced"/>
+   <circle r="69" fill="url(#ih-glow)" class="vein-live"/>
+ </g>
  </svg>`;
 }
 
-function integratedHeartMarkup(){
- const shapes=[
-  'M50 159 C26 139 23 118 34 102 Q13 70 28 44 C29 82 67 88 67 119 Q75 139 50 159Z',
-  'M73 108 C46 86 64 66 57 42 Q42 15 61 -2 C55 25 89 34 85 63 Q102 87 73 108Z',
-  'M120 92 Q92 69 107 48 C102 20 121 8 115 -20 Q143 7 138 38 C156 70 139 80 120 92Z',
-  'M179 88 Q158 60 175 38 Q198 13 183 -11 C220 6 213 27 204 44 Q219 69 179 88Z',
-  'M232 108 Q207 76 239 51 C262 31 251 9 256 1 Q281 32 267 60 C281 79 259 96 232 108Z',
-  'M268 182 Q288 139 277 116 C263 88 284 70 294 59 Q284 96 308 115 C324 151 295 173 268 182Z',
-  'M65 230 Q24 211 28 178 C17 158 17 141 23 131 Q28 153 47 164 Q72 188 65 230Z',
-  'M252 231 Q270 196 286 190 C291 160 303 147 310 141 Q302 176 310 189 C307 224 282 238 252 231Z',
-  'M151 337 Q122 334 108 301 C92 287 92 264 91 252 Q112 275 130 278 Q156 303 151 337Z',
-  'M168 334 Q200 315 218 285 Q249 275 252 247 C264 284 231 311 208 329 Q187 345 168 334Z'
- ];
- const defs='<linearGradient id="heart-rim-grad" x1="0" y1="1" x2=".2" y2="0"><stop stop-color="#08010f"/><stop offset=".50" stop-color="#180326"/><stop offset=".82" stop-color="#5e2188"/><stop offset="1" stop-color="#a75ce0"/></linearGradient>';
- const flames='<g class="heart-rim-fire">'+shapes.map((d,i)=>'<path d="'+d+'" fill="url(#heart-rim-grad)" stroke="'+(i%3===1?'#ac6eea':'#66318c')+'" stroke-width="'+(i%3===1?2.2:1.6)+'" opacity="'+(i%3===0?.82:.95)+'"/>').join('')+'</g>';
- const rim='<g class="heart-rim-line" fill="none" stroke="#c58af1" stroke-width="2.3" stroke-linecap="round"><path d="M49 117Q65 89 85 87L109 91M109 70Q101 52 100 36M152 83Q161 45 184 20M187 83Q221 57 249 77M270 121Q291 150 284 186M264 219Q238 266 207 295M168 335L144 346 128 306M80 250Q48 211 43 166"/><path d="M117 15L137 30M184 20L205 29M144 346L168 335" stroke="#f0cafa" stroke-width="1"/></g>';
- return igniteHeartMarkup().replace('</defs>',defs+'</defs>'+flames).replace('</svg>',rim+'</svg>');
-}
-
-function vortexMarkup(){
- const paths=['M-12 162 C10 61 122 12 205 51 C280 81 272 172 213 198 C154 224 114 182 150 162','M312 165 C291 277 171 318 91 277 C20 242 22 156 81 129 C137 103 184 133 150 162','M98 -10 C213 1 300 104 254 189 C230 234 156 233 123 189 C110 172 128 148 150 162','M206 330 C88 319 6 217 42 132 C71 75 146 82 176 127 C188 147 168 169 150 162','M0 20 C-7 159 70 256 161 239 C226 224 208 139 166 141 L150 162','M300 305 C307 165 234 63 143 83 C79 99 92 184 135 181 L150 162'];
- return '<svg viewBox="0 0 300 320" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths.map((d,i)=>'<path class="vortex-path" d="'+d+'" stroke="'+(i===1||i===4?'#b39559':'#61219a')+'" stroke-width="'+(i%2?9:13)+'" opacity=".75"/><path class="vortex-path" d="'+d+'" stroke="'+(i===1||i===4?'#e5c581':'#bd8af4')+'" stroke-width="'+(i%2?1.8:2.5)+'" opacity=".9"/>').join('')+'</g></svg>';
-}
-
-function shadowFlameMarkup(id: string,reach=1){
- const angles=[-87,-56,-19,11,47,82,119,151,184,216,247,270];
- // Asymmetric, curved flame silhouettes; most interior remains near-black.
- let tongues=angles.map((a,i)=>{
-  let L=(105+(i%4)*23)*reach,W=20+(i%3)*9,c=i%2?1:-1;
-  return '<g transform="rotate('+a+' 150 163)"><path d="M150 163 C'+(105-W*.2)+' 147 '+(150-W*1.2)+' '+(163-L*.37)+' '+(150+c*W*.55)+' '+(163-L*.68)+' Q'+(150+c*W*1.85)+' '+(163-L*.86)+' '+(150+c*W*.7)+' '+(163-L)+' C'+(150+c*W*2.7)+' '+(163-L*.91)+' '+(150+W*1.5)+' '+(163-L*.54)+' '+(150+W*.77)+' '+(163-L*.29)+' Q'+(150+W*.46)+' 150 150 163Z" fill="url(#'+id+'-ink)" stroke="'+(i%3===0?'#9d55d5':'#54217d')+'" stroke-width="'+(i%3===0?1.8:1.1)+'"/><path d="M150 161 Q'+(150+c*W*.95)+' '+(163-L*.27)+' '+(150+c*W*.33)+' '+(163-L*.54)+' T'+(150+c*W*.7)+' '+(163-L)+'" stroke="#a86ae8" stroke-width="1.2" opacity=".62" fill="none"/></g>'
- }).join('');
- return '<svg viewBox="0 0 300 320" aria-hidden="true"><defs><radialGradient id="'+id+'-ink" cx=".5" cy=".72" r=".9"><stop stop-color="#010004"/><stop offset=".56" stop-color="#0d0218"/><stop offset=".86" stop-color="#230839"/><stop offset="1" stop-color="#6925a3"/></radialGradient><radialGradient id="'+id+'-core"><stop stop-color="#020003"/><stop offset=".70" stop-color="#080211"/><stop offset="1" stop-color="#310b50"/></radialGradient></defs>'+tongues+'<ellipse cx="150" cy="163" rx="54" ry="43" fill="url(#'+id+'-core)"/><path d="M102 178 Q78 135 124 128 T192 117 Q216 152 190 182 T102 178" fill="none" stroke="#8c40be" stroke-width="2" opacity=".64"/></svg>';
-}
-
-function collapseFunnelMarkup(){
- return '<svg viewBox="0 0 300 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke-linecap="round">'+Array.from({length:11},(_,i)=>{
- const angle=i*32.72+((i%3)-1)*8,arc=22+i%4*11,reach=160+i%3*26;
- return '<path class="collapse-path" transform="rotate('+angle+' 150 163)" d="M'+(150+arc)+' '+(163-reach)+' Q'+(150+arc*1.06)+' 83 '+(150+arc*.33)+' 128 Q'+(150+arc*.1)+' 149 150 163" stroke="'+(i%5===0?'#b0965a':i%3===0?'#b578ed':'#7132aa')+'" stroke-width="'+(i%3===0?3:1.8)+'"/>';
- }).join('')+'</g></svg>';
-}
-
-function coreWarpMarkup(){
- const p=['M-13 75 Q71 70 116 142 Q150 173 184 135 Q237 61 312 63','M-25 239 Q79 248 119 183 Q152 149 184 184 Q236 245 324 232','M45 -16 Q54 75 126 126 Q155 163 122 197 Q53 244 58 334','M257 -16 Q246 73 180 128 Q149 163 181 196 Q240 254 242 336'];
- return '<svg viewBox="0 0 300 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke-linecap="round">'+p.map((d,i)=>'<path d="'+d+'" stroke="#2e1044" stroke-width="10" opacity=".90"/><path d="'+d+'" stroke="'+(i%2?'#ae75de':'#7738ae')+'" stroke-width="2.2" opacity=".90"/>').join('')+'<ellipse cx="150" cy="163" rx="64" ry="43" stroke="#552179" stroke-width="4" opacity=".65"/><ellipse cx="150" cy="163" rx="30" ry="22" stroke="#bc79e9" stroke-width="2" opacity=".85"/></g></svg>';
-}
 
 function lootSigilMarkup(kind: string){
  const unique=kind==='unique',col=unique?'#a778cf':'#d0ad6e',edge=unique?'#6a318e':'#956332';
@@ -370,62 +340,285 @@ function lootAuraMarkup(){
  return '<svg viewBox="0 0 300 320" aria-hidden="true"><defs><linearGradient id="lootDarkFire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#12031c"/><stop offset=".58" stop-color="#1a092b"/><stop offset="1" stop-color="#7530a7" stop-opacity=".4"/></linearGradient></defs><g fill="url(#lootDarkFire)" stroke="#6c2c99" stroke-width="1.5"><path d="M54 252Q8 215 44 174Q23 143 47 113Q45 140 68 156Q51 112 92 57Q70 111 99 136Q114 171 99 215Q84 247 126 270Z"/><path d="M246 249Q286 207 251 165Q279 137 253 94Q257 130 230 154Q249 111 208 63Q232 115 203 144Q185 177 199 214Q217 252 175 270Z"/><path d="M82 265Q117 246 112 220Q135 243 151 257Q173 243 192 214Q186 253 221 265Q150 285 82 265Z"/></g><ellipse cx="150" cy="266" rx="94" ry="14" fill="#220831" opacity=".85" stroke="#aa64cf" stroke-width="1.3"/></svg>';
 }
 
-function playDemon(sequence: Sequence, onImpact: () => void) {
-  const {impact, unlock, audio} = finalBattleTimings.demon;
-  const arrive = 505, colorAt = 772, pulseAt = 897;
-  void gameAudio.playEffect('demon-transform', audio / 1000);
-  const dark = sequence.layer('nc-vfx-dark');
-  sequence.animate(dark,[{opacity:0},{opacity:1,offset:.13},{opacity:1}],impact);
-  const heart = sequence.layer('nc-vfx-heart', integratedHeartMarkup());
-  const flame = heart.querySelector('.heart-rim-fire');
-  const rim = heart.querySelector('.heart-rim-line');
-  if (flame) (flame as SVGElement).style.opacity = '0';
-  if (rim) (rim as SVGElement).style.opacity = '0';
-  sequence.animate(heart,[{opacity:0,transform:'scale(.68)'},{opacity:1,transform:'scale(.93)',offset:.15},{opacity:1,transform:'scale(.86)',offset:.48},{opacity:1,transform:'scale(1.25)',offset:.535},{opacity:1,transform:'scale(.98)',offset:.61},{opacity:1,transform:'scale(.63)',offset:.69},{opacity:.8,transform:'scale(.13)',offset:.755},{opacity:0,transform:'scale(.025)',offset:.78},{opacity:0,transform:'scale(0)',offset:1}],impact,{easing:'linear'});
-  const vortex = sequence.layer('nc-vfx-vortex',vortexMarkup());
-  vortex.querySelectorAll<SVGPathElement>('.vortex-path').forEach((path,i)=>{
-    const len=path.getTotalLength(), delay=35+i%4*11;
-    path.style.strokeDasharray = `${len*.3} ${len*.7}`;
-    sequence.animate(path,[{opacity:0,strokeDashoffset:String(len)},{opacity:.8,strokeDashoffset:String(len*.59),offset:.30},{opacity:1,strokeDashoffset:String(len*.33),offset:.65},{opacity:0,strokeDashoffset:'0'}],arrive-delay,{delay,easing:'linear'});
-  });
-  const caption = sequence.layer('nc-vfx-demon-caption');
-  caption.textContent='魂と闇が収束する';
-  sequence.later(arrive,()=>{
-    vortex.remove(); caption.textContent='ドクン！';
-    if(flame) sequence.animate(flame,[{opacity:0,transform:'scale(.89,.81)'},{opacity:1,transform:'scale(1.10,1.09)',offset:.18},{opacity:.82,offset:.45},{opacity:.94,transform:'scale(1.13,1.13)',offset:.73},{opacity:.7}],267,{easing:'linear'});
-    if(rim) sequence.animate(rim,[{opacity:0},{opacity:.91,offset:.12},{opacity:.58,offset:.43},{opacity:1,offset:.82},{opacity:.76}],267,{easing:'linear'});
-    sequence.timed('nc-vfx-glow',[{opacity:.8,transform:'scale(.36)'},{opacity:.15,offset:.4},{opacity:0,transform:'scale(1.1)'}],140);
-  });
-  sequence.later(710,()=>{
-    caption.textContent='魔力が一点に凝縮する';
-    const funnel=sequence.layer('nc-vfx-vortex',collapseFunnelMarkup());
-    sequence.animate(funnel,[{opacity:.1,transform:'scale(1.25)'},{opacity:1,offset:.25},{opacity:0,transform:'scale(.07)'}],colorAt-710,{easing:'linear'});
-    sequence.later(colorAt-710,()=>funnel.remove());
-  });
-  sequence.later(colorAt,()=>{
-    heart.remove();
-    caption.textContent='…'; caption.classList.add('nc-vfx-caption-dark');
-    const white=sequence.layer('nc-vfx-white'); white.dataset.finalVfxPhase='white';
-    // One brief white field, not repetitive strobing.
-    const seed=sequence.layer('nc-vfx-seed');
-    sequence.animate(seed,[{transform:'scale(.42)'},{transform:'scale(.42)',offset:.52},{transform:'scale(1.52)',offset:.65},{transform:'scale(.48)',offset:.83},{transform:'scale(.33)'}],impact-colorAt,{easing:'linear'});
-    sequence.later(pulseAt-colorAt,()=>{caption.textContent='ドクン…';});
-    sequence.later(73,()=>{
-      const warp=sequence.layer('nc-vfx-warp',coreWarpMarkup());
-      sequence.animate(warp,[{opacity:.05,transform:'scale(1.2,.94)'},{opacity:1,transform:'scale(.96,.74)',offset:.30},{opacity:.95,transform:'scale(.43,.36)',offset:.61},{opacity:0,transform:'scale(.07)'}],145,{easing:'linear'});
-    });
-  });
-  sequence.later(impact,()=>{
-    sequence.overlay.replaceChildren();
-    sequence.timed('nc-vfx-dark-release',[{opacity:1,transform:'scale(.24)'},{opacity:1,transform:'scale(1.08)',offset:.22},{opacity:0,transform:'scale(2.0)'}],530,shadowFlameMarkup('nb-final-demon-release'));
-    sequence.timed('nc-vfx-ring nc-vfx-ring-dark',[{opacity:.9,transform:'scale(.15)'},{opacity:.7,offset:.2},{opacity:0,transform:'scale(2.0)'}],470);
-    shake(sequence,'demon'); onImpact();
-    sequence.later(310,()=>title(sequence,'魔神化','闇の力を纏う'));
-    // The existing committed stage already has the actual job/form art. CSS on
-    // that stage retains a dark aura until the runtime leaves ACTIVE.
-  });
-  sequence.complete(unlock, 320);
+const demonBeats = { arrive: 505, white: 772, pulse: 897, ...finalBattleTimings.demon };
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+const turn = 2 * Math.PI;
+
+/** All geometry is in a 390-wide field, with the soul gem as origin.
+ * Use absolute time so a missed frame never extends a phase or the lock. */
+function demonField(canvas: HTMLCanvasElement, root: HTMLElement) {
+  const rect = canvas.getBoundingClientRect();
+  const density = Math.min(devicePixelRatio || 1, 2, 800 / rect.width, 1660 / rect.height);
+  canvas.width = Math.round(rect.width * density);
+  canvas.height = Math.round(rect.height * density);
+  const ctx = canvas.getContext('2d')!;
+  const scale = canvas.width / 390, height = canvas.height / scale;
+  const top = -.46 * height;
+  ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, -top * scale);
+  const hero = root.querySelector('.nb-unit[data-art-role="PROTAGONIST"]')?.getBoundingClientRect();
+  const unit = 390 / rect.width;
+  const hx = hero ? (hero.left + hero.width * .5 - rect.left) * unit - 195 : 0;
+  const hy = hero ? (hero.bottom - Math.min(hero.width, hero.height) * .54 - rect.top) * unit + top : 64;
+  const { arrive, white, pulse, impact, unlock } = demonBeats;
+
+  function disk(x: number, y: number, radius: number, color: string | CanvasGradient) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, turn);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  function light(x: number, y: number, radius: number, color: string) {
+    const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(.33, color + '68');
+    gradient.addColorStop(1, color + '00');
+    disk(x, y, radius, gradient);
+  }
+  function stroke(color: string, width: number) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  function star(x: number, y: number, reach: number, color: string) {
+    light(x, y, reach * .74, color);
+    ctx.beginPath();
+    ctx.moveTo(x - reach, y);
+    for (let i = 1; i < 9; i++) {
+      const r = reach * (i % 2 ? .055 : 1);
+      ctx.lineTo(x - r * Math.cos(i * turn / 8), y + .55 * r * Math.sin(i * turn / 8));
+    }
+    ctx.fillStyle = '#fff9ed';
+    ctx.fill();
+  }
+  // Independent blazing heads with tapered wakes. Both paths end at the gem.
+  function souls(t: number) {
+    const q = clamp(t / arrive);
+    for (const sign of [-1, 1]) {
+      const hue = sign < 0 ? '#ffa832' : '#a05aff';
+      const point = (p: number) => {
+        const angle = 1.02 + 3.84 * Math.pow(p, 1.32);
+        const r = (1 - p ** 2.7) * 185;
+        return [sign * r * Math.cos(angle), sign * r * Math.sin(angle) * 1.24];
+      };
+      for (let j = 0; j < 3; j++) {
+        const ribbon = new Path2D();
+        for (const side of [-1, 1]) {
+          for (let i = 0; i <= 24; i++) {
+            const u = side < 0 ? i / 24 : 1 - i / 24;
+            const p = Math.max(0, q - u * (.47 - .06 * j));
+            const [x,y] = point(p);
+            const spread = (1 - u) * (side * [14, 4, 1.6][j] + Math.sin(u * 11) * j * 4);
+            ribbon.lineTo(x + Math.cos(p * 4 + 1) * spread, y + Math.sin(p * 4 + 1) * spread);
+          }
+        }
+        ctx.fillStyle = [hue + '44', hue, '#fff5df'][j];
+        ctx.fill(ribbon);
+      }
+      const [x,y] = point(q);
+      light(x,y,73,hue);
+      light(x,y,29,'#ffedfc');
+      star(x,y,34,hue);
+      disk(x,y,7,'#fffdf3');
+    }
+  }
+
+  function gather(t: number) {
+    const beat = clamp((t - arrive) / 150);
+    const collapse = clamp((t - 595) / (white - 595));
+    const radius = 1 - collapse ** 1.7;
+    const energy = Math.sin(Math.PI * Math.sqrt(beat));
+    light(0, 0, 240 * radius + 1, '#702bbb');
+    // Two offset engraved rings and a short-lived violet corona behind the heart.
+    ctx.save();
+    ctx.scale(radius, radius);
+    ctx.rotate(t * .00065);
+    for (let i = 0; i < 72; i++) {
+      ctx.rotate(turn / 72);
+      ctx.beginPath();
+      ctx.moveTo(0, 131);
+      ctx.lineTo(0, i % 6 ? 135 : 149);
+      stroke(i % 6 ? '#cea4ff52' : '#e9c18a', 1);
+      if (i % 6 === 0) {
+        ctx.beginPath();
+        ctx.arc(0, 0, 129, .02, .5);
+        ctx.arc(0, 0, 141, .5, .02, true);
+        stroke('#d5ad734d', .9);
+      }
+    }
+    for (let i = 0; i < 28; i++) {
+      ctx.rotate(turn / 28);
+      const reach = 99 + (i * 47 % 91) * (.51 + energy);
+      ctx.beginPath();
+      ctx.moveTo(-31,62);
+      ctx.bezierCurveTo(-20,95, 17,108, 8,reach);
+      ctx.quadraticCurveTo(17,113, 21,68);
+      ctx.fillStyle = i % 2 ? '#210532' : '#591084';
+      ctx.fill();
+      stroke(i % 3 ? '#994bce88' : '#e4baff', .8 + energy);
+    }
+    ctx.restore();
+    if (energy > 0) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 100 + 157 * Math.sqrt(beat), 0, turn);
+      stroke('#d699ff', energy * 4);
+    }
+    for (let i = 0; i < 62; i++) {
+      const phase = (i * .618 + Math.sin(i * 37) * .23 + .24 + t * .00135) % 1;
+      const a = i * 2.4 + phase * 1.6;
+      const r = (110 + 300 * (1 - phase)) * radius;
+      const x = Math.cos(a) * r, y = Math.sin(a) * r;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x * 1.12 + y * .1, y * 1.12 - x * .1);
+      stroke(i % 4 ? '#ce89ff99' : '#ffdf8e', i % 5 ? .9 : 2);
+    }
+    if (t <= arrive) souls(t);
+    if (collapse > .64) star(0,0,80 * (1 - radius),'#ffdd93');
+  }
+
+  function inversion(t: number) {
+    const q = (t - white) / (impact - white);
+    const beat = Math.exp(-(((t - pulse) / 32) ** 2));
+    ctx.fillStyle = '#fffefb';
+    ctx.fillRect(-195, top, 390, height);
+    ctx.save();
+    ctx.rotate(-.31 + q * .36);
+    ctx.scale(1, .45 + beat * .25);
+    for (let i = 0; i < 18; i++) {
+      const a = i * 2.4 + q * 2;
+      const r = (43 + i * 16) * (1 - q * q);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, a, a + 1 + i % 4 * .56);
+      stroke(i % 4 ? '#4915694d' : '#1c052c', (.4 + 4 * beat) * (1 - i / 19));
+    }
+    ctx.restore();
+    const r = 6 + 22 * beat;
+    light(0,0,r * 3.25,'#9138be');
+    disk(0,0,r,'#09000e');
+    disk(-r * .25,-r * .25,r * .13,'#ebc2ff');
+  }
+
+  function release(ms: number) {
+    const burst = 1 - (1 - clamp(ms / 235)) ** 3;
+    const drawIn = clamp((ms - 119) / 291);
+    const wrap = drawIn * drawIn * (3 - 2 * drawIn);
+    const fade = 1 - clamp((ms - 325) / (unlock - impact - 325));
+    ctx.save();
+    ctx.globalAlpha = 1 - drawIn;
+    ctx.fillStyle = '#08000e';
+    ctx.fillRect(-195, top, 390, height);
+    light(0, 0, 60 + 285 * burst, '#9b32ee');
+    ctx.beginPath();
+    ctx.arc(0,0,12 + burst * 288,0,turn);
+    stroke('#e7afff', 1 + 9 * (1 - burst));
+    ctx.restore();
+
+    // Each plume bursts out from the singularity, curls back, then lifts up
+    // along the actor's silhouette. No foreground flame over the face.
+    ctx.globalAlpha = fade;
+    const x = hx * wrap, y = hy * wrap;
+    ctx.save();
+    ctx.translate(x,y);
+    for (let i = 0; i < 34; i++) {
+      const a = i * 2.39996 + burst * .32;
+      const r = (14 + (190 + i * 53 % 297) * burst) * (1 - wrap);
+      const side = i % 2 ? 1 : -1;
+      const endX = Math.cos(a) * r + side * (28 + i % 6 * 6) * wrap;
+      const endY = Math.sin(a) * r - (20 + i * 43 % 97) * wrap;
+      const w = (16 + i % 7 * 6) * burst * (1 - wrap) + 3 * wrap;
+      const sx = side * 34 * wrap, sy = 47 * wrap;
+      const nx = Math.sin(a) * w, ny = -Math.cos(a) * w;
+      const curl = Math.sin(i + ms / 120);
+      ctx.beginPath();
+      ctx.moveTo(sx,sy);
+      ctx.bezierCurveTo(endX * .45 + nx, endY * .31 + ny, endX * .65 - nx * curl, endY * .72 - ny * curl, endX,endY);
+      ctx.bezierCurveTo(endX * .67 - nx * (curl + .42),endY * .69 - ny * (curl + .42),
+        endX * .36 - nx, endY * .42 - ny,sx,sy);
+      ctx.fillStyle = i % 4 ? '#090011' : '#42136a';
+      ctx.fill();
+      stroke(i % 3 ? '#8f41ce' : '#edcfff', i % 5 ? .8 : 2);
+    }
+    ctx.restore();
+    // Heavy gold-white sparks continue outward while the dark current reverses.
+    for (let i = 0; i < 86; i++) {
+      const a = i * 2.4, speed = 100 + i * 37 % 421;
+      const r = 15 + speed * (burst + ms * .0016);
+      const dx = Math.cos(a), dy = Math.sin(a);
+      const tail = r - (i % 4 ? 20 : 96) * (1 - drawIn);
+      ctx.beginPath();
+      ctx.moveTo(dx * tail,dy * tail);
+      ctx.lineTo(dx * r,dy * r);
+      stroke(i % 3 ? '#e6baff' : '#ffda86', i % 4 ? 1 : 3);
+      if (i % 7 === 0) star(dx * r,dy * r,13,'#e0a3ff');
+    }
+    if (wrap < .85) star(x,y,132 * (1 - wrap),'#c46aff');
+    ctx.globalAlpha = 1;
+  }
+
+  return (elapsed: number) => {
+    ctx.clearRect(-195, top, 390, height);
+    if (elapsed < white) gather(elapsed);
+    else if (elapsed < impact) inversion(elapsed);
+    else release(elapsed - impact);
+  };
 }
+
+function playDemon(sequence: Sequence, onImpact: () => void) {
+  const {arrive, white, pulse, impact, unlock, audio} = demonBeats;
+  const started = performance.now();
+  const dark = sequence.layer('nc-vfx-dark');
+  const heart = sequence.layer('nc-vfx-heart', igniteHeartMarkup());
+  const canvas = document.createElement('canvas');
+  sequence.overlay.append(canvas);
+  const paint = demonField(canvas, sequence.root);
+  const abort = new AbortController();
+  let frame = 0;
+  sequence.cleanup = () => {
+    cancelAnimationFrame(frame);
+    if (sequence.locked) abort.abort();
+  };
+  const elapsed = () => performance.now() - started;
+  sequence.complete(unlock - elapsed(), 320);
+  const delay = (ms: number) => (ms - elapsed()) / 1000;
+  void gameAudio.playEffect('demon-transform', delay(audio), abort.signal);
+  gameAudio.demonPulse(delay(arrive), .32, abort.signal);
+  gameAudio.demonPulse(delay(pulse), .19, abort.signal);
+  sequence.animate(dark,[{opacity:0},{opacity:1}],85);
+  sequence.animate(heart,[
+    {opacity:0,transform:'scale(.6)'},
+    {opacity:1,transform:'scale(.97)',offset:155/white},
+    {transform:'scale(.9,.84)',offset:476/white},
+    {transform:'scale(1.24,1.29)',offset:533/white},
+    {transform:'scale(1.04,.98)',offset:594/white},
+    {transform:'scale(.84,.88)',offset:664/white},
+    {opacity:1,transform:'scale(.07,.12)',offset:749/white},
+    {opacity:0,transform:'scale(0)'}
+  ],white,{easing:'linear',delay:-elapsed()});
+  sequence.later(white - elapsed(), () => {
+    heart.remove();
+    canvas.dataset.finalVfxPhase = 'white';
+  });
+  sequence.later(impact - elapsed(), () => {
+    dark.remove();
+    canvas.dataset.finalVfxPhase = 'release';
+    shake(sequence,'demon');
+    onImpact();
+  });
+  sequence.later(impact + 278 - elapsed(), () => {
+    const label = sequence.layer('nc-vfx-title', '魔神化<small>闇の力を纏う</small>');
+    sequence.animate(label,[
+      {opacity:0,transform:'scale(1.16)'},{opacity:1,transform:'scale(1)',offset:.14},
+      {opacity:1,offset:.54},{opacity:0,transform:'scale(.98)'}
+    ],490,{easing:'linear'});
+  });
+  const render = () => {
+    if (!canvas.isConnected || elapsed() >= unlock) { canvas.remove(); return; }
+    paint(elapsed());
+    frame = requestAnimationFrame(render);
+  };
+  render();
+}
+
 
 function dropKind(rarity: Rarity) {
   return rarity === 'FLOOR_UNIQUE' ? 'unique' : rarity.toLowerCase();
