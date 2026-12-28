@@ -188,6 +188,7 @@ test('compareFromMeasurementDir aggregates recorded summary.json and seeds.jsonl
     const report = compareFromMeasurementDir(tmp);
     assert.equal(report.results.length, 1);
     const variant = Object.values(report.results[0].byVariant)[0];
+    assert.equal(variant.id, NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION + ':wp5000');
     assert.equal(variant.summaryByPolicy.skill.winRatePct, '100.0%');
     assert.equal(variant.summaryByPolicy.mixed.winRatePct, '50.0%');
     assert.equal(variant.summaryByPolicy.guard.winRatePct, '0.0%');
@@ -432,4 +433,93 @@ test('both standard policies can activate the learned form without changing the 
       assert.equal(save.combat.control.form.state.kind, demon ? 'PREPARING' : 'UNLEARNED');
     }
   }
+});
+
+test('from-dir retains job and tuning candidates and reads merged entries instead of trial shards', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nb-compare-batch-'));
+  try {
+    const write = (path, id, reached, interrupts) => {
+      const dir = join(root, path);
+      mkdirSync(dir, { recursive: true });
+      const summary = {
+        version: { rulesetVersion: NECROMANCE_OPENING_DEPTH3_BREAK_F_VERSION },
+        target: { encounterId: 'ENC_BOTTOM_COURT_AREA_01_BOSS' },
+        route: { gears: ['budget-max'], standard: { job: { id, stars: 2, demon: false } } },
+        seeds: { start: 132, end: 132, count: 1 },
+        policies: ['skill', 'reactive'],
+      };
+      const trial = { outcome: reached ? 'VICTORY' : 'UNREACHED', interrupts, telegraphs: 4 };
+      const row = { seed: 132, byGear: { 'budget-max': { reached, byPolicy: {
+        skill: trial, reactive: { ...trial, interrupts: 1 },
+      } } } };
+      writeFileSync(join(dir, 'summary.json'), JSON.stringify(summary));
+      writeFileSync(join(dir, 'seeds.jsonl'), JSON.stringify(row) + '\n');
+    };
+    const entries = ['knight', 'healer', 'healer-alt'].map(candidateId => ({ targetId: 'bc01', candidateId }));
+    writeFileSync(join(root, 'batch-summary.json'), JSON.stringify({ entries }));
+    write('entries/bc01/knight', 'BREAKER_KNIGHT', true, 3);
+    write('entries/bc01/healer', 'HEALER', true, 2);
+    write('entries/bc01/healer-alt', 'HEALER', false, 0);
+    write('trial/bc01__s0/bc01/knight', 'BREAKER_KNIGHT', true, 0);
+
+    const report = compareFromMeasurementDir(root);
+    const variants = Object.values(report.results[0].byVariant);
+    assert.equal(variants.length, 3);
+    assert.equal(new Set(variants.map(v => v.label)).size, 3);
+    const knight = variants.find(v => v.job.id === 'BREAKER_KNIGHT');
+    assert.equal(knight.summaryByPolicy.skill.breakRate, 0.75);
+    assert.equal(knight.summaryByPolicy.reactive.breakRate, 0.25);
+    assert.equal(knight.pairedDeltas.skill_vs_reactive.pairedSeeds, 1);
+    assert.ok(variants.every(v => v.sourceDir.startsWith(join(root, 'entries'))));
+    assert.equal(variants.filter(v => v.job.id === 'HEALER').length, 2);
+    const md = formatComparisonMarkdown(report);
+    assert.match(md, /BREAKER_KNIGHT/);
+    assert.match(md, /HEALER/);
+    assert.match(md, /healer-alt.*到達ゼロ/);
+    assert.deepEqual(compareFromMeasurementDir(root), report);
+
+    const knightRows = join(root, 'entries/bc01/knight/seeds.jsonl');
+    writeFileSync(knightRows, '');
+    assert.throws(() => compareFromMeasurementDir(root), /Incomplete.*knight/);
+    rmSync(knightRows);
+    assert.throws(() => compareFromMeasurementDir(root), /Missing.*knight/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('from-dir counts each merged depth 5 candidate once beside Actions trial and confirm artifacts', t => {
+  const root = mkdtempSync(join(tmpdir(), 'nb-d5-artifacts-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const merged = join(root, 'batch-summary');
+  const targetId = 'gc01';
+  const entries = ['hero', 'hero-alt'].map(candidateId => ({ targetId, candidateId }));
+  const write = (dir, seeds, hp) => {
+    mkdirSync(dir, { recursive: true });
+    const summary = {
+      target: { encounterId: 'ENC_GHOST_CITY_AREA_01_BOSS' },
+      version: { rulesetVersion: 'NB-SUPPLY-CONTACT-1.92.0' },
+      route: { standard: { job: { id: 'OATH_HERO', stars: 2, demon: false } } },
+      tuning: { effectiveBps: { bossHpBps: hp } },
+      seeds: { start: seeds[0], count: seeds.length, contiguous: true },
+      policies: ['skill'],
+    };
+    const rows = seeds.map(seed => ({ seed, byGear: { 'budget-max': {
+      reached: true, byPolicy: { skill: { outcome: seed === 132 ? 'VICTORY' : 'DEFEAT' } },
+    } } }));
+    writeFileSync(join(dir, 'summary.json'), JSON.stringify(summary));
+    writeFileSync(join(dir, 'seeds.jsonl'), rows.map(row => JSON.stringify(row)).join('\n'));
+  };
+  for (const [index, { candidateId }] of entries.entries()) {
+    const hp = 52725 + index;
+    write(join(merged, 'entries', targetId, candidateId), [132, 133], hp);
+    write(join(root, 'trial-shard-gc01__s0', targetId, candidateId), [132], hp);
+    write(join(root, 'confirm-shard-gc01__s0', targetId, candidateId), [133], hp);
+  }
+  writeFileSync(join(merged, 'batch-summary.json'), JSON.stringify({ entries }));
+  const variants = Object.values(compareFromMeasurementDir(root).results[0].byVariant);
+  assert.equal(variants.length, 2);
+  assert.deepEqual(variants.map(v => v.summaryByPolicy.skill.reached), [2, 2]);
+  assert.ok(variants.every(v => v.summaryByPolicy.skill.wins === 1 && v.sourceDir.startsWith(merged)));
+  assert.deepEqual(variants.map(v => v.effectiveBps.bossHpBps).sort(), [52725, 52726]);
 });

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import {
   NECROMANCE_OPENING_BREAK_WEAK_POINT_VERSION,
@@ -624,11 +624,33 @@ function collectSummaryDirs(rootDir) {
   const found = [];
   const walk = (dir, depth) => {
     if (!existsSync(dir)) return;
+    // A local batch also contains intermediate trial/confirm shards. Its
+    // manifest names the complete results, including pruned candidates.
+    const manifest = join(dir, 'batch-summary.json');
+    if (existsSync(manifest)) {
+      const { entries } = JSON.parse(readFileSync(manifest, 'utf8'));
+      if (!Array.isArray(entries) || !entries.length) throw new Error('Invalid batch entries in ' + manifest);
+      for (const { targetId, candidateId } of entries) {
+        if (![targetId, candidateId].every(id => typeof id === 'string' && /^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/.test(id))) {
+          throw new Error('Invalid target or candidate ID in ' + manifest);
+        }
+        const entry = join(dir, 'entries', targetId, candidateId);
+        if (!existsSync(join(entry, 'summary.json')) || !existsSync(join(entry, 'seeds.jsonl'))) {
+          throw new Error('Missing merged result for ' + entry);
+        }
+        found.push(entry);
+      }
+      return;
+    }
     if (existsSync(join(dir, 'summary.json')) && existsSync(join(dir, 'seeds.jsonl'))) {
       found.push(dir);
     }
     if (depth >= 4) return;
+    // Downloading all Actions artifacts places the shards beside the merged
+    // batch-summary directory, not under the local batch's manifest.
+    const hasMergedArtifact = existsSync(join(dir, 'batch-summary', 'batch-summary.json'));
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (hasMergedArtifact && /^(trial|confirm)-shard-/.test(entry.name)) continue;
       if (entry.isDirectory() && !entry.name.startsWith('_')) {
         walk(join(dir, entry.name), depth + 1);
       }
@@ -651,6 +673,10 @@ export function compareFromMeasurementDir(rootDir, { gear = 'budget-max', polici
       .split('\n')
       .filter(Boolean)
       .map(line => JSON.parse(line));
+    if (rows.length !== summary.seeds.count || new Set(rows.map(r => r.seed)).size !== rows.length ||
+        (summary.seeds.contiguous && rows.some((row, i) => row.seed !== summary.seeds.start + i))) {
+      throw new Error('Incomplete or duplicate measurement seeds in ' + dir);
+    }
     const encounterId = summary.target.encounterId;
     const usedPolicies = policies ?? summary.policies;
     const summaryByPolicy = Object.fromEntries(
@@ -667,22 +693,43 @@ export function compareFromMeasurementDir(rootDir, { gear = 'budget-max', polici
       }
     }
     const variantKey = `${summary.version.rulesetVersion}${summary.tuning?.effectiveBreakWeakPoint ? `:wp${summary.tuning.effectiveBreakWeakPoint.damageBonusBps}` : ''}`;
-    if (!byEncounter.has(encounterId)) byEncounter.set(encounterId, {});
-    byEncounter.get(encounterId)[variantKey] = {
+    const job = summary.route?.standard?.job;
+    const jobLabel = job ? ` / ${job.id} 星${job.stars} 魔神化${job.demon ? 'あり' : 'なし'}` : '';
+    const noReachedSeeds = rows.length > 0 && rows.every(r => r.byGear?.[gear]?.reached === false);
+    if (!byEncounter.has(encounterId)) byEncounter.set(encounterId, []);
+    byEncounter.get(encounterId).push({
       id: variantKey,
-      label: variantKey,
+      label: variantKey + jobLabel,
+      ...(job ? { job } : {}),
+      ...(summary.tuning?.effectiveBps ? { effectiveBps: summary.tuning.effectiveBps } : {}),
+      noReachedSeeds,
       ruleset: summary.version.rulesetVersion,
       sourceDir: dir,
       seeds: summary.seeds,
       summaryByPolicy,
       pairedDeltas,
-    };
+    });
   }
   return {
     schemaVersion: COMPARE_POLICIES_SCHEMA_VERSION,
     mode: 'from-measurement-dir',
     gear,
-    results: [...byEncounter.entries()].map(([encounterId, byVariant]) => {
+    results: [...byEncounter.entries()].map(([encounterId, variants]) => {
+      // Keep existing keys for unambiguous reports. Jobs and HP/ATK sweeps
+      // may share the same edition and weak point bonus.
+      const counts = new Map();
+      for (const { id } of variants) counts.set(id, (counts.get(id) ?? 0) + 1);
+      const byVariant = Object.create(null);
+      for (const variant of variants) {
+        if (counts.get(variant.id) > 1) {
+          const source = relative(rootDir, variant.sourceDir).split(sep).join('/');
+          variant.id += '@' + encodeURIComponent(source);
+          variant.label += ' / ' + source.replace(/[|\r\n]/g, ' ');
+        }
+        if (Object.hasOwn(byVariant, variant.id)) throw new Error('Duplicate measurement: ' + variant.id);
+        if (variant.noReachedSeeds) variant.label += ' (到達ゼロ)';
+        byVariant[variant.id] = variant;
+      }
       const known = DEPTH2_PASSIVE_OUTPERFORMED_TARGETS.find(t => t.encounterId === encounterId);
       return {
         target: known ?? { id: encounterId, label: encounterId, encounterId },
