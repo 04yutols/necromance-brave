@@ -1160,7 +1160,8 @@ const signed = (value: number) => value > 0 ? '+' + value : String(value);
 const equipmentActive = (save: NecromanceSave) => hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && Boolean(save.inventory.equipment);
 
 export function growthPreparation(save: NecromanceSave) {
-  const { hero, necromancy, highestSafeDepth } = save.progression;
+  const { hero, necromancy } = save.progression;
+  const modern = hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion);
   const heroId = save.identity.protagonistId;
   const baseline: NecromanceSave = { ...save, progression: { ...save.progression, hero: { level: 1, xp: 0 } } };
   const full = equipmentActive(save) ? [actorStats18(baseline, heroId), actorStats18(save, heroId)] as const : undefined;
@@ -1171,9 +1172,9 @@ export function growthPreparation(save: NecromanceSave) {
     `<div><dt>${label}</dt><dd>Lv.${track.level} · ${track.level >= cap ? '現在の成長上限' :
       `${track.xp} / ${CardinalProgressionRules.requiredXp(track.level)} XP`}</dd></div>`;
   const stats = [['maxHp', 'HP上限'], ['atk', full ? '物理攻撃' : '攻撃'], ['def', full ? '物理防御' : '防御'], ['agi', '素早さ']] as const;
-  return `<section class="nc-growth" aria-label="勇者と死霊術の成長">
+  return `<section class="nc-growth" aria-label="主人公の成長">
     <h2>${esc(save.identity.name)}の成長</h2>
-    <dl class="nc-growth-tracks">${growth('勇者', hero)}${growth('死霊術', necromancy)}</dl>
+    <dl class="nc-growth-tracks">${growth(modern ? '共通レベル' : '勇者', hero)}${modern ? '' : growth('死霊術', necromancy)}</dl>
     <h3>勇者の成長で伸びた能力</h3>
     <p>同じ装備と死霊術で、勇者Lv.1のときと比べています。</p>
     <table class="nc-growth-table" aria-label="勇者レベルによる能力差">
@@ -1181,10 +1182,10 @@ export function growthPreparation(save: NecromanceSave) {
       <tbody>${stats.map(([key, label]) => `<tr data-hero-growth-stat="${key}"><th scope="row">${label}</th>
         <td data-base>${before[key]}</td><td data-current>${current[key]}</td><td data-delta="${current[key] - before[key]}">${signed(current[key] - before[key])}</td></tr>`).join('')}</tbody>
     </table>
-    ${full ? `<details><summary>本人の18能力を比べる</summary>${statTable(...full, ['勇者Lv.1', '現在'], save.rules.rulesetVersion)}</details>` : ''}
+    ${full ? `<details><summary>能力の詳細を比べる</summary>${statTable(...full, ['勇者Lv.1', '現在'], save.rules.rulesetVersion)}</details>` : ''}
     <div class="nc-growth-links">
       <button type="button" data-tab="prep" data-prep-category="training">${hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '技' : '技と訓練'}</button>
-      ${equipmentActive(save) ? '<button type="button" data-tab="prep" data-prep-category="link">死霊の連結を確認</button>' :
+      ${equipmentActive(save) ? '<button type="button" data-tab="prep" data-prep-category="link">死霊強化を確認</button>' :
         '<p>武具が使えるようになると、死霊術の連結を配分できます。</p>'}
     </div>
   </section>`;
@@ -1232,8 +1233,8 @@ export function linkPreparation(save: NecromanceSave, values: Values, button: Bu
           <td data-delta="${next.effective[key] - now.effective[key]}">${signed(next.effective[key] - now.effective[key])}</td></tr>`).join('')}</tbody>
       </table><p class="nc-growth-caption">括弧内は基礎からの上昇</p>`;
   }
-  return `<section class="nc-growth nc-link-growth" aria-label="死霊術の連結配分">
-    <div class="nc-link-head"><h2>死霊術の連結配分</h2><p>Lv.${level} · 配分枠 ${total}点</p></div>
+  return `<section class="nc-growth nc-link-growth" aria-label="死霊強化">
+    <div class="nc-link-head"><h2>死霊強化</h2><p>配分枠 ${total}点</p></div>
     <div class="nc-link-tools">
       <label class="nc-growth-choice">配分方針${selectField('linkPreset', '配分方針', options, selected)}</label>
       ${unit ? `<label class="nc-growth-choice">確認する死霊${selectField('linkIndividual', '確認する死霊', members, id)}</label>` : ''}
@@ -1332,7 +1333,7 @@ function renderRosterDetailPanel(save: NecromanceSave, values: Values, button: B
     ${button('policy', '選んだ方針を確定する', { kind: 'PREPARE_TACTICS', loadout: save.progression.training!.loadout, policies: { [id]: policy } },
       policy === unit.policy ? '別の方針を選ぶと確定できます。' : undefined)}`}
     <details><summary>種・個体育成・連結の内訳</summary>
-      <p>個体 Lv.${unit.growth.level} / 経験値 ${unit.growth.xp}。術者の死霊術 Lv.${save.progression.necromancy.level}。</p>
+      <p>個体 Lv.${unit.growth.level} / 経験値 ${unit.growth.xp}。${hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '' : '術者の死霊術 Lv.' + save.progression.necromancy.level + '。'}</p>
       <p>種と個体育成の基礎　HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
       <p>連結後の実効　HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
       ${equipmentActive(save) ? `<button type="button" data-tab="prep" data-prep-category="link" data-link-member="${esc(id)}">この個体で配分を比べる</button>` : ''}

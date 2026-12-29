@@ -8014,3 +8014,129 @@
     line-height: 1.2;
   }
 }
+
+/* Camp: allocate remaining height to the landscape and the four portraits. */
+#nb-opening main.nb-zero-stage:has(> .nc-camp) {
+  height:100%; min-height:0; padding:4px 7px; gap:0;
+}
+#nb-opening .nc-camp.nc-home {
+  display:grid; flex:1; min-height:0; gap:6px; width:100%;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1.35fr) 28px minmax(0,.72fr) 54px 44px 66px 52px;
+  font-size:13px; line-height:1.2; color:#f2e5ce;
+}
+#nb-opening .nc-camp :is(h1,p) { margin:0; }
+#nb-opening .nc-camp button, #nb-opening .nc-camp-tabs button {
+  border:1px solid #746044; border-radius:4px; padding:3px 6px;
+  background:linear-gradient(#283232,#151e20); color:#f5ead2; font-size:12px;
+  min-height:0; min-width:0; line-height:1.2; font-weight:650; margin:0;
+}
+#nb-opening .nc-camp button:disabled, #nb-opening .nc-camp-tabs button:disabled {
+  border-color:#3f4945; color:#b2b0a3; opacity:.8; background:#182324;
+}
+#nb-opening .nc-camp button:enabled:active { filter:brightness(1.4); }
+#nb-opening .nc-camp small, #nb-opening .nc-camp-tabs small {
+  display:block; font-size:11px; color:#c9cabe; font-weight:500;
+}
+#nb-opening .nc-camp-scene {
+  position:relative; border:1px solid #806944; border-radius:5px; isolation:isolate;
+  overflow:hidden; background:#131d1e; text-shadow:0 1px 4px #000;
+}
+#nb-opening .nc-camp-scene > img { position:absolute; bottom:0; height:100%; object-fit:contain; }
+#nb-opening .nc-camp-scene > .nc-camp-bg {
+  width:100%; inset:0; object-fit:cover; z-index:-2; opacity:.88; filter:brightness(1.15);
+}
+#nb-opening .nc-camp-scene::after {
+  position:absolute; inset:0; content:""; z-index:-1;
+  background:linear-gradient(90deg,#071315e8,#10171970 45%,#10171912 85%),linear-gradient(0deg,#111a1cc7,transparent 70%);
+}
+#nb-opening .nc-camp-scene > img:nth-child(2) {
+  width:62%; right:-1%; object-position:center bottom; pointer-events:none;
+}
+#nb-opening .nc-camp [data-camp-job] { mix-blend-mode:screen; }
+#nb-opening .nc-camp-scene > div {
+  position:relative; padding:clamp(8px,2.5dvh,25px) 0 0 14px;
+  width:51%; height:100%; overflow:auto;
+}
+#nb-opening .nc-camp-scene h1 { font:500 12px/1.4 var(--s2-mincho); color:#ecd4a5; }
+#nb-opening .nc-camp-scene strong { font:700 26px/1.4 var(--s2-mincho); }
+#nb-opening .nc-camp-scene p { font-weight:bold; }
+#nb-opening .nc-camp-scene button {
+  margin-top:8px; min-height:44px; background:#111c20e6; color:#efcc8a; text-align:left; font-size:13px;
+}
+#nb-opening .nc-camp-line { display:flex; gap:6px; align-items:center; color:#ebc677; }
+#nb-opening .nc-camp-line small { margin-left:auto; }
+#nb-opening .nc-camp-line button, #nb-opening .nc-camp-goal button {
+  min-height:30px; min-width:44px; color:#f3cf89; background:#131c1d;
+}
+#nb-opening .nc-camp-squad, #nb-opening .nc-camp-actions, #nb-opening .nc-camp-tabs {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; min-height:0;
+}
+#nb-opening .nc-camp-squad button {
+  display:grid; grid-template-rows:minmax(0,1fr) auto auto; padding:2px;
+  background:radial-gradient(ellipse at 50% 35%,#303c39,#10191b);
+}
+#nb-opening .nc-camp-squad button:first-child { border-color:#c4a05e; }
+#nb-opening .nc-camp-squad button span { display:grid; min-height:0; place-items:center; overflow:hidden; }
+#nb-opening .nc-camp-squad :is(img,svg) { height:100%; width:100%; min-height:0; object-fit:contain; }
+#nb-opening .nc-camp-squad .nc-s2-icon { width:24px; height:24px; color:#b59f77; }
+#nb-opening .nc-camp-squad :is(strong,small) { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#nb-opening .nc-camp-mastery { display:inline-flex; gap:2px; align-items:center; margin-left:5px; }
+#nb-opening .nc-camp-mastery svg { width:12px; height:12px; }
+#nb-opening .nc-camp-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#nb-opening .nc-camp-actions small { font-size:clamp(10px,2.9vw,11px); }
+#nb-opening .nc-camp-actions button[disabled] small { color:#e0d5bc; }
+#nb-opening .nc-camp-actions button {
+  display:flex; flex-flow:row wrap; place-content:center; align-items:center;
+  gap:3px; padding:3px 0; font-size:13px; min-height:44px;
+}
+#nb-opening .nc-camp-actions small { flex-basis:100%; letter-spacing:-.035em; white-space:nowrap; }
+#nb-opening .nc-camp-actions svg { width:17px; height:17px; color:#e8c783; }
+#nb-opening .nc-camp-news, #nb-opening .nc-camp-goal {
+  display:flex; align-items:center; gap:4px; min-height:0; background:#222721;
+  padding:0 4px; border:1px solid #554c38; border-left:2px solid #d1a963; border-radius:4px;
+}
+#nb-opening .nc-camp-news::before { content:""; width:6px; height:6px; border-radius:50%; background:#d6b674; }
+#nb-opening .nc-camp-feed {
+  flex:1; min-width:0; height:100%; overflow:auto; scroll-snap-type:y mandatory;
+}
+#nb-opening .nc-camp-feed > * {
+  display:flex; align-items:center; gap:2px; min-height:100%; scroll-snap-align:start; font-size:12px;
+}
+#nb-opening .nc-camp-news button { min-height:32px; font-size:11px; padding:2px 4px; }
+#nb-opening .nc-camp-feed [data-request-journal] {
+  flex:1; text-align:left; background:transparent; padding:0; border:none; font-size:12px;
+}
+#nb-opening .nc-camp-news .nc-result-card { border:none; }
+#nb-opening .nc-camp-news .no-action { display:flex; align-items:center; }
+#nb-opening .nc-camp-news .no-action button { width:auto; }
+#nb-opening .nc-camp-goal button[data-hub-action] { min-height:32px; justify-content:center; padding:3px; font-size:12px; }
+#nb-opening .nc-camp-news .nc-result-card small { display:none; }
+#nb-opening .nc-camp-news .nc-result-card button { min-height:32px; padding:3px 6px; text-align:center; }
+#nb-opening .nc-camp-goal { padding:3px 7px; background:linear-gradient(90deg,#30352b,#212726); border:1px solid #826f4b; }
+#nb-opening .nc-camp-goal > div { flex:1; max-height:100%; overflow:auto; }
+#nb-opening .nc-camp-goal small { font-size:10px; color:#d9bd84; }
+#nb-opening .nc-camp-goal strong { display:block; font-size:16px; }
+#nb-opening .nc-camp-goal p { font-size:11px; color:#ded8ca; }
+#nb-opening .nc-camp button.nc-camp-go {
+  display:flex; align-items:center; justify-content:center;
+  width:100%; border-color:#e7cb89; color:#1b1710; background:linear-gradient(#dfc38a,#b79457);
+  font:800 17px system-ui; min-height:44px; box-shadow:inset 0 0 0 1px #6d5334;
+}
+#nb-opening .nc-camp-tabs { flex:none; }
+#nb-opening .nc-camp-tabs button { min-height:44px; padding:3px 2px; }
+#nb-opening .nc-camp-tabs button[aria-current] { color:#ffdf9d; background:#473922; border-color:#c5a461; }
+#nb-opening .no-nav [data-tab="quests"] { white-space:nowrap; padding-inline:0; }
+@media (max-height:700px) {
+  #nb-opening .nc-camp.nc-home {
+    gap:4px; grid-template-rows:minmax(0,1fr) 24px minmax(0,.76fr) 46px 36px 55px 46px;
+  }
+  #nb-opening .nc-camp-scene > div { padding:5px 0 0 10px; }
+  #nb-opening .nc-camp-scene strong { font-size:20px; line-height:1.2; }
+  #nb-opening .nc-camp-scene button { min-height:34px; font-size:11px; margin-top:4px; }
+  #nb-opening .nc-camp small { font-size:10px; }
+  #nb-opening .nc-camp-goal strong { font-size:15px; }
+  #nb-opening .nc-camp-actions button { font-size:12px; }
+  #nb-opening .nc-camp-line button { min-height:26px; }
+  #nb-opening .nc-camp:has([data-home-resume]) .nc-camp-scene h1 { display:none; }
+}

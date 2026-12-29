@@ -123,6 +123,10 @@ const JOB_NORMAL_ART: Partial<Record<string, string>> = {
   OATH_HERO: oathHeroNormalUrl,
 };
 
+export function campJobArt(job: string) {
+  return JOB_NORMAL_ART[job];
+}
+
 const JOB_FORM_ART: Partial<Record<string, string>> = {
   WARRIOR: warriorFormUrl,
   MAGE: mageFormUrl,

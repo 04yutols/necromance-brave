@@ -251,60 +251,41 @@ test('Item 6: return loop auto-walks through gate wolf without battle or rewards
   expect(postClearWolf.story!.encounters[postClearWolf.combat!.encounterId].definitionId).toBe('NBO_ENCOUNTER_WOLF_REVISIT');
 });
 
-test('Item 8: locked home items (tactics, gear, shop) are folded and dimmed while jobs preview stays intact, and unlocked items work at 320x568 and 390x844', async ({ page }) => {
+test('Item 8: B camp keeps locked actions in their groups until the road and gear gates', async ({ page }) => {
   test.setTimeout(120_000);
-  // 1. Fresh save after prologue: tactics, gear, shop are folded & disabled; party, skills, quests active; jobs unchanged.
   await page.setViewportSize({ width: 320, height: 568 });
   await start(page, 42);
-  const lockedStrip = page.locator('[data-home-locked-strip]');
-  await expect(lockedStrip).toBeVisible();
-  for (const tileId of ['tactics', 'gear', 'shop']) {
-    const tile = lockedStrip.locator(`[data-home-tile="${tileId}"]`);
-    await expect(tile).toBeVisible();
-    await expect(tile).toBeDisabled();
-    await expect(tile).toHaveAttribute('data-home-folded', 'true');
-    const opacity = await tile.evaluate(el => Number(getComputedStyle(el).opacity));
-    expect(opacity).toBeLessThan(0.5);
-  }
-  for (const activeId of ['party', 'skills', 'quests']) {
-    const tile = page.locator(`.nc-s2-prep-grid > [data-home-tile="${activeId}"]`);
-    await expect(tile).toBeVisible();
-    await expect(tile).toBeEnabled();
-  }
-  // Jobs tile stays directly in prep-grid (NOT folded) with its existing unlock preview.
-  const jobsTile = page.locator('.nc-s2-prep-grid > [data-home-tile="jobs"]');
-  await expect(jobsTile).toBeVisible();
-  await expect(jobsTile).toBeDisabled();
-  await expect(jobsTile).not.toHaveAttribute('data-home-folded', 'true');
-  await expect(jobsTile.locator('small')).toHaveText('深度2クリア後の帰還で解放');
-  await assertClean320Layout(page, 'home-folded-initial-320');
-
-  // 2. Cleared road save with undead owned + equipment unlocked -> tactics, gear, shop all active & clickable; folded strip disappears.
+  await expect(page.locator('[data-home-tile="gear"]')).toBeDisabled();
+  await expect(page.locator('[data-home-tile="skills"]')).toBeEnabled();
+  await assertClean320Layout(page, 'camp-initial-320');
+  await page.locator('[data-home-tile="party"]').click();
+  const tactics = page.locator('.nc-camp-tabs [data-tab="tactics"]');
+  const shop = page.locator('.nc-camp-tabs [data-prep-category="shop"]');
+  await expect(tactics).toBeDisabled();
+  await expect(page.locator('.nc-camp-tabs [data-prep-category="link"]')).toBeDisabled();
+  await openFacility(page, 'recovery');
+  await expect(shop).toBeDisabled();
   const cleared = buildClearedRoadSave(42);
   await injectSave(page, cleared);
-  await expect(page.locator('[data-home-tile="tactics"]')).toBeEnabled();
   await expect(page.locator('[data-home-tile="gear"]')).toBeEnabled();
-  // Shop still folded until equipment system is upgraded/unlocked.
-  await expect(page.locator('[data-home-locked-strip] [data-home-tile="shop"]')).toBeDisabled();
-  await assertClean320Layout(page, 'home-partial-unlock-320');
-
-  // Unlock equipment -> gear & shop both enabled, folded strip disappears.
+  await assertClean320Layout(page, 'camp-partial-unlock-320');
+  await tab(page, 'roster').click();
+  await expect(tactics).toBeEnabled();
+  await openFacility(page, 'recovery');
+  await expect(shop).toBeDisabled();
   await openFacility(page, 'equipment');
   const { versions } = regionEditionForVersion(NECROMANCE_LATEST_EXECUTION_VERSION)!.edition;
   await page.locator('[data-run="enable-equipment"]').click();
   await expect.poll(async () => (await state(page)).rules.rulesetVersion).toBe(versions.equipment);
   await tab(page, 'home').click();
-  await expect(page.locator('[data-home-locked-strip]')).toHaveCount(0);
-  await expect(page.locator('[data-home-tile="tactics"]')).toBeEnabled();
   await expect(page.locator('[data-home-tile="gear"]')).toBeEnabled();
-  await expect(page.locator('[data-home-tile="shop"]')).toBeEnabled();
   await assertClean320Layout(page, 'home-all-unlocked-320');
-
-  // Clicking unlocked items works normally.
-  await page.locator('[data-home-tile="tactics"]').click();
+  await tab(page, 'roster').click();
+  await expect(page.locator('.nc-camp-tabs [data-prep-category="link"]')).toBeEnabled();
+  await tactics.click();
   await expect(page.locator('[data-s2-screen="tactics"]')).toBeVisible();
-  await tab(page, 'home').click();
-  await page.locator('[data-home-tile="shop"]').click();
+  await openFacility(page, 'recovery');
+  await shop.click();
   await expect(page.locator('[data-s3-screen="shop"]')).toBeVisible();
 
   // 3. Jobs Gate 2 view keeps 3rd-tier job silhouette preview intact.
@@ -319,5 +300,5 @@ test('Item 8: locked home items (tactics, gear, shop) are folded and dimmed whil
   // decision, covered by depth3-break-f-display.spec.ts); here we only fix that
   // the jobs screen still renders and the home tile is not folded away.
   expect(jobsScreenHtml).toContain('data-job-progress');
-  expect(jobsHomeHtml).not.toContain('data-home-locked-strip"><button type="button" class="nc-s2-prep-tile is-folded" data-home-tile="jobs"');
+  expect(jobsHomeHtml).toContain('data-prep-category="jobs" data-home-tile="jobs"');
 });

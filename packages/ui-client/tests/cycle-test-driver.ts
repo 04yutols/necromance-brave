@@ -114,7 +114,7 @@ export async function battleCommandSelector(page: Page, id: string, targetId: st
 export const facilityView = (page: Page) => page.locator('main[data-prep-view]');
 export async function openFacility(page: Page, id: string) {
   const view = facilityView(page);
-  const targetView = id === 'forge' ? 'equipment' : id;
+  const targetView = id === 'forge' ? 'equipment' : id === 'supply' ? 'recovery' : id;
   if (await view.count() && await view.getAttribute('data-prep-view') === targetView) {
     return;
   }
@@ -125,12 +125,13 @@ export async function openFacility(page: Page, id: string) {
     await expect(view).toHaveAttribute('data-prep-view', 'loadout');
     return;
   }
-  let link = page.locator(`[data-prep-category="${targetView}"]`);
-  if (!await link.isVisible()) {
-    await tab(page, 'home').click();
-    link = page.locator(`[data-prep-category="${targetView}"]`);
-  }
-  await link.click();
+  await tab(page, 'home').click();
+  if (targetView === 'link') await tab(page, 'roster').click();
+  if (['world', 'shop'].includes(targetView)) await page.locator('[data-home-tile="supplies"]').click();
+  if (['weapon', 'formation'].includes(targetView)) await page.locator('[data-hero-level]').click();
+  const source = targetView === 'growth' ? '[data-hero-level]' :
+    `${['world', 'shop', 'link', 'weapon', 'formation'].includes(targetView) ? '.nc-camp-tabs ' : ''}[data-prep-category="${targetView}"]`;
+  await page.locator(source).click();
   await expect(view).toHaveAttribute('data-prep-view', targetView);
 }
 export async function category(p:Page,id:string){await tab(p,'home').click();await openFacility(p,id);}

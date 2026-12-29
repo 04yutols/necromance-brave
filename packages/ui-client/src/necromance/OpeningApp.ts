@@ -546,14 +546,7 @@ function frame(stage: string, footer = '', battle?: { where: string; count: numb
   const col = save?.inventory?.wallet?.col ?? 0;
   const remnants = save?.inventory?.wallet?.researchRemnants ?? 0;
   const inField = save && tab === 'explore' && !atDepartureHub(save);
-  const openingResults = save && hasNecromanceOpeningFlow(save) && !save.campaign?.active && tab === 'quests' && values.questCategory === 'results';
-  const clock = !inField && !openingResults && !battleActive() && !finishingHit ? save?.world : undefined;
-  const title = '<strong class="nb-zero-header-title">ネクロマンスブレイブ</strong>';
-  const identity = clock ?
-    `<button type="button" class="nc-clock-entry" data-open-world="clock" aria-haspopup="dialog" aria-label="世界時間 ${clock.tick} tick">
-      ${title}<span class="nb-zero-header-meta"><b data-world-tick>${clock.tick}</b> tick</span></button>` :
-    title + (!inField && !save?.world ? '<span class="nb-zero-header-meta">魔界の序盤</span>' : '');
-
+  const identity = '<strong class="nb-zero-header-title">ネクロマンスブレイブ</strong>';
   const heroStrip = save && !inField ? (() => {
     const heroId = save.identity.protagonistId;
     const heroMax = actorStats(save, heroId);
@@ -802,9 +795,10 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
       primaryHtml = `<div class="nb-primary-action-deck${cancel ? ' nc-s4-confirm-actions' : ''}">${cancel}<button type="button" class="nb-primary-btn" data-primary-action="${esc(pa.id)}" ${tabAttr} ${disabledAttr}><span>${esc(pa.label)}</span></button></div>`;
     }
     const hasNewQuest = getNecromanceOpeningRequests(current).some(request => request.status === 'AVAILABLE');
+    const activeNav = tab === 'tactics' || (tab === 'prep' && values.prepCategory === 'link') ? 'roster' : tab === 'prep' ? 'home' : tab;
     const footerHtml = view.showingSettlement ? '' :
       `${view.storyActions ?? primaryHtml}<nav class="no-nav" aria-label="冒険の画面">${Object.entries(navTabs).map(([id, title]) =>
-        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, tab === id, id === 'quests' && hasNewQuest)).join('')}</nav>`;
+        nav(id as Tab, id === 'explore' && atDepartureHub(current) ? 'マップ' : title, activeNav === id, id === 'quests' && hasNewQuest)).join('')}</nav>`;
     root.innerHTML = frame(view.html, footerHtml) + (view.fullMapHtml ?? '');
   }
   const journeyId = root.querySelector<HTMLElement>('[data-journey-result]')?.dataset.journeyResult;
@@ -2789,6 +2783,11 @@ root.addEventListener('click', event => {
       }
       if (tab === 'prep' && target.dataset.linkMember) values.linkIndividual = target.dataset.linkMember;
       if (tab !== 'prep' && tab !== 'roster') delete values.returnToMap;
+    }
+    if (requestedTab === 'roster' && target.dataset.campSlot && atDepartureHub(save)) {
+      values.rosterView = 'swap';
+      values.swapSlot = target.dataset.campSlot;
+      delete values.swapCandidate;
     }
     if (requestedTab !== 'roster') {
       delete values.rosterView;

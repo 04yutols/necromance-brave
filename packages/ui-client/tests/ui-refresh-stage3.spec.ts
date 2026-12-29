@@ -398,7 +398,9 @@ test('interactive flow, state matrix, legacy save compatibility, purple-only-uni
   await page.setViewportSize({ width: 390, height: 844 });
   await injectSave(page, legacyPreEquip);
   await expect(page.locator('[data-home-tile="gear"]')).toBeDisabled();
-  await expect(page.locator('[data-home-tile="shop"]')).toBeDisabled();
+  await openFacility(page, 'recovery');
+  await expect(page.locator('.nc-camp-tabs [data-prep-category="shop"]')).toBeDisabled();
+  await page.locator('nav [data-tab="home"]').click();
   await assertCleanLayout(page, 'legacy-pre-equip-home-390');
 
   const legacyStage2 = createNecromanceGame({
