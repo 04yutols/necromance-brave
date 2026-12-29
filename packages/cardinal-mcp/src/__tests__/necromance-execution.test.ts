@@ -73,7 +73,7 @@ test('explicit execution declarations and resources preserve older checkpoints a
   assert.equal(capabilities.capabilities.equipmentOverhaulStage1, true);
   assert.equal(capabilities.capabilities.equipmentOverhaulStage2, true);
   assert.equal(capabilities.capabilities.monsterVarietyPhase1, true);
-  const depthTwoVersions = Array.from({ length: 51 }, (_, i) => [
+  const depthTwoVersions = Array.from({ length: 52 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${42 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${46 + i}.0`, `NB-EQUIPMENT-1.${35 + i}.0`,
   ]);
   const versionsFromSupply = (startMinor: number, endMinor: number) =>
@@ -95,7 +95,7 @@ test('explicit execution declarations and resources preserve older checkpoints a
     versionsFromSupply(71, 93));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_ALL_JOBS_TRIAL')).map(e => e.binding.rulesetVersion),
     versionsFromSupply(83, 93));
-  const depthThreeVersions = Array.from({ length: 38 }, (_, i) => [
+  const depthThreeVersions = Array.from({ length: 39 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${55 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${59 + i}.0`, `NB-EQUIPMENT-1.${48 + i}.0`,
   ]).flat();
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('BOSS_BREAK_WEAK_POINT')).map(e => e.binding.rulesetVersion),
