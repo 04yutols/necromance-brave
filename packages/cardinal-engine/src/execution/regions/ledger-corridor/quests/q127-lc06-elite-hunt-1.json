@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_LC06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "帳簿喰いの魔狼",
+  "areaId": "LEDGER_CORRIDOR_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-LEDGER_CORRIDOR_AREA_06-1.0.0",
+  "recommendedLevel": 131,
+  "requires": {
+    "afterAreaClear": "LEDGER_CORRIDOR_AREA_05"
+  },
+  "entryFrom": "ledger_corridor_area_06_stop_13",
+  "tileId": "ledger_corridor_area_06_request",
+  "tile": {
+    "label": "回廊裏の獣道の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "ledger_corridor_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_LC06_QUEST_ELITE",
+    "label": "帳簿喰いの魔狼",
+    "level": 131,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1300,
+    "repeat": 0
+  },
+  "rewardXp": 786,
+  "brief": "帳簿喰いの魔狼を討伐する。",
+  "objectiveText": "回廊裏の獣道の裏手で帳簿喰いの魔狼を討伐する。",
+  "completionText": "帳簿喰いの魔狼を討伐した。"
+}

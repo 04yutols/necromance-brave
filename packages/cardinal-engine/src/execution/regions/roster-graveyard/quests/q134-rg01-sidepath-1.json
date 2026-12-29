@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RG01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "欠けた名簿",
+  "areaId": "ROSTER_GRAVEYARD_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-ROSTER_GRAVEYARD_AREA_01-1.0.0",
+  "recommendedLevel": 137,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "roster_graveyard_area_01_stop_03",
+  "tileId": "roster_graveyard_area_01_request",
+  "tile": {
+    "label": "墓原の縁の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "roster_graveyard_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "roster_graveyard_area_01_request_cache",
+  "treasureTile": {
+    "label": "欠けた名簿の頁",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "roster_graveyard_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "墓原の縁の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "欠けた名簿の頁を回収した。"
+  },
+  "rewardXp": 822,
+  "brief": "欠けた名簿の頁を回収する。",
+  "objectiveText": "墓原の縁の裏手で欠けた名簿の頁を回収する。",
+  "completionText": "欠けた名簿の頁を回収した。"
+}

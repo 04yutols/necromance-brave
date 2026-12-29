@@ -117,6 +117,7 @@ export function standardBossJobState(id, stars) {
 
 export function resolveTargetWinRateBand(role, areaOrder = null, depth = 1) {
   const normalizedRole = normalizeBossRole(role);
+  if (depth === 6) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth6Boss : PASS_BAND_PRESETS.depth6Normal;
   if (depth === 5) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth5Boss : PASS_BAND_PRESETS.depth5Normal;
   if (depth === 4) {
     if (normalizedRole === 'depth') return PASS_BAND_PRESETS.depth4Boss;
@@ -200,7 +201,8 @@ export function buildEquipmentLoadoutForEstimator({
 
   const snap = NecromanceEquipmentRules.stage2Snapshot();
   const set = equipmentSetForDepth(rulesetVersion, depth);
-  const depthScale = set === 'NRE_DEPTH_5' ? NecromanceRules.depthFive().equipmentBaseBps
+  const depthScale = set === 'NRE_DEPTH_6' ? NecromanceRules.depthSix().equipmentBaseBps
+    : set === 'NRE_DEPTH_5' ? NecromanceRules.depthFive().equipmentBaseBps
     : set === 'NRE_DEPTH_4' ? NecromanceRules.depthFour().equipmentBaseBps
     : set === 'NRE_DEPTH_3' ? NecromanceRules.depthThree().equipmentBaseBps
     : set === 'NRE_DEPTH_2' ? NecromanceRules.depthTwo().equipmentBaseBps : 10000;
@@ -1184,7 +1186,7 @@ export function estimateBossStats(rawSpec, options = {}) {
   const enemyWait = NecromanceExecutionRules.wait(executionTuning.enemyWait, bossAgi);
   const enemyCycleCtb = windupCounts + enemyWait;
   const estimatedEnemyActions = estimatedBattleCtb / enemyCycleCtb;
-  const depthBossCombat = role === 'depth' && depth === 5
+  const depthBossCombat = role === 'depth' && depth >= 5
     ? getRegisteredDepth(depth)?.map.slots.flatMap(slot =>
         Object.values(getRegisteredRegion(slot.regionId)?.areasById ?? {})
           .flatMap(area => area.encounters)).find(encounter => encounter.id === id)?.combat

@@ -1,0 +1,405 @@
+{
+  "areaId": "RATION_STOREHOUSE_AREA_01",
+  "label": "貯蔵庫の搬入口",
+  "depth": 6,
+  "boardVersion": "NB-AREA-BOARD-RATION_STOREHOUSE_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "ration_storehouse_area_01_entry",
+  "exitTileId": "ration_storehouse_area_01_exit",
+  "bossTileId": "ration_storehouse_area_01_boss",
+  "tiles": [
+    {
+      "id": "ration_storehouse_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "ration_storehouse_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_01",
+      "label": "蔵内の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "ration_storehouse_area_01_stop_02",
+        "ration_storehouse_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_02",
+      "label": "蔵内の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "ration_storehouse_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "貯蔵庫の搬入口に、配給の気配が満ちている。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_03",
+      "label": "蔵内の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "ration_storehouse_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_04",
+      "label": "蔵内を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "ration_storehouse_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RA01_WOLF"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_05",
+      "label": "蔵内の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "ration_storehouse_area_01_stop_06",
+        "ration_storehouse_area_01_stop_09"
+      ],
+      "grantsClue": "RA01_BANNER_ORDER",
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_06",
+      "label": "蔵内の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "ration_storehouse_area_01_stop_07",
+        "ration_storehouse_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_07",
+      "label": "蔵内の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "ration_storehouse_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_08",
+      "label": "蔵内を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "ration_storehouse_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RA01_SKELETON"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_09",
+      "label": "蔵内を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "ration_storehouse_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RA01_ARMOR"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_10",
+      "label": "蔵内の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "ration_storehouse_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_stop_11",
+      "label": "蔵内の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "ration_storehouse_area_01_boss",
+        "ration_storehouse_area_01_exit"
+      ],
+      "grantsClue": "RA01_GATE_SIGIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_boss",
+      "label": "荷を数える荷役",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "ration_storehouse_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RATION_STOREHOUSE_AREA_01_BOSS"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_01_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RA01_WOLF",
+      "label": "蔵内を守る魔狼",
+      "level": 131,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RA01_SKELETON",
+      "label": "蔵内を守る骸骨",
+      "level": 131,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RA01_ARMOR",
+      "label": "蔵内を守る鎧",
+      "level": 131,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RATION_STOREHOUSE_AREA_01_BOSS",
+      "label": "荷を数える荷役",
+      "level": 132,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "配給の一撃",
+        "hpBps": 497000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RATION_STOREHOUSE_AREA_01_BOSS",
+    "name": "荷を数える荷役",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "配給の一撃"
+    }
+  },
+  "texts": {
+    "description": "貯蔵庫の搬入口に、配給の気配が満ちている。",
+    "bossCleared": "荷を数える荷役が退き、道が開いた。",
+    "tileEvents": {
+      "ration_storehouse_area_01_stop_01": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。",
+      "ration_storehouse_area_01_stop_02": "貯蔵庫の搬入口に、配給の気配が満ちている。",
+      "ration_storehouse_area_01_stop_03": "包みから物資を回収した。",
+      "ration_storehouse_area_01_stop_05": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。",
+      "ration_storehouse_area_01_stop_06": "包みから物資を回収した。",
+      "ration_storehouse_area_01_stop_07": "物陰で傷を手当てした。",
+      "ration_storehouse_area_01_stop_10": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。",
+      "ration_storehouse_area_01_stop_11": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+    }
+  },
+  "growth": {
+    "routeId": "P6_RATION_STOREHOUSE_AREA_01",
+    "rewards": {
+      "ENC_RA01_WOLF": {
+        "kind": "ROUTE",
+        "first": 1190,
+        "repeat": 1190
+      },
+      "ENC_RA01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1190,
+        "repeat": 1190
+      },
+      "ENC_RA01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1190,
+        "repeat": 1190
+      },
+      "ENC_RATION_STOREHOUSE_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 2390,
+        "repeat": 1190
+      }
+    },
+    "runs": [
+      [
+        "ENC_RA01_WOLF"
+      ],
+      [
+        "ENC_RA01_WOLF",
+        "ENC_RA01_SKELETON"
+      ],
+      [
+        "ENC_RA01_WOLF",
+        "ENC_RA01_ARMOR"
+      ],
+      [
+        "ENC_RA01_WOLF",
+        "ENC_RA01_SKELETON"
+      ],
+      [
+        "ENC_RA01_WOLF",
+        "ENC_RA01_SKELETON",
+        "ENC_RATION_STOREHOUSE_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RA01_BANNER_ORDER": "蔵内の跡",
+    "RA01_GATE_SIGIL": "蔵内の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "ration_storehouse_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "ration_storehouse_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

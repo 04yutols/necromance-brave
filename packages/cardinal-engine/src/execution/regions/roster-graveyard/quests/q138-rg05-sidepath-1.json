@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RG05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "封じられた墓門",
+  "areaId": "ROSTER_GRAVEYARD_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-ROSTER_GRAVEYARD_AREA_05-1.0.0",
+  "recommendedLevel": 141,
+  "requires": {
+    "afterAreaClear": "ROSTER_GRAVEYARD_AREA_04"
+  },
+  "entryFrom": "roster_graveyard_area_05_stop_03",
+  "tileId": "roster_graveyard_area_05_request",
+  "tile": {
+    "label": "封じられた墓門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "roster_graveyard_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "roster_graveyard_area_05_request_cache",
+  "treasureTile": {
+    "label": "墓門の封印札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "roster_graveyard_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "封じられた墓門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "墓門の封印札を回収した。"
+  },
+  "rewardXp": 846,
+  "brief": "墓門の封印札を回収する。",
+  "objectiveText": "封じられた墓門の裏手で墓門の封印札を回収する。",
+  "completionText": "墓門の封印札を回収した。"
+}

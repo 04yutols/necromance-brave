@@ -156,9 +156,17 @@ const depthFiveBossEncounters: Record<string, string> = {
   NRS_GATEKEEPER: 'ENC_WB_DEPTH_5_GATEKEEPER',
 };
 
+const depthSixBossEncounters: Record<string, string> = {
+  NRS_DIRECT_DOMAIN_GATE_LORD: 'ENC_DIRECT_DOMAIN_GATE_AREA_07_BOSS',
+  NRS_LEDGER_CORRIDOR_LORD: 'ENC_LEDGER_CORRIDOR_AREA_07_BOSS',
+  NRS_RATION_STOREHOUSE_LORD: 'ENC_RATION_STOREHOUSE_AREA_07_BOSS',
+  NRS_ROSTER_GRAVEYARD_LORD: 'ENC_ROSTER_GRAVEYARD_AREA_07_BOSS',
+  NRS_REGISTRAR: 'ENC_RG_DEPTH_6_REGISTRAR',
+};
+
 export function resolveAdoptedArtForSpecies(speciesId?: string | null): AdoptedEnemyArtAsset | undefined {
   if (!speciesId) return undefined;
-  const boss = depthFiveBossEncounters[speciesId];
+  const boss = depthSixBossEncounters[speciesId] ?? depthFiveBossEncounters[speciesId];
   if (boss) return registeredBossArt(boss);
   const resolvedSpeciesId = DEPTH4_BOSS_SPECIES_FALLBACKS[speciesId]?.fallbackSpeciesId ?? speciesId;
   const key = NORMAL_ENEMY_ART_BY_SPECIES_ID[resolvedSpeciesId];

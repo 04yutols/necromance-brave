@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_LC05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "封じられた書庫",
+  "areaId": "LEDGER_CORRIDOR_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-LEDGER_CORRIDOR_AREA_05-1.0.0",
+  "recommendedLevel": 131,
+  "requires": {
+    "afterAreaClear": "LEDGER_CORRIDOR_AREA_04"
+  },
+  "entryFrom": "ledger_corridor_area_05_stop_03",
+  "tileId": "ledger_corridor_area_05_request",
+  "tile": {
+    "label": "封じられた書庫門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ledger_corridor_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "ledger_corridor_area_05_request_cache",
+  "treasureTile": {
+    "label": "書庫の封印札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ledger_corridor_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "封じられた書庫門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "書庫の封印札を回収した。"
+  },
+  "rewardXp": 786,
+  "brief": "書庫の封印札を回収する。",
+  "objectiveText": "封じられた書庫門の裏手で書庫の封印札を回収する。",
+  "completionText": "書庫の封印札を回収した。"
+}

@@ -211,7 +211,11 @@ const depthFivePressure = Object.fromEntries(
   ['GHOST_CITY', 'ROT_FOREST', 'OBLIVION_RIDGE', 'WAILING_BASIN'].flatMap((region, index) =>
     ['01', '03', '04'].map(n => [`ENC_${region}_AREA_${n}_BOSS`, ['静寂', '腐海', '忘却', '慟哭'][index]])),
 );
-const regionalPressure = { ...depthTwoPressure, ...depthThreePressure, ...depthFourPressure, ...depthFivePressure };
+const depthSixPressure = Object.fromEntries(
+  ['DIRECT_DOMAIN_GATE', 'LEDGER_CORRIDOR', 'RATION_STOREHOUSE', 'ROSTER_GRAVEYARD'].flatMap((region, index) =>
+    ['01', '03', '04'].map(n => [`ENC_${region}_AREA_${n}_BOSS`, ['検札', '帳簿', '配給', '名簿'][index]])),
+);
+const regionalPressure = { ...depthTwoPressure, ...depthThreePressure, ...depthFourPressure, ...depthFivePressure, ...depthSixPressure };
 export function pressureLabel(id?: string) { return id && regionalPressure[id] || '弔いの圧'; }
 export function funeralPressureBps(version: string, definitionId: string | undefined, opportunities: number) {
   const rules = funeralPressureRules;
@@ -248,6 +252,11 @@ const foundationSnapshotForVersion = (version: string) => {
       const fifth = Foundation.depthFive();
       extra.species.push(...fifth.species);
       extra.abilities.push(...fifth.abilities);
+    }
+    if (depthGrowthForVersion(version).some(g => g.depth === 6)) {
+      const sixth = Foundation.depthSix();
+      extra.species.push(...sixth.species);
+      extra.abilities.push(...sixth.abilities);
     }
     return { ...full, species: [...full.species, ...extra.species], abilities: [...full.abilities, ...extra.abilities] };
   }
@@ -317,7 +326,7 @@ export class NecromanceExecutionRules {
         rulesDigest: sha256(canonicalJson({
           version,
           parentRulesDigest: parent.rulesDigest,
-          ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}), ...(edition.edition.depthGrowth.depth === 3 ? { depthThree: Foundation.depthThree(), depthThreePressure } : {}), ...(edition.edition.depthGrowth.depth === 4 ? { depthFour: Foundation.depthFour(), depthFourPressure } : {}), ...(edition.edition.depthGrowth.depth === 5 ? { depthFive: Foundation.depthFive(), depthFivePressure } : {}) } : {}),
+          ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}), ...(edition.edition.depthGrowth.depth === 3 ? { depthThree: Foundation.depthThree(), depthThreePressure } : {}), ...(edition.edition.depthGrowth.depth === 4 ? { depthFour: Foundation.depthFour(), depthFourPressure } : {}), ...(edition.edition.depthGrowth.depth === 5 ? { depthFive: Foundation.depthFive(), depthFivePressure } : {}), ...(edition.edition.depthGrowth.depth === 6 ? { depthSix: Foundation.depthSix(), depthSixPressure } : {}) } : {}),
           ...(edition.edition.firstEncounter ? { firstEncounter: edition.edition.firstEncounter } : {}),
           ...(edition.edition.openingIntroPrologue ? { openingIntroPrologue: edition.edition.openingIntroPrologue } : {}),
           ...(edition.edition.collapsedRoadGatePassThrough ? { collapsedRoadGatePassThrough: edition.edition.collapsedRoadGatePassThrough } : {}),

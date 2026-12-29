@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_LC02_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "棚道の鎧",
+  "areaId": "LEDGER_CORRIDOR_AREA_02",
+  "areaBoardVersion": "NB-AREA-BOARD-LEDGER_CORRIDOR_AREA_02-1.0.0",
+  "recommendedLevel": 128,
+  "requires": {
+    "afterAreaClear": "LEDGER_CORRIDOR_AREA_01"
+  },
+  "entryFrom": "ledger_corridor_area_02_stop_05",
+  "tileId": "ledger_corridor_area_02_request",
+  "tile": {
+    "label": "帳簿の棚道の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 95,
+    "next": [
+      "ledger_corridor_area_02_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_LC02_QUEST_ELITE",
+    "label": "棚道の鎧",
+    "level": 128,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_ARMOR",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1270,
+    "repeat": 0
+  },
+  "rewardXp": 768,
+  "brief": "棚道の鎧を討伐する。",
+  "objectiveText": "帳簿の棚道の裏手で棚道の鎧を討伐する。",
+  "completionText": "棚道の鎧を討伐した。"
+}

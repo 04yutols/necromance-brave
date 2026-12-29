@@ -175,7 +175,7 @@ test('late upgrade, projection and storage failures leave every byte intact acro
     }, () => {
       if (failure === 'projection') throw new Error('projection');
     }), failure === 'upgrade' ? /WORLD_HIDDEN_PAUSED/ : failure === 'projection' ? /projection/ : /QuotaExceededError/);
-    assert.equal(steps, failure === 'upgrade' ? 11 : 21);
+    assert.equal(steps, failure === 'upgrade' ? 11 : 28);
     assert.deepEqual(reader.snapshot(), before);
     assert.deepEqual(await adapter.read(), original);
     assert.deepEqual(await reader.load(), before);

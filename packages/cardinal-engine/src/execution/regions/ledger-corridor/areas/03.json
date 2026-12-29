@@ -1,0 +1,406 @@
+{
+  "areaId": "LEDGER_CORRIDOR_AREA_03",
+  "label": "墨の澱み",
+  "depth": 6,
+  "boardVersion": "NB-AREA-BOARD-LEDGER_CORRIDOR_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "ledger_corridor_area_03_entry",
+  "exitTileId": "ledger_corridor_area_03_exit",
+  "bossTileId": "ledger_corridor_area_03_boss",
+  "tiles": [
+    {
+      "id": "ledger_corridor_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "ledger_corridor_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_01",
+      "label": "棚道の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "ledger_corridor_area_03_stop_02",
+        "ledger_corridor_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "帳簿の頁がめくれる音だけが、回廊に残っている。"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_02",
+      "label": "棚道の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "ledger_corridor_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "墨の澱みに、帳簿の気配が満ちている。"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_03",
+      "label": "棚道の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "ledger_corridor_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_04",
+      "label": "棚道を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "ledger_corridor_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_LC03_SKELETON"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_05",
+      "label": "棚道の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "ledger_corridor_area_03_stop_06",
+        "ledger_corridor_area_03_stop_09"
+      ],
+      "grantsClue": "LC03_DRILL_BOARD",
+      "event": {
+        "kind": "RECORD",
+        "label": "帳簿の頁がめくれる音だけが、回廊に残っている。"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_06",
+      "label": "棚道の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "ledger_corridor_area_03_stop_07",
+        "ledger_corridor_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_07",
+      "label": "棚道の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "ledger_corridor_area_03_exit",
+        "ledger_corridor_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_08",
+      "label": "棚道を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "ledger_corridor_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_LC03_WOLF"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_09",
+      "label": "棚道を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "ledger_corridor_area_03_stop_10",
+        "ledger_corridor_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_LC03_ARMOR"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_10",
+      "label": "棚道を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "ledger_corridor_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_LC03_SKELETON"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_stop_11",
+      "label": "棚道の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "ledger_corridor_area_03_boss",
+        "ledger_corridor_area_03_exit"
+      ],
+      "grantsClue": "LC03_FORMATION_MARKER",
+      "event": {
+        "kind": "RECORD",
+        "label": "帳簿の頁がめくれる音だけが、回廊に残っている。"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_boss",
+      "label": "墨に溶けた粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "ledger_corridor_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_LEDGER_CORRIDOR_AREA_03_BOSS"
+      }
+    },
+    {
+      "id": "ledger_corridor_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_LC03_SKELETON",
+      "label": "棚道を守る骸骨",
+      "level": 128,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_LC03_ARMOR",
+      "label": "棚道を守る鎧",
+      "level": 128,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_LC03_WOLF",
+      "label": "棚道を守る魔狼",
+      "level": 128,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_LEDGER_CORRIDOR_AREA_03_BOSS",
+      "label": "墨に溶けた粘体",
+      "level": 129,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "帳簿の一撃",
+        "hpBps": 450000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_LEDGER_CORRIDOR_AREA_03_BOSS",
+    "name": "墨に溶けた粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "帳簿の一撃"
+    }
+  },
+  "texts": {
+    "description": "墨の澱みに、帳簿の気配が満ちている。",
+    "bossCleared": "墨に溶けた粘体が退き、道が開いた。",
+    "tileEvents": {
+      "ledger_corridor_area_03_stop_01": "帳簿の頁がめくれる音だけが、回廊に残っている。",
+      "ledger_corridor_area_03_stop_02": "墨の澱みに、帳簿の気配が満ちている。",
+      "ledger_corridor_area_03_stop_03": "包みから物資を回収した。",
+      "ledger_corridor_area_03_stop_05": "帳簿の頁がめくれる音だけが、回廊に残っている。",
+      "ledger_corridor_area_03_stop_06": "包みから物資を回収した。",
+      "ledger_corridor_area_03_stop_07": "物陰で傷を手当てした。",
+      "ledger_corridor_area_03_stop_11": "帳簿の頁がめくれる音だけが、回廊に残っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P6_LEDGER_CORRIDOR_AREA_03",
+    "rewards": {
+      "ENC_LC03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1163,
+        "repeat": 1163
+      },
+      "ENC_LC03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1163,
+        "repeat": 1163
+      },
+      "ENC_LC03_WOLF": {
+        "kind": "ROUTE",
+        "first": 1163,
+        "repeat": 1163
+      },
+      "ENC_LEDGER_CORRIDOR_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 2333,
+        "repeat": 1163
+      }
+    },
+    "runs": [
+      [
+        "ENC_LC03_SKELETON"
+      ],
+      [
+        "ENC_LC03_SKELETON",
+        "ENC_LC03_ARMOR"
+      ],
+      [
+        "ENC_LC03_SKELETON",
+        "ENC_LC03_WOLF"
+      ],
+      [
+        "ENC_LC03_SKELETON",
+        "ENC_LC03_ARMOR"
+      ],
+      [
+        "ENC_LC03_SKELETON",
+        "ENC_LC03_WOLF",
+        "ENC_LEDGER_CORRIDOR_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "LC03_DRILL_BOARD": "棚道の跡",
+    "LC03_FORMATION_MARKER": "棚道の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "ledger_corridor_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "ledger_corridor_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

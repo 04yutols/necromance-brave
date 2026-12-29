@@ -1,0 +1,474 @@
+{
+  "areaId": "RATION_STOREHOUSE_AREA_06",
+  "label": "蔵裏の獣道",
+  "depth": 6,
+  "boardVersion": "NB-AREA-BOARD-RATION_STOREHOUSE_AREA_06-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "ration_storehouse_area_06_entry",
+  "exitTileId": "ration_storehouse_area_06_exit",
+  "bossTileId": "ration_storehouse_area_06_boss",
+  "tiles": [
+    {
+      "id": "ration_storehouse_area_06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "ration_storehouse_area_06_stop_01",
+        "ration_storehouse_area_06_stop_04"
+      ]
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_01",
+      "label": "蔵内の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 31,
+      "next": [
+        "ration_storehouse_area_06_stop_02",
+        "ration_storehouse_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_02",
+      "label": "蔵内の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 24,
+      "next": [
+        "ration_storehouse_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_03",
+      "label": "蔵内の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 26,
+      "next": [
+        "ration_storehouse_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_04",
+      "label": "蔵内の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 51,
+      "next": [
+        "ration_storehouse_area_06_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_05",
+      "label": "蔵内を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 51,
+      "next": [
+        "ration_storehouse_area_06_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RA06_SHELL"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_06",
+      "label": "蔵内の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 51,
+      "next": [
+        "ration_storehouse_area_06_stop_07",
+        "ration_storehouse_area_06_stop_08",
+        "ration_storehouse_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_07",
+      "label": "蔵内を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 36,
+      "next": [
+        "ration_storehouse_area_06_stop_13",
+        "ration_storehouse_area_06_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RA06_ARMOR"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_08",
+      "label": "蔵内を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 67,
+      "next": [
+        "ration_storehouse_area_06_stop_13",
+        "ration_storehouse_area_06_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RA06_WISP"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_09",
+      "label": "蔵内の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 29,
+      "next": [
+        "ration_storehouse_area_06_stop_10"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_10",
+      "label": "蔵内の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 29,
+      "next": [
+        "ration_storehouse_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_11",
+      "label": "蔵内の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 76,
+      "next": [
+        "ration_storehouse_area_06_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_12",
+      "label": "蔵内の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 76,
+      "next": [
+        "ration_storehouse_area_06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_13",
+      "label": "蔵内の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 51,
+      "next": [
+        "ration_storehouse_area_06_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      },
+      "grantsClue": "RA06_ROLL"
+    },
+    {
+      "id": "ration_storehouse_area_06_stop_14",
+      "label": "蔵内の路地",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 51,
+      "next": [
+        "ration_storehouse_area_06_boss",
+        "ration_storehouse_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+      },
+      "grantsClue": "RA06_HINGE"
+    },
+    {
+      "id": "ration_storehouse_area_06_boss",
+      "label": "配給を喰う魔狼",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 28,
+      "x": 52,
+      "next": [
+        "ration_storehouse_area_06_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RATION_STOREHOUSE_AREA_06_BOSS"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "ration_storehouse_area_06_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 32,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RA06_SHELL",
+      "label": "蔵内を守る甲殻",
+      "level": 136,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RA06_ARMOR",
+      "label": "蔵内を守る鎧",
+      "level": 136,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RA06_WISP",
+      "label": "蔵内を守る怨霊",
+      "level": 136,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RATION_STOREHOUSE_AREA_06_BOSS",
+      "label": "配給を喰う魔狼",
+      "level": 136,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "配給の一撃",
+        "hpBps": 745000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RATION_STOREHOUSE_AREA_06_BOSS",
+    "name": "配給を喰う魔狼",
+    "speciesId": "NRS_WOLF",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "配給の一撃"
+    }
+  },
+  "texts": {
+    "description": "蔵裏の獣道に、配給の気配が満ちている。",
+    "bossCleared": "配給を喰う魔狼が退き、道が開いた。",
+    "tileEvents": {
+      "ration_storehouse_area_06_stop_01": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。",
+      "ration_storehouse_area_06_stop_02": "包みから物資を回収した。",
+      "ration_storehouse_area_06_stop_03": "物陰で傷を手当てした。",
+      "ration_storehouse_area_06_stop_04": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。",
+      "ration_storehouse_area_06_stop_06": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。",
+      "ration_storehouse_area_06_stop_09": "包みから物資を回収した。",
+      "ration_storehouse_area_06_stop_10": "物陰で傷を手当てした。",
+      "ration_storehouse_area_06_stop_11": "包みから物資を回収した。",
+      "ration_storehouse_area_06_stop_12": "包みから物資を回収した。",
+      "ration_storehouse_area_06_stop_13": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。",
+      "ration_storehouse_area_06_stop_14": "配給槽の蓋が閉まる音が、蔵の奥で繰り返された。"
+    }
+  },
+  "growth": {
+    "routeId": "P6_RATION_STOREHOUSE_AREA_06",
+    "rewards": {
+      "ENC_RA06_SHELL": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_RA06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_RA06_WISP": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_RATION_STOREHOUSE_AREA_06_BOSS": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      }
+    },
+    "runs": [
+      [
+        "ENC_RA06_SHELL"
+      ],
+      [
+        "ENC_RA06_SHELL",
+        "ENC_RA06_ARMOR"
+      ],
+      [
+        "ENC_RA06_SHELL",
+        "ENC_RA06_WISP"
+      ],
+      [
+        "ENC_RA06_SHELL",
+        "ENC_RA06_ARMOR"
+      ],
+      [
+        "ENC_RA06_SHELL",
+        "ENC_RA06_WISP",
+        "ENC_RATION_STOREHOUSE_AREA_06_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RA06_ROLL": "蔵内の階段",
+    "RA06_HINGE": "蔵内の路地"
+  },
+  "supplies": [
+    {
+      "tileId": "ration_storehouse_area_06_stop_02",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "ration_storehouse_area_06_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "ration_storehouse_area_06_stop_11",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "ration_storehouse_area_06_stop_12",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

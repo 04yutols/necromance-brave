@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_LEDGER_CORRIDOR",
+  "label": "帳簿の回廊",
+  "depth": 6,
+  "definitionVersion": "NB-REGION-LEDGER_CORRIDOR-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_DIRECT_DOMAIN_GATE"
+  },
+  "clearAreaId": "LEDGER_CORRIDOR_AREA_07",
+  "levelBand": {
+    "entryLevel": 126,
+    "levelCap": 131
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "LEDGER_CORRIDOR_AREA_01",
+      "label": "回廊の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 126,
+      "targetLevel": 127,
+      "xpBudget": 12600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEDGER_CORRIDOR_AREA_02",
+      "label": "帳簿の棚道",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "LEDGER_CORRIDOR_AREA_01",
+      "entryLevel": 127,
+      "targetLevel": 128,
+      "xpBudget": 12700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEDGER_CORRIDOR_AREA_03",
+      "label": "墨の澱み",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "LEDGER_CORRIDOR_AREA_02",
+      "entryLevel": 128,
+      "targetLevel": 129,
+      "xpBudget": 12800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEDGER_CORRIDOR_AREA_04",
+      "label": "照合の間",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "LEDGER_CORRIDOR_AREA_03",
+      "entryLevel": 129,
+      "targetLevel": 130,
+      "xpBudget": 12900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEDGER_CORRIDOR_AREA_05",
+      "label": "封じられた書庫門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "LEDGER_CORRIDOR_AREA_04",
+      "entryLevel": 130,
+      "targetLevel": 131,
+      "xpBudget": 13000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEDGER_CORRIDOR_AREA_06",
+      "label": "回廊裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "LEDGER_CORRIDOR_AREA_05",
+      "entryLevel": 131,
+      "targetLevel": 131,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEDGER_CORRIDOR_AREA_07",
+      "label": "回廊の最深部",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "LEDGER_CORRIDOR_AREA_06",
+      "entryLevel": 131,
+      "targetLevel": 131,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "LEDGER_CORRIDOR_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "LEDGER_CORRIDOR_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "LEDGER_CORRIDOR_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "LEDGER_CORRIDOR_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "LEDGER_CORRIDOR_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "LEDGER_CORRIDOR_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "LEDGER_CORRIDOR_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "LEDGER_CORRIDOR_AREA_01",
+        "to": "LEDGER_CORRIDOR_AREA_02"
+      },
+      {
+        "from": "LEDGER_CORRIDOR_AREA_02",
+        "to": "LEDGER_CORRIDOR_AREA_03"
+      },
+      {
+        "from": "LEDGER_CORRIDOR_AREA_03",
+        "to": "LEDGER_CORRIDOR_AREA_04"
+      },
+      {
+        "from": "LEDGER_CORRIDOR_AREA_04",
+        "to": "LEDGER_CORRIDOR_AREA_05"
+      },
+      {
+        "from": "LEDGER_CORRIDOR_AREA_05",
+        "to": "LEDGER_CORRIDOR_AREA_06"
+      },
+      {
+        "from": "LEDGER_CORRIDOR_AREA_06",
+        "to": "LEDGER_CORRIDOR_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "回廊の先に、配給の貯蔵庫が見えた。"
+}
