@@ -847,8 +847,8 @@
     "packages/ui-client/src/necromance/JobPilotApp.ts": "413f90e7c8dc67969a7d9f6cb13c6ecd1e8c65310239971d4625dbabd3026052",
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
     "packages/ui-client/src/necromance/JobProgressionView.ts": "aa05d219355b97fc386a201f78d9a680977f990ebb8da85632e6b4b9c65eb1c9",
-    "packages/ui-client/src/necromance/MapArtCatalog.ts": "67f0e7a610a59f79abe05853cf5c38b5acf9109a2581e0420672c61fe85e008e",
-    "packages/ui-client/src/necromance/OpeningApp.ts": "752eadfd5ef162c1d08a002e6182aa89728a8809cc8363d22b45e90104862fff",
+    "packages/ui-client/src/necromance/MapArtCatalog.ts": "2fa6b3db59abc1d6f105daa74e8b341b4a2e394857f2205b379cf7fa2171995f",
+    "packages/ui-client/src/necromance/OpeningApp.ts": "3b6eda23061532cc53c67d34802fe70032c2486ff3320e05ad104622c388ce0e",
     "packages/ui-client/src/necromance/OpeningChoices.ts": "98eb5203ae8aa4cbd7647405bba93749b3ddf77e82081641a0a8680768595234",
     "packages/ui-client/src/necromance/OpeningScenery.ts": "2606348cb4e9fedb62bace2f6ef5d045ad0be88bad7fb0686d7baa7830b4fd44",
     "packages/ui-client/src/necromance/OpeningTerrainMap.ts": "9b00575392b984ab170d9f7ece048ed3c1d6c851f63b6d78eda2c30af2e009e1",
@@ -946,7 +946,7 @@
     "packages/ui-client/tests/necromance-wedge-redesign.spec.ts": "d49b9bf8ee354402b588d3e6cb3554445b1c812994d677aab27dbdc9ac4b19ef",
     "packages/ui-client/tests/visible-layout.ts": "91c53ba928299971c98adf716325bc4c7668476c3e54bbaced2ba98e3923aa82",
     "packages/ui-client/tsconfig.json": "1d8b0bbd3ec01c9c134da56211f97eb7a56fc5560aaaa4ae7e679e154617f861",
-    "packages/ui-client/vite.config.ts": "8e273c29674cfe1a0fb40fe988216388d095d689a2bc69fc28f6836503d8eda7",
+    "packages/ui-client/vite.config.ts": "150220407584bf95078fd37fc3947bbe0fc00d8c4f10a8aa51435010c270c20d",
     "scripts/audit-necromance-authoring.mjs": "a056d31545263b5fb240dd2418a25d22e866fc236d7e76826176c6b71012b8ee",
     "scripts/audit-necromance-campaign.mjs": "df407b868c9e4710bdb5bf6a8dc7f92f219b45f3268a9e28286054901241c26a",
     "scripts/audit-necromance-combat.mjs": "61305ae07a724596814c0ee6e5015bb27b43f105be84ea2ad7ab8240ba7fcb8a",
@@ -1094,6 +1094,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "b0417b4ceb5f5e3d07ae738207b31dd98d56727e8d070afac8e0b75c77ee1010",
-  "buildInputDigest": "ca2218b9efc2deb6dec24ebcf6abf2e759911728298ecf91a0dafeca6d3615ed",
-  "digest": "f055441c05ad0e95c9cb62b39ad4f1ebf2a48bb81788d30e81ce5d30b09ee0c9"
+  "buildInputDigest": "bfdbe49cb06822ddbbcd360121b4717d7ac3c7debcc78cada0e5425fba6d6df2",
+  "digest": "a75cb2c4d8ce0c92cfae2aa5a7695498f947ba81f1ff1712b1f250ab516e8969"
 }

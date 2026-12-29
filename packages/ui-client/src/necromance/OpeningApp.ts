@@ -1,3 +1,4 @@
+import { installMapArtLoading } from './MapArtCatalog.js';
 import { animateGrowth } from './Stage2UiKit.js';
 import { jobStars, necromanceJobs, necromanceJobIds, type NecromanceJobId } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
@@ -3143,4 +3144,5 @@ bindBattleTimelinePreview(root, () => ({
   active: Boolean(!busy && entryState === 'ready' && battleActive()),
 }));
 
+installMapArtLoading(root);
 void load();
