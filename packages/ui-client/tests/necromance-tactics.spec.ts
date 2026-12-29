@@ -3,8 +3,8 @@ import {battleCommandSelector, commit, dismissIntroIfPresent, finish, first, rou
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { CardinalFloorScaler, NECROMANCE_LATEST_EXECUTION_VERSION, NecromanceRules } from '@necromance/cardinal-engine';
-import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
+import { NECROMANCE_LATEST_EXECUTION_VERSION } from '@necromance/cardinal-engine';
+import { actorStats, applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, NECROMANCE_DATABASE } from '@necromance/core-runtime';
 
 import { openingView } from '../src/necromance/OpeningView.js';
 import { tacticalBattle } from '../src/necromance/TacticalBattle.js';
@@ -146,10 +146,11 @@ test('ordinary entry compares learned requirements and weapon values without wri
   const openConfirm = page.locator('[data-skill-open-confirm="true"]');
   await expect(openConfirm).toBeDisabled();
   await expect(openConfirm).toHaveAttribute('aria-description', '変更する技を選ぶと確定できます。');
-  await openFacility(page, 'weapon');
-  await choice(page, '比較する武器深度').selectOption('2');
-  await expect(page.getByText(new RegExp('武器基準 ' + CardinalFloorScaler.getWeaponBaseAtk(2) + ' / 本人攻撃 ' +
-    NecromanceRules.heroStats(before.progression.hero.level, 2).atk))).toBeVisible();
+  await openFacility(page, 'growth');
+  await expect(page.locator('[data-prep-category="weapon"]')).toHaveCount(0);
+  const expectedHero = actorStats(before, before.identity.protagonistId);
+  await expect(page.locator('[data-hero-growth-stat="maxHp"] [data-current]')).toHaveText(String(expectedHero.maxHp));
+  await expect(page.locator('[data-hero-growth-stat="atk"] [data-current]')).toHaveText(String(expectedHero.atk));
   expect(await stored(page)).toEqual(before);
   await page.locator('nav [data-tab="explore"]').click();
   await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();

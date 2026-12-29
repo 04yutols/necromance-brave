@@ -2109,7 +2109,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       const job = jobs && necromanceJobs[jobs.current];
       const jobArt = jobs && unlocked ? campJobArt(jobs.current) : undefined;
       const portrait = jobArt && job && jobs
-        ? `<img src="${jobArt}" data-camp-job="${jobs.current}" alt="${esc(job.label)}">`
+        ? `<span class="nc-camp-job-art" data-camp-job="${jobs.current}" role="img" aria-label="${esc(job.label)}"></span>`
         : s2HeroArtImg('nc-camp-hero');
       const lastJourney = results.journeys.at(-1);
       const unlockedSlots = !away && lastJourney?.deploymentUnlocked;
