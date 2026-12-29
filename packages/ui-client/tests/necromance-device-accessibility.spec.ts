@@ -25,8 +25,8 @@ test('viewport height changes and orientation preserve actual state and controls
  await evidence(page,info,'CHROME_VIEWPORT_RESIZE_SIMULATION_NOT_ANDROID_URL_BAR_OR_OS_ROTATION',{frames,exactSavePreserved:true});
 });
 test('two hundred percent root text grows and remains operable without horizontal clipping',async({page},info)=>{
- test.setTimeout(120000);await page.setViewportSize({width:320,height:568});await start(page);const before=await page.locator('.nc-s2-progress-desc').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),saved=await raw(page);
- await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});const after=await page.locator('.nc-s2-progress-desc').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize));expect(after).toBeGreaterThanOrEqual(before*1.99);
+ test.setTimeout(120000);await page.setViewportSize({width:320,height:568});await start(page);const before=await page.locator('[data-home-progress] p').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),saved=await raw(page);
+ await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});const after=await page.locator('[data-home-progress] p').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize));expect(after).toBeGreaterThanOrEqual(before*1.99);
  const home=await noOverflow(page);await visibleLayout(page);expect(await raw(page)).toBe(saved);await page.screenshot({path:info.outputPath('home-text-200.png')});
  await first(page);await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');const battleSave=await raw(page),combat=await noOverflow(page);await visibleLayout(page);expect(await raw(page)).toBe(battleSave);await page.screenshot({path:info.outputPath('combat-text-200.png')});
  await evidence(page,info,'ROOT_FONT_SIZE_200_PERCENT_NOT_PINCH_ZOOM_OR_PHYSICAL_LARGE_TEXT',{before,after,home,combat,controlsReachable:true});

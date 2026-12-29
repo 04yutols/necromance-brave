@@ -15,7 +15,7 @@ import {
   projectNecromanceResults,
 } from '@necromance/core-runtime';
 import type { NecromanceSave, Operation } from '@necromance/core-runtime';
-import { dismissIntroIfPresent, restoreRecord, start, state, tab } from './cycle-test-driver.js';
+import { commit, dismissIntroIfPresent, mapDeparture, raw, restoreRecord, start, state, tab } from './cycle-test-driver.js';
 import { depthDoorLabel, departureRegions, observeMapUnlock } from '../src/necromance/OpeningTerrainMap.js';
 import { openingView } from '../src/necromance/OpeningView.js';
 
@@ -256,16 +256,20 @@ test('home jobs tile shows the unlock condition and opens the current job at gat
   const legacy = structuredClone(save);
   delete legacy.progression.jobs;
   expect(openingView(legacy, 'home', {}, '').html).toContain('data-home-tile="jobs" data-facility-locked="true" disabled');
-
   await injectSave(page, save);
-  await dismissIntroIfPresent(page);
-  const tile = page.locator('.nc-s2-prep-grid [data-home-tile="jobs"]');
+  const tile = page.locator('[data-home-tile="jobs"]');
   await expect(tile).toBeDisabled();
-  await expect(tile).toHaveClass(/is-locked/);
   await expect(tile).toHaveAccessibleDescription('深度2クリア後の帰還で解放');
-  await expect(tile.locator('small')).toHaveText('深度2クリア後の帰還で解放');
-  expect(await tile.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect(tile.locator('small')).toHaveText('深度2突破・帰還');
+  await expect(page.locator('.nc-camp-mastery')).toHaveCount(0);
+  await page.locator('[data-camp-growth]').click();
+  const jobs = page.locator('.nc-camp-tabs [data-prep-category="jobs"]');
+  await expect(jobs).toBeDisabled();
+  await expect(jobs).toHaveAccessibleDescription('深度2クリア後の帰還で解放');
+  await expect(jobs.locator('small')).toHaveText('深度2クリア後の帰還で解放');
+  expect(await jobs.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await assertCleanLayout(page, 'locked jobs');
+  await tab(page, 'home').click();
 
   // Render the gate fixture directly because a synthetic gate cannot pass save replay.
   save.progression.jobs!.gate = 2;
@@ -275,10 +279,14 @@ test('home jobs tile shows the unlock condition and opens the current job at gat
   }, openingView(save, 'home', {}, '').html);
   await expect(page.locator('[data-prep-category="jobs"]')).toHaveCount(1);
   await expect(tile).toBeEnabled();
-  await expect(tile.locator('small')).toHaveText('戦士');
+  await expect(tile).toContainText('転職');
+  await expect(page.locator('[data-camp-growth]')).toContainText('戦士');
+  await expect(page.locator('.nc-camp-mastery')).toHaveAccessibleName('熟練度 1');
   await assertCleanLayout(page, 'unlocked jobs');
+  await expect(tile).toHaveAttribute('data-prep-category', 'jobs');
+  // The real save is still locked. A stale button cannot bypass the gate.
   await tile.click();
-  await expect(page.locator('[data-prep-view="jobs"]')).toBeVisible();
+  await expect(page.locator('[data-prep-view="growth"]')).toBeVisible();
 });
 
 test('new save primary flow, all 7 screens interaction, and state coverage at 390x844 and 320x568', async ({ page }, info) => {
@@ -450,8 +458,8 @@ test('new save primary flow, all 7 screens interaction, and state coverage at 39
   const legacySave = createNecromanceGame({ worldId: 'STAGE2_LEGACY_COMPAT', seed: 42, rulesetVersion: NECROMANCE_OPENING_CYCLE_VERSION });
   await injectSave(page, legacySave);
   await expect(page.locator('[data-s2-screen="home"]')).toBeVisible();
-  await expect(page.locator('[data-home-tile="tactics"]')).toBeDisabled();
   await page.locator('[data-home-tile="party"]').click();
+  await expect(page.locator('.nc-camp-tabs [data-tab="tactics"]')).toBeDisabled();
   await expect(page.locator('[data-s2-screen="party"]')).toBeVisible();
   await tab(page, 'home').click();
   await page.locator('[data-home-tile="skills"]').click();
@@ -553,4 +561,90 @@ test('depth map pins and names fit both mobile sizes', async ({ page }) => {
       });
     })).toBe(true);
   }
+});
+
+async function checkCampFrame(page: Page) {
+  const camp = page.locator('.nc-camp');
+  await expect(camp.locator('.nc-camp-squad button')).toHaveCount(4);
+  await expect(camp.locator('.nc-camp-actions button')).toHaveText([/転職/, /スキル/, /武具/, /補給/]);
+  await expect(camp.locator('.nc-camp-go')).toBeInViewport({ ratio: 1 });
+  await expect(camp.locator('.nc-camp-goal')).toBeInViewport({ ratio: 1 });
+  const overflow = await camp.evaluate(el => {
+    const frames = [document.documentElement, el.closest('[data-opening-stage]')!, el.closest('main')!, el];
+    const actions = [...el.querySelectorAll('.nc-camp-actions button, .nc-camp-go')];
+    return [...frames, ...actions].filter(n => n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1)
+      .map(n => [n.className, n.clientHeight, n.scrollHeight, n.clientWidth, n.scrollWidth]);
+  });
+  expect(overflow).toEqual([]);
+  await expect(page.locator('[data-world-tick]')).toHaveCount(0);
+  await expect(camp).not.toContainText(/武器基準|死霊術 Lv|中核/);
+}
+
+for (const [width, height] of [[320, 568], [390, 844]] as const) {
+  test(`camp B: one screen, resume, groups and request shortcuts at ${width}`, async ({ page }, info) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width, height });
+    await start(page, 42);
+    await checkCampFrame(page);
+    await expect(page.locator('[data-home-tile="jobs"]')).toBeDisabled();
+    await page.locator('[data-depart-direct]').click();
+    await commit(page, mapDeparture);
+    await tab(page, 'home').click();
+    await checkCampFrame(page);
+    await expect(page.locator('[data-home-away-notice]')).toContainText('未帰還');
+    await page.screenshot({ path: info.outputPath(`away-${width}.png`) });
+    const away = await raw(page);
+    await page.locator('[data-home-resume]').click();
+    await expect(page.locator('[data-exploration-mode="district-board"]')).toBeVisible();
+    expect(await raw(page)).toBe(away);
+
+    // A generated, replayable first-return save. No synthetic job gate in IndexedDB.
+    const returned = buildCanonicalSave(2, 1);
+    await injectSave(page, returned);
+    const before = await raw(page);
+    await checkCampFrame(page);
+    await page.locator('[data-home-tile="supplies"]').click();
+    await expect(page.locator('.nc-supply-shop')).toBeVisible();
+    await page.locator('.nc-camp-tabs [data-prep-category="world"]').click();
+    await expect(page.locator('[data-world-tick]')).toBeHidden();
+    await page.locator('details:has([data-world-tick]) summary').click();
+    await expect(page.locator('[data-world-tick]')).toBeVisible();
+    await tab(page, 'home').click();
+    await page.locator('[data-hero-level]').click();
+    await expect(page.locator('.nc-growth-tracks dd')).toHaveCount(1);
+    await expect(page.locator('[data-prep-category="formation"], [data-prep-category="weapon"]')).toHaveCount(0);
+    await tab(page, 'home').click();
+    await page.locator('[data-request-journal]').first().click();
+    await expect(page.locator('.nc-opening-request')).toBeVisible();
+    await tab(page, 'home').click();
+    await page.locator('[data-request-map]').first().click();
+    await expect(page.locator('[data-map-area-select][aria-pressed="true"]')).toBeVisible();
+    expect(await raw(page)).toBe(before);
+    await page.reload();
+    await checkCampFrame(page);
+    expect(await raw(page)).toBe(before);
+  });
+}
+
+test('camp B: generated job gates, upper job and independent mastery after a runtime change', () => {
+  const save = buildCanonicalSave(3, 2);
+  // A synthetic gate has no unlock receipt. Keep the last real journey projection
+  // separate, just as the slot-unlock render test above does.
+  const journeys = projectNecromanceResults(save);
+  // Test-only progression for rendering. Real rules perform and validate each change.
+  save.progression.jobs = {
+    gate: 2, current: 'WARRIOR', points: { WARRIOR: 20, BREAKER_KNIGHT: 80 }, firstGroups: [], recentReplay: {},
+  };
+  const advanced = applyOp(save, { kind: 'JOB_CHANGE', jobId: 'BREAKER_KNIGHT' });
+  expect(openingView(advanced, 'home', {}, '', journeys).html).toContain('data-camp-job="BREAKER_KNIGHT"');
+  expect(openingView(advanced, 'prep', { prepCategory: 'jobs' }, '', journeys).html).toContain('現職　破陣騎士');
+  advanced.progression.jobs!.gate = 3;
+  const third = applyOp(advanced, { kind: 'JOB_CHANGE', jobId: 'RIFT_KNIGHT' });
+  expect(openingView(third, 'home', {}, '', journeys).html).toContain('data-camp-job="RIFT_KNIGHT"');
+  expect(third.progression.jobs!.points).toEqual(save.progression.jobs.points);
+  expect(third.progression.training).toEqual(save.progression.training);
+  expect(third.progression.necromancy).toEqual(save.progression.necromancy);
+  expect(third.progression.core).toEqual(save.progression.core);
+  expect(third.progression.linkAllocation).toEqual(save.progression.linkAllocation);
+  expect(third.inventory.weapon).toEqual(save.inventory.weapon);
 });

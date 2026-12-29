@@ -29,8 +29,13 @@ for(const [width,height] of sizes)test('one visible scene and readable cycle con
   await expect(page.locator('[data-home-hero] img[data-adopted-art="hero-04"]')).toBeVisible();
   await expect(page.locator('[data-scene-theme="outpost"]')).toBeVisible();await expect(page.locator('[data-screen="home"] h1')).toHaveText('魔界縁辺の拠点');
   const home=await stored(page);await expect(page.locator('.nc-home')).not.toContainText(/黒鉄の生きた剣|魔界深度 -|第1層/);
-  const header=await page.locator('.nb-frame-header').evaluate(el=>{const title=el.querySelector('.nb-zero-header-title')!,meta=el.querySelector('.nb-zero-header-meta')!,r=title.getBoundingClientRect(),m=meta.getBoundingClientRect();return {titleHeight:r.height,metaTop:m.top,titleBottom:r.bottom,headerHeight:el.clientHeight};});
-  expect(header.titleHeight).toBeLessThan(20);expect(header.metaTop).toBeGreaterThanOrEqual(header.titleBottom-1);
+  const header=page.locator('.nb-frame-header');
+  const title=header.locator('.nb-zero-header-title');
+  await expect(title).toHaveText('ネクロマンスブレイブ');
+  const titleBox=(await title.boundingBox())!,headerBox=(await header.boundingBox())!;
+  expect(titleBox.height).toBeLessThan(20);
+  expect(titleBox.y+titleBox.height).toBeLessThanOrEqual(headerBox.y+headerBox.height+1);
+  await expect(header.locator('[data-world-tick], .nb-zero-header-meta')).toHaveCount(0);
   await page.screenshot({path:info.outputPath('home.png')});
   await openFacility(page,'recovery');await page.locator('nav [data-tab="home"]').click();expect(await stored(page)).toBe(home);
   await page.locator('nav [data-tab="explore"]').click();await page.locator(await routeCommitSelector(page,'begin')).click();await page.locator(await routeCommitSelector(page,'D1_ENTRY')).click();
