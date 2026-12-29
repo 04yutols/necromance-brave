@@ -82,7 +82,7 @@ test('explicit execution declarations and resources preserve older checkpoints a
       `NB-CAMPAIGN-ENTRY-1.${startMinor + 4 + i}.0`,
       `NB-EQUIPMENT-1.${startMinor - 7 + i}.0`,
     ]).flat();
-  assert.equal(capabilities.published.length, 293);
+  assert.equal(capabilities.published.length, 308);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('FIRST_ENCOUNTER_BREAK')).map(e => e.binding.rulesetVersion),
     versionsFromSupply(68, 93));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('OPENING_INTRO_PROLOGUE')).map(e => e.binding.rulesetVersion),
