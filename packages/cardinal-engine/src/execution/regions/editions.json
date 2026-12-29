@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.98.0",
+  "latest": "NB-SUPPLY-CONTACT-1.99.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -4494,6 +4494,197 @@
         "bossFrenzy": {
           "ENC_RG_DEPTH_6_REGISTRAR": {
             "triggerHeroTurns": 47,
+            "stages": [
+              {
+                "directAttackPowerBonusBps": 5000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 8,
+                "enemyWaitScaleBps": 5000,
+                "tickDamageBps": 100,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 10000,
+                "actionPattern": [
+                  "ATTACK",
+                  "ATTACK",
+                  "HEAVY"
+                ],
+                "windupReductionCounts": 12,
+                "enemyWaitScaleBps": 3333,
+                "tickDamageBps": 200,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 15000,
+                "actionPattern": [
+                  "ATTACK",
+                  "ATTACK",
+                  "ATTACK",
+                  "HEAVY"
+                ],
+                "windupReductionCounts": 16,
+                "enemyWaitScaleBps": 2500,
+                "tickDamageBps": 400,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_ROSTER_GRAVEYARD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.66.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.99.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.103.0",
+        "equipment": "NB-EQUIPMENT-1.92.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.98.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.102.0",
+        "equipment": "NB-EQUIPMENT-1.91.0"
+      },
+      "bossBalance": {
+        "ENC_DIRECT_DOMAIN_GATE_AREA_01_BOSS": {
+          "bossHpBps": 92951,
+          "bossAttackBps": 62795
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_02_BOSS": {
+          "bossHpBps": 37407,
+          "bossAttackBps": 75598
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS": {
+          "bossHpBps": 85910,
+          "bossAttackBps": 89398
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_04_BOSS": {
+          "bossHpBps": 75732,
+          "bossAttackBps": 79435
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_05_BOSS": {
+          "bossHpBps": 57731,
+          "bossAttackBps": 95897
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_06_BOSS": {
+          "bossHpBps": 77851,
+          "bossAttackBps": 83259
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_07_BOSS": {
+          "bossHpBps": 63462,
+          "bossAttackBps": 141180
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_01_BOSS": {
+          "bossHpBps": 99446,
+          "bossAttackBps": 64448
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_02_BOSS": {
+          "bossHpBps": 40019,
+          "bossAttackBps": 77590
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_03_BOSS": {
+          "bossHpBps": 91882,
+          "bossAttackBps": 91731
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_04_BOSS": {
+          "bossHpBps": 80963,
+          "bossAttackBps": 81524
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_05_BOSS": {
+          "bossHpBps": 61061,
+          "bossAttackBps": 97975
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_06_BOSS": {
+          "bossHpBps": 82342,
+          "bossAttackBps": 85063
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_07_BOSS": {
+          "bossHpBps": 109061,
+          "bossAttackBps": 150484
+        },
+        "ENC_RATION_STOREHOUSE_AREA_01_BOSS": {
+          "bossHpBps": 105135,
+          "bossAttackBps": 65838
+        },
+        "ENC_RATION_STOREHOUSE_AREA_02_BOSS": {
+          "bossHpBps": 42241,
+          "bossAttackBps": 79244
+        },
+        "ENC_RATION_STOREHOUSE_AREA_03_BOSS": {
+          "bossHpBps": 97054,
+          "bossAttackBps": 93677
+        },
+        "ENC_RATION_STOREHOUSE_AREA_04_BOSS": {
+          "bossHpBps": 85415,
+          "bossAttackBps": 83267
+        },
+        "ENC_RATION_STOREHOUSE_AREA_05_BOSS": {
+          "bossHpBps": 64418,
+          "bossAttackBps": 100046
+        },
+        "ENC_RATION_STOREHOUSE_AREA_06_BOSS": {
+          "bossHpBps": 86869,
+          "bossAttackBps": 86862
+        },
+        "ENC_RATION_STOREHOUSE_AREA_07_BOSS": {
+          "bossHpBps": 102314,
+          "bossAttackBps": 153732
+        },
+        "ENC_RG_DEPTH_6_REGISTRAR": {
+          "bossHpBps": 78041,
+          "bossAttackBps": 158000
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_01_BOSS": {
+          "bossHpBps": 110893,
+          "bossAttackBps": 67218
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_02_BOSS": {
+          "bossHpBps": 44584,
+          "bossAttackBps": 80903
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_03_BOSS": {
+          "bossHpBps": 102318,
+          "bossAttackBps": 95631
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_04_BOSS": {
+          "bossHpBps": 90111,
+          "bossAttackBps": 85004
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_05_BOSS": {
+          "bossHpBps": 67960,
+          "bossAttackBps": 102117
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_06_BOSS": {
+          "bossHpBps": 91645,
+          "bossAttackBps": 88660
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_07_BOSS": {
+          "bossHpBps": 74707,
+          "bossAttackBps": 150532
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_RG_DEPTH_6_REGISTRAR": 3000
+        },
+        "bossFrenzy": {
+          "ENC_RG_DEPTH_6_REGISTRAR": {
+            "triggerHeroTurns": 42,
             "stages": [
               {
                 "directAttackPowerBonusBps": 5000,
