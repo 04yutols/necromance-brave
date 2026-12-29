@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_FALLEN_CAPITAL",
+  "area": "COLLAPSED_ROAD",
+  "scenes": [
+    {
+      "id": "intro",
+      "revision": 2,
+      "order": 10,
+      "title": "心臓に残る声",
+      "gate": {
+        "kind": "PROLOGUE"
+      },
+      "template": "cut",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「帰ったらさ、また二人で旅に出よう。」",
+          "background": "story-v8/prologue-farewell.webp"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「約束だぞ。絶対、帰ってこいよ。」",
+          "background": "story-v8/prologue-promise.webp"
+        },
+        {
+          "speaker": "narrator",
+          "text": "場面が変わる。ロリインは一人、魔王の前に立つ。",
+          "background": "story-v8/prologue-duel.webp"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「お前を倒す。これ以上、誰も死なせない。」",
+          "background": "story-v8/prologue-strike.webp"
+        },
+        {
+          "speaker": "魔王",
+          "text": "魔王「よくぞここまで来た、勇者よ。」闇が広がる。",
+          "background": "story-v8/prologue-strike.webp"
+        },
+        {
+          "speaker": "narrator",
+          "text": "ロリインの剣が床に落ちる。勇者は二度と立ち上がらなかった。",
+          "background": "story-v8/prologue-fallen.webp"
+        },
+        {
+          "speaker": "魔王",
+          "text": "魔王「勇者よ。お前の魂には、まだ用がある。」魔王はネクロマンスの術を発動した。",
+          "background": "story-v8/prologue-binding.webp"
+        },
+        {
+          "speaker": "narrator",
+          "text": "遠く離れた場所。主人公は、まだ親友の身に何が起きたのか知らない。",
+          "background": "story-v8/camp-background.jpg"
+        },
+        {
+          "speaker": "narrator",
+          "text": "魔王の死霊術によって、ロリインの魂が主人公の魂に無理やり結び付けられた。心臓が大きく脈打つ。主人公「ぐっ……！　何だ、これ……！」",
+          "background": "story-v8/prologue-pain.webp"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……聞こえるか？　俺だ。」",
+          "background": "story-v8/prologue-heart.webp"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン？　お前、どこにいるんだ？」",
+          "background": "story-v8/prologue-pain.webp"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……魔王に負けた。俺は……死んだんだ。」",
+          "background": "story-v8/prologue-pain.webp"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「嘘だろ……。帰ってくるって、言ったじゃないか。」（沈黙の後、武器を手に取る）「魔王……。お前だけは、絶対に許さない。」",
+          "background": "story-v8/prologue-resolve.webp"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_BEGIN_AFTER",
+      "revision": 2,
+      "order": 20,
+      "title": "二人で、一つの剣",
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_BEGIN_AFTER"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「この先に、魔王へ続く道があるはずだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「急ぎたいのは分かるけど、帰り道くらい覚えとけよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分かってるって。」"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_EDGE",
+      "revision": 2,
+      "order": 30,
+      "title": "魔狼",
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_EDGE"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「前だ！」",
+          "effect": "shadow",
+          "overlay": "story-v8/wolf.webp"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この構え……教わった覚えがないのに。」",
+          "effect": "shadow",
+          "overlay": "story-v8/wolf.webp"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_FIRST",
+      "revision": 2,
+      "order": 40,
+      "title": "残されたもの",
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_FIRST"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「倒したのに、まだ何かいるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魂の残滓だ。これが残っていれば、俺の術で死霊にできる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、俺もそうなったのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……分からない。こんなふうに話せる奴なんて、今までいなかったからな。」"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_ACQUIRED",
+      "revision": 2,
+      "order": 50,
+      "title": "死霊化",
+      "gate": {
+        "kind": "BINDING",
+        "ref": "SUCCESS"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「よし。こいつも連れていく。」"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_FAILED",
+      "revision": 2,
+      "order": 60,
+      "title": "死霊化",
+      "gate": {
+        "kind": "BINDING",
+        "ref": "FAILURE"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「逃げられたか。次を探そう。」"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_PREPARE",
+      "revision": 2,
+      "order": 70,
+      "title": "帰れる場所",
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_PREPARE"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここなら一息つけそうだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「奥に何かいる。少し準備しておくか。」"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_REMNANT",
+      "revision": 2,
+      "order": 80,
+      "title": "途切れない影",
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_REMNANT"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「待て。今、動いたぞ。」",
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……影だけだ。見ろ。さっきと同じ動きだ。」",
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ生きてるのか？」",
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「いや、俺の知ってる残滓とは違う。下手に触らない方がいい。」",
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_BANDIT",
+      "revision": 2,
+      "order": 90,
+      "title": "頭上をゆく影",
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_BANDIT"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-0.webp",
+      "pages": [
+        {
+          "speaker": "ゼノ",
+          "text": "ゼノ「おや。ひとりであいつを倒したのか？」",
+          "effect": "ship",
+          "overlay": "story-v8/airship.webp",
+          "sound": "story-v8/ship-arrive.mp3"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何の用だ。」"
+        },
+        {
+          "speaker": "ゼノ",
+          "text": "ゼノ「そう睨むなよ。俺はゼノ。盗賊団ステラ・ノヴァの頭だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「悪いが、金目のものは持ってないぞ。」"
+        },
+        {
+          "speaker": "ゼノ",
+          "text": "ゼノ「そいつは残念。ま、この王都にはまだお宝が眠ってる。先に見つけた方の勝ちだ。じゃあな！」",
+          "sound": "story-v8/ship-depart.mp3"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「すごい奴だったな。」",
+          "effect": "ship",
+          "overlay": "story-v8/airship.webp"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「厄介な奴の間違いだろ。」"
+        }
+      ]
+    },
+    {
+      "id": "NBO_TEXT_RETURN",
+      "revision": 2,
+      "order": 100,
+      "title": "火のそばで",
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_RETURN"
+      },
+      "template": "dialogue",
+      "background": "story-v8/camp-background.jpg",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの影、気になるな。俺に起きたことと、何か関係があるんじゃないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さあな。でも、魔王の術の手がかりになるなら調べる価値はある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「次は、もう少し周りを見ていこう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。今度はもっと奥まで行ける。」"
+        }
+      ]
+    }
+  ]
+}

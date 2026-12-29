@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_FALLEN_CAPITAL",
+  "area": "OLD_SLUICE",
+  "scenes": [
+    {
+      "id": "OLD_SLUICE",
+      "revision": 2,
+      "order": 110,
+      "title": "旧水門跡",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-1.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「水は流れてるのにな。誰も水をくみに来ない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの騎士、町を守ってるつもりなのか。」"
+        }
+      ]
+    }
+  ]
+}

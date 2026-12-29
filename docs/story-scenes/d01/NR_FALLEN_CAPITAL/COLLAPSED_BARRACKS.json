@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_FALLEN_CAPITAL",
+  "area": "COLLAPSED_BARRACKS",
+  "scenes": [
+    {
+      "id": "COLLAPSED_BARRACKS",
+      "revision": 2,
+      "order": 140,
+      "title": "崩れた兵舎",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-4.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「当番表だ。最後まで、ここを守ってたんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう交代の兵は来ないのにな。」"
+        }
+      ]
+    }
+  ]
+}
