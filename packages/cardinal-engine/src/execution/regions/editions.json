@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.99.0",
+  "latest": "NB-SUPPLY-CONTACT-1.100.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -4670,6 +4670,197 @@
         "ENC_ROSTER_GRAVEYARD_AREA_07_BOSS": {
           "bossHpBps": 74707,
           "bossAttackBps": 150532
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_RG_DEPTH_6_REGISTRAR": 3000
+        },
+        "bossFrenzy": {
+          "ENC_RG_DEPTH_6_REGISTRAR": {
+            "triggerHeroTurns": 42,
+            "stages": [
+              {
+                "directAttackPowerBonusBps": 5000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 8,
+                "enemyWaitScaleBps": 5000,
+                "tickDamageBps": 100,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 10000,
+                "actionPattern": [
+                  "ATTACK",
+                  "ATTACK",
+                  "HEAVY"
+                ],
+                "windupReductionCounts": 12,
+                "enemyWaitScaleBps": 3333,
+                "tickDamageBps": 200,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 15000,
+                "actionPattern": [
+                  "ATTACK",
+                  "ATTACK",
+                  "ATTACK",
+                  "HEAVY"
+                ],
+                "windupReductionCounts": 16,
+                "enemyWaitScaleBps": 2500,
+                "tickDamageBps": 400,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_ROSTER_GRAVEYARD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.67.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.100.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.104.0",
+        "equipment": "NB-EQUIPMENT-1.93.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.99.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.103.0",
+        "equipment": "NB-EQUIPMENT-1.92.0"
+      },
+      "bossBalance": {
+        "ENC_DIRECT_DOMAIN_GATE_AREA_01_BOSS": {
+          "bossHpBps": 107358,
+          "bossAttackBps": 72528
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_02_BOSS": {
+          "bossHpBps": 43691,
+          "bossAttackBps": 88298
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS": {
+          "bossHpBps": 101288,
+          "bossAttackBps": 105400
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_04_BOSS": {
+          "bossHpBps": 75732,
+          "bossAttackBps": 79435
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_05_BOSS": {
+          "bossHpBps": 57731,
+          "bossAttackBps": 95897
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_06_BOSS": {
+          "bossHpBps": 77851,
+          "bossAttackBps": 83259
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_07_BOSS": {
+          "bossHpBps": 74504,
+          "bossAttackBps": 165745
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_01_BOSS": {
+          "bossHpBps": 99446,
+          "bossAttackBps": 64448
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_02_BOSS": {
+          "bossHpBps": 46742,
+          "bossAttackBps": 90625
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_03_BOSS": {
+          "bossHpBps": 108329,
+          "bossAttackBps": 108151
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_04_BOSS": {
+          "bossHpBps": 80963,
+          "bossAttackBps": 81524
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_05_BOSS": {
+          "bossHpBps": 61061,
+          "bossAttackBps": 97975
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_06_BOSS": {
+          "bossHpBps": 82342,
+          "bossAttackBps": 85063
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_07_BOSS": {
+          "bossHpBps": 109061,
+          "bossAttackBps": 150484
+        },
+        "ENC_RATION_STOREHOUSE_AREA_01_BOSS": {
+          "bossHpBps": 105135,
+          "bossAttackBps": 65838
+        },
+        "ENC_RATION_STOREHOUSE_AREA_02_BOSS": {
+          "bossHpBps": 49633,
+          "bossAttackBps": 93112
+        },
+        "ENC_RATION_STOREHOUSE_AREA_03_BOSS": {
+          "bossHpBps": 115009,
+          "bossAttackBps": 111007
+        },
+        "ENC_RATION_STOREHOUSE_AREA_04_BOSS": {
+          "bossHpBps": 85415,
+          "bossAttackBps": 83267
+        },
+        "ENC_RATION_STOREHOUSE_AREA_05_BOSS": {
+          "bossHpBps": 64418,
+          "bossAttackBps": 100046
+        },
+        "ENC_RATION_STOREHOUSE_AREA_06_BOSS": {
+          "bossHpBps": 86869,
+          "bossAttackBps": 86862
+        },
+        "ENC_RATION_STOREHOUSE_AREA_07_BOSS": {
+          "bossHpBps": 102314,
+          "bossAttackBps": 153732
+        },
+        "ENC_RG_DEPTH_6_REGISTRAR": {
+          "bossHpBps": 78041,
+          "bossAttackBps": 158000
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_01_BOSS": {
+          "bossHpBps": 110893,
+          "bossAttackBps": 67218
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_02_BOSS": {
+          "bossHpBps": 52386,
+          "bossAttackBps": 95061
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_03_BOSS": {
+          "bossHpBps": 121247,
+          "bossAttackBps": 113323
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_04_BOSS": {
+          "bossHpBps": 92814,
+          "bossAttackBps": 87554
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_05_BOSS": {
+          "bossHpBps": 70339,
+          "bossAttackBps": 105691
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_06_BOSS": {
+          "bossHpBps": 96227,
+          "bossAttackBps": 93093
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_07_BOSS": {
+          "bossHpBps": 91143,
+          "bossAttackBps": 183649
         }
       },
       "bossBreakF": {
