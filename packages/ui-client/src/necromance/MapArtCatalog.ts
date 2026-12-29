@@ -253,3 +253,61 @@ export function depthBossPinArt(depth: number): string | undefined {
 }
 
 export const depthMaps: readonly DepthMap[] = getRegisteredDepths().map(buildDepthMap);
+
+/** Warm only the destination selected by the player. No startup fetch or save dependency. */
+export function installMapArtLoading(root: HTMLElement): void {
+  const staged = (url?: string): url is string => !!url && /(?:^|\/)assets\/nb-map-[a-f0-9]{32}\.webp$/.test(url);
+  const pending = new Map<string, HTMLImageElement>();
+  function warm(url?: string) {
+    if (!staged(url) || pending.has(url) || pending.size >= 4) return;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.onload = image.onerror = () => pending.delete(url);
+    pending.set(url, image);
+    image.src = url;
+  }
+  root.addEventListener('click', event => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (!navigator.onLine || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
+    const button = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!button || button.disabled) return;
+    const { mapDepth, mapRegion, mapSummaryOpen, mapAreaSelect } = button.dataset;
+    if (mapDepth) {
+      const map = depthMaps.find(item => item.depth === Number(mapDepth));
+      warm(map?.base);
+      warm(map?.entrance?.url);
+    }
+    const id = mapRegion || mapSummaryOpen;
+    if (id) {
+      warm(regionEmblemArt(id));
+      warm(Object.values(regions[id]?.areas ?? {})[0]?.scenery);
+    }
+    if (mapAreaSelect) {
+      const area = areas.get(mapAreaSelect);
+      warm(area?.background.url);
+      warm(area?.boss.url);
+    }
+  }, true);
+
+  // The replay guard is the canonical hash URL: a retry never matches staged().
+  // Ignore stale nodes after navigation. Reconnect also recovers an offline retry.
+  const failed = 'data-map-art-failed';
+  function retry(node: Element) {
+    const url = node.getAttribute(failed);
+    if (!url || !root.contains(node) || !navigator.onLine) return;
+    node.removeAttribute(failed);
+    const attr = node instanceof SVGImageElement ? 'href' : 'src';
+    if (node.getAttribute(attr) !== url) return;
+    const query = url.endsWith('?retry=1') ? '?retry=2' : '?retry=1';
+    node.setAttribute(attr, url.split('?')[0] + query);
+  }
+  root.addEventListener('error', event => {
+    const node = event.target;
+    if (!(node instanceof HTMLImageElement || node instanceof SVGImageElement)) return;
+    const url = node.getAttribute(node instanceof SVGImageElement ? 'href' : 'src');
+    if (!url || !staged(url.split('?')[0])) return;
+    node.setAttribute(failed, url);
+    if (staged(url)) window.setTimeout(() => retry(node), 500);
+  }, true);
+  window.addEventListener('online', () => root.querySelectorAll(`[${failed}]`).forEach(retry));
+}
