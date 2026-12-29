@@ -17,6 +17,10 @@ import NR_GHOST_CITY from './NR_GHOST_CITY.json' with { type: 'json' };
 import NR_ROT_FOREST from './NR_ROT_FOREST.json' with { type: 'json' };
 import NR_OBLIVION_RIDGE from './NR_OBLIVION_RIDGE.json' with { type: 'json' };
 import NR_WAILING_BASIN from './NR_WAILING_BASIN.json' with { type: 'json' };
+import NR_DIRECT_DOMAIN_GATE from './NR_DIRECT_DOMAIN_GATE.json' with { type: 'json' };
+import NR_LEDGER_CORRIDOR from './NR_LEDGER_CORRIDOR.json' with { type: 'json' };
+import NR_RATION_STOREHOUSE from './NR_RATION_STOREHOUSE.json' with { type: 'json' };
+import NR_ROSTER_GRAVEYARD from './NR_ROSTER_GRAVEYARD.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -37,4 +41,8 @@ export default {
   NR_ROT_FOREST,
   NR_OBLIVION_RIDGE,
   NR_WAILING_BASIN,
+  NR_DIRECT_DOMAIN_GATE,
+  NR_LEDGER_CORRIDOR,
+  NR_RATION_STOREHOUSE,
+  NR_ROSTER_GRAVEYARD,
 };
