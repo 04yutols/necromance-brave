@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DG03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "澱んだ検疫槽",
+  "areaId": "DIRECT_DOMAIN_GATE_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-DIRECT_DOMAIN_GATE_AREA_03-1.0.0",
+  "recommendedLevel": 123,
+  "requires": {
+    "afterAreaClear": "DIRECT_DOMAIN_GATE_AREA_02"
+  },
+  "entryFrom": "direct_domain_gate_area_03_stop_03",
+  "tileId": "direct_domain_gate_area_03_request",
+  "tile": {
+    "label": "澱む検疫槽の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "direct_domain_gate_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "direct_domain_gate_area_03_request_cache",
+  "treasureTile": {
+    "label": "澱んだ検疫槽の底に沈んだ札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "direct_domain_gate_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "澱む検疫槽の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "澱んだ検疫槽の底に沈んだ札を回収した。"
+  },
+  "rewardXp": 738,
+  "brief": "澱んだ検疫槽の底に沈んだ札を回収する。",
+  "objectiveText": "澱む検疫槽の裏手で澱んだ検疫槽の底に沈んだ札を回収する。",
+  "completionText": "澱んだ検疫槽の底に沈んだ札を回収した。"
+}

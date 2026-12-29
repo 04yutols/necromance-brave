@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.93.0",
+  "latest": "NB-SUPPLY-CONTACT-1.98.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -4074,6 +4074,460 @@
                   "HEAVY",
                   "ATTACK",
                   "ATTACK"
+                ],
+                "windupReductionCounts": 16,
+                "enemyWaitScaleBps": 2500,
+                "tickDamageBps": 400,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "regionId": "NR_DIRECT_DOMAIN_GATE",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.61.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.94.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.98.0",
+        "equipment": "NB-EQUIPMENT-1.87.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.93.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.97.0",
+        "equipment": "NB-EQUIPMENT-1.86.0"
+      },
+      "depthGrowth": {
+        "depth": 6,
+        "levelCap": 141,
+        "equipmentSet": "NRE_DEPTH_6",
+        "skills": [
+          {
+            "level": 122,
+            "abilityId": "NRA_INSPECTION_WEDGE"
+          },
+          {
+            "level": 124,
+            "abilityId": "NRA_GATE_ORDER"
+          },
+          {
+            "level": 128,
+            "abilityId": "NRA_LEDGER_WEDGE"
+          },
+          {
+            "level": 130,
+            "abilityId": "NRA_CORRIDOR_ORDER"
+          },
+          {
+            "level": 133,
+            "abilityId": "NRA_RATION_WEDGE"
+          },
+          {
+            "level": 135,
+            "abilityId": "NRA_STOREHOUSE_ORDER"
+          },
+          {
+            "level": 138,
+            "abilityId": "NRA_ROSTER_WEDGE"
+          },
+          {
+            "level": 140,
+            "abilityId": "NRA_GRAVEYARD_ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_DIRECT_DOMAIN_GATE",
+      "areaIds": [
+        "DIRECT_DOMAIN_GATE_AREA_01",
+        "DIRECT_DOMAIN_GATE_AREA_02",
+        "DIRECT_DOMAIN_GATE_AREA_03",
+        "DIRECT_DOMAIN_GATE_AREA_04",
+        "DIRECT_DOMAIN_GATE_AREA_05",
+        "DIRECT_DOMAIN_GATE_AREA_06",
+        "DIRECT_DOMAIN_GATE_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.62.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.95.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.99.0",
+        "equipment": "NB-EQUIPMENT-1.88.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.94.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.98.0",
+        "equipment": "NB-EQUIPMENT-1.87.0"
+      },
+      "questIds": [
+        "NBQ_DG01_SIDEPATH_1",
+        "NBQ_DG02_ELITE_HUNT_1",
+        "NBQ_DG03_SIDEPATH_1",
+        "NBQ_DG04_ELITE_HUNT_1",
+        "NBQ_DG05_SIDEPATH_1",
+        "NBQ_DG06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_DIRECT_DOMAIN_GATE_AREA_01_BOSS": {
+          "bossHpBps": 84501,
+          "bossAttackBps": 57086,
+          "bossDefBps": 1
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_02_BOSS": {
+          "bossHpBps": 34006,
+          "bossAttackBps": 68725,
+          "bossDefBps": 1
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS": {
+          "bossHpBps": 78100,
+          "bossAttackBps": 81271,
+          "bossDefBps": 1
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_04_BOSS": {
+          "bossHpBps": 68847,
+          "bossAttackBps": 72214,
+          "bossDefBps": 1
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_05_BOSS": {
+          "bossHpBps": 52483,
+          "bossAttackBps": 87179,
+          "bossDefBps": 1
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_06_BOSS": {
+          "bossHpBps": 70774,
+          "bossAttackBps": 75690,
+          "bossDefBps": 1
+        },
+        "ENC_DIRECT_DOMAIN_GATE_AREA_07_BOSS": {
+          "bossHpBps": 57693,
+          "bossAttackBps": 128345,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_DIRECT_DOMAIN_GATE_AREA_01_BOSS": 4522,
+          "ENC_DIRECT_DOMAIN_GATE_AREA_02_BOSS": 3616,
+          "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS": 4520,
+          "ENC_DIRECT_DOMAIN_GATE_AREA_04_BOSS": 3619,
+          "ENC_DIRECT_DOMAIN_GATE_AREA_05_BOSS": 3614,
+          "ENC_DIRECT_DOMAIN_GATE_AREA_06_BOSS": 3614,
+          "ENC_DIRECT_DOMAIN_GATE_AREA_07_BOSS": 1960
+        }
+      }
+    },
+    {
+      "regionId": "NR_LEDGER_CORRIDOR",
+      "areaIds": [
+        "LEDGER_CORRIDOR_AREA_01",
+        "LEDGER_CORRIDOR_AREA_02",
+        "LEDGER_CORRIDOR_AREA_03",
+        "LEDGER_CORRIDOR_AREA_04",
+        "LEDGER_CORRIDOR_AREA_05",
+        "LEDGER_CORRIDOR_AREA_06",
+        "LEDGER_CORRIDOR_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.63.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.96.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.100.0",
+        "equipment": "NB-EQUIPMENT-1.89.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.95.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.99.0",
+        "equipment": "NB-EQUIPMENT-1.88.0"
+      },
+      "questIds": [
+        "NBQ_LC01_SIDEPATH_1",
+        "NBQ_LC02_ELITE_HUNT_1",
+        "NBQ_LC03_SIDEPATH_1",
+        "NBQ_LC04_ELITE_HUNT_1",
+        "NBQ_LC05_SIDEPATH_1",
+        "NBQ_LC06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_LEDGER_CORRIDOR_AREA_01_BOSS": {
+          "bossHpBps": 90405,
+          "bossAttackBps": 58589,
+          "bossDefBps": 1
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_02_BOSS": {
+          "bossHpBps": 36381,
+          "bossAttackBps": 70536,
+          "bossDefBps": 1
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_03_BOSS": {
+          "bossHpBps": 83529,
+          "bossAttackBps": 83392,
+          "bossDefBps": 1
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_04_BOSS": {
+          "bossHpBps": 73603,
+          "bossAttackBps": 74113,
+          "bossDefBps": 1
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_05_BOSS": {
+          "bossHpBps": 55510,
+          "bossAttackBps": 89068,
+          "bossDefBps": 1
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_06_BOSS": {
+          "bossHpBps": 74856,
+          "bossAttackBps": 77330,
+          "bossDefBps": 1
+        },
+        "ENC_LEDGER_CORRIDOR_AREA_07_BOSS": {
+          "bossHpBps": 99146,
+          "bossAttackBps": 136804,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_LEDGER_CORRIDOR_AREA_01_BOSS": 4515,
+          "ENC_LEDGER_CORRIDOR_AREA_02_BOSS": 3611,
+          "ENC_LEDGER_CORRIDOR_AREA_03_BOSS": 4512,
+          "ENC_LEDGER_CORRIDOR_AREA_04_BOSS": 3612,
+          "ENC_LEDGER_CORRIDOR_AREA_05_BOSS": 3608,
+          "ENC_LEDGER_CORRIDOR_AREA_06_BOSS": 3608,
+          "ENC_LEDGER_CORRIDOR_AREA_07_BOSS": 1957
+        }
+      }
+    },
+    {
+      "regionId": "NR_RATION_STOREHOUSE",
+      "areaIds": [
+        "RATION_STOREHOUSE_AREA_01",
+        "RATION_STOREHOUSE_AREA_02",
+        "RATION_STOREHOUSE_AREA_03",
+        "RATION_STOREHOUSE_AREA_04",
+        "RATION_STOREHOUSE_AREA_05",
+        "RATION_STOREHOUSE_AREA_06",
+        "RATION_STOREHOUSE_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.64.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.97.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.101.0",
+        "equipment": "NB-EQUIPMENT-1.90.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.96.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.100.0",
+        "equipment": "NB-EQUIPMENT-1.89.0"
+      },
+      "questIds": [
+        "NBQ_RA01_SIDEPATH_1",
+        "NBQ_RA02_ELITE_HUNT_1",
+        "NBQ_RA03_SIDEPATH_1",
+        "NBQ_RA04_ELITE_HUNT_1",
+        "NBQ_RA05_SIDEPATH_1",
+        "NBQ_RA06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_RATION_STOREHOUSE_AREA_01_BOSS": {
+          "bossHpBps": 95577,
+          "bossAttackBps": 59853,
+          "bossDefBps": 1
+        },
+        "ENC_RATION_STOREHOUSE_AREA_02_BOSS": {
+          "bossHpBps": 38401,
+          "bossAttackBps": 72040,
+          "bossDefBps": 1
+        },
+        "ENC_RATION_STOREHOUSE_AREA_03_BOSS": {
+          "bossHpBps": 88231,
+          "bossAttackBps": 85161,
+          "bossDefBps": 1
+        },
+        "ENC_RATION_STOREHOUSE_AREA_04_BOSS": {
+          "bossHpBps": 77650,
+          "bossAttackBps": 75697,
+          "bossDefBps": 1
+        },
+        "ENC_RATION_STOREHOUSE_AREA_05_BOSS": {
+          "bossHpBps": 58562,
+          "bossAttackBps": 90951,
+          "bossDefBps": 1
+        },
+        "ENC_RATION_STOREHOUSE_AREA_06_BOSS": {
+          "bossHpBps": 78972,
+          "bossAttackBps": 78965,
+          "bossDefBps": 1
+        },
+        "ENC_RATION_STOREHOUSE_AREA_07_BOSS": {
+          "bossHpBps": 93013,
+          "bossAttackBps": 139756,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_RATION_STOREHOUSE_AREA_01_BOSS": 4508,
+          "ENC_RATION_STOREHOUSE_AREA_02_BOSS": 3606,
+          "ENC_RATION_STOREHOUSE_AREA_03_BOSS": 4505,
+          "ENC_RATION_STOREHOUSE_AREA_04_BOSS": 3606,
+          "ENC_RATION_STOREHOUSE_AREA_05_BOSS": 3604,
+          "ENC_RATION_STOREHOUSE_AREA_06_BOSS": 3604,
+          "ENC_RATION_STOREHOUSE_AREA_07_BOSS": 1953
+        }
+      }
+    },
+    {
+      "regionId": "NR_ROSTER_GRAVEYARD",
+      "areaIds": [
+        "ROSTER_GRAVEYARD_AREA_01",
+        "ROSTER_GRAVEYARD_AREA_02",
+        "ROSTER_GRAVEYARD_AREA_03",
+        "ROSTER_GRAVEYARD_AREA_04",
+        "ROSTER_GRAVEYARD_AREA_05",
+        "ROSTER_GRAVEYARD_AREA_06",
+        "ROSTER_GRAVEYARD_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.65.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.98.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.102.0",
+        "equipment": "NB-EQUIPMENT-1.91.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.97.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.101.0",
+        "equipment": "NB-EQUIPMENT-1.90.0"
+      },
+      "questIds": [
+        "NBQ_RG01_SIDEPATH_1",
+        "NBQ_RG02_ELITE_HUNT_1",
+        "NBQ_RG03_SIDEPATH_1",
+        "NBQ_RG04_ELITE_HUNT_1",
+        "NBQ_RG05_SIDEPATH_1",
+        "NBQ_RG06_ELITE_HUNT_1"
+      ],
+      "bossBalance": {
+        "ENC_ROSTER_GRAVEYARD_AREA_01_BOSS": {
+          "bossHpBps": 100812,
+          "bossAttackBps": 61107,
+          "bossDefBps": 1
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_02_BOSS": {
+          "bossHpBps": 40531,
+          "bossAttackBps": 73548,
+          "bossDefBps": 1
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_03_BOSS": {
+          "bossHpBps": 93016,
+          "bossAttackBps": 86937,
+          "bossDefBps": 1
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_04_BOSS": {
+          "bossHpBps": 81919,
+          "bossAttackBps": 77276,
+          "bossDefBps": 1
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_05_BOSS": {
+          "bossHpBps": 61782,
+          "bossAttackBps": 92834,
+          "bossDefBps": 1
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_06_BOSS": {
+          "bossHpBps": 83314,
+          "bossAttackBps": 80600,
+          "bossDefBps": 1
+        },
+        "ENC_ROSTER_GRAVEYARD_AREA_07_BOSS": {
+          "bossHpBps": 67915,
+          "bossAttackBps": 136847,
+          "bossDefBps": 1
+        },
+        "ENC_RG_DEPTH_6_REGISTRAR": {
+          "bossHpBps": 78041,
+          "bossAttackBps": 144339,
+          "bossDefBps": 1
+        }
+      },
+      "bossBreakF": {
+        "defaultActionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "defaultDirectAttackPowerBps": 10000,
+        "decisionIndexedPattern": true,
+        "bossDirectAttackPowerBps": {
+          "ENC_ROSTER_GRAVEYARD_AREA_01_BOSS": 4503,
+          "ENC_ROSTER_GRAVEYARD_AREA_02_BOSS": 3601,
+          "ENC_ROSTER_GRAVEYARD_AREA_03_BOSS": 4500,
+          "ENC_ROSTER_GRAVEYARD_AREA_04_BOSS": 3601,
+          "ENC_ROSTER_GRAVEYARD_AREA_05_BOSS": 3599,
+          "ENC_ROSTER_GRAVEYARD_AREA_06_BOSS": 3599,
+          "ENC_ROSTER_GRAVEYARD_AREA_07_BOSS": 1950,
+          "ENC_RG_DEPTH_6_REGISTRAR": 2315
+        },
+        "bossActionPattern": {
+          "ENC_RG_DEPTH_6_REGISTRAR": [
+            "HEAVY",
+            "ATTACK",
+            "ATTACK"
+          ]
+        },
+        "bossFrenzy": {
+          "ENC_RG_DEPTH_6_REGISTRAR": {
+            "triggerHeroTurns": 47,
+            "stages": [
+              {
+                "directAttackPowerBonusBps": 5000,
+                "actionPattern": [
+                  "HEAVY",
+                  "ATTACK",
+                  "ATTACK"
+                ],
+                "windupReductionCounts": 8,
+                "enemyWaitScaleBps": 5000,
+                "tickDamageBps": 100,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 10000,
+                "actionPattern": [
+                  "ATTACK",
+                  "ATTACK",
+                  "HEAVY"
+                ],
+                "windupReductionCounts": 12,
+                "enemyWaitScaleBps": 3333,
+                "tickDamageBps": 200,
+                "breakThresholdScaleBps": 20000,
+                "bindDelayScaleBps": 0
+              },
+              {
+                "directAttackPowerBonusBps": 15000,
+                "actionPattern": [
+                  "ATTACK",
+                  "ATTACK",
+                  "ATTACK",
+                  "HEAVY"
                 ],
                 "windupReductionCounts": 16,
                 "enemyWaitScaleBps": 2500,

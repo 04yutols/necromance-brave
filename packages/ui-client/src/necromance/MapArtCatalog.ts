@@ -1,3 +1,4 @@
+import { depth6MapArtData } from './art/depth6MapArtData.js';
 import { depth5MapArtData } from './art/depth5MapArtData.js';
 import { getRegisteredDepth, getRegisteredDepths } from '@necromance/cardinal-engine';
 import type { DepthDefinition, DepthSlotRouteOrigin, DepthUnlockCondition } from '@necromance/cardinal-engine';
@@ -140,6 +141,14 @@ const depthUiOverlays: Readonly<Partial<Record<number, DepthUiOverlay>>> = {
       road: mapLayerArt('roadTerritory'),
     },
   },
+  6: {
+    paths: [
+      { to: 'NR_DIRECT_DOMAIN_GATE', url: depth6MapArtData.route.url, x: .42, y: .12, width: .14, height: .25, angle: 36 },
+      { to: 'NR_LEDGER_CORRIDOR', url: depth6MapArtData.route.url, x: .53, y: .34, width: .13, height: .45, angle: -58, faint: true },
+      { to: 'NR_RATION_STOREHOUSE', url: depth6MapArtData.route.url, x: .5, y: .57, width: .13, height: .49, angle: 64, faint: true },
+      { to: 'NR_ROSTER_GRAVEYARD', url: depth6MapArtData.route.url, x: .5, y: .77, width: .13, height: .48, angle: -68, faint: true },
+    ],
+  },
   5: {
     paths: [
       { to: 'NR_GHOST_CITY', url: depth5MapArtData.route.url, x: .42, y: .12, width: .14, height: .25, angle: 36 },
@@ -189,7 +198,7 @@ function buildDepthMap(def: DepthDefinition): DepthMap {
     ? depth34MapArtData.DEPTH_3
     : def.depth === 4
       ? depth34MapArtData.DEPTH_4
-      : def.depth === 5 ? depth5MapArtData : undefined;
+      : def.depth === 5 ? depth5MapArtData : def.depth === 6 ? depth6MapArtData : undefined;
   const gate = def.unlock.kind === 'DEPTH_BOSS_VICTORY'
     ? (() => {
         const sourceBoss = getRegisteredDepth(def.unlock.depthId)?.depthBoss;
@@ -237,6 +246,7 @@ function buildDepthMap(def: DepthDefinition): DepthMap {
 
 export function depthBossPinArt(depth: number): string | undefined {
   if (depth === 3) return depth34MapArtData.DEPTH_3.depthBossPin.url;
+  if (depth === 6) return depth6MapArtData.depthBossPin.url;
   if (depth === 5) return depth5MapArtData.depthBossPin.url;
   if (depth === 4) return depth34MapArtData.DEPTH_4.depthBossPin.url;
   return undefined;

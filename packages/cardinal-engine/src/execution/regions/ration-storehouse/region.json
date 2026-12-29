@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_RATION_STOREHOUSE",
+  "label": "配給の貯蔵庫",
+  "depth": 6,
+  "definitionVersion": "NB-REGION-RATION_STOREHOUSE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_LEDGER_CORRIDOR"
+  },
+  "clearAreaId": "RATION_STOREHOUSE_AREA_07",
+  "levelBand": {
+    "entryLevel": 131,
+    "levelCap": 136
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "RATION_STOREHOUSE_AREA_01",
+      "label": "貯蔵庫の搬入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 131,
+      "targetLevel": 132,
+      "xpBudget": 13100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RATION_STOREHOUSE_AREA_02",
+      "label": "積み荷の通路",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "RATION_STOREHOUSE_AREA_01",
+      "entryLevel": 132,
+      "targetLevel": 133,
+      "xpBudget": 13200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RATION_STOREHOUSE_AREA_03",
+      "label": "腐る配給槽",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "RATION_STOREHOUSE_AREA_02",
+      "entryLevel": 133,
+      "targetLevel": 134,
+      "xpBudget": 13300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RATION_STOREHOUSE_AREA_04",
+      "label": "配給の受付",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "RATION_STOREHOUSE_AREA_03",
+      "entryLevel": 134,
+      "targetLevel": 135,
+      "xpBudget": 13400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RATION_STOREHOUSE_AREA_05",
+      "label": "封じられた蔵門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "RATION_STOREHOUSE_AREA_04",
+      "entryLevel": 135,
+      "targetLevel": 136,
+      "xpBudget": 13500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RATION_STOREHOUSE_AREA_06",
+      "label": "蔵裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "RATION_STOREHOUSE_AREA_05",
+      "entryLevel": 136,
+      "targetLevel": 136,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RATION_STOREHOUSE_AREA_07",
+      "label": "貯蔵庫の最深部",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "RATION_STOREHOUSE_AREA_06",
+      "entryLevel": 136,
+      "targetLevel": 136,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "RATION_STOREHOUSE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "RATION_STOREHOUSE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "RATION_STOREHOUSE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "RATION_STOREHOUSE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "RATION_STOREHOUSE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "RATION_STOREHOUSE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "RATION_STOREHOUSE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "RATION_STOREHOUSE_AREA_01",
+        "to": "RATION_STOREHOUSE_AREA_02"
+      },
+      {
+        "from": "RATION_STOREHOUSE_AREA_02",
+        "to": "RATION_STOREHOUSE_AREA_03"
+      },
+      {
+        "from": "RATION_STOREHOUSE_AREA_03",
+        "to": "RATION_STOREHOUSE_AREA_04"
+      },
+      {
+        "from": "RATION_STOREHOUSE_AREA_04",
+        "to": "RATION_STOREHOUSE_AREA_05"
+      },
+      {
+        "from": "RATION_STOREHOUSE_AREA_05",
+        "to": "RATION_STOREHOUSE_AREA_06"
+      },
+      {
+        "from": "RATION_STOREHOUSE_AREA_06",
+        "to": "RATION_STOREHOUSE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "蔵を抜けると、名簿の墓原が広がる。"
+}

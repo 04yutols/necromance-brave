@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RA05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "封じられた蔵門",
+  "areaId": "RATION_STOREHOUSE_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-RATION_STOREHOUSE_AREA_05-1.0.0",
+  "recommendedLevel": 136,
+  "requires": {
+    "afterAreaClear": "RATION_STOREHOUSE_AREA_04"
+  },
+  "entryFrom": "ration_storehouse_area_05_stop_03",
+  "tileId": "ration_storehouse_area_05_request",
+  "tile": {
+    "label": "封じられた蔵門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ration_storehouse_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "ration_storehouse_area_05_request_cache",
+  "treasureTile": {
+    "label": "蔵門の封印札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ration_storehouse_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "封じられた蔵門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "蔵門の封印札を回収した。"
+  },
+  "rewardXp": 816,
+  "brief": "蔵門の封印札を回収する。",
+  "objectiveText": "封じられた蔵門の裏手で蔵門の封印札を回収する。",
+  "completionText": "蔵門の封印札を回収した。"
+}

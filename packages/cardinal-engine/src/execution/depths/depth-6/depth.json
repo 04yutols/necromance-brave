@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_6",
+  "depth": 6,
+  "label": "関門の内側",
+  "definitionVersion": "NB-DEPTH-6-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度5から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_DIRECT_DOMAIN_GATE",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_5",
+          "regionId": "NR_WAILING_BASIN",
+          "areaId": "WAILING_BASIN_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_LEDGER_CORRIDOR",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_DIRECT_DOMAIN_GATE"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_DIRECT_DOMAIN_GATE"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_RATION_STOREHOUSE",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_LEDGER_CORRIDOR"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_LEDGER_CORRIDOR"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_ROSTER_GRAVEYARD",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_RATION_STOREHOUSE"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_RATION_STOREHOUSE"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_5",
+    "regionId": "NR_WAILING_BASIN",
+    "areaId": "WAILING_BASIN_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_ROSTER_GRAVEYARD",
+    "areaId": "ROSTER_GRAVEYARD_AREA_07",
+    "encounterId": "ENC_RG_DEPTH_6_REGISTRAR",
+    "targetWinRate": 0.15,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "直轄深域の登録官を退けた。名簿の外への道が開いた。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 141,
+    "equipmentSet": "NRE_DEPTH_6",
+    "skills": [
+      {
+        "level": 122,
+        "abilityId": "NRA_INSPECTION_WEDGE"
+      },
+      {
+        "level": 124,
+        "abilityId": "NRA_GATE_ORDER"
+      },
+      {
+        "level": 128,
+        "abilityId": "NRA_LEDGER_WEDGE"
+      },
+      {
+        "level": 130,
+        "abilityId": "NRA_CORRIDOR_ORDER"
+      },
+      {
+        "level": 133,
+        "abilityId": "NRA_RATION_WEDGE"
+      },
+      {
+        "level": 135,
+        "abilityId": "NRA_STOREHOUSE_ORDER"
+      },
+      {
+        "level": 138,
+        "abilityId": "NRA_ROSTER_WEDGE"
+      },
+      {
+        "level": 140,
+        "abilityId": "NRA_GRAVEYARD_ORDER"
+      }
+    ]
+  }
+}

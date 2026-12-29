@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_RG04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "登録待ちの亡霊",
+  "areaId": "ROSTER_GRAVEYARD_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-ROSTER_GRAVEYARD_AREA_04-1.0.0",
+  "recommendedLevel": 140,
+  "requires": {
+    "afterAreaClear": "ROSTER_GRAVEYARD_AREA_03"
+  },
+  "entryFrom": "roster_graveyard_area_04_stop_09",
+  "tileId": "roster_graveyard_area_04_request",
+  "tile": {
+    "label": "登録待ちの小屋の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "roster_graveyard_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_RG04_QUEST_ELITE",
+    "label": "登録待ちの亡霊",
+    "level": 140,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1390,
+    "repeat": 0
+  },
+  "rewardXp": 840,
+  "brief": "登録待ちの亡霊を討伐する。",
+  "objectiveText": "登録待ちの小屋の裏手で登録待ちの亡霊を討伐する。",
+  "completionText": "登録待ちの亡霊を討伐した。"
+}

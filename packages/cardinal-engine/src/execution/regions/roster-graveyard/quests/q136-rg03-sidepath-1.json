@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RG03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "澱む供花槽",
+  "areaId": "ROSTER_GRAVEYARD_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-ROSTER_GRAVEYARD_AREA_03-1.0.0",
+  "recommendedLevel": 139,
+  "requires": {
+    "afterAreaClear": "ROSTER_GRAVEYARD_AREA_02"
+  },
+  "entryFrom": "roster_graveyard_area_03_stop_03",
+  "tileId": "roster_graveyard_area_03_request",
+  "tile": {
+    "label": "澱む供花槽の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "roster_graveyard_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "roster_graveyard_area_03_request_cache",
+  "treasureTile": {
+    "label": "供花槽に沈んだ札",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "roster_graveyard_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "澱む供花槽の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "供花槽に沈んだ札を回収した。"
+  },
+  "rewardXp": 834,
+  "brief": "供花槽に沈んだ札を回収する。",
+  "objectiveText": "澱む供花槽の裏手で供花槽に沈んだ札を回収する。",
+  "completionText": "供花槽に沈んだ札を回収した。"
+}

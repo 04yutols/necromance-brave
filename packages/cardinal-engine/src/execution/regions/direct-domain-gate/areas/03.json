@@ -1,0 +1,406 @@
+{
+  "areaId": "DIRECT_DOMAIN_GATE_AREA_03",
+  "label": "澱む検疫槽",
+  "depth": 6,
+  "boardVersion": "NB-AREA-BOARD-DIRECT_DOMAIN_GATE_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "direct_domain_gate_area_03_entry",
+  "exitTileId": "direct_domain_gate_area_03_exit",
+  "bossTileId": "direct_domain_gate_area_03_boss",
+  "tiles": [
+    {
+      "id": "direct_domain_gate_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "direct_domain_gate_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_01",
+      "label": "検札場の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "direct_domain_gate_area_03_stop_02",
+        "direct_domain_gate_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "検札の音が止んだ。札の列だけが先へ続いている。"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_02",
+      "label": "検札場の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "direct_domain_gate_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "澱む検疫槽に、検札の気配が満ちている。"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_03",
+      "label": "検札場の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "direct_domain_gate_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_04",
+      "label": "検札場を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "direct_domain_gate_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DG03_SKELETON"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_05",
+      "label": "検札場の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "direct_domain_gate_area_03_stop_06",
+        "direct_domain_gate_area_03_stop_09"
+      ],
+      "grantsClue": "DG03_DRILL_BOARD",
+      "event": {
+        "kind": "RECORD",
+        "label": "検札の音が止んだ。札の列だけが先へ続いている。"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_06",
+      "label": "検札場の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "direct_domain_gate_area_03_stop_07",
+        "direct_domain_gate_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_07",
+      "label": "検札場の広場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "direct_domain_gate_area_03_exit",
+        "direct_domain_gate_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_08",
+      "label": "検札場を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "direct_domain_gate_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DG03_WOLF"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_09",
+      "label": "検札場を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "direct_domain_gate_area_03_stop_10",
+        "direct_domain_gate_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DG03_ARMOR"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_10",
+      "label": "検札場を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "direct_domain_gate_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DG03_SKELETON"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_stop_11",
+      "label": "検札場の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "direct_domain_gate_area_03_boss",
+        "direct_domain_gate_area_03_exit"
+      ],
+      "grantsClue": "DG03_FORMATION_MARKER",
+      "event": {
+        "kind": "RECORD",
+        "label": "検札の音が止んだ。札の列だけが先へ続いている。"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_boss",
+      "label": "槽に溶けた粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "direct_domain_gate_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS"
+      }
+    },
+    {
+      "id": "direct_domain_gate_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DG03_SKELETON",
+      "label": "検札場を守る骸骨",
+      "level": 122,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DG03_ARMOR",
+      "label": "検札場を守る鎧",
+      "level": 122,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DG03_WOLF",
+      "label": "検札場を守る魔狼",
+      "level": 122,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS",
+      "label": "槽に溶けた粘体",
+      "level": 123,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "検札の一撃",
+        "hpBps": 450000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS",
+    "name": "槽に溶けた粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "検札の一撃"
+    }
+  },
+  "texts": {
+    "description": "澱む検疫槽に、検札の気配が満ちている。",
+    "bossCleared": "槽に溶けた粘体が退き、道が開いた。",
+    "tileEvents": {
+      "direct_domain_gate_area_03_stop_01": "検札の音が止んだ。札の列だけが先へ続いている。",
+      "direct_domain_gate_area_03_stop_02": "澱む検疫槽に、検札の気配が満ちている。",
+      "direct_domain_gate_area_03_stop_03": "包みから物資を回収した。",
+      "direct_domain_gate_area_03_stop_05": "検札の音が止んだ。札の列だけが先へ続いている。",
+      "direct_domain_gate_area_03_stop_06": "包みから物資を回収した。",
+      "direct_domain_gate_area_03_stop_07": "物陰で傷を手当てした。",
+      "direct_domain_gate_area_03_stop_11": "検札の音が止んだ。札の列だけが先へ続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P6_DIRECT_DOMAIN_GATE_AREA_03",
+    "rewards": {
+      "ENC_DG03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1109,
+        "repeat": 1109
+      },
+      "ENC_DG03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1109,
+        "repeat": 1109
+      },
+      "ENC_DG03_WOLF": {
+        "kind": "ROUTE",
+        "first": 1109,
+        "repeat": 1109
+      },
+      "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 2219,
+        "repeat": 1109
+      }
+    },
+    "runs": [
+      [
+        "ENC_DG03_SKELETON"
+      ],
+      [
+        "ENC_DG03_SKELETON",
+        "ENC_DG03_ARMOR"
+      ],
+      [
+        "ENC_DG03_SKELETON",
+        "ENC_DG03_WOLF"
+      ],
+      [
+        "ENC_DG03_SKELETON",
+        "ENC_DG03_ARMOR"
+      ],
+      [
+        "ENC_DG03_SKELETON",
+        "ENC_DG03_WOLF",
+        "ENC_DIRECT_DOMAIN_GATE_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DG03_DRILL_BOARD": "検札場の跡",
+    "DG03_FORMATION_MARKER": "検札場の裏口"
+  },
+  "supplies": [
+    {
+      "tileId": "direct_domain_gate_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "direct_domain_gate_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RA03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "腐る配給槽",
+  "areaId": "RATION_STOREHOUSE_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-RATION_STOREHOUSE_AREA_03-1.0.0",
+  "recommendedLevel": 134,
+  "requires": {
+    "afterAreaClear": "RATION_STOREHOUSE_AREA_02"
+  },
+  "entryFrom": "ration_storehouse_area_03_stop_03",
+  "tileId": "ration_storehouse_area_03_request",
+  "tile": {
+    "label": "腐る配給槽の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ration_storehouse_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "ration_storehouse_area_03_request_cache",
+  "treasureTile": {
+    "label": "腐る配給槽の底に沈んだ票",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ration_storehouse_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "腐る配給槽の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "腐る配給槽の底に沈んだ票を回収した。"
+  },
+  "rewardXp": 804,
+  "brief": "腐る配給槽の底に沈んだ票を回収する。",
+  "objectiveText": "腐る配給槽の裏手で腐る配給槽の底に沈んだ票を回収する。",
+  "completionText": "腐る配給槽の底に沈んだ票を回収した。"
+}

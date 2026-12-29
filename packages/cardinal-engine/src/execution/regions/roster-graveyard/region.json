@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_ROSTER_GRAVEYARD",
+  "label": "名簿の墓原",
+  "depth": 6,
+  "definitionVersion": "NB-REGION-ROSTER_GRAVEYARD-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_RATION_STOREHOUSE"
+  },
+  "clearAreaId": "ROSTER_GRAVEYARD_AREA_07",
+  "levelBand": {
+    "entryLevel": 136,
+    "levelCap": 141
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "ROSTER_GRAVEYARD_AREA_01",
+      "label": "墓原の縁",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 136,
+      "targetLevel": 137,
+      "xpBudget": 13600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "ROSTER_GRAVEYARD_AREA_02",
+      "label": "名簿の石段",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "ROSTER_GRAVEYARD_AREA_01",
+      "entryLevel": 137,
+      "targetLevel": 138,
+      "xpBudget": 13700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "ROSTER_GRAVEYARD_AREA_03",
+      "label": "澱む供花槽",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "ROSTER_GRAVEYARD_AREA_02",
+      "entryLevel": 138,
+      "targetLevel": 139,
+      "xpBudget": 13800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "ROSTER_GRAVEYARD_AREA_04",
+      "label": "登録待ちの小屋",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "ROSTER_GRAVEYARD_AREA_03",
+      "entryLevel": 139,
+      "targetLevel": 140,
+      "xpBudget": 13900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "ROSTER_GRAVEYARD_AREA_05",
+      "label": "封じられた墓門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "ROSTER_GRAVEYARD_AREA_04",
+      "entryLevel": 140,
+      "targetLevel": 141,
+      "xpBudget": 14000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "ROSTER_GRAVEYARD_AREA_06",
+      "label": "墓原の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "ROSTER_GRAVEYARD_AREA_05",
+      "entryLevel": 141,
+      "targetLevel": 141,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "ROSTER_GRAVEYARD_AREA_07",
+      "label": "墓原の最深部",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "ROSTER_GRAVEYARD_AREA_06",
+      "entryLevel": 141,
+      "targetLevel": 141,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "ROSTER_GRAVEYARD_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "ROSTER_GRAVEYARD_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ROSTER_GRAVEYARD_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "ROSTER_GRAVEYARD_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "ROSTER_GRAVEYARD_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "ROSTER_GRAVEYARD_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "ROSTER_GRAVEYARD_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "ROSTER_GRAVEYARD_AREA_01",
+        "to": "ROSTER_GRAVEYARD_AREA_02"
+      },
+      {
+        "from": "ROSTER_GRAVEYARD_AREA_02",
+        "to": "ROSTER_GRAVEYARD_AREA_03"
+      },
+      {
+        "from": "ROSTER_GRAVEYARD_AREA_03",
+        "to": "ROSTER_GRAVEYARD_AREA_04"
+      },
+      {
+        "from": "ROSTER_GRAVEYARD_AREA_04",
+        "to": "ROSTER_GRAVEYARD_AREA_05"
+      },
+      {
+        "from": "ROSTER_GRAVEYARD_AREA_05",
+        "to": "ROSTER_GRAVEYARD_AREA_06"
+      },
+      {
+        "from": "ROSTER_GRAVEYARD_AREA_06",
+        "to": "ROSTER_GRAVEYARD_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "墓原の奥で、直轄深域の登録官が待っている。"
+}

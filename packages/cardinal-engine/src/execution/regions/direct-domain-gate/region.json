@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_DIRECT_DOMAIN_GATE",
+  "label": "直轄深域の関門",
+  "depth": 6,
+  "definitionVersion": "NB-REGION-DIRECT_DOMAIN_GATE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_WAILING_BASIN"
+  },
+  "clearAreaId": "DIRECT_DOMAIN_GATE_AREA_07",
+  "levelBand": {
+    "entryLevel": 120,
+    "levelCap": 126
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "DIRECT_DOMAIN_GATE_AREA_01",
+      "label": "関門の内側",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 120,
+      "targetLevel": 121,
+      "xpBudget": 12000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DIRECT_DOMAIN_GATE_AREA_02",
+      "label": "検札の待合",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "DIRECT_DOMAIN_GATE_AREA_01",
+      "entryLevel": 121,
+      "targetLevel": 122,
+      "xpBudget": 12100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DIRECT_DOMAIN_GATE_AREA_03",
+      "label": "澱む検疫槽",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "DIRECT_DOMAIN_GATE_AREA_02",
+      "entryLevel": 122,
+      "targetLevel": 123,
+      "xpBudget": 12200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DIRECT_DOMAIN_GATE_AREA_04",
+      "label": "振り分けの広間",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "DIRECT_DOMAIN_GATE_AREA_03",
+      "entryLevel": 123,
+      "targetLevel": 124,
+      "xpBudget": 12300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DIRECT_DOMAIN_GATE_AREA_05",
+      "label": "閉ざされた裏門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "DIRECT_DOMAIN_GATE_AREA_04",
+      "entryLevel": 124,
+      "targetLevel": 125,
+      "xpBudget": 12400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DIRECT_DOMAIN_GATE_AREA_06",
+      "label": "関門裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "DIRECT_DOMAIN_GATE_AREA_05",
+      "entryLevel": 125,
+      "targetLevel": 126,
+      "xpBudget": 12500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DIRECT_DOMAIN_GATE_AREA_07",
+      "label": "関門の最奥",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "DIRECT_DOMAIN_GATE_AREA_06",
+      "entryLevel": 126,
+      "targetLevel": 126,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "DIRECT_DOMAIN_GATE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "DIRECT_DOMAIN_GATE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "DIRECT_DOMAIN_GATE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "DIRECT_DOMAIN_GATE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "DIRECT_DOMAIN_GATE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "DIRECT_DOMAIN_GATE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "DIRECT_DOMAIN_GATE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "DIRECT_DOMAIN_GATE_AREA_01",
+        "to": "DIRECT_DOMAIN_GATE_AREA_02"
+      },
+      {
+        "from": "DIRECT_DOMAIN_GATE_AREA_02",
+        "to": "DIRECT_DOMAIN_GATE_AREA_03"
+      },
+      {
+        "from": "DIRECT_DOMAIN_GATE_AREA_03",
+        "to": "DIRECT_DOMAIN_GATE_AREA_04"
+      },
+      {
+        "from": "DIRECT_DOMAIN_GATE_AREA_04",
+        "to": "DIRECT_DOMAIN_GATE_AREA_05"
+      },
+      {
+        "from": "DIRECT_DOMAIN_GATE_AREA_05",
+        "to": "DIRECT_DOMAIN_GATE_AREA_06"
+      },
+      {
+        "from": "DIRECT_DOMAIN_GATE_AREA_06",
+        "to": "DIRECT_DOMAIN_GATE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "関門を抜けると、帳簿の回廊が続いていた。"
+}

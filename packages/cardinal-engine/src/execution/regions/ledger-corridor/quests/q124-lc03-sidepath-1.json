@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_LC03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "墨の澱み",
+  "areaId": "LEDGER_CORRIDOR_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-LEDGER_CORRIDOR_AREA_03-1.0.0",
+  "recommendedLevel": 129,
+  "requires": {
+    "afterAreaClear": "LEDGER_CORRIDOR_AREA_02"
+  },
+  "entryFrom": "ledger_corridor_area_03_stop_03",
+  "tileId": "ledger_corridor_area_03_request",
+  "tile": {
+    "label": "墨の澱みの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "ledger_corridor_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "ledger_corridor_area_03_request_cache",
+  "treasureTile": {
+    "label": "墨の澱みに沈んだ筆",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "ledger_corridor_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "墨の澱みの裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "墨の澱みに沈んだ筆を回収した。"
+  },
+  "rewardXp": 774,
+  "brief": "墨の澱みに沈んだ筆を回収する。",
+  "objectiveText": "墨の澱みの裏手で墨の澱みに沈んだ筆を回収する。",
+  "completionText": "墨の澱みに沈んだ筆を回収した。"
+}
