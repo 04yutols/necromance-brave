@@ -34,8 +34,10 @@ import {
   enabledDefinitionAreaIdsForVersion,
   enabledDefinitionQuestIdsForVersion,
   getRegisteredDefinitionRegionsSnapshot,
+  type AreaDefinition,
   getRegisteredRegion,
   getRegisteredRegionArea,
+  normalizeDefinitionAreaClueId,
   getRegisteredRegionQuests,
   getRegisteredQuest,
   getRegisteredQuestByTile,
@@ -853,4 +855,81 @@ test('funeral procession gates encounters, pressure, skills and six quest reward
   assert.equal(getRegisteredRegionQuests(region.regionId, 'NB-SUPPLY-CONTACT-1.39.0').length, 0);
   assert.ok(quests.reduce((sum, q) => sum + q.rewardXp + (q.battleReward?.first ?? 0), 0)
     <= region.areas.reduce((sum, a) => sum + a.xpBudget, 0) * 0.14);
+});
+
+test('depth 7 all 28 areas grant only clues defined in their own clueLabels', () => {
+  const depth7Regions = [
+    ['NR_BONE_SEEDBED', 'BS'],
+    ['NR_PACK_PLAIN', 'PP'],
+    ['NR_DEVOURING_SWAMP', 'DS'],
+    ['NR_COCOON_NEST', 'CN'],
+  ] as const;
+
+  let areaCount = 0;
+  let grantsCount = 0;
+  for (const [regionId, prefix] of depth7Regions) {
+    const entry = getRegisteredRegion(regionId);
+    if (!entry) assert.fail(`Missing region ${regionId}`);
+    assert.equal(entry.region.depth, 7, regionId);
+    assert.equal(entry.implementedAreaIds.length, 7, regionId);
+
+    let regionGrants = 0;
+    for (const areaId of entry.implementedAreaIds) {
+      areaCount++;
+      const area: AreaDefinition = entry.areasById[areaId];
+      const labels: Readonly<Record<string, string>> = area.clueLabels ?? {};
+      for (const tile of area.tiles) {
+        const clueId: string | undefined = tile.grantsClue;
+        if (!clueId) continue;
+        regionGrants++;
+        grantsCount++;
+        assert.equal(
+          clueId.startsWith(prefix),
+          true,
+          `${areaId}/${tile.id}: expected ${prefix}* clueId, got ${clueId}`,
+        );
+        assert.equal(
+          Object.hasOwn(labels, clueId),
+          true,
+          `${areaId}/${tile.id}: grantsClue ${clueId} missing from clueLabels`,
+        );
+        assert.equal(labels[clueId].length > 0, true, `${areaId}: empty label for ${clueId}`);
+      }
+    }
+    assert.equal(regionGrants, 15, `${regionId} expected 15 grantsClue`);
+  }
+  assert.equal(areaCount, 28);
+  assert.equal(grantsCount, 60);
+  assert.equal(
+    getRegisteredRegionArea('BONE_SEEDBED_AREA_02')?.area.clueLabels?.BS02_RATION_LEDGER,
+    '苗床の跡',
+  );
+  assert.equal(
+    getRegisteredRegionArea('DEVOURING_SWAMP_AREA_02')?.area.clueLabels?.DS02_RATION_LEDGER,
+    '沼の跡',
+  );
+});
+
+test('normalizeDefinitionAreaClueId maps legacy depth-7 clue IDs without affecting depth 6 or unrelated IDs', () => {
+  // Depth 7 legacy prefix -> current prefix (area-scoped)
+  assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_01', 'DG01_BANNER_ORDER'), 'BS01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_02', 'DG02_RATION_LEDGER'), 'BS02_RATION_LEDGER');
+  assert.equal(normalizeDefinitionAreaClueId('PACK_PLAIN_AREA_01', 'LC01_BANNER_ORDER'), 'PP01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('DEVOURING_SWAMP_AREA_02', 'RA02_RATION_LEDGER'), 'DS02_RATION_LEDGER');
+  assert.equal(normalizeDefinitionAreaClueId('COCOON_NEST_AREA_01', 'RG01_BANNER_ORDER'), 'CN01_BANNER_ORDER');
+
+  // Already normalized depth-7 ID stays unchanged
+  assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_01', 'BS01_BANNER_ORDER'), 'BS01_BANNER_ORDER');
+
+  // Depth 6 areas keep their own DG/LC/RA/RG clue IDs untouched
+  assert.equal(normalizeDefinitionAreaClueId('DIRECT_DOMAIN_GATE_AREA_01', 'DG01_BANNER_ORDER'), 'DG01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('LEDGER_CORRIDOR_AREA_01', 'LC01_BANNER_ORDER'), 'LC01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('RATION_STOREHOUSE_AREA_01', 'RA01_BANNER_ORDER'), 'RA01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('ROSTER_GRAVEYARD_AREA_01', 'RG01_BANNER_ORDER'), 'RG01_BANNER_ORDER');
+
+  // Wrong area, wrong region prefix, unrelated clue ID, or unknown area stays unchanged
+  assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_01', 'DG02_RATION_LEDGER'), 'DG02_RATION_LEDGER');
+  assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_01', 'LC01_BANNER_ORDER'), 'LC01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_01', 'UNRELATED_CLUE_ID'), 'UNRELATED_CLUE_ID');
+  assert.equal(normalizeDefinitionAreaClueId('UNKNOWN_AREA_ID', 'DG01_BANNER_ORDER'), 'DG01_BANNER_ORDER');
 });

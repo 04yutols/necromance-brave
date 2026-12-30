@@ -97,7 +97,7 @@
         "pack_plain_area_01_stop_06",
         "pack_plain_area_01_stop_09"
       ],
-      "grantsClue": "LC01_BANNER_ORDER",
+      "grantsClue": "PP01_BANNER_ORDER",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"
@@ -196,7 +196,7 @@
         "pack_plain_area_01_boss",
         "pack_plain_area_01_exit"
       ],
-      "grantsClue": "LC01_GATE_SIGIL",
+      "grantsClue": "PP01_GATE_SIGIL",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"

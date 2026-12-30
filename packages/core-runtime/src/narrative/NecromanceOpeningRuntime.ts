@@ -2,7 +2,7 @@ import { undeadCapacity } from '@necromance/cardinal-engine';
 import { regionEditionForVersion, hasNecromanceOpeningIntroPrologue, hasNecromanceCollapsedRoadGatePassThrough } from '@necromance/cardinal-engine';
 import { hasNecromanceBossBreakF, necromanceOpeningPreparationRules, openingBalanceForRegionEdition, enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
-import { getRegisteredDepth, hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules, isRegisteredDefinitionBossEncounterId, hasNecromanceRtrQuestsFull, hasNecromanceRtrQuests, openingBalanceRtrQuestsFullDefinition, openingBalanceRtrQuestsDefinition, enabledDefinitionQuestIdsForVersion, getRegisteredRegionQuests, getRegisteredQuestByTile, getRegisteredQuestByEncounter, hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
+import { getRegisteredDepth, hasNecromanceBossBreak, openingBalanceBossBreakDefinition, necromanceBossBreakRules, isRegisteredDefinitionBossEncounterId, hasNecromanceRtrQuestsFull, hasNecromanceRtrQuests, openingBalanceRtrQuestsFullDefinition, openingBalanceRtrQuestsDefinition, enabledDefinitionQuestIdsForVersion, getRegisteredRegionQuests, getRegisteredQuestByTile, getRegisteredQuestByEncounter, hasNecromanceRustedTriumphalRoadAreas0204, openingBalanceRustedTriumphalRoadFullRegionDefinition, isDefinitionAreaEnabledForVersion, hasNecromanceRustedTriumphalRoadArea01Tuning, openingBalanceRustedTriumphalRoadArea01TuningDefinition, hasNecromanceRustedTriumphalRoadStage1, openingBalanceRustedTriumphalRoadStage1Definition, grantNecromanceGrowthWithMinCap, hasNecromanceBattleRedesignStage2, hasNecromanceBattleRedesignStage1, openingBalanceBattleRedesignStage2Definition, openingBalanceBattleRedesignStage1Definition, hasNecromanceEquipmentStage2, openingBalanceEquipmentStage2Definition, hasNecromanceEquipmentStage1, openingBalanceEquipmentStage1Definition, hasNecromanceRegionG, openingBalanceRegionGDefinition, hasNecromanceRegionEf, openingBalanceRegionEfDefinition, hasNecromanceGuardianGate, isNecromanceBalancedOpeningVersion, openingBalanceGuardianGateDefinition, NECROMANCE_OPENING_BALANCED_VERSION, hasNecromanceOpeningBalance, openingBalanceDefinition, NECROMANCE_OPENING_GROWTH_VERSION, hasNecromanceOpeningGrowth, resolveOpeningGrowthReward, getRegisteredRegion, getRegisteredRegions, getRegisteredRegionArea, normalizeDefinitionAreaClueId, isRegisteredDefinitionAreaId, isRegisteredDefinitionEncounterId, getRegisteredDefinitionEncounter, resolveNecromanceEncounterDefinition } from '@necromance/cardinal-engine';
 import type { AreaDefinition, QuestDefinition } from '@necromance/cardinal-engine';
 import { openingBalanceCandidateFor, type OpeningBalanceCandidate } from '../necromance/NecromanceOpeningBalanceCandidate.js';
 import { NecromanceOpeningRules as R, NECROMANCE_OPENING_VERSION, NECROMANCE_NARRATIVE_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceWorldVersion,
@@ -596,7 +596,7 @@ function reduceBoard(events: BoardEvents, previous = emptyBoardProgress()): Boar
         entry.visited.add(id);
         entry.arrival = event;
         if (typeof event.payload.clueId === 'string') {
-          entry.clues.add(event.payload.clueId);
+          entry.clues.add(normalizeDefinitionAreaClueId(rawAreaId, event.payload.clueId));
           if (event.payload.discoveredClue) entry.lastClueEvent = event;
         }
         continue;
@@ -757,7 +757,7 @@ function reduceBoard(events: BoardEvents, previous = emptyBoardProgress()): Boar
       const areaDef = getRegisteredRegionArea(event.payload.areaId)!.area;
       const entry = ensureDefinitionArea(areaDef.areaId, areaDef.boardVersion);
       if (typeof event.payload.clueId === 'string') {
-        entry.clues.add(event.payload.clueId);
+        entry.clues.add(normalizeDefinitionAreaClueId(areaDef.areaId, event.payload.clueId));
         entry.lastClueEvent = event;
       }
     } else if (event.kind === 'OPENING_BOARD_KEY_FOUND' && typeof event.payload.areaId === 'string' && isRegisteredDefinitionAreaId(event.payload.areaId)) {
@@ -849,7 +849,16 @@ function packBoard(progress: BoardProgress): Record<string, unknown> {
   return JSON.parse(JSON.stringify(progress, (_, value) => value instanceof Set ? { setValues: [...value] } : value));
 }
 function unpackBoard(board: Record<string, unknown>): BoardProgress {
-  return JSON.parse(JSON.stringify(board), (_, value) => Array.isArray(value?.setValues) ? new Set(value.setValues) : value);
+  const unpacked = JSON.parse(
+    JSON.stringify(board),
+    (_, value) => Array.isArray(value?.setValues) ? new Set(value.setValues) : value,
+  ) as BoardProgress;
+  for (const [areaId, entry] of Object.entries(unpacked.definitionAreas ?? {})) {
+    if (entry?.clues instanceof Set) {
+      entry.clues = new Set([...entry.clues].map(id => normalizeDefinitionAreaClueId(areaId, id)));
+    }
+  }
+  return unpacked;
 }
 
 export function rebuildOpeningProgress(events: BoardEvents) {
@@ -2394,7 +2403,7 @@ function projectStandardAreaBoard(
   const clues = [...heldClues].map(id => rules.clueLabels?.[id] ?? id);
   const keys = [...heldKeys];
   const recentClueId = current && arrival && areaHistory.lastClueEvent && areaHistory.lastClueEvent.seq >= arrival.seq && areaHistory.lastClueEvent.payload.tileId === current
-    ? String(areaHistory.lastClueEvent.payload.clueId)
+    ? normalizeDefinitionAreaClueId(rules.id, String(areaHistory.lastClueEvent.payload.clueId))
     : undefined;
   const clue = recentClueId ? (rules.clueLabels?.[recentClueId] ?? recentClueId) : undefined;
   const recentKeyId = current && arrival && areaHistory.lastKeyEvent && areaHistory.lastKeyEvent.seq >= arrival.seq && areaHistory.lastKeyEvent.payload.tileId === current

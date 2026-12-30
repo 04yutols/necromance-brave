@@ -97,7 +97,7 @@
         "pack_plain_area_03_stop_06",
         "pack_plain_area_03_stop_09"
       ],
-      "grantsClue": "LC03_DRILL_BOARD",
+      "grantsClue": "PP03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"
@@ -199,7 +199,7 @@
         "pack_plain_area_03_boss",
         "pack_plain_area_03_exit"
       ],
-      "grantsClue": "LC03_FORMATION_MARKER",
+      "grantsClue": "PP03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"

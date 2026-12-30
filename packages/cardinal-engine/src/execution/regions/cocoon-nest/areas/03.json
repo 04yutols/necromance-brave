@@ -97,7 +97,7 @@
         "cocoon_nest_area_03_stop_06",
         "cocoon_nest_area_03_stop_09"
       ],
-      "grantsClue": "RG03_DRILL_BOARD",
+      "grantsClue": "CN03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
@@ -199,7 +199,7 @@
         "cocoon_nest_area_03_boss",
         "cocoon_nest_area_03_exit"
       ],
-      "grantsClue": "RG03_FORMATION_MARKER",
+      "grantsClue": "CN03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"

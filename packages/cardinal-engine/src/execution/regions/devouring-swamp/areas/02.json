@@ -97,7 +97,7 @@
         "devouring_swamp_area_02_stop_06",
         "devouring_swamp_area_02_stop_10"
       ],
-      "grantsClue": "RA02_RATION_LEDGER",
+      "grantsClue": "DS02_RATION_LEDGER",
       "event": {
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
@@ -221,7 +221,7 @@
         "devouring_swamp_area_02_boss",
         "devouring_swamp_area_02_exit"
       ],
-      "grantsClue": "RA02_STOREROOM_SEAL",
+      "grantsClue": "DS02_STOREROOM_SEAL",
       "event": {
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
@@ -417,7 +417,7 @@
   "requiresFact": "NBO_FIRST_LOOP_RETURNED",
   "requiredClues": 2,
   "clueLabels": {
-    "DS02_DSTION_LEDGER": "沼の跡",
+    "DS02_RATION_LEDGER": "沼の跡",
     "DS02_STOREROOM_SEAL": "沼の奥"
   },
   "supplies": [

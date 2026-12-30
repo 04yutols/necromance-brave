@@ -97,7 +97,7 @@
         "bone_seedbed_area_01_stop_06",
         "bone_seedbed_area_01_stop_09"
       ],
-      "grantsClue": "DG01_BANNER_ORDER",
+      "grantsClue": "BS01_BANNER_ORDER",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
@@ -196,7 +196,7 @@
         "bone_seedbed_area_01_boss",
         "bone_seedbed_area_01_exit"
       ],
-      "grantsClue": "DG01_GATE_SIGIL",
+      "grantsClue": "BS01_GATE_SIGIL",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"

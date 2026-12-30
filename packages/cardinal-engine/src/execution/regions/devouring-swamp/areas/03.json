@@ -97,7 +97,7 @@
         "devouring_swamp_area_03_stop_06",
         "devouring_swamp_area_03_stop_09"
       ],
-      "grantsClue": "RA03_DRILL_BOARD",
+      "grantsClue": "DS03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
@@ -199,7 +199,7 @@
         "devouring_swamp_area_03_boss",
         "devouring_swamp_area_03_exit"
       ],
-      "grantsClue": "RA03_FORMATION_MARKER",
+      "grantsClue": "DS03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"

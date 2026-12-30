@@ -97,7 +97,7 @@
         "pack_plain_area_02_stop_06",
         "pack_plain_area_02_stop_10"
       ],
-      "grantsClue": "LC02_RATION_LEDGER",
+      "grantsClue": "PP02_RATION_LEDGER",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"
@@ -221,7 +221,7 @@
         "pack_plain_area_02_boss",
         "pack_plain_area_02_exit"
       ],
-      "grantsClue": "LC02_STOREROOM_SEAL",
+      "grantsClue": "PP02_STOREROOM_SEAL",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"

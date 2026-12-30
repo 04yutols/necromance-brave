@@ -201,7 +201,7 @@
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"
       },
-      "grantsClue": "LC05_ORDER"
+      "grantsClue": "PP05_ORDER"
     },
     {
       "id": "pack_plain_area_05_stop_12",
@@ -218,7 +218,7 @@
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"
       },
-      "grantsClue": "LC05_ROSTER"
+      "grantsClue": "PP05_ROSTER"
     },
     {
       "id": "pack_plain_area_05_stop_13",

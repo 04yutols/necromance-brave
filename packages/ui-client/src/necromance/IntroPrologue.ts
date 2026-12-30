@@ -1,4 +1,4 @@
-import { hasNecromanceOpeningIntroPrologue } from '@necromance/cardinal-engine';
+import { hasNecromanceOpeningIntroPrologue, normalizeDefinitionAreaClueId } from '@necromance/cardinal-engine';
 import type { NecromanceSave } from '@necromance/core-runtime';
 import { uiEscape as esc } from '../UIPrimitives.js';
 import { gameAudio } from './GameAudio.js';
@@ -89,6 +89,22 @@ export function filmScope(save: NecromanceSave) {
 
 // Read the persisted projection, including folded checkpoints, never inferred future states.
 type BoardRecord = { visited?: {setValues: string[]}; clues?: {setValues: string[]} };
+
+export function hasStoryClue(save: NecromanceSave, area: string, ref: string): boolean {
+  const target = normalizeDefinitionAreaClueId(area, ref);
+  const board = save.openingProgress?.board;
+  if (board) {
+    const records = board.definitionAreas as Record<string, BoardRecord> | undefined;
+    return Boolean(records?.[area]?.clues?.setValues.some(
+      id => normalizeDefinitionAreaClueId(area, id) === target,
+    ));
+  }
+  const owner = save.identity.protagonistId;
+  return save.events.outbox.some(e => e.payload.ownerId === owner && e.payload.areaId === area &&
+    ['OPENING_BOARD_ENTERED', 'OPENING_BOARD_CLUE_FOUND'].includes(e.kind) &&
+    typeof e.payload.clueId === 'string' &&
+    normalizeDefinitionAreaClueId(area, e.payload.clueId) === target);
+}
 function unlocked(save: NecromanceSave, areas: Areas) {
   const narrative = save.presentation?.narrative;
   if (!narrative || narrative.packageDigest !== catalog.storyDigest) return [];
@@ -121,14 +137,13 @@ function unlocked(save: NecromanceSave, areas: Areas) {
         e.ownerId === owner && e.definitionId === ref && e.outcome === 'VICTORY' && e.resultId);
       case 'QUEST': return (requests ??= getNecromanceOpeningRequests(save)).some(q =>
         q.areaId === area && q.id === ref && q.status === 'COMPLETED');
-      case 'DISCOVER':
-      case 'CLUE': {
-        const set = kind === 'CLUE' ? 'clues' : 'visited';
-        if (board) return records?.[area]?.[set]?.setValues.includes(String(ref));
+      case 'DISCOVER': {
+        if (board) return Boolean(records?.[area]?.visited?.setValues.includes(String(ref)));
         return save.events.outbox.some(e => e.payload.ownerId === owner && e.payload.areaId === area &&
-          (kind === 'CLUE' ? ['OPENING_BOARD_ENTERED','OPENING_BOARD_CLUE_FOUND'].includes(e.kind) && e.payload.clueId === ref :
-            e.kind === 'OPENING_BOARD_ENTERED' && e.payload.tileId === ref));
+          e.kind === 'OPENING_BOARD_ENTERED' && e.payload.tileId === ref);
       }
+      case 'CLUE':
+        return hasStoryClue(save, area, String(ref));
       default: return false;
     }
   });

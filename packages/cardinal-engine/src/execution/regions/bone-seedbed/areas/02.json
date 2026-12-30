@@ -97,7 +97,7 @@
         "bone_seedbed_area_02_stop_06",
         "bone_seedbed_area_02_stop_10"
       ],
-      "grantsClue": "DG02_RATION_LEDGER",
+      "grantsClue": "BS02_RATION_LEDGER",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
@@ -221,7 +221,7 @@
         "bone_seedbed_area_02_boss",
         "bone_seedbed_area_02_exit"
       ],
-      "grantsClue": "DG02_STOREROOM_SEAL",
+      "grantsClue": "BS02_STOREROOM_SEAL",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
@@ -417,7 +417,7 @@
   "requiresFact": "NBO_FIRST_LOOP_RETURNED",
   "requiredClues": 2,
   "clueLabels": {
-    "BS02_RATION_LEBSER": "苗床の跡",
+    "BS02_RATION_LEDGER": "苗床の跡",
     "BS02_STOREROOM_SEAL": "苗床の奥"
   },
   "supplies": [

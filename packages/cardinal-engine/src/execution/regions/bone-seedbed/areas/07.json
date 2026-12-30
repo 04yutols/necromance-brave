@@ -103,7 +103,7 @@
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
       },
-      "grantsClue": "DG07_INSCRIPTION"
+      "grantsClue": "BS07_INSCRIPTION"
     },
     {
       "id": "bone_seedbed_area_07_stop_06",
@@ -154,7 +154,7 @@
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
       },
-      "grantsClue": "DG07_BANNER"
+      "grantsClue": "BS07_BANNER"
     },
     {
       "id": "bone_seedbed_area_07_stop_09",
