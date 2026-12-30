@@ -1,3 +1,4 @@
+import { undeadCapacity } from '@necromance/cardinal-engine';
 import { journeyGrowth, journeyReceipts } from './ResultGrowthPresentation.js';
 import {
   executionTuning,
@@ -524,7 +525,7 @@ export function battleSettlementView(
   const species = speciesId ? NecromanceRules.species(speciesId).skeletonDefinition.nameJa : '';
   const abilityId = speciesId ? NecromanceRules.species(speciesId).abilityId : undefined;
   const ownedCount = save.ownership.ownedIds.length;
-  const isFullRoster = ownedCount >= 12;
+  const isFullRoster = ownedCount >= undeadCapacity(save.rules.rulesetVersion);
   const isNewSpecies = Boolean(
     speciesId && !save.ownership.ownedIds.some(id => save.actors.undeadById[id]?.origin.speciesId === speciesId),
   );
@@ -617,7 +618,7 @@ export function battleSettlementView(
     <div class="nc-soul-info">
       <div class="nc-soul-tags">
         <span class="nc-soul-tag">${isNewSpecies ? '未獲得種' : '獲得済み種'}</span>
-        <span class="nc-soul-slots">所持 ${ownedCount} / 12体</span>
+        <span class="nc-soul-slots">所持 ${ownedCount} / ${undeadCapacity(save.rules.rulesetVersion)}体</span>
       </div>
       <h3>${esc(species)}</h3>
       <p class="nc-soul-role">役割：${esc(undeadRoleLabel(speciesId))}</p>
@@ -629,7 +630,7 @@ export function battleSettlementView(
 
   const footerHtml = hasBody
     ? `<section class="nc-settlement-body-section" aria-label="身体の扱い">
-        ${isFullRoster ? '<p class="nc-settlement-full-alert" role="status">所持枠が満杯（12/12）のため死霊化できません。</p>' : ''}
+        ${isFullRoster ? '<p class="nc-settlement-full-alert" role="status">所持枠が満杯のため死霊化できません。</p>' : ''}
         <div class="nc-settlement-actions${isFullRoster ? ' is-full' : ''}">
           ${isFullRoster ? '<button type="button" class="nc-s2-btn-primary nc-settlement-btn-bind" disabled>死霊化（満杯）</button>' : ''}
           ${actions}
@@ -770,6 +771,7 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
   const milestones = [
     regionCleared && regionCleared.regionLabel + '制覇',
     journey.areaFirstClear && areaMeta.nextUnlock && areaMeta.nextUnlock + '開放',
+    journey.awakeningUnlocked && '死霊覚醒解放・初回1体無料',
     journey.deploymentUnlocked && '編成枠 ' + journey.deploymentUnlocked + '体',
     unlocks.length && '転職解放 ' + unlocks.length + '職',
     journey.jobTierUnlocked && journey.jobTierUnlocked + '次職解放',
@@ -886,13 +888,16 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
     </div>
     <div class="nc-result-panels">
     <details name="journey" data-journey-detail class="nc-s3-disclosure nc-settlement-detail">
-      <summary>報酬明細</summary>
+      <summary>報酬明細${journey.awakeningGains?.length ? `<span data-awakening-summary>　覚醒 +${journey.awakeningGains.reduce((n,g)=>n+g.points,0)}pt${journey.awakeningGains.some(g=>g.ready) ? '・覚醒可能 ' + journey.awakeningGains.filter(g=>g.ready).length + '体' : ''}</span>` : ''}</summary>
       <div class="nc-s3-detail-body">
         ${jobs.map(g => `<p>${esc(g.label)} ★${g.before.rank} → ★${g.after.rank}　+${g.gain}pt　${esc(g.effect ?? '')}</p>`).join('')}
         ${unknown ? `<p>職の記録なし +${unknown}pt</p>` : ''}
         ${unlocks.length ? `<p>転職解放　${esc(unlocks.join('・'))}</p>` : ''}
     ${inProgress && bossDefeated ? `<p class="nc-s3-milestone-banner">${esc(areaLabel)}のボスを撃破した。拠点へ戻ると精算される。</p>` : ''}
     ${regionCleared ? `<p class="nc-s3-milestone-banner" data-result-region-clear="${esc(regionCleared.regionId)}">${esc(regionCleared.regionLabel)}を制覇しました。${esc(regionClearText ?? '深淵執行者を退け、この地域の踏破を記録しています。')}</p>` : ''}
+    ${journey.awakeningUnlocked ? '<p class="nc-s3-milestone-banner" role="status">死霊覚醒を解放　初回は1体無料</p>' : ''}
+    ${journey.awakeningGains?.length ? `<section class="nu-awake" data-result-awakening><strong>覚醒pt</strong>
+      ${journey.awakeningGains.map(g=>`<p>${esc(g.name)}　+${g.points} pt${g.ready ? '　覚醒可能' : ''}</p>`).join('')}</section>` : ''}
     ${journey.jobTierUnlocked ? `<p class="nc-s3-milestone-banner" data-result-job-unlock role="status">${journey.jobTierUnlocked === 2 ? '新しい1次職と2次職が解放され、魔神化を習得しました。' : '3次職が解放されました。'}拠点の「職」で転職できます。</p>` : ''}
     ${!inProgress && journey.deploymentUnlocked ? `<p class="nc-s3-milestone-banner" data-result-deployment-unlock="${journey.deploymentUnlocked}" role="status">隊を率いる資格を得た。死霊の編成枠が${journey.deploymentUnlocked}体になった。編成で次の死霊を置ける。</p>` : ''}
     ${s2SectionHead('その他の獲得品', lootCards.length ? `${lootCards.length} 種類` : 'なし')}

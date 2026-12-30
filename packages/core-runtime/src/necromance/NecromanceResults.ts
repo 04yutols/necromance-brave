@@ -52,6 +52,8 @@ export interface NecromanceJourneyResult {
   regionCleared?:{regionId:string; regionLabel:string}; regionFirstClear?:boolean;
   deploymentUnlocked?:number;
   jobTierUnlocked?:number;
+  awakeningUnlocked?:boolean;
+  awakeningGains?:{id:string;name:string;points:number;ready:boolean}[];
   colGained:number; colSpent:number; remnantsGained:number; remnantsSpent:number;
   remnantsFromBoard?:number; remnantsFromBattle?:number; colFromBoard?:number; colFromBattle?:number;
   medicineUsed:number; recoveries:number; resources:NecromanceResultResource[];
@@ -286,6 +288,9 @@ export class NecromanceResultsProjector {
       const limitBefore=necromanceDeploymentLimit(before),limitAfter=necromanceDeploymentLimit(after);
       if(limitAfter>limitBefore)journey.deploymentUnlocked=limitAfter;
     }
+    if (events.some(e=>e.kind==='UNDEAD_UNLOCKED')) journey.awakeningUnlocked = true;
+    const points = events.find(e=>e.kind==='UNDEAD_POINTS');
+    if (points) journey.awakeningGains = structuredClone(points.payload.gains as NecromanceJourneyResult['awakeningGains']);
     const unlocked = events.find(e => e.kind === 'JOB_TIER_UNLOCKED');
     if (unlocked) journey.jobTierUnlocked = Number(unlocked.payload.tier);
     if(battle?.outcome==='DEFEAT')journey.status='DEFEAT';

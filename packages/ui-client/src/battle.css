@@ -292,3 +292,37 @@
  .battle-screen[data-targets="true"] .battle-party{bottom:calc(var(--battle-dock-height) + var(--battle-dock-bottom) + 60px)}
  .battle-party .progress-track{margin-top:4px}
 }
+
+/* Deterministic HUD and rail geometry: keep battle layout independent of OS font metrics and stylesheet chunk order. */
+.battle-screen{--battle-hud-top:82px;--battle-hud-reserve:70px;--battle-rail-height:50px}
+.battle-screen[data-caster="true"]{--battle-hud-reserve:82px}
+.battle-screen[data-boss="true"]{--battle-hud-reserve:90px}
+.battle-screen[data-intent="charge"]{--battle-hud-reserve:115px}
+.battle-screen .battle-enemy{top:var(--battle-hud-top)}
+.battle-screen .battle-enemy .enemy-vitals{height:18px;line-height:18px}
+.battle-screen .battle-enemy .break-vitals{height:15px;line-height:15px}
+.battle-screen .battle-enemy .enemy-vitals>span,.battle-screen .battle-enemy .enemy-intent>[data-threat-hint]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.battle-screen .battle-enemy .boss-action span,.battle-screen .battle-enemy .boss-action small,.battle-screen .battle-enemy .boss-tell-title>span,.battle-screen .battle-enemy .boss-telegraph>small{line-height:1.4}
+.battle-screen .battle-enemy .hp span{background:#e5dcc3}
+.battle-screen .battle-enemy .break span{background:#c5a86c}
+.battle-screen .battle-party[data-layout="rail"]{height:var(--battle-rail-height)}
+.battle-screen .battle-party .actor-card,.battle-screen .battle-party .actor-card.front{border:0;height:100%}
+.battle-screen .battle-party .party-hp{white-space:nowrap}
+.battle-screen .battle-party .progress-track{height:2px;margin-top:7px}
+.battle-screen .battle-party .hp span{background:#dbdfca}
+.battle-screen .battle-party .actor-card[data-health="low"] .hp span{background:#ee8063}
+.battle-screen .battle-party .combat-conditions{position:absolute;bottom:100%;font-size:8px;background:#16232bee}
+.battle-screen .battle-skip{padding:8px 10px;font-size:10px;min-height:32px}
+#app-viewport[data-mode="combat"] #zone-console[data-layout="combat"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(max-height:780px){
+ .battle-screen{--battle-hud-top:77px;--battle-rail-height:48px}
+ .battle-screen[data-intent="charge"]{--battle-hud-reserve:105px}
+ .battle-screen .battle-enemy .enemy-vitals{height:16px;line-height:16px}
+ .battle-screen .battle-enemy .break-vitals{height:15px;line-height:15px}
+ #app-viewport[data-mode="combat"] #zone-console[data-layout="combat"]{gap:8px}
+}
+@media(max-height:620px){
+ .battle-screen{--battle-hud-top:74px;--battle-rail-height:45px}
+ .battle-screen[data-intent="charge"]{--battle-hud-reserve:95px}
+ .battle-screen .battle-party .progress-track{margin-top:4px}
+}

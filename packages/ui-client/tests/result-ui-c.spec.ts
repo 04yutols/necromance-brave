@@ -1,3 +1,4 @@
+import { undeadCapacity } from '@necromance/cardinal-engine';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import {
@@ -359,10 +360,10 @@ test('PR C pure evaluator & storage: manual default, opt-in, wishlist, unacquire
     opportunityId: opp.opportunityId,
   })).toMatchObject({ action: 'MANUAL', reason: 'FORMATION_SLOTS_OPEN' });
 
-  // 11. Full roster (12/12 所持満杯) -> MANUAL
+  // 11. Full roster (満員 所持満杯) -> MANUAL
   const fullRoster = structuredClone(base);
   const templateUnit = fullRoster.actors.undeadById[fullRoster.ownership.ownedIds[0]];
-  while (fullRoster.ownership.ownedIds.length < 12) {
+  while (fullRoster.ownership.ownedIds.length < undeadCapacity(fullRoster.rules.rulesetVersion)) {
     const id = 'EXTRA_' + fullRoster.ownership.ownedIds.length;
     fullRoster.ownership.ownedIds.push(id);
     fullRoster.actors.undeadById[id] = { ...structuredClone(templateUnit), individualId: id, coreId: 'CORE_' + id };
@@ -864,7 +865,7 @@ test('PR C E2E: auto-walk stops cleanly on encounter, opt-in auto-materializatio
     (() => {
       const full = structuredClone(afterWalk);
       const u0 = full.actors.undeadById[full.ownership.ownedIds[0]];
-      while (full.ownership.ownedIds.length < 12) {
+      while (full.ownership.ownedIds.length < undeadCapacity(full.rules.rulesetVersion)) {
         const id = 'U_FULL_' + full.ownership.ownedIds.length;
         full.ownership.ownedIds.push(id);
         full.actors.undeadById[id] = { ...structuredClone(u0), individualId: id, coreId: 'C_' + id };
@@ -873,7 +874,7 @@ test('PR C E2E: auto-walk stops cleanly on encounter, opt-in auto-materializatio
     })(),
     '<button type="button" class="nc-s2-btn-secondary nc-settlement-btn-material" data-route-choice="OPP_FULL_MATERIAL">素材化 +1</button><button type="button" class="nc-settlement-btn-pass" data-route-choice="OPP_FULL_PASS">見送る</button>',
     undefined,
-    { protectionReason: { code: 'ROSTER_FULL', label: '所持枠が満杯（12/12）のため手動確認' } },
+    { protectionReason: { code: 'ROSTER_FULL', label: '所持枠が満杯のため手動確認' } },
   );
   for (const vp of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(vp);

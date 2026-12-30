@@ -67,7 +67,7 @@ function createRunner(rulesetVersion: string, worldId: string, seed = 42) {
 }
 
 test('Item 5: intro prologue dismissal records optional save flag cleanly and preserves legacy save compatibility', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.100.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.102.0');
   assert.equal(hasNecromanceOpeningIntroPrologue(NECROMANCE_LATEST_EXECUTION_VERSION), true);
   assert.equal(hasNecromanceOpeningIntroPrologue('NB-SUPPLY-CONTACT-1.68.0'), false);
 

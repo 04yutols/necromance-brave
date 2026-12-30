@@ -217,6 +217,8 @@ type Edition = {
   readonly demonFormJobSkills?: DemonFormJobSkillsEdition;
   readonly demonFormJobSkillOverrides?: DemonFormJobSkillOverridesEdition;
   readonly wedgeRedesign?: WedgeRedesignEdition;
+  readonly undeadAwakening?: boolean;
+  readonly undeadGrowth?: { readonly capacity: number; readonly gap: number; readonly unlock: string };
   readonly regionId: string;
   readonly areaIds: readonly string[];
   readonly funeralProcession?: boolean;
