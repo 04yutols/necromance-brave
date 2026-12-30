@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { battleCommandSelector, dismissIntroIfPresent, route } from './cycle-test-driver.js';
+import { battleCommandSelector, dismissIntroIfPresent, route, skipObservedFilms } from './cycle-test-driver.js';
 import {visibleLayout} from './visible-layout.js';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -148,6 +148,7 @@ test('the normal battle plays only fresh durable events and remains legible with
   const readCounts = () => page.evaluate(() => (window as unknown as {
     __mediaCounts: { motion: number; audio: number; haptics: number }
   }).__mediaCounts);
+  await skipObservedFilms(page);
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await dismissIntroIfPresent(page);
@@ -321,6 +322,7 @@ test('the original sword rig reaches the committed target and finishes the battl
   const impacts = () => page.evaluate(() => (window as unknown as {
     __swordImpacts: { eventId: string; phase: string | null; outcome: string | null; pixels: string; target?: string; reaction?: string }[]
   }).__swordImpacts);
+  await skipObservedFilms(page);
   await page.goto('/necromance-opening.html');
   await page.getByRole('button', { name: '冒険を始める' }).click();
   await dismissIntroIfPresent(page);

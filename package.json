@@ -111,6 +111,7 @@
     "verify:necromance:opening-balance": "node scripts/audit-necromance-opening-balance.mjs",
     "audit:necromance:opening": "node scripts/audit-necromance-opening.mjs",
     "verify:necromance:story": "node scripts/verify-necromance.mjs --profile story",
+    "story:scenes": "node scripts/bake-story-scenes.mjs",
     "bake:necromance-story": "node scripts/bake-necromance-story.mjs",
     "audit:necromance-story": "node scripts/audit-necromance-story.mjs",
     "verify:necromance:display": "node scripts/verify-necromance.mjs --profile display",

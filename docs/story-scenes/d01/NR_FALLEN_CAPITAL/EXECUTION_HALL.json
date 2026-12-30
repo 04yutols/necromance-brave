@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_FALLEN_CAPITAL",
+  "area": "EXECUTION_HALL",
+  "scenes": [
+    {
+      "id": "EXECUTION_HALL",
+      "revision": 2,
+      "order": 160,
+      "title": "執行の間",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-6.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「王都が崩れる直前に、こいつは封じられたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何をしたんだ、こいつは。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……そこまでは書いてない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「奥に道がある。まだ下へ行けそうだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軍旗だ。あっちにも、何か残ってるみたいだな。」"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,663 @@
+{
+  "assets": {
+    "story-v8/airship.webp": "4502fda2ea68f40bc5ae5bd3e9abc61e78ed2ed35d1c5afb880a2f0fddc9b7d5",
+    "story-v8/aldo-dialog.webp": "20106e248a3afb85da814d2af33dbbf9843c4c19c12a03737ef26735895248f6",
+    "story-v8/bg-0.webp": "f3ab841165ceb8a000ef3bd4eb1d99bbd469f798c1819bda7adb6dd6364b84b4",
+    "story-v8/bg-1.webp": "a0a853572a72ed1b94334ec531f5672c9ba2085e65eff491f662e1e69e0bd805",
+    "story-v8/bg-2.webp": "dfd8a6dcba3c8582955f14869eb42de2deb1f0a0e7382efd03b2829466e84589",
+    "story-v8/bg-3.webp": "1068c5f6b30762f016b3282ae5aa2f41ae9dc9f1c6eff7b9558344797ce33969",
+    "story-v8/bg-4.webp": "05d9fc5cac95c31eb78c3429770673f56e7ac00ed09915288692edb25dea46b7",
+    "story-v8/bg-5.webp": "ac56032aaaadc51b47ff2bee2e3be0797749bc67d86e9cf6c9a90ffe816e6836",
+    "story-v8/bg-6.webp": "2d3d0159413e3817d34f26a0a401fc33348595096a055e89ff684946df8b3627",
+    "story-v8/boss-0.webp": "134c24df0f4216ba0253b1663fd650f10f8d8dbad431f220800c385f948ce523",
+    "story-v8/camp-background.jpg": "6ef2a7b8d82eb65a6f92a3d8b1035195f0009e4cc307a4ae05a8c0258eda7d14",
+    "story-v8/line.webp": "1ea56cfbf3b38f0e9dc9151db8c33d75504100374919a8b9ecba20bd295ec529",
+    "story-v8/prologue-binding.webp": "5dcfe0cf75d969d25a9b6b583e8afe7f99f47f45b2ac96517d82c039a7db9e8d",
+    "story-v8/prologue-duel.webp": "7b82112acb81cc2a77a95bac94f7ff70b36d7f1b19a0b498fbf4e17350a7d434",
+    "story-v8/prologue-fallen.webp": "5599ec27bb51a18a2adbda4e6eaee5923db86dac48ad39b5c5a010109c9d4be1",
+    "story-v8/prologue-farewell.webp": "8ed0ba1b488334b2a825a2718ed54526924618abb04f5bd79ebbbff3116d03fb",
+    "story-v8/prologue-heart.webp": "7d50e8cd168b86357b867b1cff357415d7238d645459e6cc30cb8b41f59d34c8",
+    "story-v8/prologue-pain.webp": "f7c4532a9934e68d25afea4cdde8127e622de91cd5a6f356cfe511d681ed5aca",
+    "story-v8/prologue-promise.webp": "8d2961d9b4c07f849771097e5f8d3e2c217ac5a02b51760092988ac6258c78e4",
+    "story-v8/prologue-resolve.webp": "b47f68a13033c4d9af88e7830fd14e6bb090e3e1dfe3aa61b29a0d8c803ec29a",
+    "story-v8/prologue-strike.webp": "6cbc3ddf6498ed5e7df6be440f724aee2db75872dc0cf7f7f4482e33b7ecbe1a",
+    "story-v8/ship-arrive.mp3": "25c4bf4e7f50aef44f677881e505b27002c8f9cacc8f33502a5f55f61f6a485a",
+    "story-v8/ship-depart.mp3": "1c6b6985e102038760c84230e3e0aabb96a1c105ee28f1d80992e619279f55e6",
+    "story-v8/wolf.webp": "f9906e94bd09d17e86a5e27be7ebea8d09f0f50abd2fe78bf16e081a3061d29f",
+    "story-v8/zeno.webp": "04574ce2145ac2a5dd9875c567b7c4c170c4f66d89d6ab64c0cdbe475a6d2fff"
+  },
+  "cast": {
+    "label": "物語の記録",
+    "schema": 1,
+    "speakers": {
+      "narrator": null,
+      "ゼノ": "story-v8/zeno.webp",
+      "ロリイン": "story-v8/line.webp",
+      "主人公": "story-v8/aldo-dialog.webp",
+      "魔王": null
+    }
+  },
+  "latest": "0917b2c7e28051397586fe7e1104b74729a2e55d47242ed4f8259cab3a61fd65",
+  "rules": "NB-SUPPLY-CONTACT-1.100.0",
+  "scenes": [
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "PROLOGUE"
+      },
+      "id": "intro",
+      "order": 10,
+      "pages": [
+        {
+          "background": "story-v8/prologue-farewell.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「帰ったらさ、また二人で旅に出よう。」"
+        },
+        {
+          "background": "story-v8/prologue-promise.webp",
+          "speaker": "主人公",
+          "text": "主人公「約束だぞ。絶対、帰ってこいよ。」"
+        },
+        {
+          "background": "story-v8/prologue-duel.webp",
+          "speaker": "narrator",
+          "text": "場面が変わる。ロリインは一人、魔王の前に立つ。"
+        },
+        {
+          "background": "story-v8/prologue-strike.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「お前を倒す。これ以上、誰も死なせない。」"
+        },
+        {
+          "background": "story-v8/prologue-strike.webp",
+          "speaker": "魔王",
+          "text": "魔王「よくぞここまで来た、勇者よ。」闇が広がる。"
+        },
+        {
+          "background": "story-v8/prologue-fallen.webp",
+          "speaker": "narrator",
+          "text": "ロリインの剣が床に落ちる。勇者は二度と立ち上がらなかった。"
+        },
+        {
+          "background": "story-v8/prologue-binding.webp",
+          "speaker": "魔王",
+          "text": "魔王「勇者よ。お前の魂には、まだ用がある。」魔王はネクロマンスの術を発動した。"
+        },
+        {
+          "background": "story-v8/camp-background.jpg",
+          "speaker": "narrator",
+          "text": "遠く離れた場所。主人公は、まだ親友の身に何が起きたのか知らない。"
+        },
+        {
+          "background": "story-v8/prologue-pain.webp",
+          "speaker": "narrator",
+          "text": "魔王の死霊術によって、ロリインの魂が主人公の魂に無理やり結び付けられた。心臓が大きく脈打つ。主人公「ぐっ……！　何だ、これ……！」"
+        },
+        {
+          "background": "story-v8/prologue-heart.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「……聞こえるか？　俺だ。」"
+        },
+        {
+          "background": "story-v8/prologue-pain.webp",
+          "speaker": "主人公",
+          "text": "主人公「ロリイン？　お前、どこにいるんだ？」"
+        },
+        {
+          "background": "story-v8/prologue-pain.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「……魔王に負けた。俺は……死んだんだ。」"
+        },
+        {
+          "background": "story-v8/prologue-resolve.webp",
+          "speaker": "主人公",
+          "text": "主人公「嘘だろ……。帰ってくるって、言ったじゃないか。」（沈黙の後、武器を手に取る）「魔王……。お前だけは、絶対に許さない。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "cut",
+      "title": "心臓に残る声"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_BEGIN_AFTER"
+      },
+      "id": "NBO_TEXT_BEGIN_AFTER",
+      "order": 20,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「この先に、魔王へ続く道があるはずだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「急ぎたいのは分かるけど、帰り道くらい覚えとけよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分かってるって。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "二人で、一つの剣"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_EDGE"
+      },
+      "id": "NBO_TEXT_EDGE",
+      "order": 30,
+      "pages": [
+        {
+          "effect": "shadow",
+          "overlay": "story-v8/wolf.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「前だ！」"
+        },
+        {
+          "effect": "shadow",
+          "overlay": "story-v8/wolf.webp",
+          "speaker": "主人公",
+          "text": "主人公「この構え……教わった覚えがないのに。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "魔狼"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_FIRST"
+      },
+      "id": "NBO_TEXT_FIRST",
+      "order": 40,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「倒したのに、まだ何かいるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魂の残滓だ。これが残っていれば、俺の術で死霊にできる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、俺もそうなったのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……分からない。こんなふうに話せる奴なんて、今までいなかったからな。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残されたもの"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "BINDING",
+        "ref": "SUCCESS"
+      },
+      "id": "NBO_TEXT_ACQUIRED",
+      "order": 50,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「よし。こいつも連れていく。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "死霊化"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "BINDING",
+        "ref": "FAILURE"
+      },
+      "id": "NBO_TEXT_FAILED",
+      "order": 60,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「逃げられたか。次を探そう。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "死霊化"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_PREPARE"
+      },
+      "id": "NBO_TEXT_PREPARE",
+      "order": 70,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここなら一息つけそうだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「奥に何かいる。少し準備しておくか。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帰れる場所"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_REMNANT"
+      },
+      "id": "NBO_TEXT_REMNANT",
+      "order": 80,
+      "pages": [
+        {
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「待て。今、動いたぞ。」"
+        },
+        {
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp",
+          "speaker": "主人公",
+          "text": "主人公「……影だけだ。見ろ。さっきと同じ動きだ。」"
+        },
+        {
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ生きてるのか？」"
+        },
+        {
+          "effect": "shadow",
+          "overlay": "story-v8/boss-0.webp",
+          "speaker": "主人公",
+          "text": "主人公「いや、俺の知ってる残滓とは違う。下手に触らない方がいい。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "途切れない影"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/bg-0.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_BANDIT"
+      },
+      "id": "NBO_TEXT_BANDIT",
+      "order": 90,
+      "pages": [
+        {
+          "effect": "ship",
+          "overlay": "story-v8/airship.webp",
+          "sound": "story-v8/ship-arrive.mp3",
+          "speaker": "ゼノ",
+          "text": "ゼノ「おや。ひとりであいつを倒したのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何の用だ。」"
+        },
+        {
+          "speaker": "ゼノ",
+          "text": "ゼノ「そう睨むなよ。俺はゼノ。盗賊団ステラ・ノヴァの頭だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「悪いが、金目のものは持ってないぞ。」"
+        },
+        {
+          "sound": "story-v8/ship-depart.mp3",
+          "speaker": "ゼノ",
+          "text": "ゼノ「そいつは残念。ま、この王都にはまだお宝が眠ってる。先に見つけた方の勝ちだ。じゃあな！」"
+        },
+        {
+          "effect": "ship",
+          "overlay": "story-v8/airship.webp",
+          "speaker": "ロリイン",
+          "text": "ロリイン「すごい奴だったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「厄介な奴の間違いだろ。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "頭上をゆく影"
+    },
+    {
+      "area": "COLLAPSED_ROAD",
+      "auto": true,
+      "background": "story-v8/camp-background.jpg",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "OBSERVED",
+        "ref": "NBO_TEXT_RETURN"
+      },
+      "id": "NBO_TEXT_RETURN",
+      "order": 100,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの影、気になるな。俺に起きたことと、何か関係があるんじゃないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さあな。でも、魔王の術の手がかりになるなら調べる価値はある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「次は、もう少し周りを見ていこう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。今度はもっと奥まで行ける。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "火のそばで"
+    },
+    {
+      "area": "OLD_SLUICE",
+      "auto": true,
+      "background": "story-v8/bg-1.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "OLD_SLUICE",
+      "order": 110,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「水は流れてるのにな。誰も水をくみに来ない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの騎士、町を守ってるつもりなのか。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "旧水門跡"
+    },
+    {
+      "area": "OLD_TOWN_GUARDHOUSE",
+      "auto": true,
+      "background": "story-v8/bg-2.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "OLD_TOWN_GUARDHOUSE",
+      "order": 120,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「見ろ。足跡がずっと同じ道に続いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「昔は、番兵の巡回路だったんだろうな。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "旧市街の番所"
+    },
+    {
+      "area": "BELL_TOWER_RUINS",
+      "auto": true,
+      "background": "story-v8/bg-3.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "BELL_TOWER_RUINS",
+      "order": 130,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう鐘の音、懐かしいな。夕方になると、みんな家に帰ってた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「止まったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「行くぞ。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鐘楼跡"
+    },
+    {
+      "area": "COLLAPSED_BARRACKS",
+      "auto": true,
+      "background": "story-v8/bg-4.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "COLLAPSED_BARRACKS",
+      "order": 140,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「当番表だ。最後まで、ここを守ってたんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう交代の兵は来ないのにな。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた兵舎"
+    },
+    {
+      "area": "INNER_OSSUARY",
+      "auto": true,
+      "background": "story-v8/bg-5.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "INNER_OSSUARY",
+      "order": 150,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死者を送り出すための刻印みたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この道、どこまで続いてるんだ？」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "王都内郭の納骨路"
+    },
+    {
+      "area": "EXECUTION_HALL",
+      "auto": true,
+      "background": "story-v8/bg-6.webp",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "EXECUTION_HALL",
+      "order": 160,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「王都が崩れる直前に、こいつは封じられたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何をしたんだ、こいつは。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……そこまでは書いてない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「奥に道がある。まだ下へ行けそうだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軍旗だ。あっちにも、何か残ってるみたいだな。」"
+        }
+      ],
+      "region": "NR_FALLEN_CAPITAL",
+      "replay": true,
+      "revision": 2,
+      "seconds": 8,
+      "skip": true,
+      "template": "dialogue",
+      "title": "執行の間"
+    }
+  ],
+  "schema": 1,
+  "sources": {
+    "BELL_TOWER_RUINS": "a61c0dc4b0ab114876dd32ee79e94c70bb9ed1183cff91172c19afa26a348b08",
+    "COLLAPSED_BARRACKS": "1e236232b95281f6053ffad1e672d1785a9759207125a8ba7e37897f6c60e8fb",
+    "COLLAPSED_ROAD": "9f8cfb0f9671813ae2723678b7af230cc1d40c9dcced54cb64e999d8b59fd020",
+    "EXECUTION_HALL": "6feb1a26997c7dd8648165d24181cc7e64de1e30a3835601e5ed7cdc1959c048",
+    "INNER_OSSUARY": "f9768bc68dfa8e1a5b1f07740b58fd8a4e8c80041d40884ea109a9d13cae2d97",
+    "OLD_SLUICE": "94c1d4f615634a952712764c0fdb661b144416dd59620b0f996c3d2cd113498c",
+    "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc"
+  },
+  "storyDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6"
+}

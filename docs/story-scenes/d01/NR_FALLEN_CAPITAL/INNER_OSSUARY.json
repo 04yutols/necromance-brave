@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_FALLEN_CAPITAL",
+  "area": "INNER_OSSUARY",
+  "scenes": [
+    {
+      "id": "INNER_OSSUARY",
+      "revision": 2,
+      "order": 150,
+      "title": "王都内郭の納骨路",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-5.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死者を送り出すための刻印みたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この道、どこまで続いてるんだ？」"
+        }
+      ]
+    }
+  ]
+}

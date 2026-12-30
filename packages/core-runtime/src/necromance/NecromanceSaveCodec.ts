@@ -1,6 +1,6 @@
 import { rememberResultsOrigin } from './NecromanceResults.js';
 import type { OpeningBalanceCandidate } from './NecromanceOpeningBalanceCandidate.js';
-import { canonicalJson } from '@necromance/cardinal-engine';
+import { canonicalJson, NecromanceExecutionRules } from '@necromance/cardinal-engine';
 import { checkpointOrigin, createNecromanceGame, applyNecromanceCommand } from './NecromanceRuntime.js';
 import type { NecromanceSave } from './NecromanceState.js';
 import { strictJson, exact, fail } from './NecromanceValidation.js';
@@ -59,7 +59,15 @@ function decode(raw: unknown, context?: OpeningBalanceCandidate, prefixes?: Necr
       }
     }
   }
-  if (canonicalJson(replay) !== json) fail('SAVE_REPLAY_MISMATCH');
+  if (canonicalJson(replay) !== json) {
+    // Reproduce the other published binding from the replay version alone. A folded
+    // origin fixes its own binding until an actual upgrade. Never edit a checkpoint.
+    const version = replay.rules.rulesetVersion;
+    const rules = base?.state.rules.rulesetVersion !== version && !context && !prefixes && !priorContext
+      ? NecromanceExecutionRules.depthSixReissue(version) : undefined;
+    if (!rules || canonicalJson({ ...replay, rules }) !== json) fail('SAVE_REPLAY_MISMATCH');
+    replay = { ...replay, rules };
+  }
   if (!base && !context && !prefixes && !candidate.receipts.initial.purpose && departure) {
     rememberResultsOrigin(replay, lastBattleDeparture ?? departure);
   }

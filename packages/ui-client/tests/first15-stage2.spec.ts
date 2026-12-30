@@ -125,7 +125,7 @@ function buildClearedRoadSave(seed = 42): NecromanceSave {
   return s;
 }
 
-test('Item 5: first-time 3-line intro prologue appears before home with exact copy, mis-tap guard, step/skip, and never repeats on reload or legacy saves', async ({ page }) => {
+test('Item 5: first-time 13-cut intro prologue appears before home with exact copy, mis-tap guard, step/skip, and never repeats on reload or legacy saves', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/necromance-opening.html');
   await page.locator('[data-start]').click();
@@ -152,6 +152,10 @@ test('Item 5: first-time 3-line intro prologue appears before home with exact co
 
   await page.locator('[data-intro-next]').click();
   await expect(page.locator('[data-intro-line="2"]')).toHaveText(INTRO_PROLOGUE_LINES[2]);
+  for (let i = 3; i < 13; i++) {
+    await page.locator('[data-intro-next]').click();
+    await expect(page.locator(`[data-intro-line="${i}"]`)).toHaveText(INTRO_PROLOGUE_LINES[i]);
+  }
   await expect(page.locator('[data-intro-next]')).toHaveText('拠点へ進む');
   await assertClean320Layout(page, 'intro-line-3-320');
 

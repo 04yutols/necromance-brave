@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "label": "物語の記録",
+  "speakers": {
+    "narrator": null,
+    "魔王": null,
+    "ロリイン": "story-v8/line.webp",
+    "主人公": "story-v8/aldo-dialog.webp",
+    "ゼノ": "story-v8/zeno.webp"
+  }
+}

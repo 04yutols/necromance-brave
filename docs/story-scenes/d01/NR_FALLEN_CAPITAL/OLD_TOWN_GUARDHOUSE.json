@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_FALLEN_CAPITAL",
+  "area": "OLD_TOWN_GUARDHOUSE",
+  "scenes": [
+    {
+      "id": "OLD_TOWN_GUARDHOUSE",
+      "revision": 2,
+      "order": 120,
+      "title": "旧市街の番所",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-2.webp",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「見ろ。足跡がずっと同じ道に続いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「昔は、番兵の巡回路だったんだろうな。」"
+        }
+      ]
+    }
+  ]
+}

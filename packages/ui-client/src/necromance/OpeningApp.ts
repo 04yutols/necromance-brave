@@ -26,7 +26,8 @@ import { FinalVfx, acquiredDropItems, featuredDropEffect, type FinalDrop } from 
 import { abilityName, bindBattleTimelinePreview, tacticalBattle } from './TacticalBattle.js';
 import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
-import { INTRO_PROLOGUE_GUARD_MS, INTRO_PROLOGUE_LINES, renderIntroPrologue, shouldShowIntroPrologue } from './IntroPrologue.js';
+import { capitalAreas } from "./OpeningView.js";
+import { filmScope, newFilmsForCommand, showFilms, observedFilms, filmBookmark, INTRO_PROLOGUE_GUARD_MS, INTRO_PROLOGUE_LINES, renderIntroPrologue, shouldShowIntroPrologue } from './IntroPrologue.js';
 import { nav, navTabs, openingView, tabs } from './OpeningView.js';
 import { canOpenTactics } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
@@ -296,7 +297,8 @@ function armIntroPrologue(worldId: string) {
   if (introWorldId === worldId) return;
   clearIntroGuard();
   introWorldId = worldId;
-  introStep = 0;
+  const mark = filmBookmark(worldId,'intro');
+  introStep = Number.isInteger(mark) && mark > 0 && mark < INTRO_PROLOGUE_LINES.length ? mark : 0;
   introGuardActive = true;
   introGuardTimer = window.setTimeout(() => {
     introGuardTimer = undefined;
@@ -736,7 +738,7 @@ function render(preserveFocus = false, selectedDistrictTile?: string) {
     root.innerHTML = renderEntry();
   } else if (showIntro) {
     closeDistrictFullMap();
-    armIntroPrologue(current.worldId);
+    armIntroPrologue(filmScope(current));
     root.dataset.openingEntry = 'prologue';
     root.innerHTML = renderIntroPrologue(introStep, introGuardActive);
   } else if (battleActive() || finishingHit) {
@@ -1099,6 +1101,7 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
     if (effect) void gameAudio.playEffect(effect, jingle ? 0.6 : 0);
     restored();
   };
+  let newFilms: string[] = [];
   let committed = false;
   try {
     if (!operation && !save) {
@@ -1106,6 +1109,7 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
       render(true);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
       save = await store.start({ worldId: newWorldId(), seed, rulesetVersion: NECROMANCE_LATEST_EXECUTION_VERSION });
+      filmBookmark(filmScope(save),'enabled',1);
       entryState = 'ready';
       tSaved = performance.now();
       committed = true;
@@ -1116,6 +1120,10 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
       const result = await store.dispatch(openingCommand(save, operation));
       tSaved = performance.now();
       save = store.snapshot();
+      if (operation.kind === 'OPENING_DISMISS_PROLOGUE') filmBookmark(filmScope(save),'intro',introStep + 1 === INTRO_PROLOGUE_LINES.length ? -1 : -2);
+      if (operation.kind !== 'UPGRADE_EXECUTION' && filmBookmark(filmScope(save),'enabled') === 1) {
+        newFilms = newFilmsForCommand(before,save,capitalAreas);
+      }
       if (operation.kind === 'STORY_OPEN') {
         if (storyPosition) storyReturn = { tab, position: storyPosition };
         values.story = operation.entryId;
@@ -1508,6 +1516,9 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
     samples.push(sample);
     const restored = () => {
       resultPresentationPending = false;
+      if (save && newFilms.length && !battleActive() && !document.querySelector('dialog[open]')) {
+        showFilms(filmScope(save),newFilms,isReducedMotion(),true);
+      }
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
       if (operation?.kind === 'FORM_ACTIVATE' && battleActive() && save?.combat?.control?.form?.state.kind === 'ACTIVE') {
         battleChoices = { battlePanel: 'skills' };
@@ -2197,6 +2208,10 @@ root.addEventListener('click', event => {
   if (entryState !== 'ready') return;
   if ('start' in target.dataset && !save) { void commit(); return; }
   if (!save) return;
+  if ('film' in target.dataset) {
+    showFilms(filmScope(save),observedFilms(save,capitalAreas),isReducedMotion());
+    return;
+  }
   if (shouldShowIntroPrologue(save)) {
     if (introGuardActive) return;
     if ('introSkip' in target.dataset) {
@@ -2206,6 +2221,7 @@ root.addEventListener('click', event => {
     if ('introNext' in target.dataset) {
       if (introStep + 1 < INTRO_PROLOGUE_LINES.length) {
         introStep++;
+        filmBookmark(filmScope(save),'intro',introStep);
         render(false);
         root.querySelector<HTMLElement>('[data-intro-next]')?.focus({ preventScroll: true });
       } else {

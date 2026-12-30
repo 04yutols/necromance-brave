@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_FALLEN_CAPITAL",
+  "area": "BELL_TOWER_RUINS",
+  "scenes": [
+    {
+      "id": "BELL_TOWER_RUINS",
+      "revision": 2,
+      "order": 130,
+      "title": "鐘楼跡",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "story-v8/bg-3.webp",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう鐘の音、懐かしいな。夕方になると、みんな家に帰ってた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「止まったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「行くぞ。」"
+        }
+      ]
+    }
+  ]
+}

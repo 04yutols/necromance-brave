@@ -1311,7 +1311,7 @@ function quests(save: NecromanceSave, values: Selections, button: Button, result
   }
   const options = story.entries.map(e => [e.entryId, e.title] as const).reverse();
   const id = selected(options, values.story), observed = story.entries.find(e => e.entryId === id);
-  return top + (!observed ? panel('<p>見聞きした物語がここに記録されます。</p>') :
+  return top + '<button type="button" class="nc-s2-btn-primary" data-film>観測済みの場面を再生</button>' + (!observed ? panel('<p>見聞きした物語がここに記録されます。</p>') :
     controls(choice('story', '見聞きした物語', options, id)) +
     panel(`<h2>${esc(observed.title)}</h2>` + detail('記録', observed.read ? '確認済み' : '未読の台詞あり') +
       `<p>${esc(observed.objective)}</p>` + storyTranscript(observed)) + '<div class="no-footer">' + controls(
@@ -1559,7 +1559,7 @@ function openingAreaProgressView(save: NecromanceSave) {
   </div>`;
 }
 
-const capitalAreas = [
+export const capitalAreas = [
   { id: 'COLLAPSED_ROAD', name: openingAreaName, boss: '崩落街道の守護者', description: '王都の入口から崩れた街道へ。', status: (save: NecromanceSave) => ({ cleared: Boolean(getNecromanceOpeningBoard(save)?.cleared || getNecromanceOldSluiceStatus(save).available) }) },
   { id: 'OLD_SLUICE', name: '旧水門跡', boss: '水門を塞ぐ甲殻', description: '崩落街道の先にある古い水門。', status: getNecromanceOldSluiceStatus },
   { id: 'OLD_TOWN_GUARDHOUSE', name: '旧市街の番所', boss: '番所の亡霊長', description: '旧水門跡の先にある旧市街の番所。', status: getNecromanceOldTownGuardhouseStatus },
