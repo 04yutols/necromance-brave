@@ -1,4 +1,4 @@
-import { openFacility } from './cycle-test-driver.js';
+import { openFacility, skipObservedFilms } from './cycle-test-driver.js';
 import {test,expect} from '@playwright/test';
 import type {Page,TestInfo} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
@@ -34,6 +34,7 @@ async function expectCheckpointedReturn(page:Page, before:Awaited<ReturnType<typ
 }
 async function begin(page:Page,width:number,height:number){
   await page.setViewportSize({width,height});
+  await skipObservedFilms(page);
   await page.addInitScript(()=>{const random=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function<T extends ArrayBufferView>(a:T):T{
     if(a instanceof Uint32Array&&a.length===1){a[0]=42;return a;}return random(a);
   };});

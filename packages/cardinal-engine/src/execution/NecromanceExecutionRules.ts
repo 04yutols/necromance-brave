@@ -23,7 +23,9 @@ import { NECROMANCE_NARRATIVE_VERSION } from '../story/NecromanceStoryContract.j
 import { NecromanceStoryPackage } from '../story/NecromanceStoryPackage.js';
 import { canonicalJson, sha256 } from '../floors/CanonicalDigest.js';
 import { SeededPRNG } from '../prng/SeededPRNG.js';
-import foundationProvenance from '../generated/necromance/provenance.json' with { type: 'json' };
+// Published execution identities, independent of the current source provenance.
+const PRE_DEPTH_SIX = 'd8e9e8bdbe926335c688addc5a0f7bb1d1bc4233780cfd22da761a95b931ec59'; // 79a8a49
+const DEPTH_SIX = 'dd4f236ace0c236fd842e53d504bfb0a1dcc447cb30c9c9c609007fff481671a'; // 790f34c
 
 import { NECROMANCE_WORLD_VERSION, NECROMANCE_SUPPLY_CONTACT_VERSION, NECROMANCE_OPENING_CYCLE_VERSION, NECROMANCE_OPENING_BOARD_VERSION, NECROMANCE_OPENING_FLOW_VERSION, NECROMANCE_OPENING_REQUEST_VERSION, NECROMANCE_OPENING_RESCUE_VERSION, NECROMANCE_OPENING_HUNT_VERSION, NECROMANCE_OPENING_DISCOVERY_VERSION, NECROMANCE_OPENING_SLUICE_VERSION, NECROMANCE_OPENING_AREA_BOARD_VERSION, NECROMANCE_OPENING_GUARDHOUSE_VERSION, NECROMANCE_OPENING_BELL_TOWER_VERSION, NECROMANCE_OPENING_MONSTER_VARIETY_VERSION, hasNecromanceMonsterVarietyVersion, hasNecromanceBellTowerVersion, hasNecromanceGuardhouseVersion, isNecromanceOpeningBoardVersion, isNecromanceOpeningFlowVersion, isNecromanceSupplyContactVersion, hasNecromanceCycleRewards, isNecromanceWorldVersion, necromanceSupplyContactRules, NecromanceWorldRules } from '../world/NecromanceWorldRules.js';
 import { NecromanceSupplyRules } from '../world/NecromanceSupplyRules.js';
@@ -305,6 +307,12 @@ export class NecromanceExecutionRules {
     this.bindingCache.set(version, computed);
     return { ...computed };
   }
+  // 790f34c also emitted the depth-six stamp when running older editions.
+  // Only the parent chain between the two pinned boundaries has this second identity.
+  static depthSixReissue(version: string) {
+    const binding = this.binding(version);
+    return binding.foundationDigest === PRE_DEPTH_SIX ? { ...binding, foundationDigest: DEPTH_SIX } : undefined;
+  }
   private static computeBinding(version: string): {
     family: string; rulesetVersion: string; foundationVersion: string; foundationDigest: string;
     scalingVersion: string; abilityVersion: string; eventVersion: string; rulesDigest: string;
@@ -320,7 +328,8 @@ export class NecromanceExecutionRules {
         ...parent,
         // Keep the published foundry presentation digest across later catalog additions.
         ...(foundrySkills ? { foundationDigest: 'a5880ce5ccd077406c11f25a2ba32b2ce9ca86e4a42ffb1abfcf9e7d192a8de9' } : {}),
-        ...(edition.edition.funeralProcession ? { foundationDigest: foundationProvenance.digest } : {}),
+        ...(edition.edition.funeralProcession ? { foundationDigest: PRE_DEPTH_SIX } : {}),
+        ...(edition.edition.depthGrowth?.depth === 6 ? { foundationDigest: DEPTH_SIX } : {}),
         rulesetVersion: version,
         eventVersion: version.replace(/(CONTACT|ENTRY|EQUIPMENT)-/, '$1-EVENT-'),
         rulesDigest: sha256(canonicalJson({

@@ -217,7 +217,7 @@
     "docs/specs/necromance_opening_story_design_spec.md": "e8ca633df906229395ce32a2f11c48e3e2f1dcd4cce911ae09056b4b87c0e2ca",
     "docs/specs/necromance_opening_ui_spec.md": "a605d3dc64fa7ca1a45e85f361e1f308662888517017a370f07ecfbcf9a8571b",
     "docs/specs/necromance_opening_world_spec.md": "226fa8e2183241321ecd50209abdd1965eb1fa94f25a1cf5aefcdf66d2da6318",
-    "docs/specs/necromance_provenance_registry.json": "7a6aba958ae58b306755c13d4223ac2c35755e31cc76727e7505f37fa3cc3433",
+    "docs/specs/necromance_provenance_registry.json": "7563bd4609d86febdaad1b32633291928e12863cc3bbca27abfa342d39ead375",
     "docs/specs/necromance_provenance_spec.md": "8e6f594a622cf5f5609907607b85ad5452bdafd913057c6dbdf3f688aeb1419e",
     "docs/specs/necromance_regional_spec.md": "fa00655e3dcddc50a50ff7227bfbcd43f217a55fa445ebb1745761f5187579a2",
     "docs/specs/necromance_release_recovery_spec.md": "09089261d84d5ae0993221ccdf1561b5c85c3a5399f7378d1ec029d57196e61b",
@@ -280,7 +280,7 @@
     "packages/cardinal-engine/src/execution/NecromanceDepthProgression.ts": "2f592854bc715e5367d437cb1fc177ac05036a91cfb68d8c2214b8253daabcde",
     "packages/cardinal-engine/src/execution/NecromanceEnemyCatalog.ts": "834bd4050c297316eb9e25dd1699b448cd233f07ccb23dbaabab0ec8eb83b08e",
     "packages/cardinal-engine/src/execution/NecromanceEquipmentRules.ts": "ee8172079a5a742d3c902f9184c483524b9393081747c2b64620e5a2eba5e279",
-    "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts": "e8833cff5c464b91f1a7ea7310521e9d862dbe1a4c8d2afe62f7e0ccc1141b07",
+    "packages/cardinal-engine/src/execution/NecromanceExecutionRules.ts": "4957206e3b68ed2990404dbb5d5deeaa4033c9dbd91b4596a20c0de1bb76a81d",
     "packages/cardinal-engine/src/execution/NecromanceFormRules.ts": "45e8d558354fa14fb1ca7a0b7cb8f6c1f995e1979fa3dd78627cbfef8744a7b1",
     "packages/cardinal-engine/src/execution/NecromanceOpeningBoardRules.ts": "d8a9da78b7034121cca33ea2d82080038e5e2078bab20fbf172afd31707c296c",
     "packages/cardinal-engine/src/execution/NecromanceOpeningGrowthRules.ts": "08d2548cb1856d8702c4ac82613e853993aac39f81beea802bac1122a4eb74dd",
@@ -734,6 +734,7 @@
     "packages/core-runtime/src/__tests__/necromance-demon-form-all-jobs.test.ts": "ccfcaf8ed0dd71f95760768de7222cea11f304c3b6715f344749d2f66e3bcf91",
     "packages/core-runtime/src/__tests__/necromance-demon-form-job-skills.test.ts": "697e5f4170886bfa4d3c928e4a84c7c6c87dcc4c851827c5de447f5ef725a595",
     "packages/core-runtime/src/__tests__/necromance-equipment-runtime.test.ts": "84b7c5225f8e1840c6666243c1b0d2ec9992916c9380109321edbbbdcff85b20",
+    "packages/core-runtime/src/__tests__/necromance-foundation-compat.test.ts": "8fd489fd264e64953a78bd22f76fa78f79c5b0cca87a09980d4c69f3f942159d",
     "packages/core-runtime/src/__tests__/necromance-opening.test.ts": "d89fc2778e7598899d89587850502b8463fd9ac49fd56235f41cef38fee49333",
     "packages/core-runtime/src/__tests__/necromance-regional.test.ts": "d292276ac76630a3b364c8bed00c4fced8606f21578e600d3c368040f51ba37d",
     "packages/core-runtime/src/__tests__/necromance-results.test.ts": "0334676acd9bda73a8b41d46dd53515773a83456cbda354620be041c8dba6152",
@@ -788,7 +789,7 @@
     "packages/core-runtime/src/necromance/NecromanceRegionalRuntime.ts": "17ca550f1423d3532fe983f587ca27f6f37cafe15d44475fb2c4240ab61bf516",
     "packages/core-runtime/src/necromance/NecromanceResults.ts": "4c0fbe33b1357b6b411d0d6e38e31dec18bdc6e77b030bc0c92c6b5082853ba9",
     "packages/core-runtime/src/necromance/NecromanceRuntime.ts": "c9e3d4fc9011e17b37cd749c224f68f7efe12bb8e84dde2ecc30108e8b2b1d28",
-    "packages/core-runtime/src/necromance/NecromanceSaveCodec.ts": "013aa6bd96b91c36cf35cf73491ae1c4288aa7910f6ed840939a57bcc0ef589a",
+    "packages/core-runtime/src/necromance/NecromanceSaveCodec.ts": "788e5af7ceac0031791d2128f333baaea77471ff8c161616d4fccc55abf97f87",
     "packages/core-runtime/src/necromance/NecromanceSaveStore.ts": "cd0377c688f30d46df1bed2ecbd7ec06b6db1d9b86ba79ca365b629a86f40417",
     "packages/core-runtime/src/necromance/NecromanceState.ts": "1edf62118b20222959b1f5b060d10ddf95f31dc440649486a1d3a743dceaf60b",
     "packages/core-runtime/src/necromance/NecromanceValidation.ts": "958e8696660643783e2ad7879f43267afd78c9e5c9c1abe2f68d15d76ab2ee45",
@@ -1097,7 +1098,7 @@
     }
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
-  "productionSourceDigest": "b0417b4ceb5f5e3d07ae738207b31dd98d56727e8d070afac8e0b75c77ee1010",
-  "buildInputDigest": "860f9b66f4d4e960add2de91b7806213bb9ecd9fc4466cc44635ca838d52f07b",
-  "digest": "c1399c47d875118828e4ff40e3c6ba1b618c9a78563a149b83c3dfc1ac3333d7"
+  "productionSourceDigest": "4759c1a9063f076c003706f72b8a4597b04859b876195f5fdce6421f343daf94",
+  "buildInputDigest": "8ad7cc40737b88d20cd0c6229e6b2d7d1a90631a559bd4121127a8ac7e2dad60",
+  "digest": "672db9295007f9faa49cb890f6c9b20d5896d5f67a72861f3b8780ada4f8da6f"
 }
