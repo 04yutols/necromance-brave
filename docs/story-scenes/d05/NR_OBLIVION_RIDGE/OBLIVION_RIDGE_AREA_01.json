@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_OBLIVION_RIDGE",
+  "area": "OBLIVION_RIDGE_AREA_01",
+  "scenes": [
+    {
+      "id": "D5_OBLIVION_RIDGE_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1410,
+      "title": "薄れる名前",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "OR01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "道標に刻まれた名が、読むそばから薄れていく。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……今の、見たか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。石に刻んだ文字なのに、消えていった。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_OBLIVION_RIDGE_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1411,
+      "title": "欠けた標",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「文字がほとんど残っていない。元の名前を知っているやつはいるのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

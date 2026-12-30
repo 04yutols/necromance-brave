@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_ROT_FOREST",
+  "area": "ROT_FOREST_AREA_03",
+  "scenes": [
+    {
+      "id": "D5_ROT_FOREST_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1330,
+      "title": "泥の底",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「泥に何か埋まってる。引きずり出したら崩れてしまいそうだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「気をつけろ。足まで埋まったら、引き上げられなくなるぞ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_ROT_FOREST_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1331,
+      "title": "腐った沼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「小瓶が残ってたんだな。中身はもう分からないけど。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

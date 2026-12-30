@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_WAILING_BASIN",
+  "area": "WAILING_BASIN_AREA_03",
+  "scenes": [
+    {
+      "id": "D5_WAILING_BASIN_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1530,
+      "title": "涙の澱み",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この水たまりまで、声が響いてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ここにいるやつらも、誰かを失ったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_WAILING_BASIN_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1531,
+      "title": "涙の澱み",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「涙石っていうのか。こんな物にまで、誰かの記憶が残ってるのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

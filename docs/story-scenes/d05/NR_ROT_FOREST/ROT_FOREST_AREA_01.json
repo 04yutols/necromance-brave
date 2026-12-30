@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_ROT_FOREST",
+  "area": "ROT_FOREST_AREA_01",
+  "scenes": [
+    {
+      "id": "D5_ROT_FOREST_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1310,
+      "title": "濁った水",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "古い樹皮の裂け目から、濁った水が湧き出している。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「根から腐ってるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「根の先に何があるのかな。踏み込むのはやめとこう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_ROT_FOREST_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1311,
+      "title": "朽ちた標識",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「朽ちてて、もう行き先が読めないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_GHOST_CITY",
+  "area": "GHOST_CITY_AREA_07",
+  "scenes": [
+    {
+      "id": "D5_GHOST_CITY_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1270,
+      "title": "同じ印",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての静寂を預かる市長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "広場の端の古い掲示板に、かすれた印が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この印、どこかで見てないか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……底の裁判所で見た帳面の印に似てる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あそこからずいぶん下ってきたはずなのに。ここにもあるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「偶然かもしれない。でも、覚えておこうぜ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

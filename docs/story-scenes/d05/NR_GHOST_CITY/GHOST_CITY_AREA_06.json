@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_GHOST_CITY",
+  "area": "GHOST_CITY_AREA_06",
+  "scenes": [
+    {
+      "id": "D5_GHOST_CITY_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1260,
+      "title": "路地の人影",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「人影に声を掛けても返事がないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今は追わない方がよさそうだ。……あの広場に行こう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_GHOST_CITY_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1261,
+      "title": "路地の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「狭い路地だったな。背後から来られたら見落としそうだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

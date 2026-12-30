@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_GHOST_CITY",
+  "area": "GHOST_CITY_AREA_03",
+  "scenes": [
+    {
+      "id": "D5_GHOST_CITY_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1230,
+      "title": "水の止まる場所",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「建物も通りも残ってる。水路だけは、すっかり澱んでるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「水の音も聞こえない。……街って、こんなに静かだったっけ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_GHOST_CITY_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1231,
+      "title": "澱んだ水路",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「水路の格子に鍵が残っていた。使う人はどこへ行ったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

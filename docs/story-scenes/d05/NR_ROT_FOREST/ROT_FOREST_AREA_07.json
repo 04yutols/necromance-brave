@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_ROT_FOREST",
+  "area": "ROT_FOREST_AREA_07",
+  "scenes": [
+    {
+      "id": "D5_ROT_FOREST_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1370,
+      "title": "関門行の札",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての腐敗を預かる森の主を退けた。大樹の根元に、朽ちかけた荷札が引っ掛かっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「読めるのは……『外周・関門行』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「下に印もあるな。あの街の掲示板と似てる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この森から、どこかの関門へ荷を運んでたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何を運んでたかは分からないけど、道を辿れば関門が見つかるかもしれないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「関門を見つけよう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

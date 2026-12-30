@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_OBLIVION_RIDGE",
+  "area": "OBLIVION_RIDGE_AREA_04",
+  "scenes": [
+    {
+      "id": "D5_OBLIVION_RIDGE_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1440,
+      "title": "何度でも呼ぶ",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "小屋を離れない亡霊を退けた。壁には削れかけた名の跡がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにいたやつは、自分の名前も忘れちまったのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……さあな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺も、いつかお前の名前を忘れるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もし忘れそうになったら、俺が教えるよ。何度でも。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ロリイン。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前が忘れそうになったら、俺も何度でも名前を呼ぶよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「頼んだぞ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は小さく笑い、墓灯を持ち直した。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_OBLIVION_RIDGE_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1441,
+      "title": "名を忘れた小屋",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの怨霊も自分が住んでいた小屋を覚えていたのかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

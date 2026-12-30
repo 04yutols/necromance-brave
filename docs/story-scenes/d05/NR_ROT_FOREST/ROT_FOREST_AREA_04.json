@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_ROT_FOREST",
+  "area": "ROT_FOREST_AREA_04",
+  "scenes": [
+    {
+      "id": "D5_ROT_FOREST_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1340,
+      "title": "帰る場所",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "集落を離れない亡霊との戦いが終わった。崩れた家々が泥の中に沈んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「残ってる物がこんなに少ないと、誰が暮らしてたのかも分からないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊には、分かってたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……帰る場所だったんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「家が沈んでも、そこに住んでたことまでなくなったわけじゃない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだな。残ってないからって、誰もいなかったとは言えない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「帳面も同じかもしれないな。数が合わないからって、消えた理由までは分からない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ちゃんと確かめよう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_ROT_FOREST_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1341,
+      "title": "沈んだ集落",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここに帰りたかったんだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

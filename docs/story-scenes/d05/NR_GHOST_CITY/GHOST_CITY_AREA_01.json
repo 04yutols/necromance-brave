@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_GHOST_CITY",
+  "area": "GHOST_CITY_AREA_01",
+  "scenes": [
+    {
+      "id": "D5_ARRIVAL_GHOST_CITY",
+      "revision": 1,
+      "order": 1200,
+      "title": "深度5：門の向こうへ",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度5。灰の匂いは遠ざかり、薄い霧の向こうに大きな都市の門が現れた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの丘の先に、こんな街があったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今まで通ってきた場所とは、規模が違うな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何が待ってるか分からない。灯は大丈夫か？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。消えてない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、行こうぜ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_GHOST_CITY_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1210,
+      "title": "通りの向こう",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "足音が途切れた。通りの向こうに人影が並んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰かいるのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……聞こえてないみたいだな。近づきすぎるなよ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_GHOST_CITY_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1211,
+      "title": "消えた街灯",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「街灯の芯か。ここを歩く誰かのために灯してたんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

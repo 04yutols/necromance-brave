@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_ROT_FOREST",
+  "area": "ROT_FOREST_AREA_02",
+  "scenes": [
+    {
+      "id": "D5_ROT_FOREST_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1320,
+      "title": "朽ちた道",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「太い木だな。これ、昔はもっと高かったんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「幹の下に道が続いてる。森が腐る前は、人もここを通ったんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_ROT_FOREST_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1321,
+      "title": "大樹の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「大樹の道を通るなら、落ちてくる枝にも注意しないとな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
