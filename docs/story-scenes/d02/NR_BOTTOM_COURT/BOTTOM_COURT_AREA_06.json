@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOM_COURT",
+  "area": "BOTTOM_COURT_AREA_06",
+  "scenes": [
+    {
+      "id": "D2_BC06",
+      "revision": 1,
+      "order": 2510,
+      "title": "消えた判決",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC06_ROLL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「判決を喰う魔狼か。判決文までなくなったら、どうなるんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「紙が消えても、起きたことまで変わるわけじゃない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……忘れない人がいればな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BC06_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2520,
+      "title": "書庫の判決喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC06_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「残った記録に、何か手がかりがないか探そう。」"
+        }
+      ]
+    }
+  ]
+}

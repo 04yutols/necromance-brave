@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_NAME_MARKET_INN",
+  "area": "NAME_MARKET_INN_AREA_01",
+  "scenes": [
+    {
+      "id": "D2_NI01",
+      "revision": 1,
+      "order": 2150,
+      "title": "名札を返せ",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI01_GATE_SIGIL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今度は『名札を返せ』だ。宿場の中から聞こえるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前まで宿賃に取られたりしないだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ここじゃ泊まらない方がいいな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_NI01_SIDEPATH_1",
+      "revision": 1,
+      "order": 2160,
+      "title": "落とした名札",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI01_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どこかで持ち主が探してるといいな。」"
+        }
+      ]
+    }
+  ]
+}

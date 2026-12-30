@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_NAME_MARKET_INN",
+  "area": "NAME_MARKET_INN_AREA_04",
+  "scenes": [
+    {
+      "id": "D2_NI04",
+      "revision": 1,
+      "order": 2210,
+      "title": "俺の名前、覚えてるか",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI04_SAPPER_TAG"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "名札のそばに、誰かが座っていた跡がある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「なあ、俺の名前、覚えてるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。……何だよ、急に。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰にも名前を呼ばれなくなったら、俺も忘れるのかなって。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「毎日こうして話してるんだ。忘れられるわけないだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ははっ。そりゃそうだ。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_NI04_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2220,
+      "title": "路地の名なし",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI04_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつの名前、結局分からなかったな。」"
+        }
+      ]
+    }
+  ]
+}

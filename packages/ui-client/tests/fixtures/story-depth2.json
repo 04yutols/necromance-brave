@@ -1,9 +1,0 @@
-{
-  "schema":1, "chapter":2, "depth":2,
-  "region":"NR_BOTTOMLESS_WELL_TOWN", "area":"BOTTOMLESS_WELL_TOWN_AREA_01",
-  "scenes":[{
-    "id":"D2_TEST_WELL", "revision":1, "order":200, "title":"井戸端の市",
-    "gate":{"kind":"ARRIVAL"}, "background":"@area", "template":"dialogue",
-    "pages":[{"speaker":"ロリイン","text":"ロリイン「井戸の音が聞こえる。」"}]
-  }]
-}

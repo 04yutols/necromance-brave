@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOMLESS_WELL_TOWN",
+  "area": "BOTTOMLESS_WELL_TOWN_AREA_05",
+  "scenes": [
+    {
+      "id": "D2_BW05",
+      "revision": 1,
+      "order": 2100,
+      "title": "返す相手",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW05_ORDER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「また『供物を返せ』って声だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「奥からだな。……この石段、ずいぶん滑るな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BW05_SIDEPATH_1",
+      "revision": 1,
+      "order": 2110,
+      "title": "石段の落とし銭",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW05_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「滑って落としたのかな。持ち主も気づかなかったのかも。」"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOM_COURT",
+  "area": "BOTTOM_COURT_AREA_04",
+  "scenes": [
+    {
+      "id": "D2_BC04",
+      "revision": 1,
+      "order": 2470,
+      "title": "誰が悪いと決めるのか",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC04_SAPPER_TAG"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "証言のそばに、誰かが座っていた跡が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死んでからも裁かれ続けるって、どんな気持ちなんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なあ、ロリイン。俺が死霊術を使うこと、お前はどう思ってる？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺の魂を縛ったのは魔王だ。お前じゃないよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺が、ほかの死者に術を使うことだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「正しいかどうかは、俺にもまだ分からない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、何のために使うのかは、一緒に考えたい。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうだな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BC04_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2480,
+      "title": "控え室の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC04_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつは一体、どんなことで裁かれたんだろうな。」"
+        }
+      ]
+    }
+  ]
+}

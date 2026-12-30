@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_NAME_MARKET_INN",
+  "area": "NAME_MARKET_INN_AREA_05",
+  "scenes": [
+    {
+      "id": "D2_NI05",
+      "revision": 1,
+      "order": 2230,
+      "title": "帰る部屋の鍵",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI05_ORDER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「鍵があっても、自分の部屋がどこだったか分からなくなったら困るよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名札が戻れば、手がかりになるかもしれない。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_NI05_SIDEPATH_1",
+      "revision": 1,
+      "order": 2240,
+      "title": "合鍵の束",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI05_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「鍵が残ってるんだから、帰ってきてくれるといいんだけど。」"
+        }
+      ]
+    }
+  ]
+}

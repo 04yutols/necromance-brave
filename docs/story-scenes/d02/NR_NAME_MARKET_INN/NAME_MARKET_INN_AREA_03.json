@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_NAME_MARKET_INN",
+  "area": "NAME_MARKET_INN_AREA_03",
+  "scenes": [
+    {
+      "id": "D2_NI03",
+      "revision": 1,
+      "order": 2190,
+      "title": "質に入る記憶",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI03_FORMATION_MARKER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前だけじゃなく、記憶まで質に入れる場所なのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「だとしたら、何を代わりに受け取るんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「手放しちゃいけない思い出もあるだろうに。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_NI03_SIDEPATH_1",
+      "revision": 1,
+      "order": 2200,
+      "title": "質草の記憶",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI03_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「他の人には何でもない記憶でも、本人には大事だったんだろうな。」"
+        }
+      ]
+    }
+  ]
+}

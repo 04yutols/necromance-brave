@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOMLESS_WELL_TOWN",
+  "area": "BOTTOMLESS_WELL_TOWN_AREA_06",
+  "scenes": [
+    {
+      "id": "D2_BW06",
+      "revision": 1,
+      "order": 2120,
+      "title": "底が見えない",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW06_HINGE"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここにも座ってた跡がある。……なあ、井戸の底まで見えるかな？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「のぞくもんか。落ちたらお前も一緒だぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……やめとこう。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BW06_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2130,
+      "title": "縁の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW06_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで足元に気を配れるな。」"
+        }
+      ]
+    }
+  ]
+}

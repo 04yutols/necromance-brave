@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOMLESS_WELL_TOWN",
+  "area": "BOTTOMLESS_WELL_TOWN_AREA_07",
+  "scenes": [
+    {
+      "id": "D2_BW07",
+      "revision": 1,
+      "order": 2140,
+      "title": "引き上げたもの",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "井戸の底の町での戦いが終わった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここの帳面も、一つだけ印の数が合わなかったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「数を調べても、持ち主が誰かまでは分からなかった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「待ってる人は、まだどこかにいるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行こう。先で手がかりが見つかるかもしれない。」"
+        }
+      ]
+    }
+  ]
+}

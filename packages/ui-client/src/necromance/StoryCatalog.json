@@ -1,5 +1,33 @@
 {
   "assets": {
+    "@area/BOTTOMLESS_WELL_TOWN_AREA_01": "a6eb615ed6560f4da12df6571a16ad92ee795444bc7017ba5e80ee58a604dc83",
+    "@area/BOTTOMLESS_WELL_TOWN_AREA_02": "7a39e7268e7fe6ed3a25b0161c2967c045d4df8bf18b827d794f84c1e31cd691",
+    "@area/BOTTOMLESS_WELL_TOWN_AREA_03": "8eb9e1858f868e289ce520edf29ac82284034eedb2789adc4f1bd9261e1e7eb6",
+    "@area/BOTTOMLESS_WELL_TOWN_AREA_04": "19c1bc52bf7c99eafa21e77d5824b586fadd49d8a10203727fa1bb59228f2806",
+    "@area/BOTTOMLESS_WELL_TOWN_AREA_05": "699fc33e5dab47c6311568d2a027ed988b9bb267f41e47e836778244a681ecdc",
+    "@area/BOTTOMLESS_WELL_TOWN_AREA_06": "4572c0b0836dfdf807f52f639779698b73f574feecd789c414f5e8af1b48e185",
+    "@area/BOTTOMLESS_WELL_TOWN_AREA_07": "b981cb1e56e6e945f4992feaac055cb0a0de7912b3fb6f98ed77dd1a55ed8d36",
+    "@area/BOTTOM_COURT_AREA_01": "e2e1cabbe312423586d3a8ea485debaee99ab18ff832d1d9803e2b7722ab0685",
+    "@area/BOTTOM_COURT_AREA_02": "9e08618a23f5222bd2c5d6836f96ae8e22911455afa0ba7ba5c80244c2256b98",
+    "@area/BOTTOM_COURT_AREA_03": "0811575918104ed37525775b2bc14695bb99498b6d66a8cf1c2075a770bb8158",
+    "@area/BOTTOM_COURT_AREA_04": "c1233d0ec7948708383bec300ed606dfcc4bde44081ee042ff56101cef03effa",
+    "@area/BOTTOM_COURT_AREA_05": "7c24d16955875bcc3806c4fad270860bb6dfe63094a989ab2cf1ac38fb1ed493",
+    "@area/BOTTOM_COURT_AREA_06": "e0b4c2cd0eb3f4d22ecbe097551b2f7aea9e876b3fe878fa22c2270dbe0e7994",
+    "@area/BOTTOM_COURT_AREA_07": "53898dfd616d918e4ebeeb7329174ae3e27b9b612c96952f8f81b1e8101169d7",
+    "@area/INVERTED_CEMETERY_AREA_01": "516a58e8e60b66b35353e79c263334cc56a7ec7238a5112a05a7492018f75fc3",
+    "@area/INVERTED_CEMETERY_AREA_02": "c48bceda7e34bd8c80e65a3dbaf2dc981b3d3b507e1ca79f809709748977936d",
+    "@area/INVERTED_CEMETERY_AREA_03": "236a88f38b4fd745a64534cb50e3cadb76036ce61c9b95a293ea5bc24eb46313",
+    "@area/INVERTED_CEMETERY_AREA_04": "05dadfbb9ec31c240b8f88bcaab2df99ca22ba5004a0175bd37fa2452037b878",
+    "@area/INVERTED_CEMETERY_AREA_05": "53701f23303cad76df53b664d1afebe2e6563aa9abce5ecb2f08b2ed09fed5ac",
+    "@area/INVERTED_CEMETERY_AREA_06": "e331c67c60d3d7851076c0d0178951fa96415dea254cab1da7ec1ad4ae15a527",
+    "@area/INVERTED_CEMETERY_AREA_07": "cf4570fa6969ab3397658408bd126c786967937683238f8514861116ddc4012b",
+    "@area/NAME_MARKET_INN_AREA_01": "d1a3cf282c11672155aba051bcbc400a992c520845aa34b9a1e224416649c730",
+    "@area/NAME_MARKET_INN_AREA_02": "7ddb0d1a9499ce008873af123fb094470fb71c62b76e3f4e7eb6adfb3c8d18a0",
+    "@area/NAME_MARKET_INN_AREA_03": "c9cc1184fdd9691009e449bb1d890702f2342ba447d956a7b47109cada07c739",
+    "@area/NAME_MARKET_INN_AREA_04": "3597c4287d59a97ff363f7dc23c469b17fdd4aeb794318d820212ab72c87881c",
+    "@area/NAME_MARKET_INN_AREA_05": "d3a3eb5fc70567a4049bb0e977e78920dd173711303901fb991a9e5666fe4d27",
+    "@area/NAME_MARKET_INN_AREA_06": "ea6d7323e5475e46cf9f1c3f1014ac1ac4d81d1e0580b191a6b56e059366e18d",
+    "@area/NAME_MARKET_INN_AREA_07": "998a9addf77f528a8c9db1026183dc692093ec3e4e0de7e722ad763cad8f5aae",
     "story-v8/airship.webp": "4502fda2ea68f40bc5ae5bd3e9abc61e78ed2ed35d1c5afb880a2f0fddc9b7d5",
     "story-v8/aldo-dialog.webp": "20106e248a3afb85da814d2af33dbbf9843c4c19c12a03737ef26735895248f6",
     "story-v8/bg-0.webp": "f3ab841165ceb8a000ef3bd4eb1d99bbd469f798c1819bda7adb6dd6364b84b4",
@@ -37,7 +65,7 @@
       "魔王": null
     }
   },
-  "latest": "0917b2c7e28051397586fe7e1104b74729a2e55d47242ed4f8259cab3a61fd65",
+  "latest": "5322a72e1ecfd9881803ddd9c898d872d59282a944a979237adcbb5319ec87f0",
   "rules": "NB-SUPPLY-CONTACT-1.100.0",
   "scenes": [
     {
@@ -647,15 +675,1830 @@
       "skip": true,
       "template": "dialogue",
       "title": "執行の間"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D2_ARRIVAL",
+      "order": 2010,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "降下路を降りると、井戸を囲む町の灯りが見えた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「明かりだ。あの葬列も、こっちへ下りてきたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さあな。まずは町を見て回ろう。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "井戸町へ"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW01_GATE_SIGIL"
+      },
+      "id": "D2_BW01",
+      "order": 2020,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今の、聞いたか？　『供物を返せ』って。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。奥の方からだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「返してもらえるのを、待ってる人がいるのかな。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "井戸を囲む灯り"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW01_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_BW01_SIDEPATH_1",
+      "order": 2030,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かの大事な物かもしれない。壊さないようにしよう。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "流れ着いた供物"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW02_STOREROOM_SEAL"
+      },
+      "id": "D2_BW02",
+      "order": 2040,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「供物の数と、帳面に付けた印の数が違う。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一つだけ合わないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「数え間違いならいいんだけど。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "合わない数"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW02_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_BW02_ELITE_HUNT_1",
+      "order": 2050,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで坂も少しは通りやすくなったな。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "逆巻きの鎧"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW03_FORMATION_MARKER"
+      },
+      "id": "D2_BW03",
+      "order": 2060,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここは、拾った物を預かる倉らしいな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「返せって声は聞こえるが、取りに来るやつは見当たらない。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "持ち主はどこに"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW03_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_BW03_SIDEPATH_1",
+      "order": 2070,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「宛先さえ分かれば届けられるのにな。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "宛先のない包み"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW04_SAPPER_TAG"
+      },
+      "id": "D2_BW04",
+      "order": 2080,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "供物のそばに、人が腰を下ろしていた跡がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……誰かいるのか？」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "井戸から返ってきたのは、主人公自身の声だった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かを待ってたのかな。ずっとここで。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……声を頼りに探してみるか。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "返ってくる声"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW04_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_BW04_ELITE_HUNT_1",
+      "order": 2090,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「さっきの声、あいつだったのか？　……よく分からないな。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "声を盗む亡霊"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW05_ORDER"
+      },
+      "id": "D2_BW05",
+      "order": 2100,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「また『供物を返せ』って声だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「奥からだな。……この石段、ずいぶん滑るな。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "返す相手"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW05_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_BW05_SIDEPATH_1",
+      "order": 2110,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「滑って落としたのかな。持ち主も気づかなかったのかも。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石段の落とし銭"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW06_HINGE"
+      },
+      "id": "D2_BW06",
+      "order": 2120,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここにも座ってた跡がある。……なあ、井戸の底まで見えるかな？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「のぞくもんか。落ちたらお前も一緒だぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……やめとこう。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "底が見えない"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW06_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_BW06_ELITE_HUNT_1",
+      "order": 2130,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで足元に気を配れるな。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "縁の魔狼"
+    },
+    {
+      "area": "BOTTOMLESS_WELL_TOWN_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D2_BW07",
+      "order": 2140,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "井戸の底の町での戦いが終わった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここの帳面も、一つだけ印の数が合わなかったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「数を調べても、持ち主が誰かまでは分からなかった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「待ってる人は、まだどこかにいるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行こう。先で手がかりが見つかるかもしれない。」"
+        }
+      ],
+      "region": "NR_BOTTOMLESS_WELL_TOWN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "引き上げたもの"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI01_GATE_SIGIL"
+      },
+      "id": "D2_NI01",
+      "order": 2150,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今度は『名札を返せ』だ。宿場の中から聞こえるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前まで宿賃に取られたりしないだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ここじゃ泊まらない方がいいな。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名札を返せ"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI01_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_NI01_SIDEPATH_1",
+      "order": 2160,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どこかで持ち主が探してるといいな。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落とした名札"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI02_STOREROOM_SEAL"
+      },
+      "id": "D2_NI02",
+      "order": 2170,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「名札の数と帳面の印。ここでも一つ合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「井戸町でも、そうだったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……妙だな。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帳面に残る客"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI02_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_NI02_ELITE_HUNT_1",
+      "order": 2180,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鎧、どうして帳面を破こうとしてたんだろうな。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帳面破りの鎧"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI03_FORMATION_MARKER"
+      },
+      "id": "D2_NI03",
+      "order": 2190,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前だけじゃなく、記憶まで質に入れる場所なのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「だとしたら、何を代わりに受け取るんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「手放しちゃいけない思い出もあるだろうに。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "質に入る記憶"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI03_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_NI03_SIDEPATH_1",
+      "order": 2200,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「他の人には何でもない記憶でも、本人には大事だったんだろうな。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "質草の記憶"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI04_SAPPER_TAG"
+      },
+      "id": "D2_NI04",
+      "order": 2210,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "名札のそばに、誰かが座っていた跡がある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「なあ、俺の名前、覚えてるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。……何だよ、急に。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰にも名前を呼ばれなくなったら、俺も忘れるのかなって。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「毎日こうして話してるんだ。忘れられるわけないだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ははっ。そりゃそうだ。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "俺の名前、覚えてるか"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI04_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_NI04_ELITE_HUNT_1",
+      "order": 2220,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつの名前、結局分からなかったな。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "路地の名なし"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI05_ORDER"
+      },
+      "id": "D2_NI05",
+      "order": 2230,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「鍵があっても、自分の部屋がどこだったか分からなくなったら困るよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名札が戻れば、手がかりになるかもしれない。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帰る部屋の鍵"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI05_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_NI05_SIDEPATH_1",
+      "order": 2240,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「鍵が残ってるんだから、帰ってきてくれるといいんだけど。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "合鍵の束"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI06_ROLL"
+      },
+      "id": "D2_NI06",
+      "order": 2250,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名を喰う魔狼の足跡だ。……宿の客は無事だったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「厩まで来て、帰れなくなったやつもいたかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……そっか。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帰らぬ客"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI06_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_NI06_ELITE_HUNT_1",
+      "order": 2260,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「行こう。ここには長居したくない。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "厩の名喰い"
+    },
+    {
+      "area": "NAME_MARKET_INN_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D2_NI07",
+      "order": 2270,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名の宿での戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「井戸町の供物も、宿場の名札も、一つだけ印の数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「全然違うものを数えてるのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「他にもこういう場所があるかもしれない。先で確かめよう。」"
+        }
+      ],
+      "region": "NR_NAME_MARKET_INN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "預かった名前"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC01_GATE_SIGIL"
+      },
+      "id": "D2_IC01",
+      "order": 2280,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「墓標が……逆さにぶら下がってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「根に絡まってるな。あれじゃ直すのも難しそうだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「花の一つも手向けられないな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "頭上の墓標"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC01_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_IC01_SIDEPATH_1",
+      "order": 2290,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「せめて墓標だけは残しておきたいな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "倒れた墓標"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC02_RATION_LEDGER"
+      },
+      "id": "D2_IC02",
+      "order": 2300,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「棺を担ぐ鎧が通った跡か。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「上で見た葬列を思い出すな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここまで来たなら、今度こそ棺を下ろせてるといいな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "棺を運ぶ者"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC02_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_IC02_ELITE_HUNT_1",
+      "order": 2310,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの棺を担いで、どれだけ歩いたんだろうな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "棺担ぎの鎧"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC03_FORMATION_MARKER"
+      },
+      "id": "D2_IC03",
+      "order": 2320,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきは名札だった。今度は『墓標を返せ』か。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「刻まれた名前も、その人の大事なものなんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……忘れられたくないよな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "還る場所"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC03_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_IC03_SIDEPATH_1",
+      "order": 2330,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「土に還れないなんて、つらいだろうな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "還らない土"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC04_SAPPER_TAG"
+      },
+      "id": "D2_IC04",
+      "order": 2340,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "墓標のそばで、主人公は足を止めた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺の墓って、どこかにあるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……悪い。俺は、お前が死んだ場所も知らない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「謝るなよ。お前のせいじゃない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、今もお前の声はちゃんと聞こえてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……うん。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "友の墓"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC04_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_IC04_ELITE_HUNT_1",
+      "order": 2350,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かに見送ってもらいたかったのかな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "丘の弔い待ち"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC05_ORDER"
+      },
+      "id": "D2_IC05",
+      "order": 2360,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石棺だ。ここで眠れたはずの人たちは、どこへ行ったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……先を見てみよう。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "眠るはずの場所"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC05_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_IC05_SIDEPATH_1",
+      "order": 2370,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「中にいたはずのやつは、どこへ行ったんだ。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空の石棺"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC06_ROLL"
+      },
+      "id": "D2_IC06",
+      "order": 2380,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「墓標まで掘り返す獣がいるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「死んだ人のことを知る手がかりだ。荒らされたくはないな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "墓標を掘るもの"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC06_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_IC06_ELITE_HUNT_1",
+      "order": 2390,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「これ以上、墓が荒らされないといいな。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "根喰いの魔狼"
+    },
+    {
+      "area": "INVERTED_CEMETERY_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D2_IC07",
+      "order": 2400,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "根の絡む墓標の下で、戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここも墓標の数と帳面の印が一つ合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「供物、名札、墓標。……また同じか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだな。誰が、何のために数えてるのかは分からないが。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どこにも、誰かが待ってた跡があったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。そのことは覚えておこう。」"
+        }
+      ],
+      "region": "NR_INVERTED_CEMETERY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "弔いきれなかった者"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC01_GATE_SIGIL"
+      },
+      "id": "D2_BC01",
+      "order": 2410,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「『証言を返せ』……。裁判所から聞こえるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どんな裁判だったんだ。少し調べてみるか。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "証言を返せ"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC01_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_BC01_SIDEPATH_1",
+      "order": 2420,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けてる部分にも、誰かの話が書かれてたのかな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた記録"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC02_STOREROOM_SEAL"
+      },
+      "id": "D2_BC02",
+      "order": 2430,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「証言の数と帳面の印。ここでも一つ合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かの証言が抜け落ちたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一つ余計に数えた可能性もある。まだ分からないな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた証言"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC02_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_BC02_ELITE_HUNT_1",
+      "order": 2440,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「今度は記録を落ち着いて読めそうだ。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "証言封じの鎧"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC03_FORMATION_MARKER"
+      },
+      "id": "D2_BC03",
+      "order": 2450,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「証拠が失われたら、何を頼りに裁くんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『証言を返せ』って声がする。裁判はまだ終わってないのかもな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残るはずの証拠"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC03_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_BC03_SIDEPATH_1",
+      "order": 2460,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ残ってるものがあってよかった。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "溶けた証拠"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC04_SAPPER_TAG"
+      },
+      "id": "D2_BC04",
+      "order": 2470,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "証言のそばに、誰かが座っていた跡が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死んでからも裁かれ続けるって、どんな気持ちなんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なあ、ロリイン。俺が死霊術を使うこと、お前はどう思ってる？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺の魂を縛ったのは魔王だ。お前じゃないよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺が、ほかの死者に術を使うことだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「正しいかどうかは、俺にもまだ分からない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、何のために使うのかは、一緒に考えたい。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうだな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "誰が悪いと決めるのか"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC04_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_BC04_ELITE_HUNT_1",
+      "order": 2480,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつは一体、どんなことで裁かれたんだろうな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "控え室の亡霊"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC05_ROSTER"
+      },
+      "id": "D2_BC05",
+      "order": 2490,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの天秤で、誰かの話まで量るつもりなのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「帳面の印を数えたところで、何があったかは分からないだろうに。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ちゃんと話を聞いてほしかった人もいるだろうにな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "傾く天秤"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC05_SIDEPATH_1"
+      },
+      "id": "D2_Q_NBQ_BC05_SIDEPATH_1",
+      "order": 2500,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな天秤だけで罪を決められたくはないな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "傾いた天秤"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC06_ROLL"
+      },
+      "id": "D2_BC06",
+      "order": 2510,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「判決を喰う魔狼か。判決文までなくなったら、どうなるんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「紙が消えても、起きたことまで変わるわけじゃない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……忘れない人がいればな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "消えた判決"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC06_ELITE_HUNT_1"
+      },
+      "id": "D2_Q_NBQ_BC06_ELITE_HUNT_1",
+      "order": 2520,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「残った記録に、何か手がかりがないか探そう。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "書庫の判決喰い"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC07_BANNER"
+      },
+      "id": "D2_BC07",
+      "order": 2530,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "主人公は帳面に並んだ印を、もう一度数えた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「井戸町の供物、宿場の名札、墓地の墓標。それに、ここの証言だ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どれも、帳面の印と数が一つ合わなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「数えてるものは別々なのに、どうしていつも一つなんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ただの偶然じゃない気がしてきた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。確かめるには、まだ先へ行くしかないな。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "四つの帳面"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D2_BOSS_PRE",
+      "order": 2540,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "裁判官を倒し、底の判決者のもとへ通じる道が開いた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今度は誰を裁くつもりなんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さあな。でも、俺たちのことは俺たちで決める。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。準備ができたら行こう。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "底の判決者への道"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_BC_DEPTH_2_JUDGE"
+      },
+      "id": "D2_BOSS_CLEAR",
+      "order": 2550,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "底の判決者との戦いが終わった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの四つの帳面……結局、どうして数が合わないのか分からなかったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔王なら、何か知ってると思うか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からない。でも、聞きたい。俺たちがこうなった理由も。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ああ。俺もだ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は墓灯を掲げ、先へ続く道を見つめた。"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "cut",
+      "title": "答えのない判決"
+    },
+    {
+      "area": "BOTTOM_COURT_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 2,
+      "gate": {
+        "kind": "JOB_TIER",
+        "ref": 2
+      },
+      "id": "D2_RETURN_JOB",
+      "order": 2560,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "拠点に戻った主人公は、新しく選べる戦い方を確かめた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺には闇の術も、勇者の力も使える。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、どう使うかは一緒に考えよう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。まずは、俺に合う戦い方を探してみるか。」"
+        }
+      ],
+      "region": "NR_BOTTOM_COURT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 4,
+      "skip": true,
+      "template": "dialogue",
+      "title": "二人の力"
     }
   ],
   "schema": 1,
   "sources": {
     "BELL_TOWER_RUINS": "a61c0dc4b0ab114876dd32ee79e94c70bb9ed1183cff91172c19afa26a348b08",
+    "BOTTOMLESS_WELL_TOWN_AREA_01": "f69f8002e1ca0dda8adf975ca11249cab537022c9a12fa09e1689d051a11a3d5",
+    "BOTTOMLESS_WELL_TOWN_AREA_02": "2cf7aa77e47a71f1047eecfbe66717f9148c6ec3bd73d3008fac3be516098d52",
+    "BOTTOMLESS_WELL_TOWN_AREA_03": "1232394f38afd4bf518fc7420a9d2f8219514b95ebbc3aefe572b405edb2dff1",
+    "BOTTOMLESS_WELL_TOWN_AREA_04": "85cc0a6baf8497fee76ff4f42dfdc71eee4b4f65a1de97eb2b28fa9405b4fadd",
+    "BOTTOMLESS_WELL_TOWN_AREA_05": "d5f02c9b93c7680668df29bcab5ab391c375e0f100936a73ab3d80b7ae40371d",
+    "BOTTOMLESS_WELL_TOWN_AREA_06": "17f5a7d92733a7cac5701391b974611e2cb3af6fee7d49c144073e4137597c02",
+    "BOTTOMLESS_WELL_TOWN_AREA_07": "4ddd12510e50fe612243e74d8923377f8806db95b30d19d17d0e9be8e4f7f8b3",
+    "BOTTOM_COURT_AREA_01": "6f627062069569163da1a2ad9345e6095b4b16d96af9d9465d384dfc89d1bc26",
+    "BOTTOM_COURT_AREA_02": "eceaa9722f9a1d7eb82d743e6972c8c2486c536eea5fd003eac24f96da8fb07c",
+    "BOTTOM_COURT_AREA_03": "99171793ea307f789cccf0891dc8dc94d7bc599724bfb18c25f8a53b1ce7db70",
+    "BOTTOM_COURT_AREA_04": "0bae481cb3b2a6818eff05d7164d14ab63e96900e5904457c3edd6b1deafbe83",
+    "BOTTOM_COURT_AREA_05": "f305426108f6af474de26a67a7ec73d23d1f47092dafb14bc55a7551d7229ef0",
+    "BOTTOM_COURT_AREA_06": "42fb53f071ab42c5b1f0c442cf4c1ad260a2806bdfd9c6211c145611f907ceae",
+    "BOTTOM_COURT_AREA_07": "0664893ecd332f96dbd9b9c3244a64b1ac6fdf79e6d3bd4addf4cd3690eb46a1",
     "COLLAPSED_BARRACKS": "1e236232b95281f6053ffad1e672d1785a9759207125a8ba7e37897f6c60e8fb",
     "COLLAPSED_ROAD": "9f8cfb0f9671813ae2723678b7af230cc1d40c9dcced54cb64e999d8b59fd020",
     "EXECUTION_HALL": "6feb1a26997c7dd8648165d24181cc7e64de1e30a3835601e5ed7cdc1959c048",
     "INNER_OSSUARY": "f9768bc68dfa8e1a5b1f07740b58fd8a4e8c80041d40884ea109a9d13cae2d97",
+    "INVERTED_CEMETERY_AREA_01": "1649e7df8524cc06198971064acb37219da6c566d80a0e9d497243d7264fe53b",
+    "INVERTED_CEMETERY_AREA_02": "11cd22291e5851eac91fe83ea5bcbaae6d1ef938652266d706624d136da4eba5",
+    "INVERTED_CEMETERY_AREA_03": "e27addc581d964e818b27bc9538d543434571dc9088994e2d1f4722812852e64",
+    "INVERTED_CEMETERY_AREA_04": "3e5f45366aba7cb027cab7bbff0bee83431a8f9e08c82cae1198638852b58f20",
+    "INVERTED_CEMETERY_AREA_05": "37c7032e50bc9bce2dfb6ebd248ae5272b28aad77f9fc64bf9efd06a1ac79ba4",
+    "INVERTED_CEMETERY_AREA_06": "d1c8e0e8edf063d6ca4abf03b70449e2d480fde5a8f005c0ded69a7b9dcc3656",
+    "INVERTED_CEMETERY_AREA_07": "46091dad6f35c781b93051d8808e244aa777da906ccc71f34d87974571b996a3",
+    "NAME_MARKET_INN_AREA_01": "13e1fb5d57b1baae9d23d9fbdeb83331e6c738a08deb7610fbc49cbc98647616",
+    "NAME_MARKET_INN_AREA_02": "edea8ee9514881b8e2226384b66447e40be91544a9c4fbbe6f16854b07dd7698",
+    "NAME_MARKET_INN_AREA_03": "029082a8ff223b51ed1a10251c227d95d6d28899a66e0d27f3c22f7c9b6c02c3",
+    "NAME_MARKET_INN_AREA_04": "a7b3d57892f31cfd8baae521d8c43a5a7772b762bd86e9a88366575a22d56650",
+    "NAME_MARKET_INN_AREA_05": "5f967ed68c0b0f01d980cab05b3dc0b884785e76ac4a6e924eb833b127778ade",
+    "NAME_MARKET_INN_AREA_06": "ea942e71d8474c911be67dfd991f3a9c4f27d12a73c9facb6d08e0d1a0fe0ce4",
+    "NAME_MARKET_INN_AREA_07": "61918418a35736bfbfc4655f179dba77c7a5a07a41c6cffefaecc25ab1b6fac4",
     "OLD_SLUICE": "94c1d4f615634a952712764c0fdb661b144416dd59620b0f996c3d2cd113498c",
     "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc"
   },

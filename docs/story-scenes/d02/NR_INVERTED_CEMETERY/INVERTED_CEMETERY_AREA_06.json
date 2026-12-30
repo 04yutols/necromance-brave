@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_INVERTED_CEMETERY",
+  "area": "INVERTED_CEMETERY_AREA_06",
+  "scenes": [
+    {
+      "id": "D2_IC06",
+      "revision": 1,
+      "order": 2380,
+      "title": "墓標を掘るもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC06_ROLL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「墓標まで掘り返す獣がいるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「死んだ人のことを知る手がかりだ。荒らされたくはないな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_IC06_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2390,
+      "title": "根喰いの魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC06_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「これ以上、墓が荒らされないといいな。」"
+        }
+      ]
+    }
+  ]
+}

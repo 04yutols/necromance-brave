@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_INVERTED_CEMETERY",
+  "area": "INVERTED_CEMETERY_AREA_02",
+  "scenes": [
+    {
+      "id": "D2_IC02",
+      "revision": 1,
+      "order": 2300,
+      "title": "棺を運ぶ者",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC02_RATION_LEDGER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「棺を担ぐ鎧が通った跡か。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「上で見た葬列を思い出すな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここまで来たなら、今度こそ棺を下ろせてるといいな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_IC02_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2310,
+      "title": "棺担ぎの鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC02_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの棺を担いで、どれだけ歩いたんだろうな。」"
+        }
+      ]
+    }
+  ]
+}

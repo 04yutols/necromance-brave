@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_NAME_MARKET_INN",
+  "area": "NAME_MARKET_INN_AREA_06",
+  "scenes": [
+    {
+      "id": "D2_NI06",
+      "revision": 1,
+      "order": 2250,
+      "title": "帰らぬ客",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI06_ROLL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名を喰う魔狼の足跡だ。……宿の客は無事だったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「厩まで来て、帰れなくなったやつもいたかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……そっか。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_NI06_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2260,
+      "title": "厩の名喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI06_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「行こう。ここには長居したくない。」"
+        }
+      ]
+    }
+  ]
+}

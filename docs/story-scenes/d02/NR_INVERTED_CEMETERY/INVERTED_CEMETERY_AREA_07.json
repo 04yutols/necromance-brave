@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_INVERTED_CEMETERY",
+  "area": "INVERTED_CEMETERY_AREA_07",
+  "scenes": [
+    {
+      "id": "D2_IC07",
+      "revision": 1,
+      "order": 2400,
+      "title": "弔いきれなかった者",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "根の絡む墓標の下で、戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここも墓標の数と帳面の印が一つ合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「供物、名札、墓標。……また同じか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだな。誰が、何のために数えてるのかは分からないが。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どこにも、誰かが待ってた跡があったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。そのことは覚えておこう。」"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_INVERTED_CEMETERY",
+  "area": "INVERTED_CEMETERY_AREA_03",
+  "scenes": [
+    {
+      "id": "D2_IC03",
+      "revision": 1,
+      "order": 2320,
+      "title": "還る場所",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC03_FORMATION_MARKER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきは名札だった。今度は『墓標を返せ』か。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「刻まれた名前も、その人の大事なものなんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……忘れられたくないよな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_IC03_SIDEPATH_1",
+      "revision": 1,
+      "order": 2330,
+      "title": "還らない土",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC03_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「土に還れないなんて、つらいだろうな。」"
+        }
+      ]
+    }
+  ]
+}

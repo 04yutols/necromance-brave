@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOMLESS_WELL_TOWN",
+  "area": "BOTTOMLESS_WELL_TOWN_AREA_03",
+  "scenes": [
+    {
+      "id": "D2_BW03",
+      "revision": 1,
+      "order": 2060,
+      "title": "持ち主はどこに",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW03_FORMATION_MARKER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここは、拾った物を預かる倉らしいな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「返せって声は聞こえるが、取りに来るやつは見当たらない。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BW03_SIDEPATH_1",
+      "revision": 1,
+      "order": 2070,
+      "title": "宛先のない包み",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW03_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「宛先さえ分かれば届けられるのにな。」"
+        }
+      ]
+    }
+  ]
+}

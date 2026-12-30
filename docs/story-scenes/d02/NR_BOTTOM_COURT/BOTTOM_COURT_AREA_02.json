@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOM_COURT",
+  "area": "BOTTOM_COURT_AREA_02",
+  "scenes": [
+    {
+      "id": "D2_BC02",
+      "revision": 1,
+      "order": 2430,
+      "title": "欠けた証言",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC02_STOREROOM_SEAL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「証言の数と帳面の印。ここでも一つ合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かの証言が抜け落ちたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一つ余計に数えた可能性もある。まだ分からないな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BC02_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2440,
+      "title": "証言封じの鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC02_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「今度は記録を落ち着いて読めそうだ。」"
+        }
+      ]
+    }
+  ]
+}
